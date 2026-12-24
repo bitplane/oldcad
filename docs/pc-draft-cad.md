@@ -6,6 +6,8 @@ drawings are `.DWG` files, which have nothing to do with AutoCAD's.
 These notes are from using version 3.06g, from March 1993. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a blacksmith's workshop](https://youtu.be/_kP7sEDUva4) in it.
+
 ## Getting it
 
 It's shareware: it may be copied and tried freely, and cost $65 to keep. Version 3.06g is

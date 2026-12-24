@@ -7,6 +7,8 @@ files, which oldcad doesn't read yet.
 These notes are from using version 4.2, the shareware one. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a sailing boat](https://youtu.be/gBHtIS_sZrs) in it.
+
 ## Getting it
 
 It's on many shareware discs, such as

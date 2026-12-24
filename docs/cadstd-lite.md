@@ -7,6 +7,8 @@ drawings are `.cad` files. oldcad doesn't read them yet.
 These notes are from using version 3.7.9, from 2023, and drawing a bicycle in 3.6.4, from 2005. Things that were only read about, and
 not tried, are marked *(not tried)*.
 
+There's a [film of drawing a bicycle](https://youtu.be/dpI_GclaTEE) in it.
+
 ## Getting it
 
 - The newest version is on the maker's site, [cadstd.com](http://www.cadstd.com).

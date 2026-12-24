@@ -7,6 +7,8 @@ are `.sym` files. oldcad doesn't read either of them yet.
 These notes are from using the unregistered copy of 2.15. Things that were only read about,
 and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a covered wagon](https://youtu.be/uxTnX42DiwM) in it.
+
 ## Getting it
 
 It's `GRAPHIC/DC215.ZIP` on the shareware disc

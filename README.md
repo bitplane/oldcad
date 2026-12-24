@@ -64,14 +64,14 @@ it. There are notes on how to use the programs too.
 
 There are notes for these too, but oldcad doesn't read their drawings yet:
 
-- [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS
+- [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS. [Film](https://youtu.be/uxTnX42DiwM): a covered wagon
 - [ProtoCAD 3D](https://bitplane.net/dev/python/oldcad/protocad-3d.html), DOS
-- [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS
-- [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS
-- [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows
+- [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
+- [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
+- [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1
-- [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows
+- [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
 ## Limits
 

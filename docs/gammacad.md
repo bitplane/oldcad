@@ -7,6 +7,8 @@ Windows 95. Its drawings are `.gc1` files, and its symbols are `.sym` files.
 These notes are from using 3.00 for Windows 95. Things that were only read about, and not
 tried, are marked *(not tried)*.
 
+There's a [film of drawing a steam engine](https://youtu.be/6FanjAWBDG0) in it.
+
 ## Getting it
 
 It was shareware, and it's on many CDs of the time. DiscMaster has `gc95p300.zip` (3.00),
