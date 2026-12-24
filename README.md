@@ -66,6 +66,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 
 - [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS
+- [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows
 
