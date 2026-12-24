@@ -1,6 +1,6 @@
 # OCAD 6 test maps
 
-We drew all of these for this purpose, in OCAD 6.10. There are no names in them. The symbols are ours too, made in a map that began with OCAD's empty symbol set. None of the maker's symbols are inside.
+We drew all of these for this purpose, in OCAD 6.10. There are no names in them. The symbols are ours too, made in maps that began with OCAD's empty symbol set. None of the maker's symbols are inside.
 
 | File | What it is |
 |---|---|
@@ -39,7 +39,7 @@ In `crossing-moved` rows 1 and 2 have changed places. In `order-moved`, and in `
 
 ## Symbols
 
-All maps have the same set, `symbols.ocd`. Sizes in mm.
+All maps but the two of the farm have the same set, `symbols.ocd`. Sizes in mm.
 
 | Symbol | What it is |
 |---|---|
@@ -111,4 +111,82 @@ Places are x,y in mm on paper, with y going up.
 | imported-dxf | `own.dxf` read into the empty set. The objects have no symbol, and their number is -1. The name of the layer is in each object |
 | template | The lines of `cutting`, with a picture of `crossing` lying underneath as the template. The map has only the path of the picture, `c:\work\crossing.bmp`. The picture isn't here |
 | camp-site | The practice piece: two roads, a pond, a field with a fence and three pitches, trees, two taps, a hut, a path drawn by hand, texts and a frame. 22 objects |
+| farm-water | The map from our film: the water pipes of a farm. See below |
+| farm-water-hidden | The same objects, with the water's colour at the bottom of the table |
 | own.dxf | A DXF that we wrote by hand, with a LINE, ARC, CIRCLE, three POLYLINEs, TEXT, POINT, INSERT, SOLID, LWPOLYLINE and ELLIPSE. OCAD took the lines, polylines, text, point and insert, and left out the rest without a message |
+
+## The farm
+
+`farm-water` is 88 by 46 mm at 1:1000, so a millimetre on paper is a metre on the ground. OCAD saved it at the end of the film, from the drawing made there. For `farm-water-hidden` we moved "Water" down six places in the table and saved again. **The two have the same objects, and only the order of the colours differs.** In the first, every pipe lies on top of the roads, the yard and the grass. In the second they cover it. That makes the pair a good test of a reader's drawing order, and the two EPS files show the right answer.
+
+The EPS files are printed at 1:1000, so they're at their true size too. Colours in an EPS are the CMYK values, so they look duller than on OCAD's screen.
+
+There's one DXF. In real-world coordinates OCAD writes the same file, byte for byte, because the scale is 1:1000 and there's no offset. `scale-turned-gis.dxf` is the one that differs. The DXF leaves out the frame, and the words "Water main". Their line is there.
+
+The colours, from the top row to the bottom one. In `farm-water-hidden`, Water is the last.
+
+| Number | Name | CMYK |
+|---|---|---|
+| 0 | Black | 0 0 0 100 |
+| 1 | Red | 0 100 100 0 |
+| 2 | Green | 60 0 80 10 |
+| 3 | Brown | 20 60 90 30 |
+| 10 | Water | 100 40 0 0 |
+| 4 | Road | 0 8 38 0 |
+| 5 | Road edge | 0 20 40 65 |
+| 6 | Yard | 5 5 10 16 |
+| 7 | Pond | 32 0 5 0 |
+| 8 | Tufts | 60 0 80 15 |
+| 9 | Grass | 18 0 38 0 |
+
+The symbols, with sizes in mm:
+
+| Symbol | What it is |
+|---|---|
+| 101 Valve | two red triangles that meet at 0,0. The other corners are at -0.8,1.3 0.8,1.3 and at -0.8,-1.3 0.8,-1.3 |
+| 102 Faucet | black ring 0.25 wide and 1.8 across, black dot 0.7 |
+| 103 Tree | green dot 3.2, brown dot 0.6 |
+| 104 North arrow | black. A filled half 0,2.4 -1.2,-2.2 0,-1.2 and a line 0.15 wide 0,2.4 1.2,-2.2 0,-1.2 |
+| 201 Lane | width 3.5, fill Road, edges Road edge 0.25 |
+| 202 Track | width 2.4, the same colours, edges 0.2 |
+| 203 Pipe | Water 0.6, dashes 2, gaps 0.6 |
+| 204 Fence | brown 0.2, with a stroke of 0.8 to the left |
+| 205 Path | brown 0.3, dashes 1, gaps 0.6 |
+| 206 Outline | brown 0.35 |
+| 207 Scale bar | black 0.3, with a stroke of 1.2 across each end |
+| 301 Building | brown lines 0.15 at 45 degrees with 0.75 between them, no fill |
+| 302 Yard, 304 Pond | plain |
+| 303 Pasture | Grass, with tufts of two lines of 0.12 in shifted rows, 3.4 by 2.6 |
+| 401 Words | black Arial 7 |
+| 402 Title | black Arial 8 bold |
+| 403 Valve number | red Arial 8 bold |
+| 406 Words on a line | Water, Arial 7 |
+| 501 Frame | black 0.4, corner radius 1.5 |
+
+Where things are, in the order of the file. Rectangles are given by two corners.
+
+| Symbol | Places |
+|---|---|
+| 202 | A curve through -36.84,-0.04, -23.96,-1.48 and -16.76,-1 |
+| 302 | -17,-9 to 10.04,7 |
+| 301, each followed by its 206 | House -13.96,9 to -1.96,15.96. Barn 11,-8.04 to 20.04,7.96. Sheds -13.96,-16.04 to -5.96,-11 and 1.08,-16.04 to 9.08,-11 |
+| 304 | The pond, a closed curve through 3,15.96, 10.04,21.48, 17.08,16.52 and 9.08,11.48 |
+| 303 | -33.72,-23 23,-23 23,-17.48 -35.24,-17.48. It reaches under the lane |
+| 204 | -33.24,-17.48 23,-17.48 23,-23 |
+| 304, 206 | The trough, -4.68,-21.64 to -0.84,-20.36. It lies on the pasture |
+| 201 | A curve through -33.72,-23, -37,1 and -34.92,22.36. The scissors took away its right edge for 4 mm, from -33.98,-21.98 to -34.94,-18, for the gateway |
+| 205 | A freehand line from 0.04,7 round the house to the lane |
+| 103 | Twelve: -25,19.96 -19.96,13 -26.44,9 -19.96,7.96 20.52,20.52 20.52,13 23.56,5 23.8,-5.96 -21,-13 -27.96,-9 13.56,-13 18.04,-13.48 |
+| 203 | The main, the same curve as the lane. The track's curve, and on to 11,-1. -9,-1 to -9,9.32. -2.44,-1 to -2.44,-20.6. -2.44,-13.48 to -6.12,-13.48 |
+| 101 | -30.92,-1.08 turned by -95.7 degrees, 4.04,-1 turned by -90, and upright at -9,3 -2.44,-5 -2.44,-16.04 |
+| 102 | 11.24,-1 -9,9.4 -6.36,-13.48 -2.44,-20.84 |
+| 403 | "1" to "5" beside the valves |
+| 406 | "Water main" on a curve from -40.36,2.04 to -38.68,21.48 |
+| 401, 402 | The names, and the title "Water pipes" at 26.52,19 |
+| 203, 101, 102 | The samples in the key: 27,6.04 to 32.04,6.04, 29.56,2.52 and 29.56,-1 |
+| 403, 401 | The key: numbers at x 26.92 and words at 29.32, y -6.2 to -20.6, 3.6 apart |
+| 104 | 40.04,12.52 |
+| 207 | 26.84,11.96 to 36.84,11.96 |
+| 501 | -43.96,-23.24 to 44.44,23.16 |
+
+One deleted object, the lane before the scissors, is still in the file.
