@@ -81,3 +81,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   scrambles what it saves.
 - `ocad`: a camp site and 30 smaller maps with symbols of our own, from OCAD 6 for Windows. With what
   it printed to EPS files, which has the exact shapes, and some DXF exports.
+- `introcad`: a birdhouse, 16 smaller drawings and a part, from IntroCAD 2.0 for the Amiga. With its
+  exports for Aegis Draw, HPGL plots and pictures of the prints.

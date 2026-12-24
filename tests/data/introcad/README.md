@@ -15,7 +15,7 @@ We drew all of these for this purpose in IntroCAD 2.0 (Amiga, 1988). There are n
 
 IntroCAD opened every `.cad` and the `.prt` again.
 
-`birdhouse` holds the program's lettering, since it saves every letter as a line through its strokes. The same goes for their exports.
+`birdhouse` holds the program's lettering, since it saves every letter as a line through its strokes. So do its exports.
 
 Positions are x,y in inches, y up. The points were set on a grid with the mouse, and we checked the numbers in the files. An object is in colour 4 (black), thin, line type 0 (solid) and in no group, except where it says so. The order is the order of drawing.
 
