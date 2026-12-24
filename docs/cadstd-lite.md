@@ -86,8 +86,8 @@ width, but PDF files have them all.
 Text has five sizes. They, the slant and the look of dimensions are in the Settings menu.
 Slant and dimensions go for the whole drawing.
 
-There's no hatching, no solid shapes and no library of symbols. Include File can bring in
-parts that were saved as drawings.
+There's no hatching, no solid shapes and no library of symbols. Instead, save a part as a
+drawing, and put it down with Include File as many times as you like.
 
 ## Changing
 
@@ -109,7 +109,7 @@ parts that were saved as drawings.
 ## Layers and views
 
 There are 16 layers, and each has its own colour that can't be changed. Click a colour square
-to draw on that layer. The striped button above the drawing chooses which layers show.
+to draw on that layer. Right click one to hide or show its layer.
 
 | To | Do |
 |---|---|
@@ -138,6 +138,8 @@ and ellipses as short lines.
 - Objects stay selected after a change, and the next tool changes them too. Use
   Unselect > All first.
 - In the two Array windows, Enter doesn't press OK. Click it.
+- The first click on a colour square is sometimes lost. The number above the drawing shows which
+  layer is really in use.
 - New keeps the last layer, line type and hidden layers.
 - Exporting marks the drawing as changed, so the program asks about saving it again.
 - Text with a typed angle can stay out of sight until the next zoom.
