@@ -49,3 +49,4 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `st-cad`: 24 drawings, a template and a symbol library, from ST-CAD 1.63 for the Atari ST.
 - `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
   Windows. With DXF copies, and a DAE.
+- `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
