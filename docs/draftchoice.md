@@ -173,8 +173,10 @@ These can lose work:
 
 The rest are only confusing:
 
-- Text in the second font is missing after every Load, until you bring the font back with
-  File, Import, FONTS, Secondary. The one that comes with it is `NFONT.FOT`.
+- Text in the second font is missing when you open a drawing after a fresh start, and comes out
+  as scribble after File, New. Bring the font back with File, Import, FONTS, Secondary. The one
+  that comes with it is `NFONT.FOT`.
+- Colours mix where things overlap. Solid dark grey on white stays white. A dotted fill does show.
 - Esc doesn't always cancel. In the window of Mirror, it still flips the object. At the last
   question of a path array, it still makes the copies.
 - Esc while it redraws leaves objects off the screen. Image, Update brings them back.
