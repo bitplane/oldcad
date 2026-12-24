@@ -53,6 +53,12 @@ It looks like X-CAD 2000 on the screen, without the marks that it doesn't print:
   which is usually black. X-CAD 2000 uses the second for every drawing, and that hides
   some of the lines in these.
 
+## Using the programs
+
+There are notes on how to use the old programs themselves:
+
+- [X-CAD 2000](https://bitplane.net/dev/python/oldcad/x-cad.html) for the Amiga
+
 ## Limits
 
 - `Image.save()` can't write these, as the format holds shapes and not pixels.
