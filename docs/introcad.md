@@ -33,11 +33,11 @@ until you choose another.
 |---|---|
 | Red pencil | click a point |
 | Arrow with a square | click two corners |
-| Arrow with a question mark | click an object, close to its line |
+| Arrow with a question mark | click an object, anywhere inside the box that would just hold it |
 | Y ? N | **left button for yes, right button for no** |
 
-After a no, it offers the next object near the same place. That's how to choose between lines that
-touch.
+It offers the object that was drawn first, and after a no the next one. In a plan of a room that starts with the walls, they
+come up first at nearly every click, because they reach around everything.
 
 **There's no undo.** The right button gives up an object that isn't finished. It also does that when
 you open a menu, and then the menu choice is lost too, so choose it again.
@@ -142,8 +142,8 @@ lines.
 - Everything is made of lines. A circle has 36 sides, and each letter is an object of its own. Group
   a word before you move it.
 - Backspace moves back in the text, but doesn't take the letter away. Use Erase.
-- Dashed circles look solid on the screen, because the pattern starts again at every corner. On paper
-  they're dashed.
+- Circles in long dashes look solid on the screen, because the pattern starts again at every corner.
+  Short dashes show. On paper the long ones came out dashed too.
 - A part doesn't land on the grid, even with the snap on. It was a hundredth of an inch out.
 - The isometric grids switch the rulers off, and the view gets a little smaller with every change of
   the grid.
