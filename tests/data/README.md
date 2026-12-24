@@ -64,3 +64,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   DraftChoice 2.15a for DOS. With PIC, WPG and VALUE exports, and HPGL and PostScript plots.
 - `protocad-3d`: chess pieces on a board and 13 smaller drawings of solids, surfaces, holes and
   text, from ProtoCAD 3D 2.0 for DOS. With DXF and POV exports, and HPGL plots.
+- `desi-iii`: a cart wheel and 16 smaller drawings, from DESI-III 6.03 for DOS. With its text
+  exports, which have the wrong layers, and HPGL plots.
