@@ -4,7 +4,7 @@ CadStd Lite is the free edition of CadStd, a small CAD program for Windows that 
 plans on a sheet of paper. Its copyright goes back to 1985, and its maker still gives it away. Its
 drawings are `.cad` files. oldcad doesn't read them yet.
 
-These notes are from using version 3.7.9, from 2023. Things that were only read about, and
+These notes are from using version 3.7.9, from 2023, and drawing a bicycle in 3.6.4, from 2005. Things that were only read about, and
 not tried, are marked *(not tried)*.
 
 ## Getting it
@@ -12,7 +12,8 @@ not tried, are marked *(not tried)*.
 - The newest version is on the maker's site, [cadstd.com](http://www.cadstd.com).
 - An older one, 3.6.4 from 2005, is on a
   [magazine CD-ROM](https://discmaster.textfiles.com/browse/38854) as `cslte364.exe`. It has 8
-  layers instead of 16, exports only DXF and HPGL, and can't open drawings from the new one.
+  layers instead of 16, exports only DXF and HPGL, and can't open drawings from the new one. The
+  new one opens its drawings.
 
 The maker allows free use of the unmodified program, with no key and no time limit. In 3.7.9,
 commercial use is limited to 30 days from when it's first installed. The licence of 3.6.4 has no
@@ -132,7 +133,10 @@ to draw on that layer. Right click one to hide or show its layer.
 | Print | File > Print *(not tried)* |
 
 DXF loses some things. Dimensions and arrows come back as lines and words, and smooth curves
-and ellipses as short lines.
+and ellipses as short lines. The Simplify tick in the export window also breaks up the words, so
+take it off to keep them. In 3.6.4, circles and arcs lose their width and words shrink to dashes.
+
+DAE is meant for 3D programs, but the drawing in it is flat, and has no layers or words.
 
 ## Traps
 
@@ -143,6 +147,16 @@ and ellipses as short lines.
 - The first click on a colour square is sometimes lost. The number above the drawing shows which
   layer is really in use.
 - New keeps the last layer, line type and hidden layers.
+- Opening a DXF gives it the name of a `.cad` file, so Save can write over the real drawing. Use
+  Save As.
+- A drawing remembers what was selected when it was saved.
+- Zoom Window goes on until a right click. Without one, the next clicks zoom again.
+- The snap buttons stay grey until the pointer has been over the drawing.
+- A right click between two lines that touch circles keeps them apart. Without it they're joined.
+- With an arc from its centre, the end click sets the size, and the start click only the angle.
+- In Settings > Paper, fill in both sides of the scale. An empty one gives a very wrong scale.
+- The layer in use can't be hidden. Change to another one first.
+- Undo is grey after saving.
 - Exporting marks the drawing as changed, so the program asks about saving it again.
 - Text with a typed angle can stay out of sight until the next zoom.
 - An ellipse is really a polyline with many corners, so its size can't be changed later like a
