@@ -76,3 +76,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   With tables of offsets and HPGL plots.
 - `t-square`: a belt drive and 24 smaller drawings, one of them at 1:50, and two symbols, from T-Square
   2.3 SS for DOS. With DXF exports and HPGL plots.
+- `surfcam`: points, curves, surfaces and trimmed surfaces with known sizes, turned from our own IGES
+  files into SURFCAM's by its converter, and parts from the SURFCAM 6.1 demo for Windows, which
+  scrambles what it saves.
