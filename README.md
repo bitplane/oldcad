@@ -72,6 +72,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS
 - [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
 - [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
+- [PV Elite demo](https://bitplane.net/dev/python/oldcad/pv-elite.html), DOS
 - [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
