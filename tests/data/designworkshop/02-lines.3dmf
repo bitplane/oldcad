@@ -1,0 +1,2662 @@
+3DMetafile ( 1 5 Normal tableofcontents2245> )
+	set2247:
+	Container (
+		Set ( )
+		Artifice:Element:Version ( 1 7 )
+		Artifice:Element:Preferences (
+			0.7798886 0.8899062 1 # sky color
+			0.4899672 0.5700008 0.4499885 # ground color
+			7 # flags
+			"Feet.3"
+			# length format
+			"Degrees.2"
+			# angle format
+		)
+		NorthVector ( 0 0 -1 )
+		ForwardDirection ( -0 -0 1 )
+		UpVector ( 0 1 0 )
+		ScaleAttribute ( 0.30480000000000002 )
+	)
+	set2248:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2249:
+			CString ( "Brick-Norman-Brown"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2250:
+			CString ( "Brick-Norman-Brown"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2251:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2252:
+			CString ( "Brick-Std-Brown"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2253:
+			CString ( "Brick-Std-Brown"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2254:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2255:
+			CString ( "Brick-Std-Orange"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2256:
+			CString ( "Brick-Std-Orange"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2257:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2258:
+			CString ( "Brick-Std-Red_New"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2259:
+			CString ( "Brick-Std-Red_New"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2260:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2261:
+			CString ( "Carpet-Handmade"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2262:
+			CString ( "Carpet-Handmade"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2263:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2264:
+			CString ( "Carpet-Level-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2265:
+			CString ( "Carpet-Level-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2266:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2267:
+			CString ( "Carpet-Level-Tan"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2268:
+			CString ( "Carpet-Level-Tan"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2269:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2270:
+			CString (
+				"Carpet-Level-Tan_Flecked"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2271:
+			CString (
+				"Carpet-Level-Tan_Flecked"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2272:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2273:
+			CString ( "Carpet-Shag-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2274:
+			CString ( "Carpet-Shag-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2275:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2276:
+			CString ( "CMU-Split_Face-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2277:
+			CString ( "CMU-Split_Face-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2278:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2279:
+			CString ( "CMU-Split_Face-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2280:
+			CString ( "CMU-Split_Face-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2281:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2282:
+			CString ( "CMU-Std-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2283:
+			CString ( "CMU-Std-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2284:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2285:
+			CString ( "CMU-Std-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2286:
+			CString ( "CMU-Std-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2287:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2288:
+			CString ( "Concrete-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2289:
+			CString ( "Concrete-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2290:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2291:
+			CString ( "Door-Wood-Glazed"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2292:
+			CString ( "Door-Wood-Glazed"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2293:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2294:
+			CString ( "Fabric-Canvas-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2295:
+			CString ( "Fabric-Canvas-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2296:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2297:
+			CString (
+				"Fabric-Corduroy-Brown"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2298:
+			CString (
+				"Fabric-Corduroy-Brown"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2299:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2300:
+			CString ( "Fabric-Denim-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2301:
+			CString ( "Fabric-Denim-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2302:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2303:
+			CString ( "Fabric-Mod-Fish"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2304:
+			CString ( "Fabric-Mod-Fish"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2305:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2306:
+			CString ( "Fabric-Mod-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2307:
+			CString ( "Fabric-Mod-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2308:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2309:
+			CString ( "Fabric-Twill-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2310:
+			CString ( "Fabric-Twill-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2311:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2312:
+			CString ( "Facade-Photo_1"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2313:
+			CString ( "Facade-Photo_1"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2314:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2315:
+			CString ( "Facade-Photo_2"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2316:
+			CString ( "Facade-Photo_2"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2317:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2318:
+			CString ( "Facade-Photo_3"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2319:
+			CString ( "Facade-Photo_3"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2320:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2321:
+			CString (
+				"Facade_Texture-Brick"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2322:
+			CString (
+				"Facade_Texture-Brick"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2323:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2324:
+			CString (
+				"Facade_Texture-Limestone"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2325:
+			CString (
+				"Facade_Texture-Limestone"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2326:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2327:
+			CString ( "Fence-Chain_Link"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2328:
+			CString ( "Fence-Chain_Link"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2329:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2330:
+			CString ( "Fence-Wood-V-Dark"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2331:
+			CString ( "Fence-Wood-V-Dark"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2332:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2333:
+			CString ( "Fence-Wood-V-New"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2334:
+			CString ( "Fence-Wood-V-New"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2335:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2336:
+			CString (
+				"Fence-Wood-V-Weathered"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2337:
+			CString (
+				"Fence-Wood-V-Weathered"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2338:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2339:
+			CString ( "Floor-Hardwood"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2340:
+			CString ( "Floor-Hardwood"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2341:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2342:
+			CString ( "Floor-Metal_Tread"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2343:
+			CString ( "Floor-Metal_Tread"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2344:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2345:
+			CString ( "Floor-Parquet"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2346:
+			CString ( "Floor-Parquet"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2347:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2348:
+			CString ( "Floor-Tile-Checked"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2349:
+			CString ( "Floor-Tile-Checked"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2350:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2351:
+			CString (
+				"Floor-Tile-Marble_Inlaid"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2352:
+			CString (
+				"Floor-Tile-Marble_Inlaid"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2353:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2354:
+			CString ( "Glass-Clear"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2355:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2356:
+			CString ( "Glass-Frosted"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2357:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2358:
+			CString ( "Glass-Tinted_Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2359:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2360:
+			CString ( "Glass-Tinted_Bronze"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2361:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2362:
+			CString ( "Lands-Dirt"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2363:
+			CString ( "Lands-Dirt"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2364:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2365:
+			CString (
+				"Lands-Flowers-Large_Yellow"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2366:
+			CString (
+				"Lands-Flowers-Large_Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2367:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2368:
+			CString ( "Lands-Flowers-Pink"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2369:
+			CString ( "Lands-Flowers-Pink"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2370:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2371:
+			CString (
+				"Lands-Flowers-Small_Purple"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2372:
+			CString (
+				"Lands-Flowers-Small_Purple"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2373:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2374:
+			CString (
+				"Lands-Flowers-Small_Yellow"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2375:
+			CString (
+				"Lands-Flowers-Small_Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2376:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2377:
+			CString ( "Lands-Foliage"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2378:
+			CString ( "Lands-Foliage"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2379:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2380:
+			CString ( "Lands-Grass_Lawn"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2381:
+			CString ( "Lands-Grass_Lawn"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2382:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2383:
+			CString ( "Lands-Gravel-Small"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2384:
+			CString ( "Lands-Gravel-Small"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2385:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2386:
+			CString ( "Lands-Hedge"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2387:
+			CString ( "Lands-Hedge"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2388:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2389:
+			CString ( "Lands-Leaves-Berry"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2390:
+			CString ( "Lands-Leaves-Berry"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2391:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2392:
+			CString ( "Lands-Leaves-Ivy"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2393:
+			CString ( "Lands-Leaves-Ivy"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2394:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2395:
+			CString ( "Lands-Leaves-Long"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2396:
+			CString ( "Lands-Leaves-Long"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2397:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2398:
+			CString ( "Lands-Needles_1"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2399:
+			CString ( "Lands-Needles_1"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2400:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2401:
+			CString ( "Lands-Needles_2"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2402:
+			CString ( "Lands-Needles_2"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2403:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2404:
+			CString ( "Lands-Sand"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2405:
+			CString ( "Lands-Sand"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2406:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2407:
+			CString ( "Lands-Shrub"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2408:
+			CString ( "Lands-Shrub"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2409:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2410:
+			CString ( "Lands-Tree-Elev"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2411:
+			CString ( "Lands-Tree-Elev"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2412:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2413:
+			CString ( "Lands-Water-Pool"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2414:
+			CString ( "Lands-Water-Pool"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2415:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2416:
+			CString ( "Leather-Black"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2417:
+			CString ( "Leather-Black"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2418:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2419:
+			CString ( "Leather-Brown"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2420:
+			CString ( "Leather-Brown"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2421:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2422:
+			CString ( "Leather-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2423:
+			CString ( "Leather-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2424:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2425:
+			CString ( "Leather-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2426:
+			CString ( "Leather-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2427:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2428:
+			CString ( "Metal-Alum-Bronze"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2429:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2430:
+			CString ( "Metal-Alum-Clear"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2431:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2432:
+			CString ( "Metal-Brass"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2433:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2434:
+			CString ( "Metal-Chrome"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2435:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2436:
+			CString ( "Metal-Copper-Bright"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2437:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2438:
+			CString ( "Metal-Copper-Patina"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2439:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2440:
+			CString ( "Metal-Steel"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2441:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2442:
+			CString (
+				"Paint-Flat-Antique_White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2443:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2444:
+			CString ( "Paint-Flat-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2445:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2446:
+			CString ( "Paint-Flat-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2447:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2448:
+			CString ( "Paint-Flat-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2449:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2450:
+			CString ( "Paint-Flat-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2451:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2452:
+			CString ( "Paint-Flat-Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2453:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2454:
+			CString (
+				"Paint-Gloss-Antique_White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2455:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2456:
+			CString ( "Paint-Gloss-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2457:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2458:
+			CString ( "Paint-Gloss-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2459:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2460:
+			CString ( "Paint-Gloss-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2461:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2462:
+			CString ( "Paint-Gloss-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2463:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2464:
+			CString ( "Paint-Gloss-Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2465:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2466:
+			CString (
+				"Paint-Semi_Gloss-Antique_White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2467:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2468:
+			CString (
+				"Paint-Semi_Gloss-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2469:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2470:
+			CString (
+				"Paint-Semi_Gloss-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2471:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2472:
+			CString (
+				"Paint-Semi_Gloss-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2473:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2474:
+			CString (
+				"Paint-Semi_Gloss-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2475:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2476:
+			CString (
+				"Paint-Semi_Gloss-Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2477:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2478:
+			CString ( "Paneling-Pine-Vert"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2479:
+			CString ( "Paneling-Pine-Vert"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2480:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2481:
+			CString ( "Paneling-Red-Vert"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2482:
+			CString ( "Paneling-Red-Vert"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2483:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2484:
+			CString ( "Paper-Craft"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2485:
+			CString ( "Paper-Craft"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2486:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2487:
+			CString ( "Paper-Shoji"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2488:
+			CString ( "Paper-Shoji"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2489:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2490:
+			CString (
+				"Pavers-Brick-Herring-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2491:
+			CString (
+				"Pavers-Brick-Herring-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2492:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2493:
+			CString ( "Pavers-Oct-Lg-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2494:
+			CString ( "Pavers-Oct-Lg-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2495:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2496:
+			CString ( "Pavers-Oct-Sm-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2497:
+			CString ( "Pavers-Oct-Sm-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2498:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2499:
+			CString ( "Pavers-Rect-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2500:
+			CString ( "Pavers-Rect-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2501:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2502:
+			CString (
+				"Pavers-Oct_Sq-Lg-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2503:
+			CString (
+				"Pavers-Oct_Sq-Lg-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2504:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2505:
+			CString (
+				"Pavers-Oct_Sq-Sm-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2506:
+			CString (
+				"Pavers-Oct_Sq-Sm-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2507:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2508:
+			CString ( "Paving-Asphalt"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2509:
+			CString ( "Paving-Asphalt"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2510:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2511:
+			CString ( "Paving-Brick-Brown"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2512:
+			CString ( "Paving-Brick-Brown"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2513:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2514:
+			CString ( "Paving-Brick-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2515:
+			CString ( "Paving-Brick-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2516:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2517:
+			CString (
+				"Paving-Sidewalk-Conc"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2518:
+			CString (
+				"Paving-Sidewalk-Conc"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2519:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2520:
+			CString ( "Picture_1"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2521:
+			CString ( "Picture_1"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2522:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2523:
+			CString ( "Picture_2"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2524:
+			CString ( "Picture_2"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2525:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2526:
+			CString ( "Picture_3"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2527:
+			CString ( "Picture_3"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2528:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2529:
+			CString ( "Porcelain-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 3 )
+	)
+	set2530:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2531:
+			CString ( "Roof-Metal-Corrug"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2532:
+			CString ( "Roof-Metal-Corrug"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2533:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2534:
+			CString ( "Roof-Metal-Deck"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2535:
+			CString ( "Roof-Metal-Deck"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2536:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2537:
+			CString ( "Roof-Metal_SS-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2538:
+			CString ( "Roof-Metal_SS-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2539:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2540:
+			CString ( "Roof-Metal_SS-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2541:
+			CString ( "Roof-Metal_SS-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2542:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2543:
+			CString ( "Roof-Spanish_Tile"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2544:
+			CString ( "Roof-Spanish_Tile"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2545:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2546:
+			CString (
+				"Shingles-Asphalt-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2547:
+			CString (
+				"Shingles-Asphalt-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2548:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2549:
+			CString (
+				"Shingles-Asphalt-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2550:
+			CString (
+				"Shingles-Asphalt-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2551:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2552:
+			CString ( "Shingles-Slate"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2553:
+			CString ( "Shingles-Slate"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2554:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2555:
+			CString (
+				"Shingles-Wood-Sawn-Red"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2556:
+			CString (
+				"Shingles-Wood-Sawn-Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2557:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2558:
+			CString (
+				"Shingles-Wood-Sawn-Tan"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2559:
+			CString (
+				"Shingles-Wood-Sawn-Tan"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2560:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2561:
+			CString (
+				"Shingles-Wood-Silver"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2562:
+			CString (
+				"Shingles-Wood-Silver"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2563:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2564:
+			CString ( "Shingles-Wood-Split"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2565:
+			CString ( "Shingles-Wood-Split"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2566:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2567:
+			CString (
+				"Siding-Clapboard-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2568:
+			CString (
+				"Siding-Clapboard-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2569:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2570:
+			CString (
+				"Siding-Clapboard-Gray"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2571:
+			CString (
+				"Siding-Clapboard-Gray"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2572:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2573:
+			CString (
+				"Siding-Clapboard-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2574:
+			CString (
+				"Siding-Clapboard-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2575:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2576:
+			CString ( "Siding-Wood-H"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2577:
+			CString ( "Siding-Wood-H"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2578:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2579:
+			CString ( "Siding-Wood-V"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2580:
+			CString ( "Siding-Wood-V"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2581:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2582:
+			CString ( "Stone-Slate"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2583:
+			CString ( "Stone-Slate"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2584:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2585:
+			CString (
+				"Stone_Ven-Marble-Botticino"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2586:
+			CString (
+				"Stone_Ven-Marble-Botticino"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2587:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2588:
+			CString (
+				"Stone_Ven-Marble-White"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2589:
+			CString (
+				"Stone_Ven-Marble-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2590:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2591:
+			CString ( "Stone_Wall-Ashlar"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2592:
+			CString ( "Stone_Wall-Ashlar"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2593:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2594:
+			CString ( "Stone_Wall-Even"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2595:
+			CString ( "Stone_Wall-Even"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2596:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2597:
+			CString ( "Stone_Wall-Rough"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2598:
+			CString ( "Stone_Wall-Rough"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2599:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2600:
+			CString ( "Stone_Wall-Rounded"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2601:
+			CString ( "Stone_Wall-Rounded"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2602:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2603:
+			CString ( "Stucco-Flat-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2604:
+			CString ( "Stucco-Flat-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2605:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2606:
+			CString ( "Stucco-Flat-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2607:
+			CString ( "Stucco-Flat-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2608:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2609:
+			CString ( "Stucco-Flat-White"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2610:
+			CString ( "Stucco-Flat-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2611:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2612:
+			CString ( "Stucco-Flat-Yellow"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2613:
+			CString ( "Stucco-Flat-Yellow"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2614:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2615:
+			CString (
+				"Stucco-Troweled-White"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2616:
+			CString (
+				"Stucco-Troweled-White"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2617:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2618:
+			CString ( "Tiles-Beige"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2619:
+			CString ( "Tiles-Lg-Beige"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2620:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2621:
+			CString ( "Tiles-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2622:
+			CString ( "Tiles-Lg-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2623:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2624:
+			CString ( "Tiles-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2625:
+			CString ( "Tiles-Lg-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2626:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2627:
+			CString ( "Tiles-Red_Clay"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2628:
+			CString ( "Tiles-Lg-Red_Clay"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2629:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2630:
+			CString ( "Tiles-Beige"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2631:
+			CString ( "Tiles-Sm-Beige"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2632:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2633:
+			CString ( "Tiles-Blue"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2634:
+			CString ( "Tiles-Sm-Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2635:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2636:
+			CString ( "Tiles-Checked_Small"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2637:
+			CString ( "Tiles-Sm-Checked"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2638:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2639:
+			CString ( "Tiles-Green"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2640:
+			CString ( "Tiles-Sm-Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2641:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2642:
+			CString ( "Tiles-Red_Clay"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2643:
+			CString ( "Tiles-Sm-Red_Clay"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2644:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2645:
+			CString ( "Window-Dbl_Hung"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2646:
+			CString ( "Window-Dbl_Hung"
+			)
+		)
+		Artifice:Element:MaterialType ( 1 )
+	)
+	set2647:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2648:
+			CString ( "Wood-Dark-Rough"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2649:
+			CString ( "Wood-Dark-Rough"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2650:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2651:
+			CString ( "Wood-Dark-Smooth"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2652:
+			CString ( "Wood-Dark-Smooth"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2653:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2654:
+			CString ( "Wood-Light-Rough"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2655:
+			CString ( "Wood-Light-Rough"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2656:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:TextureName ( )
+			cstring2657:
+			CString ( "Wood-Light-Smooth"
+			)
+		)
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2658:
+			CString ( "Wood-Light-Smooth"
+			)
+		)
+		Artifice:Element:MaterialType ( 0 )
+	)
+	set2659:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2660:
+			CString ( "Light-Point"
+			)
+		)
+		Artifice:Element:MaterialType ( 5 )
+	)
+	set2661:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2662:
+			CString ( "Light-Firelight"
+			)
+		)
+		Artifice:Element:MaterialType ( 5 )
+	)
+	set2663:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2664:
+			CString ( "Light-Spot_M_Soft"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2665:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2666:
+			CString ( "Light-Spot_N_Hard"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2667:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2668:
+			CString ( "Light-Spot_N_Medium"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2669:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2670:
+			CString ( "Light-Spot_N_Soft"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2671:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2672:
+			CString (
+				"Light-Spot_N_Soft_Blue"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2673:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2674:
+			CString (
+				"Light-Spot_N_Soft_Green"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2675:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2676:
+			CString (
+				"Light-Spot_N_Soft_Red"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	set2677:
+	Container (
+		Set ( )
+		Container (
+			Artifice:Element:MaterialName ( )
+			cstring2678:
+			CString ( "Light-Spot_W_Soft"
+			)
+		)
+		Artifice:Element:MaterialType ( 4 )
+	)
+	custom50type2679:
+	BeginGroup (
+		Artifice:Group:MovieSequence ( )
+		Artifice:Element:MovieFPS ( 60 )
+		Artifice:Element:MovieTimeBase ( 60 )
+	)
+	EndGroup ( )
+	viewhints2680:
+	Container (
+		ViewHints ( )
+		interactiverenderer2681:
+		Container (
+			InteractiveRenderer ( )
+			IR_Preferences ( -1 # vendorID
+				0 # engineID
+			)
+			IR_DoubleBufferBypass ( 1 )
+			IR_CSGEquation ( 0 )
+			IR_RAVEContextHints ( 2 )
+			IR_TextureFilterMode ( 2 )
+		)
+		viewplanecamera2682:
+		Container (
+			ViewPlaneCamera ( 1 1 1 0 0 )
+			CameraPlacement (
+				29.90136 32.61382 51.79066 # location
+				0 5 0 # point of interest
+				0 1 0 # up vector
+			)
+			CameraRange ( 1 10000 )
+			CameraViewPort ( -1.984418 1.411494 3.968837 2.822989 )
+			Artifice:Element:CameraKind ( 0 )
+		)
+		ambientlight2683:
+		Container (
+			AmbientLight ( )
+			Light ( True # isOn
+				0.44 # brightness
+				1 1 1 # color
+			)
+		)
+		directionallight2684:
+		Container (
+			DirectionalLight ( 0.258819 -0.7401255 -0.6206664 # direction
+				True # castsShadows
+			)
+			Light ( True # isOn
+				0.66 # brightness
+				1 1 1 # color
+			)
+		)
+		attributeset2685:
+		Container (
+			AttributeSet ( )
+			AmbientCoefficient ( 1 )
+			DiffuseColor ( 0.5 0.5 0.5 )
+			SpecularColor ( 0.5 0.5 0.5 )
+			SpecularControl ( 4 )
+			TransparencyColor ( 1 1 1 )
+			HighlightState ( 0 )
+		)
+		ImageClearColor ( 1 0.75 0.75 0.75 )
+		ImageDimensions ( 1016 727 )
+	)
+	polyline2686:
+	Container (
+		PolyLine (
+			2 -2 0 0 8 0 0 )
+		attributeset2687:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2688:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	polyline2689:
+	Container (
+		PolyLine (
+			4 -20 0 -20 -10 0 -20 -10 0 -12 -15 6 -12 )
+		attributeset2690:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2691:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	polyline2692:
+	Container (
+		PolyLine (
+			7 5 0 -20 15 0 -20 15 0 -14 10 0 -14 10 0 -10 5 0 -10 5 0 -20 )
+		attributeset2693:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2694:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	polyline2695:
+	Container (
+		PolyLine (
+			5 -20 0 5 -12 0 5 -12 0 9 -20 0 9 -20 0 5 )
+		attributeset2696:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2697:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	polyline2698:
+	Container (
+		PolyLine (
+			17 -0.3006365 0 5.456723 0.5432772 0 6.300636 1 0 7.403263 1 0 8.596737 0.5432772 0 9.699364 -0.3006365 0 10.54328 -1.403263 0 11 -2.596737 0 11 -3.699363 0 10.54328 -4.543277 0 9.699364 -5 0 8.596737 -5 0 7.403263 -4.543277 0 6.300636 -3.699363 0 5.456723 -2.596737 0 5 -1.403263 0 5 -0.3006365 0 5.456723 )
+		attributeset2699:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2700:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	polyline2701:
+	Container (
+		PolyLine (
+			19 13 0 10 12.96148 0 10.39207 12.84628 0 10.78036 12.65552 0 11.16114 12.39104 0 11.53073 12.05537 0 11.88559 11.65176 0 12.22228 11.18408 0 12.53757 10.65685 0 12.82843 10.07515 0 13.09204 9.444562 0 13.32588 8.771173 0 13.52769 8.061467 0 13.69552 7.322278 0 13.82776 6.560722 0 13.92314 5.784137 0 13.98074 5 0 14 5 0 10 13 0 10 )
+		attributeset2702:
+		Container (
+			AttributeSet ( )
+			DiffuseColor ( 1 0.9803922 0.854902 )
+		)
+		set2703:
+		Container ( 
+			Set ( )
+			Artifice:Element:ObjectType ( 5 )
+		)
+	)
+	
