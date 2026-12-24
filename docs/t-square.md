@@ -54,10 +54,10 @@ The top line shows where the cross is (Xd, Yd), and how far from the last point 
 | To give | Do |
 |---|---|
 | Any place | click |
-| A place on the sheet | X, the number, Return, then Y, the number, Return |
+| A place on the sheet | X, the number, Return, Y, the number, Return, then D to set the point |
 | A distance from the last point | the same with a + or - before the number |
-| Length and angle | L and the length, A and the angle. 0 is right and 90 is up |
-| The place where the cross is | D |
+| Length and angle | L and the length, A and the angle, then D. 0 is right and 90 is up |
+| The place where the cross is | D, or a click |
 | One step | an arrow key |
 | Where two objects cross | NODES > Node Lin-Lin or the others, then F4 until it says snap to nodes |
 
