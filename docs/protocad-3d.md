@@ -199,7 +199,8 @@ was *(not tried)*.
 - `F N` also puts the unit, printer and facets back to the saved ones. To change the unit,
   choose it there, press Cancel, then use Save Config.
 - A DXF has no text or curves in it, and its numbers are a tenth of what the program shows.
-  Read back in, it lies on its side.
+  A face with holes becomes triangles that have lost their colour. Read back in, it lies on
+  its side.
 - Wavefront files come in ten times too big.
 - After an export, the drawing has the export's name. Check it before you save.
 
