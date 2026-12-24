@@ -54,3 +54,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   DOS. With libraries, and CAV exports, which lose some of the drawing.
 - `home-plan-pro`: a studio flat and 21 smaller plans, from Home Plan Pro 5.2.19 for Windows. With
   exports as DXF, PDF, EMF and GIF.
+- `designcad`: a goblet, a workshop plan and smaller drawings, flat and in 3D, from DesignCAD 3D
+  MAX 12 for Windows. In its own formats, DXF and DWG in several versions, and IGES.
