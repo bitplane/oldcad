@@ -78,7 +78,8 @@ first colour is invisible and doesn't print. The last one keeps changing on the 
 printer with an Epson JX-80 ribbon has seven, so colours 9 to 15 print like 1 to 7, and 8 is black.
 
 There's no command for dimensions, hatching, filling, trimming or rounding, and there are no layers.
-For a dimension, draw a line and type the figure.
+For a dimension, draw a line with a tick at each end, group them, and type the figure. Edit > Size >
+Free stretches the group later. The ticks stay as they are, but arrowheads are squashed or stretched.
 
 ## Changing
 
