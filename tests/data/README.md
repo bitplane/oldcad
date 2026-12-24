@@ -79,3 +79,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `surfcam`: points, curves, surfaces and trimmed surfaces with known sizes, turned from our own IGES
   files into SURFCAM's by its converter, and parts from the SURFCAM 6.1 demo for Windows, which
   scrambles what it saves.
+- `ocad`: a camp site and 30 smaller maps with symbols of our own, from OCAD 6 for Windows. With what
+  it printed to EPS files, which has the exact shapes, and some DXF exports.
