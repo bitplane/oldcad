@@ -22,12 +22,14 @@ The numbers are what was typed. They were compared with the bytes of the parts.
 | SLANT | two notes slanted by 15, in BOX and in BOLD |
 | DIMS | a line 20,20 to 100,60 with a horizontal dimension (80), a vertical one (40) and a parallel one (89.443). A circle of radius 15 round 160,40 with its radius, and one of radius 20 round 160,120 with its diameter. Two lines from 20,90 that make 45 degrees, with an angular dimension |
 | TOLS | 8 lines from x 20 to 100 with horizontal dimensions, from the bottom: plain, plus and minus 0.01, limits, in inches, in centimetres, no decimals, filled arrows, slashes |
+| ARROWDOT | a line 30,60 to 110,60 and its horizontal dimension with filled dots for arrows. That's arrow kind 3. In TOLS are 0 open, 1 filled and 2 slash |
 | LABELS | a label; an arrow with one piece, one with two pieces; witness lines with one piece and with two |
 | HATCH | a 50 by 40 rectangle hatched with iron, 45 degrees, 0.125 apart, so it looks solid. A circle of radius 20 and a ring of radius 25 and 10 hatched with brass, 30 degrees, 4 apart |
 | LEVELS | lines on levels 1, 2, 5, 200 and 256, x 10 to 80, y 20 to 100. A group WHEEL of a circle of radius 20 round 150,60 and two lines across it. Level 256 wasn't shown on the screen after saving |
 | PLATE.PTN | a pattern: a square 30,30 to 50,50 with a circle of radius 6 in it. Its base is 30,30 |
 | PLACED | PLATE at 60,60, twice the size, turned 30, as the group PLATE |
 | BEARING | the first practice piece. A round bearing cover from the front and as a section: circles of radius 45, 22 and 15, centre lines, 6 holes of radius 4 on a circle of radius 35, two hatched halves with a rounded corner of 3, 4 dimensions, a note |
+| STAND | the sheet from our film: a bearing stand from the front, from above and as a section, in a 240 by 190 frame. See below |
 
 ## In space
 
@@ -38,8 +40,34 @@ The numbers are what was typed. They were compared with the bytes of the parts.
 | FRAME | a rectangle 20,20 to 100,70 with a circle of radius 15 round 60,45, copied 30 up and joined with lines |
 | OWNVIEW | a sloping rectangle 0,0,0 60,0,0 60,40,30 0,40,30. View 9 is ours, set through three of its corners with VIEW NEW 3 PTS. In colour 2, as counted in view 9: a circle of radius 10 round 30,25,0 and an arc of radius 15 round 30,25,5 from 0 to 90 |
 | BLOCK | the second practice piece. An 80 by 50 plate with a rounded corner of 10 and a hole of radius 12, pulled up 30, and a circle of radius 5 on its front |
+| STAND3D | the bearing stand from the film as a wire body. See below. `stand3d-four.png` shows it in four windows |
 | FOURVIEW | BLOCK, saved while the screen was split into four views. No DXF or DWG of it. It opens again with one view |
 
-The 8 views of a new part are 1 top, 2 front, 3 back, 4 bottom, 5 right, 6 left, 7 isometric, 8 axonometric. A part keeps their matrices. Place in space = matrix times place in the view.
+## The bearing stand
+
+All sizes are in millimetres.
+
+| Piece | Size |
+|---|---|
+| Foot | 120 by 60, 15 thick, corners of radius 10, two holes of diameter 12 that are 96 apart |
+| Neck | 20 thick, 68 wide at the foot, its sides touch the boss |
+| Boss | diameter 60, 50 long, its middle 55 above the underside of the foot |
+| Bore | diameter 30, limits 30.00 and 30.05 |
+| Holes in the boss | 6 of diameter 6 on a circle of 45, the first at 0 degrees |
+| Oil hole | diameter 6, from the top down to the bore |
+
+In STAND, the middle of the bore is at 80,149 from the front. From above, the middle is at 80,38. The section goes from x 158 to 218.
+
+| Level | What's on it |
+|---|---|
+| 1 | outlines, colour 1 |
+| 2 | hidden lines, type 2, colour 5. Centre lines, type 3, colour 4 |
+| 3 | the rough casting, 3 outside the machined faces, type 4, colour 6 |
+| 4 | three pieces of iron hatching, 3 apart, colour 2 |
+| 5 | 10 dimensions, colour 3. A note of 6 lines, 5 high, colour 1 |
+
+In STAND3D, the foot goes from 0,0,0 to 120,60,15 and the bore runs along y at x 60, z 55. The foot is colour 1, the boss 4, the neck 5, the holes 2. The oil hole is only its circle at the top, 60,30,85. Two lines along the boss, from 38.8,5,76.2 and from 81.2,5,33.8, mark where it looks widest in view 7.
+
+The 8 views of a new part are 1 top, 2 front, 3 back, 4 bottom, 5 right, 6 left, 7 isometric, 8 axonometric. View 8 shows a part upside down. A part keeps their matrices. Place in space = matrix times place in the view.
 
 The DXF is a good check for circles and arcs. Ellipses and splines are polylines of many points in it, and hatching, dimensions, labels and arrows are blocks.

@@ -73,6 +73,7 @@ It keeps the last way that you used. Typed positions count in the view that you'
 |---|---|---|
 | Line, joined-up lines | 1 1 1, 1 1 2 | points |
 | Rectangle | 1 1 7 2 | width, height, corner |
+| Line that touches a circle | 1 1 4 1 | click the circle near the place, then the other end |
 | Circle | 1 3 1 | radius, centre |
 | Arc | 1 2 1 | radius, start and end angle, centre |
 | Rounded corner | 1 6 1 1 | radius, two lines |
@@ -87,7 +88,9 @@ It keeps the last way that you used. Typed positions count in the view that you'
 | Angle | 3 1 5 | two lines, place, F1 for the inside, place for the figure |
 | Hatching | 3 5 1 | material, angle and spacing, OK, outline and holes, Return |
 
-3 9 opens a box for text size, fonts, units, decimals, tolerances and arrows.
+3 9 opens a box for text size, fonts, units, decimals, tolerances and arrows. For a bore, set the
+tolerance to Limit. The dimension then shows the biggest and the smallest size, one above the other.
+There's no setting for a radius or diameter sign, so say it in a note.
 
 | Key | Sets |
 |---|---|
@@ -104,11 +107,12 @@ It keeps the last way that you used. Typed positions count in the view that you'
 | Trim | 2 1 1 | the part to keep, then what cuts it |
 | Copy round a centre | 4 3 2 | objects, number, centre, angle |
 | Mirror a copy | 4 5 2 | objects, F1 level or F2 upright, a place on the mirror line |
+| Move | 4 1 1 | objects, dX, dY, dZ |
 | Pull up into a wire body | 4 1 3 | objects, number, dX, dY, dZ |
 | Make a group | 2 5 1 | name, objects |
 | Delete | 8 1 | objects |
 
-There are also moving and scaling, stretching with BX MOVE, and RECALL for deleted things
+There are also scaling, stretching with BX MOVE, and RECALL for deleted things
 *(not tried)*.
 
 ### In space
@@ -124,7 +128,9 @@ view that you draw them in, so change the view first.
 | Zoom to everything | Alt-A |
 
 To make a body, draw its outline from above, press Alt-V 7, and use 4 1 3 with the height as dZ. A
-circle that's pulled up has only one upright line.
+circle that's pulled up has only one upright line, so add two more where it looks widest.
+
+View 8, axonometric, shows the part upside down. For a picture in space, use 7.
 
 ## Files
 
@@ -144,12 +150,18 @@ short lines, and hatching, dimensions and labels into blocks.
 
 - A click takes the oldest object near the crosshair, not the nearest one. Copy holes before you
   draw centre lines through them.
+- A mirrored copy goes on the level that's set at the moment, not on the level of the original. It
+  keeps its colour and line type. Draw and mirror one level, then change to the next.
 - Don't use level 256. What's on it disappears from the screen and from DXF files.
 - Hatching starts with a spacing of 0.125, which looks solid in millimetres.
+- When you hatch with a window, only closed outlines may be inside it. One loose line gives
+  "Incomplete island in hatch". So hatch before you draw lines nearby.
 - Hatching asks if the selection is complete. Other commands don't, and an extra Return answers
   their next question.
 - After "Entity not found", press Return. Until then it ignores what you type.
 - 5 1 2 can't start a new part. Save an empty one and open that.
+- For a line that touches a circle, type the other end at the circle's own depth, or nothing comes.
+  It may also take the wrong side. Then draw the other side and mirror it.
 - Four views aren't kept with the part.
 - It once dropped back to DOS after many exports in a row. The files were fine. Save first.
 
