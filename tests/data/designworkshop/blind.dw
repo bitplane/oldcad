@@ -1,0 +1,3661 @@
+4
+//	C:\drawings\blind.dw
+//	Number of Objects: 35
+
+LengthUnits: Feet Inches.0
+AngleUnits: Degrees.2
+BackgroundGridSizeAndSpacing: 24, 2
+SectionPoint: 0 -15 4
+SnapGridSpacing: 0.0833333333333
+
+SnapToHandleDistance: 2
+WallifyThickness: 0.5
+CircleFaceting: 16
+RotationConstraint: 45
+RotationPrecision: 0.5
+PerspLinkedWithAxon: 0
+ViewRotateFactor: 20
+ViewMoveFactor: 20
+
+SunStudyWidthAndHeight: 200, 200
+SunStudyFrameCount: 3
+SunStudyQuickTime: 1
+SunStudyPICT: 0
+SunStudyStartTime: 11:00
+SunStudyEndTime: 13:00
+
+Latitude: 40
+GroundPlaneVisible: 1
+GroundColor: 32110  37355  29490
+SkyColor: 51110  58320  65535
+ObjectColor: 65535  64000  56000
+
+numPhases: 22
+Phase: Sketch 1
+1  1  1
+Phase: Sketch 2
+2  1  1
+Phase: Context-Bldgs
+3  1  1
+Phase: Context-Terrain
+4  1  1
+Phase: Vegetation
+5  1  1
+Phase: Massing
+6  1  1
+Phase: Substructure
+7  1  1
+Phase: Structure
+8  1  1
+Phase: Grnd Flr Walls
+9  1  1
+Phase: Grnd Flr Frames
+10  1  1
+Phase: Grnd Flr Detail
+11  1  1
+Phase: Uppr Flr Walls
+12  1  1
+Phase: Uppr Flr Frames
+13  1  1
+Phase: Uppr Flr Detail
+14  1  1
+Phase: Roofs
+15  1  1
+Phase: Vertical Circulation
+16  1  1
+Phase: Glazing
+17  1  1
+Phase: Other Detail
+18  1  1
+Phase: People
+19  1  1
+Phase: Vehicles
+20  1  1
+Phase: Lights-Outdoor
+21  1  1
+Phase: Lights-Indoor
+22  1  1
+CurrPhase: 15
+
+numMaterials: 158
+
+Material: none
+0
+
+Material: Brick-Norman-Brown
+1
+MaterialType: Tiled_Texture
+PictureFile: Brick-Norman-Brown
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3, 3
+TextureUnitPref: Feet
+
+Material: Brick-Std-Brown
+2
+MaterialType: Tiled_Texture
+PictureFile: Brick-Std-Brown
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Brick-Std-Orange
+3
+MaterialType: Tiled_Texture
+PictureFile: Brick-Std-Orange
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Brick-Std-Red_New
+4
+MaterialType: Tiled_Texture
+PictureFile: Brick-Std-Red_New
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Carpet-Handmade
+5
+MaterialType: Full_Face_Texture
+PictureFile: Carpet-Handmade
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Carpet-Level-Blue
+6
+MaterialType: Tiled_Texture
+PictureFile: Carpet-Level-Blue
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Carpet-Level-Tan
+7
+MaterialType: Tiled_Texture
+PictureFile: Carpet-Level-Tan
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Carpet-Level-Tan_Flecked
+8
+MaterialType: Tiled_Texture
+PictureFile: Carpet-Level-Tan_Flecked
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Carpet-Shag-Blue
+9
+MaterialType: Tiled_Texture
+PictureFile: Carpet-Shag-Blue
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: CMU-Split_Face-Gray
+10
+MaterialType: Tiled_Texture
+PictureFile: CMU-Split_Face-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: CMU-Split_Face-Red
+11
+MaterialType: Tiled_Texture
+PictureFile: CMU-Split_Face-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: CMU-Std-Gray
+12
+MaterialType: Tiled_Texture
+PictureFile: CMU-Std-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: CMU-Std-Red
+13
+MaterialType: Tiled_Texture
+PictureFile: CMU-Std-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Concrete-Gray
+14
+MaterialType: Tiled_Texture
+PictureFile: Concrete-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Door-Wood-Glazed
+15
+MaterialType: Full_Face_Texture
+PictureFile: Door-Wood-Glazed
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fabric-Canvas-Green
+16
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Canvas-Green
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Fabric-Corduroy-Brown
+17
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Corduroy-Brown
+Opacity: 1
+SpecularReflectivity: 0.03
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Fabric-Denim-Blue
+18
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Denim-Blue
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 0.5, 0.5
+TextureUnitPref: Feet
+
+Material: Fabric-Mod-Fish
+19
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Mod-Fish
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fabric-Mod-Red
+20
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Mod-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fabric-Twill-Red
+21
+MaterialType: Tiled_Texture
+PictureFile: Fabric-Twill-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Facade-Photo_1
+22
+MaterialType: Full_Face_Texture
+PictureFile: Facade-Photo_1
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Facade-Photo_2
+23
+MaterialType: Full_Face_Texture
+PictureFile: Facade-Photo_2
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Facade-Photo_3
+24
+MaterialType: Full_Face_Texture
+PictureFile: Facade-Photo_3
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Facade_Texture-Brick
+25
+MaterialType: Tiled_Texture
+PictureFile: Facade_Texture-Brick
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 25, 25
+TextureUnitPref: Feet
+
+Material: Facade_Texture-Limestone
+26
+MaterialType: Tiled_Texture
+PictureFile: Facade_Texture-Limestone
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 30, 30
+TextureUnitPref: Feet
+
+Material: Fence-Chain_Link
+27
+MaterialType: Tiled_Texture
+PictureFile: Fence-Chain_Link
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fence-Wood-V-Dark
+28
+MaterialType: Tiled_Texture
+PictureFile: Fence-Wood-V-Dark
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fence-Wood-V-New
+29
+MaterialType: Tiled_Texture
+PictureFile: Fence-Wood-V-New
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Fence-Wood-V-Weathered
+30
+MaterialType: Tiled_Texture
+PictureFile: Fence-Wood-V-Weathered
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Floor-Hardwood
+31
+MaterialType: Tiled_Texture
+PictureFile: Floor-Hardwood
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.25, 2.25
+TextureUnitPref: Feet
+
+Material: Floor-Metal_Tread
+32
+MaterialType: Tiled_Texture
+PictureFile: Floor-Metal_Tread
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Floor-Parquet
+33
+MaterialType: Tiled_Texture
+PictureFile: Floor-Parquet
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Floor-Tile-Checked
+34
+MaterialType: Tiled_Texture
+PictureFile: Floor-Tile-Checked
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Floor-Tile-Marble_Inlaid
+35
+MaterialType: Tiled_Texture
+PictureFile: Floor-Tile-Marble_Inlaid
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Glass-Clear
+36
+MaterialType: Properties
+Color: 0.9 0.98 1
+Opacity: 0.2
+SpecularReflectivity: 0.5
+SmoothnessExponent: 100
+
+Material: Glass-Frosted
+37
+MaterialType: Properties
+Color: 0.98 0.99 1
+Opacity: 0.6
+SpecularReflectivity: 0.58
+SmoothnessExponent: 100
+
+Material: Glass-Tinted_Blue
+38
+MaterialType: Properties
+Color: 0 1 1
+Opacity: 0.5
+SpecularReflectivity: 0.58
+SmoothnessExponent: 100
+
+Material: Glass-Tinted_Bronze
+39
+MaterialType: Properties
+Color: 0.3 0.25 0.2
+Opacity: 0.6
+SpecularReflectivity: 0.58
+SmoothnessExponent: 100
+
+Material: Lands-Dirt
+40
+MaterialType: Tiled_Texture
+PictureFile: Lands-Dirt
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Flowers-Large_Yellow
+41
+MaterialType: Tiled_Texture
+PictureFile: Lands-Flowers-Large_Yellow
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Flowers-Pink
+42
+MaterialType: Tiled_Texture
+PictureFile: Lands-Flowers-Pink
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Flowers-Small_Purple
+43
+MaterialType: Tiled_Texture
+PictureFile: Lands-Flowers-Small_Purple
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Flowers-Small_Yellow
+44
+MaterialType: Tiled_Texture
+PictureFile: Lands-Flowers-Small_Yellow
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Lands-Foliage
+45
+MaterialType: Tiled_Texture
+PictureFile: Lands-Foliage
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Grass_Lawn
+46
+MaterialType: Tiled_Texture
+PictureFile: Lands-Grass_Lawn
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Gravel-Small
+47
+MaterialType: Tiled_Texture
+PictureFile: Lands-Gravel-Small
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Hedge
+48
+MaterialType: Tiled_Texture
+PictureFile: Lands-Hedge
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Leaves-Berry
+49
+MaterialType: Tiled_Texture
+PictureFile: Lands-Leaves-Berry
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Leaves-Ivy
+50
+MaterialType: Tiled_Texture
+PictureFile: Lands-Leaves-Ivy
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 2
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Leaves-Long
+51
+MaterialType: Tiled_Texture
+PictureFile: Lands-Leaves-Long
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 2
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Needles_1
+52
+MaterialType: Tiled_Texture
+PictureFile: Lands-Needles_1
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 2
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Lands-Needles_2
+53
+MaterialType: Tiled_Texture
+PictureFile: Lands-Needles_2
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 2
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Sand
+54
+MaterialType: Tiled_Texture
+PictureFile: Lands-Sand
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3, 3
+TextureUnitPref: Feet
+
+Material: Lands-Shrub
+55
+MaterialType: Tiled_Texture
+PictureFile: Lands-Shrub
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Tree-Elev
+56
+MaterialType: Full_Face_Texture
+PictureFile: Lands-Tree-Elev
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Lands-Water-Pool
+57
+MaterialType: Tiled_Texture
+PictureFile: Lands-Water-Pool
+Opacity: 0.5
+SpecularReflectivity: 0.28
+SmoothnessExponent: 60
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Leather-Black
+58
+MaterialType: Tiled_Texture
+PictureFile: Leather-Black
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 4
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Leather-Brown
+59
+MaterialType: Tiled_Texture
+PictureFile: Leather-Brown
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 4
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Leather-Gray
+60
+MaterialType: Tiled_Texture
+PictureFile: Leather-Gray
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 4
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Leather-Green
+61
+MaterialType: Tiled_Texture
+PictureFile: Leather-Green
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 4
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Metal-Alum-Bronze
+62
+MaterialType: Properties
+Color: 0.23 0.23 0.23
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 30
+
+Material: Metal-Alum-Clear
+63
+MaterialType: Properties
+Color: 0.937 0.968 0.968
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 30
+
+Material: Metal-Brass
+64
+MaterialType: Properties
+Color: 0.99 0.894 0.016
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 50
+
+Material: Metal-Chrome
+65
+MaterialType: Properties
+Color: 0.905 0.968 0.992
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 100
+
+Material: Metal-Copper-Bright
+66
+MaterialType: Properties
+Color: 0.776 0.419 0.259
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 30
+
+Material: Metal-Copper-Patina
+67
+MaterialType: Properties
+Color: 0.388 0.517 0.419
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 4
+
+Material: Metal-Steel
+68
+MaterialType: Properties
+Color: 0.808 0.808 0.776
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+
+Material: Paint-Flat-Antique_White
+69
+MaterialType: Properties
+Color: 1 0.98 0.8
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Flat-Blue
+70
+MaterialType: Properties
+Color: 0.1686 0.3765 0.9647
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Flat-Green
+71
+MaterialType: Properties
+Color: 0.1333 0.69 0.2
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Flat-Red
+72
+MaterialType: Properties
+Color: 1 0 0
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Flat-White
+73
+MaterialType: Properties
+Color: 1 1 1
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Flat-Yellow
+74
+MaterialType: Properties
+Color: 1 0.9647 0
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 1
+
+Material: Paint-Gloss-Antique_White
+75
+MaterialType: Properties
+Color: 1 0.98 0.8
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+
+Material: Paint-Gloss-Blue
+76
+MaterialType: Properties
+Color: 0.1686 0.3765 0.9647
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+
+Material: Paint-Gloss-Green
+77
+MaterialType: Properties
+Color: 0.1333 0.6902 0.2
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+
+Material: Paint-Gloss-Red
+78
+MaterialType: Properties
+Color: 1 0 0
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+
+Material: Paint-Gloss-White
+79
+MaterialType: Properties
+Color: 1 1 1
+Opacity: 1
+SpecularReflectivity: 0.69
+SmoothnessExponent: 10
+
+Material: Paint-Gloss-Yellow
+80
+MaterialType: Properties
+Color: 1 0.9647 0
+Opacity: 1
+SpecularReflectivity: 0.5
+SmoothnessExponent: 10
+
+Material: Paint-Semi_Gloss-Antique_White
+81
+MaterialType: Properties
+Color: 1 0.98 0.8
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+
+Material: Paint-Semi_Gloss-Blue
+82
+MaterialType: Properties
+Color: 0.1686 0.3765 0.9647
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+
+Material: Paint-Semi_Gloss-Green
+83
+MaterialType: Properties
+Color: 0.1333 0.6902 0.2
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+
+Material: Paint-Semi_Gloss-Red
+84
+MaterialType: Properties
+Color: 1 0 0
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 5
+
+Material: Paint-Semi_Gloss-White
+85
+MaterialType: Properties
+Color: 1 1 1
+Opacity: 1
+SpecularReflectivity: 0.4
+SmoothnessExponent: 5
+
+Material: Paint-Semi_Gloss-Yellow
+86
+MaterialType: Properties
+Color: 1 0.9647 0
+Opacity: 1
+SpecularReflectivity: 0.3
+SmoothnessExponent: 5
+
+Material: Paneling-Pine-Vert
+87
+MaterialType: Tiled_Texture
+PictureFile: Paneling-Pine-Vert
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1.66667, 1.66667
+TextureUnitPref: Feet
+
+Material: Paneling-Red-Vert
+88
+MaterialType: Tiled_Texture
+PictureFile: Paneling-Red-Vert
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1.66667, 1.66667
+TextureUnitPref: Feet
+
+Material: Paper-Craft
+89
+MaterialType: Tiled_Texture
+PictureFile: Paper-Craft
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Paper-Shoji
+90
+MaterialType: Tiled_Texture
+PictureFile: Paper-Shoji
+Opacity: 0.95
+SpecularReflectivity: 0.05
+SmoothnessExponent: 2
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Pavers-Brick-Herring-Red
+91
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Brick-Herring-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Pavers-Oct-Lg-Gray
+92
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Oct-Lg-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Pavers-Oct-Sm-Gray
+93
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Oct-Sm-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Pavers-Rect-Gray
+94
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Rect-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Pavers-Oct_Sq-Lg-Red
+95
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Oct_Sq-Lg-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Pavers-Oct_Sq-Sm-Red
+96
+MaterialType: Tiled_Texture
+PictureFile: Pavers-Oct_Sq-Sm-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Paving-Asphalt
+97
+MaterialType: Tiled_Texture
+PictureFile: Paving-Asphalt
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Paving-Brick-Brown
+98
+MaterialType: Tiled_Texture
+PictureFile: Paving-Brick-Brown
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1.33333, 1.33333
+TextureUnitPref: Feet
+
+Material: Paving-Brick-Red
+99
+MaterialType: Tiled_Texture
+PictureFile: Paving-Brick-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2.66667, 2.66667
+TextureUnitPref: Feet
+
+Material: Paving-Sidewalk-Conc
+100
+MaterialType: Tiled_Texture
+PictureFile: Paving-Sidewalk-Conc
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 4, 4
+TextureUnitPref: Feet
+
+Material: Picture_1
+101
+MaterialType: Full_Face_Texture
+PictureFile: Picture_1
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Picture_2
+102
+MaterialType: Full_Face_Texture
+PictureFile: Picture_2
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Picture_3
+103
+MaterialType: Full_Face_Texture
+PictureFile: Picture_3
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Porcelain-White
+104
+MaterialType: Properties
+Color: 1 1 1
+Opacity: 1
+SpecularReflectivity: 0.88
+SmoothnessExponent: 90
+
+Material: Roof-Metal-Corrug
+105
+MaterialType: Tiled_Texture
+PictureFile: Roof-Metal-Corrug
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Roof-Metal-Deck
+106
+MaterialType: Tiled_Texture
+PictureFile: Roof-Metal-Deck
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Roof-Metal_SS-Gray
+107
+MaterialType: Tiled_Texture
+PictureFile: Roof-Metal_SS-Gray
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Roof-Metal_SS-Green
+108
+MaterialType: Tiled_Texture
+PictureFile: Roof-Metal_SS-Green
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Roof-Spanish_Tile
+109
+MaterialType: Tiled_Texture
+PictureFile: Roof-Spanish_Tile
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3.41667, 3.41667
+TextureUnitPref: Feet
+
+Material: Shingles-Asphalt-Gray
+110
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Asphalt-Gray
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Asphalt-Green
+111
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Asphalt-Green
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Slate
+112
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Slate
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Wood-Sawn-Red
+113
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Wood-Sawn-Red
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Wood-Sawn-Tan
+114
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Wood-Sawn-Tan
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Wood-Silver
+115
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Wood-Silver
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Shingles-Wood-Split
+116
+MaterialType: Tiled_Texture
+PictureFile: Shingles-Wood-Split
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Siding-Clapboard-Blue
+117
+MaterialType: Tiled_Texture
+PictureFile: Siding-Clapboard-Blue
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Siding-Clapboard-Gray
+118
+MaterialType: Tiled_Texture
+PictureFile: Siding-Clapboard-Gray
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Siding-Clapboard-Green
+119
+MaterialType: Tiled_Texture
+PictureFile: Siding-Clapboard-Green
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Siding-Wood-H
+120
+MaterialType: Tiled_Texture
+PictureFile: Siding-Wood-H
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Siding-Wood-V
+121
+MaterialType: Tiled_Texture
+PictureFile: Siding-Wood-V
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone-Slate
+122
+MaterialType: Tiled_Texture
+PictureFile: Stone-Slate
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone_Ven-Marble-Botticino
+123
+MaterialType: Tiled_Texture
+PictureFile: Stone_Ven-Marble-Botticino
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone_Ven-Marble-White
+124
+MaterialType: Tiled_Texture
+PictureFile: Stone_Ven-Marble-White
+Opacity: 1
+SpecularReflectivity: 0.29
+SmoothnessExponent: 10
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone_Wall-Ashlar
+125
+MaterialType: Tiled_Texture
+PictureFile: Stone_Wall-Ashlar
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3, 3
+TextureUnitPref: Feet
+
+Material: Stone_Wall-Even
+126
+MaterialType: Tiled_Texture
+PictureFile: Stone_Wall-Even
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone_Wall-Rough
+127
+MaterialType: Tiled_Texture
+PictureFile: Stone_Wall-Rough
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stone_Wall-Rounded
+128
+MaterialType: Tiled_Texture
+PictureFile: Stone_Wall-Rounded
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stucco-Flat-Blue
+129
+MaterialType: Tiled_Texture
+PictureFile: Stucco-Flat-Blue
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stucco-Flat-Green
+130
+MaterialType: Tiled_Texture
+PictureFile: Stucco-Flat-Green
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stucco-Flat-White
+131
+MaterialType: Tiled_Texture
+PictureFile: Stucco-Flat-White
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stucco-Flat-Yellow
+132
+MaterialType: Tiled_Texture
+PictureFile: Stucco-Flat-Yellow
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Stucco-Troweled-White
+133
+MaterialType: Tiled_Texture
+PictureFile: Stucco-Troweled-White
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Tiles-Lg-Beige
+134
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Beige
+Opacity: 1
+SpecularReflectivity: 0.05
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3, 3
+TextureUnitPref: Feet
+
+Material: Tiles-Lg-Blue
+135
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Blue
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Tiles-Lg-Green
+136
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Green
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Tiles-Lg-Red_Clay
+137
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Red_Clay
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 3, 3
+TextureUnitPref: Feet
+
+Material: Tiles-Sm-Beige
+138
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Beige
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 1.5, 1.5
+TextureUnitPref: Feet
+
+Material: Tiles-Sm-Blue
+139
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Blue
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 0.75, 0.75
+TextureUnitPref: Feet
+
+Material: Tiles-Sm-Checked
+140
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Checked_Small
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Tiles-Sm-Green
+141
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Green
+Opacity: 1
+SpecularReflectivity: 0.2
+SmoothnessExponent: 15
+TextureWidthAndHeight: 0.75, 0.75
+TextureUnitPref: Feet
+
+Material: Tiles-Sm-Red_Clay
+142
+MaterialType: Tiled_Texture
+PictureFile: Tiles-Red_Clay
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 1, 1
+TextureUnitPref: Feet
+
+Material: Window-Dbl_Hung
+143
+MaterialType: Full_Face_Texture
+PictureFile: Window-Dbl_Hung
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 2, 2
+TextureUnitPref: Feet
+
+Material: Wood-Dark-Rough
+144
+MaterialType: Tiled_Texture
+PictureFile: Wood-Dark-Rough
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 0.5, 0.5
+TextureUnitPref: Feet
+
+Material: Wood-Dark-Smooth
+145
+MaterialType: Tiled_Texture
+PictureFile: Wood-Dark-Smooth
+Opacity: 1
+SpecularReflectivity: 0.13
+SmoothnessExponent: 5
+TextureWidthAndHeight: 0.5, 0.5
+TextureUnitPref: Feet
+
+Material: Wood-Light-Rough
+146
+MaterialType: Tiled_Texture
+PictureFile: Wood-Light-Rough
+Opacity: 1
+SpecularReflectivity: 0
+SmoothnessExponent: 1
+TextureWidthAndHeight: 0.5, 0.5
+TextureUnitPref: Feet
+
+Material: Wood-Light-Smooth
+147
+MaterialType: Tiled_Texture
+PictureFile: Wood-Light-Smooth
+Opacity: 1
+SpecularReflectivity: 0.1
+SmoothnessExponent: 5
+TextureWidthAndHeight: 0.5, 0.5
+TextureUnitPref: Feet
+
+Material: Light-Point
+148
+MaterialType: Point_Light
+Color: 1 1 1
+Brightness: 3
+Attentuation: kQ3AttenuationTypeInverseDistance
+
+Material: Light-Firelight
+149
+MaterialType: Point_Light
+Color: 1 1 0.5
+Brightness: 1.5
+Attentuation: kQ3AttenuationTypeInverseDistance
+
+Material: Light-Spot_M_Soft
+150
+MaterialType: Spot_Light
+Color: 1 1 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 0
+FallOff: kQ3FallOffTypeCosine
+OuterHalfAngle: 25
+
+Material: Light-Spot_N_Hard
+151
+MaterialType: Spot_Light
+Color: 1 1 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 0
+FallOff: kQ3FallOffTypeNone
+OuterHalfAngle: 10
+
+Material: Light-Spot_N_Medium
+152
+MaterialType: Spot_Light
+Color: 1 1 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 7.5
+FallOff: kQ3FallOffTypeCosine
+OuterHalfAngle: 15
+
+Material: Light-Spot_N_Soft
+153
+MaterialType: Spot_Light
+Color: 1 1 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 10
+FallOff: kQ3FallOffTypeLinear
+OuterHalfAngle: 20
+
+Material: Light-Spot_N_Soft_Blue
+154
+MaterialType: Spot_Light
+Color: 0 0 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 10
+FallOff: kQ3FallOffTypeLinear
+OuterHalfAngle: 20
+
+Material: Light-Spot_N_Soft_Green
+155
+MaterialType: Spot_Light
+Color: 0 1 0
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 10
+FallOff: kQ3FallOffTypeLinear
+OuterHalfAngle: 20
+
+Material: Light-Spot_N_Soft_Red
+156
+MaterialType: Spot_Light
+Color: 1 0 0
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 10
+FallOff: kQ3FallOffTypeLinear
+OuterHalfAngle: 20
+
+Material: Light-Spot_W_Soft
+157
+MaterialType: Spot_Light
+Color: 1 1 1
+Brightness: 1
+Attentuation: kQ3AttenuationTypeNone
+InnerHalfAngle: 0
+FallOff: kQ3FallOffTypeCosine
+OuterHalfAngle: 35
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 0.0 0.0 1
+0.5 0.0 0.0 1
+0.5 0.5 0.0 1
+0.0 0.5 0.0 1
+0.0 0.0 10.5 1
+0.5 0.0 10.5 1
+0.5 0.5 10.5 1
+0.0 0.5 10.5 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+7.5 0.0 0.0 1
+8 0.0 0.0 1
+8 0.5 0.0 1
+7.5 0.5 0.0 1
+7.5 0.0 10.5 1
+8 0.0 10.5 1
+8 0.5 10.5 1
+7.5 0.5 10.5 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 5.5 0.0 1
+0.5 5.5 0.0 1
+0.5 6 0.0 1
+0.0 6 0.0 1
+0.0 5.5 11.1667 1
+0.5 5.5 11.1667 1
+0.5 6 11.1667 1
+0.0 6 11.1667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+7.5 5.5 0.0 1
+8 5.5 0.0 1
+8 6 0.0 1
+7.5 6 0.0 1
+7.5 5.5 11.1667 1
+8 5.5 11.1667 1
+8 6 11.1667 1
+7.5 6 11.1667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 0.5 2.83333 1
+8 0.5 2.83333 1
+8 0.833333 2.83333 1
+0.0 0.833333 2.83333 1
+0.0 0.5 3.33333 1
+8 0.5 3.33333 1
+8 0.833333 3.33333 1
+0.0 0.833333 3.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 5.16667 2.83333 1
+8 5.16667 2.83333 1
+8 5.5 2.83333 1
+0.0 5.5 2.83333 1
+0.0 5.16667 3.33333 1
+8 5.16667 3.33333 1
+8 5.5 3.33333 1
+0.0 5.5 3.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.916667 0.5 3.33333 1
+1.08333 0.5 3.33333 1
+1.08333 5.5 3.33333 1
+0.916667 5.5 3.33333 1
+0.916667 0.5 3.83333 1
+1.08333 0.5 3.83333 1
+1.08333 5.5 3.83333 1
+0.916667 5.5 3.83333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+2.91667 0.5 3.33333 1
+3.08333 0.5 3.33333 1
+3.08333 5.5 3.33333 1
+2.91667 5.5 3.33333 1
+2.91667 0.5 3.83333 1
+3.08333 0.5 3.83333 1
+3.08333 5.5 3.83333 1
+2.91667 5.5 3.83333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+4.91667 0.5 3.33333 1
+5.08333 0.5 3.33333 1
+5.08333 5.5 3.33333 1
+4.91667 5.5 3.33333 1
+4.91667 0.5 3.83333 1
+5.08333 0.5 3.83333 1
+5.08333 5.5 3.83333 1
+4.91667 5.5 3.83333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+6.91667 0.5 3.33333 1
+7.08333 0.5 3.33333 1
+7.08333 5.5 3.33333 1
+6.91667 5.5 3.33333 1
+6.91667 0.5 3.83333 1
+7.08333 0.5 3.83333 1
+7.08333 5.5 3.83333 1
+6.91667 5.5 3.83333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.246173 6 0.0911825 1
+7.94517 6 3.28021 1
+7.94517 6.16667 3.28021 1
+0.246173 6.16667 0.0911825 1
+0.0548311 6 0.553122 1
+7.75383 6 3.74215 1
+7.75383 6.16667 3.74215 1
+0.0548311 6.16667 0.553122 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: -0.382683 0 0.92388 0.92388 0 0.382683 0 1 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.246173 -0.166667 0.0911825 1
+7.94517 -0.166667 3.28021 1
+7.94517 0.0 3.28021 1
+0.246173 0.0 0.0911825 1
+0.0548311 -0.166667 0.553122 1
+7.75383 -0.166667 3.74215 1
+7.75383 0.0 3.74215 1
+0.0548311 0.0 0.553122 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: -0.382683 0 0.92388 0.92388 0 0.382683 0 1 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+-0.166667 0.247042 0.505756 1
+0.0 0.247042 0.505756 1
+0.0 5.9443 2.86564 1
+-0.166667 5.9443 2.86564 1
+-0.166667 0.0557006 0.967696 1
+0.0 0.0557006 0.967696 1
+0.0 5.75296 3.32758 1
+-0.166667 5.75296 3.32758 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0 0.92388 0.382683 0 -0.382683 0.92388 1 0 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8 0.247042 0.505756 1
+8.16667 0.247042 0.505756 1
+8.16667 5.9443 2.86564 1
+8 5.9443 2.86564 1
+8 0.0557006 0.967696 1
+8.16667 0.0557006 0.967696 1
+8.16667 5.75296 3.32758 1
+8 5.75296 3.32758 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0 0.92388 0.382683 0 -0.382683 0.92388 1 0 0
+
+Cube:
+Phase: 8
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 0.5 3.83333 1
+8 0.5 3.83333 1
+8 5.5 3.83333 1
+0.0 5.5 3.83333 1
+0.0 0.5 4 1
+8 0.5 4 1
+8 5.5 4 1
+0.0 5.5 4 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 11
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+1 3.33333 5.33333 1
+7 3.33333 5.33333 1
+7 4.33333 5.33333 1
+1 4.33333 5.33333 1
+1 3.33333 5.5 1
+7 3.33333 5.5 1
+7 4.33333 5.5 1
+1 4.33333 5.5 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 11
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+6.83333 3.33333 4 1
+7 3.33333 4 1
+7 4.33333 4 1
+6.83333 4.33333 4 1
+6.83333 3.33333 5.33333 1
+7 3.33333 5.33333 1
+7 4.33333 5.33333 1
+6.83333 4.33333 5.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 11
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+3.91667 3.33333 4 1
+4.08333 3.33333 4 1
+4.08333 4.33333 4 1
+3.91667 4.33333 4 1
+3.91667 3.33333 5.33333 1
+4.08333 3.33333 5.33333 1
+4.08333 4.33333 5.33333 1
+3.91667 4.33333 5.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 11
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+1 3.33333 4 1
+1.16667 3.33333 4 1
+1.16667 4.33333 4 1
+1 4.33333 4 1
+1 3.33333 5.33333 1
+1.16667 3.33333 5.33333 1
+1.16667 4.33333 5.33333 1
+1 4.33333 5.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Group:
+Previous 4 objects
+Name: 
+
+Cube:
+Phase: 9
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 0.5 4 1
+8 0.5 4 1
+8 0.666667 4 1
+0.0 0.666667 4 1
+0.0 0.5 10.5 1
+8 0.5 10.5 1
+8 0.666667 10.5 1
+0.0 0.666667 10.5 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 9
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+7.83333 0.666667 4 1
+8 0.666667 4 1
+8 5.33333 4 1
+7.83333 5.33333 4 1
+7.83333 0.666667 10.5 1
+8 0.666667 10.5 1
+8 5.33333 11.1667 1
+7.83333 5.33333 11.1667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 1
+Opening:
+faces: 3 1
+numVerts: 8
+8 3.33333 4 1
+8 0.833333 4 1
+8 0.833333 10 1
+8 3.33333 10 1
+7.83333 3.33333 4 1
+7.83333 0.833333 4 1
+7.83333 0.833333 10 1
+7.83333 3.33333 10 1
+
+Cube:
+Phase: 9
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 0.666667 4 1
+0.166667 0.666667 4 1
+0.166667 5.33333 4 1
+0.0 5.33333 4 1
+0.0 0.666667 10.5 1
+0.166667 0.666667 10.5 1
+0.166667 5.33333 11.1667 1
+0.0 5.33333 11.1667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 9
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+0.0 5.33333 4 1
+8 5.33333 4 1
+8 5.5 4 1
+0.0 5.5 4 1
+0.0 5.33333 11.1667 1
+8 5.33333 11.1667 1
+8 5.5 11.1667 1
+0.0 5.5 11.1667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 1
+Opening:
+faces: 2 4
+numVerts: 8
+1 5.5 7.5 1
+7 5.5 7.5 1
+7 5.5 8.5 1
+1 5.5 8.5 1
+1 5.33333 7.5 1
+7 5.33333 7.5 1
+7 5.33333 8.5 1
+1 5.33333 8.5 1
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+11.3333 0.833333 0.5 1
+12.1667 0.833333 0.5 1
+12.1667 3.33333 0.5 1
+11.3333 3.33333 0.5 1
+11.3333 0.833333 0.666667 1
+12.1667 0.833333 0.666667 1
+12.1667 3.33333 0.666667 1
+11.3333 3.33333 0.666667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+10.5 0.833333 1.16667 1
+11.3333 0.833333 1.16667 1
+11.3333 3.33333 1.16667 1
+10.5 3.33333 1.16667 1
+10.5 0.833333 1.33333 1
+11.3333 0.833333 1.33333 1
+11.3333 3.33333 1.33333 1
+10.5 3.33333 1.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+9.66667 0.833333 1.83333 1
+10.5 0.833333 1.83333 1
+10.5 3.33333 1.83333 1
+9.66667 3.33333 1.83333 1
+9.66667 0.833333 2 1
+10.5 0.833333 2 1
+10.5 3.33333 2 1
+9.66667 3.33333 2 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8.83333 0.833333 2.5 1
+9.66667 0.833333 2.5 1
+9.66667 3.33333 2.5 1
+8.83333 3.33333 2.5 1
+8.83333 0.833333 2.66667 1
+9.66667 0.833333 2.66667 1
+9.66667 3.33333 2.66667 1
+8.83333 3.33333 2.66667 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8 0.833333 3.16667 1
+8.83333 0.833333 3.16667 1
+8.83333 3.33333 3.16667 1
+8 3.33333 3.16667 1
+8 0.833333 3.33333 1
+8.83333 0.833333 3.33333 1
+8.83333 3.33333 3.33333 1
+8 3.33333 3.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8.04464 0.666667 2.87248 1
+11.6147 0.666667 0.133056 1
+11.6147 0.833333 0.133056 1
+8.04464 0.833333 2.87248 1
+8.55194 0.666667 3.53361 1
+12.122 0.666667 0.794184 1
+12.122 0.833333 0.794184 1
+8.55194 0.833333 3.53361 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0.608761 0 0.793353 0.793353 0 -0.608761 0 1 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8.04464 3.33333 2.87248 1
+11.6147 3.33333 0.133056 1
+11.6147 3.5 0.133056 1
+8.04464 3.5 2.87248 1
+8.55194 3.33333 3.53361 1
+12.122 3.33333 0.794184 1
+12.122 3.5 0.794184 1
+8.55194 3.5 3.53361 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0.608761 0 0.793353 0.793353 0 -0.608761 0 1 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+11.3333 3.5 0.0 1
+11.6667 3.5 0.0 1
+11.6667 3.83333 0.0 1
+11.3333 3.83333 0.0 1
+11.3333 3.5 3.83333 1
+11.6667 3.5 3.83333 1
+11.6667 3.83333 3.83333 1
+11.3333 3.83333 3.83333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8.16667 3.5 0.0 1
+8.5 3.5 0.0 1
+8.5 3.83333 0.0 1
+8.16667 3.83333 0.0 1
+8.16667 3.5 6.33333 1
+8.5 3.5 6.33333 1
+8.5 3.83333 6.33333 1
+8.16667 3.83333 6.33333 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+
+Cube:
+Phase: 16
+Mat: 146
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+8.0646 3.5 6.33895 1
+11.8991 3.5 3.3966 1
+11.8991 3.83333 3.3966 1
+8.0646 3.83333 6.33895 1
+8.26752 3.5 6.6034 1
+12.1021 3.5 3.66105 1
+12.1021 3.83333 3.66105 1
+8.26752 3.83333 6.6034 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0.608761 0 0.793353 0.793353 0 -0.608761 0 1 0
+
+Cube:
+Phase: 15
+Mat: 110
+Name:
+Color: 65535 64000 56000
+numVerts: 8
+-1 -0.45918 10.3772 1
+9 -0.45918 10.3772 1
+9 6.48093 11.2909 1
+-1 6.48093 11.2909 1
+-1 -0.480934 10.5424 1
+9 -0.480934 10.5424 1
+9 6.45918 11.4561 1
+-1 6.45918 11.4561 1
+numEdges: 12
+0 1
+1 2
+2 3
+3 0
+4 5
+5 6
+6 7
+7 4
+0 4
+1 5
+2 6
+3 7
+numFaces: 6
+numVerts: 4
+0
+1
+2
+3
+numVerts: 4
+0
+3
+7
+4
+numVerts: 4
+3
+2
+6
+7
+numVerts: 4
+2
+1
+5
+6
+numVerts: 4
+1
+0
+4
+5
+numVerts: 4
+4
+7
+6
+5
+numOpenings: 0
+UVW: 0 0.991445 0.130526 0 -0.130526 0.991445 1 0 0

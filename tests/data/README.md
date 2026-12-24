@@ -70,7 +70,7 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `cadkey`: a bearing stand as a sheet and as wires in space, a bearing cover, a wire block and smaller
   parts, flat and in space, and a pattern, from CADKEY Light 7 for DOS. With DXF and DWG exports, and
   pictures of the screen.
-- `designworkshop`: a bus shelter and 12 smaller models of blocks, openings, cuts, groups and copies,
-  from DesignWorkshop Lite 1.8 for Windows. With DXF, PICT and 3DMF exports.
+- `designworkshop`: a bird blind with a cut list, a bus shelter and 12 smaller models of blocks,
+  openings, cuts, groups and copies, from DesignWorkshop Lite 1.8 for Windows. With DXF, PICT and 3DMF exports.
 - `hullform`: a rowing boat, a canoe and 19 plainer hulls with known sizes, from Hullform 3.28A for DOS.
   With tables of offsets and HPGL plots.

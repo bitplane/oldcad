@@ -29,7 +29,8 @@ Wine is still running. That worked for us once. The help doesn't open under Wine
 ## The pointer in space
 
 The pointer is a crosshair that moves over the floor. Hold Alt to move it up and down. It
-moves in steps of half a foot. The big arrow on the floor points north.
+moves in steps of half a foot. Layout > Preferences > Dimensions changes the steps. The big
+arrow on the floor points north.
 
 - X goes east, **Y goes south** and Z goes up. The start is in the middle of the floor.
 - The bar at the bottom shows X, Y and Z, and how far you have gone east, south and up since
@@ -67,7 +68,8 @@ have open ones.
 | Move one corner alone | hold Ctrl and drag it |
 | Make a gable | drag the middle of a top edge to the centre, and then the other one |
 | Tilt a roof | hold Alt and drag the middle of its bottom edge up, then of its top edge by as much |
-| Turn | type an angle in Object Info, or use the Rotate tool |
+| Turn | type an angle in Object Info, or use the Rotate tool. Drag sideways on the piece: each pixel is half a degree |
+| Slope the top of a wall | point at the middle of the short top edge, press Space, hold Alt and drag up |
 | Cut in two | Trim tool: drag a line across a face |
 | Make four walls of a block | Edit > Wallify |
 | Stretch up to what is above | Arrange > Fit Object > Upward |
@@ -117,8 +119,8 @@ A `.dw` is text. It has the solids, openings, colours, phases, groups and saved 
 names of the textures.
 
 The DXF is always in inches, with north up and a layer for each phase. Things on hidden
-phases aren't in it. The 3DMF has the pixels of the textures inside it, and those belong to
-the maker.
+phases aren't in it. The 3DMF has the names of all the materials, and the pixels of the textures
+that are used, and those belong to the maker.
 
 ## Traps
 
@@ -131,10 +133,21 @@ the maker.
 - The centre for mitred copies has to be straight east, west, north or south of the block.
 - After typing a name in Object Info, click the arrow tool. Otherwise the next thing you type
   goes into the name.
-- Importing the program's own DXF brought in layers and no objects.
+- Importing the program's own DXF brought in layers and no objects. Importing its own PICT
+  brought in nothing.
 - A model that's opened while the window is maximised may fill only a part of it. Restore the
   window and maximise it again.
 - Changing the units changes the numbers in the file, and not the size of the model.
+- Read the length of a turned piece before you close the file. When it's opened again, Object
+  Info gives only the outer size, with an angle of 0. The 8'4" brace of our bird blind says
+  7'11" by 3'8". The file still has the true corners and the turn.
+- Object Info gives one size for a whole group. Read the pieces before you group them.
+- An opening doesn't take a typed height. Drag it.
+- Choosing a material with several pieces selected shows its name, but doesn't change the
+  pieces. Set it on the first piece. New pieces take the last one you chose.
+- Space can jump to a corner when you want the middle of a thin edge, and a corner lifts the
+  whole top. For lumber 2 inches thick, a snap of 1 inch lets the pointer reach the middle.
+  Look at the bar, and look at the model from behind too.
 
 ## What it's good at
 
