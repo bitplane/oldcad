@@ -99,14 +99,15 @@ The sections along a curve can change. Circles of 0.35, 0.5 and 0.3 on a bent li
 that swells in the middle.
 
 A surface shows as a net with a small arrow in one corner. The arrow is the side where a rounding
-goes, and where the cutter runs.
+goes, and where the cutter runs. Edit > Surfaces > Side and a click on the surface turn it round.
 
 ### Trimming
 
 Composite cuts a surface along a curve that lies on it:
 
 1. Lay the curve on the surface with Spline > Project. A plain circle or line isn't taken. The
-   edges of a rounding can be used as they are.
+   edges of a rounding can be used as they are. The curve is pushed straight at the plane set in
+   cview, so set that first.
 2. Create > Surface > Composite, the surface, then the curve.
 3. Click the side that you want to keep. Done.
 
@@ -116,7 +117,7 @@ Composite cuts a surface along a curve that lies on it:
 |---|---|
 | Delete, and get back | Delete. It has undelete for the last or all |
 | Copy or move | Transform > Distance, Rotate or Mirror. Pick, or Visible for all |
-| Turn or mirror it in another plane | set cview first *(not tried)* |
+| Turn or mirror it in another plane | set cview first. For a mirror copy, give two points on the mirror line as seen in that plane |
 | Cut or join lines | Edit > Trim/break, Join *(not tried)* |
 | Measure | Analyze > Distance, or Elements for one object |
 
@@ -125,7 +126,8 @@ There's no other undo, so save often.
 ## Layers
 
 Layers > Make gives a layer a number and a name. Layers > Set lists them: `V` and `I` are visible
-and invisible, and `-` means that you see its objects but can't pick them.
+and invisible, and `-` means that you see its objects but can't pick them. To hide some, choose
+Invisible and type the first and last number. A click on a name renames the layer.
 
 ## Looking at it
 
@@ -133,7 +135,7 @@ and invisible, and `-` means that you see its objects but can't pick them.
 |---|---|
 | Show it all | Display > Fit |
 | Zoom, pan | Display > Zoom, Pan |
-| Turn it | Display > Rotate, then the arrow keys or the mouse *(not tried)* |
+| Turn it | Display > Rotate, then the arrow keys. Only the net turns, so shade it again afterwards |
 | Shade it | Display > Shade > Select > Visible > Done, then Shade |
 | Go back to lines | Display > Redraw |
 
@@ -146,7 +148,9 @@ System > Clip to DIB copies the picture to the clipboard, without the menus.
 
 NC > NC mode > 3 axis, then Cut and a surface. Click the number beside Tool Library to choose a
 cutter, then Return twice. The cutter runs over the surface and leaves its path. Scallop value
-sets how fine it is. To slow it down, raise "Tool animation wait" in Options > Display.
+sets how high the ridges between the passes can be, so a larger one means fewer passes. To slow
+the cutter down, raise "Tool animation wait" in Options > Display. At 1, one pass over a part of
+15 inches took five seconds. At 0, the whole part is done in under a second. Esc stops it.
 
 The other kinds, such as pockets, lathes and wire, weren't tried.
 
@@ -166,6 +170,9 @@ The other kinds, such as pockets, lathes and wire, weren't tried.
   on Chain. Press `S` for Single.
 - With cview at 0, changing the view also changes the plane that you draw in.
 - Visible picks everything and goes straight on.
+- Some number fields, such as Scallop value, add what you type to what's there. Clear them first,
+  or double-click.
+- The cutter's path stays on the screen, even after Redraw. Opening the part again clears it.
 - Clicks near a crossing often take the wrong thing. Click where only one line is.
 - F1 does nothing. Help > Contents works.
 

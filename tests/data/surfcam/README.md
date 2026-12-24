@@ -23,8 +23,10 @@ Numbers are x, y, z. The unit is inches, except in `mm.dem` and `ptsmm`. The fil
 | `tout` | The same surface with that circle cut out |
 | `tboth` | Kept inside a rectangle from 1,1 to 9,7, with a hole of radius 2 at 5,4 |
 | `ttwo` | Two holes of radius 1.5, at 3,4 and 7,4 |
+| `loops` | Four flat surfaces of 10 x 8 whose trimming loops have **several curves each**. The slot has two lines and four quarter circles of radius 1.5, 7 x 3 in all. Layer 1, at 0,0: only the slot is kept, middle 5,4. Layer 2, at 12,0: the slot is cut out, middle 17,4. Layer 3, at 0,10: only a triangle is kept, 1,11, 9,11 and 5,17, with a slot of 3.4 x 1.4 cut out of it at 5,13. Layer 4, at 12,10: only the slot is kept, middle 17,14, but its curves run clockwise. Top view |
+| `halfcowl` | Half of a cowl like the one below, as one NURBS surface with weights. The outer loop has 5 curves: the slanted foot in two pieces, a side, the mouth, the other side. An opening on top of the pipe has 4: from y = 3.5 to 5.9, x = -0.9 to 0.9, with a round end up to y = 6.7. `halfcowl-top.png` shows it from the top |
 
-Every trimmed one has the uncut surface in it too, marked as hidden, when an outer edge was given.
+Every trimmed flat one has the uncut surface in it too, marked as hidden, when an outer edge was given. The kept one is then cut down to a box a little larger than the outer edge. `halfcowl` has only the one surface.
 
 ## Parts from the demo
 
@@ -56,3 +58,20 @@ Every trimmed one has the uncut surface in it too, marked as hidden, when an out
 | `scoopbody` | The bowl of a scoop, through three arcs facing the side: radius 0.5 at 1,0,1 and 1.3 at 3,0,1.3, both half circles, and 1.6 at 6,0,1.8 from 190 to 350 degrees |
 | `handle` | Its handle, along a curve through 1,0,1, -1,0,1.4 and -4,0,1.2, with circles of radius 0.35, 0.5 and 0.3 |
 | `scoop` | Both together |
+| `cowl` | The former for a ship's ventilator cowl, drawn in the film about the program. Below |
+
+## The cowl
+
+It lies on its side: the pipe runs along y, bends, and opens along x. The sizes are those of the wooden former, so of the inside of the copper. Colours: 15 white, 11 cyan, 14 yellow, 12 red.
+
+| Layer | What is on it |
+|---|---|
+| 1 LINES | Middle line (white): a curve through 0,0,0, 0,3,0, 0,6,0, 2.34,11.66,0, 8,14,0 and 13,14,0, with Interpolate. Four half circles (cyan), 0 to 180 degrees: radius 3 at 0,0,0 and at 0,6,0, facing the front, radius 4 at 8,14,0 and 7 at 13,14,0, facing the side. The cut for the foot (red): a line from -4,1,0 to 4,2,0, and the same laid on the surface from above |
+| 2 FORMER | The surface (yellow) that runs along the middle line through the four half circles, trimmed at the foot. Its arrow is turned to the outside |
+| 3 LIP | A circle of radius 0.5 at 13,21,0 (white), turned half round the line from 8,14,0 to 13,14,0 |
+| 4 OTHER_HALF | Layers 2 and 3 mirrored at z = 0 |
+| 5 SIZES | 6.0000 across the pipe and 14.0000 across the mouth, to the middle of the lip. Text 0.8 high |
+
+The commands, in order: Spline > Points > Points, Arc > Center/Rad, Surface > Drive curv (Single, each arch at its Center), Spline > Project with cview 1, Surface > Composite, Circle > Center/Rad, Surface > Revolution (2 points, 0 to 180), Transform > Mirror with cview 2, Text/Dim > Linear, Edit > Surfaces > Side.
+
+`cowl.png` has it shaded, from the top view turned six steps with the left arrow key, without layers 1 and 5. `cowl-net.png` has all layers, from the usual corner.
