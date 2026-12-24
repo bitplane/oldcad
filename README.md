@@ -65,6 +65,7 @@ it. There are notes on how to use the programs too.
 There are notes for these too, but oldcad doesn't read their drawings yet:
 
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS
+- [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows
 
 ## Limits
 
