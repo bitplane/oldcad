@@ -5,9 +5,12 @@ We drew all of these for this purpose, in ArCon+ 5.04. There are no names in the
 | File | What it is |
 |---|---|
 | `NAME.acp` | the project, as it was saved |
-| `NAME.dxf` | DXF. A flat plan of the ground floor, with walls, openings, dimensions and texts. **Stairs and roofs aren't in it**, so 06 and 07 have none |
+| `NAME.dxf` | DXF. A flat plan of all storeys on top of each other, each on its own layer, with walls, openings, dimensions and texts. **Stairs and roofs aren't in it**, so 06 and 07 have none |
 | `NAME.wrl` | VRML 2, the finished 3D model of all storeys, without textures and library objects |
 | `NAME.hpg` | HPGL plot of the plan |
+| `NAME.mba` | MB Exchange format 2.0, a text file. The plan at 1:100 on paper, in millimetres, with the roof, its timbers and the stairs. Only for the bakery |
+| `NAME.pcf` | a text file for each storey, with walls (`Wand`), openings (`Ausp`) and texts, in centimetres with heights. Only for the bakery |
+| `screen/NAME.png` | what the program shows. Only for the bakery |
 | `measured/NAME.txt` | for drawings with library shapes, only the size of each solid in the program's VRML |
 
 The `.acp` files hold only the names of library objects and textures. The doors, windows and furniture themselves belong to the program, so we left out every VRML that has them.
@@ -122,3 +125,43 @@ The walls were copied to the other storeys with "Floor plan only".
 - Pitched dormers at x 650 to 850 and 1050 to 1250, eaves 280, pitch 45, window 100 x 90 with base 165
 - A chimney of 50 x 50, one piece on each storey: 1200,650 on the ground floor and 1200,700 in the attic, 450 high
 - Plot 200,150 to 1900,1300
+
+**bakery.** A bakery with a flat above it. Middle lines of the outside walls 400,300 1500,300 1500,1100 400,1100. Outside walls 36.5, inside walls 17.5. The rooms are in m2, as the program shows them.
+
+| Storey | Height | Level | Rooms |
+|---|---|---|---|
+| Ground floor | 280 | 0 | Shop 26.97, Bakehouse 26.97, Hall 24.68 |
+| Flat | 500 | 280 | Bedroom 26.97, Kitchen 26.97, Hall 18.31, Bath 5.78 |
+
+Both have floor space 8 and ceiling 16. Inside walls on both: 1150,300 to 1150,1100 and 400,700 to 1150,700. The flat has one more at y 893.9, from 1150 to 1500.
+
+The openings are measured in the PCF. "From" and "to" are along the wall, and sill and top are above the storey's floor. The sills were typed as 61 and 101, which gave 60 and 100 below and 93 upstairs.
+
+| Storey | Opening | Wall | From | To | Sill | Top |
+|---|---|---|---|---|---|---|
+| Ground floor | shop window | y 300 | 480.5 | 830.5 | 60 | 240 |
+| | shop door | y 300 | 950 | 1050 | 0 | 210 |
+| | house door | y 300 | 1200 | 1300 | 0 | 210 |
+| | windows | y 1100 | 469.8, 750, 1270.2 | 589.8, 870, 1390.2 | 100 | 220 |
+| | back door | y 1100 | 980.3 | 1080.3 | 0 | 210 |
+| | windows | x 400 | 450, 850 | 570, 970 | 100 | 220 |
+| | shop to bakehouse | y 700 | 859.5 | 950 | 0 | 200 |
+| | shop to hall | x 1150 | 480.1 | 570.6 | 0 | 200 |
+| Flat | dormer windows | y 300 | 519.5, 859.2 | 639.5, 979.2 | 93 | 213 |
+| | windows | x 400 | 500, 780.2 | 620, 900.2 | 93 | 213 |
+| | window | x 1500 | 600 | 720 | 93 | 213 |
+| | bedroom door | x 1150 | 529.9 | 620.4 | 0 | 200 |
+| | kitchen door | x 1150 | 769.6 | 860.1 | 0 | 200 |
+| | bath door | y 893.9 | 1209.9 | 1300.4 | 0 | 200 |
+
+- Stair: straight, wood, clicked at 1481,430 1481,850 1381,850. Width 100, 16 steps, rise 17.5, tread 27.97
+- Gable roof: overhang, pitch and height at the wall 50/45/50 on both sides, ends overhang 30. The ridge runs along y 700. In the VRML the top of the tiles is at 800
+- Two pitched dormers, front lines at y 296, x 480 to 680 and 840 to 1040. Width 200, eaves 240, pitch 40, no windows of their own. The PCF has their side walls as walls of the flat
+- Chimney 50 x 50 with its middle at 650,750, one piece to the next ceiling and one of 560 above it
+- Oven, a block 170 high, 500 to 700 by 709 to 850. Counter, a block 100 high, 500 to 800 by 550 to 600
+- Dimensions 11.00 at y 150 and 8.00 at x 1650
+- A bed and a wardrobe from the program's library, dragged in, 45 x 210 x 212 for the wardrobe
+
+`bakery.acp` has only the names of the furniture, doors, windows and textures. `bakery.mba` was exported with the bed and the wardrobe deleted, as it would hold their outlines. The program's VRML holds the doors and windows, so there's only `measured/bakery.txt`. In the DXF and the PCF, x = plan x - 1150 and y = plan y - 700. The program names the PCF files `0000.pcf` and `0001.pcf`.
+
+The pictures show one storey at a time, and the house with hidden lines.

@@ -125,10 +125,14 @@ Drag slowly from the catalogue, and wait a moment before letting go.
 |---|---|
 | Save | File > Save As, as `.acp` |
 | Save the 3D model | File > Export as > VRML |
-| Save the plan | File > Export as > DXF, HPGL or EMF |
+| Save the plan | File > Export as > DXF, HPGL, EMF or MB Exchange |
+| Save the walls and openings as 3D sizes | File > Export as > PCF, and choose a folder |
 | Save a picture of the 3D view | File > Save as picture *(not tried)* |
 
-The DXF is the flat plan of one storey, without the roof and the stairs. The VRML has all
+The DXF is a flat plan of all storeys on top of each other, with a layer for each, and without
+the roof and the stairs. The HPGL has only the storeys that Floor > Visible floors shows. The MB
+Exchange file is text, and its plan has the roof, its timbers and the stairs too. The PCF is
+also text, one file for each storey, with every wall and opening. The VRML has all
 storeys and buildings. The three boxes in its window leave out textures, objects and lights.
 "Without objects" leaves out the furniture and the ground.
 
@@ -142,6 +146,10 @@ themselves. They're in the program's folders.
   until then.
 - A round wall is saved as a row of straight ones.
 - A chimney needs a piece on every storey.
+- Furniture can sink through an upper floor. Double-click it, take the tick off "Adjust height
+  ('after free fall')" and type 0 as its height above the floor.
+- A roof can be higher than its storey, and then there's a hole in the end walls. Make the storey
+  as high as the top of the roof.
 - In the window for a beam, the second Tab lands on a button and not on the height.
 - File > Send starts an assistant for sending mail.
 - An export counts as a change, so the program asks to save again.
