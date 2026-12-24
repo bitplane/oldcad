@@ -23,7 +23,8 @@ It was shareware, and it's on many CDs of the time. DiscMaster has `gc95p300.zip
 Run its installer, then GammaCAD PRO. Click Evaluate in the first window.
 
 It needs a printer to be set up, or it won't show the page. In Wine 11, saving fails, because
-Wine treats one of its file options differently from Windows 95.
+Wine treats one of its file options differently from Windows 95. The font box is empty there
+too, and a font name typed in it is dropped.
 
 ## The window
 
@@ -153,9 +154,15 @@ networks.
 - Text in the font that it starts with, System, ignores the height. Pick another font.
 - Click or Return at a symbol's scale prompt uses the pointer's place as its size. Right-click
   and type 1 and 1.
+- A click near a filled shape can pick that shape instead of what's drawn on it. Put the
+  fills on a layer of their own and lock it, in Options > Layer properties > Layers.
+- In the Insert symbol box, click the file in the list or type its whole name with `.sym`.
+- After only opening and zooming a drawing, it may ask whether to save the changes. Return
+  means Yes, so press N.
 - Extend refuses if the line wouldn't really meet the boundary.
 - Dimensions are plain lines and text. They don't change when the object does.
-- Fills and bitmaps are left out of DXF files.
+- Fills and bitmaps are left out of DXF files, and so is the width of lines, arcs and circles.
+  Closed polylines come back open.
 - Saving clears Undo.
 - When a box opens with its number selected, just type. Ctrl+A first can spoil it.
 - Ctrl+Z, Ctrl+R and Delete often did nothing in Wine. The menus always worked.
