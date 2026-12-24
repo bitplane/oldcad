@@ -204,8 +204,8 @@ was *(not tried)*.
 - `F L` opens a drawing without asking about the changes in the old one.
 - `E L` ends as soon as you click the layer, and cuts that layer's name to its first letter. Type
   the name again.
-- If you pull out several outlines that touch in one go, they get one colour and share one lid. Do the ones
-  on each layer separately, with that layer as the current one.
+- If you pull out several outlines that touch in one go, they get one colour and share one
+  lid. Do the ones on each layer separately, with that layer as the current one.
 - An arc needs its end from the mouse. If you type it, you get nothing.
 - Edit commands still change objects on a hidden layer. Protect it too.
 - A new drawing keeps the hidden and protected layers of the last one.
