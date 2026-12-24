@@ -93,3 +93,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   Windows 3.1. Among them are an engine gantry and a roof truss, each too weak and then put right.
 - `pv-elite`: 31 tanks, towers and boilers from the PV Elite demo for DOS, each with the program's
   own picture. They are test drawings and no designs: the demo calculates with fixed numbers.
+- `cc-surveyor`: 17 surveys of invented land from CC-SURVeyor 4 for DOS: lots, curves, layers and line
+  types, each with its DXF and plots, and exact positions for every point.

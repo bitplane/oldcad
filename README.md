@@ -70,6 +70,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [DESI-III](https://bitplane.net/dev/python/oldcad/desi-iii.html), DOS
 - [T-Square](https://bitplane.net/dev/python/oldcad/t-square.html), DOS
 - [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS
+- [CC-SURVeyor](https://bitplane.net/dev/python/oldcad/cc-surveyor.html), DOS
 - [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
 - [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
 - [PV Elite demo](https://bitplane.net/dev/python/oldcad/pv-elite.html), DOS
