@@ -163,6 +163,7 @@ together. Symbols are only named in a drawing, so keep the `.SEG` files too.
 - A circle that a tangent touches is cut into arcs, and a curve is made of short lines.
 - Erasing leaves gaps and marks on the screen. Redraw Sheet clears them.
 - Reading a DXF moves everything 30 mm right and up, and puts it all in pen 1.
+- The arrows of dimensions in a coloured pen turn white when the drawing is opened again.
 - If a dimension reads 0.00, its third point was in the wrong direction.
 - Dimension text of 5 mm is hard to read on a whole A3 sheet. Zoom in, or make it bigger.
 - Leave with FILE > QUIT to DOS. Otherwise it complains at the next start, though nothing was lost.

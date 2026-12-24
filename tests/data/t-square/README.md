@@ -6,7 +6,7 @@ We drew all of these for this purpose, in the shareware version of T-Square, 2.3
 
 T-Square gives drawings numbers, so to open one again it must be called `2.DRW` and so on, and have its line in `DIRECT.DAT`. Here they have the names from that index. Record n of `direct.dat` belongs to `n.DRW`: 2 empty, 3 lines, 4 pens, 5 circles, 6 text, 7 dims, 8 hatch, 9 labels, 10 curves, 11 symbols, 12 nested, 13 exploded, 14 copies, 15 scale50, 16 fillets, 17 tangents, 18 sheeta1, 19 origin, 20 settings, 21 nodes, 22 levels, 23 edited, 24 moredims, 25 fromdxf (called SPARE there), 27 belt. Number 26 was a second copy of 25 and is left out. The drawings with symbols need `gate.seg` and `pair.seg`, since a drawing holds only the name, place and box of a symbol.
 
-Every drawing was opened again from its file in T-Square, and its picture was the same as when it was drawn. Those second pictures are in `screen/`. In them pen 1 is white, 2 blue, 3 green, 4 red, 5 cyan, 6 magenta, and 7 and 8 are both yellow.
+Every drawing was opened again from its file in T-Square, and its picture was the same as when it was drawn, except that the arrowheads of dimensions in pen 3 had turned white. Those second pictures are in `screen/`. In them pen 1 is white, 2 blue, 3 green, 4 red, 5 cyan, 6 magenta, and 7 and 8 are both yellow.
 
 All are on an A3 sheet at 1:1 with the origin in the corner, except where it says so. Positions are x,y in mm, y up. An object is on level 1, in pen 1 (white) and line type 1 (solid), except where it says so. Hatching is on level 4, text on 5, dimensions on 6, symbols on 2.
 
