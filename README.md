@@ -65,18 +65,18 @@ it. Click one for a film of it being drawn. There are notes on how to use the pr
 There are notes for these too, but oldcad doesn't read their drawings yet:
 
 - [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS. [Film](https://youtu.be/uxTnX42DiwM): a covered wagon
-- [ProtoCAD 3D](https://bitplane.net/dev/python/oldcad/protocad-3d.html), DOS
-- [CADKEY Light](https://bitplane.net/dev/python/oldcad/cadkey.html), DOS
+- [ProtoCAD 3D](https://bitplane.net/dev/python/oldcad/protocad-3d.html), DOS. [Film](https://youtu.be/i8P2f0zrrNc): chess pieces
+- [CADKEY Light](https://bitplane.net/dev/python/oldcad/cadkey.html), DOS. [Film](https://youtu.be/Iavknt5-ZH4): a bearing stand
 - [DESI-III](https://bitplane.net/dev/python/oldcad/desi-iii.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
-- [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST
+- [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
-- [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows
-- [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows
+- [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
+- [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
 - [DesignWorkshop Lite](https://bitplane.net/dev/python/oldcad/designworkshop.html), Windows
-- [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows
+- [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
 ## Limits

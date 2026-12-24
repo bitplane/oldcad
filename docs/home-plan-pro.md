@@ -6,6 +6,8 @@ Software. Its drawings are `.pln` files. oldcad doesn't read them yet.
 These notes are from using version 5.2.19 from February 2010, unregistered, under Wine.
 Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a small cabin](https://youtu.be/2ZYfomkj8w0) in it.
+
 ## Getting it
 
 It's shareware. You may try it for 30 days, and then it costs $39. The unregistered copy

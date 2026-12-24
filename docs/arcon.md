@@ -7,6 +7,8 @@ read them yet.
 These notes are from using version 5.04 in English from 2004, as a trial, under Wine.
 Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a bakery with a flat above](https://youtu.be/wrbU9-x54cY) in it.
+
 ## Getting it
 
 There's a trial from the maker that does everything for 30 days, saving included. The full

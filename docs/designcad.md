@@ -8,6 +8,8 @@ These notes are from using version 12.0 (2003). Things that were only read about
 tried, are marked *(not tried)*. Those marked *(macro)* were done with a macro of the same
 commands, and not by hand.
 
+There's a [film of drawing a light tower](https://youtu.be/VlkwYFlq0cM) in it.
+
 ## Getting it
 
 The trial of version 12 is on archive.org as `tucows_313244_DesignCAD_3D_Max`, 12.5 MB.

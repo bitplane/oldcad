@@ -9,6 +9,8 @@ These notes are from using version 1.63, from 2000, without a key. We ran it wit
 replacements for Atari's system and for the font program NVDI, so a few things look different
 there. Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing an oil lantern](https://youtu.be/vNAE1plgyaU) in it.
+
 ## Getting it
 
 - Version 1.63 is on a [magazine CD-ROM](https://discmaster.textfiles.com/browse/16864/LCD_01_2001.iso/updates/stcad163)

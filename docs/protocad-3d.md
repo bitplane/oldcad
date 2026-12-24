@@ -6,6 +6,8 @@ shades them. Its drawings are `.PCF` files.
 These notes are from using version 2.0, from 1994, unregistered. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of modelling chess pieces](https://youtu.be/i8P2f0zrrNc) in it.
+
 ## Getting it
 
 It was shareware, and it's on many CDs of the time. DiscMaster has

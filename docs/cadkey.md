@@ -7,6 +7,8 @@ parts, `.prt`, and pieces to place in others are patterns, `.ptn`. oldcad doesn'
 These notes are from using version 7.0.2. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing a bearing stand](https://youtu.be/Iavknt5-ZH4) in it.
+
 ## Getting it
 
 It's on a [CD-ROM image](https://discmaster.textfiles.com/browse/43408/Applications/CADKey%207.0%20Lite.zip)
