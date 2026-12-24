@@ -1,0 +1,20 @@
+CROSS,-1 , 0 
+PTNO,-1 , 0 
+ELEV,-1 , 0 
+DESC,-1 , 0 
+LINE,-1 , 0 
+CONTROL  ,-1 , 1 
+TOPO     ,-1 , 2 
+BOUNDARY ,-1 , 3 
+EASEMENT ,-1 , 4 
+STREET   ,-1 , 5 
+BUILDING ,-1 , 6 
+UTILITY  ,-1 , 7 
+NET,-1 , 8 
+CONTIC,-1 , 8 
+CONTOUR,-1 , 8 
+PenOption, 2 
+Scale, 50 
+PenTextHt, .1 
+PlotSize, 1 
+PrTextHt,-1 
