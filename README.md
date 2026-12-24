@@ -53,11 +53,14 @@ It looks like X-CAD 2000 on the screen, without the marks that it doesn't print:
   which is usually black. X-CAD 2000 uses the second for every drawing, and that hides
   some of the lines in these.
 
-## Using the programs
+## The programs
 
-There are notes on how to use the old programs themselves:
+Each picture was drawn in the old program, on an emulator, and this is how oldcad shows
+it. There are notes on how to use the programs too.
 
-- [X-CAD 2000](https://bitplane.net/dev/python/oldcad/x-cad.html) for the Amiga
+| [X-CAD 2000](https://bitplane.net/dev/python/oldcad/x-cad.html), Amiga |
+|---|
+| ![A wind pump from the front and the side, with dimensions](https://bitplane.net/dev/python/oldcad/windpump.png) |
 
 ## Limits
 
