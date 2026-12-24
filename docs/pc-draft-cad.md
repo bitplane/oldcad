@@ -70,7 +70,8 @@ One unit is 1/16 inch, until F6 E changes it. X goes right and **Y goes down**.
 | Change how far an arrow key goes | type the number |
 
 Snap holds the points of lines and shapes. It doesn't hold the points of dimensions, or
-the origins of objects, so type those with `Q`.
+the origins of objects. Press Alt-S first, which puts the cursor on the grid once, or type
+the place with `Q`.
 
 In `Q`, clear each field with Ctrl-End, and press Enter in each one or it doesn't count.
 Decimal inches (F6 U D) are easier to type than feet and fractions.
