@@ -12,7 +12,7 @@ PALETTE += ((0, 136, 0),)
 # Which dots of 16 to draw for each line style, starting from the highest bit.
 STYLES = (0xFFFF, 0xAAAA, 0xCCCC, 0xF0F0, 0xFF00, 0xF6F6, 0xFAFA, 0xFFCC)
 STYLES += (0xEAEA, 0xFCCC, 0xFFF0, 0x8888, 0xC0C0, 0xFF08, 0xF000, 0xAA00)
-ALIGN = {-1: "left", 0: "centre", 1: "right"}
+ALIGN = {-1: "left", 0: "centre"}  # anything else is right
 MARKS = {0: "plus", 1: "triangle", 2: "diamond"}
 DIMENSIONS = ("horizontal", "vertical", "linear", "point", "angular", "diametric", "radial")
 RELATIONS = {13: "children", 14: "equals", 15: "parents"}
@@ -232,7 +232,7 @@ def _shapes(entity, pen, fill):
                 width=style.width,
                 angle=style.angle,
                 slant=style.slant,
-                align=ALIGN.get(style.align, "left"),
+                align=ALIGN.get(style.align, "right"),
                 letter_spacing=style.spacing,
                 line_spacing=style.line_spacing,
                 proportional=not style.flags & 1,

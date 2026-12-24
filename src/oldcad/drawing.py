@@ -111,7 +111,7 @@ class Text(Shape):
     letter_spacing: float = 0  # in widths
     line_spacing: float = 1  # in heights
     proportional: bool = True
-    mirrored: bool = False
+    mirrored: bool = False  # upside down, over its first baseline, before it's turned
     pen: Pen = field(default_factory=Pen)
 
 
@@ -123,7 +123,7 @@ class Reference(Shape):
     position: tuple
     scale: tuple = (1, 1)
     angle: float = 0
-    mirrored: bool = False
+    mirrored: bool = False  # upside down, before it's turned
 
 
 @dataclass

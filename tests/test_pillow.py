@@ -201,7 +201,8 @@ def test_text_in_another_font():
     assert places[0, 0][0] == pytest.approx(100 - width / 2, abs=2)
     assert places[1, 0][2] == pytest.approx(100, abs=2)
     assert places[-1, 1][2] == pytest.approx(100 + 4 * 6 * 1.3 - 6 * 0.3, abs=2)
-    assert places[-1, 4][2] == pytest.approx(100, abs=2)
+    # It's upside down, below the line that it'd usually be above.
+    assert places[-1, 4] == [left, 50, right, pytest.approx(60, abs=1)]
 
 
 def test_lines_of_text():

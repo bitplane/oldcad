@@ -234,7 +234,8 @@ class _Item:
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height
-                along = ((x - start) * across + up * lean) * flip
+                along = (x - start) * across + up * lean
+                up *= flip
                 corners.append((shape.position[0] + along * cos - up * sin, shape.position[1] + along * sin + up * cos))
             parts.append(("picture", [corners], shape.pen.colour, picture))
         return parts

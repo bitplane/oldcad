@@ -174,7 +174,7 @@ def test_text():
         (5, 6), "Two\nlines", "STANDARD", 10, 6, 1, 0.5, "right", 0.25, 2, False, True
     )
     found = shape(TEXT, points(5, 6), build.text_style(align=9))
-    assert (found.text, found.align, found.proportional, found.mirrored) == ("", "left", True, False)
+    assert (found.text, found.align, found.proportional, found.mirrored) == ("", "right", True, False)
 
 
 def test_symbols_and_marks():
