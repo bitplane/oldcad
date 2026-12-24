@@ -38,3 +38,9 @@ To run the commands again, put a space at the end of each line that ends in a nu
 
 Other drawings are made by the tests themselves, with `tests/xcad/build.py`. X-CAD 2000
 was used to check how it treats files like them.
+
+## Other programs
+
+oldcad doesn't read these yet. Each folder has its own README, with what is in every file:
+
+- `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
