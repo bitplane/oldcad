@@ -32,8 +32,8 @@ trouble.
 ## The window
 
 The white part is the drawing, with 0,0 at the bottom left. The panel on the right shows where
-the pointer is, the snap that's on, and how many fonts the drawing uses. **The bottom line says
-what the program wants next.**
+the pointer is, the snap that's on, and how many fonts the drawing uses. **The strip along the
+bottom says what the program wants next.**
 
 A new drawing shows 100 units from bottom to top. A unit is whatever you like, such as a
 millimetre or a mile. The plot scale says how many go to an inch of paper, or to a centimetre if
@@ -44,7 +44,7 @@ Windows is set to metric.
 | To give | Do |
 |---|---|
 | Any place | click |
-| An exact place | right click, type X, Tab, Y, Return |
+| An exact place | right click, type X, Tab, Y, Return. Clear the old number first if it isn't highlighted |
 | By keyboard | move with the arrow keys, then Return |
 | The end of a line or arc | Options > Element Snap > End, then click near it |
 | The centre of an arc or circle | snap to Center, then click on its line |
