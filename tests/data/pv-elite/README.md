@@ -24,7 +24,7 @@ A detail's distance is counted from the lower (left) joint of the part it's on.
 | `CONES` | elli 48, shell 48 x 4, cone 48 to 24 in 3 ft, shell 24 x 4, cone 24 to 36 in 1.5 ft, elli 36 |
 | `TORICONE` | elli 48, shell 48 x 4, cone 48 to 30 in 3 ft with knuckles (large 5 and 0.625 thick, small 3 and 0.75 thick, cone length 36 in, half angle 14), shell 30 x 4, elli 30 |
 | `FLANGES` | elli 30, shell 30 x 5, two flanges back to back (1.25 ft long, outside 40, thick 3, hubs 0.5 and 0.75), flat head 0.25 ft with factor 0.3 |
-| `SKIRT` | skirt of 5 ft from 60 at the foot to 42, base ring 54 to 72 and 1.5 thick, top ring 60.5 to 72 and 1 thick at 9 in, 12 gussets 0.5 x 8; elli 42, shell 42 x 6, elli 42 |
+| `SKIRT` | skirt of 5 ft from 60 at the foot to 42, base ring 54 to 72 and 1.5 thick, top ring 60.5 to 72 and 1 thick, 9 in above the base ring, so 10.5 above zero, 12 gussets 0.5 x 8; elli 42, shell 42 x 6, elli 42 |
 
 ## Nozzles
 
@@ -34,7 +34,8 @@ A detail's distance is counted from the lower (left) joint of the part it's on.
 | `LYING` | the same, lying |
 | `NOZZMM`, `NOZZSI` | `NOZZLES` again, saved with the program set to MM and to SI |
 | `ANGLES` | elli 48, shell 48 x 12 with a 4 in nozzle at every foot from 1 on, at 30, 60, 80, 100, 120, 150, 200, 250, 280, 300 and 330 degrees |
-| `HEADNOZ` | elli 48, shell 48 x 4, elli 48. On the lower head: B0 at 0 ft, 4 in, 0 degrees; B1 at 0 ft, 2 in, 90. On the upper head: T1 at 0.25 ft, 6 in, 0 |
+| `HEADNOZ` | elli 48, shell 48 x 4, elli 48. On the lower head: B0, 4 in, 0 degrees; B1, 2 in, 90, both in the middle. On the upper head: T1, 6 in, 0 degrees, 0.25 in from the middle |
+| `HEADOFF` | the same three parts. On a head, the distance is in inches from the middle. Lower head: L18 at 18, 4 in, 0 degrees; L12 at 12, 2 in, 180. Upper head: U0 at 6, 3 in, 0; U20 at 20, 3 in, 180; U15 at 15, 2 in, 90 |
 | `CONENOZ` | elli 48, shell 48 x 3, cone 48 to 24 in 3 ft. On the cone, at 1.5 ft: C1, 4 in, 0 degrees; C2, 4 in, 180 |
 
 ## Everything else that hangs on a vessel
@@ -50,6 +51,7 @@ These vessels have an elli at each end, unless it says otherwise.
 | `PLATFORM` | shell 36 x 12. At 4 ft from 0 to 180 degrees, 500 sq in, 900 lb. At 9 ft from 90 to 360 degrees, 600 sq in, 1200 lb |
 | `PLATANG` | shell 36 x 16 with platforms at 1, 5, 9 and 13 ft, from 100 to 170, 190 to 260, 280 to 350 and 0 to 360 degrees, each 500 sq in and 900 lb |
 | `INSIDE` | three shells of 36 x 6. In the lowest: liquid from 0, 4 ft high, 60 lb a cubic foot. In the middle one: packing from 1 ft, 3.5 ft high, 25. In the upper one: four trays from 1 ft, 15 in apart, 20 lb a square foot, 2 in of liquid of 50 |
+| `HEADLIQ` | shell 48 x 4. In the lower head: liquid from -0.75 ft, 0.5 ft high, 60 lb a cubic foot. Round it: insulation from -1 ft, 1.25 ft high, 2 in thick, 8 |
 | `COVERS` | two shells of 36 x 6. On the lower: insulation from 1 ft, 4 ft high, 3 in thick, 12. In the upper: lining from 0.5 ft, 5 ft high, 2 in thick, 140 |
 | `LOADS` | shell 36 x 6. A weight of 500 lb at 2 ft. A force at 5 ft: 100, 200 and 300 in X, Y and Z, moments 40, 50 and 60 |
 

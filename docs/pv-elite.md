@@ -71,7 +71,8 @@ It needs VGA and works best with a mouse. It opens the last vessel that you work
 | Flange | outside diameter, thickness and hub |
 | Skirt | diameter at the foot, and the base ring. `Y` for the top ring opens a form with gussets too |
 
-The diameter is always the inside one. The length of a head is only its straight edge, and
+The diameter is always the inside one, and the weights in the reports are worked out that way
+too. The length of a head is only its straight edge, and
 the curve comes on top of that.
 
 ### Working on a part
@@ -107,7 +108,12 @@ picture.
 | Insulation, Lining | height, thickness, density |
 | Weight, For/Mom | a load, or forces and moments |
 
-- A detail's distance is in feet from the lower or left joint of its own part.
+- A detail's distance is in feet from the lower or left joint of its own part. If that puts it
+  outside the part, the program refuses it.
+- For a nozzle on a head, the field is an offset instead: inches from the middle of the head,
+  towards the angle. At 0 it's in the middle.
+- Liquid and insulation in a lower head start in the curve, below the joint, so their distance
+  is negative. `Full` works it out.
 - `Next` adds another of the same kind. `Full` fills the whole part with liquid, packing,
   insulation or lining.
 - An angle of 0 is at the right in a standing vessel, and on top in one that lies. 180 is
@@ -123,7 +129,6 @@ It's a simple picture:
 
 - Nozzles are drawn only at the left, right and front, whatever their angle is. 90 and
   270 look the same.
-- A nozzle on a head always sticks out of the middle of the head.
 - The wall has no thickness, and a blind flange doesn't show.
 
 ## Units
