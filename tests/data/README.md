@@ -69,3 +69,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   exports, which have the wrong layers, and HPGL plots.
 - `cadkey`: a bearing cover, a wire block and 21 smaller parts, flat and in space, and a pattern, from
   CADKEY Light 7 for DOS. With DXF and DWG exports, and pictures of the screen.
+- `designworkshop`: a bus shelter and 12 smaller models of blocks, openings, cuts, groups and copies,
+  from DesignWorkshop Lite 1.8 for Windows. With DXF, PICT and 3DMF exports.
