@@ -7,6 +7,8 @@ doesn't read them yet.
 These notes are from using DesignWorkshop Lite 1.8 for Windows, from 2000, under Wine. Things
 that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of building a bird blind](https://youtu.be/V8dBmPLzXt4) in it.
+
 ## Getting it
 
 The Lite version is freeware, and may be passed on whole, but not sold. It was on magazine
