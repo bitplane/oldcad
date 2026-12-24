@@ -61,3 +61,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   sizes, from ArCon+ 5.04 for Windows. With DXF plans, and VRML for those that are all our own.
 - `draftchoice`: a covered wagon, a garden shed, a test sheet and 27 smaller drawings, from
   DraftChoice 2.15a for DOS. With PIC, WPG and VALUE exports, and HPGL and PostScript plots.
+- `protocad-3d`: chess pieces on a board and 13 smaller drawings of solids, surfaces, holes and
+  text, from ProtoCAD 3D 2.0 for DOS. With DXF and POV exports, and HPGL plots.
