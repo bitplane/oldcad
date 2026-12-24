@@ -27,7 +27,7 @@ Put the files in a folder and run `HULLFORM`. Then press 5 and go through the se
 2. Choose metres with kilograms or tonnes, or feet with pounds or tons.
 3. Give a folder for the hulls. It asks again until you press Return by itself.
 4. Choose whether heights count upward or downward. This page has them upward.
-5. Keep 1.025, the specific gravity of sea water, or give another *(not tried)*.
+5. Keep 1.025, the specific gravity of sea water, or type 1 for fresh water.
 6. Answer Y to save the settings. Return alone means no.
 
 Everything is done with numbered menus. Type a number and press Return. Return by itself goes
@@ -125,6 +125,11 @@ to the line above.
 
 Lists of sections look like `2:8` or `1,3,5`.
 
+You need this after changing one section of a hull with many. A new transom on a boat with 12
+sections leaves a kink next to it, and a tall step in the curvature. Press S, let go of `8:11`, and
+type 1. Do the same for the height of the line, and for the keel. Then the hull runs smoothly into
+the new transom.
+
 ## Changing the whole hull
 
 | To | Under Change hull lines |
@@ -137,11 +142,16 @@ Lists of sections look like `2:8` or `1,3,5`.
 ## Looking at it
 
 Plot hull lines has a plan, side and end view, by themselves or together. It asks whether you want
-the sections, and how many diagonals, buttock lines and waterlines.
+the sections, and how many diagonals, buttock lines and waterlines. The bow is at the left. In the
+end view, the front half of the boat is at the right and the back half at the left.
 
 For a perspective view, choose 1. An azimuth of 35 and a viewing position of 90 and 300 show a small
 boat well from above. Then 10 draws it. 7, 8 and 9 turn hull lines, waterlines and sections on and
 off, and 4 leans the boat over.
+
+The viewing position is a height and a distance. For a boat of 12 ft, 14 and 22 stand close to it. To
+see how it leans, float it with some heel, then use an azimuth of 0 and a viewing position of 0 and
+60, with the waterlines on. They stay level and the boat doesn't.
 
 ## Floating it
 
@@ -152,6 +162,10 @@ Under Displacement and stability calculations:
 - **To see how much it carries at a waterline,** set that with 6 and choose 8. This replaces the
   weight and the centre of mass with the ones it finds.
 
+Work out the middle of the weight yourself, from where people sit. Then try them in other seats: on a
+boat of 12 ft with one person on the back seat, moving the rower 2 ft forward took the pitch from 2.4
+to 0.7 degrees. With some heel set by 1, the righting moment tells you how hard the boat pushes back.
+
 A box of 4 x 1 m that's 0.2 m deep in the water gave 0.8 m³ and 820 kg, as it should.
 
 ## Files
@@ -159,7 +173,7 @@ A box of 4 x 1 m that's 0.2 m deep in the water gave 0.8 m³ and 820 kg, as it s
 | To | Do |
 |---|---|
 | Save or open a hull | Hull data, 2 or 1 |
-| Write measurements for a builder | Hull data, 5. It's a text file with points along every section |
+| Write measurements for a builder | Hull data, 5. It's a text file with points along every section, in feet and inches if you work in feet |
 | Write half widths at several depths | Hull data, 4. Press Return once more after the last question, then give the name |
 | Save a plot as HPGL | in the configuration, choose 9, Hewlett-Packard, and 11 for a file name. Then draw. Change back to VGA afterwards |
 
@@ -168,7 +182,9 @@ Epson, IBM and C. Itoh printers and the Tektronix 4010 work in the same way. The
 ## Traps
 
 - Return at the main menu means exit. It asks first, but doesn't tell you that the hull isn't saved.
-- Heel and pitch stay when you open another hull. Set them back to 0 before floating it.
+- Heel and pitch stay when you open another hull. Set them back to 0 before floating it,
+  and before a drawing or a plot, or the water is drawn at a slant. They change nothing in the hull or
+  its offsets.
 - A corner exactly on the waterline can give a wrong displacement. Try again with the waterline a
   little higher.
 - The name of a plot file can only have 12 letters, with its folder. The rest is cut off without a
