@@ -142,6 +142,9 @@ Drawing and deleting leave dots, gaps and ghosts of old lines behind. Redraw cle
 File > Save As and Ctrl+S write a `.dwg`, and that's the only kind there is. There's no DXF.
 The drawing keeps its plot scale and its view.
 
+The first time, use Save As, and type the whole name, such as `boat.dwg`. Save and Ctrl+S do
+nothing until the drawing has a name.
+
 File > Plot prints at the plot scale, or fits the view to the page. The view's bottom left corner
 goes in the page's corner *(not tried, as no printer was set up)*.
 
@@ -149,6 +152,10 @@ goes in the page's corner *(not tried, as no printer was set up)*.
 
 - **Saving makes it forget the font.** New text then comes out in a plain fixed one, whatever
   size you set, so choose the font again after each save. A new drawing starts that way too.
+- Save As doesn't add `.dwg` to the name, and the Open box looks for `*.DWG`. Type the ending yourself.
+- Ctrl+S on a drawing without a name does nothing, and doesn't say so.
+- The snap box stays the same size on the screen. When you're zoomed in, click closer to the point,
+  or the snap misses it.
 - Tab starts a circle, as it's the same as Ctrl+I to the program.
 - An arc drawn clockwise goes the long way round.
 - Lines carry on from the last end. Press Ctrl+L again to start somewhere else.
