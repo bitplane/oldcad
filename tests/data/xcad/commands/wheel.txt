@@ -1,0 +1,8 @@
+# the wheel of windpump.xdr by itself: a hub, two rims, and a blade and a spoke copied round
+define sheet iso A3
+draw circle radius 5:x 90 y 215
+draw circle radius 25:x 90 y 215
+draw circle radius 50:x 90 y 215
+draw string:x 85 y 240 x 80 y 275 x 100 y 275 x 95 y 240 x 85 y 240
+draw line:x 90 y 220 x 90 y 240
+rotate entity copy angle 30 ntimes 11:x 90 y 275 x 90 y 230 :x 90 y 215

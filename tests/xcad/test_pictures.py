@@ -23,6 +23,7 @@ PRINTED = {
     "viewports": 0.1,
     "dimensions": 1,
     "labels": 0.5,
+    "windpump": 3.5,  # has no blank rows, so it's all one block and only fits to the nearest pixel
 }
 # The same, in what it showed on the screen, where there are half as many rows.
 SCREEN = {
@@ -41,6 +42,7 @@ SCREEN = {
     "dimensions": 0.5,
     "labels": 0.5,
     "small": 0.5,
+    "windpump": 0.5,
 }
 # The same, in drawings saved without strokes. There are more in the ones that need X-CAD's letters.
 PLAIN = {"softfonts": 0.5, "curves": 0.1, "fills": 0.5}

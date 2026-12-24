@@ -9,6 +9,32 @@ has the commands that drew them.
   inch, with a pixel for each dot. It sometimes leaves out a blank row between things.
 - `xcad/screen`: what X-CAD shows for each one, from its own `plot iff`, cut down to the
   sheet. Its pixels are about twice as tall as they are wide.
+- `xcad/other`: files that oldcad doesn't read yet.
+
+`windpump.xdr` is a whole drawing instead of a list of features: a wind pump from the front
+and the side on an A3 sheet, in three layers, with circles, joined-up lines, hatching,
+dimensions and text. Most of its positions were clicked, with `gridon `.
+`commands/windpump.txt` has the same positions as numbers, and X-CAD draws the same shapes
+from it, though the edges of the hatched areas run the other way. `wheel.xdr`
+is its wheel, saved on the way.
+
+In `xcad/other`:
+
+- `windpump.dxf`: `windpump.xdr`, from `output dxf`. X-CAD reads it back onto an A3 sheet,
+  but all in black. The flat part has no other formats, only pictures and plots.
+- `windpump.x3d`: a wire model of the same wind pump, from the 3D part's `save drawing`.
+  The wheel in it is `wheel.xdr`, from `add xcad`. The 3D part has no other formats that
+  hold wire models.
+- `windpump-3d.txt`: commands that make the same model, for `execute file`. The footing is
+  drawn first here, so that `all` picks it. It was picked with a click when the model was
+  made.
+- `windpump-3d.png`: the model in the 3D part, from `save iff`, cut down to its window. The
+  view is `rotate display x -15 y 30`, `set perspective on` and `zoom scale absolute 1.35`.
+
+All of these were saved by X-CAD 2000 release 3.1, and opened in it again.
+
+To run the commands again, put a space at the end of each line that ends in a number or
+`all`. X-CAD needs it to finish the word.
 
 Other drawings are made by the tests themselves, with `tests/xcad/build.py`. X-CAD 2000
 was used to check how it treats files like them.

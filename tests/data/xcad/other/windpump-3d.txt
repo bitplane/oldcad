@@ -1,0 +1,25 @@
+rotate display x -15 y 30
+
+draw string closed colour 10
+xyz 35 -100 35 xyz 55 -100 35 xyz 55 -100 55 xyz 35 -100 55
+project entity colour 10
+all
+xyz 0 0 0 xyz 0 -10 0
+draw line colour 5
+xyz 45 -100 45 xyz 12 65 12
+draw line colour 3
+xyz -45 -100 45 xyz 30 -25 30 xyz -30 -25 30 xyz 20 25 20 xyz -20 25 20 xyz 12 65 12 xyz -12 65 12
+rotate copy copies 3
+90 xyz 0 0 0 xyz 0 100 0 all
+add xcad norequesters
+drawings:wheel.xdr
+xyz -90 140 25
+draw line colour 2
+xyz 0 75 25 xyz 0 75 -70
+draw line colour 2
+xyz 0 65 0 xyz 0 75 0
+draw string closed colour 2
+xyz 0 80 -70 xyz 0 100 -110 xyz 0 50 -110 xyz 0 70 -70
+save drawing norequesters name
+drawings:windpump.x3d
+
