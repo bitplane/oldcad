@@ -1,0 +1,22 @@
+# text of every size, width, angle, slant, spacing, pen and justification, and every character of the standard font
+define sheet iso A4
+draw text text "Aa Bg 123":x 15 y 195
+draw text parameters height 6 text "Aa Bg 123":x 15 y 179
+draw text parameters height 6 width 3 text "Aa Bg 123":x 15 y 163
+draw text parameters height 6 angle 15 text "Aa Bg 123":x 15 y 147
+draw text parameters height 6 slant 20 text "Aa Bg 123":x 15 y 131
+draw text parameters height 6 slant -20 text "Aa Bg 123":x 115 y 195
+draw text parameters height 6 spacing uniform 2 text "Aa Bg 123":x 115 y 179
+draw text parameters height 6 spacing uniform text "Aa Bg 123":x 115 y 163
+draw text parameters height 6 spacing proportional 1.6 text "Aa Bg 123":x 115 y 147
+draw text parameters height 6 width 9 text "Aa Bg 123":x 115 y 131
+draw text parameters height 5 justify left text "Just left":x 255 y 190
+draw text parameters height 5 justify centre text "Just centre":x 255 y 178
+draw text parameters height 5 justify right text "Just right":x 255 y 166
+draw cpoint:x 255 y 190 x 255 y 178 x 255 y 166
+draw text parameters height 8 font style 0 weight 3 text "Pen 0":x 215 y 145
+draw text parameters height 8 font style 1 text "Pen 1":x 215 y 131
+draw text parameters height 8 font style 4 weight 2 text "Pen 2":x 215 y 117
+draw text parameters height 8 angle 90 text "Up":x 20 y 80
+draw text parameters height 8 angle 180 text "Over":x 70 y 90
+draw text parameters height 8 angle 270 text "Down":x 80 y 110

@@ -1,0 +1,235 @@
+"""Turns curves into lines, and finds where dashes and hatching go."""
+
+import itertools
+import math
+
+MOST_STEPS = 2000  # in a curve: only a damaged file needs more
+MOST_SPLINE_STEPS = 200000
+
+
+def turn_steps(radius, angle, tolerance):
+    """How many straight lines to use for part of a circle, to stay within a tolerance of it."""
+    steps = max(abs(angle) / (math.pi / 2), abs(angle) * math.sqrt(radius / (8 * tolerance)))
+    return min(MOST_STEPS, max(1, math.ceil(steps)))
+
+
+def flatten_ellipse(centre, radii, angle, start, end, tolerance):
+    """Part of an ellipse, which is clockwise if the end is less than the start."""
+    turn = max(-math.tau, min(math.tau, end - start))
+    steps = turn_steps(max(map(abs, radii)), turn, tolerance)
+    cos, sin = math.cos(angle), math.sin(angle)
+    points = []
+    for step in range(steps + 1):
+        at = start + turn * step / steps
+        x, y = radii[0] * math.cos(at), radii[1] * math.sin(at)
+        points.append((centre[0] + x * cos - y * sin, centre[1] + x * sin + y * cos))
+    return points
+
+
+def _circle(a, b, c):
+    """The middle of the circle through three points, or None if they're in a line."""
+    bx, by, cx, cy = b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]
+    cross = 2 * (bx * cy - by * cx)
+    if abs(cross) <= 1e-9 * (math.hypot(bx, by) * math.hypot(cx, cy)):
+        return None
+    b2, c2 = bx * bx + by * by, cx * cx + cy * cy
+    return a[0] + (cy * b2 - by * c2) / cross, a[1] + (bx * c2 - cx * b2) / cross
+
+
+class _Way:
+    """The way from a to b on the circle that also goes through a third point, which isn't between them."""
+
+    def __init__(self, a, b, third):
+        self.a, self.b = a, b
+        self.centre = _circle(a, b, third) if third else None
+        self.turn, self.length = 0, math.dist(a, b)
+        if self.centre:
+            self.radius = math.dist(self.centre, a)
+            self.start, end, other = (math.atan2(p[1] - self.centre[1], p[0] - self.centre[0]) for p in (a, b, third))
+            self.turn = (end - self.start) % math.tau
+            if (other - self.start) % math.tau < self.turn:
+                self.turn -= math.tau
+            self.length = self.radius * abs(self.turn)
+
+    def at(self, part):
+        if self.centre is None:
+            return tuple(a + (b - a) * part for a, b in zip(self.a, self.b, strict=True))
+        angle = self.start + self.turn * part
+        return self.centre[0] + self.radius * math.cos(angle), self.centre[1] + self.radius * math.sin(angle)
+
+
+def flatten_spline(points, closed, tolerance):
+    """The curve through some points, where each part goes evenly from one circle to the next.
+
+    The first circle is through the points at each end and the one before, and the second
+    is through them and the one after. If there isn't one, it's a straight line instead.
+    """
+    curve = [points[0]]
+    last = len(points) - 1
+    most = max(1, min(MOST_STEPS, MOST_SPLINE_STEPS // len(points)))
+    for place in range(last):
+        a, b = points[place], points[place + 1]
+        # A closed one ends where it starts, so the point at the join is there twice.
+        before = points[place - 1] if place else points[-2] if closed else None
+        after = points[place + 2] if place + 2 <= last else points[1] if closed else None
+        ways = _Way(a, b, before), _Way(a, b, after)
+        # How sharply it bends, at most: each circle's own bend, and going from one to the other.
+        bend = max(way.length * abs(way.turn) for way in ways)
+        if ways[0].centre != ways[1].centre:
+            bend += 2 * (ways[0].length + ways[1].length)
+        steps = min(most, max(1, math.ceil(math.sqrt(bend / (8 * tolerance)))))
+        for step in range(1, steps + 1):
+            part = step / steps
+            curve.append(tuple(p + (q - p) * part for p, q in zip(*(way.at(part) for way in ways), strict=True)))
+    return curve
+
+
+def follows(points, curve, tolerance):
+    """Whether points are all on a curve, in order and from end to end."""
+    if math.dist(points[0], curve[0]) > tolerance or math.dist(points[-1], curve[-1]) > tolerance:
+        return False
+    place = 0
+    for point in points:
+        # Look along from the last one, which was on or before this one.
+        while _distance(point, curve[place], curve[place + 1]) > tolerance:
+            place += 1
+            if place == len(curve) - 1:
+                return False
+    return True
+
+
+def _distance(point, a, b):
+    """How far a point is from the nearest part of a straight line."""
+    x, y = b[0] - a[0], b[1] - a[1]
+    size = x * x + y * y
+    part = ((point[0] - a[0]) * x + (point[1] - a[1]) * y) / size if size else 0
+    part = max(0, min(1, part))
+    return math.hypot(point[0] - a[0] - x * part, point[1] - a[1] - y * part)
+
+
+def split_dashes(lines, pattern, most):
+    """Cut lines into dashes, given the lengths of the dashes and gaps in turn. They're left whole if it's too many."""
+    total = sum(math.dist(a, b) for points in lines for a, b in itertools.pairwise(points))
+    repeat = sum(pattern)
+    if not repeat > 0 or total * len(pattern) / repeat > most:
+        return lines
+    return [dash for points in lines for dash in _dashes(points, pattern)]
+
+
+def _dashes(points, pattern):
+    dash = [points[0]]
+    place, left = 0, pattern[0]
+    for a, b in itertools.pairwise(points):
+        length = math.dist(a, b)
+        done = 0
+        while length - done > left:
+            done += left
+            point = tuple(p + (q - p) * done / length for p, q in zip(a, b, strict=True))
+            if place % 2 == 0:
+                yield [*dash, point]
+            dash = [point]
+            place = (place + 1) % len(pattern)
+            left = pattern[place]
+        left -= length - done
+        dash.append(b)
+    if place % 2 == 0:
+        yield dash
+
+
+def hatch_lines(boundaries, spacing, angle, most):
+    """Lines across an area, measured from its lowest corner when it's turned so that they're level.
+
+    There aren't any if there'd be too many, or too many corners to look at for each.
+    """
+    cos, sin = math.cos(angle), math.sin(angle)
+    turned = [[(x * cos + y * sin, y * cos - x * sin) for x, y in points] for points in boundaries]
+    heights = [y for points in turned for _, y in points]
+    if not spacing > 0 or (max(heights) - min(heights)) / spacing * max(100, len(heights)) > most:
+        return []
+    lines = []
+    for number in range(1, int((max(heights) - min(heights)) / spacing) + 1):
+        y = min(heights) + number * spacing
+        crossings = []
+        for points in turned:
+            for (ax, ay), (bx, by) in zip(points, [*points[1:], points[0]], strict=True):
+                if (ay <= y) != (by <= y):
+                    crossings.append(ax + (bx - ax) * (y - ay) / (by - ay))
+        crossings.sort()
+        lines += [
+            [(x * cos - y * sin, x * sin + y * cos) for x in pair]
+            for pair in zip(crossings[::2], crossings[1::2], strict=True)
+        ]
+    return lines
+
+
+def _offset(points, distance):
+    """A line to the left of another one, with sharp corners."""
+    ways = []
+    for a, b in itertools.pairwise(points):
+        length = math.dist(a, b)
+        ways.append(((a[1] - b[1]) / length, (b[0] - a[0]) / length))
+    moved = []
+    for (x, y), before, after in zip(points, [ways[0], *ways], [*ways, ways[-1]], strict=True):
+        across = before[0] + after[0], before[1] + after[1]
+        size = across[0] ** 2 + across[1] ** 2
+        # A corner that turns back on itself would stick out forever.
+        reach = 2 * distance / size if size > 0.1 else distance
+        moved.append((x + across[0] * reach, y + across[1] * reach))
+    return moved
+
+
+def widen(points, width):
+    """The boundary of a wide line, with square ends. They aren't joined if they meet, as X-CAD's aren't."""
+    points = [p for p, q in zip(points, [None, *points]) if p != q]
+    if len(points) < 2:
+        return []
+    left, right = _offset(points, width / 2), _offset(points, -width / 2)
+    return [*left, *reversed(right), left[0]]
+
+
+def _cross(a, b, axis, edge):
+    part = (edge - a[axis]) / (b[axis] - a[axis])
+    other = a[1 - axis] + (b[1 - axis] - a[1 - axis]) * part
+    return (edge, other) if axis == 0 else (other, edge)
+
+
+def _edges(box):
+    left, top, right, bottom = box
+    return (0, left, 1), (1, top, 1), (0, right, -1), (1, bottom, -1)
+
+
+def clip_area(points, box):
+    """The part of an area that's in a box."""
+    for axis, edge, side in _edges(box):
+        kept = []
+        for a, b in zip([points[-1], *points[:-1]] if points else [], points, strict=True):
+            a_in, b_in = (a[axis] - edge) * side >= 0, (b[axis] - edge) * side >= 0
+            if a_in != b_in:
+                kept.append(_cross(a, b, axis, edge))
+            if b_in:
+                kept.append(b)
+        points = kept
+    return points
+
+
+def clip_line(points, box):
+    """The parts of a line that are in a box."""
+    runs, run = [], []
+    for a, b in itertools.pairwise(points):
+        for axis, edge, side in _edges(box):
+            a_in, b_in = (a[axis] - edge) * side >= 0, (b[axis] - edge) * side >= 0
+            if not a_in and not b_in:
+                a = None
+                break
+            if not a_in:
+                a = _cross(a, b, axis, edge)
+            elif not b_in:
+                b = _cross(a, b, axis, edge)
+        if a is None:
+            continue
+        if run and run[-1] == a:
+            run.append(b)
+        else:
+            run = [a, b]
+            runs.append(run)
+    return runs

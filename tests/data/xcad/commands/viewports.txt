@@ -1,0 +1,26 @@
+# viewports with their own units, scale, size and origin, one closed again, and objects that reach across their edges
+define sheet iso A4
+draw line:x 5 y 5 x 290 y 200
+define viewport name PLAN scale 10 units metres:x 20 y 20 x 120 y 90
+select viewport viewport PLAN
+draw circle diameter 0.3:x 0.4 y 0.4
+draw line:x 0 y 0 x 0.9 y 0.6
+draw text parameters height 0.1 text "Metres":x 0.1 y 0.55
+draw line font width 0.05 filled:x 0.6 y 0.1 x 0.95 y 0.1
+select viewport sheet
+define viewport name DETAIL scale 0.5 units inches origin:x 150 y 20 x 280 y 90 :x 200 y 50
+select viewport viewport DETAIL
+draw circle diameter 0.4:x 0.5 y 0.3
+draw line:x 0 y 0 x 1 y 0.6
+draw dimension type horizontal:x 0.1 y 0.2 x 1.1 y 0.2 x 0.6 y 0.5
+select viewport sheet
+define viewport name GONE scale 1 units millimetres:x 20 y 110 x 120 y 180
+select viewport viewport GONE
+draw circle diameter 40:x 50 y 35
+draw polygon:x 10 y 10 x 20 y 10 x 20 y 20
+select viewport sheet
+define viewport name CLOSED scale 2 units centimetres:x 150 y 110 x 280 y 180
+select viewport viewport CLOSED
+draw ellipse majordiam 10 minordiam 5:x 12 y 6
+select viewport sheet
+delete viewport viewport GONE

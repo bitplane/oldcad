@@ -1,0 +1,5 @@
+# an upright A3 sheet
+define sheet iso A3 vertical
+draw line rectangle:x 10 y 10 x 287 y 410
+draw text parameters height 20 text "Upright":x 40 y 200
+draw line:x 10 y 10 x 287 y 410

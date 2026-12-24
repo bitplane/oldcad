@@ -1,0 +1,29 @@
+# lines with a width, filled or not, and dashes with their own lengths, on lines, strings, circles and a spline
+define sheet iso A4
+draw line font width 3:x 15 y 195 x 100 y 200
+draw line font width 3 filled:x 15 y 187 x 100 y 192
+draw line font width 0.5 filled:x 15 y 179 x 100 y 184
+draw line font spacing 5,2:x 15 y 171 x 100 y 176
+draw line font spacing 5,2,1,2:x 15 y 163 x 100 y 168
+draw line font spacing 0,3:x 15 y 155 x 100 y 160
+draw line font width 2 spacing 8,3:x 15 y 147 x 100 y 152
+draw line font width 2 filled spacing 8,3,2,3:x 15 y 139 x 100 y 144
+draw line font spacing 1,2,3,4,5,6,7,8,9,10,11,12:x 15 y 131 x 100 y 136
+draw line font style 3 width 4:x 15 y 123 x 100 y 128
+draw line font style 3 weight 2 width 4 filled:x 15 y 115 x 100 y 120
+draw string font width 4:x 115 y 150 x 125 y 195 x 135 y 150 x 145 y 195
+draw string font width 4 filled:x 155 y 150 x 165 y 195 x 175 y 150 x 185 y 195
+draw string font spacing 6,3:x 195 y 150 x 205 y 195 x 215 y 150 x 225 y 195
+draw string font width 3 filled spacing 9,4:x 235 y 150 x 245 y 195 x 255 y 150 x 265 y 195
+draw string closed font width 4:x 20 y 60 x 50 y 60 x 35 y 95
+draw string closed font width 4 filled:x 65 y 60 x 95 y 60 x 80 y 95
+draw string closed font spacing 6,3:x 110 y 60 x 140 y 60 x 125 y 95
+draw string rectangle font width 4:x 155 y 60 x 185 y 95
+draw string rectangle font width 4 filled:x 200 y 60 x 230 y 95
+draw string rectangle font width 2 filled spacing 6,3:x 245 y 60 x 275 y 95
+draw circle diameter 36 font width 4:x 30 y 28
+draw circle diameter 36 font width 4 filled:x 75 y 28
+draw circle diameter 36 font spacing 6,3:x 120 y 28
+draw circle diameter 36 font width 3 filled spacing 6,3:x 165 y 28
+draw circle diameter 36 font style 5 weight 3:x 210 y 28
+draw spline font width 3 filled:x 240 y 10 x 250 y 50 x 265 y 10 x 285 y 50

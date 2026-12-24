@@ -1,0 +1,33 @@
+# every line style (0-15) and weight (1-5) of the plain pen, chains of lines, a rectangle, lines by length and angle
+define sheet iso A4
+draw line font style 0:x 15 y 200 x 135 y 200
+draw line font style 1:x 15 y 193 x 135 y 193
+draw line font style 2:x 15 y 186 x 135 y 186
+draw line font style 3:x 15 y 179 x 135 y 179
+draw line font style 4:x 15 y 172 x 135 y 172
+draw line font style 5:x 15 y 165 x 135 y 165
+draw line font style 6:x 15 y 158 x 135 y 158
+draw line font style 7:x 15 y 151 x 135 y 151
+draw line font style 8:x 15 y 144 x 135 y 144
+draw line font style 9:x 15 y 137 x 135 y 137
+draw line font style 10:x 15 y 130 x 135 y 130
+draw line font style 11:x 15 y 123 x 135 y 123
+draw line font style 12:x 15 y 116 x 135 y 116
+draw line font style 13:x 15 y 109 x 135 y 109
+draw line font style 14:x 15 y 102 x 135 y 102
+draw line font style 15:x 15 y 95 x 135 y 95
+draw line font style 0 weight 1:x 150 y 195 x 200 y 190
+draw line font style 0 weight 2:x 150 y 185 x 200 y 180
+draw line font style 0 weight 3:x 150 y 175 x 200 y 170
+draw line font style 0 weight 4:x 150 y 165 x 200 y 160
+draw line font style 0 weight 5:x 150 y 155 x 200 y 150
+draw line font style 2 weight 1:x 150 y 130 x 200 y 125
+draw line font style 2 weight 2:x 150 y 120 x 200 y 115
+draw line font style 2 weight 3:x 150 y 110 x 200 y 105
+draw line font style 2 weight 4:x 150 y 100 x 200 y 95
+draw line font style 2 weight 5:x 150 y 90 x 200 y 85
+draw line:x 220 y 20 x 220 y 200 :x 230 y 20 x 280 y 200
+draw line:x 210 y 30 x 215 y 90 x 205 y 120 x 210 y 150
+draw line rectangle:x 20 y 20 x 60 y 60
+draw line length 30 angle 60:x 80 y 20
+draw line length 25:x 110 y 20 x 120 y 40

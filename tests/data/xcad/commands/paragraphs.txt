@@ -1,0 +1,24 @@
+# text of several lines with each justification, line spacing, and text fitted into a rectangle
+define sheet iso A4
+draw text parameters height 6 justify left text "One
+Two words
+Three":x 20 y 190
+draw text parameters height 6 justify centre text "One
+Two words
+Three":x 110 y 190
+draw text parameters height 6 justify right text "One
+Two words
+Three":x 180 y 190
+draw text parameters height 6 linespacing 2.5 text "Far
+Apart":x 200 y 190
+draw text parameters height 6 angle 30 text "Up
+Hill
+Both ways":x 30 y 110
+draw text parameters height 6 slant 20 angle 90 text "On
+Side":x 120 y 100
+draw line rectangle:x 150 y 80 x 250 y 120
+draw text rectangle text "Fitted":x 150 y 80 x 250 y 120
+draw line rectangle:x 150 y 20 x 170 y 70
+draw text rectangle text "Two
+Lines":x 150 y 20 x 170 y 70
+draw text text " Lead  and  gap ":x 20 y 40

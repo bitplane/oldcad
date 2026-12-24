@@ -1,0 +1,17 @@
+# arrows and labels with every arrowhead
+define sheet iso A3
+draw arrow:x 80 y 210 x 100 y 255
+draw arrow arrowhead filled:x 118 y 210 x 138 y 255
+draw arrow arrowhead open:x 156 y 210 x 176 y 255
+draw arrow arrowhead closed:x 194 y 210 x 214 y 255
+draw arrow arrowhead filled length 8:x 232 y 210 x 252 y 255
+draw arrow arrowhead filled length 8 ratio 0.8:x 270 y 210 x 290 y 255
+draw arrow arrowhead open length 8 extension on:x 308 y 210 x 328 y 255
+draw label text "Label 0":x 80 y 140 x 95 y 180
+draw label arrowhead filled text "Label 1":x 125 y 140 x 140 y 180
+draw label arrowhead open length 6 text "Label 2":x 170 y 140 x 185 y 180
+draw label position horizontal text "Label 3":x 215 y 140 x 230 y 180
+draw label position align text "Label 4":x 260 y 140 x 275 y 180
+draw label parameters height 6 slant 10 text "Label 5":x 305 y 140 x 320 y 180
+draw arrow:x 80 y 80 x 120 y 110 x 160 y 80 x 200 y 110
+draw label text "Bent":x 220 y 80 x 260 y 110 x 300 y 110

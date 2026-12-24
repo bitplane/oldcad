@@ -1,0 +1,17 @@
+# filled polygons with holes, crossings and islands, and hatching at several angles, spacings and line fonts
+define sheet iso A4
+draw polygon:x 10 y 10 x 60 y 10 x 60 y 60 x 10 y 60
+draw polygon:x 70 y 10 x 120 y 10 x 120 y 60 x 70 y 60 :x 80 y 20 x 110 y 20 x 110 y 50 x 80 y 50
+draw polygon:x 130 y 10 x 180 y 10 x 180 y 60 x 130 y 60 :x 135 y 15 x 175 y 15 x 175 y 55 x 135 y 55 :x 145 y 25 x 165 y 25 x 165 y 45 x 145 y 45
+draw polygon:x 190 y 10 x 240 y 60 x 240 y 10 x 190 y 60
+draw polygon:x 250 y 10 x 260 y 10 x 260 y 60 x 250 y 60 :x 270 y 10 x 280 y 10 x 280 y 60 x 270 y 60
+draw polygon:x 35 y 130 x 48 y 92 x 16 y 116 x 54 y 116 x 22 y 92
+draw xhatch distance 4 angle 30:x 70 y 80 x 120 y 80 x 120 y 130 x 70 y 130
+draw xhatch distance 3 angle 45:x 130 y 80 x 180 y 80 x 180 y 130 x 130 y 130 :x 140 y 90 x 170 y 90 x 170 y 120 x 140 y 120
+draw xhatch distance 5 angle 0:x 190 y 80 x 240 y 80 x 215 y 130
+draw xhatch distance 5 angle 90:x 250 y 80 x 285 y 80 x 285 y 130 x 250 y 130
+draw xhatch distance 5 angle 135 font style 3:x 10 y 150 x 60 y 150 x 60 y 200 x 10 y 200
+draw xhatch distance 6 angle 45 font width 1.5 filled:x 70 y 150 x 120 y 150 x 120 y 200 x 70 y 200
+draw xhatch distance 6 angle 45 font spacing 6,2:x 130 y 150 x 180 y 150 x 180 y 200 x 130 y 200
+draw xhatch distance 4 angle 20:x 215 y 200 x 230 y 155 x 193 y 183 x 237 y 183 x 200 y 155
+draw xhatch distance 8 angle 60 font weight 3:x 250 y 150 x 285 y 150 x 285 y 200 x 250 y 200

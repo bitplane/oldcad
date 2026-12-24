@@ -1,0 +1,19 @@
+# a symbol of a circle, a line, a filled polygon and text, put down plain, scaled, turned, mirrored, on another layer, and taken apart
+define sheet iso A4
+draw circle diameter 20:x 30 y 170
+draw line:x 30 y 170 x 45 y 185
+draw polygon:x 20 y 150 x 40 y 150 x 30 y 158
+draw text parameters height 5 text "Sy":x 26 y 186
+define symbol name mark :x 40 y 170 x 45 y 185 x 20 y 150 x 26 y 186 :x 30 y 170
+draw symbol name mark :x 80 y 170
+draw symbol name mark parameters scale 0.5:x 110 y 170
+draw symbol name mark parameters scale 1.5:x 150 y 170
+draw symbol name mark parameters angle 45:x 200 y 170
+draw symbol name mark parameters mirrorx:x 30 y 100
+draw symbol name mark parameters mirrory:x 80 y 100
+draw symbol name mark parameters mirrorx angle 30:x 130 y 100
+draw symbol name mark layer 3 :x 180 y 100
+draw symbol name mark parameters scale 1.2 angle 120 abslayer:x 230 y 100
+draw symbol name mark explode :x 30 y 40
+draw symbol name mark explode parameters angle 90 scale 0.8:x 80 y 40
+draw symbol name mark :x 130 y 40 x 180 y 40 x 230 y 40

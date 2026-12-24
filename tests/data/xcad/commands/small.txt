@@ -1,0 +1,4 @@
+# a tiny sheet, one kilometre wide units
+define sheet custom width 2 height 1 units kilometres
+draw line:x 0 y 0 x 2 y 1
+draw circle diameter 0.5:x 1 y 0.5

@@ -1,0 +1,7 @@
+# a sheet of 11 by 8.5 inches
+define sheet custom width 11 height 8.5 units inches
+draw line rectangle:x 0.5 y 0.5 x 10.5 y 8
+draw circle diameter 3:x 5.5 y 4.25
+draw line font width 0.1 filled:x 1 y 1 x 10 y 1
+draw dimension type horizontal:x 1 y 2 x 4 y 2 x 2 y 3
+draw text parameters height 0.4 text "Inches":x 1 y 7

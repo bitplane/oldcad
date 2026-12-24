@@ -2,6 +2,66 @@
 
 A Python library that reads drawings from old CAD programs.
 
-It doesn't read anything yet. The first program will be X-CAD, for the Amiga.
-What's known about its formats is being collected in
+It reads one program's so far: 2D drawings (`.xdr`) from X-CAD, for the Amiga. That
+covers X-CAD Designer, X-CAD Professional and X-CAD 2000. Models from X-CAD's 3D
+programs are in another format, which it doesn't read.
+
+```python
+import oldcad
+
+drawing = oldcad.read("plan.xdr")
+print(drawing.sheet.size, drawing.sheet.unit)
+for item in drawing.objects:
+    print(item.kind, drawing.layers[item.layer].name, item.shapes)
+```
+
+Curves stay as curves, text stays as text, and everything has its real coordinates,
+in the units that it was drawn in. The shapes are described in `oldcad.drawing`, and
+`item.source` has X-CAD's own version of an object, for anything that they leave out.
+
+X-CAD also keeps the lines that it drew for each object, which are in `item.drawn`.
+That's how text and symbols look right without X-CAD's fonts and symbol files. Use
+`item.picture` for whichever is best to draw from: the real shapes when they give the
+same picture as those lines, and the lines when they don't.
+
+## Pictures
+
+```bash
+pip install oldcad[pillow]
+```
+
+```python
+import oldcad.pillow  # registers the formats with Pillow
+from PIL import Image
+
+with Image.open("plan.xdr") as image:
+    image.load(size=(1600, 1200))
+    image.save("plan.png")
+```
+
+Leave out `load()` to draw at 72 DPI, or use `load(dpi=300)`. Sheets can be anything
+from a few millimetres to a few miles, so ones that would be tiny or huge at 72 DPI
+open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing`.
+
+It looks like X-CAD 2000 on the screen, without the marks that it doesn't print:
+
+- Every layer is shown, as X-CAD shows them all again when it opens a drawing.
+  `drawing.layers[1].was_visible` says if one was showing when it was saved.
+- A line's weight is in dots, whatever size the drawing is. Here, a dot is a pixel at
+  the size that the drawing opens at, and it grows from there.
+- Drawings from X-CAD Professional use the first of their colours as the background,
+  which is usually black. X-CAD 2000 uses the second for every drawing, and that hides
+  some of the lines in these.
+
+## Limits
+
+- `Image.save()` can't write these, as the format holds shapes and not pixels.
+- X-CAD can save drawings without the lines that it drew. Those have their text in
+  Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
+  drawing. Whatever's affected is listed in `image.info["missing"]`.
+- Damaged drawings raise `oldcad.FormatError`. To see what can be read of one that's
+  cut short, use `oldcad.read(path, tolerant=True)`, or set Pillow's
+  `ImageFile.LOAD_TRUNCATED_IMAGES`.
+
+What's known about the format is in
 [bitplane/formats](https://github.com/bitplane/formats/blob/master/formats/x/x-cad.md).

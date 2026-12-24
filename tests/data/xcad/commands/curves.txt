@@ -1,0 +1,25 @@
+# circles, arcs, ellipses, splines and fillets, made every way the program offers
+define sheet iso A4
+draw circle diameter 40:x 30 y 30
+draw circle radius 10:x 30 y 30
+draw circle:x 60 y 20 x 80 y 20 x 70 y 40
+draw arc radius 20 startang 10 endang 250:x 110 y 30
+draw arc radius 20 startang 300 endang 45:x 150 y 30
+draw arc:x 180 y 20 x 200 y 40 x 220 y 20
+draw arc:x 230 y 40 x 250 y 20 x 270 y 40
+draw ellipse majordiam 60 minordiam 30:x 40 y 80
+draw ellipse majordiam 60 minordiam 30 rotate 20:x 110 y 80
+draw ellipse majordiam 60 minordiam 30 startang 30 endang 200:x 180 y 80
+draw ellipse majordiam 60 minordiam 20 startang 300 endang 90 rotate 45:x 245 y 80
+draw ellipse majordiam 20 minordiam 60:x 280 y 80
+draw spline:x 10 y 120 x 20 y 160 x 40 y 120 x 60 y 160
+draw spline closed:x 75 y 120 x 105 y 120 x 105 y 160 x 75 y 160
+draw spline:x 120 y 120 x 150 y 160
+draw spline:x 160 y 120 x 175 y 160 x 190 y 120
+draw spline:x 200 y 120 x 210 y 120 x 220 y 160 x 220 y 160 x 250 y 120 x 280 y 160 x 285 y 125
+draw spline font style 4 weight 2:x 10 y 170 x 60 y 205 x 120 y 165 x 180 y 205
+draw line:x 200 y 170 x 240 y 170 :x 200 y 170 x 200 y 205
+draw fillet radius 15:x 230 y 170 x 200 y 195
+draw line:x 250 y 170 x 285 y 170 :x 250 y 170 x 250 y 205
+draw fillet radius 15 notrim:x 280 y 170 x 250 y 195
+draw arc radius 100 startang 88 endang 92:x 150 y 60

@@ -1,0 +1,24 @@
+# objects changed after drawing: moved, copied, mirrored, turned, scaled, stretched, trimmed, broken, given a new layer, font and text, and deleted
+define sheet iso A4
+draw line:x 10 y 10 x 50 y 10
+move entity:x 30 y 10 :x 30 y 10 x 30 y 20
+draw circle diameter 10:x 20 y 40
+move entity copy ntimes 3:x 25 y 40 :x 20 y 40 x 35 y 40
+draw text text "Mirror":x 100 y 20
+mirror entity copy:x 100 y 20 :x 140 y 10 x 140 y 30
+mirror entity copy notextmirror:x 100 y 20 :x 90 y 40 x 150 y 40
+draw ellipse majordiam 40 minordiam 10:x 200 y 40
+rotate entity copy angle 45:x 220 y 40 :x 200 y 40
+draw polygon:x 20 y 80 x 40 y 80 x 40 y 100
+scale entity copy scale 2:x 30 y 80 :x 20 y 80
+draw line:x 100 y 80 x 160 y 80 :x 130 y 60 x 130 y 110
+break entity:x 110 y 80 :x 120 y 80 x 140 y 80
+draw arc radius 20 startang 0 endang 180:x 200 y 90
+change layer layer 4:x 200 y 110
+draw line:x 20 y 140 x 80 y 140
+change font font style 4 weight 3:x 30 y 140
+draw text text "Old":x 100 y 140
+change text parameters height 9:x 100 y 140
+draw circle diameter 20:x 200 y 150
+delete entity:x 210 y 150
+draw line:x 20 y 180 x 80 y 190

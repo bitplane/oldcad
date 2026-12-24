@@ -1,0 +1,51 @@
+# eight layers, each in a colour of its own, a named layer and a named list, objects put on layers directly, and two layers switched off
+define sheet iso A4
+select laycolour colour 0 mlayer 10
+select layer layer 10
+draw line font weight 4:x 10 y 20 x 60 y 20
+draw polygon:x 70 y 17 x 120 y 17 x 120 y 23 x 70 y 23
+draw text parameters height 6 text "Colour 0":x 130 y 17
+select laycolour colour 1 mlayer 11
+select layer layer 11
+draw line font weight 4:x 10 y 30 x 60 y 30
+draw polygon:x 70 y 27 x 120 y 27 x 120 y 33 x 70 y 33
+draw text parameters height 6 text "Colour 1":x 130 y 27
+select laycolour colour 2 mlayer 12
+select layer layer 12
+draw line font weight 4:x 10 y 40 x 60 y 40
+draw polygon:x 70 y 37 x 120 y 37 x 120 y 43 x 70 y 43
+draw text parameters height 6 text "Colour 2":x 130 y 37
+select laycolour colour 3 mlayer 13
+select layer layer 13
+draw line font weight 4:x 10 y 50 x 60 y 50
+draw polygon:x 70 y 47 x 120 y 47 x 120 y 53 x 70 y 53
+draw text parameters height 6 text "Colour 3":x 130 y 47
+select laycolour colour 4 mlayer 14
+select layer layer 14
+draw line font weight 4:x 10 y 60 x 60 y 60
+draw polygon:x 70 y 57 x 120 y 57 x 120 y 63 x 70 y 63
+draw text parameters height 6 text "Colour 4":x 130 y 57
+select laycolour colour 5 mlayer 15
+select layer layer 15
+draw line font weight 4:x 10 y 70 x 60 y 70
+draw polygon:x 70 y 67 x 120 y 67 x 120 y 73 x 70 y 73
+draw text parameters height 6 text "Colour 5":x 130 y 67
+select laycolour colour 6 mlayer 16
+select layer layer 16
+draw line font weight 4:x 10 y 80 x 60 y 80
+draw polygon:x 70 y 77 x 120 y 77 x 120 y 83 x 70 y 83
+draw text parameters height 6 text "Colour 6":x 130 y 77
+select laycolour colour 7 mlayer 17
+select layer layer 17
+draw line font weight 4:x 10 y 90 x 60 y 90
+draw polygon:x 70 y 87 x 120 y 87 x 120 y 93 x 70 y 93
+draw text parameters height 6 text "Colour 7":x 130 y 87
+draw line layer 200:x 10 y 120 x 60 y 120
+draw circle layer 255 diameter 20:x 90 y 130
+draw text layer 100 text "On 100":x 130 y 120
+draw circle layer 60 diameter 20:x 200 y 130
+draw circle layer 61 diameter 30:x 200 y 130
+define layer name WALLS active 60
+echo layer excluding 60
+echo layer excluding 12
+define layer name MOST rechoed
