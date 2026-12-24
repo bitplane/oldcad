@@ -48,7 +48,9 @@ the next one again.
 | Coil, outline to a similar outline | `prr`, `pyr` *(not tried)* |
 
 The commands with an outline go to the flat side. Click the outline, press Enter, and click the
-point it is to be held by. For `rso`, leave the outline open with both ends on the axis.
+point it is to be held by. For `rso`, either leave the outline open with both ends on the axis, or
+close it and give two points of an axis. A closed outline away from the axis gets a hole down the
+middle.
 
 ## Changing solids
 
@@ -61,11 +63,32 @@ point it is to be held by. For `rso`, leave the outline open with both ends on t
 | Round or bevel an edge | `rn3`, `ch3`, click edges, Enter, type the size |
 | Move, turn, copy | `stc`, click, Enter. `+` copies *(not tried)*, `*` makes a linked copy |
 | Colour | `cs3`, pick the colour, click the solid, Enter |
-| Mirror, change sizes | `mirr3`, `mso` *(not tried)* |
+| Change a solid's sizes or outline | `mso`, see below |
+| Undo | `und` |
+| Mirror | `mirr3` *(not tried)* |
 | Volume, centre of gravity | `vol` |
 
 Click lines, not faces. What you are about to pick lights up. Where three edges meet, round them
-one after the other. All three in one go did nothing for us.
+one after the other. All three in one go did nothing for us. Edges that don't touch each other
+have to be done one after the other too.
+
+Make a cutter longer than the part is now. Then the hole still goes through if the part grows.
+
+## Changing a solid later
+
+`mso` goes back into one piece of a solid, also when it has been joined, cut and bored. Click a
+line of that piece.
+
+- **A box, cylinder or other ready solid** shows its window again. Type the new size and press OK.
+- **A solid from an outline** shows the outline on the flat side. Change it, then press the button in
+  the small window Edit 2D Profile. Answer Yes and type the height. New lines aren't part of the
+  outline yet, so click them and press Enter. The outline has to be closed. Esc here throws the
+  whole change away.
+
+The joins, holes and cuts are made again by themselves. Two things to watch:
+
+- Edges that were rounded before the outline changed were sharp again afterwards. Round edges last.
+- The flat views don't follow. See below.
 
 ## Section
 
@@ -77,7 +100,12 @@ press Section on/off.
 
 Turn the solids with `vfr`, `vto` or `vle` for front, top or left. `32e` sends that view to the
 flat side. Press All objects and Enter, place it, and press Insert. `hse` hatches a cut face
-with one click. `32en` updates the views after a change *(not tried)*.
+with one click.
+
+After a change to the solids, the flat side stays as it was. `32en` updates the outlines of all
+views that were put on the list, which is a box to tick in the last window of `32e`. It cuts the
+section again too. Hatching and dimensions don't change with it. Delete the old hatching with `dob`
+and hatch again. So put on dimensions last.
 
 Hidden lines are left out, unless you ask for them. They look like all other lines then, if you
 don't choose a line type for them in the same window.
@@ -91,10 +119,11 @@ don't choose a line type for them in the same window.
 | Lines, rectangle, polygon | `lin`, `rect`, `pol` |
 | Circle, arc, ellipse | `ccr`, `acr`, `ell` |
 | Curve through points, arrow, point | `spl`, `arr`, `poi` |
-| Text, note of several lines | `tex`, `note` |
+| Text, note of several lines | `tex`, `note`. `txa` sets the height and angle |
+| Delete | `dob`, click, Enter |
 | Hatching, plain or with a pattern | `ahb`, `aph` |
 | Level, upright or slanted dimension | `hdi`, `vdi`, `sdi` |
-| Diameter, radius, angle | `ddi`, `rdi`, `adi` |
+| Diameter, radius, angle | `ddi`, `rdi`, `adi`. `dma` sets the text height |
 | Colour, line type, layers | `mpe`, `mlt`, `lay` |
 
 `k` types positions. While a dimension hangs at the pointer, the bar at the top has a button for
@@ -106,7 +135,7 @@ changes between millimetres and inches.
 ## Ready parts
 
 The Parts menu has bolts, nuts, washers, pins, rings and steel profiles to ANSI, DIN and other
-standards, and SKF bearings. Click a picture, then the size. We tried one bolt and one bearing.
+standards, and SKF bearings. Click a picture, then the size. We tried one bolt, one nut and one bearing.
 `fdc` works out spur gears. It draws a half section of a wheel, without teeth.
 
 ## Files
