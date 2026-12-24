@@ -1,0 +1,79 @@
+# PV Elite test vessels
+
+We made all of these for this purpose, in the demo of PV Elite, version 1.0 of 1995. **They're made up to test a file format, and aren't designs for real pressure vessels.** There are no names in them.
+
+`.PVI` is the only format that holds a vessel. The program has no DXF or other drawing export, only pictures and reports. Every file was opened in it again afterwards.
+
+The numbers in a file are always feet, inches, pounds and degrees Fahrenheit, also in the two that were saved with other units on the screen.
+
+The numbers were chosen to be easy to tell apart. None come from the program's own samples.
+
+Unless it says otherwise: the wall is 0.5 inch, the material SA516-70, both seam efficiencies 1, the wind multiplier 1.2, no corrosion allowance, no pressures or temperatures. Joints are numbered 10, 20, 30 from the bottom, or from the left. "Elli" is an elliptical head with factor 2 and a straight edge of 0.25 ft. A shell of 48 x 8 is 48 inches inside and 8 ft long.
+
+A detail's distance is counted from the lower (left) joint of the part it's on.
+
+## Shells and heads
+
+| File | Parts, from the bottom or the left |
+|---|---|
+| `CYLSTAND` | standing: elli 30, shell 30 x 5, torispherical head (crown 30, knuckle 1.8, straight 0.25 ft) |
+| `CYLLYING` | the same, lying |
+| `HEADELLI` | elli 40, shell 40 x 3, elliptical head with factor 3 |
+| `HEADTORI` | torispherical head (crown 40, knuckle 2.4), shell 40 x 3, torispherical head (crown 36, knuckle 6) |
+| `HEADHEMI` | half sphere 40 with 0.25 ft straight, shell 40 x 3, half sphere with 1 ft straight |
+| `CONES` | elli 48, shell 48 x 4, cone 48 to 24 in 3 ft, shell 24 x 4, cone 24 to 36 in 1.5 ft, elli 36 |
+| `TORICONE` | elli 48, shell 48 x 4, cone 48 to 30 in 3 ft with knuckles (large 5 and 0.625 thick, small 3 and 0.75 thick, cone length 36 in, half angle 14), shell 30 x 4, elli 30 |
+| `FLANGES` | elli 30, shell 30 x 5, two flanges back to back (1.25 ft long, outside 40, thick 3, hubs 0.5 and 0.75), flat head 0.25 ft with factor 0.3 |
+| `SKIRT` | skirt of 5 ft from 60 at the foot to 42, base ring 54 to 72 and 1.5 thick, top ring 60.5 to 72 and 1 thick at 9 in, 12 gussets 0.5 x 8; elli 42, shell 42 x 6, elli 42 |
+
+## Nozzles
+
+| File | What is on it |
+|---|---|
+| `NOZZLES` | standing: elli 48, shell 48 x 8, half sphere. On the shell: N1 at 1 ft, 8 in, 0 degrees, SCH 40; N2 at 2.5 ft, 6 in, 90, SCH 80; N3 at 4 ft, 4 in, 180, SCH 40, with a blind flange; N4 at 5.5 ft, 3 in, 270, SCH 40; N5 at 7 ft, 2 in, 45, SCH 80 |
+| `LYING` | the same, lying |
+| `NOZZMM`, `NOZZSI` | `NOZZLES` again, saved with the program set to MM and to SI |
+| `ANGLES` | elli 48, shell 48 x 12 with a 4 in nozzle at every foot from 1 on, at 30, 60, 80, 100, 120, 150, 200, 250, 280, 300 and 330 degrees |
+| `HEADNOZ` | elli 48, shell 48 x 4, elli 48. On the lower head: B0 at 0 ft, 4 in, 0 degrees; B1 at 0 ft, 2 in, 90. On the upper head: T1 at 0.25 ft, 6 in, 0 |
+| `CONENOZ` | elli 48, shell 48 x 3, cone 48 to 24 in 3 ft. On the cone, at 1.5 ft: C1, 4 in, 0 degrees; C2, 4 in, 180 |
+
+## Everything else that hangs on a vessel
+
+These vessels have an elli at each end, unless it says otherwise.
+
+| File | What is on it |
+|---|---|
+| `SADDLES` | lying: elli 48, shell 48 x 8, torispherical head (crown 48, knuckle 2.88). S1 at 1.5 ft: 6 wide, 24 high, 120 degrees, plate 0.5, wear plate 8 x 0.375, 132 degrees. S2 at 6 ft: 9 wide, 24 high, 150 degrees, plate 0.75, wear plate 12 x 0.25, 160 degrees |
+| `LEGS` | shell 36 x 6. At 1 ft, 2 in from the wall: 4 legs W8X24, 5 ft long |
+| `LUGS` | shell 36 x 6. At 3 ft: 4 lugs on a circle of 44, 10 high, 8 wide, 30 lb each |
+| `RINGS` | shell 36 x 6. Stiffening rings from 37 inches inside: at 1.5 ft 0.5 thick and 43 outside, at 4 ft 1 thick and 49 outside |
+| `PLATFORM` | shell 36 x 12. At 4 ft from 0 to 180 degrees, 500 sq in, 900 lb. At 9 ft from 90 to 360 degrees, 600 sq in, 1200 lb |
+| `PLATANG` | shell 36 x 16 with platforms at 1, 5, 9 and 13 ft, from 100 to 170, 190 to 260, 280 to 350 and 0 to 360 degrees, each 500 sq in and 900 lb |
+| `INSIDE` | three shells of 36 x 6. In the lowest: liquid from 0, 4 ft high, 60 lb a cubic foot. In the middle one: packing from 1 ft, 3.5 ft high, 25. In the upper one: four trays from 1 ft, 15 in apart, 20 lb a square foot, 2 in of liquid of 50 |
+| `COVERS` | two shells of 36 x 6. On the lower: insulation from 1 ft, 4 ft high, 3 in thick, 12. In the upper: lining from 0.5 ft, 5 ft high, 2 in thick, 140 |
+| `LOADS` | shell 36 x 6. A weight of 500 lb at 2 ft. A force at 5 ft: 100, 200 and 300 in X, Y and Z, moments 40, 50 and 60 |
+
+## Settings and text
+
+| File | What is in it |
+|---|---|
+| `METALS` | elli 36 of SA516-70, shell 36 x 5 of SS410-PL, elli of CU96-PL |
+| `SETTINGS` | elli 36, shell 36 x 6, elli 36. Heading lines `FIRST LINE`, `SECOND LINE`, `THIRD LINE`, and two title lines. Design pressure 150, temperature 400, projections 5 and 6, lowest metal temperature -10, flange distance 3, other weight 7 %, design boxes 1, 3 and 4 ticked. Wind 81 mph, exposure 2, elevation 11, 34 % for the hydrotest, importance 1.05, roughness 2. Earthquake importance 1.25, soil 1.5, force factor 2.5, 12 %, zone 3 |
+| `TITLE` | elli 30, shell 30 x 3, elli 30, three heading lines, and ten lines of title page |
+| `FIXED` | skirt 5 ft, elli 40, shell 40 x 5, elli 40. Skirt wall 0.75. The other parts have a wall of 0.375, corrosion 0.125, 100 psi inside at 300 F and 15 psi outside at 200 F. The shell is full of water at 62.4. For seeing which numbers the demo replaces when it calculates |
+
+## Practice pieces
+
+Drawn at hand speed, to see how long it takes. They're no designs either.
+
+| File | What is in it |
+|---|---|
+| `AIRTANK` | lying: elli 24, shell 24 x 5, elli 24, wall 0.25. Saddles S1 at 0.75 ft and S2 at 4.25 ft, 4 wide, 18 high. Nozzles SCH 40: INLET at 1 ft, 1 in, 0 degrees; SAFETY at 2.5 ft, 1.5 in, 0; DRAIN at 2.5 ft, 1 in, 180; HAND in the middle of the right head, 6 in, with a blind flange |
+| `STILL` | standing, wall 0.375: skirt 30 x 3 ft, elli 30, shell 30 x 8, cone 30 to 18 in 1.5 ft, shell 18 x 4, elli 18. On the lower shell: six trays from 1 ft, 12 in apart; nozzles FEED at 4 ft, 3 in, 180 degrees, and RETURN at 0.5 ft, 4 in, 0. On the heads: BOTTOM 2 in, VAPOR 4 in. On the upper shell: a platform at 2 ft, 0 to 180 degrees, 300 sq in, 400 lb, and insulation 2 in thick over the whole 4 ft |
+
+## Pictures
+
+- `NAME.PCX`: the program's own picture of each vessel, from `Dump Graphics to PCX`. 640x480, black on white, with the ruler, the file name and the date.
+- `screen/NAME.png`: the same vessel on the program's Define page, in its colours, after opening the file again.
+- `printed/still.png`: what `Print Graphics` sends to an Epson printer for `STILL`, a pixel for each dot.
+- `reports/FIXED.LIS`: all the reports of the calculation of `FIXED`, saved as text from the report list. It has the demo's own values where `FIXED.PVI` has the typed ones.
