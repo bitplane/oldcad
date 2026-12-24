@@ -108,7 +108,7 @@ Part > Open brings one in, held by its lower right corner. The disk has six for 
 | Zoom in | Zoom: two corners |
 | See everything | FullPict |
 | Move the sheet | Slide: from, to |
-| Get rid of leftover dots and gaps | ReDraw > Now, or Auto to do it every time |
+| Fill in the gaps that Move and Erase leave | ReDraw > Now. Auto did it after Erase, but not after Move |
 | More room | Rulers switches them off |
 
 ## Files
