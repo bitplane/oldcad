@@ -83,16 +83,17 @@ and level without leaving the command.
 | Dimension | DIMS > Line Dims: two points, then a place for the figure |
 | Many from one line | DIMS > Datum Dims: the line, then an end and a height for each |
 | Many in a row | DIMS > Chain Dims: the points, and one height |
-| Hatching | AREAS > Hatch Area: click the outline, then any holes, then right click. F8 to pick a circle |
+| Hatching | AREAS > Hatch Area: click a line of the outline, or press F8 first and click a circle. F9 and a click for each hole in it, then F8 |
 
 There are 8 pens, 8 line types and 3 fonts. Dimensions have 9 kinds of arrow.
 
 **A dimension's direction** depends on the third point. Put it straight above or below the second
 point for a level dimension, and straight to the side for an upright one. In between, it slants.
 
-**Symbols** are parts to use again. To make one, draw it, choose SYM's > Save, type a name, click
-two corners round it, and give its origin and two snapping points. To use one, give its name, scale
-and angle in SYM's > Options, then choose Draw and click the place. A symbol can hold others.
+**Symbols** are parts to use again. To make one, draw it, choose SYM's > Save, click two
+corners round it, and give its origin. Answer N when it asks about snapping points, unless you want
+them. Then type a name of up to four characters. To use one, set its scale and angle in
+SYM's > Options, choose Draw, type the name, and click each place. A symbol can hold others.
 
 ## Changing
 
