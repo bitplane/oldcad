@@ -1,0 +1,56 @@
+12/24/2026    8:57:40 PM
+
+Beam fixed at one end with 100 N at the other
+
+Basic Data:
+
+Structrual Nodes,,            5 
+Reference Nodes,,             1 
+Number of elements,,          4 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 1 ,          0000.0000,     0000.0000,     0000.0000,
+ 2 ,          0300.0000,     0000.0000,     0000.0000,
+ 3 ,          0600.0000,     0000.0000,     0000.0000,
+ 4 ,          0900.0000,     0000.0000,     0000.0000,
+ 5 ,          1200.0000,     0000.0000,     0000.0000,
+
+ 99 ,         0000.0000,     1000.0000,     0000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0001.0002,    S,              1 ,            2 ,            99 ,          Steel bar 40x60 upright,
+0002.0003,    S,              2 ,            3 ,            99 ,          Steel bar 40x60 upright,
+0003.0004,    S,              3 ,            4 ,            99 ,          Steel bar 40x60 upright,
+0004.0005,    S,              4 ,            5 ,            99 ,          Steel bar 40x60 upright,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0001.0002,  S, 5.040E+08,     6.720E+10,     1.512E+11,     6.096E+10,
+0002.0003,  S, 5.040E+08,     6.720E+10,     1.512E+11,     6.096E+10,
+0003.0004,  S, 5.040E+08,     6.720E+10,     1.512E+11,     6.096E+10,
+0004.0005,  S, 5.040E+08,     6.720E+10,     1.512E+11,     6.096E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 1 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+ 5 ,          0.000E+00,     -1.000E+02,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+
