@@ -1,6 +1,6 @@
 # DesignCAD test drawings
 
-These were all drawn for these tests in DesignCAD 3D MAX 12.0.024 (Windows, 2003), which ran in Wine. The program saved every one of them, and opened every `.dcd` again except `plan` and `goblet`. Most were drawn by a macro of drawing commands, so their coordinates are exact. `walls`, `plan` and `goblet` were drawn by hand. There are no names of people or serial numbers in them. `symbols` keeps the path `c:\d\symbol-part.dcd`.
+These were all drawn for these tests in DesignCAD 3D MAX 12.0.024 (Windows, 2003), which ran in Wine. The program saved every one of them, and opened every `.dcd` again except `plan` and `goblet`. Most were drawn by a macro of drawing commands, so their coordinates are exact. `walls`, `plan`, `goblet`, `light-tower` and `light-tower-plan` were drawn by hand. There are no names of people or serial numbers in them. The two light tower drawings are from the film. `symbols` keeps the path `c:\d\symbol-part.dcd`.
 
 ## Files
 
@@ -136,6 +136,40 @@ Drawings here that were made after `layers` in the same sitting (`solids`, `soli
 **flat**: box 5,5,0 to 25,20,-15 and a red cylinder on 45,5,-8, r 8, 20 high. **flat-2d** is what the main view shows, saved flat, and **flat-hidden** the same without the hidden lines.
 
 **goblet**: a line 0,0 14,0 14,2 3,5 3,20 13,28 16,44 15,44 12,29 0,22, with its points typed in, and the same line turned right round the upright line at x 0 in 20 steps. The turned one has the material Brick.
+
+## Light tower
+
+The drawings from the film, both drawn by hand with the mouse and keyboard, and saved by the program. A small stone light tower for a harbour wall, in feet (one unit is a foot). Both also have `-r12.dxf`, an export for AutoCAD 11 and 12 (AC1009).
+
+The program opened or imported every one of these files again. There's no `light-tower.dc2`, as that only holds the view as flat lines. In `screen/light-tower-plan.png`, X is at 84.3 + 24.21 X pixels across and Y at 678.1 - 24.21 Y down.
+
+**light-tower-plan**: the floor plan, flat.
+1. Double lines, closed, AutoTrim on. The round wall is an arc, centre 14,10, r 5, 2 wide, from 18,13 the long way round to 18,7, so it's 12 across outside. The entry room's walls are one line 17,13 26,13 26,7 17,7, 1 wide. The window and the door have cut it into three pieces, and each end lies inside the round wall.
+2. A window 2' 6" wide at 22,7, marked "2-6", and a door 3 wide at 26,10, marked "3-0", that opens inwards from 26,11.5. Each is a group.
+3. Stairs: a circle 14,10 r 1, and eight lines, from 14,6-14,9 clockwise round 14,10 in steps of 180/7 degrees, to 14,14-14,11. The first was drawn, and the rest came from Circular Array with 8 over -180 degrees.
+4. The base 6,2 to 28,18. Steps in front: 28,13 31,13 31,7 28,7, and lines at x 29 and 30.
+5. On layer 2, called SIZES and blue: dimensions of 22' 0", 16' 0" and 12' 0", and text in Arial, 1 high: "LIGHT TOWER" at 23,21, "TOWER WALL 2 FT" at 23,19, "HEIGHT 27 FT" at 17,3. The height is from the top of the base to the walkway of the solid one.
+
+**light-tower**: the tower as a solid. X goes along the plan's x, y is up, and z is the plan's y the other way round, with 0 at the middle of the tower. The plan's 14,10 is x 14, z 0 here. In the order of the file:
+
+| Part | How it was made | Points and sizes | Colour | Material |
+|---|---|---|---|---|
+| outline | line, clicked on the snap grid in the flat view | 14,2 20,2 18,27 20,28 20,29 14,29, all at z 0. It's still in the drawing | black | General |
+| tower with its walkway | Sweep of the outline round the upright line x 14, z 0, 20 steps, 360 degrees | foot at y 2 with r 6, r 4 at y 27, walkway r 6 from y 28 to 29 | black | General |
+| base | Box | 6,0,-8 to 28,2,8 | 177,177,152 | Concrete |
+| entry room | Box | 18,2,-3.5 to 26.5,10,3.5. It goes into the tower | black | General |
+| steps | three Boxes | x 28 to 29, 29 to 30 and 30 to 31, z -3 to 3, from y 0 up to 1.5, 1 and 0.5 | black | General |
+| lamp room | Cylinder | from 14,29,0 to 14,34,0, r 3 | 219,219,0 | General |
+| window | Box, 0.2 proud of the wall | 20.75,4.5,3.4 to 23.25,8,3.7 | 219,219,0 | General |
+| roof | Cone | from 14,34,0 to 14,38,0, r 4 | 148,115,0 | Roof |
+| ball | Sphere | 14,38.3,0, r 0.7 | red | General |
+| end of the entry's roof | line, points typed | 27,10,-4 27,13,0 27,10,4 27,10,-4. It's still in the drawing | black | General |
+| entry's roof | Extrude of that line | from x 27 to x 17 | 148,115,0 | Roof |
+| door | Box, 0.2 proud of the wall | 26.3,2,-1.5 to 26.7,8.5,1.5 | 255,182,74 | Oak |
+| rail posts | a Cylinder, then Circular Array: 12 over 360 degrees round x 14, z 0 | the first from 19.5,29,0 to 19.5,32,0, r 0.2; twelve in all, 30 degrees apart | red | General |
+| rail | Torus | middle 14,32,0, ring r 5.5, tube r 0.3 | red | General |
+
+The cylinders, cone, ball and rail have 36 sides, which is the program's own number. Nothing was joined or cut, so the solids overlap. `screen/light-tower.png` shows it as lines and `screen/light-tower-shaded.png` with Phong shading.
 
 ## Things to know
 

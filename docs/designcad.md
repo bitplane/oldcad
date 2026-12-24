@@ -62,8 +62,8 @@ for. Commands that take any number of points end with Return. Esc leaves any of 
 | Line (V) | points, then Return. End on the first one to close it |
 | Curve (C) | points that it goes through, then Return *(macro)* |
 | Bezier curve | a point, its control point, the next point, and so on *(macro)* |
-| Circle (O) | centre, a point on it *(macro)* |
-| Arc (A) | centre, start, end. Draw > Arcs has other ways *(macro)* |
+| Circle (O) | centre, a point on it |
+| Arc (A) | centre, start, end. Draw > Arcs has other ways |
 | Ellipse | centre, the end of each axis *(macro)* |
 | Box, polygon, flat face | corners *(macro)* |
 | Text (T) | the words in the box, the place, then Return |
@@ -97,7 +97,8 @@ Then:
 | Copy (N) | a point to hold, the new place, then Return |
 | Rotate (R) | type the angle, then press Return twice. It turns about the point where you clicked the object |
 | Scale (S), Mirror (/), Move (M) | *(not tried)* |
-| Repeat it in rows or round a point | Draw > Array, Circular Array: the number, then the points *(not tried)* |
+| Repeat it round a point | Draw > Circular Array: the number in all, the angle they spread over (minus goes clockwise), then the middle |
+| Repeat it in rows | Draw > Array: the number, then the points *(not tried)* |
 | See or change its settings (Ctrl+I) | the Info Box has its layer, colour, points, length and material |
 | Delete | Del *(not tried)* |
 | Undo (Ctrl+Z) | nothing. It goes back several steps |
@@ -114,10 +115,14 @@ These need no selection:
 
 | To make | Do |
 |---|---|
-| Boxes, spheres, cylinders, cones and more | the Solids menu *(macro)* |
+| A box (`]`) | two opposite corners |
+| A cylinder or cone | the Solids menu: middle of the foot, a point on its edge, the top |
+| A sphere | the Solids menu: middle, a point on it |
+| A ring | Solids > Torus: middle, then two points for its size. See the traps |
+| Other solids | the Solids menu *(macro)* |
 | One solid from two | Solids > Solid Add, Subtract or Solid Intersect *(macro)* |
-| A turned shape (W) | draw half its outline, select it, choose the axis, click a point on the axis |
-| A pulled shape (X) | select the outline, then the distance *(macro)* |
+| A turned shape (W) | draw half its outline, select it, change to four views, choose the axis, right-click a point on the axis |
+| A pulled shape (X) | select the outline, two points that far apart, then Return |
 | A surface | Draw > Surface Connect or Surface Patch *(macro)* |
 
 | To | Do |
@@ -143,7 +148,7 @@ The trial comes without any symbols.
 | To | Do |
 |---|---|
 | See it all (Ctrl+W) | nothing. Ctrl+Shift+W does all four views |
-| Look closer (Z) | two corners *(not tried)* |
+| Look closer (Z) | two corners |
 | Clean up the screen (Ctrl+R) | nothing |
 
 ### Files
@@ -159,13 +164,24 @@ The trial comes without any symbols.
 
 ## Traps
 
-- The Text box keeps the last words, and Ctrl+A doesn't select them. Double-click the word
-  before you type a new one.
+- The Text box keeps the last words, and Ctrl+A doesn't select them. Double-click a single
+  word, or drag over all of them, before you type new ones.
+- Text starts out 2 units high, which is 2 feet in a plan. Set it in Options > Options >
+  Text. Capitals come out as tall as the size, so keep the lines further apart than that.
 - After typing a wall's width, start the line with its button. If you press V, it goes into
   the width box and makes it 0.
 - A right-click on a wall finds its middle line, not its edge.
 - The sizes in the door and window lists are feet, and one unit is a foot.
-- Four views or one carries over to the next new drawing. So do the names of layers.
+- Doors and windows only cut straight walls. A round double wall stays whole. Draw an arc
+  instead, leave the gap yourself, and put doors in straight walls that join it.
+- Four views or one carries over to the next new drawing, and to the next start of the
+  program. So do the names of layers, but the grid snap doesn't. Press G again.
+- Sweep and Extrude are grey in a flat drawing. Press the 2D button first.
+- Circular Array keeps its last axis, number and angle, even in another drawing.
+- Its number counts the object that you start with: 12 gives twelve in all. Over 360
+  degrees they're spaced evenly. Over less, the first and the last are at the two ends.
+- Solid Subtract by clicking can take the wrong solid where several overlap.
+- What you draw in black comes out light grey when shaded.
 - Dimensions keep their settings from the last one, whatever kind it was.
 - Options > Material only counts for what you draw next.
 - In the Info Box's list of materials, each letter that you type starts again. B goes to
