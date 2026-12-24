@@ -85,3 +85,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
+- `rad-cad`: a hand pump whose handle moves and 25 smaller drawings, some of them moving or spun into 3D
+  shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
