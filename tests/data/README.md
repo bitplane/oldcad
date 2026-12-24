@@ -58,8 +58,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `designcad`: a light tower with its plan, a goblet, a workshop plan and smaller drawings, flat and
   in 3D, from DesignCAD 3D MAX 12 for Windows. In its own formats, DXF and DWG in several versions,
   and IGES.
-- `arcon`: a cottage and 15 smaller drawings of walls, storeys, stairs, roofs and dormers with known
-  sizes, from ArCon+ 5.04 for Windows. With DXF plans, and VRML for those that are all our own.
+- `arcon`: a bakery with a flat above it, a cottage and 15 smaller drawings of walls, storeys, stairs,
+  roofs and dormers with known sizes, from ArCon+ 5.04 for Windows. With DXF and HPGL plans, VRML for
+  those that are all our own, and its text formats PCF and MB Exchange for the bakery.
 - `draftchoice`: a covered wagon, a garden shed, a test sheet and 27 smaller drawings, from
   DraftChoice 2.15a for DOS. With PIC, WPG and VALUE exports, and HPGL and PostScript plots.
 - `protocad-3d`: chess pieces on a board and 13 smaller drawings of solids, surfaces, holes and
