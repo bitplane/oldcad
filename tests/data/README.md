@@ -74,8 +74,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   openings, cuts, groups and copies, from DesignWorkshop Lite 1.8 for Windows. With DXF, PICT and 3DMF exports.
 - `hullform`: two rowing boats, a canoe and 19 plainer hulls with known sizes, from Hullform 3.28A for DOS.
   With tables of offsets and HPGL plots.
-- `t-square`: a belt drive and 24 smaller drawings, one of them at 1:50, and two symbols, from T-Square
-  2.3 SS for DOS. With DXF exports and HPGL plots.
+- `t-square`: a belt drive for a saw and 27 smaller drawings, one of them at 1:50, and three symbols,
+  from T-Square 2.3 SS for DOS. With DXF exports and HPGL plots.
 - `surfcam`: points, curves, surfaces and trimmed surfaces with known sizes, turned from our own IGES
   files into SURFCAM's by its converter, and a ventilator cowl and other parts from the SURFCAM 6.1
   demo for Windows, which scrambles what it saves.
