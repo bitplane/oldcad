@@ -59,3 +59,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   MAX 12 for Windows. In its own formats, DXF and DWG in several versions, and IGES.
 - `arcon`: a cottage and 15 smaller drawings of walls, storeys, stairs, roofs and dormers with known
   sizes, from ArCon+ 5.04 for Windows. With DXF plans, and VRML for those that are all our own.
+- `draftchoice`: a covered wagon, a garden shed, a test sheet and 27 smaller drawings, from
+  DraftChoice 2.15a for DOS. With PIC, WPG and VALUE exports, and HPGL and PostScript plots.
