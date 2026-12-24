@@ -118,7 +118,7 @@ These need no selection:
 | A box (`]`) | two opposite corners |
 | A cylinder or cone | the Solids menu: middle of the foot, a point on its edge, the top |
 | A sphere | the Solids menu: middle, a point on it |
-| A ring | Solids > Torus: middle, then two points for its size. See the traps |
+| A ring | Solids > Torus: middle, a point on the ring, then one farther out by half its thickness |
 | Other solids | the Solids menu *(macro)* |
 | One solid from two | Solids > Solid Add, Subtract or Solid Intersect *(macro)* |
 | A turned shape (W) | draw half its outline, select it, change to four views, choose the axis, right-click a point on the axis |
