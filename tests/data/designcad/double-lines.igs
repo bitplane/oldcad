@@ -1,0 +1,6 @@
+DESIGNCAD DRAWING                                                       S      1
+\double-lines.igs                                                       S      2
+,,9HDESIGNCAD,17H\double-lines.igs,                                     G      1
+4HASBC,1H3,16,8,24,8,56,1H ,1.0,1,4HINCH,1,1.0,13H261224.110340         G      2
+0.00001,1.0E5,1H ,1H ;                                                  G      3
+S      2G      3D      0P      0                                        T      1

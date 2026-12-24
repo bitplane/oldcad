@@ -1,0 +1,636 @@
+#VRML V1.0 ascii
+DEF Title Info {
+	 string "c:\d\plan.wrl"
+}
+DEF SceneInfo Info {
+	 string "by DesignCAD File Translator, 12/24/26, 11:02:02"
+}
+DEF BackgroundColor Info {
+	 string "1.0000 1.0000 1.0000"
+}
+DirectionalLight { 
+on 	 TRUE
+color 	 1.0 1.0 1.0
+intensity 	 0.60000
+direction 	 0.00000 0.00000 -1.00000
+}
+ShapeHints {
+ shapeType UNKNOWN_SHAPE_TYPE
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [38.00000 64.25000 0.00000,
+26.00000 64.25000 0.00000,
+26.00000 65.75000 0.00000,
+38.00000 65.75000 0.00000,
+38.00000 64.25000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,4,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [38.00000 65.00000 0.00000,
+32.00000 65.00000 0.00000,
+26.00000 65.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 32.00000 66.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "W1"
+ width 0.52374
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [60.00000 31.00000 0.00000,
+67.07107 23.92893 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [60.00000 21.00000 0.00000,
+63.82683 21.76120 0.00000,
+67.07107 23.92893 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 60.50000 26.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "D1"
+ width 0.44623
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [53.00000 40.00000 0.00000,
+45.92893 47.07107 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [45.92893 47.07107 0.00000,
+43.76120 43.82683 0.00000,
+43.00000 40.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 48.00000 40.25000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "D1"
+ width 0.44623
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [85.00000 10.00000 0.00000,
+77.92893 17.07107 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [77.92893 17.07107 0.00000,
+75.76120 13.82683 0.00000,
+75.00000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 80.00000 10.25000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "D1"
+ width 0.44623
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [26.00000 10.75000 0.00000,
+38.00000 10.75000 0.00000,
+38.00000 9.25000 0.00000,
+26.00000 9.25000 0.00000,
+26.00000 10.75000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,4,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [26.00000 10.00000 0.00000,
+32.00000 10.00000 0.00000,
+38.00000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 32.00000 8.75000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "W1"
+ width 0.52374
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [99.25000 39.00000 0.00000,
+99.25000 51.00000 0.00000,
+100.75000 51.00000 0.00000,
+100.75000 39.00000 0.00000,
+99.25000 39.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,4,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [100.00000 39.00000 0.00000,
+100.00000 45.00000 0.00000,
+100.00000 51.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 101.25000 45.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 0.38500
+}
+AsciiText  { 
+ string "W1"
+ width 0.52374
+}
+ } #end of Separator
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 25.00000 51.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 4.62000
+}
+AsciiText  { 
+ string "STORE"
+ width 14.43436
+}
+ } #end of Separator
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 25.00000 24.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 4.62000
+}
+AsciiText  { 
+ string "BENCH"
+ width 14.66480
+}
+ } #end of Separator
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 67.00000 51.00000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 4.62000
+}
+AsciiText  { 
+ string "WORKSHOP"
+ width 24.90922
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [10.00000 7.00000 0.00000,
+10.00000 4.50000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [100.00000 7.00000 0.00000,
+100.00000 4.50000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 48.59358 4.80000 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 1.00000 0.00000 0.00000 0.00000
+0.00000 1.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 4.62000
+}
+AsciiText  { 
+ string "90.000"
+ width 12.81285
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [103.00000 10.00000 0.00000,
+106.50000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [103.00000 65.00000 0.00000,
+106.50000 65.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Separator {
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Translation  { 
+ translation 106.20000 31.09358 0.00000
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+MatrixTransform { 
+ matrix 0.00000 1.00000 0.00000 0.00000
+-1.00000 0.00000 0.00000 0.00000
+0.00000 0.00000 1.00000 0.00000
+0.00000 0.00000 0.00000 1.00000
+}
+FontStyle  { 
+ size 4.62000
+}
+AsciiText  { 
+ string "55.000"
+ width 12.81285
+}
+ } #end of Separator
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [60.00000 26.00000 0.00000,
+60.00000 26.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [60.00000 26.00000 0.00000,
+60.00000 26.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [48.00000 40.00000 0.00000,
+48.00000 40.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [48.00000 40.00000 0.00000,
+48.00000 40.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [80.00000 10.00000 0.00000,
+80.00000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [80.00000 10.00000 0.00000,
+80.00000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [45.59358 6.00000 0.00000,
+10.00000 6.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [13.00000 5.40000 0.00000,
+10.00000 6.00000 0.00000,
+13.00000 6.60000 0.00000,
+13.00000 5.40000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [64.40642 6.00000 0.00000,
+100.00000 6.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [97.00000 6.60000 0.00000,
+100.00000 6.00000 0.00000,
+97.00000 5.40000 0.00000,
+97.00000 6.60000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [105.00000 28.09358 0.00000,
+105.00000 10.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [105.60000 13.00000 0.00000,
+105.00000 10.00000 0.00000,
+104.40000 13.00000 0.00000,
+105.60000 13.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [105.00000 46.90642 0.00000,
+105.00000 65.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [104.40000 62.00000 0.00000,
+105.00000 65.00000 0.00000,
+105.60000 62.00000 0.00000,
+104.40000 62.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,2,3,]
+}
