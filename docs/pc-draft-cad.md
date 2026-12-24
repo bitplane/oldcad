@@ -174,15 +174,18 @@ and PgDn go through layers, objects and lines.
 - **Type the ending of a file name.** `HOUSE` is saved as `HOUSE`, not `HOUSE.DWG`.
 - **Export only covers what the view shows.** Zoom out first.
 - **The text form loses things:** joined-up lines and smooth curves lose their points, and
-  hidden layers come back shown. Reading it adds to the drawing that's open. Keep the
-  `.DWG`.
+  hidden layers come back shown. A semicolon in a text loses the rest of the file, and one
+  drawing hung the program when it was read back. Reading it adds to the drawing that's
+  open. Keep the `.DWG`.
 - **A library holds only the current layer's objects.** Saving over a longer library leaves
   the end of the old one in the file, so delete it first.
+- **Don't open an empty drawing and save it again.** The program hangs, and the file grows
+  until you stop it. Draw something first.
 - A smooth curve stops a little short of its last point. With three points it doesn't show
   at all.
 - After a wrong font name some letters break, and the program can hang.
 - The unit setting isn't saved in the drawing, so dimensions can come up in feet or in
-  metres.
+  metres. Nor is the font.
 - F9 clears the drawing. If it's empty already there's no question, and a Y then starts a
   curve.
 - In the list of patterns, the empty first line is an object without a name.
