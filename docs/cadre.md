@@ -126,6 +126,9 @@ nothing seems to move, it's swinging towards you: turn the frame.
 
 Free Vibrations does the same for a frame that floats without supports.
 
+**Equal frequencies can come out wrong.** The program's own notes warn of it, and one of its samples shows it.
+A square post swings equally fast in two ways, so check such a model by hand.
+
 ## Looking at it
 
 | To | Do |
