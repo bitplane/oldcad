@@ -58,7 +58,7 @@ These keys work nearly everywhere, even in the middle of a line:
 |---|---|
 | F1 | help |
 | F3, F4, F5, F6 | view from the left, right, top or front |
-| F2 | back to your own view |
+| F2 | back to your own view, and to the Front-Back plane |
 | F8 | shows the axes |
 | F10 | draws the screen again |
 | P or Z | pan and zoom |
