@@ -154,9 +154,10 @@ points weren't tried.
   over it.
 - HPGL has one pen for everything. PIC and WPG keep text as text.
 - VALUE only writes lines and corners, as numbers in metres.
+- PCX export saved the wrong part of the screen here, with noise in it. This was in an emulator.
 - SPCX turns a two-colour PCX into an object. PCX is only shown behind the drawing until
   the next redraw.
-- WPG comes back in tiny, at the bottom left.
+- WPG comes back in without its circles, and tiny on a metric sheet, at the bottom left.
 
 ## Traps
 
@@ -168,9 +169,9 @@ These can lose work:
   All, the screen looks empty. Zoom to a window with typed corners, such as `0,0` and
   `270,190`, to get back. To be rid of the line, erase it with a window that's typed too, such
   as `1E20,-900` to `1E35,900`. It isn't always in the same place.
-- **Boxes with a thick outline can hang the PIC and HPGL exports**, and PostScript. A box
-  with no outline hung PostScript too. Only a restart helps, so save first. Four thick lines
-  work.
+- **Thick and Fat outlines can hang the PIC and HPGL exports**, and PostScript. It happens with
+  boxes, and with Fat circles and complex lines. Lines are safe. A box with no outline hung
+  PostScript too. Only a restart helps, so save first.
 - **Balloons aren't saved.** They're on the screen, but not in the file.
 
 The rest are only confusing:

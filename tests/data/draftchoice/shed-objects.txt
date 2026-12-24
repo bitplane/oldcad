@@ -1,0 +1,73 @@
+# sizes in metres at full size (sheet 1:20); layers: 1 SHEET, 2 WALLS, 3 ROOF, 4 OPENINGS, 5 GARDEN, 6 SIZES, 7 TEXT. Objects 1 to 7 are the parts of the symbol FLOWER. Fields: number, kind, layer, line style, width, type or font, fill, then positions and sizes
+starts b'\x12DRAFT CHOICE 2.15\x1a' version 2151
+  layer 1 SHEET        visible 1 protected 0 colour 10
+  layer 2 WALLS        visible 1 protected 0 colour 6
+  layer 3 ROOF         visible 1 protected 0 colour 12
+  layer 4 OPENINGS     visible 1 protected 0 colour 11
+  layer 5 GARDEN       visible 1 protected 0 colour 10
+  layer 6 SIZES        visible 1 protected 0 colour 14
+  layer 7 TEXT         visible 1 protected 0 colour 15
+  layer 8 FILLS        visible 1 protected 0 colour 8
+  layer 9 LABELS       visible 1 protected 0 colour 9
+  layer 10 HIDDEN       visible 1 protected 0 colour 10
+  layer 11 PROTECTED    visible 1 protected 0 colour 11
+  symbol, bytes 9 b'\x07\x00\x06FLOWER'
+1 line layer 5 style 0 width 0 type/font 0 fill 0 | 0 0 -5.6843e-14 0.4 
+2 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 0 0.55 0.05 0 1 0 
+3 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | -0.086603 0.5 0.05 0 1 -1.0472 
+4 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | -0.086603 0.4 0.05 0 1 -2.0944 
+5 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 0 0.35 0.05 0 1 -3.1416 
+6 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 0.086603 0.4 0.05 0 1 -4.1888 
+7 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 0.086603 0.5 0.05 0 1 -5.236 
+8 polyline layer 1 style 0 width 0 type/font 4 fill 0 | 0 0 n 4 5.4 0 0 3.8 -5.4 0 0 -3.8 
+9 polyline layer 2 style 0 width 0 type/font 4 fill 67 | 0.4 0.8 n 4 2 0 0 1.7 -2 0 0 -1.7 
+10 polyline layer 3 style 0 width 0 type/font 3 fill 77 | 0.3 2.5 n 3 2.2 0 -1.1 0.65 -1.1 -0.65 
+11 polyline layer 4 style 0 width 0 type/font 4 fill 2 | 0.55 0.8 n 4 0.7 0 0 1.6 -0.7 0 0 -1.6 
+12 line layer 2 style 0 width 0 type/font 0 fill 0 | 0.6 0.85 0.6 1.5 
+13 polyline layer 2 style 0 width 0 type/font 4 fill 0 | 0.6 0.85 n 4 0.6 0 0 1.5 -0.6 0 0 -1.5 
+14 circle/ellipse layer 2 style 0 width 0 type/font 0 fill 0 | 1.15 1.6 0.05 0 1 0 
+15 polyline layer 4 style 0 width 0 type/font 4 fill 2 | 1.55 1.55 n 4 0.6 0 0 0.5 -0.6 0 0 -0.5 
+16 line layer 2 style 0 width 1 type/font 0 fill 0 | 1.55 1.55 0.6 0 
+17 line layer 2 style 0 width 1 type/font 0 fill 0 | 2.15 1.55 0 0.5 
+18 line layer 2 style 0 width 1 type/font 0 fill 0 | 2.15 2.05 -0.6 0 
+19 line layer 2 style 0 width 1 type/font 0 fill 0 | 1.55 2.05 0 -0.5 
+20 line layer 2 style 0 width 1 type/font 0 fill 0 | 1.85 1.55 0 0.5 
+21 line layer 2 style 0 width 1 type/font 0 fill 0 | 1.55 1.8 0.6 0 
+22 line layer 5 style 0 width 2 type/font 0 fill 0 | 0.1 0.8 2.8 0 
+23 line layer 5 style 0 width 0 type/font 0 fill 0 | 2.7 0.8 0 0.4 
+24 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.7 1.35 0.05 0 1 0 
+25 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.6134 1.3 0.05 0 1 -1.0472 
+26 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.6134 1.2 0.05 0 1 -2.0944 
+27 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.7 1.15 0.05 0 1 -3.1416 
+28 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.7866 1.2 0.05 0 1 -4.1888 
+29 circle/ellipse layer 3 style 0 width 0 type/font 0 fill 2 | 2.7866 1.3 0.05 0 1 -5.236 
+30 tape layer 2 style 0 width 0 type/font 5 fill 70 | 4 1.5 0.1 1.15 0 0 1.5 -2 0 0 -1.5 0.15 0 
+31 polyline layer 4 style 0 width 0 type/font 4 fill 2 | 4.3 1.5 n 4 0.6 0 0 0.1 -0.6 0 0 -0.1 
+32 line layer 4 style 0 width 0 type/font 0 fill 0 | 3.3 1.5 0 -0.7 
+33 arc layer 4 style 0 width 0 type/font 0 fill 0 | 3.3 1.5 0.7 1 0 1.5708 
+34 polyline layer 7 style 0 width 0 type/font 4 fill 0 | 3.1 0.1 n 4 2.2 0 0 0.55 -2.2 0 0 -0.55 
+35 text layer 7 style 0 width 0 type/font 1 fill 0 | 3.2 0.37 0.18 0.22 1 0 b'\x0bGARDEN SHED' 
+36 text layer 7 style 0 width 0 type/font 0 fill 0 | 3.2 0.18 0.064 0.08 1 0 b'\x18SCALE 1:20   SIZES IN MM' 
+37 symbol use layer 3 style 0 width 0 type/font 0 fill 0 | 1.5 0.8 0.8 0.8 0 0 
+38 symbol use layer 3 style 0 width 0 type/font 0 fill 0 | 1.75 0.8 1 1 0.17453 0 
+39 symbol use layer 3 style 0 width 0 type/font 0 fill 0 | 2 0.8 0.7 0.7 -0.13963 0 
+40 symbol use layer 3 style 0 width 0 type/font 0 fill 0 | 2.25 0.8 0.9 0.9 0 0 
+41 polyline layer 2 style 0 width 0 type/font 4 fill 0 | 3.3 2.5 n 4 1.7 0 0 0.4 -1.7 0 0 -0.4 
+42 dimension layer 6 style 1 width 64 type/font 0 fill 0 | 0.4 0.55 2 0 0.1 0.08 
+43 line layer 6 style 0 width 0 type/font 0 fill 0 | 0.4 0.6 0 -0.1 
+44 line layer 6 style 0 width 0 type/font 0 fill 0 | 2.4 0.6 0 -0.1 
+45 dimension layer 6 style 1 width 64 type/font 0 fill 0 | 0.2 0.8 0 1.7 0.1 0.08 
+46 line layer 6 style 0 width 0 type/font 0 fill 0 | 0.15 0.8 0.1 -3.638e-13 
+47 line layer 6 style 0 width 0 type/font 0 fill 0 | 0.15 2.5 0.1 -3.638e-13 
+48 dimension layer 6 style 1 width 64 type/font 0 fill 0 | 3.15 3.15 2 0 0.1 0.08 
+49 line layer 6 style 0 width 0 type/font 0 fill 0 | 3.15 3.2 0 -0.1 
+50 line layer 6 style 0 width 0 type/font 0 fill 0 | 5.15 3.2 0 -0.1 
+51 dimension layer 6 style 1 width 64 type/font 0 fill 0 | 3 1.5 0 1.5 0.1 0.08 
+52 line layer 6 style 0 width 0 type/font 0 fill 0 | 2.95 1.5 0.1 -3.638e-13 
+53 line layer 6 style 0 width 0 type/font 0 fill 0 | 2.95 3 0.1 -3.638e-13 
+54 text layer 7 style 0 width 0 type/font 0 fill 0 | 1.05 0.3 0.08 0.1 1 0 b'\nFRONT VIEW' 
+55 text layer 7 style 0 width 0 type/font 0 fill 0 | 3.8 3.4 0.08 0.1 1 0 b'\nFLOOR PLAN' 
+56 text layer 7 style 0 width 0 type/font 0 fill 0 | 3.7 2.65 0.08 0.1 1 0 b'\nWORK BENCH' 
+57 leader layer 7 style 0 width 64 type/font 0 fill 0 | 1.9 2.8 0.6 0.5 1.0472 0.0635 
+58 text layer 7 style 0 width 0 type/font 0 fill 0 | 2.55 3.27 0.08 0.1 1 0 b'\x04ROOF' 
+{2: 1, 3: 1, 9: 1, 11: 256, 12: 8, 13: 1, 14: 1, 15: 1, 6: 1, 'line': 19, 'circle/ellipse': 13, 'polyline': 9, 'tape': 1, 'arc': 1, 'text': 6, 'symbol use': 4, 'dimension': 4, 'leader': 1, 1: 1} end at 9320 of 9320
