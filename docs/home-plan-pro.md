@@ -64,6 +64,10 @@ A wall is 6 inches thick and lies to one side of the line that you click. Drawn 
 to right, that's below it. Press `Ctrl+W` with nothing selected to change the thickness,
 the filling and the colours.
 
+If the wall lands on the wrong side, press `U` to take it back, then the space bar to flip it.
+It stays flipped for the next wall. A door opens the wall if its swing passes over it: click
+hinge and latch on the outer line, and let the door open across the wall.
+
 For a whole house, use Auto Draw > Walled Rectangular Area from Cursor Position. Click the
 top left corner and type the width and height.
 
@@ -93,7 +97,9 @@ To put something exactly:
 - Or use Auto Draw > Line from Cursor Position. Click the start and type the length and
   angle. There are others for dimensions, circles, ellipses, rectangles and walls
   *(not tried)*.
-- Or switch the snap grid on with Snap Settings at the bottom *(not tried)*.
+- Or switch the snap grid on with Snap Settings at the bottom. At 3 inches, a window can sit
+  in the middle of a 6 inch wall. Switching it on also shows its dots, which can be switched
+  off again.
 
 Options > Metric Drawing Mode is for metric plans. Choose it before you draw, and also before
 you open a metric plan.
@@ -105,7 +111,8 @@ Click the arrow tool, then the **edge** of an object. Clicking its middle does n
 | To | Do |
 |---|---|
 | Turn it | right-click the edge |
-| Move, resize or delete it | right-click the edge *(not tried)* |
+| Move it | right-click the edge, Move, double-click the new place |
+| Resize or delete it | right-click the edge *(not tried)* |
 | Change its colour, line style or filling | right-click the edge |
 | Flip everything that's picked | the two arrow buttons in the bar at the top |
 | Pick several | the second arrow tool and a box, or `Ctrl+A` for all |
@@ -131,6 +138,11 @@ Click the arrow tool, then the **edge** of an object. Clicking its middle does n
 | Add a layer | `F11`, then a name of up to 10 letters |
 | Choose a layer, or hide one | `F12`, which opens a small window |
 | Show only the current one | Layers > Make All Non-Active Layers Invisible |
+| Show them all again | Layers > Make All Layers Visible |
+
+After the name, the program asks "Make new layer the active layer?". Until you answer, clicks
+on the plan do nothing. When the main window is maximised, `F12` opens its small window behind
+it, so use the Layers menu.
 
 A layer with nothing on it isn't saved. Hidden layers show again after opening the plan.
 
@@ -152,6 +164,11 @@ door and figure becomes loose lines, and the small fill patterns are left out.
 
 ## Traps
 
+- **`Ctrl+S` doesn't save.** It fits the whole drawing on the screen, and moves it to the top
+  left of the plan. Save from the File menu.
+- With Fast text, stay with one word at a time. When we typed "Main room", the R after the
+  space opened the colour window.
+- What you draw last lies on top. Draw a floor of tiles before the doors, or it covers them.
 - The program doesn't know a metric plan from one in feet. Opened in the wrong mode, a plan
   shows wrong sizes, and there's no warning.
 - The text window offers a line with "Plan by:" and your Windows user name. Leave it out if

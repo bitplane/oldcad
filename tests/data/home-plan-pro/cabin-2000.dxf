@@ -1,0 +1,34454 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$HANDSEED
+  5
+5B7
+  9
+$LIMMIN
+ 10
+0
+ 20
+0
+  9
+$LIMMAX
+ 10
+810
+ 20
+375
+  9
+$MEASUREMENT
+ 70
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+  5
+  1
+100
+AcDbSymbolTable
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+  5
+  2
+100
+AcDbSymbolTable
+  0
+LTYPE
+  5
+  3
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+BYBLOCK
+ 70
+     0
+  0
+LTYPE
+  5
+  4
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+BYLAYER
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+ 1A
+330
+  0
+100
+AcDbSymbolTable
+  0
+LAYER
+  5
+5B3
+330
+ 1A
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+ 19
+  0
+LAYER
+  5
+5B4
+330
+ 1A
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Sizes
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+ 19
+  0
+LAYER
+  5
+5B5
+330
+ 1A
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Base Layer
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+ 19
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  5
+  5
+100
+AcDbSymbolTable
+  0
+STYLE
+  5
+  6
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+STANDARD
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+10.0
+  3
+txt
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+  5
+  7
+100
+AcDbSymbolTable
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+  5
+  8
+100
+AcDbSymbolTable
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+  9
+100
+AcDbSymbolTable
+  0
+APPID
+  5
+  A
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACAD
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+  5
+  B
+100
+AcDbSymbolTable
+ 70
+     1
+100
+AcDbDimStyleTable
+ 71
+     0
+  0
+DIMSTYLE
+105
+ 1B
+330
+B
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+STANDARD
+ 70
+    0
+340
+  6
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+  C
+100
+AcDbSymbolTable
+  0
+BLOCK_RECORD
+  5
+  D
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*MODEL_SPACE
+  0
+BLOCK_RECORD
+  5
+  E
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*PAPER_SPACE
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+  F
+330
+  D
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*MODEL_SPACE
+ 70
+     0
+  0
+ENDBLK
+  5
+ 10
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+ 11
+330
+  E
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*PAPER_SPACE
+ 70
+     0
+  0
+ENDBLK
+  5
+ 12
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  5
+20
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+378
+ 21
+361
+  0
+MTEXT
+  5
+21
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+195
+ 20
+375
+ 40
+6.875
+ 71
+7
+  1
+{\fArial|i0|b0; 28' 0"}
+  0
+LINE
+  5
+22
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+378
+ 21
+361
+  0
+LINE
+  5
+23
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+47
+ 21
+356
+  0
+LINE
+  5
+24
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+47
+ 21
+366
+  0
+LINE
+  5
+25
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+361
+ 11
+373
+ 21
+366
+  0
+LINE
+  5
+26
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+361
+ 11
+373
+ 21
+356
+  0
+LINE
+  5
+27
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+42
+ 21
+368
+  0
+LINE
+  5
+28
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+361
+ 11
+42
+ 21
+354
+  0
+LINE
+  5
+29
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+361
+ 11
+378
+ 21
+368
+  0
+LINE
+  5
+2A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+361
+ 11
+378
+ 21
+354
+  0
+LINE
+  5
+2B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+246
+ 21
+343
+  0
+MTEXT
+  5
+2C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+129
+ 20
+357
+ 40
+6.875
+ 71
+7
+  1
+{\fArial|i0|b0; 17' 0"}
+  0
+LINE
+  5
+2D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+246
+ 21
+343
+  0
+LINE
+  5
+2E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+47
+ 21
+338
+  0
+LINE
+  5
+2F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+47
+ 21
+348
+  0
+LINE
+  5
+30
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+241
+ 21
+348
+  0
+LINE
+  5
+31
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+241
+ 21
+338
+  0
+LINE
+  5
+32
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+42
+ 21
+350
+  0
+LINE
+  5
+33
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+42
+ 20
+343
+ 11
+42
+ 21
+336
+  0
+LINE
+  5
+34
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+246
+ 21
+350
+  0
+LINE
+  5
+35
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+246
+ 21
+336
+  0
+LINE
+  5
+36
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+378
+ 21
+343
+  0
+MTEXT
+  5
+37
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+297
+ 20
+357
+ 40
+6.875
+ 71
+7
+  1
+{\fArial|i0|b0; 11' 0"}
+  0
+LINE
+  5
+38
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+378
+ 21
+343
+  0
+LINE
+  5
+39
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+251
+ 21
+338
+  0
+LINE
+  5
+3A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+251
+ 21
+348
+  0
+LINE
+  5
+3B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+343
+ 11
+373
+ 21
+348
+  0
+LINE
+  5
+3C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+343
+ 11
+373
+ 21
+338
+  0
+LINE
+  5
+3D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+246
+ 21
+350
+  0
+LINE
+  5
+3E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+246
+ 20
+343
+ 11
+246
+ 21
+336
+  0
+LINE
+  5
+3F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+343
+ 11
+378
+ 21
+350
+  0
+LINE
+  5
+40
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+378
+ 20
+343
+ 11
+378
+ 21
+336
+  0
+LINE
+  5
+41
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+40
+ 11
+24
+ 21
+112
+  0
+MTEXT
+  5
+42
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+10
+ 20
+64
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 6' 0"}
+  0
+LINE
+  5
+43
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+40
+ 11
+29
+ 21
+45
+  0
+LINE
+  5
+44
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+40
+ 11
+19
+ 21
+45
+  0
+LINE
+  5
+45
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+19
+ 21
+107
+  0
+LINE
+  5
+46
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+29
+ 21
+107
+  0
+LINE
+  5
+47
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+40
+ 11
+17
+ 21
+40
+  0
+LINE
+  5
+48
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+40
+ 11
+31
+ 21
+40
+  0
+LINE
+  5
+49
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+17
+ 21
+112
+  0
+LINE
+  5
+4A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+31
+ 21
+112
+  0
+LINE
+  5
+4B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+328
+ 11
+24
+ 21
+112
+  0
+MTEXT
+  5
+4C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+10
+ 20
+205
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 18' 0"}
+  0
+LINE
+  5
+4D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+328
+ 11
+19
+ 21
+323
+  0
+LINE
+  5
+4E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+328
+ 11
+29
+ 21
+323
+  0
+LINE
+  5
+4F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+29
+ 21
+117
+  0
+LINE
+  5
+50
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+19
+ 21
+117
+  0
+LINE
+  5
+51
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+328
+ 11
+31
+ 21
+328
+  0
+LINE
+  5
+52
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+328
+ 11
+17
+ 21
+328
+  0
+LINE
+  5
+53
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+31
+ 21
+112
+  0
+LINE
+  5
+54
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+24
+ 20
+112
+ 11
+17
+ 21
+112
+  0
+LINE
+  5
+55
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+328
+ 11
+396
+ 21
+202
+  0
+MTEXT
+  5
+56
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+382
+ 20
+250
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 10' 6"}
+  0
+LINE
+  5
+57
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+328
+ 11
+391
+ 21
+323
+  0
+LINE
+  5
+58
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+328
+ 11
+401
+ 21
+323
+  0
+LINE
+  5
+59
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+401
+ 21
+207
+  0
+LINE
+  5
+5A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+391
+ 21
+207
+  0
+LINE
+  5
+5B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+328
+ 11
+403
+ 21
+328
+  0
+LINE
+  5
+5C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+328
+ 11
+389
+ 21
+328
+  0
+LINE
+  5
+5D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+403
+ 21
+202
+  0
+LINE
+  5
+5E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+389
+ 21
+202
+  0
+LINE
+  5
+5F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+396
+ 21
+112
+  0
+MTEXT
+  5
+60
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+382
+ 20
+145
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 7' 6"}
+  0
+LINE
+  5
+61
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+391
+ 21
+197
+  0
+LINE
+  5
+62
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+401
+ 21
+197
+  0
+LINE
+  5
+63
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+112
+ 11
+401
+ 21
+117
+  0
+LINE
+  5
+64
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+112
+ 11
+391
+ 21
+117
+  0
+LINE
+  5
+65
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+403
+ 21
+202
+  0
+LINE
+  5
+66
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+202
+ 11
+389
+ 21
+202
+  0
+LINE
+  5
+67
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+112
+ 11
+403
+ 21
+112
+  0
+LINE
+  5
+68
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+396
+ 20
+112
+ 11
+389
+ 21
+112
+  0
+LINE
+  5
+69
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+238
+ 11
+432
+ 21
+160
+  0
+MTEXT
+  5
+6A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+418
+ 20
+187
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 6' 6"}
+  0
+LINE
+  5
+6B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+238
+ 11
+427
+ 21
+233
+  0
+LINE
+  5
+6C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+238
+ 11
+437
+ 21
+233
+  0
+LINE
+  5
+6D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+437
+ 21
+165
+  0
+LINE
+  5
+6E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+427
+ 21
+165
+  0
+LINE
+  5
+6F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+238
+ 11
+439
+ 21
+238
+  0
+LINE
+  5
+70
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+238
+ 11
+425
+ 21
+238
+  0
+LINE
+  5
+71
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+439
+ 21
+160
+  0
+LINE
+  5
+72
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+425
+ 21
+160
+  0
+LINE
+  5
+73
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+52
+ 11
+432
+ 21
+160
+  0
+MTEXT
+  5
+74
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+5
+ 10
+418
+ 20
+94
+ 40
+6.875
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0; 9' 0"}
+  0
+LINE
+  5
+75
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+52
+ 11
+437
+ 21
+57
+  0
+LINE
+  5
+76
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+52
+ 11
+427
+ 21
+57
+  0
+LINE
+  5
+77
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+427
+ 21
+155
+  0
+LINE
+  5
+78
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+437
+ 21
+155
+  0
+LINE
+  5
+79
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+52
+ 11
+425
+ 21
+52
+  0
+LINE
+  5
+7A
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+52
+ 11
+439
+ 21
+52
+  0
+LINE
+  5
+7B
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+425
+ 21
+160
+  0
+LINE
+  5
+7C
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbLine
+ 62
+5
+370
+9
+ 10
+432
+ 20
+160
+ 11
+439
+ 21
+160
+  0
+MTEXT
+  5
+7D
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+7
+ 10
+84
+ 20
+290
+ 40
+8.125
+ 71
+7
+  1
+{\fArial|i0|b0;Kitchen}
+  0
+MTEXT
+  5
+7E
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+7
+ 10
+108
+ 20
+218
+ 40
+8.125
+ 71
+7
+  1
+{\fArial|i0|b0;Living}
+  0
+MTEXT
+  5
+7F
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+7
+ 10
+288
+ 20
+233
+ 40
+8.125
+ 71
+7
+  1
+{\fArial|i0|b0;Bedroom}
+  0
+MTEXT
+  5
+80
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+7
+ 10
+192
+ 20
+62
+ 40
+8.125
+ 71
+7
+  1
+{\fArial|i0|b0;Porch}
+  0
+MTEXT
+  5
+81
+100
+AcDbEntity
+  8
+Sizes
+100
+AcDbMText
+ 62
+7
+ 10
+612
+ 20
+38
+ 40
+8.125
+ 71
+7
+  1
+{\fArial|i0|b0;Front}
+  0
+LINE
+  5
+82
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+48
+ 20
+328
+ 11
+372
+ 21
+328
+  0
+LINE
+  5
+83
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+328
+ 11
+378
+ 21
+322
+  0
+LINE
+  5
+84
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+322
+ 11
+252
+ 21
+322
+  0
+LINE
+  5
+85
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+322
+ 11
+168
+ 21
+322
+  0
+LINE
+  5
+86
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+144
+ 20
+322
+ 11
+48
+ 21
+322
+  0
+LINE
+  5
+87
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+322
+ 11
+42
+ 21
+328
+  0
+LINE
+  5
+88
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+44
+ 20
+328
+ 11
+44
+ 21
+322
+  0
+LINE
+  5
+89
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+58
+ 20
+328
+ 11
+58
+ 21
+322
+  0
+LINE
+  5
+8A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+60
+ 20
+328
+ 11
+60
+ 21
+322
+  0
+LINE
+  5
+8B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+74
+ 20
+328
+ 11
+74
+ 21
+322
+  0
+LINE
+  5
+8C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+76
+ 20
+328
+ 11
+76
+ 21
+322
+  0
+LINE
+  5
+8D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+328
+ 11
+90
+ 21
+327
+  0
+LINE
+  5
+8E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+323
+ 11
+90
+ 21
+322
+  0
+LINE
+  5
+8F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+92
+ 20
+328
+ 11
+92
+ 21
+327
+  0
+LINE
+  5
+90
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+92
+ 20
+323
+ 11
+92
+ 21
+322
+  0
+LINE
+  5
+91
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+106
+ 20
+328
+ 11
+106
+ 21
+327
+  0
+LINE
+  5
+92
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+106
+ 20
+323
+ 11
+106
+ 21
+322
+  0
+LINE
+  5
+93
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+108
+ 20
+328
+ 11
+108
+ 21
+327
+  0
+LINE
+  5
+94
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+108
+ 20
+323
+ 11
+108
+ 21
+322
+  0
+LINE
+  5
+95
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+122
+ 20
+328
+ 11
+122
+ 21
+322
+  0
+LINE
+  5
+96
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+124
+ 20
+328
+ 11
+124
+ 21
+322
+  0
+LINE
+  5
+97
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+138
+ 20
+328
+ 11
+138
+ 21
+322
+  0
+LINE
+  5
+98
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+140
+ 20
+328
+ 11
+140
+ 21
+322
+  0
+LINE
+  5
+99
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+154
+ 20
+328
+ 11
+154
+ 21
+322
+  0
+LINE
+  5
+9A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+156
+ 20
+328
+ 11
+156
+ 21
+322
+  0
+LINE
+  5
+9B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+170
+ 20
+328
+ 11
+170
+ 21
+322
+  0
+LINE
+  5
+9C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+172
+ 20
+328
+ 11
+172
+ 21
+322
+  0
+LINE
+  5
+9D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+186
+ 20
+328
+ 11
+186
+ 21
+322
+  0
+LINE
+  5
+9E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+188
+ 20
+328
+ 11
+188
+ 21
+322
+  0
+LINE
+  5
+9F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+202
+ 20
+328
+ 11
+202
+ 21
+322
+  0
+LINE
+  5
+A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+204
+ 20
+328
+ 11
+204
+ 21
+322
+  0
+LINE
+  5
+A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+218
+ 20
+328
+ 11
+218
+ 21
+322
+  0
+LINE
+  5
+A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+220
+ 20
+328
+ 11
+220
+ 21
+322
+  0
+LINE
+  5
+A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+234
+ 20
+328
+ 11
+234
+ 21
+322
+  0
+LINE
+  5
+A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+236
+ 20
+328
+ 11
+236
+ 21
+322
+  0
+LINE
+  5
+A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+250
+ 20
+328
+ 11
+250
+ 21
+322
+  0
+LINE
+  5
+A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+328
+ 11
+252
+ 21
+322
+  0
+LINE
+  5
+A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+266
+ 20
+328
+ 11
+266
+ 21
+322
+  0
+LINE
+  5
+A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+268
+ 20
+328
+ 11
+268
+ 21
+322
+  0
+LINE
+  5
+A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+282
+ 20
+328
+ 11
+282
+ 21
+322
+  0
+LINE
+  5
+AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+284
+ 20
+328
+ 11
+284
+ 21
+322
+  0
+LINE
+  5
+AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+328
+ 11
+298
+ 21
+327
+  0
+LINE
+  5
+AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+323
+ 11
+298
+ 21
+322
+  0
+LINE
+  5
+AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+300
+ 20
+328
+ 11
+300
+ 21
+327
+  0
+LINE
+  5
+AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+300
+ 20
+323
+ 11
+300
+ 21
+322
+  0
+LINE
+  5
+AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+314
+ 20
+328
+ 11
+314
+ 21
+327
+  0
+LINE
+  5
+B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+314
+ 20
+323
+ 11
+314
+ 21
+322
+  0
+LINE
+  5
+B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+316
+ 20
+328
+ 11
+316
+ 21
+327
+  0
+LINE
+  5
+B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+316
+ 20
+323
+ 11
+316
+ 21
+322
+  0
+LINE
+  5
+B3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+330
+ 20
+328
+ 11
+330
+ 21
+327
+  0
+LINE
+  5
+B4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+330
+ 20
+323
+ 11
+330
+ 21
+322
+  0
+LINE
+  5
+B5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+332
+ 20
+328
+ 11
+332
+ 21
+322
+  0
+LINE
+  5
+B6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+346
+ 20
+328
+ 11
+346
+ 21
+322
+  0
+LINE
+  5
+B7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+348
+ 20
+328
+ 11
+348
+ 21
+322
+  0
+LINE
+  5
+B8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+362
+ 20
+328
+ 11
+362
+ 21
+322
+  0
+LINE
+  5
+B9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+364
+ 20
+328
+ 11
+364
+ 21
+322
+  0
+LINE
+  5
+BA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+376
+ 20
+328
+ 11
+376
+ 21
+322
+  0
+LINE
+  5
+BB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+328
+ 11
+378
+ 21
+118
+  0
+LINE
+  5
+BC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+112
+ 11
+372
+ 21
+112
+  0
+LINE
+  5
+BD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+202
+ 11
+372
+ 21
+328
+  0
+LINE
+  5
+BE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+154
+ 11
+372
+ 21
+196
+  0
+LINE
+  5
+BF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+328
+ 11
+378
+ 21
+328
+  0
+LINE
+  5
+C0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+326
+ 11
+372
+ 21
+326
+  0
+LINE
+  5
+C1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+312
+ 11
+372
+ 21
+312
+  0
+LINE
+  5
+C2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+310
+ 11
+372
+ 21
+310
+  0
+LINE
+  5
+C3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+296
+ 11
+372
+ 21
+296
+  0
+LINE
+  5
+C4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+294
+ 11
+372
+ 21
+294
+  0
+LINE
+  5
+C5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+280
+ 11
+377
+ 21
+280
+  0
+LINE
+  5
+C6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+280
+ 11
+372
+ 21
+280
+  0
+LINE
+  5
+C7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+278
+ 11
+377
+ 21
+278
+  0
+LINE
+  5
+C8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+278
+ 11
+372
+ 21
+278
+  0
+LINE
+  5
+C9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+264
+ 11
+377
+ 21
+264
+  0
+LINE
+  5
+CA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+264
+ 11
+372
+ 21
+264
+  0
+LINE
+  5
+CB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+262
+ 11
+377
+ 21
+262
+  0
+LINE
+  5
+CC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+262
+ 11
+372
+ 21
+262
+  0
+LINE
+  5
+CD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+248
+ 11
+377
+ 21
+248
+  0
+LINE
+  5
+CE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+248
+ 11
+372
+ 21
+248
+  0
+LINE
+  5
+CF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+246
+ 11
+377
+ 21
+246
+  0
+LINE
+  5
+D0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+373
+ 20
+246
+ 11
+372
+ 21
+246
+  0
+LINE
+  5
+D1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+232
+ 11
+372
+ 21
+232
+  0
+LINE
+  5
+D2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+230
+ 11
+372
+ 21
+230
+  0
+LINE
+  5
+D3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+216
+ 11
+372
+ 21
+216
+  0
+LINE
+  5
+D4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+214
+ 11
+372
+ 21
+214
+  0
+LINE
+  5
+D5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+200
+ 11
+372
+ 21
+200
+  0
+LINE
+  5
+D6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+198
+ 11
+372
+ 21
+198
+  0
+LINE
+  5
+D7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+184
+ 11
+372
+ 21
+184
+  0
+LINE
+  5
+D8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+182
+ 11
+372
+ 21
+182
+  0
+LINE
+  5
+D9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+168
+ 11
+372
+ 21
+168
+  0
+LINE
+  5
+DA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+166
+ 11
+372
+ 21
+166
+  0
+LINE
+  5
+DB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+152
+ 11
+372
+ 21
+152
+  0
+LINE
+  5
+DC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+150
+ 11
+372
+ 21
+150
+  0
+LINE
+  5
+DD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+136
+ 11
+372
+ 21
+136
+  0
+LINE
+  5
+DE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+134
+ 11
+372
+ 21
+134
+  0
+LINE
+  5
+DF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+120
+ 11
+372
+ 21
+120
+  0
+LINE
+  5
+E0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+118
+ 11
+372
+ 21
+118
+  0
+LINE
+  5
+E1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+114
+ 11
+372
+ 21
+114
+  0
+LINE
+  5
+E2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+112
+ 11
+168
+ 21
+112
+  0
+LINE
+  5
+E3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+132
+ 20
+112
+ 11
+48
+ 21
+112
+  0
+LINE
+  5
+E4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+112
+ 11
+42
+ 21
+118
+  0
+LINE
+  5
+E5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+118
+ 11
+378
+ 21
+118
+  0
+LINE
+  5
+E6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+168
+ 20
+118
+ 11
+246
+ 21
+118
+  0
+LINE
+  5
+E7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+48
+ 20
+118
+ 11
+132
+ 21
+118
+  0
+LINE
+  5
+E8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+378
+ 20
+118
+ 11
+378
+ 21
+112
+  0
+LINE
+  5
+E9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+376
+ 20
+112
+ 11
+376
+ 21
+118
+  0
+LINE
+  5
+EA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+362
+ 20
+112
+ 11
+362
+ 21
+118
+  0
+LINE
+  5
+EB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+360
+ 20
+112
+ 11
+360
+ 21
+118
+  0
+LINE
+  5
+EC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+346
+ 20
+112
+ 11
+346
+ 21
+118
+  0
+LINE
+  5
+ED
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+112
+ 11
+344
+ 21
+118
+  0
+LINE
+  5
+EE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+330
+ 20
+112
+ 11
+330
+ 21
+118
+  0
+LINE
+  5
+EF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+112
+ 11
+328
+ 21
+118
+  0
+LINE
+  5
+F0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+314
+ 20
+112
+ 11
+314
+ 21
+118
+  0
+LINE
+  5
+F1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+312
+ 20
+117
+ 11
+312
+ 21
+118
+  0
+LINE
+  5
+F2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+312
+ 20
+112
+ 11
+312
+ 21
+113
+  0
+LINE
+  5
+F3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+117
+ 11
+298
+ 21
+118
+  0
+LINE
+  5
+F4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+112
+ 11
+298
+ 21
+113
+  0
+LINE
+  5
+F5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+296
+ 20
+117
+ 11
+296
+ 21
+118
+  0
+LINE
+  5
+F6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+296
+ 20
+112
+ 11
+296
+ 21
+113
+  0
+LINE
+  5
+F7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+282
+ 20
+112
+ 11
+282
+ 21
+118
+  0
+LINE
+  5
+F8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+280
+ 20
+112
+ 11
+280
+ 21
+118
+  0
+LINE
+  5
+F9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+266
+ 20
+112
+ 11
+266
+ 21
+118
+  0
+LINE
+  5
+FA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+264
+ 20
+112
+ 11
+264
+ 21
+118
+  0
+LINE
+  5
+FB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+250
+ 20
+112
+ 11
+250
+ 21
+118
+  0
+LINE
+  5
+FC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+248
+ 20
+112
+ 11
+248
+ 21
+118
+  0
+LINE
+  5
+FD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+234
+ 20
+112
+ 11
+234
+ 21
+118
+  0
+LINE
+  5
+FE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+232
+ 20
+112
+ 11
+232
+ 21
+118
+  0
+LINE
+  5
+FF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+218
+ 20
+117
+ 11
+218
+ 21
+118
+  0
+LINE
+  5
+100
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+218
+ 20
+112
+ 11
+218
+ 21
+113
+  0
+LINE
+  5
+101
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+216
+ 20
+117
+ 11
+216
+ 21
+118
+  0
+LINE
+  5
+102
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+216
+ 20
+112
+ 11
+216
+ 21
+113
+  0
+LINE
+  5
+103
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+202
+ 20
+117
+ 11
+202
+ 21
+118
+  0
+LINE
+  5
+104
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+202
+ 20
+112
+ 11
+202
+ 21
+113
+  0
+LINE
+  5
+105
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+200
+ 20
+117
+ 11
+200
+ 21
+118
+  0
+LINE
+  5
+106
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+200
+ 20
+112
+ 11
+200
+ 21
+113
+  0
+LINE
+  5
+107
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+186
+ 20
+112
+ 11
+186
+ 21
+118
+  0
+LINE
+  5
+108
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+184
+ 20
+112
+ 11
+184
+ 21
+118
+  0
+LINE
+  5
+109
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+170
+ 20
+112
+ 11
+170
+ 21
+118
+  0
+LINE
+  5
+10A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+168
+ 20
+112
+ 11
+168
+ 21
+118
+  0
+LINE
+  5
+10B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+154
+ 20
+112
+ 11
+154
+ 21
+118
+  0
+LINE
+  5
+10C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+152
+ 20
+112
+ 11
+152
+ 21
+118
+  0
+LINE
+  5
+10D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+138
+ 20
+112
+ 11
+138
+ 21
+118
+  0
+LINE
+  5
+10E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+136
+ 20
+112
+ 11
+136
+ 21
+118
+  0
+LINE
+  5
+10F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+122
+ 20
+112
+ 11
+122
+ 21
+118
+  0
+LINE
+  5
+110
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+120
+ 20
+112
+ 11
+120
+ 21
+118
+  0
+LINE
+  5
+111
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+106
+ 20
+112
+ 11
+106
+ 21
+118
+  0
+LINE
+  5
+112
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+112
+ 11
+104
+ 21
+118
+  0
+LINE
+  5
+113
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+112
+ 11
+90
+ 21
+118
+  0
+LINE
+  5
+114
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+112
+ 11
+88
+ 21
+118
+  0
+LINE
+  5
+115
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+74
+ 20
+112
+ 11
+74
+ 21
+118
+  0
+LINE
+  5
+116
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+72
+ 20
+112
+ 11
+72
+ 21
+118
+  0
+LINE
+  5
+117
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+58
+ 20
+112
+ 11
+58
+ 21
+118
+  0
+LINE
+  5
+118
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+56
+ 20
+112
+ 11
+56
+ 21
+118
+  0
+LINE
+  5
+119
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+44
+ 20
+112
+ 11
+44
+ 21
+118
+  0
+LWPOLYLINE
+  5
+11A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+42
+ 20
+112
+ 10
+42
+ 20
+328
+ 10
+48
+ 20
+328
+ 10
+48
+ 20
+112
+  0
+LINE
+  5
+11B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+114
+ 11
+48
+ 21
+114
+  0
+LINE
+  5
+11C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+128
+ 11
+48
+ 21
+128
+  0
+LINE
+  5
+11D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+130
+ 11
+48
+ 21
+130
+  0
+LINE
+  5
+11E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+144
+ 11
+48
+ 21
+144
+  0
+LINE
+  5
+11F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+146
+ 11
+48
+ 21
+146
+  0
+LINE
+  5
+120
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+160
+ 11
+48
+ 21
+160
+  0
+LINE
+  5
+121
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+162
+ 11
+48
+ 21
+162
+  0
+LINE
+  5
+122
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+176
+ 11
+48
+ 21
+176
+  0
+LINE
+  5
+123
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+178
+ 11
+48
+ 21
+178
+  0
+LINE
+  5
+124
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+192
+ 11
+48
+ 21
+192
+  0
+LINE
+  5
+125
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+194
+ 11
+48
+ 21
+194
+  0
+LINE
+  5
+126
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+208
+ 11
+48
+ 21
+208
+  0
+LINE
+  5
+127
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+210
+ 11
+48
+ 21
+210
+  0
+LINE
+  5
+128
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+224
+ 11
+48
+ 21
+224
+  0
+LINE
+  5
+129
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+226
+ 11
+48
+ 21
+226
+  0
+LINE
+  5
+12A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+240
+ 11
+48
+ 21
+240
+  0
+LINE
+  5
+12B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+242
+ 11
+48
+ 21
+242
+  0
+LINE
+  5
+12C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+256
+ 11
+48
+ 21
+256
+  0
+LINE
+  5
+12D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+258
+ 11
+48
+ 21
+258
+  0
+LINE
+  5
+12E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+272
+ 11
+48
+ 21
+272
+  0
+LINE
+  5
+12F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+274
+ 11
+48
+ 21
+274
+  0
+LINE
+  5
+130
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+288
+ 11
+48
+ 21
+288
+  0
+LINE
+  5
+131
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+290
+ 11
+48
+ 21
+290
+  0
+LINE
+  5
+132
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+304
+ 11
+48
+ 21
+304
+  0
+LINE
+  5
+133
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+306
+ 11
+48
+ 21
+306
+  0
+LINE
+  5
+134
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+320
+ 11
+48
+ 21
+320
+  0
+LINE
+  5
+135
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+322
+ 11
+48
+ 21
+322
+  0
+LINE
+  5
+136
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+42
+ 20
+326
+ 11
+48
+ 21
+326
+  0
+LINE
+  5
+137
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+322
+ 11
+246
+ 21
+250
+  0
+LINE
+  5
+138
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+220
+ 11
+246
+ 21
+196
+  0
+LINE
+  5
+139
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+166
+ 11
+246
+ 21
+118
+  0
+LINE
+  5
+13A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+118
+ 11
+252
+ 21
+118
+  0
+LINE
+  5
+13B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+250
+ 11
+252
+ 21
+322
+  0
+LINE
+  5
+13C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+196
+ 11
+252
+ 21
+220
+  0
+LINE
+  5
+13D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+118
+ 11
+252
+ 21
+166
+  0
+LINE
+  5
+13E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+322
+ 11
+246
+ 21
+322
+  0
+LINE
+  5
+13F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+320
+ 11
+252
+ 21
+320
+  0
+LINE
+  5
+140
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+306
+ 11
+252
+ 21
+306
+  0
+LINE
+  5
+141
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+304
+ 11
+252
+ 21
+304
+  0
+LINE
+  5
+142
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+290
+ 11
+252
+ 21
+290
+  0
+LINE
+  5
+143
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+288
+ 11
+252
+ 21
+288
+  0
+LINE
+  5
+144
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+274
+ 11
+252
+ 21
+274
+  0
+LINE
+  5
+145
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+272
+ 11
+252
+ 21
+272
+  0
+LINE
+  5
+146
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+258
+ 11
+252
+ 21
+258
+  0
+LINE
+  5
+147
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+256
+ 11
+252
+ 21
+256
+  0
+LINE
+  5
+148
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+242
+ 11
+252
+ 21
+242
+  0
+LINE
+  5
+149
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+240
+ 11
+252
+ 21
+240
+  0
+LINE
+  5
+14A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+226
+ 11
+252
+ 21
+226
+  0
+LINE
+  5
+14B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+224
+ 11
+252
+ 21
+224
+  0
+LINE
+  5
+14C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+210
+ 11
+252
+ 21
+210
+  0
+LINE
+  5
+14D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+208
+ 11
+252
+ 21
+208
+  0
+LINE
+  5
+14E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+194
+ 11
+252
+ 21
+194
+  0
+LINE
+  5
+14F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+192
+ 11
+252
+ 21
+192
+  0
+LINE
+  5
+150
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+178
+ 11
+252
+ 21
+178
+  0
+LINE
+  5
+151
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+176
+ 11
+252
+ 21
+176
+  0
+LINE
+  5
+152
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+162
+ 11
+252
+ 21
+162
+  0
+LINE
+  5
+153
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+160
+ 11
+252
+ 21
+160
+  0
+LINE
+  5
+154
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+146
+ 11
+252
+ 21
+146
+  0
+LINE
+  5
+155
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+144
+ 11
+252
+ 21
+144
+  0
+LINE
+  5
+156
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+130
+ 11
+252
+ 21
+130
+  0
+LINE
+  5
+157
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+128
+ 11
+252
+ 21
+128
+  0
+LINE
+  5
+158
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+120
+ 11
+252
+ 21
+120
+  0
+LINE
+  5
+159
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+202
+ 11
+372
+ 21
+202
+  0
+LINE
+  5
+15A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+202
+ 11
+372
+ 21
+196
+  0
+LINE
+  5
+15B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+196
+ 11
+256
+ 21
+196
+  0
+LINE
+  5
+15C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+252
+ 20
+196
+ 11
+252
+ 21
+202
+  0
+LINE
+  5
+15D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+254
+ 20
+202
+ 11
+254
+ 21
+196
+  0
+LINE
+  5
+15E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+268
+ 20
+202
+ 11
+268
+ 21
+196
+  0
+LINE
+  5
+15F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+270
+ 20
+202
+ 11
+270
+ 21
+196
+  0
+LINE
+  5
+160
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+284
+ 20
+202
+ 11
+284
+ 21
+196
+  0
+LINE
+  5
+161
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+286
+ 20
+202
+ 11
+286
+ 21
+196
+  0
+LINE
+  5
+162
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+300
+ 20
+202
+ 11
+300
+ 21
+196
+  0
+LINE
+  5
+163
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+302
+ 20
+202
+ 11
+302
+ 21
+196
+  0
+LINE
+  5
+164
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+316
+ 20
+202
+ 11
+316
+ 21
+196
+  0
+LINE
+  5
+165
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+318
+ 20
+202
+ 11
+318
+ 21
+196
+  0
+LINE
+  5
+166
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+332
+ 20
+202
+ 11
+332
+ 21
+196
+  0
+LINE
+  5
+167
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+334
+ 20
+202
+ 11
+334
+ 21
+196
+  0
+LINE
+  5
+168
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+348
+ 20
+202
+ 11
+348
+ 21
+196
+  0
+LINE
+  5
+169
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+350
+ 20
+202
+ 11
+350
+ 21
+196
+  0
+LINE
+  5
+16A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+364
+ 20
+202
+ 11
+364
+ 21
+196
+  0
+LINE
+  5
+16B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+366
+ 20
+202
+ 11
+366
+ 21
+196
+  0
+LINE
+  5
+16C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+370
+ 20
+202
+ 11
+370
+ 21
+196
+  0
+LINE
+  5
+16D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+256
+ 20
+196
+ 11
+372
+ 21
+196
+  0
+LINE
+  5
+16E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+372
+ 20
+196
+ 11
+372
+ 21
+154
+  0
+LINE
+  5
+16F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+336
+ 20
+118
+ 11
+252
+ 21
+118
+  0
+LINE
+  5
+170
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+252
+ 20
+118
+ 11
+252
+ 21
+166
+  0
+LINE
+  5
+171
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+351
+ 20
+184
+ 11
+372
+ 21
+184
+  0
+LINE
+  5
+172
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+256
+ 20
+184
+ 11
+321
+ 21
+184
+  0
+LINE
+  5
+173
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+256
+ 20
+172
+ 11
+372
+ 21
+172
+  0
+LINE
+  5
+174
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+252
+ 20
+160
+ 11
+372
+ 21
+160
+  0
+LINE
+  5
+175
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+252
+ 20
+148
+ 11
+336
+ 21
+148
+  0
+LINE
+  5
+176
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+252
+ 20
+136
+ 11
+336
+ 21
+136
+  0
+LINE
+  5
+177
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+252
+ 20
+124
+ 11
+336
+ 21
+124
+  0
+LINE
+  5
+178
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+264
+ 20
+196
+ 11
+264
+ 21
+118
+  0
+LINE
+  5
+179
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+276
+ 20
+196
+ 11
+276
+ 21
+118
+  0
+LINE
+  5
+17A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+288
+ 20
+196
+ 11
+288
+ 21
+194
+  0
+LINE
+  5
+17B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+288
+ 20
+186
+ 11
+288
+ 21
+118
+  0
+LINE
+  5
+17C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+300
+ 20
+196
+ 11
+300
+ 21
+194
+  0
+LINE
+  5
+17D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+300
+ 20
+186
+ 11
+300
+ 21
+118
+  0
+LINE
+  5
+17E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+312
+ 20
+196
+ 11
+312
+ 21
+194
+  0
+LINE
+  5
+17F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+312
+ 20
+186
+ 11
+312
+ 21
+118
+  0
+LINE
+  5
+180
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+324
+ 20
+196
+ 11
+324
+ 21
+192
+  0
+LINE
+  5
+181
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+324
+ 20
+174
+ 11
+324
+ 21
+118
+  0
+LINE
+  5
+182
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+336
+ 20
+196
+ 11
+336
+ 21
+192
+  0
+LINE
+  5
+183
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+336
+ 20
+174
+ 11
+336
+ 21
+154
+  0
+LINE
+  5
+184
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+348
+ 20
+196
+ 11
+348
+ 21
+192
+  0
+LINE
+  5
+185
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+348
+ 20
+174
+ 11
+348
+ 21
+154
+  0
+LINE
+  5
+186
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+360
+ 20
+196
+ 11
+360
+ 21
+154
+  0
+LINE
+  5
+187
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+190
+ 11
+96
+ 21
+190
+  0
+LINE
+  5
+188
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+96
+ 20
+190
+ 11
+96
+ 21
+142
+  0
+LINE
+  5
+189
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+96
+ 20
+142
+ 11
+48
+ 21
+142
+  0
+LINE
+  5
+18A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+142
+ 11
+48
+ 21
+190
+  0
+LINE
+  5
+18B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+190
+ 11
+56
+ 21
+187
+  0
+LINE
+  5
+18C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+64
+ 20
+190
+ 11
+64
+ 21
+187
+  0
+LINE
+  5
+18D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+72
+ 20
+190
+ 11
+72
+ 21
+187
+  0
+LINE
+  5
+18E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+80
+ 20
+190
+ 11
+80
+ 21
+187
+  0
+LINE
+  5
+18F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+190
+ 11
+88
+ 21
+187
+  0
+LINE
+  5
+190
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+187
+ 11
+96
+ 21
+187
+  0
+LINE
+  5
+191
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+187
+ 11
+52
+ 21
+184
+  0
+LINE
+  5
+192
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+187
+ 11
+60
+ 21
+184
+  0
+LINE
+  5
+193
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+68
+ 20
+187
+ 11
+68
+ 21
+184
+  0
+LINE
+  5
+194
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+76
+ 20
+187
+ 11
+76
+ 21
+184
+  0
+LINE
+  5
+195
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+187
+ 11
+84
+ 21
+184
+  0
+LINE
+  5
+196
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+187
+ 11
+92
+ 21
+184
+  0
+LINE
+  5
+197
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+184
+ 11
+96
+ 21
+184
+  0
+LINE
+  5
+198
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+184
+ 11
+60
+ 21
+184
+  0
+LINE
+  5
+199
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+184
+ 11
+56
+ 21
+181
+  0
+LINE
+  5
+19A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+64
+ 20
+184
+ 11
+64
+ 21
+181
+  0
+LINE
+  5
+19B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+72
+ 20
+184
+ 11
+72
+ 21
+181
+  0
+LINE
+  5
+19C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+80
+ 20
+184
+ 11
+80
+ 21
+181
+  0
+LINE
+  5
+19D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+184
+ 11
+88
+ 21
+181
+  0
+LINE
+  5
+19E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+181
+ 11
+96
+ 21
+181
+  0
+LINE
+  5
+19F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+181
+ 11
+60
+ 21
+181
+  0
+LINE
+  5
+1A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+181
+ 11
+52
+ 21
+178
+  0
+LINE
+  5
+1A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+181
+ 11
+60
+ 21
+178
+  0
+LINE
+  5
+1A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+181
+ 11
+84
+ 21
+178
+  0
+LINE
+  5
+1A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+181
+ 11
+92
+ 21
+178
+  0
+LINE
+  5
+1A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+178
+ 11
+96
+ 21
+178
+  0
+LINE
+  5
+1A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+178
+ 11
+60
+ 21
+178
+  0
+LINE
+  5
+1A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+178
+ 11
+56
+ 21
+175
+  0
+LINE
+  5
+1A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+178
+ 11
+88
+ 21
+175
+  0
+LINE
+  5
+1A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+175
+ 11
+96
+ 21
+175
+  0
+LINE
+  5
+1A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+175
+ 11
+60
+ 21
+175
+  0
+LINE
+  5
+1AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+175
+ 11
+52
+ 21
+172
+  0
+LINE
+  5
+1AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+175
+ 11
+60
+ 21
+172
+  0
+LINE
+  5
+1AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+175
+ 11
+84
+ 21
+172
+  0
+LINE
+  5
+1AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+175
+ 11
+92
+ 21
+172
+  0
+LINE
+  5
+1AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+172
+ 11
+96
+ 21
+172
+  0
+LINE
+  5
+1AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+172
+ 11
+60
+ 21
+172
+  0
+LINE
+  5
+1B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+172
+ 11
+56
+ 21
+169
+  0
+LINE
+  5
+1B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+172
+ 11
+88
+ 21
+169
+  0
+LINE
+  5
+1B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+169
+ 11
+96
+ 21
+169
+  0
+LINE
+  5
+1B3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+169
+ 11
+60
+ 21
+169
+  0
+LINE
+  5
+1B4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+169
+ 11
+52
+ 21
+166
+  0
+LINE
+  5
+1B5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+169
+ 11
+60
+ 21
+166
+  0
+LINE
+  5
+1B6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+169
+ 11
+84
+ 21
+166
+  0
+LINE
+  5
+1B7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+169
+ 11
+92
+ 21
+166
+  0
+LINE
+  5
+1B8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+166
+ 11
+96
+ 21
+166
+  0
+LINE
+  5
+1B9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+166
+ 11
+60
+ 21
+166
+  0
+LINE
+  5
+1BA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+166
+ 11
+56
+ 21
+163
+  0
+LINE
+  5
+1BB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+166
+ 11
+88
+ 21
+163
+  0
+LINE
+  5
+1BC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+163
+ 11
+96
+ 21
+163
+  0
+LINE
+  5
+1BD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+163
+ 11
+60
+ 21
+163
+  0
+LINE
+  5
+1BE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+163
+ 11
+52
+ 21
+160
+  0
+LINE
+  5
+1BF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+163
+ 11
+60
+ 21
+160
+  0
+LINE
+  5
+1C0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+163
+ 11
+84
+ 21
+160
+  0
+LINE
+  5
+1C1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+163
+ 11
+92
+ 21
+160
+  0
+LINE
+  5
+1C2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+160
+ 11
+96
+ 21
+160
+  0
+LINE
+  5
+1C3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+160
+ 11
+60
+ 21
+160
+  0
+LINE
+  5
+1C4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+160
+ 11
+56
+ 21
+157
+  0
+LINE
+  5
+1C5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+160
+ 11
+88
+ 21
+157
+  0
+LINE
+  5
+1C6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+157
+ 11
+96
+ 21
+157
+  0
+LINE
+  5
+1C7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+157
+ 11
+60
+ 21
+157
+  0
+LINE
+  5
+1C8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+157
+ 11
+52
+ 21
+154
+  0
+LINE
+  5
+1C9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+157
+ 11
+60
+ 21
+154
+  0
+LINE
+  5
+1CA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+157
+ 11
+84
+ 21
+154
+  0
+LINE
+  5
+1CB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+157
+ 11
+92
+ 21
+154
+  0
+LINE
+  5
+1CC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+154
+ 11
+96
+ 21
+154
+  0
+LINE
+  5
+1CD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+154
+ 11
+60
+ 21
+154
+  0
+LINE
+  5
+1CE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+154
+ 11
+56
+ 21
+151
+  0
+LINE
+  5
+1CF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+154
+ 11
+88
+ 21
+151
+  0
+LINE
+  5
+1D0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+151
+ 11
+96
+ 21
+151
+  0
+LINE
+  5
+1D1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+151
+ 11
+60
+ 21
+151
+  0
+LINE
+  5
+1D2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+151
+ 11
+52
+ 21
+148
+  0
+LINE
+  5
+1D3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+151
+ 11
+60
+ 21
+148
+  0
+LINE
+  5
+1D4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+151
+ 11
+84
+ 21
+148
+  0
+LINE
+  5
+1D5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+151
+ 11
+92
+ 21
+148
+  0
+LINE
+  5
+1D6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+148
+ 11
+96
+ 21
+148
+  0
+LINE
+  5
+1D7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+148
+ 11
+60
+ 21
+148
+  0
+LINE
+  5
+1D8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+56
+ 20
+148
+ 11
+56
+ 21
+145
+  0
+LINE
+  5
+1D9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+64
+ 20
+148
+ 11
+64
+ 21
+145
+  0
+LINE
+  5
+1DA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+72
+ 20
+148
+ 11
+72
+ 21
+145
+  0
+LINE
+  5
+1DB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+80
+ 20
+148
+ 11
+80
+ 21
+145
+  0
+LINE
+  5
+1DC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+88
+ 20
+148
+ 11
+88
+ 21
+145
+  0
+LINE
+  5
+1DD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+48
+ 20
+145
+ 11
+96
+ 21
+145
+  0
+LINE
+  5
+1DE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+52
+ 20
+145
+ 11
+52
+ 21
+142
+  0
+LINE
+  5
+1DF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+60
+ 20
+145
+ 11
+60
+ 21
+142
+  0
+LINE
+  5
+1E0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+68
+ 20
+145
+ 11
+68
+ 21
+142
+  0
+LINE
+  5
+1E1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+76
+ 20
+145
+ 11
+76
+ 21
+142
+  0
+LINE
+  5
+1E2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+84
+ 20
+145
+ 11
+84
+ 21
+142
+  0
+LINE
+  5
+1E3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+92
+ 20
+145
+ 11
+92
+ 21
+142
+  0
+HATCH
+  5
+1E4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+31
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+42
+ 20
+112
+ 11
+378
+ 21
+112
+ 72
+1
+ 10
+378
+ 20
+112
+ 11
+378
+ 21
+40
+ 72
+1
+ 10
+378
+ 20
+40
+ 11
+42
+ 21
+40
+ 72
+1
+ 10
+42
+ 20
+40
+ 11
+42
+ 21
+112
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+1E5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+42
+ 20
+112
+ 11
+378
+ 21
+112
+  0
+LINE
+  5
+1E6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+378
+ 20
+112
+ 11
+378
+ 21
+40
+  0
+LINE
+  5
+1E7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+378
+ 20
+40
+ 11
+42
+ 21
+40
+  0
+LINE
+  5
+1E8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+42
+ 20
+40
+ 11
+42
+ 21
+112
+  0
+LINE
+  5
+1E9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+48
+ 20
+112
+ 11
+48
+ 21
+40
+  0
+LINE
+  5
+1EA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+54
+ 20
+112
+ 11
+54
+ 21
+40
+  0
+LINE
+  5
+1EB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+60
+ 20
+112
+ 11
+60
+ 21
+40
+  0
+LINE
+  5
+1EC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+66
+ 20
+112
+ 11
+66
+ 21
+40
+  0
+LINE
+  5
+1ED
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+72
+ 20
+112
+ 11
+72
+ 21
+40
+  0
+LINE
+  5
+1EE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+78
+ 20
+112
+ 11
+78
+ 21
+40
+  0
+LINE
+  5
+1EF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+84
+ 20
+112
+ 11
+84
+ 21
+40
+  0
+LINE
+  5
+1F0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+90
+ 20
+112
+ 11
+90
+ 21
+40
+  0
+LINE
+  5
+1F1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+96
+ 20
+112
+ 11
+96
+ 21
+40
+  0
+LINE
+  5
+1F2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+102
+ 20
+112
+ 11
+102
+ 21
+40
+  0
+LINE
+  5
+1F3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+108
+ 20
+112
+ 11
+108
+ 21
+40
+  0
+LINE
+  5
+1F4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+114
+ 20
+112
+ 11
+114
+ 21
+40
+  0
+LINE
+  5
+1F5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+120
+ 20
+112
+ 11
+120
+ 21
+40
+  0
+LINE
+  5
+1F6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+126
+ 20
+112
+ 11
+126
+ 21
+40
+  0
+LINE
+  5
+1F7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+132
+ 20
+112
+ 11
+132
+ 21
+40
+  0
+LINE
+  5
+1F8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+138
+ 20
+112
+ 11
+138
+ 21
+40
+  0
+LINE
+  5
+1F9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+144
+ 20
+112
+ 11
+144
+ 21
+40
+  0
+LINE
+  5
+1FA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+150
+ 20
+112
+ 11
+150
+ 21
+40
+  0
+LINE
+  5
+1FB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+156
+ 20
+112
+ 11
+156
+ 21
+40
+  0
+LINE
+  5
+1FC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+162
+ 20
+112
+ 11
+162
+ 21
+40
+  0
+LINE
+  5
+1FD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+168
+ 20
+112
+ 11
+168
+ 21
+40
+  0
+LINE
+  5
+1FE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+174
+ 20
+112
+ 11
+174
+ 21
+40
+  0
+LINE
+  5
+1FF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+180
+ 20
+112
+ 11
+180
+ 21
+40
+  0
+LINE
+  5
+200
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+186
+ 20
+112
+ 11
+186
+ 21
+40
+  0
+LINE
+  5
+201
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+192
+ 20
+112
+ 11
+192
+ 21
+40
+  0
+LINE
+  5
+202
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+198
+ 20
+112
+ 11
+198
+ 21
+40
+  0
+LINE
+  5
+203
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+204
+ 20
+112
+ 11
+204
+ 21
+40
+  0
+LINE
+  5
+204
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+210
+ 20
+112
+ 11
+210
+ 21
+40
+  0
+LINE
+  5
+205
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+216
+ 20
+112
+ 11
+216
+ 21
+40
+  0
+LINE
+  5
+206
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+222
+ 20
+112
+ 11
+222
+ 21
+40
+  0
+LINE
+  5
+207
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+228
+ 20
+112
+ 11
+228
+ 21
+40
+  0
+LINE
+  5
+208
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+234
+ 20
+112
+ 11
+234
+ 21
+105
+  0
+LINE
+  5
+209
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+234
+ 20
+103
+ 11
+234
+ 21
+99
+  0
+LINE
+  5
+20A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+234
+ 20
+83
+ 11
+234
+ 21
+40
+  0
+LINE
+  5
+20B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+240
+ 20
+112
+ 11
+240
+ 21
+105
+  0
+LINE
+  5
+20C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+240
+ 20
+103
+ 11
+240
+ 21
+99
+  0
+LINE
+  5
+20D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+240
+ 20
+83
+ 11
+240
+ 21
+40
+  0
+LINE
+  5
+20E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+246
+ 20
+112
+ 11
+246
+ 21
+105
+  0
+LINE
+  5
+20F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+246
+ 20
+103
+ 11
+246
+ 21
+99
+  0
+LINE
+  5
+210
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+246
+ 20
+83
+ 11
+246
+ 21
+40
+  0
+LINE
+  5
+211
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+252
+ 20
+112
+ 11
+252
+ 21
+105
+  0
+LINE
+  5
+212
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+252
+ 20
+103
+ 11
+252
+ 21
+99
+  0
+LINE
+  5
+213
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+252
+ 20
+83
+ 11
+252
+ 21
+40
+  0
+LINE
+  5
+214
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+258
+ 20
+112
+ 11
+258
+ 21
+105
+  0
+LINE
+  5
+215
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+258
+ 20
+103
+ 11
+258
+ 21
+99
+  0
+LINE
+  5
+216
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+258
+ 20
+83
+ 11
+258
+ 21
+40
+  0
+LINE
+  5
+217
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+264
+ 20
+112
+ 11
+264
+ 21
+105
+  0
+LINE
+  5
+218
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+264
+ 20
+103
+ 11
+264
+ 21
+99
+  0
+LINE
+  5
+219
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+264
+ 20
+83
+ 11
+264
+ 21
+40
+  0
+LINE
+  5
+21A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+270
+ 20
+112
+ 11
+270
+ 21
+105
+  0
+LINE
+  5
+21B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+270
+ 20
+103
+ 11
+270
+ 21
+99
+  0
+LINE
+  5
+21C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+270
+ 20
+83
+ 11
+270
+ 21
+40
+  0
+LINE
+  5
+21D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+276
+ 20
+112
+ 11
+276
+ 21
+105
+  0
+LINE
+  5
+21E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+276
+ 20
+103
+ 11
+276
+ 21
+99
+  0
+LINE
+  5
+21F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+276
+ 20
+83
+ 11
+276
+ 21
+40
+  0
+LINE
+  5
+220
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+282
+ 20
+112
+ 11
+282
+ 21
+105
+  0
+LINE
+  5
+221
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+282
+ 20
+103
+ 11
+282
+ 21
+99
+  0
+LINE
+  5
+222
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+282
+ 20
+83
+ 11
+282
+ 21
+40
+  0
+LINE
+  5
+223
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+288
+ 20
+112
+ 11
+288
+ 21
+40
+  0
+LINE
+  5
+224
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+294
+ 20
+112
+ 11
+294
+ 21
+40
+  0
+LINE
+  5
+225
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+300
+ 20
+112
+ 11
+300
+ 21
+40
+  0
+LINE
+  5
+226
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+306
+ 20
+112
+ 11
+306
+ 21
+40
+  0
+LINE
+  5
+227
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+312
+ 20
+112
+ 11
+312
+ 21
+40
+  0
+LINE
+  5
+228
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+318
+ 20
+112
+ 11
+318
+ 21
+40
+  0
+LINE
+  5
+229
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+324
+ 20
+112
+ 11
+324
+ 21
+40
+  0
+LINE
+  5
+22A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+330
+ 20
+112
+ 11
+330
+ 21
+40
+  0
+LINE
+  5
+22B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+336
+ 20
+112
+ 11
+336
+ 21
+40
+  0
+LINE
+  5
+22C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+342
+ 20
+112
+ 11
+342
+ 21
+40
+  0
+LINE
+  5
+22D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+348
+ 20
+112
+ 11
+348
+ 21
+40
+  0
+LINE
+  5
+22E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+354
+ 20
+112
+ 11
+354
+ 21
+40
+  0
+LINE
+  5
+22F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+360
+ 20
+112
+ 11
+360
+ 21
+40
+  0
+LINE
+  5
+230
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+366
+ 20
+112
+ 11
+366
+ 21
+40
+  0
+LINE
+  5
+231
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+372
+ 20
+112
+ 11
+372
+ 21
+40
+  0
+ARC
+  5
+232
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+255
+370
+9
+ 10
+132
+ 20
+112
+ 40
+36
+100
+AcDbArc
+ 50
+0
+ 51
+90
+  0
+LINE
+  5
+233
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+132
+ 20
+112
+ 11
+168
+ 21
+112
+  0
+ARC
+  5
+234
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+132
+ 20
+112
+ 40
+36
+100
+AcDbArc
+ 50
+0
+ 51
+90
+  0
+LINE
+  5
+235
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+132
+ 20
+112
+ 11
+132
+ 21
+148
+  0
+MTEXT
+  5
+236
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbMText
+ 62
+7
+ 10
+142
+ 20
+117
+ 40
+6.25
+ 71
+7
+  1
+{\fArial|i0|b0;3' 0"}
+  0
+LINE
+  5
+237
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+276
+ 20
+220
+ 11
+275
+ 21
+227
+  0
+LINE
+  5
+238
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+275
+ 20
+227
+ 11
+273
+ 21
+233
+  0
+LINE
+  5
+239
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+273
+ 20
+233
+ 11
+269
+ 21
+239
+  0
+LINE
+  5
+23A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+269
+ 20
+239
+ 11
+265
+ 21
+243
+  0
+LINE
+  5
+23B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+265
+ 20
+243
+ 11
+259
+ 21
+247
+  0
+LINE
+  5
+23C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+259
+ 20
+247
+ 11
+253
+ 21
+249
+  0
+LINE
+  5
+23D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+253
+ 20
+249
+ 11
+246
+ 21
+250
+  0
+LINE
+  5
+23E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+246
+ 20
+220
+ 11
+246
+ 21
+250
+  0
+LINE
+  5
+23F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+276
+ 20
+220
+ 11
+275
+ 21
+227
+  0
+LINE
+  5
+240
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+275
+ 20
+227
+ 11
+273
+ 21
+233
+  0
+LINE
+  5
+241
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+273
+ 20
+233
+ 11
+269
+ 21
+239
+  0
+LINE
+  5
+242
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+269
+ 20
+239
+ 11
+265
+ 21
+243
+  0
+LINE
+  5
+243
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+265
+ 20
+243
+ 11
+259
+ 21
+247
+  0
+LINE
+  5
+244
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+259
+ 20
+247
+ 11
+253
+ 21
+249
+  0
+LINE
+  5
+245
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+253
+ 20
+249
+ 11
+246
+ 21
+250
+  0
+LINE
+  5
+246
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+220
+ 11
+276
+ 21
+220
+  0
+MTEXT
+  5
+247
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbMText
+ 62
+7
+ 10
+251
+ 20
+228
+ 40
+6.25
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0;2' 6"}
+  0
+ARC
+  5
+248
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+255
+370
+9
+ 10
+246
+ 20
+166
+ 40
+30
+100
+AcDbArc
+ 50
+0
+ 51
+90
+  0
+LINE
+  5
+249
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+255
+370
+9
+ 10
+246
+ 20
+166
+ 11
+246
+ 21
+196
+  0
+ARC
+  5
+24A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+246
+ 20
+166
+ 40
+30
+100
+AcDbArc
+ 50
+0
+ 51
+90
+  0
+LINE
+  5
+24B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+246
+ 20
+166
+ 11
+276
+ 21
+166
+  0
+MTEXT
+  5
+24C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbMText
+ 62
+7
+ 10
+251
+ 20
+174
+ 40
+6.25
+ 50
+90
+ 71
+7
+  1
+{\fArial|i0|b0;2' 6"}
+  0
+HATCH
+  5
+24D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+78
+ 20
+327
+ 11
+114
+ 21
+327
+ 72
+1
+ 10
+114
+ 20
+327
+ 11
+114
+ 21
+323
+ 72
+1
+ 10
+114
+ 20
+323
+ 11
+78
+ 21
+323
+ 72
+1
+ 10
+78
+ 20
+323
+ 11
+78
+ 21
+327
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+24E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+78
+ 20
+327
+ 11
+114
+ 21
+327
+  0
+LINE
+  5
+24F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+114
+ 20
+327
+ 11
+114
+ 21
+323
+  0
+LINE
+  5
+250
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+114
+ 20
+323
+ 11
+78
+ 21
+323
+  0
+LINE
+  5
+251
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+78
+ 20
+323
+ 11
+78
+ 21
+327
+  0
+HATCH
+  5
+252
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+294
+ 20
+327
+ 11
+330
+ 21
+327
+ 72
+1
+ 10
+330
+ 20
+327
+ 11
+330
+ 21
+323
+ 72
+1
+ 10
+330
+ 20
+323
+ 11
+294
+ 21
+323
+ 72
+1
+ 10
+294
+ 20
+323
+ 11
+294
+ 21
+327
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+253
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+294
+ 20
+327
+ 11
+330
+ 21
+327
+  0
+LINE
+  5
+254
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+330
+ 20
+327
+ 11
+330
+ 21
+323
+  0
+LINE
+  5
+255
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+330
+ 20
+323
+ 11
+294
+ 21
+323
+  0
+LINE
+  5
+256
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+294
+ 20
+323
+ 11
+294
+ 21
+327
+  0
+HATCH
+  5
+257
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+377
+ 20
+280
+ 11
+377
+ 21
+244
+ 72
+1
+ 10
+377
+ 20
+244
+ 11
+373
+ 21
+244
+ 72
+1
+ 10
+373
+ 20
+244
+ 11
+373
+ 21
+280
+ 72
+1
+ 10
+373
+ 20
+280
+ 11
+377
+ 21
+280
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+258
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+377
+ 20
+280
+ 11
+377
+ 21
+244
+  0
+LINE
+  5
+259
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+377
+ 20
+244
+ 11
+373
+ 21
+244
+  0
+LINE
+  5
+25A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+373
+ 20
+244
+ 11
+373
+ 21
+280
+  0
+LINE
+  5
+25B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+373
+ 20
+280
+ 11
+377
+ 21
+280
+  0
+HATCH
+  5
+25C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+192
+ 20
+117
+ 11
+228
+ 21
+117
+ 72
+1
+ 10
+228
+ 20
+117
+ 11
+228
+ 21
+113
+ 72
+1
+ 10
+228
+ 20
+113
+ 11
+192
+ 21
+113
+ 72
+1
+ 10
+192
+ 20
+113
+ 11
+192
+ 21
+117
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+25D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+154
+370
+9
+ 90
+4
+ 70
+1
+ 10
+192
+ 20
+117
+ 10
+228
+ 20
+117
+ 10
+228
+ 20
+113
+ 10
+192
+ 20
+113
+  0
+HATCH
+  5
+25E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+288
+ 20
+117
+ 11
+312
+ 21
+117
+ 72
+1
+ 10
+312
+ 20
+117
+ 11
+312
+ 21
+113
+ 72
+1
+ 10
+312
+ 20
+113
+ 11
+288
+ 21
+113
+ 72
+1
+ 10
+288
+ 20
+113
+ 11
+288
+ 21
+117
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+25F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+288
+ 20
+117
+ 11
+312
+ 21
+117
+  0
+LINE
+  5
+260
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+312
+ 20
+117
+ 11
+312
+ 21
+113
+  0
+LINE
+  5
+261
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+312
+ 20
+113
+ 11
+288
+ 21
+113
+  0
+LINE
+  5
+262
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+154
+370
+9
+ 10
+288
+ 20
+113
+ 11
+288
+ 21
+117
+  0
+LWPOLYLINE
+  5
+263
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+60
+ 20
+148
+ 10
+60
+ 20
+184
+ 10
+84
+ 20
+184
+ 10
+84
+ 20
+148
+  0
+LINE
+  5
+264
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+78
+ 20
+148
+ 11
+78
+ 21
+184
+  0
+CIRCLE
+  5
+265
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+66
+ 20
+166
+ 40
+4
+  0
+HATCH
+  5
+266
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+66
+ 20
+117
+ 11
+102
+ 21
+117
+ 72
+1
+ 10
+102
+ 20
+117
+ 11
+102
+ 21
+113
+ 72
+1
+ 10
+102
+ 20
+113
+ 11
+66
+ 21
+113
+ 72
+1
+ 10
+66
+ 20
+113
+ 11
+66
+ 21
+117
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+HATCH
+  5
+267
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+4
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+66
+ 20
+117
+ 11
+102
+ 21
+117
+ 72
+1
+ 10
+102
+ 20
+117
+ 11
+102
+ 21
+113
+ 72
+1
+ 10
+102
+ 20
+113
+ 11
+66
+ 21
+113
+ 72
+1
+ 10
+66
+ 20
+113
+ 11
+66
+ 21
+117
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+268
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+154
+370
+9
+ 90
+4
+ 70
+1
+ 10
+66
+ 20
+117
+ 10
+102
+ 20
+117
+ 10
+102
+ 20
+113
+ 10
+66
+ 20
+113
+  0
+HATCH
+  5
+269
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+49
+ 20
+321
+ 11
+77
+ 21
+321
+ 72
+1
+ 10
+77
+ 20
+321
+ 11
+77
+ 21
+295
+ 72
+1
+ 10
+77
+ 20
+295
+ 11
+49
+ 21
+295
+ 72
+1
+ 10
+49
+ 20
+295
+ 11
+49
+ 21
+321
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+26A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+49
+ 20
+321
+ 10
+77
+ 20
+321
+ 10
+77
+ 20
+295
+ 10
+49
+ 20
+295
+  0
+LWPOLYLINE
+  5
+26B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+77
+ 20
+295
+ 10
+49
+ 20
+295
+ 10
+49
+ 20
+299
+ 10
+77
+ 20
+299
+  0
+LWPOLYLINE
+  5
+26C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+51
+ 20
+295
+ 10
+53
+ 20
+295
+ 10
+53
+ 20
+293
+ 10
+51
+ 20
+293
+  0
+LWPOLYLINE
+  5
+26D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+80
+ 20
+321
+ 10
+112
+ 20
+321
+ 10
+112
+ 20
+299
+ 10
+80
+ 20
+299
+  0
+LWPOLYLINE
+  5
+26E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+82
+ 20
+316
+ 10
+94
+ 20
+316
+ 10
+94
+ 20
+302
+ 10
+82
+ 20
+302
+  0
+LWPOLYLINE
+  5
+26F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+97
+ 20
+316
+ 10
+109
+ 20
+316
+ 10
+109
+ 20
+302
+ 10
+97
+ 20
+302
+  0
+HATCH
+  5
+270
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+0
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+96
+ 20
+318
+ 11
+99
+ 21
+311
+ 72
+1
+ 10
+99
+ 20
+311
+ 11
+101
+ 21
+311
+ 72
+1
+ 10
+101
+ 20
+311
+ 11
+99
+ 21
+318
+ 72
+1
+ 10
+99
+ 20
+318
+ 11
+96
+ 21
+318
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+271
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+96
+ 20
+318
+ 10
+99
+ 20
+311
+ 10
+101
+ 20
+311
+ 10
+99
+ 20
+318
+  0
+LINE
+  5
+272
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+318
+ 11
+90
+ 21
+318
+  0
+LINE
+  5
+273
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+318
+ 11
+90
+ 21
+319
+  0
+LINE
+  5
+274
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+319
+ 11
+90
+ 21
+319
+  0
+LINE
+  5
+275
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+319
+ 11
+90
+ 21
+319
+  0
+LINE
+  5
+276
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+319
+ 11
+90
+ 21
+320
+  0
+LINE
+  5
+277
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+320
+ 11
+89
+ 21
+320
+  0
+LINE
+  5
+278
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+320
+ 11
+89
+ 21
+320
+  0
+LINE
+  5
+279
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+320
+ 11
+89
+ 21
+320
+  0
+LINE
+  5
+27A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+320
+ 11
+89
+ 21
+320
+  0
+LINE
+  5
+27B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+320
+ 11
+89
+ 21
+320
+  0
+LINE
+  5
+27C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+320
+ 11
+88
+ 21
+320
+  0
+LINE
+  5
+27D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+320
+ 11
+88
+ 21
+319
+  0
+LINE
+  5
+27E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+319
+ 11
+88
+ 21
+319
+  0
+LINE
+  5
+27F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+319
+ 11
+88
+ 21
+319
+  0
+LINE
+  5
+280
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+319
+ 11
+88
+ 21
+318
+  0
+LINE
+  5
+281
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+318
+ 11
+88
+ 21
+318
+  0
+LINE
+  5
+282
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+318
+ 11
+88
+ 21
+317
+  0
+LINE
+  5
+283
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+317
+ 11
+88
+ 21
+317
+  0
+LINE
+  5
+284
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+317
+ 11
+88
+ 21
+317
+  0
+LINE
+  5
+285
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+317
+ 11
+88
+ 21
+316
+  0
+LINE
+  5
+286
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+316
+ 11
+89
+ 21
+316
+  0
+LINE
+  5
+287
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+316
+ 11
+89
+ 21
+316
+  0
+LINE
+  5
+288
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+316
+ 11
+89
+ 21
+316
+  0
+LINE
+  5
+289
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+316
+ 11
+89
+ 21
+316
+  0
+LINE
+  5
+28A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+316
+ 11
+89
+ 21
+316
+  0
+LINE
+  5
+28B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+316
+ 11
+90
+ 21
+316
+  0
+LINE
+  5
+28C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+316
+ 11
+90
+ 21
+317
+  0
+LINE
+  5
+28D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+317
+ 11
+90
+ 21
+317
+  0
+LINE
+  5
+28E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+317
+ 11
+90
+ 21
+317
+  0
+LINE
+  5
+28F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+317
+ 11
+90
+ 21
+318
+  0
+LINE
+  5
+290
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+90
+ 20
+318
+ 11
+90
+ 21
+318
+  0
+LINE
+  5
+291
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+308
+ 11
+89
+ 21
+308
+  0
+LINE
+  5
+292
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+308
+ 11
+89
+ 21
+309
+  0
+LINE
+  5
+293
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+309
+ 11
+89
+ 21
+309
+  0
+LINE
+  5
+294
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+309
+ 11
+89
+ 21
+309
+  0
+LINE
+  5
+295
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+309
+ 11
+89
+ 21
+310
+  0
+LINE
+  5
+296
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+310
+ 11
+88
+ 21
+310
+  0
+LINE
+  5
+297
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+310
+ 11
+88
+ 21
+310
+  0
+LINE
+  5
+298
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+310
+ 11
+88
+ 21
+310
+  0
+LINE
+  5
+299
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+310
+ 11
+88
+ 21
+310
+  0
+LINE
+  5
+29A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+310
+ 11
+88
+ 21
+310
+  0
+LINE
+  5
+29B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+310
+ 11
+87
+ 21
+310
+  0
+LINE
+  5
+29C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+310
+ 11
+87
+ 21
+309
+  0
+LINE
+  5
+29D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+309
+ 11
+87
+ 21
+309
+  0
+LINE
+  5
+29E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+309
+ 11
+87
+ 21
+309
+  0
+LINE
+  5
+29F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+309
+ 11
+87
+ 21
+308
+  0
+LINE
+  5
+2A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+308
+ 11
+87
+ 21
+308
+  0
+LINE
+  5
+2A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+308
+ 11
+87
+ 21
+307
+  0
+LINE
+  5
+2A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+307
+ 11
+87
+ 21
+307
+  0
+LINE
+  5
+2A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+307
+ 11
+87
+ 21
+307
+  0
+LINE
+  5
+2A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+307
+ 11
+87
+ 21
+306
+  0
+LINE
+  5
+2A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+87
+ 20
+306
+ 11
+88
+ 21
+306
+  0
+LINE
+  5
+2A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+306
+ 11
+88
+ 21
+306
+  0
+LINE
+  5
+2A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+306
+ 11
+88
+ 21
+306
+  0
+LINE
+  5
+2A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+306
+ 11
+88
+ 21
+306
+  0
+LINE
+  5
+2A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+306
+ 11
+88
+ 21
+306
+  0
+LINE
+  5
+2AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+88
+ 20
+306
+ 11
+89
+ 21
+306
+  0
+LINE
+  5
+2AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+306
+ 11
+89
+ 21
+307
+  0
+LINE
+  5
+2AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+307
+ 11
+89
+ 21
+307
+  0
+LINE
+  5
+2AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+307
+ 11
+89
+ 21
+307
+  0
+LINE
+  5
+2AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+307
+ 11
+89
+ 21
+308
+  0
+LINE
+  5
+2AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+89
+ 20
+308
+ 11
+89
+ 21
+308
+  0
+LINE
+  5
+2B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+308
+ 11
+104
+ 21
+308
+  0
+LINE
+  5
+2B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+308
+ 11
+104
+ 21
+309
+  0
+LINE
+  5
+2B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+309
+ 11
+104
+ 21
+309
+  0
+LINE
+  5
+2B3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+309
+ 11
+104
+ 21
+309
+  0
+LINE
+  5
+2B4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+309
+ 11
+104
+ 21
+310
+  0
+LINE
+  5
+2B5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+310
+ 11
+103
+ 21
+310
+  0
+LINE
+  5
+2B6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+310
+ 11
+103
+ 21
+310
+  0
+LINE
+  5
+2B7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+310
+ 11
+103
+ 21
+310
+  0
+LINE
+  5
+2B8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+310
+ 11
+103
+ 21
+310
+  0
+LINE
+  5
+2B9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+310
+ 11
+103
+ 21
+310
+  0
+LINE
+  5
+2BA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+310
+ 11
+102
+ 21
+310
+  0
+LINE
+  5
+2BB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+310
+ 11
+102
+ 21
+309
+  0
+LINE
+  5
+2BC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+309
+ 11
+102
+ 21
+309
+  0
+LINE
+  5
+2BD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+309
+ 11
+102
+ 21
+309
+  0
+LINE
+  5
+2BE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+309
+ 11
+102
+ 21
+308
+  0
+LINE
+  5
+2BF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+308
+ 11
+102
+ 21
+308
+  0
+LINE
+  5
+2C0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+308
+ 11
+102
+ 21
+307
+  0
+LINE
+  5
+2C1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+307
+ 11
+102
+ 21
+307
+  0
+LINE
+  5
+2C2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+307
+ 11
+102
+ 21
+307
+  0
+LINE
+  5
+2C3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+307
+ 11
+102
+ 21
+306
+  0
+LINE
+  5
+2C4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+306
+ 11
+103
+ 21
+306
+  0
+LINE
+  5
+2C5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+306
+ 11
+103
+ 21
+306
+  0
+LINE
+  5
+2C6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+306
+ 11
+103
+ 21
+306
+  0
+LINE
+  5
+2C7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+306
+ 11
+103
+ 21
+306
+  0
+LINE
+  5
+2C8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+306
+ 11
+103
+ 21
+306
+  0
+LINE
+  5
+2C9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+306
+ 11
+104
+ 21
+306
+  0
+LINE
+  5
+2CA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+306
+ 11
+104
+ 21
+307
+  0
+LINE
+  5
+2CB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+307
+ 11
+104
+ 21
+307
+  0
+LINE
+  5
+2CC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+307
+ 11
+104
+ 21
+307
+  0
+LINE
+  5
+2CD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+307
+ 11
+104
+ 21
+308
+  0
+LINE
+  5
+2CE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+308
+ 11
+104
+ 21
+308
+  0
+LINE
+  5
+2CF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+318
+ 11
+104
+ 21
+318
+  0
+LINE
+  5
+2D0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+318
+ 11
+104
+ 21
+319
+  0
+LINE
+  5
+2D1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+319
+ 11
+104
+ 21
+319
+  0
+LINE
+  5
+2D2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+319
+ 11
+104
+ 21
+319
+  0
+LINE
+  5
+2D3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+319
+ 11
+104
+ 21
+320
+  0
+LINE
+  5
+2D4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+320
+ 11
+103
+ 21
+320
+  0
+LINE
+  5
+2D5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+320
+ 11
+103
+ 21
+320
+  0
+LINE
+  5
+2D6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+320
+ 11
+103
+ 21
+320
+  0
+LINE
+  5
+2D7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+320
+ 11
+103
+ 21
+320
+  0
+LINE
+  5
+2D8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+320
+ 11
+103
+ 21
+320
+  0
+LINE
+  5
+2D9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+320
+ 11
+102
+ 21
+320
+  0
+LINE
+  5
+2DA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+320
+ 11
+102
+ 21
+319
+  0
+LINE
+  5
+2DB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+319
+ 11
+102
+ 21
+319
+  0
+LINE
+  5
+2DC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+319
+ 11
+102
+ 21
+319
+  0
+LINE
+  5
+2DD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+319
+ 11
+102
+ 21
+318
+  0
+LINE
+  5
+2DE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+318
+ 11
+102
+ 21
+318
+  0
+LINE
+  5
+2DF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+318
+ 11
+102
+ 21
+317
+  0
+LINE
+  5
+2E0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+317
+ 11
+102
+ 21
+317
+  0
+LINE
+  5
+2E1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+317
+ 11
+102
+ 21
+317
+  0
+LINE
+  5
+2E2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+317
+ 11
+102
+ 21
+316
+  0
+LINE
+  5
+2E3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+102
+ 20
+316
+ 11
+103
+ 21
+316
+  0
+LINE
+  5
+2E4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+316
+ 11
+103
+ 21
+316
+  0
+LINE
+  5
+2E5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+316
+ 11
+103
+ 21
+316
+  0
+LINE
+  5
+2E6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+316
+ 11
+103
+ 21
+316
+  0
+LINE
+  5
+2E7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+316
+ 11
+103
+ 21
+316
+  0
+LINE
+  5
+2E8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+103
+ 20
+316
+ 11
+104
+ 21
+316
+  0
+LINE
+  5
+2E9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+316
+ 11
+104
+ 21
+317
+  0
+LINE
+  5
+2EA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+317
+ 11
+104
+ 21
+317
+  0
+LINE
+  5
+2EB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+317
+ 11
+104
+ 21
+317
+  0
+LINE
+  5
+2EC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+317
+ 11
+104
+ 21
+318
+  0
+LINE
+  5
+2ED
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+104
+ 20
+318
+ 11
+104
+ 21
+318
+  0
+LWPOLYLINE
+  5
+2EE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+114
+ 20
+321
+ 10
+144
+ 20
+321
+ 10
+144
+ 20
+293
+ 10
+114
+ 20
+293
+  0
+LWPOLYLINE
+  5
+2EF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+114
+ 20
+321
+ 10
+144
+ 20
+321
+ 10
+144
+ 20
+315
+ 10
+114
+ 20
+315
+  0
+LWPOLYLINE
+  5
+2F0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+144
+ 20
+321
+ 10
+114
+ 20
+321
+ 10
+114
+ 20
+319
+ 10
+144
+ 20
+319
+  0
+CIRCLE
+  5
+2F1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+130
+ 20
+317
+ 40
+1
+  0
+CIRCLE
+  5
+2F2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+126
+ 20
+317
+ 40
+1
+  0
+CIRCLE
+  5
+2F3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+122
+ 20
+317
+ 40
+1
+  0
+CIRCLE
+  5
+2F4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+118
+ 20
+317
+ 40
+1
+  0
+LINE
+  5
+2F5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+137
+ 20
+317
+ 11
+140
+ 21
+317
+  0
+CIRCLE
+  5
+2F6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+136
+ 20
+309
+ 40
+4
+  0
+CIRCLE
+  5
+2F7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+136
+ 20
+309
+ 40
+2
+  0
+CIRCLE
+  5
+2F8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+122
+ 20
+309
+ 40
+4
+  0
+CIRCLE
+  5
+2F9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+122
+ 20
+309
+ 40
+2
+  0
+CIRCLE
+  5
+2FA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+136
+ 20
+299
+ 40
+4
+  0
+CIRCLE
+  5
+2FB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+136
+ 20
+299
+ 40
+2
+  0
+CIRCLE
+  5
+2FC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+122
+ 20
+299
+ 40
+4
+  0
+CIRCLE
+  5
+2FD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+122
+ 20
+299
+ 40
+2
+  0
+LINE
+  5
+2FE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+144
+ 20
+322
+ 11
+168
+ 21
+322
+  0
+LINE
+  5
+2FF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+168
+ 20
+322
+ 11
+168
+ 21
+298
+  0
+LINE
+  5
+300
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+168
+ 20
+298
+ 11
+144
+ 21
+298
+  0
+LINE
+  5
+301
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+144
+ 20
+298
+ 11
+144
+ 21
+322
+  0
+CIRCLE
+  5
+302
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+189
+ 20
+253
+ 40
+18
+  0
+HATCH
+  5
+303
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+189
+ 20
+253
+ 40
+18
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+304
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+169
+ 20
+263
+ 10
+165
+ 20
+263
+ 10
+165
+ 20
+245
+ 10
+169
+ 20
+245
+  0
+LINE
+  5
+305
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+212
+ 20
+262
+ 11
+208
+ 21
+262
+  0
+LINE
+  5
+306
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+208
+ 20
+262
+ 11
+208
+ 21
+244
+  0
+LINE
+  5
+307
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+208
+ 20
+244
+ 11
+212
+ 21
+244
+  0
+LINE
+  5
+308
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+212
+ 20
+244
+ 11
+212
+ 21
+262
+  0
+LINE
+  5
+309
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+180
+ 20
+278
+ 11
+180
+ 21
+274
+  0
+LINE
+  5
+30A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+180
+ 20
+274
+ 11
+198
+ 21
+274
+  0
+LINE
+  5
+30B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+198
+ 20
+274
+ 11
+198
+ 21
+278
+  0
+LINE
+  5
+30C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+198
+ 20
+278
+ 11
+180
+ 21
+278
+  0
+LWPOLYLINE
+  5
+30D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+180
+ 20
+233
+ 10
+180
+ 20
+229
+ 10
+198
+ 20
+229
+ 10
+198
+ 20
+233
+  0
+LINE
+  5
+30E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+186
+ 20
+274
+ 11
+189
+ 21
+274
+  0
+LINE
+  5
+30F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+287
+ 20
+316
+ 11
+335
+ 21
+316
+  0
+LINE
+  5
+310
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+335
+ 20
+316
+ 11
+335
+ 21
+238
+  0
+LINE
+  5
+311
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+335
+ 20
+238
+ 11
+287
+ 21
+238
+  0
+LINE
+  5
+312
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+287
+ 20
+238
+ 11
+287
+ 21
+316
+  0
+LINE
+  5
+313
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+287
+ 20
+313
+ 11
+335
+ 21
+313
+  0
+LINE
+  5
+314
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+287
+ 20
+242
+ 11
+335
+ 21
+242
+  0
+LINE
+  5
+315
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+289
+ 20
+313
+ 11
+333
+ 21
+313
+  0
+LINE
+  5
+316
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+333
+ 20
+313
+ 11
+333
+ 21
+296
+  0
+LINE
+  5
+317
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+333
+ 20
+296
+ 11
+289
+ 21
+296
+  0
+LINE
+  5
+318
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+289
+ 20
+296
+ 11
+289
+ 21
+313
+  0
+CIRCLE
+  5
+319
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+289
+ 20
+315
+ 40
+4
+  0
+HATCH
+  5
+31A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+289
+ 20
+315
+ 40
+4
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+CIRCLE
+  5
+31B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+334
+ 20
+315
+ 40
+4
+  0
+HATCH
+  5
+31C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+334
+ 20
+315
+ 40
+4
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+CIRCLE
+  5
+31D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+334
+ 20
+239
+ 40
+4
+  0
+HATCH
+  5
+31E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+334
+ 20
+239
+ 40
+4
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+CIRCLE
+  5
+31F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+289
+ 20
+239
+ 40
+4
+  0
+HATCH
+  5
+320
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+289
+ 20
+239
+ 40
+4
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+321
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+266
+ 20
+317
+ 11
+280
+ 21
+317
+  0
+LINE
+  5
+322
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+280
+ 20
+317
+ 11
+280
+ 21
+303
+  0
+LINE
+  5
+323
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+280
+ 20
+303
+ 11
+266
+ 21
+303
+  0
+LINE
+  5
+324
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+266
+ 20
+303
+ 11
+266
+ 21
+317
+  0
+HATCH
+  5
+325
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+12
+ 72
+1
+ 10
+183
+ 20
+190
+ 11
+207
+ 21
+190
+ 72
+1
+ 10
+207
+ 20
+190
+ 11
+213
+ 21
+184
+ 72
+1
+ 10
+213
+ 20
+184
+ 11
+213
+ 21
+148
+ 72
+1
+ 10
+213
+ 20
+148
+ 11
+207
+ 21
+142
+ 72
+1
+ 10
+207
+ 20
+142
+ 11
+183
+ 21
+142
+ 72
+1
+ 10
+183
+ 20
+142
+ 11
+183
+ 21
+148
+ 72
+1
+ 10
+183
+ 20
+148
+ 11
+201
+ 21
+148
+ 72
+1
+ 10
+201
+ 20
+148
+ 11
+207
+ 21
+154
+ 72
+1
+ 10
+207
+ 20
+154
+ 11
+207
+ 21
+178
+ 72
+1
+ 10
+207
+ 20
+178
+ 11
+201
+ 21
+184
+ 72
+1
+ 10
+201
+ 20
+184
+ 11
+183
+ 21
+184
+ 72
+1
+ 10
+183
+ 20
+184
+ 11
+183
+ 21
+190
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+326
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+12
+ 70
+1
+ 10
+183
+ 20
+190
+ 10
+207
+ 20
+190
+ 10
+213
+ 20
+184
+ 10
+213
+ 20
+148
+ 10
+207
+ 20
+142
+ 10
+183
+ 20
+142
+ 10
+183
+ 20
+148
+ 10
+201
+ 20
+148
+ 10
+207
+ 20
+154
+ 10
+207
+ 20
+178
+ 10
+201
+ 20
+184
+ 10
+183
+ 20
+184
+  0
+HATCH
+  5
+327
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+8
+ 72
+1
+ 10
+190
+ 20
+184
+ 11
+184
+ 21
+178
+ 72
+1
+ 10
+184
+ 20
+178
+ 11
+184
+ 21
+154
+ 72
+1
+ 10
+184
+ 20
+154
+ 11
+190
+ 21
+148
+ 72
+1
+ 10
+190
+ 20
+148
+ 11
+200
+ 21
+148
+ 72
+1
+ 10
+200
+ 20
+148
+ 11
+207
+ 21
+154
+ 72
+1
+ 10
+207
+ 20
+154
+ 11
+207
+ 21
+178
+ 72
+1
+ 10
+207
+ 20
+178
+ 11
+201
+ 21
+184
+ 72
+1
+ 10
+201
+ 20
+184
+ 11
+190
+ 21
+184
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+328
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+8
+ 70
+1
+ 10
+190
+ 20
+184
+ 10
+184
+ 20
+178
+ 10
+184
+ 20
+154
+ 10
+190
+ 20
+148
+ 10
+200
+ 20
+148
+ 10
+207
+ 20
+154
+ 10
+207
+ 20
+178
+ 10
+201
+ 20
+184
+  0
+LINE
+  5
+329
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+336
+ 20
+154
+ 11
+372
+ 21
+154
+  0
+LINE
+  5
+32A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+154
+ 11
+372
+ 21
+118
+  0
+LINE
+  5
+32B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+372
+ 20
+118
+ 11
+336
+ 21
+118
+  0
+LINE
+  5
+32C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+336
+ 20
+118
+ 11
+336
+ 21
+154
+  0
+LINE
+  5
+32D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+370
+ 20
+120
+ 11
+338
+ 21
+120
+  0
+LINE
+  5
+32E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+338
+ 20
+120
+ 11
+338
+ 21
+152
+  0
+LINE
+  5
+32F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+338
+ 20
+152
+ 11
+370
+ 21
+152
+  0
+LINE
+  5
+330
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+370
+ 20
+152
+ 11
+370
+ 21
+120
+  0
+LINE
+  5
+331
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+338
+ 20
+152
+ 11
+370
+ 21
+120
+  0
+LINE
+  5
+332
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+370
+ 20
+152
+ 11
+336
+ 21
+118
+  0
+LINE
+  5
+333
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+353
+ 20
+152
+ 11
+353
+ 21
+146
+  0
+LINE
+  5
+334
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+353
+ 20
+146
+ 11
+355
+ 21
+146
+  0
+LINE
+  5
+335
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+355
+ 20
+146
+ 11
+355
+ 21
+151
+  0
+LINE
+  5
+336
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+355
+ 20
+151
+ 11
+353
+ 21
+152
+  0
+CIRCLE
+  5
+337
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+361
+ 20
+149
+ 40
+2
+  0
+HATCH
+  5
+338
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+361
+ 20
+149
+ 40
+2
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+CIRCLE
+  5
+339
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+348
+ 20
+149
+ 40
+2
+  0
+HATCH
+  5
+33A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+348
+ 20
+149
+ 40
+2
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+CIRCLE
+  5
+33B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+355
+ 20
+136
+ 40
+2
+  0
+HATCH
+  5
+33C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+355
+ 20
+136
+ 40
+2
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+33D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+288
+ 20
+194
+ 11
+312
+ 21
+194
+  0
+LINE
+  5
+33E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+312
+ 20
+194
+ 11
+312
+ 21
+186
+  0
+LINE
+  5
+33F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+312
+ 20
+186
+ 11
+288
+ 21
+186
+  0
+LINE
+  5
+340
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+288
+ 20
+186
+ 11
+288
+ 21
+194
+  0
+CIRCLE
+  5
+341
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+290
+ 20
+185
+ 40
+2
+  0
+HATCH
+  5
+342
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+1
+ 72
+2
+ 10
+290
+ 20
+185
+ 40
+2
+ 50
+0
+ 51
+360
+ 73
+1
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+HATCH
+  5
+343
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+255
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+12
+ 72
+1
+ 10
+302
+ 20
+186
+ 11
+306
+ 21
+182
+ 72
+1
+ 10
+306
+ 20
+182
+ 11
+309
+ 21
+178
+ 72
+1
+ 10
+309
+ 20
+178
+ 11
+309
+ 21
+170
+ 72
+1
+ 10
+309
+ 20
+170
+ 11
+306
+ 21
+166
+ 72
+1
+ 10
+306
+ 20
+166
+ 11
+302
+ 21
+162
+ 72
+1
+ 10
+302
+ 20
+162
+ 11
+298
+ 21
+162
+ 72
+1
+ 10
+298
+ 20
+162
+ 11
+294
+ 21
+166
+ 72
+1
+ 10
+294
+ 20
+166
+ 11
+291
+ 21
+170
+ 72
+1
+ 10
+291
+ 20
+170
+ 11
+291
+ 21
+178
+ 72
+1
+ 10
+291
+ 20
+178
+ 11
+294
+ 21
+182
+ 72
+1
+ 10
+294
+ 20
+182
+ 11
+298
+ 21
+186
+ 72
+1
+ 10
+298
+ 20
+186
+ 11
+302
+ 21
+186
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+344
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+302
+ 20
+186
+ 11
+306
+ 21
+182
+  0
+LINE
+  5
+345
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+306
+ 20
+182
+ 11
+309
+ 21
+178
+  0
+LINE
+  5
+346
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+309
+ 20
+178
+ 11
+309
+ 21
+170
+  0
+LINE
+  5
+347
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+309
+ 20
+170
+ 11
+306
+ 21
+166
+  0
+LINE
+  5
+348
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+306
+ 20
+166
+ 11
+302
+ 21
+162
+  0
+LINE
+  5
+349
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+302
+ 20
+162
+ 11
+298
+ 21
+162
+  0
+LINE
+  5
+34A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+162
+ 11
+294
+ 21
+166
+  0
+LINE
+  5
+34B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+294
+ 20
+166
+ 11
+291
+ 21
+170
+  0
+LINE
+  5
+34C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+291
+ 20
+170
+ 11
+291
+ 21
+178
+  0
+LINE
+  5
+34D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+291
+ 20
+178
+ 11
+294
+ 21
+182
+  0
+LINE
+  5
+34E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+294
+ 20
+182
+ 11
+298
+ 21
+186
+  0
+LINE
+  5
+34F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+298
+ 20
+186
+ 11
+302
+ 21
+186
+  0
+LINE
+  5
+350
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+321
+ 20
+192
+ 11
+351
+ 21
+192
+  0
+LINE
+  5
+351
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+351
+ 20
+192
+ 11
+351
+ 21
+174
+  0
+LINE
+  5
+352
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+351
+ 20
+174
+ 11
+321
+ 21
+174
+  0
+LINE
+  5
+353
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+321
+ 20
+174
+ 11
+321
+ 21
+192
+  0
+LINE
+  5
+354
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+351
+ 20
+192
+ 11
+321
+ 21
+192
+  0
+LINE
+  5
+355
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+321
+ 20
+192
+ 11
+321
+ 21
+194
+  0
+LINE
+  5
+356
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+321
+ 20
+194
+ 11
+351
+ 21
+194
+  0
+LINE
+  5
+357
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+351
+ 20
+194
+ 11
+351
+ 21
+192
+  0
+LINE
+  5
+358
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+347
+ 20
+182
+ 11
+347
+ 21
+184
+  0
+LINE
+  5
+359
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+347
+ 20
+184
+ 11
+346
+ 21
+185
+  0
+LINE
+  5
+35A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+346
+ 20
+185
+ 11
+345
+ 21
+187
+  0
+LINE
+  5
+35B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+345
+ 20
+187
+ 11
+344
+ 21
+188
+  0
+LINE
+  5
+35C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+188
+ 11
+342
+ 21
+189
+  0
+LINE
+  5
+35D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+342
+ 20
+189
+ 11
+340
+ 21
+190
+  0
+LINE
+  5
+35E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+340
+ 20
+190
+ 11
+338
+ 21
+190
+  0
+LINE
+  5
+35F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+338
+ 20
+190
+ 11
+335
+ 21
+190
+  0
+LINE
+  5
+360
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+335
+ 20
+190
+ 11
+333
+ 21
+190
+  0
+LINE
+  5
+361
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+333
+ 20
+190
+ 11
+331
+ 21
+189
+  0
+LINE
+  5
+362
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+331
+ 20
+189
+ 11
+329
+ 21
+188
+  0
+LINE
+  5
+363
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+329
+ 20
+188
+ 11
+328
+ 21
+187
+  0
+LINE
+  5
+364
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+187
+ 11
+326
+ 21
+186
+  0
+LINE
+  5
+365
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+326
+ 20
+186
+ 11
+326
+ 21
+184
+  0
+LINE
+  5
+366
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+326
+ 20
+184
+ 11
+325
+ 21
+183
+  0
+LINE
+  5
+367
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+325
+ 20
+183
+ 11
+325
+ 21
+181
+  0
+LINE
+  5
+368
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+325
+ 20
+181
+ 11
+326
+ 21
+180
+  0
+LINE
+  5
+369
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+326
+ 20
+180
+ 11
+326
+ 21
+178
+  0
+LINE
+  5
+36A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+326
+ 20
+178
+ 11
+328
+ 21
+177
+  0
+LINE
+  5
+36B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+177
+ 11
+329
+ 21
+176
+  0
+LINE
+  5
+36C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+329
+ 20
+176
+ 11
+331
+ 21
+175
+  0
+LINE
+  5
+36D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+331
+ 20
+175
+ 11
+333
+ 21
+174
+  0
+LINE
+  5
+36E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+333
+ 20
+174
+ 11
+335
+ 21
+174
+  0
+LINE
+  5
+36F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+335
+ 20
+174
+ 11
+338
+ 21
+174
+  0
+LINE
+  5
+370
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+338
+ 20
+174
+ 11
+340
+ 21
+174
+  0
+LINE
+  5
+371
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+340
+ 20
+174
+ 11
+342
+ 21
+175
+  0
+LINE
+  5
+372
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+342
+ 20
+175
+ 11
+344
+ 21
+176
+  0
+LINE
+  5
+373
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+176
+ 11
+345
+ 21
+177
+  0
+LINE
+  5
+374
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+345
+ 20
+177
+ 11
+346
+ 21
+179
+  0
+LINE
+  5
+375
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+346
+ 20
+179
+ 11
+347
+ 21
+180
+  0
+LINE
+  5
+376
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+347
+ 20
+180
+ 11
+347
+ 21
+182
+  0
+LINE
+  5
+377
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+182
+ 11
+344
+ 21
+183
+  0
+LINE
+  5
+378
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+183
+ 11
+343
+ 21
+184
+  0
+LINE
+  5
+379
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+343
+ 20
+184
+ 11
+343
+ 21
+185
+  0
+LINE
+  5
+37A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+343
+ 20
+185
+ 11
+342
+ 21
+186
+  0
+LINE
+  5
+37B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+342
+ 20
+186
+ 11
+340
+ 21
+187
+  0
+LINE
+  5
+37C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+340
+ 20
+187
+ 11
+339
+ 21
+188
+  0
+LINE
+  5
+37D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+339
+ 20
+188
+ 11
+337
+ 21
+188
+  0
+LINE
+  5
+37E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+337
+ 20
+188
+ 11
+336
+ 21
+188
+  0
+LINE
+  5
+37F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+336
+ 20
+188
+ 11
+334
+ 21
+188
+  0
+LINE
+  5
+380
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+334
+ 20
+188
+ 11
+332
+ 21
+187
+  0
+LINE
+  5
+381
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+332
+ 20
+187
+ 11
+331
+ 21
+187
+  0
+LINE
+  5
+382
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+331
+ 20
+187
+ 11
+330
+ 21
+186
+  0
+LINE
+  5
+383
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+330
+ 20
+186
+ 11
+329
+ 21
+185
+  0
+LINE
+  5
+384
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+329
+ 20
+185
+ 11
+328
+ 21
+184
+  0
+LINE
+  5
+385
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+184
+ 11
+328
+ 21
+183
+  0
+LINE
+  5
+386
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+183
+ 11
+328
+ 21
+181
+  0
+LINE
+  5
+387
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+181
+ 11
+328
+ 21
+180
+  0
+LINE
+  5
+388
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+328
+ 20
+180
+ 11
+329
+ 21
+179
+  0
+LINE
+  5
+389
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+329
+ 20
+179
+ 11
+330
+ 21
+178
+  0
+LINE
+  5
+38A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+330
+ 20
+178
+ 11
+331
+ 21
+177
+  0
+LINE
+  5
+38B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+331
+ 20
+177
+ 11
+332
+ 21
+177
+  0
+LINE
+  5
+38C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+332
+ 20
+177
+ 11
+334
+ 21
+176
+  0
+LINE
+  5
+38D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+334
+ 20
+176
+ 11
+336
+ 21
+176
+  0
+LINE
+  5
+38E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+336
+ 20
+176
+ 11
+337
+ 21
+176
+  0
+LINE
+  5
+38F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+337
+ 20
+176
+ 11
+339
+ 21
+176
+  0
+LINE
+  5
+390
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+339
+ 20
+176
+ 11
+340
+ 21
+177
+  0
+LINE
+  5
+391
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+340
+ 20
+177
+ 11
+342
+ 21
+178
+  0
+LINE
+  5
+392
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+342
+ 20
+178
+ 11
+343
+ 21
+179
+  0
+LINE
+  5
+393
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+343
+ 20
+179
+ 11
+343
+ 21
+180
+  0
+LINE
+  5
+394
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+343
+ 20
+180
+ 11
+344
+ 21
+181
+  0
+LINE
+  5
+395
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+344
+ 20
+181
+ 11
+344
+ 21
+182
+  0
+CIRCLE
+  5
+396
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbCircle
+ 62
+7
+370
+9
+ 10
+335
+ 20
+183
+ 40
+2
+  0
+HATCH
+  5
+397
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+42
+ 20
+46
+ 11
+48
+ 21
+46
+ 72
+1
+ 10
+48
+ 20
+46
+ 11
+48
+ 21
+40
+ 72
+1
+ 10
+48
+ 20
+40
+ 11
+42
+ 21
+40
+ 72
+1
+ 10
+42
+ 20
+40
+ 11
+42
+ 21
+46
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+398
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+42
+ 20
+46
+ 10
+48
+ 20
+46
+ 10
+48
+ 20
+40
+ 10
+42
+ 20
+40
+  0
+HATCH
+  5
+399
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+120
+ 20
+46
+ 11
+126
+ 21
+46
+ 72
+1
+ 10
+126
+ 20
+46
+ 11
+126
+ 21
+40
+ 72
+1
+ 10
+126
+ 20
+40
+ 11
+120
+ 21
+40
+ 72
+1
+ 10
+120
+ 20
+40
+ 11
+120
+ 21
+46
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+39A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+120
+ 20
+46
+ 10
+126
+ 20
+46
+ 10
+126
+ 20
+40
+ 10
+120
+ 20
+40
+  0
+HATCH
+  5
+39B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+174
+ 20
+46
+ 11
+180
+ 21
+46
+ 72
+1
+ 10
+180
+ 20
+46
+ 11
+180
+ 21
+40
+ 72
+1
+ 10
+180
+ 20
+40
+ 11
+174
+ 21
+40
+ 72
+1
+ 10
+174
+ 20
+40
+ 11
+174
+ 21
+46
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+39C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+174
+ 20
+46
+ 10
+180
+ 20
+46
+ 10
+180
+ 20
+40
+ 10
+174
+ 20
+40
+  0
+HATCH
+  5
+39D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+372
+ 20
+46
+ 11
+378
+ 21
+46
+ 72
+1
+ 10
+378
+ 20
+46
+ 11
+378
+ 21
+40
+ 72
+1
+ 10
+378
+ 20
+40
+ 11
+372
+ 21
+40
+ 72
+1
+ 10
+372
+ 20
+40
+ 11
+372
+ 21
+46
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+39E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+372
+ 20
+46
+ 10
+378
+ 20
+46
+ 10
+378
+ 20
+40
+ 10
+372
+ 20
+40
+  0
+LWPOLYLINE
+  5
+39F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+126
+ 20
+40
+ 10
+174
+ 20
+40
+ 10
+174
+ 20
+28
+ 10
+126
+ 20
+28
+  0
+LWPOLYLINE
+  5
+3A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+126
+ 20
+28
+ 10
+174
+ 20
+28
+ 10
+174
+ 20
+16
+ 10
+126
+ 20
+16
+  0
+LWPOLYLINE
+  5
+3A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+234
+ 20
+99
+ 10
+282
+ 20
+99
+ 10
+282
+ 20
+83
+ 10
+234
+ 20
+83
+  0
+LWPOLYLINE
+  5
+3A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+242
+ 20
+99
+ 10
+244
+ 20
+99
+ 10
+244
+ 20
+103
+ 10
+242
+ 20
+103
+  0
+LWPOLYLINE
+  5
+3A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+273
+ 20
+99
+ 10
+275
+ 20
+99
+ 10
+275
+ 20
+103
+ 10
+273
+ 20
+103
+  0
+LWPOLYLINE
+  5
+3A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+234
+ 20
+103
+ 10
+282
+ 20
+103
+ 10
+282
+ 20
+105
+ 10
+234
+ 20
+105
+  0
+HATCH
+  5
+3A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+31
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+462
+ 20
+160
+ 11
+798
+ 21
+160
+ 72
+1
+ 10
+798
+ 20
+160
+ 11
+798
+ 21
+64
+ 72
+1
+ 10
+798
+ 20
+64
+ 11
+462
+ 21
+64
+ 72
+1
+ 10
+462
+ 20
+64
+ 11
+462
+ 21
+160
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+3A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+160
+ 11
+798
+ 21
+160
+  0
+LINE
+  5
+3A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+798
+ 20
+160
+ 11
+798
+ 21
+64
+  0
+LINE
+  5
+3A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+798
+ 20
+64
+ 11
+588
+ 21
+64
+  0
+LINE
+  5
+3A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+552
+ 20
+64
+ 11
+462
+ 21
+64
+  0
+LINE
+  5
+3AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+64
+ 11
+462
+ 21
+160
+  0
+LINE
+  5
+3AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+154
+ 11
+798
+ 21
+154
+  0
+LINE
+  5
+3AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+148
+ 11
+798
+ 21
+148
+  0
+LINE
+  5
+3AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+732
+ 20
+142
+ 11
+798
+ 21
+142
+  0
+LINE
+  5
+3AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+142
+ 11
+708
+ 21
+142
+  0
+LINE
+  5
+3AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+142
+ 11
+612
+ 21
+142
+  0
+LINE
+  5
+3B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+142
+ 11
+552
+ 21
+142
+  0
+LINE
+  5
+3B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+142
+ 11
+486
+ 21
+142
+  0
+LINE
+  5
+3B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+732
+ 20
+136
+ 11
+798
+ 21
+136
+  0
+LINE
+  5
+3B3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+136
+ 11
+708
+ 21
+136
+  0
+LINE
+  5
+3B4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+136
+ 11
+612
+ 21
+136
+  0
+LINE
+  5
+3B5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+136
+ 11
+552
+ 21
+136
+  0
+LINE
+  5
+3B6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+136
+ 11
+486
+ 21
+136
+  0
+LINE
+  5
+3B7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+732
+ 20
+130
+ 11
+798
+ 21
+130
+  0
+LINE
+  5
+3B8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+130
+ 11
+708
+ 21
+130
+  0
+LINE
+  5
+3B9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+130
+ 11
+612
+ 21
+130
+  0
+LINE
+  5
+3BA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+130
+ 11
+552
+ 21
+130
+  0
+LINE
+  5
+3BB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+130
+ 11
+486
+ 21
+130
+  0
+LINE
+  5
+3BC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+732
+ 20
+124
+ 11
+798
+ 21
+124
+  0
+LINE
+  5
+3BD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+124
+ 11
+708
+ 21
+124
+  0
+LINE
+  5
+3BE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+124
+ 11
+612
+ 21
+124
+  0
+LINE
+  5
+3BF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+124
+ 11
+552
+ 21
+124
+  0
+LINE
+  5
+3C0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+124
+ 11
+486
+ 21
+124
+  0
+LINE
+  5
+3C1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+732
+ 20
+118
+ 11
+798
+ 21
+118
+  0
+LINE
+  5
+3C2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+118
+ 11
+708
+ 21
+118
+  0
+LINE
+  5
+3C3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+118
+ 11
+612
+ 21
+118
+  0
+LINE
+  5
+3C4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+118
+ 11
+552
+ 21
+118
+  0
+LINE
+  5
+3C5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+118
+ 11
+486
+ 21
+118
+  0
+LINE
+  5
+3C6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+112
+ 11
+798
+ 21
+112
+  0
+LINE
+  5
+3C7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+112
+ 11
+612
+ 21
+112
+  0
+LINE
+  5
+3C8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+112
+ 11
+552
+ 21
+112
+  0
+LINE
+  5
+3C9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+112
+ 11
+486
+ 21
+112
+  0
+LINE
+  5
+3CA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+648
+ 20
+106
+ 11
+798
+ 21
+106
+  0
+LINE
+  5
+3CB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+106
+ 11
+612
+ 21
+106
+  0
+LINE
+  5
+3CC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+522
+ 20
+106
+ 11
+552
+ 21
+106
+  0
+LINE
+  5
+3CD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+106
+ 11
+486
+ 21
+106
+  0
+LINE
+  5
+3CE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+100
+ 11
+798
+ 21
+100
+  0
+LINE
+  5
+3CF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+100
+ 11
+552
+ 21
+100
+  0
+LINE
+  5
+3D0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+94
+ 11
+798
+ 21
+94
+  0
+LINE
+  5
+3D1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+94
+ 11
+552
+ 21
+94
+  0
+LINE
+  5
+3D2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+88
+ 11
+798
+ 21
+88
+  0
+LINE
+  5
+3D3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+88
+ 11
+552
+ 21
+88
+  0
+LINE
+  5
+3D4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+82
+ 11
+798
+ 21
+82
+  0
+LINE
+  5
+3D5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+82
+ 11
+552
+ 21
+82
+  0
+LINE
+  5
+3D6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+76
+ 11
+798
+ 21
+76
+  0
+LINE
+  5
+3D7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+76
+ 11
+552
+ 21
+76
+  0
+LINE
+  5
+3D8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+588
+ 20
+70
+ 11
+798
+ 21
+70
+  0
+LINE
+  5
+3D9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+44
+370
+9
+ 10
+462
+ 20
+70
+ 11
+552
+ 21
+70
+  0
+HATCH
+  5
+3DA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+75
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+450
+ 20
+238
+ 11
+810
+ 21
+238
+ 72
+1
+ 10
+810
+ 20
+238
+ 11
+810
+ 21
+160
+ 72
+1
+ 10
+810
+ 20
+160
+ 11
+450
+ 21
+160
+ 72
+1
+ 10
+450
+ 20
+160
+ 11
+450
+ 21
+238
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LINE
+  5
+3DB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+238
+ 11
+810
+ 21
+238
+  0
+LINE
+  5
+3DC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+810
+ 20
+238
+ 11
+810
+ 21
+160
+  0
+LINE
+  5
+3DD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+810
+ 20
+160
+ 11
+450
+ 21
+160
+  0
+LINE
+  5
+3DE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+160
+ 11
+450
+ 21
+238
+  0
+LINE
+  5
+3DF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+238
+ 11
+462
+ 21
+232
+  0
+LINE
+  5
+3E0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+238
+ 11
+474
+ 21
+232
+  0
+LINE
+  5
+3E1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+238
+ 11
+486
+ 21
+232
+  0
+LINE
+  5
+3E2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+238
+ 11
+498
+ 21
+232
+  0
+LINE
+  5
+3E3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+238
+ 11
+510
+ 21
+232
+  0
+LINE
+  5
+3E4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+238
+ 11
+522
+ 21
+232
+  0
+LINE
+  5
+3E5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+238
+ 11
+534
+ 21
+232
+  0
+LINE
+  5
+3E6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+238
+ 11
+546
+ 21
+232
+  0
+LINE
+  5
+3E7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+238
+ 11
+558
+ 21
+232
+  0
+LINE
+  5
+3E8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+238
+ 11
+570
+ 21
+232
+  0
+LINE
+  5
+3E9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+238
+ 11
+582
+ 21
+232
+  0
+LINE
+  5
+3EA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+238
+ 11
+594
+ 21
+232
+  0
+LINE
+  5
+3EB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+238
+ 11
+606
+ 21
+232
+  0
+LINE
+  5
+3EC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+238
+ 11
+618
+ 21
+232
+  0
+LINE
+  5
+3ED
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+238
+ 11
+630
+ 21
+232
+  0
+LINE
+  5
+3EE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+238
+ 11
+642
+ 21
+232
+  0
+LINE
+  5
+3EF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+238
+ 11
+654
+ 21
+232
+  0
+LINE
+  5
+3F0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+238
+ 11
+666
+ 21
+232
+  0
+LINE
+  5
+3F1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+238
+ 11
+678
+ 21
+232
+  0
+LINE
+  5
+3F2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+238
+ 11
+690
+ 21
+232
+  0
+LINE
+  5
+3F3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+238
+ 11
+702
+ 21
+232
+  0
+LINE
+  5
+3F4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+238
+ 11
+714
+ 21
+232
+  0
+LINE
+  5
+3F5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+238
+ 11
+726
+ 21
+232
+  0
+LINE
+  5
+3F6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+238
+ 11
+738
+ 21
+232
+  0
+LINE
+  5
+3F7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+238
+ 11
+750
+ 21
+232
+  0
+LINE
+  5
+3F8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+238
+ 11
+762
+ 21
+232
+  0
+LINE
+  5
+3F9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+238
+ 11
+774
+ 21
+232
+  0
+LINE
+  5
+3FA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+238
+ 11
+786
+ 21
+232
+  0
+LINE
+  5
+3FB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+238
+ 11
+798
+ 21
+232
+  0
+LINE
+  5
+3FC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+232
+ 11
+810
+ 21
+232
+  0
+LINE
+  5
+3FD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+232
+ 11
+456
+ 21
+226
+  0
+LINE
+  5
+3FE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+232
+ 11
+468
+ 21
+226
+  0
+LINE
+  5
+3FF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+232
+ 11
+480
+ 21
+226
+  0
+LINE
+  5
+400
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+232
+ 11
+492
+ 21
+226
+  0
+LINE
+  5
+401
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+232
+ 11
+504
+ 21
+226
+  0
+LINE
+  5
+402
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+232
+ 11
+516
+ 21
+226
+  0
+LINE
+  5
+403
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+232
+ 11
+528
+ 21
+226
+  0
+LINE
+  5
+404
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+232
+ 11
+540
+ 21
+226
+  0
+LINE
+  5
+405
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+232
+ 11
+552
+ 21
+226
+  0
+LINE
+  5
+406
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+232
+ 11
+564
+ 21
+226
+  0
+LINE
+  5
+407
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+232
+ 11
+576
+ 21
+226
+  0
+LINE
+  5
+408
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+232
+ 11
+588
+ 21
+226
+  0
+LINE
+  5
+409
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+232
+ 11
+600
+ 21
+226
+  0
+LINE
+  5
+40A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+232
+ 11
+612
+ 21
+226
+  0
+LINE
+  5
+40B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+232
+ 11
+624
+ 21
+226
+  0
+LINE
+  5
+40C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+232
+ 11
+636
+ 21
+226
+  0
+LINE
+  5
+40D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+232
+ 11
+648
+ 21
+226
+  0
+LINE
+  5
+40E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+232
+ 11
+660
+ 21
+226
+  0
+LINE
+  5
+40F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+232
+ 11
+672
+ 21
+226
+  0
+LINE
+  5
+410
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+232
+ 11
+684
+ 21
+226
+  0
+LINE
+  5
+411
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+232
+ 11
+696
+ 21
+226
+  0
+LINE
+  5
+412
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+232
+ 11
+708
+ 21
+226
+  0
+LINE
+  5
+413
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+232
+ 11
+720
+ 21
+226
+  0
+LINE
+  5
+414
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+232
+ 11
+732
+ 21
+226
+  0
+LINE
+  5
+415
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+232
+ 11
+744
+ 21
+226
+  0
+LINE
+  5
+416
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+232
+ 11
+756
+ 21
+226
+  0
+LINE
+  5
+417
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+232
+ 11
+768
+ 21
+226
+  0
+LINE
+  5
+418
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+232
+ 11
+780
+ 21
+226
+  0
+LINE
+  5
+419
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+232
+ 11
+792
+ 21
+226
+  0
+LINE
+  5
+41A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+232
+ 11
+804
+ 21
+226
+  0
+LINE
+  5
+41B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+226
+ 11
+810
+ 21
+226
+  0
+LINE
+  5
+41C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+226
+ 11
+462
+ 21
+220
+  0
+LINE
+  5
+41D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+226
+ 11
+474
+ 21
+220
+  0
+LINE
+  5
+41E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+226
+ 11
+486
+ 21
+220
+  0
+LINE
+  5
+41F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+226
+ 11
+498
+ 21
+220
+  0
+LINE
+  5
+420
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+226
+ 11
+510
+ 21
+220
+  0
+LINE
+  5
+421
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+226
+ 11
+522
+ 21
+220
+  0
+LINE
+  5
+422
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+226
+ 11
+534
+ 21
+220
+  0
+LINE
+  5
+423
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+226
+ 11
+546
+ 21
+220
+  0
+LINE
+  5
+424
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+226
+ 11
+558
+ 21
+220
+  0
+LINE
+  5
+425
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+226
+ 11
+570
+ 21
+220
+  0
+LINE
+  5
+426
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+226
+ 11
+582
+ 21
+220
+  0
+LINE
+  5
+427
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+226
+ 11
+594
+ 21
+220
+  0
+LINE
+  5
+428
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+226
+ 11
+606
+ 21
+220
+  0
+LINE
+  5
+429
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+226
+ 11
+618
+ 21
+220
+  0
+LINE
+  5
+42A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+226
+ 11
+630
+ 21
+220
+  0
+LINE
+  5
+42B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+226
+ 11
+642
+ 21
+220
+  0
+LINE
+  5
+42C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+226
+ 11
+654
+ 21
+220
+  0
+LINE
+  5
+42D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+226
+ 11
+666
+ 21
+220
+  0
+LINE
+  5
+42E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+226
+ 11
+678
+ 21
+220
+  0
+LINE
+  5
+42F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+226
+ 11
+690
+ 21
+220
+  0
+LINE
+  5
+430
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+226
+ 11
+702
+ 21
+220
+  0
+LINE
+  5
+431
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+226
+ 11
+714
+ 21
+220
+  0
+LINE
+  5
+432
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+226
+ 11
+726
+ 21
+220
+  0
+LINE
+  5
+433
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+226
+ 11
+738
+ 21
+220
+  0
+LINE
+  5
+434
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+226
+ 11
+750
+ 21
+220
+  0
+LINE
+  5
+435
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+226
+ 11
+762
+ 21
+220
+  0
+LINE
+  5
+436
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+226
+ 11
+774
+ 21
+220
+  0
+LINE
+  5
+437
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+226
+ 11
+786
+ 21
+220
+  0
+LINE
+  5
+438
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+226
+ 11
+798
+ 21
+220
+  0
+LINE
+  5
+439
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+220
+ 11
+810
+ 21
+220
+  0
+LINE
+  5
+43A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+220
+ 11
+456
+ 21
+214
+  0
+LINE
+  5
+43B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+220
+ 11
+468
+ 21
+214
+  0
+LINE
+  5
+43C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+220
+ 11
+480
+ 21
+214
+  0
+LINE
+  5
+43D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+220
+ 11
+492
+ 21
+214
+  0
+LINE
+  5
+43E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+220
+ 11
+504
+ 21
+214
+  0
+LINE
+  5
+43F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+220
+ 11
+516
+ 21
+214
+  0
+LINE
+  5
+440
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+220
+ 11
+528
+ 21
+214
+  0
+LINE
+  5
+441
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+220
+ 11
+540
+ 21
+214
+  0
+LINE
+  5
+442
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+220
+ 11
+552
+ 21
+214
+  0
+LINE
+  5
+443
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+220
+ 11
+564
+ 21
+214
+  0
+LINE
+  5
+444
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+220
+ 11
+576
+ 21
+214
+  0
+LINE
+  5
+445
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+220
+ 11
+588
+ 21
+214
+  0
+LINE
+  5
+446
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+220
+ 11
+600
+ 21
+214
+  0
+LINE
+  5
+447
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+220
+ 11
+612
+ 21
+214
+  0
+LINE
+  5
+448
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+220
+ 11
+624
+ 21
+214
+  0
+LINE
+  5
+449
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+220
+ 11
+636
+ 21
+214
+  0
+LINE
+  5
+44A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+220
+ 11
+648
+ 21
+214
+  0
+LINE
+  5
+44B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+220
+ 11
+660
+ 21
+214
+  0
+LINE
+  5
+44C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+220
+ 11
+672
+ 21
+214
+  0
+LINE
+  5
+44D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+220
+ 11
+684
+ 21
+214
+  0
+LINE
+  5
+44E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+220
+ 11
+696
+ 21
+214
+  0
+LINE
+  5
+44F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+220
+ 11
+708
+ 21
+214
+  0
+LINE
+  5
+450
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+220
+ 11
+720
+ 21
+214
+  0
+LINE
+  5
+451
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+220
+ 11
+732
+ 21
+214
+  0
+LINE
+  5
+452
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+220
+ 11
+744
+ 21
+214
+  0
+LINE
+  5
+453
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+220
+ 11
+756
+ 21
+214
+  0
+LINE
+  5
+454
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+220
+ 11
+768
+ 21
+214
+  0
+LINE
+  5
+455
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+220
+ 11
+780
+ 21
+214
+  0
+LINE
+  5
+456
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+220
+ 11
+792
+ 21
+214
+  0
+LINE
+  5
+457
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+220
+ 11
+804
+ 21
+214
+  0
+LINE
+  5
+458
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+214
+ 11
+810
+ 21
+214
+  0
+LINE
+  5
+459
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+214
+ 11
+462
+ 21
+208
+  0
+LINE
+  5
+45A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+214
+ 11
+474
+ 21
+208
+  0
+LINE
+  5
+45B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+214
+ 11
+486
+ 21
+208
+  0
+LINE
+  5
+45C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+214
+ 11
+498
+ 21
+208
+  0
+LINE
+  5
+45D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+214
+ 11
+510
+ 21
+208
+  0
+LINE
+  5
+45E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+214
+ 11
+522
+ 21
+208
+  0
+LINE
+  5
+45F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+214
+ 11
+534
+ 21
+208
+  0
+LINE
+  5
+460
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+214
+ 11
+546
+ 21
+208
+  0
+LINE
+  5
+461
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+214
+ 11
+558
+ 21
+208
+  0
+LINE
+  5
+462
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+214
+ 11
+570
+ 21
+208
+  0
+LINE
+  5
+463
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+214
+ 11
+582
+ 21
+208
+  0
+LINE
+  5
+464
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+214
+ 11
+594
+ 21
+208
+  0
+LINE
+  5
+465
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+214
+ 11
+606
+ 21
+208
+  0
+LINE
+  5
+466
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+214
+ 11
+618
+ 21
+208
+  0
+LINE
+  5
+467
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+214
+ 11
+630
+ 21
+208
+  0
+LINE
+  5
+468
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+214
+ 11
+642
+ 21
+208
+  0
+LINE
+  5
+469
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+214
+ 11
+654
+ 21
+208
+  0
+LINE
+  5
+46A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+214
+ 11
+666
+ 21
+208
+  0
+LINE
+  5
+46B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+214
+ 11
+678
+ 21
+208
+  0
+LINE
+  5
+46C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+214
+ 11
+690
+ 21
+208
+  0
+LINE
+  5
+46D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+214
+ 11
+702
+ 21
+208
+  0
+LINE
+  5
+46E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+214
+ 11
+714
+ 21
+208
+  0
+LINE
+  5
+46F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+214
+ 11
+726
+ 21
+208
+  0
+LINE
+  5
+470
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+214
+ 11
+738
+ 21
+208
+  0
+LINE
+  5
+471
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+214
+ 11
+750
+ 21
+208
+  0
+LINE
+  5
+472
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+214
+ 11
+762
+ 21
+208
+  0
+LINE
+  5
+473
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+214
+ 11
+774
+ 21
+208
+  0
+LINE
+  5
+474
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+214
+ 11
+786
+ 21
+208
+  0
+LINE
+  5
+475
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+214
+ 11
+798
+ 21
+208
+  0
+LINE
+  5
+476
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+208
+ 11
+810
+ 21
+208
+  0
+LINE
+  5
+477
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+208
+ 11
+456
+ 21
+202
+  0
+LINE
+  5
+478
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+208
+ 11
+468
+ 21
+202
+  0
+LINE
+  5
+479
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+208
+ 11
+480
+ 21
+202
+  0
+LINE
+  5
+47A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+208
+ 11
+492
+ 21
+202
+  0
+LINE
+  5
+47B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+208
+ 11
+504
+ 21
+202
+  0
+LINE
+  5
+47C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+208
+ 11
+516
+ 21
+202
+  0
+LINE
+  5
+47D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+208
+ 11
+528
+ 21
+202
+  0
+LINE
+  5
+47E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+208
+ 11
+540
+ 21
+202
+  0
+LINE
+  5
+47F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+208
+ 11
+552
+ 21
+202
+  0
+LINE
+  5
+480
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+208
+ 11
+564
+ 21
+202
+  0
+LINE
+  5
+481
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+208
+ 11
+576
+ 21
+202
+  0
+LINE
+  5
+482
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+208
+ 11
+588
+ 21
+202
+  0
+LINE
+  5
+483
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+208
+ 11
+600
+ 21
+202
+  0
+LINE
+  5
+484
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+208
+ 11
+612
+ 21
+202
+  0
+LINE
+  5
+485
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+208
+ 11
+624
+ 21
+202
+  0
+LINE
+  5
+486
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+208
+ 11
+636
+ 21
+202
+  0
+LINE
+  5
+487
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+208
+ 11
+648
+ 21
+202
+  0
+LINE
+  5
+488
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+208
+ 11
+660
+ 21
+202
+  0
+LINE
+  5
+489
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+208
+ 11
+672
+ 21
+202
+  0
+LINE
+  5
+48A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+208
+ 11
+684
+ 21
+202
+  0
+LINE
+  5
+48B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+208
+ 11
+696
+ 21
+202
+  0
+LINE
+  5
+48C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+208
+ 11
+708
+ 21
+202
+  0
+LINE
+  5
+48D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+208
+ 11
+720
+ 21
+202
+  0
+LINE
+  5
+48E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+208
+ 11
+732
+ 21
+202
+  0
+LINE
+  5
+48F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+208
+ 11
+744
+ 21
+202
+  0
+LINE
+  5
+490
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+208
+ 11
+756
+ 21
+202
+  0
+LINE
+  5
+491
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+208
+ 11
+768
+ 21
+202
+  0
+LINE
+  5
+492
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+208
+ 11
+780
+ 21
+202
+  0
+LINE
+  5
+493
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+208
+ 11
+792
+ 21
+202
+  0
+LINE
+  5
+494
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+208
+ 11
+804
+ 21
+202
+  0
+LINE
+  5
+495
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+202
+ 11
+810
+ 21
+202
+  0
+LINE
+  5
+496
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+202
+ 11
+462
+ 21
+196
+  0
+LINE
+  5
+497
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+202
+ 11
+474
+ 21
+196
+  0
+LINE
+  5
+498
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+202
+ 11
+486
+ 21
+196
+  0
+LINE
+  5
+499
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+202
+ 11
+498
+ 21
+196
+  0
+LINE
+  5
+49A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+202
+ 11
+510
+ 21
+196
+  0
+LINE
+  5
+49B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+202
+ 11
+522
+ 21
+196
+  0
+LINE
+  5
+49C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+202
+ 11
+534
+ 21
+196
+  0
+LINE
+  5
+49D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+202
+ 11
+546
+ 21
+196
+  0
+LINE
+  5
+49E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+202
+ 11
+558
+ 21
+196
+  0
+LINE
+  5
+49F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+202
+ 11
+570
+ 21
+196
+  0
+LINE
+  5
+4A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+202
+ 11
+582
+ 21
+196
+  0
+LINE
+  5
+4A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+202
+ 11
+594
+ 21
+196
+  0
+LINE
+  5
+4A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+202
+ 11
+606
+ 21
+196
+  0
+LINE
+  5
+4A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+202
+ 11
+618
+ 21
+196
+  0
+LINE
+  5
+4A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+202
+ 11
+630
+ 21
+196
+  0
+LINE
+  5
+4A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+202
+ 11
+642
+ 21
+196
+  0
+LINE
+  5
+4A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+202
+ 11
+654
+ 21
+196
+  0
+LINE
+  5
+4A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+202
+ 11
+666
+ 21
+196
+  0
+LINE
+  5
+4A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+202
+ 11
+678
+ 21
+196
+  0
+LINE
+  5
+4A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+202
+ 11
+690
+ 21
+196
+  0
+LINE
+  5
+4AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+202
+ 11
+702
+ 21
+196
+  0
+LINE
+  5
+4AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+202
+ 11
+714
+ 21
+196
+  0
+LINE
+  5
+4AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+202
+ 11
+726
+ 21
+196
+  0
+LINE
+  5
+4AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+202
+ 11
+738
+ 21
+196
+  0
+LINE
+  5
+4AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+202
+ 11
+750
+ 21
+196
+  0
+LINE
+  5
+4AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+202
+ 11
+762
+ 21
+196
+  0
+LINE
+  5
+4B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+202
+ 11
+774
+ 21
+196
+  0
+LINE
+  5
+4B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+202
+ 11
+786
+ 21
+196
+  0
+LINE
+  5
+4B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+202
+ 11
+798
+ 21
+196
+  0
+LINE
+  5
+4B3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+196
+ 11
+810
+ 21
+196
+  0
+LINE
+  5
+4B4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+196
+ 11
+456
+ 21
+190
+  0
+LINE
+  5
+4B5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+196
+ 11
+468
+ 21
+190
+  0
+LINE
+  5
+4B6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+196
+ 11
+480
+ 21
+190
+  0
+LINE
+  5
+4B7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+196
+ 11
+492
+ 21
+190
+  0
+LINE
+  5
+4B8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+196
+ 11
+504
+ 21
+190
+  0
+LINE
+  5
+4B9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+196
+ 11
+516
+ 21
+190
+  0
+LINE
+  5
+4BA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+196
+ 11
+528
+ 21
+190
+  0
+LINE
+  5
+4BB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+196
+ 11
+540
+ 21
+190
+  0
+LINE
+  5
+4BC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+196
+ 11
+552
+ 21
+190
+  0
+LINE
+  5
+4BD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+196
+ 11
+564
+ 21
+190
+  0
+LINE
+  5
+4BE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+196
+ 11
+576
+ 21
+190
+  0
+LINE
+  5
+4BF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+196
+ 11
+588
+ 21
+190
+  0
+LINE
+  5
+4C0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+196
+ 11
+600
+ 21
+190
+  0
+LINE
+  5
+4C1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+196
+ 11
+612
+ 21
+190
+  0
+LINE
+  5
+4C2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+196
+ 11
+624
+ 21
+190
+  0
+LINE
+  5
+4C3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+196
+ 11
+636
+ 21
+190
+  0
+LINE
+  5
+4C4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+196
+ 11
+648
+ 21
+190
+  0
+LINE
+  5
+4C5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+196
+ 11
+660
+ 21
+190
+  0
+LINE
+  5
+4C6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+196
+ 11
+672
+ 21
+190
+  0
+LINE
+  5
+4C7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+196
+ 11
+684
+ 21
+190
+  0
+LINE
+  5
+4C8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+196
+ 11
+696
+ 21
+190
+  0
+LINE
+  5
+4C9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+196
+ 11
+708
+ 21
+190
+  0
+LINE
+  5
+4CA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+196
+ 11
+720
+ 21
+190
+  0
+LINE
+  5
+4CB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+196
+ 11
+732
+ 21
+190
+  0
+LINE
+  5
+4CC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+196
+ 11
+744
+ 21
+190
+  0
+LINE
+  5
+4CD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+196
+ 11
+756
+ 21
+190
+  0
+LINE
+  5
+4CE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+196
+ 11
+768
+ 21
+190
+  0
+LINE
+  5
+4CF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+196
+ 11
+780
+ 21
+190
+  0
+LINE
+  5
+4D0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+196
+ 11
+792
+ 21
+190
+  0
+LINE
+  5
+4D1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+196
+ 11
+804
+ 21
+190
+  0
+LINE
+  5
+4D2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+190
+ 11
+810
+ 21
+190
+  0
+LINE
+  5
+4D3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+190
+ 11
+462
+ 21
+184
+  0
+LINE
+  5
+4D4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+190
+ 11
+474
+ 21
+184
+  0
+LINE
+  5
+4D5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+190
+ 11
+486
+ 21
+184
+  0
+LINE
+  5
+4D6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+190
+ 11
+498
+ 21
+184
+  0
+LINE
+  5
+4D7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+190
+ 11
+510
+ 21
+184
+  0
+LINE
+  5
+4D8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+190
+ 11
+522
+ 21
+184
+  0
+LINE
+  5
+4D9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+190
+ 11
+534
+ 21
+184
+  0
+LINE
+  5
+4DA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+190
+ 11
+546
+ 21
+184
+  0
+LINE
+  5
+4DB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+190
+ 11
+558
+ 21
+184
+  0
+LINE
+  5
+4DC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+190
+ 11
+570
+ 21
+184
+  0
+LINE
+  5
+4DD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+190
+ 11
+582
+ 21
+184
+  0
+LINE
+  5
+4DE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+190
+ 11
+594
+ 21
+184
+  0
+LINE
+  5
+4DF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+190
+ 11
+606
+ 21
+184
+  0
+LINE
+  5
+4E0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+190
+ 11
+618
+ 21
+184
+  0
+LINE
+  5
+4E1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+190
+ 11
+630
+ 21
+184
+  0
+LINE
+  5
+4E2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+190
+ 11
+642
+ 21
+184
+  0
+LINE
+  5
+4E3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+190
+ 11
+654
+ 21
+184
+  0
+LINE
+  5
+4E4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+190
+ 11
+666
+ 21
+184
+  0
+LINE
+  5
+4E5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+190
+ 11
+678
+ 21
+184
+  0
+LINE
+  5
+4E6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+190
+ 11
+690
+ 21
+184
+  0
+LINE
+  5
+4E7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+190
+ 11
+702
+ 21
+184
+  0
+LINE
+  5
+4E8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+190
+ 11
+714
+ 21
+184
+  0
+LINE
+  5
+4E9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+190
+ 11
+726
+ 21
+184
+  0
+LINE
+  5
+4EA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+190
+ 11
+738
+ 21
+184
+  0
+LINE
+  5
+4EB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+190
+ 11
+750
+ 21
+184
+  0
+LINE
+  5
+4EC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+190
+ 11
+762
+ 21
+184
+  0
+LINE
+  5
+4ED
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+190
+ 11
+774
+ 21
+184
+  0
+LINE
+  5
+4EE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+190
+ 11
+786
+ 21
+184
+  0
+LINE
+  5
+4EF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+190
+ 11
+798
+ 21
+184
+  0
+LINE
+  5
+4F0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+184
+ 11
+810
+ 21
+184
+  0
+LINE
+  5
+4F1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+184
+ 11
+456
+ 21
+178
+  0
+LINE
+  5
+4F2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+184
+ 11
+468
+ 21
+178
+  0
+LINE
+  5
+4F3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+184
+ 11
+480
+ 21
+178
+  0
+LINE
+  5
+4F4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+184
+ 11
+492
+ 21
+178
+  0
+LINE
+  5
+4F5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+184
+ 11
+504
+ 21
+178
+  0
+LINE
+  5
+4F6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+184
+ 11
+516
+ 21
+178
+  0
+LINE
+  5
+4F7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+184
+ 11
+528
+ 21
+178
+  0
+LINE
+  5
+4F8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+184
+ 11
+540
+ 21
+178
+  0
+LINE
+  5
+4F9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+184
+ 11
+552
+ 21
+178
+  0
+LINE
+  5
+4FA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+184
+ 11
+564
+ 21
+178
+  0
+LINE
+  5
+4FB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+184
+ 11
+576
+ 21
+178
+  0
+LINE
+  5
+4FC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+184
+ 11
+588
+ 21
+178
+  0
+LINE
+  5
+4FD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+184
+ 11
+600
+ 21
+178
+  0
+LINE
+  5
+4FE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+184
+ 11
+612
+ 21
+178
+  0
+LINE
+  5
+4FF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+184
+ 11
+624
+ 21
+178
+  0
+LINE
+  5
+500
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+184
+ 11
+636
+ 21
+178
+  0
+LINE
+  5
+501
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+184
+ 11
+648
+ 21
+178
+  0
+LINE
+  5
+502
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+184
+ 11
+660
+ 21
+178
+  0
+LINE
+  5
+503
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+184
+ 11
+672
+ 21
+178
+  0
+LINE
+  5
+504
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+184
+ 11
+684
+ 21
+178
+  0
+LINE
+  5
+505
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+184
+ 11
+696
+ 21
+178
+  0
+LINE
+  5
+506
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+184
+ 11
+708
+ 21
+178
+  0
+LINE
+  5
+507
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+184
+ 11
+720
+ 21
+178
+  0
+LINE
+  5
+508
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+184
+ 11
+732
+ 21
+178
+  0
+LINE
+  5
+509
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+184
+ 11
+744
+ 21
+178
+  0
+LINE
+  5
+50A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+184
+ 11
+756
+ 21
+178
+  0
+LINE
+  5
+50B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+184
+ 11
+768
+ 21
+178
+  0
+LINE
+  5
+50C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+184
+ 11
+780
+ 21
+178
+  0
+LINE
+  5
+50D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+184
+ 11
+792
+ 21
+178
+  0
+LINE
+  5
+50E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+184
+ 11
+804
+ 21
+178
+  0
+LINE
+  5
+50F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+178
+ 11
+810
+ 21
+178
+  0
+LINE
+  5
+510
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+178
+ 11
+462
+ 21
+172
+  0
+LINE
+  5
+511
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+178
+ 11
+474
+ 21
+172
+  0
+LINE
+  5
+512
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+178
+ 11
+486
+ 21
+172
+  0
+LINE
+  5
+513
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+178
+ 11
+498
+ 21
+172
+  0
+LINE
+  5
+514
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+178
+ 11
+510
+ 21
+172
+  0
+LINE
+  5
+515
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+178
+ 11
+522
+ 21
+172
+  0
+LINE
+  5
+516
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+178
+ 11
+534
+ 21
+172
+  0
+LINE
+  5
+517
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+178
+ 11
+546
+ 21
+172
+  0
+LINE
+  5
+518
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+178
+ 11
+558
+ 21
+172
+  0
+LINE
+  5
+519
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+178
+ 11
+570
+ 21
+172
+  0
+LINE
+  5
+51A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+178
+ 11
+582
+ 21
+172
+  0
+LINE
+  5
+51B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+178
+ 11
+594
+ 21
+172
+  0
+LINE
+  5
+51C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+178
+ 11
+606
+ 21
+172
+  0
+LINE
+  5
+51D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+178
+ 11
+618
+ 21
+172
+  0
+LINE
+  5
+51E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+178
+ 11
+630
+ 21
+172
+  0
+LINE
+  5
+51F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+178
+ 11
+642
+ 21
+172
+  0
+LINE
+  5
+520
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+178
+ 11
+654
+ 21
+172
+  0
+LINE
+  5
+521
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+178
+ 11
+666
+ 21
+172
+  0
+LINE
+  5
+522
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+178
+ 11
+678
+ 21
+172
+  0
+LINE
+  5
+523
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+178
+ 11
+690
+ 21
+172
+  0
+LINE
+  5
+524
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+178
+ 11
+702
+ 21
+172
+  0
+LINE
+  5
+525
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+178
+ 11
+714
+ 21
+172
+  0
+LINE
+  5
+526
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+178
+ 11
+726
+ 21
+172
+  0
+LINE
+  5
+527
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+178
+ 11
+738
+ 21
+172
+  0
+LINE
+  5
+528
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+178
+ 11
+750
+ 21
+172
+  0
+LINE
+  5
+529
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+178
+ 11
+762
+ 21
+172
+  0
+LINE
+  5
+52A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+178
+ 11
+774
+ 21
+172
+  0
+LINE
+  5
+52B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+178
+ 11
+786
+ 21
+172
+  0
+LINE
+  5
+52C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+178
+ 11
+798
+ 21
+172
+  0
+LINE
+  5
+52D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+172
+ 11
+810
+ 21
+172
+  0
+LINE
+  5
+52E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+456
+ 20
+172
+ 11
+456
+ 21
+166
+  0
+LINE
+  5
+52F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+468
+ 20
+172
+ 11
+468
+ 21
+166
+  0
+LINE
+  5
+530
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+480
+ 20
+172
+ 11
+480
+ 21
+166
+  0
+LINE
+  5
+531
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+492
+ 20
+172
+ 11
+492
+ 21
+166
+  0
+LINE
+  5
+532
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+504
+ 20
+172
+ 11
+504
+ 21
+166
+  0
+LINE
+  5
+533
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+516
+ 20
+172
+ 11
+516
+ 21
+166
+  0
+LINE
+  5
+534
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+528
+ 20
+172
+ 11
+528
+ 21
+166
+  0
+LINE
+  5
+535
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+540
+ 20
+172
+ 11
+540
+ 21
+166
+  0
+LINE
+  5
+536
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+552
+ 20
+172
+ 11
+552
+ 21
+166
+  0
+LINE
+  5
+537
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+564
+ 20
+172
+ 11
+564
+ 21
+166
+  0
+LINE
+  5
+538
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+576
+ 20
+172
+ 11
+576
+ 21
+166
+  0
+LINE
+  5
+539
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+588
+ 20
+172
+ 11
+588
+ 21
+166
+  0
+LINE
+  5
+53A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+600
+ 20
+172
+ 11
+600
+ 21
+166
+  0
+LINE
+  5
+53B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+612
+ 20
+172
+ 11
+612
+ 21
+166
+  0
+LINE
+  5
+53C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+624
+ 20
+172
+ 11
+624
+ 21
+166
+  0
+LINE
+  5
+53D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+636
+ 20
+172
+ 11
+636
+ 21
+166
+  0
+LINE
+  5
+53E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+648
+ 20
+172
+ 11
+648
+ 21
+166
+  0
+LINE
+  5
+53F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+660
+ 20
+172
+ 11
+660
+ 21
+166
+  0
+LINE
+  5
+540
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+672
+ 20
+172
+ 11
+672
+ 21
+166
+  0
+LINE
+  5
+541
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+684
+ 20
+172
+ 11
+684
+ 21
+166
+  0
+LINE
+  5
+542
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+696
+ 20
+172
+ 11
+696
+ 21
+166
+  0
+LINE
+  5
+543
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+708
+ 20
+172
+ 11
+708
+ 21
+166
+  0
+LINE
+  5
+544
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+720
+ 20
+172
+ 11
+720
+ 21
+166
+  0
+LINE
+  5
+545
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+732
+ 20
+172
+ 11
+732
+ 21
+166
+  0
+LINE
+  5
+546
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+744
+ 20
+172
+ 11
+744
+ 21
+166
+  0
+LINE
+  5
+547
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+756
+ 20
+172
+ 11
+756
+ 21
+166
+  0
+LINE
+  5
+548
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+768
+ 20
+172
+ 11
+768
+ 21
+166
+  0
+LINE
+  5
+549
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+780
+ 20
+172
+ 11
+780
+ 21
+166
+  0
+LINE
+  5
+54A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+792
+ 20
+172
+ 11
+792
+ 21
+166
+  0
+LINE
+  5
+54B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+804
+ 20
+172
+ 11
+804
+ 21
+166
+  0
+LINE
+  5
+54C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+450
+ 20
+166
+ 11
+810
+ 21
+166
+  0
+LINE
+  5
+54D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+462
+ 20
+166
+ 11
+462
+ 21
+160
+  0
+LINE
+  5
+54E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+474
+ 20
+166
+ 11
+474
+ 21
+160
+  0
+LINE
+  5
+54F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+486
+ 20
+166
+ 11
+486
+ 21
+160
+  0
+LINE
+  5
+550
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+498
+ 20
+166
+ 11
+498
+ 21
+160
+  0
+LINE
+  5
+551
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+510
+ 20
+166
+ 11
+510
+ 21
+160
+  0
+LINE
+  5
+552
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+522
+ 20
+166
+ 11
+522
+ 21
+160
+  0
+LINE
+  5
+553
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+534
+ 20
+166
+ 11
+534
+ 21
+160
+  0
+LINE
+  5
+554
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+546
+ 20
+166
+ 11
+546
+ 21
+160
+  0
+LINE
+  5
+555
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+558
+ 20
+166
+ 11
+558
+ 21
+160
+  0
+LINE
+  5
+556
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+570
+ 20
+166
+ 11
+570
+ 21
+160
+  0
+LINE
+  5
+557
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+582
+ 20
+166
+ 11
+582
+ 21
+160
+  0
+LINE
+  5
+558
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+594
+ 20
+166
+ 11
+594
+ 21
+160
+  0
+LINE
+  5
+559
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+606
+ 20
+166
+ 11
+606
+ 21
+160
+  0
+LINE
+  5
+55A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+618
+ 20
+166
+ 11
+618
+ 21
+160
+  0
+LINE
+  5
+55B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+630
+ 20
+166
+ 11
+630
+ 21
+160
+  0
+LINE
+  5
+55C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+642
+ 20
+166
+ 11
+642
+ 21
+160
+  0
+LINE
+  5
+55D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+654
+ 20
+166
+ 11
+654
+ 21
+160
+  0
+LINE
+  5
+55E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+666
+ 20
+166
+ 11
+666
+ 21
+160
+  0
+LINE
+  5
+55F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+678
+ 20
+166
+ 11
+678
+ 21
+160
+  0
+LINE
+  5
+560
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+690
+ 20
+166
+ 11
+690
+ 21
+160
+  0
+LINE
+  5
+561
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+702
+ 20
+166
+ 11
+702
+ 21
+160
+  0
+LINE
+  5
+562
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+714
+ 20
+166
+ 11
+714
+ 21
+160
+  0
+LINE
+  5
+563
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+726
+ 20
+166
+ 11
+726
+ 21
+160
+  0
+LINE
+  5
+564
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+738
+ 20
+166
+ 11
+738
+ 21
+160
+  0
+LINE
+  5
+565
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+750
+ 20
+166
+ 11
+750
+ 21
+160
+  0
+LINE
+  5
+566
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+762
+ 20
+166
+ 11
+762
+ 21
+160
+  0
+LINE
+  5
+567
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+774
+ 20
+166
+ 11
+774
+ 21
+160
+  0
+LINE
+  5
+568
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+786
+ 20
+166
+ 11
+786
+ 21
+160
+  0
+LINE
+  5
+569
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+1
+370
+9
+ 10
+798
+ 20
+166
+ 11
+798
+ 21
+160
+  0
+LINE
+  5
+56A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+588
+ 20
+64
+ 11
+798
+ 21
+64
+  0
+LINE
+  5
+56B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+462
+ 20
+64
+ 11
+552
+ 21
+64
+  0
+LINE
+  5
+56C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+798
+ 20
+64
+ 11
+798
+ 21
+58
+  0
+LINE
+  5
+56D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+798
+ 20
+58
+ 11
+462
+ 21
+58
+  0
+LINE
+  5
+56E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+462
+ 20
+58
+ 11
+462
+ 21
+64
+  0
+LWPOLYLINE
+  5
+56F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+546
+ 20
+58
+ 10
+594
+ 20
+58
+ 10
+594
+ 20
+52
+ 10
+546
+ 20
+52
+  0
+LINE
+  5
+570
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+552
+ 20
+143
+ 11
+588
+ 21
+143
+  0
+LINE
+  5
+571
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+588
+ 20
+143
+ 11
+588
+ 21
+63
+  0
+LINE
+  5
+572
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+588
+ 20
+63
+ 11
+552
+ 21
+63
+  0
+LINE
+  5
+573
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+552
+ 20
+63
+ 11
+552
+ 21
+143
+  0
+LINE
+  5
+574
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+556
+ 20
+137
+ 11
+584
+ 21
+137
+  0
+LINE
+  5
+575
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+584
+ 20
+137
+ 11
+584
+ 21
+113
+  0
+LINE
+  5
+576
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+584
+ 20
+113
+ 11
+556
+ 21
+113
+  0
+LINE
+  5
+577
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+556
+ 20
+113
+ 11
+556
+ 21
+137
+  0
+LINE
+  5
+578
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+582
+ 20
+115
+ 11
+558
+ 21
+115
+  0
+LINE
+  5
+579
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+558
+ 20
+115
+ 11
+558
+ 21
+135
+  0
+LINE
+  5
+57A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+558
+ 20
+135
+ 11
+582
+ 21
+135
+  0
+LINE
+  5
+57B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+582
+ 20
+135
+ 11
+582
+ 21
+115
+  0
+LINE
+  5
+57C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+569
+ 20
+135
+ 11
+569
+ 21
+115
+  0
+LINE
+  5
+57D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+571
+ 20
+115
+ 11
+571
+ 21
+135
+  0
+LINE
+  5
+57E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+582
+ 20
+126
+ 11
+571
+ 21
+126
+  0
+LINE
+  5
+57F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+569
+ 20
+126
+ 11
+558
+ 21
+126
+  0
+LINE
+  5
+580
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+558
+ 20
+124
+ 11
+569
+ 21
+124
+  0
+LINE
+  5
+581
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+571
+ 20
+124
+ 11
+582
+ 21
+124
+  0
+LINE
+  5
+582
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+486
+ 20
+145
+ 11
+522
+ 21
+145
+  0
+LINE
+  5
+583
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+522
+ 20
+145
+ 11
+522
+ 21
+103
+  0
+LINE
+  5
+584
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+522
+ 20
+103
+ 11
+486
+ 21
+103
+  0
+LINE
+  5
+585
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+486
+ 20
+103
+ 11
+486
+ 21
+145
+  0
+LINE
+  5
+586
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+488
+ 20
+105
+ 11
+520
+ 21
+105
+  0
+LINE
+  5
+587
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+520
+ 20
+105
+ 11
+520
+ 21
+122
+  0
+LINE
+  5
+588
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+520
+ 20
+126
+ 11
+488
+ 21
+126
+  0
+LINE
+  5
+589
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+488
+ 20
+122
+ 11
+488
+ 21
+105
+  0
+LINE
+  5
+58A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+490
+ 20
+122
+ 11
+490
+ 21
+107
+  0
+LINE
+  5
+58B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+490
+ 20
+107
+ 11
+518
+ 21
+107
+  0
+LINE
+  5
+58C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+518
+ 20
+107
+ 11
+518
+ 21
+122
+  0
+LWPOLYLINE
+  5
+58D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+488
+ 20
+143
+ 10
+520
+ 20
+143
+ 10
+520
+ 20
+122
+ 10
+488
+ 20
+122
+  0
+LWPOLYLINE
+  5
+58E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+490
+ 20
+141
+ 10
+518
+ 20
+141
+ 10
+518
+ 20
+124
+ 10
+490
+ 20
+124
+  0
+LINE
+  5
+58F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+612
+ 20
+145
+ 11
+648
+ 21
+145
+  0
+LINE
+  5
+590
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+648
+ 20
+145
+ 11
+648
+ 21
+103
+  0
+LINE
+  5
+591
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+648
+ 20
+103
+ 11
+612
+ 21
+103
+  0
+LINE
+  5
+592
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+612
+ 20
+103
+ 11
+612
+ 21
+145
+  0
+LINE
+  5
+593
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+614
+ 20
+105
+ 11
+646
+ 21
+105
+  0
+LINE
+  5
+594
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+646
+ 20
+105
+ 11
+646
+ 21
+122
+  0
+LINE
+  5
+595
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+646
+ 20
+126
+ 11
+614
+ 21
+126
+  0
+LINE
+  5
+596
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+614
+ 20
+122
+ 11
+614
+ 21
+105
+  0
+LINE
+  5
+597
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+616
+ 20
+122
+ 11
+616
+ 21
+107
+  0
+LINE
+  5
+598
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+616
+ 20
+107
+ 11
+644
+ 21
+107
+  0
+LINE
+  5
+599
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+644
+ 20
+107
+ 11
+644
+ 21
+122
+  0
+LWPOLYLINE
+  5
+59A
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+614
+ 20
+143
+ 10
+646
+ 20
+143
+ 10
+646
+ 20
+122
+ 10
+614
+ 20
+122
+  0
+LWPOLYLINE
+  5
+59B
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+616
+ 20
+141
+ 10
+644
+ 20
+141
+ 10
+644
+ 20
+124
+ 10
+616
+ 20
+124
+  0
+LINE
+  5
+59C
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+708
+ 20
+145
+ 11
+732
+ 21
+145
+  0
+LINE
+  5
+59D
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+732
+ 20
+145
+ 11
+732
+ 21
+115
+  0
+LINE
+  5
+59E
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+732
+ 20
+115
+ 11
+708
+ 21
+115
+  0
+LINE
+  5
+59F
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+708
+ 20
+115
+ 11
+708
+ 21
+145
+  0
+LINE
+  5
+5A0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+710
+ 20
+117
+ 11
+730
+ 21
+117
+  0
+LINE
+  5
+5A1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+730
+ 20
+117
+ 11
+730
+ 21
+128
+  0
+LINE
+  5
+5A2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+730
+ 20
+132
+ 11
+710
+ 21
+132
+  0
+LINE
+  5
+5A3
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+710
+ 20
+128
+ 11
+710
+ 21
+117
+  0
+LINE
+  5
+5A4
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+712
+ 20
+128
+ 11
+712
+ 21
+119
+  0
+LINE
+  5
+5A5
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+712
+ 20
+119
+ 11
+728
+ 21
+119
+  0
+LINE
+  5
+5A6
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+9
+ 10
+728
+ 20
+119
+ 11
+728
+ 21
+128
+  0
+LWPOLYLINE
+  5
+5A7
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+710
+ 20
+143
+ 10
+730
+ 20
+143
+ 10
+730
+ 20
+128
+ 10
+710
+ 20
+128
+  0
+LWPOLYLINE
+  5
+5A8
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+712
+ 20
+141
+ 10
+728
+ 20
+141
+ 10
+728
+ 20
+130
+ 10
+712
+ 20
+130
+  0
+HATCH
+  5
+5A9
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+462
+ 20
+160
+ 11
+468
+ 21
+160
+ 72
+1
+ 10
+468
+ 20
+160
+ 11
+468
+ 21
+64
+ 72
+1
+ 10
+468
+ 20
+64
+ 11
+462
+ 21
+64
+ 72
+1
+ 10
+462
+ 20
+64
+ 11
+462
+ 21
+160
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+5AA
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+462
+ 20
+160
+ 10
+468
+ 20
+160
+ 10
+468
+ 20
+64
+ 10
+462
+ 20
+64
+  0
+HATCH
+  5
+5AB
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+540
+ 20
+160
+ 11
+546
+ 21
+160
+ 72
+1
+ 10
+546
+ 20
+160
+ 11
+546
+ 21
+64
+ 72
+1
+ 10
+546
+ 20
+64
+ 11
+540
+ 21
+64
+ 72
+1
+ 10
+540
+ 20
+64
+ 11
+540
+ 21
+160
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+5AC
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+540
+ 20
+160
+ 10
+546
+ 20
+160
+ 10
+546
+ 20
+64
+ 10
+540
+ 20
+64
+  0
+HATCH
+  5
+5AD
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+594
+ 20
+160
+ 11
+600
+ 21
+160
+ 72
+1
+ 10
+600
+ 20
+160
+ 11
+600
+ 21
+64
+ 72
+1
+ 10
+600
+ 20
+64
+ 11
+594
+ 21
+64
+ 72
+1
+ 10
+594
+ 20
+64
+ 11
+594
+ 21
+160
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+5AE
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+594
+ 20
+160
+ 10
+600
+ 20
+160
+ 10
+600
+ 20
+64
+ 10
+594
+ 20
+64
+  0
+HATCH
+  5
+5AF
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbHatch
+ 62
+1
+ 10
+0
+ 20
+0
+ 30
+0
+210
+0
+220
+0
+230
+1
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+1
+ 93
+4
+ 72
+1
+ 10
+792
+ 20
+160
+ 11
+798
+ 21
+160
+ 72
+1
+ 10
+798
+ 20
+160
+ 11
+798
+ 21
+64
+ 72
+1
+ 10
+798
+ 20
+64
+ 11
+792
+ 21
+64
+ 72
+1
+ 10
+792
+ 20
+64
+ 11
+792
+ 21
+160
+ 97
+0
+ 75
+0
+ 76
+1
+ 98
+1
+ 10
+0
+ 20
+0
+  0
+LWPOLYLINE
+  5
+5B0
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+792
+ 20
+160
+ 10
+798
+ 20
+160
+ 10
+798
+ 20
+64
+ 10
+792
+ 20
+64
+  0
+LWPOLYLINE
+  5
+5B1
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbPolyline
+ 62
+7
+370
+9
+ 90
+4
+ 70
+1
+ 10
+480
+ 20
+268
+ 10
+492
+ 20
+268
+ 10
+492
+ 20
+238
+ 10
+480
+ 20
+238
+  0
+LINE
+  5
+5B2
+100
+AcDbEntity
+  8
+Base Layer
+100
+AcDbLine
+ 62
+7
+370
+50
+ 10
+444
+ 20
+52
+ 11
+810
+ 21
+52
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+ 13
+330
+0
+100
+AcDbDictionary
+281
+     1
+  3
+ACAD_GROUP
+350
+ 14
+ 3
+ACAD_MLINESTYLE
+350
+ 16
+  3
+ACAD_PLOTSETTINGS
+350
+ 17
+  3
+ACAD_PLOTSTYLENAME
+350
+ 18
+  0
+DICTIONARY
+  5
+ 14
+330
+ 13
+100
+AcDbDictionary
+281
+     1
+  0
+DICTIONARY
+  5
+ 16
+330
+ 13
+100
+AcDbDictionary
+281
+     1
+  0
+DICTIONARY
+  5
+ 17
+102
+{ACAD_REACTORS
+330
+ 13
+102
+}
+330
+ 13
+100
+AcDbDictionary
+281
+     1
+  0
+ACDBDICTIONARYWDFLT
+  5
+ 18
+102
+{ACAD_REACTORS
+330
+ 13
+102
+}
+330
+ 13
+100
+AcDbDictionary
+281
+     1
+  3
+Normal
+350
+ 19
+100
+AcDbDictionaryWithDefault
+340
+ 19
+  0
+ACDBPLACEHOLDER
+  5
+ 19
+102
+{ACAD_REACTORS
+330
+ 18
+102
+}
+330
+ 18
+  0
+ENDSEC
+  0
+EOF
