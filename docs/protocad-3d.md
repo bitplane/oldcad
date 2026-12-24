@@ -123,7 +123,11 @@ out with `S X`.
 ### Changing
 
 First choose the objects. Give two corners of a window, or press F4 and click on a line. Esc
-ends choosing. A window takes everything that has a corner in it.
+ends choosing. A window takes everything that has a corner in it, near or far, so Revolve can turn
+a piece that stands behind the outline as well. Pick the outline instead.
+
+When you pick, the line must be within two or three pixels of the box. Wait for "Found 1
+object(s)" at the top before you press Esc. A big piece takes a second or two.
 
 | To | Keys | Then |
 |---|---|---|
@@ -135,7 +139,7 @@ ends choosing. A window takes everything that has a corner in it.
 | Scale | `E S` | factors, OK, the point that stays |
 | Mirror | `E F` | an upright line, then MIRROR for a copy or FLIP |
 | Trim | `E T` | pick the cutting line, Esc, touch the part to cut off. Flat lines only |
-| Change layer | `E L` | click the layer, OK |
+| Change layer | `E L` | click the layer |
 | Delete | `E E` | OK |
 
 There's no undo.
@@ -143,7 +147,8 @@ There's no undo.
 ### Layers
 
 There are 32, and objects have the colour of their layer. Click LAYER, click a row, then OK.
-Typing the number only scrolls the list. `N` names the layer, `V` hides it and `P` protects
+Typing the number only scrolls the list, and the list opens at the current layer, so press
+Page Up to see the ones above it. `N` names the layer, `V` hides it and `P` protects
 it. Click the colour in the button strip to change it.
 
 ### Looking at it
@@ -193,14 +198,23 @@ was *(not tried)*.
   faces. Shading it lost the other parts, or stopped the program. Take the group apart with
   `S O F` first. Groups of up to 270 faces were fine.
 - A patch, made with `S P`, fills the shaded picture with one colour. Use a skin instead.
+- **Exporting a plate with seven round holes stops the program**, as DXF and as POV-Ray, even
+  after `S O F`. A plate with two holes was fine.
+- **A close view with a wide lens can stop it too.** V 60 with D 1.5 did. V 45 with D 2 was fine.
+- `F L` opens a drawing without asking about the changes in the old one.
+- `E L` ends as soon as you click the layer, and cuts that layer's name to its first letter. Type
+  the name again.
+- If you pull out several outlines that touch in one go, they get one colour and share one lid. Do the ones
+  on each layer separately, with that layer as the current one.
 - An arc needs its end from the mouse. If you type it, you get nothing.
 - Edit commands still change objects on a hidden layer. Protect it too.
 - A new drawing keeps the hidden and protected layers of the last one.
 - `F N` also puts the unit, printer and facets back to the saved ones. To change the unit,
   choose it there, press Cancel, then use Save Config.
 - A DXF has no text or curves in it, and its numbers are a tenth of what the program shows.
-  A face with holes becomes triangles that have lost their colour. Read back in, it lies on
-  its side.
+  A face with holes becomes triangles that have lost their colour, or is left out: the flat
+  rings on our chess pieces were. A POV-Ray file had them. Read back in, a DXF lies on its
+  side.
 - Wavefront files come in ten times too big.
 - After an export, the drawing has the export's name. Check it before you save.
 
