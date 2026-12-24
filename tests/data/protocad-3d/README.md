@@ -24,7 +24,7 @@ Numbers are in the units that the program shows, millimeters with one decimal un
 - Text, Bezier curves and splines aren't in the DXF. `text.dxf` has no objects in it at all, like `empty.dxf`.
 - Lines are 3DLINE and most other things are POLYLINE, all on layer 0, with the layer's number as the color number. Layer names and real colors are lost.
 - Outlines with holes become 3DFACE triangles without a layer or a color, in `holes.dxf` and `surfaces.dxf`.
-- `chess.dxf` lacks its seven outlines with holes, the flat rings under and on the collars of the pieces. They're in `chess.pov`. We don't know what decides this. In `holes` and `surfaces` such faces stand upright, facing the viewer, and in `chess` they lie flat.
+- `chess.dxf` lacks its seven outlines with holes, the flat rings on the rook's top and at the collars of the others. They're in `chess.pov`. We don't know what decides this. In `holes` and `surfaces` such faces stand upright, facing the viewer, and in `chess` they lie flat.
 - Objects on hidden layers are in the exports as well.
 - The POV files have no lines and no text, and positions with two decimals. The program adds a camera, a light, a floor and a sky.
 - `wheel.pcf` and `wheelf.pcf` have no exports. The program stops while it writes them, in both formats.
