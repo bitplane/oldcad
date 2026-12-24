@@ -4,7 +4,7 @@ We drew all of these for this purpose, in Rad CAD revision 1.01 of April 1990. T
 
 `.cad` is the only format that the program writes. Positions are screen dots, y down, as the program showed them, so the numbers here are exact unless it says so. They're on a VGA screen, 639 by 479 in the head, except `ega`, `turnega` and `cga`.
 
-`screen/` has the program's own picture of each. The VGA ones were made after opening the file again. `ega`, `turnega` and `cga` were photographed when they were saved, and `mirror` too. `ega` and `cga` were later opened on a VGA screen without trouble. The CGA picture is 640 by 200, so it looks flat.
+`screen/` has the program's own picture of each. `handpump` has two, one for each position. The VGA ones were made after opening the file again. `ega`, `turnega` and `cga` were photographed when they were saved, and `mirror` too. `ega` and `cga` were later opened on a VGA screen without trouble. The CGA picture is 640 by 200, so it looks flat.
 
 An object that was changed is followed by its state before the change. That second one isn't part of the picture.
 
@@ -37,6 +37,7 @@ An object that was changed is followed by its state before the change. That seco
 | turnega | `turned`, opened on the EGA screen and saved. All y are multiplied by 349/479. x and z are as before |
 | cga | CGA screen, 639 by 199. A line 40,60 to 140,90. A closed outline 200,40 280,40 280,60 220,60 220,140 200,140. A circle of 18 sides, centre 420,90, radius 50. An outline 100,100 120,110 90,150 spun with 24 degrees round 70,100 to 70,150 |
 | pump | A practice drawing, a hand pump that moves. See below |
+| handpump | The hand pump from the film, which moves. See below |
 | leg | A practice drawing, a table leg. The outline 100,150 180,150 190,165 205,140 230,132 250,145 262,165 275,150 300,160 420,175 435,160 450,175 480,180 spun with 18 degrees round 100,200 to 480,200, cleaned up, then turned 9 degrees about X round 290,200. Both states are 3D shapes |
 
 ## pump
@@ -53,3 +54,28 @@ An object that was changed is followed by its state before the change. That seco
 | Water | Line 197,262 to 197,300. Moved so that its centre is at 197,310 |
 
 Cleanup > UNDO came before the handle was turned, so only the handle, the rod and the water move.
+
+## handpump
+
+Drawn for the film, where it was saved as `PUMP`. It has 12 objects, 4 of them with a second position. Ten dots stand for an inch.
+
+| Part | Sizes |
+|---|---|
+| Platform | Rectangle 90,402 to 490,446 |
+| Body | 280,176 262,182 262,196 270,202 270,396 246,408 246,424, spun with 30 degrees round 290,176 to 290,424, then turned 15 degrees about X round 290,424 |
+| Bucket | 144,340 154,424 186,424, spun with 24 degrees round 186,340 to 186,424, then turned 15 degrees about X round 186,424 |
+| Spout | Closed: 270,218 208,218 188,228 178,246 178,264 194,264 194,250 202,238 214,234 270,234 |
+| Bracket | Closed: 311,200 334,172 338,116 346,111 354,116 354,186 330,240 311,250 |
+| Bolts | Two circles of 6 sides, radius 5, centres 322,212 and 322,234 |
+| Pin | A circle of 8 sides, radius 6, centre 346,120 |
+| Handle | Closed: 280,102 288,96 298,97 346,109 440,136 500,172 534,206 526,214 494,184 434,150 346,131 296,115 284,113. Turned 30 degrees about Z round 346,120 |
+| Rod with plunger | Closed: 287,98 293,98 293,296 306,296 306,308 274,308 274,296 287,296. Moved so that its centre is at 290,233, which is 30 down |
+| Small pin | A circle of 8 sides, radius 4, centre 290,105. Moved to 290,135 |
+| Water | Freehand: 184,265 182,285 182,310 185,336 183,367 182,389 187,392 189,367 189,336 187,303 188,277 189,265. Turned 90 degrees about X round 186,264, so that only a short level line is left of it |
+
+| Position | In the file | Picture |
+|---|---|---|
+| Handle up, no water | the first of each pair, which the program shows on opening | `screen/handpump.png` |
+| Handle down, water | the second of each pair | `screen/handpump-down.png` |
+
+The second picture was made with Undo on the four parts, then Redraw. The point where the handle meets the rod goes from 290,105 to 290.003,135.010, so the two stay together.

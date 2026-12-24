@@ -23,7 +23,7 @@ ovals.
 2. Press Enter, then V for VGA, then Enter.
 3. Click "Go For It Dude".
 4. Choose Misc > Mouse Coords > Show Mouse Coords. The place of the pointer then appears at the
-   bottom right. It's off at every start.
+   bottom right. It's off at every start. The numbers only follow the pointer while a command is waiting for a place.
 
 ## How commands work
 
@@ -74,7 +74,8 @@ There are no colours, line types, layers, text, dimensions or fills.
 - **Scale > Uniform** adds the same number of dots to the width and the height. So it keeps the
   shape of a square, but not of anything longer than it's wide. A piece of 80 by 100 became 160 by
   180.
-- **Undo** keeps one step for each object.
+- **Undo** keeps one step for each object. The step that you took back is kept too, so Animate would
+  show it. Cleanup > UNDO removes it.
 
 To delete, use Erase > Erase Objects: click the object, then click again to confirm. Objects >
 Unerase goes through what was erased, left click to bring back, right click to skip. Erase ALL can
@@ -107,8 +108,8 @@ on. So a movement has two positions and no steps between.
 3. Change each moving part once, with Move, Rotate or Scale. A second change to the same part
    replaces the first.
 4. Choose Objects > Animate.
-5. To stop, click once and wait. It can take a few turns to react. A second click may close the
-   menu that comes up.
+5. To stop, click once and wait two or three seconds. The menu comes back when it has stopped. If the
+   parts are still moving by then, click again. Often one click was enough, but not always.
 
 The speed can't be set. It depends on the computer and on how much moves. On a fast emulator it's
 only a flicker. In DOSBox-X, F12 and - make the PC slower while it runs, F12 and = faster. About
@@ -116,6 +117,14 @@ only a flicker. In DOSBox-X, F12 and - make the PC slower while it runs, F12 and
 
 Move simple parts only. Each part is wiped and drawn again line by line. A handle of eight lines
 looks fine, but a spun shape with 260 points flickered, or was half missing most of the time.
+
+**To make something vanish** in one of the positions, turn it 90 degrees about X or Y. Then you see it
+from its edge, and only a line is left. Turned about X at the mouth of a spout, a stream of water
+shrinks to a short line on the spout.
+
+**To keep two parts together**, such as a lever and the rod on its end, let the end swing as far above
+the level of the pin as below it. Then it moves straight up and down, and the rod needs only a Move by
+the same amount.
 
 Movement is saved with the drawing. To save a still picture, use Cleanup > UNDO first.
 
