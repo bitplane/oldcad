@@ -85,7 +85,7 @@ and level without leaving the command.
 | Many in a row | DIMS > Chain Dims: the points, and one height |
 | Hatching | AREAS > Hatch Area: click a line of the outline, or press F8 first and click a circle. F9 and a click for each hole in it, then F8 |
 
-There are 8 pens, 8 line types and 3 fonts. Dimensions have 9 kinds of arrow.
+There are 8 pens, 8 line types and 3 fonts. Dimensions have 9 kinds of arrow, and 0 draws none.
 
 **A dimension's direction** depends on the third point. Put it straight above or below the second
 point for a level dimension, and straight to the side for an upright one. In between, it slants.
@@ -164,7 +164,7 @@ together. Symbols are only named in a drawing, so keep the `.SEG` files too.
 - A circle that a tangent touches is cut into arcs, and a curve is made of short lines.
 - Erasing leaves gaps and marks on the screen. Redraw Sheet clears them.
 - Reading a DXF moves everything 30 mm right and up, and puts it all in pen 1.
-- The arrows of dimensions in a coloured pen turn white when the drawing is opened again.
+- The arrows of dimensions can change colour when the drawing is opened again.
 - If a dimension reads 0.00, its third point was in the wrong direction.
 - Dimension text of 5 mm is hard to read on a whole A3 sheet. Zoom in, or make it bigger.
 - Leave with FILE > QUIT to DOS. Otherwise it complains at the next start, though nothing was lost.
