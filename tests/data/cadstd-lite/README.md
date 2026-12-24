@@ -13,7 +13,7 @@ We drew all of these for these tests, by mouse and keyboard, in CadStd Lite 3.6.
 
 We opened every `.cad` file again in the version that saved it and saved it once more. Each new copy was the same, byte for byte. We also opened every `.dxf` again in the version that wrote it.
 
-`bicycle-6-simple.dxf` and the two HPGL files hold the strokes of the program's own letters, but only of the few words in those drawings. The other files don't.
+`bicycle-6-simple.dxf`, `bicycle-6.dae` and the two HPGL files hold the strokes of the program's own letters, but only of the few words in those drawings. The other files don't.
 
 ## The bicycle
 

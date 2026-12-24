@@ -47,3 +47,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With
   DXF copies, and two symbols.
 - `st-cad`: 24 drawings, a template and a symbol library, from ST-CAD 1.63 for the Atari ST.
+- `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
+  Windows. With DXF copies, and a DAE.
