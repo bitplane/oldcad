@@ -261,7 +261,7 @@ class _Band:
         clip = geometry.clip_line if kind == "lines" else geometry.clip_area
         clipped = []
         for points in lists:
-            if not points:
+            if len(points) < 2:
                 continue
             xs, ys = [x for x, _ in points], [y for _, y in points]
             if max(xs) < near[0] or min(xs) > near[2] or max(ys) < near[1] or min(ys) > near[3]:
@@ -271,7 +271,9 @@ class _Band:
             else:
                 clipped.append(points)
         # Pillow rounds towards zero, which isn't the same way for what's above the band.
-        clipped = [[(math.floor(x), math.floor(y) - self.top) for x, y in points] for points in clipped if points]
+        clipped = [
+            [(math.floor(x), math.floor(y) - self.top) for x, y in points] for points in clipped if len(points) > 1
+        ]
         if kind == "lines":
             self.lines(clipped, colour, detail)
         elif clipped:

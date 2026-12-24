@@ -121,6 +121,12 @@ def test_colours_and_order():
     assert (at(image, 30, 30), at(image, 50, 50), at(image, 5, 5)) == (RED, (0, 255, 0), WHITE)
 
 
+@pytest.mark.parametrize("corners", [(50, 50), (50, 50, 60, 60)])
+def test_areas_without_enough_corners(corners):
+    image = open_drawing(build.drawing(entity(1025, POLYGON, lists=[strokes(2, 0, corners)])))
+    assert image.size == (640, 320)
+
+
 def test_holes():
     outer, inner = points(20, 20, 80, 20, 80, 80, 20, 80, sub=2), points(40, 40, 90, 40, 90, 60, 40, 60, sub=3)
     image = draw(entity(1025, POLYGON, outer, inner))
