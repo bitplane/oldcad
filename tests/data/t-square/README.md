@@ -39,6 +39,10 @@ All are on an A3 sheet at 1:1 with the origin in the corner, except where it say
 | edited | What the editing commands leave. Line 20,40 to 80,40 with its end moved to 100,45. Line 20,60 to 80,60 shifted by 10,10. Line 20,80 to 80,80 cut in half. Line 20,100 to 80,100 cut in three. Line at y 120 changed to type 4, pen 2, level 9. Circle 150,40, given a new point on it, so its radius is still 20. Circle 220,40 radius 20 cut in four arcs. Circle 290,40 radius 20 changed to type 2, pen 4, level 2. A quarter circle 150,120 radius 20 with its end moved. An arc 200,120 260,120 230,140 with its end moved, cut in two |
 | fromdxf | hatch.dxf as T-Square read it back, with scale 1. Everything is 30 mm further right and higher, and all of it is single lines, circles and arcs in pen 1 |
 | belt | A practice drawing, a belt drive. Frame 10,10 to 400,265. Pulley 120,150 with circles of radius 70, 58 and 12 and six holes of radius 10 on radius 36. Pulley 300,150 with circles of radius 30 and 8. The belt is two tangents. Centre lines in type 6, pen 4, level 2. Base 80,30 to 340,45, drawn by eye with the mouse and hatched in pen 8. A dimension of 180.00, labels "140 DIA" and "60 DIA", and the title in font 3, pen 8 |
+| saw-drive | The showpiece: a belt drive for a saw, and the pulley to be made. Every size is listed below |
+| bolt.seg | The bolt head of saw-drive, our own symbol. A rectangle 484,400 to 516,404, one on it 488,404 to 512,414, and lines 496,404 to 496,414 and 504,404 to 504,414. Made at 1:2, sizes as typed. Origin 500,400, no snapping points |
+| arrows | Three dimensions in pen 3. 20,20 to 80,20 with arrow 1. 20,60 to 80,60 with arrow 0, which means none. 120,20 to 126,20 with arrow 2, so narrow that the arrows are outside |
+| ring | Two hatched rings, pen 6, 4 mm apart, 45 degrees. Circle 80,80 radius 60 with a circle of radius 24 as the hole. Circle 240,80 radius 60, and in it part of a circle of radius 30 with a slot, 232 to 248 wide and up to y 116. The holes were picked with F9 |
 
 `settings` was saved with these settings. The ones in brackets aren't in the file, as far as we can find.
 
@@ -55,3 +59,30 @@ All are on an A3 sheet at 1:1 with the origin in the corner, except where it say
 | Cursor step, grid | (0.125), 6.25 by 7.75 |
 | Datum origin | 160,80 |
 | Vanishing points | left x 11, right x 22, y 33. Eye point 44,55 |
+
+## saw-drive
+
+Drawn for the film, on an A3 sheet at 1:2. The numbers here are real millimetres, as they were typed. The files hold half of them for positions: the `.drw` and the `.dxf` are in mm on the paper. Letter heights and the hatch spacing are mm on the paper, also as typed.
+
+| Part | Sizes |
+|---|---|
+| Base | Rectangle 45,60 to 775,90, pen 3 |
+| Centre lines | Type 6, pen 4, level 2. 130,200 to 745,200. 215,45 to 215,300. 630,15 to 630,315. 95,455 to 305,455. 200,350 to 200,560. 360,455 to 430,455 |
+| Belt | Pen 5. What is left of circles 215,200 radius 40 and 630,200 radius 92, with the two outer tangents |
+| Pulleys | Circles 215,200 radius 43 and 630,200 radius 95 |
+| Guard | Type 7, pen 7, level 3. 125,90 to 125,290 to 520,325 to 755,325 to 755,90, with the corners at 125,290 and 755,325 rounded, radius 60 |
+| Motor and bearings | Pen 3. Circle 215,200 radius 75. Lines 140,90 to 140,102 to 290,102 to 290,90. 525,90 to 525,102 to 595,102 to 595,90. 665,90 to 665,102 to 735,102 to 735,90. Upright lines from y 102 at x 185 and 245 to y 131.3, at x 585 and 675 to y 116.3 |
+| Slots | Type 4, pen 3. Lines y 60 to 90 at x 135, 185, 245 and 295 |
+| Bolts | BOLT at 160,102, 270,102, 545,102 and 715,102, scale 1 |
+| Pulley from the front | Circles 200,455 radius 95, 78 and 30. The bore is part of a circle, radius 15, open at the top for a slot 196 to 204 wide, up to y 473. Six holes radius 16, the first at 200,509, the others copied every 60 degrees |
+| Pulley cut open | Middle at 395,455. Rim 20 wide, from radius 78 to 95, with a groove 13 wide at the top, 5 at the bottom and 12 deep. Web 12 wide, open from radius 38 to 70. Hub 45 wide, radius 30. Bore 15, and 18 at the top because of the slot. Hatched in pen 6, 4 mm apart, 45 degrees, level 2. The lower rim is the upper one copied, turned 180 degrees |
+| Dimensions | Pen 1, level 6, arrow 2, letters 8 by 5, no decimals. 415, 110, 190, 20 and 45 |
+| Labels | Six, letters 8 by 5, level 5: 15 CLEAR, GUARD 30 CLEAR, 6 HOLES 32, HUB 60, BORE 30, SLOTS 50 |
+| Title | SAW DRIVE at 520,520, font 3, pen 7, 14 by 8 |
+| Note | Seven lines, 8 by 7, from 520,492 down, 18 apart |
+
+`saw-drive.plt` was plotted with level 5 off, so it has no labels, title or note. With them it would hold most of the program's letters as strokes.
+
+`saw-drive`, `arrows` and `ring` were saved later, in folders of their own, so they aren't in `direct.dat`. In `screen/saw-drive.png` the arrows of the dimensions are green. They were white when drawn. The file holds no pen for them, and after opening they get another one.
+
+The dates in `direct.dat` say March 1991, because we had set the PC's date back for those drawings. That turned out not to be needed.
