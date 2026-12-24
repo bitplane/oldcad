@@ -89,3 +89,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
 - `dancad3d`: a gate that swings in ten steps and ten smaller 3D drawings, each in all four of the
   program's formats, from DANCAD3D 2.5G for DOS. With its plots, exports and the macros that draw them.
+- `cadre`: 22 frames of beams with what the program worked out for each, from CADRE 1.02 for
+  Windows 3.1. Among them are an engine gantry and a roof truss, each too weak and then put right.

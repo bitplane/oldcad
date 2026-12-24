@@ -70,6 +70,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [DESI-III](https://bitplane.net/dev/python/oldcad/desi-iii.html), DOS
 - [T-Square](https://bitplane.net/dev/python/oldcad/t-square.html), DOS
 - [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS
+- [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
 - [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
 - [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
