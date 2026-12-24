@@ -10,12 +10,13 @@ not tried, are marked *(not tried)*.
 ## Getting it
 
 - The newest version is on the maker's site, [cadstd.com](http://www.cadstd.com).
-- Version 3.6.4, from 2005, is on a
-  [magazine CD-ROM](https://discmaster.textfiles.com/browse/38854) as `cslte364.exe`.
+- An older one, 3.6.4 from 2005, is on a
+  [magazine CD-ROM](https://discmaster.textfiles.com/browse/38854) as `cslte364.exe`. It has 8
+  layers instead of 16, exports only DXF and HPGL, and can't open drawings from the new one.
 
-The maker allows free use of the unmodified program. In 3.7.9, commercial use is limited to
-30 days from when it's first installed. After that it wants CadStd Pro, which costs money and
-has more tools. There's no key and no time limit for everybody else.
+The maker allows free use of the unmodified program, with no key and no time limit. In 3.7.9,
+commercial use is limited to 30 days from when it's first installed. The licence of 3.6.4 has no
+such limit. CadStd Pro costs money and has more tools.
 
 Some tools are only in Pro, and Lite shows them in grey: trim, fillet, chamfer, offset, gap,
 intercept, project, replace text, and dimensions for angles and radii.
@@ -80,8 +81,7 @@ The snap buttons are at the right end of the row above the drawing. Each one wor
 | Another drawing | Include File (I): file, place, angle |
 
 The line type is at the top left. There are thick, thin, hidden and center lines, six more
-patterns, and one with a width of your own. On the screen only that last one shows its
-width, but PDF files have them all.
+patterns, and one with a width of your own. Thick and thin look the same until you zoom in.
 
 Text has five sizes. They, the slant and the look of dimensions are in the Settings menu.
 Slant and dimensions go for the whole drawing.
@@ -114,7 +114,8 @@ to draw on that layer. Right click one to hide or show its layer.
 | To | Do |
 |---|---|
 | See the whole sheet | Home |
-| Zoom in or out | Page Up, Page Down |
+| Zoom in or out | the mouse wheel, or Page Up and Page Down |
+| White background, or no icons | Settings > Display |
 | Zoom to a place | Window > Zoom Window, two corners |
 | Measure | Window > Query Element, then click. It gives places, lengths and the total |
 | Set the sheet, units and scale | Settings > Paper. Always draw in real sizes |
@@ -137,7 +138,8 @@ and ellipses as short lines.
 
 - Objects stay selected after a change, and the next tool changes them too. Use
   Unselect > All first.
-- In the two Array windows, Enter doesn't press OK. Click it.
+- The two Array windows keep the last numbers. Double-click in a box before typing a new one, and
+  click OK, as Enter doesn't press it.
 - The first click on a colour square is sometimes lost. The number above the drawing shows which
   layer is really in use.
 - New keeps the last layer, line type and hidden layers.
