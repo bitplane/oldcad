@@ -73,6 +73,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows
+- [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
 ## Limits
