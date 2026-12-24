@@ -3,7 +3,7 @@
 		pre-commit update-pre-commit docs dist release update-template
 
 
-PROJECT_NAME := pillow_xcad
+PROJECT_NAME := oldcad
 
 
 all: dev coverage  ## builds everything
