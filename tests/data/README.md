@@ -87,3 +87,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
+- `dancad3d`: a gate that swings in ten steps and ten smaller 3D drawings, each in all four of the
+  program's formats, from DANCAD3D 2.5G for DOS. With its plots, exports and the macros that draw them.
