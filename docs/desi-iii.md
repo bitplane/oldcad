@@ -91,12 +91,13 @@ detectable, not detectable (seen, but can't be picked) or invisible.
 | Smooth curve | Parametric items, Curves: open or closed, steps between points, then the points. Click the last one again to end, or the first one to close it |
 | Rounded corner | Parametric items, Fillets: Single, radius, then both lines |
 | Hatching | Parametric items, Cross hatchings, Closed: click the shape, then set the pattern |
-| Solid fill | the same, with the distance "Full" |
+| Solid fill | the same, with the distance "Full". With the pens 5 and 7 it leaves stripes on the screen, and 0.5 doesn't |
 | Hatch between lines | Cross hatchings, Definition of areas: click the lines in order, then the first one again |
-| Text | Texts: place, a zone from 1 to 19, then the words |
+| Text | Texts: place, a click on a part of the target that appears, then the words |
 | Dimension | Parametric items, Dimensions: rounding `XXXXX`, a point to count from, both ends, place of the text, level, extension lines, Return |
 
-Text zone 3 starts at the point, 5 is centred on it and 9 ends there. `_` in the text
+The target asks which side of the place the words go. Up and to the right, they start there. In
+the middle, they're centred on it. Up and to the left, they end there. `_` in the text
 underlines it.
 
 ### Symbols
@@ -110,7 +111,8 @@ places. To mirror it, leave the turn at 0.
 | To | Command |
 |---|---|
 | Move | Move: item, new place |
-| Copy, or a row of copies | Copy: item, new place, number of copies |
+| Copy, or a row of copies | Copy: item, new place, number of copies. Click the place: with a typed one, a second copy came up elsewhere |
+| One copy at a typed place | Group, One item: click it, tick Translate and Copy, 1 copy, then type the place. It goes on the active layer |
 | Mirror | Mirror: Around a line, Ok, a line that's there, items |
 | Trim | Trim: To an item, or To each other |
 | Parallel line | Parallels: distance, line, side, both ends |
@@ -155,7 +157,10 @@ Tasks, the button at the bottom right, has these:
 - The text form, `.ASC`, has the wrong layers, and importing one failed every time.
 - The plot windows have a bar that follows the mouse, and no pointer. Move it to
   "OK, no modifications any more" and click. Only the active layer is plotted, unless you
-  mark more *(marking more wasn't tried)*.
+  move the bar to LAYERS, click, and click the others to turn their `I` into a `P`.
+- A plot has the pens and widths of the table in the first plot window, and not those on the
+  screen. As it comes, several widths share a pen.
+- The plot left out the solid fills of closed curves. Those of circles were there.
 - There's a small macro language *(not tried)*.
 
 ## Traps
@@ -171,6 +176,8 @@ Tasks, the button at the bottom right, has these:
   waiting. Click where its Cancel was.
 - Leave a half-picked hatch area with the right button. Another command ends the program.
 - A drawing with nothing in it isn't stored.
+- Don't let a box run off the sheet while you stretch it. It stopped taking clicks, and the
+  program had to be started again.
 
 ## Version 5.72
 
