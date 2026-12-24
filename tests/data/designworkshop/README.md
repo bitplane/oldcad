@@ -31,7 +31,7 @@ We drew these from scratch for testing readers. Units are feet. Positions are gi
 
 We opened `blind.dw` in the program again and saved it once more. All corners stayed the same. Importing the 3D DXF gave the five layers as phases and no objects, and importing the PICT gave nothing.
 
-There's no 3DMF, because it has the names of the maker's materials in it, even for a model that has no materials. It would have the wood and shingles as pictures too.
+`blind.3dmf` is from a copy of the model with its materials taken off, because the program would put its own pictures of wood and shingles in the file. The names of its materials are listed in it, as in the other 3DMF files here, but nothing uses them.
 
 ### Cut list
 
