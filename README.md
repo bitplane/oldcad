@@ -71,6 +71,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1
+- [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
 ## Limits

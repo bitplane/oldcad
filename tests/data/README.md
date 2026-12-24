@@ -52,3 +52,5 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.
+- `home-plan-pro`: a studio flat and 21 smaller plans, from Home Plan Pro 5.2.19 for Windows. With
+  exports as DXF, PDF, EMF and GIF.

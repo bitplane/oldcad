@@ -8,13 +8,14 @@ Every drawing is there in these formats, except where it says so:
 |---|---|
 | `NAME.pln` | the drawing, as it was saved |
 | `NAME-2000.dxf` | DXF for AutoCAD 2000 |
+| `NAME-r14.dxf` | DXF for AutoCAD 14 |
 | `NAME.emf` | Windows metafile |
 | `NAME.pdf` | PDF, with the page cut to the size of the drawing. Some lose a bit at the right or the bottom |
 | `NAME.gif` | picture, 800 wide |
 | `NAME.clp` | clip file of everything in the drawing |
 | `flat.jpg` | JPG, for one drawing only |
 
-The program also saves DXF for AutoCAD 14. Those aren't here, because they have a space at the end of a line, which the checks of this repository would take out. They have the same objects, without the line widths.
+The DXFs for AutoCAD 14 have the same objects as the others, without the line widths.
 
 The program saves BMP too. We left those out, as each is more than 1 MB and shows the same as the GIF.
 
