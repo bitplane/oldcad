@@ -7,6 +7,8 @@ nothing to do with AutoCAD's. oldcad doesn't read them yet.
 These notes are from using version 1.00, the unregistered shareware one, in Wine. Things that
 were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a pocket compass](https://youtu.be/XdqcH1w8A2Q) in it.
+
 ## Getting it
 
 It's shareware. You can try it for free and pass on complete, unchanged copies. If you kept

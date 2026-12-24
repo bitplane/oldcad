@@ -7,6 +7,8 @@ draws flat, on a sheet of paper, and `xcad20003D` makes wire models. Its drawing
 These notes are from using release 3.1, as it came with the magazine. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a wind pump](https://youtu.be/cnmJWEe4sgk) in it.
+
 ## Getting it
 
 CU Amiga gave away both parts on cover disk 144, in November 1996, and again on its

@@ -56,11 +56,11 @@ It looks like X-CAD 2000 on the screen, without the marks that it doesn't print:
 ## The programs
 
 Each picture was drawn in the old program, on an emulator, and this is how oldcad shows
-it. There are notes on how to use the programs too.
+it. Click one for a film of it being drawn. There are notes on how to use the programs too.
 
 | [X-CAD 2000](https://bitplane.net/dev/python/oldcad/x-cad.html), Amiga |
 |---|
-| ![A wind pump from the front and the side, with dimensions](https://bitplane.net/dev/python/oldcad/windpump.png) |
+| [![A wind pump from the front and the side, with dimensions](https://bitplane.net/dev/python/oldcad/windpump.png)](https://youtu.be/cnmJWEe4sgk) |
 
 There are notes for these too, but oldcad doesn't read their drawings yet:
 
@@ -70,7 +70,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST
-- [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1
+- [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
