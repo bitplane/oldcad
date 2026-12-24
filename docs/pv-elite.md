@@ -110,8 +110,8 @@ picture.
 - A detail's distance is in feet from the lower or left joint of its own part.
 - `Next` adds another of the same kind. `Full` fills the whole part with liquid, packing,
   insulation or lining.
-- An angle of 0 is at the right in a standing vessel, and on top in one that lies. 90 is
-  in front, and 180 at the left or underneath.
+- An angle of 0 is at the right in a standing vessel, and on top in one that lies. 180 is
+  at the left or underneath. 90 and 270 are both drawn on the front.
 
 ## The picture
 
@@ -121,8 +121,8 @@ hangs below zero. The part that you're working on is lighter.
 
 It's a simple picture:
 
-- Nozzles are drawn only at the left, right and front, whatever their angle is. One at the
-  back looks as if it were in front.
+- Nozzles are drawn only at the left, right and front, whatever their angle is. 90 and
+  270 look the same.
 - A nozzle on a head always sticks out of the middle of the head.
 - The wall has no thickness, and a blind flange doesn't show.
 
