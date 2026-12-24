@@ -62,6 +62,10 @@ it. There are notes on how to use the programs too.
 |---|
 | ![A wind pump from the front and the side, with dimensions](https://bitplane.net/dev/python/oldcad/windpump.png) |
 
+There are notes for these too, but oldcad doesn't read their drawings yet:
+
+- [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS
+
 ## Limits
 
 - `Image.save()` can't write these, as the format holds shapes and not pixels.
