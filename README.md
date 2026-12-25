@@ -86,6 +86,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
 - [DesignWorkshop Lite](https://bitplane.net/dev/python/oldcad/designworkshop.html), Windows. [Film](https://youtu.be/V8dBmPLzXt4): a bird blind on posts
+- [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
 - [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows
 - [VariCAD](https://bitplane.net/dev/python/oldcad/varicad.html), Windows

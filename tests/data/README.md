@@ -100,3 +100,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   every point. The land is invented.
 - `jw-cad`: 18 small drawings and a figure from Jw_cad 2.22B for DOS: line types, arcs, texts, layers
   and groups, several scales on one sheet, and heights for shadows. With DXF and plots.
+- `floorplan-3d`: 40 plans from the FloorPlan 3D 7 trial for Windows, most of them differing from a
+  neighbour in one thing only: walls, a room, storeys, roofs, stairs, windows, fences. Plans with
+  the maker's furniture and doors in them are left out.
