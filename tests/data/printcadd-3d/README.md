@@ -5,17 +5,17 @@ We drew all of these for this purpose, in PrintCADD 3-D 1.09 for DOS (July 1992)
 | Ending | What it is |
 |---|---|
 | `.GVF` | drawing, the only format the program saves drawings in |
-| `.LYR` | the layers of the drawing with the same name. Without `LAYERS.LYR` the program shows the hidden layer of LAYERS too. The others are all the same: one layer, `No name`, shown |
+| `.LYR` | the layers of the drawing with the same name. Without `LAYERS.LYR` the program shows the hidden layer of LAYERS too. OVEN and OVENLOW have three layers, all shown. The others are all the same: one layer, `No name`, shown |
 | `BRACKET.SRF` | a part, for PARTS |
 | `PLATE.MAC` | a macro: every key that was pressed to draw the rectangle -8,-6 to -3,-2 |
 | `.HPG` | plotted by the program to a file, as HP-GL, 0.001 inch to a step |
-| `.PFL` | printed by the program to a file, for an 8-pin printer |
-| `screen/` | what the program shows for each drawing. `-turned` is another view of the same file, `-hidden` is `Rdrw`, `Hiddenline` and `-filled` is `Rdrw`, `Quickhide`, both with `Truesort`. SURF and SOLIDS were turned to 298.3, 333.054, 13.712 for these, which isn't saved in the files |
+| `.PFL` | printed by the program to a file, for an 8-pin printer. `OVENLOW.PFL` is for 24 pins |
+| `screen/` | what the program shows for each drawing. `-turned` is another view of the same file, `-hidden` is `Rdrw`, `Hiddenline` and `-filled` is `Rdrw`, `Quickhide`, both with `Truesort`. SURF and SOLIDS were turned to 298.3, 333.054, 13.712 for these, which isn't saved in the files. The other endings are explained at OVEN |
 | `printed/` | the plots, drawn from the `.HPG` with pen 1 to 8 as black, blue, green, cyan, red, magenta, brown and grey, and the page of the `.PFL` |
 
 The program opened every drawing again, and its picture in `screen/` matches the file. It has no command to read a plot or a print file.
 
-In a plot, nothing is hidden: lines behind a face are there too. All line styles come out solid, and colours above 8 use pen 8. Layers that are off are left out. VIEWS gives its first window only.
+In a plot, nothing is hidden: lines behind a face are there too. All line styles come out solid, and colours above 8 use pen 8. Layers that are off are left out. VIEWS gives its first window only, and OVEN its last one, which was the active one when it was saved.
 
 Positions are x,y,z. **x goes right, y goes up in the plan and z comes towards you**, so z is the height. They are in inches, and so is everything in the files, also in METRIC. Units are inches with 3 decimals, limits -10 to 10, grid 1, plan view, one window, line colour 14, solid, fill colour 4, pattern 0, layer 1, except where it says so.
 
@@ -50,6 +50,8 @@ A closed surface has a fill, an open one has only lines. "Centre" is the point t
 | POST | A practice piece: the line 0,0,0 6,0,0 6,0,2 4,0,3 3.5,0,14 5,0,15 5,0,17 0,0,18.5 turned round z in 16 steps. Zoom 1.2, turned 298.3, 333.054, 13.712 |
 | SOLIDS3D.HPG | SOLIDS plotted while it was turned |
 | SOLIDS.PFL | SOLIDS printed in the plan. 86 bytes with a copy of the printer's settings come first |
+| OVEN | A finished piece: a round brick oven with a door 13 high, in four windows. See below |
+| OVENLOW | The same oven with its first door, 10 high, in one window |
 
 In a thickened, joined or turned shape every face is a surface of its own. Turning also leaves the line at each step, as an open surface.
 
@@ -79,3 +81,40 @@ The same header as a drawing. At 898 are the room for each letter in words of 2 
 - The second is the part, the L -.5,-.5 .5,-.5 .5,-.25 -.25,-.25 -.25,.5 -.5,.5. It's a closed surface, code 30, with six points: the first isn't repeated at the end, so the copies in PARTS lack their last line.
 
 Each letter ends like a drawing, with an empty unfinished surface and a 0. In the parts that came with the program the shape itself is the unfinished surface, code 32. So a reader shouldn't leave those out.
+
+## OVEN and OVENLOW
+
+A round oven on a block. OVENLOW's door is 10 high, which is half of the dome's 20 inside. In OVEN the top of the doorway was moved up by 3 with `Stretch`, and the size at the door was measured again.
+
+Limits 130, grid 1, line colour 14. x goes right, y goes to the back and z goes up. The middle of the dome's floor is 0,0,40. Both files have 168 closed surfaces, 24 open ones and the empty unfinished one, and 17 of them differ: 12 of the front and 5 of the sizes. `Stretch` moved everything in its box, through the whole depth, so in OVEN the digits of the 20" size and one end of its line are 3 higher as well. Its inch mark stayed, and lies on the 0.
+
+| Part | Where | Fill | Layer |
+|---|---|---|---|
+| Base | rectangle -30,-36,0 to 30,28,0, made 40 thick | 8 | 1 |
+| Front | at y -20, made 10 thick to y -30. In x,z: the line -8,42 -8,40 -18,40 -18,56 -10,66 10,66 18,56 18,40 8,40 8,42 and the arc round 0,42 from 8,42 to -8,42 in 8 steps. In OVEN the two 42s of the line are 45 and the arc is round 0,45, so its top is at 53 | 4 | 1 |
+| Chimney | -7,-30 to 7,-20 with the hole -4,-27 to 4,-23, from z 66, 16 thick | 4 | 1 |
+| Cap | -9,-32 to 9,-18 with the same hole, from z 82, 3 thick | 4 | 1 |
+| Dome | quarter circles round 0,0,40, radius 24 and 20, in 4 steps, starting at the back. Turned round the upright line through 0,0 in 7 steps of 22.5 degrees each way | 6 | 2 and 3 |
+| Top of the dome, over the door | in y,z: 0,64 -9.184,62.173 -16.971,56.971 -14.142,54.142 -7.654,58.478 0,60. Turned by one step of 22.5 degrees each way | 6 | 2 and 3 |
+| Cut | one face at x 0. In y,z: 24,40 22.173,49.184 16.971,56.971 9.184,62.173 0,64 -9.184,62.173 -16.971,56.971 -14.142,54.142 -7.654,58.478 0,60 7.654,58.478 14.142,54.142 18.478,47.654 20,40 24,40 | 4 | 2 |
+| Size 20" | from 0,0,40 to 0,0,60, its line at y 3 | open | 1 |
+| Size of the door | from 8,-30,40 to 8,-30,50, in OVEN to 8,-30,53, its line at x 28 | open | 1 |
+
+Layer 1 is `No name`, 2 is `Far half` (x below 0) and 3 is `Near half` (x above 0). The letters of the sizes are 3 by 3 and the arrows 1.5. They're lines, like in DIMS. The flue isn't drawn through the front.
+
+The windows of OVEN:
+
+| Window | View | Zoom | Projection |
+|---|---|---|---|
+| A, top left | plan | 1.1 | parallel |
+| B, top right | front, 270 0 0 | 1.1 | parallel |
+| C, bottom right | right side, 270 270 0 | 1.1 | parallel |
+| D, bottom left, active | 298.3, 333.054, 13.712 | 1 | perspective: vanishing point 0,0,42, viewing distance 250, clipping distance 10 |
+
+OVENLOW has window A only, turned like D, in parallel, with zoom 1.1.
+
+The pictures in `screen/`: `OVEN` and `OVENLOW` are the files as they load. `OVEN-windows` is the same after `Quickhide` in window D. For the others we made one window of the whole screen, zoom 1.1 round 0,0,42, and didn't save that. `-plan`, `-front`, `-side` and `-turned` are wires. `-filled` is `Quickhide` and `-hidden` is `Hiddenline`, with `Truesort`. `-inside` is `Quickhide` from the right with layer 3 off, so the cut shows.
+
+The prints were made with `Linehide`, `Truesort` and `Continuous`. OVEN.PFL is for the driver IB08D120, 120 dots an inch across and 72 down. OVENLOW.PFL is for IB24D180, 180 across and 216 down. **They aren't good references for hidden lines.** The program prints the drawing in parts and hides the lines for each part anew, so some lines are missing (the base in OVEN) and some are there that should be hidden (the chimney in OVENLOW). The last row of pins in OVEN.PFL came out empty, so the lowest corner of the base is missing too. The row for the last pins comes after a form feed.
+
+There's no `.SRF` and no `.MAC` of the oven. The first is for a part, the second for keys, and neither holds a drawing.
