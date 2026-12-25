@@ -164,6 +164,7 @@ DXF and DWG lose hatches, pictures and widths. Before release 13 they lose ellip
 - A picture used as a fill isn't in the drawing. Only its path is.
 - Leaving with `EXIT` crashed once, after everything was saved.
 - Hatching doesn't turn with its shape, or scale with it.
+- Keep hatch angles under 180. Past that, the program draws them mirrored: 200 comes out as 160.
 - The 3D menu's lines were stored and listed, but never appeared, not even in a turned view.
 
 ## What it's good at
