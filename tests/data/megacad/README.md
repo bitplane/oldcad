@@ -6,6 +6,7 @@ We drew all of these for this purpose, in MegaCAD Lt 1.5 PL for Windows 95, from
 - `.MAC` is a symbol.
 - `.DXF` was made from the same drawing by the converter that comes with the program. Dimensions are loose lines and a text there.
 - `screen/` has each drawing as the program showed it. The small dots are its grid.
+- `printed/` has the plots of the bush, drawn from the `.PLT` files.
 
 **The texts and dimensions name the program's own letter file, `tfont1.vft`, and BLOCKS also names Arial.** Those files aren't here. The program needs them to show the letters.
 
@@ -80,3 +81,49 @@ SAMPLE has a rectangle 20,20 to 80,60 with a hatch round a circle 50,40 radius 8
 ## A real part
 
 FLANGE is a cover flange, the practice piece. The front view has its centre at 70,90: circles of 100 and 50 mm, six holes of 9 mm on a circle of 78, and centre lines. The cut view is at the right, from x 150 to 166, with four hatches. It has four dimensions, 10, 50, 100 and 100, and the note "Cover flange, 6 holes 9 mm".
+
+## The hinge bush
+
+A bronze bush for a worn gate hinge, seen from the end and cut in half. It is there before and after a stretch, and with a copy made twice as large. Each has a `.PRT`, `.DXF`, `.DWG` and `.PLT`, a picture in `screen/` and the plot in `printed/`.
+
+| File | What is in it |
+|---|---|
+| BUSH30 | The bush with a body of 30 mm. The dimensions say 30 and 35 |
+| BUSH40 | The same with its end stretched by 10. The dimensions say 40 and 45, and the hatch is filled again |
+| BUSHX2 | BUSH40, and below it a copy of the cut view at twice the size. **The copy's body is 80 mm long, and its dimension says 40** |
+| B40V25, B40V26, B40V9, B40V10, B40V11 `.DWG` | BUSH40 for AutoCAD 2.5, 2.6, 9, 10 and 11. The other `.DWG` files are for 12. B40V11 is the same as BUSH40, byte for byte |
+
+The part has layer 0, colour 14, width 2 and style 1, where nothing else is said. The end of the bush is at x E: 107 in BUSH30, 117 in BUSH40.
+
+| What | Where |
+|---|---|
+| End view | Circles round 36,52 with radius 16 and 8, and 11 in style 2 |
+| Cut view, upper half | 72,60 to 72,68 to 77,68 to 77,63 to E−1,63 to E,62 to E,60 and back to 72,60 |
+| Cut view, lower half | The same mirrored about y 52 |
+| Ends of the bore | From y 44 to 60 at x 72 and at x E |
+| Hatch | One hatch with two areas, pattern TYP1, scale 1, colour 11, width 1 |
+| Centre lines, style 4, colour 10, width 1 | 18,52 to 54,52. 36,34 to 36,70. 68,52 to E+4,52 |
+
+The dimensions and texts are on layer 2, in colour 11 and width 1.
+
+| Dimension | Points | Line at |
+|---|---|---|
+| 30, or 40 | 77,63 and E,62 | y 75 |
+| 35, or 45 | 72,68 and E,62 | y 84 |
+| Ø32 | 72,36 and 72,68 | x 61 |
+| Ø22 with +0.035 and +0.022 | E−1,41 and E−1,63 | x E+25 |
+| Ø16 with +0.205 and +0.095 | A pointer across the circle of radius 8, bent at 58,28 | |
+
+The texts are "Hinge bush, bronze, make 1" at 16,16 and "End corner 1 x 45 deg." at 16,9, both 3 mm high.
+
+In BUSHX2, the copy's flange runs from x 88 to 98 and its body on to 178, round y −42. Its centre line runs from 80 to 186, and its hatch has scale 2. The dimension has its points at 98,−20 and 178,−22 and its line at y 4. The copy took the colour, width, style and layer that were set at the time: 11, 1, 1 and 2. So its centre line is a plain line.
+
+The tolerances are from the tables of ISO 286-2, as printed in the Indian standard IS 919 (Part 2):1993. The outside is 22 p6, for a hole of 22 H7. The bore is 16 C11, for a pin of 16 h11.
+
+### What the other formats keep
+
+We read the `.DXF` and `.DWG` files back with the program's own converters.
+
+- **DXF:** the 40 over 80 mm stays 40. Each dimension is a block of loose lines and texts, and each tolerance is a text of its own. Colour 14 comes out as 2 and 11 as 4, and widths are lost.
+- **DWG:** the letters "40" are in the file, but the converter measured again, and showed 80.00. `screen/bushx2-from-dwg.png` shows that. The tolerances and the Ø were gone too, and Ø16 came back as R16.00. The file for 2.5 came back without its dimensions, and once the converter hung on it.
+- **Plot:** HP-GL on an A4 sheet, all with one pen. Wide lines are drawn as several strokes. A point X,Y of the drawing is at 40 X − 5705, 40 Y − 3773 in BUSH30 and BUSH40, and at 40 X − 5705, 40 Y − 489 in BUSHX2.

@@ -314,6 +314,7 @@ The rest is how it looks. Green is on:
 | `EDIT PO.`, `EDIT AT.`, `EDIT DI.` | change the place, the look, or the words of one |
 
 Click what to measure, then the two points, then where the line should go.
+For a diameter with a pointer, click the circle first.
 
 **A dimension doesn't watch the drawing:**
 
@@ -408,6 +409,11 @@ distance between two, and an area. It writes the result at the bottom, such as
 A DXF from it has symbols and hatchings as blocks, curves as bent lines, and **dimensions as
 loose lines and a text**. Curves lose nothing, since they were bent lines already. Reading
 one back gave the same picture, but dimensions don't come back as dimensions.
+
+**Check the numbers after going through DWG.** When we read our own DWG files back, the converter
+measured every dimension again. The tolerances were gone, Ø16 had turned into R16.00, and an 80 mm
+side that said 40 now said 80.00. In the DXF it still says 40. A file for AutoCAD 2.5 came back
+without its dimensions.
 
 We didn't print, since our machine had no printer.
 
