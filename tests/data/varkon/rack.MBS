@@ -1,0 +1,17 @@
+LOCAL GEOMETRY MODULE rack(
+  FLOAT h:=1200 >"Height of the wall";
+  FLOAT w:=620 >"Width of the wall";
+  FLOAT jar:=210 >"Room for a jar");
+  INT n,i;
+  FLOAT t,gap;
+BEGINMODULE
+  t:=18;
+  n:=trunc((h-t)/(jar+t));
+  gap:=(h-t)/n;
+  csys_1p(#10,"ZERO",vec(0,0,0):BLANK=1);
+  part(#1,board(t,h,250,vec(0,0,0)),#10);
+  part(#2,board(t,h,250,vec(w-t,0,0)),#10);
+  for i:=0 to n do
+    part(#3,board(w-2*t,t,250,vec(t,i*gap,0)),#10);
+  endfor;
+ENDMODULE

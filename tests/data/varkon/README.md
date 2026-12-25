@@ -3,12 +3,12 @@
 All made for these tests with the 1997 program. Most were typed as programs in its language, MBS, and then run by Varkon. `tray`, `erased`, `levelset`, `twowin`, `rough` and `blank` were made or finished from the menus. oldcad doesn't read them yet.
 
 - `*.RES`: the shapes that came out. This is the file to draw from.
-- `*.MBO`: the program, compiled. `post.MBO` and `pair.MBO` are the two library parts that other jobs use.
+- `*.MBO`: the program, compiled. `post.MBO`, `pair.MBO` and `board.MBO` are the library parts that other jobs use.
 - `*.JOB`: views, windows, levels and settings.
 - `*.RIT`: `rough` was made in drafting mode, where shapes are kept without a program.
 - `*.MBS`: the program as we typed it. **This is the exact list of what's in each drawing.** `dims-listing.MBS` is the program's own print of `dims`.
 - `dims.DXF` and `dims.PLT`: exports of `dims`, flat DXF and plot file. `block.DXF` is a 3D export.
-- `screen/*.png`: each job on the program's screen, after it was closed, copied back and opened in a fresh start of the program. `block-shaded.png` shows the Shade button, on a screen with 256 colours. `twowin.png` has both windows.
+- `screen/*.png`: each job on the program's screen, after it was closed, copied back and opened in a fresh start of the program. The three `-shaded.png` pictures show the Shade button, on a screen with 256 colours. `twowin.png` has both windows.
 
 Lengths have no unit. We thought in mm. Angles are in degrees, counterclockwise. X runs to the right, Y up and Z towards you. In flat jobs (`DRAWING MODULE`) z is 0, or junk for dimensions.
 
@@ -66,4 +66,6 @@ Unless the table says otherwise a shape has pen 1, level 0 and a solid line. The
 | `surcomp` | two surfaces and the one joined from both |
 | `uvcurve` | `surspl` with the curve where a plane cuts it, and two lines along u and v |
 | `block` | six flat faces that make a box of 60 × 40 × 30, a tube beside it and a line right through |
+| `rack` | a shelf unit from 8 copies of the part `board`, all placed by one of their own parameters: 1200 high, 620 wide, 250 deep, boards of 18. The number of shelves is worked out from the room a jar needs, 210, which gives 5 openings |
+| `racktall` | the same with 300 for a jar. 3 openings |
 | `twowin` | `block` with a coordinate system called END, a circle of radius 10 drawn in it, and a second window. That one was in perspective, which wasn't saved |

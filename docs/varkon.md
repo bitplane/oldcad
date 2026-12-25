@@ -116,6 +116,10 @@ A part is a module saved in the project's `lib` folder. In a program it looks li
   part(#2,post(100,20,"Oak",2),#1);
 ```
 
+A `LOCAL` part must have a coordinate system.
+
+**In a loop, `#5` always means the shape from the first pass.** `#5.2` is the second, but you can't write a variable there. So a coordinate system made in the loop won't place each part. Give the part a vector for its place instead, and add it to all of its positions.
+
 In the menus it's create, part, add, which should ask for the same things by their prompts *(not tried)*.
 
 ## Files
@@ -142,6 +146,7 @@ Start with `-r` for **drafting mode**. It has no program, but it can move, mirro
 - A dimension's text stays where you clicked when the drawing gets wider.
 - In perspective, straight lines are right and circles aren't. A distance set in a second window isn't saved.
 - The list of level names can show the same name twice. The file is right.
+- A missing coordinate system only shows when you press Run, not when the program is compiled.
 - Close the Listing windows. The buttons under them don't work until you do.
 - Curves are shown in a few straight steps. The shapes themselves are exact.
 

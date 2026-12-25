@@ -1,0 +1,13 @@
+LOCAL GEOMETRY MODULE board(
+  FLOAT a:=600 >"Along X";
+  FLOAT b:=18 >"Along Y";
+  FLOAT c:=250 >"Along Z";
+  VECTOR at:=vec(0,0,0) >"Where");
+BEGINMODULE
+  b_plane(#1,at+vec(0,0,0),at+vec(0,b,0),at+vec(a,b,0),at+vec(a,0,0):PEN=4);
+  b_plane(#2,at+vec(0,0,c),at+vec(a,0,c),at+vec(a,b,c),at+vec(0,b,c):PEN=4);
+  b_plane(#3,at+vec(0,0,0),at+vec(a,0,0),at+vec(a,0,c),at+vec(0,0,c):PEN=3);
+  b_plane(#4,at+vec(0,b,0),at+vec(0,b,c),at+vec(a,b,c),at+vec(a,b,0):PEN=3);
+  b_plane(#5,at+vec(0,0,0),at+vec(0,0,c),at+vec(0,b,c),at+vec(0,b,0):PEN=8);
+  b_plane(#6,at+vec(a,0,0),at+vec(a,b,0),at+vec(a,b,c),at+vec(a,0,c):PEN=8);
+ENDMODULE
