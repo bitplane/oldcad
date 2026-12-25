@@ -4,7 +4,7 @@ We drew all of these for this purpose in the trial edition of TurboCAD v4 for Wi
 
 `.tcw` is the program's own format, an OLE2 file with layout 0x0290 in it. The program opened every one again after a restart. The title inside a file is the name it was first saved under.
 
-`screen/` has each one as the program showed it then. The page is 11 by 8.5 inches, at 53.7 pixels to an inch, with 0,0 at pixel 11,462. In the metric ones the page is 279.4 by 215.9 mm times the scale, and an inch of paper has the same 53.7 pixels.
+`screen/` has each one as the program showed it then. The page is 11 by 8.5 inches, at 53.7 pixels to an inch, with 0,0 at pixel 11,462. In the metric ones the page is 279.4 by 215.9 mm, times the scale, and an inch of paper has the same 53.7 pixels.
 
 Positions are x,y from 0,0 at the lower left, y going up, in inches unless it says so. Angles are in degrees, counterclockwise from the right. An object is black, on layer 0, with no width, no fill and a solid line, except where it says so. The order is the order of drawing.
 
@@ -27,6 +27,7 @@ Positions are x,y from 0,0 at the lower left, y going up, in inches unless it sa
 | splineclosed | A closed spline by the four points |
 | bezier, bezierclosed | A curve through the four points, open and closed. The file has the control points between them too |
 | sketch | A path of 20 points, drawn by hand |
+| bench | In mm, at 1 to 10. A bench of six boards round a tree. The tree is a circle, centre 1400,1080, radius 250. The first board is 1169.1,680 1630.9,680 1861.9,280 938.1,280, and the other five are copies of it, each turned by 60 more round the tree. Two dimensions, 923.80 and 461.80 |
 | fillet | Two lines 1,1 5,1 and 5,1 5,5, with the corner rounded by 1 |
 | radial | A box 5,6 5.4,7.5, and five copies round 5,4, every 60. The copies turn |
 
