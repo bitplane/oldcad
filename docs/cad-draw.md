@@ -131,7 +131,8 @@ and Conditional select more at once, for example all triangles, or all of one co
 
 | To | Command |
 |---|---|
-| Move, copy, delete | Shape menu, or Del |
+| Move, copy | Shape menu |
+| Delete | Shape > Delete, or Del *(not tried)* |
 | Turn, mirror, scale, shear | Shape menu |
 | Do any of these with a copy | press F7 first, and again afterwards |
 | Change colour, line or layer | Shape > Object info |
