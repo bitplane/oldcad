@@ -1,10 +1,10 @@
 # TurboCAD 4 test drawings
 
-We drew all of these for this purpose in the trial edition of TurboCAD v4 for Windows 95, version 4.0 build 35.1 (IMSI, 1997). There are no names or paths in them, and nothing of the maker's: they started from the program's factory settings, with its hatch patterns replaced by ours. What's left of the program in every file are its line styles, its settings, and the names of its first layer, tools and font (Times New Roman or Arial, by name only).
+We drew all of these for this purpose in the trial edition of TurboCAD v4 for Windows 95, version 4.0 build 35.1 (IMSI, 1997). There are no names in them, no paths except a scrap in the two DWG files, and nothing of the maker's: they started from the program's factory settings, with its hatch patterns replaced by ours. What's left of the program in every file are its line styles, its settings, and the names of its first layer, tools and font (Times New Roman or Arial, by name only).
 
 `.tcw` is the program's own format, an OLE2 file with layout 0x0290 in it. The program opened every one again after a restart. The title inside a file is the name it was first saved under.
 
-`screen/` has each one as the program showed it then. The page is 11 by 8.5 inches, at 53.7 pixels to an inch, with 0,0 at pixel 11,462. In the metric ones the page is 279.4 by 215.9 mm, times the scale, and an inch of paper has the same 53.7 pixels.
+`screen/` has each one as the program showed it then. Except in the pictures of the bench around the tree, the page is 11 by 8.5 inches, at 53.7 pixels to an inch, with 0,0 at pixel 11,462. In the metric ones the page is 279.4 by 215.9 mm, times the scale, and an inch of paper has the same 53.7 pixels.
 
 Positions are x,y from 0,0 at the lower left, y going up, in inches unless it says so. Angles are in degrees, counterclockwise from the right. An object is black, on layer 0, with no width, no fill and a solid line, except where it says so. The order is the order of drawing.
 
@@ -125,6 +125,30 @@ A frame shows a named view. The file has the frame's box and the view's name, an
 | unit-metric50 | A line 100,50 2000,1800 in mm, at 1 to 50 |
 | unit-paper | The same settings, with positions typed in paper units: 100,50 200,80. The file has 5000,2500 10000,4000 |
 | unit-far | A line 1234567.125,7654321.25 1234667.125,7654351.25 in mm. The points are exact, but the frame around it is rounded |
+
+## The bench around the tree
+
+`tree-bench` is the drawing from our film, saved right after the take. The other three were drawn again with the same clicks, and saved on the way. The scale is 1 inch to 1 foot, so a page is 132 by 102 inches. The tree stands at 45,60.
+
+In these pictures, 0,0 is at pixel 18,770, and an inch in the drawing has 7.46 pixels.
+
+| File | What is in it |
+|---|---|
+| tree-bench-guess | The trunk, a solid circle, radius 9.5493, dark red. Its distance around was typed: 60. Three closed solid paths, tan, outline 0.03 wide: 36.051,44.5 32.876,39 57.124,39 53.949,44.5, then 32.587,38.5 29.412,33 60.588,33 57.413,38.5, then 29.123,32.5 25.947,27 64.053,27 60.877,32.5. A level dimension on each long edge: 38 1/8, 31 3/16 and 24 1/4. The guides were cleared |
+| tree-bench-moved | The same, after a thicker trunk and two stretches. The radius is 11.4592, 1.2 times as much. The paths are 34.896,42.5 31.721,37 58.279,37 55.104,42.5, then 31.432,36.5 28.257,31 61.743,31 58.568,36.5, then 27.968,30.5 24.793,25 65.207,25 62.032,30.5. The dimensions went along: 40 7/16, 33 1/2 and 26 9/16. The objects and their numbers are the same as in the first, so only sizes and places changed |
+| tree-bench-copies | The three boards six times, turned by 60 round the tree. Dashed (dash scale 0.4), without a fill, a bearer 65.25,58.25 84.25,61.75, two posts, 65.25,58.25 68.75,61.75 and 80.75,58.25 84.25,61.75, and a tie 43.25,26 46.75,41.5, and these four six times too |
+| tree-bench | All of it. Grass, a circle, radius 41, sent to the back, so it's first in the file. Rings: 10 (solid), 7, 4, 1.5 and 16.6. A solid hatch from the ring of 16.6 and the trunk, which is its hole. An angle, 60. A view CORNER, 48.23544,80.3618 to 68.2122,99.40005, in a frame 90,57 130,95. That makes its scale 1.996. A box 3,1 99,6.5 with four slanted lines, a leg set from the end (eight boxes and an upright dimension, 18), and ten texts, 2.5 and 3.5 high |
+
+`tree-bench` in the other formats. The pictures show what the program makes of them when it reads them back:
+
+| File | What came back |
+|---|---|
+| tree-bench.dxf, .dwg | Everything is twice as large, which is the frame's scale, although the file has the right positions. The frame is gone. The dirt has no hole and covers the tree |
+| tree-bench-noframe.dxf | The same without the frame, which was deleted before saving. The size is right. The dirt covers the tree here too |
+| tree-bench.dwf | The frame is empty, the dirt is gone, and the text is outlines |
+| tree-bench.wmf | It has the size of the paper. The frame is right. Most texts have lost their first letters |
+
+The DWG has a scrap of the folder it was saved to in it, `K\tree-bench.dwg`. `workshop.dwg` has one like it.
 
 ## Other formats
 
