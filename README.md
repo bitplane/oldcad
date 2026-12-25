@@ -101,9 +101,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows
 - [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese
+- [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux
-- [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux
 
 ## Limits

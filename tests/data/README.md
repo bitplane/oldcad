@@ -148,6 +148,7 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `3d-editor`: 45 scenes from 3D Editor 2.16 for Acorn RISC OS: planes, meshes, sweeps, extrusions,
   materials, lamps and objects placed in objects. With the program's exports to Draw and to two ray
   tracers. `.050` is the RISC OS file type, as the names have no ending there.
-- `cycas`: 150 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
+- `cycas`: 154 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
   doors and windows, rooms, roofs, stairs, dimensions, patterns and views, most of them in pairs that
-  differ in one thing. With EPS and POV-Ray exports. The program gives its files no ending.
+  differ in one thing. The `porch-roof` row is from
+  the film, a small roof in four stages. With EPS and POV-Ray exports. The program gives its files no ending.
