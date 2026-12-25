@@ -134,9 +134,10 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `turbocad-4`: 70 drawings from the TurboCAD 4 trial for Windows 95: B-splines and Bézier curves,
   double lines, hatches, fills with holes, blocks turned and sheared, dimensions tied to their line,
   frames that show a part of the drawing, and scales. Some are there as DXF, DWG, DWF and WMF too.
-- `varkon`: 50 jobs from Varkon 1.15 for Linux, where a drawing is a small program: `.MBS` is the
+- `varkon`: 55 jobs from Varkon 1.15 for Linux, where a drawing is a small program: `.MBS` is the
   program as text, `.MBO` compiled, `.RES` the shapes that it made and `.JOB` the settings. Lines,
-  curves, surfaces, parts with parameters, dimensions, hatches and a shelf unit in several sizes.
+  curves, surfaces, parts with parameters, dimensions and hatches. The `pantry` jobs are from the
+  film, shelves for jars that change with one number, flat and in 3D.
 - `cad-3d`: 35 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
   joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats.
 - `student-cad2`: 23 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
