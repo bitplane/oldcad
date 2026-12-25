@@ -12,6 +12,34 @@ Unless it says otherwise: the wall is 0.5 inch, the material SA516-70, both seam
 
 A detail's distance is counted from the lower (left) joint of the part it's on.
 
+## The column from the film
+
+`COLUMN` is the drawing made in the film about this program. A still column stands on a skirt and goes up through a roof 14 ft above the floor. **It's no design.** The sizes were picked so that the readings come out clean, and nobody has worked out whether such a column would hold.
+
+Six parts, from the bottom. Material SA516-70, wall 0.25 in, no corrosion allowance, no pressures or temperatures typed.
+
+| Joints | Part | Inside, in | Length, ft | On the ruler, ft |
+|---|---|---|---|---|
+| 10 to 20 | skirt, 36 at the foot too, base ring 36 to 43.2 and 5 thick | 36 | 4 | 0 to 4 |
+| 20 to 30 | elliptical head, factor 2, curve downwards | 36 | 0.25 | 4 to 4.25, curve down to 3.25 |
+| 30 to 40 | shell | 36 | 7 | 4.25 to 11.25 |
+| 40 to 50 | cone, own length 18 in | 36 to 24 | 1.5 | 11.25 to 12.75 |
+| 50 to 60 | shell | 24 | 5.5 | 12.75 to 18.25 |
+| 60 to 70 | elliptical head, factor 2, curve upwards | 24 | 0.25 | 18.25 to 18.5, curve up to 19 |
+
+| Detail | On joint | Distance | The rest |
+|---|---|---|---|
+| nozzle IN | 30 | 3.5 ft | 3 in, 180 degrees |
+| nozzle OUT | 30 | 0.75 ft | 4 in, 0 degrees |
+| TRAYS | 30 | 1 ft | 6, 12 in apart |
+| PLATFORM | 50 | 2.25 ft, so 15 ft on the ruler | 0 to 180 degrees, 300 sq in, 400 lb |
+| insulation WRAP | 50 | 0 ft | 5.5 ft high, 2 in thick, 8 lb a cubic foot |
+| nozzle TOP | 60 | 0 in from the middle | 4 in, 0 degrees |
+
+The nozzles are SCH 10, class 150, grade GR 1.1, which is what the form fills in. At the roof the column is 24 in inside, plus two walls of 0.25 and two layers of insulation of 2, so 28.5 in. The picture shows 28, because the program doesn't draw walls.
+
+`reports/COLUMN.LIS` has all the results the demo gives for it. They mean nothing for this column: the demo calculates with a wall of 0.5375 in, 22.5 psi inside and 12.25 psi outside, whatever was typed. `COLUMN.PVI` keeps the typed values.
+
 ## Shells and heads
 
 | File | Parts, from the bottom or the left |
@@ -77,5 +105,5 @@ Drawn at hand speed, to see how long it takes. They're no designs either.
 
 - `NAME.PCX`: the program's own picture of each vessel, from `Dump Graphics to PCX`. 640x480, black on white, with the ruler, the file name and the date.
 - `screen/NAME.png`: the same vessel on the program's Define page, in its colours, after opening the file again.
-- `printed/still.png`: what `Print Graphics` sends to an Epson printer for `STILL`, a pixel for each dot.
-- `reports/FIXED.LIS`: all the reports of the calculation of `FIXED`, saved as text from the report list. It has the demo's own values where `FIXED.PVI` has the typed ones.
+- `printed/still.png` and `printed/column.png`: what `Print Graphics` sends to an Epson printer for `STILL` and `COLUMN`, a pixel for each dot.
+- `reports/FIXED.LIS` and `reports/COLUMN.LIS`: all the reports of the calculation of `FIXED` and `COLUMN`, saved as text from the report list. They have the demo's own values where the `.PVI` files have the typed ones.

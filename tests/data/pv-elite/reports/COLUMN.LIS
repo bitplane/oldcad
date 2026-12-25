@@ -1,0 +1,1206 @@
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  1      
+    Vessel Element Error Checking     STEP:  0   0:12a  Dec 25,**              
+                                                                               
+                                                                               
+    Class From To : Basic Element Checks.                                      
+    ========================================================================== 
+                                                                               
+    Class From To: Check of Additional Element Data                            
+    ========================================================================== 
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+  Cover Page                                                                   
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+       DESIGN CALCULATION                                                      
+                                                                               
+       In Accordance with ASME Section VIII Div. 1                             
+                                                                               
+       ASME Code Version     : 1995                                            
+                                                                               
+       Analysis Performed by : PV Elite Demonstration Copy                     
+                                                                               
+       Job File              : column.PVI                                      
+                                                                               
+       Date of Analysis      : Dec 25,**                                       
+                                                                               
+       PV Elite Version 1.0 July 1995                                          
+                                                                               
+  
+ 
+  Title Page                                                                   
+                                                                               
+                                                                               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  4      
+    Input Echo                        STEP:  1   0:12a  Dec 25,**              
+                                                                               
+                                                                               
+    PV Elite Vessel Analysis Program: Input Data                               
+                                                                               
+                                                                               
+    Design Internal Pressure                              0.0000  psig         
+    Design Internal Temperature                           0.0000  F            
+    Type of Hydrotest                                     UG99-b               
+    Hydrotest Position                                Horizontal               
+    Projection of Nozzle from Vessel Top                  0.0000  in.          
+    Projection of Nozzle from Vessel Bottom               0.0000  in.          
+    Minimum Design Metal Temperature                    -20.0000  F            
+    Type of Construction                                  Welded               
+    Special Service                                         None               
+    Degree of Radiography                                   RT 1               
+    Miscellaneous Weight Percent                               0               
+    Use Higher Longitudinal Stresses (Flag)                    Y               
+    Select t for Internal Pressure (Flag)                      N               
+    Select t for External Pressure (Flag)                      N               
+    Select t for Axial Stress (Flag)                           N               
+    Select Location for Stiff. Rings (Flag)                    N               
+                                                                               
+    Load Case 1                                         NP+EW+WI               
+    Load Case 2                                         NP+EW+EQ               
+    Load Case 3                                         NP+OW+WI               
+    Load Case 4                                         NP+OW+EQ               
+    Load Case 5                                         NP+HW+HI               
+    Load Case 6                                         NP+HW+HE               
+    Load Case 7                                         IP+OW+WI               
+    Load Case 8                                         IP+OW+EQ               
+    Load Case 9                                         EP+OW+WI               
+    Load Case 10                                        EP+OW+EQ               
+    Load Case 11                                        HP+HW+HI               
+    Load Case 12                                        HP+HW+HE               
+                                                                               
+    Wind Design Code                                   ASCE-7 93               
+    ASCE Design Wind Speed                                70.000  mile/hr      
+    ASCE Exposure Constant                                     3               
+    ASCE Importance Factor                                     1               
+    ASCE Roughness Factor                                      1               
+    ASCE Base Elevation                                   0.0000  ft.          
+    ASCE Percent Wind for Hydrotest                           33               
+    Use Wind Profile (Y/N)                                     N               
+                                                                               
+    Seismic Design Code                                   UBC 91               
+    UBC Seismic Zone                                           0               
+    UBC Importance Factor                                      1               
+    UBC Soil Type                                             S1               
+    UBC Horizontal Force Factor                                2               
+    UBC Percent Seismic for Hydrotest                          0               
+                                                                               
+                                                                               
+    COMPLETE LISTING OF VESSEL ELEMENTS AND DETAILS:                           
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  5      
+    Input Echo                        STEP:  1   0:12a  Dec 25,**              
+                                                                               
+                                                                               
+    Element From Node                                         10               
+    Element To Node                                           20               
+    Element Type                                        Skirt Sup.             
+    Orientation                                               Up               
+    Distance "FROM" to "TO"                               4.0000  ft.          
+    Skirt Inside Diameter                                 36.000  in.          
+    Skirt Thickness                                       0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    No Design Pressure, Skirt                            0.00000               
+    Design Temperature Internal Pressure                  0.0000  F            
+    No External Pressure, Skirt                          0.00000               
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+        Allowable Stress, Ambient                         17500.  psi          
+        Allowable Stress, Operating                       17500.  psi          
+        Allowable Stress, Hydrotest                       26250.  psi          
+        Density of Material                               0.2830  lb./cu.in.   
+        P Number Thickness                                1.2500  in.          
+        Yield Stress, Operating                           0.0000  psi          
+        UCS-66 Chart Number                                    B               
+        External Pressure Chart Name                        CS-2               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+    Base Ring Inside Diameter                             36.000  in.          
+    Base Ring Outside Diameter                            43.200  in.          
+    Base Ring Thickness                                   5.0000  in.          
+    Is there a Top Ring (Y/N)                                  N               
+                                                                               
+    Element From Node                                         20               
+    Element To Node                                           30               
+    Element Type                                        Elliptical             
+    Orientation                                             Down               
+    Distance "FROM" to "TO"                               0.2500  ft.          
+    Inside Diameter                                       36.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+    Elliptical Head Factor                                     2               
+                                                                               
+    Element From Node                                         30               
+    Element To Node                                           40               
+    Element Type                                        Cylinder               
+    Orientation                                             Down               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  6      
+    Input Echo                        STEP:  1   0:12a  Dec 25,**              
+                                                                               
+    Distance "FROM" to "TO"                               7.0000  ft.          
+    Inside Diameter                                       36.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+                                                                               
+        Element From Node                                     30               
+        Detail Type                                       Nozzle               
+        Detail ID                                             IN               
+        Distance from "FROM" Node                         3.5000  ft.          
+        Nominal Nozzle Diameter                           3.0000  in.          
+        Nozzle Schedule                                   SCH 10               
+        Nozzle Class                                         150               
+        Layout Angle                                         180               
+        Blind Flange (Y/N)                                     N               
+        Weight of Nozzle ( Used if > 0 )                  0.0000  lb.          
+        Grade of Attached Flange                          GR 1.1               
+                                                                               
+        Element From Node                                     30               
+        Detail Type                                       Nozzle               
+        Detail ID                                            OUT               
+        Distance from "FROM" Node                         0.7500  ft.          
+        Nominal Nozzle Diameter                           4.0000  in.          
+        Nozzle Schedule                                   SCH 10               
+        Nozzle Class                                         150               
+        Layout Angle                                           0               
+        Blind Flange (Y/N)                                     N               
+        Weight of Nozzle ( Used if > 0 )                  0.0000  lb.          
+        Grade of Attached Flange                          GR 1.1               
+                                                                               
+        Element From Node                                     30               
+        Detail Type                                         Tray               
+        Detail ID                                          TRAYS               
+        Distance from "FROM" Node                         1.0000  ft.          
+        Tray Spacing                                      12.000  in.          
+        Number of Trays                                        6               
+        Tray Weight per Unit Area                         0.0000  lb./sq.ft.   
+        Height of Liquid on Tray                          0.0000  in.          
+        Density of Liquid on Tray                         0.0000  lb./cu.ft.   
+                                                                               
+    Element From Node                                         40               
+    Element To Node                                           50               
+    Element Type                                        Conical                
+    Orientation                                               Up               
+    Distance "FROM" to "TO"                               1.5000  ft.          
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  7      
+    Input Echo                        STEP:  1   0:12a  Dec 25,**              
+                                                                               
+    Inside Diameter                                       36.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+    Cone Diameter at "To" End                             24.000  in.          
+    Design Length of Cone                                 18.000  in.          
+    Half Apex Angle of Cone                                    0               
+    Toriconical (Y/N)                                          N               
+                                                                               
+    Element From Node                                         50               
+    Element To Node                                           60               
+    Element Type                                        Cylinder               
+    Orientation                                             Down               
+    Distance "FROM" to "TO"                               5.5000  ft.          
+    Inside Diameter                                       24.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+                                                                               
+        Element From Node                                     50               
+        Detail Type                                     Platform               
+        Detail ID                                       PLATFORM               
+        Distance from "FROM" Node                         2.2500  ft.          
+        Platform Start Angle                                   0               
+        Platform End Angle                                   180               
+        Platform Wind Area                                300.00  sq.in.       
+        Platform Weight                                   400.00  lb.          
+                                                                               
+        Element From Node                                     50               
+        Detail Type                                   Insulation               
+        Detail ID                                           WRAP               
+        Distance from "FROM" Node                         0.0000  ft.          
+        Height/Length of Insulation                       5.5000  ft.          
+        Thickness of Insulation                           2.0000  in.          
+        Density                                           8.0000  lb./cu.ft.   
+                                                                               
+    Element From Node                                         60               
+    Element To Node                                           70               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  8      
+    Input Echo                        STEP:  1   0:12a  Dec 25,**              
+                                                                               
+    Element Type                                        Elliptical             
+    Orientation                                               Up               
+    Distance "FROM" to "TO"                               0.2500  ft.          
+    Inside Diameter                                       24.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+    Elliptical Head Factor                                     2               
+                                                                               
+        Element From Node                                     60               
+        Detail Type                                       Nozzle               
+        Detail ID                                            TOP               
+        Distance from "FROM" Node                         0.0000  ft.          
+        Nominal Nozzle Diameter                           4.0000  in.          
+        Nozzle Schedule                                   SCH 10               
+        Nozzle Class                                         150               
+        Layout Angle                                           0               
+        Blind Flange (Y/N)                                     N               
+        Weight of Nozzle ( Used if > 0 )                  0.0000  lb.          
+        Grade of Attached Flange                          GR 1.1               
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page  9      
+    XY Coordinate Calculations        STEP:  2   0:12a  Dec 25,**              
+                                                                               
+                                                                               
+    XY Coordinate Calculations                                                 
+         ³    ³            ³            ³            ³            ³            
+     From³ To ³  X (Horiz.)³  Y (Vert.) ³ DX (Horiz.)³ DY (Vert.) ³            
+         ³    ³        ft. ³        ft. ³        ft. ³        ft. ³            
+       10³  20³    0.00000 ³    4.00000 ³    0.00000 ³    4.00000 ³            
+       20³  30³    0.00000 ³    4.25000 ³    0.00000 ³    0.25000 ³            
+       30³  40³    0.00000 ³    11.2500 ³    0.00000 ³    7.00000 ³            
+       40³  50³    0.00000 ³    12.7500 ³    0.00000 ³    1.50000 ³            
+       50³  60³    0.00000 ³    18.2500 ³    0.00000 ³    5.50000 ³            
+       60³  70³    0.00000 ³    18.5000 ³    0.00000 ³    0.25000 ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 10      
+    Internal Pressure Calculations    STEP:  3   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Internal Pressure Calculations                                             
+         ³    ³ Int. Press ³     Given  ³  Corrosion ³     Inside ³  Allowable 
+     From³ To ³ + Liq. Hd  ³  Thickness ³  Allowance ³   Diameter ³  Stress(SE)
+         ³    ³       psig ³        in. ³        in. ³        in. ³        psi 
+       10³  20³    0.00000 ³    0.00000 ³    0.00000 ³    0.00000 ³    0.00000 
+       20³  30³    22.5000 ³    0.53750 ³   0.062500 ³    36.0000 ³    17500.0 
+       30³  40³    22.5000 ³    0.53750 ³   0.062500 ³    36.0000 ³    17500.0 
+       40³  50³    22.5000 ³    0.53750 ³   0.062500 ³    36.0000 ³    17500.0 
+       50³  60³    22.5000 ³    0.53750 ³   0.062500 ³    24.0000 ³    17500.0 
+       60³  70³    22.5000 ³    0.53750 ³   0.062500 ³    24.0000 ³    17500.0 
+                                                                               
+    Internal Pressure Calculations                                             
+         ³    ³     Design ³   M.A.W.P. ³     M.A.P. ³     Actual ³   Required 
+     From³ To ³   Pressure ³  Corroded  ³ New & Cold ³  Thickness ³  Thickness 
+         ³    ³       psig ³       psig ³       psig ³        in. ³        in. 
+       10³  20³    0.00000 ³    No Calc ³    No Calc ³    0.00000 ³    No Calc 
+       20³  30³    22.5000 ³    459.001 ³    521.014 ³    0.53750 ³   0.085726 
+       30³  40³    22.5000 ³    453.059 ³    513.372 ³    0.53750 ³   0.085741 
+       40³  50³    22.5000 ³    430.152 ³    487.467 ³    0.53750 ³   0.086998 
+       50³  60³    22.5000 ³    673.213 ³    763.339 ³    0.53750 ³   0.078021 
+       60³  70³    22.5000 ³    686.416 ³    780.359 ³    0.53750 ³   0.078011 
+       Minimum                  285.000      285.000                           
+                                                                               
+    Note : The M.A.W.P is Governed by an ANSI Flange !                         
+                                                                               
+    Note : The M.A.P.(NC) is Governed by an ANSI Flange !                      
+                                                                               
+    INTERNAL PRESSURE RESULTS :                                                
+    ASME Code, Section VIII, Division 1, 1995 Code                             
+                                                                               
+    Elliptical Head From 20 To 30 SA516-70 , UCS-66 Crv. B                     
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Thickness Due to Internal Pressure (TR):                                   
+     = (P*(D+2*CA)*K)/(2*S*E-0.2*P) Appendix 1-4(c)                            
+     = (22.50*(36.0000+2*0.0625)*1.00)/(2*17500.00*1.00-0.2*22.50)             
+     = 0.0232 + 0.0625 = 0.0857 in.                                            
+                                                                               
+    Max. All. Working Pressure at Given Thickness (MAWP):                      
+     = (2*S*E*(T-CA))/(K*(D+2*CA)+0.2*(T-CA)) per Appendix 1-4 (c)             
+     = (2*17500.00*1.00*(0.4750))/(1.00*(36.0000+2*0.0625)+0.2*(0.4750))       
+     = 459.00 psig                                                             
+                                                                               
+    Maximum Allowable Pressure, New and Cold (MAPNC):                          
+     = (2*SA*E*T)/(K*D+0.2*T) per Appendix 1-4 (c)                             
+     = (2*17500.00*1.00*0.5375)/(1.00*36.0000+0.2*0.5375)                      
+     = 521.01 psig                                                             
+                                                                               
+    Minimum Metal Temp. w/o impact per UCS-66                -2.18  F          
+    Minimum Metal Temp. at Required thickness              -107.18  F          
+    Minimum Metal Temp. w/o impact per UG-20(f)             -20.00  F          
+                                                                               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 11      
+    Internal Pressure Calculations    STEP:  3   0:13a  Dec 25,**              
+                                                                               
+    Cylindrical Shell From 30 To 40 SA516-70 , UCS-66 Crv. B                   
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Thickness Due to Internal Pressure (TR):                                   
+     = (P*(D/2+CA))/(S*E-0.6*P) per UG-27 (c)(1)                               
+     = (22.50*(36.0000/2+0.0625))/(17500.00*1.00-0.6*22.50)                    
+     = 0.0232 + 0.0625 = 0.0857 in.                                            
+                                                                               
+    Max. All. Working Pressure at Given Thickness (MAWP):                      
+     = (S*E*(T-CA))/((D/2+CA)+0.6*(T-CA)) per UG-27 (c)(1)                     
+     = (17500.00*1.00*(0.4750))/((36.0000/2+0.0625)+0.6*(0.4750-0.0000))       
+     = 453.06 psig                                                             
+                                                                               
+    Maximum Allowable Pressure, New and Cold (MAPNC):                          
+     = (SA*E*T)/(D/2+0.6*T) per UG-27 (c)(1)                                   
+     = (17500.00*1.00*0.5375)/(36.0000/2+0.6*0.5375)                           
+     = 513.37 psig                                                             
+                                                                               
+    Minimum Metal Temp. w/o impact per UCS-66                -2.18  F          
+    Minimum Metal Temp. at Required thickness              -107.18  F          
+    Minimum Metal Temp. w/o impact per UG-20(f)             -20.00  F          
+                                                                               
+    Conical Section From 40 To 50 SA516-70 , UCS-66 Crv. B                     
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Thickness Due to Internal Pressure (TR):                                   
+     = (P*(D+2*CA))/(2*COSA*(S*E-0.6*P)) per Appendix 1-4 (e)                  
+     = (22.50+(36.0000+2*0.0625))/(2*0.9487*(17500.00*1.00-0.6*22.50))         
+     = 0.0245 + 0.0625 = 0.0870 in.                                            
+                                                                               
+    Max. All. Working Pressure at Given Thickness (MAWP):                      
+     = (2*S*E*(T-CA)*COSA)/((D+2*CA)+1.2*(T-CA)*COSA) per App 1-4(e)           
+     = (2*17500.00*1.00*(0.475)*0.949)/((36.000+2*0.062)+1.2*(0.475)*0.949)    
+     = 430.15 psig                                                             
+                                                                               
+    Maximum Allowable Pressure, New and Cold (MAPNC):                          
+     = (2*SA*E*T*COSA)/(D+1.2*T*COSA) per App 1-4(e)                           
+     = (2*17500.00*1.00*0.5375*0.9487)/(36.0000+1.2*0.5375*0.9487)             
+     = 487.47 psig                                                             
+                                                                               
+    Minimum Metal Temp. w/o impact per UCS-66                -2.18  F          
+    Minimum Metal Temp. at Required thickness              -107.18  F          
+    Minimum Metal Temp. w/o impact per UG-20(f)             -20.00  F          
+                                                                               
+    Cylindrical Shell From 50 To 60 SA516-70 , UCS-66 Crv. B                   
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Thickness Due to Internal Pressure (TR):                                   
+     = (P*(D/2+CA))/(S*E-0.6*P) per UG-27 (c)(1)                               
+     = (22.50*(24.0000/2+0.0625))/(17500.00*1.00-0.6*22.50)                    
+     = 0.0155 + 0.0625 = 0.0780 in.                                            
+                                                                               
+    Max. All. Working Pressure at Given Thickness (MAWP):                      
+     = (S*E*(T-CA))/((D/2+CA)+0.6*(T-CA)) per UG-27 (c)(1)                     
+     = (17500.00*1.00*(0.4750))/((24.0000/2+0.0625)+0.6*(0.4750-0.0000))       
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 12      
+    Internal Pressure Calculations    STEP:  3   0:13a  Dec 25,**              
+                                                                               
+     = 673.21 psig                                                             
+                                                                               
+    Maximum Allowable Pressure, New and Cold (MAPNC):                          
+     = (SA*E*T)/(D/2+0.6*T) per UG-27 (c)(1)                                   
+     = (17500.00*1.00*0.5375)/(24.0000/2+0.6*0.5375)                           
+     = 763.34 psig                                                             
+                                                                               
+    Minimum Metal Temp. w/o impact per UCS-66                -2.18  F          
+    Minimum Metal Temp. at Required thickness              -107.18  F          
+    Minimum Metal Temp. w/o impact per UG-20(f)             -20.00  F          
+                                                                               
+    Elliptical Head From 60 To 70 SA516-70 , UCS-66 Crv. B                     
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Thickness Due to Internal Pressure (TR):                                   
+     = (P*(D+2*CA)*K)/(2*S*E-0.2*P) Appendix 1-4(c)                            
+     = (22.50*(24.0000+2*0.0625)*1.00)/(2*17500.00*1.00-0.2*22.50)             
+     = 0.0155 + 0.0625 = 0.0780 in.                                            
+                                                                               
+    Max. All. Working Pressure at Given Thickness (MAWP):                      
+     = (2*S*E*(T-CA))/(K*(D+2*CA)+0.2*(T-CA)) per Appendix 1-4 (c)             
+     = (2*17500.00*1.00*(0.4750))/(1.00*(24.0000+2*0.0625)+0.2*(0.4750))       
+     = 686.42 psig                                                             
+                                                                               
+    Maximum Allowable Pressure, New and Cold (MAPNC):                          
+     = (2*SA*E*T)/(K*D+0.2*T) per Appendix 1-4 (c)                             
+     = (2*17500.00*1.00*0.5375)/(1.00*24.0000+0.2*0.5375)                      
+     = 780.36 psig                                                             
+                                                                               
+    Minimum Metal Temp. w/o impact per UCS-66                -2.18  F          
+    Minimum Metal Temp. at Required thickness              -107.18  F          
+    Minimum Metal Temp. w/o impact per UG-20(f)             -20.00  F          
+                                                                               
+    HIGHEST MINIMUM METAL DESIGN TEMPERATURE RESULTS :                         
+    Highest Minimum Metal Temp. w/o impact per UCS-66        -2.18  F          
+    Highest Minimum Metal Temp. at Required thickness      -107.18  F          
+    Minimum Design Metal Temperture ( Entered by User )     -20.00  F          
+                                                                               
+    HYDROSTATIC TEST PRESSURE RESULTS :                                        
+    Hydrotest Pressure per UG99b 1.5 * M.A.W.P. * Sa/S      427.50  psig       
+    Hydrotest Pressure per UG99b 1.5 * P Design (Note 32)     0.00  psig       
+    Hydrotest Pressure per UG99c 1.5 * M.A.P. - Head(Hyd)   427.50  psig       
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 13      
+    External Pressure Calculations    STEP:  4   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    EXTERNAL PRESSURE RESULTS :                                                
+    ASME Code, Section VIII, Division 1, 1995 Code                             
+                                                                               
+    Elliptical Head From 20 To 30 External Chart: CS-2 at 0 F                  
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Results for Maximum Allowable Pressure (EMAP):                             
+        TCA         OD       D/T    Factor A        B                          
+     0.4750    37.0750     78.05   0.0017794 14653.40                          
+    EMAP=B/(K0*DT)=14653.3955/(0.9000*78.0526)=208.5971       psig             
+                                                                               
+    Results for Required Thickness (TCA):                                      
+        TCA         OD       D/T    Factor A        B                          
+     0.0867    37.0750    427.38   0.0003250  4712.17                          
+    EMAP=B/(K0*DT)=4712.1719/(0.9000*427.3802)=12.2508       psig              
+                                                                               
+    Cylindrical Shell From 30 To 40 External Chart: CS-2 at 0 F                
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Results for Maximum Allowable Pressure (EMAP):                             
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.4750    37.0750     90.00     78.05    2.4275  0.0007766 11187.34       
+    EMAP=(4*B)/(3*DT)=(4*11187.3438)/(3*78.0526)=191.1077       psig           
+                                                                               
+    Results for Required Thickness (TCA):                                      
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.1579    37.0750     90.00    234.84    2.4275  0.0001488  2157.71       
+    EMAP=(4*B)/(3*DT)=(4*2157.7144)/(3*234.8393)=12.2507       psig            
+                                                                               
+    Results for Maximum Stiffened Length (SLEN):                               
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.4750    37.0750  0.78E+22     78.05 .2116E+21  0.0001806  2618.10       
+    EMAP=(4*B)/(3*DT)=(4*2618.0964)/(3*78.0526)=44.7236       psig             
+                                                                               
+    Cone From 40 To 50 External Chart: CS-2 at 0 F                             
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Results for Maximum Allowable Pressure (EMAP):                             
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.4750    37.1331     15.09     82.40    0.4064  0.0044730 17116.11       
+    EMAP=(4*B)/(3*DT)=(4*17116.1133)/(3*82.4037)=276.9472       psig           
+                                                                               
+    Results for Required Thickness (TCA):                                      
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.0894    37.1331     15.09    437.62    0.4064  0.0003655  5299.62       
+    EMAP=(4*B)/(3*DT)=(4*5299.6187)/(3*437.6203)=16.1468       psig            
+                                                                               
+    Cylindrical Shell From 50 To 60 External Chart: CS-2 at 0 F                
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Results for Maximum Allowable Pressure (EMAP):                             
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.4750    25.0750     71.00     52.79    2.8315  0.0011970 13143.88       
+    EMAP=(4*B)/(3*DT)=(4*13143.8799)/(3*52.7895)=331.9823       psig           
+                                                                               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 14      
+    External Pressure Calculations    STEP:  4   0:13a  Dec 25,**              
+                                                                               
+    Results for Required Thickness (TCA):                                      
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.1136    25.0750     71.00    220.82    2.8315  0.0001399  2028.83       
+    EMAP=(4*B)/(3*DT)=(4*2028.8307)/(3*220.8168)=12.2505       psig            
+                                                                               
+    Results for Maximum Stiffened Length (SLEN):                               
+        TCA         OD      SLEN       D/T       L/D   Factor A        B       
+     0.4750    25.0750  0.52E+29     52.79 .2091E+28  0.0003947  5723.56       
+    EMAP=(4*B)/(3*DT)=(4*5723.5571)/(3*52.7895)=144.5631       psig            
+                                                                               
+    Elliptical Head From 60 To 70 External Chart: CS-2 at 0 F                  
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Results for Maximum Allowable Pressure (EMAP):                             
+        TCA         OD       D/T    Factor A        B                          
+     0.4750    25.0750     52.79   0.0026310 15877.06                          
+    EMAP=B/(K0*DT)=15877.0635/(0.9000*52.7895)=334.1799       psig             
+                                                                               
+    Results for Required Thickness (TCA):                                      
+        TCA         OD       D/T    Factor A        B                          
+     0.0587    25.0750    427.37   0.0003250  4712.25                          
+    EMAP=B/(K0*DT)=4712.2520/(0.9000*427.3729)=12.2512       psig              
+                                                                               
+    External Pressure Calculations                                             
+         ³    ³    Section ³    Outside ³   Corroded ³    Factor  ³     Factor 
+     From³ To ³     Length ³   Diameter ³  Thickness ³       A    ³        B   
+         ³    ³        ft. ³        in. ³        in. ³            ³       psig 
+       10³  20³    0.00000 ³    0.00000 ³    0.00000 ³    No Calc ³    No Calc 
+       20³  30³    0.00000 ³    37.0750 ³    0.47500 ³  0.0017794 ³    14653.4 
+       30³  40³    7.50000 ³    37.0750 ³    0.47500 ³ 0.00077661 ³    11187.3 
+       40³  50³    1.50000 ³    37.1331 ³    0.47500 ³  0.0044730 ³    17116.1 
+       50³  60³    5.91667 ³    25.0750 ³    0.47500 ³  0.0011970 ³    13143.9 
+       60³  70³    0.00000 ³    25.0750 ³    0.47500 ³  0.0026310 ³    15877.1 
+                                                                               
+    External Pressure Calculations                                             
+         ³    ³   External ³   External ³   External ³   External ³            
+     From³ To ³  Actual T. ³ Required T.³ Des. Press.³   M.A.W.P. ³            
+         ³    ³        in. ³        in. ³       psig ³       psig ³            
+       10³  20³    0.00000 ³    No Calc ³    0.00000 ³    No Calc ³            
+       20³  30³    0.53750 ³    0.14925 ³    12.2500 ³    208.597 ³            
+       30³  40³    0.53750 ³    0.22037 ³    12.2500 ³    191.108 ³            
+       40³  50³    0.53750 ³    0.15194 ³    12.2500 ³    276.947 ³            
+       50³  60³    0.53750 ³    0.17606 ³    12.2500 ³    331.982 ³            
+       60³  70³    0.53750 ³    0.12117 ³    12.2500 ³    334.180 ³            
+                                                                               
+    The smallest Maximum Allowable External Pressure is 191.108 psig           
+    This value occurs at the element from 30 to 40 .                           
+                                                                               
+    External Pressure Calculations                                             
+         ³    ³ Actual Len.³ Allow. Len.³            ³            ³            
+     From³ To ³ Bet. Stiff.³ Bet. Stiff.³            ³            ³            
+         ³    ³        ft. ³        ft. ³            ³            ³            
+       10³  20³    0.00000 ³    No Calc ³            ³            ³            
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 15      
+    External Pressure Calculations    STEP:  4   0:13a  Dec 25,**              
+                                                                               
+       20³  30³    0.00000 ³    0.00000 ³            ³            ³            
+       30³  40³    7.50000 ³  653.8E+18 ³            ³            ³            
+       40³  50³    1.50000 ³    1.50000 ³            ³            ³            
+       50³  60³    5.91667 ³  4.369E+27 ³            ³            ³            
+       60³  70³    0.00000 ³    0.00000 ³            ³            ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 16      
+    Weight of Elements                STEP:  5   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Weight of Elements                                                         
+         ³    ³    Element ³    Element ³   Corroded ³   Corroded ³            
+     From³ To ³ Metal Wgt. ³ ID  Volume ³ Metal Wgt. ³  ID Volume ³            
+         ³    ³        lb. ³      in.^3 ³        lb. ³      in.^3 ³            
+       10³  20³    1471.83 ³    48858.1 ³    1375.64 ³    49197.9 ³            
+       20³  30³    295.424 ³    9160.88 ³    261.073 ³    9245.96 ³            
+       30³  40³    1466.67 ³    85501.6 ³    1298.35 ³    86096.4 ³            
+       40³  50³    262.680 ³    12893.1 ³    232.611 ³    12999.3 ³            
+       50³  60³    773.908 ³    29857.7 ³    685.661 ³    30169.5 ³            
+       60³  70³    144.792 ³    3166.73 ³    127.955 ³    3209.32 ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 17      
+    Weight of Details                 STEP:  6   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Weight of Details                                                          
+         ³    ³  Weight of ³  X Offset, ³  Y Offset, ³            ³            
+     From³Type³     Detail ³ Dtl. Cent. ³ Dtl. Cent. ³            ³            
+         ³    ³        lb. ³        ft. ³        ft. ³            ³            
+       30³Nozl³    15.3565 ³    1.59583 ³    3.50000 ³            ³            
+       30³Nozl³    21.8295 ³    1.63133 ³    0.75000 ³            ³            
+       30³Tray³    0.00000 ³    0.00000 ³    3.50000 ³            ³            
+       50³Plat³    400.000 ³    0.00000 ³    2.25000 ³            ³            
+       50³Insl³    51.9803 ³    0.00000 ³    2.75000 ³            ³            
+       60³Nozl³    21.8295 ³    1.13133 ³    0.00000 ³            ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 18      
+    Element Total Weight              STEP:  7   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Weight of Elements                                                         
+         ³ To ³  Total Ele.³ Total. Ele.³ Total. Ele.³  Total Dtl.³            
+     From³ To ³  Empty Wgt.³  Oper. Wgt.³ Hydro. Wgt.³ Offset Mom.³            
+         ³    ³        lb. ³        lb. ³        lb. ³     ft.lb. ³            
+       10³  20³    1471.83 ³    1471.83 ³    1471.83 ³    0.00000 ³            
+       20³  30³    295.424 ³    295.424 ³    626.234 ³    0.00000 ³            
+       30³  40³    1503.86 ³    1503.86 ³    4591.42 ³    60.1176 ³            
+       40³  50³    262.680 ³    262.680 ³    728.264 ³    0.00000 ³            
+       50³  60³    1225.89 ³    1225.89 ³    2304.08 ³    0.00000 ³            
+       60³  70³    166.621 ³    166.621 ³    280.975 ³    24.6965 ³            
+                                                                               
+    The Vertical Force at the Support, Empty, is . . . . . . 4926.30 lb.       
+    The Vertical Force at the Support, Operating, is . . . . 4926.30 lb.       
+    The Vertical Force at the Support, Hydrotest, is . . . . 10002.8 lb.       
+    The Bending Moment at the Support, Empty, is . . . . . . 84.8140 ft.lb.    
+    The Bending Moment at the Support, Operating, is . . . . 84.8140 ft.lb.    
+    The Bending Moment at the Support, Hydrotest, is . . . . 84.8140 ft.lb.    
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 19      
+    Cumulative Vessel Weight          STEP:  8   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Cumulative Vessel Weight                                                   
+         ³    ³ Cumulative ³ Cumulative ³ Cumulative ³            ³            
+     From³ To ³ Empty Wgt. ³ Oper. Wgt. ³ Hydro. Wgt.³            ³            
+         ³    ³        lb. ³        lb. ³        lb. ³            ³            
+       10³  20³    4926.30 ³    4926.30 ³    10002.8 ³            ³            
+       20³  30³    3454.47 ³    3454.47 ³    8530.97 ³            ³            
+       30³  40³    3159.05 ³    3159.05 ³    7904.74 ³            ³            
+       40³  50³    1655.19 ³    1655.19 ³    3313.32 ³            ³            
+       50³  60³    1392.51 ³    1392.51 ³    2585.06 ³            ³            
+       60³  70³    166.621 ³    166.621 ³    280.975 ³            ³            
+                                                                               
+    Cumulative Vessel Moment                                                   
+         ³    ³ Cumulative ³ Cumulative ³ Cumulative ³            ³            
+     From³ To ³ Empty Mom. ³ Oper. Mom. ³ Hydro. Mom.³            ³            
+         ³    ³     ft.lb. ³     ft.lb. ³     ft.lb. ³            ³            
+       10³  20³    84.8140 ³    84.8140 ³    84.8140 ³            ³            
+       20³  30³    84.8140 ³    84.8140 ³    84.8140 ³            ³            
+       30³  40³    84.8140 ³    84.8140 ³    84.8140 ³            ³            
+       40³  50³    24.6965 ³    24.6965 ³    24.6965 ³            ³            
+       50³  60³    24.6965 ³    24.6965 ³    24.6965 ³            ³            
+       60³  70³    24.6965 ³    24.6965 ³    24.6965 ³            ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 20      
+    ANSI Flange MAWP                  STEP:  9   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    ANSI FLANGE MAWP RESULTS :                                                 
+                                                                               
+    ANSI Flange Pressure Rating for: IN : Class 150 : Grade GR 1.1             
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+    Pressure Rating for B16.5 Flange at      0.00 F is     285.0  psig         
+    Pressure Rating for B16.5 Flange at     70.00 F is     285.0  psig         
+                                                                               
+    Lowest Flange Pressure Rating was (ope) :       285.000        psig        
+    Lowest Flange Pressure Rating was (Amb) :       285.000        psig        
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 21      
+    Natural Frequency Calculation     STEP: 10   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Natural Frequency Calculation                                              
+         ³    ³    Element ³   Centroid ³  Elem. End ³ Elem. Ang. ³            
+     From³ To ³ Total Wgt. ³ Deflection ³ Deflection ³  Rotation  ³            
+         ³    ³        lb. ³        in. ³        in. ³            ³            
+       10³  20³    1471.83 ³ 0.00046517 ³  0.0017178 ³    0.00007 ³            
+       20³  30³    295.424 ³  0.0018178 ³  0.0019203 ³    0.00007 ³            
+       30³  40³    1503.86 ³  0.0056212 ³   0.010435 ³ 0.00012295 ³            
+       40³  50³    262.680 ³   0.011553 ³   0.012691 ³ 0.00012738 ³            
+       50³  60³    1225.89 ³   0.017154 ³   0.021858 ³ 0.00014338 ³            
+       60³  70³    166.621 ³   0.022073 ³   0.022288 ³ 0.00014338 ³            
+                                                                               
+    The Natural Freqency for the Vessel is 26.3780 Hz.                         
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 22      
+    Wind Load Calculation             STEP: 11   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Wind Analysis Results                                                      
+                                                                               
+    The Importance Factor as Entered by the User is ...   1.000                
+    The ASCE-7 Gust Factor (Gh, Gbar) for the Vessel is   1.366                
+    The ASCE-7 Shape Factor (Cf) for the Vessel is ....   0.593                
+                                                                               
+    The Natural Freqency for the Vessel is 26.3780 Hz.                         
+                                                                               
+    Wind Load Calculation                                                      
+         ³    ³      Wind  ³       Wind ³       Wind ³    Height  ³    Element 
+     From³ To ³    Height  ³   Diameter ³       Area ³    Factor  ³  Wind Load 
+         ³    ³        ft. ³        ft. ³     sq.in. ³        psf ³        lb. 
+       10³  20³    2.00000 ³    3.70750 ³    2135.52 ³    10.0464 ³    120.648 
+       20³  30³    4.12500 ³    3.70750 ³    133.470 ³    10.0464 ³    7.54049 
+       30³  40³    7.75000 ³    3.70750 ³    3737.16 ³    10.0464 ³    211.134 
+       40³  50³    11.7500 ³    3.10750 ³    671.220 ³    10.0464 ³    37.9211 
+       50³  60³    15.5000 ³    2.90750 ³    2602.74 ³    10.1410 ³    148.428 
+       60³  70³    18.4883 ³    2.50750 ³    219.019 ³    10.6649 ³    13.1353 
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 23      
+    Earthquake Load Calculation       STEP: 12   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Earthquake Analysis Results                                                
+                                                                               
+    The UBC Zone Factor for the Vessel is ...............   0.0000             
+    The Importance Factor as Specified by the User is ...    1.000             
+    The UBC Frequency and Soil Factor (C)  is ...........    2.750             
+    The UBC Force Factor as Specified by the User is ....    2.000             
+    The UBC Total Weight (W) for the Vessel is ..........   4926.3  lb.        
+    The UBC Total Shear (V) for the Vessel is ...........      0.0  lb.        
+    The UBC Top Shear (Ft) for the Vessel is ............      0.0  lb.        
+                                                                               
+                                                                               
+    Earthquake Load Calculation                                                
+         ³    ³ Earthquake ³ Earthquake ³    Element ³            ³            
+     From³ To ³     Height ³     Weight ³       Load ³            ³            
+         ³    ³        ft. ³        lb. ³        lb. ³            ³            
+       10³  20³    2.00000 ³    1471.83 ³    0.00000 ³            ³            
+       20³  30³    4.12500 ³    295.424 ³    0.00000 ³            ³            
+       30³  40³    7.75000 ³    1503.86 ³    0.00000 ³            ³            
+       40³  50³    12.0000 ³    262.680 ³    0.00000 ³            ³            
+       50³  60³    15.5000 ³    1225.89 ³    0.00000 ³            ³            
+       60³  70³    18.3750 ³    166.621 ³    0.00000 ³            ³            
+        Top        19.0000                      0.00                           
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 24      
+    Wind/Earthquake Shear, Bending    STEP: 13   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Wind/Earthquake Shear, Bending                                             
+         ³    ³  Elevation ³ Cummulative³ Earthquake ³       Wind ³ Earthquake 
+     From³ To ³ of To Node ³  Wind Shear³      Shear ³    Bending ³    Bending 
+         ³    ³        ft. ³        lb. ³        lb. ³     ft.lb. ³     ft.lb. 
+       10³  20³    2.00000 ³    538.806 ³    0.00000 ³    4907.22 ³    0.00000 
+       20³  30³    4.12500 ³    418.158 ³    0.00000 ³    2993.29 ³    0.00000 
+       30³  40³    7.75000 ³    410.618 ³    0.00000 ³    2889.69 ³    0.00000 
+       40³  50³    12.0000 ³    199.484 ³    0.00000 ³    754.336 ³    0.00000 
+       50³  60³    15.5000 ³    161.563 ³    0.00000 ³    483.551 ³    0.00000 
+       60³  70³    18.3750 ³    13.1353 ³    0.00000 ³    3.12998 ³    0.00000 
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 25      
+    Wind Deflection                   STEP: 14   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Wind Deflection                                                            
+         ³    ³ Cumulative ³   Centroid ³  Elem. End ³ Elem. Ang. ³            
+     From³ To ³ Wind Shear ³ Deflection ³ Deflection ³  Rotation  ³            
+         ³    ³        lb. ³        in. ³        in. ³            ³            
+       10³  20³    538.806 ³    0.00006 ³ 0.00020732 ³    0.00001 ³            
+       20³  30³    418.158 ³ 0.00021945 ³ 0.00023188 ³    0.00001 ³            
+       30³  40³    410.618 ³ 0.00068151 ³  0.0012643 ³    0.00001 ³            
+       40³  50³    199.484 ³  0.0013991 ³  0.0015363 ³    0.00002 ³            
+       50³  60³    161.563 ³  0.0020711 ³  0.0026317 ³    0.00002 ³            
+       60³  70³    13.1353 ³  0.0026573 ³  0.0026829 ³    0.00002 ³            
+                                                                               
+    Critical Wind Velocity for Tower Vibration                                 
+         ³    ³  1st Crit. ³  2nd Crit. ³            ³            ³            
+     From³ To ³ Wind Speed ³ Wind Speed ³            ³            ³            
+         ³    ³    mile/hr ³    mile/hr ³            ³            ³            
+       10³  20³    332.508 ³    2078.18 ³            ³            ³            
+       20³  30³    332.508 ³    2078.18 ³            ³            ³            
+       30³  40³    332.508 ³    2078.18 ³            ³            ³            
+       40³  50³    278.697 ³    1741.86 ³            ³            ³            
+       50³  60³    260.760 ³    1629.75 ³            ³            ³            
+       60³  70³    224.886 ³    1405.54 ³            ³            ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 26      
+    Longitudinal Stress Constants     STEP: 15   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Longitudinal Stress Constants                                              
+         ³    ³ Metal Area ³ Metal Area ³ New & Cold ³  Corroded  ³            
+     From³ To ³ New & Cold ³   Corroded ³ Sect. Mod. ³ Sect. Mod. ³            
+         ³    ³     sq.in. ³     sq.in. ³      in.^3 ³      in.^3 ³            
+       10³  20³    61.6975 ³    54.6166 ³    555.518 ³    493.423 ³            
+       20³  30³    61.6975 ³    54.6166 ³    555.518 ³    493.423 ³            
+       30³  40³    61.6975 ³    54.6166 ³    555.518 ³    493.423 ³            
+       40³  50³    61.6975 ³    54.6166 ³    555.518 ³    493.423 ³            
+       50³  60³    41.4342 ³    36.7095 ³    248.844 ³    221.570 ³            
+       60³  70³    41.4342 ³    36.7095 ³    248.844 ³    221.570 ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 27      
+    Longitudinal Allowable Stresses   STEP: 16   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Longitudinal Allowable Stresses                                            
+         ³    ³  All. Str. ³  All. Str. ³  All. Str. ³  All. Str. ³            
+     From³ To ³ Long. Ten. ³ Hydr. Ten. ³ Long. Com. ³ Hyr. Comp. ³            
+         ³    ³        psi ³        psi ³        psi ³        psi ³            
+       10³  20³    21000.0 ³    31500.0 ³   -19671.5 ³   -30029.4 ³            
+       20³  30³    21000.0 ³    31500.0 ³   -19671.5 ³   -30029.4 ³            
+       30³  40³    21000.0 ³    31500.0 ³   -19671.5 ³   -30029.4 ³            
+       40³  50³    21000.0 ³    31500.0 ³   -19671.5 ³   -30029.4 ³            
+       50³  60³    21000.0 ³    31500.0 ³   -20664.6 ³   -31369.0 ³            
+       60³  70³    21000.0 ³    31500.0 ³   -20664.6 ³   -31369.0 ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 28      
+    Longitudinal Stresses Due to . . .STEP: 17   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Longitudinal Stresses Due to . . .                                         
+         ³    ³ Long. Str. ³ Long. Str. ³ Long. Str. ³            ³            
+     From³ To ³ Int. Pres. ³ Ext. Pres. ³ Hyd. Pres. ³            ³            
+         ³    ³        psi ³        psi ³        psi ³            ³            
+       10³  20³    0.00000 ³    0.00000 ³    0.00000 ³            ³            
+       20³  30³    423.296 ³   -230.461 ³    162.547 ³            ³            
+       30³  40³    423.296 ³   -230.461 ³    155.377 ³            ³            
+       40³  50³    423.296 ³   -230.461 ³    105.193 ³            ³            
+       50³  60³    281.191 ³   -153.093 ³    62.5793 ³            ³            
+       60³  70³    281.191 ³   -153.093 ³    36.4513 ³            ³            
+                                                                               
+    Longitudinal Stresses Due to . . .                                         
+         ³    ³ Wght. Str. ³ Wght. Str. ³ Wght. Str. ³ Wgth. Str. ³ Wght. Str. 
+     From³ To ³     Empty  ³ Operating  ³ Hydrotest  ³  Emp. Mom. ³  Opr. Mom. 
+         ³    ³        psi ³        psi ³        psi ³        psi ³        psi 
+       10³  20³    90.1978 ³    90.1978 ³    162.127 ³    0.17189 ³    0.17189 
+       20³  30³    63.2495 ³    63.2495 ³    138.271 ³    0.17189 ³    0.17189 
+       30³  40³    57.8404 ³    57.8404 ³    128.121 ³    0.17189 ³    0.17189 
+       40³  50³    30.3056 ³    30.3056 ³    53.7027 ³   0.050051 ³   0.050051 
+       50³  60³    37.9332 ³    37.9332 ³    62.3895 ³    0.11146 ³    0.11146 
+       60³  70³    4.53891 ³    4.53891 ³    6.78124 ³    0.11146 ³    0.11146 
+                                                                               
+    Longitudinal Stresses Due to . . .                                         
+         ³    ³ Wght. Str. ³ Bend. Str. ³ Bend. Str. ³ Bend. Str. ³ Bend. Str. 
+     From³ To ³  Hyd. Mom. ³ Oper. Wind ³ Oper. Equ. ³ Hyd. Wind  ³  Hyd. Equ. 
+         ³    ³        psi ³        psi ³        psi ³        psi ³        psi 
+       10³  20³    0.15268 ³    119.343 ³    0.00000 ³    106.003 ³    0.00000 
+       20³  30³    0.15268 ³    72.7966 ³    0.00000 ³    64.6595 ³    0.00000 
+       30³  40³    0.15268 ³    70.2771 ³    0.00000 ³    62.4216 ³    0.00000 
+       40³  50³   0.044457 ³    18.3454 ³    0.00000 ³    16.2948 ³    0.00000 
+       50³  60³   0.099245 ³    26.1887 ³    0.00000 ³    23.3183 ³    0.00000 
+       60³  70³   0.099245 ³    0.16952 ³    0.00000 ³    0.15094 ³    0.00000 
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 29      
+    Stress due to Combined Loads      STEP: 18   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Stress due to Combined Loads                                               
+         ³    ³    Case 1  ³    Case 2  ³    Case 3  ³    Case 4  ³            
+     From³ To ³  NP+EW+WI  ³  NP+EW+EQ  ³  NP+OW+WI  ³  NP+OW+EQ  ³            
+         ³    ³        psi ³        psi ³        psi ³        psi ³            
+       10³  20³   -209.713 ³   -90.3697 ³   -209.713 ³   -90.3697 ³            
+       20³  30³   -136.218 ³   -63.4214 ³   -136.218 ³   -63.4214 ³            
+       30³  40³   -128.289 ³   -58.0123 ³   -128.289 ³   -58.0123 ³            
+       40³  50³   -48.7010 ³   -30.3557 ³   -48.7010 ³   -30.3557 ³            
+       50³  60³   -64.2333 ³   -38.0446 ³   -64.2333 ³   -38.0446 ³            
+       60³  70³   -4.81988 ³   -4.65037 ³   -4.81988 ³   -4.65037 ³            
+                                                                               
+    Stress due to Combined Loads                                               
+         ³    ³    Case 5  ³    Case 6  ³    Case 7  ³    Case 8  ³            
+     From³ To ³  NP+HW+HI  ³  NP+HW+HE  ³  IP+OW+WI  ³  IP+OW+EQ  ³            
+         ³    ³        psi ³        psi ³        psi ³        psi ³            
+       10³  20³   -268.282 ³   -268.282 ³   -209.713 ³   -90.3697 ³            
+       20³  30³   -203.083 ³   -203.083 ³    433.015 ³    360.218 ³            
+       30³  40³   -190.695 ³   -190.695 ³    435.905 ³    365.627 ³            
+       40³  50³   -70.0419 ³   -70.0419 ³    411.386 ³    393.040 ³            
+       50³  60³   -85.8070 ³   -85.8070 ³    269.558 ³    243.369 ³            
+       60³  70³   -7.03142 ³   -7.03142 ³    276.933 ³    276.763 ³            
+                                                                               
+    Stress due to Combined Loads                                               
+         ³    ³    Case 9  ³   Case 10  ³   Case 11  ³   Case 12  ³            
+     From³ To ³  EP+OW+WI  ³  EP+OW+EQ  ³  HP+HW+HI  ³  HP+HW+HE  ³            
+         ³    ³        psi ³        psi ³        psi ³        psi ³            
+       10³  20³   -209.713 ³   -90.3697 ³   -268.282 ³   -268.282 ³            
+       20³  30³   -366.679 ³   -293.883 ³    89.0878 ³    89.0878 ³            
+       30³  40³   -358.751 ³   -288.473 ³    89.8308 ³    89.8308 ³            
+       40³  50³   -279.162 ³   -260.817 ³    67.8300 ³    67.8300 ³            
+       50³  60³   -217.326 ³   -191.137 ³    23.6073 ³    23.6073 ³            
+       60³  70³   -157.913 ³   -157.743 ³    29.9202 ³    29.9202 ³            
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 30      
+    Conical Section Calculations      STEP: 19   0:13a  Dec 25,**              
+                                                                               
+                                                                               
+    Conical Reinforcement Calculations, ASME VIII Div. 1, App. 1               
+                                                                               
+    Conical Section From 40 To 50 SA516-70                                     
+    ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ   
+                                                                               
+    External Pressure Chart        CS-2          at       300.00  F            
+    Elastic Modulus for Cone Material                29000000.00  psi          
+                                                                               
+    External Pressure Chart        CS-2          at       300.00  F            
+    Elastic Modulus for Large Cylinder Material      29000000.00  psi          
+                                                                               
+    External Pressure Chart        CS-2          at       300.00  F            
+    Elastic Modulus for Small Cylinder Material      29000000.00  psi          
+                                                                               
+    External Pressure Chart        CS-2          at       300.00  F            
+    Elastic Modulus for Large End Reinforcement      29000000.00  psi          
+                                                                               
+    External Pressure Chart        CS-2          at       300.00  F            
+    Elastic Modulus for Small End Reinforcement      29000000.00  psi          
+                                                                               
+    Axial Force on Small End of Cone                     1392.51  lb.          
+    Axial Force on Large End of Cone                     1655.19  lb.          
+    Moment on Small End of Cone                           483.55  ft.lb.       
+    Moment on Large End of Cone                           754.34  ft.lb.       
+                                                                               
+    REINFORCEMENT CALCULATIONS for CONE / LARGE CYLINDER:                      
+    REQUIRED AREA of REINFORCEMENT for LARGE END  UNDER INTERNAL PRESSURE      
+    Large end ratio of pressure to allowable stress      0.00129               
+    Large end max. half apex angle w/o reinforcement      12.143  degrees      
+    Large end actual half apex angle                      18.435  degrees      
+                                                                               
+    REQUIRED AREA of REINFORCEMENT, LARGE END, INTERNAL:                       
+    Arl = K*Ql*Rl/(Ss*E1))*(1-delta/alpha)*tan(alpha)                          
+    Arl = 1.00 * 197 * 18.0625 / ( 17500 * 1.00 ) *                            
+          ( 1 - 12.14 / 18.43 ) * 0.3333                                       
+    Arl = 0.0232 sq.in.                                                        
+                                                                               
+    AREA of REINFORCEMENT AVAILABLE in LARGE END SHELL:                        
+    AeL = (Ts-t)*sqrt(Rl*Ts)+(Tc-Tr)*sqrt(Rl*Tc/cos(alpha))                    
+    AeL = ( 0.4750 - 0.0232 ) * SQRT( 18.0625 * 0.4750 ) +                     
+          ( 0.4750 - 0.0245 ) * SQRT( 18.0625 * 0.4750 / 0.9487 )              
+    AeL = 2.6780 sq.in.                                                        
+                                                                               
+    SUMMARY of REINFORMENT AREA, LARGE END, INTERNAL PRESSURE:                 
+    Area of reinforcement required per App. 1-5(1)        0.0232  sq.in.       
+    Area of reinforcement in shell per App. 1-5(2)        2.6780  sq.in.       
+    Area of reinforcement in stiffening ring              0.0000  sq.in.       
+    Additional Area needed to satisfy requirements        0.0000  sq.in.       
+                                                                               
+    REQUIRED AREA of REINFORCEMENT for LARGE END  UNDER EXTERNAL PRESSURE      
+    Large end ratio of pressure to allowable stress      0.00070               
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 31      
+    Conical Section Calculations      STEP: 19   0:13a  Dec 25,**              
+                                                                               
+    Large end max. half apex angle w/o reinforcement       1.750  degrees      
+    Large end actual half apex angle                      18.435  degrees      
+                                                                               
+    Area of Reinforcement Required in Large End Shell:                         
+    ArL = (k*Ql*Rl*tanà*/(Ss*E1))*(1-0.25*((P*Rl-Ql)/Ql)*(delta/alpha)         
+    ArL = (1.0000*136.1378*18.5375*0.333/(17500*1.00))*                        
+          (1-.25*((12.25*18.538-136.138)/136.138)*(1.750/18.435)               
+    ArL = 0.0473 sq.in.                                                        
+                                                                               
+    AREA of REINFORCEMENT AVAILABLE in LARGE END SHELL:                        
+     AeL = .55*( Dl*ts )^« * ( ts + tc/Cosà )                                  
+     AeL = .55 * ( 37.075 * 0.475 )^« * ( 0.475 + 0.475/ 0.949 )               
+     AeL =  2.2520 sq.in.                                                      
+                                                                               
+    SUMMARY of REINFORCEMENT AREA, LARGE END, EXTERNAL PRESSURE:               
+    Area of reinforcement required per App. 1-8(1)        0.0473  sq.in.       
+    Area of reinforcement in shell per App. 1-8(2)        2.2520  sq.in.       
+    Area of reinforcement in stiffening ring              0.0000  sq.in.       
+    Additional Area needed to satisfy requirements        0.0000  sq.in.       
+                                                                               
+    REQUIRED MOMENT of INERTIA, LARGE END, EXTERNAL PRESSURE:                  
+    Area Available in Cone, Shell, and Reinforcement       24.23  sq.in.       
+    Force per Unit Length on Shell / Cone Junction        604.60  lb./in.      
+    Actual Buckling Stress associated with this Force     693.98  psi          
+    Material Strain associated with this stress         0.000048               
+                                                                               
+    REQUIRED MOMENT of INERTIA, LARGE END, EXTERNAL PRESSURE:                  
+    I`s = A * Dl^2 * Atl / 10.9                                                
+    I`s = 0.000048 * 37.0750 * 37.0750 * 24.23 / 10.9                          
+    I`s = 0.15 in.**4                                                          
+                                                                               
+    AVAILABLE MOMENT of INERTIA, LARGE END, EXTERNAL PRESSURE:                 
+              Area  Centroid     Ar*Ce           Dist        I    Ar*Di^2      
+    Shl      1.096    0.0000     0.000        -0.1974     0.021       0.0      
+    Con      1.156   -0.3847    -0.445         0.1873     0.081       0.0      
+    Sec      0.000    0.2375     0.000        -0.4349     0.000       0.0      
+    TOT      2.252              -0.445                    0.102       0.1      
+    Centroid of Section        -0.1974     Moment of Inertia         0.18      
+                                                                               
+    SUMMARY of LARGE END INERTIA CALCULATIONS                                  
+    Available Moment of Inertia ( Large End )               0.185  in**4       
+    Required  Moment of Inertia ( Large End )               0.146  in**4       
+                                                                               
+    REINFORCEMENT CALCULATIONS for CONE / SMALL CYLINDER:                      
+    REQUIRED AREA of REINFORCEMENT for SMALL END  under INTERNAL PRESSURE      
+    Small end ratio of pressure to allowable stress      0.00129               
+    Small end max. half apex angle w/o reinforcement       4.000  degrees      
+    Small end actual half apex angle                      18.435  degrees      
+                                                                               
+    REQUIRED AREA of REINFORCEMENT, SMALL END, INTERNAL:                       
+    Ars = k*Qs*Rs/(Ss*E1)*(1-delta/alpha)*tan(alpha)                           
+    Ars = 1.00 * 129 * 12.0625 / ( 17500 * 1.00 ) *                            
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 32      
+    Conical Section Calculations      STEP: 19   0:13a  Dec 25,**              
+                                                                               
+          ( 1.0 - 4.00 / 18.43 ) * 0.3333                                      
+    Ars = 0.0234 sq.in.                                                        
+                                                                               
+    AREA of REINFORCEMENT AVAILABLE in SMALL END SHELL:                        
+    Aes = .78*(Rs*Ts)^«*((Ts-t)+(Tc-Tr)/Cosà ))                                
+    Aes = .78*( 12.062* 0.475)^«*(( 0.475- 0.016 )+( 0.475- 0.016 )/ 0.95 ))   
+    Aes = 1.7605 sq.in.                                                        
+                                                                               
+    SUMMARY of REINFORMENT AREA, SMALL END, INTERNAL PRESSURE:                 
+    Area of reinforcement required per App. 1-5(3)        0.0234  sq.in.       
+    Area of reinforcement in shell per App. 1-5(4)        1.7605  sq.in.       
+    Area of reinforcement in stiffening ring              0.0000  sq.in.       
+    Additional Area needed to satisfy requirements        0.0000  sq.in.       
+                                                                               
+    REQUIRED AREA of REINFORCEMENT for SMALL END  under EXTERNAL PRESSURE      
+                                                                               
+    Area of Reinforcement Required in Small End Shell:                         
+    Ars = k * Qs * Rs * tan(alpha) / ( Ss * E1 )                               
+    Ars =(1.0000*106.2195*12.5375*0.3333/(17500*1.00))                         
+    Ars = 0.0254 sq.in.                                                        
+                                                                               
+    AREA of REINFORCEMENT AVAILABLE in SMALL END SHELL:                        
+    Aes = .55*(Ds*ts)^«*[(ts-t)+(tc-tr)/cosà )]                                
+    Aes = .55*( 25.075* 0.475)^«*[( 0.475- 0.176)+( 0.475- 0.059)/ 0.949 )]    
+    Aes = 1.4006 sq.in.                                                        
+                                                                               
+    SUMMARY of REINFORCEMENT AREA, SMALL END, EXTERNAL PRESSURE:               
+    Area of reinforcement required per App. 1-8(1)        0.0254  sq.in.       
+    Area of reinforcement in shell per App. 1-8(2)        1.4006  sq.in.       
+    Area of reinforcement in stiffening ring              0.0000  sq.in.       
+    Additional Area needed to satisfy requirements        0.0000  sq.in.       
+                                                                               
+    REQUIRED MOMENT of INERTIA , SMALL END, EXTERNAL PRESSURE:                 
+    Area Available in Cone, Shell, and Reinforcement       19.95  sq.in.       
+    Force per Unit Length on Shell / Cone Junction        515.04  lb./in.      
+    Actual Buckling Stress associated with this Force     485.51  psi          
+    Material Strain associated with this stress         0.000033               
+                                                                               
+    REQUIRED MOMENT of INERTIA , SMALL END, EXTERNAL PRESSURE:                 
+    I`s = A * Ds^2 * Ats / 10.9                                                
+    I`s = 0.000033 * 25.0750 * 25.0750 * 19.95 / 10.9                          
+    I`s = 0.04 in.**4                                                          
+                                                                               
+    AVAILABLE MOMENT of INERTIA, SMALL END, EXTERNAL PRESSURE:                 
+              Area  Centroid     Ar*Ce           Dist        I    Ar*Di^2      
+    Shl      0.902    0.0000     0.000         0.1623     0.017       0.0      
+    Con      0.950    0.3163     0.301        -0.1540     0.052       0.0      
+    Sec      0.000    0.2375     0.000        -0.0752     0.000       0.0      
+    TOT      1.852               0.301                    0.069       0.0      
+    Centroid of Section         0.1623     Moment of Inertia         0.11      
+                                                                               
+    SUMMARY of SMALL END INERTIA CALCULATIONS                                  
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column   ----------------------------------------- Page 33      
+    Conical Section Calculations      STEP: 19   0:13a  Dec 25,**              
+                                                                               
+    Available Moment of Inertia ( Small End )               0.115  in**4       
+    Required  Moment of Inertia ( Small End )               0.039  in**4       
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : column               Dec/25/**           00:14am                
+
+
+    Table of Contents for Job : column   
+    -------------------------------------
+
+
+    STEP:  0   0:12a  Dec 25,**  Vessel Element Error Checking ..........    1
+    Cover,     0:12a  Dec 25,**  Cover Sheet ............................    2
+    Title,     0:12a  Dec 25,**  Title Page .............................    3
+    STEP:  1   0:12a  Dec 25,**  Input Echo .............................    4
+    STEP:  2   0:12a  Dec 25,**  XY Coordinate Calculations .............    9
+    STEP:  3   0:13a  Dec 25,**  Internal Pressure Calculations .........   10
+    STEP:  4   0:13a  Dec 25,**  External Pressure Calculations .........   13
+    STEP:  5   0:13a  Dec 25,**  Weight of Elements .....................   16
+    STEP:  6   0:13a  Dec 25,**  Weight of Details ......................   17
+    STEP:  7   0:13a  Dec 25,**  Element Total Weight ...................   18
+    STEP:  8   0:13a  Dec 25,**  Cumulative Vessel Weight ...............   19
+    STEP:  9   0:13a  Dec 25,**  ANSI Flange MAWP .......................   20
+    STEP: 10   0:13a  Dec 25,**  Natural 
