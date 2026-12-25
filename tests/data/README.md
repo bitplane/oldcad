@@ -131,9 +131,10 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   attributes, dimensions and all 256 colours. `school-orchard` is from the film, 15 apple trees by a
   creek, also as it was before and after the field was stretched. Some are there as DXF, DWG and EMF
   too, where hatches, widths and units are lost and the colours are wrong.
-- `turbocad-4`: 70 drawings from the TurboCAD 4 trial for Windows 95: B-splines and Bézier curves,
+- `turbocad-4`: 74 drawings from the TurboCAD 4 trial for Windows 95: B-splines and Bézier curves,
   double lines, hatches, fills with holes, blocks turned and sheared, dimensions tied to their line,
-  frames that show a part of the drawing, and scales. Some are there as DXF, DWG, DWF and WMF too.
+  frames that show a part of the drawing, and scales. The `tree-bench` ones are from the film, a bench
+  in four stages. Some are there as DXF, DWG, DWF and WMF too.
 - `varkon`: 55 jobs from Varkon 1.15 for Linux, where a drawing is a small program: `.MBS` is the
   program as text, `.MBO` compiled, `.RES` the shapes that it made and `.JOB` the settings. Lines,
   curves, surfaces, parts with parameters, dimensions and hatches. The `pantry` jobs are from the
