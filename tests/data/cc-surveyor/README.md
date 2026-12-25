@@ -7,12 +7,12 @@ We made all of these for this purpose, in the shareware version of CC-SURVeyor 4
 | `.ccc` | Points, heights, descriptions, lines and curves. Text |
 | `.lay` | Layer names, line types, and which points are on which layer |
 | `.set` | Plot settings, written when the survey was plotted |
-| `.dxf` | Exported by CC-PLOT, "by layer" and with two decimals for heights. `pracobj.dxf` is `practice` exported "by object", so it has colours and line types |
-| `.plf` | Plot to file on an A sheet, HPGL. `practice-dm.plf` is the same plot as DM/PL. Lettering is text, not strokes |
-| `edited.ccx` | Exported points: number, north, east, height, description |
+| `.dxf` | Exported by CC-PLOT, "by layer" and with two decimals for heights. `pracobj.dxf` is `practice` exported "by object", so it has colours and line types. For `field` it's the other way round: `field.dxf` is by object and `fieldlay.dxf` is by layer |
+| `.plf` | Plot to file on an A sheet, HPGL. `practice-dm.plf` and `field-dm.plf` are the same plots as DM/PL. Lettering is text, not strokes |
+| `edited.ccx`, `field.ccx` | Exported points: number, north, east, height, description |
 | `contours.net`, `contours.tic` | **Written by us, not by the program.** Only the contour module makes them, and the shareware version doesn't have it. CC-PLOT read them and drew them in the right places |
 | `screen/` | The plot on the screen in CC-COGO. After a restart every survey was opened from its file again, and its picture was the same, dot for dot |
-| `printed/` | Raw bytes sent to the printer and the serial port. `bound.prn` is a list of points, the way round the boundary, and the area. `practice.prn` is a dot matrix plot, which has points but no lines. `practice-serial.plf` is a pen plot |
+| `printed/` | Raw bytes sent to the printer and the serial port. `bound.prn` is a list of points, the way round the boundary, and the area. `practice.prn` is a dot matrix plot, which has points but no lines. `practice-serial.plf` is a pen plot. `field.prn` is a stakeout list, then two ways round with their areas |
 
 Coordinates here are **north, east**, in feet, as in the `.ccc` files. The DXF files have east as x and north as y. Bearings are as typed: N12.3045E is 12 degrees 30 minutes 45 seconds from north towards east. Everything is on layer 1, CONTROL, with line type 1, except where it says so. "Curve 3 4 5" means from point 3 to point 5 round centre 4.
 
@@ -35,5 +35,31 @@ Coordinates here are **north, east**, in feet, as in the `.ccc` files. The DXF f
 | edited | What the editing commands leave. 1 2 3 4 at 1000,1000 1000,1060 1030,1060 1080,1000 with heights 1 to 4. 11 to 14 are copies, turned by 30 degrees, made twice as big and moved so that 11 is at 1200,1300. Point 8 was deleted, and so was line 1 2 |
 | contours | Five points on layer 2 with heights: 1 at 1000,2000 height 10, 2 at 1000,2100 height 10, 3 at 1080,2130 height 18, 4 at 1060,1980 height 16, 5 at 1120,2050 height 22. The net has seven lines, and the contours are at 12, 14, 16, 18 and 20 |
 | practice | A practice piece: a field divided in two equal parts. From 1 at 1000,1000: N8.20E 312.40, N76.45E 268.15, S21.30E 214.60, S9.15W 176.25, N89.30W 356.70, points 2 to 6. The area is 115159.6 square feet. Line 1 7 divides it. Posts 20 to 27 stand every 50 feet along it. The boundary is on layer 3 with line type 5, the posts are on layer 4 |
+| field | A field with a bend along one side, divided in two equal halves by a fence. More about it below |
 
 **Curves.** A curve is always the short way round from its first point to its last. At exactly 180 degrees that isn't clear, and the program's own outputs don't agree with each other. See `curvbig`.
+
+## The field
+
+`field` is the drawing made in our film about the program. The files are the ones saved while it was recorded, after the last change, and `field.ccx`, `fieldlay.dxf` and `field-dm.plf` were written from them after a restart.
+
+Typed: 1 at 1000,1000, then N10.30E 104.5 to 2, a curve to the right of 58 degrees with radius 190 (centre 3, end 4), straight on 322.4 to 5, S14.15E 284.7 to 6, S31.20W 172.3 to 7. The last side runs from 7 to 1. Point 8 was the end of the traverse, N81.49W 421 from 7. It missed point 1 by 0.127 and was deleted.
+
+| Point | North | East | |
+|---|---|---|---|
+| 1 | 1000 | 1000 | the start of the fence |
+| 2 | 1102.7501 | 1019.0436 | the curve begins |
+| 3 | 1068.1254 | 1205.8620 | its centre |
+| 4 | 1244.9047 | 1136.2268 | the curve ends |
+| 5 | 1363.0647 | 1436.1934 | |
+| 6 | 1087.1247 | 1506.2733 | |
+| 7 | 939.9535 | 1416.6745 | |
+| 9 | 1230.7029 | 1469.8091 | the end of the fence, on the side 5 6, 136.564 from 5 |
+| 11 to 30 | | | posts, every 25 along the fence from 1: 11 at 25 and 30 at 500 |
+
+- Lines: 1 2, 4 5, 5 6, 6 7, 7 1 and 9 1. One curve, 2 3 4.
+- The whole field has 142569.31 square feet. The triangle 1 5 9 was made to have 34970. The halves are 71284.65 (1 2 4 5 9) and 71284.66 (1 9 6 7).
+- The fence is 523.397 long, N63.5047E.
+- Layers: the boundary is on 3, BOUNDARY. The fence and point 9 are on 4, renamed FENCE, with line type 2. The posts are on 7, renamed POSTS. Point 3 is on 1, CONTROL, and that layer is switched off in `field.set` (0, where the others have -1).
+- CC-PLOT doesn't show or write a layer that's off, so point 3 isn't in `screen/field-plot.png`, the DXF files or the plot files. It's in `field.ccc`, `field.ccx` and `screen/field.png`, since CC-COGO shows it.
+- The points agree with sums of our own to 0.0000002 ft, and the ends of the lines in both DXF files agree with `field.ccc` exactly. The plot files are rounded to whole steps, which is less than 0.1 ft here. The scale is 1 inch to 80 ft, on an A sheet.
