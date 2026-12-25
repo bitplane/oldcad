@@ -1,0 +1,40 @@
+START/3.1                                                                       
+PROMPT TEETH, MIDDLE, TURN                                                      
+STORE/N TEETH, MIDDLE, TURN                                                     
+LET STEP=360/TEETH                                                              
+LET R=TEETH/8                                                                   
+LET OUT=R+0.35                                                                  
+LET IN=R-0.45                                                                   
+LET S=R*0.4                                                                     
+LET C=R*0.97964                                                                 
+LET E=23.285+1.146/R-STEP/4                                                     
+LET G=ARCCOS((C*C+S*S-IN*IN)/(2*C*S))                                           
+LET SIDE=ARCCOS((C*C+S*S-OUT*OUT)/(2*C*S))-G                                    
+LET TIP=2*ARCCOS((C*C+OUT*OUT-S*S)/(2*C*OUT))-2*E                               
+LET F=ARCCOS((C*C+IN*IN-S*S)/(2*C*IN))-E                                        
+LET BOTTOM=STEP-2*F                                                             
+FA2                                                                             
+X=MIDDLE, Y=6                                                                   
+LET T=TURN-180                                                                  
+LET COUNT=0                                                                     
+*TOOTH                                                                          
+LN5                                                                             
+A=T+E, L=C                                                                      
+A=T+E+G, L=-S                                                                   
+A=SIDE                                                                          
+A=0, L=0                                                                        
+A=T-TIP/2, L=OUT                                                                
+A=TIP                                                                           
+A=T-E, L=C                                                                      
+A=T-E-G-SIDE, L=-S                                                              
+A=SIDE                                                                          
+A=0, L=0                                                                        
+A=T+F, L=IN                                                                     
+A=BOTTOM                                                                        
+AC                                                                              
+LET T=T+STEP                                                                    
+LET COUNT=COUNT+1                                                               
+IF(COUNT.LT.TEETH) GOTO TOOTH                                                   
+FA2                                                                             
+AC                                                                              
+END                                                                             

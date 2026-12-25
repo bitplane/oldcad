@@ -58,5 +58,28 @@ Sizes are mm on paper, as they are in the file. Positions are x,y from the lower
 | RACK | A rack for drill bits, drawn by `RACK.PAR` with the answers 8, 3 and 6: eight holes from 3 to 10 mm, 6 apart, in a block of 106 by 20, with its length |
 | RACK12 | The same file with 12, 3 and 6, so holes to 14 mm and a block of 180 |
 | RACK.PAR | The parametric symbol for both, which we wrote. A text file. Nothing in the two drawings points to it |
+| MANGLE | The drawing from our film: an old gear wheel of a laundry mangle, the new one beside it, and a cut through the new one. Coordinates below |
+| MANGLE20 | On the way to it: the old wheel, both rollers and the centre lines in view 1, and a wrong wheel with 20 teeth in view 0. The wheel's answers are 20, 10.5, 9 |
+| MANGLE18 | The same with 18 teeth in view 0. The answers are 18, 10.5, 10 |
+| MANGLE11 | The same 18 teeth half an inch farther out. The answers are 18, 11, 10, so it differs from MANGLE18 in one of them |
+| WHEEL24, WHEEL40 | Two more wheels from the same file, in view 1, with the answers 24, 8, 0 and 40, 8, 4.5 |
+| WHEEL12 | The same with 12, 8, 0. That is too few for this tooth: its two sides cross before the tip, so the arc over the tip goes 0.75 degrees clockwise. The screen shows each of these arcs as a full circle, but the plot has it as 0.75 degrees. `screen/WHEEL12.png` is therefore no reference for them |
+| WHEEL.PAR | The parametric symbol for all these wheels, which we wrote in the program's own editor. A text file, with each line filled up to 80 characters |
 
 Dimensions are finished drawings of their own. They keep the number as text and don't know what they measure.
+
+## MANGLE
+
+All sizes here are inches, on the same sheet of 420 by 297 mm (`FA15`). In the file they are mm.
+
+- **A wheel** from `WHEEL.PAR` has its middle at y 6. It asks for the number of teeth N, the x of the middle, and a turn in degrees. The roller's radius is N/8. The tips are 0.35 outside of it and the bottoms of the gaps 0.45 inside. Each tooth is four arcs that join: one side, the tip, the other side and the bottom. So a wheel is 4N arcs, solid, all with the wheel's middle or a point at 0.97964 N/8 from it as their centre.
+- **Old wheel:** 30, 4.5, 0. So it is 8.2 across. The roller is a circle of radius 3.75 in a chain line.
+- **New wheel:** 18, 10.5, 10. So it is 5.2 across. The roller is a circle of radius 2.25 in a chain line. A trial wheel in view 0 was deleted three times, and 224 objects of those are still in the file as deleted.
+- **Centre lines**, chain lines too: 0.2,6 to 13.1,6, then 4.5,1.2 to 4.5,10.4 and 10.5,1.2 to 10.5,9.2.
+- **Hole and hub:** an arc of radius 0.5 round 10.5,6 from 104.48 degrees for 331.04. The slot goes 10.375,6.484 to 10.375,6.625 to 10.625,6.625 to 10.625,6.484. The hub is a circle of radius 1.
+- **Cut faces:** 13.9,6.625 to 15.9,6.625 to 15.9,7 to 15.4,7 to 15.4,7.8 to 13.9,7.8 and back. The lower one: 13.9,5.5 to 15.9,5.5 to 15.9,5 to 15.4,5 to 15.4,4.2 to 13.9,4.2 and back. Both are hatched, 0.12 apart.
+- **Teeth in the cut:** 13.9,7.8 to 13.9,8.6 to 15.4,8.6 to 15.4,7.8, and 13.9,4.2 to 13.9,3.4 to 15.4,3.4 to 15.4,4.2, not hatched. The hole's ends are x 13.9 and 15.9 from y 5.5 to 6.625, and a line at y 6.5 is the edge of the slot. The centre line is 13.7,6 to 16.02,6.
+- **Text**, 7 mm high: "NEW, 18 TEETH" at 10.8,2.2 and "OLD, 30 TEETH" at 0.4,0.6. The first try at "NEW, 18 TEETH", 5 mm high, was undone.
+- **Dimensions:** 6 between the middles, 5.2 across the new wheel, 1.5 for its thickness, 2 with the hub, 2 across the hub, and the note "SHAFT 1, KEY 1/4 X 1/8" that points to 10.6,6.6.
+
+Every file here was opened again in the program after saving. `MANGLE.PLT`, `MANGLE.HP`, `WHEEL12.PLT` and `WHEEL12.HP` are the plot files and the plotter output.
