@@ -234,11 +234,13 @@ diameter *(only the radius tried)*. `S`, `9`, `2` changes dots into arrows.
 
 | To | Do |
 |---|---|
-| Pick things in a box | click one corner, then the other. Start with the **right** button if texts should come too. The left one takes only lines and circles. End with left to add or leave out single things, or with right to go straight on |
+| Pick things in a box | click one corner, then the other. Start with the **right** button if texts should come too. The left one takes only lines and circles. End with left to add or leave out single things, or with right to go straight on, and then leave out the `1` after "pick" in this table |
 | Move or copy by mouse | `c` or `C`, pick, `1`, `1`, base point, new place |
 | Move or copy by a distance | `c` or `C`, pick, `1`, `2`, type `1000,500` |
 | Mirror | `C`, pick, `1`, `5`, left on the mirror line |
-| Turn | `C`, pick, `1`, `6`, base point, angle, new place *(last step not tried)* |
+| Turn | `C`, pick, `1`, `6`, base point, angle, new place |
+| Copy to the current layer | `C`, pick, `1`, `7`, `3`, `1`, then go on. It stays that way for the next copies |
+| Copy again, as far again | `3` after a copy by a distance |
 | Stretch a part | `h`, `1`, box round the ends that should move, `1`, `1`, from, to |
 | Stretch or cut back a line | `T`, left on the end that should move, right for where to |
 | Join two lines in a corner | `V`, left on the part of each to keep |
@@ -263,13 +265,29 @@ figure later doesn't change the drawing.
 
 Jw_cad has no 3D model. Heights are written into a plan, and it works out the rest.
 
-**Shadows of a building** (`s`, `5`), for midwinter from 8 to 16 o'clock at 36 degrees north. The
-manual says that these can be changed *(not tried)*.
+**Shadows of a building** (`s`, `5`). It starts with midwinter at 36 degrees north, from 8 to 16
+o'clock. That's solar time, so at 12 the sun is due south.
 
-1. On the plan's layer: `1`, `1`, then left on each corner and its height in metres.
+1. On the plan's layer: `1`, `1`, then left on each corner and its height in metres. After a left
+   click, a right click takes the last height again. Only lines on the current layer count.
 2. Backspace, `4`, and left on the end of a line that points north.
-3. Pick an empty layer. `s`, `5`, `2`, `2` draws the shadow for every hour.
-4. `s`, `5`, `3`, `2` works out which places are in shadow for 2, 3 or more hours, and draws their edge.
+3. Backspace, `5` shows the building as wires, to check the heights.
+4. Pick an empty layer. `s`, `5`, `2`, `2` draws the shadow for every hour, and `1` in place of
+   the last `2` for every half hour, with the half hours dashed.
+5. `s`, `5`, `3`, `2` works out which places are in shadow for 2, 3 or more hours. Press a number
+   for each edge that you want, then `8` and `1`.
+
+| To | Do |
+|---|---|
+| Change the latitude | `s`, `5`, `2`, `4`, `3`, type it, `1`. It takes 25 to 46 degrees, and at 45 and 46 it counts from 9 to 15 o'clock *(the manual says from 41.6)* |
+| Change the season | `s`, `5`, `2`, `4`, then `4` until it says 冬至 for midwinter, 春秋分 for spring and autumn, or 夏至 for midsummer. `1` |
+| Give it a pitched roof | draw two boxes that share the ridge, with one height at the walls and another at the ridge's ends |
+| Try another place | left-click the first building's layer until it's hidden or for looking only, or both throw shadows. Copy the building with its heights, so start the box with the right button |
+
+A new season stays, also for the next drawing. When the program is started again it's midwinter.
+
+We checked the shadows of a shed at 9, 12 and 15 o'clock and the 2 and 3 hour edges with our own
+sums, and they agree.
 
 **Views** (`s`, `8`):
 
