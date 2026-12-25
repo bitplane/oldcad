@@ -11,12 +11,13 @@ On an Acorn a scene has the file type 050 and no ending. Here they are called `.
 | `.bau` | exported for the BAU renderer. Text of the same sort |
 | `-VIEW.draw` | exported as an Acorn Draw file (type aff), seen in that view |
 | `screen/NAME-VIEW.png` | the main window of the program, without its frame. 2 units are one dot, and 0,0,0 is at 215,128 |
+| `screen/NAME-preview.png` | what View, Preview shows, with filled faces. It's 640 by 512, and 2 units are one dot |
 
 Views: `xy` from the front, `yz` from the side, `xz` from above, `iso` isometric, `persp` perspective.
 
 Positions are x,y,z in whole units that have no name. **x goes right, y goes up and z goes away from you.** Turns are in the order of the file, about x, y, z in degrees. The program's own box has the first two the other way round.
 
-Every scene has the four colours Chalk (90,85,80), Rust (70,35,15), Moss (30,55,20) and Slate (35,45,60), in percent, diffuse only and faceted. Nothing is painted unless it says so.
+Every scene but the three of the lampshade has the four colours Chalk (90,85,80), Rust (70,35,15), Moss (30,55,20) and Slate (35,45,60), in percent, diffuse only and faceted. Nothing is painted unless it says so.
 
 "The plane" is -120,-40,30 -90,85,30 65,110,30 140,-25,30.
 
@@ -65,3 +66,34 @@ Every scene has the four colours Chalk (90,85,80), Rust (70,35,15), Moss (30,55,
 | lampdoors | the same spotlight that only lights the box 10,20,30 to 110,120,130 |
 | viewed | the plane, seen by a viewer turned 20 sideways and 30 up, 5000 units away |
 | zoomed | the plane, zoomed to 400 % |
+
+## The lampshade
+
+`lampshade` is a kitchen table with four stools and a lamp over it. `lampshort` and `lampdeep` are two steps on the way to it. Ten units are an inch.
+
+The question was how deep the shade has to be so that nobody at the table looks into the bulb. In `lampshort` the lower line of sight goes under the edge of the shade to the bulb. In `lampdeep` it runs into the shade. The only faces that differ between the two are the 32 of the shade.
+
+Every part is a sweep through 360 degrees. The outlines are x,y before scaling. The stool is an object of its own, and so is the kitchen, which is the table, the stools and the lines or the floor.
+
+| Part | Faces | Outline | Scale | Colour |
+|---|---|---|---|---|
+| shade in `lampshort` | 16 | -400,-150 -150,300 0,300 | 0.2 | Shade 20,80,40 |
+| shade in the other two | 16 | -400,-300 -150,300 0,300 | 0.2 | the same |
+| bulb | 12 | 0,250 -200,150 -250,0 -200,-150 0,-250 | 0.04 | Bulb 100,80,0 |
+| cord | 8 | -100,0 -100,50 -50,50 -50,250 -500,250 -500,300 0,300 | 0.05,1.2,0.05 | Cord 60,60,60 |
+| Stool | 12 | -150,0 -50,50 -50,350 -200,400 -200,450 0,450 | 0.4 | Stools 40,60,100 |
+| table, in Kitchen at 0,-420,0 | 16 | -350,-450 -350,-400 -50,-350 -50,200 -500,250 -500,300 0,300 | 0.4 | Wood 100,60,20 |
+
+The program rounds many of the points towards 0 by 1 or 2 units, so -400 is -399 in the file.
+
+- **Kitchen** also has a Stool at -270,-600,0 270,-600,0 0,-600,-270 and 0,-600,270.
+- **Lines of sight**, in Sight 100,0,0, are planes with two corners at each end: -240,-150,0 to 0,-10,0 and -240,-80,0 to 240,-80,0. They're in Kitchen in `lampshort` and `lampdeep`.
+- **Floor**, in Floor 80,80,80, is a plane in Kitchen in `lampshade`: -700,-600,-500 -700,-600,1500 700,-600,1500 700,-600,-500.
+- **Root**: in `lampshort` and `lampdeep` everything is at 0,0,0, which is the middle of the bulb. In `lampshade` everything was moved up by 130.
+- **Lamp**: none in `lampshort`. At -350,700,-450 in `lampdeep`, and at -350,830,-450 in `lampshade`.
+- **Viewer**: 0,0,-7000 in `lampshort`, 90,-32,-283 in `lampdeep`, 20,18,-4500 in `lampshade`. In `lampdeep` that's the eye of somebody on a stool, so most of the kitchen is behind the viewer or beside it. The file has 328 for -32.
+- **Preview** of `lampdeep` is one flat colour for that reason. With the kitchen deleted it shows the inside of the shade.
+- **Perspective** of `lampdeep`: the program doesn't cut off what's behind the viewer. Those points come out mirrored, and `lampdeep-persp.draw` has numbers of several hundred thousand. In `screen/lampdeep-persp.png` the long lines aren't where those numbers put them, so use only the shade, the bulb and the cord to compare.
+- **Saved again** after opening, each of the three differs only in the zoom, which is -1 in place of 100.
+- **Pictures**: made after opening the saved file in a fresh start of the program.
+- **Left over**: after each colour's name there are a few letters of a longer name that we typed to clear the program's own bytes.
