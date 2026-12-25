@@ -150,5 +150,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   tracers. `.050` is the RISC OS file type, as the names have no ending there.
 - `cycas`: 154 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
   doors and windows, rooms, roofs, stairs, dimensions, patterns and views, most of them in pairs that
-  differ in one thing. The `porch-roof` row is from
-  the film, a small roof in four stages. With EPS and POV-Ray exports. The program gives its files no ending.
+  differ in one thing. The `porch-roof` row is from the film, a small roof in four stages. With EPS
+  and POV-Ray exports. The program gives its files no ending.
+- `pc-dogs`: 46 drawings from PC-DOGS 3.1B for DOS, each also in its text form `.CPS`: lines, arcs,
+  texts, dimensions, hatchings, symbols, views and deleted objects. Nine also as plot files (`.PLT`)
+  and HP-GL (`.HP`). With a symbol file, a parametric file and a DXF. Drawings have no ending.

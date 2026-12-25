@@ -80,6 +80,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
+- [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
