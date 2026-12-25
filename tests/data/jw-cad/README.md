@@ -3,7 +3,7 @@
 We drew all of these for this purpose, in Jw_cad 2.22B for DOS, from 1998. There are no names in them. The letters in them are text, and not strokes.
 
 - `.jwc` is the program's own drawing.
-- `.jwk` is a figure of ours, its kind of symbol file.
+- `.jwk` is a figure, its kind of symbol file.
 - `.dxf` was exported by the program from the same drawing. Its sizes are the real ones, by the scale of group 0.
 - `.plt` is HP-GL, plotted to a file with the A1 plotter settings that come with the program.
 - `screen/` has each drawing as the program showed it after a restart, at 640x480, except `big-screen`. Small texts show as frames there. Some small helper dots are its grid.
@@ -33,3 +33,53 @@ All on an A3 sheet, seen at 640x480, on group 0 and layer 0 in pen 2 (white) and
 | fills | 1:1 | Three outlines that are filled only when plotted, because of their layer names. Box 20,20 to 60,60 on "#p11a-45", box 80,20 to 120,60 on "#h110310", circle 160,40 radius 20 on "#p2" |
 | plan | 1:50 | A garden shed of 6.5 by 4 m with two rooms, the practice piece. Centre lines 110,110 to 240,190 and at x 180. Walls 150 mm thick. A door, three windows, three dimensions (3,500 3,000 4,000) and three texts, on five named layers |
 | big-screen | 1:50 | Lines 20,20 to 100,20 to 100,60. Saved at 800x600, so the numbers in the file are larger |
+| shedplan | 1:100 | A garden shed tried in two places by a vegetable bed, with its shadows. See below |
+
+## shedplan
+
+On an A4 sheet, 297 mm wide, so one unit in the `.jwc` is 297/518 = 0.573359 mm. 10 mm on paper is 1 m. North is up. All of it is in group 0, and the pens are 1 cyan, 2 white, 3 green, 4 yellow and 5 magenta. It has 1225 lines, 33 circles, 1 arc and 47 texts.
+
+| Layer | Pen | What is on it |
+|---|---|---|
+| 0 Yard | 2 | Fence 100,65 to 200,175, with a gap for a gate at x 145 to 155 at the bottom. Lines from the gate up to y 80. North line 90,70 to 90,85, with "真北" (true north) and "0.00000" |
+| 1 Bed | 3 | Box 120,150 to 180,170. 33 circles, radius 2, at x 125, 130 ... 175 and y 155, 160, 165 |
+| 2 Shed 1, hidden | 4 | Boxes 135,120 to 165,130 and 135,130 to 165,140. "2.200" at the four outer corners, and "3.000" at the ends of the ridge, y 130. Those are heights in m |
+| 3 Shade 1, hidden | 5 | Its shadows at 8, 9 ... 16 o'clock at midwinter, 36 degrees north, by the program |
+| 4 Hours 1, hidden | 1 | Lines round the places with 2 and with 3 hours of shade on that day, by the program |
+| 5 Shed 2 | 4 | The same shed turned by 90 degrees. Boxes 140,80 to 150,110 and 150,80 to 160,110, with the ridge at x 150 |
+| 6 Shade 2, hidden | 5 | Its shadows at midwinter |
+| 7 Hours 2, looking only | 1 | Its line for 2 hours |
+| 8 Spring, hidden | 5 | Its shadows on the first day of spring or fall |
+| 9 Sizes | 1, 2 | Upright dimension 4,000 at x 170, from y 110 to 150. The door in pen 2, an arc round 155,80 from 145,80 to 155,70. "Shed and bed" at 165,75 and "1:100" at 165,70 |
+
+- `shedplan.jwc` and `shedplan.dxf` were saved one after the other, with nothing changed between them. Both have both places. The DXF doesn't say which layers are hidden.
+- `shedplan.plt` was plotted with the layers as they are in the drawing, so it has only the second place.
+- `shedplan-both.plt` has layers 2 and 4 shown as well, so both places and their hour lines.
+- `shedplan-both.jwk` is those same layers as a figure, with its base point at 100,65, the fence's left bottom corner. It has 1088 lines, 34 circles and arcs, and 20 texts.
+- `screen/shedplan.png` is the drawing after a restart, zoomed to 70,60 to 232,200. In `screen/shedplan-all.png` every layer is shown.
+- The program read the DXF back with the same number of lines, circles and texts, and placed the figure on an empty sheet.
+
+The shadows by our own sums, in solar time and with no bending of light in the air. A point 3 m high throws its shadow this far east and north, in m, at midwinter at 36 degrees north. With the sun due south at 12, the afternoon is the mirror image:
+
+| Time | East | North |
+|---|---|---|
+| 8 | -17.374 | 12.936 |
+| 9 | -6.690 | 7.252 |
+| 10 | -3.366 | 5.789 |
+| 11 | -1.475 | 5.235 |
+| 12 | 0 | 5.083 |
+
+The program's own noon shadow of the ridge measures 5.082 m.
+
+Hours of shade on the bed on that day, from 8 to 16 o'clock, one minute at a time:
+
+| | x 120 | 135 | 150 | 165 | 180 |
+|---|---|---|---|---|---|
+| First place, y 170 | 2.83 | 3.20 | 3.47 | 3.20 | 2.83 |
+| y 160 | 2.67 | 4.00 | 5.03 | 4.00 | 2.67 |
+| y 150 | 2.27 | 4.00 | 8.00 | 4.00 | 2.27 |
+| Second place, y 170 | 0 | 0 | 0 | 0 | 0 |
+| y 160 | 0.77 | 0.27 | 0.10 | 0.27 | 0.77 |
+| y 150 | 1.50 | 1.53 | 1.50 | 1.53 | 1.50 |
+
+In the first place the whole bed gets more than 2 hours and 84% of it 3 or more. In the second the most is 1.57 hours, and there's none on the first day of spring. By the same sums, the program's points on the lines for 2 hours come to 2.00 on average, and the worst is 0.27 off.

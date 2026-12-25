@@ -63,7 +63,7 @@ It starts in the in/out command, the last one in the left column.
 | Where | On the screen | Meaning | What it does |
 |---|---|---|---|
 | Top line | changes all the time | message bar | asks for the next thing, and lists choices as `1)` `2)` `3)`. Click one or press its number |
-| Top line, left end | `[ESC]` | undo | takes back the last step, **if it's shown** |
+| Top line, left end | `[ESC]` | undo | takes back the last step, **if it's shown**. Only the last: after two lines, more presses left the first one |
 | Top line, right end | `[BS]前項` | back one step | Backspace |
 | Top left, green | 線数, 円･文数 | number of lines, of circles and texts | move the pointer onto it for the grid and other settings, see below |
 | Below that | `Get type [tab]` | take over a type | then left-click a line, and its pen, line type and layer become the current ones |
@@ -84,7 +84,7 @@ The bottom line, from left to right:
 |---|---|---|
 | 電卓 | calculator | Shift-Z |
 | 範囲記憶 | remember this view *(not tried)* | |
-| 前倍率 | previous zoom *(not tried)* | |
+| 前倍率 | previous zoom *(?)* *(not tried)* | |
 | Zoom, 表示倍率 | zoom, and how much it is now | Space, then two corners. Space twice for the whole sheet |
 | 倍率指定 | zoom by a number *(not tried)* | |
 | ｵﾌｾｯﾄ | offset: next position measured from a point | click it. It stays blue while on. Only switched, not used |
@@ -107,7 +107,7 @@ capitals**, so `c` moves and Shift-C copies. Caps Lock has to be off.
 | 8 | 曲線 | curves | r | 面取 | cut or round a corner | R |
 | 9 | 線変更 | change line type, pen or layer | w | ２線 | double line, for walls | W |
 | 10 | 消去 | erase an area | d | 線消 | erase a line or part of it | D |
-| 11 | 円線接 | touching lines and circles | e | ○ | circle, ellipse | E |
+| 11 | 円線接 | touching lines and circles *(?)* | e | ○ | circle, ellipse | E |
 | 12 | 図形 | figures (symbols) | n | （ | arc | N |
 | 13 | 文編集 | edit text | a | 文字 | text | A |
 | 14 | ｵﾌﾟｼｮﾝ | options: doors, shadows, 3D views | s | 寸法 | dimensions | S |
@@ -146,7 +146,7 @@ Move the pointer onto the green counts, and they turn into this:
 | On the screen | Meaning | Choices |
 |---|---|---|
 | 目盛 | grid of dots | off, 1/1, 1/2, 1/3, 1/4 of the spacing. Click 目盛 and press 2 to type the spacing in mm on paper |
-| 軸角 | turned axes | off, on *(not tried)* |
+| 軸角 | turned axes *(?)* | off, on *(not tried)* |
 | 字表示, 枠表示 | show text as letters, or as a frame | click to change |
 
 Move the pointer back into the drawing to close it, as with all these small menus.
@@ -218,7 +218,7 @@ rest, `1` to finish. Click a hole between those two, or right-click a circle. Th
 | 1 | 実行 | do it |
 | 3 | 角度 | angle |
 | 4 | ピッチ | spacing |
-| 5 | １本線, ２, ３, 目地, ﾊﾟﾀｰﾝ | next kind: single, double, triple lines, bricks, small shapes |
+| 5 | １本線, ２, ３, 目地, ﾊﾟﾀｰﾝ | next kind: single, double, triple lines, bricks *(?)*, small shapes |
 | 6 | 線間隔, 寸法 | gap between the double lines, or size of the bricks |
 
 **Text.** `A`, `1`, then the place, the words and Return. F1 to F10 choose the size, from 2 to
@@ -259,6 +259,8 @@ figure later doesn't change the drawing.
 - Save: `n`, `1`, box, `1`, base point, `1`, a name, Return, `1`.
 - Place: `n`, `2`, click it, `1`, then right for the place. Before that, `1` sets how big and `2`
   the angle.
+- Start the box with the right button, or the texts stay behind. Layers for looking only aren't
+  taken.
 - They're `.jwk` files in the folder `ZUKEI_1_`. They keep their real size, whatever the scale.
 
 ## Shadows and 3D views
@@ -314,7 +316,7 @@ All are in `q`, 入出力:
 | 1, 6, 1 | ＤＸＦ 保存 | save as DXF |
 | 1, 6, 2 | ＤＸＦ 読込 | read a DXF |
 | 1, 7 | INDEX | the last 20 drawings |
-| 2, 3 | プロッタ, ﾌｧｲﾙ出力 | plot to a file. Choose `SAMPLE`, which makes HP-GL |
+| 2, 3 | プロッタ, ﾌｧｲﾙ出力 | plot to a file. Choose `SAMPLE`, which makes HP-GL. The last name is still there, so delete it before typing a new one. Then `1`, `1`. Hidden layers aren't plotted |
 | 3 | プリンタ | print on NM, PC-PR or ESC/P printers *(not tried)* |
 | 4 | 自動保存 | save by itself every so many seconds *(not tried)* |
 | 5 | 新規図面 | new drawing |
