@@ -60,8 +60,8 @@ Every scene has the four colours Chalk (90,85,80), Rust (70,35,15), Moss (30,55,
 | placedpaint | the same with Flag in Rust. The plane has no colour of its own, so it's drawn in Rust |
 | nested | Flag at 0,100,0, turned 0,0,30, in an object Arm. Arm in Root at 50,0,-20, turned 0,0,60, in Rust. Flag again in Root at -150,-100,30, in Moss |
 | stools1 | the practice piece. Object Leg: a hexagon, 130 high and 4 across the middle. Object Stool: four Legs at 20,20 from the middle and a seat in Rust, 6 thick, at 130. Four Stools in Root, a bench top at 150 and its front rail down to 126, in Moss. The seats reach 136, so they hit the rail |
-| stools2 | the same after shortening the one Leg to 110.5 and lowering the one seat to 111. All four stools clear the rail by 9. The viewer is at 20 sideways, 25 up, 600 away |
+| stools2 | the same after shortening the one Leg to 110.5 and lowering the one seat to 111. All four stools clear the rail by 9. The viewer is at 20 sideways, 25 up, 6000 units away |
 | lampparallel, lamppoint, lampspot | a lamp at -150,120,-200, aimed at 20,30,40, colour 90,80,70, distance 800, radius 600, beam 12.5 degrees. Only the kind is different |
 | lampdoors | the same spotlight that only lights the box 10,20,30 to 110,120,130 |
-| viewed | the plane, seen by a viewer turned 20 sideways and 30 up, 500 units away |
+| viewed | the plane, seen by a viewer turned 20 sideways and 30 up, 5000 units away |
 | zoomed | the plane, zoomed to 400 % |
