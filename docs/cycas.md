@@ -92,7 +92,7 @@ Texts and dimensions keep their size on paper, so they grow as you zoom out.
 | Room with its area | Room, Area, click inside |
 | Room by corners | Room, Polygon |
 | Choose what it shows | Room, `?`: name, number, area, volume |
-| Chain of dimensions | Dim, `-0 degree`: points, Return, place of the line |
+| Chain of dimensions | Dim, `-0 degree`: place of the line, Return, then the points |
 | Everything along a line | Dim, Auto |
 | Radius, diameter, angle, heights | Dim |
 | Text | Text, `-0 degree`: place, lines, and an empty one to end |
