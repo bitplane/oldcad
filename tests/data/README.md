@@ -107,8 +107,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   the maker's furniture and doors in them are left out.
 - `printcadd-3d`: 25 small drawings from PrintCADD 3-D 1.09 for DOS: faces with and without holes,
   thickness, turned shapes, patterns, line styles, layers, lettering and four windows.
-- `easy-draft`: 17 small drawings from the freeware Easy Draft for DOS: lines, boards with a width,
-  arcs, circles, fills, lettering, named objects, and two framing plans. It has no other format.
+- `easy-draft`: 19 small drawings from the freeware Easy Draft for DOS: lines, boards with a width,
+  arcs, circles, fills, lettering, named objects, and two framing plans. `DW20` is the drawing from
+  the film, a low stage in four frames, and `DW19` is its door. It has no other format.
 - `megacad`: 33 small drawings and two symbols from MegaCAD Lt 1.5 PL for Windows, each with a DXF:
   line styles, pens, layers, hatches, tolerances, texts and symbols. Some show what follows and what
   doesn't when a shape is stretched or scaled. One is also saved as DWG and as a plot.
