@@ -84,7 +84,7 @@ Upright A4 in the standard frame, 210 x 297, unless it says otherwise. The frame
 | `solid-ring` | A ring round X, 25 to the middle of a round section of radius 6 |
 | `solid-draft` | 30 x 20 pulled up by 12, sides opening outwards by 10 degrees |
 | `solid-thin` | 30 x 20 pulled up by 12 as a wall 2 thick, outside the outline |
-| `solid-add-cut` | The plate with a round boss of radius 8 at 15,20, 18 high, and a hole of radius 4 at 45,10 |
+| `solid-add-cut` | The plate with a round boss of radius 8 at 15,20, 18 high above the plate, so that its top is at z = 28, and a hole of radius 4 at 45,10 |
 | `solid-fillet` | The plate, edge at the front above and the upright edge at 60,0 rounded by 3 |
 | `solid-chamfer` | The plate, front upper edge cut by 2 and 4 |
 | `solid-shell` | The plate hollowed out from the top, walls 1.5 |
