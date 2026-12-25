@@ -118,7 +118,7 @@ on the layer of its first point.
 | Put points on a layer | Settings > Change layer |
 | Choose the layer for new points | Settings > Set cur layer |
 | Rename, change line type | Settings > reName layers, linetYpes |
-| Switch parts off | Settings > Layer display *(not tried)* |
+| Switch parts off | Settings > Layer display. What's off in CC-PLOT is left out of the DXF too |
 
 ## Plots
 
@@ -134,7 +134,8 @@ In CC-PLOT:
 Plot > Rotate view turns the plan, and an arrow at the top left shows north. Plot > Dot plot prints
 the points on a dot matrix printer, but no lines.
 
-In the plot view, Page Up and Page Down zoom, the arrow keys move, and Home shows everything.
+In the plot view, Page Up and Page Down zoom, the arrow keys move, and Home shows everything. F10
+keeps the last view, so press Home when new points are outside it.
 Heights and descriptions aren't on the screen. They're only on paper and in the DXF.
 
 ## Files
