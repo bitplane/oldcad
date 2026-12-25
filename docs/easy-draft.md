@@ -26,8 +26,9 @@ After the title comes an empty sheet, 40 feet across. Choose New Drawing before 
 first drawing jumps a foot to the right.
 
 The manual describes questions about the width and the background colour. This version doesn't ask
-them. For a wider sheet, open one of the samples and then choose New Drawing: after the one that is
-100 feet wide, the new sheet was 100 feet wide too.
+them. For another width, open one of the samples and then choose New Drawing. The new sheet is as wide
+as the sample. FRAMING DEMO is 20 feet wide, and 1ST FLOOR PLAN is 100. Save under a new name right
+away, or you'll write over the sample.
 
 ## Commands
 
@@ -136,11 +137,15 @@ kind.
   colour again.
 - **Paint only in the first drawing after starting the program.** After another drawing, a fill can
   vanish and push everything after it out of place, in the file too.
-- **Drawings creep.** Each menu redraws the picture and rounds every line to whole dots, and new
-  lines are measured from there. After 30 lines ours was 16 dots out on the screen. Draw what must
-  fit together in one go, with few menus in between.
+- **Drawings creep.** Each menu redraws the picture and rounds every step to whole dots, and new
+  lines are measured from there. After 30 lines ours was 16 dots out on the screen. Moves on a slope
+  cause it, also with the pen off. Go from line to line only level or upright, and it hardly moves.
 - COPY OBJECT also copies lines of the main drawing that you drew after the object. Copy first, then
-  go on. The copies also land a few dots from where you click.
+  go on.
+- On our 20-foot sheet, copies landed two dots left of the click. Click two dots further right, and
+  they fit side by side.
+- The first line of an object is never a wall or board. It loses its second edge at the next redraw.
+  Click twice in the same place first, so that this line is only a dot.
 - Zooming in on an empty sheet put our drawing far to the right and down. Draw something first.
 - Turned objects grow by up to 2 %.
 - Circles in dotted colours come out solid and white.
