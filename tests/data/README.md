@@ -138,6 +138,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   program as text, `.MBO` compiled, `.RES` the shapes that it made and `.JOB` the settings. Lines,
   curves, surfaces, parts with parameters, dimensions and hatches. The `pantry` jobs are from the
   film, shelves for jars that change with one number, flat and in 3D.
+- `kompas`: 73 files from KOMPAS-3D LT V8 for Windows: 42 flat drawings (`.frw`), 9 sheets (`.cdw`)
+  and 22 solid parts (`.m3d`). The sheets hold views and a section made from a part. Each part is
+  stored as steps, as exact faces and as triangles.
 - `cad-3d`: 35 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
   joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats.
 - `student-cad2`: 23 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
