@@ -209,7 +209,7 @@ leaves out single objects *(not tried)*.
 | ﾊｯﾁﾝｸﾞ2 | hatch that finds outlines and holes in an area |
 | ﾀｲﾘﾝｸﾞ | tile with a part *(not tried)* |
 | 分身生成 | live copies of a group, see below |
-| 実体更新 | update their original *(?)* *(not tried)* |
+| 実体更新 | update the copies after the original was changed |
 | 範囲ｽｹｰﾙ, ｸﾞﾙｰﾌﾟｽｹｰﾙ, 中心固定ｽｹｰﾙ | make an area or group larger, or round a centre *(not tried)* |
 | 面取, 角丸め | cut a corner, round a corner. 伸縮 in the options trims the lines |
 | 図面枠 | sheet, scale and frame |
@@ -302,11 +302,21 @@ number is a plain text, so it **doesn't change** when the drawing is stretched.
 |---|---|---|
 | ｺﾋﾟｰ | plain copy | no |
 | 部品 | part, a file of its own (`.par`). Placed with scale and angle, as one group | no |
-| 分身 | copies of a group in the same drawing, in rows and columns, turned if you like | yes, by the manual |
-| ﾘﾝｸ図 | another drawing, shown in this one with scale and angle | yes, by the manual |
+| 分身 | live copies of a group in the same drawing, in rows and columns, turned if you like | yes, after 実体更新 |
+| ﾘﾝｸ図 | another drawing, shown in this one with scale and angle | yes, when this one is opened |
 | ｵｰﾊﾞｰﾚｲ | another drawing shown over this one | yes, by the manual |
 
 - For a live copy, group the objects first with 属性, ｸﾞﾙｰﾌﾟ化.
+- **After changing the original, use ﾊﾟﾀｰﾝ, 実体更新.** Pick one of the copies with the snap "on a line", near
+  its corner, then draw an area round the original. All its copies change at once. Until then, the changed
+  lines are missing in them.
+- Tick ｸﾞﾙｰﾌﾟ解除しない ("don't ungroup") when you stretch the original. Changing a circle's radius
+  took it out of the group.
+- One live copy can be moved by itself. Its shapes can't be changed, and a new colour did nothing.
+- **Don't delete the original.** Its copies vanish without a word, but stay in the file.
+- A linked drawing that's missing shows as a crossed red box with みつからない ("can't be found").
+- If a linked drawing grows to the left or down, it isn't moved to make room. What was there stays in
+  its place.
 - 縮尺調整 in the link box fits different scales: a 1:50 drawing shows twice as large in a 1:100 one,
   so it has the right size **on paper**. The tick counts for all links on the screen, isn't
   saved, and is on again at the next start.
@@ -317,8 +327,8 @@ There are 256, from 0 to 255. Click the number at the right end of the toolbar t
 ﾚｲﾔ一覧 they get names, and can be hidden, locked, or shown without snapping. Up to 30 groups of layers
 can be switched together in ﾚｲﾔｸﾞﾙｰﾌﾟ一覧.
 
-**Leave layer 255 alone.** The program puts the helper lines of ellipses and curves there, and
-switches it off.
+**Better not draw on layer 255.** Nothing stops you, but the program puts the helper lines of ellipses
+and curves there, and switches it off.
 
 ## Files
 
