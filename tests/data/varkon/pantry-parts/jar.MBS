@@ -1,0 +1,10 @@
+LOCAL GEOMETRY MODULE jar(
+  FLOAT h:=9.25 >"Height with the lid";
+  FLOAT w:=4.5 >"Width";
+  INT color:=3 >"Color";
+  VECTOR at:=vec(0,0,0) >"Where");
+BEGINMODULE
+  csys_1p(#1,"ZERO",vec(0,0,0):BLANK=1);
+  part(#2,drum(h*0.87,w,at),#1:PEN=color);
+  part(#3,drum(h*0.13,w*0.78,at+vec(0,h*0.87,0)),#1:PEN=11);
+ENDMODULE

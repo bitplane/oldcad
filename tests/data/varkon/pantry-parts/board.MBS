@@ -1,0 +1,13 @@
+LOCAL GEOMETRY MODULE board(
+  FLOAT a:=28 >"Along X";
+  FLOAT b:=0.75 >"Up";
+  FLOAT c:=9.25 >"Deep";
+  VECTOR at:=vec(0,0,0) >"Where");
+BEGINMODULE
+  b_plane(#1,at+vec(0,0,0),at+vec(0,b,0),at+vec(a,b,0),at+vec(a,0,0));
+  b_plane(#2,at+vec(0,0,c),at+vec(a,0,c),at+vec(a,b,c),at+vec(0,b,c));
+  b_plane(#3,at+vec(0,0,0),at+vec(a,0,0),at+vec(a,0,c),at+vec(0,0,c));
+  b_plane(#4,at+vec(0,b,0),at+vec(0,b,c),at+vec(a,b,c),at+vec(a,b,0));
+  b_plane(#5,at+vec(0,0,0),at+vec(0,0,c),at+vec(0,b,c),at+vec(0,b,0));
+  b_plane(#6,at+vec(a,0,0),at+vec(a,b,0),at+vec(a,b,c),at+vec(a,0,c));
+ENDMODULE

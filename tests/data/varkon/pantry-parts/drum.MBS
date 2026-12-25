@@ -1,0 +1,20 @@
+LOCAL GEOMETRY MODULE drum(
+  FLOAT h:=8 >"Height";
+  FLOAT w:=4 >"Width";
+  VECTOR at:=vec(0,0,0) >"Where");
+  INT i;
+  VECTOR a,b,p(9);
+BEGINMODULE
+  for i:=1 to 9 do
+    p(i):=at+vec(w/2*cos(45*i-22.5),0,-w/2*sin(45*i-22.5));
+  endfor;
+  for i:=1 to 8 do
+    a:=p(i);
+    b:=p(i+1);
+    b_plane(#1,a,b,b+vec(0,h,0),a+vec(0,h,0));
+  endfor;
+  a:=vec(0,h,0);
+  b_plane(#2,p(1)+a,p(2)+a,p(3)+a,p(4)+a);
+  b_plane(#3,p(4)+a,p(5)+a,p(8)+a,p(1)+a);
+  b_plane(#4,p(5)+a,p(6)+a,p(7)+a,p(8)+a);
+ENDMODULE

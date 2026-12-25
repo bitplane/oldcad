@@ -133,7 +133,7 @@ In the menus it's create, part, add, which should ask for the same things by the
 
 Keep the first three together.
 
-DXF is under create, part, dxf. The 2D export keeps lines, circles and arcs. Text, dimensions and hatches become strokes. The 3D export writes flat faces and nothing else, and doesn't tell you. An imported DXF is a part that's read again on each run, so leave the file where it is.
+DXF is under create, part, dxf. The 2D export keeps lines, circles, arcs and text. Dimensions and hatches become strokes. The 3D export writes flat faces and nothing else, and doesn't tell you. An imported DXF is a part that's read again on each run, so leave the file where it is.
 
 Start with `-r` for **drafting mode**. It has no program, but it can move, mirror, rotate and copy. It keeps its own drawing, in `.RIT`, so a job can have both, and neither sees the other. Of these, only drawing and saving were tried.
 

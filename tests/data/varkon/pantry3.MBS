@@ -1,0 +1,50 @@
+LOCAL DRAWING MODULE pantry(
+INT rows:=3 > "Shelves of beans");
+
+INT i; 
+FLOAT y; 
+FLOAT top; 
+
+BEGINMODULE
+
+  lin_free(#1,vec(-6, 75), vec(34, 75));
+  y:=0;
+
+  FOR i := 1 TO 14 DO 
+
+    IF y + 0.75 <= 75 THEN 
+      lin_free(#2,vec(0, y), vec(28, y));
+      lin_free(#3,vec(0, y + 0.75), vec(28, y + 0.75));
+      top:=y + 0.75;
+    ENDIF;
+
+
+    IF i <= rows THEN 
+      y:=y + 11.5;
+    ELSE 
+      y:=y + 6;
+    ENDIF;
+
+  ENDFOR;
+
+  lin_free(#4,vec(0, 0), vec(0, top));
+  lin_free(#5,vec(28, 0), vec(28, top));
+  lin_free(#6,vec(-0.75, 0), vec(-0.75, top));
+  lin_free(#7,vec(28.75, 0), vec(28.75, top));
+  lin_free(#8,vec(-0.75, 0), vec(28.75, 0));
+  lin_free(#9,vec(-0.75, top), vec(28.75, top));
+  set(DNDIG=2);
+  set(DTSIZ=2);
+  set(DASIZ=1);
+  set(TSIZE=2);
+  set(PEN=4);
+  ldim(#10,startp(#7), endp(#7), vec(39.978618421053,30.678947368421), 1);
+  ldim(#11,startp(#3), startp(#2.2), vec(-7.9327680112166,1.4763157894737), 1
+    );
+  ldim(#12,startp(#3.6), startp(#2.7), vec(-7.9327680112166,65.103947368421)
+    , 1);
+  ldim(#13,startp(#3), endp(#3), vec(9.1, -5), 0);
+  ldim(#14,endp(#5), endp(#1), vec(39.978618421053,77.147368421053), 1);
+  text(#15,vec(0, 76.3), 0, "Beam");
+
+ENDMODULE

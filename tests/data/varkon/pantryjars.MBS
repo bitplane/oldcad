@@ -1,0 +1,56 @@
+LOCAL GEOMETRY MODULE unit(
+INT rows:=4 > "Shelves of beans";
+FLOAT tall:=9.5 > "Height of a bean jar";
+FLOAT small:=4.0 > "Height of a jam jar");
+
+INT i; 
+INT k; 
+FLOAT y; 
+FLOAT next; 
+FLOAT top; 
+
+BEGINMODULE
+
+  csys_1p(#10,"ZERO", vec(0, 0, 0):BLANK=1);
+  part(#6,board(38, 4, 15, vec(-5, 75, -3)),#10:PEN=8);
+  y:=0;
+
+  FOR i := 1 TO 20 DO 
+    next:=y + small + 2;
+
+    IF i <= rows THEN 
+      next:=y + tall + 2;
+    ENDIF;
+
+
+    IF y + 0.75 <= 75 THEN 
+      part(#1,board(28, 0.75, 11.25, vec(0, y, 0)),#10:PEN=10);
+      top:=y + 0.75;
+
+      IF next + 0.75 <= 75 THEN 
+
+        IF i <= rows THEN 
+
+          FOR k := 1 TO 6 DO 
+            part(#2,jar(tall, 4.4, 3, vec(4.6*k - 2.1, y + 0.75, 8.5)),#10);
+          ENDFOR;
+
+        ELSE 
+
+          FOR k := 1 TO 8 DO 
+            part(#3,jar(small, 3, 5, vec(3.45*k - 1.525, y + 0.75, 9)),#10);
+          ENDFOR;
+
+        ENDIF;
+
+      ENDIF;
+
+    ENDIF;
+
+    y:=next;
+  ENDFOR;
+
+  part(#4,board(0.75, top, 11.25, vec(-0.75, 0, 0)),#10:PEN=10);
+  part(#5,board(0.75, top, 11.25, vec(28, 0, 0)),#10:PEN=10);
+
+ENDMODULE
