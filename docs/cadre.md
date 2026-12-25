@@ -19,7 +19,7 @@ It's shareware for evaluation, and may be passed on whole and unchanged. In 1996
 and businesses had to buy one within 30 days. Without a licence there's no DXF, no unit converter and
 no tool for working out sections. The rest works, with saving and printing.
 
-Each start tells you how many times you've evaluated it. Nothing had changed after 18.
+Each start tells you how many times you've evaluated it. Nothing had changed after 19.
 
 ## Starting it
 
@@ -117,7 +117,9 @@ solid bar. Then compare that with what the material can take.
 ## Vibration
 
 Choose Dynamic, or change to it with Edit, Operation. Instead of loads, give each node a mass and tick
-the directions in which it can move. The mass can also have moments of inertia, and a centre away from
+the directions in which it can move.
+**Tick X, Y and Z.** If the model had a load before, only the load's direction is ticked, and the other
+swings are left out without a word. The mass can also have moments of inertia, and a centre away from
 the node.
 
 Solve, Vibrations asks how many modes to keep. The panel at the left shows the frequency in cycles per
@@ -173,8 +175,10 @@ Tools can sort and renumber the nodes. Merge joins two models *(not tried)*.
 - Screen Edit throws away the results. Solve again.
 - A beam without stiffness gives "Division by zero in solver".
 - The Save window doesn't take a folder in the name. Double-click the folder first.
+- After Ctrl+T and back, the picture is squashed.
 - Check the centre of a mass again with Edit, Mass. It went back to the node once.
-- In Wine 11, CADRE often crashed when a file window opened. That's Wine's fault. Save early.
+- In Wine 11, CADRE often crashed when a file window opened. That's Wine's fault. A 32-bit Wine 9.0
+  had no trouble. With Wine 11, save early.
   Two ways to open a model don't need that window: the command line, and its name at the bottom of the
   File menu.
 
