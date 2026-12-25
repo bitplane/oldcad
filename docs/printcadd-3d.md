@@ -8,8 +8,9 @@ doesn't read them yet.
 These notes are from using version 1.09, from July 1992, in DOSBox-X. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
-**Before you draw anything, do step 4 below. As it comes, the program deletes your drawing when you
-quit, even if you tell it to save.**
+**If you turn on `Optimise`, give it a folder of its own.** With the folder it suggests, the program
+deletes your drawing when you quit, even if you tell it to save. As it comes, `Optimise` is off, and
+nothing gets lost.
 
 ## Getting it
 
@@ -25,11 +26,14 @@ the start, and any key closes it. Copies may be passed on unchanged.
 
 1. Unpack `PRCSHARE.EXE` and `HELP.EXE` into a folder such as `C:\PC3D`. We used 7-Zip. They should also
    unpack themselves when they're run *(not tried)*.
-2. Make another folder for your drawings, such as `C:\DRAW`.
-3. Type `PRCAD`. The first time, it asks for the screen. Choose `Vga 640x480`. Press a key at the
+2. Type `PRCAD`. The first time, it asks for the screen. Choose `Vga 640x480`. Press a key at the
    title pages.
-4. Choose `System`, `Directry`, `Drawing`, and type `C:\DRAW`. Leave `Optimise` where it is. The
-   two **must be different folders**.
+3. As it comes, the program writes every line straight into your drawing, and there's no undo. If you
+   want to be able to quit without keeping your changes, make a folder such as `C:\COPY`. Then choose
+   `System`, `Directry`, `Optimise`, and type `C:\COPY`. Typing a folder there turns it on, and so does
+   Return on the folder it suggests. Deleting `PRCAD.DEF` turns it off again, and loses the other
+   settings too.
+4. Leave `Drawing` where it is, or the names of your layers get lost, see below.
 
 The settings are kept in `PRCAD.DEF`.
 
@@ -135,14 +139,15 @@ got the same pictures right. The hidden picture isn't saved. It's gone at the ne
 
 ## Files
 
-**Saving.** There's no save command. The program works on a copy in the `Optimise` folder and writes
-every line to it. `File`, `Quit` asks "Save Current Edits?". Yes puts the copy in place of your
-drawing. No leaves your drawing as it was.
+**Saving.** There's no save command. Every line is written to the drawing at once, and `File`, `Quit`
+asks nothing about saving. With `Optimise` on, the program works on a copy in that folder, and
+`Quit` asks "Save Current Edits?". Yes puts the copy in place of your drawing. No leaves your drawing
+as it was.
 
-**Layers get lost.** The `.LYR` is written beside the drawing, but `File`, `Load` looks for it in the
-`Optimise` folder. Without it, all layers are shown and there's one name, "No name". Copy the `.LYR`
-from your drawing folder to `C:\PC3D` before you load. That brought back the names and the hidden
-layer.
+**Layers get lost** if `Drawing` is set to another folder. The `.LYR` is written beside the drawing,
+but `File`, `Load` looks for it in the program's own folder. Without it, all layers are shown and
+there's one name, "No name". Copy the `.LYR` from your drawing folder to `C:\PC3D` before you load.
+That brought back the names and the hidden layer.
 
 **Parts.** A part is a font of two characters:
 
@@ -163,8 +168,14 @@ lines are plotted, also the hidden ones.
 
 ## Traps
 
-- **With the drawing folder and the `Optimise` folder the same, which is how it comes, both answers
-  to "Save Current Edits?" delete the drawing.** That goes for drawings you had saved before, too.
+- **With `Optimise` on, and in the same folder as the drawing, both answers to "Save Current Edits?"
+  delete the drawing.** That goes for drawings you had saved before, too.
+- `3ptArc` through three points that stand upright, with the same x, went wrong: the file had dots of
+  the screen in it. Draw it with `ptRadcirc` in a front or side view, with the axes set to the view.
+- `Thickness` goes along your own axes, not the drawing's. After you set the axes to the front view, a
+  flat rectangle gets thicker towards you, not up.
+- `Truesort` can draw a hidden face over one in front of it, when there are many. We saw the edges of a
+  slab's bottom through its top.
 - `File`, `Create` with the name of an old drawing replaces it without asking.
 - Letters and dimensions are only lines afterwards. A dimension doesn't change with the shape.
 - User patterns are in `PRCAD.DEF`, not in the drawing. Another copy of the program shows its own.
