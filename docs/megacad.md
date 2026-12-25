@@ -29,12 +29,15 @@ It's on the CD of the Polish magazine Chip, June 1999, which is
 [at DiscMaster](https://discmaster.textfiles.com/browse/23109). It's inside
 `chip-cd_1999_06.zip`, in the folder `06/software/pelne/MEGACAD`, about 10 MB.
 
-It's a full version, given away for the fifth birthday of the Polish dealer. It never asked
-for a key or a dongle. The licence comes as a drawing, `PRT\LICENCJA.PRT`, and says that:
+It's a full version, given away for the fifth birthday of the Polish dealer. Using it for work
+needed a paid registration, and that ended in 2000. It never asked for a key or a dongle.
 
-- you get the right to use it, and don't own it
-- using it for work needed a paid registration, which was open until 2000
+The licence comes as a drawing, `PRT\LICENCJA.PRT`. It's a contract with blanks for the paid
+registration, and says that:
+
+- you get the right to use the program, and don't own it
 - there's no liability
+- the right to use it for work has no time limit, and doesn't include help by telephone
 
 ## Starting it
 
