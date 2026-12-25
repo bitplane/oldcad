@@ -83,7 +83,7 @@ The line under the title shows the position (X, Y), and below it the same in scr
 right it has the size of the last shape (Dl for its length, Dx, Dy) and the distance from there to
 the pointer (dl, dx, dy).
 
-- **Stellen > Raster** snaps to a grid. Type the step and switch it on. There's no typing of
+- **Stellen > Raster** snaps to a grid. Type the step, in the unit that's shown, and switch it on. There's no typing of
   positions, so this is the only way to exact sizes. It has to be set again for each drawing.
 - **Stellen > Hilfslinie** shows dotted guide lines.
 - **Stellen > Maßstab** has 1/1, 1/10 and 1/100, and **Einheit** has mm, cm, m and km. They only
@@ -142,10 +142,12 @@ these)*.
 
 | To | Zoom menu |
 |---|---|
-| See a part | Teil, then click where the upper left corner of the view should be. It goes to factor 1 |
-| See the whole width of the sheet | Seite |
+| See the whole width of the sheet | Seite. A new drawing opens like this |
+| Choose how close you are | Faktor, 0.2 to 3. **The smaller the number, the closer**. With cm at 1/100, the window is 2.5 m wide at 0.4, 6.2 m at 1, and 18.5 m at 3 |
+| Go close to one place | Faktor first, then Seite, then Teil, and click where the upper left corner should be. Teil only works from Seite, and goes to the last factor |
 | Go back | letzten |
-| A set factor | Faktor, 0.2 to 3. A new drawing opens with the whole width |
+
+After a change, Faktor stays at the same upper left corner. To get back to the corner of the sheet, choose Seite and Teil and click there.
 
 The screen isn't always cleaned up after a change. Seite draws it again.
 
@@ -177,8 +179,13 @@ Drawings from before version 3.0 have to be changed by `WANDEL3.PRG` first *(not
   of an arc is that of the whole circle. A small shape inside an older big one can't be picked by
   clicking, and clicking again doesn't help. So draw the small things first, make them macros, and
   draw walls, frames and doors last.
+- A macro is only picked over one of its parts, not in the gaps between them.
 - Clicking in a box can also mark something in the drawing behind it. Look before you change a
   setting.
+- **Don't use a fine grid zoomed out.** When a step of the grid is only one dot on the screen, the
+  corner you start from creeps away for as long as you hold the button. At Faktor 3 with 3 cm it
+  went 12 cm after a moment, and 39 cm after two seconds. With 15 cm, five dots, it was exact.
+- Hidden macros still catch clicks, and nothing on the screen shows it. Delete what's in the way.
 - With nothing marked, Erstellen makes an empty macro, without a word. Look at the marks first.
 - **Opening a fifth drawing crashes the program**, and what wasn't saved is lost.
 - Settings change what's marked. The last shape stays marked, so click an empty place before you set
