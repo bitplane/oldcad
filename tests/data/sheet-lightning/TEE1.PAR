@@ -1,0 +1,20 @@
+Title:
+
+Group:ELEMENT Element:1
+Field:Diameter
+Field:Length
+
+Group:ELEMENT Element:2
+Field:Diameter
+Field:Length
+
+Group:RELATIVE Element:1 Element:2
+Field:Relation
+Field:Distance1
+Field:Distance2
+Field:Nearest C2
+
+Group:RELATIVE Element:2 Element:1
+Field:Relation
+Field:Nearest C1
+Field:Nearest C2

@@ -1,0 +1,7 @@
+Title:Branch pipe
+
+Group:ELEMENT Element:2
+Field:Diameter
+
+Group:RELATIVE Element:1 Element:2
+Field:Distance1
