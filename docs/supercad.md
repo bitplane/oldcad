@@ -107,8 +107,8 @@ To make one:
 4. Click S1, and click a place on the page of symbols.
 5. The right button takes you back.
 
-To use it: click S1, then the symbol. It lands in the drawing where it stood on its page, and it's
-marked. Click it, move, click again. Then turn or mirror it with the buttons.
+To use it: click S1, then the symbol. It lands in the drawing with its middle where you
+clicked, and it's marked. Click it, move, click again. Then turn or mirror it with the buttons.
 
 Bigger goes from 1 to 1.2 and 1.4, smaller to 0.9 and 0.8. Words in a symbol stay readable when it's
 mirrored, and keep their size.
@@ -157,6 +157,9 @@ though the box shows the top of the disk.
   grey. Save each layer and each symbol file by itself, or keep to one symbol file from the start.
 - **The fill runs out through a gap.** If the outline isn't quite closed, the whole sheet gets the
   pattern. Zoom in to close corners, and draw outlines as one chain.
+- **A dashed outline doesn't hold a fill.** It runs out between the dashes.
+- A fill can change when you zoom. It goes by the dots on the screen, so a gap that's too small to see holds in the normal
+  view and leaks when you zoom in.
 - The fill is only kept as a point. It's done again with every redraw, from what was drawn before it. So
   when you delete a line of the outline, the pattern gets out and fills the sheet.
 - A layer opened without its symbol file has no symbols, and no message says so. Load the symbol file with
@@ -169,6 +172,10 @@ though the box shows the top of the disk.
   program here, under EmuTOS with an emulated printer.
 - With EmuTOS on a folder as hard disk, files were only found after we had renamed the three folders
   with a dot at the end, `ZEICHN.` and so on.
+
+- Zoomed in, a drawing with fills in dashed outlines hung the program here.
+- The copy button puts the copy seven and a half dots off. In the normal view you can't move it back to exact sizes,
+  because a step there is a whole dot. Mark in the normal view, zoom in once, and copy there. The mark stays.
 
 ## What it's good at
 
