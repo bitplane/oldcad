@@ -95,7 +95,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `pv-elite`: a still's column and 33 smaller tanks, towers and boilers from the PV Elite demo for
   DOS, each with the program's own picture. They are test drawings and no designs: the demo
   calculates with fixed numbers.
-- `cc-surveyor`: 17 surveys of invented land from CC-SURVeyor 4 for DOS: lots, curves, layers and line
-  types, each with its DXF and plots, and exact positions for every point.
+- `cc-surveyor`: a field divided in two halves by a fence, and 17 smaller surveys, from CC-SURVeyor 4
+  for DOS: lots, curves, layers and line types, each with its DXF and plots, and exact positions for
+  every point. The land is invented.
 - `jw-cad`: 18 small drawings and a figure from Jw_cad 2.22B for DOS: line types, arcs, texts, layers
   and groups, several scales on one sheet, and heights for shadows. With DXF and plots.
