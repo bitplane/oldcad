@@ -1,0 +1,14 @@
+LOCAL DRAWING MODULE fillet();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(100,20));
+  lin_free(#2,vec(20,0),vec(30,80));
+  arc_fil(#3,#1,#2,12,2);
+  arc_fil(#4,#1,#2,8,1);
+  lin_offs(#5,#1,15);
+  lin_perp(#6,vec(70,40),#1,25);
+  lin_ang(#7,vec(60,50),35,40);
+  arc_1pos(#8,vec(130,60),15);
+  arc_1pos(#9,vec(180,40),25);
+  lin_tan1(#10,vec(110,10),#8,1);
+  lin_tan2(#11,#8,#9,1);
+ENDMODULE

@@ -1,0 +1,11 @@
+LOCAL DRAWING MODULE arcs();
+BEGINMODULE
+  arc_1pos(#1,vec(40,30),25);
+  arc_1pos(#2,vec(110,30),25,20,140);
+  arc_1pos(#3,vec(110,30),18,-50,75);
+  arc_2pos(#4,vec(150,10),vec(180,20),20);
+  arc_2pos(#5,vec(150,40),vec(180,50),-20);
+  arc_3pos(#6,vec(10,80),vec(30,95),vec(60,85));
+  arc_offs(#7,#2,7);
+  arc_1pos(#8,vec(90,80),12,300,390:PEN=2,LEVEL=4);
+ENDMODULE

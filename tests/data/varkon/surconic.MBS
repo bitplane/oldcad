@@ -1,0 +1,10 @@
+LOCAL GEOMETRY MODULE surconic();
+BEGINMODULE
+  cur_spline(#1,"FREE",vec(0,0,0),,vec(100,0,0));
+  cur_spline(#2,"FREE",vec(0,0,30),,vec(50,0,45),,vec(100,0,20));
+  cur_spline(#3,"FREE",vec(0,30,30),,vec(100,25,40));
+  cur_spline(#4,"FREE",vec(0,45,0),,vec(100,30,0));
+  cur_spline(#5,"FREE",vec(0,45,20),,vec(100,30,20));
+  cur_spline(#6,"FREE",vec(0,0.4,0),,vec(100,0.6,0):BLANK=1);
+  sur_conic(#7,#1,#2,#3,"P",#6,#4,#5);
+ENDMODULE

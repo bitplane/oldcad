@@ -1,0 +1,9 @@
+LOCAL GEOMETRY MODULE pair(
+  FLOAT gap:=60 >"Gap";
+  VECTOR at:=vec(0,0,0) >"Where");
+BEGINMODULE
+  csys_1p(#1,"LEFT",at);
+  csys_1p(#2,"RIGHT",at+vec(gap,0,0),0,0,10);
+  part(#3,post(90,15,"Ash",1),#1);
+  part(#4,post(70,12,"Elm",3),#2:PEN=2);
+ENDMODULE

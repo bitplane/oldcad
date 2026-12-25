@@ -1,0 +1,6 @@
+LOCAL GEOMETRY MODULE surfac();
+BEGINMODULE
+  cur_spline(#1,"PROJ",vec(10,10),,vec(40,30),,vec(80,15));
+  sur_cyl(#2,#1,50);
+  sur_approx(#3,#2,"FAC_SUR",1,3,2);
+ENDMODULE

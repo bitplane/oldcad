@@ -1,0 +1,9 @@
+LOCAL GEOMETRY MODULE lines();
+BEGINMODULE
+  lin_free(#1,vec(10,20,0),vec(90,60,30));
+  lin_free(#2,vec(10,20,0),vec(90,20,0):PEN=5);
+  lin_free(#3,vec(10,70,0),vec(90,70,0):LFONT=1);
+  lin_free(#4,vec(10,80,0),vec(90,80,0):LFONT=2,LDASHL=12);
+  lin_free(#5,vec(10,90,0),vec(70,90,0):LEVEL=7);
+  poi_free(#6,vec(5,5,5));
+ENDMODULE

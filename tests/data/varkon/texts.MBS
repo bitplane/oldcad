@@ -1,0 +1,13 @@
+LOCAL DRAWING MODULE texts();
+BEGINMODULE
+  text(#1,vec(10,10),0,"Gate");
+  text(#2,vec(10,30),0,"Gate":TSIZE=10);
+  text(#3,vec(10,50),30,"Post 12");
+  text(#4,vec(60,10),0,"Gate":TWIDTH=100);
+  text(#5,vec(60,30),0,"Gate":TSLANT=0);
+  text(#6,vec(60,50),0,"Gate":TSLANT=60,PEN=3);
+  text(#7,vec(100,10),-90,"Hinge":TSIZE=7);
+  text(#8,vec(100,50),0,"Hinge":TFONT=1);
+  text(#9,vec(10,80),0,"a%c13b");
+  text(#10,vec(60,80),0,"-0.5 mm");
+ENDMODULE

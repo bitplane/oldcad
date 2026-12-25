@@ -1,0 +1,8 @@
+LOCAL DRAWING MODULE dimset();
+BEGINMODULE
+  ldim(#1,vec(10,10),vec(77.125,10),vec(40,25),0);
+  ldim(#2,vec(10,40),vec(77.125,40),vec(40,55),0:DNDIG=2);
+  ldim(#3,vec(10,70),vec(77.125,70),vec(40,85),0:DTSIZ=9,DASIZ=3);
+  ldim(#4,vec(10,100),vec(77.125,100),vec(40,115),0:DAUTO=0,PEN=4);
+  ldim(#5,vec(77.125,130),vec(10,130),vec(40,145),0);
+ENDMODULE

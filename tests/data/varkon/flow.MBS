@@ -1,0 +1,26 @@
+LOCAL DRAWING MODULE flow(
+  FLOAT len:=95.5 >"Length";
+  INT n:=4 >"Steps");
+  CONSTANT INT few=3;
+  CONSTANT FLOAT gap=12.5;
+  CONSTANT STRING who="Gate";
+  VECTOR p;
+  REF r;
+  INT i;
+BEGINMODULE
+  p:=vec(-10,len/2+(3-1)*2.0**2);
+  if n>few and len>=20 or n=1 then
+    lin_free(#1,p,vec(p.x+len,p.y));
+  elif not (n=2) then
+    lin_free(#2,p,vec(len,0));
+  else
+    text(#3,p,0,who);
+  endif;
+  for i:=n to 1 step -1 do
+    if i=2 then goto skip; endif;
+    poi_free(#4,vec(i*gap,-(i-1)*5.0));
+skip: ;
+  endfor;
+  r:=#4.2;
+  lin_free(#5,on(r),on(#1,1):LEVEL=n+1);
+ENDMODULE

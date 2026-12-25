@@ -1,0 +1,15 @@
+LOCAL DRAWING MODULE dims();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(110,50));
+  lin_free(#2,vec(10,10),vec(90,-20));
+  arc_1pos(#3,vec(160,30),20);
+  arc_1pos(#4,vec(210,30),20,30,200);
+  ldim(#5,vec(10,10),vec(110,50),vec(60,80),0);
+  ldim(#6,vec(10,10),vec(110,50),vec(130,30),1);
+  ldim(#7,vec(10,10),vec(110,50),vec(50,45),2);
+  cdim(#8,#3,vec(160,65),0);
+  cdim(#9,#3,vec(185,40),1);
+  cdim(#10,#3,vec(150,20),2);
+  rdim(#11,#4,vec(235,45),vec(250,45));
+  adim(#12,#2,#1,vec(70,12),1);
+ENDMODULE

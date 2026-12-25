@@ -1,0 +1,12 @@
+LOCAL GEOMETRY MODULE block();
+BEGINMODULE
+  b_plane(#1,vec(0,0,0),vec(0,40,0),vec(60,40,0),vec(60,0,0):PEN=4);
+  b_plane(#2,vec(0,0,30),vec(60,0,30),vec(60,40,30),vec(0,40,30):PEN=4);
+  b_plane(#3,vec(0,0,0),vec(60,0,0),vec(60,0,30),vec(0,0,30):PEN=4);
+  b_plane(#4,vec(60,0,0),vec(60,40,0),vec(60,40,30),vec(60,0,30):PEN=3);
+  b_plane(#5,vec(60,40,0),vec(0,40,0),vec(0,40,30),vec(60,40,30):PEN=4);
+  b_plane(#6,vec(0,40,0),vec(0,0,0),vec(0,0,30),vec(0,40,30):PEN=4);
+  arc_1pos(#7,vec(20,60,0),12);
+  sur_cyl(#8,#7,45:PEN=2);
+  lin_free(#9,vec(-20,20,15),vec(90,20,15):PEN=2);
+ENDMODULE

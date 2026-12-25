@@ -1,0 +1,13 @@
+LOCAL DRAWING MODULE curves2();
+BEGINMODULE
+  cur_spline(#1,"FREE",vec(10,10),,vec(40,45),,vec(70,20),,vec(120,60));
+  cur_spline(#2,"PROJ",vec(10,60),vec(10,40),vec(40,90),,vec(90,70),vec(30,-20));
+  cur_conic(#3,"PROJ",vec(130,10),vec(130,60),0.4,vec(190,30),vec(190,0));
+  lin_free(#5,vec(10,110),vec(50,110));
+  arc_1pos(#6,vec(50,125),15,-90,0);
+  lin_free(#7,vec(65,125),vec(65,150));
+  cur_comp(#8,#5,#6,#7:PEN=2);
+  cur_offs(#11,#8,6);
+  cur_trim(#9,#2,0.5,1.5:PEN=3,CFONT=1);
+  cur_conic(#10,"PROJ",vec(130,80),vec(140,130),vec(155,110),vec(180,80),vec(170,20));
+ENDMODULE

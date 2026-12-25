@@ -1,0 +1,8 @@
+LOCAL DRAWING MODULE loop();
+INT i;
+BEGINMODULE
+  for i:=1 to 4 do
+  lin_free(#1,vec(10*i,0),vec(10*i+5,20*i));
+  arc_1pos(#2,vec(12*i,-15),3+i);
+  endfor;
+ENDMODULE

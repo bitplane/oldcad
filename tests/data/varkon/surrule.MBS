@@ -1,0 +1,6 @@
+LOCAL GEOMETRY MODULE surrule();
+BEGINMODULE
+  cur_spline(#1,"FREE",vec(0,0,0),,vec(30,10,20),,vec(80,0,5));
+  cur_spline(#2,"FREE",vec(0,60,10),,vec(50,70,-10),,vec(90,50,30));
+  sur_ruled(#3,#1,#2);
+ENDMODULE

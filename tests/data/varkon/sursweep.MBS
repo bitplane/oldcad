@@ -1,0 +1,6 @@
+LOCAL GEOMETRY MODULE sursweep();
+BEGINMODULE
+  arc_1pos(#1,vec(0,0),8,0,180);
+  cur_spline(#2,"FREE",vec(0,0,0),,vec(30,20,40),,vec(90,40,50));
+  sur_sweep(#3,#1,#2);
+ENDMODULE

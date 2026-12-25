@@ -1,0 +1,10 @@
+LOCAL DRAWING MODULE fonts2();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(110,20));
+  lin_free(#2,vec(10,20),vec(110,30):LFONT=1);
+  lin_free(#3,vec(10,30),vec(110,40):LFONT=2);
+  lin_free(#4,vec(10,40),vec(110,50):LFONT=1,LDASHL=12);
+  lin_free(#5,vec(10,50),vec(110,60):LFONT=2,LDASHL=12);
+  arc_1pos(#6,vec(150,30),20,0,200:AFONT=1);
+  arc_1pos(#7,vec(150,30),14,0,200:AFONT=2,ADASHL=7);
+ENDMODULE

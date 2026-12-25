@@ -1,0 +1,5 @@
+LOCAL GEOMETRY MODULE curve3();
+BEGINMODULE
+  cur_spline(#1,"FREE",vec(10,10,0),,vec(40,45,30),,vec(70,20,50),,vec(120,60,10));
+  cur_spline(#2,"PROJ",vec(10,10,0),,vec(40,45,30),,vec(70,20,50),,vec(120,60,10):PEN=2);
+ENDMODULE

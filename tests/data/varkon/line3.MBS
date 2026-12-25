@@ -1,0 +1,13 @@
+! a comment here
+LOCAL GEOMETRY MODULE line3(
+  FLOAT w:=80 >"Width";
+  INT n:=3 >"How many");
+  INT i; FLOAT d;
+BEGINMODULE
+! another comment
+  d:=w/n;
+  lin_free(#1,vec(10,20),vec(10+w,60,30):PEN=2);
+  for i:=1 to n do
+    poi_free(#2,vec(10+d*i,10));
+  endfor;
+ENDMODULE

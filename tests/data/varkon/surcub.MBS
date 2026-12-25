@@ -1,0 +1,6 @@
+LOCAL GEOMETRY MODULE surcub();
+BEGINMODULE
+  cur_spline(#1,"PROJ",vec(10,10),,vec(40,30),,vec(80,15));
+  sur_cyl(#2,#1,50);
+  sur_approx(#3,#2,"CUB_SUR",1,2,2);
+ENDMODULE

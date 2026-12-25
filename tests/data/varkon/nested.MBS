@@ -1,0 +1,8 @@
+LOCAL GEOMETRY MODULE nested();
+BEGINMODULE
+  csys_1p(#1,"HERE",vec(10,5,0),0,0,-15);
+  part(#2,pair(70,vec(20,10,0)),#1);
+  csys_1p(#3,"THERE",vec(150,40,0));
+  part(#4,pair(40,vec(0,0,30)),#3);
+  lin_free(#5,vec(0,0,0),on(#2#3#2,1):PEN=3);
+ENDMODULE

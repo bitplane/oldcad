@@ -1,0 +1,19 @@
+LOCAL DRAWING MODULE pens();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(70,12):PEN=0);
+  lin_free(#2,vec(10,16),vec(75,18):PEN=1);
+  lin_free(#3,vec(10,22),vec(80,24):PEN=2);
+  lin_free(#4,vec(10,28),vec(85,30):PEN=3);
+  lin_free(#5,vec(10,34),vec(90,36):PEN=4);
+  lin_free(#6,vec(10,40),vec(95,42):PEN=5);
+  lin_free(#7,vec(10,46),vec(100,48):PEN=6);
+  lin_free(#8,vec(10,52),vec(105,54):PEN=7);
+  lin_free(#9,vec(10,58),vec(110,60):PEN=8);
+  lin_free(#10,vec(10,64),vec(115,66):PEN=9);
+  lin_free(#11,vec(10,70),vec(120,72):PEN=10);
+  lin_free(#12,vec(10,76),vec(125,78):PEN=11);
+  lin_free(#13,vec(10,82),vec(130,84):PEN=12);
+  lin_free(#14,vec(10,88),vec(135,90):PEN=13);
+  lin_free(#15,vec(10,94),vec(140,96):PEN=14);
+  lin_free(#16,vec(10,100),vec(145,102):PEN=15);
+ENDMODULE

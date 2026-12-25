@@ -1,0 +1,5 @@
+LOCAL GEOMETRY MODULE part1h();
+BEGINMODULE
+  csys_1p(#1,"HERE",vec(30,10,0),0,0,20);
+  part(#2,post(130,20,"Oak",2),#1);
+ENDMODULE

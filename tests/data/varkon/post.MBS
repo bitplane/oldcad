@@ -1,0 +1,15 @@
+LOCAL GEOMETRY MODULE post(
+  FLOAT h:=100 >"Height";
+  FLOAT w:=20 >"Width";
+  STRING name*12:="Oak" >"Wood";
+  INT n:=2 >"Holes");
+  INT i;
+BEGINMODULE
+  lin_free(#1,vec(0,0,0),vec(w,0,0));
+  lin_free(#2,vec(w,0,0),vec(w,h,0));
+  lin_free(#3,vec(w,h,0),vec(0,h-w/2,0));
+  lin_free(#4,vec(0,h-w/2,0),vec(0,0,0));
+  for i:=1 to n do
+    arc_1pos(#5,vec(w/2,h*i/(n+1)),w/8);
+  endfor;
+ENDMODULE

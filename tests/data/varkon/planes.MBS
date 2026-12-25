@@ -1,0 +1,5 @@
+LOCAL GEOMETRY MODULE planes();
+BEGINMODULE
+  b_plane(#1,vec(0,0,0),vec(80,0,0),vec(80,40,0),vec(0,50,0));
+  b_plane(#2,vec(0,0,30),vec(60,0,40),vec(60,0,40),vec(0,50,35):PEN=2);
+ENDMODULE

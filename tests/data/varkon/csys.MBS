@@ -1,0 +1,16 @@
+LOCAL GEOMETRY MODULE csys();
+BEGINMODULE
+  csys_1p(#1,"MOVED",vec(100,20,10));
+  csys_1p(#2,"TURNX",vec(0,60,0),30);
+  csys_1p(#3,"TURNY",vec(0,120,0),0,30);
+  csys_1p(#4,"TURNZ",vec(100,120,0),0,0,30);
+  csys_1p(#5,"XYZ",vec(200,60,0),20,30,40);
+  csys_3p(#6,"THREE",vec(200,0,0),vec(210,10,0),vec(200,10,5));
+  mode_local(#5);
+  lin_free(#7,vec(0,0,0),vec(50,0,0));
+  arc_1pos(#8,vec(20,30,0),15,10,250);
+  mode_basic();
+  lin_free(#9,vec(0,0,0),vec(30,10,0));
+  mode_local(#4);
+  lin_proj(#11,vec(0,30,7),vec(40,30,20));
+ENDMODULE

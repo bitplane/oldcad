@@ -1,0 +1,5 @@
+LOCAL GEOMETRY MODULE surrotf();
+BEGINMODULE
+  lin_free(#1,vec(20,0,0),vec(35,50,0));
+  sur_rot(#2,#1,vec(0,0,0),vec(0,1,0),0,360);
+ENDMODULE

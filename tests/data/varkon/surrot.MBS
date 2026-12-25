@@ -1,0 +1,5 @@
+LOCAL GEOMETRY MODULE surrot();
+BEGINMODULE
+  cur_spline(#1,"PROJ",vec(20,0),,vec(35,25),,vec(15,60));
+  sur_rot(#2,#1,vec(0,0,0),vec(0,1,0),30,200);
+ENDMODULE

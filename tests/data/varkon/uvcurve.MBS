@@ -1,0 +1,15 @@
+LOCAL GEOMETRY MODULE uvcurve();
+INT i,j;
+VECTOR p(4,3);
+BEGINMODULE
+  for i:=1 to 4 do
+  for j:=1 to 3 do
+  p(i,j):=vec(20*i,25*j,4*i+(j-2)*(i-3)*6);
+  endfor;
+  endfor;
+  sur_splarr(#1,"ZEROTWIST_1",4,3,p);
+  csys_1p(#2,"CUT",vec(45,0,0),0,65,10);
+  cur_int(#3,#1,#2:PEN=2);
+  cur_iso(#4,#1,"U",1.4,0.2,1.9:PEN=3);
+  cur_iso(#5,#1,"V",0.5,0.0,3.0:PEN=4);
+ENDMODULE

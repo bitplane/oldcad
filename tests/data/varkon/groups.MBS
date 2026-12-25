@@ -1,0 +1,9 @@
+LOCAL DRAWING MODULE groups();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(60,15));
+  lin_free(#2,vec(10,20),vec(70,25));
+  arc_1pos(#3,vec(90,30),12);
+  group(#4,"Rails",#1,#2);
+  group(#5,"All of it",#4,#3);
+  group(#6,"Oak",#1);
+ENDMODULE

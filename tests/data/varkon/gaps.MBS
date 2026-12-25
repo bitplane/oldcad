@@ -1,0 +1,5 @@
+LOCAL DRAWING MODULE gaps();
+BEGINMODULE
+  lin_free(#3,vec(10,10),vec(60,15));
+  lin_free(#9,vec(10,20),vec(70,25));
+ENDMODULE

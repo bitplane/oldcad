@@ -1,0 +1,12 @@
+LOCAL GEOMETRY MODULE surtrim();
+INT i,j;
+VECTOR p(4,3);
+BEGINMODULE
+  for i:=1 to 4 do
+  for j:=1 to 3 do
+  p(i,j):=vec(20*i,25*j,4*i+(j-2)*(i-3)*6);
+  endfor;
+  endfor;
+  sur_splarr(#1,"ZEROTWIST_1",4,3,p);
+  sur_trim(#2,#1,0.5,2.2,0.3,1.6:PEN=2);
+ENDMODULE
