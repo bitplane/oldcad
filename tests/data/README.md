@@ -87,8 +87,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
-- `dancad3d`: a gate that swings in ten steps and ten smaller 3D drawings, each in all four of the
-  program's formats, from DANCAD3D 2.5G for DOS. With its plots, exports and the macros that draw them.
+- `dancad3d`: a field gate on a slope, shut and opened both ways, a smaller gate and ten 3D
+  drawings, in up to four of the program's formats, from DANCAD3D 2.5G for DOS. With its plots,
+  exports and the macros that draw them.
 - `cadre`: the arm of a workshop fan with no brace, one and two, and 23 smaller frames of beams, from
   CADRE 1.02 for Windows 3.1, with what the program worked out for each. They are no designs.
 - `pv-elite`: a still's column and 33 smaller tanks, towers and boilers from the PV Elite demo for
