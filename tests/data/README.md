@@ -164,6 +164,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   texts, dimensions, hatchings, symbols, views and deleted objects. Some also as plot files (`.PLT`)
   and HP-GL (`.HP`). With a symbol file, two parametric files and a DXF. `MANGLE` and the `WHEEL`
   ones are gear wheels, from the film. Drawings have no ending.
+- `sheet-lightning`: 40 designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
+  `.GRD` and `.GRP` hold only the recipe: sizes, places and which piece joins which. The shapes and
+  the flat patterns are in the DXF and HP-GL exports beside them, to check a reader by.
 - `freecad-1`: 45 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
   solids, joints, motors, springs, dampers, forces and gravity. Six hold a finished simulation, with
   the place and speed of every part at every step. With one table of plotted curves.
