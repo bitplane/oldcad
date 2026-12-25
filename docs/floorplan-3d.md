@@ -70,6 +70,14 @@ change these:
 
 Drag a door across its wall to make it open to the other side.
 
+### Sizes that aren't in the list
+
+The folder with a plus under the list, Add New, copies the type and lets you change its name, sizes
+and materials. Click the new type in the list before you draw with it.
+
+Custom Furniture reads a shape of your own from a `.3ds` file and asks for its unit. Tools > Style
+Manager deletes types, for all plans.
+
 ### Roofs
 
 Each edge of a roof has its own slope and overhang. Click an edge and press Ctrl+F, then look at
@@ -102,6 +110,8 @@ brings it back in grey.
 - For exact walls, click the start, type the length at the bottom, press Tab, type the angle,
   press Return.
 - A wall's line is in its middle, and dimensions and areas are measured at its faces.
+- A typed length runs from the middle of the first wall to the outside of the next one. For an
+  inside size with 4 inch walls, type 152.4 mm more.
 - Tools > Dimensions switches dimensions on for walls that close.
 - Tools > Measure shows the distance between two points.
 
@@ -146,6 +156,8 @@ millimetres, whatever unit you choose.
   a little short.
 - Undo doesn't take back changes in a properties window. It took away the last object.
 - A dormer that doesn't fit on one face of the roof isn't placed, and there's no message.
+- The same goes for furniture that would overlap another thing or the swing of a door. A click then
+  puts it at the last place where it was free.
 - Stairs only know where to stop if the storey above has walls.
 - The first door of the list goes into every plan with a door, with its whole shape, even when you
   choose another one. Looking at furniture in the list does the same.
