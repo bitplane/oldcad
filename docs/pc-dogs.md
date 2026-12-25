@@ -76,7 +76,8 @@ the commands aren't on the screen, so you need the lists below, or `HE`.
 **Press `K` to use the keyboard only.** Then `LN2` and Return is a command, and an empty
 Return goes back to the cross. That's faster than the menu once you know the numbers.
 
-**Small letters are drawn as a bow tie.** Zoom in to read them.
+**Small letters are drawn as a bow tie.** Zoom in to read them. With the whole A3 sheet on the
+screen, 5 mm is too small and 7 mm can be read.
 
 ## Positions
 
@@ -88,8 +89,9 @@ Return goes back to the cross. That's faster than the menu once you know the num
 What a position is measured from depends on the command:
 
 - **Lines:** the first from the lower left corner of the sheet, the next from the one before.
-- **Arcs and circles:** the centre from the corner of the sheet. The start and end from the
-  centre. The same start and end give a full circle, and so does `A=360`.
+- **Arcs and circles:** the centre from the corner of the sheet, and the start and end from the
+  centre. For the end, `A=` without a length is how far the arc swings, so `A=30` is an arc of
+  30 degrees and `A=360` a full circle. The same point for start and end is a full circle too.
 - **Dimensions, and picking something:** always from the corner of the sheet.
 - **Boxes** round something to copy, move or make into a symbol: the second corner from the
   first.
@@ -147,7 +149,7 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 | `DI5`, `DI6` | diameter, radius: a point on the circle, then the place of the text |
 | `DI8` | angle |
 | `DI13` | decimals |
-| `DI14` | tolerance, put behind the number |
+| `DI14` | tolerance, put behind the number with a plus-minus sign. In any text, `*` is that sign |
 | `DI15`, `DI16` | several from the same edge, a chain |
 | `DI26` | your own text instead of the number |
 
@@ -165,6 +167,7 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 |---|---|
 | `SY1` | make a symbol: a box round it, a name, and one to three key points |
 | `SY2` | place one: the name, then where the key points go |
+| `SY30` | the editor for parametric files, see below |
 | `SY9` to `SY16` | what `SY1` makes: a symbol or a shape, and whether it may be turned, stretched or skewed |
 
 Two key points turn and enlarge a symbol. A third one can mirror it. A **shape** comes in as
@@ -177,7 +180,7 @@ loose lines, and a **symbol** stays together.
 | `VS9`, `VS12` | zoom to a box, whole page |
 | `VS1` | the views to show. The first is the one to draw in |
 | `VS28` | scale, as `1/2` |
-| `DE1`, `DE2`, `DE4`, `DE6` | delete what's in a box *(not tried)*, a line, a text *(not tried)*, a symbol or hatching *(not tried)* |
+| `DE1`, `DE2`, `DE4`, `DE6` | delete what's in a box (`AC` in place of a box takes the whole view), a line, a text *(not tried)*, a symbol or hatching *(not tried)* |
 | `CP1`, `CP3` | copy, turned and enlarged if you like; copy as a mirror image |
 | `DR1` | move what's in a box |
 | `CP8` | read a DXF file |
@@ -185,6 +188,7 @@ loose lines, and a **symbol** stays together.
 | `ME6`, `ME13`, `ME19` | length, area, calculator *(all not tried)* |
 | `FA1`, `FA3`, `FA17` | redraw, undo the last one, make a plot file |
 | `FA12` to `FA16` | mm, cm, m, inches, feet |
+| `FA2` | move the origin, so that positions are measured from another point. `AC` puts it back |
 | `FA40` | stop. **It saves, without asking,** and goes back to the main menu |
 
 ## Parametric symbols
@@ -212,12 +216,32 @@ upright lines, each longer than the last.
 - `PROMPT HOLES, GAP` shows a text, and `STORE/N H, G` then waits for two numbers. So the
   same file can draw every size. Our rack for drill bits asks for the number of holes, the
   smallest one and the gap, and draws the block and its length.
-- For a circle, `LN5` with `A=360, L=5` as its end is the safe way. Giving the start again
+- For a circle, `LN5` with `A=360` as its end is the safe way. Giving the start again
   works for large circles, but it stopped at one of 3 mm.
 - A `/` inside a text is written `//`.
 - If a line is wrong, the program names its number and stops. What was drawn so far stays.
+- There's `SIN`, `COS`, `ARCCOS`, `SQRT` and more, with angles in degrees. An `A=` above 360 is
+  an "illegal angle". A length may be negative, which is the opposite direction.
+- `FA2` in the file sets the origin to the middle of the part. Then every point can be an angle
+  and a length, and a gear wheel is one tooth in a loop.
 - What it draws is ordinary lines. The drawing doesn't remember the file or the numbers, so
   for another size, delete it and run it again.
+
+### Writing one in the program
+
+`SY30` asks for the name, and whether to create it. `I` starts typing, and an empty line ends it.
+`P20` prints 20 lines and `T` goes to the top. `FILTXNAME.PAR` saves a new file. `FIL` alone
+answers `NO FILE` to a new one. `Q` leaves without saving *(not tried)*. The file can be run at
+once, without a restart.
+
+**When the page is full, it says `HIT RETURN FOR NEW PAGE`.** Press Return first. If you type on,
+that line is lost without a word.
+
+### Trying something out
+
+Undo (`FA3`) doesn't take back a whole run. So try things in another view: `VS1` with `0,1` shows
+both views and draws in view 0. `DE1` and `AC` then empties view 0 only, and `VS1` with `1,0` goes
+back.
 
 ## Files
 
