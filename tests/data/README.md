@@ -120,7 +120,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `mtcad`: small drawings from MTcad 2.22 for Windows, from Japan, with DXF and HP-GL: line types,
   arcs, texts, hatches, layers, live copies, linked drawings and a shed plan. Eight of them differ
   from `s100` in one thing only: scale, sheet, precision or unit.
-- `cad-draw`: 85 small drawings from CAD/DRAW 1.11a for Windows 3.1: outlines of corners and Bézier
-  curves with holes, fills and patterns, stacking order, real line widths, hatches, turned and
-  slanted ellipses, dimensions, scales, layers and groups. Many differ from a neighbour in one thing
-  only. Its `.mpg` files aren't video. There's no lettering, as the program saves letters as strokes.
+- `cad-draw`: 87 drawings from CAD/DRAW 1.11a for Windows 3.1: outlines of corners and Bézier curves
+  with holes, fills and patterns, stacking order, real line widths, hatches, turned and slanted
+  ellipses, dimensions, scales, layers and groups. Many differ from a neighbour in one thing only.
+  `faucet` and `faucet-open` are from the film, a faucet cut open, shut and running. Its `.mpg` files
+  aren't video. There's no lettering, as the program saves letters as strokes.
