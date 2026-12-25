@@ -19,7 +19,7 @@ It's shareware for evaluation, and may be passed on whole and unchanged. In 1996
 and businesses had to buy one within 30 days. Without a licence there's no DXF, no unit converter and
 no tool for working out sections. The rest works, with saving and printing.
 
-Each start tells you how many times you've evaluated it. Nothing had changed after 19.
+Each start tells you how many times you've evaluated it. Nothing had changed after 20.
 
 ## Starting it
 
@@ -125,6 +125,7 @@ the node.
 Solve, Vibrations asks how many modes to keep. The panel at the left shows the frequency in cycles per
 second, and its scroll bar goes to the next mode. The button, or Ctrl+A, sets the frame swinging. If
 nothing seems to move, it's swinging towards you: turn the frame.
+On a modern computer it swings so fast that it looks like flicker.
 
 Free Vibrations does the same for a frame that floats without supports.
 
@@ -177,8 +178,8 @@ Tools can sort and renumber the nodes. Merge joins two models *(not tried)*.
 - The Save window doesn't take a folder in the name. Double-click the folder first.
 - After Ctrl+T and back, the picture is squashed.
 - Check the centre of a mass again with Edit, Mass. It went back to the node once.
-- In Wine 11, CADRE often crashed when a file window opened. That's Wine's fault. A 32-bit Wine 9.0
-  had no trouble. With Wine 11, save early.
+- Use a 32-bit Wine 9.0 if you can. CADRE ran in it for hours without a crash. In a Wine 11 with no
+  32-bit side of its own, it often crashed when a file window opened. If you have to use that, save early.
   Two ways to open a model don't need that window: the command line, and its name at the bottom of the
   File menu.
 
