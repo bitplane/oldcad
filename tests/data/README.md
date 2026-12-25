@@ -114,3 +114,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `megacad`: 33 small drawings and two symbols from MegaCAD Lt 1.5 PL for Windows, each with a DXF:
   line styles, pens, layers, hatches, tolerances, texts and symbols. Some show what follows and what
   doesn't when a shape is stretched or scaled. One is also saved as DWG and as a plot.
+- `mtcad`: small drawings from MTcad 2.22 for Windows, from Japan, with DXF and HP-GL: line types,
+  arcs, texts, hatches, layers, live copies, linked drawings and a shed plan. Eight of them differ
+  from `s100` in one thing only: scale, sheet, precision or unit.

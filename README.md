@@ -93,6 +93,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [VariCAD](https://bitplane.net/dev/python/oldcad/varicad.html), Windows
 - [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows
+- [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 
 ## Limits
