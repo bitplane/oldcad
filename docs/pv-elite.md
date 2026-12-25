@@ -148,7 +148,10 @@ Then there's a list of reports:
 | Enter | marks a report, and goes to the next |
 | F3 | sends them to the screen, a printer, or a `.LIS` text file |
 | F1 | makes them |
-| F4 | back to the drawing |
+| F4 | from the list: out to DOS. From a report on the screen: back to the drawing |
+
+If the list holds only an error check, nothing was calculated. With a cone, the usual reason is
+that its own length, in inches, is still 0.
 
 Heading in the Input menu has three lines for the top of each page, and a title page. The
 reports show the year as `**`.
