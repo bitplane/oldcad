@@ -5,11 +5,11 @@ All made for these tests, in the 2006 version, by its scripting interface or by 
 - `*.frw`: flat drawings without a sheet
 - `*.cdw`: sheets
 - `*.m3d`: parts
-- `screen/*.png`: for flat ones, the small picture that the program itself stored in the file. For parts, the program's screen, seen from the corner. `line-endless` has none, as the program stored an empty one.
+- `screen/*.png`: for the corner shoe, the program's screen after the files were opened again. For flat ones, the small picture that the program itself stored in the file. For parts, the program's screen, seen from the corner. `line-endless` has none, as the program stored an empty one.
 
 Millimetres, X right, Y up. Angles run against the clock from the right. Style names: main is the program's Основная, thin is Тонкая. Lines are main unless it says otherwise.
 
-The computer's clock was set to 1 June 2006, so the dates in the files are not real. Every sheet holds the path of the program. The rail bracket's sheets, `sheet-marks` and `sheet-local` hold paths in `C:\draw` too.
+The computer's clock was set to 1 June 2006, so the dates in the files are not real. Every sheet holds the path of the program. The rail bracket's sheets, `sheet-marks` and `sheet-local` hold paths in `C:\draw` too. The corner shoe's sheets hold paths in `C:\shoe`.
 
 ## Flat drawings
 
@@ -98,3 +98,43 @@ Upright A4 in the standard frame, 210 x 297, unless it says otherwise. The frame
 | `solid-cut-plane` | The plate cut off at z = 6, upper part kept. 8,000 |
 | `solid-thread` | A rod of radius 8, 25 high, with the sign for a thread, 12 long, 2 to a turn |
 | `solid-two` | Two separate boxes of 20 x 20, one 12 high at 0,0, one 20 high at 40,0. 12,800 |
+
+## The corner shoe
+
+A cast corner for the base frame of a greenhouse, in three states of the part and three of its sheet. All six come from one unbroken drawing session, by hand. Two of the sheet's states are finished steps. The one in the middle holds a size that no longer fits its shape.
+
+**The part**, name "Corner shoe", Сплав АЛ2 ГОСТ 1583-93, 2.65 g/cm³:
+
+- Outline 0,0, 100,0, 100,52, 52,52, 52,100, 0,100 on the XY plane, pulled 26 up and 26 down, so z runs from -26 to 26
+- A socket from the end at x = 100, 48 deep: y 6 to 46, z -20 to 20
+- A socket from the end at y = 100, 48 deep: x 6 to 46, z -20 to 20
+- Hole 1, 7 across, along X from x = 0 to 52, at y = 26
+- Hole 2, 7 across, along Y from y = 0 to 52, at x = 26
+- The upright edge at 52,52 rounded by 12
+
+The steps of the tree are in the same order: one pull, four cuts, one rounding. The socket at x = 100 comes first, then the one at y = 100, hole 1 and hole 2. Only the holes' heights differ between the files:
+
+| File | Hole 1, z | Hole 2, z | Metal between the holes | Volume, mm³ |
+|---|---|---|---|---|
+| `corner-shoe-1.m3d` | 0 | 0 | none, they run into each other | 244,425.2 |
+| `corner-shoe-2.m3d` | 0 | -8 | 1 | 244,196.5 |
+| `corner-shoe-3.m3d` | 8 | -8 | 9 | 244,196.5 |
+
+The volumes are worked out by hand: the outline times 52 is 400,192. Less the two sockets of 76,800 each and the two holes of 2,001.2 each, plus 1,606.9 for the rounding. Where the holes cross in the first one, 16/3 x 3.5³ = 228.7 is shared and counts only once. The program shows 0.65 kg for all three.
+
+**The sheet**, upright A4, 1:1:
+
+- The first view, from above on the part: the part's 0,0 lies at 37,156 on the sheet, so it runs from 37 to 137 and from 156 to 256. Hidden lines dashed
+- The second view, from the end of the arm along Y: 37 to 137 and 79 to 131. The part's z points down there, with zero at 105
+- Cutting line А through hole 2, at x = 26 on the part, so 63 on the sheet
+- The section А-А, hatched: 149 to 201 and 156 to 256. The part's z points right there, with zero at 175
+
+| File | Fits the part | Sizes and what is right or stale |
+|---|---|---|
+| `corner-shoe-first-size.cdw` | 1 | One size, 26, from the outside at 201 to the middle of hole 1's circle at 175,182. Right |
+| `corner-shoe-stale-size.cdw` | 3 | The views and the section are right: the circle is at 183,182 now, and the slot of hole 2 runs from 163.5 to 170.5. The size is stale. It still reads 26 and still ends at 175, where there is no circle any more. The true distance is 18 |
+| `corner-shoe.cdw` | 3 | All sizes right. Section: 40, 18, 9 (from the slot's edge to the circle's), 52. First view: 100, 48, R12. Second view: 18 and 26. A note above the title block: "1. Both arms the same. Drill both holes 7, after casting" |
+
+The program doesn't move a size when a view is rebuilt from the part. A reader should keep the 26 as it is in the file, and must not measure it anew.
+
+Each sheet points to `C:\shoe\corner-shoe.m3d`, the name all three parts had when they were drawn. To open one in the program, put the matching part there under that name. If the part's file has another date than at the time of saving, the program draws a cross through each view. The pictures in `screen/` were taken after Вид > Перестроить, which clears the crosses. The views were the same before and after. Each part has two pictures, and `-outside` shows the sides with the holes.
