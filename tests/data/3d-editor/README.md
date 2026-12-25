@@ -1,0 +1,67 @@
+# 3D Editor test scenes
+
+We drew all of these for this purpose, in 3D Editor 2.16 for Acorn RISC OS (1994). There are no names in them. The program opened every scene again after a restart, and saved it again with the same bytes, but for the zoom at 28.
+
+On an Acorn a scene has the file type 050 and no ending. Here they are called `.050`, so that the type isn't lost. The first 8 bytes of every scene are `3DEditor`, and that's enough to know them by.
+
+| Ending | What it is |
+|---|---|
+| `.050` | the scene, as saved. Acorn file type 050 |
+| `.qrt` | exported by the program for the QRT ray tracer. Text, lines end in a carriage return |
+| `.bau` | exported for the BAU renderer. Text of the same sort |
+| `-VIEW.draw` | exported as an Acorn Draw file (type aff), seen in that view |
+| `screen/NAME-VIEW.png` | the main window of the program, without its frame. 2 units are one dot, and 0,0,0 is at 215,128 |
+
+Views: `xy` from the front, `yz` from the side, `xz` from above, `iso` isometric, `persp` perspective.
+
+Positions are x,y,z in whole units that have no name. **x goes right, y goes up and z goes away from you.** Turns are in the order of the file, about x, y, z in degrees. The program's own box has the first two the other way round.
+
+Every scene has the four colours Chalk (90,85,80), Rust (70,35,15), Moss (30,55,20) and Slate (35,45,60), in percent, diffuse only and faceted. Nothing is painted unless it says so.
+
+"The plane" is -120,-40,30 -90,85,30 65,110,30 140,-25,30.
+
+| File | What is in it |
+|---|---|
+| empty | nothing, only the four colours |
+| plane | the plane |
+| planez | the plane with its last two corners at z 230 |
+| bent | the plane with only the last corner moved, to z 130, so it isn't flat |
+| tri | the plane with its last corner on the third, so a triangle |
+| painted | the plane in Rust |
+| moved | the plane, moved by 40,-25,60 |
+| turnx | the plane with 35 typed for X, which is 0,35,0 in the file, so about y |
+| turny | the plane with 35 typed for Y, 35,0,0 in the file, so about x |
+| turnz | the plane, 0,0,35 |
+| turnall | the plane, turned 40,25,65, scaled 1.5,0.75,2, moved by 40,-25,60 |
+| applied | the same, after Apply: the corners are in place, and the turn, scale and place are gone |
+| mirrored | the plane, mirrored with Mirror, X-axis: a scale of -1,1,1 |
+| coloured | the plane in Glazed, and four more colours. Glazed 60,61,62 with mirror 20,30,40. Polished 50,51,52 with specular 71,72,73, coefficient 12.5. Tinted 40,41,42 with transmission 81,82,83, index 1.45. Rounded 33,34,35, smooth |
+| erased | the plane in Rust, and a square of 60 at 0,0,0 in Moss. Then Rust was deleted. The table has a fifth colour that was left over from `coloured` |
+| shiny1 | nothing, but Rust has specular 71,72,73, coefficient 12.5 |
+| shiny2 | the same after opening Rust and pressing OK. The program set its transmission to 71,72,73 too. This is a fault of the program |
+| grid | a matrix of 3 by 2 faces, each 100 by 100, from 0,0,0 to 300,200,0 |
+| grids | the same with point 0,0 moved to 0,100,0 |
+| tapered | `grid` after Taper, by 20 and 10 every 100 units along x |
+| twisted | `grid` after Twist, 30 degrees every 100 units along x |
+| extr | an extrusion 120 high. Outline in x,z: -150,-50 -100,100 50,150 150,0, open |
+| extrlids | `extr` with Top and Bottom. The lids meet in 0,50, the middle of the outline |
+| extrang | the outline of `extr` with an angle of 20 |
+| togrid | `extr` after Convert to matrix |
+| sweepall | a sweep through 360 degrees with 8 faces. Outline in x,y: -50,150 -150,50 -100,-100 |
+| sweeppart | through 90 degrees with 4 faces. Outline -150,50 -100,-100 |
+| sweepshift | `sweepall` with a y shift of 60 |
+| sweeptwo | two different sides. Left -150,50 -100,-100, right 100,50 100,-100 |
+| meshed | two planes joined: -150,-50,0 -150,50,0 0,50,0 0,-50,0 and 0,-50,0 0,50,0 120,80,100 120,-80,100. Joining lowered the numbers above 0 by 1 |
+| split | `meshed`, with point 2 split and one half moved to 20,70,0 |
+| third | `meshed` with a new plane of 100 by 100 at 0,0,0 |
+| placed | an object Flag with the plane in it, moved by 100,0,0, and Flag placed in Root at 0,0,0 |
+| placedturn | the same with Flag turned 0,0,90. The plane turns about 100,0,0 and stays there |
+| placedscale | the same with Flag scaled 2,1,1. The plane gets wider and stays at 100 |
+| placedpaint | the same with Flag in Rust. The plane has no colour of its own, so it's drawn in Rust |
+| nested | Flag at 0,100,0, turned 0,0,30, in an object Arm. Arm in Root at 50,0,-20, turned 0,0,60, in Rust. Flag again in Root at -150,-100,30, in Moss |
+| stools1 | the practice piece. Object Leg: a hexagon, 130 high and 4 across the middle. Object Stool: four Legs at 20,20 from the middle and a seat in Rust, 6 thick, at 130. Four Stools in Root, a bench top at 150 and its front rail down to 126, in Moss. The seats reach 136, so they hit the rail |
+| stools2 | the same after shortening the one Leg to 110.5 and lowering the one seat to 111. All four stools clear the rail by 9. The viewer is at 20 sideways, 25 up, 600 away |
+| lampparallel, lamppoint, lampspot | a lamp at -150,120,-200, aimed at 20,30,40, colour 90,80,70, distance 800, radius 600, beam 12.5 degrees. Only the kind is different |
+| lampdoors | the same spotlight that only lights the box 10,20,30 to 110,120,130 |
+| viewed | the plane, seen by a viewer turned 20 sideways and 30 up, 500 units away |
+| zoomed | the plane, zoomed to 400 % |

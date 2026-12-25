@@ -1,0 +1,44 @@
+{**********************************************************************
+Output from !3DEditor's QRT Export facility
+Program version  : 2.16
+Exporter version : 1.14
+**********************************************************************}
+
+DEFAULT        (
+               diff =       (1,1,1)
+               )
+
+OBSERVER       (
+               loc =        (0,0,-700)
+               lookat =     (0,0,0)
+               )
+
+name = Root BEGIN_BBOX
+name = Flag BEGIN_BBOX
+DEFAULT        (
+               amb =        (0.17999999999,0.17000000004,0.16000000003)
+               diff =       (0.89999999991,0.85000000009,0.80000000005)
+               trans =      (0,0,0)
+               density =    (0,0,0)
+               index =      1
+               mirror =     (0,0,0)
+               reflect =    9.9999999984E-3
+               sreflect =   0
+               )
+
+TRIANGLE       (
+               loc =        (140,-120,30)
+               v1 =         (-125,30,0)
+               v2 =         (-15,260,0)
+               )
+
+TRIANGLE       (
+               loc =        (-10,65,30)
+               v1 =         (25,-155,0)
+               v2 =         (135,75,0)
+               )
+
+END_BBOX
+
+END_BBOX
+
