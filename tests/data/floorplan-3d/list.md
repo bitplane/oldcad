@@ -1,10 +1,10 @@
 # FloorPlan 3D test plans
 
-We drew all of these for this purpose, in FloorPlan 3D 7.0.289, the trial. There are no names in them. The only paths are the program's own folders, `C:\fw\in.dxf` in 18 and `C:\fw\box.3ds` in `52-plain-box`.
+We drew all of these for this purpose, in FloorPlan 3D 7.0.289, the trial. There are no names in them. The only paths are the program's own folders, `C:\fw\in.dxf` in 18, `C:\fw\box.3ds` in `52-plain-box` and `C:\fw\sheet.3ds` in `92-bathroom-checked`.
 
 Most are pairs: one plan, and the same plan with one thing changed.
 
-Plans with shapes from the program's library, such as entry doors, furniture and lamps, aren't here, since those belong to the maker. These have only sizes, our own shape in `52-plain-box`, and the names of the program's types and colours.
+Plans with shapes from the program's library, such as entry doors, furniture and lamps, aren't here, since those belong to the maker. These have only sizes, our own shapes in `52-plain-box` and `92-bathroom-checked`, and the names of the program's types and colours.
 
 ## Units and places
 
@@ -41,19 +41,19 @@ Unless it says otherwise, a wall is `8" Wall`, 203.2 thick, from 0 to 2438.4 hig
 
 ## Doors and windows, in the wall of 02
 
-The door types are our own, made with Add New: a flat leaf, 2050 high, in a frame 38.1 x 101.6. The maker's entry door, which the program otherwise puts into every plan with a door, was deleted from our copy of the list first. So these plans hold no shape of the maker's.
+The door types are our own, made with Add New: a flat leaf, 2050 high, in a frame 38.0 x 101.6. The maker's entry door, which the program otherwise puts into every plan with a door, was deleted from our copy of the list first. So these plans hold no shape of the maker's.
 
-"Along" is the number in the file, the distance from the wall's start to the outer edge of the frame. The middle of the door is 38.1 and half the door's width further.
+"Along" is the number in the file, the distance from the wall's start to the outer edge of the frame. The middle of the door is 38.0 and half the door's width further.
 
 | File | Type | Along | Middle at x | |
 |---|---|---|---|---|
-| `21-door-double` | Plain double door 1500 | 705.8 | 2493.9 | |
-| `22-door-right` | Plain door 900 right | 1005.8 | 2493.9 | the pairs below start from this one |
-| `23-door-left` | Plain door 900 left | 1005.8 | 2493.9 | hinged on the other side |
-| `24-door-moved` | as 22 | 2028.2 | 3516.3 | |
-| `25-door-wider` | Plain door 1000 right | 955.8 | 2493.9 | |
-| `26-door-open60` | as 22 | 1005.8 | 2493.9 | open by 60 percent, not 15 |
-| `27-door-turned` | as 22 | 1981.8 | 2493.7 | dragged across the wall, so it opens to the other side. Angle 180, and it runs back from its edge |
+| `21-door-double` | Plain double door 1500 | 705.8 | 2493.8 | |
+| `22-door-right` | Plain door 900 right | 1005.8 | 2493.8 | the pairs below start from this one |
+| `23-door-left` | Plain door 900 left | 1005.8 | 2493.8 | hinged on the other side |
+| `24-door-moved` | as 22 | 2028.2 | 3516.2 | |
+| `25-door-wider` | Plain door 1000 right | 955.8 | 2493.8 | |
+| `26-door-open60` | as 22 | 1005.8 | 2493.8 | open by 60 percent, not 15 |
+| `27-door-turned` | as 22 | 1981.8 | 2493.8 | dragged across the wall, so it opens to the other side. Angle 180, and it runs back from its edge |
 | `30-window` | 30x48 Awning-2p window, 762 wide | | 2493.8 | sill at 812.8 |
 | `31-window-sill900` | as 30 | | 2493.8 | sill at 900 |
 
@@ -79,10 +79,24 @@ The door types are our own, made with Add New: a flat leaf, 2050 high, in a fram
 | `62-stairs-round` | "Circular without pole-4'w" at 1000,500 |
 | `51-column` | "Concrete, 12x12" at 1000,500 |
 | `51-flat-column` | our type "Turning circle 1525", a round column 1525 across and 5 high, blue, at 2500,-500 |
-| `52-plain-box` | our type "Plain box 600x400x450", a box of 8 points that we wrote as a `.3ds` file (`52-plain-box.3ds`) and imported as furniture. At 1000,500, which is on its back edge |
+| `52-plain-box` | our type "Plain box 600x400x450", a box of 8 points that we wrote as a `.3ds` file (`52-plain-box.3ds`) and imported as furniture. Its middle is at 1000,500 |
 | `56-slab-250` | 56 with our type "Slab 250", 250 thick and not 304.8 |
-| `56-slab`, `57-balcony`, `58-deck` | outline 1000,500, 4000,500, 4000,-1500, 1000,-1500 |
+| `56-slab`, `57-balcony`, `58-deck` | outline 1000,500, 4000,500, 4000,-1500, 1000,-1500. Their edges are stored as walls 2438.4 high, and only the kind of their type tells them from real walls |
+| `56-slab-upstairs` | the slab of 56 on the second floor. It lies on the floor's level, 2743.2, and its top is at 3048 |
 | `59-fence` | "Private fence" from 1000,500 to 4000,500 |
 | `60-driveway`, `61-balustrade` | the same line |
 | `64-cabinet-run` | the wall of 02 and base cabinets "4 drawers-24"w" from 2000,1000 to 3000,1000 |
 | `65-lot` | a square lot of 15,240, corner at 1000,500 |
+| `92-bathroom-checked` | the room of 3500 x 2350 with its closet, a door, a turning circle and a floor sheet. See below |
+
+## A bathroom, checked with two shapes
+
+`92-bathroom-checked` has the walls of the film's new bathroom, but none of the fixtures, because those are the maker's shapes. The grid was 100 here, not 500.
+
+- **Walls:** 4" Wall, 101.6 thick and 2438.4 high. The four outer walls run along the middle lines 0,0, 3601.2,0, 3601.2,2451.2 and 0,2451.2. Their outer corners are -50.8,-50.8 and 3652,2502, and their inside corners 50.8,50.8 and 3550.4,2400.4.
+- **The wall between:** its middle is at x 2700, its faces at 2649.2 and 2750.8. It makes two rooms, 2598.4 and 799.6 wide.
+- **Door:** our type "Plain door 900 right", in the lower wall. Along is 1608.9, across -50.8, the angle 0, so the middle is at x 2096.9. It opens out of the room, to y below 0.
+- **Turning circle:** our type "Turning circle 1525", the round column of `51-flat-column`, 1525 across and 5 high, blue. Its middle is at 1800,900.
+- **Toilet floor:** our type "Toilet floor 1525 x 1420", a green sheet 5 thick that we wrote as `92-toilet-floor.3ds` and imported as furniture. Its middle is at 761.8,813.3, turned by 90 degrees, and it hangs 700 off the floor. So it covers x 51.8 to 1471.8 and y 50.8 to 1575.8.
+
+The circle and the sheet overlap on the plan. The program lets them, because the sheet hangs higher.
