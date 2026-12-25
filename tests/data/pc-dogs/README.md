@@ -22,7 +22,7 @@ Sizes are mm on paper, as they are in the file. Positions are x,y from the lower
 | BENDS | A smooth curve through 40,60 70,90 110,90 140,50 200,70, and another through 40,180 70,210 120,190 180,240 220,230. Both are chains of arcs |
 | TEXT2 | At x 40: "Az 12-3" y 40, 3 high. "TWO MM" y 60, 2 high. Then 5 high: "FIVE" y 80, "SLOPED" y 100 in slanted letters, "LINED" y 120 underlined, "TURNED" y 140 at 30 degrees. At x 200: "MIDDLE" y 40 centred there, "RIGHT" y 60 ending there, "PEN 3" y 80, "PRICE=4" y 100 as a property, "BIG" y 120, 15 high. "ROW ONE" y 180 and "ROW TWO" y 174, 3 high |
 | CORNER | Two corners of lines, at 20,20 and 120,20, 60 to the right and 50 up. The first is rounded with radius 10, the second cut from 120,26 to 129,20. A construction point stays at the old corner. The changed lines are still in the file, as deleted |
-| POINTS | Construction points at 30,40 and 80,110 |
+| POINTS | Construction points at 30,40 and 50,70 |
 | HATCH1 | A box 40,40 to 120,100 with single lines at 45 degrees |
 | HATCH2 | The same box with a hole, centre 80,70 radius 15, and lines 8 apart |
 | HATCHES | Ten boxes of 50 by 30 with the hatchings HA2 to HA11. Lower left corners at x 20, 90, 160, 230 and y 20, 70, and at 20,120 and 90,120. The last one is shading, with very close lines. More than one block of data |
@@ -35,7 +35,7 @@ Sizes are mm on paper, as they are in the file. Positions are x,y from the lower
 | MIRROR | The flag with "FR", a chain line 100,20 to 120,120, and the mirror image of it, also in part only. The text isn't mirrored, only turned, and is now held at its right end |
 | DIM1 | A box 40,40 to 120,100 with its width, 80 |
 | DIM2 | The same with a circle, centre 80,70 radius 15. The height 60, a single arrow from 20,150 to 50,170, a diameter and a radius |
-| DIM3 | Lines 60,60 to 140,60 and 60,60 to 110,110. A slanted length, a note "HOLE" with an arrow, `80+0.1` and a length with the text "ABOUT 80" |
+| DIM3 | Lines 60,60 to 140,60 and 60,60 to 110,110. A slanted length, a note "HOLE" with an arrow, 80 with the tolerance 0.1, and a length with the text "ABOUT 80". The file has `80*0.1`: the program writes `*` for the plus-minus sign and draws it as one |
 | DIM4 | The same lines. The angle of 45 degrees from the inside and from the outside, 80 with the arrows outside, 70.71 along the slope. A circle, centre 250,80 radius 30, with diameter 60 and radius 30 |
 | DIM5 | A line 60,100 to 140,100 with the length 80 four times. No projection lines at y 80, short ones at 60, long ones at 40, and a gap of 8 at 120 |
 | DIM6 | Three lines from 40,100, 60, 130 and 200 long. 60 and 130 from the same edge, and 60, 70 and 70 in a chain |
@@ -46,7 +46,7 @@ Sizes are mm on paper, as they are in the file. Positions are x,y from the lower
 | GRID | A line 20,40 to 60,40. View C holds a grid of construction lines, 20 apart |
 | BIG | 99 upright lines in view 1 and 99 in view 0, drawn in turn, so that the blocks of the two views alternate |
 | TILES2 | A sheet in 2 by 2 tiles, each with its own blocks. Lines 250,60 to 190,60, 330,160 to 330,100 and 230,180 to 290,180. A circle, centre 212,200 radius 10. "MIDDLE" at 200,40, "UP" at 300,160, the length 60, and the symbol TAG at 205,20 and 300,220 |
-| SYMMAKE | The flag: 40,40 to 40,80 to 65,72 to 40,64, and an arc, centre 50,50 radius 5, from 0 clockwise for 270 degrees. It was made into the symbols FLAG, FLEX (can be stretched) and STIFF (can't be turned) and the shape PIECE. The first drawing of it is still in the file, as deleted |
+| SYMMAKE | The flag: 40,40 to 40,80 to 65,72 to 40,64, and an arc, centre 50,50 radius 5, from 0 clockwise for 270 degrees. It was made into the symbols FLAG, FLEX (can be stretched) and STIFF (can't be turned) and the shape PIECE. The first drawing of it is still in the file, as deleted. So are the headers of FLAG and FLEX. The objects that belong to those two aren't marked as deleted themselves, but the program drops them too when it compacts the drawing. Only STIFF is left then |
 | SYM1 | FLAG at 40,40 |
 | SYM2 | FLAG at 40,40, and mirrored at 240,40. (One at 140,40 wasn't drawn, because its box would have left the sheet.) FLEX at 40,140 twice as high, and at 140,140 stretched both ways. STIFF at 240,140. The shape PIECE at 300,140, which was made from STIFF. A shape has no header, so only that of STIFF is there |
 | ROT2 | FLAG at 60,100 turned and enlarged a little, and at 160,100 lying down |
