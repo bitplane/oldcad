@@ -142,8 +142,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `kompas`: 73 files from KOMPAS-3D LT V8 for Windows: 42 flat drawings (`.frw`), 9 sheets (`.cdw`)
   and 22 solid parts (`.m3d`). The sheets hold views and a section made from a part. Each part is
   stored as steps, as exact faces and as triangles.
-- `cad-3d`: 35 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
-  joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats.
+- `cad-3d`: 38 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
+  joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats. The
+  `knob` ones are from the film: the same solids before a cut, after the first and after the second.
 - `student-cad2`: 30 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
   line types and ends, texts, and macros in macros, turned, mirrored and scaled. `hall` and the ones
   that belong to it are from the film, tables and chairs for a supper.
