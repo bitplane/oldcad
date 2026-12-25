@@ -157,3 +157,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `pc-dogs`: 46 drawings from PC-DOGS 3.1B for DOS, each also in its text form `.CPS`: lines, arcs,
   texts, dimensions, hatchings, symbols, views and deleted objects. Nine also as plot files (`.PLT`)
   and HP-GL (`.HP`). With a symbol file, a parametric file and a DXF. Drawings have no ending.
+- `freecad-1`: 45 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
+  solids, joints, motors, springs, dampers, forces and gravity. Six hold a finished simulation, with
+  the place and speed of every part at every step. With one table of plotted curves.
