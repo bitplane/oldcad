@@ -125,3 +125,7 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   ellipses, dimensions, scales, layers and groups. Many differ from a neighbour in one thing only.
   `faucet` and `faucet-open` are from the film, a faucet cut open, shut and running. Its `.mpg` files
   aren't video. There's no lettering, as the program saves letters as strokes.
+- `fastcad-32`: 92 small drawings from the FastCAD 32 5.16 demo for Windows 95: three kinds of smooth
+  curve, trimmed curves that keep all of their points, solid shapes with holes, four kinds of fill,
+  line styles, symbols turned, stretched, mirrored and nested, symbols with attributes, dimensions
+  and all 256 colours. A few also as DXF, DWG and EMF, where hatches, widths and units are lost.
