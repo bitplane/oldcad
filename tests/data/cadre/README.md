@@ -1,12 +1,12 @@
 # Frames from CADRE 1.02 for Windows 3.1
 
-All made for these tests, by typing the numbers into the program. oldcad doesn't read them yet.
+All made for these tests, by typing the numbers into the program. They are made up to show what the program does. None of them is a design, so don't build anything from them. oldcad doesn't read them yet.
 
-- `*.FEM`: the models, as the program saved them. 20 of the 22 were opened in it again. `INCHES` and `GANTRY1` were not, because Wine stopped first.
+- `*.FEM`: the models, as the program saved them. All of them were opened in it again.
 - `*.DTA`: what the program calculated for each: how far the joints move, or how the frame vibrates.
 - `*.SIC`: a file that the program makes for itself before it works out a vibration.
 - `*.TXT`: reports, printed to a file.
-- `screen/*.png`: the frames on the program's screen. `NAME.png` is the plain frame and `NAME-bent.png` the bent one, at the program's own setting of 10. That is a size in the picture and not a multiple: `GANTRY1` moves 14 times as far as `GANTRY2` and looks the same. `NAME-turned.png` is the plain frame turned a little to the side, for models with depth.
+- `screen/*.png`: the frames on the program's screen. `NAME.png` is the plain frame and `NAME-bent.png` the bent one, at the program's own setting of 10. That is a size in the picture and not a multiple: `GANTRY1` moves 14 times as far as `GANTRY2` and looks the same. `NAME-turned.png` is the plain frame turned a little to the side, for models with depth. For the fan arm, `NAME-bent.png` is the slowest swing and `NAME-bent2.png` the next one, with the number on the panel.
 
 Lengths are in mm, forces in N and masses in tonnes, unless the table says otherwise. X runs to the right on the screen and Y up. Nothing in the file says so: it's what the program shows first, and what our loads assume. A frame has nodes (joints) and beams between two of them. A third node, often far away, shows which way a beam is turned: the beam's own y axis points to its side. These third nodes are at the end of the list and are marked with a 1.
 
@@ -39,6 +39,10 @@ The movements in the table are the program's. A separate frame program written f
 | `EDITED` | `GANTRY2` changed in the program's screen editor: the beam split at a new node 100, which was then pulled down to 595.3307, 1570.545, a new beam from node 1 to 6, a loose node 101, and another EIz for the beam | the largest movement is 6.52334 |
 | `ROOF1` | A roof of 6000 wide and 2000 high: two rafters of 50 x 125 and a tie of 50 x 100, in softwood. 2700 N down at nodes 2, 3 and 4 | the tie goes down 14.9207, the middle of the rafters 10.9874 |
 | `ROOF2` | The same with four webs of 50 x 75, pinned at their ends | the largest movement is 1.41445 |
+| `FANSAG` | A steel arm that sticks 500 out from a wall, with 294 N down at its end. Below | the end goes down 0.218204, the same as by PL³ / 3EI |
+| `FANARM` | The same arm with a fan of 0.03 t on its end, free to swing. Below | 24.38345 sideways, 33.72884 up and down |
+| `BRACE1` | The same with one brace straight below | 25.46672 sideways, 153.0085 up and down |
+| `BRACE2` | The same with two braces, one to each side | 154.7842 sideways, 175.8305 up and down |
 
 ## `SPACE`
 
@@ -80,3 +84,34 @@ All have 1000 N down and 500 along Z at the end that can move. That end can't tu
 | 3 and 4 | 0.75 | 1 | 0.787352 |
 | 5 and 6 | 0.25 | 0.25 | 5.51144 |
 | 7 and 8 | 0.1 | 0.6 | 3.62180 |
+
+## The fan arm: `FANSAG`, `FANARM`, `BRACE1` and `BRACE2`
+
+From our film about CADRE. The arm of a workshop fan shakes, because it swings by itself almost as often as the motor turns: 1450 a minute, or 24.2 a second. One brace below cures the swing up and down, but not the one sideways. Two braces cure both.
+
+The numbers are made up to show a program. This is no design for a real arm. It holds the arm perfectly stiff at the wall and leaves out what the steel weighs, and both make it swing faster than a real one.
+
+| Node | X | Y | Z | |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | the wall, fixed |
+| 2, 3 | 200, 350 | 0 | 0 | along the arm |
+| 4 | 500 | 0 | 0 | the end of the arm, with the load or the mass |
+| 10 | 570 | 0 | 0 | the middle of the fan |
+| 11 to 18 | 570 | | | the fan's ring, every 45 degrees with a radius of 200, from 11 at Z = 200 by way of 13 at Y = 200 |
+| 5 | 0 | -400 | 0 | in `BRACE1`: the foot of the brace, fixed |
+| 5, 6 | 0 | -400 | 300, -300 | in `BRACE2`: the feet of the braces, fixed |
+| 99 | 0 | 1000 | 0 | the third node of every beam |
+
+`FANSAG` has only nodes 1 to 4 and 99. The braces run from their feet to node 4.
+
+| Section | AE | EIy | EIz | JG |
+|---|---|---|---|---|
+| Arm 40x60x3, standing on edge | 1.156E8 | 2.934E10 | 5.614E10 | 2.243E10 |
+| Brace 25x25x3 | 5.412E7 | 4.447E9 | 4.447E9 | 2.524E9 |
+| Fan ring | 2E7 | 1E9 | 1E9 | 1E9 |
+
+They are for steel, with E = 205000 and G = 79000. The numbers of the ring are only there to hold the picture together. It weighs nothing and carries nothing.
+
+The mass is 0.03 t at node 4, free in X, Y and Z. So there are three swings. The third is along the arm: 441.8282, 494.3922 and 521.1977. By hand, the arm alone gives 24.384 and 33.729, from the square root of 3EI / L³M, divided by 2π. The program's panel shows three decimals, and there the two that end in a 5 come out as 153.008 and 175.830.
+
+`BRACE1` was made from `FANARM`, and `BRACE2` from `BRACE1`. The `[SIC]` line inside still names the file of the one before: `fanarm.sic` and `brace1.sic`.
