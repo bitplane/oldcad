@@ -54,6 +54,8 @@ You draw by mouse. There's no way to type a number.
 
 - In the two outline tools, Grid (Alt+G) shows dots 0.8 units apart, and Snap (Alt+S) keeps to
   them. Each tool has its own.
+- On a colour screen the rows of dots are 0.88 units apart and the columns 0.8. For sizes, draw on
+  the black and white screen.
 - 10 screen dots there are 1 unit. The program never names a unit.
 - The space goes from -45 to 45 each way. Turning or scaling past that is refused, with a notice.
 - File > Printout lists the exact position of every point on a printer.
@@ -144,6 +146,11 @@ ambient light and the two colours aren't saved.
   thin skin stays there.
 - Joining is slow. At the ST's own speed, a bolt hole in a flange of 300 faces took more than a
   minute, and longer with each hole. Use few segments.
+- "This join is too complex" came up when the cut ran exactly through corners of the other solid, such as
+  straight through the middle of a spun one. Move the cutter a little.
+- A cut face can miss a thin sliver, which shows as a dark line. Moving the cutter helps there too.
+- A solid inside a hole can be painted over by the back of the hole when you look from above. Look at it
+  level.
 - The boxes for turning and scaling remember their last number, even after New.
 - Loading puts the camera back to its first place.
 - Shift must be held until the light's tick changes.
