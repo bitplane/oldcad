@@ -163,6 +163,11 @@ Save and Load are under Files in the main menu.
 | Real-3D | older versions of the program |
 | Pixel | the picture on the screen |
 
+B, Back up, in the Draw Menu saves the elements without leaving the drawing. Press Escape to clear the
+name, and give all of it, with folder and ending: `3D\GATE.3DE`. Just `GATE` makes files without an
+ending in `C:\DC25`. If the files are there already, it asks. Escape at that question means that
+**nothing is saved**.
+
 ### Printing, plotting and DXF
 
 Hardcopy, Plot asks for a driver from `DRIVERS`. Two of them go to a file at once: `DXF.PLT` writes
@@ -170,7 +175,12 @@ Hardcopy, Plot asks for a driver from `DRIVERS`. Two of them go to a file at onc
 (`ADOBE_PS.LZR`) and the LaserJet (`HPLJPLUS.JET`, under Jet), change the port to a file name first,
 with Install in the same menu.
 
+After the driver, it asks for the element, then for the same values as Preview, and shows the picture. **The Space bar starts
+the plot.** Return goes back, and no file is written.
+
 - The DXF is flat, in 1/240 inch, all on one layer and without colours.
+- Lines beyond the edge of its sheet are cut off, without a warning. The sheet is 1920 units wide.
+  Our gate, with 22 feet of ground, lost its ends at a scale of 120. At 60 all of it was there.
 - Every plot replaces the last file.
 - Dashes and thick lines are plotted as very many short ones. Eleven lines, some of them thick and
   dotted, made a DXF of 2 MB.

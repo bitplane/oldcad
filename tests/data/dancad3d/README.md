@@ -17,6 +17,10 @@ We drew all of these for this purpose, in DANCAD3D 2.5G for DOS (its start scree
 | `screen/` | the drawings opened again in the program's drawing editor, seen from the front. `-oblique` and the other endings are its other views. `-colour` is its preview |
 | `printed/` | the `.pcl` pages, made smaller |
 
+| `gshut`, `guphi`, `gdown` | the gate from our film, see the end. Here `.2d` is the front and `-side.2d` the side, both at scale 1. `-side.dxf` is the side at scale 60 |
+| `open.mac`, `gates.mac` | `open.mac` is the macro typed in the film, which opens the gate. `gates.mac` made the three positions. They read the set `gshut` under its first name, `3D\GATE.3DE` |
+| `open.1`, `open.10`, `open.19` | three of the 19 animation frames from `open.mac`: 0, 45 and 90 degrees open |
+
 The program opened every `.3d`, `.asc`, `.2d` and `.3de` again and had the same numbers. It has no command to read the plotter files.
 
 Positions are x,y,z in inches. **x goes right, y goes down and z comes towards you.** The macros say exactly the same as the table. Lines are colour 1, width 1 and solid, except where it says so.
@@ -40,3 +44,28 @@ Positions are x,y,z in inches. **x goes right, y goes down and z comes towards y
 | turned | `views` plotted and printed, turned like `vall`, distance -4 |
 | dimen | Drawn by hand. Lines -1.5,-0.5 0.25,-0.5 0.25,0.75. A dimension from -1.5,-1 to 0.25,-1, which says 1.750 |
 | gate1 | A practice drawing, in feet. Two posts, -0.75,-5.5,-0.25 to -0.25,0,0.25 and 10.25,-5.5,-0.25 to 10.75,0,0.25. The ground 0,0 high at z 0 and 1.5 higher at z -11, from x -2 to 13. A gate from 0,-4.5 to 10,-0.5 with three rails, at y -3.5, -2.5 and -1.5, and a brace 0,-0.5 to 10,-4.5. Its centre is the hinge, 0,0,0. `swing` opens it by 10 degrees for each frame, and it runs into the bank |
+
+## The gate from the film
+
+`gshut`, `guphi` and `gdown` are one drawing with the gate in three positions. The numbers are **feet**, not inches. All lines have width 1 and are solid. It was drawn with the keyboard while filming, and the program saved it.
+
+| Element | What it is | Colour | Centre |
+|---|---|---|---|
+| 1 | The ground: -4,1.5,11 14,1.5,11 14,-1.5,-11 -4,-1.5,-11 and back, then a line -4,0,0 to 14,0,0. So it rises 1.5 in 11 | 10 | 0,0,0 |
+| 2 | The hinge post, a box -0.75,-5.5,-0.25 to -0.25,2.5,0.25. It's 8 long | 14 | -0.25,2.5,0.25 |
+| 3 | The other post, a copy of it 11 to the right: 10.25,-5.5,-0.25 to 10.75,2.5,0.25 | 14 | 10.75,2.5,0.25 |
+| 4 | The gate, 8 lines. Shut: 0,-4.5 to 10,-0.5, rails at y -3.5, -2.5 and -1.5, and a brace 0,-0.5 to 10,-4.5, all at z 0.25 | 15 | the hinge, see below |
+| 5 | The fence on the left, from x -0.75 to -4, z 0, at y -4.5, -3 and -1.5 | 14 | -0.75,0,0 |
+| 6 | The fence on the right, a copy, from x 10.75 to 14 | 14 | 14,0,0 |
+| 7 | Two hinge pins, from x -0.25 to 0, z 0.25, at y -4.25 and -0.75 | 12 | -0.25,0,0.25 |
+| 8 | A dimension from -0.25,-6.5,0 to 10.25,-6.5,0. It says 10.5, in letters 0.9 high, with 0.6 from one to the next. 36 lines | 11 | 5,-6.5,0 |
+
+| Files | The gate | Hinge | Lines | Elements |
+|---|---|---|---|---|
+| gshut | shut | 0,0,0.25 | 81 | 8 |
+| guphi | turned 90 degrees about y, so x is 0 and z goes from 0 to -10. Its far bottom corner, 0,-0.5,-10, is 0.864 under the ground, which is at y -1.364 there | 0,0,0 | 43 | 6, without the pins and the dimension |
+| gdown | turned -90 degrees, so x is 0 and z goes from 0.25 to 10.25. Its far bottom corner, 0,-0.5,10.25, is 1.898 above the ground, which is at y 1.398 there | 0,0,0.25 | 81 | 8 |
+
+With the hinge at 0,0,0, the gate meets the ground when it's 21.51 degrees open.
+
+In the DXFs, the DXF's x is 960 - 60z and its y is 960 - 60y, in whole numbers.
