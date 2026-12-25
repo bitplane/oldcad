@@ -85,8 +85,12 @@ another cube on the bar.
   spiral. The shift is for each face, not for each turn.
 - The third button in Sweep lets the right side be different from the left.
 - To change one later, select it and pick the tool again. The outline is still there, but in Sweep
-  the degrees, faces and y shift are back at 360, 10 and 0, so type them again. The scene only has
-  the finished faces.
+  the degrees, faces and y shift are back at 360, 10 and 0, so type them again. The scale is back at
+  1, too. The scene only has the finished faces.
+- **Look at the first point of each new outline in Sweep.** If it's in the same place as the first
+  point of the last outline, it gets lost. Start somewhere else.
+- End an outline at the middle line, don't begin there. If it begins there, the first ring of faces is
+  black in Preview.
 
 ## Objects
 
@@ -134,8 +138,12 @@ minus sign.
 | Isometric | Shift-F5 | from a corner |
 
 F4 opens another window on the same scene. F5 shows all points and F6 the colours. View, Preview
-paints filled faces on a screen of its own, from the viewer's place. Any key goes back. It uses only
-the first lamp *(not tried)*, and the picture can't be saved.
+paints filled faces on a screen of its own, in the view that the active window has. Any key goes back.
+It uses only the first lamp *(not tried)*, and the picture can't be saved. Without a lamp the colours
+are flat. A lamp at 0,0,0 doesn't work, as only its direction from there counts.
+
+In perspective, a small distance for the viewer, such as -300, puts you inside the scene. Take out
+whatever is behind you first, or Preview may fill the screen with it.
 
 x goes right, y goes up and z goes away from you. The numbers are whole and have no unit. At 100 %,
 two units are one dot.
@@ -183,6 +191,7 @@ times out of three, and with it the whole desktop.
 - "Convert to mesh" is in the menu and the manual, but it's always grey in this version.
 - Joining planes into a mesh can lower a position by one: 50 becomes 49.
 - Top and Bottom stay on for the next extrusion.
+- In a screen mode of 16 million colours, F6 draws the lines in wrong colours. In 256 they're right.
 - Deleting a colour doesn't unpaint things. They keep the deleted colour.
 - The fit tool changes the item before you've typed anything.
 - Object, Make root shows a box with just "1" in it. Press OK. It worked: the object that you're in
