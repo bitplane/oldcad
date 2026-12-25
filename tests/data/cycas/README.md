@@ -6,7 +6,7 @@ We drew all of these for this purpose, in CYCAS 2.08, the public version for Lin
 |---|---|
 | `NAME` | the drawing, as it was saved. CYCAS gives its files no ending |
 | `NAME.eps` | the plan as strokes, at 1:100 on paper. One metre is 28.35 points, and the lowest point at the left is at 2,2. The program cuts it off at 576 points, so what's more than 20 m to the right is missing. Drawings with a plan like another's have none |
-| `NAME.pov` | the 3D model for POV-Ray. x stays, y is the height, z is the plan's y. For 22 of the drawings with walls and solids |
+| `NAME.pov` | the 3D model for POV-Ray. x stays, y is the height, z is the plan's y. For 26 of the drawings with walls and solids |
 | `300-workshop.ps` | the plan printed to a file, on A4 |
 | `screen/NAME.png` | what the program shows, at 1:100. The pictures of the settings are there only where they look different |
 
@@ -204,3 +204,55 @@ All of these are `02-line` with one setting changed, except 192 and 193.
 - A camera at 9,-9,2.2 to 0,0,1.6 with 75 degrees, and a spotlight at 3,-10,9 to 0,0,1
 
 **`301-workshop-hidden`.** The same, with the perspective without hidden lines stored as lines over the plan.
+
+## A roof over a side door
+
+Four stages of one drawing. Each has what the one before it has, with one part changed or added. It's a practice piece, not a building plan.
+
+| Drawing | What's in it |
+|---|---|
+| `porch-roof-flat` | the house and the porch, the roof lying flat |
+| `porch-roof-slate` | = `porch-roof-flat`, the roof's four corners at the wall moved up by 0.80. That's 4 in 12, and it runs into the sill of the upper window |
+| `porch-roof-metal` | = `porch-roof-flat`, seven ribs on the roof, the corners at the wall and the ribs' too moved up by 0.60, 3 in 12, and then a strip on the wall |
+| `porch-roof` | = `porch-roof-metal`, the side view without hidden lines stored beside the plan, six dimensions and a camera |
+
+The first three were built and saved in one run, and `porch-roof` in another, all with the same steps. `porch-roof-metal` goes on from `porch-roof-flat` after loading it again. The scale is 1:100 in all of them.
+
+The plans of the first two look the same, so `screen/NAME-side.png` shows each drawing from the right, after opening it again. In the first three, one metre is 156.6 pixels there, and the wall's foot is at pixel 570,808. `porch-roof-side.png` is smaller, because the camera is in it.
+
+Walls, 0.30 thick, given by two opposite corners:
+
+- Front, downstairs: -3.2,1.5 to 1.9,1.8, from 0, 2.70 high
+- Front, upstairs: -3.2,1.5 to 2.2,1.8, from 2.70, 2.20 high
+- Side, upstairs: 1.9,1.8 to 2.2,3.9, from 2.70, 2.20 high
+- Side, downstairs: 1.9,1.5 to 2.2,3.9, from 0, 2.70 high
+
+Openings, all with the outer side towards smaller y:
+
+- Kitchen window, downstairs: x -2.70 to -1.70, from 1.00, 1.00 high
+- Stair window, upstairs: x -0.45 to 0.45, 1.20 high. Its base is 0.45, counted from the foot of its wall, so it starts at 3.15
+- Door, downstairs: x -0.45 to 0.45, from 0.17, 2.05 high, hinge at -0.45, opening inwards
+- Both windows have a frame, one upright, one bar across, and panes, made by Profile
+
+Cuboids, by two opposite corners x,y,z, in this order:
+
+| What | From | To |
+|---|---|---|
+| Yard | -3.2,-1.4,-0.15 | 2.6,3.9,0 |
+| Upper sill | -0.55,1.42,3.1 | 0.55,1.5,3.15 |
+| Kitchen sill | -2.8,1.42,0.95 | -1.6,1.5,1 |
+| Door leaf | -0.45,1.7,0.17 | 0.45,1.74,2.22 |
+| Step | -0.7,0.5,0 | 0.7,1.5,0.17 |
+| Post | -1.05,-0.68,0 | -0.91,-0.54,2.1 |
+| Second post, a copy 1.96 to the right | 0.91,-0.68,0 | 1.05,-0.54,2.1 |
+| Beam | -1.05,-0.68,2.1 | 1.05,-0.54,2.24 |
+| Roof, before it was lifted | -1.2,-0.9,2.15 | 1.2,1.5,2.35 |
+| First rib, before it was lifted. Seven in a row, 0.30 apart | -0.91,-0.9,2.35 | -0.89,1.5,2.37 |
+| Strip | -1.2,1.48,2.95 | 1.2,1.5,3.07 |
+
+In `porch-roof` there are also:
+
+- The side view from the right, 56 lines in one group, moved by 5.1 to the right and 1.2 down. The foot of the wall is at 6.6,-1.2
+- Level dimensions: 2.40 at y -2, from 4.2,-1.2 to 6.6,-1.2, and 2.40 at y -2, from -1.2,-0.9 to 1.2,-0.9
+- Upright dimensions: 2.10 at x 3.85, from 3.85,-1.2 to 4.56,0.9. 0.60, written as 60, at x 3.85, from 4.2,1.15 to 6.6,1.75. 2.95 at x 7.6, from 6.6,-1.2 to 6.6,1.75. 3.10 at x 8.4, from 6.6,-1.2 to 6.6,1.9
+- A camera at 4.5,-4.8,1.65 to -0.2,0.9,1.85 with 60 degrees
