@@ -1,0 +1,4 @@
+    1        Block                 20x10                        2
+
+  nr :     Nazwa       Dane       Typ       Moc     Waga    Ilo˜†
+
