@@ -198,7 +198,6 @@ Drawings from before version 3.0 have to be changed by `WANDEL3.PRG` first *(not
   runs into its neighbours. Look at the drawing at the size at which you'll print it.
 - In Text, the row with a free size can't be filled in. It gives a size of 30 points. Shadow and
   plain letters looked the same.
-- The eleventh pattern in Muster gives the twelfth.
 - In the box before printing, Return means no.
 
 ## What isn't there
