@@ -176,7 +176,8 @@ lines are plotted, also the hidden ones.
   flat rectangle gets thicker towards you, not up.
 - `Truesort` can draw a hidden face over one in front of it, when there are many. We saw the edges of a
   slab's bottom through its top.
-- `File`, `Create` with the name of an old drawing replaces it without asking.
+- `File`, `Create` with the name of an old drawing replaces it without asking. It keeps the layers of
+  the old `.LYR`, though, even if you threw the old drawing away with No. Delete the `.LYR` first.
 - Letters and dimensions are only lines afterwards. A dimension doesn't change with the shape.
 - User patterns are in `PRCAD.DEF`, not in the drawing. Another copy of the program shows its own.
 - `Edit`, `Touchup` lets you improve a picture for printing. It warns that nothing is saved.
