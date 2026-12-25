@@ -89,10 +89,12 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
 - `dancad3d`: a gate that swings in ten steps and ten smaller 3D drawings, each in all four of the
   program's formats, from DANCAD3D 2.5G for DOS. With its plots, exports and the macros that draw them.
-- `cadre`: 22 frames of beams with what the program worked out for each, from CADRE 1.02 for
-  Windows 3.1. Among them are an engine gantry and a roof truss, each too weak and then put right.
+- `cadre`: the arm of a workshop fan with no brace, one and two, and 23 smaller frames of beams, from
+  CADRE 1.02 for Windows 3.1, with what the program worked out for each. They are no designs.
 - `pv-elite`: a still's column and 33 smaller tanks, towers and boilers from the PV Elite demo for
   DOS, each with the program's own picture. They are test drawings and no designs: the demo
   calculates with fixed numbers.
 - `cc-surveyor`: 17 surveys of invented land from CC-SURVeyor 4 for DOS: lots, curves, layers and line
   types, each with its DXF and plots, and exact positions for every point.
+- `jw-cad`: 18 small drawings and a figure from Jw_cad 2.22B for DOS: line types, arcs, texts, layers
+  and groups, several scales on one sheet, and heights for shadows. With DXF and plots.

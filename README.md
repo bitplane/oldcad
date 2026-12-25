@@ -73,6 +73,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [CC-SURVeyor](https://bitplane.net/dev/python/oldcad/cc-surveyor.html), DOS
 - [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
 - [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
+- [Jw_cad](https://bitplane.net/dev/python/oldcad/jw-cad.html), DOS, in Japanese
 - [PV Elite demo](https://bitplane.net/dev/python/oldcad/pv-elite.html), DOS
 - [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
