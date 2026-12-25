@@ -54,6 +54,43 @@ The lights are A on, B and C off, with strengths 7, 4, 3 and places A top, centr
 
 The bolts were subtracted in the order 1, 4, 2, 3. The walls of the holes keep the bolts' colour. The solid isn't quite closed: 12 of its sides have no partner that runs the other way, because the program rounds to hundredths after each cut.
 
+## Before and after a cut
+
+**`knob0.3d`, `knob1.3d`, `knob.3d`**: a wooden knob on a pan lid. It was drawn to see how much wood is left round the screw, first drilled and then sawn in half. The same solids are there before and after each subtraction. 0.8 units stand for 1 mm.
+
+- `knob0`: the five solids KNOB, DRILL, LID, SCREW and SAW, before any cut.
+- `knob1`: DRILL was subtracted from KNOB, which gave HOLED. LID, SCREW and SAW are the same, byte for byte apart from leftover text after the names.
+- `knob`: SAW was subtracted from HOLED, which gave HALF. Then Home moved everything 6.4 up and 0.01 to the left. LID and SCREW are otherwise the same.
+
+Outlines of the spun solids, as distance from the axis and Z:
+
+| Object | Segments | Colour, shade | Outline |
+|---|---|---|---|
+| KNOB | 16 | 1, 4 | 0,11.2; 5.6,10.4; 10.4,7.2; 12.8,4; 12,0.8; 8.8,-0.8; 6.4,-2.4; 6.4,-8; 8,-9.6; 8,-11.2; 0,-11.2 |
+| DRILL | 8 | 1, 3 | 0,4.8; 1.6,4.8; 1.6,-12.8; 0,-12.8 |
+| LID | 24 | 2, 6 | 0,-11.2; 8,-11.2; 22.4,-12.8; 35.2,-17.6; 44.8,-19.2; 44.8,-24; 41.6,-24; 41.6,-20.8; 33.6,-19.2; 20.8,-14.4; 8,-12.8; 0,-12.8 |
+| SCREW | 8 | 2, 7 | 0,3.2; 1.2,0.8; 1.2,-11.2; 1.2,-12.8; 3.2,-12.8; 3.2,-14.4; 0,-14.4 |
+
+SAW is a block, colour 1 shade 7: X 1 to 16, Y -16 to 16, Z -12 to 12. LID and SAW were drawn at half this size and then scaled to 200 percent.
+
+| Object | Points | Triangles | Volume | Sides without a partner |
+|---|---|---|---|---|
+| KNOB | 146 | 288 | 5582.8 | 0 |
+| DRILL | 18 | 32 | 126.4 | 0 |
+| HOLED | 179 | 354 | 5468.2 | 0 |
+| HALF | 164 | 321 | 3072.2 | 5 |
+| LID | 242 | 480 | 15122.9 | 0 |
+| SCREW | 42 | 80 | 104.0 | 0 |
+| SAW | 8 | 12 | 11520 | 0 |
+
+These come from the files. The hole can be worked out by hand. It's an eight-sided prism with a radius of 1.6, from Z -11.2 to 4.8. That's 4 x 1.6 x 1.6 x sin 45 = 7.24 for the area, times 16 = 115.9. With the corners rounded to hundredths, as in the file, it's 7.18 x 16 = 114.9. HOLED has 114.6 less than KNOB. The rest of the difference comes from rounding after the cut.
+
+HALF has a crack in the sawn face, up to 0.03 high. A thin triangle was left out there, along the top of the hole on the side of negative Y.
+
+A cut face has the colour of the solid that cut it, so the walls of the hole have shade 3 (41 triangles in HOLED, 40 in HALF) and the sawn face has shade 7 (52 triangles).
+
+In the `-view` pictures colour 1 is set to yellow and colour 2 to white. `knob0-view.png` shows all five solids at once. They overlap, so the program paints them wrongly in places. In `knob1-view.png` SAW is hidden. Saving `knob` on the colour screen, after the colours were picked, gave the same bytes as in black and white.
+
 ## One thing at a time
 
 **The same L-shaped block**, one object, colour 1 shade 7. Its outline is -8,9.6; -1.6,9.6; -1.6,-3.2; 11.2,-3.2; 11.2,-8; -8,-8, and Z is -6 to 6.
