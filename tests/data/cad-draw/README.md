@@ -4,9 +4,9 @@ We drew all of these for this purpose in CAD/DRAW 1.11a for Windows 3.1 (TommySo
 
 `.mpg` is the program's drawing format, version 1. It has nothing to do with video. The program opened every file again after a restart, and all looked as they did when they were saved, except for what it doesn't keep: layer names, colours and hiding, the sheet, the units, the scale and the origin.
 
-`screen/` has each one as the program showed it after opening it again, with the top ruler and the whole sheet, at 2.73 pixels to a millimetre. All lines look equally thin there, as the program normally shows them. `widths.png` is the exception: it was taken with real widths switched on.
+`screen/` has each one as the program showed it after opening it again, with the top ruler and the whole sheet, at 2.73 pixels to a millimetre. All lines look equally thin there, as the program normally shows them. `widths.png` is an exception: it was taken with real widths switched on. So are the two faucets, see the end.
 
-Positions here are x,y in millimetres from the top left corner of an A4 sheet, as they were typed, so y goes down below zero. In the files they're from the middle of the sheet: add -105 to x and 148.5 to y. An object is black, 0.25 mm wide, a full narrow line, an outline only, opaque, on layer 1 and in no group, except where it says so. The order is the order of drawing. Colours are red, green and blue in percent.
+Positions here, except for the two faucets, are x,y in millimetres from the top left corner of an A4 sheet, as they were typed, so y goes down below zero. In the files they're from the middle of the sheet: add -105 to x and 148.5 to y. An object is black, 0.25 mm wide, a full narrow line, an outline only, opaque, on layer 1 and in no group, except where it says so. The order is the order of drawing. Colours are red, green and blue in percent.
 
 "The triangle" is 40,-40 90,-50 50,-75.
 
@@ -121,3 +121,34 @@ Pairs with `line` or with `base`.
 |---|---|
 | kite | A kite at 1:10, 900 wide and 1400 high, in four colours, with two spars 0.7 mm wide, a Bézier tail and a dimension. The file has 900, the picture shows 90, as in `dimscale` |
 | valve | A section through a valve seat: a body as an outline, mirrored, both hatched, with a black washer, water and a dimension |
+
+## The faucet
+
+`faucet` is an old-fashioned water tap cut down the middle, shut, with the parts that decide the size of its washer beside it. `faucet-open` is the same with the handle 6 mm higher and the water running. That one was made from the opened `faucet`. The sizes are our own, not those of a real tap. There are 37 objects in the first and 38 in the second.
+
+The sheet is A3 on its side, the scale is 2:1, and the origin is in the middle of the seat. Positions here are the faucet's own millimetres from there, with y going up. In the file, x is twice that less 40, and y twice that less 27.5. Those two numbers, and the 2, are in the header.
+
+**The program forgets the scale when it opens a drawing, and shows every size doubled**: 30 for the washer in place of 15. The numbers in the file are right. The program keeps the scale and the sheet in a second file, `.MPI`, which isn't here. The two pictures were taken after a restart with that file loaded too, and with real widths, so they show the right numbers on the A3 sheet, at 5.467 pixels to one of the faucet's millimetres.
+
+Everything is filled and has an edge 0.7 mm wide, except where it says so. Brass is 90,75,30, rubber 20,20,20, packing 85,25,15 and water 60,80,100. B stands for a Bézier piece: two points that pull, then its end. All outlines are closed. The line widths are on the paper. Hatching has lines 0.25 mm wide, 1 mm of the faucet apart, at 45 degrees, and at 135 for the bonnet.
+
+| Part | Where |
+|---|---|
+| Washer | -7.5,0 -7.5,4 7.5,4 7.5,0, hole -2,0 -2,4 2,4 2,0 |
+| Cup, hatched | -10,1 -10,7 10,7 10,1 8,1 8,4 -8,4 -8,1, hole -2,4 -2,7 2,7 2,4 |
+| Spindle | -6,7 6,7 6,24 4,25 4,56 -4,56 -4,25 -6,24 |
+| Thread | 8 lines, 0.25 mm wide, the first from -6,8.5 to 6,9.5, the others 2 mm higher each |
+| Screw | -3.5,-2.5 3.5,-2.5 3.5,0 2,0 2,7 -2,7 -2,0 -3.5,0 |
+| Handle | -7,53 7,53 B 9,58 20,57 27,56 B 33,55 33,66 27,65 B 18,64 10,64 6,68 B 3,71 -3,71 -6,68 B -10,64 -18,64 -27,65 B -33,66 -33,55 -27,56 B -20,57 -9,58 -7,53 |
+| Body, hatched, outside | -10,-44 10,-44 10,-22 22,-22 22,-19 B 17,-17 17,-12 17,-6, 17,23 -17,23 -17,15 B -42,19 -70,20 -70,-12, -54,-12 B -54,2 -38,-1 -17,-5, -17,-6 B -17,-12 -17,-17 -22,-19, -22,-22 -10,-22 |
+| Body, inside | -5,-44 5,-44 5,0 6.5,0 6.5,-3 12,-3 12,23 -12,23 -12,11 B -40,15.5 -67,17 -67,-12, -57,-12 B -57,5.5 -40,3 -12,-1.5, -12,-3 -6.5,-3 -6.5,0 -5,0 |
+| Bonnet, right half, hatched | 6,16 12,16 12,23 17,23 17,32 10.5,32 10.5,42 7.5,42 7.5,34 4,34 4,32 6,32 |
+| Packing nut, right half, hatched | 4,49 12,49 14,47 14,36 10.5,36 10.5,45 7.5,45 7.5,40 4,40 |
+| Packing | rectangles 4,34 to 7.5,40 and -4,34 to -7.5,40 |
+| Piece of the seat, right half, hatched | 85,-12 94,-12 94,-7 86.5,-7 86.5,-4 85,-4 |
+| Water in the pipe | rectangle -6,-44 to 6,0, no edge, at the very back. It goes 1 mm under the brass on each side |
+| Water in `faucet-open` | 6,-4.5 14,-4.5 14,17 -14,17 -14,13 B -41,17 -68.5,18.5 -68.5,-12, -66,-12 -66,-40 -58,-40 -58,-12 -55.5,-12 B -55.5,4 -39,1 -14,-3.5, -14,-4.5 -6,-4.5 -6,0 6,0, no edge, at the very back |
+
+The left halves of the bonnet, the nut and the seat are mirrored, the seat about x = 80. Two halves share one hatching. The washer is copied by 80,14 and the cup by 80,33. The spindle, thread, screw, handle, washer and cup, with the hatching of the cup, are one group. In `faucet-open` that group is 6 mm higher.
+
+Dimensions, with 5 mm numbers: the hole in the seat 10, its rim 13, the cup inside 16, the washer 15 across, 4 thick, with a hole of 4.

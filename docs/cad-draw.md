@@ -115,7 +115,8 @@ two sets of lines.
 
 To leave a hole, there are **two kinds of selection**, the buttons PS and SS at the left. Select the
 shape with PS and the hole with SS, then choose Difference. Intersection hatches where they overlap.
-Hatching doesn't follow when you change the shape.
+Hatching doesn't follow when you change the shape. The box gives the
+distance in the drawing's own millimetres: the standard 2 mm on the paper shows as 1 at a scale of 2:1.
 
 ### Dimensions
 
@@ -137,7 +138,7 @@ and Conditional select more at once, for example all triangles, or all of one co
 | Turn, mirror, scale, shear | Shape menu |
 | Do any of these with a copy | press F7 first, and again afterwards |
 | Change colour, line or layer | Shape > Object info |
-| Copy round a centre, along a line, in rows | Construction > Multiple copy |
+| Copy round a centre, along a line, in rows | Construction > Multiple copy. Six segments make seven copies, with one at each end |
 | Round or bevel a corner, trim a line | Construction. Two single lines, so use Resolve on a rectangle first |
 | Pull a corner | Selection > Move point |
 | Keep things together | Selection > Build group. There are no groups in groups |
