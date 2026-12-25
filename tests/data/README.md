@@ -144,8 +144,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   stored as steps, as exact faces and as triangles.
 - `cad-3d`: 35 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
   joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats.
-- `student-cad2`: 23 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
-  line types and ends, texts, and macros in macros, turned, mirrored and scaled.
+- `student-cad2`: 30 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
+  line types and ends, texts, and macros in macros, turned, mirrored and scaled. `hall` and the ones
+  that belong to it are from the film, tables and chairs for a supper.
 - `3d-editor`: 45 scenes from 3D Editor 2.16 for Acorn RISC OS: planes, meshes, sweeps, extrusions,
   materials, lamps and objects placed in objects. With the program's exports to Draw and to two ray
   tracers. `.050` is the RISC OS file type, as the names have no ending there.
