@@ -102,9 +102,10 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   and groups, several scales on one sheet, and heights for shadows. With DXF and plots.
   `shedplan` is the drawing from the film: a shed in two places near a vegetable bed, with its
   shadows and hours of shade.
-- `floorplan-3d`: 40 plans from the FloorPlan 3D 7 trial for Windows, most of them differing from a
-  neighbour in one thing only: walls, a room, storeys, roofs, stairs, windows, fences. Plans with
-  the maker's furniture and doors in them are left out.
+- `floorplan-3d`: 55 plans from the FloorPlan 3D 7 trial for Windows, most of them differing from a
+  neighbour in one thing only: walls, a room, storeys and their heights, doors, windows, roofs,
+  stairs, slabs, fences. The doors and the box are types of our own. Plans with the maker's
+  furniture and doors in them are left out.
 - `printcadd-3d`: 25 small drawings from PrintCADD 3-D 1.09 for DOS: faces with and without holes,
   thickness, turned shapes, patterns, line styles, layers, lettering and four windows.
 - `easy-draft`: 19 small drawings from the freeware Easy Draft for DOS: lines, boards with a width,
