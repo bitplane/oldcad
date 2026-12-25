@@ -72,7 +72,7 @@ View > Sheet format has A and US sizes, or your own. View > Units has 13 units.
 
 **Tick MPI when you save, and again when you load.** The drawing file has no layer names or colours,
 no sheet size and no units, and the program ignores the scale and the origin in it. They're in a second
-file, `.mpi`. Without it, a drawing at 1:50 opens at 1:1, and a dimension of 4609.77 turns into 92.2.
+file, `.mpi`. Without it, after the program has been started again, a drawing at 1:50 opens at 1:1, and a dimension of 4609.77 turns into 92.2.
 
 ## Drawing
 
@@ -126,7 +126,8 @@ it isn't tied to a shape, so move both.
 
 ## Changing
 
-Choose Selection > Select object and click on the edge of a shape. Click others to add them. Area
+Choose Selection > Select object and click a shape, anywhere inside the frame that would just hold it.
+Where frames overlap you can get the wrong one, so click where the shape is by itself. Click others to add them. Area
 and Conditional select more at once, for example all triangles, or all of one colour.
 
 | To | Command |
@@ -171,6 +172,7 @@ It saves no other format. The package has no converter to DXF.
 
 - An empty drawing can't be saved.
 - Space also presses the marked button of an open window. Close the window before you redraw.
+- Two shapes hatched together get one hatch. Hatch them one at a time if one of them is to move.
 - White gaps stay behind when a selection goes away. Press Space.
 - After mirroring with F7, only the new copy is selected.
 - With "No font", text places nothing and dimensions show a crossed box.
