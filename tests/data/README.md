@@ -131,3 +131,19 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   attributes, dimensions and all 256 colours. `school-orchard` is from the film, 15 apple trees by a
   creek, also as it was before and after the field was stretched. Some are there as DXF, DWG and EMF
   too, where hatches, widths and units are lost and the colours are wrong.
+- `turbocad-4`: 70 drawings from the TurboCAD 4 trial for Windows 95: B-splines and Bézier curves,
+  double lines, hatches, fills with holes, blocks turned and sheared, dimensions tied to their line,
+  frames that show a part of the drawing, and scales. Some are there as DXF, DWG, DWF and WMF too.
+- `varkon`: 50 jobs from Varkon 1.15 for Linux, where a drawing is a small program: `.MBS` is the
+  program as text, `.MBO` compiled, `.RES` the shapes that it made and `.JOB` the settings. Lines,
+  curves, surfaces, parts with parameters, dimensions, hatches and a shelf unit in several sizes.
+- `cad-3d`: 35 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
+  joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats.
+- `student-cad2`: 23 drawings from STudent-CAD2 3.5d for the Atari ST: 13 kinds of shape, patterns,
+  line types and ends, texts, and macros in macros, turned, mirrored and scaled.
+- `3d-editor`: 45 scenes from 3D Editor 2.16 for Acorn RISC OS: planes, meshes, sweeps, extrusions,
+  materials, lamps and objects placed in objects. With the program's exports to Draw and to two ray
+  tracers. `.050` is the RISC OS file type, as the names have no ending there.
+- `cycas`: 150 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
+  doors and windows, rooms, roofs, stairs, dimensions, patterns and views, most of them in pairs that
+  differ in one thing. With EPS and POV-Ray exports. The program gives its files no ending.

@@ -81,14 +81,19 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga
+- [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
+- [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German
+- [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST
+- [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
 - [DesignWorkshop Lite](https://bitplane.net/dev/python/oldcad/designworkshop.html), Windows. [Film](https://youtu.be/V8dBmPLzXt4): a bird blind on posts
 - [CAD/DRAW](https://bitplane.net/dev/python/oldcad/cad-draw.html), Windows
 - [FastCAD 32](https://bitplane.net/dev/python/oldcad/fastcad-32.html), Windows
+- [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
 - [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows
@@ -97,6 +102,8 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows
 - [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
+- [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux
+- [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux
 
 ## Limits
 
