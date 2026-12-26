@@ -6,7 +6,7 @@ We made all of these for this purpose, in Isoptikon 2.0 of August 1999, for Wind
 
 After the title in an `.emf` there are a few characters of the program's leftover memory, such as `hell\printto`. They mean nothing.
 
-`screen/` has the program's own picture of each `.iso`, taken after the file was opened again in a new session. 50 dots are 1 unit. 0, 0 is at 361, 283, counted from the top left, except in `SHEET`. Black squares mark an object that was active when it was saved. The small crosses in the middle of circles, arcs and polygons are only on the screen.
+`screen/` has the program's own picture of each `.iso`, taken after the file was opened again in a new session. 50 dots are 1 unit. 0, 0 is at 361, 283, counted from the top left, except in `SHEET` and `TREADLE`. Black squares mark an object that was active when it was saved. The small crosses in the middle of circles, arcs and polygons are only on the screen.
 
 Places are x, y in the drawing's units. Unless it's mentioned, lines are navy and 2 dots wide, nothing is filled, and the sheet is 760 by 1000 dots with grey axes.
 
@@ -34,6 +34,20 @@ Places are x, y in the drawing's units. Unless it's mentioned, lines are navy an
 | THREETAN | Two segments and a circle, and the four circles that touch all three. Two of these go far beyond the sheet |
 | CROSSINGS | Two circles and a segment, and the two points where the circles cross |
 | WHEEL | A circle through -4, 3, 0, 5 and 3, 4, a hub of radius 1, twelve spokes, a bore of 0.3 and a line of text |
+
+## A whole piece
+
+`TREADLE` (`.iso`, `.emf`, `.bmp`) is the drawing of the film: a guard for a treadle machine, with a curved slot for the pin of a swinging rod. 1 unit is 10 mm, 40 dots. The sheet is 710 by 440 dots, origin at 370, 221, axes hidden. In units:
+
+| Piece | What is in it |
+|---|---|
+| Plate | Upright rectangle -6.5, 4.5 to 6.5, -4.5, navy, width 2. Four holes of radius 0.3 at -5.5 and 5.5, 3.5 and -3.5 |
+| Rod | Dashed teal, width 1. Circle of radius 0.3 at the pivot -3, 0.4. Segments from there to 1, -2.6, to 2, 0.4 and to 1, 3.4. Circles of radius 0.4 at the first and the last. Arc of radius 5 round the pivot, from the first to the last |
+| Slot | Navy, width 2. Arcs round the pivot: radius 4.5 from 0.6, -2.3 to 0.6, 3.1, and radius 5.5 from 1.4, -2.9 to 1.4, 3.7. Half circles of radius 0.5 round 1, 3.4 and 1, -2.6 close it |
+| Width | Dark red segment 1.5, 0.4 to 2.5, 0.4, with a short stroke at each end. "10 mm", bold, size 26. It's plain text, since the program has no dimensions |
+| Name | "TREADLE GUARD", black, size 16 |
+
+The frame of the two pictures runs from -6.7, 4.7 to 6.7, -4.7. Brought back into the program, the `.emf` looks wider than the drawing. The `.bmp` doesn't.
 
 ## Curves
 
