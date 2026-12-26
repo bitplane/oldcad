@@ -104,3 +104,16 @@ PA0,0;
 PU;
 SP0;
 ```
+
+
+## Nursery-pot carrier from the film
+
+The board was drawn and saved in PD CADD 2.1A during the film take. The DWG and BLK were opened in a fresh instance, and the coordinate list was read back in the DOS shell.
+
+| File | Contents | Picture |
+| --- | --- | --- |
+| POTBOARD.DWG | 260 × 260 mm board with four 8 mm corner clips. Four diameter-76 circles are centred at (68, 62), (192, 62), (68, 198), and (192, 198), measured from the lower left of the uncut stock. The 96 × 28 mm handhold spans (82, 116) to (178, 144) with radius-8 corners. | Reopened cutting view, rims restored, 24 mm close-up from the take |
+| HANDHOLD.BLK | Reusable handhold outline of 44 white line segments, including ten per fillet. Its insertion point is the left tangent of the lower straight edge, at (90, 116) on the board. | Block placed after restart |
+| BOARDPTS.DO | Data Out coordinate list for the ends of the two vertical stock edges. The first snap is at (0, 8). The exported offsets are (260, 0), (260, 244), and (0, 244). The origin row retains PD CADD's floating-point roundoff and internal Y direction. | Coordinate list after restart |
+
+Layer 1 holds the cutting geometry. Layer 2 holds the centre marks and stock, hole, pitch and grip sizes. Layer 3 holds four cyan dashed 48-sided rim guides measuring 100 mm across the flats and the 24 mm dimension between the bottom rims. It is hidden in the saved drawing. Use `LH`, then `3` to show it. The rim guides have 36 mm between the rows, with 4 mm of clearance on either side of the grip opening.
