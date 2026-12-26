@@ -17,7 +17,6 @@ magazine discs, such as Chip Romania of July 2004,
 
 The trial runs for 15 days with everything in it, and it saves. It's for evaluation only. Its
 terms say that it isn't for commercial use, and that data made with it aren't to be passed on.
-So there are no VariCAD files among oldcad's test data.
 
 ## The two sides
 
