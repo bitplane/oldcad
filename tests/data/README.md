@@ -55,6 +55,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   after loading, so there's a picture of each drawing as drawn and as reopened.
 - `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
   Windows. With DXF copies, and a DAE.
+- `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
+  bitmaps and screen pictures.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.

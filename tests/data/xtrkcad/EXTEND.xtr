@@ -1,0 +1,79 @@
+VERSION 4
+SCALE N
+ORIG 8.000 0.000 0.000
+PARAMETER misc easement-val 0.000
+PARAMETER misc stickyset 0
+PARAMETER misc toolbarset 65535
+PARAMETER GROUP misc
+PARAMETER draw roomsizeX 96.000
+PARAMETER draw roomsizeY 48.000
+PARAMETER misc scale N
+PARAMETER draw tunnels 1
+PARAMETER draw endpt 2
+PARAMETER misc move-quick 0
+PARAMETER misc turntable-angle 0.000
+PARAMETER draw label-scale 1
+PARAMETER draw color-layers 0
+PARAMETER GROUP setup
+PARAMETER file checkpoint 10
+PARAMETER misc balloonhelp 1
+PARAMETER misc hideselectionwindow 0
+PARAMETER misc units 0
+PARAMETER misc anglesystem 0
+PARAMETER misc minLength 0.100
+PARAMETER misc connectDistance 0.100
+PARAMETER misc connectAngle 1.000
+PARAMETER misc twoRailScale 16
+PARAMETER misc mapScale 64
+PARAMETER draw dragpixels 20
+PARAMETER draw dragtimeout 500
+PARAMETER draw minGridSpacing 3
+PARAMETER misc liveMap 0
+PARAMETER misc preSelect 0
+PARAMETER color snapgrid Green
+PARAMETER color marker Red
+PARAMETER color border Black
+PARAMETER color crossMinor Blue
+PARAMETER color crossMajor Red
+PARAMETER color normal Black
+PARAMETER color selected Red
+PARAMETER draw grid-horzspacing 0.000
+PARAMETER draw grid-horzdivision 0
+PARAMETER draw grid-horzenable 0
+PARAMETER draw grid-vertspacing 0.000
+PARAMETER draw grid-vertdivision 0
+PARAMETER draw grid-vertenable 0
+PARAMETER draw grid-show 0
+PARAMETER draw grid-origx 0.000
+PARAMETER draw grid-origy 0.000
+PARAMETER draw grid-origa 0.000
+REDRAW
+RESET
+COMMAND Straight
+MOUSE 2 7.000 12.917
+PAUSE 100
+MOUSE 3 17.000 12.917
+MOUSE 4 17.000 12.917
+RESET
+MOUSE 1 17.000 12.917
+COMMAND Modify
+MOUSE 1 16.833 12.917
+MOUSE 2 16.833 12.917
+PAUSE 100
+MOUSE 3 24.833 12.917
+MOUSE 4 24.833 12.917
+RESET
+MOUSE 1 24.833 12.917
+COMMAND Modify
+MOUSE 1 24.417 12.917
+MOUSE 5 24.417 12.917
+PAUSE 150
+MOUSE 6 30.917 8.000
+MOUSE 7 30.917 8.000
+RESET
+MOUSE 1 30.917 8.000
+CLEAR
+MESSAGE
+End of Playback.  Hit Step to exit
+END
+STEP
