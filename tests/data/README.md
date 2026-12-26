@@ -46,6 +46,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With
   DXF copies, and two symbols.
+- `gfa-draft`: 9 drawings from GFA-DRAFT plus 3.13 for the Atari ST, with a symbol, a macro, a plot and screen
+  pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
   for the Atari ST.
 - `st-cad-kidron`: 9 small drawings from ST CAD 1.2 by Yaron Kidron for the Atari ST, a different
