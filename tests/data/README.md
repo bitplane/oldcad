@@ -170,3 +170,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `freecad-1`: 45 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
   solids, joints, motors, springs, dampers, forces and gravity. Six hold a finished simulation, with
   the place and speed of every part at every step. With one table of plotted curves.
+- `isoptikon`: 33 geometry drawings from Isoptikon 2.0 for Windows: circles, lines, curves with their
+  formula and their points, cubics, graphs and text. The `.iso` files have nothing to do with CD
+  images. Some also as EMF and BMP.
