@@ -170,9 +170,10 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `sheet-lightning`: 40 designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
   `.GRD` and `.GRP` hold only the recipe: sizes, places and which piece joins which. The shapes and
   the flat patterns are in the DXF and HP-GL exports beside them, to check a reader by.
-- `freecad-1`: 45 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
-  solids, joints, motors, springs, dampers, forces and gravity. Six hold a finished simulation, with
-  the place and speed of every part at every step. With one table of plotted curves.
+- `freecad-1`: 48 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
+  solids, joints, motors, springs, dampers, forces and gravity. Eight hold a finished simulation,
+  with the place and speed of every part at every step. Among them `GARAGE1` and `GARAGE2`, a garage
+  door that swings into a parked car and one that clears it. With three tables of plotted curves.
 - `isoptikon`: 33 geometry drawings from Isoptikon 2.0 for Windows: circles, lines, curves with their
   formula and their points, cubics, graphs and text. The `.iso` files have nothing to do with CD
   images. Some also as EMF and BMP.
