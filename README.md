@@ -86,6 +86,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
+- [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle

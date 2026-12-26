@@ -85,6 +85,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `ocad`: the water pipes of a farm, in two orders of colour, a camp site and 30 smaller maps, with
   symbols of our own, from OCAD 6 for Windows. With what it printed to EPS files, which has the exact
   shapes, and some DXF exports.
+- `aegis-draw-plus`: a wall rack for garden rakes with its plots, bitmap and part, and 19 smaller drawings with their exports, from
+  Aegis DRAW Plus 2.01 for the Amiga. With screen pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
