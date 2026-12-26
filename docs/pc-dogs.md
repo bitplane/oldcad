@@ -1,4 +1,4 @@
-# Using PC-DOGS
+# Using PC-DOGS 3.1B (DOS, 1988)
 
 PC-DOGS is a flat (2D) drafting program for DOS, by PAFEC of Nottingham. It is the small
 sister of DOGS, which ran on workstations. This page is about version 3.1B, from January

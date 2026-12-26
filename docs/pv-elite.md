@@ -1,4 +1,4 @@
-# Using the PV Elite demo
+# Using the PV Elite demo (DOS, 1995)
 
 PV Elite draws and calculates pressure vessels: tanks, towers and boilers. You pick parts
 such as heads, shells and cones, and type their measures. This is the maker's demo for DOS,

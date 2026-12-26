@@ -1,4 +1,4 @@
-# Using FastCAD 32
+# Using FastCAD 32 5.16 (Windows, 1998)
 
 FastCAD 32 is a flat drafting program for Windows 95 by Evolution Computing. You type a command
 or pick it from a menu, and then click or type the points. Its drawings are `.fcw` files, which

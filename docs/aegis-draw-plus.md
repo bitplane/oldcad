@@ -1,4 +1,4 @@
-# Aegis DRAW Plus 2.01
+# Using Aegis DRAW Plus 2.01 (Amiga, 1985)
 
 DRAW Plus is a 2D drafting program for the Amiga. It draws in real coordinates, supports layers and reusable parts, and can render a drawing to an Amiga bitmap or send it to a printer or pen plotter. The About box credits William Volk as designer, Red Shark Software and William Volk as creators for Aegis Development, Next Frontier Corp. for the 1985 copyright, and C. Heath and J. Goodnow in the thanks.
 

@@ -1,4 +1,4 @@
-# Using Isoptikon 2.0
+# Using Isoptikon 2.0 (Windows, 1999)
 
 **Isoptikon's `.iso` files aren't CD images.** They're drawings of plane geometry. If a disc
 burner complains about one, this may be why. oldcad doesn't read them yet.

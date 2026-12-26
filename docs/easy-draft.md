@@ -1,4 +1,4 @@
-# Using Easy Draft
+# Using Easy Draft (DOS, 1993)
 
 Easy Draft is a small flat drawing program for DOS, for decks, framing and house plans. It works in
 feet and inches with the mouse, and has 22 commands. Its drawings are files called `DW1`, `DW2` and

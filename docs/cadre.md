@@ -1,4 +1,4 @@
-# Using CADRE
+# Using CADRE 1.02 (Windows 3.1, 1996)
 
 CADRE is a Windows 3.1 program from CADRE Analytic that works out how a frame of beams bends under a
 load, and how it vibrates. You type the joints, the beams, the supports and the loads. It draws the

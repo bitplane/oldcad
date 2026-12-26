@@ -1,4 +1,4 @@
-# Using Jw_cad for DOS
+# Using Jw_cad 2.22B (DOS, 1998)
 
 Jw_cad is a free 2D drafting program from Japan, much used there for house plans. This
 page is about version 2.22B for DOS, from 1998. Its drawings are `.jwc` files.

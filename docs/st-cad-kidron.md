@@ -1,4 +1,4 @@
-# Using ST CAD 1.2 by Yaron Kidron
+# Using ST CAD 1.2 by Yaron Kidron (Atari ST, 1980s)
 
 This ST CAD is a very small drawing program for the Atari ST, from the 1980s and in English. It
 isn't [ST-CAD](st-cad.md), a German program for the same computer from the 1990s, up to 2000. They

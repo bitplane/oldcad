@@ -1,4 +1,4 @@
-# Using VariCAD
+# Using VariCAD 9 (Windows, 2004)
 
 VariCAD is a CAD program for machine parts, from the Czech Republic, for Windows and Linux.
 You build solids, and it makes flat views of them. Its files are `.dwb`, and one file holds

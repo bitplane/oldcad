@@ -1,4 +1,4 @@
-# Using CAD-3D 1.0
+# Using CAD-3D 1.0 (Atari ST, 1986)
 
 CAD-3D is a program for solid shapes on the Atari ST, from 1986. You draw an outline, spin it or
 stretch it into a solid, and then join solids or cut one out of another. It shows them with

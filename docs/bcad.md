@@ -1,4 +1,4 @@
-# Using bCAD 1.00
+# Using bCAD 1.00 (DOS, 1993)
 
 bCAD is a small flat (2D) drafting program for DOS by the ProPro Group of Novosibirsk. This
 page is about version 1.00, from early 1993. It works with windows and icons that it draws

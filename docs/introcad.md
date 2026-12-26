@@ -1,4 +1,4 @@
-# Using IntroCAD
+# Using IntroCAD 2.0 (Amiga, 1988)
 
 IntroCAD is a small drawing program for the Amiga, written by Tim Mooney and published by
 Progressive Peripherals & Software in Denver. It's meant for beginners: seven menus, one sheet, and

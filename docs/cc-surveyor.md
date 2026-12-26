@@ -1,4 +1,4 @@
-# Using CC-SURVeyor
+# Using CC-SURVeyor 4 (DOS, 1990)
 
 CC-SURVeyor is a program for land surveyors and road designers, for MS-DOS, from CIVILcomp in the
 United States. You type bearings and distances, and it works out where the points are, how big the

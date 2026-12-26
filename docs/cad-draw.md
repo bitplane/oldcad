@@ -1,4 +1,4 @@
-# Using CAD/DRAW 1
+# Using CAD/DRAW 1.11a (Windows 3.1, 1993)
 
 CAD/DRAW is a drawing program for Windows 3.1 by TommySoftware in Berlin. It works to exact
 millimetres like a CAD program, and it fills shapes with colour like a picture program. Its

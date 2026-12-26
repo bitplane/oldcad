@@ -1,4 +1,4 @@
-# Using Rad CAD
+# Using Rad CAD 1.01 (DOS, 1990)
 
 Rad CAD is a small drawing program for MS-DOS, from 1990. It was written for a course in computer
 graphics. It draws white lines on black, spins an outline into a 3D shape, and can make parts of a

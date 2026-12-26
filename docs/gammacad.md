@@ -1,4 +1,4 @@
-# Using GammaCAD
+# Using GammaCAD PRO (Windows, 1996)
 
 GammaCAD is a flat CAD program for Windows, by Gamma Software. Version 1.10 (1994) and
 GammaCAD PRO 2.02 (1996) are for Windows 3.1, and GammaCAD PRO 3.00 (1996) has a build for

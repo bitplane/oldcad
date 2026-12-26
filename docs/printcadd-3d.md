@@ -1,4 +1,4 @@
-# Using PrintCADD 3-D
+# Using PrintCADD 3-D (DOS, 1992)
 
 PrintCADD 3-D is a 3D drawing program for MS-DOS. It builds things from flat faces and lines in
 space, fills the faces, and hides what's behind them. It shows up to four views at once, in

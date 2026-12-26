@@ -1,4 +1,4 @@
-# Using DESI-III
+# Using DESI-III 6.03 (DOS, 2011)
 
 DESI-III is a flat CAD program for DOS, written in Belgium between 1982 and 2011. Drawings
 are kept in its own database and exported to `.DIN` files, which oldcad doesn't read yet.

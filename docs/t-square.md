@@ -1,4 +1,4 @@
-# Using T-Square
+# Using T-Square 2.3 SS (DOS, 1990)
 
 T-Square is a drafting program for MS-DOS from HIT Systems in England. It was first sold in 1984,
 with two screens. Its own notes say that supermarkets planned their shops with it. The version here

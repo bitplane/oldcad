@@ -1,4 +1,4 @@
-# Using Sheet Lightning
+# Using Sheet Lightning 3.60 (DOS, 2000)
 
 Sheet Lightning is a DOS program for sheet metal, by RevCAD of Nottinghamshire. You place
 pipes, cones, ducts and adapters in a room in 3D and join them. It works out how they cut

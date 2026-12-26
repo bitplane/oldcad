@@ -1,4 +1,4 @@
-# Using DraftChoice 2.15
+# Using DraftChoice 2.15 (DOS, 1994)
 
 DraftChoice, or DRAFT Choice as it writes itself, is a 2D CAD program for DOS by Trius.
 Version 2.15 is from December 1994. Its drawings are `.dch` files and its symbol libraries

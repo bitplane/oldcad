@@ -1,4 +1,4 @@
-# Using FloorPlan 3D
+# Using FloorPlan 3D 7 (Windows, 2002)
 
 FloorPlan 3D is a Windows program for designing houses, by IMSI. You draw a plan, choose doors,
 stairs and roofs from a list, and walk through the house in 3D. Its plans are `.bmf` files.

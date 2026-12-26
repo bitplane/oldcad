@@ -1,4 +1,4 @@
-# Using Home Plan Pro
+# Using Home Plan Pro 5.2.19 (Windows, 2010)
 
 Home Plan Pro is a Windows program for drawing house plans from above, by Home Plan
 Software. Its drawings are `.pln` files. oldcad doesn't read them yet.

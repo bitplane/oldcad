@@ -1,4 +1,4 @@
-# Using MTcad
+# Using MTcad 2.22 (Windows, 1998)
 
 MTcad is a flat (2D) drafting program from Japan, for plans and technical drawings. This
 page is about version 2.22 for Windows 95 and NT, from 1998. Its drawings are `.dra` files.

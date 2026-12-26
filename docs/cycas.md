@@ -1,4 +1,4 @@
-# Using CYCAS 2.08
+# Using CYCAS 2.08 (Linux, 2000)
 
 CYCAS is a program for house plans, by Verlag Frese. It started on the Amiga in 1997, and
 this version for Linux is from August 2000. You draw walls, doors and rooms in the plan, and

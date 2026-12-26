@@ -1,4 +1,4 @@
-# Using Hullform
+# Using Hullform 3.28A (DOS, 1990)
 
 Hullform is a DOS program for designing boat hulls, from Blue Peter Marine Systems in
 Australia. You give it a few cross-sections, and it makes a smooth hull, draws it, floats it,

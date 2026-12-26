@@ -1,4 +1,4 @@
-# Using SURFCAM
+# Using SURFCAM 6.1 (Windows, 1996)
 
 SURFCAM is a Windows program by Surfware for drawing parts and cutting them on a milling
 machine or a lathe. It's best at curved surfaces, such as handles, bowls and moulds. Its parts

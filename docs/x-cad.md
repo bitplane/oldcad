@@ -1,4 +1,4 @@
-# Using X-CAD 2000
+# Using X-CAD 2000 (Amiga, 1995)
 
 X-CAD 2000 is a CAD program for the Amiga, from 1995. It's two programs: `Xcad2000`
 draws flat, on a sheet of paper, and `xcad20003D` makes wire models. Its drawings are

@@ -1,4 +1,4 @@
-# Cascade DRAW
+# Using Cascade DRAW (DOS, 1990)
 
 Cascade DRAW is a 2D DOS drafting program from Cascade Graphics Systems. The copy tested shows a 1990 copyright. It can save and reopen its own drawings. The program calls these files `.DWG`. They use Cascade's own format.
 

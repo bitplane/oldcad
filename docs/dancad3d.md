@@ -1,4 +1,4 @@
-# Using DANCAD3D
+# Using DANCAD3D 2.5G (DOS, 1991)
 
 DANCAD3D is a 3D drawing and animation program for MS-DOS. It draws wire shapes: everything is
 straight lines in space, and nothing hides what is behind it. It can turn, move and copy the parts

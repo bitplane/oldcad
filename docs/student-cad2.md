@@ -1,4 +1,4 @@
-# Using STudent-CAD2
+# Using STudent-CAD2 3.5d (Atari ST, 1990)
 
 STudent-CAD2 is a small German drafting program for the Atari ST, written by Uwe Gohlke and dated
 1988 to 1990. It draws plans and diagrams on one A4 sheet from ready-made symbols, which can hold other

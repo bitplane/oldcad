@@ -1,4 +1,4 @@
-# PD CADD 2.1A
+# Using PD CADD 2.1A (DOS, 1992)
 
 PD CADD is a 2D drafting program for DOS. This guide covers the 2.1A demo by Sundtec Software Systems. It can draw and reopen its own drawings and save blocks. The demo reports that Plot, DXF Out, Read DXF and Save TXT have been removed.
 

@@ -1,4 +1,4 @@
-# Using OCAD 6
+# Using OCAD 6.10 (Windows, 2002)
 
 OCAD is a Windows program for drawing maps, from Switzerland. Orienteering clubs use it, and it
 does town maps and hiking maps as well. Its maps are `.ocd` files. oldcad doesn't read them yet.

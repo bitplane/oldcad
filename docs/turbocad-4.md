@@ -1,4 +1,4 @@
-# Using TurboCAD 4
+# Using TurboCAD 4 (Windows, 1997)
 
 TurboCAD 4 is a flat drafting program for Windows 95 by IMSI, from 1997. You pick a tool, and then
 click or type the points. It's good at plans with walls, and it comes with symbol libraries. Its

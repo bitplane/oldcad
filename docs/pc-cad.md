@@ -1,4 +1,4 @@
-# PC-CAD 3.31
+# Using PC-CAD 3.31 (PC-98 DOS, 1998)
 
 PC-CAD is a 2D layout program for the NEC PC-98. The prompts are mostly short English labels, with Japanese dialogs. It works well for exact coordinates, separate layers and repeated parts. A drawing file contains named cells. A cell can hold shapes or place copies of other cells, including copies in a row or grid.
 

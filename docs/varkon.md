@@ -1,4 +1,4 @@
-# Using Varkon
+# Using Varkon 1.15 (Linux, 1997)
 
 Varkon is a parametric CAD program from Microform AB in Örebro, Sweden. Its drawings are small programs. You can draw from the menus as in any other CAD program, and Varkon writes the program while you do it. Then you change one number, press Run, and the whole drawing follows. oldcad doesn't read Varkon's files yet.
 

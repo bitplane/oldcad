@@ -1,4 +1,4 @@
-# Using freeCAD 1
+# Using freeCAD 1 (Windows, 2000)
 
 freeCAD 1 is a Windows program from September 2000, by Aik-Siong Koh. **It isn't
 [today's FreeCAD](https://www.freecad.org)**, which came later, is by other people, and

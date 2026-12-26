@@ -1,4 +1,4 @@
-# Using KOMPAS-3D LT V8 Plus
+# Using KOMPAS-3D LT V8 Plus (Windows, 2006)
 
 KOMPAS-3D is a CAD program for machine parts, by ASCON of Russia, for Windows. You build a part
 as a solid, and it makes the views and the section for the sheet. LT is the small version.

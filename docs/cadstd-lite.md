@@ -1,4 +1,4 @@
-# Using CadStd Lite
+# Using CadStd Lite 3.6.4 (Windows, 2005)
 
 CadStd Lite is the free edition of CadStd, a small CAD program for Windows that draws flat
 plans on a sheet of paper. Its copyright goes back to 1985, and its maker still gives it away. Its

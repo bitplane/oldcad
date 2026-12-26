@@ -1,4 +1,4 @@
-# Using ArCon+
+# Using ArCon+ 5.0 (Windows, 2004)
 
 ArCon+ is a Windows program for designing houses, by mb Software and Eleco Software. You
 draw a plan, and it builds the house in 3D. Its projects are `.acp` files. oldcad doesn't

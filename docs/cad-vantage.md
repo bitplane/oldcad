@@ -1,4 +1,4 @@
-# Using CAD Vantage
+# Using CAD Vantage 1.00 (Windows, 1992)
 
 CAD Vantage is a small flat drawing program for Windows 3.1, from 1992, by Gamma Software.
 It draws lines, arcs, circles, points and text. Its drawings are `.dwg` files, which have

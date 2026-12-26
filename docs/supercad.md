@@ -1,4 +1,4 @@
-# Using SuperCAD
+# Using SuperCAD (Atari ST, 1987)
 
 SuperCAD is a small German drafting program for the Atari ST. Its info box speaks of October 1987 as
 the near future, and the files we have are dated 1989. It draws on A4 or A3 sheets in black and

@@ -1,4 +1,4 @@
-# Using ProtoCAD 3D
+# Using ProtoCAD 3D 2.0 (DOS, 1994)
 
 ProtoCAD 3D is a CAD program for DOS, by Trius. It makes wire models of solid things and
 shades them. Its drawings are `.PCF` files.

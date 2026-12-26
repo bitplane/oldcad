@@ -1,4 +1,4 @@
-# Using CADKEY Light
+# Using CADKEY Light 7 (DOS, 1995)
 
 CADKEY Light 7 is a CAD program for DOS, from 1995. It's a smaller edition of CADKEY, which was
 made for machine parts. It draws flat and in space, with wires only. Its drawings are called

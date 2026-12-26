@@ -1,4 +1,4 @@
-# Using 3D Editor
+# Using 3D Editor 2.16 (Acorn RISC OS, 1994)
 
 3D Editor makes 3D scenes on Acorn's RISC OS computers. It's from 1994. You build things out of
 four-cornered faces, turned shapes and extruded shapes, give them colours and lamps, and hand the

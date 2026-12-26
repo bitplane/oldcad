@@ -1,4 +1,4 @@
-# Using ST-CAD
+# Using ST-CAD 1.63 (Atari ST, 2000)
 
 ST-CAD is a shareware program for flat technical drawings on the Atari ST, TT and Falcon, made
 from the mid-1990s to 2000. It's in German, so the German names are next to the English ones
