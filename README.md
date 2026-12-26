@@ -72,12 +72,12 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS. [Film](https://youtu.be/FqC-2bWrkq8): a rowing boat
 - [CC-SURVeyor](https://bitplane.net/dev/python/oldcad/cc-surveyor.html), DOS
 - [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
-- [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
+- [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS. [Film](https://youtu.be/C0xJafnhpQM): a field gate on a slope
 - [Jw_cad](https://bitplane.net/dev/python/oldcad/jw-cad.html), DOS, in Japanese
-- [PV Elite demo](https://bitplane.net/dev/python/oldcad/pv-elite.html), DOS
+- [PV Elite demo](https://bitplane.net/dev/python/oldcad/pv-elite.html), DOS. [Film](https://youtu.be/j4o9n_kHKkg): the column of a still
 - [Easy Draft](https://bitplane.net/dev/python/oldcad/easy-draft.html), DOS
 - [PrintCADD 3-D](https://bitplane.net/dev/python/oldcad/printcadd-3d.html), DOS
-- [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS
+- [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS. [Film](https://youtu.be/9otGx4am9uo): a hand pump that moves
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
 - [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS
@@ -86,7 +86,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
-- [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga
+- [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
@@ -105,7 +105,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
 - [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows. [Film](https://youtu.be/tWQOlhhyFpw): water pipes on a farm
-- [VariCAD](https://bitplane.net/dev/python/oldcad/varicad.html), Windows
+- [VariCAD](https://bitplane.net/dev/python/oldcad/varicad.html), Windows. [Film](https://youtu.be/cB6jvU0GwMw): a hand crank for a well winch
 - [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows. [Film](https://youtu.be/w8w-7WdeeVw): a ship's ventilator cowl
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows
 - [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese

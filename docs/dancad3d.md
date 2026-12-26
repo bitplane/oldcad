@@ -9,6 +9,8 @@ files. oldcad doesn't read them yet.
 These notes are from using version 2.5G, for release in February 1991, in DOSBox-X. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a field gate on a slope](https://youtu.be/C0xJafnhpQM) in it.
+
 ## Getting it
 
 It's `dancad.zip`, 737,507 bytes, on

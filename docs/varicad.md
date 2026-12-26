@@ -7,6 +7,8 @@ both. oldcad doesn't read them yet.
 These notes are from using the trial of VariCAD 9.0-2.3 for Windows, from 2004, under Wine.
 Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a hand crank for a well winch](https://youtu.be/cB6jvU0GwMw) in it.
+
 ## Getting it
 
 VariCAD is still sold as far as we know, so look at the maker's site first. The trial was on

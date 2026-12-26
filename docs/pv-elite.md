@@ -11,6 +11,8 @@ vessel.** The demo calculates with fixed values instead of yours, as listed belo
 These notes are from using the demo. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing the column of a still](https://youtu.be/j4o9n_kHKkg) in it.
+
 ## Getting it
 
 It's [`fea_str/pvdemo.exe`](https://discmaster.textfiles.com/browse/5610/ASME%27s%20Mechanical%20Engineering%20Toolkit%201997%20December.iso/fea_str/pvdemo.exe)

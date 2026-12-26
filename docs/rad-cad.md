@@ -7,6 +7,8 @@ drawing move to and fro. Its drawings are `.CAD` files. oldcad doesn't read them
 These notes are from using revision 1.01, of April 1990, in DOSBox-X. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a hand pump that moves](https://youtu.be/9otGx4am9uo) in it.
+
 ## Getting it
 
 It's `radcad.zip` on many old shareware discs, such as [this one](https://discmaster.textfiles.com/browse/8185/Night%20Owl's%20Shareware%20NOPV%2005%20-%20Night%20Owl%20Publisher%20(PDSI_005)%20(7082)%20(1990).iso/014a/radcad.zip).

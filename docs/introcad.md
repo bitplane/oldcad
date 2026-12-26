@@ -7,6 +7,8 @@ everything by mouse. Its drawings are `.cad` files. oldcad doesn't read them yet
 These notes are from using version 2.0, of 1988, on an Amiga 1200 with Kickstart 3.1. Things that
 were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing the plan of a small bedroom](https://youtu.be/hyQY8JpF2dQ) in it.
+
 ## Getting it
 
 Amiga Format gave away the whole program on cover disk 38, in 1992. The disk is on
