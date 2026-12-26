@@ -1,0 +1,1314 @@
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+     4
+  0
+LTYPE
+  2
+BCONTINUOUS
+ 70
+64
+  3
+_________________________________ 
+ 72
+65
+ 73
+0
+ 40
+0.0000
+  0
+LTYPE
+  2
+BDASHED
+ 70
+64
+  3
+__ __ __ __ __ __ __ __ __ __ __  
+ 72
+65
+ 73
+2
+ 40
+8.0000
+ 49
+3.0000
+ 49
+-5.0000
+  0
+LTYPE
+  2
+BCENTER
+ 70
+64
+  3
+___ _ ___ _ ___ _ ___ _ ___ _ ____
+ 72
+65
+ 73
+4
+ 40
+12.0000
+ 49
+3.0000
+ 49
+-1.0000
+ 49
+3.0000
+ 49
+-5.0000
+  0
+LTYPE
+  2
+BPHANTOM
+ 70
+64
+  3
+____ _ _ ____ _ _ ____ _ _ ____ _ 
+ 72
+65
+ 73
+6
+ 40
+16.0000
+ 49
+3.0000
+ 49
+-1.0000
+ 49
+3.0000
+ 49
+-1.0000
+ 49
+3.0000
+ 49
+-5.0000
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  8
+default
+  2
+defaultGR0
+ 70
+64
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+109.7221
+ 20
+168.0545
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+110.7992
+ 20
+169.9201
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+108.4069
+ 20
+158.8484
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+114.5808
+ 20
+169.5419
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+107.0918
+ 20
+149.6423
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+118.3625
+ 20
+169.1638
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+105.7766
+ 20
+140.4361
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+122.1442
+ 20
+168.7856
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+104.4614
+ 20
+131.2300
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+125.9258
+ 20
+168.4074
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+103.1463
+ 20
+122.0239
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+129.7075
+ 20
+168.0293
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+101.8311
+ 20
+112.8177
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+133.4892
+ 20
+167.6511
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+100.5159
+ 20
+103.6116
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+137.2708
+ 20
+167.2729
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+102.5797
+ 20
+100.2580
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+141.0525
+ 20
+166.8947
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+106.8248
+ 20
+100.6825
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+144.8342
+ 20
+166.5166
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+111.0699
+ 20
+101.1070
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+148.6158
+ 20
+166.1384
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+115.3150
+ 20
+101.5315
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+152.3975
+ 20
+165.7603
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+119.5601
+ 20
+101.9560
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+156.1791
+ 20
+165.3821
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+123.8052
+ 20
+102.3805
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+159.9608
+ 20
+165.0039
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+128.0503
+ 20
+102.8050
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+163.7425
+ 20
+164.6257
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+132.2953
+ 20
+103.2295
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+167.5241
+ 20
+164.2476
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+136.5404
+ 20
+103.6540
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+171.3058
+ 20
+163.8694
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+140.7855
+ 20
+104.0786
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+175.0875
+ 20
+163.4913
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+145.0306
+ 20
+104.5031
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+178.8691
+ 20
+163.1131
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+149.2757
+ 20
+104.9276
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+182.6508
+ 20
+162.7349
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+153.5208
+ 20
+105.3521
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+186.4325
+ 20
+162.3568
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+157.7659
+ 20
+105.7766
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+190.2141
+ 20
+161.9786
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+162.0110
+ 20
+106.2011
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+193.9958
+ 20
+161.6004
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+166.2561
+ 20
+106.6256
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+197.7775
+ 20
+161.2223
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+170.5012
+ 20
+107.0501
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+201.5591
+ 20
+160.8441
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+174.7463
+ 20
+107.4746
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+205.3408
+ 20
+160.4659
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+178.9913
+ 20
+107.8991
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+209.1225
+ 20
+160.0878
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+183.2364
+ 20
+108.3236
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+208.3719
+ 20
+151.8596
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+187.4815
+ 20
+108.7482
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+206.2519
+ 20
+141.2593
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+191.7266
+ 20
+109.1727
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+204.1318
+ 20
+130.6591
+ 30
+0.0000
+  0
+SEQEND
+  0
+POLYLINE
+  8
+default
+ 62
+7
+  6
+BCONTINUOUS
+ 66
+1
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+195.9717
+ 20
+109.5972
+ 30
+0.0000
+  0
+VERTEX
+  8
+default
+ 10
+202.0118
+ 20
+120.0589
+ 30
+0.0000
+  0
+SEQEND
+  0
+ENDBLK
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+INSERT
+  8
+default
+  2
+defaultGR0
+ 10
+0.0000
+ 20
+0.0000
+ 30
+0.0000
+  0
+ENDSEC
+  0
+EOF
