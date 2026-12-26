@@ -101,6 +101,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   exports and the macros that draw them.
 - `cadre`: the arm of a workshop fan with no brace, one and two, and 23 smaller frames of beams, from
   CADRE 1.02 for Windows 3.1, with what the program worked out for each. They are no designs.
+- `varicad`: a hand crank for a well winch, a smaller crank, and 39 solids, flat views and flat drawings
+  from the trial of VariCAD 9 for Windows. Most also as STEP, IGES, DXF or DWG.
 - `pv-elite`: a still's column and 33 smaller tanks, towers and boilers from the PV Elite demo for
   DOS, each with the program's own picture. They are test drawings and no designs: the demo
   calculates with fixed numbers.
