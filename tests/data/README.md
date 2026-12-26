@@ -89,6 +89,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   Aegis DRAW Plus 2.01 for the Amiga. With screen pictures.
 - `mcad-amiga`: the pattern for a windmill's tail vane, 6 smaller drawings and their plots, from mCAD 1.2.5 for the
   Amiga. With screen pictures.
+- `atcad-max`: 11 drawings from ATcad Max 3.35 for the Amiga, with a DXF file, a plot and a bitmap, and with screen
+  pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
