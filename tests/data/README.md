@@ -173,3 +173,6 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `isoptikon`: 33 geometry drawings from Isoptikon 2.0 for Windows: circles, lines, curves with their
   formula and their points, cubics, graphs and text. The `.iso` files have nothing to do with CD
   images. Some also as EMF and BMP.
+- `minos`: 73 drawings and 2 libraries from MINOS 2.2 for Windows: solids that keep both their steps
+  and their flat faces, curved patches, linked and mirrored parts, and flat drawings. Some also as
+  IGES and VRML, with a picture of the screen for each drawing.

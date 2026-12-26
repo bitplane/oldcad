@@ -107,6 +107,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian
 - [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows
+- [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux
