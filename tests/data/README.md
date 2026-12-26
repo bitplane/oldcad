@@ -93,6 +93,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   pictures.
 - `cycas-amiga`: 11 drawings from CYCAS 1.78 for the Amiga, some also as DXF and LightWave objects, with a part, a
   symbol and screen pictures.
+- `home-builders-cad`: 4 small house plans from Home Builders CAD 2.0 for the Amiga, four files each, with screen
+  pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
