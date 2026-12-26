@@ -8,6 +8,8 @@ its symbols are `.SEG` files. oldcad doesn't read them yet.
 These notes are from using the shareware version 2.3 SS, of December 1990, in DOSBox-X. Things that
 were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a belt drive for a saw](https://youtu.be/bOV2iTuy2Nc) in it.
+
 ## Getting it
 
 The shareware version is on the [Libris Britannia CD-ROM](https://discmaster.textfiles.com/browse/10594/LibrisBritannia.cdr/graphics/cad_draw),

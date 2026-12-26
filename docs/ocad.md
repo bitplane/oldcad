@@ -6,6 +6,8 @@ does town maps and hiking maps as well. Its maps are `.ocd` files. oldcad doesn'
 These notes are from using version 6.10, the free English one, under Wine. Things that were only
 read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing the water pipes of a farm](https://youtu.be/tWQOlhhyFpw) in it.
+
 ## Getting it
 
 The maker gave version 6 away. The program calls itself "Free Full Version", and nothing in it is

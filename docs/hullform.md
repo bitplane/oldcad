@@ -8,6 +8,8 @@ doesn't read yet.
 These notes are from using version 3.28A, from 1990. Things that were only read about, and not
 tried, are marked *(not tried)*.
 
+There's a [film of drawing a rowing boat](https://youtu.be/FqC-2bWrkq8) in it.
+
 ## Getting it
 
 It's `hullf328.zip` in `disc2/cad` of a

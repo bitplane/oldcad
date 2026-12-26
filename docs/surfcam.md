@@ -7,6 +7,8 @@ are `.DSN` files. oldcad doesn't read them yet.
 These notes are from using the demo of version 6.1, from 1996, under Wine. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a ship's ventilator cowl](https://youtu.be/w8w-7WdeeVw) in it.
+
 ## Getting it
 
 The demo was on the CD of CHIP Mart 1997,

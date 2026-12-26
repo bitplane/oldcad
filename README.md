@@ -67,9 +67,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS. [Film](https://youtu.be/uxTnX42DiwM): a covered wagon
 - [ProtoCAD 3D](https://bitplane.net/dev/python/oldcad/protocad-3d.html), DOS. [Film](https://youtu.be/i8P2f0zrrNc): chess pieces
 - [CADKEY Light](https://bitplane.net/dev/python/oldcad/cadkey.html), DOS. [Film](https://youtu.be/Iavknt5-ZH4): a bearing stand
-- [DESI-III](https://bitplane.net/dev/python/oldcad/desi-iii.html), DOS
-- [T-Square](https://bitplane.net/dev/python/oldcad/t-square.html), DOS
-- [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS
+- [DESI-III](https://bitplane.net/dev/python/oldcad/desi-iii.html), DOS. [Film](https://youtu.be/Qlv81hBB9Co): a stained glass window
+- [T-Square](https://bitplane.net/dev/python/oldcad/t-square.html), DOS. [Film](https://youtu.be/bOV2iTuy2Nc): a belt drive for a saw
+- [Hullform](https://bitplane.net/dev/python/oldcad/hullform.html), DOS. [Film](https://youtu.be/FqC-2bWrkq8): a rowing boat
 - [CC-SURVeyor](https://bitplane.net/dev/python/oldcad/cc-surveyor.html), DOS
 - [CADRE](https://bitplane.net/dev/python/oldcad/cadre.html), Windows 3.1
 - [DANCAD3D](https://bitplane.net/dev/python/oldcad/dancad3d.html), DOS
@@ -104,9 +104,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
-- [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows
+- [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows. [Film](https://youtu.be/tWQOlhhyFpw): water pipes on a farm
 - [VariCAD](https://bitplane.net/dev/python/oldcad/varicad.html), Windows
-- [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows
+- [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows. [Film](https://youtu.be/w8w-7WdeeVw): a ship's ventilator cowl
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows
 - [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese
 - [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian

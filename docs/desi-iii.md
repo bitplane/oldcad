@@ -6,6 +6,8 @@ are kept in its own database and exported to `.DIN` files, which oldcad doesn't 
 These notes are from using version 6.03, from January 2011, in English. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a round stained glass window](https://youtu.be/Qlv81hBB9Co) in it.
+
 ## Getting it
 
 It's freeware. Version 6.03 is the package `desi3` of
