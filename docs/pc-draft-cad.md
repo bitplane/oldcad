@@ -1,5 +1,7 @@
 # Using PC-Draft-CAD (DOS, 1993)
 
+[![The plan of a blacksmith's workshop](pictures/pc-draft-cad.png)](https://youtu.be/_kP7sEDUva4)
+
 PC-Draft-CAD is a small 2D CAD program for DOS by Natural Software, from 1988 to 1993. Its
 drawings are `.DWG` files, which have nothing to do with AutoCAD's.
 

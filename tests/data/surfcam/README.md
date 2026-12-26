@@ -1,6 +1,6 @@
 # Parts from the SURFCAM 6.1 demo
 
-All made for these tests. oldcad doesn't read them yet.
+All made for these tests.
 
 - `*.dem`: drawn in the program and saved by it. **Everything after the first 94 bytes is scrambled**, as the demo does with all its files. They are here so that a reader can recognise them.
 - `*.igs`: written by a script of ours.

@@ -9,7 +9,7 @@ has the commands that drew them.
   inch, with a pixel for each dot. It sometimes leaves out a blank row between things.
 - `xcad/screen`: what X-CAD shows for each one, from its own `plot iff`, cut down to the
   sheet. Its pixels are about twice as tall as they are wide.
-- `xcad/other`: files that oldcad doesn't read yet.
+- `xcad/other`: X-CAD's other kinds of file.
 
 `windpump.xdr` is a whole drawing instead of a list of features: a wind pump from the front
 and the side on an A3 sheet, in three layers, with circles, joined-up lines, hatching,
@@ -41,7 +41,7 @@ was used to check how it treats files like them.
 
 ## Other programs
 
-oldcad doesn't read these yet. Each folder has its own README, with what is in every file:
+Each folder has its own README, with what is in every file:
 
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With

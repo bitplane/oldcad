@@ -2,8 +2,6 @@
 
 XTrkCad is Dave Bullis's model railroad planner from Sillub Technology. It saves track plans as `.xtc` and selected track or scenery as `.xti`. This guide covers the 1997 Windows 3.1 release. Draw the room, benchwork and track in model-sized dimensions, join track into routes, and print the plan or make a parts list. The screen can show a single centreline or both rails. A line drawn across a track is scenery. A properly joined track has a connection at its end that the program can follow and edit.
 
-oldcad doesn't read its drawings yet.
-
 ## Getting it running
 
 The Windows 3.1 release is on PC Media CD27 under `SHARE/UWIN/XTRKCAD`. The original README gives the Windows installation procedure. Unpack the distribution into a temporary directory, run `SETUP.EXE` from Program Manager's **File > Run**, choose the install directory, then run the XTrkCad icon. This installer gave a file-size error when tested. An already installed XTRK directory, with its Help, parameter files, demos and examples, ran in a fresh Wine 11 prefix with Win16 support. A Windows 3.1 guest is the documented installation route. Close or move the small Map window if it covers the startup About box. Dismiss About, then resize the main window using its frame if necessary. In the 1280 × 900 Wine desktop used for testing, a window around 1100 × 775 fit comfortably. Maximizing could push part of the window off screen. [Cover disc listing](https://discmaster.textfiles.com/browse/21733)

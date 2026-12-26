@@ -1,9 +1,10 @@
 # Using SuperCAD (Atari ST, 1987)
 
+[![A beehive box](pictures/supercad.png)](https://youtu.be/oC_jc2DpIug)
+
 SuperCAD is a small German drafting program for the Atari ST. Its info box speaks of October 1987 as
 the near future, and the files we have are dated 1989. It draws on A4 or A3 sheets in black and
-white, with six layers and libraries of symbols. Its drawings are `.ZNG` files. oldcad doesn't read
-them yet.
+white, with six layers and libraries of symbols. Its drawings are `.ZNG` files.
 
 These notes are from using it at 640 by 400 with EmuTOS, a free system for the Atari. Things that
 were only read about, and not tried, are marked *(not tried)*.

@@ -1,10 +1,12 @@
 # Using DANCAD3D 2.5G (DOS, 1991)
 
+[![A field gate on a slope](pictures/dancad3d.png)](https://youtu.be/C0xJafnhpQM)
+
 DANCAD3D is a 3D drawing and animation program for MS-DOS. It draws wire shapes: everything is
 straight lines in space, and nothing hides what is behind it. It can turn, move and copy the parts
 of a drawing, show it in perspective, print and plot it, and play a series of pictures as an
 animation. A macro language can do all of it too. Its drawings are `.3D`, `.3DE`, `.2D` and `.ASC`
-files. oldcad doesn't read them yet.
+files.
 
 These notes are from using version 2.5G, for release in February 1991, in DOSBox-X. Things that were
 only read about, and not tried, are marked *(not tried)*.

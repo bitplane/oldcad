@@ -1,5 +1,7 @@
 # Using bCAD 1.00 (DOS, 1993)
 
+[![A bracket to hang a ladder on](pictures/bcad.png)](https://youtu.be/jcC37YW7pcA)
+
 bCAD is a small flat (2D) drafting program for DOS by the ProPro Group of Novosibirsk. This
 page is about version 1.00, from early 1993. It works with windows and icons that it draws
 itself. Later versions ran on Windows. They use the same `.bdf` name for their drawings, but

@@ -1,6 +1,6 @@
 # Hulls from Hullform 3.28A for DOS
 
-All drawn for these tests, by typing the numbers into the program. oldcad doesn't read them yet.
+All drawn for these tests, by typing the numbers into the program.
 
 - `*.HUD`: the hulls, as the program saved them. All of them opened in it again.
 - `*.OFF`: the program's own offsets for the builder, as text: points along each section. They show how its curves run.

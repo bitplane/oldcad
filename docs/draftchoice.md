@@ -1,8 +1,9 @@
 # Using DraftChoice 2.15 (DOS, 1994)
 
-DraftChoice, or DRAFT Choice as it writes itself, is a 2D CAD program for DOS by Trius.
-Version 2.15 is from December 1994. Its drawings are `.dch` files and its symbol libraries
-are `.sym` files. oldcad doesn't read either of them yet.
+[![A covered wagon](pictures/draftchoice.png)](https://youtu.be/uxTnX42DiwM)
+
+DraftChoice, or DRAFT Choice as it writes itself, is a 2D CAD program for DOS by Trius. Version 2.15
+is from December 1994. Its drawings are `.dch` files and its symbol libraries are `.sym` files.
 
 These notes are from using the unregistered copy of 2.15. Things that were only read about,
 and not tried, are marked *(not tried)*.

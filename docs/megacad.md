@@ -1,5 +1,7 @@
 # Using MegaCAD Lt 1.5 (Windows, 1997)
 
+[![A bush for a worn gate hinge](pictures/megacad.png)](https://youtu.be/GKwH8qj5-yE)
+
 MegaCAD is a German 2D drafting program. This page is about MegaCAD Lt 1.5 PL for Windows
 95, from 1997, in Polish. Its drawings are `.PRT` files and its symbols are `.MAC` files.
 

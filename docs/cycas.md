@@ -1,8 +1,10 @@
 # Using CYCAS 2.08 (Linux, 2000)
 
-CYCAS is a program for house plans, by Verlag Frese. It started on the Amiga in 1997, and
-this version for Linux is from August 2000. You draw walls, doors and rooms in the plan, and
-the same drawing is the house in 3D. oldcad doesn't read its drawings yet.
+[![A small roof over a side door](pictures/cycas.png)](https://youtu.be/iB2jnxDNlAU)
+
+CYCAS is a program for house plans, by Verlag Frese. It started on the Amiga in 1997, and this
+version for Linux is from August 2000. You draw walls, doors and rooms in the plan, and the same
+drawing is the house in 3D.
 
 These notes are from using the public version, 2.08, in English. Things that were only read
 about, and not tried, are marked *(not tried)*.

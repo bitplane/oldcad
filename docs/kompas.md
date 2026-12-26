@@ -1,8 +1,10 @@
 # Using KOMPAS-3D LT V8 Plus (Windows, 2006)
 
-KOMPAS-3D is a CAD program for machine parts, by ASCON of Russia, for Windows. You build a part
-as a solid, and it makes the views and the section for the sheet. LT is the small version.
-Parts are `.m3d`, sheets `.cdw`, and drawings without a sheet `.frw`. oldcad doesn't read them yet.
+[![A corner shoe for a greenhouse](pictures/kompas.png)](https://youtu.be/jeNwwgVHx1M)
+
+KOMPAS-3D is a CAD program for machine parts, by ASCON of Russia, for Windows. You build a part as a
+solid, and it makes the views and the section for the sheet. LT is the small version. Parts are
+`.m3d`, sheets `.cdw`, and drawings without a sheet `.frw`.
 
 These notes are from using LT V8 Plus of 2006, in Russian, under Wine. Things that were only read
 about, and not tried, are marked *(not tried)*. Commands are given as they are on the screen, with

@@ -1,6 +1,6 @@
 # Drawings from KOMPAS-3D LT V8 Plus
 
-All made for these tests, in the 2006 version, by its scripting interface or by hand. oldcad doesn't read them yet. They were all opened in the program again after a restart.
+All made for these tests, in the 2006 version, by its scripting interface or by hand. They were all opened in the program again after a restart.
 
 - `*.frw`: flat drawings without a sheet
 - `*.cdw`: sheets

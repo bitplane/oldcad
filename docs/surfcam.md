@@ -1,8 +1,10 @@
 # Using SURFCAM 6.1 (Windows, 1996)
 
-SURFCAM is a Windows program by Surfware for drawing parts and cutting them on a milling
-machine or a lathe. It's best at curved surfaces, such as handles, bowls and moulds. Its parts
-are `.DSN` files. oldcad doesn't read them yet.
+[![A ship's ventilator cowl](pictures/surfcam.png)](https://youtu.be/w8w-7WdeeVw)
+
+SURFCAM is a Windows program by Surfware for drawing parts and cutting them on a milling machine or
+a lathe. It's best at curved surfaces, such as handles, bowls and moulds. Its parts are `.DSN`
+files.
 
 These notes are from using the demo of version 6.1, from 1996, under Wine. Things that were
 only read about, and not tried, are marked *(not tried)*.

@@ -2,8 +2,6 @@
 
 CYCAS is an architectural drafting program by Wolfgang Weidner and Verlag Anja C. Frese. Native drawings use `.CYC` or extensionless names in the Amiga release. Draw a plan at full size, give walls and openings heights, and use the same data to make an elevation or isometric drawing. The 2005 Aminet release makes the full 1.78 edition available free of charge. The application identifies itself as the 1997–98 program.
 
-oldcad doesn't read its drawings yet.
-
 This guide uses the English Amiga release. The drawing walkthroughs and file checks come from the running program. The included English HTML manual, especially chapters 2–8, supplies details on command variants, configuration and printer setup.
 
 ## Install and start

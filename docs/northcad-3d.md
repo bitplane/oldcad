@@ -1,8 +1,9 @@
 # Using NorthCAD-3D (DOS, 1991)
 
-NorthCAD-3D is a 3D drawing program for DOS, from The Quest Company in 1991. It makes
-wire models out of straight lines, and that's all it draws. Its drawings are `.N3D`
-files, which oldcad doesn't read yet.
+[![A sailing boat](pictures/northcad-3d.png)](https://youtu.be/gBHtIS_sZrs)
+
+NorthCAD-3D is a 3D drawing program for DOS, from The Quest Company in 1991. It makes wire models
+out of straight lines, and that's all it draws. Its drawings are `.N3D` files.
 
 These notes are from using version 4.2, the shareware one. Things that were only read
 about, and not tried, are marked *(not tried)*.

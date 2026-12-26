@@ -2,8 +2,6 @@
 
 MetalMan Corporation of Albuquerque made MetalMan for modeling a single sheet-metal part by simulating the order in which a shop would make it. Editable parts are MetalMan Operations files (`.MMO`). Shop inventory is stored in `.MMV` files. Portions are credited to Building Block Software in About. The September 1996 evaluation executable identifies itself there as **2, 0, 96, 261**. Its reports and the two newest bundled parts use **2, 0, 9** as the file or report version.
 
-oldcad doesn't read its drawings yet.
-
 Start with a rectangular sheet or plate. Punch or drill out material, then bend it with a brake. The program rebuilds a wireframe display of a solid from the ordered operations. The same part can be viewed folded or flat. The flat Shop Pattern shows the strikes and bend marks. You can dimension an operation from a sheet edge or another operation so that it moves when its reference moves.
 
 ## Start and open

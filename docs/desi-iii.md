@@ -1,7 +1,9 @@
 # Using DESI-III 6.03 (DOS, 2011)
 
-DESI-III is a flat CAD program for DOS, written in Belgium between 1982 and 2011. Drawings
-are kept in its own database and exported to `.DIN` files, which oldcad doesn't read yet.
+[![A stained glass window](pictures/desi-iii.png)](https://youtu.be/Qlv81hBB9Co)
+
+DESI-III is a flat CAD program for DOS, written in Belgium between 1982 and 2011. Drawings are kept
+in its own database and exported to `.DIN` files.
 
 These notes are from using version 6.03, from January 2011, in English. Things that were
 only read about, and not tried, are marked *(not tried)*.

@@ -1,9 +1,10 @@
 # Using the PV Elite demo (DOS, 1995)
 
-PV Elite draws and calculates pressure vessels: tanks, towers and boilers. You pick parts
-such as heads, shells and cones, and type their measures. This is the maker's demo for DOS,
-version 1.0 from 1995, by COADE. Its vessels are `.PVI` files, which oldcad doesn't read
-yet.
+[![The column of a still](pictures/pv-elite.png)](https://youtu.be/j4o9n_kHKkg)
+
+PV Elite draws and calculates pressure vessels: tanks, towers and boilers. You pick parts such as
+heads, shells and cones, and type their measures. This is the maker's demo for DOS, version 1.0 from
+1995, by COADE. Its vessels are `.PVI` files.
 
 **This is a demonstration of an old program. Don't use it to design a real pressure
 vessel.** The demo calculates with fixed values instead of yours, as listed below.

@@ -1,10 +1,11 @@
 # Using CC-SURVeyor 4 (DOS, 1990)
 
+[![A field divided by a fence](pictures/cc-surveyor.png)](https://youtu.be/FXMhRgqF9Wo)
+
 CC-SURVeyor is a program for land surveyors and road designers, for MS-DOS, from CIVILcomp in the
 United States. You type bearings and distances, and it works out where the points are, how big the
 land is, and what the plan looks like. It has two parts: CC-COGO does the sums, and CC-PLOT the
-plots. A survey is a `.CCC` file with a `.LAY` file beside it. Both are text. oldcad doesn't read
-them yet.
+plots. A survey is a `.CCC` file with a `.LAY` file beside it. Both are text.
 
 These notes are from using the shareware copy of version 4, of December 1990, in DOSBox-X. Things
 that were only read about, and not tried, are marked *(not tried)*.

@@ -1,8 +1,10 @@
 # Using CadStd Lite 3.6.4 (Windows, 2005)
 
-CadStd Lite is the free edition of CadStd, a small CAD program for Windows that draws flat
-plans on a sheet of paper. Its copyright goes back to 1985, and its maker still gives it away. Its
-drawings are `.cad` files. oldcad doesn't read them yet.
+[![A bicycle](pictures/cadstd-lite.png)](https://youtu.be/dpI_GclaTEE)
+
+CadStd Lite is the free edition of CadStd, a small CAD program for Windows that draws flat plans on
+a sheet of paper. Its copyright goes back to 1985, and its maker still gives it away. Its drawings
+are `.cad` files.
 
 These notes are from using version 3.7.9, from 2023, and drawing a bicycle in 3.6.4, from 2005. Things that were only read about, and
 not tried, are marked *(not tried)*.

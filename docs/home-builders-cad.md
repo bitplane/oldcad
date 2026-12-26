@@ -8,8 +8,6 @@ linked to an estimating library. Imperial dimensions appear in feet and
 inches. A project comprises four files with the same basename and the suffixes
 `.COORDINATES`, `.TYPES`, `.CUSTOM` and `.TEXT`.
 
-oldcad doesn't read its drawings yet.
-
 The steps below are from the 2.0 disk and running the software under
 Workbench 3.1. Menu entries were inspected in the program. Where a group
 was surveyed from menu names or prompts without a full worked example,

@@ -1,7 +1,9 @@
 # Using OCAD 6.10 (Windows, 2002)
 
-OCAD is a Windows program for drawing maps, from Switzerland. Orienteering clubs use it, and it
-does town maps and hiking maps as well. Its maps are `.ocd` files. oldcad doesn't read them yet.
+[![A map of the water pipes on a farm](pictures/ocad.png)](https://youtu.be/tWQOlhhyFpw)
+
+OCAD is a Windows program for drawing maps, from Switzerland. Orienteering clubs use it, and it does
+town maps and hiking maps as well. Its maps are `.ocd` files.
 
 These notes are from using version 6.10, the free English one, under Wine. Things that were only
 read about, and not tried, are marked *(not tried)*.

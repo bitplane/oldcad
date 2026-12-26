@@ -2,7 +2,7 @@
 
 A Python library that reads drawings from old CAD programs.
 
-It reads one program's so far: 2D drawings (`.xdr`) from X-CAD, for the Amiga. That
+It reads 2D drawings (`.xdr`) from X-CAD, for the Amiga. That
 covers X-CAD Designer, X-CAD Professional and X-CAD 2000. Models from X-CAD's 3D
 programs are in another format, which it doesn't read.
 
@@ -62,7 +62,7 @@ it. Click one for a film of it being drawn. There are notes on how to use the pr
 |---|
 | [![A wind pump from the front and the side, with dimensions](https://bitplane.net/dev/python/oldcad/windpump.png)](https://youtu.be/cnmJWEe4sgk) |
 
-There are notes for these too, but oldcad doesn't read their drawings yet:
+There are also manuals for these programs:
 
 - [DraftChoice](https://bitplane.net/dev/python/oldcad/draftchoice.html), DOS. [Film](https://youtu.be/uxTnX42DiwM): a covered wagon
 - [ProtoCAD 3D](https://bitplane.net/dev/python/oldcad/protocad-3d.html), DOS. [Film](https://youtu.be/i8P2f0zrrNc): chess pieces

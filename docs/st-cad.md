@@ -1,9 +1,10 @@
 # Using ST-CAD 1.63 (Atari ST, 2000)
 
-ST-CAD is a shareware program for flat technical drawings on the Atari ST, TT and Falcon, made
-from the mid-1990s to 2000. It's in German, so the German names are next to the English ones
-here. Its drawings are `.dvg` files, its templates `.ptp` and its symbol libraries `.sym`. oldcad
-doesn't read them yet.
+[![An oil lantern](pictures/st-cad.png)](https://youtu.be/vNAE1plgyaU)
+
+ST-CAD is a shareware program for flat technical drawings on the Atari ST, TT and Falcon, made from
+the mid-1990s to 2000. It's in German, so the German names are next to the English ones here. Its
+drawings are `.dvg` files, its templates `.ptp` and its symbol libraries `.sym`.
 
 These notes are from using version 1.63, from 2000, without a key. We ran it with free
 replacements for Atari's system and for the font program NVDI, so a few things look different

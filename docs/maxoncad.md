@@ -1,8 +1,9 @@
 # Using MaxonCAD 2.5 (Amiga, 1994)
 
-MaxonCAD is a flat drafting program for the Amiga, by MAXON Computer GmbH in Germany. Its menus
-and messages are in German. Its drawings often end in `.mcdraw`, and many have no ending at all.
-oldcad doesn't read them yet.
+[![An adapter ring for a motor](pictures/maxoncad.png)](https://youtu.be/L9OHVemWsTE)
+
+MaxonCAD is a flat drafting program for the Amiga, by MAXON Computer GmbH in Germany. Its menus and
+messages are in German. Its drawings often end in `.mcdraw`, and many have no ending at all.
 
 **These notes are from the demo of version 2.5, of 1994, and the demo can't save.** It opens
 drawings, draws and prints. We used it on an Amiga 1200 with Kickstart 3.1. Things that were only

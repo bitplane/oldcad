@@ -1,9 +1,10 @@
 # Using PrintCADD 3-D (DOS, 1992)
 
+[![A brick bread oven, from four sides](pictures/printcadd-3d.png)](https://youtu.be/0ivcfxF6r3s)
+
 PrintCADD 3-D is a 3D drawing program for MS-DOS. It builds things from flat faces and lines in
 space, fills the faces, and hides what's behind them. It shows up to four views at once, in
-perspective if you like. Its drawings are `.GVF` files, with a `.LYR` file for the layers. oldcad
-doesn't read them yet.
+perspective if you like. Its drawings are `.GVF` files, with a `.LYR` file for the layers.
 
 These notes are from using version 1.09, from July 1992, in DOSBox-X. Things that were only read
 about, and not tried, are marked *(not tried)*.

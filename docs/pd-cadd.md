@@ -2,8 +2,6 @@
 
 PD CADD is a 2D DOS drafting program by Sundtec Software Systems. This guide covers the 1992 2.1A demo. It saves native `.DWG` drawings and reusable `.BLK` blocks. The demo keeps the menu entries for Plot, DXF Out, Read DXF and Save TXT, but selecting any of them displays “Removed for demo”.
 
-oldcad doesn't read its drawings yet.
-
 - [Start and draw a part](#start-and-draw-a-part)
 - [Points, units and the screen](#points-units-and-the-screen)
 - [File](#file)

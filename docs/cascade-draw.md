@@ -1,8 +1,8 @@
 # Using Cascade DRAW (DOS, 1990)
 
-Cascade DRAW is a 2D drafting program for DOS from Cascade Graphics Systems, Inc., of Irvine, California. It saves drawings in its own binary Cascade `.DWG` format. The title screen shows copyright 1990. The archived `CASSTART.EXE` is dated 9 April 1990 and the operations manual is marked 4 April 1990. The program displays no separate release number. J. Matthew Fabris is credited for the manual.
+![A sliding shutter for a cellar vent](pictures/cascade-draw.png)
 
-oldcad doesn't read its drawings yet.
+Cascade DRAW is a 2D drafting program for DOS from Cascade Graphics Systems, Inc., of Irvine, California. It saves drawings in its own binary Cascade `.DWG` format. The title screen shows copyright 1990. The archived `CASSTART.EXE` is dated 9 April 1990 and the operations manual is marked 4 April 1990. The program displays no separate release number. J. Matthew Fabris is credited for the manual.
 
 The distribution is `programs/cad_gen/cascade.zip` on the archived disc. It includes the manual, command card, font, drivers and seven example drawings. DRAW can create, revise, save and reopen its own sheets. The manual advertises the separate CasCAD, Phoenix and Atlas products for larger drawings and features such as automatic dimensions, hatch patterns, symbol libraries, DXF and plotters. DRAW itself provides solid fill, text, groups, a screen print and its native drawing format. [Archived disc](https://discmaster.textfiles.com/browse/10958)
 

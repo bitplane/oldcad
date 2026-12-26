@@ -1,8 +1,10 @@
 # Using CADKEY Light 7 (DOS, 1995)
 
-CADKEY Light 7 is a CAD program for DOS, from 1995. It's a smaller edition of CADKEY, which was
-made for machine parts. It draws flat and in space, with wires only. Its drawings are called
-parts, `.prt`, and pieces to place in others are patterns, `.ptn`. oldcad doesn't read them yet.
+[![A bearing stand](pictures/cadkey.png)](https://youtu.be/Iavknt5-ZH4)
+
+CADKEY Light 7 is a CAD program for DOS, from 1995. It's a smaller edition of CADKEY, which was made
+for machine parts. It draws flat and in space, with wires only. Its drawings are called parts,
+`.prt`, and pieces to place in others are patterns, `.ptn`.
 
 These notes are from using version 7.0.2. Things that were only read about, and not tried, are
 marked *(not tried)*.

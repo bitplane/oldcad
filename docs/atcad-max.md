@@ -6,8 +6,6 @@ native drawings and symbols, which can be named with `.atc` and `.ats` respectiv
 converters, fonts, symbols, templates, examples, German help and BASIC source. It saves
 drawings without a key. [Download ATcad Max](https://aminet.net/gfx/edit/ATcadMax.lha)
 
-oldcad doesn't read its drawings yet.
-
 This guide uses the running 3.35 editor, its `Anleitung` and the menu and BASIC files in the
 archive. **Tried** indicates an operation exercised in the emulator. Menu entries without
 that marking describe the bundled help or code.

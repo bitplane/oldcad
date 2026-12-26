@@ -1,8 +1,8 @@
 # Using Aegis DRAW Plus 2.01 (Amiga, 1985)
 
-DRAW Plus is a 2D drafting program for the Amiga. It draws in real coordinates, supports layers and reusable parts, and can render a drawing to an Amiga bitmap or send it to a printer or pen plotter. The About box credits William Volk as designer, Red Shark Software and William Volk as creators for Aegis Development, Next Frontier Corp. for the 1985 copyright, and C. Heath and J. Goodnow in the thanks.
+![A wall rack for garden rakes](pictures/aegis-draw-plus.png)
 
-oldcad doesn't read its drawings yet.
+DRAW Plus is a 2D drafting program for the Amiga. It draws in real coordinates, supports layers and reusable parts, and can render a drawing to an Amiga bitmap or send it to a printer or pen plotter. The About box credits William Volk as designer, Red Shark Software and William Volk as creators for Aegis Development, Next Frontier Corp. for the 1985 copyright, and C. Heath and J. Goodnow in the thanks.
 
 This guide follows the Amiga build that identifies itself as **Aegis DRAW Plus V2.01**. Menu names, requesters and command steps come from running that build. Disk-file observations and contemporary accounts are identified where used. There is no Help menu. The top status line, numeric-entry prompts and requester labels provide on-screen guidance. The supplied disk has no manual or help drawer. A surviving boxed copy is listed with preliminary documentation and *Inside Aegis Draw*. The printed manuals were unavailable for this guide. [Boxed Draw Plus 2.0 and its manuals](https://shop.myamigashop.com/collections/amiga-software/products/aegis-draw-plus-v2-0-%C2%A91986-aegis-development-inc-for-commodore-amiga)
 
@@ -204,5 +204,3 @@ Save with a blank drawer if you want a native file header with a bare name. If t
 - If points jump near an existing edge or vertex, turn off Data Snap. Check Grid Size after zooming if the spacing seems to have changed. A contemporary DRAW Plus report describes grid behavior changing with zoom. [1987 DRAW Plus user discussion](https://decnotes.datacellar.net/showtopic.php?conf=25&topic=1073745106&userno=101)
 - If a part is in stock but absent from the canvas, use **Tools > Part** to place it. Part definitions and part placements are separate.
 - Watch **About Draw** for available memory. Many windows and interlaced resolution use more chip memory, and complex drawings can redraw slowly. If an edit warns that memory for undo is low, save a separate copy before trying it again. A period review describes the redraw delay on complex drawings. [Commodore Magazine, February 1989, p. 105](https://electronicsandbooks.com/edt/manual/Magazine/C/Commodore%20Magazine%20US/Commodore_Magazine_Vol-10-N02_1989_Feb.pdf#page=107)
-
-The test drawings are in `tests/data/aegis-draw-plus`.

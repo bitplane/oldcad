@@ -1,8 +1,9 @@
 # Using FloorPlan 3D 7 (Windows, 2002)
 
+[![The plan of a bathroom for a wheelchair](pictures/floorplan-3d.png)](https://youtu.be/aNSv1XYG7Ik)
+
 FloorPlan 3D is a Windows program for designing houses, by IMSI. You draw a plan, choose doors,
 stairs and roofs from a list, and walk through the house in 3D. Its plans are `.bmf` files.
-oldcad doesn't read them yet.
 
 These notes are from using version 7.0.289 from 2002, as a trial, under Wine. Things that were
 only read about, and not tried, are marked *(not tried)*.

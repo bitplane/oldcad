@@ -1,8 +1,10 @@
 # Using Rad CAD 1.01 (DOS, 1990)
 
+[![A hand pump](pictures/rad-cad.png)](https://youtu.be/9otGx4am9uo)
+
 Rad CAD is a small drawing program for MS-DOS, from 1990. It was written for a course in computer
 graphics. It draws white lines on black, spins an outline into a 3D shape, and can make parts of a
-drawing move to and fro. Its drawings are `.CAD` files. oldcad doesn't read them yet.
+drawing move to and fro. Its drawings are `.CAD` files.
 
 These notes are from using revision 1.01, of April 1990, in DOSBox-X. Things that were only read
 about, and not tried, are marked *(not tried)*.

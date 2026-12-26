@@ -2,8 +2,6 @@
 
 Visual CADD is a Windows 2D drafting program from Numera Software Corporation, the team behind the Windows successor to Generic CADD. Its native drawings use `.VCD`, and reusable symbols use `.VCS`. Corel distributed this generation. The July 1998 evaluation package opens with IMSI branding and calls itself VisualCadd 2.04. The title bar inside the program says Corel Visual CADD.
 
-oldcad doesn't read its drawings yet.
-
 This guide follows the 2.04 evaluation build. The bundled printed manual, `VCADD.pdf`, is the first Corel printing and describes the 2.0-era tools. The bundled `VCADD32.HLP` and `VCAPI.HLP` are the command and developer references. The shipped `MENU/custom.mnu`, `ALIAS.CMD` and `CMDEXT.DEF` identify the actual factory menu and aliases. Procedures labeled “manual” are from those sources. The drawing, saving and reopening procedures labeled “tested” are from runs of 2.04.
 
 ## Start and get oriented

@@ -1,6 +1,6 @@
 # Drawings from Varkon 1.15B for Linux
 
-All made for these tests with the 1997 program. Most were typed as programs in its language, MBS, and then run by Varkon. `tray`, `erased`, `levelset`, `twowin`, `rough`, `blank` and the flat `pantry` jobs were made or finished from the menus. oldcad doesn't read them yet.
+All made for these tests with the 1997 program. Most were typed as programs in its language, MBS, and then run by Varkon. `tray`, `erased`, `levelset`, `twowin`, `rough`, `blank` and the flat `pantry` jobs were made or finished from the menus.
 
 - `*.RES`: the shapes that came out. This is the file to draw from.
 - `*.MBO`: the program, compiled. `post.MBO`, `pair.MBO` and `board.MBO` are the library parts that other jobs use.

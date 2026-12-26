@@ -1,8 +1,10 @@
 # Using Easy Draft (DOS, 1993)
 
+[![A small stage in frames](pictures/easy-draft.png)](https://youtu.be/wxTufrDfVWg)
+
 Easy Draft is a small flat drawing program for DOS, for decks, framing and house plans. It works in
 feet and inches with the mouse, and has 22 commands. Its drawings are files called `DW1`, `DW2` and
-so on. oldcad doesn't read them yet.
+so on.
 
 These notes are from using the freeware version. Its manual says 2.6, its title screen 2.8. The
 program file is from November 1993. Things that were only read about, and not tried, are marked

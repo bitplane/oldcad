@@ -1,8 +1,9 @@
 # Using VariCAD 9 (Windows, 2004)
 
-VariCAD is a CAD program for machine parts, from the Czech Republic, for Windows and Linux.
-You build solids, and it makes flat views of them. Its files are `.dwb`, and one file holds
-both. oldcad doesn't read them yet.
+[![A hand crank for a well](pictures/varicad.png)](https://youtu.be/cB6jvU0GwMw)
+
+VariCAD is a CAD program for machine parts, from the Czech Republic, for Windows and Linux. You
+build solids, and it makes flat views of them. Its files are `.dwb`, and one file holds both.
 
 These notes are from using the trial of VariCAD 9.0-2.3 for Windows, from 2004, under Wine.
 Things that were only read about, and not tried, are marked *(not tried)*.

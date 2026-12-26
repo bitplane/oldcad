@@ -1,8 +1,9 @@
 # Using DesignWorkshop Lite 1.8 (Windows, 2000)
 
-DesignWorkshop is a 3D modeller for architects, by Artifice, for Windows and the Macintosh.
-You build with blocks, straight into a perspective view. Its models are `.dw` files. oldcad
-doesn't read them yet.
+[![A bird-watching hide on stilts](pictures/designworkshop.png)](https://youtu.be/V8dBmPLzXt4)
+
+DesignWorkshop is a 3D modeller for architects, by Artifice, for Windows and the Macintosh. You
+build with blocks, straight into a perspective view. Its models are `.dw` files.
 
 These notes are from using DesignWorkshop Lite 1.8 for Windows, from 2000, under Wine. Things
 that were only read about, and not tried, are marked *(not tried)*.

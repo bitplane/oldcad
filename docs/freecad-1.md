@@ -1,10 +1,11 @@
 # Using freeCAD 1 (Windows, 2000)
 
-freeCAD 1 is a Windows program from September 2000, by Aik-Siong Koh. **It isn't
-[today's FreeCAD](https://www.freecad.org)**, which came later, is by other people, and
-has other files. This one makes simple solid parts, joins them with hinges, slides
-and springs, and works out how the whole thing moves. Its files are `.asm`. oldcad
-doesn't read them yet.
+[![A garage door that has to clear a car](pictures/freecad-1.png)](https://youtu.be/O8s4tiRQOk0)
+
+freeCAD 1 is a Windows program from September 2000, by Aik-Siong Koh. **It isn't [today's
+FreeCAD](https://www.freecad.org)**, which came later, is by other people, and has other files. This
+one makes simple solid parts, joins them with hinges, slides and springs, and works out how the
+whole thing moves. Its files are `.asm`.
 
 These notes are from using the version of 11 September 2000. Things that were only read
 about, and not tried, are marked *(not tried)*.

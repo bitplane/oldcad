@@ -1,8 +1,10 @@
 # Using CAD/DRAW 1.11a (Windows 3.1, 1993)
 
+[![A dripping faucet, cut open](pictures/cad-draw.png)](https://youtu.be/NH4j5HUI-KE)
+
 CAD/DRAW is a drawing program for Windows 3.1 by TommySoftware in Berlin. It works to exact
-millimetres like a CAD program, and it fills shapes with colour like a picture program. Its
-drawings are `.mpg` files, which have nothing to do with video. oldcad doesn't read them yet.
+millimetres like a CAD program, and it fills shapes with colour like a picture program. Its drawings
+are `.mpg` files, which have nothing to do with video.
 
 These notes are from using the English shareware version 1.11a, of October 1993. Things that were
 only read about, and not tried, are marked *(not tried)*.

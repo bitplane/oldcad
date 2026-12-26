@@ -1,7 +1,9 @@
 # Using Isoptikon 2.0 (Windows, 1999)
 
-**Isoptikon's `.iso` files aren't CD images.** They're drawings of plane geometry. If a disc
-burner complains about one, this may be why. oldcad doesn't read them yet.
+[![A curved slot in the guard of a treadle machine](pictures/isoptikon.png)](https://youtu.be/KuJp9fuO8kI)
+
+**Isoptikon's `.iso` files aren't CD images.** They're drawings of plane geometry. If a disc burner
+complains about one, this may be why.
 
 Isoptikon is a Windows program from the University of Crete, from August 1999. It draws
 points, lines, circles and curves by the rules of geometry: a circle through three points,

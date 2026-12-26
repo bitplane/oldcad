@@ -1,6 +1,6 @@
 # Frames from CADRE 1.02 for Windows 3.1
 
-All made for these tests, by typing the numbers into the program. They are made up to show what the program does. None of them is a design, so don't build anything from them. oldcad doesn't read them yet.
+All made for these tests, by typing the numbers into the program. They are made up to show what the program does. None of them is a design, so don't build anything from them.
 
 - `*.FEM`: the models, as the program saved them. All of them were opened in it again.
 - `*.DTA`: what the program calculated for each: how far the joints move, or how the frame vibrates.

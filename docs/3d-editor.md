@@ -1,9 +1,10 @@
 # Using 3D Editor 2.16 (Acorn RISC OS, 1994)
 
+[![A lampshade over a kitchen table](pictures/3d-editor.png)](https://youtu.be/KJ1dDoxlnv4)
+
 3D Editor makes 3D scenes on Acorn's RISC OS computers. It's from 1994. You build things out of
 four-cornered faces, turned shapes and extruded shapes, give them colours and lamps, and hand the
-scene to a ray tracer or renderer. Its scenes have the file type 050 and no ending. oldcad doesn't
-read them yet.
+scene to a ray tracer or renderer. Its scenes have the file type 050 and no ending.
 
 These notes are from using version 2.16 on RISC OS 5.30, in the RPCEmu emulator. Things that were
 only read about, and not tried, are marked *(not tried)*.

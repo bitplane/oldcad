@@ -3,7 +3,6 @@
 This ST CAD is a very small drawing program for the Atari ST, from the 1980s and in English. It
 isn't [ST-CAD](st-cad.md), a German program for the same computer from the 1990s, up to 2000. They
 have nothing in common but the name. This one's drawings are `.CAD` files, which are plain text.
-oldcad doesn't read them yet.
 
 These notes are from using version 1.2. We ran it with the free EmuTOS in place of Atari's own
 system. Things that were only read about, and not tried, are marked *(not tried)*.

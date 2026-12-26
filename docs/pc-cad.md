@@ -1,8 +1,8 @@
 # Using PC-CAD 3.31 (PC-98 DOS, 1998)
 
-PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC PC-98 DOS. It saves native `.CAD` libraries and exchanges GDSII streams as `.STR` files. A drawing is a library of named **cells**. Each cell can hold shapes and text on 64 numbered layers, as well as placements of other cells. The editor suits exact coordinates, repeated patterns and GDSII exchange. All curves are approximated by straight segments.
+![A mask for darkroom test strips](pictures/pc-cad.png)
 
-oldcad doesn't read its drawings yet.
+PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC PC-98 DOS. It saves native `.CAD` libraries and exchanges GDSII streams as `.STR` files. A drawing is a library of named **cells**. Each cell can hold shapes and text on 64 numbered layers, as well as placements of other cells. The editor suits exact coordinates, repeated patterns and GDSII exchange. All curves are approximated by straight segments.
 
 This manual uses the stock command names from the 1998 Japanese shareware archive. The exercises, prompts and compatibility findings come from tests in DOSBox-X. The command tables also explain modes from the bundled `PC-CAD.CMD` and `PC-CAD.DOC`. Treat modes explicitly marked as documented-only as instructions to try on a copy. [Archived release listing](https://discmaster.textfiles.com/browse/28642)
 

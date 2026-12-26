@@ -1,8 +1,10 @@
 # Using TurboCAD 4 (Windows, 1997)
 
+[![A bench around an old tree](pictures/turbocad-4.png)](https://youtu.be/PW2ZtOWNpQA)
+
 TurboCAD 4 is a flat drafting program for Windows 95 by IMSI, from 1997. You pick a tool, and then
 click or type the points. It's good at plans with walls, and it comes with symbol libraries. Its
-drawings are `.TCW` files, which oldcad doesn't read yet.
+drawings are `.TCW` files.
 
 These notes are from using the trial of version 4.0, build 35.1. Things that were only read about,
 and not tried, are marked *(not tried)*. Things that we did only through one of the program's own

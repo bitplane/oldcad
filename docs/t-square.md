@@ -1,9 +1,11 @@
 # Using T-Square 2.3 SS (DOS, 1990)
 
+[![A belt drive for a saw](pictures/t-square.png)](https://youtu.be/bOV2iTuy2Nc)
+
 T-Square is a drafting program for MS-DOS from HIT Systems in England. It was first sold in 1984,
 with two screens. Its own notes say that supermarkets planned their shops with it. The version here
 needs one screen and draws flat only. Its drawings are `.DRW` files with a number for a name, and
-its symbols are `.SEG` files. oldcad doesn't read them yet.
+its symbols are `.SEG` files.
 
 These notes are from using the shareware version 2.3 SS, of December 1990, in DOSBox-X. Things that
 were only read about, and not tried, are marked *(not tried)*.

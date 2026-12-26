@@ -2,8 +2,6 @@
 
 Generic CADD is a two-dimensional drafting program from Generic Software and Autodesk Retail Products. The retail edition uses `.GCD` drawing files and `.CMP` components. Its drawing area, right-hand menu and bottom command prompt share one screen. Most commands start as soon as you type their second character. You can draft by mouse, by exact coordinates, or by using both in the same command.
 
-oldcad doesn't read its drawings yet.
-
 This guide covers the March 1992 Limited Demo Version and Autodesk's five-disk retail 6.0. The demo opens and edits drawings and produces stamped plots. The retail edition also saves editable drawings. The instructions draw on the two running editions, Autodesk's bundled *Generic CADD 6.0 On-line Manual*, and the retail `READ.ME`, `HARDWARE.DOC`, `INSTALL.DAT` and menu files. The online manual credits Anita Anderson and Deborah Jay as writers and Brent Bottles, Deborah Jay and Tom Brenner for the online adaptation. The [command reference](#command-reference) covers the right-hand menus and the keyboard commands described in Help.
 
 ## Install and start

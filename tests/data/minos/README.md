@@ -1,6 +1,6 @@
 # Drawings from MINOS for Windows 2.2
 
-All made for these tests, by hand and by scripts that click and type, in version 2.2 of 1998. oldcad doesn't read them yet. They were all opened in the program again after a restart.
+All made for these tests, by hand and by scripts that click and type, in version 2.2 of 1998. They were all opened in the program again after a restart.
 
 - `*.ids`: drawings
 - `*.clb`: libraries

@@ -1,9 +1,10 @@
 # Using CADRE 1.02 (Windows 3.1, 1996)
 
+[![A fan arm with its braces, shaking](pictures/cadre.png)](https://youtu.be/3XvsEhCByls)
+
 CADRE is a Windows 3.1 program from CADRE Analytic that works out how a frame of beams bends under a
 load, and how it vibrates. You type the joints, the beams, the supports and the loads. It draws the
-frame, bends it, and lists the movements and forces. Its models are `.FEM` files, which oldcad doesn't
-read yet.
+frame, bends it, and lists the movements and forces. Its models are `.FEM` files.
 
 These notes are from using version 1.02, from 1996. Things that were only read about, and not tried,
 are marked *(not tried)*.

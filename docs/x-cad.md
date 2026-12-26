@@ -1,8 +1,10 @@
 # Using X-CAD 2000 (Amiga, 1995)
 
+[![A wind pump from the front and the side, with dimensions](windpump.png)](https://youtu.be/cnmJWEe4sgk)
+
 X-CAD 2000 is a CAD program for the Amiga, from 1995. It's two programs: `Xcad2000`
 draws flat, on a sheet of paper, and `xcad20003D` makes wire models. Its drawings are
-`.xdr` files, which oldcad reads, and its models are `.x3d` files, which it doesn't.
+`.xdr` files and its models are `.x3d` files.
 
 These notes are from using release 3.1, as it came with the magazine. Things that were
 only read about, and not tried, are marked *(not tried)*.

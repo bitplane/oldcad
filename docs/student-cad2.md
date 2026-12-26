@@ -1,8 +1,10 @@
 # Using STudent-CAD2 3.5d (Atari ST, 1990)
 
+[![Tables for a supper in a hall](pictures/student-cad2.png)](https://youtu.be/EX0D-yDQAxI)
+
 STudent-CAD2 is a small German drafting program for the Atari ST, written by Uwe Gohlke and dated
-1988 to 1990. It draws plans and diagrams on one A4 sheet from ready-made symbols, which can hold other
-symbols. Its drawings are `.ZEI` files. oldcad doesn't read them yet.
+1988 to 1990. It draws plans and diagrams on one A4 sheet from ready-made symbols, which can hold
+other symbols. Its drawings are `.ZEI` files.
 
 These notes are from using version 3.5d, in black and white at 640 by 400, with EmuTOS, a free
 system for the Atari. Things that were only read about, and not tried, are marked *(not tried)*.

@@ -1,5 +1,7 @@
 # Using DesignCAD 3D MAX (Windows, 2003)
 
+[![A lighthouse](pictures/designcad.png)](https://youtu.be/VlkwYFlq0cM)
+
 DesignCAD 3D MAX is a 2D and 3D CAD program for Windows, by Upperspace. Its drawings are
 `.dcd` files. Older versions used `.dc`, and `.dc2` and `.dc3` are its text files, for 2D
 and 3D.

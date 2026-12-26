@@ -1,9 +1,10 @@
 # Using Hullform 3.28A (DOS, 1990)
 
-Hullform is a DOS program for designing boat hulls, from Blue Peter Marine Systems in
-Australia. You give it a few cross-sections, and it makes a smooth hull, draws it, floats it,
-and writes the measurements that a boatbuilder needs. Its hulls are `.HUD` files, which oldcad
-doesn't read yet.
+[![The hull of a rowing boat](pictures/hullform.png)](https://youtu.be/FqC-2bWrkq8)
+
+Hullform is a DOS program for designing boat hulls, from Blue Peter Marine Systems in Australia. You
+give it a few cross-sections, and it makes a smooth hull, draws it, floats it, and writes the
+measurements that a boatbuilder needs. Its hulls are `.HUD` files.
 
 These notes are from using version 3.28A, from 1990. Things that were only read about, and not
 tried, are marked *(not tried)*.

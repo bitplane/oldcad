@@ -1,5 +1,7 @@
 # Using mCAD 1.2.5 (Amiga, 1987)
 
+![A tail vane for a windmill](pictures/mcad-amiga.png)
+
 mCAD is Tim Mooney’s 1987 two-dimensional drafting program. It draws connected
 strokes and lets you edit them individually, group them, and save groups as
 reusable parts. This version saves editable `.cad` drawings, often
@@ -7,8 +9,6 @@ extensionless part files, HP-GL `.plt` plots and dot-matrix printer streams. The
 `mCAD.doc` identify the tested version as 1.2.5. The disk’s `READ.ME`, by
 Thomas H. Handel, describes the older 1.2.2 release. Charlie Heath of
 MicroSmiths supplied the file requester and palette tool.
-
-oldcad doesn't read its drawings yet.
 
 The full shareware release supports saving. Mooney asked users to register, with support and access to source code included in registration. [Amiga Museum disk archive](https://amigamuseum.emu-france.info/Fichiers/ADF/Utilitaires-Applications/mCAD%20v1.2.5%20%281987%29%28Tim%20Mooney%20-%2017-Bit%20Software%29%28SW%29.zip)
 

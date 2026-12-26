@@ -1,8 +1,10 @@
 # Using IntroCAD 2.0 (Amiga, 1988)
 
+[![The plan of a small bedroom](pictures/introcad.png)](https://youtu.be/hyQY8JpF2dQ)
+
 IntroCAD is a small drawing program for the Amiga, written by Tim Mooney and published by
 Progressive Peripherals & Software in Denver. It's meant for beginners: seven menus, one sheet, and
-everything by mouse. Its drawings are `.cad` files. oldcad doesn't read them yet.
+everything by mouse. Its drawings are `.cad` files.
 
 These notes are from using version 2.0, of 1988, on an Amiga 1200 with Kickstart 3.1. Things that
 were only read about, and not tried, are marked *(not tried)*.

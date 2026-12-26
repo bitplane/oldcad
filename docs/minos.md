@@ -1,8 +1,10 @@
 # Using MINOS 2.2 (Windows, 1998)
 
-MINOS is a solid modeller by Régis Le Boité of France, made between 1989 and 1998. You build
-shapes by pulling and turning outlines, then cut, join and overlap them. It also has curved
-patches. Drawings are `.IDS`, libraries of parts `.CLB`. oldcad doesn't read them yet.
+![A new foot for an old shed post](pictures/minos.png)
+
+MINOS is a solid modeller by Régis Le Boité of France, made between 1989 and 1998. You build shapes
+by pulling and turning outlines, then cut, join and overlap them. It also has curved patches.
+Drawings are `.IDS`, libraries of parts `.CLB`.
 
 These notes are from using version 2.2 of 1998, in English, under Wine. Things that were only
 read about, and not tried, are marked *(not tried)*.

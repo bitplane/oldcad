@@ -1,8 +1,10 @@
 # Using CAD-3D 1.0 (Atari ST, 1986)
 
+[![A knob for a pan lid, from four sides](pictures/cad-3d.png)](https://youtu.be/bAkKkO0KwIE)
+
 CAD-3D is a program for solid shapes on the Atari ST, from 1986. You draw an outline, spin it or
-stretch it into a solid, and then join solids or cut one out of another. It shows them with
-shading and lights. Its drawings are `.3d` files. oldcad doesn't read them yet.
+stretch it into a solid, and then join solids or cut one out of another. It shows them with shading
+and lights. Its drawings are `.3d` files.
 
 These notes are from using version 1.0. We ran it with the free EmuTOS in place of Atari's own
 system. Things that were only read about, and not tried, are marked *(not tried)*.
