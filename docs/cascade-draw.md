@@ -1,6 +1,6 @@
 # Using Cascade DRAW (DOS, 1990)
 
-![A sliding shutter for a cellar vent](pictures/cascade-draw.png)
+[![A sliding shutter for a cellar vent](pictures/cascade-draw.png)](https://youtu.be/qA-jIjPx1nI)
 
 Cascade DRAW is a 2D drafting program for DOS from Cascade Graphics Systems, Inc., of Irvine, California. It saves drawings in its own binary Cascade `.DWG` format. The title screen shows copyright 1990. The archived `CASSTART.EXE` is dated 9 April 1990 and the operations manual is marked 4 April 1990. The program displays no separate release number. J. Matthew Fabris is credited for the manual.
 

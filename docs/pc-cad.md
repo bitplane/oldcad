@@ -1,6 +1,6 @@
 # Using PC-CAD 3.31 (PC-98 DOS, 1998)
 
-![A mask for darkroom test strips](pictures/pc-cad.png)
+[![A mask for darkroom test strips](pictures/pc-cad.png)](https://youtu.be/aUi49-Jnvls)
 
 PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC PC-98 DOS. It saves native `.CAD` libraries and exchanges GDSII streams as `.STR` files. A drawing is a library of named **cells**. Each cell can hold shapes and text on 64 numbered layers, as well as placements of other cells. The editor suits exact coordinates, repeated patterns and GDSII exchange. All curves are approximated by straight segments.
 

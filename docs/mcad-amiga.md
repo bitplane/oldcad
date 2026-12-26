@@ -1,6 +1,6 @@
 # Using mCAD 1.2.5 (Amiga, 1987)
 
-![A tail vane for a windmill](pictures/mcad-amiga.png)
+[![A tail vane for a windmill](pictures/mcad-amiga.png)](https://youtu.be/1WO-fRiTEkY)
 
 mCAD is Tim Mooney’s 1987 two-dimensional drafting program. It draws connected
 strokes and lets you edit them individually, group them, and save groups as

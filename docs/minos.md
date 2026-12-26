@@ -1,6 +1,6 @@
 # Using MINOS 2.2 (Windows, 1998)
 
-![A new foot for an old shed post](pictures/minos.png)
+[![A new foot for an old shed post](pictures/minos.png)](https://youtu.be/abU8v3Xx9Hc)
 
 MINOS is a solid modeller by Régis Le Boité of France, made between 1989 and 1998. You build shapes
 by pulling and turning outlines, then cut, join and overlap them. It also has curved patches.
