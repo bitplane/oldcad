@@ -24,3 +24,5 @@ All fixtures were drawn or exported by the IMSI Visual CADD 2.04 evaluation. Coo
 | text-style.sty | Text-only style, with the HELVET font and a 1.2 model-unit height. | Text settings after loading the style |
 
 GCD and DXF produce the same screen rendering for this line. WMF and PLT are output formats and have separate readers for the replay pictures. The PNGs for resources show the corresponding Visual CADD placement or settings UI.
+
+Grain-mill dial plate has the filmed VCD, five exports and their readback pictures.
