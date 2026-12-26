@@ -7,6 +7,8 @@ oldcad doesn't read yet.
 These notes are from using the demo of version 5.16, of April 1998. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a small orchard for a school](https://youtu.be/7Ca58qGflzM) in it.
+
 ## Getting it
 
 The demo is one file, `FC32DEMO.EXE`, of 2.5 MB. It's on

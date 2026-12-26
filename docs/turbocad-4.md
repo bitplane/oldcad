@@ -8,6 +8,8 @@ These notes are from using the trial of version 4.0, build 35.1. Things that wer
 and not tried, are marked *(not tried)*. Things that we did only through one of the program's own
 scripts, not by hand, are marked *(by script)*.
 
+There's a [film of drawing a bench around an old tree](https://youtu.be/PW2ZtOWNpQA) in it.
+
 ## Getting it
 
 The trial is a folder of about 12 MB on

@@ -7,6 +7,8 @@ the same drawing is the house in 3D. oldcad doesn't read its drawings yet.
 These notes are from using the public version, 2.08, in English. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a lean-to roof over a side door](https://youtu.be/iB2jnxDNlAU) in it.
+
 ## Getting it
 
 It's on [DiscMaster](https://discmaster.textfiles.com/browse/21649), as

@@ -4,6 +4,8 @@ Varkon is a parametric CAD program from Microform AB in Örebro, Sweden. Its dra
 
 These notes are from using version 1.15B for Linux, from 1997. Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing pantry shelves that change with the jars](https://youtu.be/lFJQtL3tFXE) in it.
+
 ## Getting it
 
 It's `VARKON.gz` in `11000.zip` on [item 12772 at DiscMaster](https://discmaster.textfiles.com/browse/12772/), a cover disc of the German magazine CHIP. Its folder there is `AOLDLs/CHIP [Top-Software  Aktuell]`. Its README calls it a restricted version for evaluation, free to use and copy for that. We never found out what's restricted: saving, DXF, plotting, surfaces and shading all worked.

@@ -7,6 +7,8 @@ drawings are `.mpg` files, which have nothing to do with video. oldcad doesn't r
 These notes are from using the English shareware version 1.11a, of October 1993. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a dripping faucet, cut open to find the washer](https://youtu.be/NH4j5HUI-KE) in it.
+
 ## Getting it
 
 The four parts of the package are on

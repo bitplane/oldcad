@@ -99,9 +99,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
 - [DesignWorkshop Lite](https://bitplane.net/dev/python/oldcad/designworkshop.html), Windows. [Film](https://youtu.be/V8dBmPLzXt4): a bird blind on posts
-- [CAD/DRAW](https://bitplane.net/dev/python/oldcad/cad-draw.html), Windows
-- [FastCAD 32](https://bitplane.net/dev/python/oldcad/fastcad-32.html), Windows
-- [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows
+- [CAD/DRAW](https://bitplane.net/dev/python/oldcad/cad-draw.html), Windows. [Film](https://youtu.be/NH4j5HUI-KE): a dripping faucet, cut open
+- [FastCAD 32](https://bitplane.net/dev/python/oldcad/fastcad-32.html), Windows. [Film](https://youtu.be/7Ca58qGflzM): a small orchard for a school
+- [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows. [Film](https://youtu.be/PW2ZtOWNpQA): a bench around an old tree
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
 - [OCAD](https://bitplane.net/dev/python/oldcad/ocad.html), Windows. [Film](https://youtu.be/tWQOlhhyFpw): water pipes on a farm
@@ -114,8 +114,8 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows
 - [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
-- [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux
-- [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux
+- [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
+- [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux. [Film](https://youtu.be/iB2jnxDNlAU): a lean-to roof over a side door
 
 ## Limits
 
