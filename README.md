@@ -86,6 +86,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
+- [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
 - [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German
 - [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST
 - [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST

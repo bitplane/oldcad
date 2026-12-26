@@ -48,6 +48,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   DXF copies, and two symbols.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
   for the Atari ST.
+- `st-cad-kidron`: 9 small drawings from ST CAD 1.2 by Yaron Kidron for the Atari ST, a different
+  program from ST-CAD. Plain text, one value per line. The program draws circles in the wrong size
+  after loading, so there's a picture of each drawing as drawn and as reopened.
 - `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
   Windows. With DXF copies, and a DAE.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
