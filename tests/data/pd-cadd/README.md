@@ -40,6 +40,4 @@ The baseline is one solid line on layer 1, colour 7, from (17.25, 23.5) to (93.7
 | `PLACED.DWG` | Same as `PREBLOCK` plus a 30-degree placed copy of `STOP.BLK`, with reference point near (115.719, 46.375) | [PNG](pictures/PLACED.png) |
 | `STOP.BLK` | Four magenta lines forming the 18 × 11 rectangle at its local lower-left origin. The screenshot shows the block placed independently on the plate after restart | [PNG](pictures/STOP.png) |
 
-The two failed zero-line saves are documented [with their files](../notes/failed-saves/README.md). Native DWG and BLK were the working geometry outputs. The demo disabled Plot, Save TXT and DXF Out. Data Out produced no test file.
-
-Run the [reader](../notes/tools/pd-cadd.py) on the fixture files. It reports counts and can draw an SVG for each.
+Two saves without any line failed, and are left out. Native DWG and BLK were the working geometry outputs. The demo disabled Plot, Save TXT and DXF Out. Data Out produced no test file.

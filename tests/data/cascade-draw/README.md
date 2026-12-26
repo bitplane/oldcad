@@ -35,4 +35,4 @@ These are original drawings saved directly by the 1990 DOS program. Each has a m
 | THREE.DWG | Three full ellipses. Their (major endpoint, major endpoint, minor endpoint) picks are ((-7,-3),(-3,-2),(-5,-1)), ((-2,0),(1,1),(-1,2)), and ((2,-3),(7,-2),(4,0)). Tests the next size of physical file. |
 | JIG.DWG | Drill jig practice piece. The closed outline is (-6,-3), (5,-3), (5,1), (2,3), (-6,3). The holes are centred at (-4,-1), (2,-1), (-1,1.5), with radii 0.65, 0.50 and 0.40 inches. Default text `Jig` is at (-5,2). |
 
-The fixtures use a blank logon, a zeroed drawing buffer and a fixed guest date of 1 January 1990. The DWG header still contains the program's own settings and DOS base name. The drawing bytes were extracted from the floppy without editing. See the [format notes](../notes/format.md) for the record layout and reader.
+The fixtures use a blank logon, a zeroed drawing buffer and a fixed guest date of 1 January 1990. The DWG header still contains the program's own settings and DOS base name. The drawing bytes were extracted from the floppy without editing.

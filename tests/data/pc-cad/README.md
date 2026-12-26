@@ -31,4 +31,4 @@ The stills show each drawing opened from disk. The stream images show a fresh im
 | `NEST` | The `PIN` and reflected placement from `REF`, with the placement in `MID`. `TOP` places `MID` at (19,8) and (30,5), at scale 1 and angle 0°. | [CAD](pictures/NEST-cad.png) · [STR](pictures/NEST-str.png) |
 | `PANEL` | Five objects in `TOP`. The layer 1 outline goes through (0,0), (32,0), (32,7), (26,7), (26,18), (0,18) and closes. Layer 4 has rectangles (3,4) to (13,13) and (18,4) to (23,13). Layer 6 has a width-2 path through (8,5), (8,10), (20,10), (20,5). Layer 3 has `IN` at (3,14), scale 1.5 and angle 0°. | [CAD](pictures/PANEL-cad.png) · [STR](pictures/PANEL-str.png) |
 
-Single-feature cases and the panel have an empty `SIDE` cell after the working cell. It helps the stream exporter retain the working cell. See [the format notes](../notes/format.md) for the layout and [the verifier](../notes/tools/verify.py) for a full native-to-stream comparison.
+Single-feature cases and the panel have an empty `SIDE` cell after the working cell. It helps the stream exporter retain the working cell.
