@@ -46,8 +46,8 @@ Each folder has its own README, with what is in every file:
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With
   DXF copies, and two symbols.
-- `gfa-draft`: 9 drawings from GFA-DRAFT plus 3.13 for the Atari ST, with a symbol, a macro, a plot and screen
-  pictures.
+- `gfa-draft`: the front of a nest box and 9 smaller drawings from GFA-DRAFT plus 3.13 for the Atari ST, with symbols,
+  a macro, plots and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
   for the Atari ST.
 - `st-cad-kidron`: 9 small drawings from ST CAD 1.2 by Yaron Kidron for the Atari ST, a different
@@ -59,8 +59,8 @@ Each folder has its own README, with what is in every file:
   bitmaps and screen pictures.
 - `metalman`: the reports and screen pictures of a bent and punched part from the MetalMan 2.0 evaluation for
   Windows, which can't save.
-- `visual-cadd`: 10 drawings from Corel Visual CADD 2.04 for Windows, with a symbol, a Generic CADD copy, a plot and
-  screen pictures.
+- `visual-cadd`: the dial of a grain mill in six formats and 10 smaller drawings from Corel Visual CADD 2.04 for
+  Windows, with a symbol and screen pictures.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.
@@ -97,12 +97,12 @@ Each folder has its own README, with what is in every file:
   Aegis DRAW Plus 2.01 for the Amiga. With screen pictures.
 - `mcad-amiga`: the pattern for a windmill's tail vane, 6 smaller drawings and their plots, from mCAD 1.2.5 for the
   Amiga. With screen pictures.
-- `atcad-max`: 11 drawings from ATcad Max 3.35 for the Amiga, with a DXF file, a plot and a bitmap, and with screen
-  pictures.
+- `atcad-max`: a cart wheel and 11 smaller drawings from ATcad Max 3.35 for the Amiga, with DXF files, plots and
+  bitmaps, and with screen pictures.
 - `cycas-amiga`: 11 drawings from CYCAS 1.78 for the Amiga, some also as DXF and LightWave objects, with a part, a
   symbol and screen pictures.
-- `home-builders-cad`: 4 small house plans from Home Builders CAD 2.0 for the Amiga, four files each, with screen
-  pictures.
+- `home-builders-cad`: a farm stand and 4 smaller plans from Home Builders CAD 2.0 for the Amiga, four files each, with
+  screen pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
@@ -112,7 +112,7 @@ Each folder has its own README, with what is in every file:
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
   picture of each.
-- `pd-cadd`: a stepped plate and 31 smaller drawings, and a block, from the PD CADD 2.1A demo for DOS.
+- `pd-cadd`: a board for nursery pots, a stepped plate and smaller drawings, with blocks, from the PD CADD 2.1A demo for DOS.
   With a screen picture of each.
 - `pc-cad`: a panel and 23 smaller drawings from PC-CAD 3.31 for the NEC PC-98, each with its GDSII
   export and a screen picture of both.
