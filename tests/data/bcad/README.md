@@ -92,3 +92,42 @@ Positions are x,y in mm, y up. Everything is on the layer `default`, in the usua
 | DXFIN1 to DXFIN6 | What came back after loading these DXF files into an empty drawing: PART, DIMTOL (nothing), TEXT (38 loose lines), LAYERS, LTYPES, SPLINE |
 | TWICE | TEXTLINE, opened after a restart and saved. The letters are backwards in the file |
 | PLATE | A back plate, 60 by 120 by 8 with two holes of 8, in two views, with hatching, five dimensions and two texts. A drawing as somebody would make it |
+
+## BRACKET
+
+A ladder bracket in two views, all in mm: the hook from the side, cut through, and the face of its mounting plate. It was drawn and saved during the film. `BRACKET.BDF` opened again after a restart, and so did `BRACKET.MCR`, put into an empty drawing at 0,0. **bCAD refuses its own `BRACKET.DXF` with "Bad parameter"**, though it reads simpler ones. The file is as the program wrote it, with some block names in it more than once. `BRACKET.PCX` is 584 by 428 dots, with the grid, and its scale isn't 1 mm to a dot.
+
+- Wall section from (28, 48) to (45, 184). Mounting plate section from
+  (45, 48) to (55, 172). The wall face is at x = 45 and the plate face is
+  at x = 55.
+- Closed arm outline through (55, 78), (196, 78), (196, 127), (184, 127),
+  (184, 90), (115, 90), (115, 104), (103, 104), (103, 90), (55, 90),
+  and back to (55, 78). The rear stop holds the rail clear of the wall, and
+  the upturned lip keeps it on the ledge.
+- Ladder rail from (115, 90) to (160, 144), drawn in cyan. The wall setback
+  is 70. The mounting plate takes 10 out of that, leaving 60 against an
+  allowance of 55. The rail has 24 to spare toward the outer lip, which
+  rises 37 above the ledge.
+- Plate face from (270, 48) to (350, 172). Holes at (310, 64) and (310, 152),
+  both with radius 5. The second is a copy of the first. The center line runs
+  from (310, 53) to (310, 163). Cross lines run from x = 299 to x = 321 at
+  each hole center.
+- The wall, plate, and arm are separately hatched at 45 degrees. The spacing
+  settings are 6 for the wall and 4 for the steel.
+
+| Dimension | Points or selection | Placement |
+|---|---|---|
+| 70, wall setback | (45, 184), (115, 144) | (80, 198) |
+| 60, clear gap | (55, 172), (115, 144) | (85, 160) |
+| 151, total projection | (45, 48), (196, 78) | (100, 30) |
+| 88, hole pitch | (310, 64), (310, 152) | (369, 107) |
+| Diameter 10 | Rim at (315, 152) | (337, 187) |
+| 80, plate width | (270, 48), (350, 48) | (310, 30) |
+| 124, plate height | (270, 48), (270, 172) | (253, 108) |
+
+The labels SIDE, PLATE and RAIL use bCAD's 4 × 6 lettering. The BDF and
+macro store words and their display strokes. DXF stores the strokes.
+
+The label anchors in the BDF are SIDE (80.46793, 204.88734), PLATE
+(297.46619, 204.88734), and RAIL (126.08318, 107.14038). Those positions came
+from mouse picks.

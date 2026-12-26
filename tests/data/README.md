@@ -177,8 +177,9 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
 - `sheet-lightning`: 40 designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
   `.GRD` and `.GRP` hold only the recipe: sizes, places and which piece joins which. The shapes and
   the flat patterns are in the DXF and HP-GL exports beside them, to check a reader by.
-- `bcad`: 91 flat drawings and macros from bCAD 1.00 for DOS, from 1993: circles, arcs, smooth curves,
-  text, hatching, dimensions, layers and groups. Most also as DXF, and 11 as the program's own PCX picture.
+- `bcad`: a ladder bracket, and 91 smaller flat drawings and macros, from bCAD 1.00 for DOS, from 1993:
+  circles, arcs, smooth curves, text, hatching, dimensions, layers and groups. Most also as DXF, and 12 as
+  the program's own PCX picture.
   Each time the program saves an opened drawing it reverses the order of the points and letters.
 - `freecad-1`: 48 assemblies from freeCAD 1 for Windows, from 2000 and not today's FreeCAD: extruded
   solids, joints, motors, springs, dampers, forces and gravity. Eight hold a finished simulation,
