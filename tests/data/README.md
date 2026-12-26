@@ -92,6 +92,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
+- `generic-cadd`: 25 drawings from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
+  pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
   picture of each.
 - `pd-cadd`: a stepped plate and 31 smaller drawings, and a block, from the PD CADD 2.1A demo for DOS.

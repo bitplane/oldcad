@@ -83,6 +83,7 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS. [Film](https://youtu.be/3DVWZUerIjM): a gear wheel for a laundry mangle
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
+- [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
