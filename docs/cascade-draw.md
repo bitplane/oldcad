@@ -8,6 +8,8 @@ The distribution is `programs/cad_gen/cascade.zip` on the archived disc. It incl
 
 The command numbers and prompts below were verified in the April 1990 build under DOSBox-X with VGA and the Keyboard driver. The supplied `README.DOC` and `COMMANDS.TXT` explain the physical peripherals and input shortcuts. Where those disagree with the running program, use the tested menu numbers below. Physical mouse, tablet and printer instructions are identified separately.
 
+There's a [film of drawing a sliding shutter for a cellar vent](https://youtu.be/qA-jIjPx1nI) in it.
+
 ## Start DRAW
 
 1. On DOS, copy the supplied files to a writable program directory or a working program floppy. Start in that directory with `DRAW` (`DRAW.BAT`), which loads the input, video, pixel and drawing-buffer drivers before running `CASSTART`. Use a separate formatted work disk or create a DOS data directory. The manual recommends `BUFFERS=20` and `FILES=15` in a real DOS installation's `CONFIG.SYS`.

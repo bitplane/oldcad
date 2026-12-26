@@ -12,6 +12,8 @@ MicroSmiths supplied the file requester and palette tool.
 
 The full shareware release supports saving. Mooney asked users to register, with support and access to source code included in registration. [Amiga Museum disk archive](https://amigamuseum.emu-france.info/Fichiers/ADF/Utilitaires-Applications/mCAD%20v1.2.5%20%281987%29%28Tim%20Mooney%20-%2017-Bit%20Software%29%28SW%29.zip)
 
+There's a [film of drawing a tail vane for a windmill](https://youtu.be/1WO-fRiTEkY) in it.
+
 ## Starting it
 
 Use your own bootable Workbench system. FS-UAE 3.2.35 with an A1200,

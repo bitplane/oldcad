@@ -84,11 +84,11 @@ There are also manuals for these programs:
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS
-- [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
+- [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
-- [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
-- [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga
-- [mCAD](https://bitplane.net/dev/python/oldcad/mcad-amiga.html), Amiga
+- [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese. [Film](https://youtu.be/aUi49-Jnvls): a mask for darkroom test strips
+- [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga. [Film](https://youtu.be/BjrE7y0JXPg): a wall rack for garden rakes
+- [mCAD](https://bitplane.net/dev/python/oldcad/mcad-amiga.html), Amiga. [Film](https://youtu.be/1WO-fRiTEkY): a tail vane for a windmill
 - [ATcad Max](https://bitplane.net/dev/python/oldcad/atcad-max.html), Amiga, in German
 - [CYCAS for the Amiga](https://bitplane.net/dev/python/oldcad/cycas-amiga.html), Amiga
 - [Home Builders CAD](https://bitplane.net/dev/python/oldcad/home-builders-cad.html), Amiga
@@ -122,7 +122,7 @@ There are also manuals for these programs:
 - [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian. [Film](https://youtu.be/jeNwwgVHx1M): a corner shoe for a greenhouse
 - [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows. [Film](https://youtu.be/O8s4tiRQOk0): a garage door that has to clear a car
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows. [Film](https://youtu.be/KuJp9fuO8kI): a curved slot in a treadle guard
-- [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows
+- [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows. [Film](https://youtu.be/abU8v3Xx9Hc): a new foot for an old shed post
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux. [Film](https://youtu.be/iB2jnxDNlAU): a lean-to roof over a side door

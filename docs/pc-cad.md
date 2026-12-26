@@ -6,6 +6,8 @@ PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC
 
 This manual uses the stock command names from the 1998 Japanese shareware archive. The exercises, prompts and compatibility findings come from tests in DOSBox-X. The command tables also explain modes from the bundled `PC-CAD.CMD` and `PC-CAD.DOC`. Treat modes explicitly marked as documented-only as instructions to try on a copy. [Archived release listing](https://discmaster.textfiles.com/browse/28642)
 
+There's a [film of drawing a mask for darkroom test strips](https://youtu.be/aUi49-Jnvls) in it.
+
 ## Start and find your way around
 
 Keep `PC-CAD.EXE`, `PC-CAD.CMD`, `PC-CAD.INI`, `MOUSE.COM` and `MOJIDATA.DAT` together in a writable DOS directory. Start `MOUSE`, then `PC-CAD`. The original manual reports testing on an Epson PC-486GR + ODP (PC-9800 compatible), MS-DOS 6.2, with 640 KB conventional memory, 9 MB additional memory and a 640 × 400 screen. In DOSBox-X, use PC-98 mode, code page 932 and 8 MB of memory. Mount the program directory on a writable guest drive and run the two commands from that directory. Keep the optional `AUTO.MAC` elsewhere for a clean start. PC-CAD runs it as soon as it launches, and the supplied one starts the New Year demo and eventually exits.

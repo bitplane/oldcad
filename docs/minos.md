@@ -9,6 +9,8 @@ Drawings are `.IDS`, libraries of parts `.CLB`.
 These notes are from using version 2.2 of 1998, in English, under Wine. Things that were only
 read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a new foot for an old shed post](https://youtu.be/abU8v3Xx9Hc) in it.
+
 ## Getting it
 
 It's free. The maker's page called it "Full freeware", and it asks for no key. The page is gone,

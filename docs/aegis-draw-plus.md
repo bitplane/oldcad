@@ -6,6 +6,8 @@ DRAW Plus is a 2D drafting program for the Amiga. It draws in real coordinates, 
 
 This guide follows the Amiga build that identifies itself as **Aegis DRAW Plus V2.01**. Menu names, requesters and command steps come from running that build. Disk-file observations and contemporary accounts are identified where used. There is no Help menu. The top status line, numeric-entry prompts and requester labels provide on-screen guidance. The supplied disk has no manual or help drawer. A surviving boxed copy is listed with preliminary documentation and *Inside Aegis Draw*. The printed manuals were unavailable for this guide. [Boxed Draw Plus 2.0 and its manuals](https://shop.myamigashop.com/collections/amiga-software/products/aegis-draw-plus-v2-0-%C2%A91986-aegis-development-inc-for-commodore-amiga)
 
+There's a [film of drawing a wall rack for garden rakes](https://youtu.be/BjrE7y0JXPg) in it.
+
 ## Start it
 
 The full 2.01 program is in the Amiga Museum ADF archive. The disk boots Workbench 1.2. In the tested setup the floppy drawer did not expose the DrawPlus icon. Use the extracted program on a writable Amiga volume, keeping the original disk read-only. [Amiga Museum application archive](https://amigamuseum.emu-france.info/Fichiers/ADF/Utilitaires-Applications/)
