@@ -83,6 +83,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS
+- [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
+- [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
+- [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle

@@ -90,6 +90,12 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
+- `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
+  picture of each.
+- `pd-cadd`: a stepped plate and 31 smaller drawings, and a block, from the PD CADD 2.1A demo for DOS.
+  With a screen picture of each.
+- `pc-cad`: a panel and 23 smaller drawings from PC-CAD 3.31 for the NEC PC-98, each with its GDSII
+  export and a screen picture of both.
 - `dancad3d`: a field gate on a slope, shut and opened both ways, a smaller gate and ten 3D
   drawings, in up to four of the program's formats, from DANCAD3D 2.5G for DOS. With its plots,
   exports and the macros that draw them.
