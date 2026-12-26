@@ -29,3 +29,6 @@ The `.info` and `.uaem` sidecars can be omitted when opening files from the edit
 converters first write native ATC, which is the drawing shown in the editor for each
 exchange preview. The IFF preview was decoded directly from the raw print file using
 FFmpeg. The original ATcad program and its examples are outside this fixture set.
+
+The filmed cart wheel adds a six-spoke drawing, its insertion symbol,
+and matching DXF, HPGL and IFF files with reopened views.
