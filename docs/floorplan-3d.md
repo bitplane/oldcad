@@ -7,6 +7,8 @@ oldcad doesn't read them yet.
 These notes are from using version 7.0.289 from 2002, as a trial, under Wine. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a bathroom that a wheelchair can turn in](https://youtu.be/aNSv1XYG7Ik) in it.
+
 ## Getting it
 
 There's a trial from the maker that runs for 15 days and saves. A notice at each start shows the

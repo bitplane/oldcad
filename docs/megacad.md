@@ -10,6 +10,8 @@ we weren't sure, it has a *(?)*.
 These notes are from running it. Things that were only read on the screen, and not tried,
 are marked *(not tried)*.
 
+There's a [film of drawing a bush for a worn gate hinge](https://youtu.be/GKwH8qj5-yE) in it.
+
 ## Four things to know first
 
 - **The right mouse button goes back.** The left button does what the first line at the

@@ -10,6 +10,8 @@ we weren't sure of a word, it has a *(?)*.
 These notes are from running it. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing a garden shed and the shadow it throws](https://youtu.be/3sOZvQ0YaUk) in it.
+
 ## Two mouse buttons, two kinds of click
 
 This is the main thing to know. Whenever Jw_cad asks for a position, the bar at the top

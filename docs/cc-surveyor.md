@@ -9,6 +9,8 @@ them yet.
 These notes are from using the shareware copy of version 4, of December 1990, in DOSBox-X. Things
 that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a field shared in two halves](https://youtu.be/FXMhRgqF9Wo) in it.
+
 ## Getting it
 
 It's `cad063.zip` on the [CAD Tools CD-ROM](https://discmaster.textfiles.com/browse/6432/), and disk

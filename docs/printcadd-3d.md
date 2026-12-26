@@ -12,6 +12,8 @@ about, and not tried, are marked *(not tried)*.
 deletes your drawing when you quit, even if you tell it to save. As it comes, `Optimise` is off, and
 nothing gets lost.
 
+There's a [film of drawing a round brick oven](https://youtu.be/0ivcfxF6r3s) in it.
+
 ## Getting it
 
 It's `h110.zip`, 676,407 bytes, on

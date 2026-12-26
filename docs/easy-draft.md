@@ -8,6 +8,8 @@ These notes are from using the freeware version. Its manual says 2.6, its title 
 program file is from November 1993. Things that were only read about, and not tried, are marked
 *(not tried)*.
 
+There's a [film of drawing a small stage in frames](https://youtu.be/wxTufrDfVWg) in it.
+
 ## Getting it
 
 It's `programs/cad109.zip` on the disc "CAD Tools", on

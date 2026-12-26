@@ -11,6 +11,8 @@ are marked *(not tried)*.
 CADRE is shown here as an old program. Don't rely on it, or on this page, for something that has to
 carry people. Ask a structural engineer.
 
+There's a [film of drawing a workshop fan's arm that shakes, and bracing it](https://youtu.be/3XvsEhCByls) in it.
+
 ## Getting it
 
 It's `cd102.zip` in `fea_str` of
