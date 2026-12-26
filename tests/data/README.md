@@ -57,6 +57,8 @@ oldcad doesn't read these yet. Each folder has its own README, with what is in e
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
   bitmaps and screen pictures.
+- `metalman`: the reports and screen pictures of a bent and punched part from the MetalMan 2.0 evaluation for
+  Windows, which can't save.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.
