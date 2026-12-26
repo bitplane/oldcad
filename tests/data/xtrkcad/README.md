@@ -56,3 +56,16 @@ These were drawn in XTrkCad 1.1.2 for the expanded guide. Each row has an unchan
 DESIGNS.xtp is the native custom library copied from `xtrkcad.cus`. It contains only the three original designs placed in SECTIONS. “Three-way test” has 8-inch left/right lengths measured parallel to the centre leg, 1.25/1.5-inch offsets, 12°/15° end angles and an 8.5-inch centre leg. “Straight test section” is 6 inches long, and “Curve test section” is a 45° arc of 10-inch radius. Turnout picker after loading the library.
 
 EXTEND.xtr records drawing the first straight and using Modify in an initially empty N layout. The action log includes coordinates rounded to thousandths and pauses in milliseconds. Playback. The companion layout above is the save from the drawing session.
+
+## Creamery runaround film fixtures
+
+Dave Bullis's XTrkCAD 1.1.2 was used to draw and save this N-scale creamery plan for the film. The 96 × 48 in room contains a 72 × 14 in bench with corners at (8, 16) and (80, 30). The two 14 in approaches and the main track lie at y = 22 in, with free ends at (9, 22) and (79, 22). The Peco Code 55 medium left SL-E396F and medium right SL-E395F face inward from (23, 22) and (65, 22). Two short straight extensions and two 51.929 in radius curves join their branches to an 11 in straight at y = 23.5 in. All ten track objects on layer 1 form one connected runaround.
+
+Layer 2 contains eleven Steel Blue strokes and six labels. The creamery occupies (36, 17) to (52, 20). Three lines form the dock from x = 39 to 49 and from y = 20 to 21.5, with the creamery edge closing the fourth side. The 80-point labels name the creamery, bypass and approaches and give the bench dimensions. The heading is 160 points.
+
+| File | Contents and reopen check |
+| --- | --- |
+| CREAMERY.XTC | Original VERSION 4 save. The room, both layers and all 27 drawing objects were checked after opening the save in the editor. Reopened plan |
+| CREAMERY.XTI | Selection export of all 27 visible objects and their track connections. The origin shifts by −7.6469 in horizontally and −15.6469 in vertically. All objects import on the receiving current layer. Imported into an empty N layout |
+| CREAMERY.BMP | Original 1920 × 960 indexed bitmap, printed at 20 dpi with titles and borders off. The original contains 211 extra CR bytes in the pixel payload from CRLF expansion. The PNG was decoded after reversing that expansion in the pixel payload. Opened viewing copy |
+| CREAMERY.XTR | Native macro starting with the complete reopened plan. It records the connected-track selection check and a click on the left arc. Play Back from an empty layout. Opened in the macro player |
