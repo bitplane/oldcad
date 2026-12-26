@@ -10,6 +10,8 @@ one that touches three lines, the tangents of two circles.
 These notes are from using version 2.0. Things that were only read about, and not tried,
 are marked *(not tried)*.
 
+There's a [film of drawing a curved slot in a treadle guard](https://youtu.be/KuJp9fuO8kI) in it.
+
 ## Getting it
 
 It's `isoptik2.zip`, 850 KB, in the folder `disc4/cad` of

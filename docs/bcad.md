@@ -8,6 +8,8 @@ the files are different inside.
 These notes are from running it. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing a bracket to hang a ladder on](https://youtu.be/jcC37YW7pcA) in it.
+
 ## Getting it
 
 It's `cad_gen/bcad100.zip` on the CD-ROM

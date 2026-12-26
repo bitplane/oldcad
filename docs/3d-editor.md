@@ -8,6 +8,8 @@ read them yet.
 These notes are from using version 2.16 on RISC OS 5.30, in the RPCEmu emulator. Things that were
 only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a lampshade over a kitchen table](https://youtu.be/KJ1dDoxlnv4) in it.
+
 ## Getting it
 
 It's `3deditor`, 1,287,517 bytes, on

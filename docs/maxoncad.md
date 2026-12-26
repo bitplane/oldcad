@@ -8,6 +8,8 @@ oldcad doesn't read them yet.
 drawings, draws and prints. We used it on an Amiga 1200 with Kickstart 3.1. Things that were only
 read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing an adapter ring for a motor](https://youtu.be/L9OHVemWsTE) in it.
+
 ## Getting it
 
 The demo is on the Amiga Plus CD 2 of 1995, which is on

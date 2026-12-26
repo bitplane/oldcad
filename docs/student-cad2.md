@@ -7,6 +7,8 @@ symbols. Its drawings are `.ZEI` files. oldcad doesn't read them yet.
 These notes are from using version 3.5d, in black and white at 640 by 400, with EmuTOS, a free
 system for the Atari. Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing tables and chairs for a supper in a hall](https://youtu.be/EX0D-yDQAxI) in it.
+
 ## Getting it
 
 It's on [DiscMaster](https://discmaster.textfiles.com/), in `Atari Forever 2.iso`, as

@@ -8,6 +8,8 @@ them yet.
 These notes are from using it at 640 by 400 with EmuTOS, a free system for the Atari. Things that
 were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a beehive box with the right gaps](https://youtu.be/oC_jc2DpIug) in it.
+
 ## Getting it
 
 It's on [DiscMaster](https://discmaster.textfiles.com/), in `Atari Forever 2.iso`, as

@@ -9,6 +9,8 @@ doesn't read them yet.
 These notes are from using the version of 11 September 2000. Things that were only read
 about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a garage door that has to clear a car](https://youtu.be/O8s4tiRQOk0) in it.
+
 ## Getting it
 
 It's `freecad1.zip`, 4 MB, in the folder `disc4/cad` of

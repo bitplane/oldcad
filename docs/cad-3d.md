@@ -7,6 +7,8 @@ shading and lights. Its drawings are `.3d` files. oldcad doesn't read them yet.
 These notes are from using version 1.0. We ran it with the free EmuTOS in place of Atari's own
 system. Things that were only read about, and not tried, are marked *(not tried)*.
 
+There's a [film of drawing a wooden knob for a pan lid](https://youtu.be/bAkKkO0KwIE) in it.
+
 ## Getting it
 
 It's on the disk of the magazine START of March 1990, volume 4, number 8. An archive has an

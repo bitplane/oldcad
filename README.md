@@ -80,21 +80,21 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [Rad CAD](https://bitplane.net/dev/python/oldcad/rad-cad.html), DOS. [Film](https://youtu.be/9otGx4am9uo): a hand pump that moves
 - [NorthCAD-3D](https://bitplane.net/dev/python/oldcad/northcad-3d.html), DOS. [Film](https://youtu.be/gBHtIS_sZrs): a sailing boat
 - [PC-Draft-CAD](https://bitplane.net/dev/python/oldcad/pc-draft-cad.html), DOS. [Film](https://youtu.be/_kP7sEDUva4): a blacksmith's workshop
-- [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS
+- [PC-DOGS](https://bitplane.net/dev/python/oldcad/pc-dogs.html), DOS. [Film](https://youtu.be/3DVWZUerIjM): a gear wheel for a laundry mangle
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS
-- [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS
+- [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
-- [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German
+- [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
-- [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German
-- [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST
-- [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST
-- [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS
+- [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German. [Film](https://youtu.be/EX0D-yDQAxI): tables and chairs for a supper in a hall
+- [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST. [Film](https://youtu.be/bAkKkO0KwIE): a wooden knob for a pan lid
+- [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST. [Film](https://youtu.be/oC_jc2DpIug): a beehive box with the right gaps
+- [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS. [Film](https://youtu.be/KJ1dDoxlnv4): a lampshade over a kitchen table
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
@@ -109,9 +109,9 @@ There are notes for these too, but oldcad doesn't read their drawings yet:
 - [SURFCAM](https://bitplane.net/dev/python/oldcad/surfcam.html), Windows. [Film](https://youtu.be/w8w-7WdeeVw): a ship's ventilator cowl
 - [MegaCAD Lt](https://bitplane.net/dev/python/oldcad/megacad.html), Windows. [Film](https://youtu.be/GKwH8qj5-yE): a bush for a worn gate hinge
 - [MTcad](https://bitplane.net/dev/python/oldcad/mtcad.html), Windows, in Japanese
-- [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian
-- [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows
-- [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows
+- [KOMPAS-3D LT V8](https://bitplane.net/dev/python/oldcad/kompas.html), Windows, in Russian. [Film](https://youtu.be/jeNwwgVHx1M): a corner shoe for a greenhouse
+- [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows. [Film](https://youtu.be/O8s4tiRQOk0): a garage door that has to clear a car
+- [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows. [Film](https://youtu.be/KuJp9fuO8kI): a curved slot in a treadle guard
 - [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars

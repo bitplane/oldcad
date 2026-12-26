@@ -7,6 +7,8 @@ sister of DOGS, which ran on workstations. This page is about version 3.1B, from
 These notes are from running it. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing a gear wheel for a laundry mangle](https://youtu.be/3DVWZUerIjM) in it.
+
 ## Getting it
 
 The ten disks are in two archives on the CD-ROM Libris Britannia:

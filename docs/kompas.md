@@ -8,6 +8,8 @@ These notes are from using LT V8 Plus of 2006, in Russian, under Wine. Things th
 about, and not tried, are marked *(not tried)*. Commands are given as they are on the screen, with
 what they mean.
 
+There's a [film of drawing a corner shoe for a greenhouse](https://youtu.be/jeNwwgVHx1M) in it.
+
 ## Getting it
 
 KOMPAS is still sold, so look at the maker's site for a new version first. This one is on the disc
