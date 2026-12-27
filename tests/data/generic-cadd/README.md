@@ -75,3 +75,33 @@ All are unedited `SA I` outputs of the fitted LINE drawing with a white backgrou
 | `IMG.IMG` | GEM IMG, one bitplane. | IMG |
 | `MSP2.MSP` | Microsoft Paint 2.0, `LinS` signature, row map and RLE. | MSP2 |
 | `MSP1.MSP` | Microsoft Paint 1.0, `DanM` signature and raw rows. | MSP1 |
+
+## Drawer-pull drill jig
+
+`PULLJIG.GCD` is the sheet saved in the Generic CADD film. It was written by English retail Generic CADD 6.0, with the native header `GENERIC CADD Ver 6.0.1`. All coordinates and measurements are inches. The origin is the lower-left corner.
+
+| Layer | What is on it |
+| --- | --- |
+| 0 | Nine connected white segments through (0,0), (6,0), (6,1.875), (5.625,2.25), (3.25,2.25), (3,2), (2.75,2.25), (0.375,2.25), (0,1.875), and back to (0,0). Four cyan circles with X centers 1, 1.5, 4.5, and 5 at Y = 1.125. Each has a radius of 0.09375. |
+| 1 CENTER | Green dashed line from (3,0) to the V at (3,2). |
+| 2 SIZES | Five yellow linear dimensions. The inner and outer hole spacings are 3 and 4 inches. The row is 1 1/8 inches up. The blank is 6 inches wide and 2 1/4 inches tall. |
+| 3 NOTES | White title `DRAWER PULL DRILL JIG` and cyan note `4 HOLES 3/16 DIA   /   INDEX NOTCH AT CENTER` in the supplied MAIN stroke font. |
+
+The native drawing reopened at the origin in a fresh retail session. The table links a picture from each reopen or a rendering from the exported file. The six monochrome bitmaps decode to the same complete 640 × 480 image on a white background.
+
+| File | What the output contains | Picture |
+| --- | --- | --- |
+| `PULLJIG.GCD` | Native drawing with the four layers, text, and five dimension objects. | Reopened GCD |
+| `PULLJIG.DWG` | Generic CADD Level 3 drawing. The outline, holes, and original dimension lettering survived the `DL` reopen. | Reopened DWG |
+| `PULLJIG.DXF` | AutoConvert output. On re-import, horizontal sizes appear as feet and decimal inches. The arrowheads and witness lines also change. The outline, four holes, and both notes survive. | Reopened DXF |
+| `PULLJIG.MCR` | Text batch saved with `SB`. Running it with `LB` regenerates the outline, four circles, centerline, dimensions, and lettering. | Replayed MCR |
+| `PULLJIG.PCX` | One-bit RLE PCX screen image. | Rendered PCX |
+| `PULLJIG.TIF` | Uncompressed one-bit TIFF. The header declares 479 rows and the file contains 480. | Rendered TIFF |
+| `PULLJIG.BMP` | One-bit bottom-up BMP screen image. | Rendered BMP |
+| `PULLJIG.IMG` | One-bit GEM IMG screen image. | Rendered GEM IMG |
+| `JIGMSP1.MSP` | Microsoft Paint 1 raster with the `DanM` signature. | Rendered MSP 1 |
+| `JIGMSP2.MSP` | Microsoft Paint 2 raster with the `LinS` signature and row compression. | Rendered MSP 2 |
+| `PULLJIG.DPF` | HP 7475A HP-GL pen plot, using the full sheet in Current view. | Rendered HP-GL |
+| `PULLJIG.PRF` | Epson 8-pin high-resolution ESC/P print stream. | Rendered ESC/P |
+| `PULLJIG.DEV` | PostScript device stream with page advance. | Rendered PostScript |
+| `PULLJIG.EPS` | The same strokes as an encapsulated PostScript graphic, with a bounding box in points. | Rendered EPS |
