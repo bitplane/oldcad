@@ -34,3 +34,5 @@ Made in the English 1.78 FFP build from a new drawing, in the full Amiga release
 | 04-window.rpl | Real3D macro from 04, with 10 polygons and Wall material. | RPL geometry |
 
 The EPS, HP-GL, 3D DXF, LWOB and RPL pictures come from reading the exported bytes. The geometry previews for RPL and LWOB were rendered from the stored vertex lists without running the destination application. The DXF Flip-Y and part filenames were cleaned up on the host after saving, with the file contents preserved. Amiga emulator metadata sidecars were omitted.
+
+The pump shed is the drawing from the CYCAS film. Its native project, exports and proof images are grouped together.
