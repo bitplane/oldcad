@@ -105,6 +105,8 @@ Each folder has its own README, with what is in every file:
   symbol and screen pictures.
 - `home-builders-cad`: a farm stand and 4 smaller plans from Home Builders CAD 2.0 for the Amiga, four files each, with
   screen pictures.
+- `ultradesign`: a seed metering slide and 13 smaller drawings from UltraDesign 1.0 for the Amiga, with DXF files, plots,
+  a sheet layout, libraries, a hatch tile and screen pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.

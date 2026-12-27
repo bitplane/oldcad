@@ -1,0 +1,234 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$AUNITS
+ 70
+     3
+  9
+$AUPREC
+ 70
+     1
+  9
+$LUNITS
+ 70
+     1
+  9
+$LUPREC
+ 70
+     2
+  9
+$LIMCHECK
+ 70
+     1
+  9
+$EXTMAX
+ 10
+420.000
+ 20
+297.000
+  9
+$EXTMIN
+ 10
+1.17549e-38
+ 20
+1.17549e-38
+  9
+$SNAPBASE
+ 10
+1.17549e-38
+ 20
+1.17549e-38
+  9
+$SNAPUNIT
+ 10
+1.00000
+ 20
+1.00000
+  9
+$SNAPMODE
+ 70
+     1
+  9
+$GRIDMODE
+ 70
+     1
+  9
+$GRIDUNIT
+ 10
+20.0000
+ 20
+20.0000
+  9
+$CECOLOR
+ 62
+   256
+  9
+$CELTYPE
+  6
+BYLAYER
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+     1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+    64
+  3
+Solid Line
+ 72
+    65
+ 73
+     0
+ 40
+0.00000
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     2
+  0
+LAYER
+  2
+Main_Layer
+ 62
+     0
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     2
+  0
+STYLE
+  2
+Template_Style
+ 40
+5.00000
+ 50
+1.17549e-38
+ 71
+     0
+  3
+ITALIC
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  2
+E1
+ 10
+0.00000
+ 20
+0.00000
+  0
+ARC
+  8
+Main_Layer
+ 62
+     0
+ 10
+0.00000
+ 20
+0.00000
+ 40
+1.00000
+ 50
+6.73509e-37
+ 51
+6.73509e-37
+  0
+ENDBLK
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  8
+Main_Layer
+ 62
+     0
+ 10
+35.0000
+ 20
+28.0000
+ 11
+105.000
+ 21
+28.0000
+  0
+LINE
+  8
+Main_Layer
+ 62
+     0
+ 10
+105.000
+ 20
+28.0000
+ 11
+115.000
+ 21
+72.0000
+  0
+TEXT
+  8
+Main_Layer
+ 62
+     0
+ 10
+165.000
+ 20
+120.000
+ 40
+5.00000
+ 50
+1.17549e-38
+  1
+Panel
+  7
+Template_Style
+  0
+INSERT
+  2
+E1
+ 10
+263.000
+ 20
+154.000
+ 41
+37.0000
+ 42
+10.0000
+  0
+ENDSEC
+  0
+EOF

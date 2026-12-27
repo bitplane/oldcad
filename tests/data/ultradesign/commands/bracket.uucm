@@ -1,0 +1,10 @@
+$$linear_units=mm
+set color 6 0C0
+create pen Mark/color=6
+create layer Marking
+line 24,22 155,22 155,53 94,53 94,112 24,112 24,22
+line 36,36 52,36 52,59 36,59 36,36
+line 64,69 80,69 80,98 64,98 64,69
+set current/pen Mark
+set current/layer Marking
+text 34,78 "TAB"

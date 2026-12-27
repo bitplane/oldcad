@@ -1,0 +1,10 @@
+$$linear_units=mm
+create group Tile
+create layer Boundary
+create layer "Hatch"
+set current/group Tile
+set current/layer Boundary
+line 30,40 45,40 49,52 34,52 30,40
+set current/layer "Hatch"
+line 33,43 44,49
+line 39,43 45,46

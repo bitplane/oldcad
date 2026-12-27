@@ -1,0 +1,17 @@
+$$linear_units=mm
+$$bound_x_min=0
+$$bound_y_min=0
+$$bound_x_max=200
+$$bound_y_max=140
+create layer Profile
+create layer Notes
+create pen Cut/color=4
+create pen Label/color=6
+set current/layer Profile
+set current/pen Cut
+line 25,25 75,25 75,70
+line 90,55 135,55
+line 135,55 135,110
+set current/layer Notes
+set current/pen Label
+text 38,90 "GAGE"

@@ -1,0 +1,186 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$AUNITS
+ 70
+     1
+  9
+$AUPREC
+ 70
+     1
+  9
+$LUNITS
+ 70
+     1
+  9
+$LUPREC
+ 70
+     2
+  9
+$LIMCHECK
+ 70
+     1
+  9
+$EXTMAX
+ 10
+420.000
+ 20
+297.000
+  9
+$EXTMIN
+ 10
+2.71051e-20
+ 20
+2.71051e-20
+  9
+$SNAPBASE
+ 10
+2.71051e-20
+ 20
+2.71051e-20
+  9
+$SNAPUNIT
+ 10
+1.00000
+ 20
+1.00000
+  9
+$SNAPMODE
+ 70
+     1
+  9
+$GRIDMODE
+ 70
+     0
+  9
+$GRIDUNIT
+ 10
+1.00000
+ 20
+1.00000
+  9
+$CECOLOR
+ 62
+   256
+  9
+$CELTYPE
+  6
+BYLAYER
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+     1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+    64
+  3
+Solid Line
+ 72
+    65
+ 73
+     0
+ 40
+0.00000
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     5
+  0
+LAYER
+  2
+Dimension_Box
+ 62
+    10
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Dimension_Line
+ 62
+     7
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Main_Layer
+ 62
+     4
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Witness_Layer
+ 62
+     0
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     3
+  0
+STYLE
+  2
+Dimension_Box_Style
+ 40
+5.00000
+ 50
+2.71051e-20
+ 71
+     0
+  3
+ITALIC
+  0
+STYLE
+  2
+Template_Style
+ 40
+5.00000
+ 50
+2.71051e-20
+ 71
+     0
+  3
+ITALIC
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+ENDSEC
+  0
+EOF
