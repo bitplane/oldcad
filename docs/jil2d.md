@@ -1,5 +1,7 @@
 # Using JIL2D 1b (Atari ST, 1988)
 
+[![A wrench for a feed grinder](pictures/jil2d.png)](https://youtu.be/hHLaEU78WNg)
+
 JIL2D is a monochrome 2D drafting program from JIL Corporation. This guide covers
 **Shareware 1b**, dated 2 February 1988 in the startup script, which credits
 Harvest Software Inc. The readme names L. T. Hall as the JIL contact and the

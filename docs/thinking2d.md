@@ -1,5 +1,7 @@
 # Using Thinking2D 3.0 (32-bit Windows, 2000)
 
+[![A pierced tin panel for a pie safe](pictures/thinking2d.png)](https://youtu.be/pawX_s_XZ5s)
+
 Thinking2D is a mouse-driven 2D drafting program by Mayank Malik of Delhi College of Engineering. Gaurav Khandpur wrote the 3.0 help, and the package credits Vishal Khatter for input on planned engineering-design modules. Drawings are stored as a sequence of operations that you can replay. Opening a drawing usually shows the first step, an empty sheet. Click **Last Step** on the lower toolbar to see the finished drawing.
 
 There's a [film of drawing a pierced tin panel for a pie safe](https://youtu.be/pawX_s_XZ5s) in it.

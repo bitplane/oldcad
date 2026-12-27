@@ -1,5 +1,7 @@
 # Using UltraDesign 1.0 (Amiga, 1990)
 
+[![A slide that meters seed](pictures/ultradesign.png)](https://youtu.be/OhGEZmkNFRg)
+
 UltraDesign is a 2D drafting program by Scott Halbert of WURBsoft, published by Progressive Peripherals & Software. This guide covers the two-disk release with **UltraDesign V1.0(44)-F**, **CADVerter V1.0(44)** for conversion, and **Paste-Up V1.0(44)** for arranging drawings on sheets and plotting them. The author credit is also given in the [ARexx Application List](https://groups.google.com/g/comp.sys.amiga.applications/c/JRitAb0yBxw).
 
 There's a [film of drawing a slide that meters seed](https://youtu.be/OhGEZmkNFRg) in it.

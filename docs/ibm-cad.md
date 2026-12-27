@@ -1,5 +1,7 @@
 # Using IBM CAD/3SX 3.0.1 (DOS, 1993)
 
+[![A boot jack](pictures/ibm-cad.png)](https://youtu.be/QldLBY7S82o)
+
 IBM CAD/3SX is a drafting program from JMI. Its April 1993 online help credits ALTIUM Corp. The DOS release identifies itself as 3.0.1 in `README.1ST` and **VER. 3 R1** in the editor. Its native drawing files have an **IBM CAD VER. 3.0** header and normally use the extension `.DWG`. The DOS shareware edition opens, edits, saves and plots small drawings. Its shape limit applies to drawings opened from disk as well as to new work.
 
 This guide describes the DOS editor. The menu names come from the running program. Drawing and reopening native files, saving both kinds of DWG, plotting HP-GL, measuring out a plate, adding a linear dimension and a leader, making and inserting symbols, transferring ASCII text, and saving and placing a TIFF were checked in the editor. The descriptions of other options come from the supplied `MANUAL.DOC`, the F1 help and the demonstration macros.

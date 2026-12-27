@@ -1,5 +1,7 @@
 # Using Aegis DRAW 2000 1.00 (Amiga, 1988)
 
+[![A lid for a sap bucket](pictures/aegis-draw-2000.png)](https://youtu.be/oav3hTVTtYU)
+
 Aegis DRAW 2000 is a 2D drafting program with exact coordinates, 250 drawing layers, reusable parts, plotter output and Amiga IFF bitmap export. **Project > About Draw** identifies this release as version 1.00, credits William Volk for creating it for Aegis Development, thanks C. Heath, J. Goodnow and J. Gutwirth, and reports available Chip and Fast memory.
 
 The command names and procedures here are for the two-disk V1.00 release. The program has no Help menu. Its status strip, numeric-entry prompts and dialogs provide the built-in instructions. The two disks have no manual file. The printed manual was unavailable. Where behavior comes from a program file or a contemporary account, the guide identifies that source.

@@ -1,5 +1,7 @@
 # Using EasyCab Pro 5.0 (Windows, 1999)
 
+[![A cabinet for a packing counter](pictures/easycab.png)](https://youtu.be/MC-8ruc8kis)
+
 EasyCab Pro designs cabinets from dimensions, stock and construction choices. It draws the front as you add openings, shelves, drawers and doors, and then calculates the pieces to cut. You can arrange library cabinets and appliances on four separate wall elevations and calculate a cutting list for the project. Clay Reid is credited in the supplied readme.
 
 This guide covers the 32-bit EasyCab 5.0 Pro release from `easy3250.zip`. The workflows were checked in its limited mode under Wine 11. Where a feature is described from the supplied Information Index (`Cabhelp.rtf`) or the first-cabinet and oven-cabinet walkthroughs (`Readme.rtf`), the guide says so when the result could not be checked.
