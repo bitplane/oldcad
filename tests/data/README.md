@@ -57,8 +57,8 @@ Each folder has its own README, with what is in every file:
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
   bitmaps and screen pictures.
-- `metalman`: the reports and screen pictures of a bent and punched part from the MetalMan 2.0 evaluation for
-  Windows, which can't save.
+- `metalman`: the reports and screen pictures of a chute for a seed cleaner and a small bent and punched part, from the
+  MetalMan 2.0 evaluation for Windows, which can't save.
 - `visual-cadd`: the dial of a grain mill in six formats and 10 smaller drawings from Corel Visual CADD 2.04 for
   Windows, with a symbol and screen pictures.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
@@ -99,7 +99,7 @@ Each folder has its own README, with what is in every file:
   Amiga. With screen pictures.
 - `atcad-max`: a cart wheel and 11 smaller drawings from ATcad Max 3.35 for the Amiga, with DXF files, plots and
   bitmaps, and with screen pictures.
-- `cycas-amiga`: 11 drawings from CYCAS 1.78 for the Amiga, some also as DXF and LightWave objects, with a part, a
+- `cycas-amiga`: a pump shed and 11 smaller drawings from CYCAS 1.78 for the Amiga, some also as DXF and LightWave objects, with a part, a
   symbol and screen pictures.
 - `home-builders-cad`: a farm stand and 4 smaller plans from Home Builders CAD 2.0 for the Amiga, four files each, with
   screen pictures.
@@ -108,7 +108,7 @@ Each folder has its own README, with what is in every file:
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
-- `generic-cadd`: 25 drawings from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
+- `generic-cadd`: a drill jig in every format, and 25 smaller drawings, from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
   picture of each.
@@ -196,7 +196,7 @@ Each folder has its own README, with what is in every file:
   texts, dimensions, hatchings, symbols, views and deleted objects. Some also as plot files (`.PLT`)
   and HP-GL (`.HP`). With a symbol file, two parametric files and a DXF. `MANGLE` and the `WHEEL`
   ones are gear wheels, from the film. Drawings have no ending.
-- `sheet-lightning`: 40 designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
+- `sheet-lightning`: a watering can and 40 smaller designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
   `.GRD` and `.GRP` hold only the recipe: sizes, places and which piece joins which. The shapes and
   the flat patterns are in the DXF and HP-GL exports beside them, to check a reader by.
 - `bcad`: a ladder bracket, and 91 smaller flat drawings and macros, from bCAD 1.00 for DOS, from 1993:
