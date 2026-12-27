@@ -105,6 +105,7 @@ There are also manuals for these programs:
 - [XTrkCad](https://bitplane.net/dev/python/oldcad/xtrkcad.html), Windows 3.1, for model railways
 - [MetalMan](https://bitplane.net/dev/python/oldcad/metalman.html), Windows
 - [Visual CADD](https://bitplane.net/dev/python/oldcad/visual-cadd.html), Windows
+- [EasyCab Pro](https://bitplane.net/dev/python/oldcad/easycab.html), Windows
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower

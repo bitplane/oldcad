@@ -1,0 +1,24 @@
+1,1,33.25,2.25,Face Rail(s),Oak-3/4
+2,1,33.25,1.5,Face Rail(s),Oak-3/4
+4,2,30.5,2,Stile(s),Oak-3/4
+5,1,26.75,2,Mullion(s),Oak-3/4
+6,1,15.625,2,Mid Rail(s),Oak-3/4
+7,1,15.625,2,Pt Rail(s),Oak-3/4
+8,1,35.25,37.25,Back,Oak ply-1/4
+9,1,37.375,24.125,Top,Oak ply-3/4
+10,1,36.625,23,Bottom,Oak ply-3/4
+11,1,34.5,23,Side(s),Baltic birch-3/8
+12,1,34.5,23,Side(s),Oak ply-3/4
+13,1,17.875,23,Shelve(s),Oak ply-3/4
+14,1,18,23,Partition(s),Oak ply-3/4
+15,1,29.375,23,Divider(s),Oak ply-3/4
+16,1,37.25,4.625,Toekick,Oak ply-3/4
+18,2,36.625,2,Nailer(s),Oak ply-3/4
+19,1,16.625,6,Dw Face(s),Oak-3/4
+20,1,13.625,4,Dw Front(s),Baltic birch-1/2
+21,1,13.625,4,Dw Back(s),Baltic birch-1/2
+23,2,20,4.5,Dw Side(s),Baltic birch-1/2
+24,1,20,14.125,Dw Bottom(s),Oak ply-1/4
+25,1,16.375,12.125,Dr Panel(s),Oak-3/4
+27,2,20.75,2.5,Dr Stile(s),Oak-3/4
+29,2,12.375,2.5,Dr Rails(s),Oak-3/4

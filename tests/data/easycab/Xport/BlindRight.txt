@@ -1,0 +1,10 @@
+1,1,16,2.25,Face Rail(s),Oak-3/4
+2,1,16,1.5,Face Rail(s),Oak-3/4
+4,2,30.5,2,Stile(s),Oak-3/4
+5,1,35.25,31.5,Back,Oak ply-1/4
+6,1,31.625,24.125,Top,Oak ply-3/4
+7,1,30.5,23,Bottom,Oak ply-3/4
+9,2,34.5,23,Side(s),Oak ply-3/4
+10,1,30.5,11.5,Blind Panel,Oak ply-3/4
+11,1,31.5,4.625,Toekick,Oak ply-3/4
+13,2,30.5,2,Nailer(s),Oak ply-3/4
