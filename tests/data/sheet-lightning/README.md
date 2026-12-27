@@ -5,6 +5,7 @@ We drew all of these for this purpose, in the unregistered version of Sheet Ligh
 - `NAME.GRD` is a design. It's plain text, and says where the pieces are, how big they are and what they're joined to.
 - `NAME.GRP` is the same for the parametric half of the program, and `NAME.PAR` its title and list of sizes.
 - `screen/` has each design as the program showed it after a restart, before a cut.
+- `seedling-can/` is a watering can whose spout has to clear the rim, with all its exports and a pattern to cut out of paper.
 
 Lengths have no unit. The can is meant in mm. Positions are x,y,z with z up. Diameters are given as "150", and all steps round a curve are 15 degrees except in INC5.
 

@@ -1,0 +1,25 @@
+Title:Seedling watering can
+
+Group:ELEMENT Element:1
+Field:Diameter
+Field:Length
+
+Group:ELEMENT Element:2
+Field:Diameter-1
+Field:Diameter-2
+Field:Length
+Field:Dia Taper-1
+Field:Dia Taper-2
+
+Group:RELATIVE Element:1 Element:2
+Field:Relation
+Field:Beta 1-2
+Field:Beta 2-2
+Field:Distance1
+Field:Distance2
+Field:Nearest C2
+
+Group:RELATIVE Element:2 Element:1
+Field:Relation
+Field:Nearest C1
+Field:Nearest C2
