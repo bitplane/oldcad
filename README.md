@@ -95,6 +95,7 @@ There are also manuals for these programs:
 - [CYCAS for the Amiga](https://bitplane.net/dev/python/oldcad/cycas-amiga.html), Amiga
 - [Home Builders CAD](https://bitplane.net/dev/python/oldcad/home-builders-cad.html), Amiga
 - [UltraDesign](https://bitplane.net/dev/python/oldcad/ultradesign.html), Amiga
+- [GFX-CAD](https://bitplane.net/dev/python/oldcad/gfx-cad.html), Amiga
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
