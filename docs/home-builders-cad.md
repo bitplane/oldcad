@@ -15,6 +15,8 @@ it is marked accordingly. The 2.0 disk has a short README about two
 utilities. A printed manual accompanied the earlier commercial package,
 as documented in the July 1989 review. [AmigaWorld review, pp. 12–13](https://electronicsandbooks.com/edt/manual/Magazine/A/Amiga%20World/AmigaWorld0507-Jul1989.pdf#page=14)
 
+There's a [film of drawing a farm stand](https://youtu.be/lsVPZ8eQVL4) in it.
+
 ## Get it running
 
 The tested release is the one-disk `CadEaseLib` image in the archive's

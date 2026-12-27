@@ -10,6 +10,8 @@ This guide uses the running 3.35 editor, its `Anleitung` and the menu and BASIC 
 archive. **Tried** indicates an operation exercised in the emulator. Menu entries without
 that marking describe the bundled help or code.
 
+There's a [film of drawing a wheel for a garden cart](https://youtu.be/S_Zr5NF5T4s) in it.
+
 ## Install and start
 
 1. Extract the whole archive onto an Amiga volume, preserving its directory structure and

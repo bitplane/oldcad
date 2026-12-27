@@ -4,6 +4,8 @@ GFA-DRAFT plus is a 2D drawing program for Atari ST. The disk examined here runs
 
 The menu reference follows the running 3.13 build and its English on-disk menu file. It describes the purpose of each command. The drawing, saving, reloading and output walkthroughs were exercised in Hatari. The same-version demo README explains the toolbar, mouse actions, keyboard equivalents, macros and layers. The 1988 manual is listed by the Atari Document Archive, whose download service returned an error when checked. Procedures drawn from the demo README or a contemporary review are attributed in the guide. [Issue 13 demo and README](https://www.exxosforum.co.uk/atari/STF/stf13.zip) · [Manual listings](https://docs.dev-docs.org/htm/search.php?find=GFA%20Draft) · [December 1988 Current Notes review](https://www.atarimania.com/mags/pdf/Current_Notes_Volume_8_Number_10_Dec_1988.pdf#page=48)
 
+There's a [film of drawing a new front for a nest box](https://youtu.be/ACHqOUPJWEk) in it.
+
 ## Start and open a drawing
 
 Use Hatari 2.6.1, EmuTOS 1.4, an Atari ST with 4 MB and the monochrome monitor. The demo README also advertises low-resolution colour. The tests below use the 640×400 monochrome display. The German EmuTOS ROM produces English application menus and German GEM file pickers. In the picker **Verzeichnis** is the directory and filter, **Auswahl** is the selected filename, and **Abbruch** cancels.

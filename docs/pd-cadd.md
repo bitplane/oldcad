@@ -16,6 +16,8 @@ PD CADD is a 2D DOS drafting program by Sundtec Software Systems. This guide cov
 - [Data In and scripts](#data-in-and-scripts)
 - [Recovery and file compatibility](#recovery-and-file-compatibility)
 
+There's a [film of drawing a carrier for nursery pots](https://youtu.be/ZA2RA0zuupg) in it.
+
 ## Start and draw a part
 
 The 2.1A demo is archived as `pdc21a.zip` in `programs/cad_gen` on the *Explore the World of Software Engineering and Science* disc. Extract the archive to a writable DOS directory and run `PDC21A.EXE` from there. The manual's startup command omits the final A. Keep `CONFIG.FIL`, `TEXT.FNT` and `MENU1.CME` through `MENU8.CME` beside the executable. Sundtec specifies DOS 3.0 or later, VGA, a Microsoft-compatible mouse or trackball, and 480 KB free conventional memory on a 640 KB machine. A hard disk, coprocessor and expanded memory were optional. In DOSBox-X, mount a writable C: drive and run the executable from its own subdirectory. VGA at 640 × 480 and the emulated mouse worked. [Source disc](https://discmaster.textfiles.com/browse/10958)

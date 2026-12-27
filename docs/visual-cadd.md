@@ -4,6 +4,8 @@ Visual CADD is a Windows 2D drafting program from Numera Software Corporation, t
 
 This guide follows the 2.04 evaluation build. The bundled printed manual, `VCADD.pdf`, is the first Corel printing and describes the 2.0-era tools. The bundled `VCADD32.HLP` and `VCAPI.HLP` are the command and developer references. The shipped `MENU/custom.mnu`, `ALIAS.CMD` and `CMDEXT.DEF` identify the actual factory menu and aliases. Procedures labeled “manual” are from those sources. The drawing, saving and reopening procedures labeled “tested” are from runs of 2.04.
 
+There's a [film of drawing a dial for a grain mill](https://youtu.be/Nil2WGIDmaE) in it.
+
 ## Start and get oriented
 
 Run the `VCadd.exe` self-extractor and installer in your Windows guest. The package targets Windows 95/NT and offers a 30-day evaluation. You can extract `VCADD.pdf` and other installer contents for offline reading with `7z x VCadd.exe`. A fresh Wine 11.0 install stopped with a `GetModuleFileName()` error. If that happens, install in Windows first and retain the installed program with the fonts, DLLs and evaluation components listed in its `Setup.log`. The installed program ran under Wine 11.0. If the toolbars overlap, try maximizing the window and redrawing. [July 1998 cover-disc archive](https://discmaster.textfiles.com/browse/34325)
