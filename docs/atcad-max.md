@@ -1,5 +1,7 @@
 # Using ATcad Max 3.35 (Amiga, 2026)
 
+[![A wheel with six spokes for a garden cart](pictures/atcad-max.png)](https://youtu.be/S_Zr5NF5T4s)
+
 ATcad Max is a German 2D drafting and plotter preparation program for 68k Amigas. Andreas
 Thiele wrote the program and its AmigaGuide for A.T.S. Burgwall. The 2026 Max edition saves
 native drawings and symbols, which can be named with `.atc` and `.ats` respectively. The full freeware archive contains the program,

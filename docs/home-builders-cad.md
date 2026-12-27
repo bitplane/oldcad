@@ -1,5 +1,7 @@
 # Using Home Builders CAD 2.0 (Amiga, 1990)
 
+[![A farm stand with a serving window](pictures/home-builders-cad.png)](https://youtu.be/lsVPZ8eQVL4)
+
 Home Builders CAD is an Amiga house-layout and materials-estimating program
 by **Dale Scott-Morris**. Version 2.0 identifies itself as a 1990 release in
 Project > Copyrights. It draws an overhead plan and can show the structure

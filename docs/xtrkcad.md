@@ -1,5 +1,7 @@
 # Using XTrkCad 1.1.2 (Windows 3.1, 1997)
 
+[![Model railway track beside a creamery](pictures/xtrkcad.png)](https://youtu.be/H-GPo90IFI8)
+
 XTrkCad is Dave Bullis's model railroad planner from Sillub Technology. It saves track plans as `.xtc` and selected track or scenery as `.xti`. This guide covers the 1997 Windows 3.1 release. Draw the room, benchwork and track in model-sized dimensions, join track into routes, and print the plan or make a parts list. The screen can show a single centreline or both rails. A line drawn across a track is scenery. A properly joined track has a connection at its end that the program can follow and edit.
 
 There's a [film of drawing railway track beside a creamery](https://youtu.be/H-GPo90IFI8) in it.
