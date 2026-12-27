@@ -201,6 +201,8 @@ Each folder has its own README, with what is in every file:
 - `sheet-lightning`: a watering can and 40 smaller designs from Sheet Lightning 3.60 for DOS, sheet metal pipes, cones and ducts.
   `.GRD` and `.GRP` hold only the recipe: sizes, places and which piece joins which. The shapes and
   the flat patterns are in the DXF and HP-GL exports beside them, to check a reader by.
+- `ibm-cad`: a boot jack and 42 smaller drawings from IBM CAD/3SX 3.0.1 for DOS, with HP-GL plots, a symbol, two TIFF
+  pictures and a screen picture of each.
 - `bcad`: a ladder bracket, and 91 smaller flat drawings and macros, from bCAD 1.00 for DOS, from 1993:
   circles, arcs, smooth curves, text, hatching, dimensions, layers and groups. Most also as DXF, and 12 as
   the program's own PCX picture.
