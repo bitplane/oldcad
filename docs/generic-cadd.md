@@ -4,6 +4,8 @@ Generic CADD is a two-dimensional drafting program from Generic Software and Aut
 
 This guide covers the March 1992 Limited Demo Version and Autodesk's five-disk retail 6.0. The demo opens and edits drawings and produces stamped plots. The retail edition also saves editable drawings. The instructions draw on the two running editions, Autodesk's bundled *Generic CADD 6.0 On-line Manual*, and the retail `READ.ME`, `HARDWARE.DOC`, `INSTALL.DAT` and menu files. The online manual credits Anita Anderson and Deborah Jay as writers and Brent Bottles, Deborah Jay and Tom Brenner for the online adaptation. The [command reference](#command-reference) covers the right-hand menus and the keyboard commands described in Help.
 
+There's a [film of drawing a drill jig for drawer pulls](https://youtu.be/bSNtnimwfZY) in it.
+
 ## Install and start
 
 ### Limited demo

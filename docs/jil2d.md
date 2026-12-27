@@ -15,6 +15,8 @@ Where a command's description comes from the supplied configuration, the
 description gives the intended operation. Hardware output and features that
 need add-on software are identified where they occur.
 
+There's a [film of drawing a wrench for a feed grinder](https://youtu.be/hHLaEU78WNg) in it.
+
 ## Start JIL2D
 
 Use Atari **ST High**, 640 × 400 monochrome, and a mouse. The release calls for

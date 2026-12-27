@@ -4,6 +4,8 @@ IBM CAD/3SX is a drafting program from JMI. Its April 1993 online help credits A
 
 This guide describes the DOS editor. The menu names come from the running program. Drawing and reopening native files, saving both kinds of DWG, plotting HP-GL, measuring out a plate, adding a linear dimension and a leader, making and inserting symbols, transferring ASCII text, and saving and placing a TIFF were checked in the editor. The descriptions of other options come from the supplied `MANUAL.DOC`, the F1 help and the demonstration macros.
 
+There's a [film of drawing a boot jack](https://youtu.be/QldLBY7S82o) in it.
+
 ## Installation and startup
 
 Run `INSTALL.BAT` from the directory containing `IBM_CAD.ZIP`, with `PKUNZIP` available in DOS. The original installer creates the directories, extracts the files and initializes the working database. For a manual installation, unpack the inner archive with its directory structure intact. The examples below assume it is installed as `C:\IBMCAD`.

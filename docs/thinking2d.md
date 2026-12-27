@@ -2,6 +2,8 @@
 
 Thinking2D is a mouse-driven 2D drafting program by Mayank Malik of Delhi College of Engineering. Gaurav Khandpur wrote the 3.0 help, and the package credits Vishal Khatter for input on planned engineering-design modules. Drawings are stored as a sequence of operations that you can replay. Opening a drawing usually shows the first step, an empty sheet. Click **Last Step** on the lower toolbar to see the finished drawing.
 
+There's a [film of drawing a pierced tin panel for a pie safe](https://youtu.be/pawX_s_XZ5s) in it.
+
 ## Start Thinking2D
 
 The 3.0 package is `thk2d301.zip`. Its manual lists Windows 95, 98 and NT and describes running `SETUP.EXE` for installation and Start menu shortcuts. The executable also ran directly from the extracted folder under Wine. If starting it directly, start `2DCad.exe` with its folder as the working directory so it can find `tips.txt`. Keep the `help` and `samples` folders with the program. Open `help/Contents.html.htm` in a browser for the original illustrated manual. The executable's **Help** menu has **Tip of the Day** and **About Thinkin...**. The Tips dialog's **Next Tip** advances to another tip. Clear **Show Tips on StartUp** to go straight to the drawing next time. To add tips, edit the plain-text `tips.txt` with one tip per line.

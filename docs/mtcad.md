@@ -10,6 +10,8 @@ weren't sure of a word, it has a *(?)*.
 These notes are from running it. Things that were only read about, and not tried, are
 marked *(not tried)*.
 
+There's a [film of drawing a boot wash for a dairy](https://youtu.be/YbvbGr_k_24) in it.
+
 ## Two things to know first
 
 **The right button opens a command's options.** Most commands start at once, with the

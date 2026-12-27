@@ -2,6 +2,8 @@
 
 UltraDesign is a 2D drafting program by Scott Halbert of WURBsoft, published by Progressive Peripherals & Software. This guide covers the two-disk release with **UltraDesign V1.0(44)-F**, **CADVerter V1.0(44)** for conversion, and **Paste-Up V1.0(44)** for arranging drawings on sheets and plotting them. The author credit is also given in the [ARexx Application List](https://groups.google.com/g/comp.sys.amiga.applications/c/JRitAb0yBxw).
 
+There's a [film of drawing a slide that meters seed](https://youtu.be/OhGEZmkNFRg) in it.
+
 ## Start the program
 
 Boot the Workbench disk, **UD_Disk1**, and mount **UD_Disk2**. Double-click **UltraDesign** on the first disk and wait for the title drawing to finish. The second disk supplies the default drawing, stroke fonts, examples, conversion and plotting programs, and drivers. The first supplies the menu, Dialog scripts, templates, symbol libraries, and the standard hatch library.

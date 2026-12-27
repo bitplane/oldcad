@@ -4,6 +4,8 @@ Aegis DRAW 2000 is a 2D drafting program with exact coordinates, 250 drawing lay
 
 The command names and procedures here are for the two-disk V1.00 release. The program has no Help menu. Its status strip, numeric-entry prompts and dialogs provide the built-in instructions. The two disks have no manual file. The printed manual was unavailable. Where behavior comes from a program file or a contemporary account, the guide identifies that source.
 
+There's a [film of drawing a lid for a sap bucket](https://youtu.be/oav3hTVTtYU) in it.
+
 ## Start DRAW 2000
 
 Put the program floppy in **DF0:** and the data floppy in **DF1:**. The program disk boots to Workbench. The second disk has sample drawings and a parts library, under **Drawings** and **Parts**. [Amiga Museum application archive](https://amigamuseum.emu-france.info/Fichiers/ADF/Utilitaires-Applications/)

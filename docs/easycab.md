@@ -4,6 +4,8 @@ EasyCab Pro designs cabinets from dimensions, stock and construction choices. It
 
 This guide covers the 32-bit EasyCab 5.0 Pro release from `easy3250.zip`. The workflows were checked in its limited mode under Wine 11. Where a feature is described from the supplied Information Index (`Cabhelp.rtf`) or the first-cabinet and oven-cabinet walkthroughs (`Readme.rtf`), the guide says so when the result could not be checked.
 
+There's a [film of drawing two cabinets under a packing counter](https://youtu.be/MC-8ruc8kis) in it.
+
 ## Install and start
 
 The archive contains `Easy32s.exe`, the self-extracting installer for Windows 95, 98 and NT. The package requests a Pentium 133, 16 MB RAM and an 800 × 600 screen. Run the installer and start `Easycab.exe` from the installed `Easycab v5.0` folder. Use Windows Small Fonts if EasyCab reports a Large Fonts display setting. In Wine, a larger desktop helps when a designer, a table and the main form need to be visible together. [DiscMaster item 10269](https://discmaster.textfiles.com/browse/10269)

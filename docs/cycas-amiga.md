@@ -4,6 +4,8 @@ CYCAS is an architectural drafting program by Wolfgang Weidner and Verlag Anja C
 
 This guide uses the English Amiga release. The drawing walkthroughs and file checks come from the running program. The included English HTML manual, especially chapters 2–8, supplies details on command variants, configuration and printer setup.
 
+There's a [film of drawing a pump shed](https://youtu.be/wXCHfSDPdcI) in it.
+
 ## Install and start
 
 - Download [Cycas178_EN](https://aminet.net/package/gfx/3d/Cycas178_EN) or [Cycas178_DE](https://aminet.net/package/gfx/3d/Cycas178_DE), the complete English and German packages. The outer ReadMe contains the public licence code. The older ReadMe extracted from inside the installer dates from 1998 and predates this release.

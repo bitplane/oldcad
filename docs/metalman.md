@@ -4,6 +4,8 @@ MetalMan Corporation of Albuquerque made MetalMan for modeling a single sheet-me
 
 Start with a rectangular sheet or plate. Punch or drill out material, then bend it with a brake. The program rebuilds a wireframe display of a solid from the ordered operations. The same part can be viewed folded or flat. The flat Shop Pattern shows the strikes and bend marks. You can dimension an operation from a sheet edge or another operation so that it moves when its reference moves.
 
+There's a [film of drawing a chute for a seed cleaner](https://youtu.be/S-IOJylAJNo) in it.
+
 ## Start and open
 
 1. Install from `mm2_0.exe` in a Windows guest that supports 32-bit Windows applications. For a Wine setup, use a writable prefix and keep the installed program and support files together. The tested installation used `C:\MM`, including the stock libraries `SHEET.DLL` and `PLATE.DLL` and the shop inventory `FAB\METALMAN.MMV`.

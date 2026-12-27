@@ -7,6 +7,8 @@ each other, and unfolds each one into a flat pattern that you can cut out and ro
 These notes are from using version 3.60, from 2000. Things that were only read about are
 marked *(not tried)*.
 
+There's a [film of drawing a watering can for seedlings](https://youtu.be/8z6gSWg9zPo) in it.
+
 ## Getting it
 
 It's on the CICA 32 CD-ROM of August 2000, disc 4, as
