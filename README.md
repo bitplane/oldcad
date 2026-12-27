@@ -89,6 +89,7 @@ There are also manuals for these programs:
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese. [Film](https://youtu.be/aUi49-Jnvls): a mask for darkroom test strips
 - [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga. [Film](https://youtu.be/BjrE7y0JXPg): a wall rack for garden rakes
+- [Aegis DRAW 2000](https://bitplane.net/dev/python/oldcad/aegis-draw-2000.html), Amiga
 - [mCAD](https://bitplane.net/dev/python/oldcad/mcad-amiga.html), Amiga. [Film](https://youtu.be/1WO-fRiTEkY): a tail vane for a windmill
 - [ATcad Max](https://bitplane.net/dev/python/oldcad/atcad-max.html), Amiga, in German
 - [CYCAS for the Amiga](https://bitplane.net/dev/python/oldcad/cycas-amiga.html), Amiga

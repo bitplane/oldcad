@@ -101,6 +101,8 @@ Each folder has its own README, with what is in every file:
   shapes, and some DXF exports.
 - `aegis-draw-plus`: a wall rack for garden rakes with its plots, bitmap and part, and 19 smaller drawings with their exports, from
   Aegis DRAW Plus 2.01 for the Amiga. With screen pictures.
+- `aegis-draw-2000`: a lid for a sap bucket and 18 smaller drawings from Aegis DRAW 2000 for the Amiga, with parts, plots
+  for seven kinds of plotter or printer, bitmaps and settings.
 - `mcad-amiga`: the pattern for a windmill's tail vane, 6 smaller drawings and their plots, from mCAD 1.2.5 for the
   Amiga. With screen pictures.
 - `atcad-max`: a cart wheel and 11 smaller drawings from ATcad Max 3.35 for the Amiga, with DXF files, plots and
