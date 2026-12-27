@@ -149,7 +149,7 @@ Each folder has its own README, with what is in every file:
   doesn't when a shape is stretched or scaled. `BUSH30`, `BUSH40` and `BUSHX2` are from the film, a
   bush for a hinge, also saved as DWG and as plots. In `BUSHX2`, 80 mm says "40".
 - `mtcad`: small drawings from MTcad 2.22 for Windows, from Japan, with DXF and HP-GL: line types,
-  arcs, texts, hatches, layers, live copies, linked drawings and a shed plan. Eight of them differ
+  arcs, texts, hatches, layers, live copies, linked drawings, a shed plan and a boot wash for a dairy. Eight of them differ
   from `s100` in one thing only: scale, sheet, precision or unit.
 - `cad-draw`: 87 drawings from CAD/DRAW 1.11a for Windows 3.1: outlines of corners and Bézier curves
   with holes, fills and patterns, stacking order, real line widths, hatches, turned and slanted
