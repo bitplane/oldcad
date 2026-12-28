@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pattern>
+    <!--Valentina pattern format.-->
+    <version>0.1.3</version>
+    <author/>
+    <description/>
+    <notes/>
+    <measurements type="individual" unit="cm" path="measure.vit"/>
+    <increments/>
+    <draw name="Pocket">
+        <calculation>
+            <point name="A" mx="0.132292" x="0.926042" y="1.05833" id="1" type="single" my="0.264583"/>
+            <point name="A1" mx="0.132292" length="waist_girth/4" id="2" type="endLine" typeLine="hair" my="0.264583" basePoint="1" angle="0" lineColor="black"/>
+            <point name="A2" mx="0.132292" length="8" id="3" type="endLine" typeLine="hair" my="0.264583" basePoint="2" angle="270" lineColor="black"/>
+            <point name="A3" mx="0.132292" length="Line_A_A1" id="4" type="endLine" typeLine="hair" my="0.264583" basePoint="3" angle="180" lineColor="black"/>
+        </calculation>
+        <modeling>
+            <point idObject="1" mx="0.132292" id="5" type="modeling" my="0.264583"/>
+            <point idObject="2" mx="0.132292" id="6" type="modeling" my="0.264583"/>
+            <point idObject="3" mx="0.132292" id="7" type="modeling" my="0.264583"/>
+            <point idObject="4" mx="0.132292" id="8" type="modeling" my="0.264583"/>
+        </modeling>
+        <details>
+            <detail name="Pocket" mx="0" supplement="1" closed="1" id="9" my="0" width="1">
+                <node idObject="5" mx="0" nodeType="Contour" type="NodePoint" my="0"/>
+                <node idObject="6" mx="0" nodeType="Contour" type="NodePoint" my="0"/>
+                <node idObject="7" mx="0" nodeType="Contour" type="NodePoint" my="0"/>
+                <node idObject="8" mx="0" nodeType="Contour" type="NodePoint" my="0"/>
+            </detail>
+        </details>
+    </draw>
+</pattern>

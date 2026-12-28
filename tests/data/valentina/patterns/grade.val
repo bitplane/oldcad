@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pattern>
+    <!--Valentina pattern format.-->
+    <version>0.1.3</version>
+    <author/>
+    <description/>
+    <notes/>
+    <measurements type="standard" unit="mm" path="grade.vst"/>
+    <increments/>
+    <draw name="Grade">
+        <calculation>
+            <point type="single" y="10.5833" mx="1.32292" name="A" x="9.26042" my="2.64583" id="1"/>
+            <point type="endLine" length="waist_girth/4" mx="1.32292" typeLine="hair" lineColor="black" name="A1" basePoint="1" my="2.64583" angle="0" id="2"/>
+        </calculation>
+        <modeling/>
+        <details/>
+    </draw>
+</pattern>

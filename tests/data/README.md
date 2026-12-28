@@ -267,6 +267,8 @@ Each folder has its own README, with what is in every file:
   materials, lamps and objects placed in objects. With the program's exports to Draw and to two ray
   tracers. `lampshade`, `lampshort` and `lampdeep` are from the film, a shade over a kitchen table.
   `.050` is the RISC OS file type, as the names have no ending there.
+- `valentina`: a cover for a sleeve board in two widths and several pockets from Valentina 0.3.3: drafts driven by
+  measurements, tables of measurements, seam allowances, and every layout file it writes.
 - `sailcut-cad`: the mainsail of a pond skiff and a small mainsail from Sailcut CAD 1.2.4 for Linux: the definition, the
   sail in space and laid flat, a narrower cloth, a rig of two sails, DXF, text and plotter copies.
 - `cycas`: 154 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
