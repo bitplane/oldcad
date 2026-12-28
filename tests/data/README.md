@@ -249,6 +249,8 @@ Each folder has its own README, with what is in every file:
   materials, lamps and objects placed in objects. With the program's exports to Draw and to two ray
   tracers. `lampshade`, `lampshort` and `lampdeep` are from the film, a shade over a kitchen table.
   `.050` is the RISC OS file type, as the names have no ending there.
+- `sailcut-cad`: the mainsail of a pond skiff and a small mainsail from Sailcut CAD 1.2.4 for Linux: the definition, the
+  sail in space and laid flat, a narrower cloth, a rig of two sails, DXF, text and plotter copies.
 - `cycas`: 154 drawings and a symbol from CYCAS 2.08 for Linux, a house design program: walls with
   doors and windows, rooms, roofs, stairs, dimensions, patterns and views, most of them in pairs that
   differ in one thing. The `porch-roof` row is from the film, a small roof in four stages. With EPS

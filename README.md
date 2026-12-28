@@ -149,6 +149,7 @@ There are also manuals for these programs:
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
+- [Sailcut CAD 1.2.4](https://bitplane.net/dev/python/oldcad/sailcut-cad.html), Linux
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux. [Film](https://youtu.be/iB2jnxDNlAU): a lean-to roof over a side door
 
 ## Limits
