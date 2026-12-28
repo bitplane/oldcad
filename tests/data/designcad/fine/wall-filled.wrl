@@ -1,0 +1,19 @@
+#VRML V1.0 ascii
+DEF Title Info {
+	 string "c:\out\wall-filled.wrl"
+}
+DEF SceneInfo Info {
+	 string "by DesignCAD File Translator, 12/28/26, 00:50:39"
+}
+DEF BackgroundColor Info {
+	 string "1.0000 1.0000 1.0000"
+}
+DirectionalLight { 
+on 	 TRUE
+color 	 1.0 1.0 1.0
+intensity 	 0.60000
+direction 	 0.00000 0.00000 -1.00000
+}
+ShapeHints {
+ shapeType UNKNOWN_SHAPE_TYPE
+}

@@ -99,7 +99,8 @@ Each folder has its own README, with what is in every file:
   Windows. With exports as DXF, PDF, EMF and GIF.
 - `designcad`: a light tower with its plan, a goblet, a workshop plan and smaller drawings, flat and
   in 3D, from DesignCAD 3D MAX 12 for Windows. In its own formats, DXF and DWG in several versions,
-  and IGES.
+  and IGES. `fine` has 28 more that differ in one thing, in all eleven formats: filled lines, a
+  placed symbol, layers, hatches, materials, lights, a hammered mesh, a cut plane and paper space.
 - `arcon`: a bakery with a flat above it, a cottage and 15 smaller drawings of walls, storeys, stairs,
   roofs and dormers with known sizes, from ArCon+ 5.04 for Windows. With DXF and HPGL plans, VRML for
   those that are all our own, and its text formats PCF and MB Exchange for the bakery.
@@ -201,7 +202,8 @@ Each folder has its own README, with what is in every file:
   hatches at many angles, line styles, symbols turned, stretched, mirrored and nested, symbols with
   attributes, dimensions and all 256 colours. `school-orchard` is from the film, 15 apple trees by a
   creek, also as it was before and after the field was stretched. Some are there as DXF, DWG and EMF
-  too, where hatches, widths and units are lost and the colours are wrong.
+  too, where hatches, widths and units are lost and the colours are wrong. `fine` has 67 more that
+  differ in one thing: arrowheads, dimensions, hatches, picture fills, layers, grids and nodes.
 - `turbocad-4`: 74 drawings from the TurboCAD 4 trial for Windows 95: B-splines and Bézier curves,
   double lines, hatches, fills with holes, blocks turned and sheared, dimensions tied to their line,
   frames that show a part of the drawing, and scales. The `tree-bench` ones are from the film, a bench

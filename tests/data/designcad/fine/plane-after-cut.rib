@@ -1,0 +1,30 @@
+##RenderMan RIB-Structure 1.0
+##Scene c:\out\plane-after-cut.rib
+##Creator: DesignCAD File Translator
+##Creation Date: 12/28/26, 00:54:34
+version 3.03
+Display "RenderMAN" "framebuffer" "rgb"
+Format 256 192 1
+LightSource "distantlight" 1
+Projection "perspective" "fov" [30]
+Translate 0.0 0.0 2000.0
+Rotate -15.0 1.0 0.0 0.0
+Rotate 30.0 0.0 1.0 0.0
+WorldBegin
+Color [0.0 0.4 0.5]
+Polygon "P" [
+175.22581 64.00000 0.00000
+304.00000 64.00000 0.00000
+304.00000 248.00000 0.00000
+216.77419 248.00000 0.00000
+175.22581 64.00000 0.00000
+]
+Color [0.0 0.4 0.5]
+Polygon "P" [
+216.77419 248.00000 0.00000
+64.00000 248.00000 0.00000
+64.00000 64.00000 0.00000
+175.22581 64.00000 0.00000
+216.77419 248.00000 0.00000
+]
+WorldEnd

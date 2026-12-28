@@ -1,0 +1,50 @@
+#VRML V1.0 ascii
+DEF Title Info {
+	 string "c:\out\plane-before-cut.wrl"
+}
+DEF SceneInfo Info {
+	 string "by DesignCAD File Translator, 12/28/26, 00:53:03"
+}
+DEF BackgroundColor Info {
+	 string "1.0000 1.0000 1.0000"
+}
+DirectionalLight { 
+on 	 TRUE
+color 	 1.0 1.0 1.0
+intensity 	 0.60000
+direction 	 -0.33037 0.25882 -0.90767
+}
+ShapeHints {
+ shapeType UNKNOWN_SHAPE_TYPE
+}
+Material  { 
+ diffuseColor 0.0000 0.4314 0.5020
+ ambientColor 0.0200 0.0200 0.0200
+ specularColor 0.1500 0.1500 0.1500
+
+}
+Coordinate3 { 
+ point [8.00000 8.00000 0.00000,
+38.00000 8.00000 0.00000,
+38.00000 31.00000 0.00000,
+8.00000 31.00000 0.00000,
+8.00000 8.00000 0.00000,
+]
+}
+IndexedFaceSet {
+ coordIndex[1,2,3,4,-1,]
+}
+IndexedFaceSet {
+ coordIndex[4,3,2,1,-1,]
+}
+Material  { 
+ diffuseColor 0.7647 0.2902 0.0588
+}
+Coordinate3 { 
+ point [21.00000 4.00000 0.00000,
+28.00000 35.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}

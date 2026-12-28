@@ -1,0 +1,41 @@
+#VRML V1.0 ascii
+DEF Title Info {
+	 string "c:\out\layer-linetype.wrl"
+}
+DEF SceneInfo Info {
+	 string "by DesignCAD File Translator, 12/28/26, 00:52:20"
+}
+DEF BackgroundColor Info {
+	 string "1.0000 1.0000 1.0000"
+}
+DirectionalLight { 
+on 	 TRUE
+color 	 1.0 1.0 1.0
+intensity 	 0.60000
+direction 	 0.00000 0.00000 -1.00000
+}
+ShapeHints {
+ shapeType UNKNOWN_SHAPE_TYPE
+}
+Material  { 
+ diffuseColor 0.5020 0.5020 0.5020
+}
+Coordinate3 { 
+ point [9.00000 12.00000 0.00000,
+35.00000 12.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
+Material  { 
+ diffuseColor 0.1176 0.3059 0.6706
+}
+Coordinate3 { 
+ point [9.00000 22.00000 0.00000,
+35.00000 27.00000 0.00000,
+]
+}
+IndexedLineSet {
+ coordIndex[0,1,]
+}
