@@ -55,6 +55,8 @@ Each folder has its own README, with what is in every file:
   `.flx`.
 - `quilt-pro`: drawn in Quilt-Pro 1.0. Every patch shape and pen, a block, border and sash, a palette, a fabric, quilt
   layouts, and PostScript printouts
+- `cadterns`: drawn in the AutoSketch 2 demo that comes with CADTERNS 4.0G, as macros, PostScript and HPGL. CADTERNS
+  itself saves nothing in the Limited Version
 - `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
   with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
   placket with symbols and a dimension, with the macros that drew them.
