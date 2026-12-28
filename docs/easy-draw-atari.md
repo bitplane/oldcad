@@ -2,6 +2,8 @@
 
 Supercharged Easy-Draw is Migraph's object drawing and page-layout program for the Atari ST. Build a page out of lines, shapes, text blocks and linked bitmap pictures. You can move, resize and stack the pieces, keep them in groups, and print the same drawing at the resolution of the output device. The About box in 2.26 names Paul Mazurek and Kevin Mitchell. It credits Migraph, Inc. and gives 1986–87 copyright dates. The supplied release notes are dated March 30, 1988.
 
+There's a [film of drawing a label for an egg carton](https://youtu.be/enT0FhOSJkY) in it.
+
 ## Start it
 
 1. Set the ST to **ST High** (640×400 monochrome) or **ST Medium** (640×200 colour). Restart after changing the monitor if the emulator requires it. The program explicitly rejects ST Low. The Supercharged disk notes call for at least 1 MB.

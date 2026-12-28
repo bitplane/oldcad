@@ -87,8 +87,8 @@ There are also manuals for these programs:
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
-- [Dizzy](https://bitplane.net/dev/python/oldcad/dizzy-road.html), DOS, for roads
-- [DeedPlot 0.53](https://bitplane.net/dev/python/oldcad/deedplot.html), DOS, for land deeds
+- [Dizzy](https://bitplane.net/dev/python/oldcad/dizzy-road.html), DOS, for roads. [Film](https://youtu.be/l5rc9qcWppg): a lane around a springhouse
+- [DeedPlot 0.53](https://bitplane.net/dev/python/oldcad/deedplot.html), DOS, for land deeds. [Film](https://youtu.be/_H-oe-j_E8Q): the fence of a mill yard
 - [CNC-CAD-CAM 3](https://bitplane.net/dev/python/oldcad/cnc-cad-cam-3.html), DOS. [Film](https://youtu.be/OYwrYMm1Mro): the blade of a canoe paddle
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese. [Film](https://youtu.be/aUi49-Jnvls): a mask for darkroom test strips
 - [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga. [Film](https://youtu.be/BjrE7y0JXPg): a wall rack for garden rakes
@@ -104,15 +104,15 @@ There are also manuals for these programs:
 - [MagnifiCAD 1.2](https://bitplane.net/dev/python/oldcad/magnificad.html), Amiga. [Film](https://youtu.be/823IKB-b2Ns): a board for two washhouse thermometers
 - [Floorplan Construction Set 2.0](https://bitplane.net/dev/python/oldcad/floorplan-construction-amiga.html), Amiga. [Film](https://youtu.be/RRu7stanJTM): a lending library in an old depot
 - [PolyWog 1.94](https://bitplane.net/dev/python/oldcad/polywog.html), Amiga. [Film](https://youtu.be/0kqiKOjPWzY): a wire cloche for a seed bed
-- [Design 3D 1.0](https://bitplane.net/dev/python/oldcad/design-3d-infogrames.html), Amiga
-- [Plans 3D 3.1 demo](https://bitplane.net/dev/python/oldcad/plans-3d.html), Amiga
+- [Design 3D 1.0](https://bitplane.net/dev/python/oldcad/design-3d-infogrames.html), Amiga. [Film](https://youtu.be/slq240-ggqA): two ramps for a loading bay
+- [Plans 3D 3.1 demo](https://bitplane.net/dev/python/oldcad/plans-3d.html), Amiga. [Film](https://youtu.be/j82Qf6sq448): a footbridge for a garden
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
 - [GFA-DRAFT plus](https://bitplane.net/dev/python/oldcad/gfa-draft.html), Atari ST. [Film](https://youtu.be/ACHqOUPJWEk): a new front for a nest box
-- [CADintosh 6.1.1](https://bitplane.net/dev/python/oldcad/cadintosh-classic.html), Classic Mac
+- [CADintosh 6.1.1](https://bitplane.net/dev/python/oldcad/cadintosh-classic.html), Classic Mac. [Film](https://youtu.be/b0GRqqUITPk): a scorekeeper for a horseshoe game
 - [Claris CAD](https://bitplane.net/dev/python/oldcad/claris-cad.html), Classic Mac. [Film](https://youtu.be/PtBnGgVp2eU): a screen for drying seeds
-- [Supercharged Easy-Draw 2.26](https://bitplane.net/dev/python/oldcad/easy-draw-atari.html), Atari ST
+- [Supercharged Easy-Draw 2.26](https://bitplane.net/dev/python/oldcad/easy-draw-atari.html), Atari ST. [Film](https://youtu.be/enT0FhOSJkY): a label for an egg carton
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
@@ -121,7 +121,7 @@ There are also manuals for these programs:
 - [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST. [Film](https://youtu.be/oC_jc2DpIug): a beehive box with the right gaps
 - [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS. [Film](https://youtu.be/KJ1dDoxlnv4): a lampshade over a kitchen table
 - [XTrkCad](https://bitplane.net/dev/python/oldcad/xtrkcad.html), Windows 3.1, for model railways. [Film](https://youtu.be/H-GPo90IFI8): railway track beside a creamery
-- [QuikGrid 3.1 and 5.4](https://bitplane.net/dev/python/oldcad/quikgrid.html), Windows, for contour maps
+- [QuikGrid 3.1 and 5.4](https://bitplane.net/dev/python/oldcad/quikgrid.html), Windows, for contour maps. [Film](https://youtu.be/Cu8xkSo-8qU): a clay pit with two hollows
 - [WinRail 5.0](https://bitplane.net/dev/python/oldcad/winrail.html), Windows, in German. [Film](https://youtu.be/IkpQHWCNX7U): a railway bridge over a farm lane
 - [MetalMan](https://bitplane.net/dev/python/oldcad/metalman.html), Windows. [Film](https://youtu.be/S-IOJylAJNo): a chute for a seed cleaner
 - [Visual CADD](https://bitplane.net/dev/python/oldcad/visual-cadd.html), Windows. [Film](https://youtu.be/Nil2WGIDmaE): a dial for a grain mill
@@ -157,7 +157,7 @@ There are also manuals for these programs:
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows. [Film](https://youtu.be/krLrY3s0xHY): a seed pocket for an apron
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
-- [Valentina 0.3.3](https://bitplane.net/dev/python/oldcad/valentina.html), Linux, for sewing patterns
+- [Valentina 0.3.3](https://bitplane.net/dev/python/oldcad/valentina.html), Linux, for sewing patterns. [Film](https://youtu.be/dCDoN4l6dYI): a cover for a sleeve board
 - [Sailcut CAD 1.2.4](https://bitplane.net/dev/python/oldcad/sailcut-cad.html), Linux. [Film](https://youtu.be/oKBjipdOUek): the mainsail of a pond skiff
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux. [Film](https://youtu.be/iB2jnxDNlAU): a lean-to roof over a side door
 

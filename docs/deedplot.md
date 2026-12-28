@@ -4,6 +4,8 @@ DeedPlot, by David Perry Beiter (Dave Byter, CAVE Inc.), plots land descriptions
 
 This guide uses the 4 April 1995 build of `DEEDPLT0.EXE`, whose startup screen says `DPN021+0`. It runs in DOSBox-X with VGA. The February 1995 version notice calls it 0.53.
 
+There's a [film of drawing the fence of a mill yard](https://youtu.be/_H-oe-j_E8Q) in it.
+
 ## Start the program
 
 1. Extract `DDPLT053.ZIP` to a writable DOS directory. Keep the executable, help files, and drawings together. Mount this directory as a drive if using a DOS emulator and change to that drive.

@@ -4,6 +4,8 @@ Dizzy is Paul Kunkel’s road alignment and survey point calculator. Give it a h
 
 This guide covers the July 1994 executables in the October 1994 `DIZZY.ZIP` from the Simtel engineering collection. The archive includes Kunkel’s reference (`DIZZY.TXT` and `DIZZY.WRI`), tutorial (`TUTOR.TXT` and an illustrated `TUTOR.WRI`), and a set of `TEST*` files. The reference and tutorial describe the original workflows. The HP-95 and serial sections follow the instructions for the original hardware. [Simtel MS-DOS engineering index](https://infania.net/misc/simtelnet/msdos/engin.html)
 
+There's a [film of drawing a lane around a springhouse](https://youtu.be/l5rc9qcWppg) in it.
+
 ## Start and save
 
 Extract the archive into a writable DOS folder. In DOSBox-X, mount that folder as a drive, switch to it, and type `DIZZY`. There’s no installation step or mouse setup. Keep the coordinate file, sequence and optional profile and slopes together in the DOS working directory. Start with short DOS names such as `BEND.ASC`, and keep a backup of the coordinates. The program rewrites them even if a session only opens and inspects the alignment.

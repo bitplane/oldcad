@@ -2,6 +2,8 @@
 
 Valentina drafts flat garment patterns from measurements and geometric constructions. A pattern can be recalculated for another person or standard size if its dimensions use variables. The May 20, 2015 release was led by Roman Telezhynskyi, with Susan Spencer managing the community. These pages describe the English interface of 0.3.3. [Valentina 0.3.3 source and release files](https://github.com/dismine/valentina/tree/v0.3.3) · [April 2015 coverage of the 0.3 release](https://librearts.org/2015/04/free-garment-design-software-valentina-0-3-released/)
 
+There's a [film of drawing a cover for a sleeve board](https://youtu.be/dCDoN4l6dYI) in it.
+
 ## Start the program and choose your units
 
 Launch Valentina from its icon or run `valentina`. The original Linux command line also accepts a pattern filename, `--help` and `--version`. The release README lists Ubuntu 14.04 and later, OpenSUSE 13.02, Fedora 20, Windows XP SP2 and later, and Mac OS X 10.7 and later as binary package targets. For a source build use Qt 5 with Widgets, XML, XML Patterns, SVG and Print Support, followed by `qmake -r Valentina.pro` and `make`. Make `pdftops` available for PS/EPS output. This release includes measurements in Valentina itself. Its old **Help → Online help** now redirects to sign-in. Later manuals that describe the separate Tape application cover a later interface. [Original command-line man page](https://github.com/dismine/valentina/blob/v0.3.3/dist/debian/valentina.1) · [Later manual preview](https://media.smart-pattern.com.ua/images/products/2021/03/Valentina._User_manual._Preview_version.pdf)

@@ -4,6 +4,8 @@ Design 3D is Arnaud Ribadeau Dumas’s polygon modeller for the Amiga, published
 
 This is the English 1.0 editor. The tools disk contains a ReadMe and an automated tutorial. Labels may differ in other editions.
 
+There's a [film of drawing two ramps for a loading bay](https://youtu.be/slq240-ggqA) in it.
+
 ## Start the program
 
 Use a mouse and at least 1 MB of emulated Amiga memory. Leave more free memory for filled high-resolution images and animation. A1200 emulation with Kickstart 3.1, 2 MB chip RAM and 8 MB fast RAM ran the editor. Choose 2, 4, 8 or 16 colors on the title screen. Sixteen gives the palette shown here. Follow the prompt for your edition.

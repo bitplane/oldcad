@@ -8,6 +8,8 @@ to regenerate the surface and the grid file to preserve a particular result.
 These pages describe QuikGrid 3.1 Standard Data and the English interface of 5.4. Coulthard also provides the 5.4 help as a web page.
 [QuikGrid documentation](https://www.galiander.ca/quikgrid/quikgrid_doc.html)
 
+There's a [film of drawing a clay pit with two hollows](https://youtu.be/Cu8xkSo-8qU) in it.
+
 ## Install and start
 
 - **3.1.** Unzip `qgrid31.zip` to a temporary directory. In Windows 3.1 Program Manager

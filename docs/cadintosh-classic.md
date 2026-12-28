@@ -2,6 +2,8 @@
 
 CADintosh is Lemke Software GmbH’s two-dimensional drafting program for mechanical drawings, plans and schematics. This guide covers the English PowerPC Classic release dated 5 August 2009. The system requirement in the supplied manual is Mac OS 8.6 or later on a PowerPC Macintosh with at least 32 MB free. It also runs in Mac OS 9.0.4. The workflow and menu reference use the supplied *CADintosh Users Guide*, *CADintosh Introduction*, and the menu resources of the Classic application. [Lemke Software’s older downloads](https://www.lemkesoft.de/produkte/cadintosh/download/alte-versionen)
 
+There's a [film of drawing a scorekeeper for a horseshoe game](https://youtu.be/b0GRqqUITPk) in it.
+
 ## Start and find your way around
 
 Expand the Classic StuffIt archive on the Mac, or use an archive tool and file transfer that preserve the application’s resource fork and Finder type. Open **CADintosh Classic** in Finder. In the trial, wait for **Try it** to become available. Keep the two PDFs, **Example**, **Library**, and **Scheets** folders beside the application if you want to use the supplied help and examples. **Help > Open Users Guide**, **Open Introduction** and **Open Samples Folder** use those companions. The rest of Help opens support email, the CADintosh website, or an online version check.
