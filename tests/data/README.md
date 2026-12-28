@@ -79,6 +79,8 @@ Each folder has its own README, with what is in every file:
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
   bitmaps and screen pictures.
+- `quikgrid`: a clay pit with two hollows and smaller surfaces from QuikGrid 3.1 and 5.4 for Windows: measured points,
+  grids with and without holes, outlines, contours, and every grid, DXF and VRML file it writes.
 - `winrail`: a railway bridge over a farm lane and about 15 smaller layouts from the demo of WinRail 5.0 for Windows:
   joined and raised track, an easement, insulated joints, ground with heights, a shed with its parts library,
   prices and stock, and one layout in seven picture and drawing formats.

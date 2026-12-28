@@ -1,0 +1,5 @@
+N4512.00 W07330.00 -2 southwest
+N4512.00 W07318.00 0 southeast
+N4521.00 W07330.00 3 northwest
+N4521.00 W07318.00 5 northeast
+N4516.50 W07324.00 9 crest
