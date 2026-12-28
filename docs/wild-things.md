@@ -11,6 +11,7 @@ You cannot draw or reshape lines.
 This page covers version 1.0 (the program file is marked 1.00). The program's own two manuals are in its folder:
 `WildThingsHelp.pdf` (14 pages) and `WildThingsSewingHelp.pdf` (26 pages of sewing
 instructions).
+
 ## Read this first
 
 - **There is no Save or Open.** Patterns and embroidery plans can only be printed.
