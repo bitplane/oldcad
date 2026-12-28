@@ -157,6 +157,7 @@ There are also manuals for these programs:
 - [Quilt-Pro 1.0](https://bitplane.net/dev/python/oldcad/quilt-pro.html), Windows 3.1
 - [CADTERNS 5.0](https://bitplane.net/dev/python/oldcad/cadterns.html), Windows
 - [PCQuilt 1.0 demo](https://bitplane.net/dev/python/oldcad/pc-quilt.html), Windows 3.1
+- [Wild Things! 1.0](https://bitplane.net/dev/python/oldcad/wild-things.html), Windows
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows. [Film](https://youtu.be/krLrY3s0xHY): a seed pocket for an apron
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars

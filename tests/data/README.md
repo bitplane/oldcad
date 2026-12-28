@@ -57,6 +57,8 @@ Each folder has its own README, with what is in every file:
   layouts, and PostScript printouts
 - `cadterns`: drawn in the AutoSketch 2 demo that comes with CADTERNS 4.0G, as macros, PostScript and HPGL. CADTERNS
   itself saves nothing in the Limited Version
+- `wild-things`: made in Wild Things! 1.0. Pattern pieces for every style and pocket as .LAS, style sheets as DXF, pairs
+  that differ in one size, and embroidery layouts
 - `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
   with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
   placket with symbols and a dimension, with the macros that drew them.
