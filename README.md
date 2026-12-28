@@ -120,6 +120,7 @@ There are also manuals for these programs:
 - [JustCad](https://bitplane.net/dev/python/oldcad/justcad.html), Windows
 - [SunsetCAD](https://bitplane.net/dev/python/oldcad/sunsetcad.html), Windows 3.1
 - [EasyCAD](https://bitplane.net/dev/python/oldcad/easycad.html), Windows 3.1
+- [Terrain Tools](https://bitplane.net/dev/python/oldcad/softree-terrain-tools.html), Windows 3.1, for surveying
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower

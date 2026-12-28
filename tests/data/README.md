@@ -89,6 +89,9 @@ Each folder has its own README, with what is in every file:
 - `easycad`: a cistern gasket and 13 smaller drawings from EasyCAD 4.50 for Windows 3.1: holes in rows, rounded and cut
   corners, curves, fills, symbols and parts. Some also as DXF, WMF and PostScript. `replay` has the commands
   that draw them.
+- `softree-terrain-tools`: a ditch beside a farm lane and eight smaller surveys from Softree Terrain Tools 3.11 for Windows
+  3.1. The `.TER` has the measured points and lines, the `.TLT` beside it how they are shown.
+  `SEAM`, `BREAK` and `BREAK7` differ only in how the line shapes the ground.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.

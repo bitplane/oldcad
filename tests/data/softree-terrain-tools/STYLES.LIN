@@ -1,0 +1,9 @@
+[LineType0]
+LineDesc=6,0,0,0,HILITE_BW
+
+[LineType1]
+LineDesc=0,0,0,0,HILITE_COLOR
+
+[LineType2]
+LineDesc=1,1,0,0,Site Boundary
+LineItem0=2,0,1,0,0,400,0,0,0,0,0,0,0,0,0,125,0,0,0,0,0,0,0,0,0
