@@ -152,6 +152,8 @@ Each folder has its own README, with what is in every file:
   Construction Set 2.0 for the Amiga. Its plans are pictures, 640 by 400 in one colour.
 - `polywog`: a wire cloche for a seed bed, a cube, a triangle and lists of objects from PolyWog 1.94 for the Amiga, as
   NFF, VideoScape GEO, PLG, Slim and POV-Ray.
+- `design-3d-infogrames`: a pair of loading-bay ramps, a wedge, a line and a letter from Infogrames' Design 3D 1.0 for the
+  Amiga, in all six kinds that it saves, with turning scripts and what it recorded.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
