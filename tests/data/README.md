@@ -74,6 +74,9 @@ Each folder has its own README, with what is in every file:
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
   bitmaps and screen pictures.
+- `winrail`: a railway bridge over a farm lane and about 15 smaller layouts from the demo of WinRail 5.0 for Windows:
+  joined and raised track, an easement, insulated joints, ground with heights, a shed with its parts library,
+  prices and stock, and one layout in seven picture and drawing formats.
 - `metalman`: the reports and screen pictures of a chute for a seed cleaner and a small bent and punched part, from the
   MetalMan 2.0 evaluation for Windows, which can't save.
 - `visual-cadd`: the dial of a grain mill in six formats and 10 smaller drawings from Corel Visual CADD 2.04 for
