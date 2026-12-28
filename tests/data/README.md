@@ -144,6 +144,9 @@ Each folder has its own README, with what is in every file:
   picture of each.
 - `pd-cadd`: a board for nursery pots, a stepped plate and smaller drawings, with blocks, from the PD CADD 2.1A demo for DOS.
   With a screen picture of each.
+- `cnc-cad-cam-3`: the blade of a canoe paddle and five smaller drawings from CNC-CAD-CAM 3 for DOS. The `.SRC` has the
+  lines and the path of the tool, `.CNC` the G-code made from it, and `.@01` and `.@02` the code of each
+  tool.
 - `pc-cad`: a panel and 23 smaller drawings from PC-CAD 3.31 for the NEC PC-98, each with its GDSII
   export and a screen picture of both.
 - `dancad3d`: a field gate on a slope, shut and opened both ways, a smaller gate and ten 3D
