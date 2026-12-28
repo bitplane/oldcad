@@ -103,6 +103,7 @@ There are also manuals for these programs:
 - [Floorplan Construction Set 2.0](https://bitplane.net/dev/python/oldcad/floorplan-construction-amiga.html), Amiga
 - [PolyWog 1.94](https://bitplane.net/dev/python/oldcad/polywog.html), Amiga
 - [Design 3D 1.0](https://bitplane.net/dev/python/oldcad/design-3d-infogrames.html), Amiga
+- [Plans 3D 3.1 demo](https://bitplane.net/dev/python/oldcad/plans-3d.html), Amiga
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle

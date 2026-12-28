@@ -159,6 +159,8 @@ Each folder has its own README, with what is in every file:
   NFF, VideoScape GEO, PLG, Slim and POV-Ray.
 - `design-3d-infogrames`: a pair of loading-bay ramps, a wedge, a line and a letter from Infogrames' Design 3D 1.0 for the
   Amiga, in all six kinds that it saves, with turning scripts and what it recorded.
+- `plans-3d`: a garden footbridge, a block and two rectangles from the demo of Plans 3D 3.1 for the Amiga, which can't
+  save its own format: PostScript, EPS, Illustrator and screen pictures.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
