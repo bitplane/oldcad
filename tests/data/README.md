@@ -53,6 +53,8 @@ Each folder has its own README, with what is in every file:
 - `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
   hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
   `.flx`.
+- `quilt-pro`: drawn in Quilt-Pro 1.0. Every patch shape and pen, a block, border and sash, a palette, a fabric, quilt
+  layouts, and PostScript printouts
 - `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
   with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
   placket with symbols and a dimension, with the macros that drew them.
