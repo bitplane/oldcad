@@ -1,0 +1,19 @@
+default_women	Fixture measurements	0
+Neck circumference	14	ky	w_meas_neckcirc
+Bust circumference	36	ry	w_meas_bustcirc
+Waist circumference	30	vy	w_meas_waistcirc
+Abdomen circumference	35	yly	w_meas_abdmcirc
+Hip circumference	39	aly	w_meas_hipcirc
+Bust span	8	rkkv	w_meas_bustspan
+Bust height	14	rk	w_meas_bustht
+Waist height	21	vk	w_meas_waistht
+Back length	16	sp	w_meas_bklength
+Back width	14	sl	w_meas_bkwidth
+Shoulder length	5	op	w_meas_shldr
+Waist - Abdomen	3.5	ylk	w_meas_waist-abdm
+Waist - Hip	7	alk	w_meas_waist-hip
+Biceps circumference	12	kay	w_meas_biceps
+Wrist circumference	7	ray	w_meas_wrist
+Overarm length	23	hp	w_meas_overarm
+Pants outside seam length	40	length	w_meas_outside
+Pants crotch height	10	crotch	w_meas_crotch_dpt

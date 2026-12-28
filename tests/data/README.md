@@ -53,6 +53,9 @@ Each folder has its own README, with what is in every file:
 - `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
   hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
   `.flx`.
+- `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
+  with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
+  placket with symbols and a dimension, with the macros that drew them.
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With
   DXF copies, and two symbols.
 - `gfa-draft`: the front of a nest box and 9 smaller drawings from GFA-DRAFT plus 3.13 for the Atari ST, with symbols,

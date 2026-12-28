@@ -1,0 +1,38 @@
+object outline, mark;
+selection members;
+
+main()
+{
+  mark=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",1,2);
+  addpoint(-0.2,0,"LINE");
+  addpoint(0,0.2,"LINE");
+  addpoint(0.2,0,"LINE");
+  addpoint(0,-0.2,"LINE");
+  name_object(mark,"Diamond mark");
+  members=newselection("OBJECT");
+  select(members,mark);
+  symbol(members,"Drill diamond",0,0);
+  erase(members);
+
+  outline=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",0,2);
+  addpoint(0,0,"LINE");
+  addpoint(7,0,"LINE");
+  addpoint(7,3,"LINE");
+  addpoint(0,3,"LINE");
+  name_object(outline,"Placket");
+
+  newobject("SYMBOL","Drill diamond",0,1,1,"USELAYERCOLOR","NONE","SOLID_LINE",1);
+  addpoint(1,1.5,"NO_TYPE");
+  newobject("SYMBOL","Drill diamond",0,1.5,1.5,"USELAYERCOLOR","NONE","SOLID_LINE",1);
+  addpoint(6,1.5,"NO_TYPE");
+
+  newobject("DIM",-1,"H","SOLID_LINE",1);
+  addpoint(0,3,"NO_TYPE");
+  addpoint(7,3,"NO_TYPE");
+  addpoint(3.5,4,"NO_TYPE");
+
+  set_layer(0,"ON","Cut","BLUE");
+  set_layer(1,"ON","Markings","RED");
+  origin(-3,-2);
+  scale(80);
+}

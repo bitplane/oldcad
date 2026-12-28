@@ -1,0 +1,13 @@
+object piece;
+main()
+{
+  piece=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",0);
+  addpoint(0,0,"LINE");
+  addpoint(6,0,"LINE");
+  addpoint(6,4,"LINE");
+  addpoint(0,4,"LINE");
+  name_object(piece,"Pocket");
+  set_layer(0,"ON","Stitch","BLUE");
+  origin(-4,-3);
+  scale(45);
+}

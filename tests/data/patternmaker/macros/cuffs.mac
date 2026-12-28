@@ -1,0 +1,76 @@
+object outline_a, outline_b, grain, label;
+point mark_a, mark_b, grade_a;
+selection members;
+
+main()
+{
+  outline_a=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",0,2);
+  addpoint(0,0,"LINE");
+  addpoint(6,0,"LINE");
+  mark_a=addpoint(6,2,"LINE");
+  name_point(mark_a,"Match");
+  grade_a=addpoint(6,3,"XARC_START");
+  addpoint(6,4,"XARC_CORNER");
+  addpoint(5,4,"LINE");
+  addpoint(0,4,"LINE");
+  name_object(outline_a,"Cuff A cut");
+
+  grain=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",1,1);
+  addpoint(1,2,"LINE");
+  addpoint(1.4,2.2,"LINE");
+  addpoint(1,2,"LINE");
+  addpoint(1.4,1.8,"LINE");
+  addpoint(1,2,"LINE");
+  addpoint(5,2,"LINE");
+  addpoint(4.6,2.2,"LINE");
+  addpoint(5,2,"LINE");
+  addpoint(4.6,1.8,"OPEN");
+  name_object(grain,"Grainline");
+  label=newobject("TEXT","Cuff A",0,0.32,0.32,"PatternMaker","USELAYERCOLOR","NONE","SOLID_LINE",1);
+  addpoint(2,2.65,"NO_TYPE");
+  members=newselection("OBJECT");
+  select(members,outline_a);
+  select(members,grain);
+  select(members,label);
+  group(members);
+  deselect(members);
+  name_group(outline_a,"Cuff A");
+
+  outline_b=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",0,2);
+  addpoint(8,0,"LINE");
+  addpoint(14,0,"LINE");
+  addpoint(14,4,"LINE");
+  addpoint(9,4,"XARC_START");
+  addpoint(8,4,"XARC_CORNER");
+  addpoint(8,3,"LINE");
+  mark_b=addpoint(8,2,"LINE");
+  name_point(mark_b,"Match");
+  name_object(outline_b,"Cuff B cut");
+
+  grain=newobject("POLY","USELAYERCOLOR","NONE","SOLID_LINE",1,1);
+  addpoint(9,2,"LINE");
+  addpoint(9.4,2.2,"LINE");
+  addpoint(9,2,"LINE");
+  addpoint(9.4,1.8,"LINE");
+  addpoint(9,2,"LINE");
+  addpoint(13,2,"LINE");
+  addpoint(12.6,2.2,"LINE");
+  addpoint(13,2,"LINE");
+  addpoint(12.6,1.8,"OPEN");
+  name_object(grain,"Grainline");
+  label=newobject("TEXT","Cuff B",0,0.32,0.32,"PatternMaker","USELAYERCOLOR","NONE","SOLID_LINE",1);
+  addpoint(10,2.65,"NO_TYPE");
+  members=newselection("OBJECT");
+  select(members,outline_b);
+  select(members,grain);
+  select(members,label);
+  group(members);
+  deselect(members);
+  name_group(outline_b,"Cuff B");
+
+
+  set_layer(0,"ON","Cut","BLUE");
+  set_layer(1,"ON","Markings","RED");
+  origin(-2,-3);
+  scale(50);
+}
