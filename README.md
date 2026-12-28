@@ -127,6 +127,7 @@ There are also manuals for these programs:
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
 - [DesignWorkshop Lite](https://bitplane.net/dev/python/oldcad/designworkshop.html), Windows. [Film](https://youtu.be/V8dBmPLzXt4): a bird blind on posts
 - [AutoSketch 5.01](https://bitplane.net/dev/python/oldcad/autosketch.html), Windows
+- [Drafix Windows CAD 1.00](https://bitplane.net/dev/python/oldcad/drafix.html), Windows 2
 - [CAD/DRAW](https://bitplane.net/dev/python/oldcad/cad-draw.html), Windows. [Film](https://youtu.be/NH4j5HUI-KE): a dripping faucet, cut open
 - [FastCAD 32](https://bitplane.net/dev/python/oldcad/fastcad-32.html), Windows. [Film](https://youtu.be/7Ca58qGflzM): a small orchard for a school
 - [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows. [Film](https://youtu.be/PW2ZtOWNpQA): a bench around an old tree

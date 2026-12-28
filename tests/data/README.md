@@ -205,6 +205,8 @@ Each folder has its own README, with what is in every file:
 - `autosketch`: a hanging sign for a harness shop and four smaller drawings from AutoSketch 5.01 for Windows: a line in
   two lengths, a blank sheet, and one with a line, a box, a circle, an arc and a text, with a template, a
   symbol library and copies as DXF, DWG, DWF, WMF, Drafix CAD and POR.
+- `drafix`: a mud scraper for a doorstep and about 20 smaller drawings from Drafix Windows CAD 1.00: lines, arcs, circles,
+  hatches, texts, dimensions, symbols with a library, and database reports, also as POR and DXF.
 - `cad-draw`: 87 drawings from CAD/DRAW 1.11a for Windows 3.1: outlines of corners and Bézier curves
   with holes, fills and patterns, stacking order, real line widths, hatches, turned and slanted
   ellipses, dimensions, scales, layers and groups. Many differ from a neighbour in one thing only.
