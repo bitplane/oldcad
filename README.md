@@ -138,6 +138,7 @@ There are also manuals for these programs:
 - [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows. [Film](https://youtu.be/O8s4tiRQOk0): a garage door that has to clear a car
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows. [Film](https://youtu.be/KuJp9fuO8kI): a curved slot in a treadle guard
 - [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows. [Film](https://youtu.be/abU8v3Xx9Hc): a new foot for an old shed post
+- [FelixCAD 5 LT](https://bitplane.net/dev/python/oldcad/felixcad.html), Windows
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
 - [CYCAS](https://bitplane.net/dev/python/oldcad/cycas.html), Linux. [Film](https://youtu.be/iB2jnxDNlAU): a lean-to roof over a side door

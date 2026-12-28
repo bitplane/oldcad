@@ -50,6 +50,9 @@ was used to check how it treats files like them.
 Each folder has its own README, with what is in every file:
 
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
+- `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
+  hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
+  `.flx`.
 - `gammacad`: a steam engine and 20 smaller drawings, from GammaCAD PRO 3.00 for Windows. With
   DXF copies, and two symbols.
 - `gfa-draft`: the front of a nest box and 9 smaller drawings from GFA-DRAFT plus 3.13 for the Atari ST, with symbols,
