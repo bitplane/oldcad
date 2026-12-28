@@ -6,6 +6,8 @@ hatch tiles and multiple-line tools in separate files. The command descriptions
 below use the supplied `justcadhelp.txt`, available at **Help → Display Help**.
 Worked examples and observations marked as tested come from running 4.00.
 
+There's a [film of drawing a winder for a mason's line](https://youtu.be/ZuSAIxycKJk) in it.
+
 ## Installation and startup
 
 On a 32-bit Windows system, unpack the installer, run `setup.exe`, and launch

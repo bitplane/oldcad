@@ -4,6 +4,8 @@ FelixCAD 5 LT is Gräbert GmbH's Windows CAD editor, based on PowerCAD Pro 6. It
 
 This guide follows the installed English menu, the bundled `Fcad5LT.hlp` user's guide and command reference, and the tutorial `TUTOR\EXERC2\Tutorex.hlp`. The help also covers PowerCAD features. Its full-version markers and the Second Edition release notes take precedence over general claims in older help topics.
 
+There's a [film of drawing a trough cover in two halves](https://youtu.be/INhLnaFK4Zw) in it.
+
 ## Install and start
 
 1. Run `FelixCAD5LTSE_110407e.exe`. The bundled Readme lists 32-bit Windows 95/98/Me, NT 4.0 SP6, 2000 and XP SP2. On NT, 2000 and XP, use an account with Power User or Administrator rights. In Wine, the normal InstallShield wizard runs in a fresh prefix with working 32-bit Windows support.

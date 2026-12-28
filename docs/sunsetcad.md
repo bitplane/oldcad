@@ -2,6 +2,8 @@
 
 SunsetCAD is a 2D drafting program by Bruce Pearson of Geraldton, Western Australia. It draws in layers, shows several views of the same drawing and saves native `.SSD` files. This guide covers the 1.00 shareware build. It draws on the supplied `README.TXT`, the manual built into `SUNHELP.EXE`, and tests with the editor. The save, reopen and geometry checks included all eight drawing tools and every geometry edit. The steps for individual drawing modes and printing also use the built-in manual.
 
+There's a [film of drawing a drain board for a cider press](https://youtu.be/Tn3WsdcVh68) in it.
+
 ## Install and start
 
 - If you have the unpacked distribution, keep `SUNSET.EXE`, `CADSUB.DLL` and `SUNHELP.EXE` together. Run `SUNSET.EXE` from that directory. In Windows 3.1, you can add it to a Program Manager group or use **File → Run** and browse to it.

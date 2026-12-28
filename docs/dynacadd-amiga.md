@@ -2,6 +2,8 @@
 
 DynaCADD is Ditek International’s drafting and 3D surface-modeling program. Its working unit is a **part** with one or more **drawing sheets**. A sheet can hold 2D drafting geometry and show the same 3D model from up to four directions. The German CRP–Koruk edition used here displays 2.04 and identifies itself as 2.04.04. Ditek’s reference credits David Fletcher with leading development and Julius Oklamcak with cross-platform development. [DynaCADD Reference Manual, credits](https://retro-commodore.eu/files/downloads/amigamanuals-xiik.net/Applications/DynaCADD%20Reference%20-%20Manual-ENG.pdf#page=2)
 
+There's a [film of drawing a cradle for a cream can](https://youtu.be/dLnAq_1Qs4Y) in it.
+
 ## Installation and first start
 
 Install to a writable Workbench disk. The four-disk package includes **InstallHD**. A manual installation can also combine the application directory from disk 1 with the fonts, drivers, utilities and tutorials from disk 2 and the help and configuration from disk 4. Keep the subdirectories together. Disk 3 carries alternate executables. The disk 1 executable was tested under Workbench and Kickstart 3.1 on an emulated A1200/68030 with a 68882 and 8 MiB fast RAM. The 3D tutorial stalled in one test with the plain A1200 preset.

@@ -2,6 +2,8 @@
 
 DynamicCAD is a keyboard-driven 2D drafting program with an isometric presentation mode and tools for electrical schematics. Drafting Dynamics Inc. made it and MicroIllusions marketed it. The startup sequence calls this release 2.1. The executable identifies it as Rev 2.10, dated October 10, 1986.
 
+There's a [film of drawing a faceplate for a letter box](https://youtu.be/hhctyXMCUD8) in it.
+
 ## Start DynamicCAD
 
 Boot the program floppy in `DF0:` with the samples and libraries floppy in `DF2:`. Keep a disk in `DF1:` as well. A spare data disk or a second copy of the samples disk worked. An empty drive can produce a disk-wait message during file work. Keep the program disk inserted while you work. The gray drafting screen with the `DYNAMIC-CAD 2.10` title appears after the boot messages.

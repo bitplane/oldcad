@@ -6,6 +6,8 @@ The controls and command names below follow the shipped `ECAD.MNU`. The shipped 
 
 [Start](#start-easycad) · [Coordinates and selection](#exact-points-distances-and-selection) · [Files and printing](#file-and-printing) · [Draw](#draw) · [Edit](#edit) · [Layers](#view-and-layers) · [Parts and symbols](#parts-groups-and-symbols) · [Automation](#scripts-and-macros)
 
+There's a [film of drawing a gasket for a cistern](https://youtu.be/m-dNv5JtKKQ) in it.
+
 ## Start EasyCAD
 
 Run `SETUP.EXE` from the distribution in a 16-bit-capable Windows environment, then start `ECW.EXE` with its installed directory as the working directory. EasyCAD needs its companion files there, including `ECWCTRL.DLL`, `ECAD.MNU`, `ECAD.HLP`, and its optional `.XP` modules. Use the version of each module supplied with your copy. `ECWSFP.EXE` and modules whose distribution names end in `S` are the software floating-point variants. A recent Wine build with working Win16 support is another way to run the program. The 4.07 demo was distributed on the [Your Computer cover disc](https://discmaster.textfiles.com/browse/18337) in `Demos/Graphics/EASYCAD`.

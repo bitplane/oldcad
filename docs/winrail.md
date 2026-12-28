@@ -4,6 +4,8 @@ WinRail lays out model railways using libraries of real track pieces. Gunnar Blu
 
 This guide uses the German menu labels of the 5.0 shareware edition. The less common commands are described from its built-in **Hilfethemen**, the accompanying **Handbuch.rtf** and the compiler manual **Partcomp.rtf**.
 
+There's a [film of drawing a railway bridge over a farm lane](https://youtu.be/IkpQHWCNX7U) in it.
+
 ## Start WinRail
 
 1. Install into a new writable folder. The period manual lists Windows 95, 98, Me, NT with the Windows 95 shell, and 2000. The original Wise setup launcher is 16-bit. The installed `WinRail.exe` is a 32-bit Windows program.

@@ -4,6 +4,8 @@ PatternMaker is a flat drafting program for sewing patterns from PatternMaker So
 
 The drafting, grading and marker sections cover the registered editions and come from the built-in **Help Contents**, the edition manuals and Gary Pickrell's Macro Language manual. The 7.5 Help includes commands from every edition. [Basic Viewer](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Basic.pdf) · [Deluxe](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_DeLuxe.pdf) · [Professional](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Professional.pdf) · [Grading](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Grading.pdf) · [Marker](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Marker.pdf)
 
+There's a [film of drawing a seed pocket for an apron](https://youtu.be/krLrY3s0xHY) in it.
+
 ## Install and start
 
 1. Run `PatternMaker7_5_Setup.exe` and choose Full Installation. Start PatternMaker 7.5 from the Start menu, or run `PatVer7_5.exe` in `PatternMaker Software\PatternMaker 7_5`. On 64-bit Windows the installer uses Program Files (x86).

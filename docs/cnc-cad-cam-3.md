@@ -4,6 +4,8 @@ Brian Pfaffl's CNC-CAD-CAM Package 3 from Northland Multisoft contains two progr
 
 These instructions use the August 1995 version 3 distribution. The supplied `README.DOC`, `VENDOR.DOC` and Transedit's F1 help supply the details of printing, transfer and the less common geometry tools.
 
+There's a [film of drawing the blade of a canoe paddle](https://youtu.be/OYwrYMm1Mro) in it.
+
 ## Install and start
 
 1. Unzip the package into a temporary directory on a writable DOS drive. Run `INSTALL C:` from that directory. It makes `C:\CNC` and `C:\CNC\MACHINE1`, copies the programs and places `CNC.BAT` at the root. The installer also accepts D: and E:.

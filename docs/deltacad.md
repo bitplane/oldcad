@@ -4,6 +4,8 @@ DeltaCad from Midnight Software, Inc. is a 2D drafting program for Windows 3.1 w
 
 The command sequences below use the menus in 2.4 and the bundled `DELTACAD.HLP`, which its README describes as the text of the printed manual except for the tutorial. The descriptions of legacy printer drivers and Windows 3.1 recovery come from the bundled documentation.
 
+There's a [film of drawing a boat shuttle for a hand loom](https://youtu.be/XYRnHeteWmY) in it.
+
 ## Install and start
 
 Extract the distribution archive and run `SETUP.EXE`. Under Windows 3.1 use **File → Run** in Program Manager. The installer can add Win32s and may ask to restart Windows. Windows 95 and NT run the editor directly. The usual installation directory is `C:\DELTACAD`. Start `DELTACAD.EXE` from that directory so the program can find its templates, libraries and help.

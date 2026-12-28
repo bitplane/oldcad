@@ -4,6 +4,8 @@ Floorplan Construction Set, also called FLO, is Jim Hennessey's monochrome floor
 
 This is the September 1990 version. The publisher's `DataDisk NEWS` and `Update NEWS` supply the disk-installation instructions, the room list and the grid units.
 
+There's a [film of drawing a lending library in an old depot](https://youtu.be/RRu7stanJTM) in it.
+
 ## Start FLO
 
 1. Put the program disk, **FLO**, in DF0: and the library disk, **FLO DATA**, in DF1:. Turn on or reset the Amiga. When the cover appears, click the left mouse button and wait for the blank drawing page.

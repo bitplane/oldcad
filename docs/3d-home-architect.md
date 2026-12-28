@@ -2,6 +2,8 @@
 
 Brøderbund published 3D Home Architect and Advanced Relational Technology wrote the program. The retail editor identifies itself as **Version 1.1, October 5, 1993**. The two-floppy distribution is dated March 1994. The separately distributed April 1994 **3D Home Architect Demo** is a self-running product presentation. The 1.1 editor can draw, save and reopen floor plans. The presentation shows those operations on screen and has no plan editor, Open dialog or save command.
 
+There's a [film of drawing a summer kitchen](https://youtu.be/gq0DYe_DwiY) in it.
+
 ## Starting the presentation
 
 1. Extract the files from the demo ZIP together on a Windows-accessible drive. In Windows Program Manager, choose **File → Run**, enter the path to the extracted **SETUP.EXE**, and accept the default install directory **C:\3DHADEMO** or give it another directory on a fixed drive. Leave at least 4 MB free.

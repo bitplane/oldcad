@@ -4,6 +4,8 @@ AutoSketch Release 5.01 is Autodesk's 2D drafting program for Windows 95 and NT 
 
 The menu and procedure reference follows the bundled **AutoSketch Help**, including its command list and context help. Compatibility notes for older drawings also use Autodesk's **README.WRI**.
 
+There's a [film of drawing a hanging sign for a harness shop](https://youtu.be/faldx2CGGdo) in it.
+
 ## Install and start
 
 The March 2000 UK PC Plus SuperCD, issue 161, includes the 5.01 installer under `FULL\AUTOSKETCH` on disc B. Run `SETUP.EXE` from that folder and use the serial shown under Product Details in the disc's AutoSketch page. Keep the installer together with its `.Z`, `.EX_`, `.DLL`, `.INS`, and `.PKG` files. The product notes specify Windows 95 or NT 4.0, a 486 DX or Pentium, 41 MB free space, and 8 MB of memory, with 16 MB recommended. The PC Plus page lists Windows 98 as well. [PC Plus SuperCD AutoSketch installation page](https://discmaster.textfiles.com/view/35127/pcp161b.iso/full/auto.htm)

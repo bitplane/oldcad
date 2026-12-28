@@ -13,6 +13,8 @@ The printed User's Guide, Tutorial Workbook and New Features Guide were
 referenced by contemporary sources but were unavailable in this session.
 [Contemporary review](https://archive.computerhistory.org/resources/access/text/2023/11/102803715-05-005-acc.pdf#page=63)
 
+There's a [film of drawing a screen for drying seeds](https://youtu.be/PtBnGgVp2eU) in it.
+
 ## Install and start
 
 1. Expand the five StuffIt archives and mount the 800 KB Macintosh disks named

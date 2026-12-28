@@ -4,6 +4,8 @@ Terrain Tools is a survey mapping and drafting program from Softree Technical Sy
 
 The freeware edition can create, edit, save and reopen native Terrain drawings. Its enabled function groups are **Mapping and Drafting** and **Import**. Softree marks the other groups as demo-only in **Module → Setup → Menus**. The included Terrain help covers the commercial features as well. The sections below identify procedures taken from Help, particularly for those optional groups.
 
+There's a [film of drawing a ditch beside a farm lane](https://youtu.be/oPyiCg-VgJg) in it.
+
 ## Install and start
 
 Unzip `TER311.ZIP`. The distribution README directs Windows users to run the outer `TERRAIN.EXE` installer. Under Windows 3.1, extract that self-extractor with a CAB-capable archiver if Windows cannot run the outer launcher, keep all the resulting files together and start the extracted **SETUP.EXE** from Program Manager's **File → Run**. This also works under DOSBox-X with Windows 3.1. Choose **Metric**, accept the default **Typical** installation into `C:\Terrain`, and leave the password field empty. The README also lists Windows 95, 98 and NT. Wine 11 starts neither the installer nor the unpacked program.

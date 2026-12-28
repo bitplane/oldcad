@@ -4,6 +4,8 @@ PolyWog is Ben Discoe's polygonal 3D editor for making polyhedra, geodesic forms
 
 This guide is for the Amiga build of version 1.94. The command reference uses the bundled `wog194.guide`, `wog194.doc`, and the interface definitions in `wog_194.prf`. The bundled text predates some 1.94 commands. Where it and the running interface differ, use the names on the screen.
 
+There's a [film of drawing a wire cloche for a seed bed](https://youtu.be/0kqiKOjPWzY) in it.
+
 ## Start PolyWog
 
 Get [Polywog194.lha from Aminet](https://aminet.net/package/gfx/3d/Polywog194) and unpack it into a directory of its own. Keep `Polywog`, `wog_194.prf` and `wog.opt` together. Install `reqtools.library` in `LIBS:` if you lack it. It doesn't come with PolyWog. The [Amiga build of ReqTools 39.3](https://aminet.net/package/util/libs/ReqToolsLib) works. The original documentation says that Kickstart/AmigaOS 1.3 lacks the required GadTools support.

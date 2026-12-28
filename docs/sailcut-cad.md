@@ -4,6 +4,8 @@ Sailcut CAD designs boat sails from dimensions, edge curves and a mould. It show
 
 This guide covers the English interface of Debian package 1.2.4-1. The bundled Sailcut CAD Handbook and the source for 1.2.4 supply the meaning of the controls, construction rules and older-file guidance.
 
+There's a [film of drawing the mainsail of a pond skiff](https://youtu.be/oKBjipdOUek) in it.
+
 ## Start the program
 
 The Debian archive has `sailcut_1.2.4-1_i386.deb` and the companion `sailcut-doc_1.2.4-1_all.deb`. The first contains `/usr/bin/sailcut`, its language files and an X11 application icon. The second installs the illustrated Handbook in `/usr/share/doc/sailcut/html/`. You need Qt 4 Core, GUI, XML and OpenGL, plus X11, GL and GLU. Run `sailcut` for a new sail or `sailcut drawing.saildef` to open a definition. [Debian package archive](https://archive.debian.org/debian/pool/main/s/sailcut/)

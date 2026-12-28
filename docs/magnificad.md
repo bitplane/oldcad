@@ -4,6 +4,8 @@ MagnifiCAD is Anders Granli’s 2D drafting program for Amiga Workbench. Version
 
 The command descriptions follow the supplied **MagnifiCAD Help v1.2**, **MagnifiCAD ARexx Guide v1.2**, **ReadMe.guide** and the WordWorth 5 **MagnifiCAD_Manual.txt**. The latter is a WordWorth document with a .txt extension. Its section on menus reflects an earlier layout in several places. Use the names displayed by 1.2 and the current help when they differ.
 
+There's a [film of drawing a board for two washhouse thermometers](https://youtu.be/823IKB-b2Ns) in it.
+
 ## Install and start
 
 1. Start Workbench 3.0 or later. The author recommends a 68020 or later and about 1 MB of free memory. Both supplied executables were run on an emulated A1200 with Workbench 3.1. A floating-point coprocessor is optional according to the release notes.
