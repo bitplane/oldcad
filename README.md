@@ -96,6 +96,7 @@ There are also manuals for these programs:
 - [Home Builders CAD](https://bitplane.net/dev/python/oldcad/home-builders-cad.html), Amiga. [Film](https://youtu.be/lsVPZ8eQVL4): a farm stand
 - [UltraDesign](https://bitplane.net/dev/python/oldcad/ultradesign.html), Amiga. [Film](https://youtu.be/OhGEZmkNFRg): a slide that meters seed
 - [DynamicCAD](https://bitplane.net/dev/python/oldcad/dynamiccad.html), Amiga
+- [DynaCADD](https://bitplane.net/dev/python/oldcad/dynacadd-amiga.html), Amiga, in German
 - [GFX-CAD](https://bitplane.net/dev/python/oldcad/gfx-cad.html), Amiga
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
