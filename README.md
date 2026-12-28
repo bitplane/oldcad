@@ -99,6 +99,7 @@ There are also manuals for these programs:
 - [DynamicCAD](https://bitplane.net/dev/python/oldcad/dynamiccad.html), Amiga
 - [DynaCADD](https://bitplane.net/dev/python/oldcad/dynacadd-amiga.html), Amiga, in German
 - [GFX-CAD](https://bitplane.net/dev/python/oldcad/gfx-cad.html), Amiga
+- [MagnifiCAD 1.2](https://bitplane.net/dev/python/oldcad/magnificad.html), Amiga
 - [IntroCAD](https://bitplane.net/dev/python/oldcad/introcad.html), Amiga. [Film](https://youtu.be/hyQY8JpF2dQ): the plan of a small bedroom
 - [MaxonCAD demo](https://bitplane.net/dev/python/oldcad/maxoncad.html), Amiga, in German. [Film](https://youtu.be/L9OHVemWsTE): an adapter ring for a motor
 - [CadStd Lite](https://bitplane.net/dev/python/oldcad/cadstd-lite.html), Windows. [Film](https://youtu.be/dpI_GclaTEE): a bicycle
