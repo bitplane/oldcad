@@ -73,6 +73,8 @@ Each folder has its own README, with what is in every file:
 - `deltacad`: a boat shuttle for a hand loom and 36 plain drawings from DeltaCad 2.4 for Windows, each also as DXF, with
   three symbol files: lines, arcs, turned ellipses, splines, fills, nested groups, layers and all eight kinds
   of dimension. A picture shows each one opened again.
+- `justcad`: a winder for a mason's line and 27 smaller drawings from JustCad 4.00 for Windows, with reusable parts
+  (`.jca`), hatch tiles (`.jch`), multiple lines (`.jcm`) and some DXF. A picture shows each one opened again.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.
