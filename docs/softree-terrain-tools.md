@@ -1,5 +1,7 @@
 # Using Softree Terrain Tools 3.11 Freeware (Windows 3.1, 2000)
 
+[![A ditch beside a farm lane](pictures/softree-terrain-tools.png)](https://youtu.be/oPyiCg-VgJg)
+
 Terrain Tools is a survey mapping and drafting program from Softree Technical Systems Inc. Use it to enter named lines and survey points with elevations, import existing mapping, place aerial photographs or scanned plans in project coordinates, and print a plan at scale. It calls each editable group of points a **feature**. The program in `TER311.ZIP` calls itself Terrain 98 in Setup and reports **Terrain 3.111B** in **Help → About Terrain**. Its startup notice says **V3.111**.
 
 The freeware edition can create, edit, save and reopen native Terrain drawings. Its enabled function groups are **Mapping and Drafting** and **Import**. Softree marks the other groups as demo-only in **Module → Setup → Menus**. The included Terrain help covers the commercial features as well. The sections below identify procedures taken from Help, particularly for those optional groups.

@@ -1,5 +1,7 @@
 # Using Design 3D 1.0 (Amiga, 1988)
 
+[![Two ramps for a loading bay](pictures/design-3d-infogrames.png)](https://youtu.be/slq240-ggqA)
+
 Design 3D is Arnaud Ribadeau Dumas’s polygon modeller for the Amiga, published by Infogrames and distributed in North America by Gold Disk. It works with points, connections, facets and objects. Model in three orthographic views, then turn or shade the same geometry in the perspective view. The native files are usually extensionless. There are also VideoScape objects, flat vector drawings, IFF pictures and IFF animations. [Centre for Computing History collection record](https://www.computinghistory.org.uk/det/20331/Design-3D/)
 
 This is the English 1.0 editor. The tools disk contains a ReadMe and an automated tutorial. Labels may differ in other editions.

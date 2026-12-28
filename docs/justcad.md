@@ -1,5 +1,7 @@
 # Using JustCad 4.00 (Windows 95, 2001)
 
+[![A winder for a mason's line](pictures/justcad.png)](https://youtu.be/ZuSAIxycKJk)
+
 JustCad is Jon Hoke's 2D drafting program. It opens and saves native `.jcd`
 drawings, exchanges ASCII Release 12 DXF files, and keeps reusable Associates,
 hatch tiles and multiple-line tools in separate files. The command descriptions

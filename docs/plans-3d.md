@@ -1,5 +1,7 @@
 # Using Plans 3D 3.1 Demo (Amiga, 1994)
 
+[![A footbridge for a garden](pictures/plans-3d.png)](https://youtu.be/j82Qf6sq448)
+
 Plans 3D is Gary Hale Development's 2D drafting and wireframe modelling program. It can combine 2D paths, text, dimensions and 3D polygon models in one drawing, then turn a 3D view into editable linework with hidden edges removed. The screen banner dates this version to June 20, 1994. The bundled `readme` is headed 3.0 and describes both Plans and Plans3D, including features of the full editions. The controls and limits below apply to the 3.1 demo unless stated otherwise.
 
 There's a [film of drawing a footbridge for a garden](https://youtu.be/j82Qf6sq448) in it.

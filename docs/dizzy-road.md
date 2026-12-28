@@ -1,5 +1,7 @@
 # Using Dizzy (DOS, 1994)
 
+[![A lane around a springhouse, plotted from its saved points](pictures/dizzy-road.png)](https://youtu.be/l5rc9qcWppg)
+
 Dizzy is Paul Kunkel’s road alignment and survey point calculator. Give it a horizontal centreline, optionally add a vertical profile and cross slopes, and it calculates coordinates at the stations and offsets you ask for. It writes points back to the coordinate file and can export alignments to Tripod Data Systems (TDS) and Geodimeter equipment. You work at text prompts in DOS. The program has no drawing window. Use a TDS point list with its coordinates for plotting in TDS.
 
 This guide covers the July 1994 executables in the October 1994 `DIZZY.ZIP` from the Simtel engineering collection. The archive includes Kunkel’s reference (`DIZZY.TXT` and `DIZZY.WRI`), tutorial (`TUTOR.TXT` and an illustrated `TUTOR.WRI`), and a set of `TEST*` files. The reference and tutorial describe the original workflows. The HP-95 and serial sections follow the instructions for the original hardware. [Simtel MS-DOS engineering index](https://infania.net/misc/simtelnet/msdos/engin.html)

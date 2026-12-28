@@ -1,5 +1,7 @@
 # Using DynamicCAD Rev 2.10 (Amiga, 1986)
 
+[![A faceplate for a letter box](pictures/dynamiccad.png)](https://youtu.be/hhctyXMCUD8)
+
 DynamicCAD is a keyboard-driven 2D drafting program with an isometric presentation mode and tools for electrical schematics. Drafting Dynamics Inc. made it and MicroIllusions marketed it. The startup sequence calls this release 2.1. The executable identifies it as Rev 2.10, dated October 10, 1986.
 
 There's a [film of drawing a faceplate for a letter box](https://youtu.be/hhctyXMCUD8) in it.

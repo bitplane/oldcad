@@ -1,5 +1,7 @@
 # Using EasyCAD for Windows 4.07 (Windows 3.1, 1995)
 
+[![A gasket for a cistern](pictures/easycad.png)](https://youtu.be/m-dNv5JtKKQ)
+
 EasyCAD for Windows is a 2D drafting program from Evolution Computing, designed and written by Michael Riddle, Susan Montooth, and Kenneth J. Hill. Draw at full size in the units of your choice, then set a view and scale for printing. This guide covers the English 4.07 demo dated 10 July 1995 and the changes in [4.50](#easycad-450), dated 7 February 1996. The 4.07 demo opens and edits drawings and disables saving and file export. Version 4.50 saves ECW, DXF, and Windows Metafile files.
 
 The controls and command names below follow the shipped `ECAD.MNU`. The shipped `ECAD.HLP` is the command manual and supplies the procedures and options. The walkthroughs marked **Checked in 4.07** were run in the demo. The file compatibility table reports observed results separately from the ranges advertised by the program. The shipped `ECAD.MAC` supplies examples of macro syntax.

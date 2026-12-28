@@ -1,5 +1,7 @@
 # Using WinRail 5.0 (Windows 95, 2001)
 
+[![A railway bridge over a farm lane](pictures/winrail.png)](https://youtu.be/IkpQHWCNX7U)
+
 WinRail lays out model railways using libraries of real track pieces. Gunnar Blumert wrote it. Dirk Frieborg wrote the original help, which Blumert revised for version 5. The main drawing is a plan with connected track, height at track ends, scenery, wiring, notes and dimensions. The same plan can provide a 3D view, a tiled printout and a list of parts to buy.
 
 This guide uses the German menu labels of the 5.0 shareware edition. The less common commands are described from its built-in **Hilfethemen**, the accompanying **Handbuch.rtf** and the compiler manual **Partcomp.rtf**.

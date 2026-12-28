@@ -1,5 +1,7 @@
 # Using Drafix Windows CAD 1.00 (Windows 2.x, 1989)
 
+[![A mud scraper that lifts out of a doorstep](pictures/drafix.png)](https://youtu.be/3AD9FIg71Kc)
+
 Drafix Windows CAD is a 2D drafting program from Foresight Resources Corporation. Version 1.00 identifies itself as October 1989 and credits portions to Micrografx and Microsoft. It uses real-world coordinates, named layers, dimension entities, reusable symbols, and drawing attributes that can be exported as a table.
 
 Two packages turn up under nearly identical names. The **1990 self-running demo** contains DEMO.BAT and FXSHOW.EXE and presents a show from DOS. The **1.00 Windows editor** comes on Setup, Utilities and Symbols disks. CAD.EXE creates, edits and saves drawings from inside Windows. This guide covers the editor and gives the slideshow controls at the end. [Drafix 1.x distribution](https://winworldpc.com/product/drafix/10-win) · [1990 demonstration disk](https://forum.winworldpc.com/discussion/14243/offer-drafix-windows-cad-demo-year-1990)

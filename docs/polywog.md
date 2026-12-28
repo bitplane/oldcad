@@ -1,5 +1,7 @@
 # Using PolyWog 1.94 (Amiga, 1995)
 
+[![A wire cloche for a seed bed](pictures/polywog.png)](https://youtu.be/0kqiKOjPWzY)
+
 PolyWog is Ben Discoe's polygonal 3D editor for making polyhedra, geodesic forms and other meshes. You draw and select vertices, then join them into lines and faces. It can start a model from a regular solid or build one from a flat outline. The editor shows a wireframe. Front, Side and Top are orthographic views, and Fake3D adds an editable oblique view.
 
 This guide is for the Amiga build of version 1.94. The command reference uses the bundled `wog194.guide`, `wog194.doc`, and the interface definitions in `wog_194.prf`. The bundled text predates some 1.94 commands. Where it and the running interface differ, use the names on the screen.

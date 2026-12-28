@@ -1,5 +1,7 @@
 # Using CADintosh 6.1.1 (Classic Mac OS, 2009)
 
+[![A scorekeeper for a horseshoe game](pictures/cadintosh-classic.png)](https://youtu.be/b0GRqqUITPk)
+
 CADintosh is Lemke Software GmbH’s two-dimensional drafting program for mechanical drawings, plans and schematics. This guide covers the English PowerPC Classic release dated 5 August 2009. The system requirement in the supplied manual is Mac OS 8.6 or later on a PowerPC Macintosh with at least 32 MB free. It also runs in Mac OS 9.0.4. The workflow and menu reference use the supplied *CADintosh Users Guide*, *CADintosh Introduction*, and the menu resources of the Classic application. [Lemke Software’s older downloads](https://www.lemkesoft.de/produkte/cadintosh/download/alte-versionen)
 
 There's a [film of drawing a scorekeeper for a horseshoe game](https://youtu.be/b0GRqqUITPk) in it.

@@ -1,5 +1,7 @@
 # Using 3D Home Architect 1.1 and the 1994 demo (Windows 3.1, 1993)
 
+[![A summer kitchen](pictures/3d-home-architect.png)](https://youtu.be/gq0DYe_DwiY)
+
 Brøderbund published 3D Home Architect and Advanced Relational Technology wrote the program. The retail editor identifies itself as **Version 1.1, October 5, 1993**. The two-floppy distribution is dated March 1994. The separately distributed April 1994 **3D Home Architect Demo** is a self-running product presentation. The 1.1 editor can draw, save and reopen floor plans. The presentation shows those operations on screen and has no plan editor, Open dialog or save command.
 
 There's a [film of drawing a summer kitchen](https://youtu.be/gq0DYe_DwiY) in it.

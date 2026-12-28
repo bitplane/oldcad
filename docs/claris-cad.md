@@ -1,5 +1,7 @@
 # Using Claris CAD 2.0v3 (Classic Macintosh, 1991)
 
+[![A mesh screen for drying seeds](pictures/claris-cad.png)](https://youtu.be/PtBnGgVp2eU)
+
 Claris CAD is a 2D drafting program from Claris Corporation and Craig S. Young of
 Computer Aided Systems for Engineering. It combines Macintosh drawing tools with
 numeric positioning, geometric snap, scales, layers, walls, hatching and drafting

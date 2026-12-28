@@ -1,5 +1,7 @@
 # Using DeedPlot 0.53 (DOS, 1995)
 
+[![The fence of a mill yard](pictures/deedplot.png)](https://youtu.be/_H-oe-j_E8Q)
+
 DeedPlot, by David Perry Beiter (Dave Byter, CAVE Inc.), plots land descriptions from a list of directions and distances. Give it the calls in the order you would walk them. It draws the boundary, lists the station coordinates, measures how far the last station is from the start, and can estimate area after closing the traverse. It can also record a branch from a previously named station, such as a tie to another corner.
 
 This guide uses the 4 April 1995 build of `DEEDPLT0.EXE`, whose startup screen says `DPN021+0`. It runs in DOSBox-X with VGA. The February 1995 version notice calls it 0.53.

@@ -1,5 +1,7 @@
 # Using FelixCAD 5 LT Second Edition (Windows, 2011)
 
+[![A trough cover in two halves](pictures/felixcad.png)](https://youtu.be/INhLnaFK4Zw)
+
 FelixCAD 5 LT is Gräbert GmbH's Windows CAD editor, based on PowerCAD Pro 6. It draws in real-world units, with layers, blocks (called **parts**), dimensions, and model and paper space. This guide is for the English Second Edition dated April 7, 2011. It saves native FLX drawings, including during the 30-day trial, and reads AutoCAD DWG and DXF.
 
 This guide follows the installed English menu, the bundled `Fcad5LT.hlp` user's guide and command reference, and the tutorial `TUTOR\EXERC2\Tutorex.hlp`. The help also covers PowerCAD features. Its full-version markers and the Second Edition release notes take precedence over general claims in older help topics.

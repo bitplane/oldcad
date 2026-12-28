@@ -1,5 +1,7 @@
 # Using QuikGrid 3.1 (Windows 3.1, 1996) and 5.4 (Windows 95 and later, 2009)
 
+[![A clay pit with two hollows](pictures/quikgrid.png)](https://youtu.be/Cu8xkSo-8qU)
+
 John Coulthard's QuikGrid turns measured X, Y, Z points into a surface on a rectangular grid.
 You can show contours from above, inspect the surface in 3D, and export either the numerical
 grid or geometry. The measurements and the generated grid are separate. Keep the point file

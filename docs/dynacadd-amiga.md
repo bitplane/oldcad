@@ -1,5 +1,7 @@
 # Using DynaCADD 2.04 (Amiga, 1993)
 
+[![A cradle for a cream can](pictures/dynacadd-amiga.png)](https://youtu.be/dLnAq_1Qs4Y)
+
 DynaCADD is Ditek International’s drafting and 3D surface-modeling program. Its working unit is a **part** with one or more **drawing sheets**. A sheet can hold 2D drafting geometry and show the same 3D model from up to four directions. The German CRP–Koruk edition used here displays 2.04 and identifies itself as 2.04.04. Ditek’s reference credits David Fletcher with leading development and Julius Oklamcak with cross-platform development. [DynaCADD Reference Manual, credits](https://retro-commodore.eu/files/downloads/amigamanuals-xiik.net/Applications/DynaCADD%20Reference%20-%20Manual-ENG.pdf#page=2)
 
 There's a [film of drawing a cradle for a cream can](https://youtu.be/dLnAq_1Qs4Y) in it.

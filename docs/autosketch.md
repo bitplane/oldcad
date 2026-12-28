@@ -1,5 +1,7 @@
 # Using AutoSketch 5.01 (Windows 95, 1998)
 
+[![A hanging sign for a harness shop](pictures/autosketch.png)](https://youtu.be/faldx2CGGdo)
+
 AutoSketch Release 5.01 is Autodesk's 2D drafting program for Windows 95 and NT 4.0. It uses the Drafix drawing engine. Its native drawing is an **SKF** file. Even in the AutoSketch Classic screen layout, Release 5 uses the Release 5 drawing engine and provides the same commands as the Office 97 layout.
 
 The menu and procedure reference follows the bundled **AutoSketch Help**, including its command list and context help. Compatibility notes for older drawings also use Autodesk's **README.WRI**.

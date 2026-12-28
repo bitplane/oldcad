@@ -1,5 +1,7 @@
 # Using MagnifiCAD 1.2 (Amiga, 1996)
 
+[![A board for two washhouse thermometers](pictures/magnificad.png)](https://youtu.be/823IKB-b2Ns)
+
 MagnifiCAD is Anders Granli’s 2D drafting program for Amiga Workbench. Version 1.2 was released on 1 December 1996. It edits one project at a time and has tools for drafting by points, editing at three levels, and keeping reusable parts in a symbol library. The public 1.2 build can save native drawings, symbols, settings and PostScript plots. Its documented limits are five layers and 100 elements per drawing. The ARexx menu and changing the project’s file type for DXF export require the registered build. DXF import works in the public build.
 
 The command descriptions follow the supplied **MagnifiCAD Help v1.2**, **MagnifiCAD ARexx Guide v1.2**, **ReadMe.guide** and the WordWorth 5 **MagnifiCAD_Manual.txt**. The latter is a WordWorth document with a .txt extension. Its section on menus reflects an earlier layout in several places. Use the names displayed by 1.2 and the current help when they differ.

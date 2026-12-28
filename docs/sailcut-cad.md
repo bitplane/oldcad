@@ -1,5 +1,7 @@
 # Using Sailcut CAD 1.2.4 (Debian Linux i386, 2006)
 
+[![The mainsail of a pond skiff](pictures/sailcut-cad.png)](https://youtu.be/oKBjipdOUek)
+
 Sailcut CAD designs boat sails from dimensions, edge curves and a mould. It shows the assembled sail in three dimensions and opens its panels out into flat patterns for cutting. Robert Lainé devised the original Sailcut and the profile and panel algorithms. Jeremy Lainé developed the geometry library, graphics and file handling for this edition.
 
 This guide covers the English interface of Debian package 1.2.4-1. The bundled Sailcut CAD Handbook and the source for 1.2.4 supply the meaning of the controls, construction rules and older-file guidance.

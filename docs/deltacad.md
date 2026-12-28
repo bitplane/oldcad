@@ -1,5 +1,7 @@
 # Using DeltaCad 2.4 (Windows, 1997)
 
+[![A boat shuttle for a hand loom](pictures/deltacad.png)](https://youtu.be/XYRnHeteWmY)
+
 DeltaCad from Midnight Software, Inc. is a 2D drafting program for Windows 3.1 with Win32s, Windows 95 and Windows NT. This guide covers the August 1997 release. Its editable drawings are `.DC` files, its symbol libraries are `.SYM`, and it exchanges drawings using `.DXF`.
 
 The command sequences below use the menus in 2.4 and the bundled `DELTACAD.HLP`, which its README describes as the text of the printed manual except for the tutorial. The descriptions of legacy printer drivers and Windows 3.1 recovery come from the bundled documentation.

@@ -1,5 +1,7 @@
 # Using Valentina 0.3.3 (Linux, Windows and OS X, 2015)
 
+[![A cover for a sleeve board](pictures/valentina.png)](https://youtu.be/dCDoN4l6dYI)
+
 Valentina drafts flat garment patterns from measurements and geometric constructions. A pattern can be recalculated for another person or standard size if its dimensions use variables. The May 20, 2015 release was led by Roman Telezhynskyi, with Susan Spencer managing the community. These pages describe the English interface of 0.3.3. [Valentina 0.3.3 source and release files](https://github.com/dismine/valentina/tree/v0.3.3) · [April 2015 coverage of the 0.3 release](https://librearts.org/2015/04/free-garment-design-software-valentina-0-3-released/)
 
 There's a [film of drawing a cover for a sleeve board](https://youtu.be/dCDoN4l6dYI) in it.

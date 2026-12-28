@@ -1,5 +1,7 @@
 # Using SunsetCAD 1.00 (Windows 3.1, 1992)
 
+[![A drain board for a cider press](pictures/sunsetcad.png)](https://youtu.be/Tn3WsdcVh68)
+
 SunsetCAD is a 2D drafting program by Bruce Pearson of Geraldton, Western Australia. It draws in layers, shows several views of the same drawing and saves native `.SSD` files. This guide covers the 1.00 shareware build. It draws on the supplied `README.TXT`, the manual built into `SUNHELP.EXE`, and tests with the editor. The save, reopen and geometry checks included all eight drawing tools and every geometry edit. The steps for individual drawing modes and printing also use the built-in manual.
 
 There's a [film of drawing a drain board for a cider press](https://youtu.be/Tn3WsdcVh68) in it.

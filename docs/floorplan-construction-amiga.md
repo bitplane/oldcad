@@ -1,5 +1,7 @@
 # Using Floorplan Construction Set 2.0 (Amiga, 1990)
 
+[![A lending library in an old depot](pictures/floorplan-construction-amiga.png)](https://youtu.be/RRu7stanJTM)
+
 Floorplan Construction Set, also called FLO, is Jim Hennessey's monochrome floor-plan program for Gramma Software. Build a plan by drawing straight lines and copying parts from sheets of walls, windows, doors and furnishings. The parts on a sheet have drawn sizes. On the plan they become pixels, so editing a laid-out door works the same way as editing any other patch of the picture. Save IFF writes the page as a 640 × 400 Amiga ILBM picture with the extension `.FCSPic`.
 
 This is the September 1990 version. The publisher's `DataDisk NEWS` and `Update NEWS` supply the disk-installation instructions, the room list and the grid units.

@@ -1,5 +1,7 @@
 # Using PatternMaker 7.5 (Windows, 2016)
 
+[![A seed pocket for an apron](pictures/patternmaker.png)](https://youtu.be/krLrY3s0xHY)
+
 PatternMaker is a flat drafting program for sewing patterns from PatternMaker Software. It can run a designer's pattern generator, called a macro, and save the resulting full-size pieces. The higher editions can draft, grade and arrange patterns for a cutting layout. The maker dates the project to 1992. The About box dates build 7.5.2.3 to February 15, 2016, and credits Eugenie Naber, Thea Botter, Brian, Jim and Gary Pickrell, Tamara Vlasuk and Lane Holdcroft. It shows a 1994–2016 copyright. The installer includes Leena Lähteenmäki's Fitting Bodice, Basic Pants and Interchangeable Collars macros. [PatternMaker history](https://patternmaker.gitlab.io/about.html) · [Installer and manuals](https://patternmaker.gitlab.io/downloads.html)
 
 The drafting, grading and marker sections cover the registered editions and come from the built-in **Help Contents**, the edition manuals and Gary Pickrell's Macro Language manual. The 7.5 Help includes commands from every edition. [Basic Viewer](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Basic.pdf) · [Deluxe](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_DeLuxe.pdf) · [Professional](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Professional.pdf) · [Grading](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Grading.pdf) · [Marker](https://patternmaker.gitlab.io/pdfs/Manual_PMaker7_5_Marker.pdf)

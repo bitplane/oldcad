@@ -1,5 +1,7 @@
 # Using CNC-CAD-CAM Package 3 (IBM PC DOS, 1995)
 
+[![The blade of a canoe paddle](pictures/cnc-cad-cam-3.png)](https://youtu.be/OYwrYMm1Mro)
+
 Brian Pfaffl's CNC-CAD-CAM Package 3 from Northland Multisoft contains two programs. **CNC-Trailblazer** is the graphical drawing and plotting program. **CNC-Transedit** lists, identifies, edits, prints and transfers machine program files. Trailblazer uses a two-dimensional working plane. You enter construction geometry, then choose a route through its intersections. Trailblazer saves the drawing and the route together and generates a separate G-code program.
 
 These instructions use the August 1995 version 3 distribution. The supplied `README.DOC`, `VENDOR.DOC` and Transedit's F1 help supply the details of printing, transfer and the less common geometry tools.
