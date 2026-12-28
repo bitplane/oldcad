@@ -61,6 +61,8 @@ Each folder has its own README, with what is in every file:
   that differ in one size, and embroidery layouts
 - `garment-designer`: saved body measurement sets (Custom Sizes) from the Garment Designer 2.1.2 demo, which can't save
   drawings, with screenshots
+- `patternmaster-boutique`: design sheets (`.dxf`) and two PostScript print-outs from the PatternMaster Boutique 2.2 demo,
+  which can't save pattern pieces
 - `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
   with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
   placket with symbols and a dimension, with the macros that drew them.
