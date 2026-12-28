@@ -173,6 +173,9 @@ Each folder has its own README, with what is in every file:
   and groups, several scales on one sheet, and heights for shadows. With DXF and plots.
   `shedplan` is the drawing from the film: a shed in two places near a vegetable bed, with its
   shadows and hours of shade.
+- `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
+  thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
+  of materials, DXF, WMF and PostScript copies.
 - `floorplan-3d`: 57 plans from the FloorPlan 3D 7 trial for Windows, most of them differing from a
   neighbour in one thing only: walls, a room, storeys and their heights, doors, windows, roofs,
   stairs, slabs, fences. The doors, the box, the circle and the sheet are types of our own. Plans
