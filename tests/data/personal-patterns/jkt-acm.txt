@@ -1,0 +1,41 @@
+Measurements of: PLAIN A    Sex:  Group: 
+
+FRONT BODICE
+Full Length: ....... 46.037
+Width Ac Shoul: .... 37.147
+Cent Front To Wst: . 39.052
+Shoulder Slope: .... 45.402
+Shoulder Length: ... 13.017
+Body Width: ........ 53.022
+Full Body (Bust): .. 56.197
+Width Ac Chest: .... 34.607
+Front Waist ........ 40.957
+Shoulder to Apex: .. 26.352
+Center to Apex: ....  9.842
+
+   BACK BODICE
+Full Length: ....... 45.402
+Width Ac Shoul: .... 38.417
+Cent Back To Wst: .. 41.592
+Neck: .............. 16.827
+Shoulder Slope: .... 43.497
+Full Body Width: ... 51.752
+Width Ac Sh Blades:  35.877
+Back Waist: ........ 38.417
+
+SKIRT
+Cent Frnt Length: .. 76.517
+Cent Back Length: .. 77.787
+Hip Circumference: . 105.092
+
+SLEEVE
+Overarm Length:..... 58.737
+Underarm Length: ... 44.767
+Biceps Circum: ..... 35.242
+Elbow Circum: ...... 30.162
+Wrist Circum: ...... 18.732
+Bottom Circum: ..... 116.522
+
+PANTS
+Crotch Depth: ...... 29.527
+OutSeam Measure: .. 101.282
