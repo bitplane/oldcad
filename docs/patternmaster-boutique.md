@@ -833,7 +833,7 @@ unanticipated error has occured.  See Error.txt for details.".
 
 ## The full version
 
-None of this is in the demo. Sources are marked.
+None of this is in the demo.
 
 ### What it was
 
@@ -982,8 +982,6 @@ Patterns, Save Layout, Print Layout, Show Welcome Screen, Exit.
 6. Press **Calculate** for the length in inches or cm and in yards or metres. It is not updated
    when you move pieces; press it again.
 7. **File > Print Layout.** The fabric's length and width are printed on the layout.
-
-All unless marked.
 
 ### The maker's advice
 
