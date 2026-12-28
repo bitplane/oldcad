@@ -54,6 +54,9 @@ Each folder has its own README, with what is in every file:
   DXF copies, and two symbols.
 - `gfa-draft`: the front of a nest box and 9 smaller drawings from GFA-DRAFT plus 3.13 for the Atari ST, with symbols,
   a macro, plots and screen pictures.
+- `claris-cad`: a mesh screen for drying seeds and 13 smaller drawings from Claris CAD 2.0v3 for the Macintosh: lines,
+  arcs, texts, hatches, dimensions, layers, walls and symbols. Some also as MacDraw II, PICT and a table of
+  objects. `.bin` is MacBinary, which keeps both halves of a Mac file.
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
