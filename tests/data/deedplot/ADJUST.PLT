@@ -1,0 +1,24 @@
+"Data for DEEDPLT0. ver DPN021+0","A program to plat a deed.", 0 , 0 
+Originally opened 12-28-2026  01:17:16 for Sue Dough Nim.
+ 0 , 0 , 0 , 0 
+DataStructure: To, From, Direction, Distance, Data, NorthIncrement, EastInc, NorthSum, EastSum, Remark
+"00","00", 0 , 0 
+c0A t0F ë 0Workshop rectangle
+ 0 , 0 , 0 , 0 
+Start corner
+"01","00", 90 , 120 
+ c90A t120F ë 0
+ 1.460156E-06 , 120 ,-4.999995 , 120 
+East side
+"02","01", 0 , 80 
+ c0A t80F ë 0
+ 80 , 0 , 75 , 120 
+
+"03","02", 270 , 120 
+ c270A t120F ë 0
+-4.380467E-06 ,-120 , 70 ,-9.085414E-07 
+
+"04","03", 180 , 70 
+ c180A t70F ë 0
+-70 , 1.703515E-06 , 0 ,-1.136868E-13 
+

@@ -1,0 +1,7 @@
+Distance unit is Feet
+TO            NORTH         EAST
+00             0             0            Start corner
+01             1.460156E-06  120          East side
+02             80            120          
+03             79.99999      0            
+04            -7.629395E-06  1.946874E-06 

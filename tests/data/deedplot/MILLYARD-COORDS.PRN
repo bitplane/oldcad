@@ -1,0 +1,8 @@
+Distance unit is Feet
+TO            NORTH         EAST
+00             0             0            Gate post
+01             2.920312E-06  240          South fence
+02             120           240          East fence
+03             200.0002      180.0002     Stone wall
+04             200.0002      2.441406E-04 North fence
+05             1.831055E-04  2.490078E-04 Back to gate

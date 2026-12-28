@@ -1,0 +1,13 @@
+TO            FROM          DIRECTION     DISTANCE
+Azimuth, 360ø full circle
+Feet
+00            00             0             0            
+c0A t0F ë 0Workshop rectangle             Start corner
+01            00             90            120           c90A t120F ë 0
+East side
+02            01             0             80            c0A t80F ë 0
+
+03            02             270           120           c270A t120F ë 0
+
+04            03             180           80            c180A t80F ë 0
+

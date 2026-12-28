@@ -88,6 +88,7 @@ There are also manuals for these programs:
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
 - [Dizzy](https://bitplane.net/dev/python/oldcad/dizzy-road.html), DOS, for roads
+- [DeedPlot 0.53](https://bitplane.net/dev/python/oldcad/deedplot.html), DOS, for land deeds
 - [CNC-CAD-CAM 3](https://bitplane.net/dev/python/oldcad/cnc-cad-cam-3.html), DOS
 - [PC-CAD](https://bitplane.net/dev/python/oldcad/pc-cad.html), NEC PC-98, partly in Japanese. [Film](https://youtu.be/aUi49-Jnvls): a mask for darkroom test strips
 - [Aegis DRAW Plus](https://bitplane.net/dev/python/oldcad/aegis-draw-plus.html), Amiga. [Film](https://youtu.be/BjrE7y0JXPg): a wall rack for garden rakes

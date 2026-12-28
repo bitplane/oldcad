@@ -1,0 +1,15 @@
+TO            FROM          DIRECTION     DISTANCE
+Azimuth, 360ø full circle
+Feet
+00            00             0             0            
+c0A t0F ë 0Mill yard fence  Gate post
+01            00             90            240           c90A t240F ë 0
+South fence
+02            01             0             120           c0A t120F ë 0
+East fence
+03            02             323.1303      100          
+ cN 36/52/11 WA t100F ë 0   Stone wall
+04            03             270           180           c270A t180F ë 0
+North fence
+05            04             180           200           c180A t200F ë 0
+Back to gate

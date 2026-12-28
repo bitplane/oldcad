@@ -174,6 +174,8 @@ Each folder has its own README, with what is in every file:
   With a screen picture of each.
 - `dizzy-road`: a lane around a springhouse and ten smaller roads from Dizzy for DOS: points, the line of the road, its
   heights and slopes, a step, and files for two kinds of surveying instrument.
+- `deedplot`: the fence of a mill yard with and without a mistake in a distance, and five smaller plots from DeedPlot 0.53
+  for DOS: a rectangle, a branch, a gap, the same closed by the program, and two plots in one file.
 - `cnc-cad-cam-3`: the blade of a canoe paddle and five smaller drawings from CNC-CAD-CAM 3 for DOS. The `.SRC` has the
   lines and the path of the tool, `.CNC` the G-code made from it, and `.@01` and `.@02` the code of each
   tool.
