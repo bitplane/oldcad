@@ -1,0 +1,352 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$INSBASE
+ 10
+0.0000
+ 20
+0.0000
+  9
+$EXTMIN
+ 10
+0.0000
+ 20
+-0.7500
+  9
+$EXTMAX
+ 10
+4.0000
+ 20
+2.0000
+  9
+$LIMMIN
+ 10
+0.0000
+ 20
+-0.7500
+  9
+$LIMMAX
+ 10
+4.0000
+ 20
+2.0000
+  9
+$VIEWCTR
+ 10
+2.0000
+ 20
+0.6250
+  9
+$VIEWSIZE
+ 40
+4.805655
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+default
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+     1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+    64
+  3
+Solid line
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     1
+  0
+LAYER
+  2
+default
+ 70
+    64
+ 62
+     7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     1
+  0
+STYLE
+  2
+STANDARD
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+0.2
+  3
+txt
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  8
+default
+  6
+CONTINUOUS
+ 62
+     7
+  2
+MOUNTING PLATE A1
+ 70
+    64
+ 10
+0.0
+ 20
+0.0
+  0
+LINE
+  8
+default
+ 10
+-2.0000
+ 20
+1.3750
+ 11
+-2.0000
+ 21
+-0.6250
+  0
+LINE
+  8
+default
+ 10
+2.0000
+ 20
+1.3750
+ 11
+2.0000
+ 21
+-0.6250
+  0
+LINE
+  8
+default
+ 10
+-2.0000
+ 20
+1.3750
+ 11
+2.0000
+ 21
+1.3750
+  0
+LINE
+  8
+default
+ 10
+-2.0000
+ 20
+-0.6250
+ 11
+2.0000
+ 21
+-0.6250
+  0
+CIRCLE
+  8
+default
+ 10
+-1.3750
+ 20
+-0.1250
+ 40
+0.2500
+  0
+CIRCLE
+  8
+default
+ 10
+1.1250
+ 20
+0.6250
+ 40
+0.3750
+  0
+SOLID
+  8
+default
+ 10
+-1.8150
+ 20
+-1.2194
+ 11
+-1.8150
+ 21
+-1.2805
+ 12
+-2.0000
+ 22
+-1.2500
+ 13
+-2.0000
+ 23
+-1.2500
+  0
+SOLID
+  8
+default
+ 10
+1.8150
+ 20
+-1.2805
+ 11
+1.8150
+ 21
+-1.2194
+ 12
+2.0000
+ 22
+-1.2500
+ 13
+2.0000
+ 23
+-1.2500
+  0
+LINE
+  8
+default
+ 10
+-2.0000
+ 20
+-1.2500
+ 11
+-0.2300
+ 21
+-1.2500
+  0
+LINE
+  8
+default
+ 10
+0.2300
+ 20
+-1.2500
+ 11
+2.0000
+ 21
+-1.2500
+  0
+TEXT
+  8
+default
+ 10
+-0.1674
+ 20
+-1.3144
+ 40
+0.1263
+  1
+4.00
+  0
+LINE
+  8
+default
+ 10
+-2.0000
+ 20
+-1.3750
+ 11
+-2.0000
+ 21
+-0.6875
+  0
+LINE
+  8
+default
+ 10
+2.0000
+ 20
+-1.3750
+ 11
+2.0000
+ 21
+-0.6875
+  0
+ENDBLK
+  8
+default
+  6
+CONTINUOUS
+ 62
+     7
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+INSERT
+  8
+default
+  2
+MOUNTING PLATE A1
+ 10
+2.0000
+ 20
+0.6250
+  0
+ENDSEC
+  0
+EOF

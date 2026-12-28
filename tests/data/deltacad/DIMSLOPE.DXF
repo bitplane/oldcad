@@ -1,0 +1,228 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$INSBASE
+ 10
+0.0000
+ 20
+0.0000
+  9
+$EXTMIN
+ 10
+-0.7531
+ 20
+0.0541
+  9
+$EXTMAX
+ 10
+2.9688
+ 20
+3.1037
+  9
+$LIMMIN
+ 10
+-0.7531
+ 20
+0.0541
+  9
+$LIMMAX
+ 10
+2.9688
+ 20
+3.1037
+  9
+$VIEWCTR
+ 10
+1.1078
+ 20
+1.5789
+  9
+$VIEWSIZE
+ 40
+3.278370
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+default
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+ 70
+     1
+  0
+LAYER
+  2
+default
+ 70
+    64
+ 62
+     7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     1
+  0
+STYLE
+  2
+STANDARD
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+0.2
+  3
+txt
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+SOLID
+  8
+default
+ 10
+-0.5466
+ 20
+1.3144
+ 11
+-0.5145
+ 21
+1.2631
+ 12
+-0.6907
+ 22
+1.1964
+ 13
+-0.6907
+ 23
+1.1964
+  0
+SOLID
+  8
+default
+ 10
+2.2811
+ 20
+2.8774
+ 11
+2.2490
+ 21
+2.9287
+ 12
+2.4252
+ 22
+2.9955
+ 13
+2.4252
+ 23
+2.9955
+  0
+TEXT
+  8
+default
+ 10
+1.8352
+ 20
+2.6856
+ 40
+0.1263
+  1
+3.60
+  0
+LINE
+  8
+default
+ 10
+-0.7531
+ 20
+1.3046
+ 11
+-0.0312
+ 21
+0.0541
+  0
+LINE
+  8
+default
+ 10
+2.3628
+ 20
+3.1037
+ 11
+2.9688
+ 21
+2.0541
+  0
+LINE
+  8
+default
+ 10
+-0.6907
+ 20
+1.1964
+ 11
+1.8016
+ 21
+2.6355
+  0
+LINE
+  8
+default
+ 10
+2.1984
+ 20
+2.8645
+ 11
+2.4252
+ 21
+2.9955
+  0
+ENDSEC
+  0
+EOF

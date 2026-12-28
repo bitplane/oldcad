@@ -112,6 +112,7 @@ There are also manuals for these programs:
 - [Visual CADD](https://bitplane.net/dev/python/oldcad/visual-cadd.html), Windows. [Film](https://youtu.be/Nil2WGIDmaE): a dial for a grain mill
 - [EasyCab Pro](https://bitplane.net/dev/python/oldcad/easycab.html), Windows. [Film](https://youtu.be/MC-8ruc8kis): two cabinets under a packing counter
 - [Thinking2D](https://bitplane.net/dev/python/oldcad/thinking2d.html), Windows. [Film](https://youtu.be/pawX_s_XZ5s): a pierced tin panel for a pie safe
+- [DeltaCad](https://bitplane.net/dev/python/oldcad/deltacad.html), Windows
 - [CAD Vantage](https://bitplane.net/dev/python/oldcad/cad-vantage.html), Windows 3.1. [Film](https://youtu.be/XdqcH1w8A2Q): a pocket compass
 - [Home Plan Pro](https://bitplane.net/dev/python/oldcad/home-plan-pro.html), Windows. [Film](https://youtu.be/2ZYfomkj8w0): a small cabin
 - [DesignCAD 3D MAX](https://bitplane.net/dev/python/oldcad/designcad.html), Windows. [Film](https://youtu.be/VlkwYFlq0cM): a light tower
