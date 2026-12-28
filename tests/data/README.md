@@ -94,6 +94,7 @@ Each folder has its own README, with what is in every file:
 - `arcon`: a bakery with a flat above it, a cottage and 15 smaller drawings of walls, storeys, stairs,
   roofs and dormers with known sizes, from ArCon+ 5.04 for Windows. With DXF and HPGL plans, VRML for
   those that are all our own, and its text formats PCF and MB Exchange for the bakery.
+  `fine` has 20 more that differ in one thing: cutouts, windows, solar panels, a saved view, a lamp.
 - `draftchoice`: a covered wagon, a garden shed, a test sheet and 27 smaller drawings, from
   DraftChoice 2.15a for DOS. With PIC, WPG and VALUE exports, and HPGL and PostScript plots.
 - `protocad-3d`: chess pieces on a board and 13 smaller drawings of solids, surfaces, holes and
@@ -164,6 +165,7 @@ Each folder has its own README, with what is in every file:
   stairs, slabs, fences. The doors, the box, the circle and the sheet are types of our own. Plans
   with the maker's furniture and doors in them are left out. The edges of a slab, a balcony or a
   deck are stored as walls 2438.4 high, and only the kind of their type tells them apart.
+  `fine` has 13 more: wall finishes, roofs, the lens of a saved view, a lot, and a box moved and turned.
 - `printcadd-3d`: 27 drawings from PrintCADD 3-D 1.09 for DOS: faces with and without holes,
   thickness, turned shapes, patterns, line styles, layers, lettering and four windows. `OVEN` and
   `OVENLOW` are from the film, a round brick oven with a high and a low door.

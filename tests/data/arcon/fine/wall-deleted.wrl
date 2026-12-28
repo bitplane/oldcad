@@ -1,0 +1,143 @@
+#VRML V2.0 utf8
+
+#Created by mb Software AG
+#http://www.mb-Software.de
+
+Transform
+{children
+[WorldInfo
+{info
+"(C)opyright MB-KL-1998"
+title "wall-deleted.wrl"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 0 1 0 2.67795
+position 8.16497 10.16497 -16.32993
+description "Start"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 0 1 0 0
+position 0 0 31.4
+description "Vorne"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 0 1 0 1.5708
+position 31.4 0 0
+description "Rechts"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 0 1 0 3.14159
+position 0 0 -31.4
+description "Hinten"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 0 1 0 4.71239
+position -31.4 0 0
+description "Links"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 1 0 0 4.71239
+position 0 31.4 0
+description "Oben"
+}
+Viewpoint
+{fieldOfView 0.09992
+jump TRUE
+orientation 1 0 0 1.5708
+position 0 -31.4 0
+description "Unten"
+}
+NavigationInfo
+{avatarSize
+[0.05,1.6,0.35]
+headlight TRUE
+speed 1
+type
+["WALK",
+"ANY"]
+visibilityLimit 0
+}
+Background
+{groundAngle
+[0,1.5708]
+groundColor
+[0.07636 0.76361 0.07636,0.05091 0.50907 0.05091,0.02545 0.25454 0.02545]
+skyAngle
+[1.5708,3.14159]
+skyColor
+[0.07636 0.76361 0.76361,0.05091 0.50907 0.50907,0.02545 0.25454 0.25454]
+}
+DEF GlobalAmbientLight DirectionalLight
+{ambientIntensity 0.5
+color 1 1 1
+direction 0 -1 -1
+intensity 0
+on TRUE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction 0 0 -1
+intensity 0
+on FALSE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction -1 0 0
+intensity 0
+on FALSE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction 0 0 1
+intensity 0
+on FALSE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction 1 0 0
+intensity 0
+on FALSE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction 0 -1 0
+intensity 0
+on FALSE
+}
+DirectionalLight
+{ambientIntensity 0
+color 0 0 0
+direction 0 1 0
+intensity 0
+on FALSE
+}
+Collision
+{collide TRUE
+children
+[
+]
+}
+]
+}
+
+#VRML-Generator by mb Software AG
+
+#(C)opyright 1998 MB-KL
+
