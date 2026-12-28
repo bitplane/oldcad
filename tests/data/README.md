@@ -145,6 +145,8 @@ Each folder has its own README, with what is in every file:
   a sheet layout, libraries, a hatch tile and screen pictures.
 - `magnificad`: a board for two washhouse thermometers and smaller drawings from MagnifiCAD 1.2 for the Amiga: a line, a
   point, hatched shapes, a group, layers, a symbol, a text, settings and a PostScript plot.
+- `floorplan-construction-amiga`: a lending library in an old depot, a study, wall corners and grid pages from Floorplan
+  Construction Set 2.0 for the Amiga. Its plans are pictures, 640 by 400 in one colour.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
