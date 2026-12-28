@@ -60,6 +60,9 @@ Each folder has its own README, with what is in every file:
   DXF copies, and two symbols.
 - `gfa-draft`: the front of a nest box and 9 smaller drawings from GFA-DRAFT plus 3.13 for the Atari ST, with symbols,
   a macro, plots and screen pictures.
+- `cadintosh-classic`: a scorekeeper for a horseshoe game and 11 smaller drawings from CADintosh 6.1.1 for the Classic Mac
+  OS: lines, arcs, areas, texts, title fields, a symbol with its library, reports, and DXF, IGES,
+  PICT and HPGL copies. The files with their Mac parts are in `appledouble`.
 - `claris-cad`: a mesh screen for drying seeds and 13 smaller drawings from Claris CAD 2.0v3 for the Macintosh: lines,
   arcs, texts, hatches, dimensions, layers, walls and symbols. Some also as MacDraw II, PICT and a table of
   objects. `.bin` is MacBinary, which keeps both halves of a Mac file.
