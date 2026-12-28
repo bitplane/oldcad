@@ -3,6 +3,9 @@
 These were all drawn for these tests, in X-CAD 2000 on an emulated Amiga. `xcad/commands`
 has the commands that drew them.
 
+- `dynamiccad`: a faceplate for a letter box and 17 smaller drawings from DynamicCAD for the Amiga. The `.drw` has the
+  shapes and the `.dbm` beside it the settings, both as text. `.pic` is the screen as an IFF picture, and
+  `.net` the list of connections from the two circuits.
 - `xcad/*.xdr`: the drawings, as X-CAD saved them.
 - `xcad/plain`: some of them again, saved with `nographics`, so without strokes.
 - `xcad/printed`: what X-CAD prints for each one on an Epson printer, at 72 dots to the
