@@ -1,0 +1,6 @@
+MACRO BracketBlank
+BOX 1,1 9,5
+CIRR .3 2,2 8,2;
+DIMH 1,1 9,1 5,.5;
+ZEXT
+ENDM

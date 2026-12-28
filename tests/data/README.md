@@ -80,6 +80,9 @@ Each folder has its own README, with what is in every file:
   (`.jca`), hatch tiles (`.jch`), multiple lines (`.jcm`) and some DXF. A picture shows each one opened again.
 - `sunsetcad`: the drain board of a cider press and 35 smaller drawings from SunsetCAD 1.00 for Windows 3.1: every drawing
   tool, most edits, layers, copies in rows and rings, and paper sizes. A picture shows each one opened again.
+- `easycad`: a cistern gasket and 13 smaller drawings from EasyCAD 4.50 for Windows 3.1: holes in rows, rounded and cut
+  corners, curves, fills, symbols and parts. Some also as DXF, WMF and PostScript. `replay` has the commands
+  that draw them.
 - `cad-vantage`: a pocket compass and 25 smaller drawings, from CAD Vantage 1.00 for Windows 3.1.
 - `pc-draft-cad`: a blacksmith's workshop and 13 smaller drawings, from PC-Draft-CAD 3.06g for
   DOS. With libraries, and CAV exports, which lose some of the drawing.

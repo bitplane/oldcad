@@ -1,0 +1,5 @@
+COLOR 1
+SETSTYLE Solid Line
+BOX 1,1 9,5
+CIRR .5 3,3 7,3;
+ZEXT
