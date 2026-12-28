@@ -147,6 +147,8 @@ Each folder has its own README, with what is in every file:
   point, hatched shapes, a group, layers, a symbol, a text, settings and a PostScript plot.
 - `floorplan-construction-amiga`: a lending library in an old depot, a study, wall corners and grid pages from Floorplan
   Construction Set 2.0 for the Amiga. Its plans are pictures, 640 by 400 in one colour.
+- `polywog`: a wire cloche for a seed bed, a cube, a triangle and lists of objects from PolyWog 1.94 for the Amiga, as
+  NFF, VideoScape GEO, PLG, Slim and POV-Ray.
 - `introcad`: the plan of a bedroom, the first try that didn't fit, a birdhouse, 17 smaller drawings
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
