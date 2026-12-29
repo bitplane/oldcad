@@ -100,6 +100,7 @@ Each folder has its own README, with what is in every file:
 - `cpc-3d-mini-painter`: solids (`.3D`) and a screen picture from 3D Mini-Painter
 - `cpc-model-universe`: wire-frame models and a plot listing from Model Universe
 - `cpc-cad-3d`: wire-frame bodies (pairs of `.BIN`), a screen and a printout from CAD 3D
+- `cpc-volumes`: screen pictures from Volumes
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.

@@ -135,6 +135,7 @@ There are also manuals for these programs:
 - [3D Mini-Painter](https://bitplane.net/dev/python/oldcad/cpc-3d-mini-painter.html), Amstrad CPC, in German
 - [Model Universe](https://bitplane.net/dev/python/oldcad/cpc-model-universe.html), Amstrad CPC
 - [CAD 3D by DIMensionNEW](https://bitplane.net/dev/python/oldcad/cpc-cad-3d.html), Amstrad CPC, in Spanish
+- [Volumes](https://bitplane.net/dev/python/oldcad/cpc-volumes.html), Amstrad CPC 464, in French
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum
