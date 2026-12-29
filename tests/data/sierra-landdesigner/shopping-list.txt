@@ -1,0 +1,6 @@
+Name	Size	Quantity	Unit Price	Notes
+Structures
+Pool	19.997mw. x 7.62 cmh. x 15.331md.	1044.48 sq. ft.	$35.00		
+
+
+NOTE: This spreadsheet does not contain any formulas for SubTotal and Total.
