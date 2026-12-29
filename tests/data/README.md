@@ -94,6 +94,7 @@ Each folder has its own README, with what is in every file:
 - `first-cadd-atari`: drawings (`.DWG`), components and ASCII exports from First CADD 1.0
 - `arcade-atari`: layers (`.BID`) and a drawing (`.ZNG`) from ARCADE 1.2
 - `master-cad`: drawings (`.OBJ`), a print file and an HP-GL plot from Master CAD 1.00
+- `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
