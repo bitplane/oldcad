@@ -316,6 +316,7 @@ Each folder has its own README, with what is in every file:
 - `tigercad`: drawings (`.tgc`) and DXF exports from TigerCad 1.004
 - `active-dimensions-3`: outlines (`.ad3`) from Active Dimensions 3
 - `archicad-5-demo`: DXF, DWG and BMP files to open in the ArchiCAD 5.0 demo
+- `archicad-6-demo`: DXF and DWG files to open in the ArchiCAD 6.0 demo
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
