@@ -12,6 +12,7 @@ Each object is two files, NAME.DT1 (edges) and NAME.DT2 (points). Units are the 
 | BOXRT | BOX1 turned 10 degrees about the Z axis with `rotat` > `ax oz`. Coordinates are no longer whole numbers. Pair with BOX1. | BOXRT-reopened.png |
 | BOXEL | BOX1 stretched along X by 1.44 with `elast` > `ax ox` (two steps of 1.2): X -51.84..48.96. A different size; pair with BOX1. | BOXEL-reopened.png |
 | CUBE | A cube, X, Y and Z -30..30, made as in the guide's first drawing. 8 points, 12 edges. | CUBE-reopened.png |
+| BIRDBATH | The drawing of the film, 111 points, 174 edges. A birdbath: a six-point profile (X, Z: 60,80; 50,60; 20,50; 10,30; 10,-30; 30,-60) turned about Z with `revol`, 12 steps, 360 degrees (78 points: the 13th profile lies on the first); the water, an `ellip` in the top view with radii 50 and 50 at Z 70 (25 points); a slab, a `recta` X and Y -40..40 at Z -60 raised to Z -80 with `eleva` (8 points). Saved with the observer's vertical angle at 65. | BIRDBATH-reopened.png: loaded after a restart. BIRDBATH-full-screen.png: `G.ecr` after two zoom steps, as at the end of the film |
 
 All five new pictures were taken after loading the file in a freshly started program.
 
