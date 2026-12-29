@@ -156,6 +156,7 @@ There are also manuals for these programs:
 - [Technobox CAD4 bhv Edition 4.1](https://bitplane.net/dev/python/oldcad/technobox-cad4-win.html), Windows 3.1, in German
 - [EPANET 2.00.12](https://bitplane.net/dev/python/oldcad/epanet-2.html), Windows
 - [SolveSpace 2.0](https://bitplane.net/dev/python/oldcad/solvespace-2.html), Windows
+- [Easymodel 2.1](https://bitplane.net/dev/python/oldcad/easymodel.html), Windows
 - [3D Home Architect 1.1](https://bitplane.net/dev/python/oldcad/3d-home-architect.html), Windows 3.1. [Film](https://youtu.be/gq0DYe_DwiY): a summer kitchen
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
