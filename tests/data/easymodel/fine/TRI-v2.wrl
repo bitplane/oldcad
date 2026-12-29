@@ -1,0 +1,45 @@
+#VRML V2.0 utf8
+# 
+# This world is designed by Easymodel
+# Mailto :jthesing@hotmail.co,
+ 
+Viewpoint { 
+        position 100 -100 800
+        orientation 100 0 0 0
+        description "The watcher"
+        } 
+DEF _0 NavigationInfo {
+headlight   TRUE 
+speed   1
+}
+Transform {
+        children [
+                Shape {
+                        geometry IndexedFaceSet {
+                                coord DEF VRMLworldCoords Coordinate {
+                                        point   [
+ 0.000  0.000  370.000 ,
+ 100.000  0.000  370.000 ,
+ 0.000  -80.000  370.000 
+]
+ }  
+} } ] }
+   Transform {
+        children [
+                Shape {
+                        appearance   Appearance {
+                                material            
+                                        DEF body_1 Material {
+         diffuseColor 1.0000 0.0000 0.0000 
+                                                specularColor   0 0 0
+                                                emissiveColor   0 0 0
+                                                shininess   0
+                                                transparency   0
+                                        } 
+} 
+} 
+DEF VRMLworldTriset IndexedFaceSet {
+   coord USE VRMLworldCoords    
+coordIndex   [       
+ 2 ,1 ,0, -1]
+  } ] }

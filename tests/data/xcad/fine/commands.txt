@@ -1,0 +1,144 @@
+# each drawing: close drawing quit, define sheet iso a4 (unless given), these lines, save drawing name NAME
+== line01
+draw line:x 20 50 x 100 50 
+== line02
+draw line:x 20 50 x 120 50 
+== line03
+draw line:x 20 50 x 100 110 
+== lines2
+draw line:x 20 50 x 100 50 :x 20 80 x 100 80 
+== layer5
+draw line layer 5:x 20 50 x 100 50 
+== colred
+select laycolour colour 2 layer 0
+draw line:x 20 50 x 100 50 
+== colblue
+select laycolour colour 3 layer 0
+draw line:x 20 50 x 100 50 
+== style3
+draw line font style 3:x 20 50 x 100 50 
+== weight3
+draw line font weight 3:x 20 50 x 100 50 
+== width4
+draw line font width 4:x 20 50 x 100 50 
+== width4f
+draw line font width 4 filled:x 20 50 x 100 50 
+== dash52
+draw line font spacing 5,2:x 20 50 x 100 50 
+== string
+draw string:x 20 50 x 60 100 x 100 50 
+== strclose
+draw string closed:x 20 50 x 60 100 x 100 50 
+== rect
+draw line rectangle:x 20 50 x 100 90 
+== polygon
+draw polygon:x 20 50 x 100 50 x 100 90 
+== polyhole
+draw polygon:x 20 50 x 100 50 x 100 100 x 20 100 :x 40 60 x 80 60 x 80 90 x 40 90 
+== spline
+draw spline:x 20 50 x 40 90 x 60 50 x 80 90 
+== splclose
+draw spline closed:x 20 50 x 40 90 x 60 50 x 80 90 
+== circle25
+draw circle radius 25:x 100 100 
+== circle40
+draw circle radius 40:x 100 100 
+== arc90
+draw arc radius 25 startang 0 endang 90:x 100 100 
+== arc270
+draw arc radius 25 startang 90 endang 0:x 100 100 
+== ellipse
+draw ellipse majordiam 80 minordiam 40:x 100 100 
+== ellrot
+draw ellipse majordiam 80 minordiam 40 rotate 30:x 100 100 
+== ellpart
+draw ellipse majordiam 80 minordiam 40 startang 0 endang 90:x 100 100 
+== fillet
+draw line:x 20 50 x 100 50 :x 20 50 x 20 110 
+draw fillet radius 20:x 70 50 x 20 90 
+== cpoint
+draw cpoint:x 100 100 
+== arrow
+draw arrow arrowhead filled ext:x 20 50 x 100 50 
+== hatch45
+draw xhatch distance 5 angle 45:x 20 50 x 100 50 x 100 100 x 20 100 
+== hatch135
+draw xhatch distance 5 angle 135:x 20 50 x 100 50 x 100 100 x 20 100 
+== textab
+draw text text "AB":x 100 100 
+== textcd
+draw text text "CD":x 100 100 
+== textht10
+draw text parameters height 10 text "AB":x 100 100 
+== textwid9
+draw text parameters width 9 text "AB":x 100 100 
+== textang
+draw text parameters angle 30 text "AB":x 100 100 
+== textslnt
+draw text parameters slant 20 text "AB":x 100 100 
+== textctr
+draw text parameters justify centre text "AB":x 100 100 
+== textrt
+draw text parameters justify right text "AB":x 100 100 
+== textpen1
+draw text parameters font style 1 text "AB":x 100 100 
+== text2ln
+draw text text "AB
+CD":x 100 100 
+== label
+draw label arrow filled text Hole:x 50 50 x 80 80 x 100 80 
+== dimhor
+draw dimension type horizontal:x 20 50 x 100 50 x 60 70 
+== dimhor0
+draw dimension type horizontal dimparams text precision 0:x 20 50 x 100 50 x 60 70 
+== dimver
+draw dimension type vertical:x 20 50 x 20 100 x 40 75 
+== dimlin
+draw dimension type linear:x 20 50 x 80 130 x 40 100 
+== dimdia
+draw circle radius 25:x 100 100 
+draw dimension type diametric:x 125 100 x 150 130 
+== dimrad
+draw circle radius 25:x 100 100 
+draw dimension type radial:x 125 100 x 150 130 
+== symdef
+draw circle radius 10:x 30 100 
+draw line:x 30 100 x 50 120 
+define symbol name symbols:mark :x 40 100 x 50 120 :x 30 100 
+== sym1
+draw symbol name symbols:mark :x 100 100 
+== symsc2
+draw symbol name symbols:mark parameters scale 2 :x 100 100 
+== symang45
+draw symbol name symbols:mark parameters angle 45 :x 100 100 
+== symmirx
+draw symbol name symbols:mark parameters mirrorx :x 100 100 
+== vport
+define viewport name PLAN scale 10 units metres:x 20 20 x 120 90 
+select viewport viewport PLAN
+draw line:x 0 0 x 0.5 0.5 
+== sheeta3
+define sheet iso a3
+draw line:x 20 50 x 100 50 
+== uinch
+define sheet custom width 11 height 8 units inches
+draw line:x 1 2 x 5 2 
+== umetre
+define sheet custom width 11 height 8 units metres
+draw line:x 1 2 x 5 2 
+== lname
+define layer name WALLS active 5
+draw line layer 5:x 20 50 x 100 50 
+== loff
+draw line layer 5:x 20 50 x 100 50 :x 20 80 x 100 80 
+echo layer excluding 5
+== deleted
+draw line:x 20 50 x 100 50 :x 20 80 x 100 80 
+delete entity:x 60 80 
+== empty
+== grid10
+select grid size 10
+draw line:x 20 50 x 100 50 
+== fillet2
+draw line:x 20 50 x 100 50 :x 20 50 x 20 110 
+draw fillet radius 20:x 20 90 x 70 50 

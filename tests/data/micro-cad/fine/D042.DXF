@@ -1,0 +1,858 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$INSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$EXTMIN
+ 10
+-102.0
+ 20
+-50.0
+ 30
+0.0
+  9
+$EXTMAX
+ 10
+98.0
+ 20
+50.0
+ 30
+0.0
+  9
+$LIMMIN
+ 10
+-102.0
+ 20
+-50.0
+  9
+$LIMMAX
+ 10
+98.0
+ 20
+50.0
+  9
+$ORTHOMODE
+ 70
+     0
+  9
+$REGENMODE
+ 70
+     0
+  9
+$FILLMODE
+ 70
+     1
+  9
+$QTEXTMODE
+ 70
+     0
+  9
+$MIRRTEXT
+ 70
+     0
+  9
+$DRAGMODE
+ 70
+     2
+  9
+$LTSCALE
+ 40
+1.0
+  9
+$OSMODE
+ 70
+     0
+  9
+$ATTMODE
+ 70
+     1
+  9
+$TEXTSIZE
+ 40
+7.0
+  9
+$TRACEWID
+ 40
+1.0
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+COLOR2
+  9
+$CELTYPE
+  6
+BYLAYER
+  9
+$CECOLOR
+ 62
+   256
+  9
+$LUNITS
+ 70
+     2
+  9
+$LUPREC
+ 70
+     1
+  9
+$AXISMODE
+ 70
+     0
+  9
+$AXISUNIT
+ 10
+0.0
+ 20
+0.0
+  9
+$GRIDMODE
+ 70
+     0
+  9
+$GRIDUNIT
+ 10
+10.0
+ 20
+10.0
+  9
+$SKETCHINC
+ 40
+1.0
+  9
+$FILLETRAD
+ 40
+0.0
+  9
+$AUNITS
+ 70
+     0
+  9
+$AUPREC
+ 70
+     0
+  9
+$ELEVATION
+ 40
+0.0
+  9
+$THICKNESS
+ 40
+0.0
+  9
+$LIMCHECK
+ 70
+     0
+  9
+$BLIPMODE
+ 70
+     0
+  9
+$CHAMFERA
+ 40
+0.0
+  9
+$CHAMFERB
+ 40
+0.0
+  9
+$SKPOLY
+ 70
+     0
+  9
+$TDCREATE
+ 40
+2526940.8895264
+  9
+$TDUPDATE
+ 40
+2526940.8895264
+  9
+$TDINDWG
+ 40
+0.0
+  9
+$TDUSRTIMER
+ 40
+0.0
+  9
+$USRTIMER
+ 70
+     0
+  9
+$ANGBASE
+ 50
+0.0
+  9
+$ANGDIR
+ 70
+     0
+  9
+$PDMODE
+ 70
+     1
+  9
+$PDSIZE
+ 40
+1.0
+  9
+$PLINEWID
+ 40
+1.0
+  9
+$COORDS
+ 70
+     1
+  9
+$SPLFRAME
+ 70
+     0
+  9
+$SPLINETYPE
+ 70
+     6
+  9
+$SPLINESEGS
+ 70
+     8
+  9
+$ATTDIA
+ 70
+     0
+  9
+$ATTREQ
+ 70
+     1
+  9
+$HANDLING
+ 70
+     0
+  9
+$HANDSEED
+  5
+0
+  9
+$SURFTAB1
+ 70
+     6
+  9
+$SURFTAB2
+ 70
+     6
+  9
+$SURFTYPE
+ 70
+     6
+  9
+$SURFU
+ 70
+     6
+  9
+$SURFV
+ 70
+     6
+  9
+$UCSNAME
+  2
+
+  9
+$UCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$PUCSNAME
+  2
+
+  9
+$PUCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$USERI1
+ 70
+     0
+  9
+$USERI2
+ 70
+     0
+  9
+$USERI3
+ 70
+     0
+  9
+$USERI4
+ 70
+     0
+  9
+$USERI5
+ 70
+     0
+  9
+$USERR1
+ 40
+0.0
+  9
+$USERR2
+ 40
+0.0
+  9
+$USERR3
+ 40
+0.0
+  9
+$USERR4
+ 40
+0.0
+  9
+$USERR5
+ 40
+0.0
+  9
+$WORLDVIEW
+ 70
+     1
+  9
+$SHADEDGE
+ 70
+     3
+  9
+$SHADEDIF
+ 70
+    70
+  9
+$TILEMODE
+ 70
+     1
+  9
+$MAXACTVP
+ 70
+     0
+  9
+$PINSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMCHECK
+ 70
+     0
+  9
+$PEXTMIN
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PEXTMAX
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMMIN
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMMAX
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UNITMODE
+ 70
+     0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+ 70
+     9
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+     0
+  3
+solid line
+ 72
+    65
+ 73
+     0
+  0
+LTYPE
+  2
+DASHED
+ 70
+     0
+  3
+dashed line
+ 72
+    65
+ 73
+     2
+ 40
+12.0
+ 49
+8.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+HIDDEN
+ 70
+     0
+  3
+hidden line
+ 72
+    65
+ 73
+     2
+ 40
+6.0
+ 49
+4.0
+ 49
+-2.0
+  0
+LTYPE
+  2
+CENTER
+ 70
+     0
+  3
+center line
+ 72
+    65
+ 73
+     4
+ 40
+32.0
+ 49
+20.0
+ 49
+-4.0
+ 49
+4.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+PHANTOM
+ 70
+     0
+  3
+phantom line
+ 72
+    65
+ 73
+     6
+ 40
+40.0
+ 49
+20.0
+ 49
+-4.0
+ 49
+4.0
+ 49
+-4.0
+ 49
+4.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+DOT
+ 70
+     0
+  3
+dotted line
+ 72
+    65
+ 73
+     2
+ 40
+5.0
+ 49
+1.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+DASHDOT
+ 70
+     0
+  3
+dash-dot line
+ 72
+    65
+ 73
+     4
+ 40
+17.0
+ 49
+8.0
+ 49
+-4.0
+ 49
+1.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+BORDER
+ 70
+     0
+  3
+border line
+ 72
+    65
+ 73
+     6
+ 40
+29.0
+ 49
+8.0
+ 49
+-4.0
+ 49
+8.0
+ 49
+-4.0
+ 49
+1.0
+ 49
+-4.0
+  0
+LTYPE
+  2
+DIVIDE
+ 70
+     0
+  3
+divide line
+ 72
+    65
+ 73
+     6
+ 40
+22.0
+ 49
+8.0
+ 49
+-4.0
+ 49
+1.0
+ 49
+-4.0
+ 49
+1.0
+ 49
+-4.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     4
+  0
+LAYER
+  2
+COLOR1
+ 70
+     0
+ 62
+     5
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+COLOR2
+ 70
+    64
+ 62
+     3
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+COLOR3
+ 70
+     0
+ 62
+     1
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+COLOR4
+ 70
+     0
+ 62
+     7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     1
+  0
+STYLE
+  2
+STANDARD
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+7.0
+  3
+txt
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  8
+COLOR2
+ 10
+-102.0
+ 20
+50.0
+ 30
+0.0
+ 11
+98.0
+ 21
+50.0
+ 31
+0.0
+  0
+LINE
+  8
+COLOR2
+ 10
+98.0
+ 20
+50.0
+ 30
+0.0
+ 11
+98.0
+ 21
+-50.0
+ 31
+0.0
+  0
+LINE
+  8
+COLOR2
+ 10
+-102.0
+ 20
+-50.0
+ 30
+0.0
+ 11
+98.0
+ 21
+-50.0
+ 31
+0.0
+  0
+LINE
+  8
+COLOR2
+ 10
+-102.0
+ 20
+50.0
+ 30
+0.0
+ 11
+-102.0
+ 21
+-50.0
+ 31
+0.0
+  0
+TEXT
+  8
+COLOR2
+ 10
+-152.0
+ 20
+-5.0
+ 30
+0.0
+ 40
+7.0
+  1
+6 1/4
+  0
+TEXT
+  8
+COLOR2
+ 10
+-32.0
+ 20
+55.0
+ 30
+0.0
+ 40
+7.0
+  1
+12 1/2
+  0
+ENDSEC
+  0
+EOF

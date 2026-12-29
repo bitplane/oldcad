@@ -1,0 +1,36 @@
+#VRML V1.0 ascii
+Separator {
+    ShapeHints {
+	vertexOrdering	CLOCKWISE
+	shapeType	SOLID
+	faceType	CONVEX 
+    } 
+  PerspectiveCamera
+  {
+  position  100  -100  800
+  orientation  100 0 0 0 
+  }
+PointLight {
+     on         TRUE 
+     intensity  1
+     color  1.00 1.00 1.00
+     location  100.00 0.00 900.00
+}
+ 	DEF object0 Separator {
+Material {
+         diffuseColor 1.0000 0.0000 0.0000 
+     }
+ 	Coordinate3 {
+  		point	[ 
+ 0.0000  0.0000  370.0000 ,
+ 100.0000  0.0000  370.0000 ,
+ 0.0000  -80.0000  370.0000 ,
+]
+ }  
+		IndexedFaceSet {
+		    coordIndex	[
+ 0 ,1 ,2, -1 ,
+]
+ }  
+}
+  		} 
