@@ -200,6 +200,7 @@ Each folder has its own README, with what is in every file:
 - `keycad`: drawings (`.KCF`), a symbol library and one drawing in every export format from Key CAD Complete 6.0
 - `terrainmap`: triangle models, height grids and contours from TerrainMap 2.0, with the points they were made from
 - `micro-cad`: diagrams (`DIAGRAM#.nnn`) and their DXF exports from MicroCAD 2.0
+- `turbodraw`: drawings (`.DRW`), a symbol library and plots from TurboDraw
 - `generic-cadd`: a drill jig in every format, and 25 smaller drawings, from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
