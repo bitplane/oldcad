@@ -105,3 +105,5 @@ The native drawing reopened at the origin in a fresh retail session. The table l
 | `PULLJIG.PRF` | Epson 8-pin high-resolution ESC/P print stream. | Rendered ESC/P |
 | `PULLJIG.DEV` | PostScript device stream with page advance. | Rendered PostScript |
 | `PULLJIG.EPS` | The same strokes as an encapsulated PostScript graphic, with a bounding box in points. | Rendered EPS |
+
+`objects/` has one small drawing for each kind of object and edit, and one drawing in every format the retail program writes.
