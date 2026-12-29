@@ -50,6 +50,7 @@ was used to check how it treats files like them.
 Each folder has its own README, with what is in every file:
 
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
+- `felixcad-31b`: drawings (`.FLX` 3.0 and 2.1) with DXF and DWG exports from FelixCAD 3.1b
 - `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
   hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
   `.flx`.

@@ -170,6 +170,7 @@ There are also manuals for these programs:
 - [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows. [Film](https://youtu.be/O8s4tiRQOk0): a garage door that has to clear a car
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows. [Film](https://youtu.be/KuJp9fuO8kI): a curved slot in a treadle guard
 - [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows. [Film](https://youtu.be/abU8v3Xx9Hc): a new foot for an old shed post
+- [FelixCAD 3.1b](https://bitplane.net/dev/python/oldcad/felixcad-31b.html), Windows 95
 - [FelixCAD 5 LT](https://bitplane.net/dev/python/oldcad/felixcad.html), Windows. [Film](https://youtu.be/INhLnaFK4Zw): a trough cover in two halves
 - [Quilt-Pro 1.0](https://bitplane.net/dev/python/oldcad/quilt-pro.html), Windows 3.1
 - [CADTERNS 5.0](https://bitplane.net/dev/python/oldcad/cadterns.html), Windows
