@@ -97,6 +97,7 @@ Each folder has its own README, with what is in every file:
 - `master-cad`: drawings (`.OBJ`), a print file and an HP-GL plot from Master CAD 1.00
 - `cpc-3d-dreh`: figures as BASIC `DATA` lines for 3D-Dreh
 - `cpc-3d-mini-painter`: solids (`.3D`) and a screen picture from 3D Mini-Painter
+- `cpc-model-universe`: wire-frame models and a plot listing from Model Universe
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
