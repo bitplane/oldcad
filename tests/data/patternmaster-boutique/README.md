@@ -75,3 +75,25 @@ printout of the sheet. The demo prints no pattern pieces.
 | `blouse-base.print-fit-landscape-black-bold.ps` | Fit to Paper, landscape, "All to Black", line weight Bold |
 
 `*.ps.png` beside each is Ghostscript's picture of that PostScript file (75 dpi).
+
+## Hooded rain cape
+
+These files were made during the filmed take.
+Start with the demo's fixed **Sample Measurements**. Under **Coats > Torso**, choose
+**Cape**, leave the **Jewel** neckline, set the back neck-to-hem length to **38 in**,
+choose **Front Zipper**, and set **Fit Options** to **Loose** with chest, waist, and
+hip ease of **12 / 9 / 12 in**. Under **Collar**, choose **Hood**. Set the global
+seam allowance to **0.75 in**. The sheet reports a **2 in** hem allowance. The
+other settings stayed at their defaults.
+
+| File | Contents | Reopened picture |
+|---|---|---|
+| rain-cape.dxf | AutoCAD R11/R12 (`AC1009`) file written by **Print Design Sheet** as `DesignFile.dxf`. The `COLLARZIP6` and `CAPE` blocks draw the hood, front opening, and two marks at the hand openings. There are 26 text records. | DXF rendered with the workshop viewer |
+| rain-cape.ps | The same sheet printed as `CAPE.PS` through **PSFile**, **Fit to Paper**, portrait US Letter, normal line weight, in blue. One page. | PostScript reopened in Ghostscript |
+
+The program's heading overlaps the hood in both files and uses the older **2.0**
+label. The demo window identifies itself as **2.2**. The demo displays the cutting
+pieces in its design window. The cape front and back panels,
+hood, and hood dart and seam allowance
+are frames from the take. The final Torso view shows the
+complete sketch without the overlapping heading.
