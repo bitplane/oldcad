@@ -295,6 +295,7 @@ Each folder has its own README, with what is in every file:
 - `sierra-landdesigner`: garden plans (`.3dl`) from Sierra LandDesigner 3D 7.0
 - `cocreate-drafting`: drawings (`.mi`) and exports in seven formats from CoCreate ME10 11.00
 - `minicad`: DXF, DWG and text files to import into the MiniCAD 7 demo
+- `terramodel`: survey projects (`.pro`) and exports from Trimble Terramodel 10.60
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
