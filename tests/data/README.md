@@ -227,6 +227,8 @@ Each folder has its own README, with what is in every file:
   and groups, several scales on one sheet, and heights for shadows. With DXF and plots.
   `shedplan` is the drawing from the film: a shed in two places near a vegetable bed, with its
   shadows and hours of shade.
+- `floorplan-plus`: drawings from FloorPlan Plus for Windows 2.0 and two from the 1992 version, with DXF, metafile,
+  PostScript and list exports
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
