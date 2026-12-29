@@ -240,6 +240,8 @@ Each folder has its own README, with what is in every file:
 - `solvespace-2`: sketches, solids and an assembly (`.slvs`) with exports in every format from SolveSpace 2.0
 - `easymodel`: 3D scenes (`.EMD`), an object file, a modeller file, and DXF, VRML and 3DS exports from Easymodel 2.1
 - `fast-plans`: house plans (`.DB0`) from the Fast Plans 6.1 demo
+- `setra-piste`: a road project (axis, long profile, sections, terrain) with DXF and `.TRF` exports from the Sétra Piste 5
+  demo
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
