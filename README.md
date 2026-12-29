@@ -128,6 +128,7 @@ There are also manuals for these programs:
 - [MultiCAD 1.30](https://bitplane.net/dev/python/oldcad/multicad-atari.html), Atari ST
 - [T-CAD-Y](https://bitplane.net/dev/python/oldcad/t-cad-y-atari.html), Atari ST
 - [First CADD 1.0](https://bitplane.net/dev/python/oldcad/first-cadd-atari.html), Atari ST
+- [ARCADE 1.2](https://bitplane.net/dev/python/oldcad/arcade-atari.html), Atari ST, in German
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above

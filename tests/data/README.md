@@ -92,6 +92,7 @@ Each folder has its own README, with what is in every file:
 - `multicad-atari`: drawings (`.MDF`) with their settings files from MultiCAD 1.30
 - `t-cad-y-atari`: pictures (`.TEX`), shapes and material lists from T-CAD-Y
 - `first-cadd-atari`: drawings (`.DWG`), components and ASCII exports from First CADD 1.0
+- `arcade-atari`: layers (`.BID`) and a drawing (`.ZNG`) from ARCADE 1.2
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
