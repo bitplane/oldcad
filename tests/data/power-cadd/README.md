@@ -39,3 +39,9 @@ These drawings were made in the 19 October 1992 DOS build by Professional Power 
 | DIMDEF.DWG | Horizontal dimension from (−2,0) to (2,0) inches, accepted unchanged: TEXT 0.100, ARROW 0.100, label `4"`. ID `1/A`, `Dim test`. 444 bytes. | Reopened |
 | DIMBIG.DWG | As DIMDEF with TEXT 0.300 and ARROW 0.250. 444 bytes. | Reopened |
 | TSTYLE.DWG | One text `ABC`, SIZE 0.3, ROTATION 30, right justified, underline, font 0. ID `1/A`, `Text test`. The picture shows Fast Text mode. 221 bytes. | Reopened |
+
+## Headgate hand wheel (the film's drawing)
+
+| File | Contents | CAD reopen or rendered plot |
+| --- | --- | --- |
+| HGWHEEL.DWG / HGWHEEL.PLT | A 12 inch hand wheel centred on (0,0): circle radius 6; six windows, each two lines and two arcs (radius 4.75 and 1.75) combined into one entity and copy-rotated by 60°, spokes 1.25 wide; 0.75 square; 0.5 hole at (0, 5.375), all colour 16 except the windows (12). 45° section hatch at 0.2 spacing (colour 10). Horizontal dimension `12"`, radial `4 3/4"`, labels `3/4 SQ.`, `1/2 HOLE`, `SPOKES 1 1/4`; title `HEADGATE WHEEL  1/2 IN. PLATE`, 0.5 high. Number `1`, revision `A`, description `Headgate wheel`. 16214 bytes. The PLT is HP-GL from PLOT/PRINT, device `PR`, scale 1=1; its figures are `LB` labels. | Reopened, plot rendered (labels in a stand-in font) |
