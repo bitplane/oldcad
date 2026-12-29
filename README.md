@@ -162,6 +162,7 @@ There are also manuals for these programs:
 - [CAD System C+4](https://bitplane.net/dev/python/oldcad/cad-system-plus4.html), Commodore Plus/4
 - [Cad Master 1.9](https://bitplane.net/dev/python/oldcad/cad-master-ti99.html), TI-99/4A
 - [Design Your Own Home: Interiors](https://bitplane.net/dev/python/oldcad/design-your-own-home-interiors.html), Apple IIGS
+- [Design Your Own Home: Landscape](https://bitplane.net/dev/python/oldcad/design-your-own-home-landscape.html), Apple IIGS
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum

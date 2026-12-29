@@ -122,6 +122,7 @@ Each folder has its own README, with what is in every file:
 - `cad-system-plus4`: 3D wire models (SEQ files) from CAD System C+4
 - `cad-master-ti99`: drawings (`SCREENS`) and disk images from Cad Master 1.9
 - `design-your-own-home-interiors`: room plans from Design Your Own Home: Interiors
+- `design-your-own-home-landscape`: garden plans from Design Your Own Home: Landscape
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
