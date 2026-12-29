@@ -233,6 +233,7 @@ There are also manuals for these programs:
 - [Anim8or 0.9](https://bitplane.net/dev/python/oldcad/anim8or.html), Windows
 - [TigerCad 1.004](https://bitplane.net/dev/python/oldcad/tigercad.html), Windows
 - [Active Dimensions 3 v2.2](https://bitplane.net/dev/python/oldcad/active-dimensions-3.html), Windows
+- [ArchiCAD 5.0 demo](https://bitplane.net/dev/python/oldcad/archicad-5-demo.html), Windows
 - [3D Home Architect 1.1](https://bitplane.net/dev/python/oldcad/3d-home-architect.html), Windows 3.1. [Film](https://youtu.be/gq0DYe_DwiY): a summer kitchen
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
