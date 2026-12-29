@@ -1,0 +1,25 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  pathcom {
+    name { "path01" }
+    extendable { }
+    bezier {
+      knot { (-0.20790 -0.20790 0) (6.5835 0 0) (-6.5835 0 0) 
+        corner { }
+      }
+      knot { (19.543 -0.20790 0) (0 6.5835 0) (-6.5835 0 0) 
+        corner { }
+      }
+      knot { (19.543 19.543 0) (0 6.5835 0) (0 -6.5835 0) 
+        corner { }
+      }
+    }
+  }
+}

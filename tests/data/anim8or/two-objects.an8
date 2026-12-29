@@ -1,0 +1,27 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  cube {
+    name { "cube01" }
+    material { " -- default --" }
+    scale { 40 40 40 }
+    divisions { 1 1 1 }
+  }
+}
+object { "object02"
+  sphere {
+    name { "sphere01" }
+    base {
+      origin { (0 -0.22573 0) }
+    }
+    material { " -- default --" }
+    diameter { 42.889 }
+    longlat { 12 8 }
+  }
+}

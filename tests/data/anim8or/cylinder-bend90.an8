@@ -1,0 +1,35 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  modifier {
+    name { "modifier01" }
+    base {
+      origin { (-0.20800 -24.116 0) }
+    }
+    length { 47.817 }
+    diameter { 23.909 }
+    segments { 10 }
+    method { modifier "bend"
+      parameter { "angle" 90 }
+    }
+    cylinder {
+      name { "cylinder01" }
+      base {
+        origin { (-0.20790 -19.958 0) }
+      }
+      material { " -- default --" }
+      length { 39.501 }
+      diameter { 7.9002 }
+      topdiameter { 7.9002 }
+      longlat { 12 8 }
+      capend { }
+      capstart { }
+    }
+  }
+}

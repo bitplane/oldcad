@@ -1,0 +1,45 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  cube {
+    name { "cube01" }
+    base {
+      origin { (-9.9792 9.5634 0) }
+    }
+    material { " -- default --" }
+    scale { 39.501 39.501 39.501 }
+    divisions { 1 1 1 }
+  }
+}
+figure { "figure01"
+  bone { "root"
+    length { 10 }
+    bone { "bone02"
+      length { 30 }
+      sphere {
+        name { "sphere" }
+        material { " -- default --" }
+        diameter { 10 }
+        longlat { 12 8 }
+      }
+      bone { "bone01"
+        length { 20 }
+        namedobject { "object01"
+          name { "namedobject01" }
+          material { " -- default --" }
+        }
+      }
+    }
+  }
+}
+sequence { "sequence02"
+  figure { "figure01" }
+  frames { 40 }
+  
+}

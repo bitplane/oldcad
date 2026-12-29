@@ -307,6 +307,7 @@ Each folder has its own README, with what is in every file:
 - `cocreate-drafting`: drawings (`.mi`) and exports in seven formats from CoCreate ME10 11.00
 - `minicad`: DXF, DWG and text files to import into the MiniCAD 7 demo
 - `terramodel`: survey projects (`.pro`) and exports from Trimble Terramodel 10.60
+- `anim8or`: 3D models, figures and scenes (`.an8`) and exports from Anim8or 0.9
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.

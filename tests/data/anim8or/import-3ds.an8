@@ -1,0 +1,70 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+texture { "check"
+  file { "C:\\a8\\check.bmp" }
+}
+object { "tcube"
+  material { "red"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 255 0 0 }
+      ambiant {
+        rgb { 255 0 0 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 255 0 0 }
+        factor { 0.70000 }
+        texturename { "check" }
+        textureparams {
+          blendmode { decal }
+          alphamode { none }
+        }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  group {
+    name { "group01" }
+    mesh {
+      name { "cube01" }
+      material { "red" }
+      smoothangle { 45 }
+      /* 8 points, 12 faces, 8 uvCoords */
+      materiallist {
+        materialname { "red" }
+      }
+      points {
+        (-20 -20 -20) (-20 -20 20) (-20 20 -20) (-20 20 20) (20 -20 -20) 
+        (20 -20 20) (20 20 -20) (20 20 20)
+      }
+      texcoords {
+        (0 0) (0 0) (0 1) (0 1) (1 0) (1 0) (1 1) (1 1)
+      }
+      faces {
+        3 4 0 -1 ( (0 0) (4 4) (6 6) )
+        3 4 0 -1 ( (0 0) (6 6) (2 2) )
+        3 4 0 -1 ( (1 1) (3 3) (7 7) )
+        3 4 0 -1 ( (1 1) (7 7) (5 5) )
+        3 4 0 -1 ( (0 0) (2 2) (3 3) )
+        3 4 0 -1 ( (0 0) (3 3) (1 1) )
+        3 4 0 -1 ( (4 4) (5 5) (7 7) )
+        3 4 0 -1 ( (4 4) (7 7) (6 6) )
+        3 4 0 -1 ( (2 2) (6 6) (7 7) )
+        3 4 0 -1 ( (2 2) (7 7) (3 3) )
+        3 4 0 -1 ( (0 0) (1 1) (5 5) )
+        3 4 0 -1 ( (0 0) (5 5) (4 4) )
+      }
+    }
+  }
+}
