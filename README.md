@@ -156,6 +156,7 @@ There are also manuals for these programs:
 - [Giga-CAD 1.0](https://bitplane.net/dev/python/oldcad/giga-cad.html), Commodore 64
 - [GIGA-CAD Plus](https://bitplane.net/dev/python/oldcad/giga-cad-plus.html), Commodore 64
 - [INPUT-CAD V4](https://bitplane.net/dev/python/oldcad/input-cad-c64.html), Commodore 64
+- [CAD System C+4](https://bitplane.net/dev/python/oldcad/cad-system-plus4.html), Commodore Plus/4
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum

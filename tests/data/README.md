@@ -118,6 +118,7 @@ Each folder has its own README, with what is in every file:
 - `giga-cad`: 3D objects (`ob.*`), pictures and a film disk from Giga-CAD 1.0
 - `giga-cad-plus`: 3D objects (`ob.*`) and a picture from GIGA-CAD Plus
 - `input-cad-c64`: drawings (`.g`) and line patterns (`.l`) from INPUT-CAD V4
+- `cad-system-plus4`: 3D wire models (SEQ files) from CAD System C+4
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
