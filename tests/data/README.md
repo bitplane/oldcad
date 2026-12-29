@@ -229,6 +229,7 @@ Each folder has its own README, with what is in every file:
 - `ageo-cad`: survey projects (`.Taq`), height grids and exports from AGeo-CAD 0.78b
 - `imagine-amiga`: 3D objects (`.iob`), forms, walk cycles, a stage and pictures from Imagine 4.0
 - `draw4d-pro`: 3D drawings (`.4d`), animations and pictures from Draw4D-Pro 1.0
+- `dynacadd-amiga-demo`: DXF and DEF files to open in the DynaCADD demo, and plots from it
 - `magnificad`: a board for two washhouse thermometers and smaller drawings from MagnifiCAD 1.2 for the Amiga: a line, a
   point, hatched shapes, a group, layers, a symbol, a text, settings and a PostScript plot.
 - `floorplan-construction-amiga`: a lending library in an old depot, a study, wall corners and grid pages from Floorplan
