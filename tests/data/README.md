@@ -65,6 +65,8 @@ Each folder has its own README, with what is in every file:
   which can't save pattern pieces
 - `personal-patterns`: drawings (`.ptn`), measurements (`.mes`, `.wfs`, `.chl`), settings and PostScript print-outs from
   the Personal Patterns demos
+- `my-pattern-designer`: measurement sets (`.mea`) and PostScript print-outs from the My Pattern Designer 1.05 demo, which
+  can't save patterns
 - `patternmaker`: a seed pocket for an apron and seven smaller sewing patterns from PatternMaker 7.5 for Windows: a pocket
   with and without a seam allowance, cuffs with notches, rules for other sizes and marker data, and a
   placket with symbols and a dimension, with the macros that drew them.

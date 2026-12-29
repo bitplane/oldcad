@@ -1,0 +1,427 @@
+%!PS-Adobe-3.0
+%%Title: MPD
+%%Creator: PSCRIPT.DRV Version 4.0
+%%CreationDate: 01/15/07 12:31:09
+%%BoundingBox: 15 15 597 769 
+%%Pages: (atend)
+%%PageOrder: Special
+%%Requirements: 
+%%DocumentNeededFonts: (atend)
+%%DocumentSuppliedFonts: (atend)
+%%DocumentData: Clean7Bit
+%%LanguageLevel: 2
+%%EndComments
+
+%%BeginProlog 
+%%BeginProcSet: Pscript_Win_ErrorHandler 1.0 1
+/currentpacking where{pop/oldpack currentpacking def/setpacking where{pop
+false setpacking}if}if/$brkpage 64 dict def $brkpage begin/prnt{dup type
+/stringtype ne{=string cvs}if dup length 6 mul/tx exch def/ty 10 def
+currentpoint/toy exch def/tox exch def 1 setgray newpath tox toy 2 sub moveto
+0 ty rlineto tx 0 rlineto 0 ty neg rlineto closepath fill tox toy moveto 0
+setgray show}bind def/nl{currentpoint exch pop lmargin exch moveto 0 -10
+rmoveto}def/=={/cp 0 def typeprint nl}def/typeprint{dup type exec}readonly def
+/lmargin 72 def/rmargin 72 def/tprint{dup length cp add rmargin gt{nl/cp 0 def
+}if dup length cp add/cp exch def prnt}readonly def/cvsprint{=string cvs
+tprint( )tprint}readonly def/integertype{cvsprint}readonly def/realtype{
+cvsprint}readonly def/booleantype{cvsprint}readonly def/operatortype{(--)
+tprint =string cvs tprint(-- )tprint}readonly def/marktype{pop(-mark- )tprint}
+readonly def/dicttype{pop(-dictionary- )tprint}readonly def/nulltype{pop
+(-null- )tprint}readonly def/filetype{pop(-filestream- )tprint}readonly def
+/savetype{pop(-savelevel- )tprint}readonly def/fonttype{pop(-fontid- )tprint}
+readonly def/nametype{dup xcheck not{(/)tprint}if cvsprint}readonly def
+/stringtype{dup rcheck{(\()tprint tprint(\))tprint}{pop(-string- )tprint}
+ifelse}readonly def/arraytype{dup rcheck{dup xcheck{({)tprint{typeprint}forall
+(})tprint}{([)tprint{typeprint}forall(])tprint}ifelse}{pop(-array- )tprint}
+ifelse}readonly def/packedarraytype{dup rcheck{dup xcheck{({)tprint{typeprint}
+forall(})tprint}{([)tprint{typeprint}forall(])tprint}ifelse}{pop
+(-packedarray- )tprint}ifelse}readonly def/courier/Courier findfont 10
+scalefont def end errordict/handleerror{systemdict begin $error begin $brkpage
+begin newerror{/newerror false store vmstatus pop pop 0 ne{grestoreall}if
+showpage initgraphics courier setfont lmargin 720 moveto(ERROR: )prnt
+errorname prnt nl(OFFENDING COMMAND: )prnt/command load prnt $error/ostack
+known{nl nl(STACK:)prnt nl nl $error/ostack get aload length{==}repeat}if
+systemdict/showpage get exec(%%[ Error: )print errorname =print
+(; OffendingCommand: )print/command load =print( ]%%)= flush}if end end end}
+dup 0 systemdict put dup 4 $brkpage put bind readonly put/currentpacking where
+{pop/setpacking where{pop oldpack setpacking}if}if
+%%EndProcSet
+userdict /Pscript_Win_Driver_Incr 200 dict dup begin put
+%%BeginResource: file Pscript_FatalError 2.0 0
+/FatalErrorIf{{initgraphics findfont exch scalefont setfont counttomark 3 div
+cvi{moveto show}repeat showpage quit}{cleartomark}ifelse}bind def
+%%EndResource
+/VM? {vmstatus exch sub exch pop gt { [
+(This job requires more memory than is available in this printer.) 100 500
+(Try one or more of the following, and then print again:) 100 485
+(In the PostScript dialog box, click Optimize For Portability.) 115 470
+(In the Device Options dialog box, make sure the Available Printer Memory is accurate.) 115 455
+(Reduce the number of fonts in the document.) 115 440
+(Print the document in parts.) 115 425
+12 /Times-Roman showpage
+(%%[ PrinterError: Low Printer VM ]%%) =
+true FatalErrorIf}if} bind def
+30000  VM?
+%%BeginResource: file Pscript_Win_Utils 2.0 0
+/|/def load def/,/load load |/~/exch , |/?/ifelse , |/!/pop , |/`/begin , |/^
+/index , |/@/dup , |/+/translate , |/$/roll , |/U/userdict , |/M/moveto , |/-
+/rlineto , |/&/currentdict , |/:/gsave , |/;/grestore , |/F/false , |/T/true ,
+|/N/newpath , |/E/end , |/Ac/arc , |/An/arcn , |/A/ashow , |/D/awidthshow , |
+/C/closepath , |/V/div , |/O/eofill , |/L/fill , |/I/lineto , |/-C/rcurveto ,
+|/-M/rmoveto , |/+S/scale , |/Ji/setfont , |/Lc/setlinecap , |/Lj/setlinejoin
+, |/Lw/setlinewidth , |/S/show , |/LH/showpage , |/K/stroke , |/W/widthshow ,
+|/R/rotate , |/b{bind |}bind |/bd{bind |}bind |/xd{~ |}bd/ld{, |}bd/lw/Lw ld
+/lc/Lc ld/lj/Lj ld/sg/setgray ld/L2? F/languagelevel where{! languagelevel 2
+ge{! T}if}if |/g{@ not{U/DefIf_save save put}if U/DefIf_bool 2 ^ put}b
+/DefIf_El{if U/DefIf_bool get not @{U/DefIf_save get restore}if}b/e{DefIf_El !
+}b/self & |/reinitialize{[/TextInit/GraphInit/UtilsInit counttomark{@ where{
+self eq}{F}?{cvx exec}{!}?}repeat cleartomark}b/initialize{`{/ADO_mxRot ~ |
+/TextInitialised? F | reinitialize E}{U/Pscript_Win_Data 200 dict @ ` put
+/ADO_mxRot ~ |/TextInitialised? F | reinitialize}?}b/terminate{!{& self eq{
+exit}{E}?}loop E}b/suspend/terminate , |/resume{` Pscript_Win_Data `}b/snap{
+transform 0.25 sub round 0.25 add ~ 0.25 sub round 0.25 add ~ itransform}b
+/dsnap{dtransform round ~ round ~ idtransform}b<04>cvn{}|/setjn{{statusdict
+/jobname known{statusdict/jobname 3 -1 $ put}if}stopped cleartomark}b/solid{[]
+0 setdash}b/setdsh{0 setdash}b/colspRefresh{}b/rp{4 2 $ M 1 ^ 0 - 0 ~ - neg 0
+-}b/rr{1 ^ 0 - 0 ~ - neg 0 - C}b
+%%EndResource
+%%BeginResource: file Pscript_Win_Utils_L1 2.0 0
+L2? not g{/rf{N rp L}b/fx{1 1 dtransform @ 0 ge{1 sub 1}{1 add -0.25}? 3 -1 $
+@ 0 ge{1 sub 1}{1 add -0.25}? 3 1 $ 4 1 $ idtransform 4 -2 $ idtransform}b/BZ{
+4 -2 $ snap + +S fx rf}b/rs{N rp C K}b/rc{N rp clip N}b/sg{setgray}b/sco{
+setrgbcolor}b/sgco{{sg}{sco}?}b}e
+%%EndResource
+%%BeginResource: file Pscript_Win_Utils_L2 2.0 0
+L2? g{/colspA/DeviceGray |/colspABC/DeviceRGB |/setAorABC{{colspA}{colspABC}?
+setcolorspace}b/rf/rectfill , |/fx{1 1 dtransform @ 0 ge{1 sub 0.5}{1 add -0.5
+}? 3 -1 $ @ 0 ge{1 sub 0.5}{1 add -0.5}? 3 1 $ 4 1 $ idtransform 4 -2 $
+idtransform}b/BZ{4 -2 $ snap + +S fx rf}b/rs/rectstroke , |/rc/rectclip , |/sg
+{@ @ setcolor}b/sco{setcolor}b/colspRefresh{colspABC setcolorspace}b/sgco{{sg
+}{sco}?}b/UtilsInit{F setglobal}b/definecolorrendering{/ColorRendering
+defineresource !}b/findcolorrendering{@/ColorRendering resourcestatus{! !
+/ColorRendering findresource T}{! F}?}b/selectcolorrendering{@/ColorRendering
+resourcestatus{! !/ColorRendering}{!/DefaultColorRendering/ColorRendering}?
+findresource setcolorrendering}b}e
+%%EndResource
+end
+%%EndProlog
+
+%%BeginSetup 
+[ 1.000 0 0 1.000 0 0 ] false Pscript_Win_Driver_Incr dup /initialize get exec
+
+[{0 
+/languagelevel where{pop languagelevel}{1}ifelse 2 ge{1 dict dup/JobTimeout  4 -1 roll put setuserparams}{statusdict/setjobtimeout get exec}ifelse 
+} stopped cleartomark
+[{240 
+/languagelevel where{pop languagelevel}{1}ifelse 2 ge{1 dict dup/WaitTimeout 4 -1 roll put setuserparams}{statusdict/waittimeout 3 -1 roll put}ifelse 
+} stopped cleartomark
+[{
+%%BeginFeature: *Tray Switch Off
+1 dict dup /TraySwitch false put setpagedevice
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Print Quality Mode Normal (Fastest Print Speed)
+
+   1 dict dup /PostRenderingEnhanceDetails 
+      2 dict dup /Type 19 put dup /OutputMode /Normal put put
+   setpagedevice 
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *PageSize US Letter
+
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice
+%%EndFeature
+} stopped cleartomark
+[{
+1 dict dup /ManualFeed false put setpagedevice
+} stopped cleartomark
+[{
+%%BeginFeature: *InputSlot AutoSelect Tray
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *MediaType Plain
+
+	2 dict
+		dup /MediaType (Plain) put
+		dup /InputAttributes mark
+			currentpagedevice /InputAttributes get
+			{
+				dup type /dicttype eq {
+					dup length 1 add dict begin {def} forall
+					/MediaType (Plain) def
+					currentdict end
+				} if
+			} forall
+			counttomark 2 idiv dup dict begin {def} repeat
+			pop currentdict end
+		put
+	setpagedevice
+
+%%EndFeature
+} stopped cleartomark
+1 setlinecap 1 setlinejoin 
+/mysetup [ 0.120 0 0 -0.120 15.000 769.000 ] | 
+%%EndSetup
+
+userdict begin /savelevel0 save def end
+%%Page: 1 1
+%%BeginPageSetup
+[{
+%%BeginFeature: *Cassette (Optional) Not Installed
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *VMOption 12Meg
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Resolution 600dpi
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Duplex 
+
+%%EndFeature
+} stopped cleartomark
+userdict begin /pagesave save def end mysetup concat colspRefresh : 1.000 1.000 1.000 sco 0 0 5100 6600 rf ; 
+%%EndPageSetup
+
+pagesave restore
+Pscript_Win_Driver_Incr begin
+%%BeginResource: file Pscript_Win_Graphics 2.0 0
+/SavedCTM null |/CTMsave{/SavedCTM SavedCTM currentmatrix |}b/CTMrestore{
+SavedCTM setmatrix}b/mp null |/ADO_mxRot null |/GDIHMatrix null |
+/GDIHPatternDict 22 dict | GDIHPatternDict `/PatternType 1 |/PaintType 2 |
+/Reps L2?{1}{5}? |/XStep 8 Reps mul |/YStep XStep |/BBox[0 0 XStep YStep]|
+/TilingType 1 |/PaintProc{` 1 Lw[]0 setdash PaintData , exec E}b/FGnd null |
+/BGnd null |/HS_Horizontal{horiz}b/HS_Vertical{vert}b/HS_FDiagonal{fdiag}b
+/HS_BDiagonal{biag}b/HS_Cross{horiz vert}b/HS_DiagCross{fdiag biag}b/MaxXYStep
+XStep YStep gt{XStep}{YStep}? |/horiz{Reps{0 4 M XStep 0 - 0 8 +}repeat 0 -8
+Reps mul + K}b/vert{Reps{4 0 M 0 YStep - 8 0 +}repeat 0 -8 Reps mul + K}b/biag
+{Reps{0 0 M MaxXYStep @ - 0 YStep neg M MaxXYStep @ - 0 8 +}repeat 0 -8 Reps
+mul + 0 YStep M 8 8 - K}b/fdiag{Reps{0 0 M MaxXYStep @ neg - 0 YStep M
+MaxXYStep @ neg - 0 8 +}repeat 0 -8 Reps mul + MaxXYStep @ M 8 -8 - K}b E
+/makehatch{GDIHPatternDict/PaintData 3 -1 $ put CTMsave GDIHMatrix setmatrix
+GDIHPatternDict matrix mp CTMrestore ~ U ~ 2 ^ put}b/h0{/h0/HS_Horizontal
+makehatch}b/h1{/h1/HS_Vertical makehatch}b/h2{/h2/HS_FDiagonal makehatch}b/h3{
+/h3/HS_BDiagonal makehatch}b/h4{/h4/HS_Cross makehatch}b/h5{/h5/HS_DiagCross
+makehatch}b/GDIBWPatternDict 17 dict @ `/PatternType 1 |/PaintType L2?{1}{2}?
+|/RepsV L2?{1}{6}? |/RepsH L2?{1}{5}? |/BBox[0 0 RepsH 1]|/TilingType 1 |
+/XStep 1 |/YStep 1 |/Height 8 RepsV mul |/Width 8 |/mx[Width 0 0 Height neg 0
+Height]|/FGnd null |/BGnd null |/SetBGndFGnd L2?{{BGnd null ne{BGnd aload !
+sgco BBox aload ! 2 ^ sub ~ 3 ^ sub ~ rf}if FGnd null ne{FGnd aload ! sgco}if}
+}{{}}? b/PaintProc{` SetBGndFGnd RepsH{Width Height F mx PaintData imagemask
+Width 0 +}repeat E}b E |/GDIBWPatternMx null |/pfprep{save 4 1 $
+/PatternOfTheDay 4 1 $ GDIBWPatternDict `/PaintData ~ |/BGnd ~ |/FGnd ~ | E
+CTMsave GDIBWPatternMx setmatrix GDIBWPatternDict matrix mp CTMrestore ~ !}b
+/hrf null |/prf{pfprep ~ 6 1 $ 5 hrf restore}b/GraphInit{GDIHMatrix null eq{
+/SavedCTM matrix | : ADO_mxRot concat 0 0 snap + : 0.48 @ GDIHPatternDict `
+YStep mul ~ XStep mul ~ dsnap YStep V ~ XStep V ~ E +S/GDIHMatrix matrix
+currentmatrix readonly | ; : 0.24 -0.24 +S GDIBWPatternDict ` Width Height E
+dsnap +S/GDIBWPatternMx matrix currentmatrix readonly | ; ;}if}b/cirp{360 0 An
+C}b/ellp{CTMsave + +S 0.5 0 M 0 0 0.5 360 0 An C CTMrestore}b/rrp{/rad ~ |/y2
+~ |/x2 ~ |/y1 ~ |/x1 ~ | x2 x1 add 2 V y1 M x1 y1 x1 y2 rad arct x1 y2 x2 y2
+rad arct x2 y2 x2 y1 rad arct x2 y1 x1 y1 rad arct C}b/RRp{CTMsave + +S/dyS ~
+|/dxS ~ | dxS 2 V 0 M 0 0 0 dyS 0.5 arct 0 dyS dxS dyS 0.5 arct dxS dyS dxS 0
+0.5 arct dxS 0 0 0 0.5 arct C CTMrestore}b
+%%EndResource
+
+%%BeginResource: file Pscript_Win_Graphics_L1 2.0 0
+L2? not g{/arct{arcto ! ! ! !}b/GDIpattfill{@ ` BGnd null ne PaintType 2 eq
+and{: BGnd aload ! sgco fEOFill{O}{L}? ; FGnd aload ! U/fGray 2 ^ put{2}{4}?
+-1 $}if E @ patterncalc : 4 ^/PaintType get 2 eq{fGray{6 -1 $ sg}{8 -3 $ sco}?
+}if fEOFill{eoclip}{clip}? N patternfill ; N}b/hrf{/fGray 1 ^ 6 eq | -4 $ N rp
+C/fEOFill F | GDIpattfill}b/hfMain{/fEOFill ~ |/fGray ~ | GDIpattfill}b/hf{T
+hfMain}b/hfW{F hfMain}b/hs{currentpoint strokepath M hfW}b/pfMain{/fEOFill ~ |
+pfprep GDIpattfill restore N}b/pf{T pfMain}b/pfW{F pfMain}b/ps{currentpoint
+strokepath M pfW}b/mpstr 1 string |/mp{~ @ length 12 add dict copy `
+/PatternCTM matrix currentmatrix |/PatternMatrix ~ |/PatWidth XStep mpstr
+length mul |/PatHeight YStep |/FontType 3 |/Encoding 256 array | 3 string 0 1
+255{Encoding ~ @ 3 ^ cvs cvn put}for !/FontMatrix matrix |/FontBBox BBox |
+/BuildChar{! @ ` XStep 0 FontBBox aload ! setcachedevice/PaintProc , E : exec
+;}b & E ~ @ 3 -1 $ definefont}b/patterncalc{` : PatternCTM setmatrix
+PatternMatrix concat BBox aload ! ! ! + pathbbox ; PatHeight V ceiling 4 1 $
+PatWidth V ceiling 4 1 $ PatHeight V floor 4 1 $ PatWidth V floor 4 1 $ 2 ^
+sub cvi abs ~ 3 ^ sub cvi abs ~ 4 2 $ PatHeight mul ~ PatWidth mul ~ E}b
+/patternfill{5 -1 $ @ ` Ji PatternCTM setmatrix PatternMatrix concat 0 2 ^ 2 ^
+M 0 1 mpstr length 1 sub{1 ^ mpstr 3 1 $ put}for ! 2 ^{currentpoint 5 ^{mpstr
+S}repeat YStep add M}repeat ! ! ! ! E}b}e
+%%EndResource
+
+%%BeginResource: file Pscript_Win_Graphics_L2 2.0 0
+L2? g{/mp/makepattern , |/hrf{6 eq setAorABC setpattern rectfill}b/hf{
+setAorABC setpattern O}b/hfW{setAorABC setpattern L}b/hs{setAorABC setpattern
+K}b/pf{pfprep setpattern O restore N}b/pfW{pfprep setpattern L restore N}b/ps{
+pfprep setpattern K restore N}b}e
+%%EndResource
+
+end reinitialize
+userdict begin /pagesave save def end mysetup concat colspRefresh 
+
+48 72 N M 1737 843 rr 1 Lw 0 Lc 0 Lj 0 0 0 sco K : 0 0 4850 6284 rc 
+48 73 N M 1737 0 - 1 Lc 1 Lj 0 0 0 sco K ; : 0 0 4850 6284 rc 
+48 74 N M 1737 0 - 1 Lc 1 Lj 0 0 0 sco K ; pagesave restore
+Pscript_Win_Driver_Incr begin
+%%BeginResource: file Pscript_Win_BW_Images 2.0 0
+/iw 0 |/ih 0 |/im_save 0 |/s 0 |/polarity 0 |/smoothflag 0 |/mystring 0 |/bpc
+0 |/setup1asciiproc{[currentfile mystring/readhexstring cvx/! cvx]cvx bind}b
+/setup1binaryproc{[currentfile mystring/readstring cvx/! cvx]cvx bind}b
+/setup2asciiproc{currentfile/ASCII85Decode filter/RunLengthDecode filter}b
+/setup2binaryproc{currentfile/RunLengthDecode filter}b/mycolorspace{colspABC}|
+/myimagedict{/myimagedict 10 dict | myimagedict @ `/ImageType 1 |
+/MultipleDataSource F | E}b/imageprocarray[/setup1binaryproc/setup1asciiproc
+/setup2binaryproc/setup2asciiproc/setup1binarydecodeproc/setup1asciidecodeproc
+]|/L2Polarity{{[1 0]}{[0 1]}?}b/Q{/im_save save | imageprocarray ~ get/s ~ , |
+L2Polarity/polarity ~ |/smoothflag ~ | snap +/dx 2 ^ |/dy 1 ^ | +S/mystring ~
+string |/bpc ~ |/ih ~ |/iw ~ |}b/X{/im_save save | imageprocarray ~ get/s ~ ,
+| L2Polarity/polarity ~ |/smoothflag ~ | snap +/dx 2 ^ |/dy 1 ^ | +S/mystring
+~ string |/bpc ~ |/ih ~ |/iw ~ |}b/Z{im_save restore}b/Y{sgco myimagedict @ `
+/Width iw |/Height ih |/Decode polarity |/ImageMatrix[iw 0 0 ih 0 0]|
+/DataSource s |/BitsPerComponent 1 |/Interpolate smoothflag | E imagemask}b
+%%EndResource
+
+%%BeginResource: file Pscript_Win_BW_Images_L1 2.0 0
+L2? not g{/setup2asciiproc{[/Level2ImagesError , aload ! T FatalErrorIf}b
+/setup2binaryproc/setup2asciiproc , |/L2Polarity{}|/Y{sgco iw ih polarity[iw 0
+0 ih 0 0]s imagemask}b}e
+%%EndResource
+
+userdict /Level2ImagesError [
+(This job contains a bitmapped image that can be printed only on) 100 500
+(PostScript(R) Level 2 printers.  Please send this file to a PostScript) 100 485
+(Level 2 printer, or print your document again with the correct printer) 100 470
+(selected.) 100 455
+12 /Times-Roman
+] put
+
+end reinitialize
+userdict begin /pagesave save def end mysetup concat colspRefresh 
+171 81 1 22 1068 506 48 72 F F 3 
+X
+0 0 0 F 
+Y
+m/I(Dm/I(Rm/I(`m/I(`m/I(`m/I(Rm/I(Km/I(Mm/I(Rs8N)sq>^L#p\t6k
+s8N)tqYpQjpAb1Us8N)tn,EC#s8N)tn,EC#m/I'gs8N,u^[_=)rN?2#!VsM#
+rrN"ss8N,s^[_=)ql]u!!V=(rrrN#0s8N,_^[_=)qn2t/!?Zg]rri53s5<nG
+rri5%p`K;#rri4pL]?E(rri4m^]#>Err`/$^Z"Y]"8faG+7K42qn1_PrrW)1
+h<t:Eqn1bQrrW)'hX:CFqkNTIrrW)*mdC)Vql]ATrr`/2msjg+"8fb*J+*C>
+qn2ZQqu6ZbpAY6lY4mGCrrDN]rr`.lpV6V*!:TX]"8fb*^\e$2#PS0"ql]h2
+qu6ZbpAY6l]_?pErr`.GpV61s"8dK?^[M1)melssn,ELXk52p^rr_]QqqplB
+s6]pbhs^RImelt>qu6ZRpAY6_r;GOMrrCsMrr_]erU9X`!0?jR"7H*cn,*+b
+O7rVRmK*:Tqu6YWpAY6_kPjrIrrA,Rrr_ZLrqH<i!*Amo"7>OUnG`Ig"9/<#
+=8)XqmJQt_rrN%Is8N(#pAY6Ni;\<+rr\nnrn$lD$JkX[J+*R?kPtP9pAYKU
+mf.eJr!2EbrnI/H!T!DHrrDZjrrN,RpAY0Ll2CVbr;6Nmg\1XJh<t4@"$?P]
+h=gjLh>I3N".fJjh=gjLh>I3N"7?-ch=gjLh>I3N"7?-ch=gjL]DVU,"7H3d
+hY-sM]C,Us"8;chhY-sM]B&ni"8;chhY-sM]BK1m"8;chhY-sM]C,Us"SVli
+hgbD#!PA:-rri&qn)&WhrrKb0r;QonJ+)9Ep\t9+r;?QtpQ+e#J,fNLquQ]p
+!IO84rrMlcs5*pnn*gGUrrI?,r;Quqr*S?S&.eU:!I*f+rrhh@TAQ:?rrE&q
+rrI?3qu6YOs5*gks8N)7rr<$$rVlomr;6KupqP_C%tHnErrW)uJ,fNLp\amf
+":sC@n:1B9"FpUSp\amf!q=ilq>UQp!"]#'rr=G>rrDJ;
+~>
+
+Z
+159 69 1 20 993 431 48 703 F F 3 
+X
+0 0 0 F 
+Y
+mf*:dmf*@fq]G>-!WMli!!!&prrLpMmJm7^mJm:b^\[s1rq?BnqnMY#!o3[f
+nG`RFqnMY#!o<agnG`RFqnMY#!o3[fnG`RFo=sep!o3ObnG`RFkJ-Nd!o2+O
+nG`RF^OPbQ!o:S?nGiODn,EFDd-pu8gsGNi!Sl&jrrLp=n,EIEk^W+%!o3!h
+nG`RFn:0s-!o3E4nG`RFoKVjF!o3E4nG`RFqB,5,!o3VonG`RFqB,5,!o3_b
+nG`RGqB,5,!o<\pnG`RDq[`2r!k/%<nG`Qur=ADt!k/&_nG`R$reL"C!kSAd
+nG`R!rkn7*!k/*GnG`Qus$Q;U!kSD?nG`Qus'bEs!k/-&nG`U!s0."Crrok2
+Z%)fboD\m's1eU6!Up3`rrTh4hu<WVjF?k&"1nNj+9)9?O7iMQ])Vd5huF#^
+kOniT])DX1p]pE`rrBY.rrMrmp&>$#r;QfsH1h1;[ep()4n\gT[ep()ScA]i
+_ta63\,61*h#@?S4T5<\!W;rt])2L-ht@!L])2L-ht@!L])2L-_#FB7"8Mlr
+[eTk&r;?Tq#Q=Z&[e'M"p`KM8!4MIu!T8J-rrBLtrr@WMrrDrdrr`62s8)6b
+!q8GNJ,
+~>
+
+Z
+94 164 1 12 587 1025 1198 72 F F 3 
+X
+0 0 0 F 
+Y
+rVlrs#Ts$F!;ufq!os=@rVllqrVltls87BGrrDurrri=N!.UX?rrDurrri;u
+j,`[.rrDurrri5Zs7?!arrDurrri(gs876CrrDurrrMS<s8N)4rr2urrr2uT
+rr2uTrr2urrr3/Xs7cQ^5QC``r;Q^"]DppkpYZ#N!;uir"ag9us829brrDus
+rs&Jss7cQlp](6nr;Zd$rU9d\s8MoqrrDusrr`5Ws7cQn!.4bG!;uls"8h!U
+p](6n^&S*4r;Zd!pV6b&s8N)Us8N)ss8N2qJ,f9CrrDKerrDusrr__>s7cQn
+"8@<Fr;Zcsmf3:ep](6qpV6b+s8N)Ts8N)ns8N2uhuEWSrrBb4rrDfnrr`5g
+s8;os!.FnI!;HNn"9%uor;ZcsHiO*Gp](6trceD?s8McmrrDfnrs&Has8;oq
+n,NCfp\t0r4obH[o8iqO!;HKm"hoKas6lT[rrDfmrrp``r;Rjgs8N)nrr3,q
+chmeBrr2umrr3,qn2u4!rr2umrr3,us1EjQrr2umrr3-!s1Ej-rr2umrVlsa
+]Qc[?rrDflrrRtgJ,TBIp\b$l]RTn[!;HEk!PEp\rrDfkrrKc^rVlllr;Qf1
+^]"04p\b$lI)#X[!;HEk!IVZ\rrDfkrrIM^rVlllr;QeF^]"04p\b$lI)#X[
+!;HEk!IVZ\rrDfkrrIM^rVlllr;QeF^]"04p\b$lI)#X[!;HEk!IVZ\rrDfk
+rrIM^rVlllr;QeF^]"04p\b$lI)#X[!;HEk!IVZ\rrDfkrrIM^rVlllr;QeF
+^]"04p\b$lI)#X[!;HEk!IWf'rrDflrrW2thu3QTp\k*nrqt[PrrDflrrW2t
+hu3QTp\k*nrqt[PrrDflrrW2thu3QTp\k*nrqt[PrrDflrrW2thu3QTp\k*n
+rqt[PrrDflrrW2thu3QTp\k*nrqt[PrrDflrrW2thu3QTp\k*nrqt[PrrDfl
+rrW2thu3QTp\k*nrqt[PrrDflrrW2thu3QTp\k*nrqt[PrrDflrrW2thu3QT
+p\k*nrqu6`rrDflrrW/sn,<7dp\k*nrVZ-_rrDflrrW/sn,<7dp\k*nrVZ-_
+rrDflrrW/sn,<7dp\k*nrVZ-_rrDflrrW/sn,<7dp\k*nrVZ-_rrDflrrW/s
+n,<7dp\k*nrVZ-_rrDflrrW/sn,<7dp\k*nrVZ-_rrDflrrW/sn,<7dp\k*n
+rVZ-_rrDflrrW/sn,<7dp\k*nrVZ-_rrDflrrW/sn,<7dp\k*nrVZEgrrDfl
+rrW)qp\k*lp\k*nqu$3errDflrrW)qp\k*lp\k*nqu$3errDflrrW)qp\k*l
+p\k*nqu$3errDflrrW)qp\k*lp\k*nqu$3errDflrrW)qp\k*lp\k*nqu$3e
+rrDflrrW)qp\k*lp\k*nqu$3errDflrrW)qp\k*lp\k*nqu$3errDflrrW)q
+p\k*lp\k*nqu$3errDflrrW)qqu-Npp\k*np\aperrDflrrVrmqu-Npp\k*n
+p\aperrDflrrVrmqu-Npp\k*np\aperrDflrrVrmqu-Npp\k*np\aperrDfl
+rrVrmqu-Npp\k*np\aperrDflrrVrmqu-Npp\k*np\aperrDflrrVrmqu-Np
+p\k*np\aperrDflrrVrmqu-Npp\k*np\aperrDflrrVrmqu-Npp\k*np\ape
+rrDflrrVrmrVc`rp\k*nn,3._rrDflrrVZerVc`rp\k*nn,3._rrDflrrVZe
+rVc`rp\k*nn,3._rrDflrrVZerVc`rp\k*nn,3._rrDflrrVZerVc`rp\k*n
+n,3._rrDflrrVZerVc`rp\k*nn,3._rrDflrrVZerVc`rp\k*nn,3._rrDfl
+rrVZerVc`rp\k*nn,3._rrDflrrVZerVc`rp\k*nn,3._rrDflrrVZerr)is
+p\k*nhu*KPrrCOHrrV*Urr)isj8JuZhu*KPrrDflrrV*UrqQKphu*KKrrV*U
+rqQKphu*KKrr_0Vrp]me!'gJ_"6&/8rr)j%^d%ks+5d"pr;Qu:!!E8ir;Q]r
+!!E,u!UoscrrW)uJ,]HLrZD(9rrIWTs8N.Os8;co!;QQo!e:7JpAY-jpAY-j
+pAY-jpAY-jJ,
+~>
+
+Z
+94 164 1 12 587 1025 948 72 F F 3 
+X
+0 0 0 F 
+Y
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-j
+pAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jpAY-jJ,
+~>
+
+Z
+
+LH 
+pagesave restore
+
+(%%[ Page: 1 ]%%)  =
+%%PageTrailer
+
+%%Trailer
+%%DocumentNeededFonts: 
+%%DocumentSuppliedFonts: 
+Pscript_Win_Driver_Incr dup /terminate get exec
+savelevel0 restore 
+%%Pages: 1
+(%%[ LastPage ]%%)  =
+%%EOF
+

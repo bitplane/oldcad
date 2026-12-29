@@ -1,0 +1,3089 @@
+%!PS-Adobe-3.0
+%%Title: MPD
+%%Creator: PSCRIPT.DRV Version 4.0
+%%CreationDate: 01/15/07 12:24:57
+%%BoundingBox: 15 15 597 769 
+%%Pages: (atend)
+%%PageOrder: Special
+%%Requirements: 
+%%DocumentNeededFonts: (atend)
+%%DocumentSuppliedFonts: (atend)
+%%DocumentData: Clean7Bit
+%%LanguageLevel: 2
+%%EndComments
+
+%%BeginProlog 
+%%BeginProcSet: Pscript_Win_ErrorHandler 1.0 1
+/currentpacking where{pop/oldpack currentpacking def/setpacking where{pop
+false setpacking}if}if/$brkpage 64 dict def $brkpage begin/prnt{dup type
+/stringtype ne{=string cvs}if dup length 6 mul/tx exch def/ty 10 def
+currentpoint/toy exch def/tox exch def 1 setgray newpath tox toy 2 sub moveto
+0 ty rlineto tx 0 rlineto 0 ty neg rlineto closepath fill tox toy moveto 0
+setgray show}bind def/nl{currentpoint exch pop lmargin exch moveto 0 -10
+rmoveto}def/=={/cp 0 def typeprint nl}def/typeprint{dup type exec}readonly def
+/lmargin 72 def/rmargin 72 def/tprint{dup length cp add rmargin gt{nl/cp 0 def
+}if dup length cp add/cp exch def prnt}readonly def/cvsprint{=string cvs
+tprint( )tprint}readonly def/integertype{cvsprint}readonly def/realtype{
+cvsprint}readonly def/booleantype{cvsprint}readonly def/operatortype{(--)
+tprint =string cvs tprint(-- )tprint}readonly def/marktype{pop(-mark- )tprint}
+readonly def/dicttype{pop(-dictionary- )tprint}readonly def/nulltype{pop
+(-null- )tprint}readonly def/filetype{pop(-filestream- )tprint}readonly def
+/savetype{pop(-savelevel- )tprint}readonly def/fonttype{pop(-fontid- )tprint}
+readonly def/nametype{dup xcheck not{(/)tprint}if cvsprint}readonly def
+/stringtype{dup rcheck{(\()tprint tprint(\))tprint}{pop(-string- )tprint}
+ifelse}readonly def/arraytype{dup rcheck{dup xcheck{({)tprint{typeprint}forall
+(})tprint}{([)tprint{typeprint}forall(])tprint}ifelse}{pop(-array- )tprint}
+ifelse}readonly def/packedarraytype{dup rcheck{dup xcheck{({)tprint{typeprint}
+forall(})tprint}{([)tprint{typeprint}forall(])tprint}ifelse}{pop
+(-packedarray- )tprint}ifelse}readonly def/courier/Courier findfont 10
+scalefont def end errordict/handleerror{systemdict begin $error begin $brkpage
+begin newerror{/newerror false store vmstatus pop pop 0 ne{grestoreall}if
+showpage initgraphics courier setfont lmargin 720 moveto(ERROR: )prnt
+errorname prnt nl(OFFENDING COMMAND: )prnt/command load prnt $error/ostack
+known{nl nl(STACK:)prnt nl nl $error/ostack get aload length{==}repeat}if
+systemdict/showpage get exec(%%[ Error: )print errorname =print
+(; OffendingCommand: )print/command load =print( ]%%)= flush}if end end end}
+dup 0 systemdict put dup 4 $brkpage put bind readonly put/currentpacking where
+{pop/setpacking where{pop oldpack setpacking}if}if
+%%EndProcSet
+userdict /Pscript_Win_Driver_Incr 200 dict dup begin put
+%%BeginResource: file Pscript_FatalError 2.0 0
+/FatalErrorIf{{initgraphics findfont exch scalefont setfont counttomark 3 div
+cvi{moveto show}repeat showpage quit}{cleartomark}ifelse}bind def
+%%EndResource
+/VM? {vmstatus exch sub exch pop gt { [
+(This job requires more memory than is available in this printer.) 100 500
+(Try one or more of the following, and then print again:) 100 485
+(In the PostScript dialog box, click Optimize For Portability.) 115 470
+(In the Device Options dialog box, make sure the Available Printer Memory is accurate.) 115 455
+(Reduce the number of fonts in the document.) 115 440
+(Print the document in parts.) 115 425
+12 /Times-Roman showpage
+(%%[ PrinterError: Low Printer VM ]%%) =
+true FatalErrorIf}if} bind def
+30000  VM?
+%%BeginResource: file Pscript_Win_Utils 2.0 0
+/|/def load def/,/load load |/~/exch , |/?/ifelse , |/!/pop , |/`/begin , |/^
+/index , |/@/dup , |/+/translate , |/$/roll , |/U/userdict , |/M/moveto , |/-
+/rlineto , |/&/currentdict , |/:/gsave , |/;/grestore , |/F/false , |/T/true ,
+|/N/newpath , |/E/end , |/Ac/arc , |/An/arcn , |/A/ashow , |/D/awidthshow , |
+/C/closepath , |/V/div , |/O/eofill , |/L/fill , |/I/lineto , |/-C/rcurveto ,
+|/-M/rmoveto , |/+S/scale , |/Ji/setfont , |/Lc/setlinecap , |/Lj/setlinejoin
+, |/Lw/setlinewidth , |/S/show , |/LH/showpage , |/K/stroke , |/W/widthshow ,
+|/R/rotate , |/b{bind |}bind |/bd{bind |}bind |/xd{~ |}bd/ld{, |}bd/lw/Lw ld
+/lc/Lc ld/lj/Lj ld/sg/setgray ld/L2? F/languagelevel where{! languagelevel 2
+ge{! T}if}if |/g{@ not{U/DefIf_save save put}if U/DefIf_bool 2 ^ put}b
+/DefIf_El{if U/DefIf_bool get not @{U/DefIf_save get restore}if}b/e{DefIf_El !
+}b/self & |/reinitialize{[/TextInit/GraphInit/UtilsInit counttomark{@ where{
+self eq}{F}?{cvx exec}{!}?}repeat cleartomark}b/initialize{`{/ADO_mxRot ~ |
+/TextInitialised? F | reinitialize E}{U/Pscript_Win_Data 200 dict @ ` put
+/ADO_mxRot ~ |/TextInitialised? F | reinitialize}?}b/terminate{!{& self eq{
+exit}{E}?}loop E}b/suspend/terminate , |/resume{` Pscript_Win_Data `}b/snap{
+transform 0.25 sub round 0.25 add ~ 0.25 sub round 0.25 add ~ itransform}b
+/dsnap{dtransform round ~ round ~ idtransform}b<04>cvn{}|/setjn{{statusdict
+/jobname known{statusdict/jobname 3 -1 $ put}if}stopped cleartomark}b/solid{[]
+0 setdash}b/setdsh{0 setdash}b/colspRefresh{}b/rp{4 2 $ M 1 ^ 0 - 0 ~ - neg 0
+-}b/rr{1 ^ 0 - 0 ~ - neg 0 - C}b
+%%EndResource
+%%BeginResource: file Pscript_Win_Utils_L1 2.0 0
+L2? not g{/rf{N rp L}b/fx{1 1 dtransform @ 0 ge{1 sub 1}{1 add -0.25}? 3 -1 $
+@ 0 ge{1 sub 1}{1 add -0.25}? 3 1 $ 4 1 $ idtransform 4 -2 $ idtransform}b/BZ{
+4 -2 $ snap + +S fx rf}b/rs{N rp C K}b/rc{N rp clip N}b/sg{setgray}b/sco{
+setrgbcolor}b/sgco{{sg}{sco}?}b}e
+%%EndResource
+%%BeginResource: file Pscript_Win_Utils_L2 2.0 0
+L2? g{/colspA/DeviceGray |/colspABC/DeviceRGB |/setAorABC{{colspA}{colspABC}?
+setcolorspace}b/rf/rectfill , |/fx{1 1 dtransform @ 0 ge{1 sub 0.5}{1 add -0.5
+}? 3 -1 $ @ 0 ge{1 sub 0.5}{1 add -0.5}? 3 1 $ 4 1 $ idtransform 4 -2 $
+idtransform}b/BZ{4 -2 $ snap + +S fx rf}b/rs/rectstroke , |/rc/rectclip , |/sg
+{@ @ setcolor}b/sco{setcolor}b/colspRefresh{colspABC setcolorspace}b/sgco{{sg
+}{sco}?}b/UtilsInit{F setglobal}b/definecolorrendering{/ColorRendering
+defineresource !}b/findcolorrendering{@/ColorRendering resourcestatus{! !
+/ColorRendering findresource T}{! F}?}b/selectcolorrendering{@/ColorRendering
+resourcestatus{! !/ColorRendering}{!/DefaultColorRendering/ColorRendering}?
+findresource setcolorrendering}b}e
+%%EndResource
+end
+%%EndProlog
+
+%%BeginSetup 
+[ 1.000 0 0 1.000 0 0 ] false Pscript_Win_Driver_Incr dup /initialize get exec
+
+[{0 
+/languagelevel where{pop languagelevel}{1}ifelse 2 ge{1 dict dup/JobTimeout  4 -1 roll put setuserparams}{statusdict/setjobtimeout get exec}ifelse 
+} stopped cleartomark
+[{240 
+/languagelevel where{pop languagelevel}{1}ifelse 2 ge{1 dict dup/WaitTimeout 4 -1 roll put setuserparams}{statusdict/waittimeout 3 -1 roll put}ifelse 
+} stopped cleartomark
+[{
+%%BeginFeature: *Tray Switch Off
+1 dict dup /TraySwitch false put setpagedevice
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Print Quality Mode Normal (Fastest Print Speed)
+
+   1 dict dup /PostRenderingEnhanceDetails 
+      2 dict dup /Type 19 put dup /OutputMode /Normal put put
+   setpagedevice 
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *PageSize US Letter
+
+    2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice
+%%EndFeature
+} stopped cleartomark
+[{
+1 dict dup /ManualFeed false put setpagedevice
+} stopped cleartomark
+[{
+%%BeginFeature: *InputSlot AutoSelect Tray
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *MediaType Plain
+
+	2 dict
+		dup /MediaType (Plain) put
+		dup /InputAttributes mark
+			currentpagedevice /InputAttributes get
+			{
+				dup type /dicttype eq {
+					dup length 1 add dict begin {def} forall
+					/MediaType (Plain) def
+					currentdict end
+				} if
+			} forall
+			counttomark 2 idiv dup dict begin {def} repeat
+			pop currentdict end
+		put
+	setpagedevice
+
+%%EndFeature
+} stopped cleartomark
+1 setlinecap 1 setlinejoin 
+/mysetup [ 0.120 0 0 -0.120 15.000 769.000 ] | 
+%%EndSetup
+
+userdict begin /savelevel0 save def end
+%%Page: 1 1
+%%BeginPageSetup
+[{
+%%BeginFeature: *Cassette (Optional) Not Installed
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *VMOption 12Meg
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Resolution 600dpi
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Duplex 
+
+%%EndFeature
+} stopped cleartomark
+userdict begin /pagesave save def end mysetup concat colspRefresh : 1.000 1.000 1.000 sco 0 0 5100 6600 rf ; 
+%%EndPageSetup
+
+pagesave restore
+Pscript_Win_Driver_Incr begin
+%%BeginResource: file Pscript_Win_Graphics 2.0 0
+/SavedCTM null |/CTMsave{/SavedCTM SavedCTM currentmatrix |}b/CTMrestore{
+SavedCTM setmatrix}b/mp null |/ADO_mxRot null |/GDIHMatrix null |
+/GDIHPatternDict 22 dict | GDIHPatternDict `/PatternType 1 |/PaintType 2 |
+/Reps L2?{1}{5}? |/XStep 8 Reps mul |/YStep XStep |/BBox[0 0 XStep YStep]|
+/TilingType 1 |/PaintProc{` 1 Lw[]0 setdash PaintData , exec E}b/FGnd null |
+/BGnd null |/HS_Horizontal{horiz}b/HS_Vertical{vert}b/HS_FDiagonal{fdiag}b
+/HS_BDiagonal{biag}b/HS_Cross{horiz vert}b/HS_DiagCross{fdiag biag}b/MaxXYStep
+XStep YStep gt{XStep}{YStep}? |/horiz{Reps{0 4 M XStep 0 - 0 8 +}repeat 0 -8
+Reps mul + K}b/vert{Reps{4 0 M 0 YStep - 8 0 +}repeat 0 -8 Reps mul + K}b/biag
+{Reps{0 0 M MaxXYStep @ - 0 YStep neg M MaxXYStep @ - 0 8 +}repeat 0 -8 Reps
+mul + 0 YStep M 8 8 - K}b/fdiag{Reps{0 0 M MaxXYStep @ neg - 0 YStep M
+MaxXYStep @ neg - 0 8 +}repeat 0 -8 Reps mul + MaxXYStep @ M 8 -8 - K}b E
+/makehatch{GDIHPatternDict/PaintData 3 -1 $ put CTMsave GDIHMatrix setmatrix
+GDIHPatternDict matrix mp CTMrestore ~ U ~ 2 ^ put}b/h0{/h0/HS_Horizontal
+makehatch}b/h1{/h1/HS_Vertical makehatch}b/h2{/h2/HS_FDiagonal makehatch}b/h3{
+/h3/HS_BDiagonal makehatch}b/h4{/h4/HS_Cross makehatch}b/h5{/h5/HS_DiagCross
+makehatch}b/GDIBWPatternDict 17 dict @ `/PatternType 1 |/PaintType L2?{1}{2}?
+|/RepsV L2?{1}{6}? |/RepsH L2?{1}{5}? |/BBox[0 0 RepsH 1]|/TilingType 1 |
+/XStep 1 |/YStep 1 |/Height 8 RepsV mul |/Width 8 |/mx[Width 0 0 Height neg 0
+Height]|/FGnd null |/BGnd null |/SetBGndFGnd L2?{{BGnd null ne{BGnd aload !
+sgco BBox aload ! 2 ^ sub ~ 3 ^ sub ~ rf}if FGnd null ne{FGnd aload ! sgco}if}
+}{{}}? b/PaintProc{` SetBGndFGnd RepsH{Width Height F mx PaintData imagemask
+Width 0 +}repeat E}b E |/GDIBWPatternMx null |/pfprep{save 4 1 $
+/PatternOfTheDay 4 1 $ GDIBWPatternDict `/PaintData ~ |/BGnd ~ |/FGnd ~ | E
+CTMsave GDIBWPatternMx setmatrix GDIBWPatternDict matrix mp CTMrestore ~ !}b
+/hrf null |/prf{pfprep ~ 6 1 $ 5 hrf restore}b/GraphInit{GDIHMatrix null eq{
+/SavedCTM matrix | : ADO_mxRot concat 0 0 snap + : 0.48 @ GDIHPatternDict `
+YStep mul ~ XStep mul ~ dsnap YStep V ~ XStep V ~ E +S/GDIHMatrix matrix
+currentmatrix readonly | ; : 0.24 -0.24 +S GDIBWPatternDict ` Width Height E
+dsnap +S/GDIBWPatternMx matrix currentmatrix readonly | ; ;}if}b/cirp{360 0 An
+C}b/ellp{CTMsave + +S 0.5 0 M 0 0 0.5 360 0 An C CTMrestore}b/rrp{/rad ~ |/y2
+~ |/x2 ~ |/y1 ~ |/x1 ~ | x2 x1 add 2 V y1 M x1 y1 x1 y2 rad arct x1 y2 x2 y2
+rad arct x2 y2 x2 y1 rad arct x2 y1 x1 y1 rad arct C}b/RRp{CTMsave + +S/dyS ~
+|/dxS ~ | dxS 2 V 0 M 0 0 0 dyS 0.5 arct 0 dyS dxS dyS 0.5 arct dxS dyS dxS 0
+0.5 arct dxS 0 0 0 0.5 arct C CTMrestore}b
+%%EndResource
+
+%%BeginResource: file Pscript_Win_Graphics_L1 2.0 0
+L2? not g{/arct{arcto ! ! ! !}b/GDIpattfill{@ ` BGnd null ne PaintType 2 eq
+and{: BGnd aload ! sgco fEOFill{O}{L}? ; FGnd aload ! U/fGray 2 ^ put{2}{4}?
+-1 $}if E @ patterncalc : 4 ^/PaintType get 2 eq{fGray{6 -1 $ sg}{8 -3 $ sco}?
+}if fEOFill{eoclip}{clip}? N patternfill ; N}b/hrf{/fGray 1 ^ 6 eq | -4 $ N rp
+C/fEOFill F | GDIpattfill}b/hfMain{/fEOFill ~ |/fGray ~ | GDIpattfill}b/hf{T
+hfMain}b/hfW{F hfMain}b/hs{currentpoint strokepath M hfW}b/pfMain{/fEOFill ~ |
+pfprep GDIpattfill restore N}b/pf{T pfMain}b/pfW{F pfMain}b/ps{currentpoint
+strokepath M pfW}b/mpstr 1 string |/mp{~ @ length 12 add dict copy `
+/PatternCTM matrix currentmatrix |/PatternMatrix ~ |/PatWidth XStep mpstr
+length mul |/PatHeight YStep |/FontType 3 |/Encoding 256 array | 3 string 0 1
+255{Encoding ~ @ 3 ^ cvs cvn put}for !/FontMatrix matrix |/FontBBox BBox |
+/BuildChar{! @ ` XStep 0 FontBBox aload ! setcachedevice/PaintProc , E : exec
+;}b & E ~ @ 3 -1 $ definefont}b/patterncalc{` : PatternCTM setmatrix
+PatternMatrix concat BBox aload ! ! ! + pathbbox ; PatHeight V ceiling 4 1 $
+PatWidth V ceiling 4 1 $ PatHeight V floor 4 1 $ PatWidth V floor 4 1 $ 2 ^
+sub cvi abs ~ 3 ^ sub cvi abs ~ 4 2 $ PatHeight mul ~ PatWidth mul ~ E}b
+/patternfill{5 -1 $ @ ` Ji PatternCTM setmatrix PatternMatrix concat 0 2 ^ 2 ^
+M 0 1 mpstr length 1 sub{1 ^ mpstr 3 1 $ put}for ! 2 ^{currentpoint 5 ^{mpstr
+S}repeat YStep add M}repeat ! ! ! ! E}b}e
+%%EndResource
+
+%%BeginResource: file Pscript_Win_Graphics_L2 2.0 0
+L2? g{/mp/makepattern , |/hrf{6 eq setAorABC setpattern rectfill}b/hf{
+setAorABC setpattern O}b/hfW{setAorABC setpattern L}b/hs{setAorABC setpattern
+K}b/pf{pfprep setpattern O restore N}b/pfW{pfprep setpattern L restore N}b/ps{
+pfprep setpattern K restore N}b}e
+%%EndResource
+
+end reinitialize
+userdict begin /pagesave save def end mysetup concat colspRefresh 
+
+175 259 N M 4500 5700 rr : 1.000 1.000 1.000 sco O ; : 175 259 4500 5700 rc 
+325 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+475 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+625 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+775 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1075 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1225 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1375 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1525 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1825 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1975 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2125 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2275 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2425 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2575 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2725 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2875 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3025 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3175 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3325 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3475 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3625 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3775 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4075 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4225 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4375 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4525 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 406 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 556 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 706 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 856 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1156 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1306 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1456 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1606 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1906 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2056 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2206 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2356 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2656 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2806 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2956 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3106 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3256 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3406 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3556 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3706 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3856 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4156 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4306 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4456 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4606 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4906 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5056 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5206 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5356 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5656 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5806 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5956 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+1675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+2425 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+3175 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+3925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+4675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 1006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 1756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 2506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 3256 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 4006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 4756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 5506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; 
+1075 581 N M 0 -94 - 6 Lw 1 Lc 1 Lj solid 0 0 0 sco K 
+1618 450 N M 0 618 - 0 0 0.784 sco K 
+1568 487 N M 50 -37 - 0 0 0 sco K 
+1668 487 N M -50 -37 - 0 0 0 sco K 
+2075 450 N M 0 618 - 0 0 0.784 sco K 
+2025 487 N M 50 -37 - 0 0 0 sco K 
+2125 487 N M -50 -37 - 0 0 0 sco K 
+2525 487 N M 93 0 - 0 0 0 sco K 
+1075 487 N M 93 0 - 0 0 0 sco K 
+2618 581 N M 0 -94 - 0 0 0 sco K 
+1168 600 N M 1163 0 - 1.000 0 1.000 sco K 
+1162 1068 N M 1356 0 - 1.000 0 1.000 sco K 
+1150 1800 N M 1462 0 - 1.000 0 1.000 sco K 
+875 3343 N M 1550 0 - 1.000 0 1.000 sco K 
+850 2256 N M 318 0 - 1.000 0 1.000 sco K 
+1100 5181 N M 1100 0 - 1.000 0 1.000 sco K 
+1043 4012 N M 1213 0 - 1.000 0 1.000 sco K : 175 259 4500 5700 rc 
+1168 587 N M 1163 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1162 1056 N M 1356 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1150 1787 N M 1462 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+956 3331 N M 1387 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1168 5168 N M 963 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1156 4000 N M 987 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1650 2556 N M 0 3900 - 0 0.498 0 sco K ; 
+1650 2556 N M 62 62 - 0 0.498 0 sco K 
+1650 2556 N M -63 62 - 0 0.498 0 sco K 
+1618 450 N M 0 618 - 0.784 0 0 sco K 
+2075 450 N M 0 618 - 0.784 0 0 sco K 
+1168 581 N M 0 106 - 0.784 0 0 sco K 
+1168 687 N M 0 106 - 0.784 0 0 sco K 
+1168 793 N M 0 100 - 0.784 0 0 sco K 
+1168 893 N M 0 100 - 0.784 0 0 sco K 
+1168 993 N M 0 88 - 0.784 0 0 sco K 
+1168 1081 N M 0 87 - 0.784 0 0 sco K 
+1168 1168 N M -6 82 - 0.784 0 0 sco K 
+1162 1250 N M 0 81 - 0.784 0 0 sco K 
+1162 1331 N M 0 69 - 0.784 0 0 sco K 
+1162 1400 N M 0 68 - 0.784 0 0 sco K 
+1162 1468 N M 0 69 - 0.784 0 0 sco K 
+1162 1537 N M -6 56 - 0.784 0 0 sco K 
+1156 1593 N M 0 57 - 0.784 0 0 sco K 
+1156 1650 N M -6 56 - 0.784 0 0 sco K 
+1150 1706 N M 0 50 - 0.784 0 0 sco K 
+1150 1756 N M -7 44 - 0.784 0 0 sco K 
+1143 1800 N M -6 43 - 0.784 0 0 sco K 
+1137 1843 N M -6 44 - 0.784 0 0 sco K 
+1131 1887 N M -6 38 - 0.784 0 0 sco K 
+1125 1925 N M -13 31 - 0.784 0 0 sco K 
+1112 1956 N M -6 31 - 0.784 0 0 sco K 
+1106 1987 N M -13 31 - 0.784 0 0 sco K 
+1093 2018 N M -12 25 - 0.784 0 0 sco K 
+1081 2043 N M -13 25 - 0.784 0 0 sco K 
+1068 2068 N M -12 25 - 0.784 0 0 sco K 
+1056 2093 N M -13 19 - 0.784 0 0 sco K 
+1043 2112 N M -18 19 - 0.784 0 0 sco K 
+1025 2131 N M -19 12 - 0.784 0 0 sco K 
+1006 2143 N M -19 19 - 0.784 0 0 sco K 
+987 2162 N M -19 13 - 0.784 0 0 sco K 
+968 2175 N M -25 12 - 0.784 0 0 sco K 
+943 2187 N M -25 6 - 0.784 0 0 sco K 
+918 2193 N M -25 13 - 0.784 0 0 sco K 
+893 2206 N M -25 6 - 0.784 0 0 sco K 
+868 2212 N M -31 13 - 0.784 0 0 sco K 
+837 2225 N M -31 6 - 0.784 0 0 sco K 
+806 2231 N M -31 6 - 0.784 0 0 sco K 
+775 2237 N M -32 6 - 0.784 0 0 sco K 
+743 2243 N M -37 7 - 0.784 0 0 sco K 
+706 2250 N M -44 6 - 0.784 0 0 sco K 
+1075 581 N M 0 106 - 0 0 0 sco K 
+1075 687 N M 0 106 - 0 0 0 sco K 
+1075 793 N M 0 100 - 0 0 0 sco K 
+1075 893 N M 0 94 - 0 0 0 sco K 
+1075 987 N M 0 94 - 0 0 0 sco K 
+1075 1081 N M 0 81 - 0 0 0 sco K 
+1075 1162 N M 0 81 - 0 0 0 sco K 
+1075 1243 N M -7 75 - 0 0 0 sco K 
+1068 1318 N M 0 69 - 0 0 0 sco K 
+1068 1387 N M 0 69 - 0 0 0 sco K 
+1068 1456 N M 0 62 - 0 0 0 sco K 
+1068 1518 N M 0 57 - 0 0 0 sco K 
+1068 1575 N M -6 56 - 0 0 0 sco K 
+1062 1631 N M 0 50 - 0 0 0 sco K 
+1062 1681 N M -6 44 - 0 0 0 sco K 
+1056 1725 N M 0 43 - 0 0 0 sco K 
+1056 1768 N M -6 38 - 0 0 0 sco K 
+1050 1806 N M -7 37 - 0 0 0 sco K 
+1043 1843 N M -6 38 - 0 0 0 sco K 
+1037 1881 N M -6 31 - 0 0 0 sco K 
+1031 1912 N M -6 25 - 0 0 0 sco K 
+1025 1937 N M -7 25 - 0 0 0 sco K 
+1018 1962 N M -12 25 - 0 0 0 sco K 
+1006 1987 N M -6 19 - 0 0 0 sco K 
+1000 2006 N M -13 19 - 0 0 0 sco K 
+987 2025 N M -12 18 - 0 0 0 sco K 
+975 2043 N M -13 13 - 0 0 0 sco K 
+962 2056 N M -19 12 - 0 0 0 sco K 
+943 2068 N M -12 13 - 0 0 0 sco K 
+931 2081 N M -19 12 - 0 0 0 sco K 
+912 2093 N M -19 13 - 0 0 0 sco K 
+893 2106 N M -18 6 - 0 0 0 sco K 
+875 2112 N M -19 6 - 0 0 0 sco K 
+856 2118 N M -25 7 - 0 0 0 sco K 
+831 2125 N M -25 6 - 0 0 0 sco K 
+806 2131 N M -25 6 - 0 0 0 sco K 
+781 2137 N M -25 6 - 0 0 0 sco K 
+756 2143 N M -31 7 - 0 0 0 sco K 
+725 2150 N M -25 6 - 0 0 0 sco K 
+700 2156 N M -38 6 - 0 0 0 sco K 
+1568 487 N M 0 38 - 0 0 0.784 sco K 
+1568 525 N M 7 43 - 0 0 0.784 sco K 
+1575 568 N M 0 38 - 0 0 0.784 sco K 
+1575 606 N M 6 37 - 0 0 0.784 sco K 
+1581 643 N M 0 32 - 0 0 0.784 sco K 
+1581 675 N M 6 31 - 0 0 0.784 sco K 
+1587 706 N M 0 31 - 0 0 0.784 sco K 
+1587 737 N M 0 31 - 0 0 0.784 sco K 
+1587 768 N M 6 25 - 0 0 0.784 sco K 
+1593 793 N M 0 25 - 0 0 0.784 sco K 
+1593 818 N M 0 25 - 0 0 0.784 sco K 
+1593 843 N M 7 25 - 0 0 0.784 sco K 
+1600 868 N M 0 19 - 0 0 0.784 sco K 
+1600 887 N M 0 19 - 0 0 0.784 sco K 
+1600 906 N M 6 19 - 0 0 0.784 sco K 
+1606 925 N M 0 12 - 0 0 0.784 sco K 
+1606 937 N M 0 19 - 0 0 0.784 sco K 
+1606 956 N M 0 12 - 0 0 0.784 sco K 
+1606 968 N M 0 13 - 0 0 0.784 sco K 
+1606 981 N M 6 12 - 0 0 0.784 sco K 
+1612 993 N M 0 13 - 0 0 0.784 sco K 
+1612 1006 N M 0 6 - 0 0 0.784 sco K 
+1612 1012 N M 0 6 - 0 0 0.784 sco K 
+1612 1018 N M 0 13 - 0 0 0.784 sco K 
+1612 1031 N M 0 6 - 0 0 0.784 sco K 
+1612 1037 N M 0 6 - 0 0 0.784 sco K 
+1612 1043 N M 0 0 - 0 0 0.784 sco K 
+1612 1043 N M 0 7 - 0 0 0.784 sco K 
+1612 1050 N M 0 6 - 0 0 0.784 sco K 
+1612 1056 N M 0 0 - 0 0 0.784 sco K 
+1612 1056 N M 0 0 - 0 0 0.784 sco K 
+1612 1056 N M 0 6 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 0 0 - 0 0 0.784 sco K 
+1612 1062 N M 6 0 - 0 0 0.784 sco K 
+1668 487 N M -6 38 - 0 0 0.784 sco K 
+1662 525 N M -6 43 - 0 0 0.784 sco K 
+1656 568 N M 0 38 - 0 0 0.784 sco K 
+1656 606 N M -6 37 - 0 0 0.784 sco K 
+1650 643 N M 0 32 - 0 0 0.784 sco K 
+1650 675 N M -7 31 - 0 0 0.784 sco K 
+1643 706 N M 0 31 - 0 0 0.784 sco K 
+1643 737 N M 0 31 - 0 0 0.784 sco K 
+1643 768 N M -6 25 - 0 0 0.784 sco K 
+1637 793 N M 0 25 - 0 0 0.784 sco K 
+1637 818 N M 0 25 - 0 0 0.784 sco K 
+1637 843 N M -6 25 - 0 0 0.784 sco K 
+1631 868 N M 0 19 - 0 0 0.784 sco K 
+1631 887 N M 0 19 - 0 0 0.784 sco K 
+1631 906 N M -6 19 - 0 0 0.784 sco K 
+1625 925 N M 0 12 - 0 0 0.784 sco K 
+1625 937 N M 0 19 - 0 0 0.784 sco K 
+1625 956 N M 0 12 - 0 0 0.784 sco K 
+1625 968 N M 0 13 - 0 0 0.784 sco K 
+1625 981 N M 0 12 - 0 0 0.784 sco K 
+1625 993 N M -7 13 - 0 0 0.784 sco K 
+1618 1006 N M 0 6 - 0 0 0.784 sco K 
+1618 1012 N M 0 6 - 0 0 0.784 sco K 
+1618 1018 N M 0 13 - 0 0 0.784 sco K 
+1618 1031 N M 0 6 - 0 0 0.784 sco K 
+1618 1037 N M 0 6 - 0 0 0.784 sco K 
+1618 1043 N M 0 0 - 0 0 0.784 sco K 
+1618 1043 N M 0 7 - 0 0 0.784 sco K 
+1618 1050 N M 0 6 - 0 0 0.784 sco K 
+1618 1056 N M 0 0 - 0 0 0.784 sco K 
+1618 1056 N M 0 0 - 0 0 0.784 sco K 
+1618 1056 N M 0 6 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+1618 1062 N M 0 0 - 0 0 0.784 sco K 
+2025 487 N M 0 38 - 0 0 0.784 sco K 
+2025 525 N M 6 43 - 0 0 0.784 sco K 
+2031 568 N M 0 38 - 0 0 0.784 sco K 
+2031 606 N M 6 37 - 0 0 0.784 sco K 
+2037 643 N M 0 32 - 0 0 0.784 sco K 
+2037 675 N M 6 31 - 0 0 0.784 sco K 
+2043 706 N M 0 31 - 0 0 0.784 sco K 
+2043 737 N M 0 31 - 0 0 0.784 sco K 
+2043 768 N M 7 25 - 0 0 0.784 sco K 
+2050 793 N M 0 25 - 0 0 0.784 sco K 
+2050 818 N M 0 25 - 0 0 0.784 sco K 
+2050 843 N M 6 25 - 0 0 0.784 sco K 
+2056 868 N M 0 19 - 0 0 0.784 sco K 
+2056 887 N M 0 19 - 0 0 0.784 sco K 
+2056 906 N M 6 19 - 0 0 0.784 sco K 
+2062 925 N M 0 12 - 0 0 0.784 sco K 
+2062 937 N M 0 19 - 0 0 0.784 sco K 
+2062 956 N M 0 12 - 0 0 0.784 sco K 
+2062 968 N M 0 13 - 0 0 0.784 sco K 
+2062 981 N M 6 12 - 0 0 0.784 sco K 
+2068 993 N M 0 13 - 0 0 0.784 sco K 
+2068 1006 N M 0 6 - 0 0 0.784 sco K 
+2068 1012 N M 0 6 - 0 0 0.784 sco K 
+2068 1018 N M 0 13 - 0 0 0.784 sco K 
+2068 1031 N M 0 6 - 0 0 0.784 sco K 
+2068 1037 N M 0 6 - 0 0 0.784 sco K 
+2068 1043 N M 0 0 - 0 0 0.784 sco K 
+2068 1043 N M 0 7 - 0 0 0.784 sco K 
+2068 1050 N M 0 6 - 0 0 0.784 sco K 
+2068 1056 N M 0 0 - 0 0 0.784 sco K 
+2068 1056 N M 0 0 - 0 0 0.784 sco K 
+2068 1056 N M 0 6 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 0 0 - 0 0 0.784 sco K 
+2068 1062 N M 7 0 - 0 0 0.784 sco K 
+2125 487 N M -7 38 - 0 0 0.784 sco K 
+2118 525 N M -6 43 - 0 0 0.784 sco K 
+2112 568 N M 0 38 - 0 0 0.784 sco K 
+2112 606 N M -6 37 - 0 0 0.784 sco K 
+2106 643 N M 0 32 - 0 0 0.784 sco K 
+2106 675 N M -6 31 - 0 0 0.784 sco K 
+2100 706 N M 0 31 - 0 0 0.784 sco K 
+2100 737 N M 0 31 - 0 0 0.784 sco K 
+2100 768 N M -7 25 - 0 0 0.784 sco K 
+2093 793 N M 0 25 - 0 0 0.784 sco K 
+2093 818 N M 0 25 - 0 0 0.784 sco K 
+2093 843 N M -6 25 - 0 0 0.784 sco K 
+2087 868 N M 0 19 - 0 0 0.784 sco K 
+2087 887 N M 0 19 - 0 0 0.784 sco K 
+2087 906 N M -6 19 - 0 0 0.784 sco K 
+2081 925 N M 0 12 - 0 0 0.784 sco K 
+2081 937 N M 0 19 - 0 0 0.784 sco K 
+2081 956 N M 0 12 - 0 0 0.784 sco K 
+2081 968 N M 0 13 - 0 0 0.784 sco K 
+2081 981 N M 0 12 - 0 0 0.784 sco K 
+2081 993 N M -6 13 - 0 0 0.784 sco K 
+2075 1006 N M 0 6 - 0 0 0.784 sco K 
+2075 1012 N M 0 6 - 0 0 0.784 sco K 
+2075 1018 N M 0 13 - 0 0 0.784 sco K 
+2075 1031 N M 0 6 - 0 0 0.784 sco K 
+2075 1037 N M 0 6 - 0 0 0.784 sco K 
+2075 1043 N M 0 0 - 0 0 0.784 sco K 
+2075 1043 N M 0 7 - 0 0 0.784 sco K 
+2075 1050 N M 0 6 - 0 0 0.784 sco K 
+2075 1056 N M 0 0 - 0 0 0.784 sco K 
+2075 1056 N M 0 0 - 0 0 0.784 sco K 
+2075 1056 N M 0 6 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+2075 1062 N M 0 0 - 0 0 0.784 sco K 
+1168 581 N M 13 0 - 0 0 0.784 sco K 
+1181 581 N M 12 0 - 0 0 0.784 sco K 
+1193 581 N M 13 0 - 0 0 0.784 sco K 
+1206 581 N M 19 0 - 0 0 0.784 sco K 
+1225 581 N M 12 0 - 0 0 0.784 sco K 
+1237 581 N M 13 0 - 0 0 0.784 sco K 
+1250 581 N M 12 0 - 0 0 0.784 sco K 
+1262 581 N M 13 0 - 0 0 0.784 sco K 
+1275 581 N M 12 0 - 0 0 0.784 sco K 
+1287 581 N M 13 0 - 0 0 0.784 sco K 
+1300 581 N M 12 0 - 0 0 0.784 sco K 
+1312 581 N M 6 0 - 0 0 0.784 sco K 
+1318 581 N M 13 0 - 0 0 0.784 sco K 
+1331 581 N M 12 0 - 0 0 0.784 sco K 
+1343 581 N M 13 0 - 0 0 0.784 sco K 
+1356 581 N M 6 0 - 0 0 0.784 sco K 
+1362 581 N M 13 0 - 0 0 0.784 sco K 
+1375 581 N M 6 0 - 0 0 0.784 sco K 
+1381 581 N M 12 0 - 0 0 0.784 sco K 
+1393 581 N M 13 0 - 0 0 0.784 sco K 
+1406 581 N M 6 0 - 0 0 0.784 sco K 
+1412 581 N M 6 0 - 0 0 0.784 sco K 
+1418 581 N M 13 0 - 0 0 0.784 sco K 
+1431 581 N M 6 0 - 0 0 0.784 sco K 
+1437 581 N M 13 0 - 0 0 0.784 sco K 
+1450 581 N M 6 0 - 0 0 0.784 sco K 
+1456 581 N M 6 0 - 0 0 0.784 sco K 
+1462 581 N M 13 0 - 0 0 0.784 sco K 
+1475 581 N M 6 0 - 0 0 0.784 sco K 
+1481 581 N M 6 0 - 0 0 0.784 sco K 
+1487 581 N M 13 0 - 0 0 0.784 sco K 
+1500 581 N M 6 0 - 0 0 0.784 sco K 
+1506 581 N M 6 0 - 0 0 0.784 sco K 
+1512 581 N M 6 0 - 0 0 0.784 sco K 
+1518 581 N M 7 0 - 0 0 0.784 sco K 
+1525 581 N M 12 0 - 0 0 0.784 sco K 
+1537 581 N M 6 0 - 0 0 0.784 sco K 
+1543 581 N M 7 0 - 0 0 0.784 sco K 
+1550 581 N M 6 0 - 0 0 0.784 sco K 
+1556 581 N M 12 0 - 0 0 0.784 sco K 
+1168 487 N M 13 0 - 0 0 0 sco K 
+1181 487 N M 12 0 - 0 0 0 sco K 
+1193 487 N M 13 0 - 0 0 0 sco K 
+1206 487 N M 19 0 - 0 0 0 sco K 
+1225 487 N M 12 0 - 0 0 0 sco K 
+1237 487 N M 13 0 - 0 0 0 sco K 
+1250 487 N M 12 0 - 0 0 0 sco K 
+1262 487 N M 13 0 - 0 0 0 sco K 
+1275 487 N M 12 0 - 0 0 0 sco K 
+1287 487 N M 13 0 - 0 0 0 sco K 
+1300 487 N M 12 0 - 0 0 0 sco K 
+1312 487 N M 6 0 - 0 0 0 sco K 
+1318 487 N M 13 0 - 0 0 0 sco K 
+1331 487 N M 12 0 - 0 0 0 sco K 
+1343 487 N M 13 0 - 0 0 0 sco K 
+1356 487 N M 6 0 - 0 0 0 sco K 
+1362 487 N M 13 0 - 0 0 0 sco K 
+1375 487 N M 6 0 - 0 0 0 sco K 
+1381 487 N M 12 0 - 0 0 0 sco K 
+1393 487 N M 7 0 - 0 0 0 sco K 
+1400 487 N M 12 0 - 0 0 0 sco K 
+1412 487 N M 6 0 - 0 0 0 sco K 
+1418 487 N M 13 0 - 0 0 0 sco K 
+1431 487 N M 6 0 - 0 0 0 sco K 
+1437 487 N M 6 0 - 0 0 0 sco K 
+1443 487 N M 13 0 - 0 0 0 sco K 
+1456 487 N M 6 0 - 0 0 0 sco K 
+1462 487 N M 6 0 - 0 0 0 sco K 
+1468 487 N M 13 0 - 0 0 0 sco K 
+1481 487 N M 6 0 - 0 0 0 sco K 
+1487 487 N M 6 0 - 0 0 0 sco K 
+1493 487 N M 7 0 - 0 0 0 sco K 
+1500 487 N M 6 0 - 0 0 0 sco K 
+1506 487 N M 12 0 - 0 0 0 sco K 
+1518 487 N M 7 0 - 0 0 0 sco K 
+1525 487 N M 6 0 - 0 0 0 sco K 
+1531 487 N M 6 0 - 0 0 0 sco K 
+1537 487 N M 6 0 - 0 0 0 sco K 
+1543 487 N M 7 0 - 0 0 0 sco K 
+1550 487 N M 12 0 - 0 0 0 sco K 
+1668 581 N M 0 0 - 0 0 0 sco K 
+1668 581 N M 7 0 - 0 0 0 sco K 
+1675 581 N M 12 0 - 0 0 0 sco K 
+1687 581 N M 6 0 - 0 0 0 sco K 
+1693 581 N M 7 0 - 0 0 0 sco K 
+1700 581 N M 6 0 - 0 0 0 sco K 
+1706 581 N M 12 0 - 0 0 0 sco K 
+1718 581 N M 7 0 - 0 0 0 sco K 
+1725 581 N M 6 0 - 0 0 0 sco K 
+1731 581 N M 12 0 - 0 0 0 sco K 
+1743 581 N M 7 0 - 0 0 0 sco K 
+1750 581 N M 12 0 - 0 0 0 sco K 
+1762 581 N M 6 0 - 0 0 0 sco K 
+1768 581 N M 13 0 - 0 0 0 sco K 
+1781 581 N M 12 0 - 0 0 0 sco K 
+1793 581 N M 7 0 - 0 0 0 sco K 
+1800 581 N M 12 0 - 0 0 0 sco K 
+1812 581 N M 13 0 - 0 0 0 sco K 
+1825 581 N M 6 0 - 0 0 0 sco K 
+1831 581 N M 12 0 - 0 0 0 sco K 
+1843 581 N M 13 0 - 0 0 0 sco K 
+1856 581 N M 6 0 - 0 0 0 sco K 
+1862 581 N M 13 0 - 0 0 0 sco K 
+1875 581 N M 12 0 - 0 0 0 sco K 
+1887 581 N M 6 0 - 0 0 0 sco K 
+1893 581 N M 13 0 - 0 0 0 sco K 
+1906 581 N M 12 0 - 0 0 0 sco K 
+1918 581 N M 7 0 - 0 0 0 sco K 
+1925 581 N M 12 0 - 0 0 0 sco K 
+1937 581 N M 6 0 - 0 0 0 sco K 
+1943 581 N M 13 0 - 0 0 0 sco K 
+1956 581 N M 6 0 - 0 0 0 sco K 
+1962 581 N M 6 0 - 0 0 0 sco K 
+1968 581 N M 13 0 - 0 0 0 sco K 
+1981 581 N M 6 0 - 0 0 0 sco K 
+1987 581 N M 6 0 - 0 0 0 sco K 
+1993 581 N M 7 0 - 0 0 0 sco K 
+2000 581 N M 12 0 - 0 0 0 sco K 
+2012 581 N M 6 0 - 0 0 0 sco K 
+2018 581 N M 7 0 - 0 0 0 sco K 
+1675 487 N M 0 0 - 0 0 0 sco K 
+1675 487 N M 6 0 - 0 0 0 sco K 
+1681 487 N M 6 0 - 0 0 0 sco K 
+1687 487 N M 6 0 - 0 0 0 sco K 
+1693 487 N M 13 0 - 0 0 0 sco K 
+1706 487 N M 6 0 - 0 0 0 sco K 
+1712 487 N M 6 0 - 0 0 0 sco K 
+1718 487 N M 7 0 - 0 0 0 sco K 
+1725 487 N M 12 0 - 0 0 0 sco K 
+1737 487 N M 6 0 - 0 0 0 sco K 
+1743 487 N M 13 0 - 0 0 0 sco K 
+1756 487 N M 6 0 - 0 0 0 sco K 
+1762 487 N M 13 0 - 0 0 0 sco K 
+1775 487 N M 6 0 - 0 0 0 sco K 
+1781 487 N M 12 0 - 0 0 0 sco K 
+1793 487 N M 7 0 - 0 0 0 sco K 
+1800 487 N M 12 0 - 0 0 0 sco K 
+1812 487 N M 13 0 - 0 0 0 sco K 
+1825 487 N M 6 0 - 0 0 0 sco K 
+1831 487 N M 12 0 - 0 0 0 sco K 
+1843 487 N M 13 0 - 0 0 0 sco K 
+1856 487 N M 6 0 - 0 0 0 sco K 
+1862 487 N M 13 0 - 0 0 0 sco K 
+1875 487 N M 12 0 - 0 0 0 sco K 
+1887 487 N M 6 0 - 0 0 0 sco K 
+1893 487 N M 13 0 - 0 0 0 sco K 
+1906 487 N M 6 0 - 0 0 0 sco K 
+1912 487 N M 13 0 - 0 0 0 sco K 
+1925 487 N M 6 0 - 0 0 0 sco K 
+1931 487 N M 12 0 - 0 0 0 sco K 
+1943 487 N M 7 0 - 0 0 0 sco K 
+1950 487 N M 12 0 - 0 0 0 sco K 
+1962 487 N M 6 0 - 0 0 0 sco K 
+1968 487 N M 7 0 - 0 0 0 sco K 
+1975 487 N M 6 0 - 0 0 0 sco K 
+1981 487 N M 12 0 - 0 0 0 sco K 
+1993 487 N M 7 0 - 0 0 0 sco K 
+2000 487 N M 6 0 - 0 0 0 sco K 
+2006 487 N M 6 0 - 0 0 0 sco K 
+2012 487 N M 6 0 - 0 0 0 sco K 
+2125 581 N M 6 0 - 0 0 0 sco K 
+2131 581 N M 12 0 - 0 0 0 sco K 
+2143 581 N M 13 0 - 0 0 0 sco K 
+2156 581 N M 12 0 - 0 0 0 sco K 
+2168 581 N M 7 0 - 0 0 0 sco K 
+2175 581 N M 12 0 - 0 0 0 sco K 
+2187 581 N M 13 0 - 0 0 0 sco K 
+2200 581 N M 6 0 - 0 0 0 sco K 
+2206 581 N M 12 0 - 0 0 0 sco K 
+2218 581 N M 13 0 - 0 0 0 sco K 
+2231 581 N M 6 0 - 0 0 0 sco K 
+2237 581 N M 13 0 - 0 0 0 sco K 
+2250 581 N M 12 0 - 0 0 0 sco K 
+2262 581 N M 6 0 - 0 0 0 sco K 
+2268 581 N M 13 0 - 0 0 0 sco K 
+2281 581 N M 12 0 - 0 0 0 sco K 
+2293 581 N M 7 0 - 0 0 0 sco K 
+2300 581 N M 12 0 - 0 0 0 sco K 
+2312 581 N M 6 0 - 0 0 0 sco K 
+2318 581 N M 13 0 - 0 0 0 sco K 
+2331 581 N M 12 0 - 0 0 0 sco K 
+2343 581 N M 7 0 - 0 0 0 sco K 
+2350 581 N M 12 0 - 0 0 0 sco K 
+2362 581 N M 6 0 - 0 0 0 sco K 
+2368 581 N M 13 0 - 0 0 0 sco K 
+2381 581 N M 6 0 - 0 0 0 sco K 
+2387 581 N M 13 0 - 0 0 0 sco K 
+2400 581 N M 6 0 - 0 0 0 sco K 
+2406 581 N M 12 0 - 0 0 0 sco K 
+2418 581 N M 7 0 - 0 0 0 sco K 
+2425 581 N M 12 0 - 0 0 0 sco K 
+2437 581 N M 6 0 - 0 0 0 sco K 
+2443 581 N M 13 0 - 0 0 0 sco K 
+2456 581 N M 6 0 - 0 0 0 sco K 
+2462 581 N M 13 0 - 0 0 0 sco K 
+2475 581 N M 6 0 - 0 0 0 sco K 
+2481 581 N M 12 0 - 0 0 0 sco K 
+2493 581 N M 7 0 - 0 0 0 sco K 
+2500 581 N M 12 0 - 0 0 0 sco K 
+2512 581 N M 13 0 - 0 0 0 sco K 
+2131 487 N M 6 0 - 0 0 0 sco K 
+2137 487 N M 13 0 - 0 0 0 sco K 
+2150 487 N M 12 0 - 0 0 0 sco K 
+2162 487 N M 6 0 - 0 0 0 sco K 
+2168 487 N M 13 0 - 0 0 0 sco K 
+2181 487 N M 12 0 - 0 0 0 sco K 
+2193 487 N M 7 0 - 0 0 0 sco K 
+2200 487 N M 12 0 - 0 0 0 sco K 
+2212 487 N M 13 0 - 0 0 0 sco K 
+2225 487 N M 6 0 - 0 0 0 sco K 
+2231 487 N M 12 0 - 0 0 0 sco K 
+2243 487 N M 7 0 - 0 0 0 sco K 
+2250 487 N M 12 0 - 0 0 0 sco K 
+2262 487 N M 13 0 - 0 0 0 sco K 
+2275 487 N M 6 0 - 0 0 0 sco K 
+2281 487 N M 12 0 - 0 0 0 sco K 
+2293 487 N M 7 0 - 0 0 0 sco K 
+2300 487 N M 12 0 - 0 0 0 sco K 
+2312 487 N M 13 0 - 0 0 0 sco K 
+2325 487 N M 6 0 - 0 0 0 sco K 
+2331 487 N M 12 0 - 0 0 0 sco K 
+2343 487 N M 7 0 - 0 0 0 sco K 
+2350 487 N M 12 0 - 0 0 0 sco K 
+2362 487 N M 6 0 - 0 0 0 sco K 
+2368 487 N M 13 0 - 0 0 0 sco K 
+2381 487 N M 6 0 - 0 0 0 sco K 
+2387 487 N M 13 0 - 0 0 0 sco K 
+2400 487 N M 6 0 - 0 0 0 sco K 
+2406 487 N M 12 0 - 0 0 0 sco K 
+2418 487 N M 7 0 - 0 0 0 sco K 
+2425 487 N M 12 0 - 0 0 0 sco K 
+2437 487 N M 6 0 - 0 0 0 sco K 
+2443 487 N M 13 0 - 0 0 0 sco K 
+2456 487 N M 6 0 - 0 0 0 sco K 
+2462 487 N M 13 0 - 0 0 0 sco K 
+2475 487 N M 6 0 - 0 0 0 sco K 
+2481 487 N M 12 0 - 0 0 0 sco K 
+2493 487 N M 7 0 - 0 0 0 sco K 
+2500 487 N M 12 0 - 0 0 0 sco K 
+2512 487 N M 13 0 - 0 0 0 sco K 
+668 2256 N M 13 81 - 0 0 0 sco K 
+681 2337 N M 12 81 - 0 0 0 sco K 
+693 2418 N M 19 82 - 0 0 0 sco K 
+712 2500 N M 13 87 - 0 0 0 sco K 
+725 2587 N M 12 81 - 0 0 0 sco K 
+737 2668 N M 13 88 - 0 0 0 sco K 
+750 2756 N M 18 87 - 0 0 0 sco K 
+768 2843 N M 13 88 - 0 0 0 sco K 
+781 2931 N M 12 87 - 0 0 0 sco K 
+793 3018 N M 13 88 - 0 0 0 sco K 
+806 3106 N M 12 94 - 0 0 0 sco K 
+818 3200 N M 7 93 - 0 0 0 sco K 
+825 3293 N M 12 94 - 0 0 0 sco K 
+837 3387 N M 13 94 - 0 0 0 sco K 
+850 3481 N M 12 94 - 0 0 0 sco K 
+862 3575 N M 6 100 - 0 0 0 sco K 
+868 3675 N M 13 100 - 0 0 0 sco K 
+881 3775 N M 6 100 - 0 0 0 sco K 
+887 3875 N M 13 100 - 0 0 0 sco K 
+900 3975 N M 6 106 - 0 0 0 sco K 
+906 4081 N M 6 106 - 0 0 0 sco K 
+912 4187 N M 6 106 - 0 0 0 sco K 
+918 4293 N M 13 113 - 0 0 0 sco K 
+931 4406 N M 6 112 - 0 0 0 sco K 
+937 4518 N M 6 113 - 0 0 0 sco K 
+943 4631 N M 7 112 - 0 0 0 sco K 
+950 4743 N M 0 119 - 0 0 0 sco K 
+950 4862 N M 6 119 - 0 0 0 sco K 
+956 4981 N M 6 125 - 0 0 0 sco K 
+962 5106 N M 6 119 - 0 0 0 sco K 
+968 5225 N M 0 131 - 0 0 0 sco K 
+968 5356 N M 7 125 - 0 0 0 sco K 
+975 5481 N M 0 131 - 0 0 0 sco K 
+975 5612 N M 0 138 - 0 0 0 sco K 
+975 5750 N M 6 131 - 0 0 0 sco K : 175 259 4500 5700 rc 
+981 5881 N M 0 137 - 0 0 0 sco K ; 
+550 2256 N M 12 81 - 0 0 0 sco K 
+562 2337 N M 19 81 - 0 0 0 sco K 
+581 2418 N M 19 82 - 0 0 0 sco K 
+600 2500 N M 12 87 - 0 0 0 sco K 
+612 2587 N M 19 81 - 0 0 0 sco K 
+631 2668 N M 12 88 - 0 0 0 sco K 
+643 2756 N M 13 87 - 0 0 0 sco K 
+656 2843 N M 19 88 - 0 0 0 sco K 
+675 2931 N M 12 87 - 0 0 0 sco K 
+687 3018 N M 13 88 - 0 0 0 sco K 
+700 3106 N M 12 94 - 0 0 0 sco K 
+712 3200 N M 13 93 - 0 0 0 sco K 
+725 3293 N M 12 94 - 0 0 0 sco K 
+737 3387 N M 13 94 - 0 0 0 sco K 
+750 3481 N M 12 94 - 0 0 0 sco K 
+762 3575 N M 6 100 - 0 0 0 sco K 
+768 3675 N M 13 100 - 0 0 0 sco K 
+781 3775 N M 12 100 - 0 0 0 sco K 
+793 3875 N M 7 100 - 0 0 0 sco K 
+800 3975 N M 12 106 - 0 0 0 sco K 
+812 4081 N M 6 106 - 0 0 0 sco K 
+818 4187 N M 7 106 - 0 0 0 sco K 
+825 4293 N M 6 113 - 0 0 0 sco K 
+831 4406 N M 6 112 - 0 0 0 sco K 
+837 4518 N M 6 113 - 0 0 0 sco K 
+843 4631 N M 7 112 - 0 0 0 sco K 
+850 4743 N M 6 119 - 0 0 0 sco K 
+856 4862 N M 6 119 - 0 0 0 sco K 
+862 4981 N M 6 125 - 0 0 0 sco K 
+868 5106 N M 7 119 - 0 0 0 sco K 
+875 5225 N M 0 131 - 0 0 0 sco K 
+875 5356 N M 6 125 - 0 0 0 sco K 
+881 5481 N M 0 131 - 0 0 0 sco K 
+881 5612 N M 0 138 - 0 0 0 sco K 
+881 5750 N M 6 131 - 0 0 0 sco K : 175 259 4500 5700 rc 
+887 5881 N M 0 137 - 0 0 0 sco K ; 
+2525 581 N M 25 94 - 0 0 0 sco K 
+2550 675 N M 18 93 - 0 0 0 sco K 
+2568 768 N M 19 107 - 0 0 0 sco K 
+2587 875 N M 13 106 - 0 0 0 sco K 
+2600 981 N M 12 112 - 0 0 0 sco K 
+2612 1093 N M 6 113 - 0 0 0 sco K 
+2618 1206 N M 7 119 - 0 0 0 sco K 
+2625 1325 N M 0 125 - 0 0 0 sco K 
+2625 1450 N M 0 131 - 0 0 0 sco K 
+2625 1581 N M -7 125 - 0 0 0 sco K 
+2618 1706 N M -6 137 - 0 0 0 sco K 
+2612 1843 N M -6 138 - 0 0 0 sco K 
+2606 1981 N M -13 137 - 0 0 0 sco K 
+2593 2118 N M -12 144 - 0 0 0 sco K 
+2581 2262 N M -13 150 - 0 0 0 sco K 
+2568 2412 N M -12 150 - 0 0 0 sco K 
+2556 2562 N M -19 150 - 0 0 0 sco K 
+2537 2712 N M -12 156 - 0 0 0 sco K 
+2525 2868 N M -19 157 - 0 0 0 sco K 
+2506 3025 N M -19 156 - 0 0 0 sco K 
+2487 3181 N M -19 162 - 0 0 0 sco K 
+2468 3343 N M -18 163 - 0 0 0 sco K 
+2450 3506 N M -19 162 - 0 0 0 sco K 
+2431 3668 N M -19 169 - 0 0 0 sco K 
+2412 3837 N M -19 169 - 0 0 0 sco K 
+2393 4006 N M -12 169 - 0 0 0 sco K 
+2381 4175 N M -19 168 - 0 0 0 sco K 
+2362 4343 N M -12 169 - 0 0 0 sco K 
+2350 4512 N M -19 175 - 0 0 0 sco K 
+2331 4687 N M -13 175 - 0 0 0 sco K 
+2318 4862 N M -6 169 - 0 0 0 sco K 
+2312 5031 N M -12 175 - 0 0 0 sco K 
+2300 5206 N M -7 175 - 0 0 0 sco K 
+2293 5381 N M -6 175 - 0 0 0 sco K 
+2287 5556 N M 0 175 - 0 0 0 sco K 
+2287 5731 N M 0 175 - 0 0 0 sco K : 175 259 4500 5700 rc 
+2287 5906 N M 0 175 - 0 0 0 sco K ; 
+2618 581 N M 25 94 - 0 0 0 sco K 
+2643 675 N M 19 93 - 0 0 0 sco K 
+2662 768 N M 19 107 - 0 0 0 sco K 
+2681 875 N M 12 106 - 0 0 0 sco K 
+2693 981 N M 13 112 - 0 0 0 sco K 
+2706 1093 N M 6 113 - 0 0 0 sco K 
+2712 1206 N M 6 119 - 0 0 0 sco K 
+2718 1325 N M 0 125 - 0 0 0 sco K 
+2718 1450 N M 0 131 - 0 0 0 sco K 
+2718 1581 N M -6 125 - 0 0 0 sco K 
+2712 1706 N M -6 137 - 0 0 0 sco K 
+2706 1843 N M -6 138 - 0 0 0 sco K 
+2700 1981 N M -13 137 - 0 0 0 sco K 
+2687 2118 N M -12 144 - 0 0 0 sco K 
+2675 2262 N M -13 150 - 0 0 0 sco K 
+2662 2412 N M -12 150 - 0 0 0 sco K 
+2650 2562 N M -19 150 - 0 0 0 sco K 
+2631 2712 N M -13 156 - 0 0 0 sco K 
+2618 2868 N M -18 157 - 0 0 0 sco K 
+2600 3025 N M -19 156 - 0 0 0 sco K 
+2581 3181 N M -19 162 - 0 0 0 sco K 
+2562 3343 N M -19 163 - 0 0 0 sco K 
+2543 3506 N M -18 162 - 0 0 0 sco K 
+2525 3668 N M -19 169 - 0 0 0 sco K 
+2506 3837 N M -19 169 - 0 0 0 sco K 
+2487 4006 N M -12 169 - 0 0 0 sco K 
+2475 4175 N M -19 168 - 0 0 0 sco K 
+2456 4343 N M -13 169 - 0 0 0 sco K 
+2443 4512 N M -18 175 - 0 0 0 sco K 
+2425 4687 N M -13 175 - 0 0 0 sco K 
+2412 4862 N M -6 169 - 0 0 0 sco K 
+2406 5031 N M -13 175 - 0 0 0 sco K 
+2393 5206 N M -6 175 - 0 0 0 sco K 
+2387 5381 N M -6 175 - 0 0 0 sco K 
+2381 5556 N M 0 175 - 0 0 0 sco K 
+2381 5731 N M 0 175 - 0 0 0 sco K : 175 259 4500 5700 rc 
+2381 5906 N M 0 175 - 0 0 0 sco K ; 
+1168 581 N M 0 106 - 0.784 0 0 sco K 
+1168 687 N M 0 106 - 0.784 0 0 sco K 
+1168 793 N M 0 100 - 0.784 0 0 sco K 
+1168 893 N M 0 100 - 0.784 0 0 sco K 
+1168 993 N M 0 88 - 0.784 0 0 sco K 
+1168 1081 N M 0 87 - 0.784 0 0 sco K 
+1168 1168 N M -6 82 - 0.784 0 0 sco K 
+1162 1250 N M 0 81 - 0.784 0 0 sco K 
+1162 1331 N M 0 69 - 0.784 0 0 sco K 
+1162 1400 N M 0 68 - 0.784 0 0 sco K 
+1162 1468 N M 0 69 - 0.784 0 0 sco K 
+1162 1537 N M -6 56 - 0.784 0 0 sco K 
+1156 1593 N M 0 57 - 0.784 0 0 sco K 
+1156 1650 N M -6 56 - 0.784 0 0 sco K 
+1150 1706 N M 0 50 - 0.784 0 0 sco K 
+1150 1756 N M -7 44 - 0.784 0 0 sco K 
+1143 1800 N M -6 43 - 0.784 0 0 sco K 
+1137 1843 N M -6 44 - 0.784 0 0 sco K 
+1131 1887 N M -6 38 - 0.784 0 0 sco K 
+1125 1925 N M -13 31 - 0.784 0 0 sco K 
+1112 1956 N M -6 31 - 0.784 0 0 sco K 
+1106 1987 N M -13 31 - 0.784 0 0 sco K 
+1093 2018 N M -12 25 - 0.784 0 0 sco K 
+1081 2043 N M -13 25 - 0.784 0 0 sco K 
+1068 2068 N M -12 25 - 0.784 0 0 sco K 
+1056 2093 N M -13 19 - 0.784 0 0 sco K 
+1043 2112 N M -18 19 - 0.784 0 0 sco K 
+1025 2131 N M -19 12 - 0.784 0 0 sco K 
+1006 2143 N M -19 19 - 0.784 0 0 sco K 
+987 2162 N M -19 13 - 0.784 0 0 sco K 
+968 2175 N M -25 12 - 0.784 0 0 sco K 
+943 2187 N M -25 6 - 0.784 0 0 sco K 
+918 2193 N M -25 13 - 0.784 0 0 sco K 
+893 2206 N M -25 6 - 0.784 0 0 sco K 
+868 2212 N M -31 13 - 0.784 0 0 sco K 
+837 2225 N M -31 6 - 0.784 0 0 sco K 
+806 2231 N M -31 6 - 0.784 0 0 sco K 
+775 2237 N M -32 6 - 0.784 0 0 sco K 
+743 2243 N M -37 7 - 0.784 0 0 sco K 
+706 2250 N M -44 6 - 0.784 0 0 sco K 
+1568 487 N M 0 38 - 0.784 0 0 sco K 
+1568 525 N M 7 43 - 0.784 0 0 sco K 
+1575 568 N M 0 38 - 0.784 0 0 sco K 
+1575 606 N M 6 37 - 0.784 0 0 sco K 
+1581 643 N M 0 32 - 0.784 0 0 sco K 
+1581 675 N M 6 31 - 0.784 0 0 sco K 
+1587 706 N M 0 31 - 0.784 0 0 sco K 
+1587 737 N M 0 31 - 0.784 0 0 sco K 
+1587 768 N M 6 25 - 0.784 0 0 sco K 
+1593 793 N M 0 25 - 0.784 0 0 sco K 
+1593 818 N M 0 25 - 0.784 0 0 sco K 
+1593 843 N M 7 25 - 0.784 0 0 sco K 
+1600 868 N M 0 19 - 0.784 0 0 sco K 
+1600 887 N M 0 19 - 0.784 0 0 sco K 
+1600 906 N M 6 19 - 0.784 0 0 sco K 
+1606 925 N M 0 12 - 0.784 0 0 sco K 
+1606 937 N M 0 19 - 0.784 0 0 sco K 
+1606 956 N M 0 12 - 0.784 0 0 sco K 
+1606 968 N M 0 13 - 0.784 0 0 sco K 
+1606 981 N M 6 12 - 0.784 0 0 sco K 
+1612 993 N M 0 13 - 0.784 0 0 sco K 
+1612 1006 N M 0 6 - 0.784 0 0 sco K 
+1612 1012 N M 0 6 - 0.784 0 0 sco K 
+1612 1018 N M 0 13 - 0.784 0 0 sco K 
+1612 1031 N M 0 6 - 0.784 0 0 sco K 
+1612 1037 N M 0 6 - 0.784 0 0 sco K 
+1612 1043 N M 0 0 - 0.784 0 0 sco K 
+1612 1043 N M 0 7 - 0.784 0 0 sco K 
+1612 1050 N M 0 6 - 0.784 0 0 sco K 
+1612 1056 N M 0 0 - 0.784 0 0 sco K 
+1612 1056 N M 0 0 - 0.784 0 0 sco K 
+1612 1056 N M 0 6 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 0 0 - 0.784 0 0 sco K 
+1612 1062 N M 6 0 - 0.784 0 0 sco K 
+1668 487 N M -6 38 - 0.784 0 0 sco K 
+1662 525 N M -6 43 - 0.784 0 0 sco K 
+1656 568 N M 0 38 - 0.784 0 0 sco K 
+1656 606 N M -6 37 - 0.784 0 0 sco K 
+1650 643 N M 0 32 - 0.784 0 0 sco K 
+1650 675 N M -7 31 - 0.784 0 0 sco K 
+1643 706 N M 0 31 - 0.784 0 0 sco K 
+1643 737 N M 0 31 - 0.784 0 0 sco K 
+1643 768 N M -6 25 - 0.784 0 0 sco K 
+1637 793 N M 0 25 - 0.784 0 0 sco K 
+1637 818 N M 0 25 - 0.784 0 0 sco K 
+1637 843 N M -6 25 - 0.784 0 0 sco K 
+1631 868 N M 0 19 - 0.784 0 0 sco K 
+1631 887 N M 0 19 - 0.784 0 0 sco K 
+1631 906 N M -6 19 - 0.784 0 0 sco K 
+1625 925 N M 0 12 - 0.784 0 0 sco K 
+1625 937 N M 0 19 - 0.784 0 0 sco K 
+1625 956 N M 0 12 - 0.784 0 0 sco K 
+1625 968 N M 0 13 - 0.784 0 0 sco K 
+1625 981 N M 0 12 - 0.784 0 0 sco K 
+1625 993 N M -7 13 - 0.784 0 0 sco K 
+1618 1006 N M 0 6 - 0.784 0 0 sco K 
+1618 1012 N M 0 6 - 0.784 0 0 sco K 
+1618 1018 N M 0 13 - 0.784 0 0 sco K 
+1618 1031 N M 0 6 - 0.784 0 0 sco K 
+1618 1037 N M 0 6 - 0.784 0 0 sco K 
+1618 1043 N M 0 0 - 0.784 0 0 sco K 
+1618 1043 N M 0 7 - 0.784 0 0 sco K 
+1618 1050 N M 0 6 - 0.784 0 0 sco K 
+1618 1056 N M 0 0 - 0.784 0 0 sco K 
+1618 1056 N M 0 0 - 0.784 0 0 sco K 
+1618 1056 N M 0 6 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+1618 1062 N M 0 0 - 0.784 0 0 sco K 
+2025 487 N M 0 38 - 0.784 0 0 sco K 
+2025 525 N M 6 43 - 0.784 0 0 sco K 
+2031 568 N M 0 38 - 0.784 0 0 sco K 
+2031 606 N M 6 37 - 0.784 0 0 sco K 
+2037 643 N M 0 32 - 0.784 0 0 sco K 
+2037 675 N M 6 31 - 0.784 0 0 sco K 
+2043 706 N M 0 31 - 0.784 0 0 sco K 
+2043 737 N M 0 31 - 0.784 0 0 sco K 
+2043 768 N M 7 25 - 0.784 0 0 sco K 
+2050 793 N M 0 25 - 0.784 0 0 sco K 
+2050 818 N M 0 25 - 0.784 0 0 sco K 
+2050 843 N M 6 25 - 0.784 0 0 sco K 
+2056 868 N M 0 19 - 0.784 0 0 sco K 
+2056 887 N M 0 19 - 0.784 0 0 sco K 
+2056 906 N M 6 19 - 0.784 0 0 sco K 
+2062 925 N M 0 12 - 0.784 0 0 sco K 
+2062 937 N M 0 19 - 0.784 0 0 sco K 
+2062 956 N M 0 12 - 0.784 0 0 sco K 
+2062 968 N M 0 13 - 0.784 0 0 sco K 
+2062 981 N M 6 12 - 0.784 0 0 sco K 
+2068 993 N M 0 13 - 0.784 0 0 sco K 
+2068 1006 N M 0 6 - 0.784 0 0 sco K 
+2068 1012 N M 0 6 - 0.784 0 0 sco K 
+2068 1018 N M 0 13 - 0.784 0 0 sco K 
+2068 1031 N M 0 6 - 0.784 0 0 sco K 
+2068 1037 N M 0 6 - 0.784 0 0 sco K 
+2068 1043 N M 0 0 - 0.784 0 0 sco K 
+2068 1043 N M 0 7 - 0.784 0 0 sco K 
+2068 1050 N M 0 6 - 0.784 0 0 sco K 
+2068 1056 N M 0 0 - 0.784 0 0 sco K 
+2068 1056 N M 0 0 - 0.784 0 0 sco K 
+2068 1056 N M 0 6 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 0 0 - 0.784 0 0 sco K 
+2068 1062 N M 7 0 - 0.784 0 0 sco K 
+2125 487 N M -7 38 - 0.784 0 0 sco K 
+2118 525 N M -6 43 - 0.784 0 0 sco K 
+2112 568 N M 0 38 - 0.784 0 0 sco K 
+2112 606 N M -6 37 - 0.784 0 0 sco K 
+2106 643 N M 0 32 - 0.784 0 0 sco K 
+2106 675 N M -6 31 - 0.784 0 0 sco K 
+2100 706 N M 0 31 - 0.784 0 0 sco K 
+2100 737 N M 0 31 - 0.784 0 0 sco K 
+2100 768 N M -7 25 - 0.784 0 0 sco K 
+2093 793 N M 0 25 - 0.784 0 0 sco K 
+2093 818 N M 0 25 - 0.784 0 0 sco K 
+2093 843 N M -6 25 - 0.784 0 0 sco K 
+2087 868 N M 0 19 - 0.784 0 0 sco K 
+2087 887 N M 0 19 - 0.784 0 0 sco K 
+2087 906 N M -6 19 - 0.784 0 0 sco K 
+2081 925 N M 0 12 - 0.784 0 0 sco K 
+2081 937 N M 0 19 - 0.784 0 0 sco K 
+2081 956 N M 0 12 - 0.784 0 0 sco K 
+2081 968 N M 0 13 - 0.784 0 0 sco K 
+2081 981 N M 0 12 - 0.784 0 0 sco K 
+2081 993 N M -6 13 - 0.784 0 0 sco K 
+2075 1006 N M 0 6 - 0.784 0 0 sco K 
+2075 1012 N M 0 6 - 0.784 0 0 sco K 
+2075 1018 N M 0 13 - 0.784 0 0 sco K 
+2075 1031 N M 0 6 - 0.784 0 0 sco K 
+2075 1037 N M 0 6 - 0.784 0 0 sco K 
+2075 1043 N M 0 0 - 0.784 0 0 sco K 
+2075 1043 N M 0 7 - 0.784 0 0 sco K 
+2075 1050 N M 0 6 - 0.784 0 0 sco K 
+2075 1056 N M 0 0 - 0.784 0 0 sco K 
+2075 1056 N M 0 0 - 0.784 0 0 sco K 
+2075 1056 N M 0 6 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+2075 1062 N M 0 0 - 0.784 0 0 sco K 
+1168 581 N M 13 0 - 0.784 0 0 sco K 
+1181 581 N M 12 0 - 0.784 0 0 sco K 
+1193 581 N M 13 0 - 0.784 0 0 sco K 
+1206 581 N M 19 0 - 0.784 0 0 sco K 
+1225 581 N M 12 0 - 0.784 0 0 sco K 
+1237 581 N M 13 0 - 0.784 0 0 sco K 
+1250 581 N M 12 0 - 0.784 0 0 sco K 
+1262 581 N M 13 0 - 0.784 0 0 sco K 
+1275 581 N M 12 0 - 0.784 0 0 sco K 
+1287 581 N M 13 0 - 0.784 0 0 sco K 
+1300 581 N M 12 0 - 0.784 0 0 sco K 
+1312 581 N M 6 0 - 0.784 0 0 sco K 
+1318 581 N M 13 0 - 0.784 0 0 sco K 
+1331 581 N M 12 0 - 0.784 0 0 sco K 
+1343 581 N M 13 0 - 0.784 0 0 sco K 
+1356 581 N M 6 0 - 0.784 0 0 sco K 
+1362 581 N M 13 0 - 0.784 0 0 sco K 
+1375 581 N M 6 0 - 0.784 0 0 sco K 
+1381 581 N M 12 0 - 0.784 0 0 sco K 
+1393 581 N M 13 0 - 0.784 0 0 sco K 
+1406 581 N M 6 0 - 0.784 0 0 sco K 
+1412 581 N M 6 0 - 0.784 0 0 sco K 
+1418 581 N M 13 0 - 0.784 0 0 sco K 
+1431 581 N M 6 0 - 0.784 0 0 sco K 
+1437 581 N M 13 0 - 0.784 0 0 sco K 
+1450 581 N M 6 0 - 0.784 0 0 sco K 
+1456 581 N M 6 0 - 0.784 0 0 sco K 
+1462 581 N M 13 0 - 0.784 0 0 sco K 
+1475 581 N M 6 0 - 0.784 0 0 sco K 
+1481 581 N M 6 0 - 0.784 0 0 sco K 
+1487 581 N M 13 0 - 0.784 0 0 sco K 
+1500 581 N M 6 0 - 0.784 0 0 sco K 
+1506 581 N M 6 0 - 0.784 0 0 sco K 
+1512 581 N M 6 0 - 0.784 0 0 sco K 
+1518 581 N M 7 0 - 0.784 0 0 sco K 
+1525 581 N M 12 0 - 0.784 0 0 sco K 
+1537 581 N M 6 0 - 0.784 0 0 sco K 
+1543 581 N M 7 0 - 0.784 0 0 sco K 
+1550 581 N M 6 0 - 0.784 0 0 sco K 
+1556 581 N M 12 0 - 0.784 0 0 sco K 
+1668 581 N M 0 0 - 0.784 0 0 sco K 
+1668 581 N M 7 0 - 0.784 0 0 sco K 
+1675 581 N M 12 0 - 0.784 0 0 sco K 
+1687 581 N M 6 0 - 0.784 0 0 sco K 
+1693 581 N M 7 0 - 0.784 0 0 sco K 
+1700 581 N M 6 0 - 0.784 0 0 sco K 
+1706 581 N M 12 0 - 0.784 0 0 sco K 
+1718 581 N M 7 0 - 0.784 0 0 sco K 
+1725 581 N M 6 0 - 0.784 0 0 sco K 
+1731 581 N M 12 0 - 0.784 0 0 sco K 
+1743 581 N M 7 0 - 0.784 0 0 sco K 
+1750 581 N M 12 0 - 0.784 0 0 sco K 
+1762 581 N M 6 0 - 0.784 0 0 sco K 
+1768 581 N M 13 0 - 0.784 0 0 sco K 
+1781 581 N M 12 0 - 0.784 0 0 sco K 
+1793 581 N M 7 0 - 0.784 0 0 sco K 
+1800 581 N M 12 0 - 0.784 0 0 sco K 
+1812 581 N M 13 0 - 0.784 0 0 sco K 
+1825 581 N M 6 0 - 0.784 0 0 sco K 
+1831 581 N M 12 0 - 0.784 0 0 sco K 
+1843 581 N M 13 0 - 0.784 0 0 sco K 
+1856 581 N M 6 0 - 0.784 0 0 sco K 
+1862 581 N M 13 0 - 0.784 0 0 sco K 
+1875 581 N M 12 0 - 0.784 0 0 sco K 
+1887 581 N M 6 0 - 0.784 0 0 sco K 
+1893 581 N M 13 0 - 0.784 0 0 sco K 
+1906 581 N M 12 0 - 0.784 0 0 sco K 
+1918 581 N M 7 0 - 0.784 0 0 sco K 
+1925 581 N M 12 0 - 0.784 0 0 sco K 
+1937 581 N M 6 0 - 0.784 0 0 sco K 
+1943 581 N M 13 0 - 0.784 0 0 sco K 
+1956 581 N M 6 0 - 0.784 0 0 sco K 
+1962 581 N M 6 0 - 0.784 0 0 sco K 
+1968 581 N M 13 0 - 0.784 0 0 sco K 
+1981 581 N M 6 0 - 0.784 0 0 sco K 
+1987 581 N M 6 0 - 0.784 0 0 sco K 
+1993 581 N M 7 0 - 0.784 0 0 sco K 
+2000 581 N M 12 0 - 0.784 0 0 sco K 
+2012 581 N M 6 0 - 0.784 0 0 sco K 
+2018 581 N M 7 0 - 0.784 0 0 sco K 
+2125 581 N M 6 0 - 0.784 0 0 sco K 
+2131 581 N M 12 0 - 0.784 0 0 sco K 
+2143 581 N M 13 0 - 0.784 0 0 sco K 
+2156 581 N M 12 0 - 0.784 0 0 sco K 
+2168 581 N M 7 0 - 0.784 0 0 sco K 
+2175 581 N M 12 0 - 0.784 0 0 sco K 
+2187 581 N M 13 0 - 0.784 0 0 sco K 
+2200 581 N M 6 0 - 0.784 0 0 sco K 
+2206 581 N M 12 0 - 0.784 0 0 sco K 
+2218 581 N M 13 0 - 0.784 0 0 sco K 
+2231 581 N M 6 0 - 0.784 0 0 sco K 
+2237 581 N M 13 0 - 0.784 0 0 sco K 
+2250 581 N M 12 0 - 0.784 0 0 sco K 
+2262 581 N M 6 0 - 0.784 0 0 sco K 
+2268 581 N M 13 0 - 0.784 0 0 sco K 
+2281 581 N M 12 0 - 0.784 0 0 sco K 
+2293 581 N M 7 0 - 0.784 0 0 sco K 
+2300 581 N M 12 0 - 0.784 0 0 sco K 
+2312 581 N M 6 0 - 0.784 0 0 sco K 
+2318 581 N M 13 0 - 0.784 0 0 sco K 
+2331 581 N M 12 0 - 0.784 0 0 sco K 
+2343 581 N M 7 0 - 0.784 0 0 sco K 
+2350 581 N M 12 0 - 0.784 0 0 sco K 
+2362 581 N M 6 0 - 0.784 0 0 sco K 
+2368 581 N M 13 0 - 0.784 0 0 sco K 
+2381 581 N M 6 0 - 0.784 0 0 sco K 
+2387 581 N M 13 0 - 0.784 0 0 sco K 
+2400 581 N M 6 0 - 0.784 0 0 sco K 
+2406 581 N M 12 0 - 0.784 0 0 sco K 
+2418 581 N M 7 0 - 0.784 0 0 sco K 
+2425 581 N M 12 0 - 0.784 0 0 sco K 
+2437 581 N M 6 0 - 0.784 0 0 sco K 
+2443 581 N M 13 0 - 0.784 0 0 sco K 
+2456 581 N M 6 0 - 0.784 0 0 sco K 
+2462 581 N M 13 0 - 0.784 0 0 sco K 
+2475 581 N M 6 0 - 0.784 0 0 sco K 
+2481 581 N M 12 0 - 0.784 0 0 sco K 
+2493 581 N M 7 0 - 0.784 0 0 sco K 
+2500 581 N M 12 0 - 0.784 0 0 sco K 
+2512 581 N M 13 0 - 0.784 0 0 sco K 
+668 2256 N M 19 81 - 0.784 0 0 sco K 
+687 2337 N M 25 81 - 0.784 0 0 sco K 
+712 2418 N M 25 82 - 0.784 0 0 sco K 
+737 2500 N M 19 87 - 0.784 0 0 sco K 
+756 2587 N M 25 81 - 0.784 0 0 sco K 
+781 2668 N M 19 88 - 0.784 0 0 sco K 
+800 2756 N M 18 87 - 0.784 0 0 sco K 
+818 2843 N M 19 88 - 0.784 0 0 sco K 
+837 2931 N M 19 87 - 0.784 0 0 sco K 
+856 3018 N M 12 88 - 0.784 0 0 sco K 
+868 3106 N M 19 94 - 0.784 0 0 sco K 
+887 3200 N M 13 93 - 0.784 0 0 sco K 
+900 3293 N M 18 94 - 0.784 0 0 sco K 
+918 3387 N M 13 94 - 0.784 0 0 sco K 
+931 3481 N M 12 94 - 0.784 0 0 sco K 
+943 3575 N M 13 100 - 0.784 0 0 sco K 
+956 3675 N M 12 100 - 0.784 0 0 sco K 
+968 3775 N M 7 100 - 0.784 0 0 sco K 
+975 3875 N M 12 100 - 0.784 0 0 sco K 
+987 3975 N M 13 106 - 0.784 0 0 sco K 
+1000 4081 N M 6 106 - 0.784 0 0 sco K 
+1006 4187 N M 6 106 - 0.784 0 0 sco K 
+1012 4293 N M 13 113 - 0.784 0 0 sco K 
+1025 4406 N M 6 112 - 0.784 0 0 sco K 
+1031 4518 N M 6 113 - 0.784 0 0 sco K 
+1037 4631 N M 6 112 - 0.784 0 0 sco K 
+1043 4743 N M 7 119 - 0.784 0 0 sco K 
+1050 4862 N M 6 119 - 0.784 0 0 sco K 
+1056 4981 N M 0 125 - 0.784 0 0 sco K 
+1056 5106 N M 6 119 - 0.784 0 0 sco K 
+1062 5225 N M 6 131 - 0.784 0 0 sco K 
+1068 5356 N M 0 125 - 0.784 0 0 sco K 
+1068 5481 N M 7 131 - 0.784 0 0 sco K 
+1075 5612 N M 0 138 - 0.784 0 0 sco K 
+1075 5750 N M 6 131 - 0.784 0 0 sco K : 175 259 4500 5700 rc 
+1081 5881 N M 0 137 - 0.784 0 0 sco K ; 
+2525 581 N M 25 87 - 0.784 0 0 sco K 
+2550 668 N M 25 94 - 0.784 0 0 sco K 
+2575 762 N M 18 94 - 0.784 0 0 sco K 
+2593 856 N M 19 100 - 0.784 0 0 sco K 
+2612 956 N M 6 100 - 0.784 0 0 sco K 
+2618 1056 N M 13 100 - 0.784 0 0 sco K 
+2631 1156 N M 6 100 - 0.784 0 0 sco K 
+2637 1256 N M 0 106 - 0.784 0 0 sco K 
+2637 1362 N M 0 106 - 0.784 0 0 sco K 
+2637 1468 N M -6 113 - 0.784 0 0 sco K 
+2631 1581 N M -6 112 - 0.784 0 0 sco K 
+2625 1693 N M -7 113 - 0.784 0 0 sco K 
+2618 1806 N M -12 119 - 0.784 0 0 sco K 
+2606 1925 N M -13 118 - 0.784 0 0 sco K 
+2593 2043 N M -12 125 - 0.784 0 0 sco K 
+2581 2168 N M -19 125 - 0.784 0 0 sco K 
+2562 2293 N M -19 132 - 0.784 0 0 sco K 
+2543 2425 N M -18 137 - 0.784 0 0 sco K 
+2525 2562 N M -19 138 - 0.784 0 0 sco K 
+2506 2700 N M -19 137 - 0.784 0 0 sco K 
+2487 2837 N M -25 144 - 0.784 0 0 sco K 
+2462 2981 N M -19 150 - 0.784 0 0 sco K 
+2443 3131 N M -25 150 - 0.784 0 0 sco K 
+2418 3281 N M -18 156 - 0.784 0 0 sco K 
+2400 3437 N M -19 163 - 0.784 0 0 sco K 
+2381 3600 N M -25 168 - 0.784 0 0 sco K 
+2356 3768 N M -19 169 - 0.784 0 0 sco K 
+2337 3937 N M -19 175 - 0.784 0 0 sco K 
+2318 4112 N M -25 175 - 0.784 0 0 sco K 
+2293 4287 N M -12 188 - 0.784 0 0 sco K 
+2281 4475 N M -19 187 - 0.784 0 0 sco K 
+2262 4662 N M -19 194 - 0.784 0 0 sco K 
+2243 4856 N M -12 200 - 0.784 0 0 sco K 
+2231 5056 N M -13 200 - 0.784 0 0 sco K 
+2218 5256 N M -6 212 - 0.784 0 0 sco K 
+2212 5468 N M -6 213 - 0.784 0 0 sco K 
+2206 5681 N M -6 225 - 0.784 0 0 sco K : 175 259 4500 5700 rc 
+2200 5906 N M 0 225 - 0.784 0 0 sco K ; : 1589 393 854 99 rc pagesave restore
+Pscript_Win_Driver_Incr begin
+%%BeginResource: file Pscript_Win_Encoding 2.0 0
+/bullets{{/bullet}repeat}b/ANSIEncoding[/grave/acute/circumflex/tilde/macron
+/breve/dotaccent/dieresis/ring/cedilla/hungarumlaut/ogonek/caron/dotlessi 18
+bullets StandardEncoding 32 95 getinterval aload ! 3 bullets/quotesinglbase
+/florin/quotedblbase/ellipsis/dagger/daggerdbl/circumflex/perthousand/Scaron
+/guilsinglleft/OE 4 bullets/quoteleft/quoteright/quotedblleft/quotedblright
+/bullet/endash/emdash/tilde/trademark/scaron/guilsinglright/oe 2 bullets
+/Ydieresis/space/exclamdown/cent/sterling/currency/yen/brokenbar/section
+/dieresis/copyright/ordfeminine/guillemotleft/logicalnot/hyphen/registered
+/macron/degree/plusminus/twosuperior/threesuperior/acute/mu/paragraph
+/periodcentered/cedilla/onesuperior/ordmasculine/guillemotright/onequarter
+/onehalf/threequarters/questiondown/Agrave/Aacute/Acircumflex/Atilde/Adieresis
+/Aring/AE/Ccedilla/Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute
+/Icircumflex/Idieresis/Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis
+/multiply/Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute/Thorn/germandbls
+/agrave/aacute/acircumflex/atilde/adieresis/aring/ae/ccedilla/egrave/eacute
+/ecircumflex/edieresis/igrave/iacute/icircumflex/idieresis/eth/ntilde/ograve
+/oacute/ocircumflex/otilde/odieresis/divide/oslash/ugrave/uacute/ucircumflex
+/udieresis/yacute/thorn/ydieresis]| ANSIEncoding @ 39/quotesingle put 96/grave
+put/ANSIEncodingOld ANSIEncoding 256 array copy | ANSIEncodingOld @[138 153
+154 169 172 174 177 178 179 181 185 188 189 190 208 215 221 222 240 247 253
+254]{/bullet put @}forall 166/bar put 176/ring put
+%%EndResource
+
+%%BeginResource: file Pscript_Win_Text 2.0 0
+/TextInit{TextInitialised? not{/Pscript_Windows_Font & |/TextInitialised? T |
+/fM[1 0 0 -1 0 0]|/mFM matrix |/iMat[1 0 0.212557 neg 1 0 0]|}if}b/xUP null |
+/yUP null |/uW null |/xSP null |/ySP null |/sW null |/copyfont{1 ^ length add
+dict `{1 ^/FID ne{|}{! !}?}forall & E}b/rF{3 copyfont @ `/Encoding
+ANSIEncoding &/CharStrings known{CharStrings/Eth known not{! ANSIEncodingOld}
+if}if | E}b/mF{findfont ~{@/Encoding get @ StandardEncoding eq{! T}{{
+ISOLatin1Encoding}stopped{! F}{eq}?{T}{@ ` T 32 1 127{Encoding 1 ^ get
+StandardEncoding 3 -1 $ get eq and}for E}?}?}{F}?{rF}{3 copyfont}? `
+/OrigFontType ~ |/OrigFontName ~ | & E 2 ^ ~ definefont fM 5 4 -1 $ put fM 4 0
+put fM makefont Pscript_Windows_Font 3 1 $ put}b/xF{scalefont
+Pscript_Windows_Font 3 1 $ put}b/xMF{mFM astore makefont Pscript_Windows_Font
+3 1 $ put}b/xF2/scalefont , |/xMF2{mFM astore makefont}b/sLT{: Lw -M
+currentpoint snap M 0 - 0 Lc K ;}b/sSU{N/uW ~ |/yUP ~ |/xUP ~ |}b/sU{xUP yUP
+uW sLT}b/sST{N/sW ~ |/ySP ~ |/xSP ~ |}b/sT{xSP ySP sW sLT}b/sR{: + R 0 0 M}b
+/sRxy{: matrix astore concat 0 0 M}b/eR/; , |
+%%EndResource
+
+end reinitialize
+userdict begin /pagesave save def end mysetup concat colspRefresh 
+: 0.784 0 0 sco 6 Lw 1 Lc 1 Lj solid 1589 393 854 99 rc 0 0 0 sco %%IncludeFont: Courier
+(F0) cvn
+0.779 
+ (Courier) cvn /Type1 
+T 
+(Courier) cvn
+mF 
+(F0_95) cvn
+F0
+95 
+xF 
+F0_95
+Ji 
+1650 393 M 
+-1.000 0 (Front Waist )A 
+; : 1589 1068 976 99 rc 0 0 0 sco F0_95
+Ji 
+1650 1068 M 
+-1.000 0 (Front Abdomen )A 
+; : 1589 1800 732 99 rc 0 0 0 sco F0_95
+Ji 
+1650 1800 M 
+-1.000 0 (Front Hip )A 
+; : 1589 3343 1098 99 rc 0 0 0 sco F0_95
+Ji 
+1650 3343 M 
+-1.000 0 (Front Mid-Thigh )A 
+; : 1114 2256 427 99 rc 0 0 0 sco F0_95
+Ji 
+1175 2256 M 
+-1.000 0 (2.13")A 
+; : 1589 5181 793 99 rc 0 0 0 sco F0_95
+Ji 
+1650 5181 M 
+-1.000 0 (Front Calf )A 
+; : 1589 4012 793 99 rc 0 0 0 sco F0_95
+Ji 
+1650 4012 M 
+-1.000 0 (Front Knee )A 
+; : 1589 4581 732 99 rc 0 0.498 0 sco F0_95
+Ji 
+1650 4581 M 
+-1.000 0 (Grain line)A 
+; : 776 2556 1586 99 rc 0 0 0 sco F0_95
+Ji 
+837 2556 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 776 2743 3294 99 rc 0 0 0 sco F0_95
+Ji 
+837 2743 M 
+-1.000 0 (Custom designed using the Test Set A measurement set)A 
+; : 776 2818 793 99 rc 0 0 0 sco F0_95
+Ji 
+837 2818 M 
+-1.000 0 (Full length)A 
+; : 776 2893 1586 99 rc 0 0 0 sco F0_95
+Ji 
+837 2893 M 
+-1.000 0 (Total fabric width = 17")A 
+; : 776 2968 1647 99 rc 0 0 0 sco F0_95
+Ji 
+837 2968 M 
+-1.000 0 (Total fabric height = 43")A 
+; : 776 3043 793 99 rc 0 0 0 sco F0_95
+Ji 
+837 3043 M 
+-1.000 0 (Scale = 25%)A 
+; : 776 3118 1952 99 rc 0 0 0 sco F0_95
+Ji 
+837 3118 M 
+-1.000 0 (Using My Pattern Designer Demo)A 
+; : 776 3193 3172 99 rc 0 0 0 sco F0_95
+Ji 
+837 3193 M 
+-1.000 0 (  build 1.05 \251 2005/2006 My Pattern Designer, LLC.)A 
+; : 776 3343 2318 99 rc 0 0 0 sco F0_95
+Ji 
+837 3343 M 
+-1.000 0 (Monday - January 15, 2007   12:24:01)A 
+; 
+393 350 N M 0 -7 - 6 Lw 1 Lc 1 Lj solid 0 0 0 sco K 
+393 343 N M 0 7 - 0 0 0 sco K 
+393 350 N M 0 6 - 0 0 0 sco K 
+393 356 N M 0 6 - 0 0 0 sco K 
+393 362 N M -6 6 - 0 0 0 sco K 
+387 368 N M 0 7 - 0 0 0 sco K 
+387 375 N M -6 6 - 0 0 0 sco K 
+381 381 N M 0 6 - 0 0 0 sco K 
+381 387 N M -6 6 - 0 0 0 sco K 
+375 393 N M 0 7 - 0 0 0 sco K 
+375 400 N M -7 6 - 0 0 0 sco K 
+368 406 N M -6 6 - 0 0 0 sco K 
+362 412 N M -6 0 - 0 0 0 sco K 
+356 412 N M -6 6 - 0 0 0 sco K 
+350 418 N M -7 0 - 0 0 0 sco K 
+343 418 N M -6 7 - 0 0 0 sco K 
+337 425 N M -6 0 - 0 0 0 sco K 
+331 425 N M -6 6 - 0 0 0 sco K 
+325 431 N M -7 0 - 0 0 0 sco K 
+318 431 N M -6 0 - 0 0 0 sco K 
+312 431 N M -6 0 - 0 0 0 sco K 
+306 431 N M 0 0 - 0 0 0 sco K 
+306 431 N M -6 0 - 0 0 0 sco K 
+300 431 N M -7 0 - 0 0 0 sco K 
+293 431 N M -6 -6 - 0 0 0 sco K 
+287 425 N M -6 0 - 0 0 0 sco K 
+281 425 N M -6 -7 - 0 0 0 sco K 
+275 418 N M -7 0 - 0 0 0 sco K 
+268 418 N M -6 -6 - 0 0 0 sco K 
+262 412 N M -6 0 - 0 0 0 sco K 
+256 412 N M -6 -6 - 0 0 0 sco K 
+250 406 N M -7 -6 - 0 0 0 sco K 
+243 400 N M 0 -7 - 0 0 0 sco K 
+243 393 N M -6 -6 - 0 0 0 sco K 
+237 387 N M 0 -6 - 0 0 0 sco K 
+237 381 N M -6 -6 - 0 0 0 sco K 
+231 375 N M 0 -7 - 0 0 0 sco K 
+231 368 N M -6 -6 - 0 0 0 sco K 
+225 362 N M 0 -6 - 0 0 0 sco K 
+225 356 N M 0 -6 - 0 0 0 sco K 
+225 350 N M 0 -7 - 0 0 0 sco K 
+225 343 N M 0 0 - 0 0 0 sco K 
+225 343 N M 0 -6 - 0 0 0 sco K 
+225 337 N M 0 -6 - 0 0 0 sco K 
+225 331 N M 6 -6 - 0 0 0 sco K 
+231 325 N M 0 -7 - 0 0 0 sco K 
+231 318 N M 6 -6 - 0 0 0 sco K 
+237 312 N M 0 -6 - 0 0 0 sco K 
+237 306 N M 6 -6 - 0 0 0 sco K 
+243 300 N M 0 -7 - 0 0 0 sco K 
+243 293 N M 7 -6 - 0 0 0 sco K 
+250 287 N M 6 -6 - 0 0 0 sco K 
+256 281 N M 6 0 - 0 0 0 sco K 
+262 281 N M 6 -6 - 0 0 0 sco K 
+268 275 N M 7 0 - 0 0 0 sco K 
+275 275 N M 6 -7 - 0 0 0 sco K 
+281 268 N M 6 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+287 268 N M 6 -6 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+293 262 N M 7 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+300 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+306 262 N M 0 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+306 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+312 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+318 262 N M 7 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+325 262 N M 6 6 - 0 0 0 sco K ; 
+331 268 N M 6 0 - 0 0 0 sco K 
+337 268 N M 6 7 - 0 0 0 sco K 
+343 275 N M 7 0 - 0 0 0 sco K 
+350 275 N M 6 6 - 0 0 0 sco K 
+356 281 N M 6 0 - 0 0 0 sco K 
+362 281 N M 6 6 - 0 0 0 sco K 
+368 287 N M 7 6 - 0 0 0 sco K 
+375 293 N M 0 7 - 0 0 0 sco K 
+375 300 N M 6 6 - 0 0 0 sco K 
+381 306 N M 0 6 - 0 0 0 sco K 
+381 312 N M 6 6 - 0 0 0 sco K 
+387 318 N M 0 7 - 0 0 0 sco K 
+387 325 N M 6 6 - 0 0 0 sco K 
+393 331 N M 0 6 - 0 0 0 sco K 
+393 337 N M 0 6 - 0 0 0 sco K 
+393 343 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 343 N M 300 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+306 212 N M 0 263 - 0 0 0 sco K ; 
+4593 350 N M 0 -7 - 0 0 0 sco K 
+4593 343 N M 0 7 - 0 0 0 sco K 
+4593 350 N M 0 6 - 0 0 0 sco K 
+4593 356 N M 0 6 - 0 0 0 sco K 
+4593 362 N M -6 6 - 0 0 0 sco K 
+4587 368 N M 0 7 - 0 0 0 sco K 
+4587 375 N M -6 6 - 0 0 0 sco K 
+4581 381 N M 0 6 - 0 0 0 sco K 
+4581 387 N M -6 6 - 0 0 0 sco K 
+4575 393 N M 0 7 - 0 0 0 sco K 
+4575 400 N M -7 6 - 0 0 0 sco K 
+4568 406 N M -6 6 - 0 0 0 sco K 
+4562 412 N M -6 0 - 0 0 0 sco K 
+4556 412 N M -6 6 - 0 0 0 sco K 
+4550 418 N M -7 0 - 0 0 0 sco K 
+4543 418 N M -6 7 - 0 0 0 sco K 
+4537 425 N M -6 0 - 0 0 0 sco K 
+4531 425 N M -6 6 - 0 0 0 sco K 
+4525 431 N M -7 0 - 0 0 0 sco K 
+4518 431 N M -6 0 - 0 0 0 sco K 
+4512 431 N M -6 0 - 0 0 0 sco K 
+4506 431 N M 0 0 - 0 0 0 sco K 
+4506 431 N M -6 0 - 0 0 0 sco K 
+4500 431 N M -7 0 - 0 0 0 sco K 
+4493 431 N M -6 -6 - 0 0 0 sco K 
+4487 425 N M -6 0 - 0 0 0 sco K 
+4481 425 N M -6 -7 - 0 0 0 sco K 
+4475 418 N M -7 0 - 0 0 0 sco K 
+4468 418 N M -6 -6 - 0 0 0 sco K 
+4462 412 N M -6 0 - 0 0 0 sco K 
+4456 412 N M -6 -6 - 0 0 0 sco K 
+4450 406 N M -7 -6 - 0 0 0 sco K 
+4443 400 N M 0 -7 - 0 0 0 sco K 
+4443 393 N M -6 -6 - 0 0 0 sco K 
+4437 387 N M 0 -6 - 0 0 0 sco K 
+4437 381 N M -6 -6 - 0 0 0 sco K 
+4431 375 N M 0 -7 - 0 0 0 sco K 
+4431 368 N M -6 -6 - 0 0 0 sco K 
+4425 362 N M 0 -6 - 0 0 0 sco K 
+4425 356 N M 0 -6 - 0 0 0 sco K 
+4425 350 N M 0 -7 - 0 0 0 sco K 
+4425 343 N M 0 0 - 0 0 0 sco K 
+4425 343 N M 0 -6 - 0 0 0 sco K 
+4425 337 N M 0 -6 - 0 0 0 sco K 
+4425 331 N M 6 -6 - 0 0 0 sco K 
+4431 325 N M 0 -7 - 0 0 0 sco K 
+4431 318 N M 6 -6 - 0 0 0 sco K 
+4437 312 N M 0 -6 - 0 0 0 sco K 
+4437 306 N M 6 -6 - 0 0 0 sco K 
+4443 300 N M 0 -7 - 0 0 0 sco K 
+4443 293 N M 7 -6 - 0 0 0 sco K 
+4450 287 N M 6 -6 - 0 0 0 sco K 
+4456 281 N M 6 0 - 0 0 0 sco K 
+4462 281 N M 6 -6 - 0 0 0 sco K 
+4468 275 N M 7 0 - 0 0 0 sco K 
+4475 275 N M 6 -7 - 0 0 0 sco K 
+4481 268 N M 6 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+4487 268 N M 6 -6 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4493 262 N M 7 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4500 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4506 262 N M 0 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4506 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4512 262 N M 6 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4518 262 N M 7 0 - 0 0 0 sco K ; : 175 259 4500 5700 rc 
+4525 262 N M 6 6 - 0 0 0 sco K ; 
+4531 268 N M 6 0 - 0 0 0 sco K 
+4537 268 N M 6 7 - 0 0 0 sco K 
+4543 275 N M 7 0 - 0 0 0 sco K 
+4550 275 N M 6 6 - 0 0 0 sco K 
+4556 281 N M 6 0 - 0 0 0 sco K 
+4562 281 N M 6 6 - 0 0 0 sco K 
+4568 287 N M 7 6 - 0 0 0 sco K 
+4575 293 N M 0 7 - 0 0 0 sco K 
+4575 300 N M 6 6 - 0 0 0 sco K 
+4581 306 N M 0 6 - 0 0 0 sco K 
+4581 312 N M 6 6 - 0 0 0 sco K 
+4587 318 N M 0 7 - 0 0 0 sco K 
+4587 325 N M 6 6 - 0 0 0 sco K 
+4593 331 N M 0 6 - 0 0 0 sco K 
+4593 337 N M 0 6 - 0 0 0 sco K 
+4593 343 N M 0 0 - 0 0 0 sco K : 4407 275 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 275 M 
+-1.000 0 (1)A 
+; 
+4375 343 N M 262 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+4506 212 N M 0 263 - 0 0 0 sco K ; 
+393 2150 N M 0 -7 - 0 0 0 sco K 
+393 2143 N M 0 7 - 0 0 0 sco K 
+393 2150 N M 0 6 - 0 0 0 sco K 
+393 2156 N M 0 6 - 0 0 0 sco K 
+393 2162 N M -6 6 - 0 0 0 sco K 
+387 2168 N M 0 7 - 0 0 0 sco K 
+387 2175 N M -6 6 - 0 0 0 sco K 
+381 2181 N M 0 6 - 0 0 0 sco K 
+381 2187 N M -6 6 - 0 0 0 sco K 
+375 2193 N M 0 7 - 0 0 0 sco K 
+375 2200 N M -7 6 - 0 0 0 sco K 
+368 2206 N M -6 6 - 0 0 0 sco K 
+362 2212 N M -6 0 - 0 0 0 sco K 
+356 2212 N M -6 6 - 0 0 0 sco K 
+350 2218 N M -7 0 - 0 0 0 sco K 
+343 2218 N M -6 7 - 0 0 0 sco K 
+337 2225 N M -6 0 - 0 0 0 sco K 
+331 2225 N M -6 6 - 0 0 0 sco K 
+325 2231 N M -7 0 - 0 0 0 sco K 
+318 2231 N M -6 0 - 0 0 0 sco K 
+312 2231 N M -6 0 - 0 0 0 sco K 
+306 2231 N M 0 0 - 0 0 0 sco K 
+306 2231 N M -6 0 - 0 0 0 sco K 
+300 2231 N M -7 0 - 0 0 0 sco K 
+293 2231 N M -6 -6 - 0 0 0 sco K 
+287 2225 N M -6 0 - 0 0 0 sco K 
+281 2225 N M -6 -7 - 0 0 0 sco K 
+275 2218 N M -7 0 - 0 0 0 sco K 
+268 2218 N M -6 -6 - 0 0 0 sco K 
+262 2212 N M -6 0 - 0 0 0 sco K 
+256 2212 N M -6 -6 - 0 0 0 sco K 
+250 2206 N M -7 -6 - 0 0 0 sco K 
+243 2200 N M 0 -7 - 0 0 0 sco K 
+243 2193 N M -6 -6 - 0 0 0 sco K 
+237 2187 N M 0 -6 - 0 0 0 sco K 
+237 2181 N M -6 -6 - 0 0 0 sco K 
+231 2175 N M 0 -7 - 0 0 0 sco K 
+231 2168 N M -6 -6 - 0 0 0 sco K 
+225 2162 N M 0 -6 - 0 0 0 sco K 
+225 2156 N M 0 -6 - 0 0 0 sco K 
+225 2150 N M 0 -7 - 0 0 0 sco K 
+225 2143 N M 0 0 - 0 0 0 sco K 
+225 2143 N M 0 -6 - 0 0 0 sco K 
+225 2137 N M 0 -6 - 0 0 0 sco K 
+225 2131 N M 6 -6 - 0 0 0 sco K 
+231 2125 N M 0 -7 - 0 0 0 sco K 
+231 2118 N M 6 -6 - 0 0 0 sco K 
+237 2112 N M 0 -6 - 0 0 0 sco K 
+237 2106 N M 6 -6 - 0 0 0 sco K 
+243 2100 N M 0 -7 - 0 0 0 sco K 
+243 2093 N M 7 -6 - 0 0 0 sco K 
+250 2087 N M 6 -6 - 0 0 0 sco K 
+256 2081 N M 6 0 - 0 0 0 sco K 
+262 2081 N M 6 -6 - 0 0 0 sco K 
+268 2075 N M 7 0 - 0 0 0 sco K 
+275 2075 N M 6 -7 - 0 0 0 sco K 
+281 2068 N M 6 0 - 0 0 0 sco K 
+287 2068 N M 6 -6 - 0 0 0 sco K 
+293 2062 N M 7 0 - 0 0 0 sco K 
+300 2062 N M 6 0 - 0 0 0 sco K 
+306 2062 N M 0 0 - 0 0 0 sco K 
+306 2062 N M 6 0 - 0 0 0 sco K 
+312 2062 N M 6 0 - 0 0 0 sco K 
+318 2062 N M 7 0 - 0 0 0 sco K 
+325 2062 N M 6 6 - 0 0 0 sco K 
+331 2068 N M 6 0 - 0 0 0 sco K 
+337 2068 N M 6 7 - 0 0 0 sco K 
+343 2075 N M 7 0 - 0 0 0 sco K 
+350 2075 N M 6 6 - 0 0 0 sco K 
+356 2081 N M 6 0 - 0 0 0 sco K 
+362 2081 N M 6 6 - 0 0 0 sco K 
+368 2087 N M 7 6 - 0 0 0 sco K 
+375 2093 N M 0 7 - 0 0 0 sco K 
+375 2100 N M 6 6 - 0 0 0 sco K 
+381 2106 N M 0 6 - 0 0 0 sco K 
+381 2112 N M 6 6 - 0 0 0 sco K 
+387 2118 N M 0 7 - 0 0 0 sco K 
+387 2125 N M 6 6 - 0 0 0 sco K 
+393 2131 N M 0 6 - 0 0 0 sco K 
+393 2137 N M 0 6 - 0 0 0 sco K 
+393 2143 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 2143 N M 300 0 - 0 0 0 sco K ; 
+306 2012 N M 0 263 - 0 0 0 sco K 
+4593 2150 N M 0 -7 - 0 0 0 sco K 
+4593 2143 N M 0 7 - 0 0 0 sco K 
+4593 2150 N M 0 6 - 0 0 0 sco K 
+4593 2156 N M 0 6 - 0 0 0 sco K 
+4593 2162 N M -6 6 - 0 0 0 sco K 
+4587 2168 N M 0 7 - 0 0 0 sco K 
+4587 2175 N M -6 6 - 0 0 0 sco K 
+4581 2181 N M 0 6 - 0 0 0 sco K 
+4581 2187 N M -6 6 - 0 0 0 sco K 
+4575 2193 N M 0 7 - 0 0 0 sco K 
+4575 2200 N M -7 6 - 0 0 0 sco K 
+4568 2206 N M -6 6 - 0 0 0 sco K 
+4562 2212 N M -6 0 - 0 0 0 sco K 
+4556 2212 N M -6 6 - 0 0 0 sco K 
+4550 2218 N M -7 0 - 0 0 0 sco K 
+4543 2218 N M -6 7 - 0 0 0 sco K 
+4537 2225 N M -6 0 - 0 0 0 sco K 
+4531 2225 N M -6 6 - 0 0 0 sco K 
+4525 2231 N M -7 0 - 0 0 0 sco K 
+4518 2231 N M -6 0 - 0 0 0 sco K 
+4512 2231 N M -6 0 - 0 0 0 sco K 
+4506 2231 N M 0 0 - 0 0 0 sco K 
+4506 2231 N M -6 0 - 0 0 0 sco K 
+4500 2231 N M -7 0 - 0 0 0 sco K 
+4493 2231 N M -6 -6 - 0 0 0 sco K 
+4487 2225 N M -6 0 - 0 0 0 sco K 
+4481 2225 N M -6 -7 - 0 0 0 sco K 
+4475 2218 N M -7 0 - 0 0 0 sco K 
+4468 2218 N M -6 -6 - 0 0 0 sco K 
+4462 2212 N M -6 0 - 0 0 0 sco K 
+4456 2212 N M -6 -6 - 0 0 0 sco K 
+4450 2206 N M -7 -6 - 0 0 0 sco K 
+4443 2200 N M 0 -7 - 0 0 0 sco K 
+4443 2193 N M -6 -6 - 0 0 0 sco K 
+4437 2187 N M 0 -6 - 0 0 0 sco K 
+4437 2181 N M -6 -6 - 0 0 0 sco K 
+4431 2175 N M 0 -7 - 0 0 0 sco K 
+4431 2168 N M -6 -6 - 0 0 0 sco K 
+4425 2162 N M 0 -6 - 0 0 0 sco K 
+4425 2156 N M 0 -6 - 0 0 0 sco K 
+4425 2150 N M 0 -7 - 0 0 0 sco K 
+4425 2143 N M 0 0 - 0 0 0 sco K 
+4425 2143 N M 0 -6 - 0 0 0 sco K 
+4425 2137 N M 0 -6 - 0 0 0 sco K 
+4425 2131 N M 6 -6 - 0 0 0 sco K 
+4431 2125 N M 0 -7 - 0 0 0 sco K 
+4431 2118 N M 6 -6 - 0 0 0 sco K 
+4437 2112 N M 0 -6 - 0 0 0 sco K 
+4437 2106 N M 6 -6 - 0 0 0 sco K 
+4443 2100 N M 0 -7 - 0 0 0 sco K 
+4443 2093 N M 7 -6 - 0 0 0 sco K 
+4450 2087 N M 6 -6 - 0 0 0 sco K 
+4456 2081 N M 6 0 - 0 0 0 sco K 
+4462 2081 N M 6 -6 - 0 0 0 sco K 
+4468 2075 N M 7 0 - 0 0 0 sco K 
+4475 2075 N M 6 -7 - 0 0 0 sco K 
+4481 2068 N M 6 0 - 0 0 0 sco K 
+4487 2068 N M 6 -6 - 0 0 0 sco K 
+4493 2062 N M 7 0 - 0 0 0 sco K 
+4500 2062 N M 6 0 - 0 0 0 sco K 
+4506 2062 N M 0 0 - 0 0 0 sco K 
+4506 2062 N M 6 0 - 0 0 0 sco K 
+4512 2062 N M 6 0 - 0 0 0 sco K 
+4518 2062 N M 7 0 - 0 0 0 sco K 
+4525 2062 N M 6 6 - 0 0 0 sco K 
+4531 2068 N M 6 0 - 0 0 0 sco K 
+4537 2068 N M 6 7 - 0 0 0 sco K 
+4543 2075 N M 7 0 - 0 0 0 sco K 
+4550 2075 N M 6 6 - 0 0 0 sco K 
+4556 2081 N M 6 0 - 0 0 0 sco K 
+4562 2081 N M 6 6 - 0 0 0 sco K 
+4568 2087 N M 7 6 - 0 0 0 sco K 
+4575 2093 N M 0 7 - 0 0 0 sco K 
+4575 2100 N M 6 6 - 0 0 0 sco K 
+4581 2106 N M 0 6 - 0 0 0 sco K 
+4581 2112 N M 6 6 - 0 0 0 sco K 
+4587 2118 N M 0 7 - 0 0 0 sco K 
+4587 2125 N M 6 6 - 0 0 0 sco K 
+4593 2131 N M 0 6 - 0 0 0 sco K 
+4593 2137 N M 0 6 - 0 0 0 sco K 
+4593 2143 N M 0 0 - 0 0 0 sco K : 4407 2075 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 2075 M 
+-1.000 0 (2)A 
+; 
+4375 2143 N M 262 0 - 0 0 0 sco K 
+4506 2012 N M 0 263 - 0 0 0 sco K : 3982 2368 549 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2368 M 
+-1.000 0 (Page A1)A 
+; : 3982 2443 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2443 M 
+-1.000 0 (Test Set A)A 
+; : 3982 2518 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2518 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 3982 2593 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2593 M 
+-1.000 0 (Full length)A 
+; 
+393 3950 N M 0 -7 - 0 0 0 sco K 
+393 3943 N M 0 7 - 0 0 0 sco K 
+393 3950 N M 0 6 - 0 0 0 sco K 
+393 3956 N M 0 6 - 0 0 0 sco K 
+393 3962 N M -6 6 - 0 0 0 sco K 
+387 3968 N M 0 7 - 0 0 0 sco K 
+387 3975 N M -6 6 - 0 0 0 sco K 
+381 3981 N M 0 6 - 0 0 0 sco K 
+381 3987 N M -6 6 - 0 0 0 sco K 
+375 3993 N M 0 7 - 0 0 0 sco K 
+375 4000 N M -7 6 - 0 0 0 sco K 
+368 4006 N M -6 6 - 0 0 0 sco K 
+362 4012 N M -6 0 - 0 0 0 sco K 
+356 4012 N M -6 6 - 0 0 0 sco K 
+350 4018 N M -7 0 - 0 0 0 sco K 
+343 4018 N M -6 7 - 0 0 0 sco K 
+337 4025 N M -6 0 - 0 0 0 sco K 
+331 4025 N M -6 6 - 0 0 0 sco K 
+325 4031 N M -7 0 - 0 0 0 sco K 
+318 4031 N M -6 0 - 0 0 0 sco K 
+312 4031 N M -6 0 - 0 0 0 sco K 
+306 4031 N M 0 0 - 0 0 0 sco K 
+306 4031 N M -6 0 - 0 0 0 sco K 
+300 4031 N M -7 0 - 0 0 0 sco K 
+293 4031 N M -6 -6 - 0 0 0 sco K 
+287 4025 N M -6 0 - 0 0 0 sco K 
+281 4025 N M -6 -7 - 0 0 0 sco K 
+275 4018 N M -7 0 - 0 0 0 sco K 
+268 4018 N M -6 -6 - 0 0 0 sco K 
+262 4012 N M -6 0 - 0 0 0 sco K 
+256 4012 N M -6 -6 - 0 0 0 sco K 
+250 4006 N M -7 -6 - 0 0 0 sco K 
+243 4000 N M 0 -7 - 0 0 0 sco K 
+243 3993 N M -6 -6 - 0 0 0 sco K 
+237 3987 N M 0 -6 - 0 0 0 sco K 
+237 3981 N M -6 -6 - 0 0 0 sco K 
+231 3975 N M 0 -7 - 0 0 0 sco K 
+231 3968 N M -6 -6 - 0 0 0 sco K 
+225 3962 N M 0 -6 - 0 0 0 sco K 
+225 3956 N M 0 -6 - 0 0 0 sco K 
+225 3950 N M 0 -7 - 0 0 0 sco K 
+225 3943 N M 0 0 - 0 0 0 sco K 
+225 3943 N M 0 -6 - 0 0 0 sco K 
+225 3937 N M 0 -6 - 0 0 0 sco K 
+225 3931 N M 6 -6 - 0 0 0 sco K 
+231 3925 N M 0 -7 - 0 0 0 sco K 
+231 3918 N M 6 -6 - 0 0 0 sco K 
+237 3912 N M 0 -6 - 0 0 0 sco K 
+237 3906 N M 6 -6 - 0 0 0 sco K 
+243 3900 N M 0 -7 - 0 0 0 sco K 
+243 3893 N M 7 -6 - 0 0 0 sco K 
+250 3887 N M 6 -6 - 0 0 0 sco K 
+256 3881 N M 6 0 - 0 0 0 sco K 
+262 3881 N M 6 -6 - 0 0 0 sco K 
+268 3875 N M 7 0 - 0 0 0 sco K 
+275 3875 N M 6 -7 - 0 0 0 sco K 
+281 3868 N M 6 0 - 0 0 0 sco K 
+287 3868 N M 6 -6 - 0 0 0 sco K 
+293 3862 N M 7 0 - 0 0 0 sco K 
+300 3862 N M 6 0 - 0 0 0 sco K 
+306 3862 N M 0 0 - 0 0 0 sco K 
+306 3862 N M 6 0 - 0 0 0 sco K 
+312 3862 N M 6 0 - 0 0 0 sco K 
+318 3862 N M 7 0 - 0 0 0 sco K 
+325 3862 N M 6 6 - 0 0 0 sco K 
+331 3868 N M 6 0 - 0 0 0 sco K 
+337 3868 N M 6 7 - 0 0 0 sco K 
+343 3875 N M 7 0 - 0 0 0 sco K 
+350 3875 N M 6 6 - 0 0 0 sco K 
+356 3881 N M 6 0 - 0 0 0 sco K 
+362 3881 N M 6 6 - 0 0 0 sco K 
+368 3887 N M 7 6 - 0 0 0 sco K 
+375 3893 N M 0 7 - 0 0 0 sco K 
+375 3900 N M 6 6 - 0 0 0 sco K 
+381 3906 N M 0 6 - 0 0 0 sco K 
+381 3912 N M 6 6 - 0 0 0 sco K 
+387 3918 N M 0 7 - 0 0 0 sco K 
+387 3925 N M 6 6 - 0 0 0 sco K 
+393 3931 N M 0 6 - 0 0 0 sco K 
+393 3937 N M 0 6 - 0 0 0 sco K 
+393 3943 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 3943 N M 300 0 - 0 0 0 sco K ; 
+306 3812 N M 0 263 - 0 0 0 sco K 
+4593 3950 N M 0 -7 - 0 0 0 sco K 
+4593 3943 N M 0 7 - 0 0 0 sco K 
+4593 3950 N M 0 6 - 0 0 0 sco K 
+4593 3956 N M 0 6 - 0 0 0 sco K 
+4593 3962 N M -6 6 - 0 0 0 sco K 
+4587 3968 N M 0 7 - 0 0 0 sco K 
+4587 3975 N M -6 6 - 0 0 0 sco K 
+4581 3981 N M 0 6 - 0 0 0 sco K 
+4581 3987 N M -6 6 - 0 0 0 sco K 
+4575 3993 N M 0 7 - 0 0 0 sco K 
+4575 4000 N M -7 6 - 0 0 0 sco K 
+4568 4006 N M -6 6 - 0 0 0 sco K 
+4562 4012 N M -6 0 - 0 0 0 sco K 
+4556 4012 N M -6 6 - 0 0 0 sco K 
+4550 4018 N M -7 0 - 0 0 0 sco K 
+4543 4018 N M -6 7 - 0 0 0 sco K 
+4537 4025 N M -6 0 - 0 0 0 sco K 
+4531 4025 N M -6 6 - 0 0 0 sco K 
+4525 4031 N M -7 0 - 0 0 0 sco K 
+4518 4031 N M -6 0 - 0 0 0 sco K 
+4512 4031 N M -6 0 - 0 0 0 sco K 
+4506 4031 N M 0 0 - 0 0 0 sco K 
+4506 4031 N M -6 0 - 0 0 0 sco K 
+4500 4031 N M -7 0 - 0 0 0 sco K 
+4493 4031 N M -6 -6 - 0 0 0 sco K 
+4487 4025 N M -6 0 - 0 0 0 sco K 
+4481 4025 N M -6 -7 - 0 0 0 sco K 
+4475 4018 N M -7 0 - 0 0 0 sco K 
+4468 4018 N M -6 -6 - 0 0 0 sco K 
+4462 4012 N M -6 0 - 0 0 0 sco K 
+4456 4012 N M -6 -6 - 0 0 0 sco K 
+4450 4006 N M -7 -6 - 0 0 0 sco K 
+4443 4000 N M 0 -7 - 0 0 0 sco K 
+4443 3993 N M -6 -6 - 0 0 0 sco K 
+4437 3987 N M 0 -6 - 0 0 0 sco K 
+4437 3981 N M -6 -6 - 0 0 0 sco K 
+4431 3975 N M 0 -7 - 0 0 0 sco K 
+4431 3968 N M -6 -6 - 0 0 0 sco K 
+4425 3962 N M 0 -6 - 0 0 0 sco K 
+4425 3956 N M 0 -6 - 0 0 0 sco K 
+4425 3950 N M 0 -7 - 0 0 0 sco K 
+4425 3943 N M 0 0 - 0 0 0 sco K 
+4425 3943 N M 0 -6 - 0 0 0 sco K 
+4425 3937 N M 0 -6 - 0 0 0 sco K 
+4425 3931 N M 6 -6 - 0 0 0 sco K 
+4431 3925 N M 0 -7 - 0 0 0 sco K 
+4431 3918 N M 6 -6 - 0 0 0 sco K 
+4437 3912 N M 0 -6 - 0 0 0 sco K 
+4437 3906 N M 6 -6 - 0 0 0 sco K 
+4443 3900 N M 0 -7 - 0 0 0 sco K 
+4443 3893 N M 7 -6 - 0 0 0 sco K 
+4450 3887 N M 6 -6 - 0 0 0 sco K 
+4456 3881 N M 6 0 - 0 0 0 sco K 
+4462 3881 N M 6 -6 - 0 0 0 sco K 
+4468 3875 N M 7 0 - 0 0 0 sco K 
+4475 3875 N M 6 -7 - 0 0 0 sco K 
+4481 3868 N M 6 0 - 0 0 0 sco K 
+4487 3868 N M 6 -6 - 0 0 0 sco K 
+4493 3862 N M 7 0 - 0 0 0 sco K 
+4500 3862 N M 6 0 - 0 0 0 sco K 
+4506 3862 N M 0 0 - 0 0 0 sco K 
+4506 3862 N M 6 0 - 0 0 0 sco K 
+4512 3862 N M 6 0 - 0 0 0 sco K 
+4518 3862 N M 7 0 - 0 0 0 sco K 
+4525 3862 N M 6 6 - 0 0 0 sco K 
+4531 3868 N M 6 0 - 0 0 0 sco K 
+4537 3868 N M 6 7 - 0 0 0 sco K 
+4543 3875 N M 7 0 - 0 0 0 sco K 
+4550 3875 N M 6 6 - 0 0 0 sco K 
+4556 3881 N M 6 0 - 0 0 0 sco K 
+4562 3881 N M 6 6 - 0 0 0 sco K 
+4568 3887 N M 7 6 - 0 0 0 sco K 
+4575 3893 N M 0 7 - 0 0 0 sco K 
+4575 3900 N M 6 6 - 0 0 0 sco K 
+4581 3906 N M 0 6 - 0 0 0 sco K 
+4581 3912 N M 6 6 - 0 0 0 sco K 
+4587 3918 N M 0 7 - 0 0 0 sco K 
+4587 3925 N M 6 6 - 0 0 0 sco K 
+4593 3931 N M 0 6 - 0 0 0 sco K 
+4593 3937 N M 0 6 - 0 0 0 sco K 
+4593 3943 N M 0 0 - 0 0 0 sco K : 4407 3875 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 3875 M 
+-1.000 0 (3)A 
+; 
+4375 3943 N M 262 0 - 0 0 0 sco K 
+4506 3812 N M 0 263 - 0 0 0 sco K : 3982 4168 549 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4168 M 
+-1.000 0 (Page A1)A 
+; : 3982 4243 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4243 M 
+-1.000 0 (Test Set A)A 
+; : 3982 4318 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4318 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 3982 4393 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4393 M 
+-1.000 0 (Full length)A 
+; 
+393 5750 N M 0 -7 - 0 0 0 sco K 
+393 5743 N M 0 7 - 0 0 0 sco K 
+393 5750 N M 0 6 - 0 0 0 sco K 
+393 5756 N M 0 6 - 0 0 0 sco K 
+393 5762 N M -6 6 - 0 0 0 sco K 
+387 5768 N M 0 7 - 0 0 0 sco K 
+387 5775 N M -6 6 - 0 0 0 sco K 
+381 5781 N M 0 6 - 0 0 0 sco K 
+381 5787 N M -6 6 - 0 0 0 sco K 
+375 5793 N M 0 7 - 0 0 0 sco K 
+375 5800 N M -7 6 - 0 0 0 sco K 
+368 5806 N M -6 6 - 0 0 0 sco K 
+362 5812 N M -6 0 - 0 0 0 sco K 
+356 5812 N M -6 6 - 0 0 0 sco K 
+350 5818 N M -7 0 - 0 0 0 sco K 
+343 5818 N M -6 7 - 0 0 0 sco K 
+337 5825 N M -6 0 - 0 0 0 sco K 
+331 5825 N M -6 6 - 0 0 0 sco K 
+325 5831 N M -7 0 - 0 0 0 sco K 
+318 5831 N M -6 0 - 0 0 0 sco K 
+312 5831 N M -6 0 - 0 0 0 sco K 
+306 5831 N M 0 0 - 0 0 0 sco K 
+306 5831 N M -6 0 - 0 0 0 sco K 
+300 5831 N M -7 0 - 0 0 0 sco K 
+293 5831 N M -6 -6 - 0 0 0 sco K 
+287 5825 N M -6 0 - 0 0 0 sco K 
+281 5825 N M -6 -7 - 0 0 0 sco K 
+275 5818 N M -7 0 - 0 0 0 sco K 
+268 5818 N M -6 -6 - 0 0 0 sco K 
+262 5812 N M -6 0 - 0 0 0 sco K 
+256 5812 N M -6 -6 - 0 0 0 sco K 
+250 5806 N M -7 -6 - 0 0 0 sco K 
+243 5800 N M 0 -7 - 0 0 0 sco K 
+243 5793 N M -6 -6 - 0 0 0 sco K 
+237 5787 N M 0 -6 - 0 0 0 sco K 
+237 5781 N M -6 -6 - 0 0 0 sco K 
+231 5775 N M 0 -7 - 0 0 0 sco K 
+231 5768 N M -6 -6 - 0 0 0 sco K 
+225 5762 N M 0 -6 - 0 0 0 sco K 
+225 5756 N M 0 -6 - 0 0 0 sco K 
+225 5750 N M 0 -7 - 0 0 0 sco K 
+225 5743 N M 0 0 - 0 0 0 sco K 
+225 5743 N M 0 -6 - 0 0 0 sco K 
+225 5737 N M 0 -6 - 0 0 0 sco K 
+225 5731 N M 6 -6 - 0 0 0 sco K 
+231 5725 N M 0 -7 - 0 0 0 sco K 
+231 5718 N M 6 -6 - 0 0 0 sco K 
+237 5712 N M 0 -6 - 0 0 0 sco K 
+237 5706 N M 6 -6 - 0 0 0 sco K 
+243 5700 N M 0 -7 - 0 0 0 sco K 
+243 5693 N M 7 -6 - 0 0 0 sco K 
+250 5687 N M 6 -6 - 0 0 0 sco K 
+256 5681 N M 6 0 - 0 0 0 sco K 
+262 5681 N M 6 -6 - 0 0 0 sco K 
+268 5675 N M 7 0 - 0 0 0 sco K 
+275 5675 N M 6 -7 - 0 0 0 sco K 
+281 5668 N M 6 0 - 0 0 0 sco K 
+287 5668 N M 6 -6 - 0 0 0 sco K 
+293 5662 N M 7 0 - 0 0 0 sco K 
+300 5662 N M 6 0 - 0 0 0 sco K 
+306 5662 N M 0 0 - 0 0 0 sco K 
+306 5662 N M 6 0 - 0 0 0 sco K 
+312 5662 N M 6 0 - 0 0 0 sco K 
+318 5662 N M 7 0 - 0 0 0 sco K 
+325 5662 N M 6 6 - 0 0 0 sco K 
+331 5668 N M 6 0 - 0 0 0 sco K 
+337 5668 N M 6 7 - 0 0 0 sco K 
+343 5675 N M 7 0 - 0 0 0 sco K 
+350 5675 N M 6 6 - 0 0 0 sco K 
+356 5681 N M 6 0 - 0 0 0 sco K 
+362 5681 N M 6 6 - 0 0 0 sco K 
+368 5687 N M 7 6 - 0 0 0 sco K 
+375 5693 N M 0 7 - 0 0 0 sco K 
+375 5700 N M 6 6 - 0 0 0 sco K 
+381 5706 N M 0 6 - 0 0 0 sco K 
+381 5712 N M 6 6 - 0 0 0 sco K 
+387 5718 N M 0 7 - 0 0 0 sco K 
+387 5725 N M 6 6 - 0 0 0 sco K 
+393 5731 N M 0 6 - 0 0 0 sco K 
+393 5737 N M 0 6 - 0 0 0 sco K 
+393 5743 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 5743 N M 300 0 - 0 0 0 sco K ; 
+306 5612 N M 0 263 - 0 0 0 sco K 
+4593 5750 N M 0 -7 - 0 0 0 sco K 
+4593 5743 N M 0 7 - 0 0 0 sco K 
+4593 5750 N M 0 6 - 0 0 0 sco K 
+4593 5756 N M 0 6 - 0 0 0 sco K 
+4593 5762 N M -6 6 - 0 0 0 sco K 
+4587 5768 N M 0 7 - 0 0 0 sco K 
+4587 5775 N M -6 6 - 0 0 0 sco K 
+4581 5781 N M 0 6 - 0 0 0 sco K 
+4581 5787 N M -6 6 - 0 0 0 sco K 
+4575 5793 N M 0 7 - 0 0 0 sco K 
+4575 5800 N M -7 6 - 0 0 0 sco K 
+4568 5806 N M -6 6 - 0 0 0 sco K 
+4562 5812 N M -6 0 - 0 0 0 sco K 
+4556 5812 N M -6 6 - 0 0 0 sco K 
+4550 5818 N M -7 0 - 0 0 0 sco K 
+4543 5818 N M -6 7 - 0 0 0 sco K 
+4537 5825 N M -6 0 - 0 0 0 sco K 
+4531 5825 N M -6 6 - 0 0 0 sco K 
+4525 5831 N M -7 0 - 0 0 0 sco K 
+4518 5831 N M -6 0 - 0 0 0 sco K 
+4512 5831 N M -6 0 - 0 0 0 sco K 
+4506 5831 N M 0 0 - 0 0 0 sco K 
+4506 5831 N M -6 0 - 0 0 0 sco K 
+4500 5831 N M -7 0 - 0 0 0 sco K 
+4493 5831 N M -6 -6 - 0 0 0 sco K 
+4487 5825 N M -6 0 - 0 0 0 sco K 
+4481 5825 N M -6 -7 - 0 0 0 sco K 
+4475 5818 N M -7 0 - 0 0 0 sco K 
+4468 5818 N M -6 -6 - 0 0 0 sco K 
+4462 5812 N M -6 0 - 0 0 0 sco K 
+4456 5812 N M -6 -6 - 0 0 0 sco K 
+4450 5806 N M -7 -6 - 0 0 0 sco K 
+4443 5800 N M 0 -7 - 0 0 0 sco K 
+4443 5793 N M -6 -6 - 0 0 0 sco K 
+4437 5787 N M 0 -6 - 0 0 0 sco K 
+4437 5781 N M -6 -6 - 0 0 0 sco K 
+4431 5775 N M 0 -7 - 0 0 0 sco K 
+4431 5768 N M -6 -6 - 0 0 0 sco K 
+4425 5762 N M 0 -6 - 0 0 0 sco K 
+4425 5756 N M 0 -6 - 0 0 0 sco K 
+4425 5750 N M 0 -7 - 0 0 0 sco K 
+4425 5743 N M 0 0 - 0 0 0 sco K 
+4425 5743 N M 0 -6 - 0 0 0 sco K 
+4425 5737 N M 0 -6 - 0 0 0 sco K 
+4425 5731 N M 6 -6 - 0 0 0 sco K 
+4431 5725 N M 0 -7 - 0 0 0 sco K 
+4431 5718 N M 6 -6 - 0 0 0 sco K 
+4437 5712 N M 0 -6 - 0 0 0 sco K 
+4437 5706 N M 6 -6 - 0 0 0 sco K 
+4443 5700 N M 0 -7 - 0 0 0 sco K 
+4443 5693 N M 7 -6 - 0 0 0 sco K 
+4450 5687 N M 6 -6 - 0 0 0 sco K 
+4456 5681 N M 6 0 - 0 0 0 sco K 
+4462 5681 N M 6 -6 - 0 0 0 sco K 
+4468 5675 N M 7 0 - 0 0 0 sco K 
+4475 5675 N M 6 -7 - 0 0 0 sco K 
+4481 5668 N M 6 0 - 0 0 0 sco K 
+4487 5668 N M 6 -6 - 0 0 0 sco K 
+4493 5662 N M 7 0 - 0 0 0 sco K 
+4500 5662 N M 6 0 - 0 0 0 sco K 
+4506 5662 N M 0 0 - 0 0 0 sco K 
+4506 5662 N M 6 0 - 0 0 0 sco K 
+4512 5662 N M 6 0 - 0 0 0 sco K 
+4518 5662 N M 7 0 - 0 0 0 sco K 
+4525 5662 N M 6 6 - 0 0 0 sco K 
+4531 5668 N M 6 0 - 0 0 0 sco K 
+4537 5668 N M 6 7 - 0 0 0 sco K 
+4543 5675 N M 7 0 - 0 0 0 sco K 
+4550 5675 N M 6 6 - 0 0 0 sco K 
+4556 5681 N M 6 0 - 0 0 0 sco K 
+4562 5681 N M 6 6 - 0 0 0 sco K 
+4568 5687 N M 7 6 - 0 0 0 sco K 
+4575 5693 N M 0 7 - 0 0 0 sco K 
+4575 5700 N M 6 6 - 0 0 0 sco K 
+4581 5706 N M 0 6 - 0 0 0 sco K 
+4581 5712 N M 6 6 - 0 0 0 sco K 
+4587 5718 N M 0 7 - 0 0 0 sco K 
+4587 5725 N M 6 6 - 0 0 0 sco K 
+4593 5731 N M 0 6 - 0 0 0 sco K 
+4593 5737 N M 0 6 - 0 0 0 sco K 
+4593 5743 N M 0 0 - 0 0 0 sco K : 4407 5675 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 5675 M 
+-1.000 0 (4)A 
+; 
+4375 5743 N M 262 0 - 0 0 0 sco K 
+4506 5612 N M 0 263 - 0 0 0 sco K 
+LH 
+pagesave restore
+
+(%%[ Page: 1 ]%%)  =
+%%PageTrailer
+
+%%Page: 2 2
+%%BeginPageSetup
+[{
+%%BeginFeature: *Cassette (Optional) Not Installed
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *VMOption 12Meg
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Resolution 600dpi
+
+%%EndFeature
+} stopped cleartomark
+[{
+%%BeginFeature: *Duplex 
+
+%%EndFeature
+} stopped cleartomark
+userdict begin /pagesave save def end mysetup concat colspRefresh : 1.000 1.000 1.000 sco 0 0 5100 6600 rf ; 
+%%EndPageSetup
+
+
+175 259 N M 4500 5700 rr : 1.000 1.000 1.000 sco O ; : 175 259 4500 5700 rc 
+325 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+475 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+625 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+775 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1075 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1225 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1375 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1525 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1825 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+1975 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2125 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2275 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2425 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2575 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2725 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+2875 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3025 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3175 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3325 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3475 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3625 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3775 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+3925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4075 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4225 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4375 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4525 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+4675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 406 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 556 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 706 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 856 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1156 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1306 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1456 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1606 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 1906 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2056 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2206 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2356 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2656 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2806 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 2956 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3106 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3256 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3406 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3556 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3706 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 3856 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4156 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4306 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4456 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4606 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 4906 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5056 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5206 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5356 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5656 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5806 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+175 5956 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 1.000 0 sco K ; : 175 259 4500 5700 rc 
+925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+1675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+2425 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+3175 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+3925 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+4675 256 N M 0 -29536 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 1006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 1756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 2506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 3256 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 4006 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 4756 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; : 175 259 4500 5700 rc 
+175 5506 N M -29536 0 - 6 Lw 1 Lc 1 Lj solid 1.000 0.498 0 sco K ; 
+887 906 N M -6 150 - 6 Lw 1 Lc 1 Lj solid 0 0 0 sco K 
+2418 1056 N M -6 -150 - 0 0 0 sco K 
+1100 656 N M 1100 0 - 1.000 0 1.000 sco K : 175 259 4500 5700 rc 
+1331 643 N M 637 0 - 1 Lw solid 0 0.498 0.498 sco K ; : 175 259 4500 5700 rc 
+1650 -3143 N M 0 3899 - 0 0.498 0 sco K ; 
+1650 756 N M 62 -63 - 0 0.498 0 sco K 
+1650 756 N M -63 -63 - 0 0.498 0 sco K : 175 259 4500 5700 rc 
+981 187 N M 0 131 - 0 0 0 sco K ; 
+981 318 N M 0 144 - 0 0 0 sco K 
+981 462 N M 0 144 - 0 0 0 sco K 
+981 606 N M 0 150 - 0 0 0 sco K 
+981 756 N M 0 150 - 0 0 0 sco K : 175 259 4500 5700 rc 
+887 187 N M 0 131 - 0 0 0 sco K ; 
+887 318 N M 0 144 - 0 0 0 sco K 
+887 462 N M 0 144 - 0 0 0 sco K 
+887 606 N M 0 150 - 0 0 0 sco K 
+887 756 N M 0 150 - 0 0 0 sco K : 175 259 4500 5700 rc 
+2287 212 N M 0 169 - 0 0 0 sco K ; 
+2287 381 N M 6 175 - 0 0 0 sco K 
+2293 556 N M 13 175 - 0 0 0 sco K 
+2306 731 N M 12 175 - 0 0 0 sco K : 175 259 4500 5700 rc 
+2381 212 N M 0 169 - 0 0 0 sco K ; 
+2381 381 N M 6 175 - 0 0 0 sco K 
+2387 556 N M 13 175 - 0 0 0 sco K 
+2400 731 N M 12 175 - 0 0 0 sco K 
+981 906 N M 31 0 - 0 0 0 sco K 
+1012 906 N M 31 0 - 0 0 0 sco K 
+1043 906 N M 32 0 - 0 0 0 sco K 
+1075 906 N M 37 0 - 0 0 0 sco K 
+1112 906 N M 31 0 - 0 0 0 sco K 
+1143 906 N M 32 0 - 0 0 0 sco K 
+1175 906 N M 37 0 - 0 0 0 sco K 
+1212 906 N M 31 0 - 0 0 0 sco K 
+1243 906 N M 32 0 - 0 0 0 sco K 
+1275 906 N M 37 0 - 0 0 0 sco K 
+1312 906 N M 31 0 - 0 0 0 sco K 
+1343 906 N M 32 0 - 0 0 0 sco K 
+1375 906 N M 37 -6 - 0 0 0 sco K 
+1412 900 N M 31 6 - 0 0 0 sco K 
+1443 906 N M 38 0 - 0 0 0 sco K 
+1481 906 N M 31 0 - 0 0 0 sco K 
+1512 906 N M 31 0 - 0 0 0 sco K 
+1543 906 N M 38 0 - 0 0 0 sco K 
+1581 906 N M 31 0 - 0 0 0 sco K 
+1612 906 N M 38 0 - 0 0 0 sco K 
+1650 906 N M 31 -6 - 0 0 0 sco K 
+1681 900 N M 31 6 - 0 0 0 sco K 
+1712 906 N M 38 -6 - 0 0 0 sco K 
+1750 900 N M 31 6 - 0 0 0 sco K 
+1781 906 N M 31 0 - 0 0 0 sco K 
+1812 906 N M 38 0 - 0 0 0 sco K 
+1850 906 N M 31 0 - 0 0 0 sco K 
+1881 906 N M 37 0 - 0 0 0 sco K 
+1918 906 N M 32 -6 - 0 0 0 sco K 
+1950 900 N M 31 6 - 0 0 0 sco K 
+1981 906 N M 37 0 - 0 0 0 sco K 
+2018 906 N M 32 0 - 0 0 0 sco K 
+2050 906 N M 31 0 - 0 0 0 sco K 
+2081 906 N M 37 0 - 0 0 0 sco K 
+2118 906 N M 32 -6 - 0 0 0 sco K 
+2150 900 N M 31 6 - 0 0 0 sco K 
+2181 906 N M 37 0 - 0 0 0 sco K 
+2218 906 N M 32 0 - 0 0 0 sco K 
+2250 906 N M 31 0 - 0 0 0 sco K 
+2281 906 N M 37 0 - 0 0 0 sco K 
+881 1056 N M 37 0 - 0 0 0 sco K 
+918 1056 N M 38 0 - 0 0 0 sco K 
+956 1056 N M 44 0 - 0 0 0 sco K 
+1000 1056 N M 37 0 - 0 0 0 sco K 
+1037 1056 N M 38 0 - 0 0 0 sco K 
+1075 1056 N M 37 0 - 0 0 0 sco K 
+1112 1056 N M 44 0 - 0 0 0 sco K 
+1156 1056 N M 37 -6 - 0 0 0 sco K 
+1193 1050 N M 38 6 - 0 0 0 sco K 
+1231 1056 N M 37 0 - 0 0 0 sco K 
+1268 1056 N M 38 0 - 0 0 0 sco K 
+1306 1056 N M 37 -6 - 0 0 0 sco K 
+1343 1050 N M 38 6 - 0 0 0 sco K 
+1381 1056 N M 37 0 - 0 0 0 sco K 
+1418 1056 N M 38 0 - 0 0 0 sco K 
+1456 1056 N M 37 0 - 0 0 0 sco K 
+1493 1056 N M 38 0 - 0 0 0 sco K 
+1531 1056 N M 37 0 - 0 0 0 sco K 
+1568 1056 N M 38 0 - 0 0 0 sco K 
+1606 1056 N M 44 0 - 0 0 0 sco K 
+1650 1056 N M 37 0 - 0 0 0 sco K 
+1687 1056 N M 38 0 - 0 0 0 sco K 
+1725 1056 N M 37 0 - 0 0 0 sco K 
+1762 1056 N M 38 -6 - 0 0 0 sco K 
+1800 1050 N M 37 6 - 0 0 0 sco K 
+1837 1056 N M 38 0 - 0 0 0 sco K 
+1875 1056 N M 37 -6 - 0 0 0 sco K 
+1912 1050 N M 38 0 - 0 0 0 sco K 
+1950 1050 N M 37 6 - 0 0 0 sco K 
+1987 1056 N M 38 0 - 0 0 0 sco K 
+2025 1056 N M 37 0 - 0 0 0 sco K 
+2062 1056 N M 38 -6 - 0 0 0 sco K 
+2100 1050 N M 37 6 - 0 0 0 sco K 
+2137 1056 N M 44 0 - 0 0 0 sco K 
+2181 1056 N M 37 -6 - 0 0 0 sco K 
+2218 1050 N M 38 0 - 0 0 0 sco K 
+2256 1050 N M 37 6 - 0 0 0 sco K 
+2293 1056 N M 44 0 - 0 0 0 sco K 
+2337 1056 N M 38 0 - 0 0 0 sco K 
+2375 1056 N M 43 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+1081 187 N M 0 131 - 0.784 0 0 sco K ; 
+1081 318 N M 6 144 - 0.784 0 0 sco K 
+1087 462 N M 0 144 - 0.784 0 0 sco K 
+1087 606 N M 0 150 - 0.784 0 0 sco K 
+1087 756 N M 6 150 - 0.784 0 0 sco K : 175 259 4500 5700 rc 
+2200 212 N M 0 219 - 0.784 0 0 sco K ; 
+2200 431 N M 0 231 - 0.784 0 0 sco K 
+2200 662 N M 6 244 - 0.784 0 0 sco K 
+1093 906 N M 25 0 - 0.784 0 0 sco K 
+1118 906 N M 25 0 - 0.784 0 0 sco K 
+1143 906 N M 32 0 - 0.784 0 0 sco K 
+1175 906 N M 25 0 - 0.784 0 0 sco K 
+1200 906 N M 25 0 - 0.784 0 0 sco K 
+1225 906 N M 31 0 - 0.784 0 0 sco K 
+1256 906 N M 25 0 - 0.784 0 0 sco K 
+1281 906 N M 31 0 - 0.784 0 0 sco K 
+1312 906 N M 25 0 - 0.784 0 0 sco K 
+1337 906 N M 31 0 - 0.784 0 0 sco K 
+1368 906 N M 25 0 - 0.784 0 0 sco K 
+1393 906 N M 32 0 - 0.784 0 0 sco K 
+1425 906 N M 25 -6 - 0.784 0 0 sco K 
+1450 900 N M 31 6 - 0.784 0 0 sco K 
+1481 906 N M 25 0 - 0.784 0 0 sco K 
+1506 906 N M 31 0 - 0.784 0 0 sco K 
+1537 906 N M 25 0 - 0.784 0 0 sco K 
+1562 906 N M 31 0 - 0.784 0 0 sco K 
+1593 906 N M 25 0 - 0.784 0 0 sco K 
+1618 906 N M 32 0 - 0.784 0 0 sco K 
+1650 906 N M 25 -6 - 0.784 0 0 sco K 
+1675 900 N M 25 6 - 0.784 0 0 sco K 
+1700 906 N M 31 -6 - 0.784 0 0 sco K 
+1731 900 N M 25 6 - 0.784 0 0 sco K 
+1756 906 N M 31 0 - 0.784 0 0 sco K 
+1787 906 N M 25 0 - 0.784 0 0 sco K 
+1812 906 N M 31 0 - 0.784 0 0 sco K 
+1843 906 N M 25 0 - 0.784 0 0 sco K 
+1868 906 N M 32 -6 - 0.784 0 0 sco K 
+1900 900 N M 25 6 - 0.784 0 0 sco K 
+1925 906 N M 31 0 - 0.784 0 0 sco K 
+1956 906 N M 25 0 - 0.784 0 0 sco K 
+1981 906 N M 31 0 - 0.784 0 0 sco K 
+2012 906 N M 25 0 - 0.784 0 0 sco K 
+2037 906 N M 31 -6 - 0.784 0 0 sco K 
+2068 900 N M 25 6 - 0.784 0 0 sco K 
+2093 906 N M 25 0 - 0.784 0 0 sco K 
+2118 906 N M 32 0 - 0.784 0 0 sco K 
+2150 906 N M 25 0 - 0.784 0 0 sco K 
+2175 906 N M 31 0 - 0.784 0 0 sco K : 1589 656 854 99 rc 0 0 0 sco %%IncludeFont: Courier
+(F0) cvn
+0.779 
+ (Courier) cvn /Type1 
+T 
+(Courier) cvn
+mF 
+(F0_95) cvn
+F0
+95 
+xF 
+F0_95
+Ji 
+1650 656 M 
+-1.000 0 (Front Ankle )A 
+; 
+393 1850 N M 0 -7 - 0 0 0 sco K 
+393 1843 N M 0 7 - 0 0 0 sco K 
+393 1850 N M 0 6 - 0 0 0 sco K 
+393 1856 N M 0 6 - 0 0 0 sco K 
+393 1862 N M -6 6 - 0 0 0 sco K 
+387 1868 N M 0 7 - 0 0 0 sco K 
+387 1875 N M -6 6 - 0 0 0 sco K 
+381 1881 N M 0 6 - 0 0 0 sco K 
+381 1887 N M -6 6 - 0 0 0 sco K 
+375 1893 N M 0 7 - 0 0 0 sco K 
+375 1900 N M -7 6 - 0 0 0 sco K 
+368 1906 N M -6 6 - 0 0 0 sco K 
+362 1912 N M -6 0 - 0 0 0 sco K 
+356 1912 N M -6 6 - 0 0 0 sco K 
+350 1918 N M -7 0 - 0 0 0 sco K 
+343 1918 N M -6 7 - 0 0 0 sco K 
+337 1925 N M -6 0 - 0 0 0 sco K 
+331 1925 N M -6 6 - 0 0 0 sco K 
+325 1931 N M -7 0 - 0 0 0 sco K 
+318 1931 N M -6 0 - 0 0 0 sco K 
+312 1931 N M -6 0 - 0 0 0 sco K 
+306 1931 N M 0 0 - 0 0 0 sco K 
+306 1931 N M -6 0 - 0 0 0 sco K 
+300 1931 N M -7 0 - 0 0 0 sco K 
+293 1931 N M -6 -6 - 0 0 0 sco K 
+287 1925 N M -6 0 - 0 0 0 sco K 
+281 1925 N M -6 -7 - 0 0 0 sco K 
+275 1918 N M -7 0 - 0 0 0 sco K 
+268 1918 N M -6 -6 - 0 0 0 sco K 
+262 1912 N M -6 0 - 0 0 0 sco K 
+256 1912 N M -6 -6 - 0 0 0 sco K 
+250 1906 N M -7 -6 - 0 0 0 sco K 
+243 1900 N M 0 -7 - 0 0 0 sco K 
+243 1893 N M -6 -6 - 0 0 0 sco K 
+237 1887 N M 0 -6 - 0 0 0 sco K 
+237 1881 N M -6 -6 - 0 0 0 sco K 
+231 1875 N M 0 -7 - 0 0 0 sco K 
+231 1868 N M -6 -6 - 0 0 0 sco K 
+225 1862 N M 0 -6 - 0 0 0 sco K 
+225 1856 N M 0 -6 - 0 0 0 sco K 
+225 1850 N M 0 -7 - 0 0 0 sco K 
+225 1843 N M 0 0 - 0 0 0 sco K 
+225 1843 N M 0 -6 - 0 0 0 sco K 
+225 1837 N M 0 -6 - 0 0 0 sco K 
+225 1831 N M 6 -6 - 0 0 0 sco K 
+231 1825 N M 0 -7 - 0 0 0 sco K 
+231 1818 N M 6 -6 - 0 0 0 sco K 
+237 1812 N M 0 -6 - 0 0 0 sco K 
+237 1806 N M 6 -6 - 0 0 0 sco K 
+243 1800 N M 0 -7 - 0 0 0 sco K 
+243 1793 N M 7 -6 - 0 0 0 sco K 
+250 1787 N M 6 -6 - 0 0 0 sco K 
+256 1781 N M 6 0 - 0 0 0 sco K 
+262 1781 N M 6 -6 - 0 0 0 sco K 
+268 1775 N M 7 0 - 0 0 0 sco K 
+275 1775 N M 6 -7 - 0 0 0 sco K 
+281 1768 N M 6 0 - 0 0 0 sco K 
+287 1768 N M 6 -6 - 0 0 0 sco K 
+293 1762 N M 7 0 - 0 0 0 sco K 
+300 1762 N M 6 0 - 0 0 0 sco K 
+306 1762 N M 0 0 - 0 0 0 sco K 
+306 1762 N M 6 0 - 0 0 0 sco K 
+312 1762 N M 6 0 - 0 0 0 sco K 
+318 1762 N M 7 0 - 0 0 0 sco K 
+325 1762 N M 6 6 - 0 0 0 sco K 
+331 1768 N M 6 0 - 0 0 0 sco K 
+337 1768 N M 6 7 - 0 0 0 sco K 
+343 1775 N M 7 0 - 0 0 0 sco K 
+350 1775 N M 6 6 - 0 0 0 sco K 
+356 1781 N M 6 0 - 0 0 0 sco K 
+362 1781 N M 6 6 - 0 0 0 sco K 
+368 1787 N M 7 6 - 0 0 0 sco K 
+375 1793 N M 0 7 - 0 0 0 sco K 
+375 1800 N M 6 6 - 0 0 0 sco K 
+381 1806 N M 0 6 - 0 0 0 sco K 
+381 1812 N M 6 6 - 0 0 0 sco K 
+387 1818 N M 0 7 - 0 0 0 sco K 
+387 1825 N M 6 6 - 0 0 0 sco K 
+393 1831 N M 0 6 - 0 0 0 sco K 
+393 1837 N M 0 6 - 0 0 0 sco K 
+393 1843 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 1843 N M 300 0 - 0 0 0 sco K ; 
+306 1712 N M 0 263 - 0 0 0 sco K 
+4593 1850 N M 0 -7 - 0 0 0 sco K 
+4593 1843 N M 0 7 - 0 0 0 sco K 
+4593 1850 N M 0 6 - 0 0 0 sco K 
+4593 1856 N M 0 6 - 0 0 0 sco K 
+4593 1862 N M -6 6 - 0 0 0 sco K 
+4587 1868 N M 0 7 - 0 0 0 sco K 
+4587 1875 N M -6 6 - 0 0 0 sco K 
+4581 1881 N M 0 6 - 0 0 0 sco K 
+4581 1887 N M -6 6 - 0 0 0 sco K 
+4575 1893 N M 0 7 - 0 0 0 sco K 
+4575 1900 N M -7 6 - 0 0 0 sco K 
+4568 1906 N M -6 6 - 0 0 0 sco K 
+4562 1912 N M -6 0 - 0 0 0 sco K 
+4556 1912 N M -6 6 - 0 0 0 sco K 
+4550 1918 N M -7 0 - 0 0 0 sco K 
+4543 1918 N M -6 7 - 0 0 0 sco K 
+4537 1925 N M -6 0 - 0 0 0 sco K 
+4531 1925 N M -6 6 - 0 0 0 sco K 
+4525 1931 N M -7 0 - 0 0 0 sco K 
+4518 1931 N M -6 0 - 0 0 0 sco K 
+4512 1931 N M -6 0 - 0 0 0 sco K 
+4506 1931 N M 0 0 - 0 0 0 sco K 
+4506 1931 N M -6 0 - 0 0 0 sco K 
+4500 1931 N M -7 0 - 0 0 0 sco K 
+4493 1931 N M -6 -6 - 0 0 0 sco K 
+4487 1925 N M -6 0 - 0 0 0 sco K 
+4481 1925 N M -6 -7 - 0 0 0 sco K 
+4475 1918 N M -7 0 - 0 0 0 sco K 
+4468 1918 N M -6 -6 - 0 0 0 sco K 
+4462 1912 N M -6 0 - 0 0 0 sco K 
+4456 1912 N M -6 -6 - 0 0 0 sco K 
+4450 1906 N M -7 -6 - 0 0 0 sco K 
+4443 1900 N M 0 -7 - 0 0 0 sco K 
+4443 1893 N M -6 -6 - 0 0 0 sco K 
+4437 1887 N M 0 -6 - 0 0 0 sco K 
+4437 1881 N M -6 -6 - 0 0 0 sco K 
+4431 1875 N M 0 -7 - 0 0 0 sco K 
+4431 1868 N M -6 -6 - 0 0 0 sco K 
+4425 1862 N M 0 -6 - 0 0 0 sco K 
+4425 1856 N M 0 -6 - 0 0 0 sco K 
+4425 1850 N M 0 -7 - 0 0 0 sco K 
+4425 1843 N M 0 0 - 0 0 0 sco K 
+4425 1843 N M 0 -6 - 0 0 0 sco K 
+4425 1837 N M 0 -6 - 0 0 0 sco K 
+4425 1831 N M 6 -6 - 0 0 0 sco K 
+4431 1825 N M 0 -7 - 0 0 0 sco K 
+4431 1818 N M 6 -6 - 0 0 0 sco K 
+4437 1812 N M 0 -6 - 0 0 0 sco K 
+4437 1806 N M 6 -6 - 0 0 0 sco K 
+4443 1800 N M 0 -7 - 0 0 0 sco K 
+4443 1793 N M 7 -6 - 0 0 0 sco K 
+4450 1787 N M 6 -6 - 0 0 0 sco K 
+4456 1781 N M 6 0 - 0 0 0 sco K 
+4462 1781 N M 6 -6 - 0 0 0 sco K 
+4468 1775 N M 7 0 - 0 0 0 sco K 
+4475 1775 N M 6 -7 - 0 0 0 sco K 
+4481 1768 N M 6 0 - 0 0 0 sco K 
+4487 1768 N M 6 -6 - 0 0 0 sco K 
+4493 1762 N M 7 0 - 0 0 0 sco K 
+4500 1762 N M 6 0 - 0 0 0 sco K 
+4506 1762 N M 0 0 - 0 0 0 sco K 
+4506 1762 N M 6 0 - 0 0 0 sco K 
+4512 1762 N M 6 0 - 0 0 0 sco K 
+4518 1762 N M 7 0 - 0 0 0 sco K 
+4525 1762 N M 6 6 - 0 0 0 sco K 
+4531 1768 N M 6 0 - 0 0 0 sco K 
+4537 1768 N M 6 7 - 0 0 0 sco K 
+4543 1775 N M 7 0 - 0 0 0 sco K 
+4550 1775 N M 6 6 - 0 0 0 sco K 
+4556 1781 N M 6 0 - 0 0 0 sco K 
+4562 1781 N M 6 6 - 0 0 0 sco K 
+4568 1787 N M 7 6 - 0 0 0 sco K 
+4575 1793 N M 0 7 - 0 0 0 sco K 
+4575 1800 N M 6 6 - 0 0 0 sco K 
+4581 1806 N M 0 6 - 0 0 0 sco K 
+4581 1812 N M 6 6 - 0 0 0 sco K 
+4587 1818 N M 0 7 - 0 0 0 sco K 
+4587 1825 N M 6 6 - 0 0 0 sco K 
+4593 1831 N M 0 6 - 0 0 0 sco K 
+4593 1837 N M 0 6 - 0 0 0 sco K 
+4593 1843 N M 0 0 - 0 0 0 sco K : 4407 1775 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 1775 M 
+-1.000 0 (5)A 
+; 
+4375 1843 N M 262 0 - 0 0 0 sco K 
+4506 1712 N M 0 263 - 0 0 0 sco K : 3982 2068 549 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2068 M 
+-1.000 0 (Page A2)A 
+; : 3982 2143 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2143 M 
+-1.000 0 (Test Set A)A 
+; : 3982 2218 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2218 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 3982 2293 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 2293 M 
+-1.000 0 (Full length)A 
+; 
+393 3650 N M 0 -7 - 0 0 0 sco K 
+393 3643 N M 0 7 - 0 0 0 sco K 
+393 3650 N M 0 6 - 0 0 0 sco K 
+393 3656 N M 0 6 - 0 0 0 sco K 
+393 3662 N M -6 6 - 0 0 0 sco K 
+387 3668 N M 0 7 - 0 0 0 sco K 
+387 3675 N M -6 6 - 0 0 0 sco K 
+381 3681 N M 0 6 - 0 0 0 sco K 
+381 3687 N M -6 6 - 0 0 0 sco K 
+375 3693 N M 0 7 - 0 0 0 sco K 
+375 3700 N M -7 6 - 0 0 0 sco K 
+368 3706 N M -6 6 - 0 0 0 sco K 
+362 3712 N M -6 0 - 0 0 0 sco K 
+356 3712 N M -6 6 - 0 0 0 sco K 
+350 3718 N M -7 0 - 0 0 0 sco K 
+343 3718 N M -6 7 - 0 0 0 sco K 
+337 3725 N M -6 0 - 0 0 0 sco K 
+331 3725 N M -6 6 - 0 0 0 sco K 
+325 3731 N M -7 0 - 0 0 0 sco K 
+318 3731 N M -6 0 - 0 0 0 sco K 
+312 3731 N M -6 0 - 0 0 0 sco K 
+306 3731 N M 0 0 - 0 0 0 sco K 
+306 3731 N M -6 0 - 0 0 0 sco K 
+300 3731 N M -7 0 - 0 0 0 sco K 
+293 3731 N M -6 -6 - 0 0 0 sco K 
+287 3725 N M -6 0 - 0 0 0 sco K 
+281 3725 N M -6 -7 - 0 0 0 sco K 
+275 3718 N M -7 0 - 0 0 0 sco K 
+268 3718 N M -6 -6 - 0 0 0 sco K 
+262 3712 N M -6 0 - 0 0 0 sco K 
+256 3712 N M -6 -6 - 0 0 0 sco K 
+250 3706 N M -7 -6 - 0 0 0 sco K 
+243 3700 N M 0 -7 - 0 0 0 sco K 
+243 3693 N M -6 -6 - 0 0 0 sco K 
+237 3687 N M 0 -6 - 0 0 0 sco K 
+237 3681 N M -6 -6 - 0 0 0 sco K 
+231 3675 N M 0 -7 - 0 0 0 sco K 
+231 3668 N M -6 -6 - 0 0 0 sco K 
+225 3662 N M 0 -6 - 0 0 0 sco K 
+225 3656 N M 0 -6 - 0 0 0 sco K 
+225 3650 N M 0 -7 - 0 0 0 sco K 
+225 3643 N M 0 0 - 0 0 0 sco K 
+225 3643 N M 0 -6 - 0 0 0 sco K 
+225 3637 N M 0 -6 - 0 0 0 sco K 
+225 3631 N M 6 -6 - 0 0 0 sco K 
+231 3625 N M 0 -7 - 0 0 0 sco K 
+231 3618 N M 6 -6 - 0 0 0 sco K 
+237 3612 N M 0 -6 - 0 0 0 sco K 
+237 3606 N M 6 -6 - 0 0 0 sco K 
+243 3600 N M 0 -7 - 0 0 0 sco K 
+243 3593 N M 7 -6 - 0 0 0 sco K 
+250 3587 N M 6 -6 - 0 0 0 sco K 
+256 3581 N M 6 0 - 0 0 0 sco K 
+262 3581 N M 6 -6 - 0 0 0 sco K 
+268 3575 N M 7 0 - 0 0 0 sco K 
+275 3575 N M 6 -7 - 0 0 0 sco K 
+281 3568 N M 6 0 - 0 0 0 sco K 
+287 3568 N M 6 -6 - 0 0 0 sco K 
+293 3562 N M 7 0 - 0 0 0 sco K 
+300 3562 N M 6 0 - 0 0 0 sco K 
+306 3562 N M 0 0 - 0 0 0 sco K 
+306 3562 N M 6 0 - 0 0 0 sco K 
+312 3562 N M 6 0 - 0 0 0 sco K 
+318 3562 N M 7 0 - 0 0 0 sco K 
+325 3562 N M 6 6 - 0 0 0 sco K 
+331 3568 N M 6 0 - 0 0 0 sco K 
+337 3568 N M 6 7 - 0 0 0 sco K 
+343 3575 N M 7 0 - 0 0 0 sco K 
+350 3575 N M 6 6 - 0 0 0 sco K 
+356 3581 N M 6 0 - 0 0 0 sco K 
+362 3581 N M 6 6 - 0 0 0 sco K 
+368 3587 N M 7 6 - 0 0 0 sco K 
+375 3593 N M 0 7 - 0 0 0 sco K 
+375 3600 N M 6 6 - 0 0 0 sco K 
+381 3606 N M 0 6 - 0 0 0 sco K 
+381 3612 N M 6 6 - 0 0 0 sco K 
+387 3618 N M 0 7 - 0 0 0 sco K 
+387 3625 N M 6 6 - 0 0 0 sco K 
+393 3631 N M 0 6 - 0 0 0 sco K 
+393 3637 N M 0 6 - 0 0 0 sco K 
+393 3643 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 3643 N M 300 0 - 0 0 0 sco K ; 
+306 3512 N M 0 263 - 0 0 0 sco K 
+4593 3650 N M 0 -7 - 0 0 0 sco K 
+4593 3643 N M 0 7 - 0 0 0 sco K 
+4593 3650 N M 0 6 - 0 0 0 sco K 
+4593 3656 N M 0 6 - 0 0 0 sco K 
+4593 3662 N M -6 6 - 0 0 0 sco K 
+4587 3668 N M 0 7 - 0 0 0 sco K 
+4587 3675 N M -6 6 - 0 0 0 sco K 
+4581 3681 N M 0 6 - 0 0 0 sco K 
+4581 3687 N M -6 6 - 0 0 0 sco K 
+4575 3693 N M 0 7 - 0 0 0 sco K 
+4575 3700 N M -7 6 - 0 0 0 sco K 
+4568 3706 N M -6 6 - 0 0 0 sco K 
+4562 3712 N M -6 0 - 0 0 0 sco K 
+4556 3712 N M -6 6 - 0 0 0 sco K 
+4550 3718 N M -7 0 - 0 0 0 sco K 
+4543 3718 N M -6 7 - 0 0 0 sco K 
+4537 3725 N M -6 0 - 0 0 0 sco K 
+4531 3725 N M -6 6 - 0 0 0 sco K 
+4525 3731 N M -7 0 - 0 0 0 sco K 
+4518 3731 N M -6 0 - 0 0 0 sco K 
+4512 3731 N M -6 0 - 0 0 0 sco K 
+4506 3731 N M 0 0 - 0 0 0 sco K 
+4506 3731 N M -6 0 - 0 0 0 sco K 
+4500 3731 N M -7 0 - 0 0 0 sco K 
+4493 3731 N M -6 -6 - 0 0 0 sco K 
+4487 3725 N M -6 0 - 0 0 0 sco K 
+4481 3725 N M -6 -7 - 0 0 0 sco K 
+4475 3718 N M -7 0 - 0 0 0 sco K 
+4468 3718 N M -6 -6 - 0 0 0 sco K 
+4462 3712 N M -6 0 - 0 0 0 sco K 
+4456 3712 N M -6 -6 - 0 0 0 sco K 
+4450 3706 N M -7 -6 - 0 0 0 sco K 
+4443 3700 N M 0 -7 - 0 0 0 sco K 
+4443 3693 N M -6 -6 - 0 0 0 sco K 
+4437 3687 N M 0 -6 - 0 0 0 sco K 
+4437 3681 N M -6 -6 - 0 0 0 sco K 
+4431 3675 N M 0 -7 - 0 0 0 sco K 
+4431 3668 N M -6 -6 - 0 0 0 sco K 
+4425 3662 N M 0 -6 - 0 0 0 sco K 
+4425 3656 N M 0 -6 - 0 0 0 sco K 
+4425 3650 N M 0 -7 - 0 0 0 sco K 
+4425 3643 N M 0 0 - 0 0 0 sco K 
+4425 3643 N M 0 -6 - 0 0 0 sco K 
+4425 3637 N M 0 -6 - 0 0 0 sco K 
+4425 3631 N M 6 -6 - 0 0 0 sco K 
+4431 3625 N M 0 -7 - 0 0 0 sco K 
+4431 3618 N M 6 -6 - 0 0 0 sco K 
+4437 3612 N M 0 -6 - 0 0 0 sco K 
+4437 3606 N M 6 -6 - 0 0 0 sco K 
+4443 3600 N M 0 -7 - 0 0 0 sco K 
+4443 3593 N M 7 -6 - 0 0 0 sco K 
+4450 3587 N M 6 -6 - 0 0 0 sco K 
+4456 3581 N M 6 0 - 0 0 0 sco K 
+4462 3581 N M 6 -6 - 0 0 0 sco K 
+4468 3575 N M 7 0 - 0 0 0 sco K 
+4475 3575 N M 6 -7 - 0 0 0 sco K 
+4481 3568 N M 6 0 - 0 0 0 sco K 
+4487 3568 N M 6 -6 - 0 0 0 sco K 
+4493 3562 N M 7 0 - 0 0 0 sco K 
+4500 3562 N M 6 0 - 0 0 0 sco K 
+4506 3562 N M 0 0 - 0 0 0 sco K 
+4506 3562 N M 6 0 - 0 0 0 sco K 
+4512 3562 N M 6 0 - 0 0 0 sco K 
+4518 3562 N M 7 0 - 0 0 0 sco K 
+4525 3562 N M 6 6 - 0 0 0 sco K 
+4531 3568 N M 6 0 - 0 0 0 sco K 
+4537 3568 N M 6 7 - 0 0 0 sco K 
+4543 3575 N M 7 0 - 0 0 0 sco K 
+4550 3575 N M 6 6 - 0 0 0 sco K 
+4556 3581 N M 6 0 - 0 0 0 sco K 
+4562 3581 N M 6 6 - 0 0 0 sco K 
+4568 3587 N M 7 6 - 0 0 0 sco K 
+4575 3593 N M 0 7 - 0 0 0 sco K 
+4575 3600 N M 6 6 - 0 0 0 sco K 
+4581 3606 N M 0 6 - 0 0 0 sco K 
+4581 3612 N M 6 6 - 0 0 0 sco K 
+4587 3618 N M 0 7 - 0 0 0 sco K 
+4587 3625 N M 6 6 - 0 0 0 sco K 
+4593 3631 N M 0 6 - 0 0 0 sco K 
+4593 3637 N M 0 6 - 0 0 0 sco K 
+4593 3643 N M 0 0 - 0 0 0 sco K : 4407 3575 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 3575 M 
+-1.000 0 (6)A 
+; 
+4375 3643 N M 262 0 - 0 0 0 sco K 
+4506 3512 N M 0 263 - 0 0 0 sco K : 3982 3868 549 99 rc 0 0 0 sco F0_95
+Ji 
+4043 3868 M 
+-1.000 0 (Page A2)A 
+; : 3982 3943 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 3943 M 
+-1.000 0 (Test Set A)A 
+; : 3982 4018 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4018 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 3982 4093 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 4093 M 
+-1.000 0 (Full length)A 
+; 
+393 5450 N M 0 -7 - 0 0 0 sco K 
+393 5443 N M 0 7 - 0 0 0 sco K 
+393 5450 N M 0 6 - 0 0 0 sco K 
+393 5456 N M 0 6 - 0 0 0 sco K 
+393 5462 N M -6 6 - 0 0 0 sco K 
+387 5468 N M 0 7 - 0 0 0 sco K 
+387 5475 N M -6 6 - 0 0 0 sco K 
+381 5481 N M 0 6 - 0 0 0 sco K 
+381 5487 N M -6 6 - 0 0 0 sco K 
+375 5493 N M 0 7 - 0 0 0 sco K 
+375 5500 N M -7 6 - 0 0 0 sco K 
+368 5506 N M -6 6 - 0 0 0 sco K 
+362 5512 N M -6 0 - 0 0 0 sco K 
+356 5512 N M -6 6 - 0 0 0 sco K 
+350 5518 N M -7 0 - 0 0 0 sco K 
+343 5518 N M -6 7 - 0 0 0 sco K 
+337 5525 N M -6 0 - 0 0 0 sco K 
+331 5525 N M -6 6 - 0 0 0 sco K 
+325 5531 N M -7 0 - 0 0 0 sco K 
+318 5531 N M -6 0 - 0 0 0 sco K 
+312 5531 N M -6 0 - 0 0 0 sco K 
+306 5531 N M 0 0 - 0 0 0 sco K 
+306 5531 N M -6 0 - 0 0 0 sco K 
+300 5531 N M -7 0 - 0 0 0 sco K 
+293 5531 N M -6 -6 - 0 0 0 sco K 
+287 5525 N M -6 0 - 0 0 0 sco K 
+281 5525 N M -6 -7 - 0 0 0 sco K 
+275 5518 N M -7 0 - 0 0 0 sco K 
+268 5518 N M -6 -6 - 0 0 0 sco K 
+262 5512 N M -6 0 - 0 0 0 sco K 
+256 5512 N M -6 -6 - 0 0 0 sco K 
+250 5506 N M -7 -6 - 0 0 0 sco K 
+243 5500 N M 0 -7 - 0 0 0 sco K 
+243 5493 N M -6 -6 - 0 0 0 sco K 
+237 5487 N M 0 -6 - 0 0 0 sco K 
+237 5481 N M -6 -6 - 0 0 0 sco K 
+231 5475 N M 0 -7 - 0 0 0 sco K 
+231 5468 N M -6 -6 - 0 0 0 sco K 
+225 5462 N M 0 -6 - 0 0 0 sco K 
+225 5456 N M 0 -6 - 0 0 0 sco K 
+225 5450 N M 0 -7 - 0 0 0 sco K 
+225 5443 N M 0 0 - 0 0 0 sco K 
+225 5443 N M 0 -6 - 0 0 0 sco K 
+225 5437 N M 0 -6 - 0 0 0 sco K 
+225 5431 N M 6 -6 - 0 0 0 sco K 
+231 5425 N M 0 -7 - 0 0 0 sco K 
+231 5418 N M 6 -6 - 0 0 0 sco K 
+237 5412 N M 0 -6 - 0 0 0 sco K 
+237 5406 N M 6 -6 - 0 0 0 sco K 
+243 5400 N M 0 -7 - 0 0 0 sco K 
+243 5393 N M 7 -6 - 0 0 0 sco K 
+250 5387 N M 6 -6 - 0 0 0 sco K 
+256 5381 N M 6 0 - 0 0 0 sco K 
+262 5381 N M 6 -6 - 0 0 0 sco K 
+268 5375 N M 7 0 - 0 0 0 sco K 
+275 5375 N M 6 -7 - 0 0 0 sco K 
+281 5368 N M 6 0 - 0 0 0 sco K 
+287 5368 N M 6 -6 - 0 0 0 sco K 
+293 5362 N M 7 0 - 0 0 0 sco K 
+300 5362 N M 6 0 - 0 0 0 sco K 
+306 5362 N M 0 0 - 0 0 0 sco K 
+306 5362 N M 6 0 - 0 0 0 sco K 
+312 5362 N M 6 0 - 0 0 0 sco K 
+318 5362 N M 7 0 - 0 0 0 sco K 
+325 5362 N M 6 6 - 0 0 0 sco K 
+331 5368 N M 6 0 - 0 0 0 sco K 
+337 5368 N M 6 7 - 0 0 0 sco K 
+343 5375 N M 7 0 - 0 0 0 sco K 
+350 5375 N M 6 6 - 0 0 0 sco K 
+356 5381 N M 6 0 - 0 0 0 sco K 
+362 5381 N M 6 6 - 0 0 0 sco K 
+368 5387 N M 7 6 - 0 0 0 sco K 
+375 5393 N M 0 7 - 0 0 0 sco K 
+375 5400 N M 6 6 - 0 0 0 sco K 
+381 5406 N M 0 6 - 0 0 0 sco K 
+381 5412 N M 6 6 - 0 0 0 sco K 
+387 5418 N M 0 7 - 0 0 0 sco K 
+387 5425 N M 6 6 - 0 0 0 sco K 
+393 5431 N M 0 6 - 0 0 0 sco K 
+393 5437 N M 0 6 - 0 0 0 sco K 
+393 5443 N M 0 0 - 0 0 0 sco K : 175 259 4500 5700 rc 
+175 5443 N M 300 0 - 0 0 0 sco K ; 
+306 5312 N M 0 263 - 0 0 0 sco K 
+4593 5450 N M 0 -7 - 0 0 0 sco K 
+4593 5443 N M 0 7 - 0 0 0 sco K 
+4593 5450 N M 0 6 - 0 0 0 sco K 
+4593 5456 N M 0 6 - 0 0 0 sco K 
+4593 5462 N M -6 6 - 0 0 0 sco K 
+4587 5468 N M 0 7 - 0 0 0 sco K 
+4587 5475 N M -6 6 - 0 0 0 sco K 
+4581 5481 N M 0 6 - 0 0 0 sco K 
+4581 5487 N M -6 6 - 0 0 0 sco K 
+4575 5493 N M 0 7 - 0 0 0 sco K 
+4575 5500 N M -7 6 - 0 0 0 sco K 
+4568 5506 N M -6 6 - 0 0 0 sco K 
+4562 5512 N M -6 0 - 0 0 0 sco K 
+4556 5512 N M -6 6 - 0 0 0 sco K 
+4550 5518 N M -7 0 - 0 0 0 sco K 
+4543 5518 N M -6 7 - 0 0 0 sco K 
+4537 5525 N M -6 0 - 0 0 0 sco K 
+4531 5525 N M -6 6 - 0 0 0 sco K 
+4525 5531 N M -7 0 - 0 0 0 sco K 
+4518 5531 N M -6 0 - 0 0 0 sco K 
+4512 5531 N M -6 0 - 0 0 0 sco K 
+4506 5531 N M 0 0 - 0 0 0 sco K 
+4506 5531 N M -6 0 - 0 0 0 sco K 
+4500 5531 N M -7 0 - 0 0 0 sco K 
+4493 5531 N M -6 -6 - 0 0 0 sco K 
+4487 5525 N M -6 0 - 0 0 0 sco K 
+4481 5525 N M -6 -7 - 0 0 0 sco K 
+4475 5518 N M -7 0 - 0 0 0 sco K 
+4468 5518 N M -6 -6 - 0 0 0 sco K 
+4462 5512 N M -6 0 - 0 0 0 sco K 
+4456 5512 N M -6 -6 - 0 0 0 sco K 
+4450 5506 N M -7 -6 - 0 0 0 sco K 
+4443 5500 N M 0 -7 - 0 0 0 sco K 
+4443 5493 N M -6 -6 - 0 0 0 sco K 
+4437 5487 N M 0 -6 - 0 0 0 sco K 
+4437 5481 N M -6 -6 - 0 0 0 sco K 
+4431 5475 N M 0 -7 - 0 0 0 sco K 
+4431 5468 N M -6 -6 - 0 0 0 sco K 
+4425 5462 N M 0 -6 - 0 0 0 sco K 
+4425 5456 N M 0 -6 - 0 0 0 sco K 
+4425 5450 N M 0 -7 - 0 0 0 sco K 
+4425 5443 N M 0 0 - 0 0 0 sco K 
+4425 5443 N M 0 -6 - 0 0 0 sco K 
+4425 5437 N M 0 -6 - 0 0 0 sco K 
+4425 5431 N M 6 -6 - 0 0 0 sco K 
+4431 5425 N M 0 -7 - 0 0 0 sco K 
+4431 5418 N M 6 -6 - 0 0 0 sco K 
+4437 5412 N M 0 -6 - 0 0 0 sco K 
+4437 5406 N M 6 -6 - 0 0 0 sco K 
+4443 5400 N M 0 -7 - 0 0 0 sco K 
+4443 5393 N M 7 -6 - 0 0 0 sco K 
+4450 5387 N M 6 -6 - 0 0 0 sco K 
+4456 5381 N M 6 0 - 0 0 0 sco K 
+4462 5381 N M 6 -6 - 0 0 0 sco K 
+4468 5375 N M 7 0 - 0 0 0 sco K 
+4475 5375 N M 6 -7 - 0 0 0 sco K 
+4481 5368 N M 6 0 - 0 0 0 sco K 
+4487 5368 N M 6 -6 - 0 0 0 sco K 
+4493 5362 N M 7 0 - 0 0 0 sco K 
+4500 5362 N M 6 0 - 0 0 0 sco K 
+4506 5362 N M 0 0 - 0 0 0 sco K 
+4506 5362 N M 6 0 - 0 0 0 sco K 
+4512 5362 N M 6 0 - 0 0 0 sco K 
+4518 5362 N M 7 0 - 0 0 0 sco K 
+4525 5362 N M 6 6 - 0 0 0 sco K 
+4531 5368 N M 6 0 - 0 0 0 sco K 
+4537 5368 N M 6 7 - 0 0 0 sco K 
+4543 5375 N M 7 0 - 0 0 0 sco K 
+4550 5375 N M 6 6 - 0 0 0 sco K 
+4556 5381 N M 6 0 - 0 0 0 sco K 
+4562 5381 N M 6 6 - 0 0 0 sco K 
+4568 5387 N M 7 6 - 0 0 0 sco K 
+4575 5393 N M 0 7 - 0 0 0 sco K 
+4575 5400 N M 6 6 - 0 0 0 sco K 
+4581 5406 N M 0 6 - 0 0 0 sco K 
+4581 5412 N M 6 6 - 0 0 0 sco K 
+4587 5418 N M 0 7 - 0 0 0 sco K 
+4587 5425 N M 6 6 - 0 0 0 sco K 
+4593 5431 N M 0 6 - 0 0 0 sco K 
+4593 5437 N M 0 6 - 0 0 0 sco K 
+4593 5443 N M 0 0 - 0 0 0 sco K : 4407 5375 183 99 rc 0.784 0 0 sco F0_95
+Ji 
+4468 5375 M 
+-1.000 0 (7)A 
+; 
+4375 5443 N M 262 0 - 0 0 0 sco K 
+4506 5312 N M 0 263 - 0 0 0 sco K : 3982 5668 549 99 rc 0 0 0 sco F0_95
+Ji 
+4043 5668 M 
+-1.000 0 (Page A2)A 
+; : 3982 5743 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 5743 M 
+-1.000 0 (Test Set A)A 
+; : 3982 5818 693 99 rc 0 0 0 sco F0_95
+Ji 
+4043 5818 M 
+-1.000 0 (Pants Sloper, Front Left)A 
+; : 3982 5893 693 66 rc 0 0 0 sco F0_95
+Ji 
+4043 5893 M 
+-1.000 0 (Full length)A 
+; 
+LH 
+pagesave restore
+
+(%%[ Page: 2 ]%%)  =
+%%PageTrailer
+
+%%Trailer
+%%DocumentNeededFonts: Courier
+%%DocumentSuppliedFonts: 
+Pscript_Win_Driver_Incr dup /terminate get exec
+savelevel0 restore 
+%%Pages: 2
+(%%[ LastPage ]%%)  =
+%%EOF
+
