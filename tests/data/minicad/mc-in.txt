@@ -1,0 +1,1 @@
+Procedure OldcadTest;BEGIN  MoveTo(0,0);  LineTo(4,0);  Rect(0,3,1,2);  Oval(2,3,3,2);  TextOrigin(0,-1);  BeginText;    'OLDCAD TEXT'  EndText;END;Run(OldcadTest);
