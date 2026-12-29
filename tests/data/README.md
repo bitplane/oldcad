@@ -188,6 +188,8 @@ Each folder has its own README, with what is in every file:
   shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
 - `versacad`: 2D drawings, 3D scenes and objects, a symbol library, exports (DXF, IGES, TWGES, plots) and a bill of
   materials from VersaCAD Design 5.3, with pictures
+- `power-cadd`: drawings (`.DWG`, not AutoCAD's), a part, a symbol set and HP-GL and DMPL plots from Professional Power
+  CADD 6.5
 - `generic-cadd`: a drill jig in every format, and 25 smaller drawings, from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
