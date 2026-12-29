@@ -191,6 +191,7 @@ Each folder has its own README, with what is in every file:
 - `ultradesign`: a seed metering slide and 13 smaller drawings from UltraDesign 1.0 for the Amiga, with DXF files, plots,
   a sheet layout, libraries, a hatch tile and screen pictures.
 - `landscape-amiga`: garden plans (`.dat`) and plan and perspective pictures (IFF) from LandScape 1.0 for the Amiga
+- `pagerender-3d`: 3D objects, settings, pictures and an animation from PageRender3D 1.0
 - `magnificad`: a board for two washhouse thermometers and smaller drawings from MagnifiCAD 1.2 for the Amiga: a line, a
   point, hatched shapes, a group, layers, a symbol, a text, settings and a PostScript plot.
 - `floorplan-construction-amiga`: a lending library in an old depot, a study, wall corners and grid pages from Floorplan

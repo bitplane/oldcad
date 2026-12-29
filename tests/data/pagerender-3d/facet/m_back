@@ -1,0 +1,7 @@
+facet   cart   Results:m_back
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+00f   6 6 -6   6 6 6   -6 6 6   -6 6 -6
+ff0   6 6 -6   6 -6 -6   6 -6 6   6 6 6
+f0f   6 6 6   6 -6 6   -6 -6 6   -6 6 6

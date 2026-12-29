@@ -1,0 +1,5 @@
+facet   cart   tri
+center  0  0  0
+axis  theta 0   phi 0
+
+0af   8 0 0   -4 -7 0   -4 7 0

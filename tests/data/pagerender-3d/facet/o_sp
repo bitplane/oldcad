@@ -1,0 +1,6 @@
+facet   cart   Results:o_sp
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+f00   -5 -10 0   5 -10 0   5 -20 0   -5 -20 0
+f00   -5 20 0   5 20 0   5 10 0   -5 10 0

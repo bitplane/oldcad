@@ -1,0 +1,6 @@
+facet   cart   Results:m_mirror
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+0af   8 0 0   -4 -7 0   -4 7 0
+0af   4 7 0   4 -7 0   -8 0 0

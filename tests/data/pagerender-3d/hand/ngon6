@@ -1,0 +1,5 @@
+facet   cart   ngon6
+center  0  0  0
+axis  theta 0   phi 0
+
+ff0   8 0 0   4 -6.928 0   -4 -6.928 0   -8 -0 0   -4 6.928 0   4 6.928 0

@@ -1,0 +1,5 @@
+facet   tetra   Results:tettri_r
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+f80   10 0 0   10 109.5 0   10 109.5 120

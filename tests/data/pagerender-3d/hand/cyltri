@@ -1,0 +1,5 @@
+facet   cyl   cyltri
+center  0  0  0
+axis  theta 0   phi 0
+
+f80   10 0 0   0 0 10   10 90 0

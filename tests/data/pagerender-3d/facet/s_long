@@ -1,0 +1,6 @@
+facet   cart   Results:s_long
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+0f0   -12 2 0   0 2 0   0 -2 0   -12 -2 0
+0f0   12 -2 0   0 -2 0   0 2 0   12 2 0

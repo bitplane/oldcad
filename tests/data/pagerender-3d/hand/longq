@@ -1,0 +1,5 @@
+facet cart x
+center 0 0 0
+axis theta 0 phi 0
+
+0f0   -12 2 0   12 2 0   12 -2 0   -12 -2 0

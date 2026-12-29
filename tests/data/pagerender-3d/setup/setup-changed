@@ -1,0 +1,27 @@
+      setup     filename: Results:setup2
+
+      HiRes off                       Page  Width    Height  
+      Interlace off                 Pixels  400      256  
+      Ham off                   Dimensions  31.25    18.75 centimeters  
+      BitPlanes 5                Positions  0.00 x   0.00 y 
+      DualScreen off  
+                             DrawMode fill            DistOPP 44.72  
+      AutoDraw off           Dither 3                 Genlock on  
+      AutoClear on           Outlined off             Stereo off  
+      Light natural          WorkEnhanced on          PrinterColumns 640  
+      Wattage 800.00         FrontFacetsOnly on       PrinterRows 500  
+
+      Disk:Drawer  RAM:  
+      Library_Disk:Drawer  Page3D:3Dlib/  
+ 
+      ViewPoint  0.000  0.000  0.000                  Colors:  
+      ObservPoint  30.000  0.000  0.000               BackGround a98  
+      LightSource  200.000  -200.000  100.000         Detail 000  
+      GordOrigin  0.000  0.000  0.000                 Register_0 000  
+      CSysOrigin  0.000  0.000  0.000  
+ 
+      Axis on                Icons off  
+      Centers off            Setlace off  
+
+      ArraySpacing 22.00 30.00 15.00 centimeters  
+      HexArraySpacing 30.00 centimeters  

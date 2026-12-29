@@ -1,0 +1,5 @@
+facet   cart   Results:ngon6_r
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+ff0   8 0 0   4 -6.928 0   -4 -6.928 0   -8 0 0   -4 6.928 0   4 6.928 0
