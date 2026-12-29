@@ -88,6 +88,7 @@ There are also manuals for these programs:
 - [Professional Power CADD 6.5](https://bitplane.net/dev/python/oldcad/power-cadd.html), DOS
 - [Key CAD Complete 6.0](https://bitplane.net/dev/python/oldcad/keycad.html), DOS
 - [TerrainMap 2.0](https://bitplane.net/dev/python/oldcad/terrainmap.html), Windows 95
+- [MicroCAD 2.0](https://bitplane.net/dev/python/oldcad/micro-cad.html), DOS
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
