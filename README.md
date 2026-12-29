@@ -246,6 +246,7 @@ There are also manuals for these programs:
 - [My Pattern Designer 1.05 demo](https://bitplane.net/dev/python/oldcad/my-pattern-designer.html), Windows
 - [Tau Meta Tau Physica](https://bitplane.net/dev/python/oldcad/tmtp.html), Python, for sewing patterns
 - [Richpeace Garment CAD 8.0](https://bitplane.net/dev/python/oldcad/richpeace-garment-cad.html), Windows
+- [Knitwear Designer](https://bitplane.net/dev/python/oldcad/knitwear-designer-bbc.html), BBC Micro
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows. [Film](https://youtu.be/krLrY3s0xHY): a seed pocket for an apron
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
