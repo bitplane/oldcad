@@ -23,6 +23,15 @@ Coordinates below are the cursor positions on the drawing board. Z is the plane 
 | `keep.tzx` | Picture > Keep: a `SCREEN$` of the frustum (MAG 1.62, ROT 014,014), title `frustum`. Not a model; load with `LOAD "" SCREEN$` | - |
 | `print-frustum.png` | What Picture > Print sent to the emulated ZX Printer (the image file is the emulator's) | - |
 
-## Blanked after saving
+## Bytes in these files that we did not draw
 
-A data file is a fixed 12,330-byte stretch of memory, and the program as sold already has Psion's example model there. Drawing overwrites only the start of each table, so a file as saved holds the rest of that model past the counts. In the files here those bytes, and the working tables from offset 8310 to 12282, were set to zero and the tape checksum was corrected. The drawn model and the view settings are as saved. The pictures were made from the files before this, and the blanked files haven't been loaded in the program. In a file from the real program, go by the counts.
+A data file is a fixed 12,330-byte stretch of memory, and the program as sold already has data there: Psion's example model (a goblet of 104 vertices and 91 faces, with a small cube, the same as side B's example). A save made straight after loading the program, with nothing drawn, is byte for byte the same as that part of the program's tape (checked on a file that is not included here, because it is Psion's sample and not our drawing). Side B's tape holds the same bytes.
+
+Drawing a model overwrites only the start of each table. So in every data file here, whatever lies past the counts (vertices after the last one, faces after the last one), and the working tables until Display has run, are remains of Psion's model. A reader must go by the counts. See `../notes/format.md`.
+
+## The film's drawing: a dinner bell
+
+| File | What is in it | Vertices, faces |
+|------|---------------|-----------------|
+| `bell.tzx` | Data file `bell`, as saved in the film. Twelve-sided rings of radius 12, 13, 24, 27, 30, 32, 37, 44, 48 at planes 0, 8, 10, 14, 20, 50, 66, 76, 80, centre X=120 Y=072, top (the mouth) open. `pictures/bell.png`: loaded again after a restart | 108, 97 |
+| `bellscr.tzx` | Picture > Keep: a `SCREEN$` titled `bell`, shaded (light above left), yellow on black. Not a model. `pictures/bellscr.png` is drawn from the file's bytes, not reloaded in the program | - |
