@@ -112,6 +112,7 @@ Each folder has its own README, with what is in every file:
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
 - `zpcad-atari`: drawings (`.ZNG`), text exports and plots from ZPCAD 1.00
+- `cyber-sculpt-atari`: 3D models (`.3D2`), outlines, a path and cross-sections from Cyber Sculpt 1.0
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
