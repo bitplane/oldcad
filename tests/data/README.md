@@ -192,6 +192,7 @@ Each folder has its own README, with what is in every file:
 - `power-cadd`: drawings (`.DWG`, not AutoCAD's), a part, a symbol set and HP-GL and DMPL plots from Professional Power
   CADD 6.5
 - `keycad`: drawings (`.KCF`), a symbol library and one drawing in every export format from Key CAD Complete 6.0
+- `terrainmap`: triangle models, height grids and contours from TerrainMap 2.0, with the points they were made from
 - `generic-cadd`: a drill jig in every format, and 25 smaller drawings, from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen
