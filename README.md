@@ -116,6 +116,7 @@ There are also manuals for these programs:
 - [Claris CAD](https://bitplane.net/dev/python/oldcad/claris-cad.html), Classic Mac. [Film](https://youtu.be/PtBnGgVp2eU): a screen for drying seeds
 - [Supercharged Easy-Draw 2.26](https://bitplane.net/dev/python/oldcad/easy-draw-atari.html), Atari ST. [Film](https://youtu.be/enT0FhOSJkY): a label for an egg carton
 - [BeckerCAD ST](https://bitplane.net/dev/python/oldcad/beckercad-st.html), Atari ST
+- [Campus Draft](https://bitplane.net/dev/python/oldcad/campus-draft-atari.html), Atari ST, in German and French
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
