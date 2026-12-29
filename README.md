@@ -162,6 +162,7 @@ There are also manuals for these programs:
 - [Garment Designer 2.1 demo](https://bitplane.net/dev/python/oldcad/garment-designer.html), Windows
 - [PatternMaster Boutique 2.2 demo](https://bitplane.net/dev/python/oldcad/patternmaster-boutique.html), Windows
 - [Personal Patterns 4 Deluxe demo](https://bitplane.net/dev/python/oldcad/personal-patterns.html), Windows
+- [Dress Shop 4 Lite](https://bitplane.net/dev/python/oldcad/dress-shop-4.html), Windows
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows. [Film](https://youtu.be/krLrY3s0xHY): a seed pocket for an apron
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars
