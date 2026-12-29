@@ -113,6 +113,7 @@ There are also manuals for these programs:
 - [AGeo-CAD 0.78b](https://bitplane.net/dev/python/oldcad/ageo-cad.html), Amiga
 - [Real 3D 1.3 demo](https://bitplane.net/dev/python/oldcad/real-3d.html), Amiga
 - [Imagine 4.0](https://bitplane.net/dev/python/oldcad/imagine-amiga.html), Amiga
+- [Draw4D-Pro 1.0](https://bitplane.net/dev/python/oldcad/draw4d-pro.html), Amiga
 - [MagnifiCAD 1.2](https://bitplane.net/dev/python/oldcad/magnificad.html), Amiga. [Film](https://youtu.be/823IKB-b2Ns): a board for two washhouse thermometers
 - [Floorplan Construction Set 2.0](https://bitplane.net/dev/python/oldcad/floorplan-construction-amiga.html), Amiga. [Film](https://youtu.be/RRu7stanJTM): a lending library in an old depot
 - [PolyWog 1.94](https://bitplane.net/dev/python/oldcad/polywog.html), Amiga. [Film](https://youtu.be/0kqiKOjPWzY): a wire cloche for a seed bed
