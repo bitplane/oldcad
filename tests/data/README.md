@@ -269,6 +269,7 @@ Each folder has its own README, with what is in every file:
 - `malz-kassner-cad-45`: drawings (`.T4G`) and metafiles from Malz++Kassner CAD 4.5 Economy
 - `qcad-1`: DXF drawings and an EPS from QCad 1.4.7
 - `roadeng-early`: terrain drawings (`.TER`), survey traverses, maps and DXF from RoadEng 3.138
+- `elite-drawing-board`: drawings (`.dbp`) and exports from Elite Software Drawing Board 6.01
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
