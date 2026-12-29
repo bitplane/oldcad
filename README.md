@@ -192,6 +192,7 @@ There are also manuals for these programs:
 - [Elite Software Drawing Board 6.01](https://bitplane.net/dev/python/oldcad/elite-drawing-board.html), Windows
 - [Pythagoras 10.21 demo](https://bitplane.net/dev/python/oldcad/pythagoras-cad.html), Windows, in Spanish
 - [AllyCAD 3.6 Freeware](https://bitplane.net/dev/python/oldcad/allycad.html), Windows
+- [Inquire Design 2.05](https://bitplane.net/dev/python/oldcad/inquire-design.html), Windows
 - [3D Home Architect 1.1](https://bitplane.net/dev/python/oldcad/3d-home-architect.html), Windows 3.1. [Film](https://youtu.be/gq0DYe_DwiY): a summer kitchen
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above

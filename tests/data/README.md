@@ -273,6 +273,7 @@ Each folder has its own README, with what is in every file:
 - `elite-drawing-board`: drawings (`.dbp`) and exports from Elite Software Drawing Board 6.01
 - `pythagoras-cad`: survey points and a DXF to import, and volume results from the Pythagoras 10.21 demo
 - `allycad`: drawings (`.DRG`), geometry, macros, DXF and DWG from AllyCAD 3.6
+- `inquire-design`: 3D projects (`.ipf` with its folder) and exports from Inquire Design 2.05
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
