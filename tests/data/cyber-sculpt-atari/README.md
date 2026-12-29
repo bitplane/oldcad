@@ -86,3 +86,16 @@ The extrude template for EXPATH is the one COL left (a four-sided polygon, diame
 Pictures of these files, loaded again after quitting and restarting the emulator (Top view, zoom 4): 2WAY BEND CENTER COL DELETE DELFC FLIP MAGNET SCALE3 VSKEW.
 Later reopened after a restart: EXPATH (`pictures/EXPATH.png`, Top view, zoom 1; the second object is the cube that was in memory), ZIG.PTH, SECT and TWOSEC.CS1.
 The other files in the table above that are not in this list have no reopened picture of their own.
+
+## The teal decoy (drawn in the film)
+Made by `../film/tools/film.py model` (TEAL.CS1 by `extra.py save`, from the same clicks; TEALC.TMP by `extra.py tmp`). 100 units to the inch.
+
+| File | What is in it |
+|---|---|
+| TEAL.3D2 | two objects. BODY: 48 vertices, 92 faces, made from six 8-point sections, length 1000; dragged down, and its tail end then pulled up with Magnet 29. HEAD: a sphere, diameter 200, 12 sides (62 vertices, 120 faces), moved forward, three front corners pulled out for a bill, narrowed with Hscale, given a dark colour |
+| TEAL.CS1 | the cross-section definition of BODY before the magnet: sections A to F at 0, 18, 45, 71, 92 and 100, length 1000, both caps, 8 points each |
+| TEALC.TMP | section C on its own, saved from its template editor: one polygon, 8 points (50 bytes). Reopened after a restart in the Spin template editor, `pictures/TEALC.png` |
+
+Section points as (across, up), right side from the bottom; the left side mirrors it: A (32,-16)(64,0)(64,16)(32,32); B (64,-80)(144,-16)(144,64)(64,112); C (112,-144)(224,-48)(224,64)(96,144); D (96,-144)(208,-64)(208,64)(96,144); E (64,-112)(144,-48)(144,48)(64,96); F (32,-64)(80,-32)(80,16)(32,48).
+
+All were reopened after a restart: `pictures/TEAL-reopened.png` (TEAL.3D2 in Cyber Sculpt, right view), `pictures/TEAL-CS1.png` (TEAL.CS1 and its section C), `pictures/TEAL.png` (TEAL.3D2 filled in by CAD-3D 2.02). The Name field reads SECTION after loading TEAL.CS1, although BODY had been typed before saving.
