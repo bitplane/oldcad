@@ -132,6 +132,7 @@ There are also manuals for these programs:
 - [ARCADE 1.2](https://bitplane.net/dev/python/oldcad/arcade-atari.html), Atari ST, in German
 - [Master CAD 1.00](https://bitplane.net/dev/python/oldcad/master-cad.html), Atari ST
 - [3D-Dreh](https://bitplane.net/dev/python/oldcad/cpc-3d-dreh.html), Amstrad CPC, in German
+- [3D Mini-Painter](https://bitplane.net/dev/python/oldcad/cpc-3d-mini-painter.html), Amstrad CPC, in German
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum
