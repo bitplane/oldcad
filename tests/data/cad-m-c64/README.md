@@ -39,3 +39,11 @@ Coordinates were typed with COORDS. A loaded drawing shows without the world box
 | cube4 | BOX 4000 x 2000 from (-2000,-2000,0), then CUBE with the new end at Z=4000: a right-angled box of 6 polygons (flags 44, the far end 64) |
 
 Each file carries its own name (upper case). No other text is in them.
+
+`tank`: the drawing made in the film (`../film`), saved there with `DISC`, `SAVE`: a farmhouse and a water tank on legs, 51
+polygons. Range 16896 and XX.XXX were set in MENU #3 before drawing; 1.000 was read as one foot, which is 500 units in the
+file. Feet, as X / Y / Z: house X -15.5 to -3.5, Y -14 to eaves +1 and ridge +6, Z +8 to -8 (7 polygons, colour 1, white);
+upstairs window on its front, X -11.5 to -7.5, Y -5 to -1; stand (6, colour 2, yellow) 10 x 10 at Y -14 (X 2 to 12, Z -5 to
+5), tapering to 7 x 7 at Y 6; tank (18, colour 3, light red) a 16-sided drum 8.2 across round X 7, Y 6 to 12; lid (18,
+yellow) 9.2 across at Y 12, closing to 0.7 across at Y 15; pipe (1, two-faced, light red) from the tank bottom 7,6,0 down to
+Y -14, along to X -5 and up to the tap at -5,-3,0, and back over the same points.
