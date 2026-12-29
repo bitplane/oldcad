@@ -86,6 +86,7 @@ There are also manuals for these programs:
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
 - [VersaCAD Design 5.3](https://bitplane.net/dev/python/oldcad/versacad.html), DOS
 - [Professional Power CADD 6.5](https://bitplane.net/dev/python/oldcad/power-cadd.html), DOS
+- [Key CAD Complete 6.0](https://bitplane.net/dev/python/oldcad/keycad.html), DOS
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
