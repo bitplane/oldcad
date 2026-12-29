@@ -34,3 +34,16 @@ Each binary file was loaded again after a restart; `pictures/NAME_EXT.png` shows
 | GRID54.GRD / GRID54UL.GRD | Import Grid GRID54.TXT / then Flap > Upper-Left as origin | pair: rows in order / rows reversed |
 
 GRD pictures show the grid after Grid To Contour (interval 2), so that the heights can be seen.
+
+## stock-tank/ (the drawing made in the film)
+
+Our own survey of a made-up lot 600 x 400 ft: a knoll (top about 140 ft) and a dry gully. TerrainMap 2.0 by Yiping Song.
+
+| File | What is in it | Picture |
+|---|---|---|
+| `HILL.XYZ` | input: 117 points, `x y z`, CRLF; z 95.6 to 140.8 | |
+| `GULLY.TXT` | input: one red break line of 11 points down the gully | |
+| `TANK.TGC` | TIN (128 points, 212 triangles) with 26 contours, 96 to 140 step 2 (StartZ 90) | `TANK_TGC.png` |
+| `TANK.TIN` | the same TIN alone | `TANK_TIN.png` |
+| `TANK.CTO` | the same 26 contours alone | `TANK_CTO.png` |
+| `TANK.GRD` | grid of 31 columns x 21 rows, 20 ft cells, z 95.6 to 140.5 | `TANK_GRD.png` |
