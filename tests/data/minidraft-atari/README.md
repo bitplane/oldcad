@@ -1,0 +1,32 @@
+# MiniDraft 1.10 test drawings (Atari ST, unregistered "PD" version, by J.H. Taylor)
+
+Made in MiniDraft 1.10 (header `MiniDraft v1.10 Aug 1992 J. Taylor`). Each `NAME.dbd` was reopened with File > Load after a restart; `NAME-reopened.png` is that screen (1:1 view, Home key). Drawing units are pixels, y up; the reference marker is at (1100,1100), so screen status "X 200 Y 99" is file (1300,1199).
+
+| File | Contents |
+|---|---|
+| line.dbd | one line (1200,1149)-(1400,1249), width 1, solid |
+| linedash.dbd | the same line, second line style (long dashes) |
+| linew5.dbd | the same line, width 5 |
+| linearr.dbd | the same line, arrow head at both ends |
+| guide.dbd | the same line, marked Guide. Opens as an empty screen (MiniDraft does not redraw guide lines; Mem shows the object is there) |
+| snapline.dbd | a line drawn with Snap on (grid 10): (1200,1150)-(1400,1250) |
+| circle.dbd | filled circle, centre (1300,1199), radius 100, brick fill |
+| arc.dbd | arc, centre (1300,1199), radius 100, 300.0 to 120.0 degrees |
+| ellipse.dbd | ellipse, centre (1300,1199), H-radius 120, V-radius 60, brick fill |
+| ellarc.dbd | elliptical arc, same centre and radii, 300.0 to 120.0 degrees |
+| box.dbd | box 120x80, lower left corner (1200,1249), brick fill |
+| boxsolid.dbd | the same box, solid fill |
+| polygon.dbd | filled triangle (1200,1149), (1400,1149), (1300,1279) |
+| polyline.dbd | polyline of 4 points (a zigzag) |
+| regpoly.dbd | Regular Polygon: radius 80, 6 sides, angle 0 (saved as a polygon) |
+| regline.dbd | Regular Polyline: radius 80, 5 sides, angle 0 (saved as a closed polyline) |
+| elec.dbd | the op-amp symbol of the Electrical library |
+| mech.dbd | one symbol of the Mechanical library (circle and cross in a square) |
+| arch.dbd | a door symbol of the Architectural library |
+| text.dbd | normal (system font) text "Hello 123", smallest size |
+| vtext.dbd | vector text "Hello 123", filled font, angle 0, size 100% |
+| vtextang.dbd | vector text "Hello 123", line font, angle 30, size 200% |
+| blocks.dbd | the door symbol pasted five times: as is, after F5 Rotate, F6 Vflip, F7 Hflip and F8 Scale 2:1 (the changes add up) |
+| door.blk | block saved from the drawing above: a marked area that had been cut |
+| linebox.dbd | one line and one 120x80 box (first save test; no picture here, see ../try/) |
+| linebox.blk | the same line and box as a block |

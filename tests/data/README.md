@@ -86,6 +86,7 @@ Each folder has its own README, with what is in every file:
 - `campus-draft-atari`: drawings, a symbol library, plot files and plotter output from Campus Draft and its French edition
   ZZ-Draft 1.0
 - `drafix-atari`: drawings, symbols and text exports from Drafix 1.00 for the Atari ST
+- `minidraft-atari`: drawings (`.DBD`) and blocks (`.BLK`) from MiniDraft 1.10
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63
