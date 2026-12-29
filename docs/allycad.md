@@ -598,21 +598,21 @@ An **object** is a named group of entities, such as a symbol you have placed; **
 
 | Menu item | Typed command | First prompt or box | What it is for |
 |---|---|---|---|
-| Setup | `TurnSetup` | not recorded | Track options for a turning-path run. |
-| Vehicle Dimensions | `TurnVehicleDims` | not recorded | Sizes of the vehicle. |
-| Line Arc Line | `TBENTLINE` | not recorded | Line-arc-line construction with arc radii you choose, used to lay out a path. |
-| Define Path > Manual Tracking | `TurnDefinePathManual` | not recorded | Define the path the vehicle follows, segment by segment. |
-| Define Path > Auto Tracking | `TurnDefinePathAuto` | not recorded | Define the path the vehicle follows, automatically. |
-| Run Simulation | `TurnRunSimulation` | not recorded | Run the vehicle along the path. |
-| Minimum Envelope > Minimum Envelope Setup | `TurnMinCircleSetup` | not recorded | Settings for the turning circle (envelope). |
-| Minimum Envelope > Create Minimum Envelope | `TurnMinCircleRun` | not recorded | Draw the smallest envelope the vehicle turns in. |
-| Add Profile | `TurnAddProfile` | not recorded | Draw the vehicle's outline on the drawing. |
-| Delete Run | `TurnDeleteRun` | not recorded | Remove the last simulation. |
-| Display Results | `TurnShowResults` | not recorded | Show the results. |
+| Setup | `TurnSetup` | menu only | Track options for a turning-path run. |
+| Vehicle Dimensions | `TurnVehicleDims` | menu only | Sizes of the vehicle. |
+| Line Arc Line | `TBENTLINE` | menu only | Line-arc-line construction with arc radii you choose, used to lay out a path. |
+| Define Path > Manual Tracking | `TurnDefinePathManual` | menu only | Define the path the vehicle follows, segment by segment. |
+| Define Path > Auto Tracking | `TurnDefinePathAuto` | menu only | Define the path the vehicle follows, automatically. |
+| Run Simulation | `TurnRunSimulation` | menu only | Run the vehicle along the path. |
+| Minimum Envelope > Minimum Envelope Setup | `TurnMinCircleSetup` | menu only | Settings for the turning circle (envelope). |
+| Minimum Envelope > Create Minimum Envelope | `TurnMinCircleRun` | menu only | Draw the smallest envelope the vehicle turns in. |
+| Add Profile | `TurnAddProfile` | menu only | Draw the vehicle's outline on the drawing. |
+| Delete Run | `TurnDeleteRun` | menu only | Remove the last simulation. |
+| Display Results | `TurnShowResults` | menu only | Show the results. |
 
 The Turn tools check whether a vehicle can get round a layout. At the start only **Define Path** and **Minimum Envelope** are available; the rest are greyed. The order of work is: define the vehicle's path (manually with line-arc-line segments, or automatically), set up the track options and vehicle dimensions, **Run Simulation**, then **Add Profile** and **Display Results**.
 
-The last two columns: the prompt or box is what appeared when the typed command was run in 3.60; what it is for is retold from the program's help file, and marks rows where nothing of the tool itself appeared. Where it says "not recorded", typing the command name gives only the box "Unable to find function". Choose the item from the menu instead: **ToolKit > Architectural > Setup** opens the "Architectural Setup" dialog, with the paths of its initialization file and symbol file.
+The third column is the prompt or box that appears first when you type the command. "Menu only" means that the typed name gives "Unable to find function", so choose the tool from the menu. **ToolKit > Architectural > Setup** opens the "Architectural Setup" dialog, with the paths of its initialization file and symbol file.
 
 ### Settings
 
@@ -668,46 +668,46 @@ The ToolKit entries are ready-made macros (in the `Toolkit` folder) for particul
 | General... > Draw Chamfered Rect | `exec ".\toolkit\general\chamferect"` | "Enter chamfer value" | Rectangle with all four corners chamfered. |
 | General... > Draw Filleted Rect | `exec ".\toolkit\general\filletrect"` | "Enter fillet radius" | Rectangle with all four corners rounded. |
 | General... > Set Layer from Element | `exec ".\macro\chlay"` | "Select element in layer you want to change to." | Make an element's layer the current one (also Shift+L). |
-| Architectural... > Setup | `ARCHSETUP` | not recorded | Name the settings and symbol files the architectural tools need. |
-| Walls > Draw | `ARCHDRAWWALLS` | not recorded | Draw plans of walls: internal (single) or external (two leaves and a cavity). |
-| Walls > Settings | `ARCHSETWALLS` | not recorded | Set the wall thickness, pens and drawing method. |
-| Roof Line > Add to Plan | `ARCHROOFLINE` | not recorded | Add the roof line (eaves) to a plan, for drawing elevations. |
-| Roof Line > Settings | `ARCHSETROOFLINE` | not recorded | Set pen, line type and eaves overhang. |
-| Roof Line > Place Symbols | `ARCHPLACESYM` | not recorded | Place door and window symbols on the plan. |
-| Elevations > Draw | `ARCHDRAWELEV` | not recorded | Draw north, east, south and west elevations from the plan. |
-| Elevations > Settings | `ARCHSETELEV` | not recorded | Set eaves height, pen and line type. |
-| Roof > Add to Elevation | `ARCHDRAWROOF` | not recorded | Draw a roof on an elevation. |
-| Roof > Settings | `ARCHSETROOF` | not recorded | Set roof pitch, pen and line type. |
-| Cross Sections > Draw | `ARCHDRAWXSECT` | not recorded | Cut horizontal and vertical sections from the plan. |
-| Cross Sections > Settings | `ARCHSETXSECT` | not recorded | Set pens and line types of sections. |
-| Stairs > Draw | `ARCHDRAWSTAIRS` | not recorded | Draw staircases in plan and elevation. |
-| Stairs > Settings | `ARCHSETSTAIRS` | not recorded | Set treads, railings and landing. |
+| Architectural... > Setup | `ARCHSETUP` | menu only | Name the settings and symbol files the architectural tools need. |
+| Walls > Draw | `ARCHDRAWWALLS` | menu only | Draw plans of walls: internal (single) or external (two leaves and a cavity). |
+| Walls > Settings | `ARCHSETWALLS` | menu only | Set the wall thickness, pens and drawing method. |
+| Roof Line > Add to Plan | `ARCHROOFLINE` | menu only | Add the roof line (eaves) to a plan, for drawing elevations. |
+| Roof Line > Settings | `ARCHSETROOFLINE` | menu only | Set pen, line type and eaves overhang. |
+| Roof Line > Place Symbols | `ARCHPLACESYM` | menu only | Place door and window symbols on the plan. |
+| Elevations > Draw | `ARCHDRAWELEV` | menu only | Draw north, east, south and west elevations from the plan. |
+| Elevations > Settings | `ARCHSETELEV` | menu only | Set eaves height, pen and line type. |
+| Roof > Add to Elevation | `ARCHDRAWROOF` | menu only | Draw a roof on an elevation. |
+| Roof > Settings | `ARCHSETROOF` | menu only | Set roof pitch, pen and line type. |
+| Cross Sections > Draw | `ARCHDRAWXSECT` | menu only | Cut horizontal and vertical sections from the plan. |
+| Cross Sections > Settings | `ARCHSETXSECT` | menu only | Set pens and line types of sections. |
+| Stairs > Draw | `ARCHDRAWSTAIRS` | menu only | Draw staircases in plan and elevation. |
+| Stairs > Settings | `ARCHSETSTAIRS` | menu only | Set treads, railings and landing. |
 | Civil... > Cut and Fill Lines | `exec ".\toolkit\civil\ap_cut&fill2"` | none recorded | Draw bank cut and fill line symbols between shoulder and toe lines. |
 | Civil... > Sewer Capture | `exec ".\toolkit\civil\ap_sewer"` | "Use previous settings (else enter new settings)?" | Draw sewer manholes and pipes with manhole labels. |
-| Mechanical... > Setup | `MECHSETUP` | not recorded | Line types and pens used by the mechanical tools. |
-| Fasteners > Bolts | `MECHDRAWBOLTS` | not recorded | Bolts in side or end view from stored or new sizes, singly or repeated. |
-| Fasteners > Nuts | `MECHDRAWNUTS` | not recorded | Nuts in side or end view. |
-| Fasteners > Socket Screws | `MECHDRAWSCREWS` | not recorded | Socket and cap screws in side or plan view. |
-| Fasteners > Rivets | `MECHDRAWRIVETS` | not recorded | Rivets in side or plan view. |
-| Fasteners > Pins/Dowels | `MECHDRAWPINS` | not recorded | Pins and dowels in side or plan view. |
-| Fasteners > Drill Holes | `MECHDRAWHOLES` | not recorded | Drilled and tapped holes in side or plan view. |
-| Fasteners > Draw Slots | `MECHDRAWSLOTS` | not recorded | Plan view of slots, with optional centre lines. |
-| Fasteners > Draw Circles + CL | `MECHDRAWCIRCLECL` | not recorded | Several concentric circles with a centre-line cross. |
-| Fasteners > Add CL to Circle | `MECHADDCLTOCIRCLES` | not recorded | Add centre lines to circles or arcs already drawn. |
-| Annotate > Annotation Setup | `MECHANNOTATIONSETUP` | not recorded | Defaults for the mechanical annotations. |
-| Annotate > Welds | `MECHDRAWWELDS` | not recorded | Weld symbols. |
-| Annotate > Tolerances | `MECHDTOLERANCES` | not recorded | Geometric tolerance (feature control) frames. |
-| Annotate > Datum | `MECHDTOLDATUM` | not recorded | Datum symbol. |
-| Annotate > Surface Finish | `MECHDSURFACEFINISH` | not recorded | Surface finish symbols. |
-| Components > Draw Springs | `MECHDRAWSPRINGS` | not recorded | Side and plan view of a helical spring. |
-| Components > Draw Shaft | `MECHDRAWSHAFTS` | not recorded | Side elevation of a shaft you define. |
-| Components > Draw Gear | `MECHDRAWGEARS` | not recorded | Spur gears. |
-| Components > Draw Links | `MECHDRAWLINKS` | not recorded | Three kinds of mechanical link. |
-| Components > Draw Flanges | `MECHDRAWFLANGES` | not recorded | Flanges with 2, 3 or more holes. |
-| Components > Rect to Round Duct | `MECHRECTRND` | not recorded | Views and flat development of a rectangle-to-round duct piece. |
-| Draw Tables > Coordinate Table | `MECHCOORDTABLE` | not recorded | Table of point coordinates picked on the drawing. |
-| Draw Tables > Parts List | `MECHPARTLIST` | not recorded | Parts table; can be exported as CSV. |
-| Draw Tables > User Table | `MECHTABBOX` | not recorded | General-purpose table; imports and exports CSV. |
+| Mechanical... > Setup | `MECHSETUP` | menu only | Line types and pens used by the mechanical tools. |
+| Fasteners > Bolts | `MECHDRAWBOLTS` | menu only | Bolts in side or end view from stored or new sizes, singly or repeated. |
+| Fasteners > Nuts | `MECHDRAWNUTS` | menu only | Nuts in side or end view. |
+| Fasteners > Socket Screws | `MECHDRAWSCREWS` | menu only | Socket and cap screws in side or plan view. |
+| Fasteners > Rivets | `MECHDRAWRIVETS` | menu only | Rivets in side or plan view. |
+| Fasteners > Pins/Dowels | `MECHDRAWPINS` | menu only | Pins and dowels in side or plan view. |
+| Fasteners > Drill Holes | `MECHDRAWHOLES` | menu only | Drilled and tapped holes in side or plan view. |
+| Fasteners > Draw Slots | `MECHDRAWSLOTS` | menu only | Plan view of slots, with optional centre lines. |
+| Fasteners > Draw Circles + CL | `MECHDRAWCIRCLECL` | menu only | Several concentric circles with a centre-line cross. |
+| Fasteners > Add CL to Circle | `MECHADDCLTOCIRCLES` | menu only | Add centre lines to circles or arcs already drawn. |
+| Annotate > Annotation Setup | `MECHANNOTATIONSETUP` | menu only | Defaults for the mechanical annotations. |
+| Annotate > Welds | `MECHDRAWWELDS` | menu only | Weld symbols. |
+| Annotate > Tolerances | `MECHDTOLERANCES` | menu only | Geometric tolerance (feature control) frames. |
+| Annotate > Datum | `MECHDTOLDATUM` | menu only | Datum symbol. |
+| Annotate > Surface Finish | `MECHDSURFACEFINISH` | menu only | Surface finish symbols. |
+| Components > Draw Springs | `MECHDRAWSPRINGS` | menu only | Side and plan view of a helical spring. |
+| Components > Draw Shaft | `MECHDRAWSHAFTS` | menu only | Side elevation of a shaft you define. |
+| Components > Draw Gear | `MECHDRAWGEARS` | menu only | Spur gears. |
+| Components > Draw Links | `MECHDRAWLINKS` | menu only | Three kinds of mechanical link. |
+| Components > Draw Flanges | `MECHDRAWFLANGES` | menu only | Flanges with 2, 3 or more holes. |
+| Components > Rect to Round Duct | `MECHRECTRND` | menu only | Views and flat development of a rectangle-to-round duct piece. |
+| Draw Tables > Coordinate Table | `MECHCOORDTABLE` | menu only | Table of point coordinates picked on the drawing. |
+| Draw Tables > Parts List | `MECHPARTLIST` | menu only | Parts table; can be exported as CSV. |
+| Draw Tables > User Table | `MECHTABBOX` | menu only | General-purpose table; imports and exports CSV. |
 | Structural... > Building Grid | `exec ".\toolkit\structural\ap_buildgrid"` | list of choices, among them "Column Bases", "Settings", "Exit" | Draw a building grid. |
 | Structural... > Steel Sections | `exec ".\toolkit\structural\ap_section.mbf"` | none recorded | Draw hot-rolled or cold-rolled steel sections. |
 | Survey... > Street Numbers | `exec ".\toolkit\survey\ap_streetnum"` | none recorded | Write street numbers, level or square to the street. |
@@ -722,34 +722,34 @@ The ToolKit entries are ready-made macros (in the `Toolkit` folder) for particul
 | Survey... > Connect Points | `exec ".\toolkit\survey\connect"` | "Add distance and bearing (else none) ?" | Join points by typing their numbers. |
 | Survey... > Traverse | `exec ".\toolkit\survey\traverse"` | "Indicate setup station" | Flat traverse: lines by distance and angle. |
 | Survey... > Tachy Shots | `exec ".\toolkit\survey\tachyshot"` | "Indicate the setup station" | Calculate and draw points from tacheometric field readings. |
-| Survey... > Splays | `SURVEYSPLAYS` | not recorded | Splay corners and block-corner offset lines. |
-| SG Diagram... > Setup | `SGDIAGRAMEDITOR` | not recorded | Settings for Surveyor General (SG) diagrams, from an .ini file. |
-| SG Diagram... > Trace Figure | `SGTRACEPOLYAREA` | not recorded | Make an SG diagram by tracing a figure on a layout drawn with lines, not polylines. |
-| SG Diagram... > Adjust Drawing | `SGADJUSTDRAWING` | not recorded | Change picked lines to the default line type. |
-| General Plan... > Setup | `SGGENPLANEDITOR` | not recorded | Settings for South African general plans, from an .ini file. |
-| General Plan... > Insert Titleblock | `SGINSERTBORDER` | not recorded | Draw the title block on the plan. |
-| General Plan... > Insert Heading | `SGINSERTHEADING` | not recorded | Write the general plan heading from a set of questions. |
-| General Plan... > Erf numbering and Area Table | `SGAREATABLE` | not recorded | Number the erven (plots) and/or add their area table. |
-| Add Dimensions... > Dimension Erf | `SGADDSURVEYDIMS` | not recorded | Survey dimensions round a whole erf. |
-| Add Dimensions... > Point-Point Dimension | `SGADDSINGLESURVEYDIMS` | not recorded | A single survey dimension between two points. |
-| Add Dimensions... > Multiple Dimension | `SGADDMULTISURVEYDIMS` | not recorded | Survey dimensions for many erven, picked by a layer of erf numbers. |
-| Add Dimensions... > Outside Figure Table | `SGTRACEAREA` | not recorded | Table of the outside figure. |
-| Add Dimensions... > Block Corners Table | `SGBLOCKTABLE` | not recorded | Table of block corners. |
-| Add Dimensions... > Reference Mark Table | `SGREFERENCEMARKS` | not recorded | Table of reference marks. |
-| Add Dimensions... > Control Coords Table | `SGTRIGBEACONS` | not recorded | Table of trigonometrical beacons and town survey marks. |
-| Sectional Plan... > Setup | `SGSECTIONEDITOR` | not recorded | Settings for sectional-title plans. |
-| Sectional Plan... > Section Manager | `SGSECTIONMGR` | not recorded | List of sections with floor areas and PQ (participation quota). |
-| Sectional Plan... > Trace section | `SGSECTIONTRACES` | not recorded | Define a section by tracing it on the base drawing. |
-| Generate... > Sheet 1 | `SGSECTIONGENS1` | not recorded | New drawing: sheet 1 of the sectional plan from its template. |
-| Generate... > Block Plan | `SGSECTIONGENBP` | not recorded | New drawing: block plan made by tracing the outside figure. |
-| Generate... > Floor plan | `SGSECTIONGENFP` | not recorded | New drawing: floor plan of chosen sections. |
-| Generate... > PQ sheet | `SGSECTIONGENPQ` | not recorded | New drawing: the participation quota (PQ) schedule. |
+| Survey... > Splays | `SURVEYSPLAYS` | menu only | Splay corners and block-corner offset lines. |
+| SG Diagram... > Setup | `SGDIAGRAMEDITOR` | menu only | Settings for Surveyor General (SG) diagrams, from an .ini file. |
+| SG Diagram... > Trace Figure | `SGTRACEPOLYAREA` | menu only | Make an SG diagram by tracing a figure on a layout drawn with lines, not polylines. |
+| SG Diagram... > Adjust Drawing | `SGADJUSTDRAWING` | menu only | Change picked lines to the default line type. |
+| General Plan... > Setup | `SGGENPLANEDITOR` | menu only | Settings for South African general plans, from an .ini file. |
+| General Plan... > Insert Titleblock | `SGINSERTBORDER` | menu only | Draw the title block on the plan. |
+| General Plan... > Insert Heading | `SGINSERTHEADING` | menu only | Write the general plan heading from a set of questions. |
+| General Plan... > Erf numbering and Area Table | `SGAREATABLE` | menu only | Number the erven (plots) and/or add their area table. |
+| Add Dimensions... > Dimension Erf | `SGADDSURVEYDIMS` | menu only | Survey dimensions round a whole erf. |
+| Add Dimensions... > Point-Point Dimension | `SGADDSINGLESURVEYDIMS` | menu only | A single survey dimension between two points. |
+| Add Dimensions... > Multiple Dimension | `SGADDMULTISURVEYDIMS` | menu only | Survey dimensions for many erven, picked by a layer of erf numbers. |
+| Add Dimensions... > Outside Figure Table | `SGTRACEAREA` | menu only | Table of the outside figure. |
+| Add Dimensions... > Block Corners Table | `SGBLOCKTABLE` | menu only | Table of block corners. |
+| Add Dimensions... > Reference Mark Table | `SGREFERENCEMARKS` | menu only | Table of reference marks. |
+| Add Dimensions... > Control Coords Table | `SGTRIGBEACONS` | menu only | Table of trigonometrical beacons and town survey marks. |
+| Sectional Plan... > Setup | `SGSECTIONEDITOR` | menu only | Settings for sectional-title plans. |
+| Sectional Plan... > Section Manager | `SGSECTIONMGR` | menu only | List of sections with floor areas and PQ (participation quota). |
+| Sectional Plan... > Trace section | `SGSECTIONTRACES` | menu only | Define a section by tracing it on the base drawing. |
+| Generate... > Sheet 1 | `SGSECTIONGENS1` | menu only | New drawing: sheet 1 of the sectional plan from its template. |
+| Generate... > Block Plan | `SGSECTIONGENBP` | menu only | New drawing: block plan made by tracing the outside figure. |
+| Generate... > Floor plan | `SGSECTIONGENFP` | menu only | New drawing: floor plan of chosen sections. |
+| Generate... > PQ sheet | `SGSECTIONGENPQ` | menu only | New drawing: the participation quota (PQ) schedule. |
 | Help | `exec ".\toolkit\general\ap_appsHelp"` | | Help for the ToolKit applications |
 
 For example, **Draw Filleted Rect** asks "Enter fillet radius", then "Indicate position of rectangle 1st corner (spacebar to exit)": two clicks give a rounded rectangle.
 The survey tools that read or jump to numbered points need the drawing to be in surveyor mode.
 
-The last two columns: the prompt or box is what appeared when the typed command was run in 3.60; what it is for is retold from the program's help file, and marks rows where nothing of the tool itself appeared. Where it says "not recorded", typing the command name gives only the box "Unable to find function". Choose the item from the menu instead: **ToolKit > Architectural > Setup** opens the "Architectural Setup" dialog, with the paths of its initialization file and symbol file.
+The third column is the prompt or box that appears first when you type the command. "Menu only" means that the typed name gives "Unable to find function", so choose the tool from the menu. **ToolKit > Architectural > Setup** opens the "Architectural Setup" dialog, with the paths of its initialization file and symbol file.
 
 ### Windows and Help
 
@@ -759,9 +759,9 @@ The last two columns: the prompt or box is what appeared when the typed command 
 | Tile Horizontally | `windowtilehorz` | none recorded | Arrange all open windows so that none overlaps, in the horizontal arrangement. |
 | Tile Vertically | `windowtilevert` | none recorded | The same in the vertical arrangement. |
 | Close All | `windowcloseall` | none recorded | Close all drawings. |
-| Toggle Legend Window | `LegendShow` | not recorded | Show or hide the Legend window. |
+| Toggle Legend Window | `LegendShow` | menu only | Show or hide the Legend window. |
 | How to Use Help | `helphelp` | on a Windows without the old help viewer: box `Cannot find "WINHELP.HLP". Do you want to find this file yourself?` | Help on using Windows help. |
-| Version Checking | `configvercheck` | not recorded | How often the program checks for a new version. |
+| Version Checking | `configvercheck` | menu only | How often the program checks for a new version. |
 
 ## Toolbar buttons with two actions
 
