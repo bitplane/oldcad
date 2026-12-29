@@ -27,3 +27,5 @@ The header dates are the emulated clock (29 December 2026).
 |018| two 3-D boxes and a circle after two 90-degree diagram rotations, a grid-snapped line, one edited fill pattern and one redefined colour, black background | |
 
 The DXF of 010 puts the group in a BLOCK with an INSERT. 011's DXF leaves the erased line out.
+
+`stove-wood-rack/`: the drawing made in the film (diagram, flat and 3-D DXF, Epson print, reopened picture).
