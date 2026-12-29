@@ -1,0 +1,7 @@
+DEFINE Box_mm
+  PARAMETER Width
+  PARAMETER Height
+  LINE RECTANGLE 0,0 (PNT_XY Width Height)
+  END
+END_DEFINE
+

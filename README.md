@@ -211,6 +211,7 @@ There are also manuals for these programs:
 - [myHouse 9 demo](https://bitplane.net/dev/python/oldcad/myhouse.html), Windows, in French
 - [ProCAD+ 1.08 evaluation copy](https://bitplane.net/dev/python/oldcad/procad-plus.html), RISC OS
 - [Sierra LandDesigner 3D 7.0](https://bitplane.net/dev/python/oldcad/sierra-landdesigner.html), Windows
+- [CoCreate OneSpace Drafting (ME10) 11.00](https://bitplane.net/dev/python/oldcad/cocreate-drafting.html), Windows
 - [3D Home Architect 1.1](https://bitplane.net/dev/python/oldcad/3d-home-architect.html), Windows 3.1. [Film](https://youtu.be/gq0DYe_DwiY): a summer kitchen
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
