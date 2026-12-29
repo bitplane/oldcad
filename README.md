@@ -146,6 +146,7 @@ There are also manuals for these programs:
 - [The CAD System 3.0D](https://bitplane.net/dev/python/oldcad/cad-system-c64.html), Commodore 64
 - [Vectoria 3D 1.2](https://bitplane.net/dev/python/oldcad/cpc-vectoria-3d.html), Amstrad CPC 6128, in French
 - [AMX 3D Zicon 1.1](https://bitplane.net/dev/python/oldcad/cpc-amx-3d-zicon.html), Amstrad CPC
+- [geoPaint 2.0](https://bitplane.net/dev/python/oldcad/geopaint-c64.html), Commodore 64 with GEOS
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum
