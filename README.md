@@ -92,6 +92,7 @@ There are also manuals for these programs:
 - [TurboDraw](https://bitplane.net/dev/python/oldcad/turbodraw.html), DOS
 - [LayOut 4.0](https://bitplane.net/dev/python/oldcad/layout-dos.html), DOS
 - [Home Plan 3.1](https://bitplane.net/dev/python/oldcad/home-plan-dos.html), DOS
+- [AI-CAD 1.13](https://bitplane.net/dev/python/oldcad/ai-cad.html), PC-98 DOS
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
