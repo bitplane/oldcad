@@ -109,6 +109,7 @@ Each folder has its own README, with what is in every file:
 - `cpc-vectoria-3d`: wire-frame objects (`.DT1` and `.DT2` pairs) from Vectoria 3D 1.2
 - `cpc-amx-3d-zicon`: wire-frame objects (`.3D`) and a screen from AMX 3D Zicon 1.1
 - `geopaint-c64`: pictures (`.cvt`) from geoPaint 2.0
+- `3d-graphics-drawing-board-c64`: 3D wire-frame bodies, a disk and plotter output from 3D Graphics Drawing Board
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
