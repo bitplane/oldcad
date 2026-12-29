@@ -130,6 +130,7 @@ There are also manuals for these programs:
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
 - [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German. [Film](https://youtu.be/EX0D-yDQAxI): tables and chairs for a supper in a hall
+- [Cyber Studio CAD-3D 2.02](https://bitplane.net/dev/python/oldcad/cyber-studio-atari.html), Atari ST
 - [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST. [Film](https://youtu.be/bAkKkO0KwIE): a wooden knob for a pan lid
 - [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST. [Film](https://youtu.be/oC_jc2DpIug): a beehive box with the right gaps
 - [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS. [Film](https://youtu.be/KJ1dDoxlnv4): a lampshade over a kitchen table

@@ -296,6 +296,7 @@ Each folder has its own README, with what is in every file:
   and 25 solid parts (`.m3d`). The sheets hold views and a section made from a part. Each part is
   stored as steps, as exact faces and as triangles. The `corner-shoe` ones are from the film, and
   one of its sheets has a size that no longer fits the part.
+- `cyber-studio-atari`: solids (`.3D2`), pictures and an object list from Cyber Studio CAD-3D 2.02
 - `cad-3d`: 38 models and 5 animations from CAD-3D 1.0 for the Atari ST: spun and stretched solids,
   joined, cut and stamped, with lights and colours. `.3d` version 1 has Motorola fast floats. The
   `knob` ones are from the film: the same solids before a cut, after the first and after the second.
