@@ -1,0 +1,17 @@
+menu(1);
+clr(2);
+cmd("AC");
+clr(2);
+cmd("C");
+fkey(1,1);
+clr(2);
+cmd("A");
+cmd("8\13");
+cmd("8\13");
+clr(2);
+cmd("10\13");
+cmd("8\13");
+fkey(1,1);
+clr(2);
+cmd("M");
+clr(2); pmenu(1);

@@ -84,6 +84,7 @@ There are also manuals for these programs:
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS. [Film](https://youtu.be/8z6gSWg9zPo): a watering can for seedlings
 - [IBM CAD](https://bitplane.net/dev/python/oldcad/ibm-cad.html), DOS. [Film](https://youtu.be/QldLBY7S82o): a boot jack
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
+- [VersaCAD Design 5.3](https://bitplane.net/dev/python/oldcad/versacad.html), DOS
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots

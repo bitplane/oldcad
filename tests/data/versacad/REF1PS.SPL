@@ -1,0 +1,282 @@
+
+erasepage
+initgraphics
+0.2500 setlinewidth
+newpath
+576 0 translate
+90 rotate
+[] 0 setdash
+  19.2000 19.2000 moveto
+  556.8000 19.2000 lineto
+  556.8000 403.2000 lineto
+  19.2000 403.2000 lineto
+  19.2000 19.2000 lineto
+stroke
+  57.6000 268.8000 moveto
+  172.8000 364.8000 lineto
+stroke
+  422.4000 57.6000 moveto
+  518.4000 57.6000 lineto
+  518.4000 153.6000 lineto
+  422.4000 153.6000 lineto
+  422.4000 57.6000 lineto
+stroke
+  288.0000 307.2000 76.8000 0 360 arc
+stroke
+  518.4000 307.2000 moveto
+  489.6000 357.0831 lineto
+  432.0000 357.0831 lineto
+  403.2000 307.2000 lineto
+  432.0000 257.3169 lineto
+  489.6000 257.3169 lineto
+  518.4000 307.2000 lineto
+stroke
+  57.6000 153.6000 moveto
+  57.6000 153.6000 lineto
+  57.6468 156.2803 lineto
+  57.7871 158.9573 lineto
+  58.0207 161.6278 lineto
+  58.3474 164.2885 lineto
+  58.7668 166.9362 lineto
+  59.2783 169.5676 lineto
+  59.8813 172.1796 lineto
+  60.5751 174.7689 lineto
+  61.3589 177.3325 lineto
+  62.2316 179.8671 lineto
+  63.1923 182.3698 lineto
+  64.2397 184.8374 lineto
+  65.3726 187.2669 lineto
+  66.5896 189.6554 lineto
+  67.8892 192.0000 lineto
+  69.2699 194.2978 lineto
+  70.7299 196.5460 lineto
+  72.2675 198.7419 lineto
+  73.8808 200.8828 lineto
+  75.5678 202.9661 lineto
+  77.3265 204.9892 lineto
+  79.1547 206.9498 lineto
+  81.0502 208.8453 lineto
+  83.0108 210.6735 lineto
+  85.0339 212.4322 lineto
+  87.1172 214.1192 lineto
+  89.2581 215.7325 lineto
+  91.4540 217.2701 lineto
+  93.7022 218.7301 lineto
+  96.0000 220.1108 lineto
+  98.3446 221.4104 lineto
+  100.7331 222.6274 lineto
+  103.1626 223.7603 lineto
+  105.6302 224.8077 lineto
+  108.1329 225.7684 lineto
+  110.6675 226.6411 lineto
+  113.2311 227.4249 lineto
+  115.8204 228.1187 lineto
+  118.4324 228.7217 lineto
+  121.0638 229.2332 lineto
+  123.7115 229.6526 lineto
+  126.3722 229.9793 lineto
+  129.0427 230.2129 lineto
+  131.7197 230.3532 lineto
+  134.4000 230.4000 lineto
+  137.0803 230.3532 lineto
+  139.7573 230.2129 lineto
+  142.4278 229.9793 lineto
+  145.0885 229.6526 lineto
+  147.7362 229.2332 lineto
+  150.3676 228.7217 lineto
+  152.9796 228.1187 lineto
+  155.5689 227.4249 lineto
+  158.1325 226.6411 lineto
+  160.6671 225.7684 lineto
+  163.1698 224.8077 lineto
+  165.6374 223.7603 lineto
+  168.0669 222.6274 lineto
+  170.4554 221.4104 lineto
+  172.8000 220.1108 lineto
+  175.0978 218.7301 lineto
+  177.3460 217.2701 lineto
+  179.5419 215.7325 lineto
+  181.6828 214.1192 lineto
+  183.7661 212.4322 lineto
+  185.7892 210.6735 lineto
+  187.7498 208.8453 lineto
+  189.6453 206.9498 lineto
+  191.4735 204.9892 lineto
+  193.2322 202.9661 lineto
+  194.9192 200.8828 lineto
+  196.5325 198.7419 lineto
+  198.0701 196.5460 lineto
+  199.5301 194.2978 lineto
+  200.9108 192.0000 lineto
+  202.2104 189.6554 lineto
+  203.4274 187.2669 lineto
+  204.5603 184.8374 lineto
+  205.6077 182.3698 lineto
+  206.5684 179.8671 lineto
+  207.4411 177.3325 lineto
+  208.2249 174.7689 lineto
+  208.9187 172.1796 lineto
+  209.5217 169.5676 lineto
+  210.0332 166.9362 lineto
+  210.4526 164.2885 lineto
+  210.7793 161.6278 lineto
+  211.0129 158.9573 lineto
+  211.1532 156.2803 lineto
+  211.2000 153.6000 lineto
+stroke
+gsave
+307.2000 172.8000 translate 0.0000 rotate 2.0000 1 scale
+  0 0 38.4000 0 360 arc
+  stroke
+grestore
+  /std findfont
+  230.4000 57.6000 moveto
+  [7.7760 0 0 6.5760 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (R) show
+  2.4000 0.0 rmoveto
+  (E) show
+  2.4000 0.0 rmoveto
+  (F) show
+  2.4000 0.0 rmoveto
+  (E) show
+  2.4000 0.0 rmoveto
+  (R) show
+  2.4000 0.0 rmoveto
+  (E) show
+  2.4000 0.0 rmoveto
+  (N) show
+  2.4000 0.0 rmoveto
+  (C) show
+  2.4000 0.0 rmoveto
+  (E) show
+  2.4000 0.0 rmoveto
+  ( ) show
+  2.4000 0.0 rmoveto
+  (1) show
+  2.4000 0.0 rmoveto
+grestore
+stroke
+  57.6000 72.3000 moveto
+  57.6000 43.5000 lineto
+stroke
+  172.8000 72.3000 moveto
+  172.8000 43.5000 lineto
+stroke
+  68.7405 46.4343 moveto
+  57.6000 48.0000 lineto
+  68.7405 49.5657 lineto
+stroke
+  57.6000 48.0000 moveto
+  172.8000 48.0000 lineto
+stroke
+  161.6595 49.5657 moveto
+  172.8000 48.0000 lineto
+  161.6595 46.4343 lineto
+stroke
+  /std findfont
+  94.8001 50.4000 moveto
+  [7.7760 0 0 6.5760 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (6) show
+  2.4000 0.0 rmoveto
+  (.) show
+  2.4000 0.0 rmoveto
+  (0) show
+  2.4000 0.0 rmoveto
+  (0) show
+  2.4000 0.0 rmoveto
+  (0) show
+  2.4000 0.0 rmoveto
+  (0) show
+  2.4000 0.0 rmoveto
+grestore
+stroke
+  513.9411 57.6000 moveto
+  518.4000 62.0589 lineto
+stroke
+  518.4000 68.8471 moveto
+  507.1529 57.6000 lineto
+stroke
+  500.3647 57.6000 moveto
+  518.4000 75.6353 lineto
+stroke
+  518.4000 82.4236 moveto
+  493.5765 57.6000 lineto
+stroke
+  486.7882 57.6000 moveto
+  518.4000 89.2118 lineto
+stroke
+  518.4000 96.0000 moveto
+  480.0000 57.6000 lineto
+stroke
+  473.2118 57.6000 moveto
+  518.4000 102.7882 lineto
+stroke
+  518.4000 109.5765 moveto
+  466.4235 57.6000 lineto
+stroke
+  459.6353 57.6000 moveto
+  518.4000 116.3647 lineto
+stroke
+  518.4000 123.1529 moveto
+  452.8471 57.6000 lineto
+stroke
+  446.0589 57.6000 moveto
+  518.4000 129.9411 lineto
+stroke
+  518.4000 136.7294 moveto
+  439.2706 57.6000 lineto
+stroke
+  432.4824 57.6000 moveto
+  518.4000 143.5176 lineto
+stroke
+  518.4000 150.3058 moveto
+  425.6942 57.6000 lineto
+stroke
+  422.4000 61.0940 moveto
+  514.9060 153.6000 lineto
+stroke
+  508.1178 153.6000 moveto
+  422.4000 67.8823 lineto
+stroke
+  422.4000 74.6705 moveto
+  501.3295 153.6000 lineto
+stroke
+  494.5413 153.6000 moveto
+  422.4000 81.4587 lineto
+stroke
+  422.4000 88.2469 moveto
+  487.7531 153.6000 lineto
+stroke
+  480.9649 153.6000 moveto
+  422.4000 95.0352 lineto
+stroke
+  422.4000 101.8234 moveto
+  474.1766 153.6000 lineto
+stroke
+  467.3884 153.6000 moveto
+  422.4000 108.6116 lineto
+stroke
+  422.4000 115.3998 moveto
+  460.6002 153.6000 lineto
+stroke
+  453.8120 153.6000 moveto
+  422.4000 122.1881 lineto
+stroke
+  422.4000 128.9763 moveto
+  447.0237 153.6000 lineto
+stroke
+  440.2355 153.6000 moveto
+  422.4000 135.7645 lineto
+stroke
+  422.4000 142.5527 moveto
+  433.4473 153.6000 lineto
+stroke
+  426.6591 153.6000 moveto
+  422.4000 149.3410 lineto
+stroke
+/#copies 1 def
+showpage
