@@ -139,6 +139,7 @@ There are also manuals for these programs:
 - [CAD 3D by DIMensionNEW](https://bitplane.net/dev/python/oldcad/cpc-cad-3d.html), Amstrad CPC, in Spanish
 - [Volumes](https://bitplane.net/dev/python/oldcad/cpc-volumes.html), Amstrad CPC 464, in French
 - [Hi-Eddi Plus](https://bitplane.net/dev/python/oldcad/hi-eddi-plus.html), Commodore 64, in German
+- [CAD GEM](https://bitplane.net/dev/python/oldcad/cad-gem-c64.html), Commodore 64
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum

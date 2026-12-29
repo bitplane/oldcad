@@ -102,6 +102,7 @@ Each folder has its own README, with what is in every file:
 - `cpc-cad-3d`: wire-frame bodies (pairs of `.BIN`), a screen and a printout from CAD 3D
 - `cpc-volumes`: screen pictures from Volumes
 - `hi-eddi-plus`: pictures, sprites and fonts (`.PRG`) from Hi-Eddi Plus
+- `cad-gem-c64`: 3D wire-frame drawings and a disk from CAD GEM
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
