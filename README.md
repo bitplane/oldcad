@@ -160,6 +160,7 @@ There are also manuals for these programs:
 - [DynaCADD 2.04](https://bitplane.net/dev/python/oldcad/dynacadd-atari.html), Atari ST
 - [ESCAD A.63](https://bitplane.net/dev/python/oldcad/escad-atari.html), Atari ST, in German
 - [GFA-DRAFT plus 1.5E](https://bitplane.net/dev/python/oldcad/gfa-draft-plus-15e.html), Atari ST
+- [Technobox Drafter light 2.0](https://bitplane.net/dev/python/oldcad/technobox-drafter-atari.html), Atari ST, in German
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
