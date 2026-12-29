@@ -102,6 +102,7 @@ There are also manuals for these programs:
 - [DynamicCAD](https://bitplane.net/dev/python/oldcad/dynamiccad.html), Amiga. [Film](https://youtu.be/hhctyXMCUD8): a faceplate for a letter box
 - [DynaCADD](https://bitplane.net/dev/python/oldcad/dynacadd-amiga.html), Amiga, in German. [Film](https://youtu.be/dLnAq_1Qs4Y): a cradle for a cream can
 - [GFX-CAD](https://bitplane.net/dev/python/oldcad/gfx-cad.html), Amiga
+- [LandScape 1.0](https://bitplane.net/dev/python/oldcad/landscape-amiga.html), Amiga
 - [MagnifiCAD 1.2](https://bitplane.net/dev/python/oldcad/magnificad.html), Amiga. [Film](https://youtu.be/823IKB-b2Ns): a board for two washhouse thermometers
 - [Floorplan Construction Set 2.0](https://bitplane.net/dev/python/oldcad/floorplan-construction-amiga.html), Amiga. [Film](https://youtu.be/RRu7stanJTM): a lending library in an old depot
 - [PolyWog 1.94](https://bitplane.net/dev/python/oldcad/polywog.html), Amiga. [Film](https://youtu.be/0kqiKOjPWzY): a wire cloche for a seed bed
