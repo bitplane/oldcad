@@ -13,6 +13,7 @@ Bytes 0-9215, which the program never writes, are set to zero in these copies.
 | line-circle-text | `line-circle` plus the text ROOM 1 (x 4-26, y 89-94) | 1.00"=1' |
 | line-circle-box | `line-circle` plus one filled box (x 50-91, y 10-115) | 1.00"=1' |
 | room | rectangle of four CTRL K lines with two overshooting ends at the top left, a circle, the text ROOM | .25"=1', measure 4.27 |
+| ride-on-engine | the drawing of the film, a 3 ft ride-on engine: two wheels (centres 72,128 and 182,128, radius 22), hubs radius 5, filled boxes (frame 46,96-208,103; cab 50,30-100,96 with inverted window 62,40-88,62; roof, front block, smokestack, cap, dome, side rod), CTRL K and CTRL D lines (boiler, cowcatcher), three smoke circles, texts RIDE-ON ENGINE and AXLES 22 IN APART | 1.00"=1', measure 1.83 |
 | two-screens | screen 1 as `room`; screen 3 is `room` overlaid with a never-saved screen (vertical stripes every 8 dots). The screen 2 area was never saved and holds 0xE5 disk filler | |
 
 Pairs: line / line-circle (one circle); line-circle / line-circle-text (one text); line-circle / line-circle-box (one box).
