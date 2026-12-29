@@ -44,3 +44,7 @@ the one thing named, except the `window-*` and `base-6x4` ones.
 | mixed-expanded | 8000 x 5000 solid brick base expanded to 9000 wide: window, internal wall with a hinged door, rounded rectangle 1500 x 1000 (radius 200), circle of radius 500. The window shows a stray line left by the expand |
 
 `door-folding.DB0` is not in this list: an earlier attempt produced only a plain opening.
+
+## The film drawing
+
+`bunkhouse.DB0` (picture `reopened/bunkhouse.png`, opened again after a restart): feet and inches, 28' x 16' base in 6 inch walling, two design rooms "bunks" 9' x 15' and one "wash" 8' 4" x 6' finished with 4 inch walls, four hinged doors 36", windows 48 x 36 (two) and 24 x 24, four single beds, shower tray, wc, vanity basin and dining table from the libraries. The program writes no other format in the demo.
