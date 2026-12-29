@@ -229,6 +229,8 @@ Each folder has its own README, with what is in every file:
   shadows and hours of shade.
 - `floorplan-plus`: drawings from FloorPlan Plus for Windows 2.0 and two from the 1992 version, with DXF, metafile,
   PostScript and list exports
+- `landscape-3d-btw`: garden plans (`.lnd`) from 3D Landscape 1.0 by Books That Work, with plants, buildings and shaped
+  ground
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
