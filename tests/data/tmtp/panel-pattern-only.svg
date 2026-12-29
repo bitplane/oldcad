@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" height="2500.14582677" width="1262.87401575" currentscale="0.5 : 1" fitBoxtoViewport="True" preserveAspectRatio="xMidYMid meet" companyName="Example Studio" designerName="Example Designer" patternNumber="1" client-name="Test Figure" margin-bottom="177.165354331" margin-left="177.165354331" margin-right="177.165354331" margin-top="177.165354331" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://inkscape.sourceforge.net/DTD/sodipodi-0.dtd"  >
+<sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.5"
+     inkscape:document-units="pt"
+     showgrid="false"
+     inkscape:window-maximized="1" />
+<defs  >
+
+    <marker style="overflow:visible" id="Arrow1Mstart" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow1Mstart">
+      <path transform="scale(0.4) translate(10,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "/>
+    </marker>
+    <marker style="overflow:visible;" id="Arrow1Mend" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow1Mend">
+      <path transform="scale(0.4) rotate(180) translate(10,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "/>
+    </marker></defs>
+<g id="pattern" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-pattern"  >
+<g id="document.layout.panel.pattern" transform=" translate(2.500000,584.260000)"  >
+<path d="M 0  0 L 885.826771654  0 L 885.826771654  690.94488189 L 903.543307087  708.661417323 L 885.826771654  726.377952756 L 885.826771654  1417.32283465 C 590.551181102  1559.05511811  295.275590551  1559.05511811  0  1417.32283465 L 0  0 " id="A.cuttingline" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<path d="M 407.480314961  0 L 442.913385827  354.330708661 L 478.346456693  0 " id="A.dartline" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:3; stroke-dasharray:6,6; stroke-dashoffset:0; " transform=""  />
+<line x1="221.456692913" y1="354.330708661" x2="221.456692913" y2="1062.99212598" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="A.grainline" transform="" marker-start="url(#Arrow1Mstart)" marker-end="url(#Arrow1Mend)"  />
+<g id="A.info" transform=""  >
+<text x="295.275590551" y="944.881889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineExample Studio" transform=""  >
+Example Studio</text>
+<text x="295.275590551" y="959.281889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineDesigner: Example Designer" transform=""  >
+Designer: Example Designer</text>
+<text x="295.275590551" y="973.681889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineClient: Test Figure" transform=""  >
+Client: Test Figure</text>
+<text x="295.275590551" y="988.081889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.line1" transform=""  >
+1</text>
+<text x="295.275590551" y="1002.48188976" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.linePattern Piece A" transform=""  >
+Pattern Piece A</text>
+<text x="295.275590551" y="1016.88188976" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineCut 2 Fabric" transform=""  >
+Cut 2 Fabric</text>
+</g>
+</g>
+</g>
+</svg>

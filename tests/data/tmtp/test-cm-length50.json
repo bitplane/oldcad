@@ -1,0 +1,70 @@
+{
+  "customername": {
+    "value": "Test Figure",
+    "type": "string"
+  },
+  "measureunit": {
+    "value": "cm",
+    "type": "string"
+  },
+  "hip_circumference": {
+    "value": "100",
+    "type": "float"
+  },
+  "waist_circumference": {
+    "value": "80",
+    "type": "float"
+  },
+  "length": {
+    "value": "50",
+    "type": "float"
+  },
+  "dart_width": {
+    "value": "2",
+    "type": "float"
+  },
+  "dart_length": {
+    "value": "10",
+    "type": "float"
+  },
+  "bust_circumference": {
+    "value": "100",
+    "type": "float"
+  },
+  "waist_to_knee": {
+    "value": "60",
+    "type": "float"
+  },
+  "front_hip_length": {
+    "value": "20",
+    "type": "float"
+  },
+  "front_shoulder_height": {
+    "value": "40",
+    "type": "float"
+  },
+  "front_shoulder_width": {
+    "value": "40",
+    "type": "float"
+  },
+  "neck_width": {
+    "value": "16",
+    "type": "float"
+  },
+  "armscye_height": {
+    "value": "20",
+    "type": "float"
+  },
+  "arm_circumference": {
+    "value": "30",
+    "type": "float"
+  },
+  "wrist_circumference": {
+    "value": "16",
+    "type": "float"
+  },
+  "overarm_length": {
+    "value": "60",
+    "type": "float"
+  }
+}

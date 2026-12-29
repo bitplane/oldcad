@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" height="1875.06708661" width="885.826771653" currentscale="0.5 : 1" fitBoxtoViewport="True" preserveAspectRatio="xMidYMid meet" companyName="Example Studio" designerName="Example Designer" patternNumber="2" client-name="Test Figure" margin-bottom="177.165354331" margin-left="177.165354331" margin-right="177.165354331" margin-top="177.165354331" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://inkscape.sourceforge.net/DTD/sodipodi-0.dtd"  >
+<sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.5"
+     inkscape:document-units="pt"
+     showgrid="false"
+     inkscape:window-maximized="1" />
+<defs  >
+
+  <marker style="overflow:visible" id="Arrow2Mstart" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow2Mstart">
+      <path transform="scale(0.6) translate(0,0)" d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z " style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round"/>
+    </marker>
+    <marker style="overflow:visible;" id="Arrow2Mend" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow2Mend">
+     <path transform="scale(0.6) rotate(180) translate(0,0)" d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z " style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round;"/>
+   </marker>
+    <marker style="overflow:visible" id="DotM" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="DotM">
+      <path transform="scale(0.4) translate(7.4, 1)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;marker-end:none" d="M -2.5,-1.0 C -2.5,1.7600000 -4.7400000,4.0 -7.5,4.0 C -10.260000,4.0 -12.5,1.7600000 -12.5,-1.0 C -12.5,-3.7600000 -10.260000,-6.0 -7.5,-6.0 C -4.7400000,-6.0 -2.5,-3.7600000 -2.5,-1.0 z "/>
+    </marker>
+    <marker style="overflow:visible" id="SquareM" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="SquareM">
+      <path transform="scale(0.4)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M -5.0,-5.0 L -5.0,5.0 L 5.0,5.0 L 5.0,-5.0 L -5.0,-5.0 z "/>
+    </marker>
+    <marker style="overflow:visible" id="DiamondM" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="DiamondM">
+      <path transform="scale(0.4)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M 0,-7.0710768 L -7.0710894,0 L 0,7.0710589 L 7.0710462,0 L 0,-7.0710768 z "/>
+    </marker>
+    <marker style="overflow:visible" id="DiamondMstart" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="DiamondMstart">
+      <path transform="scale(0.4) translate(6.5,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M 0,-7.0710768 L -7.0710894,0 L 0,7.0710589 L 7.0710462,0 L 0,-7.0710768 z "/>
+    </marker>
+    <marker style="overflow:visible" id="DiamondMend" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="DiamondMend">
+      <path transform="scale(0.4) translate(-6.5,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M 0,-7.0710768 L -7.0710894,0 L 0,7.0710589 L 7.0710462,0 L 0,-7.0710768 z "/>
+    </marker>
+    <marker style="overflow:visible" id="StopM" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="StopM">
+      <path transform="scale(0.4)" style="fill:none;fill-opacity:0.75000000;fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt" d="M 0.0,5.65 L 0.0,-5.65"/>
+    </marker></defs>
+<g id="notes" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-notes"  >
+<g id="document.titleblock"  >
+<text x="0.0" y="0.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="company" transform=""  >
+Example Studio</text>
+<text x="0.0" y="44.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="designer" transform=""  >
+Example Designer</text>
+<text x="0.0" y="88.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="pattern_number" transform=""  >
+2</text>
+<text x="0.0" y="132.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="pattern_name" transform=""  >
+Style Sheet</text>
+<text x="0.0" y="176.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="client" transform=""  >
+Test Figure</text>
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.layout.sheet.notes" transform=" translate(0.000000,581.760000)"  />
+</g>
+<g id="pattern" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-pattern"  >
+<g id="document.layout.sheet.pattern" transform=" translate(0.000000,581.760000)"  >
+<path d="M 0  35.4330708661 L 531.496062992  35.4330708661 " id="S.row00" style="fill:none; stroke:red; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name00" transform=""  >
+<text x="566.929133858" y="35.4330708661" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name00.linedefault" transform=""  >
+default</text>
+</g>
+<path d="M 0  88.5826771654 L 531.496062992  88.5826771654 " id="S.row01" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name01" transform=""  >
+<text x="566.929133858" y="88.5826771654" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name01.linecuttingline_style" transform=""  >
+cuttingline_style</text>
+</g>
+<path d="M 0  141.732283465 L 531.496062992  141.732283465 " id="S.row02" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name02" transform=""  >
+<text x="566.929133858" y="141.732283465" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name02.lineseamline_style" transform=""  >
+seamline_style</text>
+</g>
+<path d="M 0  194.881889764 L 531.496062992  194.881889764 " id="S.row03" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:3; stroke-dasharray:6,6; stroke-dashoffset:0; " transform=""  />
+<g id="S.name03" transform=""  >
+<text x="566.929133858" y="194.881889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name03.linedartline_style" transform=""  >
+dartline_style</text>
+</g>
+<path d="M 0  248.031496063 L 531.496062992  248.031496063 " id="S.row04" style="fill:none; stroke:darkgreen; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:6; " transform=""  />
+<g id="S.name04" transform=""  >
+<text x="566.929133858" y="248.031496063" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name04.linefoldline_style" transform=""  >
+foldline_style</text>
+</g>
+<path d="M 0  301.181102362 L 531.496062992  301.181102362 " id="S.row05" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:3; stroke-dasharray:6,6; stroke-dashoffset:0; " transform=""  />
+<g id="S.name05" transform=""  >
+<text x="566.929133858" y="301.181102362" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name05.linehemline_style" transform=""  >
+hemline_style</text>
+</g>
+<path d="M 0  354.330708661 L 531.496062992  354.330708661 " id="S.row06" style="fill:none; stroke:lightgreen; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:5; " transform=""  />
+<g id="S.name06" transform=""  >
+<text x="566.929133858" y="354.330708661" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name06.linemarkingline_style" transform=""  >
+markingline_style</text>
+</g>
+<path d="M 0  407.480314961 L 531.496062992  407.480314961 " id="S.row07" style="fill:none; stroke:gray; stroke-dasharray:6,18; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name07" transform=""  >
+<text x="566.929133858" y="407.480314961" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name07.lineplacement_style" transform=""  >
+placement_style</text>
+</g>
+<path d="M 0  460.62992126 L 531.496062992  460.62992126 " id="S.row08" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:3; " transform=""  />
+<g id="S.name08" transform=""  >
+<text x="566.929133858" y="460.62992126" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name08.linebuttonhole_style" transform=""  >
+buttonhole_style</text>
+</g>
+<path d="M 0  513.779527559 L 531.496062992  513.779527559 " id="S.row09" style="fill:none; stroke:pink; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name09" transform=""  >
+<text x="566.929133858" y="513.779527559" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name09.lineline_style" transform=""  >
+line_style</text>
+</g>
+<path d="M 0  566.929133858 L 531.496062992  566.929133858 " id="S.row10" style="fill:none; stroke:gray; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:2; stroke-dasharray:6,6; stroke-dashoffset:0; " transform=""  />
+<g id="S.name10" transform=""  >
+<text x="566.929133858" y="566.929133858" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name10.linegridline_style" transform=""  >
+gridline_style</text>
+</g>
+<path d="M 0  620.078740157 L 531.496062992  620.078740157 " id="S.row11" style="fill:none; stroke:gray; stroke-dasharray:6,18; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:2; " transform=""  />
+<g id="S.name11" transform=""  >
+<text x="566.929133858" y="620.078740157" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name11.linereference_path_style" transform=""  >
+reference_path_style</text>
+</g>
+<path d="M 0  673.228346457 L 531.496062992  673.228346457 " id="S.row12" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<g id="S.name12" transform=""  >
+<text x="566.929133858" y="673.228346457" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.name12.linegrainline_style" transform=""  >
+grainline_style</text>
+</g>
+<path d="M 0  726.377952756 L 248.031496063  726.377952756 L 531.496062992  726.377952756 " id="S.mark0" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform="" marker-start="url(#Arrow2Mstart)" marker-end="url(#Arrow2Mend)"  />
+<g id="S.mname0" transform=""  >
+<text x="566.929133858" y="726.377952756" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.mname0.lineArrow2M" transform=""  >
+Arrow2M</text>
+</g>
+<path d="M 0  779.527559055 L 248.031496063  779.527559055 L 531.496062992  779.527559055 " id="S.mark1" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform="" marker-start="url(#DotM)" marker-end="url(#DotM)"  />
+<g id="S.mname1" transform=""  >
+<text x="566.929133858" y="779.527559055" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.mname1.lineDotM" transform=""  >
+DotM</text>
+</g>
+<path d="M 0  832.677165354 L 248.031496063  832.677165354 L 531.496062992  832.677165354 " id="S.mark2" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform="" marker-start="url(#SquareM)" marker-end="url(#SquareM)"  />
+<g id="S.mname2" transform=""  >
+<text x="566.929133858" y="832.677165354" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.mname2.lineSquareM" transform=""  >
+SquareM</text>
+</g>
+<path d="M 0  885.826771654 L 248.031496063  885.826771654 L 531.496062992  885.826771654 " id="S.mark3" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform="" marker-start="url(#DiamondMstart)" marker-end="url(#DiamondMend)"  />
+<g id="S.mname3" transform=""  >
+<text x="566.929133858" y="885.826771654" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.mname3.lineDiamondM" transform=""  >
+DiamondM</text>
+</g>
+<path d="M 0  938.976377953 L 248.031496063  938.976377953 L 531.496062992  938.976377953 " id="S.mark4" style="fill:none; stroke:green; stroke-dasharray:24,6; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform="" marker-start="url(#StopM)" marker-end="url(#StopM)"  />
+<g id="S.mname4" transform=""  >
+<text x="566.929133858" y="938.976377953" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.mname4.lineStopM" transform=""  >
+StopM</text>
+</g>
+<g id="S.info" transform=""  >
+<text x="0" y="1027.55905512" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.info.lineExample Studio" transform=""  >
+Example Studio</text>
+<text x="0" y="1041.95905512" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.info.lineDesigner: Example Designer" transform=""  >
+Designer: Example Designer</text>
+<text x="0" y="1056.35905512" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.info.lineClient: Test Figure" transform=""  >
+Client: Test Figure</text>
+<text x="0" y="1070.75905512" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.info.line2" transform=""  >
+2</text>
+<text x="0" y="1085.15905512" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="S.info.linePattern Piece S" transform=""  >
+Pattern Piece S</text>
+</g>
+</g>
+</g>
+</svg>

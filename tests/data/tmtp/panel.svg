@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" height="2500.14582677" width="1262.87401575" currentscale="0.5 : 1" fitBoxtoViewport="True" preserveAspectRatio="xMidYMid meet" companyName="Example Studio" designerName="Example Designer" patternNumber="1" client-name="Test Figure" margin-bottom="177.165354331" margin-left="177.165354331" margin-right="177.165354331" margin-top="177.165354331" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://inkscape.sourceforge.net/DTD/sodipodi-0.dtd"  >
+<sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.5"
+     inkscape:document-units="pt"
+     showgrid="false"
+     inkscape:window-maximized="1" />
+<defs  >
+
+    <marker style="overflow:visible" id="Arrow1Mstart" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow1Mstart">
+      <path transform="scale(0.4) translate(10,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "/>
+    </marker>
+    <marker style="overflow:visible;" id="Arrow1Mend" refX="0.0" refY="0.0" orient="auto" inkscape:stockid="Arrow1Mend">
+      <path transform="scale(0.4) rotate(180) translate(10,0)" style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;" d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "/>
+    </marker></defs>
+<g id="notes" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-notes"  >
+<g id="document.titleblock"  >
+<text x="0.0" y="0.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="company" transform=""  >
+Example Studio</text>
+<text x="0.0" y="44.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="designer" transform=""  >
+Example Designer</text>
+<text x="0.0" y="88.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="pattern_number" transform=""  >
+1</text>
+<text x="0.0" y="132.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="pattern_name" transform=""  >
+Box Panel</text>
+<text x="0.0" y="176.0" style="fill:#000000; fill-opacity:1.0; font-size:40; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:right; vertical-align:top; " id="client" transform=""  >
+Test Figure</text>
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.testgrid"  >
+<path d="M 648.0  0.0 L 648.0  354.330708661 M 683.433070866  0.0 L 683.433070866  354.330708661 M 718.866141732  0.0 L 718.866141732  354.330708661 M 754.299212598  0.0 L 754.299212598  354.330708661 M 789.732283465  0.0 L 789.732283465  354.330708661 M 825.165354331  0.0 L 825.165354331  354.330708661 M 860.598425197  0.0 L 860.598425197  354.330708661 M 896.031496063  0.0 L 896.031496063  354.330708661 M 931.464566929  0.0 L 931.464566929  354.330708661 M 966.897637795  0.0 L 966.897637795  354.330708661 M 1002.33070866  0.0 L 1002.33070866  354.330708661 M 648.0  0.0 L 1002.33070866  0.0 M 648.0  35.4330708661 L 1002.33070866  35.4330708661 M 648.0  70.8661417323 L 1002.33070866  70.8661417323 M 648.0  106.299212598 L 1002.33070866  106.299212598 M 648.0  141.732283465 L 1002.33070866  141.732283465 M 648.0  177.165354331 L 1002.33070866  177.165354331 M 648.0  212.598425197 L 1002.33070866  212.598425197 M 648.0  248.031496063 L 1002.33070866  248.031496063 M 648.0  283.464566929 L 1002.33070866  283.464566929 M 648.0  318.897637795 L 1002.33070866  318.897637795 M 648.0  354.330708661 L 1002.33070866  354.330708661 M 1179.49606299  0.0 L 1179.49606299  360.0 M 1269.49606299  0.0 L 1269.49606299  360.0 M 1359.49606299  0.0 L 1359.49606299  360.0 M 1449.49606299  0.0 L 1449.49606299  360.0 M 1539.49606299  0.0 L 1539.49606299  360.0 M 1179.49606299  0.0 L 1539.49606299  0.0 M 1179.49606299  90.0 L 1539.49606299  90.0 M 1179.49606299  180.0 L 1539.49606299  180.0 M 1179.49606299  270.0 L 1539.49606299  270.0 M 1179.49606299  360.0 L 1539.49606299  360.0 " style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="testgrid"  />
+</g>
+<g id="document.layout.panel.notes" transform=" translate(2.500000,584.260000)"  />
+</g>
+<g id="pattern" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-pattern"  >
+<g id="document.layout.panel.pattern" transform=" translate(2.500000,584.260000)"  >
+<path d="M 0  0 L 885.826771654  0 L 885.826771654  690.94488189 L 903.543307087  708.661417323 L 885.826771654  726.377952756 L 885.826771654  1417.32283465 C 590.551181102  1559.05511811  295.275590551  1559.05511811  0  1417.32283465 L 0  0 " id="A.cuttingline" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " transform=""  />
+<path d="M 407.480314961  0 L 442.913385827  354.330708661 L 478.346456693  0 " id="A.dartline" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:3; stroke-dasharray:6,6; stroke-dashoffset:0; " transform=""  />
+<line x1="221.456692913" y1="354.330708661" x2="221.456692913" y2="1062.99212598" style="fill:none; stroke:green; stroke-linejoin:miter; stroke-miterlimit:4; stroke-width:4; " id="A.grainline" transform="" marker-start="url(#Arrow1Mstart)" marker-end="url(#Arrow1Mend)"  />
+<g id="A.info" transform=""  >
+<text x="295.275590551" y="944.881889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineExample Studio" transform=""  >
+Example Studio</text>
+<text x="295.275590551" y="959.281889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineDesigner: Example Designer" transform=""  >
+Designer: Example Designer</text>
+<text x="295.275590551" y="973.681889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineClient: Test Figure" transform=""  >
+Client: Test Figure</text>
+<text x="295.275590551" y="988.081889764" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.line1" transform=""  >
+1</text>
+<text x="295.275590551" y="1002.48188976" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.linePattern Piece A" transform=""  >
+Pattern Piece A</text>
+<text x="295.275590551" y="1016.88188976" style="fill:#000000; fill-opacity:1.0; font-size:12; font-style:normal; font-weight:normal; stroke:none; text-align:right; text-anchor:start; vertical-align:top; " id="A.info.lineCut 2 Fabric" transform=""  >
+Cut 2 Fabric</text>
+</g>
+</g>
+</g>
+<g id="reference" transform="translate(177.165354,177.165354)" inkscape:groupmode="layer" inkscape:label="Label-reference"  >
+<g id="document.layout.panel.reference" transform=" translate(2.500000,584.260000)"  >
+<circle cx="0" cy="0" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.a" transform=""  />
+<circle cx="885.826771654" cy="0" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.b" transform=""  />
+<circle cx="885.826771654" cy="1417.32283465" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.c" transform=""  />
+<circle cx="0" cy="1417.32283465" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.d" transform=""  />
+<circle cx="885.826771654" cy="690.94488189" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.n1" transform=""  />
+<circle cx="903.543307087" cy="708.661417323" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.n2" transform=""  />
+<circle cx="885.826771654" cy="726.377952756" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.n3" transform=""  />
+<circle cx="590.551181102" cy="1559.05511811" r="5" style="fill:none; stroke:blue; stroke-width:1; " id="A.c1" transform=""  />
+<circle cx="295.275590551" cy="1559.05511811" r="5" style="fill:none; stroke:blue; stroke-width:1; " id="A.c2" transform=""  />
+<circle cx="407.480314961" cy="0" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.dart_left" transform=""  />
+<circle cx="442.913385827" cy="354.330708661" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.dart_apex" transform=""  />
+<circle cx="478.346456693" cy="0" r="5" style="fill:red; stroke:red; stroke-width:1; " id="A.dart_right" transform=""  />
+</g>
+</g>
+</svg>
