@@ -1,0 +1,5 @@
+
+Network Table - Nodes
+                        	Elevation       
+ Node ID                	ft              
+Junc 1                  	700             

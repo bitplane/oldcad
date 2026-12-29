@@ -1,0 +1,23 @@
+[COORDINATES]
+;Node            	X-Coord         	Y-Coord
+ 1               	2609.03         	6822.43         
+ 2               	4945.48         	6822.43         
+ 3               	7281.93         	6822.43         
+ 4               	4945.48         	4485.98         
+ 5               	7281.93         	4485.98         
+ 6               	272.59          	6822.43         
+ 7               	9618.38         	6822.43         
+
+[VERTICES]
+;Link            	X-Coord         	Y-Coord
+
+[LABELS]
+;X-Coord           Y-Coord          Label & Anchor Node
+ 272.59           9158.88          "Demo network"                 
+
+[BACKDROP]
+ DIMENSIONS     	0.00            	0.00            	10000.00        	10000.00        
+ UNITS          	None
+ FILE           	
+ OFFSET         	0.00            	0.00            
+
