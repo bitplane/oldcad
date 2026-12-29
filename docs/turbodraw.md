@@ -172,7 +172,7 @@ put back when you use Deselect, another Select, or open Config or File. Dotted b
 | delete Last obj | Removes the last shape drawn. Use it again for the one before. |
 | Deselect | Puts the selection back into the drawing. |
 | Redraw | Repaints the screen. Do this after deleting over other lines, or to remove guide circles. |
-| edIt obj name | Gives the selection a name of up to 12 characters at "Object name:", and makes it one object. Select first. Enter keeps the offered name; Esc removes a name **(READ.ME)**. |
+| edIt obj name | Gives the selection a name of up to 12 characters at "Object name:", and makes it one object. Select first. Enter keeps the offered name; Esc removes a name. |
 
 The cut buffer is lost after another Cut or after a File or Config operation, and Reduce, Enlarge, Edit text and Move
 also overwrite it.
@@ -309,8 +309,7 @@ TurboDraw cannot read PCX or TIF files back.
 ### TIF pictures
 
 Choose **write Tif file**, type a name, Enter. **The registration screen appears: press Enter**, and the file is
-written. The result is a 1-bit TIFF of 1664 x 1272 pixels at 150 dpi, at most 14 x 11 inches of drawing
-
+written. The result is a 1-bit TIFF of 1664 x 1272 pixels at 150 dpi, at most 14 x 11 inches of drawing.
 It is sharper than the PCX, and circles are round.
 
 ### Quit and Exit
