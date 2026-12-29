@@ -235,6 +235,7 @@ Each folder has its own README, with what is in every file:
   ground
 - `technobox-cad4-win`: drawings (`.TCD`), a symbol library, a metafile and a DXF from Technobox CAD4 bhv Edition 4.1
 - `epanet-2`: pipe networks (`.NET`), their `.INP` text, and map, DXF, metafile and report exports from EPANET 2.00.12
+- `solvespace-2`: sketches, solids and an assembly (`.slvs`) with exports in every format from SolveSpace 2.0
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
