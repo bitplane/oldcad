@@ -158,6 +158,7 @@ There are also manuals for these programs:
 - [Cyber Sculpt 1.0](https://bitplane.net/dev/python/oldcad/cyber-sculpt-atari.html), Atari ST
 - [ARKEY CAD 1.30 demo](https://bitplane.net/dev/python/oldcad/arkey-atari.html), Atari ST
 - [DynaCADD 2.04](https://bitplane.net/dev/python/oldcad/dynacadd-atari.html), Atari ST
+- [ESCAD A.63](https://bitplane.net/dev/python/oldcad/escad-atari.html), Atari ST, in German
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
