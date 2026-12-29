@@ -124,6 +124,7 @@ There are also manuals for these programs:
 - [Drafix 1.00](https://bitplane.net/dev/python/oldcad/drafix-atari.html), Atari ST
 - [MiniDraft 1.10](https://bitplane.net/dev/python/oldcad/minidraft-atari.html), Atari ST
 - [Free_Dee](https://bitplane.net/dev/python/oldcad/free-dee-atari.html), Atari ST
+- [MultiCAD 1.30](https://bitplane.net/dev/python/oldcad/multicad-atari.html), Atari ST
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
