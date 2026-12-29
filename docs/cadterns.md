@@ -10,7 +10,6 @@ AutoSketch 2 comes with it for that.
 This page covers **version 5.0.34** (April 14, 2006) and the older **version 4.0G** (January
 14, 2001), both as the **Limited Version**, which anyone can install, and says what the help
 says about the paid editions.
-
 ## Read this first
 
 - **The Limited Version won't keep your work.** It draws a preview for any measurements, but

@@ -1,5 +1,7 @@
 # Test drawings made with the CADTERNS package
 
+The recital skirt documents the custom draft made in the CADTERNS 5.0 film.
+
 Drawn by us in the **AutoSketch for Windows Release 2.0 Limited Demo** (by Autodesk) that comes
 with **CADTERNS 4.0G Limited Version** (CADTERNS Custom Clothing Inc., White Rock, BC), under
 Windows 3.1. CADTERNS is a pattern-drafting program that does its drawing work in a CAD program;
