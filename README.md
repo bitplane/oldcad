@@ -121,6 +121,7 @@ There are also manuals for these programs:
 - [Claris CAD](https://bitplane.net/dev/python/oldcad/claris-cad.html), Classic Mac. [Film](https://youtu.be/PtBnGgVp2eU): a screen for drying seeds
 - [Supercharged Easy-Draw 2.26](https://bitplane.net/dev/python/oldcad/easy-draw-atari.html), Atari ST. [Film](https://youtu.be/enT0FhOSJkY): a label for an egg carton
 - [BeckerCAD ST](https://bitplane.net/dev/python/oldcad/beckercad-st.html), Atari ST
+- [Campus CAD 1.2a](https://bitplane.net/dev/python/oldcad/campus-cad-12es.html), Atari ST, in Spanish and German
 - [Campus Draft](https://bitplane.net/dev/python/oldcad/campus-draft-atari.html), Atari ST, in German and French
 - [Drafix 1.00](https://bitplane.net/dev/python/oldcad/drafix-atari.html), Atari ST
 - [MiniDraft 1.10](https://bitplane.net/dev/python/oldcad/minidraft-atari.html), Atari ST

@@ -84,6 +84,7 @@ Each folder has its own README, with what is in every file:
 - `easy-draw-atari`: a label for an egg carton and nine smaller GEM drawings from Supercharged Easy-Draw 2.26 for the
   Atari ST, with a pattern, an IMG picture that it made and printer settings.
 - `beckercad-st`: drawings, symbols, vector fonts, a macro and picture, plotter and GEM metafile output from BeckerCAD ST
+- `campus-cad-12es`: drawings (`.CAD`), a symbol library and HP-GL plots from Campus CAD 1.2a
 - `campus-draft-atari`: drawings, a symbol library, plot files and plotter output from Campus Draft and its French edition
   ZZ-Draft 1.0
 - `drafix-atari`: drawings, symbols and text exports from Drafix 1.00 for the Atari ST
