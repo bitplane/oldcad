@@ -1,0 +1,627 @@
+
+erasepage
+initgraphics
+0.2500 setlinewidth
+newpath
+576 0 translate
+90 rotate
+[] 0 setdash
+  96.0000 272.0000 moveto
+  96.0000 80.0000 lineto
+  352.0000 80.0000 lineto
+  352.0000 272.0000 lineto
+  351.9220 276.4671 lineto
+  351.6882 280.9288 lineto
+  351.2988 285.3796 lineto
+  350.7543 289.8142 lineto
+  350.0554 294.2270 lineto
+  349.2029 298.6127 lineto
+  348.1979 302.9660 lineto
+  347.0415 307.2816 lineto
+  345.7352 311.5542 lineto
+  344.2807 315.7786 lineto
+  342.6795 319.9496 lineto
+  340.9338 324.0623 lineto
+  339.0456 328.1115 lineto
+  337.0173 332.0924 lineto
+  334.8513 336.0000 lineto
+  332.5502 339.8297 lineto
+  330.1168 343.5767 lineto
+  327.5542 347.2365 lineto
+  324.8654 350.8047 lineto
+  322.0537 354.2768 lineto
+  319.1225 357.6487 lineto
+  316.0755 360.9163 lineto
+  312.9163 364.0755 lineto
+  309.6487 367.1225 lineto
+  306.2768 370.0537 lineto
+  302.8047 372.8654 lineto
+  299.2365 375.5542 lineto
+  295.5767 378.1168 lineto
+  291.8297 380.5502 lineto
+  288.0000 382.8513 lineto
+  284.0924 385.0173 lineto
+  280.1115 387.0456 lineto
+  276.0623 388.9338 lineto
+  271.9496 390.6795 lineto
+  267.7786 392.2807 lineto
+  263.5542 393.7352 lineto
+  259.2816 395.0415 lineto
+  254.9660 396.1979 lineto
+  250.6127 397.2029 lineto
+  246.2270 398.0554 lineto
+  241.8142 398.7543 lineto
+  237.3796 399.2988 lineto
+  232.9288 399.6882 lineto
+  228.4671 399.9220 lineto
+  224.0000 400.0000 lineto
+  219.5329 399.9220 lineto
+  215.0712 399.6882 lineto
+  210.6204 399.2988 lineto
+  206.1858 398.7543 lineto
+  201.7730 398.0554 lineto
+  197.3873 397.2029 lineto
+  193.0340 396.1979 lineto
+  188.7184 395.0415 lineto
+  184.4458 393.7352 lineto
+  180.2214 392.2807 lineto
+  176.0504 390.6795 lineto
+  171.9377 388.9338 lineto
+  167.8885 387.0456 lineto
+  163.9076 385.0173 lineto
+  160.0000 382.8513 lineto
+  156.1703 380.5502 lineto
+  152.4233 378.1168 lineto
+  148.7635 375.5542 lineto
+  145.1953 372.8654 lineto
+  141.7232 370.0537 lineto
+  138.3513 367.1225 lineto
+  135.0837 364.0755 lineto
+  131.9245 360.9163 lineto
+  128.8775 357.6487 lineto
+  125.9463 354.2768 lineto
+  123.1346 350.8047 lineto
+  120.4458 347.2365 lineto
+  117.8832 343.5767 lineto
+  115.4498 339.8297 lineto
+  113.1487 336.0000 lineto
+  110.9827 332.0924 lineto
+  108.9544 328.1115 lineto
+  107.0662 324.0623 lineto
+  105.3205 319.9496 lineto
+  103.7193 315.7786 lineto
+  102.2648 311.5542 lineto
+  100.9585 307.2816 lineto
+  99.8021 302.9660 lineto
+  98.7971 298.6127 lineto
+  97.9446 294.2270 lineto
+  97.2457 289.8142 lineto
+  96.7012 285.3796 lineto
+  96.3118 280.9288 lineto
+  96.0780 276.4671 lineto
+  96.0000 272.0000 lineto
+  96.0000 272.0000 lineto
+stroke
+  224.0000 256.0000 80.0000 0 360 arc
+stroke
+  128.0000 112.0000 6.0000 0 360 arc
+stroke
+  320.0000 112.0000 6.0000 0 360 arc
+stroke
+  128.0000 272.0000 6.0000 0 360 arc
+stroke
+  320.0000 272.0000 6.0000 0 360 arc
+stroke
+  96.0000 75.5000 moveto
+  96.0000 43.5000 lineto
+stroke
+  352.0000 75.5000 moveto
+  352.0000 43.5000 lineto
+stroke
+  107.1405 46.4343 moveto
+  96.0000 48.0000 lineto
+  107.1405 49.5657 lineto
+stroke
+  96.0000 48.0000 moveto
+  352.0000 48.0000 lineto
+stroke
+  340.8595 49.5657 moveto
+  352.0000 48.0000 lineto
+  340.8595 46.4343 lineto
+stroke
+  /std findfont
+  210.0001 31.2000 moveto
+  [18.1440 0 0 15.3440 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (8) show
+  5.6000 0.0 rmoveto
+  (") show
+  5.6000 0.0 rmoveto
+grestore
+stroke
+  356.5000 80.0000 moveto
+  388.5000 80.0000 lineto
+stroke
+  228.5000 400.0000 moveto
+  388.5000 400.0000 lineto
+stroke
+  385.5657 91.1405 moveto
+  384.0000 80.0000 lineto
+  382.4343 91.1405 lineto
+stroke
+  384.0000 80.0000 moveto
+  384.0000 400.0000 lineto
+stroke
+  382.4343 388.8595 moveto
+  384.0000 400.0000 lineto
+  385.5657 388.8595 lineto
+stroke
+  /std findfont
+  400.8000 217.6001 moveto
+  [18.1440 0 0 15.3440 0 0] makefont setfont
+gsave
+  90.0000 rotate
+  (1) show
+  5.6000 0.0 rmoveto
+  (0) show
+  5.6000 0.0 rmoveto
+  (") show
+  5.6000 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 380.8000 moveto
+  [10.8864 0 0 14.9056 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (C) show
+  3.3600 0.0 rmoveto
+  (L) show
+  3.3600 0.0 rmoveto
+  (O) show
+  3.3600 0.0 rmoveto
+  (C) show
+  3.3600 0.0 rmoveto
+  (K) show
+  3.3600 0.0 rmoveto
+  ( ) show
+  3.3600 0.0 rmoveto
+  (F) show
+  3.3600 0.0 rmoveto
+  (A) show
+  3.3600 0.0 rmoveto
+  (C) show
+  3.3600 0.0 rmoveto
+  (E) show
+  3.3600 0.0 rmoveto
+  ( ) show
+  3.3600 0.0 rmoveto
+  (B) show
+  3.3600 0.0 rmoveto
+  (O) show
+  3.3600 0.0 rmoveto
+  (A) show
+  3.3600 0.0 rmoveto
+  (R) show
+  3.3600 0.0 rmoveto
+  (D) show
+  3.3600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 358.4000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (3) show
+  2.9600 0.0 rmoveto
+  (/) show
+  2.9600 0.0 rmoveto
+  (4) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (P) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 331.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (A) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (C) show
+  2.9600 0.0 rmoveto
+  (H) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (A) show
+  2.9600 0.0 rmoveto
+  (D) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (U) show
+  2.9600 0.0 rmoveto
+  (S) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (4) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 299.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (D) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (A) show
+  2.9600 0.0 rmoveto
+  (L) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (P) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (G) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 283.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (5) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (D) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (A) show
+  2.9600 0.0 rmoveto
+  (M) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 267.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (C) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (4) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (F) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (M) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 251.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (L) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (F) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (,) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (5) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (1) show
+  2.9600 0.0 rmoveto
+  (/) show
+  2.9600 0.0 rmoveto
+  (2) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (U) show
+  2.9600 0.0 rmoveto
+  (P) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 219.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (4) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (S) show
+  2.9600 0.0 rmoveto
+  (C) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (W) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (H) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (L) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (S) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 203.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (3) show
+  2.9600 0.0 rmoveto
+  (/) show
+  2.9600 0.0 rmoveto
+  (8) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (D) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (A) show
+  2.9600 0.0 rmoveto
+  (M) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 187.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (6) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (X) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (5) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (C) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (S) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 163.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (L) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (W) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (L) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (F) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (H) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (L) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 147.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (1) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (I) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (F) show
+  2.9600 0.0 rmoveto
+  (R) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (M) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (L) show
+  2.9600 0.0 rmoveto
+  (E) show
+  2.9600 0.0 rmoveto
+  (F) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+  /std findfont
+  408.0000 131.2000 moveto
+  [9.5904 0 0 12.7136 0 0] makefont setfont
+gsave
+  0.0000 rotate
+  (A) show
+  2.9600 0.0 rmoveto
+  (N) show
+  2.9600 0.0 rmoveto
+  (D) show
+  2.9600 0.0 rmoveto
+  ( ) show
+  2.9600 0.0 rmoveto
+  (B) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (T) show
+  2.9600 0.0 rmoveto
+  (O) show
+  2.9600 0.0 rmoveto
+  (M) show
+  2.9600 0.0 rmoveto
+grestore
+stroke
+/#copies 1 def
+showpage
