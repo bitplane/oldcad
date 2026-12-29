@@ -271,6 +271,7 @@ Each folder has its own README, with what is in every file:
 - `roadeng-early`: terrain drawings (`.TER`), survey traverses, maps and DXF from RoadEng 3.138
 - `elite-drawing-board`: drawings (`.dbp`) and exports from Elite Software Drawing Board 6.01
 - `pythagoras-cad`: survey points and a DXF to import, and volume results from the Pythagoras 10.21 demo
+- `allycad`: drawings (`.DRG`), geometry, macros, DXF and DWG from AllyCAD 3.6
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.

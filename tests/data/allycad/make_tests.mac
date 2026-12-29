@@ -1,0 +1,90 @@
+DELALL "YES"
+LINE [10,20] [60,45] [#]
+STORE "C:\drawings\t01_line.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t01_line.mac"
+DELALL "YES"
+LINETYPE 1 3
+LINE [10,20] [60,45] [#]
+STORE "C:\drawings\t02_line_pen3.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t02_line_pen3.mac"
+DELALL "YES"
+LINETYPE 3 1
+LINE [10,20] [60,45] [#]
+STORE "C:\drawings\t03_line_type3.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t03_line_type3.mac"
+DELALL "YES"
+WIDTH 7
+LINE [10,20] [60,45] [#]
+STORE "C:\drawings\t04_line_width.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t04_line_width.mac"
+DELALL "YES"
+NEWLAYER "WALLS"
+LINE [10,20] [60,45] [#]
+STORE "C:\drawings\t05_line_layer.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t05_line_layer.mac"
+DELALL "YES"
+CIR [20,10] [35,10] [#]
+STORE "C:\drawings\t06_circle.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t06_circle.mac"
+DELALL "YES"
+ARC [10,0] [0,10] [-10,0] [#]
+STORE "C:\drawings\t07_arc.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t07_arc.mac"
+DELALL "YES"
+RECT [-30,-10] [20,25] [#]
+STORE "C:\drawings\t08_rect.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t08_rect.mac"
+DELALL "YES"
+POINT [12,34] [#]
+STORE "C:\drawings\t09_point.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t09_point.mac"
+DELALL "YES"
+ELL [0,0] 40 0.5 30 [#]
+STORE "C:\drawings\t10_ellipse.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t10_ellipse.mac"
+DELALL "YES"
+PLINE [0,0] [30,0] [30,20] [50,20] [#]
+STORE "C:\drawings\t11_pline.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t11_pline.mac"
+DELALL "YES"
+SPLINE [0,0] [10,20] [30,-10] [50,10] [#]
+STORE "C:\drawings\t12_spline.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t12_spline.mac"
+DELALL "YES"
+TEXT [10,20] "ABC 123" [#]
+STORE "C:\drawings\t13_text.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t13_text.mac"
+DELALL "YES"
+TEXT [10,20] "ABC 124" [#]
+STORE "C:\drawings\t14_text_two.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t14_text_two.mac"
+DELALL "YES"
+STARTSOLID "fill" 0 0 255
+RECT [0,0] [30,20] [#]
+STARTPAT "after"
+PLOTHAT
+STORE "C:\drawings\t15_solid.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t15_solid.mac"
+DELALL "YES"
+STARTHATCHEX "hatched" 1 0 1 1.0
+RECT [0,0] [30,20] [#]
+STARTPAT "after"
+PLOTHAT
+STORE "C:\drawings\t16_hatch.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t16_hatch.mac"
+DELALL "YES"
+RECT [0,0] [10,10] [#]
+LINE [0,0] [10,10] [#]
+MAKESYM "BOX" [0,0] [0,0] [0,0] [-5,-5] [#15,15]
+STORE "C:\drawings\t17_symbol.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t17_symbol.mac"
+DELALL "YES"
+GLINEPP [0,0] [40,30] [#]
+GCIR [0,0] [20,0] [#]
+STORE "C:\drawings\t18_geom.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t18_geom.mac"
+DELALL "YES"
+LINE [0,0] [50,0] [#]
+HDIM "F" [25,15] [0,0] [50,0] ! [#]
+STORE "C:\drawings\t19_hdim.drg"
+IMPORTEXP "M" "Y" "* *" "C:\drawings\t19_hdim.mac"
