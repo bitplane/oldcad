@@ -25,3 +25,5 @@ The drawings were made from a new blank plan in retail 1.1. Lengths given for wa
 | STOREYS.PS | One-page monochrome Windows Apple LaserWriter print stream of Floor 1. Uses Ctrl+D framing. | PostScript render |
 
 Keep the five STOREYS floors and their MT1 sidecar together. The native files came from the application. The pathname characters temporarily written into the native headers were cleared before reopening these copies. The geometry, framing, offsets and other bytes were preserved. The exporters are output paths in 1.1. Their images are independent renders of those files, and the native file images were captured in 1.1 after restart. The DXF images show ENTITIES by floor, the WMF images are rasterized metafiles, and the PostScript image was rendered from a copy with the two framing bytes removed.
+
+[objects](objects/README.md) has a second set: one plan for each kind of thing the editor can place, and pairs that differ in one detail.

@@ -6,6 +6,21 @@ Brøderbund published 3D Home Architect and Advanced Relational Technology wrote
 
 There's a [film of drawing a summer kitchen](https://youtu.be/gq0DYe_DwiY) in it.
 
+## Read this first
+
+- **Undo is switched off** in a new plan. Before you start, open **Options > Plan Setup**, tick
+  **Undo enable**, and press OK. It undoes **one step only**.
+- **Fixtures and furniture can't be resized** until you also tick **Fixture/Furniture resize
+  enable** in the same box.
+- Both ticks belong to the plan you are working on, so check them for each new plan.
+- **A click makes a doorway, not a door.** To get a door that swings, press on the wall and
+  **drag** towards the side it should open to.
+- **Don't press F4 in the Materials window.** It doesn't just close the list: the whole program
+  ends (after asking to save, if the plan has changes). Use **File > Close** instead.
+- **Save before you export a materials list**, or prices typed since the last save go out as zero.
+- A second floor or foundation is made with **Window > Show Floors**, not with File > New.
+- **Save All** saves every floor in memory. **Save** saves only the floor you are looking at.
+
 ## Starting the presentation
 
 1. Extract the files from the demo ZIP together on a Windows-accessible drive. In Windows Program Manager, choose **File → Run**, enter the path to the extracted **SETUP.EXE**, and accept the default install directory **C:\3DHADEMO** or give it another directory on a fixed drive. Leave at least 4 MB free.
