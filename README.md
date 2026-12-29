@@ -154,6 +154,7 @@ There are also manuals for these programs:
 - [DR Draw 1.0.1](https://bitplane.net/dev/python/oldcad/cpc-dr-draw.html), Amstrad CPC 6128
 - [C.A.O. (Loriciels)](https://bitplane.net/dev/python/oldcad/cpc-cao-loriciels.html), Amstrad CPC
 - [Giga-CAD 1.0](https://bitplane.net/dev/python/oldcad/giga-cad.html), Commodore 64
+- [GIGA-CAD Plus](https://bitplane.net/dev/python/oldcad/giga-cad-plus.html), Commodore 64
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum

@@ -116,6 +116,7 @@ Each folder has its own README, with what is in every file:
 - `cpc-dr-draw`: drawings (`.PIX`) and a printout from DR Draw 1.0.1
 - `cpc-cao-loriciels`: wireframe drawings (`.BIN`) from C.A.O. by Loriciels
 - `giga-cad`: 3D objects (`ob.*`), pictures and a film disk from Giga-CAD 1.0
+- `giga-cad-plus`: 3D objects (`ob.*`) and a picture from GIGA-CAD Plus
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
