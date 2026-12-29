@@ -114,6 +114,7 @@ Each folder has its own README, with what is in every file:
 - `cad-64-orpheus`: 3D figures (`.FIG`), screens and disks from CAD 64 by Orpheus
 - `cad-m-c64`: 3D wire-frame drawings and a disk from CAD-M
 - `cpc-dr-draw`: drawings (`.PIX`) and a printout from DR Draw 1.0.1
+- `cpc-cao-loriciels`: wireframe drawings (`.BIN`) from C.A.O. by Loriciels
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
