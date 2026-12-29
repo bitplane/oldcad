@@ -322,6 +322,7 @@ Each folder has its own README, with what is in every file:
 - `archicad-5-demo`: DXF, DWG and BMP files to open in the ArchiCAD 5.0 demo
 - `archicad-6-demo`: DXF and DWG files to open in the ArchiCAD 6.0 demo
 - `bobcad`: DXF files to open in BobCAD-CAM 16 and a PostScript print
+- `madori`: floor plans (`.MDW`) from Madori Windows
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
