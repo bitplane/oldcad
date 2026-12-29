@@ -246,6 +246,7 @@ Each folder has its own README, with what is in every file:
 - `setra-piste`: a road project (axis, long profile, sections, terrain) with DXF and `.TRF` exports from the Sétra Piste 5
   demo
 - `malz-kassner-cad-45`: drawings (`.T4G`) and metafiles from Malz++Kassner CAD 4.5 Economy
+- `qcad-1`: DXF drawings and an EPS from QCad 1.4.7
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.

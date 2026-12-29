@@ -165,6 +165,7 @@ There are also manuals for these programs:
 - [Fast Plans 6.1](https://bitplane.net/dev/python/oldcad/fast-plans.html), Windows
 - [Sétra Piste 5](https://bitplane.net/dev/python/oldcad/setra-piste.html), Windows, in French
 - [Malz++Kassner CAD 4.5 Economy](https://bitplane.net/dev/python/oldcad/malz-kassner-cad-45.html), Windows, in German
+- [QCad 1.4.7](https://bitplane.net/dev/python/oldcad/qcad-1.html), Linux
 - [3D Home Architect 1.1](https://bitplane.net/dev/python/oldcad/3d-home-architect.html), Windows 3.1. [Film](https://youtu.be/gq0DYe_DwiY): a summer kitchen
 - [FloorPlan 3D](https://bitplane.net/dev/python/oldcad/floorplan-3d.html), Windows. [Film](https://youtu.be/aNSv1XYG7Ik): a bathroom for a wheelchair
 - [ArCon+](https://bitplane.net/dev/python/oldcad/arcon.html), Windows. [Film](https://youtu.be/wrbU9-x54cY): a bakery with a flat above
