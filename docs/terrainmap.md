@@ -25,12 +25,16 @@ dialog.
   the points but one are at 0, you get no contours at all. Use `0.001` for zero, or add the same
   amount (100, say) to every height. Negative heights work.
 - **Contours that were imported from a text file and saved with Save Contour (`.CTO`) load as a
-  blank window.** Save them with **File > Save** (`.TGC`) instead. To recover a blank one, use
+  blank window.** Save them with **File > Save** (`.TGC`) instead, or choose
+  Contour > Contour Setting and press OK before Save Contour. To recover a blank one, use
   Contour > Contour To TIN, which draws the triangles made from its lines.
 - **File > Close All removes both toolbars** and the status bar, and File > New does not bring
   them back. The menus still work. Restart the program to get the toolbars again.
 - **A `.TGC` file holds triangles and contours only.** Save a grid with Grid > Save Grid.
   Voronoi polygons cannot be saved at all.
+- **Grid > Grid To Contour can freeze the program on a very small grid**, such as 3 x 2 points.
+  5 x 5 works. Save first.
+- **Points that all lie on one line make no TIN**, and no file is written.
 - **View > Fit fills the window to the last pixel**, so the outer edges of the model may not
   show. Zoom out one step after Fit.
 
@@ -252,7 +256,8 @@ a TIN, then use **Import > Breaklines in ASCII**. The break line's points are ad
 and the triangles are made again. The window is not redrawn at once: do View > Fit, and the new
 triangles and the line appear. **Break Lines** in Display Setting shows or hides the line. In a
 saved TIN its points are ordinary points; the line
-itself is not stored.
+itself is not stored. Put one break line in each file: of a file with two blocks only the first is
+read. Import several files one after the other.
 
 ## Menus
 

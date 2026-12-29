@@ -228,7 +228,7 @@ Ctrl+C if an external program stops responding.
   expects the old group ordering used by its supported exporters. It understands lines
   and circles and has conversion paths for arcs, text, solids and classic polyline
   vertices. Modern DXF features fall outside its supported subset. Expect conversions to flatten
-  entities and change their styling. In a DXF round-trip test it kept the circle and mapped all entities to layer 0. Use **Auto Zoom** after loading the native result.
+  entities and change their styling. In a DXF round-trip test it kept the circle, but only some entities kept their layer; others went to layer 0. Use **Auto Zoom** after loading the native result.
 - **TXT_in**, tried with two lines of lettering, is a standalone Workbench tool. Input is plain text with simple ASCII letters
   and digits. It creates a native drawing of strokes using ATfont1. Its source changes
   the layer for lines starting with `-`, `*`, `#` or `/`.

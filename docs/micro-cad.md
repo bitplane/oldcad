@@ -196,7 +196,9 @@ second removes the object; a third brings both back.
 2. Right click and hold on each further object. All members blink together.
 
 The group then moves, copies, recolours, fills, rotates and erases as one. To add a member later,
-click the group with the left button, then right click the new object. To **remove** one, click
+click the group with the left button, then right click the new object.
+To start a second group, first left-click an object outside the first group; otherwise the objects you
+hold with the right button join the first one, even after choosing Find again. To **remove** one, click
 it with the left button (the group blinks), then right click and hold on it.
 
 You cannot add or remove members while the object or the group is rotated: put them back to

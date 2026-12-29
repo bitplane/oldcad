@@ -18,7 +18,7 @@ as `st_cad.prg` with its manual `st_cad.doc`. It's shareware. The manual says "y
 make copies of it", and asks for money of no stated amount if you like it. It has no key and no limits.
 
 It works in high resolution (black and white, 640 x 400) and medium (640 x 200). The manual says it
-runs on every ST and in low resolution too *(not tried)*.
+runs on every ST and in low resolution too.
 
 ## Starting it
 
@@ -110,6 +110,8 @@ A drawing from the medium screen looks squashed into the upper half of the high 
   the file.
 - **Then it may crash.** Those huge circles run over the edge of the screen and into the
   program's memory. Drawings with round shapes near the right or the bottom may not open again.
+- **Shapes with no size**, such as a line that ends where it starts or a circle of radius 0, can make
+  the saved file end the program at `LOAD` (`Value out of range`). Delete them before `SAVE`.
 - **A name that doesn't exist** at `LOAD` ends the program, and what you were drawing is lost.
 - **800 objects are the most** for a file, though the manual says 5000 points. You can draw more, but `SAVE` then
   ends the program, with half a file.

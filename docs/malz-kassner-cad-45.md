@@ -75,7 +75,7 @@ When the status line says *Objekte wählen* (choose objects):
 | A Fangradius... | snap radius (10) and tolerance (1) | |
 
 ### Typing coordinates
-Press **F8** and then Enter, or click the x field in the status line (*Koordinateneingabe*). Enter confirms, Esc leaves, Tab moves between the fields. Under Wine Tab may not reach the second field; then place the point with the mouse.
+Press **F8** and then Enter, or click the x field in the status line (*Koordinateneingabe*). Enter confirms, Esc leaves, Tab moves between the fields. If Tab does not reach the y field (it doesn't under Wine), type x, then click the y field and type y.
 
 The help's variables: `x`, `y` absolute; `dx`, `dy` relative to the last point; `l` or `r` length or radius; `w` or `a` angle in degrees. Sums may be typed (`x=100+30/4`, `x=x+150`), and units (`x=15cm`, `l=-50mm`). Typical pairs: `x= y=`, `dx= dy=`, `w= l=`.
 

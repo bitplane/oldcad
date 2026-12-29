@@ -118,7 +118,7 @@ Columns 5 to 7 are 21 more fill patterns. All fills (and the two in column 4) ar
 
 - **Line of several segments:** each click adds a corner; right click ends it, a second right click leaves.
 - **Hop** has a fixed size: one click places it.
-- **Curve:** the curve goes towards the middle point but not through it.
+- **Curve:** three clicks: start, a point on the curve, end. The curve passes through the middle point.
 - **Half circle, quarter circle, arc** are drawn **clockwise** from start to end. For the arc, the second point sets
   the radius; a dotted full circle then appears as a guide and stays until the screen is redrawn.
 - **Curve with two tangents:** four clicks: start, a point giving the direction at the start, a point giving the

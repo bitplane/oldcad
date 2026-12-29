@@ -250,6 +250,8 @@ addressable pin count and feed spacing against the printer’s graphics mode.
   path produced `80000006`. Another session reported `01000005` after a sequence
   of drawing, text and menu operations. The precise trigger for that second
   failure is unknown. A fresh launch recovered all files that had been saved.
+- A drawing that holds only one vertical line crashes mCAD when you open it. Add
+  something else before you save.
 - Project Open and Part Open were checked with 1.2.5. Exact compatibility
   with other executable releases is unverified. The two bundled sample
   drawings use the same grammar as fresh 1.2.5 saves.
