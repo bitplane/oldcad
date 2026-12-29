@@ -141,6 +141,7 @@ There are also manuals for these programs:
 - [Hi-Eddi Plus](https://bitplane.net/dev/python/oldcad/hi-eddi-plus.html), Commodore 64, in German
 - [CAD GEM](https://bitplane.net/dev/python/oldcad/cad-gem-c64.html), Commodore 64
 - [3D Studio by Cobra Soft](https://bitplane.net/dev/python/oldcad/cpc-cobra-3d-studio.html), Amstrad CPC, in French
+- [Flexidraw 5.5](https://bitplane.net/dev/python/oldcad/flexidraw-c64.html), Commodore 64
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum

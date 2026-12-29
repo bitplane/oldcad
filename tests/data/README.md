@@ -104,6 +104,7 @@ Each folder has its own README, with what is in every file:
 - `hi-eddi-plus`: pictures, sprites and fonts (`.PRG`) from Hi-Eddi Plus
 - `cad-gem-c64`: 3D wire-frame drawings and a disk from CAD GEM
 - `cpc-cobra-3d-studio`: 3D objects (`.OBJ`), an animation and a printout from Cobra Soft's 3D Studio
+- `flexidraw-c64`: pictures, a colour file and a disk from Flexidraw 5.5
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
