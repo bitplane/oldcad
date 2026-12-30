@@ -67,7 +67,7 @@ Two columns, top to bottom. For shapes you click twice; do not hold the button.
 - **Fill**: click inside a closed area to fill it with the current pattern.
 - **Spray can**: click to start spraying, move, click to stop.
 - **Ruler**: click a start point and move. The panel shows X, Y and distance. Nothing is drawn; the next click ends the measurement. See "Measuring" below.
-- **Line**: the same readout as the ruler while you stretch the line. See "Measuring".
+- **Line**: the same readout as the ruler while you stretch the line. See "Measuring". Lines come out in the current pattern, so choose solid black first; with a light or brick pattern a line can be almost invisible.
 - **Brush**: click to put the brush down, move, click to lift it. It paints with the current pattern. Panel: **Mode** normal, black only, white only; **Pattern** normal or inverted. A fast move leaves separate stamps instead of a solid stroke.
 - **Pencil**: the same, one pixel wide.
 - **Eraser**: the same, a square that rubs out.
@@ -83,7 +83,7 @@ With the ruler or line tool the panel reads **Measure units:** **inches** or **p
 
 ## Patterns and brushes
 
-Click the pattern box under the toolbox: 32 patterns appear in the bottom panel, two rows of 16 (the first two are white and black). Click one. It is used by fill, brush, filled rectangle and filled ellipse.
+Click the pattern box under the toolbox: 32 patterns appear in the bottom panel, two rows of 16 (the first two are white and black). Click one. It is used by fill, brush, line, filled rectangle and filled ellipse.
 
 **options > change brush** shows 32 brush shapes: squares and round dots in four sizes, slanted, upright and flat strokes, dotted lines and a spray shape. Click one.
 

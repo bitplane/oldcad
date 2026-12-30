@@ -280,7 +280,8 @@ Options > General Preferences:
 
 - **all colours come out black;**
 - **all line styles come out solid;**
-- **dimensions lose their arrowheads, and dimension numbers turn into dots.**
+- **dimensions are not reliable:** in one drawing they lost their arrowheads and the numbers turned into dots, in another they came out whole;
+- text at the left edge can be cut off, because the picture's frame (bounding box) is too small.
 
 To get good dimensions on paper, use Print to a PostScript file and check the result, rather than EPS.
 
@@ -342,7 +343,7 @@ The reader is very limited. Of a command such as `PD4000,0,4000,2000,0,0` only t
 - **Objects can seem to vanish** or leave remains after edits or picking, because Auto redraw is off. Press Redraw or Autozoom before believing something is gone.
 - The text dialog remembers angle, radius and shape.
 - Colour numbers in the DXF are not AutoCAD's.
-- EPS drops colour, line style and most of each dimension, and takes over the file name.
+- EPS drops colour and line style, can spoil dimensions, and takes over the file name.
 - Layer visibility is not saved.
 - Adding, removing and renaming layers cannot be undone.
 - Check page and dimension settings after changing units.

@@ -93,7 +93,7 @@ Read-outs: LAT and LONG (the direction you look from), DIST (viewing distance), 
 |---|---|
 | Curved arrow | Stick left/right changes LONG (right lowers it), up/down changes LAT (up raises it). Fire ends. |
 | Double arrow | Stick up/down changes DIST. |
-| Magnifying glass | Stick up/down changes MAG (up is larger). |
+| Magnifying glass | Stick up/down changes MAG (up is larger; slowly at first, faster the longer the stick is held). After a figure is loaded, set MAG and H again: the view is back at MAG 0750 with hidden lines shown. |
 | Four arrows | Moves the picture: push the way you want it to go. Takes effect at the next redraw. |
 | **H** | Hidden lines on/off, at the next redraw. |
 | Eye | Draws the view. |
