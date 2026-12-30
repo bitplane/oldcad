@@ -107,7 +107,7 @@ On the 80-column screen the words are written out: Create, Recall, Edit, Save, D
 
 | Item | Prompts and what happens |
 |---|---|
-| `Text` | `PICK start, type, RETURN; DONE finishes`. The point is the left end of the base line. Press Return at the end of the text, then DONE |
+| `Text` | `PICK start, type, RETURN; DONE finishes`. The point is the left end of the base line. Press Return at the end of the text, then DONE. Typing also moves the cross, so place it again before the next pick. A text that would run over the edge of the page is not drawn |
 | `Poly` | `PICK points, press DONE when finished`. DONE closes the shape back to the first point; it is filled solid. Use `Chng`, `Styl` for an empty or patterned one |
 | `Circ` | `PICK circle center`, `PICK circle radius`, then PICK `Open` or `Fill` |
 | `Arc` | `PICK arc center`, `PICK arc radius/beginning of arc`, `PICK end of arc`, then PICK `Open` or `Fill`. The arc runs anticlockwise from the start to the end point. `Open` draws the curve alone; `Fill` draws a solid pie slice, closed through the center |

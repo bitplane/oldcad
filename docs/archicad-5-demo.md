@@ -478,4 +478,4 @@ In the folder "Dodatki": 3DStudio Out, Artlantis Render Out, AutoCAD 2D IO, Came
 - Wall heights in the info box are top and bottom elevations; a slab's "Do kondygnacji 0" is its top.
 - A zone's default floor level is −2,30: set it.
 - Obraz commands are grey while a list window is in front.
-- The "C:" free-space figure in the status bar means nothing under Wine.
+- The "C:" free-space figure in the status bar is wrong on large disks under Wine (it seems to show only the remainder above a multiple of 4 GB). When that figure happens to be under 16 MB the program refuses 3D work, saying the temporary disk needs 16 MB. Freeing or filling a little disk space, or keeping the Wine folder on another disk, cures it.
