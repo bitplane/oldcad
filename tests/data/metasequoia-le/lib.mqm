@@ -1,0 +1,7 @@
+Metasequoia Document
+Format Text Ver 1.0
+
+Material 1 {
+	"mat1" col(1.000 0.000 0.000 1.000) dif(1.000) amb(0.250) emi(0.250) spc(0.000) power(5.00)
+}
+Eof

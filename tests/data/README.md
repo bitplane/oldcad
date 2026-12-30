@@ -340,6 +340,7 @@ Each folder has its own README, with what is in every file:
   rose, a plate and small drawings of one thing each, with the program's own DXF of all but one.
 - `hamapatch`: 30 spline patch models (`.hmp`) from hamaPatch 2.9: a vase and small models of one thing each, and the vase
   in its 12 export formats.
+- `metasequoia-le`: 49 models (`.mqo`), a material file and exports of a textured box in 8 formats from Metasequoia LE
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
