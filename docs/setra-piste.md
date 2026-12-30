@@ -9,6 +9,7 @@ Piste 5 is a French road design program made by the Sétra (Service d'études te
 - **There is no Save command** for the plan (`.dap`) and longitudinal profile (`.dpl`): they are written as you work. Closing asks nothing. Copy the files first if you want to be able to go back.
 - **Re-creating the tabulation erases the project.** `TAB A1 PIS` (and *Importer > Tabulations*) re-initialise the `.pis`, including its terrain.
 - **Printing can crash it.** *Imprimer* in the typical-section editor, and *Aperçu* and *Exporter* for the cross-section tables (*Sorties > Edition*), ended the program with a page fault under Wine with no printer installed. Close your files, or be ready to reopen them, before you print.
+- **Ground from a terrain model can crash it.** *Calcul > Terrain > Outils > Interpoler > Semis TPL* ended the program when it came to show its report. Use a point file instead: *Fichier > Importer > Semis de points*, then *Calcul > Terrain > Outils > Interpoler > Semis Piste*.
 - **Demo files and full-version files are not compatible**. The demo limits are listed [below](#demo-limits).
 - Object names are 1 to 6 characters. Decimal numbers use a point, not a comma.
 

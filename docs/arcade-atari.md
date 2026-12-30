@@ -54,7 +54,8 @@ A drawing has six layers. Nothing can be drawn until a layer is active.
 - **Show / edit** a layer: key `+` (menu *Auswahl > Bildebenen .. anzeigen / bearbeiten*). **Hide / delete**: key `-`
   (*.. verbergen / löschen*). After `-`, clicking the layer's button hides it at once, without a question; with no
   other layer shown, the title picture comes back. According to the program's messages, deleting a layer asks first:
-  "Wollen Sie die Bildebene wirklich löschen ?"
+  "Wollen Sie die Bildebene wirklich löschen ?" The program stays in this mode: clicking the button of the hidden layer
+  again asks to delete it. Click once in the drawing area first.
 
 ## First drawing
 
@@ -139,8 +140,8 @@ and click. While the text tool is chosen, letter keys go into the text; choose a
 Type at a moderate speed.
 
 **Textattribute** (`t`): **Höhe** (height, mm; starts at 2.0), **Neigung** (slant, degrees), **Winkel** (angle of the
-line of text, degrees), **Stärke** (stroke thickness, pixels). Click the box beside one, then change it with the arrow
-buttons `<<<  <<  <  >  >>  >>>` (`>>>` adds 1 mm of height). The window shows a sample. **Textspeicher 0–9** holds ten
+line of text, degrees), **Stärke** (stroke thickness, pixels). **Winkel** is chosen when the window opens, so click the box
+beside the one you want first, then change it with the arrow buttons `<<<  <<  <  >  >>  >>>` (`>>>` adds 1 mm of height). The window shows a sample. **Textspeicher 0–9** holds ten
 text settings. **OK** closes.
 
 ## Line and fill attributes
@@ -252,7 +253,8 @@ sockets, lamps and so on for house wiring plans) and `ELEKTRO.SMD` in the folder
    box at the top left of the list, then open `SYMBOLE.DAT`.) Pick `HAUS.SMD`.
 2. Click once in the drawing area, then click **S1**. The symbol screen shows every symbol with its name.
 3. Click a symbol. You are back in the drawing, and the symbol lies near the top left, selected.
-4. Move it where you want it with the right button and a left click, as for any selection.
+4. Right-click to pick it up, move it where you want it, and right-click again to put it down. (A left click leaves a
+   copy there and keeps the symbol on the pointer.)
 
  According to the program's texts, selected objects can be taken into a symbol
 file as a new symbol ("Sollen die selektierten Objekte als Symbol in die Symboldatei übernommen werden ?"), and each
