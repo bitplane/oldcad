@@ -52,3 +52,8 @@ object 0: 2 planes of 24 points
 ```
 
 PRINT.PRN is not a body: the bytes sent to the printer by Impres in Proyec, with the codes as on the disk (ESC L, density 0). On screen: a body of two outlines 40 wide and 38 high at Z 50 and -50, head-on, moved up and right with Desp, and the notes CUADRO 40X40 / ABCD / EF / GH written with Text. PRINT.png is that stream drawn out as dots (not a screen shot).
+
+## CHAPEL (made while filming, ../film/)
+CHAPEL.BIN and CHAPEL1.BIN: a chapel with a steeple and a door, three objects, ten units to the foot; name CHAPEL, date 01/01/86, time 12.00, password BELL. Object 0, the hall: a five-cornered gable outline at INCZ 70 and -70. Object 1, the steeple: one 40 unit square laid flat (BETA 90, INCZ 45) at INCY -6 and 30, again 1.25 times as large at INCY 30 (FACTOR .25), and shrunk to a point at INCY 90 (FACTOR -1). Object 2, the door: an outline with an arc of height 10, twice at INCZ 70. Dist from the point to a corner of the eaves reads 69.6419414, vector (25, 60, 25).
+CHAPEL.png: loaded again after a restart, in Proyec, GAMMA 30 and BETA 20.
+CHAPSCR.BIN: the screen saved with Guarda from the front view in Proyec (a 16K screen picture, not a body). CHAPSCR.png: the screen after that save.
