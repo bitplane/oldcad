@@ -22,3 +22,7 @@ The rest are INPUT files made by us, and screenshots.
 - `cross-section-station-20.png`: cross section at station 20 of that line (-20, 0, 20 m, all 102.83).
 
 Each was imported into a new drawing in one session; none could be saved, so none was "reopened".
+
+`film-bank.txt` (from the film): 25 points `number,north,east,height` in feet, a 60 x 40 ft bank, heights 100 to 129. `film-bank.png`: the drawing made from them
+(terrain model, contours every 3 ft, outline polygon with grey cross pattern, two lines of text). Program's sloped area: 2913.6 sq ft against 2400 flat.
+The demo cannot save, so there is no program file and nothing to reopen.
