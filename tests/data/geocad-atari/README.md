@@ -22,3 +22,11 @@ Made in GeoCAD 1.0 (Benedikt Stratmann, 1995), Atari ST, mono. A `.MAP` (4216 by
 The coordinate file covers only parts of Europe, so the pictures show a small patch of land in the north and a heap of place names at the upper left edge. `pictures/GLOBUS.png` is GLOBUS.MAP on screen.
 
 No GEM metafile: it needs GDOS.
+
+## The film's map
+
+| File | Settings | Differs from |
+|---|---|---|
+| NORD.MAP | Mercator, only Europa ticked, coasts, islands and national borders only, a section of the north of Ireland cut with the scissors, latitude lines fixed at 55° 20' (so one falls on the sheet), longitude lines off, sheet 540 x 310 | made in `../film/`; `pictures/NORD.png` is it loaded again after a restart and computed |
+
+The line at 55° 20' runs over Rathlin Island and under Malin Head: the northern tip of the island of Ireland is in the Republic.
