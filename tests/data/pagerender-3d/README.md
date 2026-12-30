@@ -64,3 +64,13 @@ picture.
 
 ## anim/
 anim1.anim: IFF ANIM, cube6, six frames, 15 degrees about z between them. Plays in the disk's ShowANIM.
+
+## urn (the drawing made in the film, 30 December 2026)
+A concrete flower urn: one closed outline of 11 corners drawn with the mouse, turned with Create Object > Cylindrical into
+12 sides (120 facets), moved to 0 0 0, stood upright (`rotate z -45`, `rotate y 35.264`), `stretch xyz 5`, painted `ddd`, with
+the 12 floor triangles (facets 10, 20 ... 120) painted `741` one at a time with Pk FCT. 57 cm across the bowl, 63 cm high,
+foot at z = -33, centre of work at 0 0 0. Background and view are not in the facet file.
+- `facet/urn` (`save work as`), `setup/urnset` (`save setup as`, DistOPP 20, background 465),
+  `pictures/urnpic` (`save iff as`, the ray traced view, 320x256) and `pictures/urn.png` (the same as PNG).
+- `anim/urn.anim` (`anim`, then `rotate x 10`, `save anim` three times, `anim off`); it was not played back.
+- `opened/urn-reopened.png`: `facet/urn` loaded into a freshly started program (then `distopp 20`) and saved as a picture.
