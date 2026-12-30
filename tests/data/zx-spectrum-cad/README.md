@@ -16,3 +16,4 @@ Drawn in the program and saved by it to tape (`S`, then `k`). Each `.tzx` holds 
 | sq-turned | square, then turned once with `w`: (140,40,40) (140,40,120) (140,120,120) (140,120,40) |
 | cube | 8 points, 12 lines, from (40,40,40) to (120,120,120) |
 | cube-moved | as cube, then moved 5 to the right with →All |
+| kennel | the dog house drawn in 23 points, 25 lines, 200 bytes. Walls x 40-140, depth 40-160, floor at height 20, eaves 100, ridge 140; door x 70-110 with sides to 75 and peak at 90; two runners at x 55 and 125 down to height 10. Drawn lower and then raised 20 by moving marked points |
