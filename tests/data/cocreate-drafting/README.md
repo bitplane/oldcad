@@ -102,3 +102,14 @@ Pictures of the reloads: `PMIXdxf.png`, `PMIXdwg.png`, `PMIXigs.png`, `PMIX250.p
 | `plate.dxf` | the same, `STORE DXF ALL` (R14), stored before the MI |
 | `plate.png` | `plate.mi` loaded again after a restart |
 | `reload-plate_dxf.png` | `plate.dxf` loaded back: the diameter dimensions show magenta |
+
+## The school bell clapper (the drawing made in the film, `../film/`)
+
+Drawn 30 December 2026 in the makers' evaluation mode. Millimetres, scale 1:1, bell axis x = 0, mouth at y = 0. The pictures `bell.png` and `clapper.png` are the saved files loaded again after a restart of ME10. Other parts than the active one are shown magenta and dotted, which is how ME10 draws them.
+
+| file | exactly what is in it |
+|---|---|
+| `bell.mi` (`STORE MI ALL`, plain text) | **Top**: half a bell section drawn with two interpolation splines (outside through 40,240 75,225 85,180 95,120 115,60 150,10; inside through 140,0 115,25 100,70 85,120 75,180 65,215 35,230) and lines closing crown and lip, mirrored in x = 0 and hatched; a strap 30 wide under the crown with an arc end round a pin circle of radius 4 at (0,205). **Part `clapper`**: eye circles 24 and 12 across at the pin, ball 40 across with its centre 190 below the pin, two rods and stubs 10 wide, a 5 mm hole; yellow dimensions 190, 40, 10, 12 and the texts `SCHOOL BELL CLAPPER` and `SIZES IN MM` (height 10); geometry cyan. It was drawn with the ball 130 below the pin and then stretched by 60, and the dimension followed. **Part `strike`**: a copy of rod, ball and stub turned 27.5 degrees about the pin |
+| `bellc.mi` (`STORE ALL`, gzip-compressed MI) | the same drawing as `bell.mi` |
+| `clapper.mi` (`STORE MI "clapper"`) | the part `clapper` alone, with its dimensions and texts: pair with `bell.mi` |
+| `bell.dxf`, `bell.dwg`, `bell.igs` | `bell.mi` exported with `STORE DXF / DWG / IGES ALL`. Each was loaded back into an empty drawing (`reload-bell_EXT.png`). The IGES load says `Some problems in translation` (one warning, for a composite curve) and shows the whole drawing |
