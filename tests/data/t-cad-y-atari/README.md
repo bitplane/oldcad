@@ -37,3 +37,16 @@ pixels; in the file: sheet x = x - 1, y = y / 2 - 10 (550 x 175 sheet). No grid 
 | CONCRETE.MAT | materials list: CONCRETE "readymix", depth 0.5 Ft, price 50, one box 10'0" x 7'5": "1 q.yd", £50 |
 
 `reopened/part1.png`: PART1.PEX placed on the INVERT sheet. `reopened/poly-pol.png`: POLY.POL placed on an empty sheet.
+
+## The film's drawing: a brick orchard wall with an arched door (made 30 December 2026)
+
+GRID 15.0*10.0 (1 pixel across = 1/3 inch), so the dots are about a foot apart. Positions as above (640x400 screen pixels).
+
+| file | exactly what is in it |
+|---|---|
+| WALL.TEX | grid dots; bricks in two lifts, (75,188)-(507,90) and (75,350)-(507,188): 12 ft by 8 ft; half-ellipse cut and two half-ellipse rings centred (291,188), corners (390,100) and (363,124); doorway (219,188)-(363,350); 9 radial joints every 18 degrees; 5 plank lines and a bottom rail; strap hinges (solid pattern) (219,204)-(327,212) and (219,298)-(327,306); filled circle at (345,258), radius 6; coping (63,76)-(519,90) filled with the third pattern; ground line y 350; "ORCHARD WALL", "12 FT", and "8 FT" reading upwards (type 1, size 13); two dimension lines |
+| DOOR.PEX | part S of WALL.TEX, box (183,96)-(399,346): the door with its arch, 217 x 126 pixels |
+| WALL.MAT | PRINT `dis` after MAT > bricks (common, Double, 28.00 per 100) and boxes (75,350)-(219,90), (363,350)-(507,90), (219,188)-(363,90) on WALL.TEX with the grid at 15.0*10.0: 984 off, £0.28, £275.5 |
+
+`reopened/wall.png` is WALL.TEX loaded again after a restart (the status bar shows the running program's 45x32, which the file does not
+store). `reopened/door.png` is DOOR.PEX converted with `notes/tools/tex_read.py`, not reopened in the program. No polygon was drawn, so there is no .POL.
