@@ -17,7 +17,7 @@ Saved with Preferences > Save Icons on; the `.info` icons are not kept here.
 | `extrude.pic` | render screen > Save IFF of extrude.4d (wireframe, grey background); `extrude-pic.png` is ffmpeg's conversion |
 | `extrude-24bit-empty.24` | Save 24 Bit, "Draw Display?" answered NO: header only (80 bytes, BODY length 0) |
 
-Not made in this first set: several spaces.
+Not made in this first set: several spaces, textures.
 
 ## Second set (explore agent 2), all from one rectangle
 `base.4d` is Tools > Make A Rectangle with Length X 6000, Y 0, Z 4000, Center X 8000, Y 0, Z 3000: one polygon,
@@ -72,3 +72,10 @@ corners X 5000..11000, Z 1000..5000. Front view (90/180/0).
 | `two-polys.4d` | Make A Rectangle (6000 x 4000 centred on 8000,0,3000) and, by Manual Entry, a triangle (-9000,0,-5000), (-3000,0,-4000), (-7000,0,-1000) | `two-polys-loaded.png` (loaded again in the session that made it, not after a restart) |
 | `point-deleted.4d` | `two-polys.4d` with the triangle's first corner clicked, icon 7R (the point is deleted) and then one mouse drag, which moved the next point: the triangle is now a 2-point line (600,0,1280)-(-7000,0,-1000) | `point-deleted-reopened.png`, after a restart |
 | `mirror.4d` | `anim.4d` after Select All, icon 13R, right click: path and rectangle have every coordinate reversed; the path is now (0,0,0)-(-8000,-8000,-8000) | `mirror-reopened.png`, after a restart |
+
+## The film's drawing: a wooden pull-toy engine
+| File | What is in it | Picture |
+|---|---|---|
+| `engine.4d` | six red wheels (arcs about Y, radius 1400, extruded 800, cloned), black frame 13000 x 3600 x 1000, yellow cab, red roof, black window, green boiler (radius 1500, 7500 long), yellow headlamp, black chimney flaring to 160 %, yellow dome tapering to 50 %, one square light 2000 x 2000 at 6000,-9999,-8500. View 120/180/210, which came back on loading; Light and Fill Mode did not (every Fill Defaults switch read Off), so switch both on before Show Filled, or it draws wires. Made with the film's `tools/film.py` | `engine.4d.png` (opened again after a restart, then Show Filled with Light and Fill Mode switched on); `engine-rendered.png` (before saving, in the film's session) |
+| `engine.anim` | Preview Animation of the same: Rot Z 360 in 24 frames, wireframe, IFF ANIM | — |
+| `engine.pic` | render screen > Save IFF of the reopened `engine.4d`, filled and lit (IFF ILBM) | as `engine.4d.png` |
