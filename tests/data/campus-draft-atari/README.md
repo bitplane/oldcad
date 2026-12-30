@@ -53,3 +53,20 @@ Made with Campus Output (German) or Output 1.2 (French, DUO only). PLO files com
 | MP3200.PLO | `MP3200.SYS`: the same line moved x +10, y +5 mm (speed code `!1`) | drawn |
 | STYLES.PLO | `HPGL.SYS`: STYLES.PLT, default parameters: six line types, pens 3 and 4 | drawn |
 | STYLEMP.PLO | `MP3200.SYS`: STYLES.PLT no offset, all pens; line types as `B..,L..`, pens as `J3`, `J4`, speed `!3` | drawn |
+
+## The head gate hand wheel (from the film)
+
+A3 sheet, Campus Draft (Technobox GmbH, 1988), drawn and saved in the film. Origin moved to
+(150, 148) on the sheet; all on layer 1, with the hatch outlines on the hidden layer S. Full circle of radius 125; five windows
+between spokes (each two lines and two arcs, radii 103 and 35), one drawn and four made by Rotate at 72°; spokes 22 wide, the
+first straight up; a 20 × 20 square hole; hatching at 45°, 6.5 mm apart; one full-circle dimension (250.0); five text lines of
+height 8, the first underlined: HEADGATE WHEEL, PLATE 12 THICK, 5 SPOKES 22 WIDE, HOLE 20 SQUARE, BURN OUT THE WHITE.
+
+| File | Contents | Picture |
+| --- | --- | --- |
+| HEADGATE.DRA | the drawing as saved in the film | opened again after a restart |
+| HEADGATE.PLT | its plot file, as written in the film | Campus Output's screen preview |
+| HEADGATE.SYM | library with one symbol, WHEEL: the wheel without the dimension and text; reference points at the middle and the rim's right edge | placed in a new drawing |
+| HEADGATE.PLO | HPGL from Campus Output (`HPGL.SYS`, to file) | drawn by `../film/tools/plot_png.py`, not by the program |
+| HEADMP32.PLO | the same through `MP3200.SYS` | drawn by the same script |
+| HEADGATE.LST | Output's list file holding `C:\HEADGATE.PLT` | none: the list was not loaded again |
