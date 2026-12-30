@@ -37,3 +37,5 @@ Drawn by us in Campus CAD 1.2a (digital workshop, Bochum; Spanish translation cr
 The .PLT and .PLO have no picture: the editor does not open them. They are complete: HATCH.PLT holds the 4 edges and 8 hatch strokes of the visible layer, HATCH.PLO draws the same 12 lines and ends with "SP 0;PU0,0;".
 
 TOLB, ERA0 and ERA1 were each loaded twice more in a freshly started program and open correctly. All .CAD pictures are of the file opened again after a restart. Drawings made after "Ficha > New" have pen 1, those made after a fresh start pen 3.
+
+- `GUITARRA.CAD` (picture `GUITARRA.png`, opened again after a restart): a guitar top drawn for the film. A2 lying down (594 x 420), scale 1:1, zero at 70,210. Dash-dot centre line; outline of five arcs on each side (chain, then mirrored); neck box in short dashes; sound hole r 45 with rings r 50 and r 62; 36 dots of r 4 at r 56, 10 degrees apart (all circles stored as arcs of 360 degrees); bridge 30 x 160 hatched every 5 mm, its outline on hidden layer 0; saddle 80 long; two point-to-point dimensions reading 310.0 and 440.0; text GUITARRA, 14 mm, pen 6. Campus CAD 1.2a.
