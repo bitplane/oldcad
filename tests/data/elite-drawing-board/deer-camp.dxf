@@ -1,0 +1,608 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$EXTMIN
+ 10
+0.173812
+ 20
+-8.718460
+ 30
+0.0
+  9
+$EXTMAX
+ 10
+5.736152
+ 20
+-0.415121
+ 30
+0.0
+  9
+$LIMMIN
+ 10
+0.000000
+ 20
+-69.444446
+  9
+$LIMMAX
+ 10
+69.444446
+ 20
+-0.000000
+  9
+$PEXTMIN
+ 10
+1.000000E+20
+ 20
+1.000000E+20
+ 30
+1.000000E+20
+  9
+$PEXTMAX
+ 10
+-1.000000E+20
+ 20
+-1.000000E+20
+ 30
+-1.000000E+20
+  9
+$PLIMMIN
+ 10
+0.173812
+ 20
+-8.718460
+  9
+$PLIMMAX
+ 10
+5.736152
+ 20
+-0.415121
+  9
+$LUNITS
+ 70
+2
+  9
+$MEASUREMENT
+ 70
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+  5
+1BC
+ 100
+AcDbSymbolTable
+ 70
+5
+  0
+LTYPE
+  5
+1BD
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbLinetypeTableRecord
+  2
+CONTINUOUS
+ 70
+0
+  3
+Solid line
+ 72
+65
+ 73
+0
+ 40
+0.000000
+  0
+LTYPE
+  5
+1BE
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbLinetypeTableRecord
+  2
+MD_DASH
+ 70
+0
+  3
+MetaDraw dash line
+ 72
+65
+ 73
+2
+ 40
+0.278117
+ 49
+0.222494
+ 49
+-0.055623
+  0
+LTYPE
+  5
+1BF
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbLinetypeTableRecord
+  2
+MD_DOT
+ 70
+0
+  3
+MetaDraw dot line
+ 72
+65
+ 73
+2
+ 40
+0.083435
+ 49
+0.027812
+ 49
+-0.055623
+  0
+LTYPE
+  5
+1C0
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbLinetypeTableRecord
+  2
+MD_DASH_DOT
+ 70
+0
+  3
+MetaDraw dash-dot line
+ 72
+65
+ 73
+4
+ 40
+0.361552
+ 49
+0.222494
+ 49
+-0.055623
+ 49
+0.027812
+ 49
+-0.055623
+  0
+LTYPE
+  5
+1C1
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbLinetypeTableRecord
+  2
+MD_DASH_DOT_DOT
+ 70
+0
+  3
+MetaDraw dash-dot-dot line
+ 72
+65
+ 73
+6
+ 40
+0.444987
+ 49
+0.222494
+ 49
+-0.055623
+ 49
+0.027812
+ 49
+-0.055623
+ 49
+0.027812
+ 49
+-0.055623
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+1C2
+ 100
+AcDbSymbolTable
+ 70
+18
+  0
+LAYER
+  5
+1C3
+  2
+0
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C4
+  2
+MD_CONTAINER1
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C5
+  2
+MD_CONTAINER2
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C6
+  2
+MD_CONTAINER3
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C7
+  2
+MD_CONTAINER4
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C8
+  2
+MD_CONTAINER5
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1C9
+  2
+MD_CONTAINER6
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CA
+  2
+MD_CONTAINER7
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CB
+  2
+MD_CONTAINER8
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CC
+  2
+MD_CONTAINER9
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CD
+  2
+MD_CONTAINER10
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CE
+  2
+MD_CONTAINER11
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1CF
+  2
+MD_CONTAINER12
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1D0
+  2
+MD_CONTAINER13
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1D1
+  2
+MD_CONTAINER14
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1D2
+  2
+MD_CONTAINER15
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1D3
+  2
+MD_CONTAINER16
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+1D4
+  2
+MD_CONTAINER17
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+1D5
+ 100
+AcDbSymbolTable
+ 70
+3
+  0
+APPID
+  5
+1D6
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAGDEFAULT
+ 70
+0
+  0
+APPID
+  5
+1D7
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG9
+ 70
+0
+  0
+APPID
+  5
+1D8
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG8
+ 70
+0
+  0
+APPID
+  5
+1D9
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG7
+ 70
+0
+  0
+APPID
+  5
+1DA
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG6
+ 70
+0
+  0
+APPID
+  5
+1DB
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG5
+ 70
+0
+  0
+APPID
+  5
+1DC
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG4
+ 70
+0
+  0
+APPID
+  5
+1DD
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG3
+ 70
+0
+  0
+APPID
+  5
+1DE
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG2
+ 70
+0
+  0
+APPID
+  5
+1DF
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG1
+ 70
+0
+  0
+APPID
+  5
+1E0
+ 100
+AcDbSymbolTableRecord
+ 100
+AcDbRegAppTableRecord
+  2
+DXFTAG0
+ 70
+0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+ENDSEC
+  0
+EOF

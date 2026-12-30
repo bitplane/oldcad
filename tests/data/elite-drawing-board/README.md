@@ -30,3 +30,7 @@ Most drawings have `.dbp` (own format), `.wmf`, `.emf`, `.mdp` (MetaDraw). The b
 `line.dxf`, `all.dxf` (AutoCAD 14), `all-r10.dxf` (AutoCAD 10) and `imported-dxf-export.dxf` have an empty ENTITIES section. So did every single shape above, and `all` with everything selected. Only `hand-written-input.dxf` has entities, and the program did not write it.
 
 `line.bmp.gz`: the line drawing exported by the program as BMP, compressed by us with gzip.
+
+- `deer-camp.dbp` (made for the film in Drawing Board 6.01.195, by Elite Software Development): the supplied 11 x 17 sheet with border and empty title box, 1/4" = 1 ft. A 40 x 18 ft camp: gray and white rectangles for the walls and two rooms, three door openings (two with a line and an arc for the swing), dimension lines 40'-0" and 18'-0", eight Twin Bed catalog pictures 3 ft 3 in wide, a Boiler and a 4' Round Table & Chairs from the catalogs, and aqua supply ducts on the layer Supply Ductwork: a main duct in two widths, four grouped branches with outlets and one end outlet. No text of our own. Picture, reopened after a restart: `pictures/deer-camp.png`.
+- `deer-camp.wmf`, `deer-camp.emf`: the same drawing from File > Export.
+- `deer-camp.dxf`: the same drawing exported as DXF (AutoCAD 14). It has no objects in its ENTITIES section, as other DXF exports from this program.
