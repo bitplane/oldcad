@@ -16,3 +16,4 @@ Each file is 194 bytes and carries the same internal `BCAD V1.2` header. Coordin
 - Measurement, text and settings includes a scale-only pair, dimensions, text and `BCAD.PAR`.
 - Range and Work includes grouped geometry, symbol placement, a macro, a parts list and a vector font.
 - File output uses one drawing to compare picture, plotter, printer and GEM metafile output.
+- Butter print is the drawing made in the film, with its saved picture.
