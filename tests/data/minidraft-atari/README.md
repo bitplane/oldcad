@@ -30,3 +30,13 @@ Made in MiniDraft 1.10 (header `MiniDraft v1.10 Aug 1992 J. Taylor`). Each `NAME
 | door.blk | block saved from the drawing above: a marked area that had been cut |
 | linebox.dbd | one line and one 120x80 box (first save test; no picture here, see ../try/) |
 | linebox.blk | the same line and box as a block |
+
+## The smokehouse from the film
+
+| File | Contents |
+|---|---|
+| smokehouse.dbd | a smokehouse front, one unit = one inch, zero at the wall's lower left corner (file (1268,1130)): brick box 96x84 and gable polygon, width-5 polyline roof and ground line, a 30x72 door from the Architectural library (boxes and a circle), two hinge polygons (the second a pasted copy), a hexagon vent, two 8x6 boxes, three ellipses, three lines with arrows at both ends, six vector texts: `8 FT`, `7 FT` and `10 FT` (90 degrees), `SMOKEHOUSE`, `FRONT` (filled font), `400 BRICK`. As saved in the film; `smokehouse-reopened.png` is it loaded again and shown at 2:1 |
+| smokehouse.blk | the same, all marked, copied and saved with Block Save |
+| smokehouse-24pin.prn | File > Hardcopy of the same, default settings (24 pin, 1:2, landscape): Epson graphics data as sent to the printer |
+
+CADja ASCII export is disabled in the unregistered version.
