@@ -140,6 +140,9 @@ Each folder has its own README, with what is in every file:
 - `cadja-atari`: hand-written `.ASC` drawings, each loaded in CADja
 - `cad-professional-atari`: drawings (`.CAD`) from CAD project 1.3
 - `perspektive-pd-atari`: 3D models (`.PER`, `.CAD`, `.AOB`) for Perspektive
+- `macdraft-1`: 33 drawings from MacDraft 1.2b for the Macintosh, among them a parade wagon to scale: lines, arcs,
+  polygons, text, dimensions, fills, scales. `.bin` is MacBinary; one PICT export each of a box and the
+  wagon.
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63

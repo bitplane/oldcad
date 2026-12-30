@@ -182,6 +182,7 @@ There are also manuals for these programs:
 - [CADja 1.2 demo](https://bitplane.net/dev/python/oldcad/cadja-atari.html), Atari ST
 - [CAD project 1.3 demo](https://bitplane.net/dev/python/oldcad/cad-professional-atari.html), Atari ST. [Film](https://youtu.be/dMOMII_FPAM): a ferry landing marker
 - [Perspektive 1.1](https://bitplane.net/dev/python/oldcad/perspektive-pd-atari.html), Atari ST. [Film](https://youtu.be/elNIC-aJpMI): a barn that doesn't hide the henhouse
+- [MacDraft 1.2b](https://bitplane.net/dev/python/oldcad/macdraft-1.html), Classic Mac
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
