@@ -33,3 +33,9 @@ These four were saved without being viewed first, so the stored screen points eq
 | outline.d64 | `AB@@@@@@.FIG`, `ES1@@@@@.SCR`: outline-one-slice.fig and outline.scr |
 
 Every loose file is byte for byte the file on its image.
+
+## The film's wedding cake
+- `bake.fig`: one figure, 12 sides, 6 slices, three tiers. Z of the slices 0, 24, 24, 48, 48, 72. Bottom ring x 87..152, y 64..131; middle
+  x 96..143, y 74..122; top x 103..136, y 82..116. Picture after loading it in a freshly started CAD 64 and viewing it (default view, so
+  hidden lines shown): `bake-reopened.png`.
+- `bake.scr`: the screen, with the cake view and the SAVE menu panel as they stood, saved in that freshly started session; loaded back: `bake-scr-reopened.png`.
