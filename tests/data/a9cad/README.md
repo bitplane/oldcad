@@ -38,3 +38,5 @@ Drawn by us in A9CAD 2.2.1. Each name is there as `.dwg` and `.dxf`, both AC1015
 | dim-angular | vertex (0,0), ends (4,0) and (4,3), position (3,1) |
 | dim-diameter | circle (2,2) r 1 and a diameter dimension picked at (3,2) |
 | dim-radial | circle (2,2) r 1 and a radius dimension picked at (3,2) |
+
+The bell rope guide plate is the dimensioned drawing made for the A9CAD film. It has DWG, DXF, and EMF versions with reopened views.
