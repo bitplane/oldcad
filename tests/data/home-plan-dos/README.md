@@ -24,3 +24,4 @@ All USA mode, size 53' x 39' unless said. Positions in screen pixels (1 px = 1 i
 | size2 | 8 ft line in the next plan size up (header byte 0 = 12, 2 inches a pixel, so 16 ft) |
 | two / tworev | a line and a small rectangle / the same after Reverse Vertical |
 | room | the guide's first plan: 16 x 12 ft double wall, door, sofa, LIVING ROOM, 16 ft dimension |
+| scow | the film's drawing: a house on a river scow. Heavy-line hull 35 x 16 ft with an arc bow, double-wall house 27 x 11 ft, inside wall, two doors, two heavy-line windows (the second a clone), nine figures (bathtub, commode, bath sink, bed, dining set, wood stove, refrigerator, kitchen sink, cook top), deck framed at 16 in, dimensions 39 ft, 27 ft and 2 ft 6 in twice, text SCOW HOUSE. A first wood stove was placed and undone before saving |
