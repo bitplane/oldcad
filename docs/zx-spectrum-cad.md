@@ -4,6 +4,8 @@ Spectrum C.A.D. is a small 3D wireframe drawing program on cassette, by G. Leusc
 
 The program has no help screen. Its prompts are partly German.
 
+There's a [film of drawing a dog house](https://youtu.be/iXzYhsSw44g) in it.
+
 ## Starting it
 
 On a real 48K Spectrum, or an emulator such as Fuse set to "Spectrum 48K", insert the tape and type `LOAD ""` (on the Spectrum keyboard: J, then Symbol Shift+P twice, then ENTER). The tape holds a BASIC loader `CAD`, two code files with the graphics and the program, and a small drawing `demo`. It shows `bitte warten...` ("please wait") while loading, then opens the editor with the demo, a box.

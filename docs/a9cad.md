@@ -2,6 +2,8 @@
 
 A9CAD is a small two-dimensional drafting program from A9Tech Inc. (copyright 2004), given away as freeware. It looks and works much like a very reduced AutoCAD: you draw with menu items or toolbar icons, answer prompts in a command window, and save AutoCAD 2000 DWG or DXF files. The installer is `A9CADV2Setup.exe`.
 
+There's a [film of drawing a bell rope guide plate](https://youtu.be/w0FYAwuII8s) in it.
+
 ## Running it
 
 - It was made for Windows 98, Me, 2000 and XP.

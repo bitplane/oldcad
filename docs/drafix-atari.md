@@ -9,6 +9,8 @@ Ian Chadwick reviewed the Atari version in ST-Log issue 30, April 1989. The prog
 printed manuals: an introduction and installation guide, *Getting Started*, and a *Technical Reference
 Guide*.
 
+There's a [film of drawing a chain guard for a delivery bicycle](https://youtu.be/d8RnEPWeYrs) in it.
+
 ## Read this first
 
 - **The mouse has three actions:** left button, right button, and **both buttons together**. The

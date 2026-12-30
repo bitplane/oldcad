@@ -2,6 +2,8 @@
 
 Home Design 3D draws house plans in two dimensions, up to three floors, and lets you walk through them in three dimensions. It was made by RiverSoft of Leavenworth, Kansas. Its help file calls it **Expert Home Design 3D** and describes the full version. This page is about the **Evaluation Version 2.0**.
 
+There's a [film of drawing a bicycle repair shed](https://youtu.be/kDZ46FX_F7I) in it.
+
 ## Read this first: the evaluation keeps nothing
 
 Save, Save As, Print, Costing, Cut, Copy, Paste From and the Window and Door tools answer:

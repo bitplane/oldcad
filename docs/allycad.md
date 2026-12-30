@@ -2,6 +2,8 @@
 
 AllyCAD is a 2D drafting program from South Africa, used for civil, survey, architectural and mechanical drawings. This guide covers **AllyCAD 2D Production Draughting, Version 3.60 (Build 3), 04/01/2008, Copyright 1999-2007 Knowledge Base Software**, in its free edition (installer `ACF36_Setup.exe`).
 
+There's a [film of drawing a school bus loop](https://youtu.be/wwsrkT6UluU) in it.
+
 ## Read this first: the axes are a surveyor's axes
 
 Out of the box AllyCAD uses the South African **surveyor** coordinate system (southern hemisphere):

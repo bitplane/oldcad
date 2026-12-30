@@ -5,6 +5,8 @@ Technobox CAD4 bhv Edition is a two-dimensional CAD program from Technobox Softw
 program with a **German** interface and German help. This manual gives every menu and command its exact German
 name with the English meaning beside it.
 
+There's a [film of drawing a bell crank](https://youtu.be/wnuXq5DlXSs) in it.
+
 ## Read this first
 
 - **DXF export does not work in this edition.** `Datei > Speichern unter` with the Drawing Exchange Format

@@ -3,6 +3,8 @@
 Vectoria 3D is a small French wire-frame 3D modeller by Marc Merzoug ("M.M.C presente", "(c) 1987 Marc Merzoug Creation"). You build
 objects from points and edges in three flat views and see them in a fourth, three-dimensional view. All its words are French.
 
+There's a [film of drawing a birdbath for a potter](https://youtu.be/qMlqejvaXns) in it.
+
 ## What you need and how to start
 - A CPC 6128 (128K), real or emulated.
 - A **CP/M Plus system disc** for the 6128. **It does not come with Vectoria 3D**: it is Amstrad's system disc, supplied with the computer. The

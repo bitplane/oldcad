@@ -11,6 +11,8 @@ Antic Publishing". There is no help inside the program.
 Contents: starting; the screen and the mouse; a first model; menus; primitives; the template editor; Spin; Extrude; the 3D path editor; the
 twist graph; Sectional; the 3D editor; files; limits, messages and traps.
 
+There's a [film of drawing a teal decoy](https://youtu.be/Pwd0X7CV7VA) in it.
+
 ## Starting
 
 The program is `CSCULPT.PRG`, with `CSCULPT1.RSC` and `CSCULPT2.RSC` in the same folder. Run it from that folder. It needs high resolution

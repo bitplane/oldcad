@@ -2,6 +2,8 @@
 
 Cad Master is a drawing program for the Texas Instruments TI-99/4A by John Miller, released as freeware and distributed by Tigercub Software. You draw on one 256 × 192 screen with the keyboard: freehand lines, straight lines, circles, filled boxes and text, with a printer scale and a distance readout. It is a dot drawing program: what you save is the picture, not a list of lines and circles.
 
+There's a [film of drawing a ride-on engine drawn around old wheels](https://youtu.be/bCLJU4jujSQ) in it.
+
 ## What you need
 
 - A TI-99/4A with 32K memory expansion and a disk drive.

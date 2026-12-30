@@ -4,6 +4,8 @@ Fast Plans is a shareware program for drawing house floor plans, by Black Mounta
 
 This page covers the whole program as version 6.1. Everything about the unregistered **demo** applies to the demo only. The author's price for the full program was US$63 (A$89).
 
+There's a [film of drawing a bunkhouse for sheep shearers](https://youtu.be/feBHD5Kt68Y) in it.
+
 ## The demo: what is limited and refused
 
 At **File > New** a box headed "DEMO" says: "This programme is for DEMONSTRATION ONLY / Some functions are disabled, others have limits on usage". Where the registered program shows the buyer's name, the demo shows "DEMONSTRATION ONLY". No time limit or run counter showed up, and no key is asked for.

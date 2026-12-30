@@ -4,6 +4,8 @@ CAD 3D ("CAD-3D, diseño gráfico asistido por ordenador") is a Spanish wire-fra
 
 The program is in Spanish. Names below are as shown, with the English meaning. "Manual" means the program's printed Spanish manual (a scan is on CPCWiki, page "CAD 3D").
 
+There's a [film of drawing a chapel steeple](https://youtu.be/cootFMaUyJ4) in it.
+
 ## Starting it
 
 On a CPC 6128, 664 or 464 with a disk drive, type:

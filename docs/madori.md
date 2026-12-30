@@ -4,6 +4,8 @@ Madori Windows is a Japanese floor-plan sketcher. You do not draw lines: you pic
 
 The title bar reads `まどりWindows Ver.1.42`. After you open a file it reads `まどりWindows Ver.1.41 ： c:\NAME.MDW(comment)`.
 
+There's a [film of drawing a little one-floor house](https://youtu.be/tQVLnXcWNJg) in it.
+
 ## What you need
 
 - The program folder: `mdrwin.exe`, many `*_20.bmp` part pictures, `PH*.BMP` photographs, sample plans `spl000.mdw`–`spl037.mdw`, help files (`mdrw.hlv`, `roomsel.hlv`, `sw.HLV`, read by `vbhelp.exe`).

@@ -11,6 +11,8 @@ This page covers **version 5.0.34** (April 14, 2006) and the older **version 4.0
 14, 2001), both as the **Limited Version**, which anyone can install, and says what the help
 says about the paid editions.
 
+There's a [film of drawing a recital skirt for an organist](https://youtu.be/xSk4BXISQjk) in it.
+
 ## Read this first
 
 - **The Limited Version won't keep your work.** It draws a preview for any measurements, but

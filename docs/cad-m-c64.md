@@ -2,6 +2,8 @@
 
 CAD-M is a 3D wireframe design program for the Commodore 64. You build an object out of flat polygons in a cube of space (the "world box"), turn it and look at it from any side, and save it to disk. It was written by Mike Milroy and published on *Loadstar* #64 ((C) 1989 Mike Milroy). Its loader calls itself "cad-m v.2". Its own manual calls it Computer Assisted Design and speaks of "about 80 commands" in four menus.
 
+There's a [film of drawing a water tank on legs](https://youtu.be/78gudwnDNbA) in it.
+
 ## Starting it
 
 The disk side that carries CAD-M needs these files: `cad boot`, `co2r`, `co2z`, `co2p` (the program), `cad-m.docs` (the manual), `enhanced demo` and `ol2z 3d` (a demonstration), and some sample drawings (`house`, `jet`, `spider`, `butterfly`, `king rat`, `cad-m logo`, `cad frame`, `cad frame 2`).

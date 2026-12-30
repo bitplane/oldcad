@@ -4,6 +4,8 @@ RoadEng is a set of Windows programs by Softree for designing low-volume and for
 model the ground, and lay a road over it with cross-sections and cut and fill quantities. This guide is about version
 3.138 (the makers: Softree Technical Systems Inc., West Vancouver, B.C.) used **without the hardware security key** (the "hardlock", a plug for the parallel port).
 
+There's a [film of drawing a culvert under a haul road](https://youtu.be/Ybb_LMH3Y6A) in it.
+
 ## The three programs
 
 | | Survey/Map (SURVEY.EXE) | Terrain (TERRAIN.EXE) | Location Design (LOCATION.EXE) |

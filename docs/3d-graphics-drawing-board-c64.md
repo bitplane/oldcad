@@ -13,6 +13,8 @@ noted. Words in `code type` are what the program shows or what you type.
 
 The program has almost no words in it. You work it with picture icons and a joystick; the keyboard is for file names.
 
+There's a [film of drawing a roofed yard well](https://youtu.be/rRUQ2U9TUpE) in it.
+
 ## Starting
 
 You need a C64 with a 1541 disk drive (or an emulator) and a joystick. No key, password or serial number is asked for.

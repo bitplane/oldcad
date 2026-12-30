@@ -4,6 +4,8 @@ CAD 64 draws wire-frame 3D objects on the Commodore 64. You draw an outline, giv
 
 This guide describes a disk copy (a program called `cad 64` that loads a second file, `-cad 64`). It shows no title screen or version number. The original release is documented as a cassette and has not been compared with this copy. The disk carries no instructions for CAD 64 and no manual was found, so what follows comes from using the program, except where it says otherwise.
 
+There's a [film of drawing a wedding cake](https://youtu.be/w8S0a-mg4Ks) in it.
+
 ## Start
 
 - Joystick in **port 2**, then `LOAD"CAD 64",8,1` and `RUN`. It goes straight to the screen **CREATE FIGURE 1**, with the cursor at X 142, Y 085.

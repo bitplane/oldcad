@@ -6,6 +6,8 @@ It was made by INDI C.A. of Caracas and published in English by MichTron. Progra
 
 **The printed manual** (MichTron, 1987, 292 pages) can be found scanned at <https://www.atarimania.com/st/files/master_cad_michtron_manual.pdf>. The program's page there is <https://www.atarimania.com/games/atari-st-utilities-master-cad-27279>. This page describes version 1.00, disk files dated June 1988.
 
+There's a [film of drawing a ferry landing shelter](https://youtu.be/PBkhLtAL9qI) in it.
+
 ## What you need
 
 - An Atari ST with 1 MB of memory or more, monochrome or colour monitor. A second disk drive is recommended.

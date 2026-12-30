@@ -20,6 +20,8 @@ editions read each other's drawings.
 German names are given first, then French: **Sichern als** / **Sauve .DRA** (save). No printed manual
 is known. [ST-Computer reviewed the program in July 1988](https://stcarchiv.de/st-computer/1988/07/campus-draft).
 
+There's a [film of drawing a head gate hand wheel](https://youtu.be/3TcLZ8g6ku4) in it.
+
 ## Read this first
 
 - **The Undo key takes back everything the current tool has done**, not one step. Draw ten lines

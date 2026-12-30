@@ -4,6 +4,8 @@ Model Universe is a 3D wireframe editor and viewer for the Amstrad CPC. You buil
 space with x, y and z, then turn it and move it about on screen. It was published by Arnor Ltd. It has no built-in
 help; this page comes from using it, and from its BASIC loaders and on-screen texts.
 
+There's a [film of drawing a bandstand](https://youtu.be/Z8chuf-5hs4) in it.
+
 ## Starting
 Use a CPC 6128 (or an emulator of one, such as Caprice32), with side A of the disk in drive A.
 

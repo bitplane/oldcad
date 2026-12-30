@@ -15,6 +15,8 @@ import from or export to other programs' formats.
 Everything on screen is in German. This page gives the screen texts as they are, with
 English meanings.
 
+There's a [film of drawing a coffee line from house to barn](https://youtu.be/j62tr91a3MA) in it.
+
 ## Read this first
 
 - **There is no finished program on any magazine disk.** See [Building V4](#building-v4-from-the-four-issues).

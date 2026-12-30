@@ -5,6 +5,8 @@ knitting instructions for each (stitches to cast on, rows to work, increases and
 Database Publications in 1987; the title screen says "by Kendall Down". There is no help screen; what is said here comes from the
 program's own BASIC listing and from running it.
 
+There's a [film of drawing a raglan work sweater](https://youtu.be/wYaI2kAQ80o) in it.
+
 ## What you need and how to start
 
 A BBC Micro Model B with a disc drive and the program disc. In an emulator (b-em, for example) pick a BBC B with a DFS disc interface

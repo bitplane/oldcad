@@ -4,6 +4,8 @@ Sierra LandDesigner 3D (also sold as Sierra Custom LandDesigner 3D) is a garden 
 
 Where this guide says, the fact comes from the program's own help file (`SIERRA3DL.HLP`), its printed-manual PDF (`Manual.pdf` on disc 1) or text on its screens, and may behave differently in practice. Everything else describes what the program does when run.
 
+There's a [film of drawing a nursery yard](https://youtu.be/GDJhCcw0s-Q) in it.
+
 ## Getting it running
 
 - **Use a real Windows 98, for example in an emulator.** Under Wine 11 the program starts and saves, but the Start/Site/Design/Finish tabs and the object toolbar along the bottom are not drawn, so you cannot design anything.

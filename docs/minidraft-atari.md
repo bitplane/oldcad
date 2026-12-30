@@ -4,6 +4,8 @@ MiniDraft is a small 2D drafting program for the Atari ST, written in assembler 
 
 This guide describes the freely passed-on version, which the manual calls the "PD version". Some functions are switched off in it: see [What the unregistered version refuses](#what-the-unregistered-version-refuses).
 
+There's a [film of drawing a brick smokehouse front](https://youtu.be/tVHOCoH9RTU) in it.
+
 ## Getting it running
 
 The distribution holds:

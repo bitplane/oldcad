@@ -10,6 +10,8 @@ drawing is a screen image. There is no DXF or plotter export.
 
 The program's own short manual is the text file `READ_ME.NOW` beside it.
 
+There's a [film of drawing a brick orchard wall with an arched door](https://youtu.be/MuRZb3FgsV8) in it.
+
 ## If it stops with "Error # -033": repair the disk image
 
 The preserved disk image `Floppyshop Art 3486 (19xx)(Floppyshop).st` does not run as it is. It starts to

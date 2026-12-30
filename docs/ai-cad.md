@@ -6,6 +6,8 @@ Its author, as the manual signs it, is **妹尾 氏房** (NIFTY-Serve QZB13524).
 
 In this page, "**manual**" means the fact comes from `ai.doc`, and "**program text**" means it is taken from the messages and labels inside the program. Everything else is how the program behaves.
 
+There's a [film of drawing an old mill ring](https://youtu.be/WPqykDoY0tM) in it.
+
 ## Contents of the program
 | File | What it is |
 |---|---|

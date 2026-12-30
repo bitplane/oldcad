@@ -13,6 +13,8 @@ program. The demo that Cochenille gave away is the same program with saving, pri
 other things switched off (see [The demo](#the-demo)). Its built-in help calls itself the help
 for "Garment Designer 2.0".
 
+There's a [film of drawing a pullover for a seed store](https://youtu.be/R2mPJ_7P6FQ) in it.
+
 ## Read this first
 
 - **The demo cannot save or print a pattern.** Closing a drawing loses it, without a question.

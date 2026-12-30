@@ -2,6 +2,8 @@
 
 Home Plan is a small floor-plan drawing program for MS-DOS by Chuck Herndon (Home Plan Software, Mountain Ranch, California), written in Borland Pascal and sold as shareware. It draws lines, walls, rectangles with studs or joists, circles, arcs, doors, dimensions, text and ready-made furniture, and prints on dot-matrix and HP LaserJet / DeskJet printers. Its Windows successor is Home Plan Pro.
 
+There's a [film of drawing a new house for an old river scow](https://youtu.be/tZpPrT0dkaE) in it.
+
 ## Starting it
 
 The download is `HOME31.EXE`, a self-extracting archive. Put it in an empty directory, run `HOME31`, answer `y` to `Continue? [Y/N]`, then start the program with:

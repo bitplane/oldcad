@@ -7,6 +7,8 @@ and can save the object, the settings, the picture or an animation.
 
 The printed manual is not on the disks. The ReadMe on disk 1 lists corrections to it.
 
+There's a [film of drawing a concrete flower urn](https://youtu.be/upxJvNvE5YE) in it.
+
 ## Starting it
 
 - Disk 1 is the program and its shape library. Disk 2 holds example scripts, stills, videos, fonts and tools.

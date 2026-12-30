@@ -3,6 +3,8 @@
 C.A.O. ("computer-aided design" in French) is a 3D wireframe drawing program. You make **nodes** (points with X, Y, Z), join them
 with links, and look at the result from the front, side, top or in perspective. It is driven by typed three-letter commands.
 
+There's a [film of drawing a covered firewood rack](https://youtu.be/LYzmtU84ots) in it.
+
 ## Starting it
 
 It was sold on cassette in two versions: **Mode 1** (four colours, side A) and **Mode 2** (80-column, two colours, side B). On the

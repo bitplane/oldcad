@@ -2,6 +2,8 @@
 
 Interiors furnishes one room at a time. You set the room's size (or draw its outline), drop ready-made furniture into it from above, look at it from each of the four sides, and then add your own colour and drawing with the "finishing tools". It is by Rodger Smith, published by Abracadata, Ltd.; the About box says Version 1.2, copyright 1988, and the program file is dated February 1989. Its sister programs are Design Your Own Home: Architecture and Landscape.
 
+There's a [film of drawing a parlor for a grand piano](https://youtu.be/Kwhx_ZEHl7o) in it.
+
 ## What you need
 - An Apple IIGS with at least 1 MB of memory ("A 1mb+ system is needed", says the program), and a mouse.
 - Two 800K disks: `DYOH.INTERIORS` (the program, GS/OS and the furniture) and `INTERIORS.DATA` (ready-made rooms). The program disk boots by itself.

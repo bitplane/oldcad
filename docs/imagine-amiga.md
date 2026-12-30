@@ -10,6 +10,8 @@ This page covers every editor, menu and command, the files it reads and writes, 
 5 Detail Editor · 6 Attributes, textures and brushes · 7 Stage Editor · 8 Action Editor · 9 Forms Editor · 10 Cycle Editor ·
 11 Spline Editor · 12 Preferences and settings · 13 Files · 14 Traps and messages
 
+There's a [film of drawing a pie-contest trophy](https://youtu.be/PEqngKi9T38) in it.
+
 ## 1. Running it today
 
 Imagine 4.0 came on three disks as an NTSC set. The version that needs a maths coprocessor is `Imagine.fp`.

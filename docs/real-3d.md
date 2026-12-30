@@ -2,6 +2,8 @@
 
 Real 3D is a 3D modeller and ray tracer from Realsoft of Finland. You build a scene from solid primitives, combine them with Boolean operations, give them colours and materials, place lamps, set the camera and render. This page is about the free demo, which calls itself `Real 3D 1.3 demo version / for free non-commercial distribution / © 1990 Realsoft, Finland` (title bar `v.1.3`). Downloads of it have been labelled "Real 3D v2.47"; that is wrong.
 
+There's a [film of drawing a wooden toy engine](https://youtu.be/JFux131pXfs) in it.
+
 ## Read this first: the demo cannot save your work
 
 - `Projects > Objects > Save`, `Projects > Animation > Save` and `Projects > Materials > Save` highlight and then **do nothing**: no requester, no message, no file.

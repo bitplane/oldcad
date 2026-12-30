@@ -12,6 +12,8 @@ This page covers version 1.0 (the program file is marked 1.00). The program's ow
 `WildThingsHelp.pdf` (14 pages) and `WildThingsSewingHelp.pdf` (26 pages of sewing
 instructions).
 
+There's a [film of drawing a clothesline apron with a bellows pocket](https://youtu.be/1v2yV8_HHHs) in it.
+
 ## Read this first
 
 - **There is no Save or Open.** Patterns and embroidery plans can only be printed.

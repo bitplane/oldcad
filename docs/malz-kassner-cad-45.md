@@ -4,6 +4,8 @@ Malz++Kassner CAD is a 2D drawing and drafting program for 32-bit Windows, made 
 
 The help file describes commands the Economy edition does not have; see [What Economy lacks](#what-economy-lacks).
 
+There's a [film of drawing a branding iron for apple crates](https://youtu.be/raW9QM3P7DI) in it.
+
 ## Running it today
 
 It runs under Wine (tested: Wine 11, 32-bit program).

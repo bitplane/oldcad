@@ -4,6 +4,8 @@ Technobox Drafter light 2.0 is a two-dimensional technical drawing program for t
 
 The disk has no manual and no help file, only a short introduction, `README.TXT`. The introduction speaks of a full product with a thick manual, sold for DM 798, and says that the Drafter can also read drawings of Campus Draft, Campus CAD and TechnoboxCAD/1.
 
+There's a [film of drawing a meat chopper plate](https://youtu.be/oAyLftnkKdg) in it.
+
 ## Running it today
 
 In the Hatari emulator: a plain ST with a **monochrome** monitor and 4 MB of memory; the EmuTOS 1.4 system image works. Put the program's folder on a GEMDOS hard disk (a folder of the host that Hatari shows as `C:`) and start `TBDRAFT\TBDRAFT.PRG`. In another resolution the program's text is `Diese Bildschirmauflösung wird nicht unterstützt!` (this screen resolution is not supported).

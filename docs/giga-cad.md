@@ -4,6 +4,8 @@ Giga-CAD is a German 3D modelling and rendering program for the Commodore 64 by 
 
 The program's manual is the magazine article "Auf zu neuen Grafikdimensionen mit Giga-CAD" (64'er Sonderheft 6/86, online at <https://www.64er-magazin.de/SH8606/gigacad.html>).
 
+There's a [film of drawing a rain-gauge funnel](https://youtu.be/glrmtEqBr3U) in it.
+
 ## What you need and how to start it
 
 - A C64 with a 1541 disk drive, a **joystick in port 2**, and the program disk. A spare formatted disk for films.

@@ -9,6 +9,8 @@ resize the quilt.
 This page is about the **demo**, a single file called `pcqwin.exe` (about 2 MB). Its start screen
 says "updated July 1997", the About box says version 1.0, copyright 1987-1996.
 
+There's a [film of drawing a wall quilt with nine apples](https://youtu.be/CunadqPTWTs) in it.
+
 ## Read this first
 
 - **The demo cannot save anything.** All the Save commands are grey. Whatever you design is gone

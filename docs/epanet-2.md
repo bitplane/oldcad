@@ -12,6 +12,8 @@ free lines, circles or dimensions, and every line is a pipe, pump or valve betwe
 
 This page is mostly about the Windows interface.
 
+There's a [film of drawing a farm's water pipes](https://youtu.be/z13M36YOmKA) in it.
+
 ## Getting it
 
 The installer, `en2setup_0.exe` (about 1.5 MB), was on the EPA's site and is kept in the

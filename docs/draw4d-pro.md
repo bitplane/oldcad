@@ -8,6 +8,8 @@ them into lights, let them travel along paths, and render still pictures or anim
 The program has no built-in help. A printed manual existed: the hard disk install script on
 disk 1 mentions one.
 
+There's a [film of drawing a toy train engine](https://youtu.be/hDO8zuYdZBo) in it.
+
 ## Read this first
 
 - **Right-click every icon.** The left button uses a tool, the right button opens its

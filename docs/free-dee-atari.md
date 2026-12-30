@@ -2,6 +2,8 @@
 
 Free_Dee draws three-dimensional wire-frame models: straight lines between points in space. You draw on one flat plane at a time (from above, from the front or from the side), move to another depth or height, and draw on. A perspective view shows the result. It was written by Matthew Carey (Space Studios, Norfolk House, Deptford, London SE8). Its About box grants anybody a free licence to copy and use it; it may be given away but not sold for profit.
 
+There's a [film of drawing a winding stair for a choir loft](https://youtu.be/HfGtz-zzwpw) in it.
+
 ## Running it
 
 The program is `FREEDEE.PRG`. Keep `FREEDEE.RSC` and the `.HLP` files in the same folder. It is a GEM program for high resolution (monochrome); its own message says it "doesn't work well in low resolution as the menus get messed up".

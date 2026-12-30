@@ -4,6 +4,8 @@ Inquire Design is a 3D polygon-mesh modeller from Inquire GmbH / Inquire Softwar
 
 The About box reads "Inquire Design v2.0.4.0, Copyright '97 - '99 Inquire Software Technologies AG". The download is labelled 2.05 and the installer says 2.0.
 
+There's a [film of drawing a gatepost knob](https://youtu.be/4E3dA93cHPs) in it.
+
 ## Contents
 
 Getting it running · The screen · A first project · Looking at the model · Selecting · Project menu · Edit menu · Tools menu · Extrusion · Feature lines · Reshaping and combining tools · Display, Viewing, Windows and Help menus · Files, import and export · Settings · Traps

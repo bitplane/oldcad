@@ -11,6 +11,8 @@ no export to other drawing formats.
 
 The screen measurements here are for Windows 3.1 at 800 x 600 with 16 colours.
 
+There's a [film of drawing a pinwheel lap quilt](https://youtu.be/G0dsXNnV9A4) in it.
+
 ## Read this first
 
 - **Save with File > Save Project before you leave.** In a drawing you started since the program

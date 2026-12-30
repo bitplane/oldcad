@@ -4,6 +4,8 @@ The CAD System is a drawing program for the Commodore 64 by Stephen P. Nye, writ
 
 The program's own manual is the text file `caddoc3.txt` on the program disk ("Documentation for The CAD System, Version 3.0"). A faster rewrite of the program, FastCAD by Brian Eddy, is described near the end.
 
+There's a [film of drawing a barn light switched from two doors](https://youtu.be/jWBin06OFBA) in it.
+
 ## Contents
 
 1. What you need, and starting

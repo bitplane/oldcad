@@ -10,6 +10,8 @@ VRML 2, 3DS, BMP and JPEG, and loads DXF, VRML and 3DS.
 
 Positions are in Easymodel's own units: the `x:` `y:` readout on the toolbox.
 
+There's a [film of drawing a ring stacking toy](https://youtu.be/B9t4HXKaBdk) in it.
+
 ## Read this first
 
 - **File > New wipes the scene at once, without asking.** Save first.

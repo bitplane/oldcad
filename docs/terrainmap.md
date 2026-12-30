@@ -13,6 +13,8 @@ The About box says *TerrainMap 2.0, October 1, 1996*; the files in the download 
 files. **It cannot export to text** in the shareware version, and some analyses stop at their
 dialog.
 
+There's a [film of drawing a stock tank site on a knoll](https://youtu.be/Cbe8cyqOkgM) in it.
+
 ## Read this first
 
 - **Type the file extension yourself.** The Save boxes do not add one. If you type `HILL` for

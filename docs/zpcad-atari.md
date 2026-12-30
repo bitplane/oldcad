@@ -4,6 +4,8 @@ ZPCAD is a 2D drawing program for the Atari ST with a high-resolution monochrome
 
 It draws lines, points, circles, ellipses, arcs, text and hatching on 24 layers plus sub-drawings ("Details"). You work it in two ways at once: with a panel of picture buttons on the right, and by typing commands in a C-like language (called C--) on a command line at the bottom. Extra commands (dimensioning, mirroring, rotating, text frames and more) come in loadable command sets, and you can write your own.
 
+There's a [film of drawing a milk-pail yoke](https://youtu.be/frlETo4erTI) in it.
+
 ## Getting it running
 
 The program is distributed as public-domain disk 398 of an Atari ST PD series. On that disk `CAD.TOS` is a self-extracting LZH archive; `DOC_1.TOS` and `DOC_2.TOS` are archives of the same kind with the documentation (as TeX DVI files).

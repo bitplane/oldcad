@@ -4,6 +4,8 @@ LayOut draws plans of any space whose measurements you know (rooms, floor plans,
 
 This guide covers version 4.0 and says at the end how [3.0 differs](#version-30).
 
+There's a [film of drawing a farm shop plan and inventory](https://youtu.be/qeUZEzKBDf8) in it.
+
 ## Contents
 
 - [Starting it](#starting-it)

@@ -6,6 +6,8 @@ This guide covers the English Windows version with its default user interface. T
 
 Contents: 1 Running it today · 2 Evaluation mode · 3 The screen · 4 Giving commands · 5 Points and catching · 6 Selecting elements · 7 The view · 8 The menu bar · 9 Geometry · 10 Construction geometry · 11 Modify, delete, undo · 12 Hatching · 13 Dimensions · 14 Text, leaders, symbols, pictures · 15 Parts, layers and info texts · 16 Parametric, hidden lines, revision check · 17 Colours, line types, units, settings · 18 Files · 19 Printing and plotting · 20 Macros · 21 Worked example · 22 Traps and messages
 
+There's a [film of drawing a school bell clapper](https://youtu.be/THedYDqEh9Q) in it.
+
 ## 1 Running it today
 
 The program is a Windows application. It installs and runs under Wine 11 (64-bit prefix) as well as being made for the Windows of its day.

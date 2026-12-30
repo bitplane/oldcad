@@ -16,6 +16,8 @@ Where a statement rests only on the supplied documentation
 (`documentation.html`, `Outline Readme.txt`) or on text stored in the program,
 it says so.
 
+There's a [film of drawing a darning mushroom](https://youtu.be/wRPZPcYU43A) in it.
+
 ## Running it today
 
 - Unzip the whole package into a folder of its own and run `Ad3cad.exe` for

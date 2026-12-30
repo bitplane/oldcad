@@ -4,6 +4,8 @@ BeckerCAD ST is a 2D drafting program by Jürgen Meyer, published by Data Becker
 
 The commands below use the English US-1.29 labels. The startup, native file and plot sections give the tested differences between releases. Behaviors attributed to the Abacus manual come from its printed reference.
 
+There's a [film of drawing a butter print](https://youtu.be/2RXwYY3KIHI) in it.
+
 ## Start BeckerCAD
 
 Use ST High monochrome (640 × 400), a mouse and at least 1 MB of RAM. Both releases ran on a 4 MB ST in Hatari with EmuTOS 1.4. US-1.29 also opened a drawing in ST Medium (640 × 200, color). The program rejects ST Low. The disk readmes describe numeric keypad Enter as the 50/60 Hz toggle.

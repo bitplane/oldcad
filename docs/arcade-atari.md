@@ -5,6 +5,8 @@ It was written by M. Kemmer and F. Walter; IDL Software GmbH, Darmstadt, held th
 PD-Pool disk 2366. Its screens are in German. A paid "Profiversion" called BRCADE was offered with it, with built-in
 help and faster memory handling.
 
+There's a [film of drawing a shop wiring plan](https://youtu.be/WUtwMtxlCmM) in it.
+
 ## Running it
 
 - It needs the high resolution (640 × 400, monochrome); the program refuses other modes.

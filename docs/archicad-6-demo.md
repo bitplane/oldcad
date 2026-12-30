@@ -4,6 +4,8 @@ ArchiCAD is the architectural modelling program by Graphisoft. You draw walls, s
 
 Version 6.0 differs from 5.0 in its menus, several shortcut keys and tools, so a 5.0 manual will mislead you in places.
 
+There's a [film of drawing a honey house](https://youtu.be/ldXQEAFz848) in it.
+
 ## Read this first: what the demo refuses
 
 At start a window titled "Demo version" says:

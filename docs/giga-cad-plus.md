@@ -4,6 +4,8 @@ GIGA-CAD Plus is a German 3D design program for the Commodore 64 by Stefan Vilsm
 
 The full manual is Stefan Vilsmeier, *GIGA-CAD Plus auf dem C64/C128*, Markt & Technik 1986 (scan: <https://archive.org/details/giga-cad-plus-auf-dem-c-64-c-128>).
 
+There's a [film of drawing a water stand for an old dog](https://youtu.be/h5veHHZed-E) in it.
+
 ## What you need
 
 - A C64, or a C128 in C64 mode (see the `leser-info` file on the disk).

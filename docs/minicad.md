@@ -2,6 +2,8 @@
 
 MiniCAD 7 is a 2D drafting and 3D modelling program from Diehl Graphsoft, Inc. (the company later became Nemetschek North America and then Vectorworks, Inc.; MiniCAD was renamed VectorWorks). This manual describes the **Windows demo** given away on magazine cover discs. It has the full set of menus and tools, but it cannot save, export or print.
 
+There's a [film of drawing a school bus shelter](https://youtu.be/21stt6N_fxM) in it.
+
 ## Contents
 
 1. What the demo refuses

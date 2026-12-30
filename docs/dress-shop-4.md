@@ -17,6 +17,8 @@ full Dress Shop 4.0.)
 project file, and it doesn't remember garments, options or fabrics. **Printing pattern pieces
 needs a purchased authorization code.** Without one you can see every piece on screen.
 
+There's a [film of drawing a market-stall vest](https://youtu.be/qkjWH6YOMeU) in it.
+
 ## Read this first
 
 - **Press English before you press Save.** A set saved in centimetres comes back with the

@@ -6,6 +6,8 @@ scene, join or cut them, light them and view them shaded, in stereo or as record
 Exclusive Distribution by Antic Publishing" (Desk > About CAD-3D). It is part of the Cyber Studio family.
 It saves `.3D2` files.
 
+There's a [film of drawing a three-legged milking stool](https://youtu.be/cFfheUNaIVo) in it.
+
 ## What you need and how to start
 
 - `CAD3D2.PRG` and `CAD3D2.RSC` in one folder. Open `CAD3D2.PRG`.

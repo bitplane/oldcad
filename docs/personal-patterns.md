@@ -19,6 +19,8 @@ R3 112599"). It also covers the three related programs:
 This page describes the free demo versions. Where something belongs only to the full, paid
 program, it says "in the full program".
 
+There's a [film of drawing a potter's work blouse](https://youtu.be/bqVYsm2z4y4) in it.
+
 ## Read this first
 
 - **Type numbers as decimals.** The boxes take digits, a point and a minus sign. Spaces,

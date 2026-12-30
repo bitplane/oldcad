@@ -10,6 +10,8 @@ Woerden NL`. The demo was also circulated on the Floppyshop library disk "Produc
 This guide is about the **demo** version.
 The disk has no manual.
 
+There's a [film of drawing a three-step mounting block](https://youtu.be/wtEilvh5CJo) in it.
+
 ## What the demo refuses, and what it writes
 
 **The demo cannot save a drawing.** Plan on losing your drawing when you quit.

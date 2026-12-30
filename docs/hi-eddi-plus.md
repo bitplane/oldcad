@@ -7,6 +7,8 @@ German magazine 64'er). Its texts are German; the menu tablet's labels are mostl
 There is no menu bar. You move a crosshair, **press a letter to choose a tool**, and **fire** (RETURN or joystick button) to use
 it. SPACE shows a picture with all commands as fields you can fire on (the *menu tablet*).
 
+There's a [film of drawing a garden windmill](https://youtu.be/sP5XrWcpBWo) in it.
+
 ## Contents
 Starting · Controls · A first drawing · The menu tablet (every field) · Drawing tools · Blocks, stamps and sprites · Zoom ·
 Text and fonts · Colour · Picture memories · Steps and stored positions · Animation · Disk and files · Printing · Other programs

@@ -6,6 +6,8 @@ It is an unfinished beta, and the author says so. Several menu items answer "Not
 
 The program comes with an AmigaGuide file, `ageo-cad.guide` (written by Kamil Niecioruk from the author's notes). It describes a somewhat older version, so menu names differ a little.
 
+There's a [film of drawing a knob for a wind charger](https://youtu.be/_PgCzorsvKo) in it.
+
 ## Running it
 
 **What it needs**: AmigaOS 2.1 or later (3.0+ recommended), 2.5 MB of memory (4 MB or more for real use), and the fonts XEN and XHelvetica from the MagicWB package, which are not in the archive.

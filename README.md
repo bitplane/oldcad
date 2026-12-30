@@ -84,15 +84,15 @@ There are also manuals for these programs:
 - [Sheet Lightning](https://bitplane.net/dev/python/oldcad/sheet-lightning.html), DOS. [Film](https://youtu.be/8z6gSWg9zPo): a watering can for seedlings
 - [IBM CAD](https://bitplane.net/dev/python/oldcad/ibm-cad.html), DOS. [Film](https://youtu.be/QldLBY7S82o): a boot jack
 - [bCAD](https://bitplane.net/dev/python/oldcad/bcad.html), DOS. [Film](https://youtu.be/jcC37YW7pcA): a bracket to hang a ladder on
-- [VersaCAD Design 5.3](https://bitplane.net/dev/python/oldcad/versacad.html), DOS
-- [Professional Power CADD 6.5](https://bitplane.net/dev/python/oldcad/power-cadd.html), DOS
-- [Key CAD Complete 6.0](https://bitplane.net/dev/python/oldcad/keycad.html), DOS
-- [TerrainMap 2.0](https://bitplane.net/dev/python/oldcad/terrainmap.html), Windows 95
-- [MicroCAD 2.0](https://bitplane.net/dev/python/oldcad/micro-cad.html), DOS
-- [TurboDraw](https://bitplane.net/dev/python/oldcad/turbodraw.html), DOS
-- [LayOut 4.0](https://bitplane.net/dev/python/oldcad/layout-dos.html), DOS
-- [Home Plan 3.1](https://bitplane.net/dev/python/oldcad/home-plan-dos.html), DOS
-- [AI-CAD 1.13](https://bitplane.net/dev/python/oldcad/ai-cad.html), PC-98 DOS
+- [VersaCAD Design 5.3](https://bitplane.net/dev/python/oldcad/versacad.html), DOS. [Film](https://youtu.be/dfVsVktoopc): a face board for an old shop clock
+- [Professional Power CADD 6.5](https://bitplane.net/dev/python/oldcad/power-cadd.html), DOS. [Film](https://youtu.be/e8MRYUYtOQk): a hand wheel for an irrigation headgate
+- [Key CAD Complete 6.0](https://bitplane.net/dev/python/oldcad/keycad.html), DOS. [Film](https://youtu.be/5WxAqhi_GxQ): a sundial plate
+- [TerrainMap 2.0](https://bitplane.net/dev/python/oldcad/terrainmap.html), Windows 95. [Film](https://youtu.be/Cbe8cyqOkgM): a stock tank site on a knoll
+- [MicroCAD 2.0](https://bitplane.net/dev/python/oldcad/micro-cad.html), DOS. [Film](https://youtu.be/ALeB7EV9_BI): a rack for stove wood
+- [TurboDraw](https://bitplane.net/dev/python/oldcad/turbodraw.html), DOS. [Film](https://youtu.be/1vijqAEjnTg): a hand sled side
+- [LayOut 4.0](https://bitplane.net/dev/python/oldcad/layout-dos.html), DOS. [Film](https://youtu.be/qeUZEzKBDf8): a farm shop plan and inventory
+- [Home Plan 3.1](https://bitplane.net/dev/python/oldcad/home-plan-dos.html), DOS. [Film](https://youtu.be/tZpPrT0dkaE): a new house for an old river scow
+- [AI-CAD 1.13](https://bitplane.net/dev/python/oldcad/ai-cad.html), PC-98 DOS. [Film](https://youtu.be/WPqykDoY0tM): an old mill ring
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
@@ -110,12 +110,12 @@ There are also manuals for these programs:
 - [DynamicCAD](https://bitplane.net/dev/python/oldcad/dynamiccad.html), Amiga. [Film](https://youtu.be/hhctyXMCUD8): a faceplate for a letter box
 - [DynaCADD](https://bitplane.net/dev/python/oldcad/dynacadd-amiga.html), Amiga, in German. [Film](https://youtu.be/dLnAq_1Qs4Y): a cradle for a cream can
 - [GFX-CAD](https://bitplane.net/dev/python/oldcad/gfx-cad.html), Amiga
-- [LandScape 1.0](https://bitplane.net/dev/python/oldcad/landscape-amiga.html), Amiga
-- [PageRender3D 1.0](https://bitplane.net/dev/python/oldcad/pagerender-3d.html), Amiga
-- [AGeo-CAD 0.78b](https://bitplane.net/dev/python/oldcad/ageo-cad.html), Amiga
-- [Real 3D 1.3 demo](https://bitplane.net/dev/python/oldcad/real-3d.html), Amiga
-- [Imagine 4.0](https://bitplane.net/dev/python/oldcad/imagine-amiga.html), Amiga
-- [Draw4D-Pro 1.0](https://bitplane.net/dev/python/oldcad/draw4d-pro.html), Amiga
+- [LandScape 1.0](https://bitplane.net/dev/python/oldcad/landscape-amiga.html), Amiga. [Film](https://youtu.be/BclGhEaOj0w): a front yard
+- [PageRender3D 1.0](https://bitplane.net/dev/python/oldcad/pagerender-3d.html), Amiga. [Film](https://youtu.be/upxJvNvE5YE): a concrete flower urn
+- [AGeo-CAD 0.78b](https://bitplane.net/dev/python/oldcad/ageo-cad.html), Amiga. [Film](https://youtu.be/_PgCzorsvKo): a knob for a wind charger
+- [Real 3D 1.3 demo](https://bitplane.net/dev/python/oldcad/real-3d.html), Amiga. [Film](https://youtu.be/JFux131pXfs): a wooden toy engine
+- [Imagine 4.0](https://bitplane.net/dev/python/oldcad/imagine-amiga.html), Amiga. [Film](https://youtu.be/PEqngKi9T38): a pie-contest trophy
+- [Draw4D-Pro 1.0](https://bitplane.net/dev/python/oldcad/draw4d-pro.html), Amiga. [Film](https://youtu.be/hDO8zuYdZBo): a toy train engine
 - [DynaCADD 2.04 demo](https://bitplane.net/dev/python/oldcad/dynacadd-amiga-demo.html), Amiga
 - [MagnifiCAD 1.2](https://bitplane.net/dev/python/oldcad/magnificad.html), Amiga. [Film](https://youtu.be/823IKB-b2Ns): a board for two washhouse thermometers
 - [Floorplan Construction Set 2.0](https://bitplane.net/dev/python/oldcad/floorplan-construction-amiga.html), Amiga. [Film](https://youtu.be/RRu7stanJTM): a lending library in an old depot
@@ -129,64 +129,64 @@ There are also manuals for these programs:
 - [CADintosh 6.1.1](https://bitplane.net/dev/python/oldcad/cadintosh-classic.html), Classic Mac. [Film](https://youtu.be/b0GRqqUITPk): a scorekeeper for a horseshoe game
 - [Claris CAD](https://bitplane.net/dev/python/oldcad/claris-cad.html), Classic Mac. [Film](https://youtu.be/PtBnGgVp2eU): a screen for drying seeds
 - [Supercharged Easy-Draw 2.26](https://bitplane.net/dev/python/oldcad/easy-draw-atari.html), Atari ST. [Film](https://youtu.be/enT0FhOSJkY): a label for an egg carton
-- [BeckerCAD ST](https://bitplane.net/dev/python/oldcad/beckercad-st.html), Atari ST
-- [Campus CAD 1.2a](https://bitplane.net/dev/python/oldcad/campus-cad-12es.html), Atari ST, in Spanish and German
-- [Campus Draft](https://bitplane.net/dev/python/oldcad/campus-draft-atari.html), Atari ST, in German and French
-- [Drafix 1.00](https://bitplane.net/dev/python/oldcad/drafix-atari.html), Atari ST
-- [MiniDraft 1.10](https://bitplane.net/dev/python/oldcad/minidraft-atari.html), Atari ST
-- [Free_Dee](https://bitplane.net/dev/python/oldcad/free-dee-atari.html), Atari ST
+- [BeckerCAD ST](https://bitplane.net/dev/python/oldcad/beckercad-st.html), Atari ST. [Film](https://youtu.be/2RXwYY3KIHI): a butter print
+- [Campus CAD 1.2a](https://bitplane.net/dev/python/oldcad/campus-cad-12es.html), Atari ST, in Spanish and German. [Film](https://youtu.be/l-5c9IH0MTA): a guitar top
+- [Campus Draft](https://bitplane.net/dev/python/oldcad/campus-draft-atari.html), Atari ST, in German and French. [Film](https://youtu.be/3TcLZ8g6ku4): a head gate hand wheel
+- [Drafix 1.00](https://bitplane.net/dev/python/oldcad/drafix-atari.html), Atari ST. [Film](https://youtu.be/d8RnEPWeYrs): a chain guard for a delivery bicycle
+- [MiniDraft 1.10](https://bitplane.net/dev/python/oldcad/minidraft-atari.html), Atari ST. [Film](https://youtu.be/tVHOCoH9RTU): a brick smokehouse front
+- [Free_Dee](https://bitplane.net/dev/python/oldcad/free-dee-atari.html), Atari ST. [Film](https://youtu.be/HfGtz-zzwpw): a winding stair for a choir loft
 - [MultiCAD 1.30](https://bitplane.net/dev/python/oldcad/multicad-atari.html), Atari ST
-- [T-CAD-Y](https://bitplane.net/dev/python/oldcad/t-cad-y-atari.html), Atari ST
-- [First CADD 1.0](https://bitplane.net/dev/python/oldcad/first-cadd-atari.html), Atari ST
-- [ARCADE 1.2](https://bitplane.net/dev/python/oldcad/arcade-atari.html), Atari ST, in German
-- [Master CAD 1.00](https://bitplane.net/dev/python/oldcad/master-cad.html), Atari ST
+- [T-CAD-Y](https://bitplane.net/dev/python/oldcad/t-cad-y-atari.html), Atari ST. [Film](https://youtu.be/MuRZb3FgsV8): a brick orchard wall with an arched door
+- [First CADD 1.0](https://bitplane.net/dev/python/oldcad/first-cadd-atari.html), Atari ST. [Film](https://youtu.be/Xk8_iCO_CkY): a porch rail
+- [ARCADE 1.2](https://bitplane.net/dev/python/oldcad/arcade-atari.html), Atari ST, in German. [Film](https://youtu.be/WUtwMtxlCmM): a shop wiring plan
+- [Master CAD 1.00](https://bitplane.net/dev/python/oldcad/master-cad.html), Atari ST. [Film](https://youtu.be/PBkhLtAL9qI): a ferry landing shelter
 - [3D-Dreh](https://bitplane.net/dev/python/oldcad/cpc-3d-dreh.html), Amstrad CPC, in German
 - [3D Mini-Painter](https://bitplane.net/dev/python/oldcad/cpc-3d-mini-painter.html), Amstrad CPC, in German
-- [Model Universe](https://bitplane.net/dev/python/oldcad/cpc-model-universe.html), Amstrad CPC
-- [CAD 3D by DIMensionNEW](https://bitplane.net/dev/python/oldcad/cpc-cad-3d.html), Amstrad CPC, in Spanish
+- [Model Universe](https://bitplane.net/dev/python/oldcad/cpc-model-universe.html), Amstrad CPC. [Film](https://youtu.be/Z8chuf-5hs4): a bandstand
+- [CAD 3D by DIMensionNEW](https://bitplane.net/dev/python/oldcad/cpc-cad-3d.html), Amstrad CPC, in Spanish. [Film](https://youtu.be/cootFMaUyJ4): a chapel steeple
 - [Volumes](https://bitplane.net/dev/python/oldcad/cpc-volumes.html), Amstrad CPC 464, in French
-- [Hi-Eddi Plus](https://bitplane.net/dev/python/oldcad/hi-eddi-plus.html), Commodore 64, in German
-- [CAD GEM](https://bitplane.net/dev/python/oldcad/cad-gem-c64.html), Commodore 64
-- [3D Studio by Cobra Soft](https://bitplane.net/dev/python/oldcad/cpc-cobra-3d-studio.html), Amstrad CPC, in French
-- [Flexidraw 5.5](https://bitplane.net/dev/python/oldcad/flexidraw-c64.html), Commodore 64
-- [The CAD System 3.0D](https://bitplane.net/dev/python/oldcad/cad-system-c64.html), Commodore 64
-- [Vectoria 3D 1.2](https://bitplane.net/dev/python/oldcad/cpc-vectoria-3d.html), Amstrad CPC 6128, in French
-- [AMX 3D Zicon 1.1](https://bitplane.net/dev/python/oldcad/cpc-amx-3d-zicon.html), Amstrad CPC
-- [geoPaint 2.0](https://bitplane.net/dev/python/oldcad/geopaint-c64.html), Commodore 64 with GEOS
-- [3D Graphics Drawing Board](https://bitplane.net/dev/python/oldcad/3d-graphics-drawing-board-c64.html), Commodore 64
-- [CAD 64 by Orpheus](https://bitplane.net/dev/python/oldcad/cad-64-orpheus.html), Commodore 64
-- [CAD-M](https://bitplane.net/dev/python/oldcad/cad-m-c64.html), Commodore 64
+- [Hi-Eddi Plus](https://bitplane.net/dev/python/oldcad/hi-eddi-plus.html), Commodore 64, in German. [Film](https://youtu.be/sP5XrWcpBWo): a garden windmill
+- [CAD GEM](https://bitplane.net/dev/python/oldcad/cad-gem-c64.html), Commodore 64. [Film](https://youtu.be/PjgSqolLYyk): a tool tote for fence mending
+- [3D Studio by Cobra Soft](https://bitplane.net/dev/python/oldcad/cpc-cobra-3d-studio.html), Amstrad CPC, in French. [Film](https://youtu.be/KpHG_vpgrKU): a two-step plant stand
+- [Flexidraw 5.5](https://bitplane.net/dev/python/oldcad/flexidraw-c64.html), Commodore 64. [Film](https://youtu.be/9UXVbfnHUz4): a blueberry sign
+- [The CAD System 3.0D](https://bitplane.net/dev/python/oldcad/cad-system-c64.html), Commodore 64. [Film](https://youtu.be/jWBin06OFBA): a barn light switched from two doors
+- [Vectoria 3D 1.2](https://bitplane.net/dev/python/oldcad/cpc-vectoria-3d.html), Amstrad CPC 6128, in French. [Film](https://youtu.be/qMlqejvaXns): a birdbath for a potter
+- [AMX 3D Zicon 1.1](https://bitplane.net/dev/python/oldcad/cpc-amx-3d-zicon.html), Amstrad CPC. [Film](https://youtu.be/02fLrrjA84E): a rooftop Christmas barn
+- [geoPaint 2.0](https://bitplane.net/dev/python/oldcad/geopaint-c64.html), Commodore 64 with GEOS. [Film](https://youtu.be/zz6crEnTOzs): a wanted poster for a raccoon
+- [3D Graphics Drawing Board](https://bitplane.net/dev/python/oldcad/3d-graphics-drawing-board-c64.html), Commodore 64. [Film](https://youtu.be/rRUQ2U9TUpE): a roofed yard well
+- [CAD 64 by Orpheus](https://bitplane.net/dev/python/oldcad/cad-64-orpheus.html), Commodore 64. [Film](https://youtu.be/w8S0a-mg4Ks): a wedding cake
+- [CAD-M](https://bitplane.net/dev/python/oldcad/cad-m-c64.html), Commodore 64. [Film](https://youtu.be/78gudwnDNbA): a water tank on legs
 - [DR Draw 1.0.1](https://bitplane.net/dev/python/oldcad/cpc-dr-draw.html), Amstrad CPC 6128
-- [C.A.O. (Loriciels)](https://bitplane.net/dev/python/oldcad/cpc-cao-loriciels.html), Amstrad CPC
-- [Giga-CAD 1.0](https://bitplane.net/dev/python/oldcad/giga-cad.html), Commodore 64
-- [GIGA-CAD Plus](https://bitplane.net/dev/python/oldcad/giga-cad-plus.html), Commodore 64
-- [INPUT-CAD V4](https://bitplane.net/dev/python/oldcad/input-cad-c64.html), Commodore 64
+- [C.A.O. (Loriciels)](https://bitplane.net/dev/python/oldcad/cpc-cao-loriciels.html), Amstrad CPC. [Film](https://youtu.be/LYzmtU84ots): a covered firewood rack
+- [Giga-CAD 1.0](https://bitplane.net/dev/python/oldcad/giga-cad.html), Commodore 64. [Film](https://youtu.be/glrmtEqBr3U): a rain-gauge funnel
+- [GIGA-CAD Plus](https://bitplane.net/dev/python/oldcad/giga-cad-plus.html), Commodore 64. [Film](https://youtu.be/h5veHHZed-E): a water stand for an old dog
+- [INPUT-CAD V4](https://bitplane.net/dev/python/oldcad/input-cad-c64.html), Commodore 64. [Film](https://youtu.be/j62tr91a3MA): a coffee line from house to barn
 - [CAD System C+4](https://bitplane.net/dev/python/oldcad/cad-system-plus4.html), Commodore Plus/4
-- [Cad Master 1.9](https://bitplane.net/dev/python/oldcad/cad-master-ti99.html), TI-99/4A
-- [Design Your Own Home: Interiors](https://bitplane.net/dev/python/oldcad/design-your-own-home-interiors.html), Apple IIGS
-- [Design Your Own Home: Landscape](https://bitplane.net/dev/python/oldcad/design-your-own-home-landscape.html), Apple IIGS
-- [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum
-- [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth
-- [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum
-- [ZPCAD 1.00](https://bitplane.net/dev/python/oldcad/zpcad-atari.html), Atari ST, in German
-- [Cyber Sculpt 1.0](https://bitplane.net/dev/python/oldcad/cyber-sculpt-atari.html), Atari ST
-- [ARKEY CAD 1.30 demo](https://bitplane.net/dev/python/oldcad/arkey-atari.html), Atari ST
+- [Cad Master 1.9](https://bitplane.net/dev/python/oldcad/cad-master-ti99.html), TI-99/4A. [Film](https://youtu.be/bCLJU4jujSQ): a ride-on engine drawn around old wheels
+- [Design Your Own Home: Interiors](https://bitplane.net/dev/python/oldcad/design-your-own-home-interiors.html), Apple IIGS. [Film](https://youtu.be/Kwhx_ZEHl7o): a parlor for a grand piano
+- [Design Your Own Home: Landscape](https://bitplane.net/dev/python/oldcad/design-your-own-home-landscape.html), Apple IIGS. [Film](https://youtu.be/lsYIj6H7OmM): a yard with a new oak
+- [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum. [Film](https://youtu.be/zDIdUSKSZuA): a porch dinner bell
+- [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth. [Film](https://youtu.be/VskH8_IRapI): a map of the north of Ireland
+- [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum. [Film](https://youtu.be/iXzYhsSw44g): a dog house
+- [ZPCAD 1.00](https://bitplane.net/dev/python/oldcad/zpcad-atari.html), Atari ST, in German. [Film](https://youtu.be/frlETo4erTI): a milk-pail yoke
+- [Cyber Sculpt 1.0](https://bitplane.net/dev/python/oldcad/cyber-sculpt-atari.html), Atari ST. [Film](https://youtu.be/Pwd0X7CV7VA): a teal decoy
+- [ARKEY CAD 1.30 demo](https://bitplane.net/dev/python/oldcad/arkey-atari.html), Atari ST. [Film](https://youtu.be/wtEilvh5CJo): a three-step mounting block
 - [DynaCADD 2.04](https://bitplane.net/dev/python/oldcad/dynacadd-atari.html), Atari ST
-- [ESCAD A.63](https://bitplane.net/dev/python/oldcad/escad-atari.html), Atari ST, in German
-- [GFA-DRAFT plus 1.5E](https://bitplane.net/dev/python/oldcad/gfa-draft-plus-15e.html), Atari ST
-- [Technobox Drafter light 2.0](https://bitplane.net/dev/python/oldcad/technobox-drafter-atari.html), Atari ST, in German
+- [ESCAD A.63](https://bitplane.net/dev/python/oldcad/escad-atari.html), Atari ST, in German. [Film](https://youtu.be/PRAgdPq0jJ0): a flat key for a pump house
+- [GFA-DRAFT plus 1.5E](https://bitplane.net/dev/python/oldcad/gfa-draft-plus-15e.html), Atari ST. [Film](https://youtu.be/p_Rjgxcd7NA): a wheelbarrow
+- [Technobox Drafter light 2.0](https://bitplane.net/dev/python/oldcad/technobox-drafter-atari.html), Atari ST, in German. [Film](https://youtu.be/oAyLftnkKdg): a meat chopper plate
 - [tbxCAD 2.23 demo](https://bitplane.net/dev/python/oldcad/tbxcad-atari.html), Atari ST
 - [GFA-Draft 2.0 (French)](https://bitplane.net/dev/python/oldcad/gfa-draft-20-fr.html), Atari ST
 - [3D-Zeichnen](https://bitplane.net/dev/python/oldcad/3d-zeichnen-atari.html), Atari ST
-- [Athena II 1.80](https://bitplane.net/dev/python/oldcad/athena-ii.html), Atari ST
+- [Athena II 1.80](https://bitplane.net/dev/python/oldcad/athena-ii.html), Atari ST. [Film](https://youtu.be/-5rnuYYp9-A): a trout weather vane
 - [CADja 1.2 demo](https://bitplane.net/dev/python/oldcad/cadja-atari.html), Atari ST
-- [CAD project 1.3 demo](https://bitplane.net/dev/python/oldcad/cad-professional-atari.html), Atari ST
-- [Perspektive 1.1](https://bitplane.net/dev/python/oldcad/perspektive-pd-atari.html), Atari ST
+- [CAD project 1.3 demo](https://bitplane.net/dev/python/oldcad/cad-professional-atari.html), Atari ST. [Film](https://youtu.be/dMOMII_FPAM): a ferry landing marker
+- [Perspektive 1.1](https://bitplane.net/dev/python/oldcad/perspektive-pd-atari.html), Atari ST. [Film](https://youtu.be/elNIC-aJpMI): a barn that doesn't hide the henhouse
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
 - [STudent-CAD2](https://bitplane.net/dev/python/oldcad/student-cad2.html), Atari ST, in German. [Film](https://youtu.be/EX0D-yDQAxI): tables and chairs for a supper in a hall
-- [Cyber Studio CAD-3D 2.02](https://bitplane.net/dev/python/oldcad/cyber-studio-atari.html), Atari ST
+- [Cyber Studio CAD-3D 2.02](https://bitplane.net/dev/python/oldcad/cyber-studio-atari.html), Atari ST. [Film](https://youtu.be/cFfheUNaIVo): a three-legged milking stool
 - [CAD-3D](https://bitplane.net/dev/python/oldcad/cad-3d.html), Atari ST. [Film](https://youtu.be/bAkKkO0KwIE): a wooden knob for a pan lid
 - [SuperCAD](https://bitplane.net/dev/python/oldcad/supercad.html), Atari ST. [Film](https://youtu.be/oC_jc2DpIug): a beehive box with the right gaps
 - [3D Editor](https://bitplane.net/dev/python/oldcad/3d-editor.html), Acorn RISC OS. [Film](https://youtu.be/KJ1dDoxlnv4): a lampshade over a kitchen table
@@ -211,37 +211,37 @@ There are also manuals for these programs:
 - [CAD/DRAW](https://bitplane.net/dev/python/oldcad/cad-draw.html), Windows. [Film](https://youtu.be/NH4j5HUI-KE): a dripping faucet, cut open
 - [FastCAD 32](https://bitplane.net/dev/python/oldcad/fastcad-32.html), Windows. [Film](https://youtu.be/7Ca58qGflzM): a small orchard for a school
 - [TurboCAD 4](https://bitplane.net/dev/python/oldcad/turbocad-4.html), Windows. [Film](https://youtu.be/PW2ZtOWNpQA): a bench around an old tree
-- [FloorPlan Plus for Windows 2.0](https://bitplane.net/dev/python/oldcad/floorplan-plus.html), Windows 3.1
+- [FloorPlan Plus for Windows 2.0](https://bitplane.net/dev/python/oldcad/floorplan-plus.html), Windows 3.1. [Film](https://youtu.be/ltiieOdtalY): a seed packing room
 - [3D Landscape 1.0](https://bitplane.net/dev/python/oldcad/landscape-3d-btw.html), Windows 3.1
-- [Technobox CAD4 bhv Edition 4.1](https://bitplane.net/dev/python/oldcad/technobox-cad4-win.html), Windows 3.1, in German
-- [EPANET 2.00.12](https://bitplane.net/dev/python/oldcad/epanet-2.html), Windows
-- [SolveSpace 2.0](https://bitplane.net/dev/python/oldcad/solvespace-2.html), Windows
-- [Easymodel 2.1](https://bitplane.net/dev/python/oldcad/easymodel.html), Windows
-- [Fast Plans 6.1](https://bitplane.net/dev/python/oldcad/fast-plans.html), Windows
-- [Sétra Piste 5](https://bitplane.net/dev/python/oldcad/setra-piste.html), Windows, in French
-- [Malz++Kassner CAD 4.5 Economy](https://bitplane.net/dev/python/oldcad/malz-kassner-cad-45.html), Windows, in German
-- [QCad 1.4.7](https://bitplane.net/dev/python/oldcad/qcad-1.html), Linux
-- [Home Design 3D 2.0](https://bitplane.net/dev/python/oldcad/home-design-3d.html), Windows 3.1
-- [RoadEng 3.138](https://bitplane.net/dev/python/oldcad/roadeng-early.html), Windows 3.1, for road design
-- [Elite Software Drawing Board 6.01](https://bitplane.net/dev/python/oldcad/elite-drawing-board.html), Windows
+- [Technobox CAD4 bhv Edition 4.1](https://bitplane.net/dev/python/oldcad/technobox-cad4-win.html), Windows 3.1, in German. [Film](https://youtu.be/wnuXq5DlXSs): a bell crank
+- [EPANET 2.00.12](https://bitplane.net/dev/python/oldcad/epanet-2.html), Windows. [Film](https://youtu.be/z13M36YOmKA): a farm's water pipes
+- [SolveSpace 2.0](https://bitplane.net/dev/python/oldcad/solvespace-2.html), Windows. [Film](https://youtu.be/5ha8DVeEZxo): a grindstone axle block
+- [Easymodel 2.1](https://bitplane.net/dev/python/oldcad/easymodel.html), Windows. [Film](https://youtu.be/B9t4HXKaBdk): a ring stacking toy
+- [Fast Plans 6.1](https://bitplane.net/dev/python/oldcad/fast-plans.html), Windows. [Film](https://youtu.be/feBHD5Kt68Y): a bunkhouse for sheep shearers
+- [Sétra Piste 5](https://bitplane.net/dev/python/oldcad/setra-piste.html), Windows, in French. [Film](https://youtu.be/0frcDKs0r1U): a farm road with a blind hilltop cut off
+- [Malz++Kassner CAD 4.5 Economy](https://bitplane.net/dev/python/oldcad/malz-kassner-cad-45.html), Windows, in German. [Film](https://youtu.be/raW9QM3P7DI): a branding iron for apple crates
+- [QCad 1.4.7](https://bitplane.net/dev/python/oldcad/qcad-1.html), Linux. [Film](https://youtu.be/zeMN2jSPQy8): a pair of ice tongs
+- [Home Design 3D 2.0](https://bitplane.net/dev/python/oldcad/home-design-3d.html), Windows 3.1. [Film](https://youtu.be/kDZ46FX_F7I): a bicycle repair shed
+- [RoadEng 3.138](https://bitplane.net/dev/python/oldcad/roadeng-early.html), Windows 3.1, for road design. [Film](https://youtu.be/Ybb_LMH3Y6A): a culvert under a haul road
+- [Elite Software Drawing Board 6.01](https://bitplane.net/dev/python/oldcad/elite-drawing-board.html), Windows. [Film](https://youtu.be/7pVYV8mzqeU): a deer camp duct plan
 - [Pythagoras 10.21 demo](https://bitplane.net/dev/python/oldcad/pythagoras-cad.html), Windows, in Spanish
-- [AllyCAD 3.6 Freeware](https://bitplane.net/dev/python/oldcad/allycad.html), Windows
-- [Inquire Design 2.05](https://bitplane.net/dev/python/oldcad/inquire-design.html), Windows
-- [A9CAD 2.2.1](https://bitplane.net/dev/python/oldcad/a9cad.html), Windows
+- [AllyCAD 3.6 Freeware](https://bitplane.net/dev/python/oldcad/allycad.html), Windows. [Film](https://youtu.be/wwsrkT6UluU): a school bus loop
+- [Inquire Design 2.05](https://bitplane.net/dev/python/oldcad/inquire-design.html), Windows. [Film](https://youtu.be/4E3dA93cHPs): a gatepost knob
+- [A9CAD 2.2.1](https://bitplane.net/dev/python/oldcad/a9cad.html), Windows. [Film](https://youtu.be/w0FYAwuII8s): a bell rope guide plate
 - [Malz++Kassner CAD 5](https://bitplane.net/dev/python/oldcad/malz-kassner-cad-5.html), Windows
 - [myHouse 9 demo](https://bitplane.net/dev/python/oldcad/myhouse.html), Windows, in French
 - [ProCAD+ 1.08 evaluation copy](https://bitplane.net/dev/python/oldcad/procad-plus.html), RISC OS
-- [Sierra LandDesigner 3D 7.0](https://bitplane.net/dev/python/oldcad/sierra-landdesigner.html), Windows
-- [CoCreate OneSpace Drafting (ME10) 11.00](https://bitplane.net/dev/python/oldcad/cocreate-drafting.html), Windows
-- [MiniCAD 7 demo](https://bitplane.net/dev/python/oldcad/minicad.html), Windows
-- [Trimble Terramodel 10.60](https://bitplane.net/dev/python/oldcad/terramodel.html), Windows
-- [Anim8or 0.9](https://bitplane.net/dev/python/oldcad/anim8or.html), Windows
-- [TigerCad 1.004](https://bitplane.net/dev/python/oldcad/tigercad.html), Windows
-- [Active Dimensions 3 v2.2](https://bitplane.net/dev/python/oldcad/active-dimensions-3.html), Windows
+- [Sierra LandDesigner 3D 7.0](https://bitplane.net/dev/python/oldcad/sierra-landdesigner.html), Windows. [Film](https://youtu.be/GDJhCcw0s-Q): a nursery yard
+- [CoCreate OneSpace Drafting (ME10) 11.00](https://bitplane.net/dev/python/oldcad/cocreate-drafting.html), Windows. [Film](https://youtu.be/THedYDqEh9Q): a school bell clapper
+- [MiniCAD 7 demo](https://bitplane.net/dev/python/oldcad/minicad.html), Windows. [Film](https://youtu.be/21stt6N_fxM): a school bus shelter
+- [Trimble Terramodel 10.60](https://bitplane.net/dev/python/oldcad/terramodel.html), Windows. [Film](https://youtu.be/YqhNl0lU4b4): a gravel stockpile
+- [Anim8or 0.9](https://bitplane.net/dev/python/oldcad/anim8or.html), Windows. [Film](https://youtu.be/C4i84p1bWtw): a mailbox flag
+- [TigerCad 1.004](https://bitplane.net/dev/python/oldcad/tigercad.html), Windows. [Film](https://youtu.be/oRbTUoxDZaY): a canning funnel shelf
+- [Active Dimensions 3 v2.2](https://bitplane.net/dev/python/oldcad/active-dimensions-3.html), Windows. [Film](https://youtu.be/wRPZPcYU43A): a darning mushroom
 - [ArchiCAD 5.0 demo](https://bitplane.net/dev/python/oldcad/archicad-5-demo.html), Windows
-- [ArchiCAD 6.0 R2 demo](https://bitplane.net/dev/python/oldcad/archicad-6-demo.html), Windows
+- [ArchiCAD 6.0 R2 demo](https://bitplane.net/dev/python/oldcad/archicad-6-demo.html), Windows. [Film](https://youtu.be/ldXQEAFz848): a honey house
 - [BobCAD-CAM 16 demo](https://bitplane.net/dev/python/oldcad/bobcad.html), Windows 3.1
-- [Madori Windows 1.42](https://bitplane.net/dev/python/oldcad/madori.html), Windows 3.1
+- [Madori Windows 1.42](https://bitplane.net/dev/python/oldcad/madori.html), Windows 3.1. [Film](https://youtu.be/tQVLnXcWNJg): a little one-floor house
 - [TechSoft Perspectives demo](https://bitplane.net/dev/python/oldcad/perspectives-acorn.html), Acorn RISC OS
 - [RiscCAD Professional 8f demo](https://bitplane.net/dev/python/oldcad/risccad-demo.html), Acorn RISC OS
 - [VariCAD 5.1 demo](https://bitplane.net/dev/python/oldcad/varicad-1997-demo.html), Windows
@@ -261,20 +261,20 @@ There are also manuals for these programs:
 - [freeCAD 1](https://bitplane.net/dev/python/oldcad/freecad-1.html) from 2000, not today's FreeCAD, Windows. [Film](https://youtu.be/O8s4tiRQOk0): a garage door that has to clear a car
 - [Isoptikon](https://bitplane.net/dev/python/oldcad/isoptikon.html), Windows. [Film](https://youtu.be/KuJp9fuO8kI): a curved slot in a treadle guard
 - [MINOS](https://bitplane.net/dev/python/oldcad/minos.html), Windows. [Film](https://youtu.be/abU8v3Xx9Hc): a new foot for an old shed post
-- [FelixCAD 3.1b](https://bitplane.net/dev/python/oldcad/felixcad-31b.html), Windows 95
+- [FelixCAD 3.1b](https://bitplane.net/dev/python/oldcad/felixcad-31b.html), Windows 95. [Film](https://youtu.be/vTCTQL1Jiv4): a water wheel
 - [FelixCAD 5 LT](https://bitplane.net/dev/python/oldcad/felixcad.html), Windows. [Film](https://youtu.be/INhLnaFK4Zw): a trough cover in two halves
-- [Quilt-Pro 1.0](https://bitplane.net/dev/python/oldcad/quilt-pro.html), Windows 3.1
-- [CADTERNS 5.0](https://bitplane.net/dev/python/oldcad/cadterns.html), Windows
-- [PCQuilt 1.0 demo](https://bitplane.net/dev/python/oldcad/pc-quilt.html), Windows 3.1
-- [Wild Things! 1.0](https://bitplane.net/dev/python/oldcad/wild-things.html), Windows
-- [Garment Designer 2.1 demo](https://bitplane.net/dev/python/oldcad/garment-designer.html), Windows
-- [PatternMaster Boutique 2.2 demo](https://bitplane.net/dev/python/oldcad/patternmaster-boutique.html), Windows
-- [Personal Patterns 4 Deluxe demo](https://bitplane.net/dev/python/oldcad/personal-patterns.html), Windows
-- [Dress Shop 4 Lite](https://bitplane.net/dev/python/oldcad/dress-shop-4.html), Windows
-- [My Pattern Designer 1.05 demo](https://bitplane.net/dev/python/oldcad/my-pattern-designer.html), Windows
+- [Quilt-Pro 1.0](https://bitplane.net/dev/python/oldcad/quilt-pro.html), Windows 3.1. [Film](https://youtu.be/G0dsXNnV9A4): a pinwheel lap quilt
+- [CADTERNS 5.0](https://bitplane.net/dev/python/oldcad/cadterns.html), Windows. [Film](https://youtu.be/xSk4BXISQjk): a recital skirt for an organist
+- [PCQuilt 1.0 demo](https://bitplane.net/dev/python/oldcad/pc-quilt.html), Windows 3.1. [Film](https://youtu.be/CunadqPTWTs): a wall quilt with nine apples
+- [Wild Things! 1.0](https://bitplane.net/dev/python/oldcad/wild-things.html), Windows. [Film](https://youtu.be/1v2yV8_HHHs): a clothesline apron with a bellows pocket
+- [Garment Designer 2.1 demo](https://bitplane.net/dev/python/oldcad/garment-designer.html), Windows. [Film](https://youtu.be/R2mPJ_7P6FQ): a pullover for a seed store
+- [PatternMaster Boutique 2.2 demo](https://bitplane.net/dev/python/oldcad/patternmaster-boutique.html), Windows. [Film](https://youtu.be/DkRaruMQ2uM): a hooded rain cape
+- [Personal Patterns 4 Deluxe demo](https://bitplane.net/dev/python/oldcad/personal-patterns.html), Windows. [Film](https://youtu.be/bqVYsm2z4y4): a potter's work blouse
+- [Dress Shop 4 Lite](https://bitplane.net/dev/python/oldcad/dress-shop-4.html), Windows. [Film](https://youtu.be/qkjWH6YOMeU): a market-stall vest
+- [My Pattern Designer 1.05 demo](https://bitplane.net/dev/python/oldcad/my-pattern-designer.html), Windows. [Film](https://youtu.be/790FGJxKJbc): a work-trouser fitting pattern
 - [Tau Meta Tau Physica](https://bitplane.net/dev/python/oldcad/tmtp.html), Python, for sewing patterns
-- [Richpeace Garment CAD 8.0](https://bitplane.net/dev/python/oldcad/richpeace-garment-cad.html), Windows
-- [Knitwear Designer](https://bitplane.net/dev/python/oldcad/knitwear-designer-bbc.html), BBC Micro
+- [Richpeace Garment CAD 8.0](https://bitplane.net/dev/python/oldcad/richpeace-garment-cad.html), Windows. [Film](https://youtu.be/YRqFE9Aa7fU): a canvas tool roll
+- [Knitwear Designer](https://bitplane.net/dev/python/oldcad/knitwear-designer-bbc.html), BBC Micro. [Film](https://youtu.be/wYaI2kAQ80o): a raglan work sweater
 - [PatternMaker 7.5](https://bitplane.net/dev/python/oldcad/patternmaker.html), Windows. [Film](https://youtu.be/krLrY3s0xHY): a seed pocket for an apron
 - [GammaCAD](https://bitplane.net/dev/python/oldcad/gammacad.html), Windows. [Film](https://youtu.be/6FanjAWBDG0): a steam engine
 - [Varkon](https://bitplane.net/dev/python/oldcad/varkon.html), Linux. [Film](https://youtu.be/lFJQtL3tFXE): pantry shelves that fit the jars

@@ -6,6 +6,8 @@ GeoCAD ("GEOgraphical Computer Aided Design", its author calls it "Das universel
 
 All menus and dialogs are in German. This page gives each name as it appears on screen, with its meaning in English.
 
+There's a [film of drawing a map of the north of Ireland](https://youtu.be/VskH8_IRapI) in it.
+
 ## What you need
 
 - An Atari ST, STE, TT or Falcon with at least 1 MB, better 2 MB or more (program's manual, `DOKU/GEOCAD.TXT`).

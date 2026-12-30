@@ -2,6 +2,8 @@
 
 Terramodel is a surveying, terrain-modelling and road-design program for Windows from Trimble Navigation Limited (copyright 1988-2008; the About box also credits Snowbound Software, Decision Graphics, Inc. and Arthur D. Applegate). This manual covers the program as it runs with the **Field Data** module, which is what you have when no hardware key or licence for the other modules is present, and tells you what the other modules add.
 
+There's a [film of drawing a gravel stockpile](https://youtu.be/YqhNl0lU4b4) in it.
+
 ## Contents
 Running it today · The screen and the command line · A first survey · Selecting objects · File · Edit · View · Draw · Draft · DTM · Reports · Modify · Settings · Cogo · Roads · Window and Help · Keys and aliases · Files · What needs another module · Traps
 

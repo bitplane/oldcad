@@ -4,6 +4,8 @@ First CADD is a small two-dimensional drafting program from Generic Software for
 
 No manual comes on the disk. This guide describes the monochrome (640 × 400) screen.
 
+There's a [film of drawing a porch rail](https://youtu.be/Xk8_iCO_CkY) in it.
+
 ## Getting it running
 
 The disk holds `CADD.PRG` (the program), `CONFIG.TOS` (setup), `CONFIG.FIL` (saved settings), `CONVDWG.TTP` (drawing converter), `MAIN.FNT` (the text font), `VIDEO.MNU` (the on-screen menu), `READ.ME` and a folder `PRINTERS` of printer drivers.

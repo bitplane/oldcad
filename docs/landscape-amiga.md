@@ -4,6 +4,8 @@ LandScape is Steve Goddard's garden designer for the Amiga. You draw a flat site
 
 The commands and examples below were checked in LandScape V1.0 on an emulated Amiga 1200 with Kickstart and Workbench 3.1 in PAL mode. The supplied `LandScape.docs` gives the approximate plant heights and describes the renderer. The supplied `LandScape.release_notes` records the author's known drawing problems. This version has no in-program help.
 
+There's a [film of drawing a front yard](https://youtu.be/BclGhEaOj0w) in it.
+
 ## Installation and controls
 
 Keep the `LandScape` executable and its `LandScape.info` icon together. It needs `arp.library` in `LIBS:`. If the system already has that library, try it as installed. Otherwise open an AmigaDOS Shell, change to the LandScape drawer, and copy in the supplied library. Substitute your actual volume and drawer for `Work:LandScape`.

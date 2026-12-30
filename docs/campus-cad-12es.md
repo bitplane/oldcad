@@ -2,6 +2,8 @@
 
 Campus CAD is a 2D technical drawing program for the Atari ST by **digital workshop** of Bochum, Germany (its HPGL plotter driver is dated 1987). The program's own information text reads `CAMPUS CAD Version 1.2a (D)`, `Traducido por: digital workshop`, and names Domingo Querol. The Spanish release (the disk image carries the name Burosoft S.A.) is only partly translated: menus and prompts mix Spanish and German. This guide gives each name exactly as it appears, with the meaning in English.
 
+There's a [film of drawing a guitar top](https://youtu.be/l-5c9IH0MTA) in it.
+
 ## What you need, and starting it
 
 - An Atari ST or an emulator, with the **monochrome monitor (640 x 400)**.

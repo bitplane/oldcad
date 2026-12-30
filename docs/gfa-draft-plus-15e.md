@@ -4,6 +4,8 @@ GFA-DRAFT plus is a 2D drafting program for the Atari ST: lines, circles, arcs, 
 
 This guide describes 1.5E. The disk holds a short `README.DOC` but no full manual.
 
+There's a [film of drawing a wheelbarrow](https://youtu.be/p_Rjgxcd7NA) in it.
+
 ## Start the program
 
 The disk (360 KB, single-sided) holds:

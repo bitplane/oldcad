@@ -4,6 +4,8 @@ Athena II is a two-dimensional drafting program for the Atari ST by **Iliad Soft
 
 Where this guide relies on what the program says about itself, it says so: "READ_ME" means `READ_ME.1ST`, Iliad's addendum to the printed manual (supplied on the disk), and "the program's texts" means the prompts and labels stored in `ATHENAII.PRG`. The printed manual was not available. Capital letters in `this type` are the program's own wording.
 
+There's a [film of drawing a trout weather vane](https://youtu.be/-5rnuYYp9-A) in it.
+
 ## Getting it running
 
 **Resolution.** High (monochrome, 640x400) or low colour. Medium resolution is refused: `This program only runs in LOW or HIGH resolution!!!`.

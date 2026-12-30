@@ -9,6 +9,8 @@ shows it, with the English meaning after it.
 Everything
 else is what the program does.
 
+There's a [film of drawing a ferry landing marker](https://youtu.be/dMOMII_FPAM) in it.
+
 ## What the demo can and cannot do
 * It draws, edits, saves and reloads `.CAD` drawings.
 * It **cannot print or plot**. Choosing output ends in `Angewählte Funktion ist nicht in der DEMO implementiert.`

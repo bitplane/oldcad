@@ -14,6 +14,8 @@ and a roof editor. The program saves `.FP2` files and has **no 3D view and no ro
 its menus. A few boxes still mention "Floorplan Plus 3D", a separate product. Everything else
 in them is a fair guide.
 
+There's a [film of drawing a seed packing room](https://youtu.be/ltiieOdtalY) in it.
+
 ## Read this first
 
 - **File names are DOS names: 8 letters at most, plus the extension.** With a longer name in

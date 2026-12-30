@@ -11,6 +11,8 @@ as free software under the GPL. **This page is about version 2.0 only.** Later v
 
 It saves its drawings as `.slvs` files, and they open again.
 
+There's a [film of drawing a grindstone axle block](https://youtu.be/5ha8DVeEZxo) in it.
+
 ## Read this first
 
 - **Esc while drawing lines leaves a stray segment** that was hanging on the mouse. Press Ctrl+Z straight after Esc.

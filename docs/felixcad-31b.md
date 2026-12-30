@@ -4,6 +4,8 @@ FelixCAD 3.1b is a 2D/3D CAD program by FELIX Computer Aided Technologies GmbH o
 
 This page covers the program as installed from its evaluation setup. The programming side (Lisp, menu and dialog files) has its own manual beside it, `PGUIDE.PDF`.
 
+There's a [film of drawing a water wheel](https://youtu.be/vTCTQL1Jiv4) in it.
+
 ## Install and start
 
 - Run `SETUP.EXE` from the CD or cover-disc folder. Choose **Install Evaluation Version** (the other choices are a licensed install, which needs a CD key, and conversion of an evaluation to licensed). The default folder is `C:\FELIX31`. The program is `C:\FELIX31\FCAD_BIN\felix31.exe`.

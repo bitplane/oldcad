@@ -11,6 +11,8 @@ Dr G. D. Mallinson, University of Auckland). Version 5.3 has:
 
 It saves and reopens its own files. No serial number, password or dongle is asked for.
 
+There's a [film of drawing a face board for an old shop clock](https://youtu.be/dfVsVktoopc) in it.
+
 ## Contents
 
 - [Read this first](#read-this-first)

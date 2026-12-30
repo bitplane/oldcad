@@ -12,6 +12,8 @@ and the two mouse buttons.
 **It saves by itself.** There is no Save command and no file name to type. Drawings are called
 `DIAGRAM#.001`, `DIAGRAM#.002` and so on.
 
+There's a [film of drawing a rack for stove wood](https://youtu.be/ALeB7EV9_BI) in it.
+
 ## Read this first
 
 - **Both buttons matter.** Most icons do one thing on a left click and another on a right click.

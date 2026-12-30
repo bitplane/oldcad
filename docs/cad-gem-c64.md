@@ -7,6 +7,8 @@ credits the design to Wesley James, names Evelyn Rosa as its programmer and Comp
 
 It has no tool for text and none for circles or arcs.
 
+There's a [film of drawing a tool tote for fence mending](https://youtu.be/PjgSqolLYyk) in it.
+
 ## Starting it
 
 On a C64 with a 1541, or in the VICE emulator (x64sc): attach the disk as drive 8, then

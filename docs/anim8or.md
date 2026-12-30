@@ -2,6 +2,8 @@
 
 Anim8or is a 3D modelling and character animation program written by R. Steven Glanville. This page is about version 0.9, the build of 29 January 2005. In one window it has an object editor for modelling, a figure editor for skeletons, a sequence editor for movements and a scene editor that puts them together and renders still pictures or AVI films.
 
+There's a [film of drawing a mailbox flag](https://youtu.be/C4i84p1bWtw) in it.
+
 ## Getting and starting it
 
 The program is a zip archive holding `Anim8or.exe` and the manual, `anim8or_manual_v09.pdf`. There is no installer: unpack it into any folder and run `Anim8or.exe`. It needs Windows 95 or later and OpenGL.

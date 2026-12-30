@@ -7,6 +7,8 @@ libraries. It came from Daytron Electronics Inc., Richardson, Texas. The drawing
 
 This guide is about the **unregistered shareware copy** (registration was $69).
 
+There's a [film of drawing a hand sled side](https://youtu.be/1vijqAEjnTg) in it.
+
 ## What this shareware copy does not do
 
 Several commands are in the menus but belong to the registered version. They do nothing, with no message:

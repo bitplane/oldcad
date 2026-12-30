@@ -2,6 +2,8 @@
 
 AMX 3D Zicon is a small wireframe 3D modeller for the Amstrad CPC. You build an object from points joined by straight lines (with a tube generator, a freehand sketch tool that can extrude, and a point and line editor), turn and scale it on screen, and save it to disc. The pointer is driven by an AMX mouse or the joystick lines. The program calls itself "Zicon"; its copyright box reads "Copyright Zicon Computer Graphics, Vs 1.1 -1986-".
 
+There's a [film of drawing a rooftop Christmas barn](https://youtu.be/02fLrrjA84E) in it.
+
 ## What you need
 
 - A CPC with a disc drive and BASIC 1.1: a CPC 6128 (or 664), or an emulator set to one. It uses BASIC 1.1 commands (`GRAPHICS PEN`, `FRAME`), so a plain 464 will not do.

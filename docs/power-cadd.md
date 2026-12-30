@@ -9,6 +9,8 @@ plots in HP-GL or DMPL, to a plotter or to a file.
 
 The program's own manual is `CADMANUL.TXT`. Where it differs from what the program does, this page says so.
 
+There's a [film of drawing a hand wheel for an irrigation headgate](https://youtu.be/e8MRYUYtOQk) in it.
+
 ## Read this first
 
 - **F10 leaves the program at once**, without asking (in DOSBox-X; the manual and help

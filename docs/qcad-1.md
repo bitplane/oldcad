@@ -6,6 +6,8 @@ This page is about version 1.4.7 only. Later QCad versions work very differently
 
 The program comes with an HTML manual (in `/usr/share/doc/qcad/html/en/` in the Debian package).
 
+There's a [film of drawing a pair of ice tongs](https://youtu.be/zeMN2jSPQy8) in it.
+
 ## Running it today
 
 The Debian 3.0 "woody" i386 package `qcad_1.4.7-2` runs with woody's own libraries (glibc 2.2.5, Qt 2.3.1, libstdc++ 2.10, X libraries), for example in a woody chroot or virtual machine with an X display. The old packages are on archive.debian.org. It asks for no serial number or key. The manual says there are also Windows 95/98/NT versions.

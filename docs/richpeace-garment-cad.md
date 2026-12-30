@@ -11,6 +11,8 @@ The folder also holds `RP-PDS.exe` and `PlotCenter.exe` (the plotter output cent
 
 The maker's manual is in two Windows Help files in Chinese, `RP-DGS.HLP` and `RP-GMS.HLP`, in the program folder. The English program's Help menu only has About, so open the `.HLP` files with a WinHelp viewer.
 
+There's a [film of drawing a canvas tool roll](https://youtu.be/YRqFE9Aa7fU) in it.
+
 ## Installing and running
 
 - Unpack the archive (use an unpacker that handles RAR well) and run `setup.exe`, an InstallShield installer: Next, Yes, choose a folder, pick a plotter ("Other" will do), Finish. No dongle or key is needed.

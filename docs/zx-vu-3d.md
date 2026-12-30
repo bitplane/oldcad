@@ -6,6 +6,8 @@ It was published by Psion Software Ltd and Sinclair Research in 1982; a Timex ed
 
 Psion's instructions for the Spectrum release and the Timex T/S 2068 booklet of 1983, which describes the same program, are both worth reading if you can find them.
 
+There's a [film of drawing a porch dinner bell](https://youtu.be/zDIdUSKSZuA) in it.
+
 ## Starting it
 
 - You need a 48K ZX Spectrum or an emulator of one.

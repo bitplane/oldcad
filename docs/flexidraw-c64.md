@@ -8,6 +8,8 @@ and has a companion, **Pen Palette** ("Add Color"), that colours the pictures. T
 
 This guide describes version 5.5.
 
+There's a [film of drawing a blueberry sign](https://youtu.be/9UXVbfnHUz4) in it.
+
 ## Running it today
 
 Flexidraw comes on two disk sides. **Side 1** (the master) holds the program, fonts, clip art and printer drivers;

@@ -10,6 +10,8 @@ symbol libraries `.LIB`. It also exports DXF, HPGL (PLT), PCX, PIC, WPG and a bi
 dump, and imports those and a few others. It asks for no key, password or serial number, and no
 trial limit appears.
 
+There's a [film of drawing a sundial plate](https://youtu.be/5WxAqhi_GxQ) in it.
+
 ## Read this first
 
 - **File > New throws away the drawing without asking**, saved or not. Save first.

@@ -15,6 +15,8 @@ activation code bought from the maker. (The release date is from the maker's dow
 It runs inside Internet Explorer: the screens are web pages and the drafting is done by a
 Windows component, `MyPatLib.dll`.
 
+There's a [film of drawing a work-trouser fitting pattern](https://youtu.be/790FGJxKJbc) in it.
+
 ## Contents
 
 - [What the demo can and can't do](#what-the-demo-can-and-cant-do)

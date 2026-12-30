@@ -4,6 +4,8 @@ ESCAD is a small 2D drawing program for the Atari ST with a link to wire-EDM mac
 
 It ships without a manual. The author's command list is in `ESCAD.TXT\BEFEHLE.DOC`, introduced with "Anstelle eines Handbuches ( Sorry !)" ("instead of a manual").
 
+There's a [film of drawing a flat key for a pump house](https://youtu.be/PRAgdPq0jJ0) in it.
+
 ## Running it
 
 According to `READ_ME.ES` it runs on ST, STE, TT and Falcon, in monochrome or up to 16 colours (`FALCON.TXT`: on a Falcon switch the cache off and use a 16-colour screen).

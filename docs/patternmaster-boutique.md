@@ -15,6 +15,8 @@ can print.
 
 The full version had more. It is described [at the end](#the-full-version).
 
+There's a [film of drawing a hooded rain cape](https://youtu.be/DkRaruMQ2uM) in it.
+
 ## Contents
 
 - [Read this first](#read-this-first)
