@@ -1,5 +1,7 @@
 # Using Master CAD 1.00 (Atari ST, 1987)
 
+[![A shelter for a ferry landing](pictures/master-cad.png)](https://youtu.be/PBkhLtAL9qI)
+
 Master CAD is a drafting program for the Atari ST that turns flat drawings into simple 3-D models. You draw in plan or in an elevation, and every line you draw becomes a wall standing between two "limit planes" that you choose. Spin mode turns a profile into a round solid, and the 3-D part shows the model in perspective or parallel projection.
 
 It was made by INDI C.A. of Caracas and published in English by MichTron. Programming and concepts: Jaime Jerez. User interface and concepts: Hernan Pisani. Printing program: Luis F. Alvarez. The printed manual also credits Rafael Santana for the plotting accessory, Thomas MacFarlane for the English version, Dr. Sebastian Alvarez for the Spanish revision, and Thomas L. Logan for the manual's design.

@@ -1,5 +1,7 @@
 # Using AGeo-CAD 0.78b (Amiga, 2000): survey points to terrain, contour maps and 3D views
 
+[![A knoll for a wind charger, coloured by height](pictures/ageo-cad.png)](https://youtu.be/_PgCzorsvKo)
+
 AGeo-CAD ("GeoTechnical CAD") is an Amiga program by João Pedro Falcão Ralha, © 1996-2000, distributed on Aminet. You give it points with heights (a land survey), and it works out a grid of heights from them. From that grid it draws a contour chart, a height-colour chart, a 3D block and exports. It is not a line-drawing CAD: there are no line, circle or text drawing tools for a plan.
 
 It is an unfinished beta, and the author says so. Several menu items answer "Not Implemented yet", one export ends the program, and another loses data. Each is noted below where you meet it. **Save often.**

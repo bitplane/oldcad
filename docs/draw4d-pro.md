@@ -1,5 +1,7 @@
 # Using Draw4D-Pro 1.0 (Amiga 3D modelling and animation, 1991)
 
+[![A toy train engine](pictures/draw4d-pro.png)](https://youtu.be/hDO8zuYdZBo)
+
 Draw4D-Pro is a 3D drawing, rendering and animation program for the Amiga, by **Adspec
 Programming**, 1991. You build objects out of flat polygons, give them colours, make some of
 them into lights, let them travel along paths, and render still pictures or animations. The

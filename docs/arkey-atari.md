@@ -1,5 +1,7 @@
 # Using ARKEY CAD 1.30 demo (Atari ST, 1987)
 
+[![A mounting block with three steps](pictures/arkey-atari.png)](https://youtu.be/wtEilvh5CJo)
+
 ARKEY CAD is a CAD program for buildings and interiors on the Atari ST. You draw a plan in
 millimetres, give each element a lower and an upper height, and look at the result as a plan, a
 perspective view or a parallel view. It has layers, libraries of components (the disk carries

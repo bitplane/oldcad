@@ -1,5 +1,7 @@
 # Using ESCAD A.63 (Atari ST, 1994), German CAD shareware
 
+[![A flat key for a pump house](pictures/escad-atari.png)](https://youtu.be/PRAgdPq0jJ0)
+
 ESCAD is a small 2D drawing program for the Atari ST with a link to wire-EDM machining (it writes APT paths for a Makino EE3). It was written in GFA BASIC by Andreas Wilcek of Elmstreet Soft, Petershagen, Germany, and released as shareware; the supplied files were packed in January 1994. The program speaks German. It draws lines, circles, arcs, points, text and ordinate dimensions in millimetres, saves them as `.MOD` text files, and converts to and from DXF with a separate program.
 
 It ships without a manual. The author's command list is in `ESCAD.TXT\BEFEHLE.DOC`, introduced with "Anstelle eines Handbuches ( Sorry !)" ("instead of a manual").

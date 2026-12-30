@@ -1,5 +1,7 @@
 # Using CAD 64 by Orpheus (Commodore 64, 1985)
 
+[![A wedding cake as a wire frame](pictures/cad-64-orpheus.png)](https://youtu.be/w8S0a-mg4Ks)
+
 CAD 64 draws wire-frame 3D objects on the Commodore 64. You draw an outline, give it depth by adding "slices", look at it from any angle, touch up the picture with a small paint editor and save the figure or the picture. It is worked with a joystick and icon menus; the keyboard is only needed for file names, text and printing. The publishers are recorded as Orpheus Ltd and Aackosoft International (C64-Wiki, which lists it as also known as "CAD 3-D"); no author's name appears in the program or on the screen.
 
 This guide describes a disk copy (a program called `cad 64` that loads a second file, `-cad 64`). It shows no title screen or version number. The original release is documented as a cassette and has not been compared with this copy. The disk carries no instructions for CAD 64 and no manual was found, so what follows comes from using the program, except where it says otherwise.

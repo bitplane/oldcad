@@ -1,5 +1,7 @@
 # Using AllyCAD 3.6 Freeware (Windows, 2008)
 
+[![A turning loop for a school bus](pictures/allycad.png)](https://youtu.be/wwsrkT6UluU)
+
 AllyCAD is a 2D drafting program from South Africa, used for civil, survey, architectural and mechanical drawings. This guide covers **AllyCAD 2D Production Draughting, Version 3.60 (Build 3), 04/01/2008, Copyright 1999-2007 Knowledge Base Software**, in its free edition (installer `ACF36_Setup.exe`).
 
 There's a [film of drawing a school bus loop](https://youtu.be/wwsrkT6UluU) in it.

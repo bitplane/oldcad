@@ -1,5 +1,7 @@
 # Using VersaCAD Design 5.3 (DOS, 1988)
 
+[![The face board of an old shop clock](pictures/versacad.png)](https://youtu.be/dfVsVktoopc)
+
 VersaCAD Design is a CAD system for DOS PCs from Versacad Corporation (earlier T&W Systems). The 3D
 program's start screen also credits Leyland Watson Noble F. S. Limited and Company (consultant:
 Dr G. D. Mallinson, University of Auckland). Version 5.3 has:

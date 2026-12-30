@@ -1,5 +1,7 @@
 # Using Key CAD Complete 6.0 (DOS, 1993)
 
+[![A sundial plate](pictures/keycad.png)](https://youtu.be/5WxAqhi_GxQ)
+
 Key CAD Complete is a 2D drafting program for DOS from Softkey Software Products Inc. It is also written
 KeyCAD Complete. It draws lines, arcs, circles, curves and text on a sheet at a
 chosen scale, with layers, dimensions, symbol libraries, hatching, a small slide animator, and

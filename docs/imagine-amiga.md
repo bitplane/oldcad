@@ -1,5 +1,7 @@
 # Using Imagine 4.0 (Amiga, 1995): 3D modelling, rendering and animation
 
+[![A pie-contest trophy](pictures/imagine-amiga.png)](https://youtu.be/PEqngKi9T38)
+
 Imagine is a 3D program for the Commodore Amiga from Impulse, Inc. Version 4.0 was written by Zack Knutson and Scott Kirvan.
 You build objects in it, give them colours and textures, place them with lights and a camera on a stage, render still pictures
 and turn a series of frames into an animation.

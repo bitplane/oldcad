@@ -1,5 +1,7 @@
 # Using CAD 3D (DIMensionNEW / Idealogic, Amstrad CPC, 1986)
 
+[![A chapel with its steeple](pictures/cpc-cad-3d.png)](https://youtu.be/cootFMaUyJ4)
+
 CAD 3D ("CAD-3D, diseño gráfico asistido por ordenador") is a Spanish wire-frame 3D design program for the Amstrad CPC. You draw flat outlines ("planos", planes), give each one a size, turn and position in space, and the program joins the matching points of neighbouring planes into a solid ("cuerpo", body) made of up to 20 objects ("objetos"). The body can be turned on screen, shown as plan, elevation and side views with dimensions ("cotas"), measured, magnified, saved and printed. It was designed and produced by DIMensionNEW (San Adrián de Besós) and marketed under licence by Idealogic S.A. (Barcelona).
 
 The program is in Spanish. Names below are as shown, with the English meaning. "Manual" means the program's printed Spanish manual (a scan is on CPCWiki, page "CAD 3D").

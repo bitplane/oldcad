@@ -1,5 +1,7 @@
 # Using Elite Software Drawing Board 6.01 (Windows, 2001-2011)
 
+[![The air ducts of a deer camp](pictures/elite-drawing-board.png)](https://youtu.be/7pVYV8mzqeU)
+
 Drawing Board is a small 2D drafting program for heating and air-conditioning work, made by Elite Software Development of Bryan, Texas. It draws floor plans (rooms, walls, windows, doors) and duct layouts that Elite's calculation programs read: Rhvac (residential loads), Chvac (commercial loads) and Ductsize (duct sizing). It also draws ordinary lines and shapes on its own. The drawing engine inside it is the MetaDraw control by Bennet-Tec. This guide was made from version 6.01.195, the demonstration version whose installer files are dated February 2011. It installs with Ductsize 6, and Ductsize has the same drawing board built in.
 
 There's a [film of drawing a deer camp duct plan](https://youtu.be/7pVYV8mzqeU) in it.

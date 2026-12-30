@@ -1,5 +1,7 @@
 # Using INPUT-CAD V4 (Commodore 64, INPUT 64 magazine, 1986/87)
 
+[![A coffee line from a house to its barn](pictures/input-cad-c64.png)](https://youtu.be/j62tr91a3MA)
+
 INPUT-CAD is a German drawing program for technical drawings on the Commodore 64: lines in
 several line types, rectangles, circles and arcs, reusable objects (symbols) and texts, on a
 drawing sheet much larger than the screen. It was written by M. Gebhardt, M. Niemeyer and

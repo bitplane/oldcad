@@ -1,5 +1,7 @@
 # Using Richpeace Garment CAD V8.0 Free Edition (Windows, 2017)
 
+[![The pattern of a canvas tool roll](pictures/richpeace-garment-cad.png)](https://youtu.be/YRqFE9Aa7fU)
+
 Richpeace Garment CAD (富怡服装CAD) is made by Richpeace Group Co., Ltd. of China. The free English edition described here is version 8.0, build VID:20170704, distributed by the maker as `Richpeace_Garment_CAD_V8.0_(Free_Version)English.rar`. It contains two main programs:
 
 | Program | File | What it does |

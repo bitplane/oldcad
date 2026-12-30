@@ -1,5 +1,7 @@
 # Using PCQuilt for Windows 1.0, demo version (Windows 3.1 and 95, 1997)
 
+[![A wall quilt with nine apples](pictures/pc-quilt.png)](https://youtu.be/CunadqPTWTs)
+
 PCQuilt for Windows is a quilt design program by Nina Antze (PCQuilt, Sebastopol, California).
 You draw a square quilt block on a grid, or take one from the supplied collection, and the
 program shows at once what a quilt made of it looks like. You can set two blocks alternately,

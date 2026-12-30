@@ -1,5 +1,7 @@
 # Using GFA-DRAFT plus 1.5E (Atari ST, 1987)
 
+[![A wheelbarrow from the side](pictures/gfa-draft-plus-15e.png)](https://youtu.be/p_Rjgxcd7NA)
+
 GFA-DRAFT plus is a 2D drafting program for the Atari ST: lines, circles, arcs, text, symbols, hatching, dimensions, ten drawing levels, and output to plotters and printers. The version box reads **Copyright © 1987: Kress & Nagengast, Version 1.5E**, "Worldwide distribution: GFA-Systemtechnik", "U.K. distribution: Glentop Press Ltd.", "compiled by ST-PASCAL plus". The disk's `VERSION` file calls it 1.5, dated 26/2/88.
 
 This guide describes 1.5E. The disk holds a short `README.DOC` but no full manual.

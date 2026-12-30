@@ -1,5 +1,7 @@
 # Using FelixCAD 3.1b (Windows 95 / NT 4.0, 1997)
 
+[![A water wheel](pictures/felixcad-31b.png)](https://youtu.be/vTCTQL1Jiv4)
+
 FelixCAD 3.1b is a 2D/3D CAD program by FELIX Computer Aided Technologies GmbH of Berlin, with portions by FCAD Canada Software. Its own readme is dated 3 December 1997 and calls it "the first real AutoCAD alternative". If you know AutoCAD you will recognise the command line, the command names, layers, blocks (here called **parts**) and the built-in Lisp.
 
 This page covers the program as installed from its evaluation setup. The programming side (Lisp, menu and dialog files) has its own manual beside it, `PGUIDE.PDF`.

@@ -1,5 +1,7 @@
 # Using 3D Studio (Cobra Soft, Amstrad CPC, 1987)
 
+[![A two-step plant stand](pictures/cpc-cobra-3d-studio.png)](https://youtu.be/KpHG_vpgrKU)
+
 3D Studio is a French wire-frame 3D object editor for the Amstrad CPC, by Jean Biron, published by Cobra Soft. You build an object from **points**, **edges** and **faces** by typing coordinates and point letters (there is no drawing cursor), then view it in perspective or projection, transform it, print it, or compute a rotating animation. Screen texts below are in French exactly as shown, with English meanings.
 
 There's a [film of drawing a two-step plant stand](https://youtu.be/KpHG_vpgrKU) in it.

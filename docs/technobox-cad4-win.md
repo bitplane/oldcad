@@ -1,5 +1,7 @@
 # Using Technobox CAD4 bhv Edition 4.1 (Windows 3.x, 1996)
 
+[![A bell crank](pictures/technobox-cad4-win.png)](https://youtu.be/wnuXq5DlXSs)
+
 Technobox CAD4 bhv Edition is a two-dimensional CAD program from Technobox Software GmbH (the program says
 "©1987-95"; this build is dated 5 February 1996). It was sold in a book edition by bhv. It is a 16-bit Windows
 program with a **German** interface and German help. This manual gives every menu and command its exact German

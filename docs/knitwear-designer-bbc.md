@@ -1,5 +1,7 @@
 # Using Knitwear Designer (BBC Micro, 1987)
 
+[![The pattern of a raglan sweater](pictures/knitwear-designer-bbc.png)](https://youtu.be/wYaI2kAQ80o)
+
 Knitwear Designer makes a sweater pattern from your measurements and tension. It draws the back, front and sleeve on a grid, writes the
 knitting instructions for each (stitches to cast on, rows to work, increases and decreases) and can print them. It was published by
 Database Publications in 1987; the title screen says "by Kendall Down". There is no help screen; what is said here comes from the

@@ -1,5 +1,7 @@
 # Using LandScape 1.0 (Amiga, 1991)
 
+[![A front yard with roses and trees](pictures/landscape-amiga.png)](https://youtu.be/BclGhEaOj0w)
+
 LandScape is Steve Goddard's garden designer for the Amiga. You draw a flat site plan with lawns, footpaths, earth and plants, then choose a viewpoint and let LandScape draw a stylised perspective. Save the plan as **Data** before you start the perspective. Drawing the perspective ends the editing session.
 
 The commands and examples below were checked in LandScape V1.0 on an emulated Amiga 1200 with Kickstart and Workbench 3.1 in PAL mode. The supplied `LandScape.docs` gives the approximate plant heights and describes the renderer. The supplied `LandScape.release_notes` records the author's known drawing problems. This version has no in-program help.

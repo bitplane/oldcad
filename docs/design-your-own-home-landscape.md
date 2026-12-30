@@ -1,5 +1,7 @@
 # Using Design Your Own Home: Landscape (Apple IIGS, 1990)
 
+[![A yard with a new oak](pictures/design-your-own-home-landscape.png)](https://youtu.be/lsYIj6H7OmM)
+
 A garden and site planner for the Apple IIGS. You see your house from above, drop trees, shrubs and yard items
 round it, age the plants year by year, look at the result from the four sides (with sky, ground and slope),
 and then touch up any view with drawing tools. The About-style strings in the program name **Rodger Smith**

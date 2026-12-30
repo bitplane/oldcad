@@ -1,5 +1,7 @@
 # Using Active Dimensions 3 v2.2 (Windows, 2000)
 
+[![A darning mushroom](pictures/active-dimensions-3.png)](https://youtu.be/wRPZPcYU43A)
+
 Active Dimensions 3 ("AD3") is a small 3D modelling program by Robert Lee,
 published under the name Micro Instructions. Version 2.2 is dated 18 September
 2000. You build a scene from ready-made solids, move them by eye, combine them

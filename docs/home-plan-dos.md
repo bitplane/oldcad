@@ -1,5 +1,7 @@
 # Using Home Plan 3.1 (MS-DOS floor plan program, 1997)
 
+[![The plan of a house on a river scow](pictures/home-plan-dos.png)](https://youtu.be/tZpPrT0dkaE)
+
 Home Plan is a small floor-plan drawing program for MS-DOS by Chuck Herndon (Home Plan Software, Mountain Ranch, California), written in Borland Pascal and sold as shareware. It draws lines, walls, rectangles with studs or joists, circles, arcs, doors, dimensions, text and ready-made furniture, and prints on dot-matrix and HP LaserJet / DeskJet printers. Its Windows successor is Home Plan Pro.
 
 There's a [film of drawing a new house for an old river scow](https://youtu.be/tZpPrT0dkaE) in it.

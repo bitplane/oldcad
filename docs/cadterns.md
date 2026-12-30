@@ -1,5 +1,7 @@
 # Using CADTERNS 5.0 (Windows, 2006)
 
+[![The pattern of a recital skirt](pictures/cadterns.png)](https://youtu.be/xSk4BXISQjk)
+
 CADTERNS is a patternmaking program from CADTERNS Custom Clothing Inc. of White Rock, British
 Columbia. You type in a person's body measurements and it draws **slopers** made to them: the
 fitted basic pattern pieces (skirt, pant, bodice, blouse, sheath dress, trousers, shirts,

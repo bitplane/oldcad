@@ -1,5 +1,7 @@
 # Using A9CAD 2.2.1 (Windows, 2005), a free 2D DWG and DXF drawing program
 
+[![A guide plate for a bell rope](pictures/a9cad.png)](https://youtu.be/w0FYAwuII8s)
+
 A9CAD is a small two-dimensional drafting program from A9Tech Inc. (copyright 2004), given away as freeware. It looks and works much like a very reduced AutoCAD: you draw with menu items or toolbar icons, answer prompts in a command window, and save AutoCAD 2000 DWG or DXF files. The installer is `A9CADV2Setup.exe`.
 
 There's a [film of drawing a bell rope guide plate](https://youtu.be/w0FYAwuII8s) in it.

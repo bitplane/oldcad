@@ -1,5 +1,7 @@
 # Using BeckerCAD ST US-1.29 and 1.2 (Atari ST, 1989)
 
+[![A butter print](pictures/beckercad-st.png)](https://youtu.be/2RXwYY3KIHI)
+
 BeckerCAD ST is a 2D drafting program by Jürgen Meyer, published by Data Becker and Abacus. It draws on a sheet of paper with numbered layers. Both English releases save editable `.CAD` drawings. They reopened each other's files in tests, and both write the internal format label `BCAD V1.2`. The **BECKERcad Info…** item under the Atari logo gives the running program's version.
 
 The commands below use the English US-1.29 labels. The startup, native file and plot sections give the tested differences between releases. Behaviors attributed to the Abacus manual come from its printed reference.

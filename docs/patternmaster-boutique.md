@@ -1,5 +1,7 @@
 # Using PatternMaster Boutique 2.2 (Windows, Wild Ginger, 2002 demo)
 
+[![The pattern of a hooded rain cape](pictures/patternmaster-boutique.png)](https://youtu.be/DkRaruMQ2uM)
+
 PatternMaster Boutique (the program writes it "Pattern Master: Boutique") makes sewing patterns
 for women's clothes to a person's own measurements. You choose a garment, a silhouette,
 neckline, darts, sleeves, collar, pockets and ease, and it drafts the pattern pieces and a front

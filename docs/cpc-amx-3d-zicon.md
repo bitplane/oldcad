@@ -1,5 +1,7 @@
 # Using AMX 3D Zicon v1.1 (Amstrad CPC, 1986)
 
+[![A Christmas barn for a store roof](pictures/cpc-amx-3d-zicon.png)](https://youtu.be/02fLrrjA84E)
+
 AMX 3D Zicon is a small wireframe 3D modeller for the Amstrad CPC. You build an object from points joined by straight lines (with a tube generator, a freehand sketch tool that can extrude, and a point and line editor), turn and scale it on screen, and save it to disc. The pointer is driven by an AMX mouse or the joystick lines. The program calls itself "Zicon"; its copyright box reads "Copyright Zicon Computer Graphics, Vs 1.1 -1986-".
 
 There's a [film of drawing a rooftop Christmas barn](https://youtu.be/02fLrrjA84E) in it.

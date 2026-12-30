@@ -1,5 +1,7 @@
 # Using Garment Designer 2.1 (Windows, 2006)
 
+[![The pattern of a pullover](pictures/garment-designer.png)](https://youtu.be/R2mPJ_7P6FQ)
+
 Garment Designer is a pattern-making program for sewing and knitting, by Susan Lazear of
 Cochenille Design Studio (Encinitas, California). You pick a body (a standard size or your own
 measurements), then pick a neckline, sleeve, skirt and so on from drop-down lists, and the

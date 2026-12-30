@@ -1,5 +1,7 @@
 # Using SolveSpace 2.0 (Windows, 2013)
 
+[![An axle block for a grindstone](pictures/solvespace-2.png)](https://youtu.be/5ha8DVeEZxo)
+
 SolveSpace is a small parametric CAD program by Jonathan Westhues. You sketch lines and curves in a plane, tie them
 down with *constraints* (lengths, angles, "parallel", "equal" and so on), and the program moves the sketch until they all
 hold. A finished sketch can be extruded or turned into a solid, holes can be cut, parts can be assembled, and the result

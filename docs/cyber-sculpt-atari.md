@@ -1,5 +1,7 @@
 # Using Cyber Sculpt 1.0 (Atari ST, 1988), a 3D modeller
 
+[![A teal decoy](pictures/cyber-sculpt-atari.png)](https://youtu.be/Pwd0X7CV7VA)
+
 Cyber Sculpt is a 3D modelling program for the Atari ST, a companion to CAD-3D 2.0 (The Cyber Studio). It makes objects out of triangles: from
 ready-made solids, by spinning or extruding a flat outline, or by joining a row of cross-sections, and it lets you push the vertices and faces
 about afterwards. It does not render pictures of its own objects beyond wire frames; it saves them as CAD-3D 2.0 `.3D2` files, which CAD-3D

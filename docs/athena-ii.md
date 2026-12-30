@@ -1,5 +1,7 @@
 # Using Athena II 1.80 (Atari ST CAD, Iliad Software, 1987)
 
+[![A trout weather vane](pictures/athena-ii.png)](https://youtu.be/-5rnuYYp9-A)
+
 Athena II is a two-dimensional drafting program for the Atari ST by **Iliad Software** of Utah. The title screen reads `PRODUCED BY: ILIAD SOFTWARE`, `COPYRIGHT 1986`, `VERSION 1.80 11/13/87`. It draws lines, circles, arcs, ellipses, points, B-splines, fills and text on 256 layers, dimensions them, makes reusable parts and isometric views, and prints through GDOS or plots to a Roland DGY-800.
 
 Where this guide relies on what the program says about itself, it says so: "READ_ME" means `READ_ME.1ST`, Iliad's addendum to the printed manual (supplied on the disk), and "the program's texts" means the prompts and labels stored in `ATHENAII.PRG`. The printed manual was not available. Capital letters in `this type` are the program's own wording.

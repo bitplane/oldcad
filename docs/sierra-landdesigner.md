@@ -1,5 +1,7 @@
 # Using Sierra LandDesigner 3D 7.0 (Windows 95/98, 2000)
 
+[![A nursery yard](pictures/sierra-landdesigner.png)](https://youtu.be/GDJhCcw0s-Q)
+
 Sierra LandDesigner 3D (also sold as Sierra Custom LandDesigner 3D) is a garden and landscape planner from Sierra On-Line's SierraHome line. You draw the lot, house, paving, fences, beds, plants and irrigation on a flat plan, then walk round the result in 3D. Its credits name Barbary Brunner (executive producer), Fred Shean (director of engineering), Tyler McKenzie (senior producer), Leigh Allen (lead designer) and David Elliott (lead engineer), among many others; the full list is under **Help > Credits**.
 
 Where this guide says, the fact comes from the program's own help file (`SIERRA3DL.HLP`), its printed-manual PDF (`Manual.pdf` on disc 1) or text on its screens, and may behave differently in practice. Everything else describes what the program does when run.

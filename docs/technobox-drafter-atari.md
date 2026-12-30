@@ -1,5 +1,7 @@
 # Using Technobox Drafter light 2.0 (Atari ST, German, 1990)
 
+[![The plate of a meat chopper](pictures/technobox-drafter-atari.png)](https://youtu.be/oAyLftnkKdg)
+
 Technobox Drafter light 2.0 is a two-dimensional technical drawing program for the Atari ST with a monochrome screen, made by Technobox Software GmbH of Bochum (copyright 1985-1990). The menus and messages are German; this guide gives each name exactly as the screen shows it, with the English meaning. It draws lines, circles, arcs and ellipses with layers, hatching, symbol libraries and automatic dimensioning, and saves drawings as `.TDR` files.
 
 The disk has no manual and no help file, only a short introduction, `README.TXT`. The introduction speaks of a full product with a thick manual, sold for DM 798, and says that the Drafter can also read drawings of Campus Draft, Campus CAD and TechnoboxCAD/1.

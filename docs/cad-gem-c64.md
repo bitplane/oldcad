@@ -1,5 +1,7 @@
 # Using CAD GEM (Commodore 64, 1985)
 
+[![A tool tote](pictures/cad-gem-c64.png)](https://youtu.be/PjgSqolLYyk)
+
 CAD GEM is a small three-dimensional wireframe drawing program. A drawing is made of **points** (X, Y, Z)
 and **lines** between them, grouped into named **figures** that can be turned, shifted and resized.
 Its start screen says "Programmed by: Wesley James & Anthony Manso". The picture exporter on the disk

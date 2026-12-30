@@ -1,5 +1,7 @@
 # Using QCad 1.4.7 (Linux, 2001)
 
+[![A pair of ice tongs](pictures/qcad-1.png)](https://youtu.be/zeMN2jSPQy8)
+
 QCad 1.4.7 is a small 2D drafting program by Andrew Mustun (RibbonSoft). Its About box reads "Version: 1.4.7, Released: 24/Mar/2001". The bundled manual also credits, among others, Jan Van Sweevelt (DGN support), Gerald Pichler (measuring, dimension panel, layer attributes), Giovanni Dicanio (expression input), Eugene Osintsev (translations support), Milos Cempirek (DXF input), Guenter Szolderits (area measuring), Dennis J Houy (break between two points) and Markus Mohr (part libraries).
 
 This page is about version 1.4.7 only. Later QCad versions work very differently.

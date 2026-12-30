@@ -1,5 +1,7 @@
 # Using Drafix 1.00 (Atari ST, 1988)
 
+[![A delivery bicycle with its chain guard](pictures/drafix-atari.png)](https://youtu.be/d8RnEPWeYrs)
+
 Drafix 1 is a two-dimensional drafting program from Foresight Resources Corp., brought to the Atari
 ST from the PC. You draw lines, arcs, shapes, notes, dimensions and hatching to real sizes on a
 drawing sheet, keep parts on layers, make symbols, and save the drawing as a `.DWG` file. It is

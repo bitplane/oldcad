@@ -1,5 +1,7 @@
 # Using ArchiCAD 6.0 R2 demo (Windows, 1998)
 
+[![A honey house](pictures/archicad-6-demo.png)](https://youtu.be/ldXQEAFz848)
+
 ArchiCAD is the architectural modelling program by Graphisoft. You draw walls, slabs, roofs, windows and rooms on a floor plan, and the same elements make the 3D model, the sections, the renderings and the quantity lists. This manual is for the **6.0 R2 demonstration version for Windows** ("ArchiCAD 6.0 for TeamWork", copyright 1984-1998 Graphisoft). The disc also installs **PlotMaker** (layouts for printing) and the parts library.
 
 Version 6.0 differs from 5.0 in its menus, several shortcut keys and tools, so a 5.0 manual will mislead you in places.

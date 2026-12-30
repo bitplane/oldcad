@@ -1,5 +1,7 @@
 # Using Spectrum C.A.D. (G. Leusch / Profisoft, ZX Spectrum 48K, 1984)
 
+[![A dog house](pictures/zx-spectrum-cad.png)](https://youtu.be/iXzYhsSw44g)
+
 Spectrum C.A.D. is a small 3D wireframe drawing program on cassette, by G. Leusch, published by Profisoft in Germany. A drawing is a list of points in space and straight lines between them. You place them with a 3D cursor, look at the model in axonometric, isometric, perspective or front view, turn it, move parts of it, and save it to tape or Microdrive. There are no circles, curves, text, colours, layers or dimensions.
 
 The program has no help screen. Its prompts are partly German.

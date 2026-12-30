@@ -1,5 +1,7 @@
 # Using ZPCAD V1.00 (Atari ST, 1990)
 
+[![A yoke for carrying milk pails](pictures/zpcad-atari.png)](https://youtu.be/frlETo4erTI)
+
 ZPCAD is a 2D drawing program for the Atari ST with a high-resolution monochrome screen, written by Burkhard E. Strauß (ZP Systems, Aachen). Its own start screen calls it free software: copy the original disks and archives unchanged and free of charge; the author keeps the ownership. The screen texts, menus and documentation are in German. This guide gives every German name as the screen shows it, with the English meaning.
 
 It draws lines, points, circles, ellipses, arcs, text and hatching on 24 layers plus sub-drawings ("Details"). You work it in two ways at once: with a panel of picture buttons on the right, and by typing commands in a C-like language (called C--) on a command line at the bottom. Extra commands (dimensioning, mirroring, rotating, text frames and more) come in loadable command sets, and you can write your own.

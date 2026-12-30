@@ -1,5 +1,7 @@
 # Using C.A.O. by Loriciels (Amstrad CPC, 1986)
 
+[![A covered rack for firewood](pictures/cpc-cao-loriciels.png)](https://youtu.be/LYzmtU84ots)
+
 C.A.O. ("computer-aided design" in French) is a 3D wireframe drawing program. You make **nodes** (points with X, Y, Z), join them
 with links, and look at the result from the front, side, top or in perspective. It is driven by typed three-letter commands.
 

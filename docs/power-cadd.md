@@ -1,5 +1,7 @@
 # Using Professional Power CADD 6.5 (DOS, 1992)
 
+[![A hand wheel for an irrigation headgate](pictures/power-cadd.png)](https://youtu.be/e8MRYUYtOQk)
+
 Professional Power CADD, "ProCadd" or "ProPower CAD" for short, is a two-dimensional drafting
 program for DOS from Professional Power Cadd, Inc. of New Orleans, distributed as shareware. Its
 STATUS screen reads `ProPower CAD version 6.5.0 19 October 1992`; its documents call it 6.5.0w.

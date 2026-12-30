@@ -1,5 +1,7 @@
 # Using FloorPlan Plus for Windows 2.0 (Windows 3.1, IMSI, 1995)
 
+[![The plan of a seed packing room](pictures/floorplan-plus.png)](https://youtu.be/ltiieOdtalY)
+
 FloorPlan Plus is a program from IMSI for drawing house plans: walls with doors and windows
 in them, floors, stairs and railings, furniture and fixtures from symbol libraries, wiring and
 pipes, dimensions, and a list of materials at the end. A drawing can have up to 20 building

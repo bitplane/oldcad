@@ -1,5 +1,7 @@
 # Using geoPaint 2.0 (GEOS 64, Commodore 64, 1988)
 
+[![A wanted poster for a raccoon](pictures/geopaint-c64.png)](https://youtu.be/zz6crEnTOzs)
+
 geoPaint is the drawing program of GEOS, the windows-and-icons system for the Commodore 64. It paints pixels on a page of 640 x 720: there are no objects to select afterwards, only the picture. Its own information box says: designed by Jim DeFrisco and Doug Fults, upgraded to V2.0 by Gia Ferry and Cheng-Yew Tan, copyright 1985, 1988 Berkeley Softworks. It needs a GEOS Kernal of version 2.0 or higher.
 
 There's a [film of drawing a wanted poster for a raccoon](https://youtu.be/zz6crEnTOzs) in it.

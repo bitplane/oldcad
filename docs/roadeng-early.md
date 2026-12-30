@@ -1,5 +1,7 @@
 # Using RoadEng 3.138: Survey/Map, Terrain and Location Design (16-bit Windows, 2002)
 
+[![A haul road over its culvert, in section](pictures/roadeng-early.png)](https://youtu.be/Ybb_LMH3Y6A)
+
 RoadEng is a set of Windows programs by Softree for designing low-volume and forest roads. You type or import a survey,
 model the ground, and lay a road over it with cross-sections and cut and fill quantities. This guide is about version
 3.138 (the makers: Softree Technical Systems Inc., West Vancouver, B.C.) used **without the hardware security key** (the "hardlock", a plug for the parallel port).

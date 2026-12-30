@@ -1,5 +1,7 @@
 # Using 3D Graphics Drawing Board (Commodore 64, 1985)
 
+[![A yard well with a roof](pictures/3d-graphics-drawing-board-c64.png)](https://youtu.be/rRUQ2U9TUpE)
+
 3D Graphics Drawing Board is a wireframe 3D drawing program for the Commodore 64 (and the C128 in C64 mode). You build
 a model out of boxes, pyramids, prisms and lines, turn it, move it, zoom it, view it in perspective, take out hidden
 lines, and save it to disk, print it or plot it.

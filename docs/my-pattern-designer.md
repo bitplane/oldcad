@@ -1,5 +1,7 @@
 # Using My Pattern Designer 1.05 (Windows 98, 2006)
 
+[![A fitting pattern for work trousers](pictures/my-pattern-designer.png)](https://youtu.be/790FGJxKJbc)
+
 My Pattern Designer (MPD) is a program for making sewing patterns to your own measurements.
 You give it a few body measurements, pick a garment from a catalog, change its length,
 sleeves, neckline, darts and so on, and print the pattern pieces on ordinary paper to tape

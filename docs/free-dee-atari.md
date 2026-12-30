@@ -1,5 +1,7 @@
 # Using Free_Dee (Atari ST, 1989): Matthew Carey's 3D wire-frame drawing program
 
+[![A winding stair for a choir loft, from the side](pictures/free-dee-atari.png)](https://youtu.be/HfGtz-zzwpw)
+
 Free_Dee draws three-dimensional wire-frame models: straight lines between points in space. You draw on one flat plane at a time (from above, from the front or from the side), move to another depth or height, and draw on. A perspective view shows the result. It was written by Matthew Carey (Space Studios, Norfolk House, Deptford, London SE8). Its About box grants anybody a free licence to copy and use it; it may be given away but not sold for profit.
 
 There's a [film of drawing a winding stair for a choir loft](https://youtu.be/HfGtz-zzwpw) in it.

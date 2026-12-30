@@ -1,5 +1,7 @@
 # Using Hi-Eddi Plus (Commodore 64, 1985), a German hi-res drawing program
 
+[![A garden windmill](pictures/hi-eddi-plus.png)](https://youtu.be/sP5XrWcpBWo)
+
 Hi-Eddi Plus (title screen: **HI-EDDI+ 1985 BY HANS HABERL**) is a hi-res drawing, simple CAD and sprite program for the
 Commodore 64. The disk is headed `bestell-nr.90136` `m & t` (order number 90136, M&T: Markt & Technik, the publisher of the
 German magazine 64'er). Its texts are German; the menu tablet's labels are mostly English.

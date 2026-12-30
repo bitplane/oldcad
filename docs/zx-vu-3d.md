@@ -1,5 +1,7 @@
 # Using VU-3D (Psion, ZX Spectrum 48K, 1982)
 
+[![A dinner bell](pictures/zx-vu-3d.png)](https://youtu.be/zDIdUSKSZuA)
+
 VU-3D is a small 3-D modelling program. You draw flat cross-sections ("figures") one plane after another, the program joins them into solids, and you then turn the model round and look at it as a wire frame, a hidden-line drawing or a shaded picture, all in perspective.
 
 It was published by Psion Software Ltd and Sinclair Research in 1982; a Timex edition for the T/S 2068 followed in 1983. Wikipedia credits it to Jonathon, Chris Jacob and Martin Stamp, supervised by Charles Davies.

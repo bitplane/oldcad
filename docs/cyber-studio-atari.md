@@ -1,5 +1,7 @@
 # Using Cyber Studio CAD-3D 2.02 (Stereo CAD-3D, Atari ST, 1987)
 
+[![A three-legged milking stool](pictures/cyber-studio-atari.png)](https://youtu.be/cFfheUNaIVo)
+
 CAD-3D 2.0 is a solid modeller for the Atari ST. You spin or extrude an outline into a solid, place solids in a
 scene, join or cut them, light them and view them shaded, in stereo or as recorded animations. It calls itself
 `Stereo CAD-3D 2.0 Solid Modeling System`, `VERSION 2.02`, "Copyright 1986, 1987 by Tom Hudson", "Produced for

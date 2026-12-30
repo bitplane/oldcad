@@ -1,5 +1,7 @@
 # Using ARCADE 1.2 (Atari ST, 1992), the German CAD program
 
+[![The wiring plan of a workshop](pictures/arcade-atari.png)](https://youtu.be/WUtwMtxlCmM)
+
 ARCADE is a small two-dimensional CAD program for the Atari ST, aimed at architectural plans and circuit diagrams.
 It was written by M. Kemmer and F. Walter; IDL Software GmbH, Darmstadt, held the rights of use. It circulated on
 PD-Pool disk 2366. Its screens are in German. A paid "Profiversion" called BRCADE was offered with it, with built-in

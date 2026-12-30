@@ -1,5 +1,7 @@
 # Using First CADD 1.0 (Atari ST, Generic Software, 1985)
 
+[![A porch rail with sawn balusters](pictures/first-cadd-atari.png)](https://youtu.be/Xk8_iCO_CkY)
+
 First CADD is a small two-dimensional drafting program from Generic Software for the Atari ST. You work by typing two-letter commands (or picking them from a menu at the right) and placing points with the mouse or by typing coordinates. It has lines, circles, arcs, ellipses, curves, text made of its own stroke fonts, reusable components, 256 layers, measuring, and printing to dot-matrix and laser printers. It saves its own `.DWG` files and can write a drawing out as readable text.
 
 No manual comes on the disk. This guide describes the monochrome (640 × 400) screen.

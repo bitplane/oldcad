@@ -1,5 +1,7 @@
 # Using Malz++Kassner CAD 4.5 Economy (version 4.52, Windows, German, 1997)
 
+[![A branding iron for apple crates](pictures/malz-kassner-cad-45.png)](https://youtu.be/raW9QM3P7DI)
+
 Malz++Kassner CAD is a 2D drawing and drafting program for 32-bit Windows, made by the German company Malz++Kassner, the maker of the later CAD6. This manual is about the **Economy** edition, "Version 4.52d, 1997-Nov-24". The package only describes the larger Professional and Workstation editions. The program speaks German; every command below is given by its exact German name with an English meaning.
 
 The help file describes commands the Economy edition does not have; see [What Economy lacks](#what-economy-lacks).

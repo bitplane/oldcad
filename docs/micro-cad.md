@@ -1,5 +1,7 @@
 # Using MicroCAD 2.0 (DOS, 1992)
 
+[![A rack for stove wood](pictures/micro-cad.png)](https://youtu.be/ALeB7EV9_BI)
+
 MicroCAD is a small drawing and simple CAD program for DOS by David R. Allaway of Readington,
 New Jersey, dated June 1992 and sold as shareware (30 days' trial, then $35). The whole program
 is 29 KB. It draws lines, rectangles, circles, ellipses, arcs, text and 3-D boxes, lets you

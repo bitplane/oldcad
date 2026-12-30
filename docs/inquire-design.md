@@ -1,5 +1,7 @@
 # Using Inquire Design 2.05 (Windows, 1999), a 3D surface modeller
 
+[![A knob for a gatepost](pictures/inquire-design.png)](https://youtu.be/4E3dA93cHPs)
+
 Inquire Design is a 3D polygon-mesh modeller from Inquire GmbH / Inquire Software Technologies AG of Munich, written for Windows NT, 95, 98 and 2000. It is made for reshaping and recombining existing shapes: you insert or import meshes, move and deform them, mark "feature lines" on them, and build new variants from several models. It can also make simple new objects from a library of shapes or by extruding a drawing. It is not a 2D drafting program and has no dimensions or text.
 
 The About box reads "Inquire Design v2.0.4.0, Copyright '97 - '99 Inquire Software Technologies AG". The download is labelled 2.05 and the installer says 2.0.

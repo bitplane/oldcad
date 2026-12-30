@@ -1,5 +1,7 @@
 # Using EPANET 2.00.12 (Windows, 2008)
 
+[![The water pipes of a farm](pictures/epanet-2.png)](https://youtu.be/z13M36YOmKA)
+
 EPANET models pressurized water pipe networks: you draw junctions, reservoirs, tanks, pipes,
 pumps and valves on a map, give them sizes and demands, and it computes flows, pressures, tank
 levels and water quality over a period of time. It was written for the U.S. Environmental

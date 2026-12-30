@@ -1,5 +1,7 @@
 # Using Quilt-Pro 1.0 (Windows 3.1, 1994)
 
+[![A pinwheel lap quilt](pictures/quilt-pro.png)](https://youtu.be/G0dsXNnV9A4)
+
 Quilt-Pro is a program for designing quilts, from Quilt-Pro Systems. You draw the patches of a
 quilt block, save the block, lay copies of it out as a quilt with sashing and borders, try
 colours and fabrics, work out the yardage, and print the quilt and the templates for cutting.

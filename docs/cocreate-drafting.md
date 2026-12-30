@@ -1,5 +1,7 @@
 # Using CoCreate OneSpace Drafting / ME10 11.00 (Windows, 2002)
 
+[![A school bell and its clapper](pictures/cocreate-drafting.png)](https://youtu.be/THedYDqEh9Q)
+
 ME10 is a 2D mechanical drafting program. It was begun at Hewlett-Packard; this version was made by CoCreate Software GmbH & Co. KG (the About box reads "Copyright (c) 1985 - 2001 CoCreate Software GmbH & Co. KG"; CoCreate Software Inc., Fort Collins, Colorado, is named there too). The title bar calls it *CoCreate OneSpace Designer 2002 - ME10 Dynamic Drafting 11.00*; it is also known as OneSpace Drafting. Release string: `11.00 14-Dec-2001`.
 
 This guide covers the English Windows version with its default user interface. Text in `this type` is something you type, or a message exactly as the program writes it. All lengths are millimetres unless said otherwise.

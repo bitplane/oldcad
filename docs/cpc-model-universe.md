@@ -1,5 +1,7 @@
 # Using Model Universe (Arnor, Amstrad CPC, 1986)
 
+[![A bandstand](pictures/cpc-model-universe.png)](https://youtu.be/Z8chuf-5hs4)
+
 Model Universe is a 3D wireframe editor and viewer for the Amstrad CPC. You build a model from straight lines in a
 space with x, y and z, then turn it and move it about on screen. It was published by Arnor Ltd. It has no built-in
 help; this page comes from using it, and from its BASIC loaders and on-screen texts.

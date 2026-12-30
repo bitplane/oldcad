@@ -1,5 +1,7 @@
 # Using T-CAD-Y V 295020 by T. S. Rose (Atari ST, 1990)
 
+[![A brick orchard wall with an arched door](pictures/t-cad-y-atari.png)](https://youtu.be/MuRZb3FgsV8)
+
 T-CAD-Y is a small drawing program for the Atari ST by T. S. Rose ("Terry"), written in GFA BASIC 2.0.
 Its title screen says `T-CAD-Y (C) T.S.ROSE. 1990`. It is meant mainly for simple building drawings:
 boxes, circles, lines, steps and brickwork, with sizes shown in feet and inches or in metres, and a list

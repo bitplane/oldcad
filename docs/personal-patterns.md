@@ -1,5 +1,7 @@
 # Using Personal Patterns 4 Deluxe (Water Fountain Software, Windows, 1999)
 
+[![A pattern piece for a potter's blouse](pictures/personal-patterns.png)](https://youtu.be/bqVYsm2z4y4)
+
 Personal Patterns makes full-size sewing patterns from one person's body measurements. You
 type in the measurements, or load a standard size and change what differs, pick a style from
 lists (collar, sleeve, darts, pockets and so on), look at the pieces on screen, and print

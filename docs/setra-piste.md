@@ -1,5 +1,7 @@
 # Using Sétra Piste 5 (Windows road design program, 2004)
 
+[![The long profile of a farm road over a hill](pictures/setra-piste.png)](https://youtu.be/0frcDKs0r1U)
+
 Piste 5 is a French road design program made by the Sétra (Service d'études techniques des routes et autoroutes, CITS/EPI, Bagneux). You give it terrain, a horizontal alignment (*axe en plan*), a longitudinal profile (*profil en long*) and typical cross-sections (*profils type*); it builds a cross-section (*profil en travers*) every so many metres, with superelevation, earthwork quantities, setting-out tables, drawings and exports. The interface, the help and the manual are all in French. This page describes version 5.05 of 01/09/2004 (build 23), demo ("Licence limitée").
 
 There's a [film of drawing a farm road with a blind hilltop cut off](https://youtu.be/0frcDKs0r1U) in it.

@@ -1,5 +1,7 @@
 # Using The CAD System V3.0D (Commodore 64, 1984)
 
+[![The wiring of a barn light with two switches](pictures/cad-system-c64.png)](https://youtu.be/jWBin06OFBA)
+
 The CAD System is a drawing program for the Commodore 64 by Stephen P. Nye, written for electronic schematics and other line drawings. It draws on the C64's 320 x 200 hi-res screen with a joystick (or a Commodore 1350 mouse) in control port 2. Its title screen reads "The CAD System V3.0D by Stephen P. Nye, Copyright (C) 1984". A drawing is a picture of dots, not a list of objects: once a line is drawn it cannot be picked up, moved or edited, only erased or drawn over. Parts of the program are machine-code routines; the commands themselves are BASIC programs that are loaded from the disk when you press their key.
 
 The program's own manual is the text file `caddoc3.txt` on the program disk ("Documentation for The CAD System, Version 3.0"). A faster rewrite of the program, FastCAD by Brian Eddy, is described near the end.

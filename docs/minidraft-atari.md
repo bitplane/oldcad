@@ -1,5 +1,7 @@
 # Using MiniDraft 1.10 (Atari ST drafting program, 1992)
 
+[![The front of a brick smokehouse](pictures/minidraft-atari.png)](https://youtu.be/tVHOCoH9RTU)
+
 MiniDraft is a small 2D drafting program for the Atari ST, written in assembler by Jim (J.H.) Taylor of Sunderland, England. It draws lines, circles, arcs, boxes, polygons, ellipses, polylines and text, has libraries of architectural, mechanical and electrical symbols, and prints on 9 or 24 pin dot matrix printers. Its manual thanks Joe Connor of Colchester and Lancelot Dow of London for help and criticism.
 
 This guide describes the freely passed-on version, which the manual calls the "PD version". Some functions are switched off in it: see [What the unregistered version refuses](#what-the-unregistered-version-refuses).

@@ -1,5 +1,7 @@
 # Using TigerCad 1.004 (Windows 2D CAD, 2003)
 
+[![A slotted shelf for canning funnels](pictures/tigercad.png)](https://youtu.be/oRbTUoxDZaY)
+
 TigerCad is a small 2D drafting program for Windows, made and sold by TigerCad.com (copyright 2003), aimed at mechanical drawings and diagrams. It draws lines, arcs, text, dimensions and hatched areas, saves its own `.tgc` files and writes a simple DXF. It has no layers and no colour choice.
 
 There's a [film of drawing a canning funnel shelf](https://youtu.be/oRbTUoxDZaY) in it.

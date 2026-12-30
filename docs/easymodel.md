@@ -1,5 +1,7 @@
 # Using Easymodel 2.1 (Windows 95 3D modeller, 2000)
 
+[![A ring stacking toy](pictures/easymodel.png)](https://youtu.be/B9t4HXKaBdk)
+
 Easymodel is a small 3D modelling program by J. Thesing. You draw shapes such as boxes,
 spheres and tubes, or build your own out of triangles, colour and light them, walk through the
 scene in perspective, and save it or export it as DXF, VRML or 3D Studio. The About box says

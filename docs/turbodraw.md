@@ -1,5 +1,7 @@
 # Using TurboDraw (EZCAD Rev 2.0) by Daytron Electronics (DOS, 1988-1990), shareware
 
+[![One side of a hand sled](pictures/turbodraw.png)](https://youtu.be/1vijqAEjnTg)
+
 TurboDraw is a small mouse-driven 2D drawing program for DOS: shapes, lines, curves, text, dimensions, symbol
 libraries. It came from Daytron Electronics Inc., Richardson, Texas. The drawing program calls itself "EZCAD Rev2.0
 (C)Copyright 1988,1989,1990" inside, and the manual uses both names. No version number appears on screen. The manual

@@ -1,5 +1,7 @@
 # Using LayOut 4.0 (DOS area planning and inventory, 1993)
 
+[![The plan of a farm shop](pictures/layout-dos.png)](https://youtu.be/qeUZEzKBDf8)
+
 LayOut draws plans of any space whose measurements you know (rooms, floor plans, plots of land, quilts, printed pages, circuit boards) and keeps an inventory of what is in them. Everything is a rectangle: the area with its walls, doors and windows, and up to 26 named **content blocks** on each sheet. It was written by Martin L. Waldman of San Antonio, Texas, and distributed as shareware by Software Co-op of Indianapolis. Its copyright line reads 1991, 1992, 1993.
 
 This guide covers version 4.0 and says at the end how [3.0 differs](#version-30).

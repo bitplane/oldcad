@@ -1,5 +1,7 @@
 # Using GIGA-CAD Plus (Commodore 64 / C128, 1986)
 
+[![A water stand for an old dog](pictures/giga-cad-plus.png)](https://youtu.be/h5veHHZed-E)
+
 GIGA-CAD Plus is a German 3D design program for the Commodore 64 by Stefan Vilsmeier and Stefan Lippstreu, published by Markt & Technik in 1986 as a book with disks. Its Info screen calls it version 2.0. It is the enlarged successor of Vilsmeier's Giga-CAD. You build objects out of flat polygons, turn and move them, and have them drawn as wire frames, with hidden lines removed, or shaded with a light source. It can also draw pictures at 640 × 400 and 1000 × 640 points across several files, and calculate short animations ("films").
 
 The full manual is Stefan Vilsmeier, *GIGA-CAD Plus auf dem C64/C128*, Markt & Technik 1986 (scan: <https://archive.org/details/giga-cad-plus-auf-dem-c-64-c-128>).

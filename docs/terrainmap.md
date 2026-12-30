@@ -1,5 +1,7 @@
 # Using TerrainMap 2.0 (Windows 95 / NT, 1996)
 
+[![Contours of a knoll for a stock tank](pictures/terrainmap.png)](https://youtu.be/Cbe8cyqOkgM)
+
 TerrainMap is a small terrain modelling program by Yiping Song of Waukesha, Wisconsin. You give
 it survey points (x, y and height) and it joins them into triangles, draws contour lines,
 makes a grid of heights (a digital elevation model), and shows the ground in 2D or 3D. It can

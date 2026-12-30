@@ -1,5 +1,7 @@
 # Using Flexidraw 5.5 (Commodore 64, Inkwell Systems, 1987)
 
+[![A sign for blueberries](pictures/flexidraw-c64.png)](https://youtu.be/9UXVbfnHUz4)
+
 Flexidraw is a light pen drawing program for the Commodore 64 and 1541 disk drive. It draws black and white
 pictures on the hi-res screen with lines, boxes, curves, fills, patterns, lettering and copy/paste, keeps two pages
 in memory, comes with libraries of electronic, architectural and maths symbols, prints on many printers of its day,

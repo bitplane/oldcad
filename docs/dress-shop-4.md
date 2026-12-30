@@ -1,5 +1,7 @@
 # Using Dress Shop 4 Lite (Windows, 2001)
 
+[![A pattern piece for a work vest](pictures/dress-shop-4.png)](https://youtu.be/qkjWH6YOMeU)
+
 Dress Shop is a program that drafts sewing patterns to your own body measurements. You type in
 the measurements, pick a skirt, pants, dress, top or coat and its options, try fabrics on a
 figure, and the program draws each pattern piece. There is nothing to draw by hand.

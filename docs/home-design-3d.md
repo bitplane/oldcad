@@ -1,5 +1,7 @@
 # Using Home Design 3D 2.0, evaluation version (RiverSoft, Windows 3.1, 1995)
 
+[![The plan of a bicycle repair shed](pictures/home-design-3d.png)](https://youtu.be/kDZ46FX_F7I)
+
 Home Design 3D draws house plans in two dimensions, up to three floors, and lets you walk through them in three dimensions. It was made by RiverSoft of Leavenworth, Kansas. Its help file calls it **Expert Home Design 3D** and describes the full version. This page is about the **Evaluation Version 2.0**.
 
 There's a [film of drawing a bicycle repair shed](https://youtu.be/kDZ46FX_F7I) in it.

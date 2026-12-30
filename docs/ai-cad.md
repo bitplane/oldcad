@@ -1,5 +1,7 @@
 # Using AI-CAD 1.13 (ＡＩ－ＣＡＤ（測量）, PC-98 DOS land-survey program, 1995)
 
+[![Survey points of an old mill ring](pictures/ai-cad.png)](https://youtu.be/WPqykDoY0tM)
+
 AI-CAD (ＡＩ－ＣＡＤ（測量）Ver1.13) is a free Japanese surveying calculator for the NEC PC-98 under MS-DOS. You keep a list of surveyed points (number, name, X, Y, height), see them plotted, compute new points (intersections, circles, perpendiculars, traverses), and save the list to disk. It is not a drawing program: it has no lines, layers or text of its own.
 
 Its author, as the manual signs it, is **妹尾 氏房** (NIFTY-Serve QZB13524). The manual (`ai.doc`, Japanese, Shift-JIS) calls it free software that may be freely used and redistributed, without warranty. The manual's title is ＡＩ－ＣＡＤ取り扱い説明書 and its date is May 1995. The author offered a fuller manual by FAX only.

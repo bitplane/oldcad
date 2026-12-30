@@ -1,5 +1,7 @@
 # Using CAD project 1.3 (Atari ST, D. Schwarzstein Software, 1987), demo version
 
+[![A stone marker for a ferry landing](pictures/cad-professional-atari.png)](https://youtu.be/dMOMII_FPAM)
+
 CAD project is a two-dimensional drawing and drafting program for the Atari ST in high resolution (monochrome, 640×400). It was written by
 Dieter Schwarzstein and Arne Schween (programming) with Claus Seyfarth (design and user interface) and published by
 D. Schwarzstein Software, Munich. It is written in GFA BASIC 2.02. The copy this guide describes is the **demo**

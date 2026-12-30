@@ -1,5 +1,7 @@
 # Using Madori Windows 1.42 (まどりWindows, 間取り図 planner, Windows 3.1, 1997)
 
+[![The plan of a one-floor house](pictures/madori.png)](https://youtu.be/tQVLnXcWNJg)
+
 Madori Windows is a Japanese floor-plan sketcher. You do not draw lines: you pick ready-made, coloured pieces of a house (a 6-mat room, a window, a stair, a bath) from a list and set them down on a grid. It is for a first rough plan of a home, not for building drawings. Its author, 中西貴之 (Takayuki Nakanishi, NIFTY-Serve NCC02305, handle おびお), says so in the built-in help. It is shareware: two weeks' trial, then 1,000 yen.
 
 The title bar reads `まどりWindows Ver.1.42`. After you open a file it reads `まどりWindows Ver.1.41 ： c:\NAME.MDW(comment)`.

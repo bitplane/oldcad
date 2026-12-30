@@ -1,5 +1,7 @@
 # Using Fast Plans 6.1 (Windows house plan design, 1999-2000)
 
+[![The plan of a bunkhouse for sheep shearers](pictures/fast-plans.png)](https://youtu.be/feBHD5Kt68Y)
+
 Fast Plans is a shareware program for drawing house floor plans, by Black Mountain Software P/L of Kuranda, Queensland, Australia. It is a 32-bit Windows program. You type wall lengths, drop in windows, doors and stairs, and it adds the dimensions itself. It also has "design rooms": rectangles that you push around the screen until the layout suits you.
 
 This page covers the whole program as version 6.1. Everything about the unregistered **demo** applies to the demo only. The author's price for the full program was US$63 (A$89).

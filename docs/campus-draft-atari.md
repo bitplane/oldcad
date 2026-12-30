@@ -1,5 +1,7 @@
 # Using Campus Draft and ZZ-Draft 1.0 (Atari ST, 1988)
 
+[![A hand wheel for a head gate](pictures/campus-draft-atari.png)](https://youtu.be/3TcLZ8g6ku4)
+
 Campus Draft is a 2D technical drawing program for the Atari ST from Technobox Software GmbH
 (also "Technobox GmbH") of Bochum, April 1988. ZZ-Draft 1.0 is its French edition, published by
 Human Technologies of Paris. A separate program, `OUTPUT.PRG` (**Campus Output**, in French

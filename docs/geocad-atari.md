@@ -1,5 +1,7 @@
 # Using GeoCAD 1.0 (Atari ST, German map and globe generator, 1995)
 
+[![A map of the north of Ireland](pictures/geocad-atari.png)](https://youtu.be/VskH8_IRapI)
+
 GeoCAD ("GEOgraphical Computer Aided Design", its author calls it "Das universelle Kartographieprogramm") draws maps and globes of the Earth in a choice of map projections. It is by **Benedikt Stratmann**, Recklinghausen, and is shareware dated April 1995.
 
 **It is not a drawing program.** You cannot draw lines or shapes. You choose a projection, a section of the world, which things to show and how they look, and GeoCAD computes the picture from its coordinate files. A saved map is just those choices.

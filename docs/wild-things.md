@@ -1,5 +1,7 @@
 # Using Wild Things! 1.0 (Windows, 2003)
 
+[![The pattern of a clothesline apron](pictures/wild-things.png)](https://youtu.be/1v2yV8_HHHs)
+
 Wild Things! is a free Windows program that draws full-size sewing patterns for hats, wraps,
 bags, footwear and pockets to the sizes you choose, and lets you plan where machine embroidery
 goes on them. It is by Wild Ginger Software, Inc.; the About box says "Software Written and
