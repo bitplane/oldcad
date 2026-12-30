@@ -24,3 +24,4 @@ G files have no colour, so they show in the program's current colours (blue on c
 | sprite1 | S | 32 bytes set: a box open on the left (rows 0 and 20 columns 0-21, column 21 in all rows) and a two-pixel-wide diagonal from (0,18) up to (6,12) |
 | pfeil, pfeil-m | S | pixels set in pfeil: (18,18) (18,19) (18,20) (20,20) (21,20) (22,20); pfeil-m is the same mirrored in Zoom (M): pair |
 | zeichen | Z | blank except screen codes 1 (a diagonal), 2 (a box), 41 and 42 (one or two dots each) |
+| mill1, mill2, mill3 | F | the film's garden windmill (8 px = 3 in; shaft at (160,72)): ground line y 176 and painted grass, tower (132,176)-(143,80) and (187,176)-(176,80), cap, door (152,144)-(167,175), window, sun, sprayed tree, fence, sail-tip circle radius 64, lettering `GARDEN MILL`, `4 FT SAILS`, `3 IN CLEAR`, and four sails (25 to 62 px from the shaft, 16 px wide) upright in mill1, turned 30 degrees in mill2, 60 in mill3: three frames of one animation |
