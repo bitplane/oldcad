@@ -33,3 +33,5 @@ Made on a colour monitor (medium resolution):
 
 BASE14.png, LIGHT.png: the file opened again after a restart, Camera window solid (colour). The two pictures are identical: the changed lights made no difference in the Camera window. The files differ in six bytes, all in the first 32.
 COLOR.PI1, CUBE.PI3, ANIM have no picture of them opened again.
+
+- STOOL.3D2 (STOOL.png: the four views): the milking stool drawn in the film. Four objects, SEAT and LEG, LEG2, LEG3, spun with 32 segments; seat scaled as 12 in across; legs tilted 20 degrees, 120 degrees apart; two yellow shades. STOOL-reopened.png: the Super View after File > Load of the file in a fresh session (camera H 30, V 20, Z 150).
