@@ -43,3 +43,5 @@ Pictures of the program's screen: `main-contours.png`, `main-theme-chart.png`, `
 trailer only, 160 bytes, no drawing. Which menu action wrote it is not certain (see ../notes/review.md).
 
 The exports were not opened again in the program, apart from `main-20x15.bin` (see ../notes/explored.md, Import).
+
+- `charger.Taq`: the film's drawing (AGeo-CAD 0.78b, saved in the film): 400 x 300 m, Max Height 60, comment "Wind charger", 15 spot heights (20 12 36 58 46 50; 28 18 38 32 22; 36 30 8 22) and four numbered markers "Marco #1" to "#4" (two by the house, two by the knob; they were not named). `charger-reopened.png`: loaded again after a restart.
