@@ -13,3 +13,17 @@ The demo saves no drawing. These are its outputs (Degas picture, `.lin`/`.pln` l
 | OURKIT.lst, OURKIT-screen.png | Util > Part List with product file MONZA.PRD (from the program's disk) on our drawing of one sink, component 2010 of the program's MONZA library. One line and the total, 140.00. The screenshot is after Total View, which shows only part of the sink. |
 
 Eye and view point were the program's defaults at start. The rectangle's corners were clicked, snapped to 100 mm; its exact size was not read off.
+
+## Mounting block from the film
+
+The block has three adjacent 1,200 × 300 mm rectangular treads on layer 1. Each runs from x = −600 to x = 600. From low to high their y ranges are −500 to −200, −200 to 100, and 100 to 400 mm. Their lower surfaces are at z = 0 and their upper surfaces are at 150, 300, and 450 mm. Layer 2 carries the plan dimensions.
+
+| files | contents |
+|---|---|
+| MOUNTPLN.PI3, MOUNTPLN.png | The native Degas screen picture and its decoded PNG. The plan shows the overall 1,200 mm width, 900 mm run, and 300 mm tread depth. The native picture retains fragments of the file selector. |
+| MOUNTPLN-screen.png | The dimensioned plan on screen before opening Save Degas. |
+| MOUNTSTP.lin, MOUNTSTP.pln, MOUNTSTP.svg | Save Hidd export from the film's 48° perspective, with the dimensions hidden. The two native files contain 27 line records and nine plane records before their trailing records. The SVG comes from opening the pair with the workshop reader. |
+| MOUNTSTP-screen.png | The same perspective immediately after Save Hidd, showing all three treads and the front corner. |
+| MOUNTSTP.lst | Part List generated from the same drawing after filming, using the disk's MONZA.PRD table. It contains no item rows and a total of 0.00 because the treads are rectangles with no priced component references. |
+
+The camera stands about 2,300 mm to the right and 2,500 mm in front of the origin, at a height of 1,700 mm. It looks towards the origin at a height of 225 mm. The demo's Save Draw entry is disabled.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="-1.050128173828125 -1.050128173828125 2.10025634765625 2.10025634765625" style="background:#fff">
+<line x1="-1.0" y1="1.0001220703125" x2="-1.0" y2="-1.0" stroke="black" stroke-width="0.003333740234375"/>
+<line x1="-1.0" y1="-1.0" x2="1.0" y2="-1.0" stroke="black" stroke-width="0.003333740234375"/>
+<line x1="1.0" y1="-1.0" x2="1.0" y2="1.0" stroke="black" stroke-width="0.003333740234375"/>
+<line x1="1.0" y1="1.0" x2="-1.0" y2="1.0001220703125" stroke="black" stroke-width="0.003333740234375"/>
+</svg>
