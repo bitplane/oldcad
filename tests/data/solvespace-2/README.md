@@ -36,6 +36,15 @@ Dimension took its length to 80 in 10 steps (x, y, z per line).
 dimension: the EPS and SVG are good files. The EPS has no `showpage`, so ghostscript alone outputs no page unless given
 `-c showpage`. No export was opened in a CAD program. STEP headers carry a fixed 2009 date written by the program.
 
+## axle-block/ (the drawing in the film, 30 December 2026)
+`axleblock.slvs`: a grindstone's axle block, in inches (stored in mm). Outline 3 wide, sides vertical, round top
+tangent, shaft centre 2.0 above the base (1.5 first, then changed); extruded 1.25; a second extrusion, two-sided,
+difference, on the front face: shaft hole 0.75 on the arc's centre, two bolt holes 0.375, 2.0 apart, 0.5 up. Five
+groups. Saved with the references and the cut's sketch hidden. Opened again after a restart: `reopened-front.png`,
+`reopened-turned.png`. Exports from that reopened drawing: `axleblock-front.{dxf,pdf,svg}` (seen from the front),
+`axleblock-wire.{dxf,step}`, `axleblock-surfaces.step`, `axleblock.{stl,obj}` (the STL is 3.0 x 3.5 x 1.25 in) and
+`axleblock-exported-view.png` (Export Image, seen at an angle).
+
 ## Reader's listing
 ```
 arc.slvs
