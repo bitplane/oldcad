@@ -26,6 +26,7 @@ Other Wine troubles, and what avoids them:
 | Trouble | What to do |
 |---|---|
 | Crash after double-clicking a folder in the Save or Open box | Don't browse folders. In Save, type the full path, e.g. `C:\madori\PLAN1.MDW` |
+| After New, the Open box lists no files; `OK` gives "path not found" and the program ends | Quit and start the program again, then open the file |
 | After opening a file, part of the window stays black | Wait: some files take half a minute or more to appear. After several opens in one run, restart the program |
 | Printer error, then the program may die | Save before printing |
 | Japanese typed into a text box shows as □ | It is stored correctly; it reads properly on the plan and in the title bar |
@@ -102,6 +103,8 @@ The note box starts with the part's name. Whatever is in it is shown as a label 
 From the help: parts are plain bitmaps in the program folder. You can replace a `PH…_20.BMP` with your own picture under the same name (say a 20-mat room made from `014_20.BMP` or `006_20.BMP`) and place it from `写真`. The file names are fixed in the program.
 
 ## Working on the plan
+
+**To put a part where another one already lies** (a door on the wall of a room): move the room aside, place the door, and move the room back. A click on a placed part picks that part up, and the part you hold stops following the pointer there.
 
 | To do this | Do this |
 |---|---|
