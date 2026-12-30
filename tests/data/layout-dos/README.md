@@ -30,3 +30,6 @@ Captured from LPT1 while the plan had seven sheets; the PNGs are drawn from them
 - `print-sheet7-dotmatrix.prn` (Epson ESC/P): sheet 7. The unnamed block E blanks part of the name "Desk".
 - `print-sheet7-laser.prn` (HP PCL): the same sheet.
 - `print-inventory-dotmatrix.prn`: the inventory of sheets 1-7.
+
+## FARMSHOP.LY4 (4.0; the drawing made in the film, 30 December 2026)
+`farmshop-reopened.png` is the plan opened again after leaving LayOut and starting it again. Plan "Farm Shop", sheet "Main floor", 240 x 180 inches, Full, walls, ticks 12, 640x480. Doors: bottom at 30, 36 wide; right at 36, 96 wide. Windows: top at 24 and 150 (48 each), left at 66 (36). Columns "Bought" 8 C, "Replace $" 10 N, the other four 1 C. Blocks (position, size, year, value): A Workbench 6,0 96x30 1979 240; B Tool chest 108,0 40x20 1986 900; C Drill press 204,0 24x30 1981 425; D Table saw 96,66 44x36 1984 650; E Air compressor 0,40 20x42 1990 575; F Arc welder 212,154 24x20 1977 480; G *screen 192,132 4x48; H Wood stove 0,120 26x30 1972 350; I Lumber rack 78,156 96x24 1991 180; J Anvil 150,112 30x14 at 30 degrees 1895 300; K Keep clear, a label at 186,82. `FARMSHOP.CSV` is the program's .CSV of it.
