@@ -4,7 +4,7 @@ Made 29 December 2026 in AllyCAD 3.60 (Build 3, 4 Jan 2008), by Knowledge Base S
 
 Drawing settings, all files: paper A0 841x1189 mm landscape, units metres, scale 1:1000, **Surveyor coordinates, southern hemisphere** (the program's default): first coordinate grows to the LEFT, second grows DOWN. Coordinates below are the program's [y,x] as typed.
 
-T01-T19 were drawn by `make_tests.mac` (written by a script), T20 by a second macro, T21-T22 by mouse. `NAME.MAC` is the program's own Export Macro listing of each drawing (the ground truth). `NAME.png` is the DRG reopened in a new session (T01-T22: Zoom All; T23-T32: a zoom window round the middle; T33-T39 and T18_GEOM_loaded: paper view after Load Geom).
+T01-T19 were drawn by `make_tests.mac` (written by `new/notes/tools/mkmac.py`), T20 by a second macro, T21-T22 by mouse. `NAME.MAC` is the program's own Export Macro listing of each drawing (the ground truth). `NAME.png` is the DRG reopened in a new session (T01-T22: Zoom All; T23-T32: a zoom window round the middle; T33-T39 and T18_GEOM_loaded: paper view after Load Geom).
 
 | File | Contents | Seen on reopening |
 |---|---|---|
@@ -47,8 +47,9 @@ T01-T19 were drawn by `make_tests.mac` (written by a script), T20 by a second ma
 | T37_GCIRCLE (+`.GEO`) | geometry circle centre [0,0] r 20 | with Load Geom |
 | T38_GCIRDIA (+`.GEO`) | two concentric geometry circles, diameters 20 and 40 | with Load Geom |
 | T39_MAKEGEOM (+`.GEO`) | a solid line [0,0]-[40,30] and the geometry line made from it | with Load Geom |
+| T41_SYMBOL_CHAIR | the program's own symbol "CHAIR" (wheelchair) from `Symbols/GENERAL1.DRG`, placed twice by mouse, once at ScaleXY 10,1 and once at 1,1; stored as two groups "CHAIR" under parent "GENERAL1" | yes (Zoom All) |
 
-`.MAC` listings exist for T23-T32. The listing does not include geometry.
+`.MAC` listings exist for T23-T32 and T41. The listing does not include geometry.
 
 ## Exports of T20_ALL
 | File | How | Reopened |
@@ -70,3 +71,15 @@ DWG/DXF were written with "Survey Coordinates: Do nothing" and reopened through 
 | T43_EXPORT.DWG | the same, AutoCAD DWG, version 2000-2002 | yes, `T43_EXPORT_DWG.png` |
 
 For a Cartesian drawing the "Survey Coordinates" choices in the export wizard are greyed out.
+
+## BUSLOOP (the drawing made in the film, 30 December 2026)
+
+Unlike the files above: paper A3 landscape, scale 1:200, **Cartesian** coordinates, metres, 0.5 m grid. A school bus loop: road 7 m, loop radii 16 and 10 m about (0,-6), corner fillets 8 and 3 m, school rectangle (-14,13)-(14,22), island with grass hatch, bus 11 x 2.5 m as solid fill, repeated at -50 and -100 degrees round (0,-6), two construction circles, a horizontal (6 m) and a vertical (7 m) dimension, text SCHOOL.
+
+| File | Contents |
+|---|---|
+| BUSLOOP.DRG + BUSLOOP.GEO | as saved in the film (the construction circles are in the GEO) |
+| BUSLOOP.DWG (2000-2002), BUSLOOP.DXF, BUSLOOP.CEX | written from the reopened drawing with WRITEANYFILE; these three were not opened again |
+| BUSLOOP.png | the DRG reopened in a fresh session, after a redraw (S): hatch and solid fill are not drawn on opening |
+
+No Export Macro (.MAC) listing was made of this one.
