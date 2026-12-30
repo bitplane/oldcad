@@ -17,3 +17,16 @@ Each `.png` beside a `.3d` shows that file loaded again from disc after a restar
 | mirx.3d | extrc.3d mirrored on X (Utilities, Mirror): same lines, every x negated |
 | lasso.3d | TubeMaker 4 sides, 1 level, side 100 (flat square, corners at radius 70.71), then corner 1 lassoed and moved left once: it is at (-50, 70.71) instead of (0, 70.71) |
 | box-screen.zsc | Output > Screen with box.3d loaded (16K MODE 2 dump with AMSDOS header). `box-screen-zsc.png` is the file loaded again from BASIC with `MODE 2:LOAD`, so in BASIC's colours |
+
+## The film's drawing
+
+A barn outline with a door and a six-sided silo, made in the program (run in MAME, `cpc6128`) for `../film/cpc-amx-3d-zicon.mp4`. The `.3d` files are the text the program wrote with `PRINT#9`, read back from the disk in BASIC line by line (MAME didn't write the disk image back), so each ends at the &1A and lacks the leftover bytes up to the 128-byte record. Each `.png` shows that file loaded again after a restart of the program (the same run, after its memory and the machine's program were reset).
+
+| File | Contents |
+|---|---|
+| barn.3d | Sketch of the barn's end wall (-90,-100) (-90,-20) (-62,22) (0,50) (62,22) (90,-20) (90,-100), closed, Z Value 200: 18 points, 25 lines. (0,50) and the closing corner are doubled (presses counted twice), so 2 lines have no length and 2 repeat others: 21 different lines |
+| door.3d | Flat sketch: door 60 x 70 with two crossed braces, and a post from (150,100) to (150,132): 11 points, 7 lines, one of no length |
+| yard.3d | barn.3d and door.3d loaded with LOAD two Files, barn turned 90° about Y, moved twice by 50 and turned back, so the door is in the front wall; saved as one: 29 points, 32 lines |
+| silo.3d | TubeMaker 6 sides, 2 levels, side 52, level 200, turned upright (two 45° clicks): 12 points, 18 lines |
+| roof.3d | yard.3d and silo.3d together (silo moved right 150), six lines added from the top ring to the top of the post (Edit), auto-centred, turned with Rot 15, tipped once, Dist 1200: 41 points, 56 lines, 51 of them different |
+| roof-screen.bin | The 16384 bytes of the MODE 2 screen from Output > Screen (`ROOF.ZSC`), loaded at &4000 and dumped, without the AMSDOS header. `roof-screen.png` is drawn from these bytes |
