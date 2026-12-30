@@ -165,6 +165,7 @@ There are also manuals for these programs:
 - [Cad Master 1.9](https://bitplane.net/dev/python/oldcad/cad-master-ti99.html), TI-99/4A. [Film](https://youtu.be/bCLJU4jujSQ): a ride-on engine drawn around old wheels
 - [Design Your Own Home: Interiors](https://bitplane.net/dev/python/oldcad/design-your-own-home-interiors.html), Apple IIGS. [Film](https://youtu.be/Kwhx_ZEHl7o): a parlor for a grand piano
 - [Design Your Own Home: Landscape](https://bitplane.net/dev/python/oldcad/design-your-own-home-landscape.html), Apple IIGS. [Film](https://youtu.be/lsYIj6H7OmM): a yard with a new oak
+- [Design Your Own Home: Architecture 2.5](https://bitplane.net/dev/python/oldcad/design-your-own-home-architecture.html), Apple IIGS
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum. [Film](https://youtu.be/zDIdUSKSZuA): a porch dinner bell
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth. [Film](https://youtu.be/VskH8_IRapI): a map of the north of Ireland
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum. [Film](https://youtu.be/iXzYhsSw44g): a dog house
