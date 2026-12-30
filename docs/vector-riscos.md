@@ -98,7 +98,9 @@ The window menu is headed **Vector**: File, Drawing, Display, Create, Select, Ed
 | Export | ⇧F3 | submenu: Vector, Compress, Draw, Poster; grey: Sprites (^F3), Text area (^F4), JPEG image (⇧F4), Text strings |
 | Print... | Print | grey |
 | Setup... | ^Print | grey |
-| Save defaults | | the current settings can be saved | The full program saves four kinds of file: Vector file (compressed, with settings), Compressed (a compressed Draw file), Draw (an ordinary Draw file) and Poster. It can also save all the lines of text in a drawing, and the current settings.
+| Save defaults | | the current settings can be saved |
+
+The full program saves four kinds of file: Vector file (compressed, with settings), Compressed (a compressed Draw file), Draw (an ordinary Draw file) and Poster. It can also save all the lines of text in a drawing, and the current settings.
 
 ### Drawing
 

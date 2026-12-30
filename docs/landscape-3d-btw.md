@@ -208,7 +208,7 @@ View > Show Sprinkler Coverage hides the hatching.
 Shows the common and Latin name, two pictures, and:
 
 - **Width**, **Height**, **Age**;
-- **Set Size to Default** (a typical size) and **Set Size from Age** (type an age first);
+- **Set Size to Default** (a typical size; the age box keeps its number) and **Set Size from Age** (type an age first);
 - **Price** (a generic tree starts at $50.00, a shrub at $30.00);
 - **Existing Plant** (used by Materials Estimator), **Locked**;
 - **Select Plant...** (the library), **Detailed Info...**, **Your Notes...**, How-To.
@@ -293,7 +293,8 @@ Top View.
 "Cast Shadows" with a **Date** (today, from the computer's clock), **Time** and **Latitude** (38 at
 first). The shadows on the plan follow what you enter. **Over a Day** animates the day in
 15-minute steps and **Over a Year** shows the chosen time on each day. North is taken
-from your Compass. There are no shadows at night. Cancel returns the ordinary shadows.
+from your Compass. There are no shadows at night. Cancel returns the ordinary shadows. Each time you open it, the date
+and time are today's again, not the ones you typed before.
 
 ### Growth Over Time
 

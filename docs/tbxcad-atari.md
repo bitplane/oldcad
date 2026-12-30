@@ -151,6 +151,8 @@ Menu `Main Menu, Fast Arc, Standard Arc, 3-Point Arc, Break Arc, Trim Arc`. It c
 
 `Select (digitize) first line to bracket fillet...`, `Select (digitize) SECOND line to complete fillet...`, `Enter radius of fillet...` (type, Return). The arc is drawn and both lines are trimmed to meet it. `Lines are parallel, fillet not possible.` and `Same line selected.` ask you to choose again.
 
+**The order of the two clicks matters.** The arc runs counter-clockwise from the first line to the second. In the wrong order you get a three-quarter loop the long way round: `Extras > Undo`, then pick the lines the other way about.
+
 ## Text: `Tools > Label`
 
 The menu is `Main Menu, Insert Label, Move Label, Delete Label, Edit Label, Alter Label Para.`, a separator, then the settings for new text: `Height: 12`, `Rotation: 0`, `Font Type: Normal` (or `Draft`), `Font Modify: None` (or `Skewed`, slanted letters). Click a setting to change it: `Enter new value of Text Height:`, `Enter new value of Text Rotation:`. Height is in drawing units, rotation in degrees.
@@ -198,7 +200,7 @@ Use `Specific Location > End Of Entity` for the start and end points when the fi
 
 ## Hatching: `Tools > Xhatch`
 
-Menu `Main Menu, Enter Xhatch, Delete Xhatch, Xhatch Spacing: 20, Xhatch Angle: 45`.
+Menu `Main Menu, Enter Xhatch, Delete Xhatch, Xhatch Spacing: 20, Xhatch Angle: 45`. The hatch lines take the current line thickness, so set it back to 1 first.
 
 - **Enter Xhatch:** capture the closed outline (`WINDOW` or `DIGITIZE`, see Editing). It fills with lines. The area must be completely closed: `Select area to be filled.  Must be totally enclosed.`.
 - **Delete Xhatch** removes hatching.

@@ -73,7 +73,7 @@ The Text dialog has the text (up to 65 characters), **Text level** (starts at 4)
 
 One box, "Graphic Attributes", sets what new shapes look like:
 
-- **Fills:** 36 patterns. The first is hollow and the last is marked `WH` (white). The dotted square sets whether a filled shape gets an outline.
+- **Fills:** 36 patterns. The first looks hollow, but in replace mode (`Rep`) it paints white and covers what is under it; use it for white areas. The last is marked `WH` (white), but can draw a grid pattern instead. The dotted square sets whether a filled shape gets an outline.
 - **Lines:** 6 styles (solid first) and three end shapes (such as an arrowhead) for each end of a line.
 - **Width:** line width.
 - **Bk**, and the write modes **Rep** (replace), **Tr** (transparent), **Xor** and **Rev**. A white fill in Rep mode punches a hole, such as a window, in a filled wall.
@@ -124,7 +124,7 @@ Press **F1**, then hold the left button and drag a box; what is marked turns bla
 
 F5 to F9 change the clipboard, so paste afterwards to see the result. By angle, bit image text, rectangles and ellipses are left out of the rotated copy. Mirroring a circle stored as an arc from 0 to 360 degrees can make it vanish; use 0 to 359.9.
 
-With the start setting **Cut Refer.: Block** (see Preferences) a mouse-pasted copy hangs from the pointer by a reference taken from the marked box; **Origin** uses the drawing's origin.
+With the start setting **Cut Refer.: Block** (see Preferences) a mouse-pasted copy hangs from the pointer by the top left corner of the marked box; **Origin** uses the drawing's origin.
 
 ## Symbol libraries (LIB)
 
