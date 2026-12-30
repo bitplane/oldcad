@@ -42,3 +42,16 @@ Drawn by us on 29 December 2026 in an empty new drawing (inch defaults, layer 0,
 
 ## Note
 Every FLX holds the paths `C:\T\NAME` (the folder used) and `C:\FELIX31\...`; no names or accounts.
+
+## The water wheel from the film
+
+Drawn by us on 30 December 2026. Inches. A 48 inch rim (circles of radius 24 and 20 about 0,0), hub radius 5, a 3 inch square axle, six spokes 3 inches wide (two lines each), and twelve inserts of the part PADDLE (1.5 x 5 inches, outer end at radius 29; the part was first 6 inches long and then redefined), all yellow with thickness 10. Below, a cyan rectangle (-36,-31)-(36,-26) with a level-line hatch for water. Green dimensions (DIMTYPE scale 14): 58.00, R24.00, 2.00. White text: `WATER WHEEL`, `12 PADDLES 5 PROUD`, `6 SPOKES 3 WIDE`.
+
+| File | Written as |
+|---|---|
+| waterwheel.flx | FLX 3.0, the save made in the film |
+| waterwheel-flx21.flx | FLX 2.1 |
+| waterwheel-r12.dwg, -r13.dwg, -r14.dwg | AutoCAD R12, R13, R14 |
+| waterwheel.dxf | DXF (AC1009) |
+
+Each was opened again after a restart; `screenshots/FILE.png` is that picture.
