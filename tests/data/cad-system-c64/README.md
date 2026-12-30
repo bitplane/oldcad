@@ -3,8 +3,7 @@
 Made in the program (The CAD System V3.0D by Stephen P. Nye; VICE 3.9), 29 Dec 2026. `*.hr.prg` = hires save (8194 bytes, load address $6000), named as on the C64 disk
 plus `.prg`/`.seq`. Coordinates are screen pixels (x 0-319, y 0-199, origin top left). `pictures/<name>.png` is each file loaded
 again in the program after a restart (C64 screen, white on blue, the black crosshair is the cursor, not part of the drawing);
-`pictures/*.decoded.png` is the reader's rendering. `ellipse`, `parallelogram`, `polyline`, `radial`, `rectline` and
-`sine-border` have only the reader's rendering: there is no picture of them loaded again in the program.
+`pictures/*.decoded.png` is the reader's rendering.
 
 | File | What is in it |
 |---|---|
@@ -42,3 +41,27 @@ again in the program after a restart (C64 screen, white on blue, the black cross
 
 Rectangles are inclusive. Some drawings sit 10 pixels lower than round numbers would suggest (a slip in our driver); the table
 gives what is in the files.
+
+## The barn light (the drawing made in the film, 30 Dec 2026)
+
+A barn seen from the side with the wiring of a light switched from both ends, drawn in The CAD System V3.0D by Stephen P. Nye.
+
+| File | What is in it |
+|---|---|
+| barn-light.hr.prg | hires, as saved in the film (`barn light.hr` on the C64 disk), 8194 bytes |
+| ddbarn-light.prg | the same screen as Doodle (`ddbarn light`), 9218 bytes, saved after a restart and loading the hires file |
+| jjbarn-light.prg | the same as compressed Doodle (`jjbarn light`), 2152 bytes |
+| barn-light.rle.seq | the same as CompuServe RLE (`barn light.rle`), 3253 bytes: only the top left 256 x 192 dots, so the east end is cut off at x 255 |
+
+What is drawn (screen pixels): barn outline in continuous lines 30,176 30,92 66,44 160,12 254,44 290,92 290,176 30,176; solid boxes
+for the doors 31,132-36,175 and 284,132-289,175; vertical hatching, spacing 5, in 6,178-316,188 (the ground); seven radial lines
+from 160,64 with their middle erased by a disc (the shine); a circle by radius, centre 160,64, to 172,64 (the bulb), with a
+filament of 19 single dots set in zoom mode, x 155-165, y 65-72; two switches, each three solid boxes and a line (the east one
+stamped from the west one and flipped left to right); recti-linear wires; a fuse box (open box 46,150-66,170); a snap line
+between the upper switch terminals and a broken line (dash 5, space 3) between the lower ones; the words WEST, EAST, FUSE and
+BARN LIGHT in 9 x 9 letters. The lettering is placed by the program's `t` command from figure files of our own, written by a
+script (`../film/tools/font.py`), not drawn in the program.
+
+`pictures/barn-light.{hr,dd,jj,rle}.png` are the four files each loaded again in the program after a restart (default colours, the
+black crosshair is the cursor). The RLE one comes back inverted, as this program does. `pictures/*barn-light*.decoded.png` are the
+reader's rendering: hires, Doodle and compressed Doodle give the same 3702 lit dots.
