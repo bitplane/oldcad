@@ -106,6 +106,8 @@ Groups **Supérieur** (ceiling side), **Arbitraire** and **Antérieur**, each wi
 **Bibliothèque de photos > Photo library**: flat photo cut-outs standing in the 3D scene; a black background in the picture is transparent. **Bitmap object** places a picture.
 
 ### Stairs: Conception > Escalier
+**Check the height first:** a flight comes with a height of 2.00 m, while a storey is 3.00 m high at the start, so it ends a metre short of the floor above. Set the height of the flight to the storey height.
+
 **Marches** (a flight): click to place; then the program asks for the handrail ("Positionnez la main courante"): click again, or right-click / **Esc** to do without. **Palier** (landing) and **Garde-corps** (railing) are in the same submenu. From the help: draw stairs on the storey where they start; the second stair button on the left bar opens the stair designer (see [Companion programs](#companion-programs-outils)) for turning and curved stairs; a placed stair has handles for width and length.
 
 ### Railings: Conception > Garde-corps

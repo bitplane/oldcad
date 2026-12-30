@@ -295,7 +295,7 @@ The dialog `Movimiento de Tierras - Volumen dentro del Poligono seleccionado` ha
 
 - `Vista-3D > Lineas...` or `Cuadricula...`: a perspective of the model, with the number of grid lines (`Nr. of Lineas Reticulares`) and vertical exaggeration (`Z- Exageracion de la Cota`, %). The view goes to the clipboard.
 - `Diseño de Terrazas y Taludes ... > Talud con Pendiente Fija...` (slope at a fixed gradient: level, left or right side, cut and fill slopes in %, step, maximum width) or `Talud de Longitud Fija...` (fixed distance: level, side, distance).
-- `Area Inclinada...`: the true area of a sloping figure on the model, `3D-Area` against the flat `2D-Area`.
+- `Area Inclinada...`: the true area of a sloping figure on the terrain model. It is grey until there is a model and a polygon alone is selected: draw the polygon, then `Editar > Seleccion Global > Todos los Poligonos`. The box shows `3D-Area` (on the slope), `2D-Area Reducida` (flat) and `Precision`; for a bank 60 by 40 feet rising 23 to 29 feet it gave 2913.6 against 2400.0 sq.ft. Under Wine the box is sometimes painted as noise: close it and choose the command again.
 - `Ver y Diseñar > Diseño de Vialidad y Terrazas` and `Agregar Obstaculos al Proyecto`: road and terrace design, and obstacles to it.
 
 The maker's support site, pythagorasbv.freshdesk.com, has articles on terrain models, but they describe later versions with menus that 10.21 does not have.

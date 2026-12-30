@@ -6,9 +6,8 @@ programs: the code follows the drawn geometry, and its format is set in a "Setup
 the V16.0 demonstration, made by BOBCAD-CAM. It is a 16-bit Windows program. Its own resources still say "BOBCAD 15.0"
 in places.
 
-Where a statement says it is retold from the program's own Help file (BOBCAD.HLP) and describes the full
-program as its maker wrote it. means it comes from the program's menus, dialogs or messages.
-Everything else describes what the demo does.
+Some statements are retold from the program's own Help file (BOBCAD.HLP), which describes the full
+program as its maker wrote it. The rest describes what the demo does.
 
 ## What the demo refuses
 
@@ -450,6 +449,15 @@ Code is added to the text, and the drawn entities that have been cut turn red. R
 - **All** (Alt+M, L): everything on screen, taking the nearest shape each time.
 - **New Zero At**: a new program origin.
 
+### Tool Depth Settings (the third icon of the NC window)
+
+The NC window's third icon ("u d", tooltip "Tool Depth Settings") opens a box headed "Auto Pocket Parameters": **Z Tool Up**
+(clearance), **Z Tool Down** (cutting depth), **Automatic Roughing** (Enable, Max. Z-depth each Cut, Max. 3D-Arc
+interpolation Error) and **Feed Rate Plunge / Along** (in inch mode 0.1, -1, 0.1, 0.001, F6., F8.). Set it before making
+code: Machine > Auto then repeats a chain in steps down to Tool Down, and Machine > Drill uses Tool Down as its Z.
+Machine > All went straight to Tool Down in one pass. This is where the depth
+and feeds mentioned above are changed.
+
 ### Setup... (the post-processor)
 
 The box is headed with the configuration's name, "default.CFG".
@@ -505,6 +513,8 @@ Each entry types ready-made text into the program **at the text cursor**, so cli
       G98 G90 G80 G40 G17 G0
 
 The texts are written for Fanuc-style controls. Read them against your machine's manual.
+The **Tool change** entry types only the change itself (`T2 M6` and a line number): **after a tool change add the spindle
+line yourself** (for example `S4500 M3`).
 
 ### NC window: File and Edit
 
