@@ -16,3 +16,5 @@ bottom right Z right / X down; bottom left perspective (partly off screen at the
 | axes.crd | three lines from (20,30,10): to x=170, to y=90, to z=130 |
 | default.po | position at program start: AL 90, BE 35, GA 0, PH 10, XV -290, YV 770, ZV 130, 8th value 0 |
 | al95.po | the same with AL 95 (only the first value differs) |
+| film-rowhome.crd | from a boat landing with two leading marks, a dock, a boathouse, a shoreline and a ledge of rock (91 entries). Front mark at (100,110): post z 2..20, board point up (88..112, tip z 34). Rear mark at (100,20): post z 2..44, board point down (82..118, z 44..62). Shore y 130. Dock x 130..152, y 130..180, raised with H by 8. Boathouse x 20..55, y 60..100, raised by 22, roof ridge z 36. Ledge x 40..72, y 150..176. |
+| film-boat.po | observer saved in AL 90, BE 0, GA 0, PH 15, XV 100, YV 320, ZV 10, view 1 (perspective only); the two marks stand one over the other. `film-rowhome-boat.png` shows it. |
