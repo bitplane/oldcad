@@ -34,6 +34,8 @@ PAIR1/PAIR2 (one more line), PAIR1/LAYER1 (layer), TXT1/TXT2 (text position), FI
 | SCALE2.AII | SCALE1 after SCALE by 2 about (-2,-1): (-2,-1)-(2,3) | SCALE2.png |
 | BOXPART.PRT | part made with CREATE PART from SCALE1's rectangle, origin at its lower left corner: (0,0)-(2,2) | BOXPART.png |
 | SCALE1-PRINT.PRN | PRINT of SCALE1 (horizontal, drawing, best fit, 1 page) through the disk's FX80 GDOS driver: printer bytes, not rendered or checked | none |
+| TROUT.AII | the drawing of the film, a fish-shaped weather vane: 8 B-splines (half made by MIRROR COPY), a two-piece dash-dot middle line (style 4), circle, arc, line, fill pattern 20 (fish scales) on 8 corners, two dimensions (4.000, 6.000; saved as lines and text), two lines and the letters W and E (height 0.5) at width 3; 36 entities | TROUT.png |
+| TROUT.PI3 | TROUT reloaded after a restart and written by SAVE TO DEGAS: the drawing without icons or grid dots | none |
 
 ## Listing (`python3 -I ../notes/tools/aii.py *.AII`)
 ```
