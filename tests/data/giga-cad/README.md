@@ -106,3 +106,7 @@ ob.squarey20.seq size 62 header [2, 4, 0] surfaces 1 rules [0] macros [] points/
 | `ob.wuerfel.seq` | the guide's worked example, corners set with the joystick, then `+`, key 4 = 60, `*`, and in Form key 2 = 30, key 1 = 25, key 3 = 30. **Not an exact cube:** two corners of the square were off, at screen (190,124) and (132,128) instead of (190,130) and (130,130). 6 surfaces, 24 points, rule 0; coordinates by `obread.py -v` | `wuerfel.png`: loaded again after a restart |
 | `pi.bild1.prg` | the same, shaded, light at 0,500,-200, saved with `S` | `bild1.png`: Disk E after a restart |
 | `hv.gross1.prg` to `hv.gross4.prg` | a shaded 4-fold picture (`hv.gross 1` to `4` on the disk) of `cuberot`, 8194 bytes each, load address $2000, hi-res bitmap | `hv.gross.png`: the four pieces decoded from the files (1 2 / 3 4), not opened in the program |
+
+## Filmed rain-gauge funnel
+
+The rain-funnel files contain the object built in the tutorial, its macro, shaded picture, large wire-frame pictures, C64 animation, and printer output.
