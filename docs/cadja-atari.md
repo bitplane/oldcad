@@ -184,7 +184,7 @@ German names are the program's prompts or the manual's headings.
 
 | No. | Name | What it does |
 |---|---|---|
-| 33 | `TEXT` | `Text- eingeben (max 72 Zeichen)`, Return, then click where it goes (lower left corner) |
+| 33 | `TEXT` | `Text- eingeben (max 72 Zeichen)`, Return, then click where it goes: the text is centred on the click |
 | 34 | `PARAM TEXT` | `Texthöhe in mm (>=1.5)= 3.5` (height), then `Textwinkel = 0` (angle) |
 | 35 | `Linie aufteilen` (divide line) | click the line, `Anzahl (>=2)=` number of parts, `Punkt Nr. (>=1)=` first number: numbered points are set at equal spacing (4 parts give 3 points) |
 | 36 | `Linienlänge ändern` (change length) | click the line near one end, then the new end; the line keeps its direction |
@@ -223,7 +223,7 @@ German names are the program's prompts or the manual's headings.
 | 66 | `Linie löschen` | click the line |
 | 67 | `Kreis löschen` | click on the circle or arc |
 | 68 | `Linienteil löschen` | two points on a line: the piece between goes |
-| 69 | `Kreisteil löschen` | two points on a circle or arc; on a full circle the part under 180 degrees goes |
+| 69 | `Kreisteil löschen` | two points on a circle or arc; on a full circle the part under 180 degrees goes. It fails if the second click also lands on the end of a line |
 | 70 | `Text löschen` | click inside the text, at half its height |
 | 71 | `Bemaßung löschen` | click the dimension figure: the whole dimension goes. Zoom in if the click misses |
 | 72 | `Bereich löschen` | frame: everything inside goes |
@@ -327,7 +327,7 @@ the active layer. Delete, copy and move work on all layers that are switched on;
 | No. | Name | What it does |
 |---|---|---|
 | 113 | `Raster` (grid) | on/off |
-| 114 | `PARAM RASTER` | `Raster x= 10`, `Raster y= 10`, `Raster sichtbar` (visible) `JA`/`NEIN`, `Raster snap` `JA`/`NEIN`. With snap the cross moves in grid steps; typed points are not affected |
+| 114 | `PARAM RASTER` | `Raster x= 10`, `Raster y= 10`, `Raster sichtbar` (visible) `JA`/`NEIN`, `Raster snap` `JA`/`NEIN`. A 5 mm grid is refused as too small to show on a whole A4 sheet (it shows on A5), but snap still works. With snap the cross moves in grid steps; typed points are not affected |
 | 116 | `FANGEN ECK` | snap clicks to end points |
 | 117 | `FANGEN KONT` | snap clicks to the nearest point of an outline |
 | 118 | `FANGEN ECK+KONT` | both |
@@ -464,7 +464,7 @@ counter-clockwise. (This is with the unit set to mm.) Each record starts `TYPE,l
 - Clear number fields with Delete before typing.
 - In the file selector press Esc to empty the name line before typing a name.
 - `.ASC` files need CR LF line ends.
-- Text and dimension figures that are too small for the screen show as a bracket shape; zoom in.
+- Text and dimension figures that are too small for the screen show as a bracket shape; zoom in. On a whole A4 sheet dimension figures always do, on A5 they can be read. `PARAM TEXT` does not change the size of dimension figures.
 - Trim (40) keeps the sides you clicked.
 - Rotate and mirror make copies; the original stays.
 - On a slow or emulated machine, rest the pointer a moment before clicking, or the click may go to the wrong place.

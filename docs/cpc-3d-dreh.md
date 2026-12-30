@@ -48,7 +48,7 @@ From the listing: they are applied in the order 3, 2, 1, and the view is paralle
 
 Good ones to try (the program's list): `0,0,0` (side view), `0,90,0`, `90,0,0` (along the axis), `10,0,0`, `10,0,45`, `90,80,45`.
 
-The yellow lines are the outline and its five turned copies; the **red** lines join matching points into hexagons. A point on the axis (x = 0) gives no ring. **Drawing is slow**: about 35 to 40 seconds for the six-point example. The prompt for the 1st angle comes back over the finished picture, and typing clears nothing until all three angles are in; then the screen is cleared and the figure drawn anew. Do not type ahead unless you mean to: keys are kept and answer the next prompts. A word instead of a number gives `?Redo from start`.
+The yellow lines are the outline and its five turned copies; the **red** lines join matching points into hexagons. A point on the axis (x = 0) gives no ring. **Drawing is slow**: about 25 seconds for an outline of nine points. The prompt for the 1st angle comes back over the finished picture, and typing clears nothing until all three angles are in; then the screen is cleared and the figure drawn anew. Do not type ahead unless you mean to: keys are kept and answer the next prompts. A word instead of a number gives `?Redo from start`.
 
 ## Your own figure from DATA lines
 Lines 840 and 850 hold the example:
