@@ -14,5 +14,6 @@ Made in the program, one `.MDW` each (its only format; Shift-JIS text). The `.pn
 | TEXT | 6-mat room and a text label | ROOM6 + free text (999) `南向きの和室 south room` at 1600,3800 |
 | TWOFLOOR | two storeys side by side | left: room 2, U stair (267), text `1階`; right: room 8, stair, text `2階` |
 | SETT | one 6-mat room, comments hidden, area in tsubo | ROOM6 opened, settings changed (notes hidden, unit 坪), saved. The settings are not in the file: it opens showing notes and 畳. Empty slots are `0,20000,20000`; takes about 40 s to open |
+| MA | Ma's house out back | the film's house, 15 parts: rooms 3 (labelled Ma) and 7 (Den), hallway 98 twice, toilet 52 (WC), bath 167 (Tub), kitchen 152, closets 172 and 176, entrance 232, door 198, bay window 913, windows 902 and 901, porch 193 (Porch); the other slots are empty or deleted parts. MA.png is it reopened after a restart |
 
 SETT differs from ROOM6 only in comment and in how empty slots are written.
