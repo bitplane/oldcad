@@ -27,3 +27,10 @@ ASCII R12 DXF, one layer "0". "z" = the entity has a code 30 (0.0).
 | test11.dxf | LINE; CIRCLE, ARC, POLYLINE, all with z; imported with scale 1 | line 4 m long; arc BELOW it (mirrored), 270 deg instead of 90; no circle, no polyline | test11-imported.png |
 
 Pictures test2 to test10 were taken at the preset scale 0.1.
+
+## The teacherage (drawn for the film, ../film/)
+| file | contents | picture |
+|---|---|---|
+| teacherage-bill.xls | Fichier > Nomenclature... on a two-storey house: walls typed as 800 x 600 cm (8.12 x 6.12 m outside, t = 0.115 m), one partition per storey; 3 doors 1.00 x 2.10 m; 15 windows 1.00 x 1.20 m, sill 0.90 (7 ground floor, 8 upper); one ceiling slab with a stair hole; one straight flight as placed by default (w 1.00, l 2.25, h 2.00 m, 10 steps: it stops short of the 3.00 m storey); one hip roof (library roof8a, raised 6.00 m) | teacherage-plan.png (ground floor plan), teacherage-3d.png (outside view) |
+
+The demo cannot save the plan, so the workbook is all there is to reopen, and the demo cannot open it. The pictures were taken while the plan was on the screen.
