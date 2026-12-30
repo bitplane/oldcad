@@ -50,3 +50,15 @@ Paths inside files are `C:\a8\...`. `check.bmp` is our 64x64 two-colour checker 
 | `cube-edges-cut.an8` | 40-unit cube mesh with every edge cut in the middle (Cut Edges): 20 points, 6 faces of 8 corners |
 | `scene-object.an8` | 40-unit cube standing on the ground (origin 0,20,0) with material "red", placed in scene01 as an object element; default camera, no lights of its own |
 | `cylinder-bend90.an8` | a cylinder bound inside a bend modifier with angle 90 (the other modifier file has amount 0) |
+
+## The film's drawing: `mailbox.an8`
+
+A roadside mailbox, made in Anim8or 0.9 (by R. Steven Glanville) for the film, saved there and opened again after a restart (`mailbox-reopened-scene.png`, `mailbox-reopened-object01.png`). 1 unit = 1 inch, x along the box, y up, z to the front.
+
+- `object01`: post, block 4 x 30 x 4 at (0,15,0); shelf, block 17 x 1 x 5.5 at (0,30.5,0); box, block 19 x 5 x 6.5 at (0,33.5,0); roof, cylinder diameter 6.5, length 19, 24 x 1 divisions, from (-9.5,36,0) along +x. Material "wood" (150,100,55) on post and shelf.
+- `object02` (the flag): arm, block 0.75 x 9 x 0.25 at (0,4.5,3.5); plate, block 3 x 2.5 x 0.25 at (1.5,7.75,3.5). Material "red" (200,20,20).
+- `figure01`: bone of 34.5 carrying object01, then a bone of 6 carrying object02, free on Z, limits 0 to 90, default 0.
+- `sequence01`: 48 frames, Z angle 90 at frame 0 (flag down), 0 at frame 24 (flag up).
+- `scene01` (72 frames): the figure with the sequence; camera at (42,45,56), default orientation, FOV 60; solid background (150,190,235), ground grid.
+
+In `exports/`: `mailbox.3ds`, `.obj`, `.vtx`, `.c` are `object01` only (Object > Export writes the current object, so the flag is not in them). `mailbox-render0000.jpg` and `mailbox-render0024.jpg` are frames 0 and 24 of Render to File (JPG, quality 90, 1920 x 1080, antialiased). No AVI or BMP of this drawing.

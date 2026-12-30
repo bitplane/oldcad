@@ -1,0 +1,159 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  material { "wood"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 150 100 55 }
+      lockambiantdiffuse { }
+      ambiant {
+        rgb { 150 100 55 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 150 100 55 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  cube {
+    name { "cube01" }
+    base {
+      origin { (0 15 0) }
+    }
+    material { "wood" }
+    scale { 4 30 4 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube02" }
+    base {
+      origin { (0 30.5 0) }
+    }
+    material { "wood" }
+    scale { 17 1 5.5 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube03" }
+    base {
+      origin { (0 33.5 0) }
+    }
+    material { " -- default --" }
+    scale { 19 5 6.5 }
+    divisions { 1 1 1 }
+  }
+  cylinder {
+    name { "cylinder01" }
+    base {
+      origin { (-9.5 36 0) }
+      orientation { (0 0 -0.70711 0.70711) }
+    }
+    material { " -- default --" }
+    length { 19 }
+    diameter { 6.5 }
+    topdiameter { 6.5 }
+    longlat { 24 1 }
+    capend { }
+    capstart { }
+  }
+}
+object { "object02"
+  material { "red"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 200 20 20 }
+      lockambiantdiffuse { }
+      ambiant {
+        rgb { 200 20 20 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 200 20 20 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  cube {
+    name { "cube01" }
+    base {
+      origin { (0 4.5 3.5) }
+    }
+    material { "red" }
+    scale { 0.75000 9 0.25000 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube02" }
+    base {
+      origin { (1.5 7.75 3.5) }
+    }
+    material { "red" }
+    scale { 3 2.5 0.25000 }
+    divisions { 1 1 1 }
+  }
+}
+figure { "figure01"
+  bone { "root"
+    length { 10 }
+    bone { "bone01"
+      length { 34.5 }
+      namedobject { "object01"
+        name { "namedobject01" }
+        material { " -- default --" }
+      }
+      bone { "bone02"
+        length { 6 }
+        dof { "Z"  0  0 90  }
+        namedobject { "object02"
+          name { "namedobject02" }
+          material { " -- default --" }
+        }
+      }
+    }
+  }
+}
+sequence { "sequence01"
+  figure { "figure01" }
+  frames { 48 }
+  jointangle { "bone02" "Z"
+    track {
+      floatkey { 0 90 -30 30 "S" }
+      floatkey { 24 0 -30 30 "S" }
+    }
+  }
+}
+scene { "scene01"
+  frames { 72 }
+  groundgrid { 1 }
+  shadowbias { 0.00100 }
+  background { 150 190 235 }
+  camera { "camera01"
+    loc { (42 45 56) }
+    orientation { (-0.04877 0.93733 -0.14632 -0.31244) }
+    fov { 60 }
+    number { 1 } 
+  }
+  figureelement { "efigure01" "figure01"
+    loc { (0 0 0) }
+    namedsequence { "sequence01" 0 }
+    castshadow { }
+    receiveshadows { }
+  }
+}
