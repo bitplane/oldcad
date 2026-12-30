@@ -366,6 +366,7 @@ A `.t4g` file is plain text in the Windows Western character set, starting `Malz
 
 ## Traps
 
+- **Circles and letters look too wide:** the monitor size in *Konfiguration > Optionen > Allgemein* doesn't have the shape of your screen. On a wide 16:9 screen with the original setting everything is a third too wide. Enter the width and height of your screen; check it again after a restart, it can go back.
 - **After 30 days unregistered you cannot save.** Keep an eye on the date.
 - **F4** switches the position grid but has been seen, under Wine, to close the program without asking.
 - **"Kein Eintrag selektiert"** on leaving the text box: pick a font from the list first.

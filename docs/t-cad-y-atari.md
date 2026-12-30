@@ -207,6 +207,9 @@ Click the **bottom left** corner of the area, move to the **top right**, click. 
 *(Manual: the brick size allows for mortar; on large sheets the brickwork turns black, so it is best on
 sheets smaller than 45 x 32 feet.)*
 
+Brickwork draws only its lines and covers nothing. To make an opening, lay the bricks first and then cut it
+out with `FILL` and `BLANK` on: a box for a door, an ellipse for a round arch.
+
 ### TEXT
 
 1. `do you wish to change type` (`y` or `n`). With `y` it asks `enter type No.`, `enter angle of print` and
@@ -310,7 +313,10 @@ to a modern picture (see "Files"), or take a screenshot.
 
 Choose a material, answer the questions at the top left, then draw the part that is made of it, with the
 mouse as in drawing. Press the right button when finished. The program works out the quantity from what you
-drew, and the cost from your price.
+drew, and the cost from your price. The marks stay on the drawing, so keep a copy first with CONFIG > sheet s.
+
+The quantity depends on the grid. After loading a drawing from disk it is wrong unless you choose the
+drawing's own grid first and then load.
 
 Enter a price below one pound with a zero before the point: 32 pence is `00.32`.
 
@@ -327,7 +333,8 @@ Enter a price below one pound with a zero before the point: 32 pence is `00.32`.
 | `T&G. LAP` | larch | 6*1/2 (100*12) | per foot (metre) |
 | `ROOF` | slate, tile | 18*24 (457*610) | per 100 |
 
-(The examples and units are the program's own prompts; those in brackets appear in metric mode.)
+(The examples and units are the program's own prompts; those in brackets appear in metric mode.) For bricks
+the list shows the price of one: 28 per 100 is printed as 0.28.
 
 - Where the example size has a `*`, type the `*` in the right place: the program reads the figures by it.
 - For an area (concrete, glass) draw a box. For lengths draw lines.
