@@ -39,3 +39,12 @@ Added later:
 `reopened-*.png`: the DXF, VRML and 3DS exports loaded back with File > Load... into an empty scene. All held geometry (562 faces for two-objects; DXF and VRML come back as 1 object, 3DS as 2; 12 faces for box). They can land outside the Front, Top and Side views (Survey view shows them; Edit > Center brings them in).
 
 Not made: exports of the single shapes other than the box; The .emd-only files box-selected and box-unsmooth have pictures too (selected faces carry an orange outline; unsmoothing shows no difference under flat shading).
+
+## stacker: the ring-stacking toy drawn in the film
+`stacker.emd` was drawn and saved in the program, by J. Thesing (2000). `stacker.dxf`, `stacker-v1.wrl`, `stacker-v2.wrl`, `stacker.3ds`,
+`stacker.bmp` and `stacker.jpg` were written from it after a restart. 8 objects, 14500 triangles, in this order: base disc (cylinder
+drawn in the Top view, 260 across, y 522-552, `wood16t[1].jpg` wrapped round it, unsmoothed, 140 faces), peg (tube, 45 across, red,
+y 290-525), five rings about x 450, z 365, centers 40 apart, tube 40 thick, outer size about 240, 216, 192, 168, 144 (purple, blue,
+lime, yellow, red; 2592 faces each, Degree 10), knob (sphere 60 by 70, same wood picture, stored color red). Textures are stored as
+`C:\em\wood16t[1].jpg`, a picture that comes with the program. `stacker.png` is the file reopened after a restart (Front view);
+`stacker-film.png` is the last view of the film (front window only, tilted, 175 %).
