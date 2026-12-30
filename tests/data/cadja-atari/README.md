@@ -26,3 +26,9 @@ A4 landscape, origin bottom left). Format: `../notes/format.md`. All have the he
 | `NOHEAD.ASC` | BASIS without the header (broken on purpose) | `falsches Format` |
 | `LF.ASC` | BASIS with LF only (broken on purpose) | the text record swallows the following lines |
 | `GRENZ.ASC` | lines on layer 40, layer 41, pen 13, then pen 1, and one from x -20 to 350 | all drawn; layer 41 = hatch layer |
+
+`film-hayloft-hinge.png`: the drawing made in the film (`../film/`), a barn strap hinge on A5 landscape 1:1, taken from
+the recording of the program's screen (header lines, pointer and the strip beside the sheet painted out, three times
+enlarged). There is no file of it, because the demo can't save. It shows: centre line (dash-dot), eye and pin, pointed
+spike with two filleted bends, strap mirrored to a round penny end, three square holes, a view from on top with a
+hatched ring, dimensions 40, 50, 55, 30, 50, and the texts `HAYLOFT DOOR HINGE` and `5 x 50 BAR, 10 PIN`.
