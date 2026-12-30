@@ -15,6 +15,7 @@
 | photoscrap.cvt | the Photo Scrap: the last thing cut (the sloping line's area from rect) |
 | album.cvt | photo album with one picture (an ellipse outline) |
 | tools-print.png | tools.cvt printed to a file through VICE (MPS-803) |
+| raccoon.cvt | the film's wanted poster, saved with file > update and opened again after a restart (`raccoon-screen.png`, taken with color off, so the red reads grey; `raccoon.png` is the reader's picture). One window, 264 x 144 at the top left of the page: rectangle border, WANTED in University 24 red, a raccoon face made of lines, a filled mask, filled ellipses and spray, half of it copied, pasted and mirrored; California 12 text bold, plain and reverse; a brick-patterned ellipse with two lines. |
 
 The reader (`../notes/tools/geopaint2png.py`) reads all the documents here; it does not read the Photo Scrap or the album. savetest.png is the save test.
 
