@@ -30,3 +30,5 @@ Drawn in the program (GFA-DRAFT plus 1.5E, Kress & Nagengast, 1987) on an Atari 
 | LEV.000 + LEV.001 | one drawing on two levels. Level 1 (LEV.000): lines (20,20)-(80,20)-(80,60)-(20,60) and (30,70)-(70,70). Level 2 (LEV.001): circle `CI 50,40,15`. LEV.INF names both; choose Image > Show levels after opening LEV.000 |
 | THREE.PLT | File > Plot with output to Disc: three lines (20,20)-(80,20)-(80,50)-(20,50). HP-GL, 40 units per mm |
 | THREE.PRN | the same three lines from File > Print (Epson bit image, 60 x 72 dpi, landscape, so turned a quarter). Its picture is drawn from the bytes, not a reopening |
+
+The film's drawing, a wheelbarrow with hatching, dimensions and text (.000, .INF, .PLT, .PRN), is in `wheelbarrow/`, with its own README.
