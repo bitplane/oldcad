@@ -45,3 +45,24 @@ extension is the same bytes as `.pov`; `.bmp` is a picture of the view). Vertice
 raw, txt, nff, 3ds, pov (header comment), VRML 1 and 2. **COB is different**: centred on the origin and scaled so the longest side is 6
 (`cube.cob` likewise). `pictures/import_moved_*.png`: each imported into a new project (all 13 importable ones); the saved meshes have
 x 2..3, y 1..2, z 0.5..1.5 except the COB one; red survives in all but raw, stl and obj.
+
+## Gatepost knob (the drawing made in the film)
+
+`projects/Knob.ipf` with `projects/.Knob/`; `pictures/gate_knob.png`: opened again after a restart, then Views > Front and Isometric.
+Entered with the unit set to INCHES; the files hold metres (1 in = 0.0254). Seven named objects, one above another along Y
+(sizes in inches, X x Y x Z; centre Y):
+
+| name | shape | size | centre Y | colour |
+|---|---|---|---|---|
+| Button | Sphere1 | 1.2 x 1.2 x 1.2 | 5.3 | yellow |
+| Point | Cone1, rotated Z 90 | 2.4 x 3 x 2.4 | 4 | green |
+| Ball | Sphere1 | 5.5 x 6 x 5.5 | 0 | green |
+| Bead | Torus1, rotated X 90 | 4.4 x 1 x 4.4 | -3.1 | yellow |
+| Neck | Cylinder1, rotated Z 90 | 3 x 1.8 x 3 | -3.6 | white |
+| Cap | Cube1 | 7.25 x 1.5 x 7.25 | -5.25 | white |
+| Post | Cube1 | 5.5 x 3.5 x 5.5 | -7.75 | silver |
+
+`exports/gate_knob.*`: all seven selected, default options. IGES (refused), RenderMan .rib and the .inc beside the second POV
+choice came out empty and are left out.
+Right after Save As, and again on reopening, the 3D view can show the pieces in one another's colours; the files hold the colours
+above, and changing the view (Front, then Isometric) draws them right.
