@@ -28,7 +28,7 @@ Starting and installing; the screen; your first drawing; drawing and editing; ro
 1. **File > New** (Ctrl+N). In **New Drawing File**, on the **Templates** tab, pick `8.5 x 11 Qtr. Scale with Border` and click OK. That is a Letter page at 1/4" = 1'-0", measured in feet and inches.
 2. The template's border and title block are a single object. To start on a blank page, click the border line and press **Del**. To keep it, leave it.
 
-Steps 3 to 5 use the Catalog Browser and come from the help. **Under Wine they do not work** (nothing lands on the page): skip to step 6, which draws a plain room that has no room data in it.
+Steps 3 to 5 use the Catalog Browser and come from the help. **Under Wine they do not work:** dragging places nothing, and the Rhvac catalog's **Copy** is greyed. Skip to step 6, which draws a plain room that has no room data in it. (Furniture, appliances and other objects from the plain catalogs can still be placed: see "Running it today".)
 3. **The room.** In the Catalog Browser choose **Rhvac MJ8 Drawing Objects** and drag **Room/Walls** onto the page. You get a room with four walls. Drag one of its white handles to size it, or drag a single wall.
 4. **Window and door.** Drag **Window** onto a wall, and **Single Door** onto another wall. Doors and windows can only be dropped on a wall.
 5. **North arrow.** Drag it onto the page, then right-click it to pick the direction.
@@ -87,7 +87,7 @@ A default value is shown in blue in brackets after the name, a read-only value i
 
 ## The Catalog Browser
 
-Drag an object's icon onto the drawing to place it. Each drawing remembers which catalogs were open in it.
+Drag an object's icon onto the drawing to place it; under Wine use right-click > **Copy** and then **Paste** instead (see "Running it today"). Each drawing remembers which catalogs were open in it.
 
 - Buttons at the top: **New Catalog** (asks for a file name; changes to a catalog are saved by themselves), **Open Catalog**, **Close Catalog**, **Change Catalog Icon**, **Help On This Figure**.
 - Right-click an object's icon: Change Object Icon..., Use Default Object Icon, Change Object Name..., Help on this Figure, Cut, Copy, Delete. These change the catalog, not the drawing. In the supplied Rhvac catalog everything but **Help on this Figure** is greyed.
@@ -252,9 +252,11 @@ Under **Wine 11** on Linux:
 
 - The setup program crashes partway, after copying a few hundred files; the program still runs, but its help file `Drawbrd2.chm` is missing (read `Ductw.chm` instead).
 - Add a printer to Wine first (a PostScript printer is enough).
-- **Nothing lands in the plan when you drag an object from the catalog.** The drag begins, but no object appears, with a quick or a slow drag, and with Wine's pointer grab switched off (`GrabPointer`=`N`). Double-clicking the icon, pressing Enter on it, or **Edit > Paste** after the toolbar's Copy button does not place it either.
+- **Dragging an object from the catalog places nothing.** The drag begins, but no object appears, with a quick or a slow drag, and with Wine's pointer grab switched off (`GrabPointer`=`N`). Double-clicking the icon or pressing Enter on it does not place it either.
+- **Place catalog objects with right-click > Copy, then Paste.** Right-click the object's icon in the Catalog Browser, wait for the menu to finish sliding open, take **Copy** (near the bottom), then press the toolbar's **Paste** button. The object arrives in the middle of the drawing window. This works with **Furniture** (Twin Bed, 4' Round Table & Chairs) and **Heating** (Boiler), and with **Appliances**. In the **Rhvac** and **Ductsize** catalogs **Copy** is greyed, so rooms, windows, doors and ducts with engineering data cannot be placed this way.
+- A pasted object can arrive out of shape (the Twin Bed about 1'-8" wide, the round table about twice as wide as deep). Set it right on the **Standard** tab: click **Width**, type the size, press Enter, then click **Height** before typing the next one.
 - What does work: all the Draw tools, saving and reopening, import and export, layers, sheets, grouping, rotating, colours and line styles, print preview, and Ductsize 6 with its sample projects and the plans in them.
-- **To get catalog objects into a drawing anyway,** take them from an existing one: in Ductsize open `Sample DB.dsw`, **Project > Drawing Board**, then **File > Save Copy of Drawing As Template...**. Open that `.dtp` in Drawing Board, drag a box round what you want, **Copy**, and **Paste** into your own drawing. Before counting on a pasted room's data, look at it in Object Properties: its coloured background may report itself as a plain Polygon.
+- **To get Rhvac or Ductsize objects into a drawing,** take them from an existing one: in Ductsize open `Sample DB.dsw`, **Project > Drawing Board**, then **File > Save Copy of Drawing As Template...**. Open that `.dtp` in Drawing Board, drag a box round what you want, **Copy**, and **Paste** into your own drawing. Before counting on a pasted room's data, look at it in Object Properties: its coloured background may report itself as a plain Polygon.
 - **Help > Getting Started**, **Overview** and **Frequently Asked Questions** show nothing without the help file, and **Read Me** gives a "Shell Error" unless something can open `.doc` files.
 - Ductsize starts its **Update Manager**, which reports "Invalid handle" with no network; close both windows.
 

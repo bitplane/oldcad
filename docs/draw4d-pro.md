@@ -307,7 +307,8 @@ object is assigned to a path with Movement on. Looping needs at least 3 frames.
 each Off or On: **Light Mode, Fill Mode, Fog (Depth Cue), DCTV Filter, Reverse Value, Visible
 Lights, Soft Edges, Dither, Textures, Gouraud, Transparency, Phong, Rounding, Pal Match
 (HAM), Dual Pass Filter, Fade**, with **Set Screen Mode** and **ACCEPT**. They are saved with
-the drawing.
+the drawing, but may read Off after loading: if *Show Filled* gives a wireframe, turn **Light Mode**
+and **Fill Mode** On again.
 
 - **Fill Mode** and **Light Mode** On, with at least one light: solid faces in their own
   colours, shaded by the light. This is what you usually want.
@@ -409,8 +410,8 @@ erase what is there with Backspace and Delete, type, and press Return.
 
 10. *Project > Save As*: choose a drawer, give the name `walk.4d`, SAVE.
 11. *Project > Quit*, OK. Start the program again, *Project > Load*, pick `walk.4d`, LOAD. The
-    box, the light, the view and the Fill Defaults are all back; *Show Filled* gives the same
-    picture.
+    box, the light and the view are back; *Show Filled* gives the same picture. If it comes out as a wireframe,
+    turn **Light Mode** and **Fill Mode** On again in *Defaults > Fill Defaults*.
 
 **Animate it**
 
