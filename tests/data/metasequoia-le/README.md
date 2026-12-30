@@ -63,3 +63,5 @@ texture showing; DXF gives it inside out. The other types can't be opened by LE,
 - `mat_map_cyl.mqo`: mat_tex with Map tool, cylinder, "Fit selected", OK (pair: mat_tex; only UV values differ).
 - `cup.mqo`: the worked model in explored.md: square cup, blue material mat1, Mesh smoothing (226 v, 224 f).
 - `lib.mqm`: Material panel > Misc > Save to file, one red material mat1 (from mat_red). Load from file brought it back into a new document; no picture.
+
+- `owl.mqo` (picture `owl.png`, taken after a restart and File > Open): the owl from the film, a wooden barn owl to scare pigeons. Two objects. `obj1`: half a body (box 100 x 300 x 140 cut in four rows, inner faces on X=0 removed), mirrored Separated on X, patch Spline Type2, segment 8. `obj2`: eyes and pupils (scaled spheres), beak (sphere on X=0) and one foot (box), mirrored on X. Five materials: brown, cream, yellow, near-black, orange. Saved as MQO only.
