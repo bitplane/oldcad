@@ -47,3 +47,15 @@ Reopened pictures: TXT10 and TXT12 are overview screens (the text is small), TXT
 
 Notes: ARC1 shows no radius rays although `Radiusstrahlen: JA`. LINEARR shows no arrow head. Text is stored as if typed in the
 normal view, so text typed in the overview (TEXT1, TEXTMIX, TXT10, TXT12) moves at the next redraw. TEXTMIX is not a size pair.
+
+## FERRY (the drawing of the film, 30 December 2026)
+
+Sheet A4 `Quer`, unit **Inch**, scale 1 : 12 (one inch on the sheet is one foot), normal view. 2252 bytes, 60 records, saved with
+the `SAVE` icon. A marker for a ferry landing: two views of a brick pier 16 x 40 in with an 18 x 2 in cap. Typed rectangles (paper
+inches, x right, y down): piers (18,20)-(34,60) and (62,20)-(78,60), large brick; caps (17,18)-(35,20) and (61,18)-(79,20), speckled;
+stone tablet from the side (24,4)-(28,18) and its lower half from the front (64,11)-(76,18), white; its rounded top, an arc with
+centre (70,11), diameter 12, 0 to 180 degrees (`Radiusstrahlen: JA`). A dragged line across the side view at y=11. Dragged, filled
+black: the plate (front, about (65,11.5)-(75,16.5); its edge from the side, x 28 to 28.7) and two bolt heads at x 28.7 to 29.9. The
+ground, dragged, earth pattern, (8,60)-(100,63). A line at y=14 from x=31 to 51, a line with arrow heads at x=48 from y=60 to 14,
+and the texts `46 IN.`, `FERRY LANDING`, `1 IN. = 1 FT.`. Dragged points fall on whole screen dots (5.64 per inch).
+`FERRY.reopened.png` is the screen after opening it in a freshly started program with the same sheet settings.
