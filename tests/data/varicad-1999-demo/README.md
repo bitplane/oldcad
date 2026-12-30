@@ -29,3 +29,7 @@ another from a fresh program start (29 December 2026): each showed what the tabl
 | block | BLOCK SQ (10x10 square) inserted at (30,40) | member polyline + block record "SQ" |
 
 Not covered: ellipse, spline, hatching (R12 DXF has none as such). IGES import was not tried.
+
+## The film drawing: a clothesline pulley
+
+No file: the demo writes no drawing and the 3D model is gone when it quits. Only pictures from `pics/film-pulley-3d.png` (the finished assembly) and `pics/film-pulley-side.png` (square side view).
