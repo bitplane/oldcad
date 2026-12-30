@@ -22,3 +22,13 @@ and key 3 = 20, shading on; `ob.cone-turned-shaded.png` the cone after Form key 
 The turned states were not saved as objects.
 
 `ob.box2`, `ob.box3`, `ob.box4` and `pi.box1` were written back to a fresh copy of the program disk with `c1541`, the emulator was started from power-on, and each was loaded in the program: the `*-reopened.png` pictures.
+
+## Water stand for a dog (from the film)
+
+A dish on a post with a square slab: a 12-facet rotation body (132 surfaces, part name DISH) and a box of 6 surfaces.
+10 units = 1 inch: dish 12 in across and 3 in deep, post 2 in, base 6 in, slab 8 x 8 x 1 in, 15 in high.
+Turned 30 degrees about the upright axis and tipped -20 degrees.
+
+- ob.dogstand.seq: the object file, saved in the film; ob.dogstand-reopened.png after a restart
+- pi.dogshade.prg: screen picture, shaded, light at 500,-300,-300; pi.dogshade-decoded.png (drawn from the file by a script, not reloaded in the program)
+- pi.dogstand.prg: screen picture of the same object with hidden lines; pi.dogstand-decoded.png (drawn from the file by a script, not reloaded in the program)
