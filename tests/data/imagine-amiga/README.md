@@ -151,3 +151,11 @@ the new project's own camera, 4 frames, the ball moving from X -60 to X 60.
 | `walkthrough/frames.png` | the four stills side by side |
 | `walkthrough/project-reopened.png` | Project Editor after a restart, project and subproject opened again |
 | `walkthrough/anim-after-restart.png` | `anim` playing after the restart (Show ANIM) |
+
+## The film's drawing: a trophy for a pie contest (`film/`)
+- `film/trophy.iob`: TDDD object. A group: a spun profile named PRIZE (10 in tall, 6 in across; 8 units = 1 inch; red 170,25,15; specular 160) over a four-sided tube block (5 x 5 x 5 in, white, Phong off), lifted so its foot is at Z 0.
+- `film/turf.iob`: TDDD ground plane named GRASS, colour 60,130,35.
+- `film/prize.staging`: the project's staging file: camera at 200,-400,130, one point light at -80,-340,300 with Cast Shadows ticked, sky and ambient colours.
+- `film/trophy-trace.iff` and `.png`: the program's own ray-traced picture, 640x400, 24-bit ILBM.
+- `film/trophy.dxf`: Save DXF of the trophy.
+- `film/reopened-trophy.png`: `trophy.iob` opened again in the Detail Editor after a restart.
