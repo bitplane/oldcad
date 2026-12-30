@@ -22,7 +22,11 @@ Check: `python3 -I ../notes/tools/read_cadc4.py cadc4-tests.d64`
 | numbers | 4 | 5 | number formats: (-1,.5,-.25), (100,1000,12345), (.001,1e10,123456789), (998,-.001,-123456.5); 1,2,3,4,0 | |
 | points-only | 4 | 0 | square's points, no edges; one stray entry 999 follows the count 0; picture is empty | square: edges |
 | house | 14 | 32 | walls 8 x 6 x 4, ridge at z 7, door on the y=0 wall | |
+| picnic | 28 | 40 | picnic table in inches: top 72 x 30 at z 29 with two plank lines, seats at z 17, two end frames with feet at y 3 and 55 (the drawing of the film) | |
+| picnic-old | 28 | 40 | the same with the legs straight down, feet at y 20 and 38 | picnic: y of the four feet |
 
-Views (viewer / main point): house (20,-18,10) / (4,3,3); all others (25,-30,20) / (5,5,4).
+`picnic` and `picnic-old` are separate `.seq` files, not on the d64. Their pictures are reopened after a restart.
+
+Views (viewer / main point): house (20,-18,10) / (4,3,3); picnic (170,-140,110) / (36,29,15); picnic-old, from the end, (3000,28.9,15) / (36,29,15); all others (25,-30,20) / (5,5,4).
 
 The guide's picture `house.png` is this house.
