@@ -1,0 +1,23 @@
+Name	Size	Quantity	Unit Price	Notes
+Fences
+Scallop Top Fence	41 ' 11 1/2 "w. x 4 'h. x 4 "d.	145.43 lin. ft.	$50.00		
+Flowers
+Generic Cascading Annual	1 'w. x 1 ' 2 "h. x 1 'd.	1	$0.00		
+Generic Cascading Annual	1 'w. x 1 ' 2 "h. x 1 'd.	1	$0.00		
+Mounded Annual	2 'w. x 1 ' 6 "h. x 2 'd.	1	$0.75		
+Mounded Annual	2 'w. x 1 ' 6 "h. x 2 'd.	1	$0.75		
+Mounded Annual	2 'w. x 1 ' 6 "h. x 2 'd.	1	$0.75		
+Mounded Annual	2 'w. x 1 ' 6 "h. x 2 'd.	1	$0.75		
+Generic Cascading Annual	1 'w. x 1 ' 2 "h. x 1 'd.	1	$0.00		
+Generic Cascading Annual	1 'w. x 1 ' 2 "h. x 1 'd.	1	$0.00		
+Hardscape
+Concrete Tile Patio	30 ' 4 1/2 "w. x 1 1/2 "h. x 22 ' 6 "d.	684.70 sq. ft.	$8.50		
+Concrete Tile Patio	6 ' 4 "w. x 1 1/2 "h. x 14 ' 10 "d.	94.31 sq. ft.	$8.50		
+Brick Raised Bed	4 ' 1 1/2 "w. x 2 'h. x 18 ' 7 "d.	77.24 sq. ft.	$0.00		
+Brick Raised Bed	4 ' 1 1/2 "w. x 2 'h. x 18 ' 7 "d.	77.24 sq. ft.	$0.00		
+Miscellaneous
+Wall Greenhouse	2 'w. x 1 ' 10 "h. x 1 ' 2 "d.	1	$0.00		
+Wall Greenhouse	2 'w. x 1 ' 10 "h. x 1 ' 2 "d.	1	$0.00		
+
+
+NOTE: This spreadsheet does not contain any formulas for SubTotal and Total.

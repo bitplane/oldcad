@@ -33,3 +33,12 @@ Saved to a floppy, then Windows was shut down and restarted; each `.png` is the 
 | `irrig.3dl` | Irrigation Wizard: one "360 Degree Sweep" sprinkler dragged to (500,350), one "Rectangular Sprinkler" to (650,450), one valve to (600,250), one "Three Quarter Inch" water pipe drawn (450,500)-(650,500)-(650,350). No drip parts. Opens on wizard step 4 |
 | `garden.3dl` | Garden Bed Wizard: one circular bed (mulch) at (550,350), one "Top Picks" cluster and one generic annual dragged into it (20 plant records and 2 groups in the file), no edging. Saved with metric display on |
 | `site.3dl` | one "Asphalt" road (Site > Roads/Driveway, default rectangle) dragged to (500,300), one utility marker "Gas Line" (first Symbols icon) at (700,450), which shows as a faint yellow line |
+
+## Nursery yard from the film
+
+`nursery.3dl` is an original design from a blank 100 ft × 100 ft lot. It contains two Concrete Tile Patios for the turning pad and approach, one 145 ft Scallop Top Fence set to 4 ft high, two Brick Sided Beds, four Cascading annuals, four Mounded annuals, and two Wall Greenhouses. The two tape measures read 9 ft 2 in between the fence ends and 6 ft 4 in across the paving.
+
+The first guest disk was damaged after filming. The native design was rebuilt in LandDesigner 3D 7.0 from the filmed coordinates and settings, saved to floppy, and opened again after quitting and restarting LandDesigner. `nursery.png` shows the reopened plan zoomed in. Drawing coordinates
+
+- `nursery-view8.bmp` is the 804 × 517 overhead view from File > Export Bitmap, **8-bit image** (an indexed 8-bit BMP). The **16-bit image** option writes a 24-bit BMP.
+- `nursery-shopping.txt` is the tab-separated, CRLF-terminated list from Features > Shopping List > Export Spreadsheet. It retains the program's quantities and default prices.
