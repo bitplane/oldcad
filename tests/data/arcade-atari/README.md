@@ -20,5 +20,8 @@ files. Each `NAME.png` shows NAME opened again after a restart of the machine. S
 | TWOA.BID | rectangle (2,4)-(8,8) cm |
 | TWOB.BID | circle, centre (14,6) cm, radius 2 cm |
 | TWO.ZNG | drawing of two layers: B1 = TWOA.BID, B2 = TWOB.BID. Names the folder `C:\ARCADE\T\` |
+| SHOP.ZNG | the drawing from a shop's wiring plan. B1 = WALLS.BID, B2 = WIRES.BID. Names `C:\PLAN\` and the symbol folder `C:\ARCADE\SYMBOLE.DAT\` (SHOP.png shows it opened again) |
+| WALLS.BID | layer 1: brick-filled wall rectangles (outside (0.6,0.5)-(11.6,5.5) cm, two 1.5 cm door openings), two quarter-arc door swings with their door lines (the second a mirrored copy), bench (3.2,0.9)-(8.2,1.9), saw (4.9,3.6)-(7.3,4.8), texts `BENCH` and `TABLE SAW`, 3 mm |
+| WIRES.BID | layer 2: symbols from the program's HAUS.SMD (lamp, one switch, two junction boxes, three double outlets, two 3-wire marks, supply arrow), wires in the second line width, text `SHOP WIRING`, 5 mm |
 
 No symbol file (`.SMD`) and no free-polygon (fourth tool) file.
