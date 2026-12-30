@@ -52,3 +52,15 @@ The DXF converter supplied with ESCAD (DXF\DXF2MOD.PRG), both ways, scale factor
 | PROBE.DXF | written by us for this test (R12): layers OUTLINE (colour 7) and NOTES (colour 3); LINE (0,0)-(40,0), CIRCLE centre (10,15) r 8, ARC centre (30,10) r 10 from 0 to 90, TEXT "DXF TEST" height 2.5 at (0,30) | |
 | PROBE.MOD | the converter's output from PROBE.DXF, opened in ESCAD with LADEN; pictures/PROBE.png | y negated; all colour 1, style 1; layers gone |
 | KONT.APT | SQUARE.MOD, its 4 sides picked in order (top, right, bottom, left), dat/KONT with "Anfahrbedingungen ?" = 2-Nein: the whole closed contour, four G1 moves |
+
+From the film's rehearsal (29 Dec 2026):
+
+| file | holds |
+|---|---|
+| KEYLINE.MOD | outline of a flat key: hole of 15 and an arc of the 25 mm ring round (0,0), open between (12,3.5) and (12,-3.5); 11 lines from there round the bit (50..66, 17 below the middle, slot 4 x 8) to the tip at x=70. Opened again with LADEN |
+| KEYLINE.APT | its path for the wire, edges clicked in order with the ring last, approach Nein, exit Ja, file end Ja: 11 straight moves; **the ring's arc is missing** |
+| pictures/KEYLINE.png | KEYLINE.MOD opened again; the view cuts the ring off, and small gaps show where the edges were clicked |
+| KEY.MOD | the film's drawing, a flat key: KEYLINE's outline (ring arc 25 mm, hole 15, 11 lines) plus 8 ordinate dimensions from the ring's centre (x 50, 56, 60, 66, 70; y -17, -3.5, 3.5, Y upwards as the figures read), "PUMP HOUSE KEY" size 4 at x -12, 15.5 above, and "STEEL 3 MM" size 4 at x -12, 27 below (30 Dec 2026) |
+| KEY.APT | its path for the wire: 11 straight moves from (12,-3.5) and the ring as G3 (anticlockwise) I-12 J-3.5 back to it; edges clicked in order, approach Nein, arc direction 2-CCW, exit Ja, file end Ja |
+| KEY.DXF | KEY.MOD through DXF\DXF2MOD.PRG, factor 1 |
+| pictures/KEY.png | KEY.MOD opened again after a restart, then ZOOM Out |
