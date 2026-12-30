@@ -20,5 +20,6 @@ Our own drawings, made in the program (Digital Research, 1984; this version date
 | `test1.pix` | line of two segments, circle (open), two markers, bar, text `Workshop test 123` in Machine lettering | `test1-reopened.png` |
 | `test1.bak` | the first save of `test1`: what the program kept as `.BAK` | none |
 | `line-epson.prn` | `Outp`, `Pntr` of `line-solid` with driver DDFXLR7, captured at the emulator's 7-bit printer port: Epson `ESC A` / `ESC K` graphics | `line-epson-rendered.png` (our rendering) |
+| `rota.pix` | the film's crop rotation chart: four filled quarter arcs (colours 3, 1, 2, 1), Complex lettering (title `CROP ROTATION`, `PEAS`, `CORN`, `SQUASH`, `ROOTS`), four lines made with `Copy`, two open arcs and two triangles as arrows; grid off | `rota-reopened.png`: recalled with `Rec` after a restart, first object selected |
 
 `p4-vertical.pix` and `test1.bak` have no picture of their own.
