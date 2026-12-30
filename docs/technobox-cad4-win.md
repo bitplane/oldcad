@@ -153,8 +153,10 @@ are open.
 
 - `Zeichnungsmaßstab` (drawing scale): two numbers, e.g. 1 / 50. An entry that is not a number gives
   `Kein gültiger Maßstab.` (invalid scale).
-- `Arbeitseinheit` (working unit): `Inch` or `Millimeter`.
-- `Format`: `A0`–`A4` (ISO sheets), `A`–`E` (US sheets), `Drucker` (the printable area of the current printer).
+- `Arbeitseinheit` (working unit): `Inch` or `Millimeter`. The rulers and typed sizes may still be in millimetres after
+  choosing `Inch`: set `Parameter > Programm`, `Längen` to `Zoll` as well.
+- `Format`: `A0`–`A4` (ISO sheets), `A`–`E` (US sheets, in reverse: `A` gives 44 x 34 in,
+  `E` gives 11 x 8.5 in letter), `Drucker` (the printable area of the current printer).
 - `Lage`: `Quer` (landscape) or `Hochkant` (portrait).
 - `Größe X` / `Y`: width and height, for a size of your own.
 
@@ -299,7 +301,8 @@ The toolbox has two columns. A tool stays active so you can draw one object afte
   change both, only the first, or only draw the chamfer.
 - **`Abrunden`** (fillet): click two elements (lines or circles). Settings: `Abrundungsradius` (radius), change
   both, only the first, or only draw the arc. To make a circle tangent to two elements, draw "only the
-  arc" and then change its angles to 0 and 360 with `Ändern`.
+  arc" and then change its angles to 0 and 360 with `Ändern`. The settings box leaves a blank patch in the
+  drawing; press Home to redraw.
 - **`Knacken`** (break): click the part of an element between two crossings; the element is divided there and
   that piece is marked. A line that nothing crosses stays whole.
 - **`Konstruiere Tangente`** (tangent): click the circle or ellipse **near the side where the tangent should
