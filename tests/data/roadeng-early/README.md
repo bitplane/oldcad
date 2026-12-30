@@ -55,3 +55,22 @@ PTS25.TXT: our 25-point text file, x,y,z per line: a 5 x 5 grid, spacing 20 m, x
 PTS25-reopened.png. TWOFEAT-reopened.png and TRAV1-reopened.png were also taken after a restart.
 demo-contours.png (interval 5: 105, 110, 115, labelled) and demo-triangles.png (triangles shown) are from demo mode,
 which saves and exports nothing, so there are no files for them.
+
+## CREEK: the culvert survey drawn for the film (imperial, feet; made by us in the program)
+Traverse of a haul road across a creek: start at (0,0,100), eight foreshots as azimuth / slope distance / slope %:
+84/50/-6, 88/50/-10, 92/40/-14, 95/30/-8, 95/30/9, 92/50/12, 86/50/8, 82/50/4. Side slopes left/right % at the nine
+stations: 10/-10, 12/-12, 10/-14, 8/-16, 6/-8, 12/-15, 15/-18, 14/-14, 10/-10. Station 169.2: creek column 24
+(inch pipe), label "Creek". Ground type OB everywhere.
+
+| Files | Content |
+|---|---|
+| CREEK.DB1 .DB2 .DB3 .KY1 .KY2 | the traverse, as saved in the film |
+| CREEKV1.RD .IRD | the same as "Ver 1 Traverse" |
+| CREEK.DXF | the same exported to DXF, default layer selection |
+| CREEK.MAP | View > Quick Map of it (road black, creek blue) |
+| CREEKMAP.DXF | the map exported to DXF |
+
+CREEK-reopened.png and CREEK-map-reopened.png: opened again after a restart. CREEK-section-design-unsaved.png: the
+Location Design cross-section at the creek (fill slope 1.5:1, road 8 ft each side, grade point 7.6 ft over the bed,
+24 inch pipe 17.63 + 21.77 = 39.40 ft). Location cannot save a design without the key, so there is no .DSN.
+Makers: Softree Technical Systems Inc., West Vancouver, B.C.
