@@ -39,3 +39,18 @@ about 1 mm of the figures given.
 Every TCD also holds the program's own base drawing data (from CAD4BHV.TCD: macro variables, paths from the
 maker's machine) and its own path, `C:\CAD4BHV\NAME.TCD`. No names or paths of ours.
 COPY, SCALE, ARCCW and FILLET were renamed after saving: inside, the path says CP3, SC3, CONS5 and CONS3.
+
+## bell-crank/ (the drawing made in the film, 30 December 2026)
+
+Inch drawing, sheet 11 x 8.5 (letter landscape), 1:1, program units `Zoll`; origin bottom left. An L-shaped bell crank:
+pivot at (3.5, 2.5), end holes at (7.5, 2.5) and (3.5, 6.5); outline radius 1.25 at the pivot and 0.75 at the ends,
+common tangents between them, inside corner fillet 0.75; holes 0.75 (pivot) and 0.50 (ends) diameter; the plate
+hatched at 45 degrees; two length dimensions "4", three radius dimensions, two leader notes and two lines of text.
+The second arm is a mirror copy (Spiegle) of the first.
+
+| File | Contents |
+|---|---|
+| BELLCRNK.TCD | the drawing, saved during the film |
+| BELLCRNK.png | BELLCRNK.TCD opened again after restarting the program |
+| BELLCRNK.WMF | Datei > Metafile speichern of the reopened drawing (not reopened) |
+| BELLCRNK.DXF | DXF export of it: **empty ENTITIES section**, as this edition always writes |
