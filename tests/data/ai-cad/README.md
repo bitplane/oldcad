@@ -24,3 +24,8 @@ The program wrote PAIRB.XYZ as `PAIRAPAB.XYZ` (typed name appended to the old on
 | ZIG.2DK | open traverse: Z1 315.0000 141.421; Z2 225.0000 50; Z3 150.0000 100; Z4 210.3000 100 | ZIG.2DK.png |
 | RAD.2DH | radial: R1 270.0000 100; R2 315.0000 141.421; R3 300.0000 100; R4 45.3000 100 (the program writes five decimals here) | RAD.2DH.png |
 | VERT.3D | 3-D radial, instrument height 1.500, P1 Z=10: V1 270.0000 100, height difference 2, target 1; V2 315.0000 141.421, -1.5, 1.5 | VERT.3D.png |
+
+## The old mill ring (from the film, `../film/ai-cad.mp4`)
+
+* `MILLRING.XYZ`: 14 points, metres, all Z 0. 1-2 barn corners W (100, 100) and E (100, 124); 3-5 stones S1 S2 S3 (radial traverse from E, backsight W); 6 MID, centre of the circle through them (114.349, 113.199, R 6.100); 7-14 posts P1-P8, 7.20 m from MID every 45 degrees, backsight S1. `MILLRING.XYZ.png` is it loaded again after a restart.
+* `MILL1.2DH`: the observations of the first traverse (station E, backsight W; S1 33.1100 17.09, S2 67.3300 13.27, S3 56.0400 23.96), saved in a rehearsal with the same entries.
