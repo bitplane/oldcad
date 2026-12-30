@@ -173,3 +173,11 @@ smooth2.lnd plot <<0, 0>, <100, 80>> grid 5 hidden terrain 357 heights -2.36987.
 bottom side was split into two (a five-cornered outline) with the inspector note "Slope away from house"; a picket fence;
 one Red Maple (Acer rubrum, picked by attribute search); three boulders, one of them outside the plot.
 The only drawing here with a split side, a locked item, an item note and an item off the plot.
+
+## supper (the film's drawing)
+`supper.lnd` / `supper.png` (Top View) / `supper-3d.png` (3D View, camera as it opens), saved in the film and opened again after
+restarting the emulator. Plot 80 x 60 ft. Lawn over the whole plot; concrete patio 16 x 18 ft with a table and chairs
+(FurnitureSet 6 x 6 x 4); brick walkway 4 x 18 ft to the lower edge; house 26 x 26 ft, 8 ft high, with a window and a door on its
+left (west) wall; four round shrubs (PLANTINDEX 173) below the house; one Golden Rain Tree (Koelreuteria paniculata,
+PLANTINDEX 227), 30 x 30 x 25 ft; one 4 ft picket fence, 77 ft, along the top. The tree's AGE=4 was left by "Set Size from Age";
+"Set Size to Default" then changed its size but not its age. Shadow Caster was used and left with Cancel or OK: the file holds no date or time.
