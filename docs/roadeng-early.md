@@ -83,7 +83,7 @@ click opens a larger entry box for most columns.
 - **Side slopes**: type a number in SSL or SSR; `-20` shows as `-20/..`.
 - **Label**: click the Label cell to use it. Tabbing from GND lands in Fore Azim, and text there gives "Invalid Azimuth
   (must be from -360 to 360)". The text stays in the cell after the message: erase it.
-- **Creek**: "A x B" is culvert height by width in metres (feet); for a pipe, the diameter alone in mm (inches).
+- **Creek**: "A x B" is culvert height by width in metres (feet); for a pipe, the diameter alone in mm (inches). The size becomes a culvert when the traverse is used in Location Design, with its length under the fill worked out (left and right of the centre line, see *Edit Culverts*).
 
 ## Survey/Map menus
 
@@ -100,6 +100,7 @@ Save As types for a traverse: Traverse (.DB1), "Ver 1 Traverse (*.RD)" (with an 
   distance (1); azimuth format "Decimal Degs (0 to 360)"; slope "% Slope"; Tab/Enter Sequence; Automatic Extended Entry
   (fore and back shot azimuths, instrument and target heights, multiple side shots, ground layers); Columns, Widths,
   Horizontal Angle Options, Font, Save As Default. *Entry mode* opens the same dialog.
+- **Check the fill slope first.** With feet as the unit, Overburden can start with a fill slope of 10%, so the fill never meets the ground and the section shows a slope error. Choose for example 1 1/2:1 under *Fill* in the Ground Types Editor.
 - *Ground Types View/Edit*, "Ground Types Editor": OB Overburden (default), GR Gravel, HP Hard Pan, FR Fractured Rock,
   SR Solid Rock, each with cut and fill angles (for example cut 400.0% (1/4:1)) and expansion factors; New, Delete, Save,
   Get. The help warns that the supplied values are not definitive.

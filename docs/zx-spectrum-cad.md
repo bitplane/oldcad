@@ -92,7 +92,7 @@ Draw it again: go to one of its ends, `p`, go to the other end, `p`. Because the
 
 Picking ends by itself after the last point. Each new `k` starts with nothing marked.
 
-`l` shows a crosshair over the picture. Move it with the cursor keys (`u` changes its step), then press `p`: the 3D cursor jumps to the point that looks nearest to the crosshair. Press `l` to leave without picking.
+`l` shows a crosshair over the picture. Move it with the cursor keys (`u` changes its step), then press `p`: the 3D cursor jumps to the point that looks nearest to the crosshair. Picking does not end this mode: the next key only brings the crosshair back, and `l` once more leaves it. Press `l` to leave without picking.
 
 ### Moving
 
