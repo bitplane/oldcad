@@ -41,3 +41,11 @@ The demo cannot save, so there are **no drawings that it rotated, mirrored, scal
 | DASHED.TBX | circle's attribute 17 to 18 | the circle dashed |
 | LAYER3.TBX | second line's layer 0 to 3 | that line (the right-hand side) not drawn: layer 3 is not visible |
 | TBXSNAP.DEF | pair with TBXCAD.DEF: line thickness 5, grid spacing 25, Snap ON, Show Grid | `TBXSNAP.png`: the demo restarted with it shows the grid and a thick line sample (the drawing in that picture is another hand-edited copy of MIXED, not kept) |
+
+## film-blanket-chest-key.png (the drawing of the film)
+
+A key for a blanket chest, a screen picture only: the demo can't save, so there is no `.TBX` or `.DXF` of it, and nothing was reopened.
+Units are screen units, read in the film as hundredths of an inch; grid 10, snap on. Bow: circles of radius 72.8 and 40 at (-160,0).
+Stem and bit: one polyline, thickness 3, from (-90,20) over a collar at x -70..-50 (y +-40) to a rounded tip at x 220, a bit 70 wide
+(x 130..200) reaching y -90 with a ward notch 20 wide (x 160..180, up to y -60), and back to (-90,20). Fillets: tip 12, bit 10,
+collar 8. Hatching spacing 8 at 45 degrees; dimensions 270.00, 70.00, diameter 145.60; label `BLANKET CHEST KEY`, height 20.
