@@ -563,8 +563,8 @@ Choose with care: you can make menus, lines or prompts invisible.
 
 - **Reset:** back to the whole sheet, unpanned.
 - **Redraw:** draw the screen again.
-- **Zoom:** `Zoom screen view`. To zoom in, press left at one corner of a window and left again at
-  the opposite corner. Both buttons is **Out**, which shrinks the view.
+- **Zoom:** `Zoom screen view`. To zoom in, press left at the middle of the new view and
+  left again farther out: the second click sets its size. Both buttons is **Out**, which shrinks the view.
 - **Pan:** `Pan view from`, then `Pan view to`.
 - **Last:** the view before this one.
 - **Save:** keep the view in one of eight slots, View #0 to #7.

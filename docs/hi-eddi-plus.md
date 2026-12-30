@@ -144,7 +144,7 @@ A tool stays chosen until you choose another. There is **no undo**: before somet
 
 ## Blocks, stamps and sprites
 **M, copy a block:** fire at one corner, fire at the opposite corner. The block snaps to the 8×8 character grid and is shaded.
-Then fire where its top left corner should go. The original stays; fire again for more copies. **↑** takes up the last block
+Then fire where its top left corner should go. The original stays. Each marked block gives **one copy**: the next fire starts marking a new block. For another copy of the same block, press **↑** and fire again: **↑** takes up the last block
 again (it goes back to the picture the block came from). After a block has been defined, SHIFT+M and SHIFT+T work on that block
 instead of the whole picture.
 

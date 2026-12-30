@@ -178,9 +178,12 @@ RETURN, wait for `DISK STATUS: 00`, press a key, `7`, then touch row 12 until it
 Fonts on side 1: `art deco`, `computer`, `fantasy`, `gothic`, `math`, `roman`, `script`, `type`, `/old english`,
 `^old english`, `/times`, `^times`. (`^` is the up-arrow key of the C64.) `patterns` is a set of fill tiles.
 
-**Large two-part fonts.** *Times* makes letters two cells wide and two high. Load `/times` into slot 1 and `^times`
-into slot 2. In **Font1** type the letter and then the same letter with SHIFT (the top halves). On the next line
-change to **Font2** and type the same two keys (the bottom halves). The *old english* pair is named the same way.
+**Large Times letters.** Each letter takes two cells across and two down. Load `/times` for lowercase or `^times`
+for uppercase into a font slot. Select that slot in Grid mode (the menu shows the font's name after it loads).
+Touch the start of the top row. For each letter, type it plain for the upper left and with **Shift** for the upper
+right. Touch the cell directly below the start, press **Commodore+9**, and repeat the same pairs with the same font
+selected. This draws the lower row. Press **Commodore+0** to return to the top halves. In VICE's default symbolic
+keymap, use **Tab+9** and **Tab+0** for the Commodore combinations.
 
 ## Symbol libraries and clip art
 
