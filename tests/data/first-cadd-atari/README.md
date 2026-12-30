@@ -27,3 +27,5 @@ Made by us in the program. Each has the `.DWG` (Atari ST binary), the `.TXT` (Sa
 | PAD.CMP | the component PAD saved by `CV` (no picture; loaded with `CL` and placed after a restart) |
 
 A converted PC-format pair is in `../try/` (SHAPES.DWG and SHAPESPC.DWG).
+
+`porch-rail/`: the porch rail drawn for the film (see its README).
