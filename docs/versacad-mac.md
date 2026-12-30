@@ -611,3 +611,11 @@ help lists them.
 10. An opened drawing comes up with its objects selected: click the arrow on an empty place before pressing Backspace or
     moving things.
 11. In Versacad3D: colour 255 renders black, import options stay as last set, and quitting does not ask.
+12. **Mirroring more than one object** needs group mode (the G button): without it only one selected object is mirrored.
+    "Mit Kopie" stays as last set, also after a restart.
+13. In group mode, **click** the mirror point; don't type it. After a typed one the Eingabe palette kept a wrong number that
+    could not be replaced ("Diese Zahl ist nicht im erlaubten Format.", this number is not in the permitted format) until
+    the program was started again.
+14. Hatching can stay **invisible** when a side of the shape lies exactly on another line. Draw the shape to be hatched just
+    inside its neighbours.
+15. cmd-A pressed while a palette is open can run Alles auswählen (select all) in the drawing.

@@ -62,3 +62,10 @@ Typed points (Eingabe), view Basis Fenster 0,0..300, colour 255. Pictures taken 
 - pair-layers: two 60 mm lines from (40,180) on Ebene 1 and from (40,150) on Ebene 2.
 - pair-group: the same drawing saved under another name after clicking the upper line in group mode and Gruppe > "bilden durch invertieren". Differs from pair-layers in one byte (offset 18, 0x44 / 0xE4), meaning unknown; no sign that the group is stored.
 - `hatch-square.vcad` (+ `.macbin`, `.png` opened again): a 30 x 30 mm rectangle, corners (60,140) and (90,170), with line hatching (spacing 3, angle 45, no. 1) and over it the pattern "sand" (scale 5 typed, no. 2).
+
+## Snowshoe (from the film, 30 December 2026)
+`snowshoe.vcad` (+ `.macbin`, `snowshoe.png` opened again after quitting VersaCAD). mm, y up, view Links -80, Rechts 1190, Unten -100. A snowshoe
+1000 long, 300 wide, middle line y = 300. Frame: lines and arcs in colour 101, width 3 (typed points, Absolute, Relative and Polar; fillets radius 250 and,
+at the toe, 80; chamfer 25 on the tail corners), top half mirrored with copy about y = 300. Two crossbars as pairs of lines at x = 500/530 and
+760/790. Lacing: rectangle (550,170)-(740,430) in colour 95 with two line hatches, spacing 40, angles 45 and 135. Linear dimensions `1000` and `300`
+in colour 210 (precision 1, text 30 x 30, font 1). Text `SCHNEESCHUH` 40 x 40 at (280,520).
