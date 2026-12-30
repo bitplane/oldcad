@@ -81,6 +81,8 @@ The number counts **entries in the list, and each `*` is one entry**. If you pre
 
 The perspective is what an observer at `XV, YV, ZV` sees. All keys act at once and redraw.
 
+**Save before you move the observer close.** The program can drop to the desktop when part of the drawing comes level with or behind the observer's eye, for example when you walk past the drawing in steps of 100, or tilt down while the eye is lower than the drawing.
+
 ### Moving: menu `BEWEGEN` ("move")
 
 | menu entry | key | effect |
