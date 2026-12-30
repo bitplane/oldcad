@@ -22,6 +22,18 @@ The files are as the program wrote them.
 | DECIM2.BIN | the same with node 2 at X=150.75 | DECIM: one coordinate | DECIM2.png (SH3) |
 | CELLS.BIN | cell 0 = CIRCLE; cell 1: (-100,-100) (100,-100) (0,150), links 1-2 2-3 3-1, pen 2 | CIRCLE: cell 1 | CELLS-cell0.png, CELLS-cell1.png |
 
+## Firewood rack from the film
+
+`WOODRACK.BIN` is the saved wireframe of a covered firewood rack. X runs along the rack, Y across it, and Z up, in centimetres. The rack spans 360 × 140 cm, with the deck at 35 cm, the eaves at 200 cm and the ridge at 255 cm. `WOODRACK.png` shows `SPO` after reopening the drawing on the Mode 1 side with POV 1050, 60, 69, 560.
+
+| Cell | Contents | Nodes | Links |
+|---|---|---:|---:|
+| 0 | Green end frame at X = −180. Front foot, deck joint, eave, ridge, back eave, deck joint, foot | 7 | 1–2, 2–3, 3–4, 4–5, 5–6, 6–7 |
+| 1 | Green end frame copied from cell 0 with a 360 cm move along X | 7 | 1–2, 2–3, 3–4, 4–5, 5–6, 6–7 |
+| 2 | Yellow front eave rail, ridge rail and back eave rail. Each spans X = −180 to +180 | 6 | 1–2, 3–4, 5–6 |
+| 3 | Red rectangular deck at Z = 35, spanning X = ±180 and Y = ±70 | 4 | 1–2, 2–3, 3–4, 4–1 |
+| 4 | Empty | 0 | 0 |
+
 A file holds only the five cells: `TXT` lettering and `MAD` macros are not stored in it (from the program's code).
 
 The program writes no other format. Read them with `../notes/tools/caoread.py`.
