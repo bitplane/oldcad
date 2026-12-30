@@ -17,3 +17,17 @@ with "/" nine times, wrist to shoulder 70.
 | free100.pattern | Freehand, cm, 3 and 4, mirrored; points placed by holding arrow keys, front edited with one inserted point. The back's last point lies 1 cm past the centre line, and the sleeve's base width is 11 cm |
 | raglan100-printout.prn | printer bytes (Epson codes) from a run with the inputs of raglan100 and printouts on. 16384 bytes exactly: probably cut off when the emulator was stopped |
 | raglan100-front-in-program.png | the front as the program showed it while making raglan100 |
+
+## The film's drawing: raglan-42in
+
+Raglan, inches, 5 stitches and 7 rows per inch, chest 42, rib 3, to underarm 16, to neck 25, front neckline 18 rows down
+(2.57 in), wrist to shoulder 29. The knitter is the made-up narrator of `film/`.
+
+| File | What is in it |
+|---|---|
+| raglan-42in.pattern | the program's own file (DFS F.PATTERN), copied off the disc of the filmed session |
+| raglan-42in.svg | our reader's drawing of it, all three pieces |
+| raglan-42in-printout.prn | the printed knitting instructions, printer bytes with Epson codes, complete. From a second run with the same inputs and printouts on; its PATTERN is byte for byte the filmed one |
+| raglan-42in-reopened.png | the program's screen with the back read again by Edit Pattern |
+
+`raglan100-printout.prn` above is cut short; this one was flushed by closing the emulator normally.
