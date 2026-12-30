@@ -181,7 +181,7 @@ A thing can be rotated only if all its points are selected.
 | **Origin** | `SET NEW ORIGIN`: click the point that is to be 0,0 |
 | **Reverse Screen** | white on black, and back |
 | **Screen Center** | a dashed frame shows the new screen; click to move there |
-| **Spin Step** | box **Step Selection**: `SPIN STEP:18` and `POLIGON STEP:32`, with buttons STANDARD (18), TRIANGLE, RECTANGLE, PENTAGON, HEXAGON, HEPTAGON, OCTAGON. It sets the sides of Regular Polygon, of arcs and of spun objects. A number from 3 to 99 can be typed |
+| **Spin Step** | box **Step Selection**: `SPIN STEP:18` and `POLIGON STEP:32`, with buttons STANDARD (18), TRIANGLE, RECTANGLE, PENTAGON, HEXAGON, HEPTAGON, OCTAGON. It sets the sides of Regular Polygon, of arcs and of spun objects. The shape buttons may change only the polygon: look at `SPIN STEP` afterwards, and type the number there too if you want a spun object to match (OCTAGON leaves it at 18). A number from 3 to 99 can be typed |
 | **Rulers on/off** | rulers along the top and left edges, and a dash-dot cross through the origin |
 | **Keyboard Input** | makes typed coordinates the way of entering points, instead of the pointer |
 | **Color** | greyed on a monochrome screen |

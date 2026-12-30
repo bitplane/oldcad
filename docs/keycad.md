@@ -319,6 +319,10 @@ gives a quarter circle counter-clockwise and three quarters clockwise.
 The font files supplied are `NFONT.FNT` (the default), `ROMAN.FNT`, `ITALIC.FNT`, `SCRIPT.FNT`
 and `ORNATE.FNT`.
 
+**A second font has to be loaded again after a restart.** Text placed in the secondary font does not show when the drawing is
+loaded into a freshly started program, until the same font file is imported again as the secondary font (*File > Transfer >
+Import*).
+
 **Multigon** (`D M`): a regular polygon. **SETUP** offers TRIANGLE, SQUARE, PENTAGON or
 **Sides** with arrows for any number, then ACCEPT. **PLACE**: centre, then the first vertex.
 
