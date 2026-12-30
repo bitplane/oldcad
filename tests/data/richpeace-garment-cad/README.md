@@ -76,3 +76,22 @@ Each was reopened after a restart of RP-DGS; the .png is that view.
 | 47-sleeve-notches.dgs | 02 with the sleeve/armhole notch tool, the left, top, right and bottom edges as its four groups, default values | 02: notches |
 | 48-notch-divide.dgs | 02 plus a notch from the Notch tool's drag between two points (bottom left to bottom right, defaults): it lands mid top edge, halfway round the run between them | 02: notch |
 | 49-shoulder.dgs | 07 after "Grading by parallel line and distance" on the top right point: size S's distance typed as 17 (was 19), so S's right edge slopes | 07: one S point |
+
+## Tool roll from the film
+
+`tool-roll.dgs` is the ungraded pattern shown in the film. The horizontal arrows mark the grain direction. Each piece has one copy.
+
+| Piece | Sewing line | Cutting outline | Detail |
+|---|---|---|---|
+| Back | 48 × 32 cm | 50 × 34 cm | 1 cm allowance all round |
+| Pocket | 48 × 18 cm | 50 × 22 cm | 3 cm at the mouth for a double turn, 1 cm elsewhere. Three notches are centered on the bottom edge, 12 cm apart |
+| Flap | 48 × 17 cm | 50 × 19 cm | 1 cm allowance all round. It overlaps the pocket mouth by 3 cm when folded down from the top of the back |
+
+`tool-roll.png` shows the design reopened in DGS after a restart. `tool-roll.dxf` and `tool-roll.rul` are its ASTM exchange files with Include rul file and the notch export enabled. The rule file holds the single base size. `tool-roll-astm.png` shows the exchange reimported into DGS, which labels the three panels Piece1 through Piece3. `tool-roll.plt` is the DGS plot in HP-GL at actual size.
+
+`tool-roll.mkr` is the filmed GMS marker. AutoNesting placed all three pieces on one ply of 80 cm cloth. It used 75 cm of the width and 0.50 m of length, with 93.75% efficiency. `tool-roll-marker.png` shows the marker reopened in GMS after a restart. The marker records `C:\tool-roll.dgs` as its source filename.
+
+| Export | Verification |
+|---|---|
+| `tool-roll.plt` and `tool-roll-marker.plt` | Actual-size HP-GL plots from DGS and GMS. Opened in GMS with File > OPen HP-GL File. See `tool-roll-hpgl.png` and `tool-roll-marker-hpgl.png`. |
+| `tool-roll-marker.dxf` | The placed marker as an AutoCAD DXF. DGS imported the layout as one piece with internal lines. See `tool-roll-marker-dxf.png`. |
