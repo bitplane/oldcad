@@ -2,7 +2,7 @@
 
 `.DRW` native drawings. `opened/NAME.png` = the file loaded again after a restart (cropped: menu column left out).
 Sheet A (11 x 8.5 in) unless noted. Positions below are screen pixels at view 1:1; format in `../notes/format.md`.
-Unused record bytes hold leftover program memory.
+Text is neutral; a search for account names and paths found none. Unused record bytes hold leftover program memory.
 
 | file | contents |
 |---|---|
@@ -36,3 +36,12 @@ Unused record bytes hold leftover program memory.
 | COLR.PLT | HP-GL plot of COLR, plotter set to HP 7475A: pens SP5, SP1, SP2, SP4 (no picture: TurboDraw cannot read plots) |
 | SYM1, SYM2 | the two symbol drawings for MYLIB: a small box plus a circle; a circle alone |
 | MYLIB.LBR | symbol library built by TBSYMB from SYM1 and SYM2, icon menu (`opened/MYLIB.png` = its menu after load liBrary) |
+
+## The film's drawing
+
+Sheet A, view 1:1. Also written from the reopened drawing: `SLED.PCX`, `SLED.TIF` and `SLED.PLT` (the File > plOt
+output, HP-GL, driver set for a 7475A on COM1). `opened/SLED.png` is `SLED.DRW` loaded again after a restart.
+
+| file | contents |
+|---|---|
+| SLED | one side of a hand sled, quarter size: four lines and four half circles (rail, curled nose, shoe, rounded tail), three knee rectangles (one drawn, cut, pasted three times), a rope-hole circle, a seat board, three MECH.LBR wood screws rotated a quarter turn, dimensions reading `7-1/2`, `2.00` and `2.00`, title `HAND SLED - ONE SIDE` (large), `CUT TWO.  SCALE 1:4` and `ROPE HOLE` (regular), one arrow |
