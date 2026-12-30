@@ -14,3 +14,10 @@ Each file was loaded again in a freshly started program and shown with VIEW (the
 | draw.d64 | 1541 disk "testdata" holding the three files as BOX, BOXZ30 and TWO (each name preceded by byte 1) |
 
 draw.d64 was put together with c1541 from the files the program saved.
+
+The film's drawing, typed and joined in CAD GEM and saved there (reopened in a freshly started program, shown with VIEW):
+
+| file | contents |
+|---|---|
+| tote.seq, tote.d64 | one figure TOTE, a tool tote, 10 points and 15 lines. Bottom (-80,50,-40) (80,50,-40) (80,50,40) (-80,50,40); rim (-90,0,-50) (90,0,-50) (90,0,50) (-90,0,50); handle ends (-99,-75,0) (99,-75,0), raised from Y=-60 with EDIT > POINTS. One unit stands for a tenth of an inch. tote.d64 is the disk CAD GEM wrote (name TOTE preceded by byte 1) |
+| tote-reopened.png | it after reopening |
