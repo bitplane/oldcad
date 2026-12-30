@@ -57,3 +57,7 @@ Same settings (A3 landscape, pen 3, solid, mm). `E0` to `E7` are one chain: each
 | TEXTMORE | LINE plus underlined `neu` (edited from `abc`), a two-line text `one`/`two` with line gap 20, right-aligned `right`, and `und` placed with "Text unter Text" | yes |
 | HATCHX | rectangle (20,20)-(100,70), cross-hatched at 135 degrees, lines about 5 mm apart | yes |
 | MYLIB.TSY | symbol library with one symbol `box1` (the rectangle of E0, two reference points); a library, so no picture | |
+
+## The drawing from SCHEIBE
+
+`SCHEIBE.TDR` and its plot file `SCHEIBE.TPL` (the two formats this version writes), saved during the film. A5 landscape, 1:1. Coarse plate for a meat chopper: front view (rim arc 70 across with a 5 x 3 notch, 10 centre hole, 18 holes of 8 on rings of 32 and 54, dash-dot centre lines and rings in pen 1), section 6 thick with hatching, dimensions `6.0`, `30.0`, `18x 8.0`, `5.0`, leaders `10.0`, `32 RING`, `54 RING`, and the text `CHOPPER PLATE - 6 THICK` at height 2.5 (a stroke at whole-sheet zoom). The file also holds the hatch contour copy (layer 0). `SCHEIBE.png` is the drawing area right after saving; it was **not** reopened after a restart.
