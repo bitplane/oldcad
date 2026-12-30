@@ -25,3 +25,11 @@ TR.OBJ and RO.OBJ have no picture.
 |---|---|
 | CUBE.ANI | the cube of CUBE.OBJ turning 360° about Ox in 6 pictures; cavalière, origine centrée, hidden edges invisible. Saved by the program to an empty data disk (user 2); 128-byte AMSDOS header + 256 bytes |
 | CUBE-anim.png | CUBE.ANI loaded from that disk after a restart, one moment of the playing |
+
+## Two-step plant stand (30 Dec, made for the film)
+| File | Contents |
+|---|---|
+| STAND.OBJ | stepped block in inches: a(0,0,0) b(0,24,0) c(0,24,18) d(0,12,18) e(0,12,9) f(0,0,9), g-l their copies at x=20; 12 points, 18 edges, faces abcdef ghijkl abhg bcih cdji dekj eflk fagl. Saved before any drawing, so the coordinates are as typed. Maxima 30/40/20/8 |
+| STAND-reopened.png | STAND.OBJ loaded after a restart and drawn: cavalière, origine centrée, hidden edges invisible |
+| STAND-copy.prn | COPY of that drawing before the restart: Epson-style printer stream |
+The film also computes an 18-picture turn about Oz (STAND.ANI); that file was not kept.
