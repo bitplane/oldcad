@@ -45,7 +45,7 @@ Type one character at `(0-B):`; no RETURN.
 | `8` | ERASE SCREEN | `SURE YOU WANT TO ERASE? (Y/N)`: type `Y` and RETURN. RETURN alone or anything else keeps the drawing. Afterwards you see the empty screen; press a key. |
 | `9` | VIEW SCREEN | Shows the drawing; any key returns. |
 | `A` | GIVE NEW SCREEN SCALE | How many feet the width of the screen stands for, 1 to 800 (100 at the start). |
-| `B` | GIVE NEW SHAPE SCALE | Size of shapes and lettering, 0 to 255 (1 at the start). |
+| `B` | GIVE NEW SHAPE SCALE | Size of shapes and lettering, 0 to 255 (1 at the start). From 2 up shapes are drawn with gaps: an open door comes out dashed. The solid square `M` stays recognizable at 1; use lines for anything big. |
 
 ## Drawing
 
@@ -254,6 +254,8 @@ Both questions say `HIT RETURN TO LEAVE SCALE AS IT IS`, but **RETURN only asks 
 The colour applies to dots and lines. **Anything that is not a digit, including RETURN, gives black.** These are Apple II hi-res colours: a coloured dot can only sit on every other column, so thin vertical or steep lines in colour may vanish (the program draws them two dots wide for that reason), colours disturb each other when close, and even white single vertical lines show a coloured tinge on a colour screen. For plans, use white, and a monochrome screen if you have one.
 
 ## Saving, loading and deleting
+
+A save or a load takes more than ten seconds. Wait until the drive stops before you change disks or switch off, or the file is cut short.
 
 - **Another drive:** at any name question type the name with the drive, in quotes: `"PLAN,D2"`. Without quotes everything after the comma is dropped.
 - **Save** (`6`): shows `CURRENT FILE NAME:` (the last name used) and asks `PICTURE NAME:`. RETURN alone aborts. An existing file of the same name is **overwritten without asking**.
