@@ -128,6 +128,8 @@ Each folder has its own README, with what is in every file:
   $C000.
 - `cadpak-64`: 18 screen pictures, an object sheet and a fill pattern set (`p.`, `o.`, `z.`) from CADPAK-64
 - `home-designer-c128`: 13 drawings (`.seq`) and a text library part from Home Designer 2.4
+- `hi-res-architectural-design`: 12 screen pictures (`.bin`), one of them a house floor plan, from Hi Res Architectural
+  Design
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.

@@ -168,6 +168,7 @@ There are also manuals for these programs:
 - [Design Your Own Home: Architecture 2.5](https://bitplane.net/dev/python/oldcad/design-your-own-home-architecture.html), Apple IIGS
 - [CADPAK-64 version 5](https://bitplane.net/dev/python/oldcad/cadpak-64.html), Commodore 64
 - [Home Designer 2.4](https://bitplane.net/dev/python/oldcad/home-designer-c128.html), Commodore 128
+- [Hi Res Architectural Design](https://bitplane.net/dev/python/oldcad/hi-res-architectural-design.html), Apple II
 - [VU-3D](https://bitplane.net/dev/python/oldcad/zx-vu-3d.html), ZX Spectrum. [Film](https://youtu.be/zDIdUSKSZuA): a porch dinner bell
 - [GeoCAD 1.0](https://bitplane.net/dev/python/oldcad/geocad-atari.html), Atari ST, in German, for maps of the Earth. [Film](https://youtu.be/VskH8_IRapI): a map of the north of Ireland
 - [Spectrum C.A.D.](https://bitplane.net/dev/python/oldcad/zx-spectrum-cad.html), ZX Spectrum. [Film](https://youtu.be/iXzYhsSw44g): a dog house
