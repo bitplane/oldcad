@@ -81,3 +81,11 @@ Made in Drafix 1.00, saved, and reopened after a restart of the emulator (the PN
 | --- | --- | --- |
 | WALK.DWG | WALK.png (Detailed font mode) | A box (poly) from (−6.125, −1) to (−2, 2), a circle of radius 1 at (4, 1), two connected lines from (−6, −3) through (−2, −3) to (1, −5), a horizontal dimension `4.125"` under the box, and four 0.5" notes: `CRATE` Block, left side, at (−5, 3); `CRATE` Block, centred, basepoint x −5; `CRATE 12` Gothic Bold (font 7), centred; `abgd` Greek / Math (font 6), centred. Coordinates are as snapped to the 0.125" lock. |
 | DIMS2.DWG | DIMS2.png | Dimensions only DIMS.DWG lacks: a horizontal `3.000"` continued by Contin > Chain with `2.875"`; a Rotate dimension at 30°, `3.098"`, over the points (−5, 2) and (−2, 3); an Ordin x ordinate `2.125"` (origin (0.875, 0.875), point (3, 3)); a circle of radius 0.5 at (5, 1) with a diameter dimension `D 1.000"`, arrows inside. |
+
+## Delivery bicycle and chain guard
+
+Drawn for the film, saved as `GUARD.DWG`, and reopened after a restart of the emulator (the PNG). Inches, scale 1:5, 0.5" grid lock (paper), pen 1.
+
+| Drawing | Image | Contents |
+| --- | --- | --- |
+| GUARD.DWG, GUARD.ASC (DFXPORT export) | GUARD.png | A bicycle and the guard for its chain, in real inches around (0, 0). Layer 0: two wheels centred (−20, −7) and (22, −7), each with circles of radius 13, 11.5 and 1 and eight lines across at every 22.5° (made with Copy > Rotate and Copy > Move); a frame and fork of 1" double lines; seat post, crank and pedal; a filled ellipse saddle; a basket box from (18, 7) to (32, 16) hatched "Square grid". Layer 1: sprocket circles of radius 3.5 at (−2, −7) and 1.5 at (−20, −7) with two tangent lines; the guard 1" outside them, two tangent lines and two arcs (radius 4.5 and 2.5); a horizontal dimension `25.000"`, a vertical dimension `9.000"` and the note `CHAIN GUARD`. 95 lines, 10 arcs, 2 polys (saddle and basket), 4 point marks (the arrowheads) and 3 notes, as counted in the ASC. |
