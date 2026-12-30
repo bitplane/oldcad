@@ -33,3 +33,6 @@ Valve 7: 3-5, PRV, diameter 12, setting 0. Label "Demo network" (272.59,9158.88)
 Each `.net` and `.inp` of the pairs, and demo.net and demo.inp, opened again after the program was restarted.
 `demo.emf-as-backdrop.png`: demo.emf loaded with View > Backdrop into a new project. The DXF, BMP, map, scenario and
 report files have no picture of being reopened (EPANET cannot open DXF).
+
+## farm-water/
+A spring, a house, a barn and a stock trough, with a daily pattern; the drawing made in the film. See `farm-water/README.md`.

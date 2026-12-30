@@ -1,0 +1,23 @@
+[COORDINATES]
+;Node            	X-Coord         	Y-Coord
+ Gate            	1880.85         	911.38          
+ House           	2413.89         	1330.19         
+ Garden          	3080.18         	1539.60         
+ Barn            	2528.11         	530.64          
+ Trough          	3080.18         	226.05          
+ Spring          	510.19          	1558.63         
+
+[VERTICES]
+;Link            	X-Coord         	Y-Coord
+ 1               	833.82          	1139.82         
+ 1               	1423.96         	835.23          
+
+[LABELS]
+;X-Coord           Y-Coord          Label & Anchor Node
+
+[BACKDROP]
+ DIMENSIONS     	0.00            	0.00            	3400.00         	1640.00         
+ UNITS          	Feet
+ FILE           	
+ OFFSET         	0.00            	0.00            
+
