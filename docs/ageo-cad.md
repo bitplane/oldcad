@@ -12,7 +12,7 @@ The program comes with an AmigaGuide file, `ageo-cad.guide` (written by Kamil Ni
 
 **In an emulator:** it runs in FS-UAE set up as an A1200 with Kickstart 3.1, Workbench 3.1 and 8 MB of fast RAM. Unpack the archive and copy the whole `Ageocadv0.78b` drawer to the Amiga's hard disk. There is no installer.
 
-**Without MagicWB:** copies of the Workbench courier and helvetica fonts, renamed to XEN and XHelvetica, let it run. The ruler figures and point labels then lose part of a digit (30 can look like `.0`).
+**Without MagicWB:** copies of the Workbench courier and helvetica fonts, renamed to XEN and XHelvetica, let it run. The ruler figures and point labels then lose part of a digit (30 can look like `.0`). The real fonts, from `util/wb/MagicWB21p.lha` on Aminet, put this right.
 
 **Start it** from a Shell, in its own drawer:
 
@@ -98,7 +98,7 @@ The program's guide says Save also writes a `.gdem` file beside the `.Taq` when 
 
 **UNDO:** the button at the bottom right of the Tools window. There is no menu item or redo. **It removes the point that was added last, whatever you did last.** After moving or trying to erase something, it does not put that back; it deletes your newest point. Use it only straight after adding.
 
-**Markers** (named places without a height): choose Tools > Add Marker and click the map. A small **Marker** window shows the marker's number and **Marker Name** (standard `Marco #1`, `Marco #2`, ...). Click the name box, clear it (Amiga+X), type the name and press Return; the window closes and a cross with the name is left on the map. The tool stays on, so the next click on the map places another marker. Markers are saved in the `.Taq` file and come back on loading. (The program's help calls markers "still in early development".)
+**Markers** (named places without a height): choose Tools > Add Marker and click the map. A small **Marker** window shows the marker's number and **Marker Name** (standard `Marco #1`, `Marco #2`, ...). Click the name box, clear it (Amiga+X), type the name and press Return; the window closes and a cross with the name is left on the map. The tool stays on, so the next click on the map places another marker. Markers are saved in the `.Taq` file and come back on loading. (The program's help calls markers "still in early development".) The Marker window does not always open; the marker then keeps its standard name.
 
 **Drill holes:** choose Tools > Add Drill hole (Well) and click the map. A window **Underground layers LOG** (with the X and Y of the hole) opens, partly in Portuguese: **Cota** (ground height) with **Get Height**, **Nomenc.** (the hole's name, standard `S-00`), **Adicionar** (add a sample), **Editar** (edit), **Apagar** (delete), and columns for number, depth, symbol, description of the ground, geotechnical parameters, tests and water level.
 
@@ -185,7 +185,7 @@ The result, "Topograpic profile preview", shows the height line over distance, w
 - **Grid Div.:** spacing of the screen grid (20).
 - **Taq.pts.:** most points allowed (50). Raise it for a larger survey.
 - **Cols, Rows:** size of the height grid (40, 30).
-- **Max Height, Min Height:** 200 and 0.
+- **Max Height, Min Height:** 200 and 0. They set the range of the colour chart: for low ground lower Max Height (60 for a hill of 58), or the chart is nearly black.
 - **Orientation**, **Scale 1:**, **Units** (the guide lists km, m, cm, miles, feet, inches or none).
 - **Show:** what is written beside a point: point number, height, both or nothing.
 
