@@ -35,3 +35,7 @@ Coordinates below are (X, height, depth), as the program's position box names th
 | ELASTIC | 3 | two lines with the elastic band mouse | plan |
 
 `STAIR.CML`: the command list that made STAIR (Right x5, Insert, Up x5, Insert; repeat count stored 3).
+
+## film/ (the drawing made in the film, 1 unit = 1 inch)
+
+`CHOIR.ASC` (text) and `CHOIR.DEE` (binary, same model, 173 points): a winding stair of 14 steps (rise 8, 36 degrees each, treads from height 28 to 132, a rail 36 above them) on a post 8 across (height 20 to 176) with middle at X 180, depth 112; a church floor at height 20 and a loft floor at 140, each a rectangle with a 24-sided hole of radius 40. `film/CHOIR.png` is the .DEE opened after a restart (the .ASC opens the same). `WINDER.CML` is the command list of 61 keys that draws one step. In the film 13 repeats were typed after the first step; the file's first word, the repeat count, reads 14.
