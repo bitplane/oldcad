@@ -35,3 +35,7 @@ square; Y is up; shapes are centred on the origin unless said.
 | exports/vase_megapov.pov, vase_povray.pov | MegaPov and POV-Ray scenes |
 
 `.obj` coordinates are 10 times the `.hmp` ones.
+
+## mortar.hmp (from the film)
+
+A trade sign drawn for the film, three objects: `patch_obj_00` a lathed mortar (gold, 224,170,45; peaked lip and foot), `patch_obj_01` a pestle (red, 172,40,34; two extrusions of Circle(8) and a Sphere, turned -35 about Z), `patch_obj_02` a Box scaled 5.4 x 0.4 x 4.4 at Y -0.2 (green, 36,96,64). Picture, reopened after a restart: `pictures/mortar.png`. Not exported to the other formats.
