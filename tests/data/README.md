@@ -333,6 +333,8 @@ Each folder has its own README, with what is in every file:
 - `varicad-1999-demo`: drawings (`.dwb`) made by VariCAD's own converter, with the DXF files they came from
 - `autosketch-acorn`: 39 drawings from AutoSketch 2.0 for the Acorn Archimedes (`.SKD`, RISC OS type &DE9): a compass
   rose, a plate and small drawings of one thing each, with the program's own DXF of all but one.
+- `hamapatch`: 30 spline patch models (`.hmp`) from hamaPatch 2.9: a vase and small models of one thing each, and the vase
+  in its 12 export formats.
 - `3d-home-architect`: a summer kitchen and six smaller plans from 3D Home Architect 1.1 for Windows 3.1: one wall in two
   thicknesses, a room, a doorway, a window and a house with four floors and a foundation, with lists
   of materials, DXF, WMF and PostScript copies.
