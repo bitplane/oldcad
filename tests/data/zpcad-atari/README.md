@@ -45,3 +45,29 @@ Plot window: two selected points (-700,-450) and (700,250); standard placement a
 | DIMH.ZPL | HPGL_FA3.ZPF | HPGL |
 | DIMT.ZPL | TEX.ZPF | "CS-Graphics V 1", included in TeX with \special |
 | DIMC.ZPL | C_SOURCE.ZPF | C source, `void plot_all()` with `line()` calls |
+
+## Milk-pail yoke from the film
+
+`YOKE.ZNG` is the drawing saved on camera in ZPCAD V1.00. `YOKE.png`
+shows that same file opened after restarting Hatari. `YOKE.TXT` is
+the plain-text drawing exported by ZPCAD using `KL_WRITE` from
+`KLARTEXT.ZBS`.
+
+The front pattern uses millimetres. The outside is 1,100 mm wide.
+Seven straight segments and three semicircles form the outline on
+layer 01. The two outer R60 semicircles and the two Ø36 rope holes
+share the centres (−490, 35) and (490, 35), 980 mm apart.
+The R150 shoulder opening is centred at (0, −50).
+Layer 02 holds five ISONORM text objects for the title, units and
+working sizes. Layer S1 holds one 45° hatch with 34 strokes at 27 mm
+spacing. The outline and both holes bound the hatch.
+
+The three `.ZPL` files were written by ZPCAD. The plot window runs
+from (−625, −358) to (625, 405). The two temporary points used to
+set the window are outside the saved drawing.
+
+| File | ZPCAD plotter format | Contents |
+| --- | --- | --- |
+| `YOKEHP.ZPL` | `HPGL_FA3.ZPF` | HPGL at the drawing's 1:1 scale. The 1,100 mm span is wider than an A3 sheet. |
+| `YOKETEX.ZPL` | `TEX.ZPF` | CS-Graphics V1 strokes scaled to the format's paper area. |
+| `YOKEC.ZPL` | `C_SOURCE.ZPF` | C plot function with vector strokes scaled to the format's paper area. |
