@@ -129,6 +129,8 @@ its values come back. Results are not stored, so run it again, and choose the ma
   single snapshot and the graph has one value and no line.
 - **A pattern named 1 applies itself** to every junction that has no pattern of its own, because
   the hydraulic option Default Pattern is 1.
+  Renaming it asks "Replace all references to Pattern 1 with ...?"; Yes makes the new name the
+  Default Pattern too, so those junctions go on following it.
 - **Export > Scenario starts with nothing ticked.** Clicking OK like that writes an empty file.
 - **Import > Map draws nothing new.** It only moves nodes that already exist (matched by ID) and
   adds labels.

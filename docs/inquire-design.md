@@ -89,6 +89,8 @@ If a tool or **Export** is grey, nothing is selected. **Tools > Selection > Sele
 | recent files | | the last four projects; pick one to open it |
 | Exit | Ctrl+Q | asks whether to save if something changed |
 
+**Colours can look swapped.** With several coloured objects, the 3D view right after Save As, or after opening a project again, may show each piece in another piece's colour. The files hold the right colours; switch the view (Viewing > Views > Front, then Viewing > Isometric) and they are drawn right.
+
 **Warning: Save can lose a mirroring.** If you have used **Save As** (or saved a new project for the first time) and *then* use **Mirroring**, a following **Save** (Ctrl+S or the menu) appears to work but keeps the old, unmirrored shape. You find out only when you open the project again. Safe ways: use **Save As** after mirroring; or close and **Open** the project before mirroring; or make another change, such as a Move, after mirroring and then Save. Move, Scale, Rotate and colour changes made after a Save As are saved normally by Save.
 
 ### Milestones
@@ -295,7 +297,7 @@ General:
 * *Default Directory* — where the file dialogs start; installed as `..\..\..\samples`.
 * *Use Milestones* — on.
 * *Size of grid units* — 1.
-* *Unit of Mesurement* (spelled so) — METERS. Also millimetre, centimetre, kilometre, inch, foot, yard, mile, point and nautical mile. It is **a label only**: changing it does not resize anything.
+* *Unit of Mesurement* (spelled so) — METERS. Also millimetre, centimetre, kilometre, inch, foot, yard, mile, point and nautical mile. Changing it does not resize anything: the model stays in metres inside, and the number boxes and status bar **convert** to the unit chosen (a 1 m ball reads 39.370 with INCHES, and values typed are inches). The choice is kept from one run to the next.
 * *Surface* slider, Coarse to Fine — only how surfaces are shaded: coarse shows each flat polygon, fine shades smoothly. The mesh is not altered.
 
 Color: *Background* and *Default Material* (used for imported objects without a colour); selection colours for *Model*, *Group* and *Item*; feature line colours for *Detected Edges*, *Defined*, *Selected*, *in Progress* and *Matched* lines.
