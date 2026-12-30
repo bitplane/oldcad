@@ -35,3 +35,14 @@ does not draw the closing side.
 | outline-frustum.ad3 | Revolved. As cylinder, only the second point moved to x=150: cut-off cone. | 3320 | picture | profile |
 | outline-cone.ad3 | Revolved. (axis,150) (250,450) (axis,450). 26 vertices, 48 faces. | 2168 | picture | profile |
 | outline-cone-low.ad3 | Revolved. As cone, only the first point moved down to y=300. | 2168 | picture | profile |
+
+## Darning mushroom from the film
+
+The twelve-point half-profile turns from a broad, shallow crown around a rounded rim, back under the head, and down a tapered handle with a clipped heel. The first and last points lie on the axis. Both versions were saved in Outline during the film and opened in a fresh 3D editor afterward.
+
+| File | Geometry | Bytes | Reopened |
+|---|---|---:|---|
+| darning-mushroom-section.ad3 | Flat half-section in the XY plane. 12 vertices and 10 triangular faces. | 632 | Screenshot |
+| darning-mushroom.ad3 | Closed 24-step turning. 242 vertices, 216 quadrilateral faces and 48 triangular faces. | 12,536 | Screenshot |
+
+The files contain the default gray geometry. The film shows the later color, pose, and lighting in the live demo scene.
