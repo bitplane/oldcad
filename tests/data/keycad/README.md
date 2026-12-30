@@ -42,3 +42,15 @@ Exports of ALL: ALL.DXF, .PLT (Plot to file, HP7470), .PCX, .SCR (= the BIN expo
 ALL.<type>-imported.png = that export imported into a blank sheet (DXF, PLT, PIC, WPG: all four objects
 come back; PIC turns the circle into segments and brings the sheet outline; PCX places a bitmap).
 BIN/SCR was not re-imported.
+
+## DIAL: sundial plate and gnomon (the drawing made in the film)
+
+Units inches, 1:1, default sheet, origin bottom left. `DIAL.png` is `DIAL.KCF` loaded again after a restart.
+The lettering uses the second text font: load `ROMAN.FNT` (File > Transfer > Import > FNT Secondary)
+before the text shows. The canvas colour is not part of the drawing.
+
+| file | contents |
+|---|---|
+| DIAL.KCF | layer 7: circle centre (3.75,3.95) r 3.25 and its offset copy 0.55 inside. Layer 6: 13 hour lines from (3.75,3.0) to the inner circle, at 90 and 90 +/- 9.771, 20.362, 32.732, 48.074, 67.368, 90 degrees (latitude 40; the afternoon ones mirrored). Layer 3: numerals VI..XII..VI and "I COUNT ONLY / SUNNY HOURS" (ROMAN), symbol STAR16 from MISC.LIB at scale 0.05 at (3.75,1.55), "SUNDIAL PLATE", "LATITUDE 40", "GNOMON", "CUT ONE OF EACH". Layer 4: gnomon, a closed polyline (7.4,3) (9.8,3) (9.8,5.014), hatch Vertical. Layer 1: angle dimension at (7.4,3) (reads 39.996), length dimensions 2.400 IN and 6.500 IN |
+| DIAL.DXF, DIAL.PIC, DIAL.WPG, DIAL.PCX, DIAL.SCR | the same drawing exported by the program after the reload (PCX and BIN/SCR with the whole drawing area as the window) |
+| DIAL.PLT | plotted to a file, device HP7470, factor 1.016 |
