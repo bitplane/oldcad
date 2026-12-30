@@ -132,9 +132,9 @@ Analysis > Input Function, or the clock button on the List tab. *Max time* is th
 | Minimum Transmission Angle | 5.000° |
 | Allow solutions outside area | 0 % |
 
-Tab *Input/Output*: *Specified input rotation* (90°) and *Specified output rotation* (50°), each with a tick box.
+Tab *Input/Output*: *Specified input rotation* and *Specified output rotation*, each with a tick box; the greyed figures differ (90° and 50° in one session, 57.296° in both in another), so type your own.
 
-**Optimize** (the exclamation mark, Synthesis > Optimize, Ctrl+T) improves the selected mechanism's fit. The changes may be very small.
+**Optimize** (the exclamation mark, Synthesis > Optimize, Ctrl+T) improves the selected mechanism's fit. The change may be very small or large: one result's Total went from 0.039 to 0.009. **Check that the lever can turn as far as you need:** several good matches can't turn the input link full circle, so play the animation and look at the Input Rotation graph before you plan a crank.
 
 If nothing appears: allow a percentage of solutions outside the area and generate again. A four-bar can only trace paths shaped like a distorted figure 8 or part of one.
 
