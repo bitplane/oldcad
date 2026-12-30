@@ -74,7 +74,9 @@ Each operation works on the whole model and returns to this menu.
 - **ENLARGE** - `FACTOR ? <÷10` The factor in tenths, two digits from 10 to 99: `20` doubles the size, `15` is 1.5
   times. A minus sign divides instead: `-20` halves it. `2`, `0.5` and `05` are not accepted.
 - **CIRCLE** - `PLANE ?` two axis letters, e.g. `xy`; `RADIUS ?` e.g. `40`; `SECT. ?` the number of straight sides,
-  e.g. `8`. The circle is added as that many lines around the origin.
+  e.g. `8`. The circle is added as that many lines around the cursor: leave the cursor at the origin for a circle there, or
+  move it first (e.g. up to z 60) to put a ring somewhere else. With 6 sections, a circle in plane `xz` comes out turned
+  30 degrees against one in plane `xy`, so for matching levels draw both in `xy` and turn the model afterwards.
 - **EXTEND** - `DIST. ?` then `JOIN ?` Copies the drawing a distance along z, to make a solid shape from a flat one.
   With `y` the copies of the points are joined to the originals.
 - **EXT. FLAG** - RESET, UPDATE or SAME: which part of the model the next EXTEND copies. After RESET it copies the
@@ -124,6 +126,8 @@ The panel shows ORIGIN, the model's place: at first x 0, y 0, z -336.
 - **LOAD FILE** asks `Enter input filename:`. Type the whole name, e.g. `disc.3d`. For other kinds of file the
   program has the message `ERROR: FILE WAS NOT PRODUCED BY THIS PROGRAM`.
 - **CATALOG** lists the disk in the current drive and its free space; press any key to go back.
+- The first time the program goes to drive B you may see the CPC's own `disc missing` message with a disk in the drive.
+  Press **R** (retry) and it carries on.
 - **DESTROY FILE** is for deleting a file; its texts are `DESTROY` and `ARE YOU SURE ? (y OR n)`.
 - There is no import or export of other 3D formats. Model files are the program's own and are scrambled on disk.
 - Samples on side A: TRIA, JOYS, DSQU, HOUS, TIEF, HEXS, JETT, TXMU, BLOB, PYRA and DISC, all `.3D`.

@@ -373,6 +373,7 @@ Copy a converted `.MOD` into `ESCAD.MOD\` and load it.
 3. Choose APT-DATEN, or type `DAT/NAME` (up to 8 letters).
 4. Answer by clicking (the number keys do nothing):
    - "Anfahrbedingungen ?" (approach moves?) **1-Ja** / **2-Nein**
+   - "Kreisbogenrichtung:" (which way the arc goes), asked for a picked arc: **1-CW** writes `G2` (clockwise), **2-CCW** writes `G3`. Answer for the way the wire travels
    - "HEADER ?" (asked in some runs)
    - "Abfahrbedingungen ? (ESO-Programm-Ende ?)" (exit moves?)
    - "DATEI-ENDE ?" (end of file?)
