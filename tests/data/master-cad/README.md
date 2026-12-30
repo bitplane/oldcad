@@ -31,3 +31,12 @@ opened again in a freshly started program.
 | TOOLS.hpgl | TOOLS.PRF plotted by OUTPUT.PRG (HP Color Pro, ANSI A, scale 1:100), captured from the serial port. Cancelled at "Insert New Page" |
 
 Not made: textures, dimension types 1 and 3, other units.
+
+## FERRY.OBJ: the drawing from the film
+
+A ferry waiting shelter, saved in the film and opened again after a restart (`FERRY.png`, Front view, zoom 1:100).
+Eight-sided floor, radius 4, z 0..0.9 (CUT + HI-CONTAIN); eight 0.2 x 0.2 posts, z 0.9..3.5 (Copy Rotate n); seven rail walls,
+z 1.1..1.8, one side open; a 360 spun roof (Spin Step 8; profile (4.4,3.4) (4.4,3.6) (0.6,5.2) (0.6,5.8) (0,6.5) in Front view);
+all of that turned 22.5 degrees clockwise about (0,0). Then two steps (x -1..1; y -3.7..-4.2, z 0..0.3, and y -3.7..-4, z 0..0.6),
+a flood mark post (x -4.8..-4.6, y -3.2..-3, z 0..0.7) and four flat figures 1.8 tall (FRONT-CONTAIN): one near y -7.4 on the
+ground, a copy of it on the floor near y -1.4, and two more 1.7 and 3.4 to its right (Copy n).
