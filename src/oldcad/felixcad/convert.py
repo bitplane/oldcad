@@ -671,7 +671,7 @@ def _without_repeats(points):
 def joined(shape, pen):
     """The area of a wide line that comes back to where it started, or None if it has no size."""
     points = _without_repeats([tuple(point) for side in _sides(shape) for point in _fine(side)])
-    while len(points) > 1 and math.dist(points[0], points[-1]) < 1e-9 * (abs(pen.width) + 1):
+    while len(points) > 1 and math.dist(points[0][:2], points[-1][:2]) < 1e-9 * (abs(pen.width) + 1):
         points.pop()
     if len(points) < 3:
         return None
