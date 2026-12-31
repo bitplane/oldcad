@@ -29,7 +29,7 @@ At start you get, in turn: a notice *WICHTIGER HINWEIS!* (important note: this v
 
 The window has:
 - the **menu bar**: Datei, Bearbeiten, Konfiguration, Gestalten, Zeichnen, Geometrie, Trimmen, Beschriften, Bibliothek, Extra, Hilfe;
-- a **top bar**: new, open, save and print icons; line widths `0 .13 .18 .25 .35 .5 .7` (mm); line styles; the coloured line icons set the **screen colour**, the coloured squares further right set the **output (print) colour**;
+- a **top bar**: new, open, save and print icons; line widths `0 .13 .18 .25 .35 .5 .7` (mm); line styles; the coloured line icons set the colour of **lines**, the coloured squares further right the colour that areas are **filled** with;
 - a **left toolbar** (*Leiste*): line, rectangle, circle, arc, text, zoom and edit tools;
 - a floating tool window (*Werkzeug*) with option buttons, including pens;
 - rulers, and the drawing area with the sheet shown as a dashed pink frame. The origin is the sheet's lower left corner;
@@ -379,7 +379,7 @@ A `.t4g` file is plain text in the Windows Western character set, starting `Malz
 - **Commands stay active.** After inserting a block or exporting, pick another tool before clicking about.
 - In the *Fläche* box use the mouse, not digit keys.
 - Saving after *Speichern unter* may ask "Die Datei ... ist bereits vorhanden." (the file already exists): *Weiter* (continue) overwrites.
-- Screen colour and print colour are set separately.
+- The colours of lines and of fillings are set separately. A line does not change if you only pick one of the coloured squares.
 
 ## What Economy lacks
 
