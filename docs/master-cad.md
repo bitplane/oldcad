@@ -87,7 +87,7 @@ A tool stays chosen until you choose another, except where noted. All of them dr
 
 **Arcs.** Click the first point of the arc, then its centre. The box **Angle Selection** opens with CLOCKWISE, COUNTERCLOCKWISE, a degrees field and **GRAPHIC MODE**. Either type the angle (rub out the old figures with Backspace, then type, for example `90`, and Return), or press GRAPHIC MODE and click where the arc is to end. The arc is made of straight pieces, set by the Spin Step (20 degrees each at 18). Afterwards the tool is Polyline, attached to the end of the arc: press the right button to let go.
 
-**Text.** Type the line (35 characters) in the `TEXT:` box at the bottom and press Return, then click at `SET BASEPOINT`. The text **starts** at that point and runs to the right (the manual says the point is the lower right corner, which is not what version 1.00 does). The letters are stroke lettering built from walls like any other lines, and no size setting was found: at 1:100 they are small. The tool is Polyline afterwards.
+**Text.** Type the line (35 characters) in the `TEXT:` box at the bottom and press Return, then click at `SET BASEPOINT`. The box keeps the line you typed last: press Esc to empty it, or the new words are added to the old ones. The text **starts** at that point and runs to the right (the manual says the point is the lower right corner, which is not what version 1.00 does). The letters are stroke lettering built from walls like any other lines, and no size setting was found: at 1:100 they are small. The tool is Polyline afterwards.
 
 **Dim.** The box **Dim Type** shows three pictures: end ticks, arrows (the default), and crosses with arrows. Choose one and OK. Click the first point, then the second at `SET SECOND DIM POINT`. With arrows you get the distance with two decimals over an arrowed line between the two points. Dim stays chosen; the right button drops a half-set dimension.
 
@@ -108,7 +108,7 @@ Note where your pointer is before clicking: the heights are read in the status b
 
 The box **Planes Mode Selection** appears after setting planes, and when you choose **Mode > Planes**. In plan view its buttons are **CUT**, **HI-CONTAIN** and **LOW-CONTAIN**; in front view they are **CUT**, **BACK-CONTAIN** and **FRONT-CONTAIN**. CUT is on to begin with.
 
-The buttons are switches that can be combined, so pressing HI-CONTAIN while CUT is lit gives both.
+The buttons are switches that can be combined, so pressing HI-CONTAIN while CUT is lit gives both. With all three off, what you draw is not made at all: the line vanishes and nothing is saved. **File > New** switches back to CUT alone.
 
 | Setting | What a drawn shape becomes |
 |---|---|
@@ -179,7 +179,7 @@ A thing can be rotated only if all its points are selected.
 
 | Command | What it does |
 |---|---|
-| **Zoom** | box **Zoom Selection**: 1=5, 10, 20, 25, 50, 100, 200, 500, or press **ZOOM** and type 1 to 1000. After OK, a dashed frame may ask you to `SET NEW SCREEN CENTER`: click. Zoom and Screen Center can be used in the middle of a tool |
+| **Zoom** | box **Zoom Selection**: 1=5, 10, 20, 25, 50, 100, 200, 500, or press **ZOOM** and type 1 to 1000. Zoom out before drawing big things, and save first: a point thousands of metres off the screen gives `Floating point overflow`, and its only button, **Abort**, loses the drawing. At 1:100 a line from 1000 to 3000 did it. After OK, a dashed frame may ask you to `SET NEW SCREEN CENTER`: click. Zoom and Screen Center can be used in the middle of a tool |
 | **Grid** | box **Grid Setting**: GRID ON/OFF, SNAP ON/OFF, and the spacing `H:` and `V:` (1.0000 both). The grid is on and snap off to begin with |
 | **Units** | **METERS** (default), INCHES, cm., mm. |
 | **Origin** | `SET NEW ORIGIN`: click the point that is to be 0,0 |

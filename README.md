@@ -14,9 +14,12 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
-| AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS or Windows | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
+| AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
+| AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
+| Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
+| DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |

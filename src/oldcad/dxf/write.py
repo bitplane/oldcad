@@ -638,7 +638,13 @@ class _Writer:
             if not back or tuple(back) == tuple(self.paper):
                 return None
             return fill.back
-        cover = 0.5 if fill.shade else sum(row.bit_count() for row in fill.dots) / 64 if fill.dots else fill.cover
+        cover = (
+            0.5
+            if fill.shade
+            else sum(row.bit_count() for row in fill.dots) / (8 * len(fill.dots))
+            if fill.dots
+            else fill.cover
+        )
         rgb = self.new.rgb(fill.colour) if not fill.colour.by else None
         if cover >= 1:
             if rgb and tuple(rgb) == tuple(self.paper) and self.new.palette is not tables.COLOURS:

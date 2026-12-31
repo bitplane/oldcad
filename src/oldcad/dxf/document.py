@@ -4,6 +4,7 @@ import math
 import re
 import struct
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from oldcad.dxf import tables
 from oldcad.errors import FormatError
@@ -122,8 +123,17 @@ class Document:
                 return value
         return default
 
+    @cached_property
+    def from_qcad(self):
+        """Whether the first QCad wrote it, whose files have a few things that no other program's do."""
+        end = self.data.find(b"ENDSEC", 0, 200000)
+        names = re.findall(rb"\$\w+", self.data[: max(end, 0)])
+        return b"$GRIDUNIT" in names and b"$PSVPSCALE" in names and b"$ACADVER" not in names
+
     def _codec(self):
         """What the file's letters are in."""
+        if self.from_qcad:
+            return "latin-1"
         start = self.data[:200000]
         version = re.search(rb"\$ACADVER\s+1\s+AC(\d{4})\b", start)
         if self.data.startswith(b"\xef\xbb\xbf") or version and int(version[1]) >= 1021:

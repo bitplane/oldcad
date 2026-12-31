@@ -27,6 +27,7 @@ class Limits:
     unit: str  # that its numbers are in, or "" if it can have any
     shapes: tuple  # the kinds of shape that it has
     styles: tuple | None = ((),)  # the lengths of dashes and gaps that it has, at any size, or None if it can have any
+    dotted: tuple = ()  # the styles that it has in dots as well, which only have the one size
     in_dots: bool = False  # its styles are in dots, and only have the one size
     weights: tuple = (1,)  # how many dots across a line can be
     fills: tuple = ()
@@ -41,7 +42,7 @@ class Limits:
     letters: str = "ascii"  # which ones it has
     aligns: tuple = ("left", "centre", "right")
     length_of: object = None  # a function that says how long a text is, in widths
-    line_spacing: float = 0  # in heights, if a text can have several lines
+    line_spacing: float | bool = 0  # in heights, if a text can have several lines, or True if it can be anything
     points: int = 65535  # in one line
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
@@ -127,6 +128,8 @@ class _Simplifier:
                 self.new.symbols.append(symbol)
                 continue
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            if len(found) == 1 and found[0].id == symbol.id and found[0].children:
+                found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:
@@ -523,7 +526,9 @@ class _Simplifier:
             # The letters of the format have other widths.
             longest = max((limits.length_of(self.letters(line)) for line in lines), default=0)
             shape = replace(shape, width=shape.length / (longest or 1))
-        together = limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        together = limits.line_spacing is True or (
+            limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        )
         if len(lines) > 1 and together and shape.align in limits.aligns and max(map(len, lines)) <= limits.text:
             return [*found, replace(shape, text="\n".join(map(self.letters, lines)))]
         if len(lines) > 1:
@@ -762,6 +767,10 @@ class _Simplifier:
             return kinds.Pen(
                 near, dots=dots, width=width, on_paper=bool(width), inside=pen.inside, colour=colour, name=kept
             )
+        if pen.dots and not pen.dashes and pen.dots in limits.dotted:
+            colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
+            colour = self.colour(colour) if limits.own_colours and limits.palette and not colour.by else colour
+            return kinds.Pen(near, pen.dots, width, on_paper=bool(width), inside=pen.inside, colour=colour)
         free = any(dashes) and len(dashes) <= limits.dashes
         style = dashes if any(dashes) else ()
         if free:

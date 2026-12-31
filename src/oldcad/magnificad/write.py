@@ -56,8 +56,11 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
+    if source:
+        original = _without_files(original)
+        # What there is to say about it depends on which files were found.
+        if replace(before, notes=original.notes) == original:
+            return source.to_bytes(), []
     limits = replace(LIMITS, unit=original.unit if original.unit in _codes() else "mm")
     same = []
     if source:
@@ -70,6 +73,23 @@ def write(original):
             same = [item.id for item in original.objects if were.get(item.id) == item and item.layer in range(LAYERS)]
     new = simplify(at_real_size(original), limits, same=same)
     return _Writer(new, source, before, set(same)).run(), new.notes
+
+
+def _without_files(original):
+    """The drawing with only the names of the symbols that came from other files, like in its own file."""
+    files = {symbol.id for symbol in original.symbols if isinstance(symbol.source, Document)}
+    if not files:
+        return original
+
+    def plain(item):
+        shapes = [
+            replace(shape, target=None) if isinstance(shape, Reference) and shape.target in files else shape
+            for shape in item.shapes
+        ]
+        return replace(item, shapes=shapes, children=[plain(child) for child in item.children])
+
+    symbols = [plain(symbol) for symbol in original.symbols if symbol.id not in files]
+    return replace(original, objects=[plain(item) for item in original.objects], symbols=symbols)
 
 
 def _codes():

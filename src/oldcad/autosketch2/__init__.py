@@ -5,7 +5,7 @@ from oldcad.autosketch2.document import Document, accepts
 from oldcad.autosketch2.write import LIMITS, write
 
 NAME = "AutoSketch 2.0"
-EXTENSIONS = (",de9", ".skd")  # the first is the type that RISC OS gives its files, after a comma on other systems
+EXTENSIONS = (",de9",)  # the type that RISC OS gives its files, after a comma on other systems
 DESCRIPTION = "AutoSketch 2.0 drawing"
 PILLOW_NAME = "AUTOSKETCH2"
 
