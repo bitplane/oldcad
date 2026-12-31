@@ -72,6 +72,29 @@ def _meets(points):
     return math.dist(points[0], points[-1]) <= SMALL * size
 
 
+def measured(kind, points):
+    """The points of a dimension, and what each of them is."""
+    places = [flat(place) for _, place in points]
+    if kind == "linear" and len(places) == 6:
+        return places, ("way", "first", "second", "line", "", "")
+    if kind == "angle" and len(places) == 8:
+        ends, arc, text = places[1:5], places[5], places[7]
+        # The arc has two points that say where it is. If a line goes between them, it's more than half a turn, and
+        # nothing here has a measurement for that between two lines.
+        if all(_side(arc, *line) * _side(text, *line) >= 0 for line in (ends[::2], ends[1::2])):
+            return [*ends, text], ("first", "second", "first end", "second end", "line")
+        return [*ends, text], ("",) * 5
+    places = [place for place, (bits, _) in zip(places, points, strict=True) if not (bits or 0) & HANDLE]
+    if kind in ("radius", "diameter") and len(places) > 1:
+        return places, ("centre", "edge", *[""] * (len(places) - 2))
+    return places, ()
+
+
+def _side(point, start, end):
+    """More than 0 if a point is on the left of a line, and less if it's on the right."""
+    return (end[0] - start[0]) * (point[1] - start[1]) - (end[1] - start[1]) * (point[0] - start[0])
+
+
 def flat(point):
     """A point with a height only if it's not on the paper."""
     if not all(math.isfinite(value) and abs(value) < 1e30 for value in point):
@@ -294,9 +317,10 @@ class _Converter:
         values = raw.tool_values(data) if isinstance(data, bytes) else {}
         if tool in tables.DIMENSIONS:
             new.kind = tables.DIMENSIONS[tool]
-            points = [flat(place) for kind, place in item.points if not (kind or 0) & HANDLE]
+            points, roles = measured(new.kind, item.points)
             text = words(item.get(raw.TEXT, b""))
-            new.shapes = [Dimension(new.kind, points, text=text, pen=self.pen(item) or Pen(), style=values)]
+            pen = self.pen(item) or Pen()
+            new.shapes = [Dimension(new.kind, points, text=text, pen=pen, style=values, roles=roles)]
             new.drawn = self.finished(finished)
             return
         if tool == tables.CURVE:
