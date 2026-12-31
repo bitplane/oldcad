@@ -144,6 +144,27 @@ def test_shapes():
     assert after.records[3].turn == (340, False)
 
 
+def test_lines_with_several_parts_have_ends():
+    """The program draws arrowheads on these too."""
+    line = Line([(1, 5), (2, 6), (3, 5)], PEN, ends=("arrow", "arrow"))
+    data, notes = macdraft.write(made(line))
+    [again] = macdraft.read(data).objects[0].shapes
+    assert not notes and again.ends == line.ends and len(macdraft.read(data).objects[0].drawn) == 3
+
+
+def test_an_open_smoothed_line():
+    """It goes from the first point to the last, as the program drew it."""
+    data, _ = macdraft.write(made(Line([(1, 5), (2, 6), (3, 5), (4, 6)], PEN)))
+    document = Document.parse(data)
+    [record] = document.records
+    smoothed = bytearray(record.data)
+    smoothed[8] = smoothed[8] & ~0x7C | raw.SMOOTHED
+    document.records = [raw.Record(bytes(smoothed))]
+    [curve] = macdraft.read(document.to_bytes()).objects[0].shapes
+    [line] = macdraft.read(data).objects[0].shapes
+    assert [curve.points[0], curve.points[-1]] == [line.points[0], line.points[-1]]
+
+
 def test_arcs_between_degrees():
     """The program only has whole ones, so a big arc would end too far away."""
     small, big = (Arc((4, 4), size, math.radians(20.5), 1.0, PEN) for size in (0.5, 3.5))

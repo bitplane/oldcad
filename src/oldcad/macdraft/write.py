@@ -467,7 +467,7 @@ class _Builder:
         down, across = (min(axis) for axis in zip(*steps, strict=True))
         steps = [(y - down, x - across) for y, x in steps]
         box = 0, 0, *(max(axis) // 2 for axis in zip(*steps, strict=True))
-        if len(steps) == 2:
+        if not closed:
             flags |= sum(bit for end, bit in zip(ends, (raw.ARROW_AT_START, raw.ARROW_AT_END), strict=True) if end)
         more = struct.pack(">H", len(steps) - 1) + b"".join(struct.pack(">2h", *_whole(point)) for point in steps)
         page = self.page(_hull([(x, y) for y, x in places]))

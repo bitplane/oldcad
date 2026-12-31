@@ -193,6 +193,7 @@ class Shapes:
             points = [self.at(*point) for point in self.record.points]
             if len(points) == 2:
                 item.kind = "line"
+            if len(points) == 2 or (kind != raw.SMOOTHED and not self.is_closed()):
                 self.line(item, points)
                 return
         if not self.pen and not self.fill:
@@ -243,8 +244,9 @@ class Shapes:
 
     def around(self, edge):
         """What's inside an edge, and the line around it. An arc is a slice, whose straight sides have no line."""
-        if isinstance(edge, list) and self.record.kind in raw.WITH_POINTS and not self.is_closed():
-            return [*([Area([edge], self.fill)] if self.fill else []), *([Line(edge, self.pen)] if self.pen else [])]
+        if self.record.kind in raw.WITH_POINTS and not self.is_closed():
+            line = Line(edge, self.pen) if isinstance(edge, list) else edge
+            return [*([Area([edge], self.fill)] if self.fill else []), *([line] if self.pen else [])]
         if not isinstance(edge, Arc) or abs(edge.end - edge.start) >= math.tau:
             return parts.closed(edge, self.fill, self.pen)
         found = [edge] if self.pen else []
@@ -260,7 +262,7 @@ class Shapes:
         if kind in raw.WITH_POINTS:
             points = [self.at(*point) for point in record.points]
             points = points[:-1] if self.is_closed() else points
-            return smooth(points, pen) if kind == raw.SMOOTHED else points
+            return smooth(points, pen, self.is_closed()) if kind == raw.SMOOTHED else points
         top, left, bottom, right = record.box
         left, bottom, right, top = *self.at(bottom, left), *self.at(top, right)
         left, bottom, right, top = left - grown, bottom - grown, right + grown, top + grown
@@ -293,7 +295,9 @@ class Shapes:
         return Arc(centre, max(0, radius + grown), *angles, pen)
 
     def line(self, item, points):
-        """A straight line, which can have arrowheads. One that's measured always has both."""
+        """A line with ends, which can have arrowheads. One that's measured always has both."""
+        inside = self.moved([Area([points], self.fill)]) if self.fill and len(points) > 2 else []
+        item.shapes = inside
         if not self.pen:
             return
         flags = self.record.flags
@@ -303,24 +307,22 @@ class Shapes:
         length, half = (size * max(LEAST_ARROW, weight) * self.maker.point for size in ARROW)
         sizes = tuple(length if end else 0 for end in ends)
         line = curves.moved(Line(points, self.pen), self.place, 0)
-        item.shapes = [replace(line, ends=ends, end_sizes=sizes)]
+        item.shapes = [*inside, replace(line, ends=ends, end_sizes=sizes)]
         if not any(ends) and not self.pen.name:
             return
         wide = self.pen.width * self.maker.scale.ratio / tables.UNITS[self.maker.unit]
         look = tables.fill(self.record.ink, self.maker.patterns)
-        first, last = line.points
-        way = math.atan2(last[1] - first[1], last[0] - first[0])
-        inset = min(INSET * wide, math.dist(first, last) / 2)
-        ways = inset if ends[0] else 0, -inset if ends[1] else 0
-        points = [
-            (x + size * math.cos(way), y + size * math.sin(way)) for (x, y), size in zip(line.points, ways, strict=True)
-        ]
-        item.drawn = self.dotted([points], wide, look) if self.pen.name else [replace(line, points=points)]
-        item.worked_out = True
-        for end, tip, tail in zip(ends, (first, last), (last, first), strict=True):
+        points, heads = list(line.points), []
+        for end, place, beside in zip(ends, (0, -1), (1, -2), strict=True):
+            tip, tail = line.points[place], line.points[beside]
             if end:
                 angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
-                item.drawn.append(parts.arrow(tip, angle, length, half, "delta", Pen(colour=self.pen.colour), look))
+                heads.append(parts.arrow(tip, angle, length, half, "delta", Pen(colour=self.pen.colour), look))
+                inset = min(INSET * wide, math.dist(tip, tail) / 2)
+                points[place] = tip[0] + inset * math.cos(angle), tip[1] + inset * math.sin(angle)
+        strokes = self.dotted([points], wide, look) if self.pen.name else [replace(line, points=points)]
+        item.drawn = [*inside, *strokes, *heads]
+        item.worked_out = True
 
     def text(self):
         record = self.record
@@ -373,14 +375,22 @@ def quarter(place, middle):
     return replace(turned, origin=(was[0] - now[0], was[1] - now[1], 0))
 
 
-def smooth(points, pen):
-    """The program's curve inside a polygon, which touches the middle of each side."""
+def smooth(points, pen, closed=True):
+    """The program's curve inside a polygon, which touches the middle of each side. An open one keeps its ends."""
     if len(points) < 3:
         return points
     middles = [
         tuple((a + b) / 2 for a, b in zip(first, last, strict=True))
         for first, last in zip(points, [*points[1:], points[0]], strict=True)
     ]
+    if not closed:
+        # Its first and last corners are ends, so the curve goes round the ones between them.
+        middles = [points[0], *middles[1:-2], points[-1]]
+        points = points[1:-1]
+        found = [middles[0]]
+        for corner, start, end in zip(points, middles[:-1], middles[1:], strict=True):
+            found += [toward(start, corner), toward(end, corner), end]
+        return Bezier(found, pen)
     found = [middles[-1]]
     for corner, start, end in zip(points, [middles[-1], *middles], middles, strict=False):
         found += [toward(start, corner), toward(end, corner), end]
