@@ -9,6 +9,8 @@ in places.
 Some statements are retold from the program's own Help file (BOBCAD.HLP), which describes the full
 program as its maker wrote it. The rest describes what the demo does.
 
+There's a [film of drawing a fish-shaped serving board](https://youtu.be/W9mtV9MnoDQ) in it.
+
 ## What the demo refuses
 
 **Nothing can be saved.** File > Save, File > Save as, and in the NC editor Save and Send File all answer with a box

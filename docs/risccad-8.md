@@ -5,6 +5,8 @@ ProAction. This guide is for the full version 8.01: installing it, drawing, savi
 plotting, conversion to and from DXF and Draw files, and settings. The program's title line reads "RiscCAD © 1990-2000
 David K Buck"; its start file calls it RiscCAD Professional, © 2001 APDL and ProAction.
 
+There's a [film of drawing a toy passenger coach](https://youtu.be/Zh_w8mYHGLU) in it.
+
 ## What you need
 
 - RISC OS 4 (the manual says 3.10 or later). It is a 26-bit program: on RISC OS 5 it stops with "Module 'Upcall' is not

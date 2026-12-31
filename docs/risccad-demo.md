@@ -6,6 +6,8 @@ demonstration copy, version "8f Demo", dated 3rd March 2005.
 Marks: **†** means "from the maker's own help texts and documents inside the program", retold here. Everything else
 describes what the program does.
 
+There's a [film of drawing a nine men's morris board](https://youtu.be/v9BYJH_LTU4) in it.
+
 ## What the demo will not do
 
 The demo's README says: "You cannot save anything. You cannot print anything. You cannot plot anything." and that

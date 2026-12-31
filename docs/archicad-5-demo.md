@@ -2,6 +2,8 @@
 
 ArchiCAD is Graphisoft's program for architects. You draw a floor plan out of walls, doors, windows, slabs and roofs, and the program builds a 3D model, sections, renderings and material lists from it. This is the Polish demonstration version of release 5.0: every menu is in Polish. This guide gives each Polish name exactly as the program shows it, with the English meaning beside it. The start picture says "Copyright 1984–1996 GRAPHISOFT"; the installer files are dated July 1997.
 
+There's a [film of drawing a covered bridge for a hay wagon](https://youtu.be/vF4d5szeKzI) in it.
+
 ## What the demo refuses
 
 The start box "ArchiCAD wita!" (ArchiCAD welcomes you) says:

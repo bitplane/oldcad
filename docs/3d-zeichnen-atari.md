@@ -4,6 +4,8 @@
 
 A drawing is made only of straight lines. There are no circles, curves, text or dimensions, no units, no undo beyond removing the last point, and no export to other programs' formats. Its files are plain text.
 
+There's a [film of drawing the two marks a boat is rowed home by](https://youtu.be/xCqwK09AI3s) in it.
+
 ## What you need and how to start it
 
 - An Atari ST or an emulator with the **monochrome monitor** (640 × 400). Hatari set to a mono ST with EmuTOS runs it.

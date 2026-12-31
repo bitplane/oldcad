@@ -4,6 +4,8 @@ DR Draw is Digital Research's drawing program for diagrams, plans and charts (co
 
 A picture is made of separate objects (lines, filled shapes, circles, arcs, text, markers, bars) that you can select, move, copy, restyle and delete. It draws through GSX, Digital Research's graphics layer, so it needs driver files as well as the program. Pictures are saved as `.PIX` files.
 
+There's a [film of drawing a crop rotation chart](https://youtu.be/c8gI34LfVTQ) in it.
+
 ## What you need
 
 - An Amstrad CPC 6128 with two drives, or an emulator of one.

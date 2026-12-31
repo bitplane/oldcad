@@ -9,6 +9,8 @@ given out as shareware to "try it for 30 days".
 
 Its drawings are `.DGB` files. It also writes and reads DXF.
 
+There's a [film of drawing a birthday cake](https://youtu.be/saxHftWGixc) in it.
+
 ## Getting it
 
 The shareware package is `top1117.zip`, on

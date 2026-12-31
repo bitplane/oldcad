@@ -11,6 +11,8 @@ serial number.
 
 It was handed out with a book, *Using Micro CADAM*, and on bulletin boards.
 
+There's a [film of drawing a gingerbread man](https://youtu.be/IFcA35Kws2k) in it.
+
 ## What it needs
 
 An AT-class PC (80286 or later), a maths coprocessor, 640 KB of memory, EGA or VGA, a mouse or

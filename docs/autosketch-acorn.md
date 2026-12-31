@@ -4,6 +4,8 @@ AutoSketch 2.0 is Autodesk's small 2D drafting program, in its version for the A
 
 It is not a desktop (window) program. It takes over the whole screen, has its own menu line and dialog boxes, and returns to the command line when you quit.
 
+There's a [film of drawing a compass rose](https://youtu.be/cehmiEGtJN4) in it.
+
 ## 1. Getting it running
 
 ### What you need

@@ -2,6 +2,8 @@
 
 ProCAD+ is a 2D drawing and drafting program for Acorn and other RISC OS computers, written by David Snell. It grew out of ProCAD, by the same author, first sold by Minerva Software. Its manual also mentions a Windows version, wProCAD+. This page covers version 1.08 as given out in the free evaluation archive `CADeval.arc` from the author's site (www.dsnell.co.uk).
 
+There's a [film of drawing a ball diamond](https://youtu.be/GtanMRjYFm8) in it.
+
 ## What the evaluation copy will not do
 
 - **It cannot save.** F3 (CAD file), Ctrl+F3 (Draw file), PDF file and DXF file all answer in a box titled "ProCAD+ Evaluation Copy": **"This function is not available from an evaluation copy."**, with the buttons "Buy full copy on-line" and "Continue". Click **Continue**. Expect the same for the other entries of Save > File. Whatever you draw is lost when the drawing is closed, so use this copy to look at drawings, to import files and to learn the program.

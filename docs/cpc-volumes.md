@@ -4,6 +4,8 @@ Volumes, by Hervé Masson, is a short French BASIC program printed in the magazi
 
 It saves a **picture** of the screen. It does **not** save the object: write down your points if you want to make it again.
 
+There's a [film of drawing a ninepin](https://youtu.be/yENIOqxKckA) in it.
+
 ## What you need
 
 - An **Amstrad CPC 464 with no disc drive ROM (no AMSDOS)**, real or emulated, and the tape `VOLUMES.BAS` (the usual image is `volumes.cdt`).

@@ -5,6 +5,8 @@ screen. **It is in French**: menus, questions, messages and its manual. This gui
 with an English translation. You draw floor plans in millimetres; each element also has a bottom and a top height, so the
 same plan gives perspective and axonometric views.
 
+There's a [film of drawing a voting booth](https://youtu.be/Ec6TPkCTHRY) in it.
+
 ## What it is, and who made it
 
 - No version number, copyright line or author's name is shown by the program. The year in the title is the date of the files

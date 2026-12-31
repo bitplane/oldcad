@@ -2,6 +2,8 @@
 
 myHouse is a home-design program by DesignSoft S.A.R.L. (Copyright 1994-2008): you draw a floor plan with walls, doors and windows, add storeys, roofs, stairs, terrain and furniture, and look at the house in 3D. This guide is about the French demo, `mHFrDemo-11.exe` (version 9.0, despite the "11" in the file name). Menus are in French, with a few items left in English. Names are given here exactly as the screen shows them, spelling slips included, with the English meaning.
 
+There's a [film of drawing a house for a teacher](https://youtu.be/sJTnGFYGoWw) in it.
+
 ## What the demo refuses
 
 | you try | what happens |

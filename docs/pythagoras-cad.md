@@ -4,6 +4,8 @@ Pythagoras is a surveying and civil-engineering CAD program: it brings in survey
 
 The demo installs **no help file and no manual**. Menu and button names are given exactly as they appear, spelling mistakes included, with the English meaning in brackets.
 
+There's a [film of drawing netting for a washed-out bank](https://youtu.be/5KF-a1R_s_U) in it.
+
 ## What the demo cannot do
 
 **Your drawing cannot be saved, exported or printed. Everything is lost when you close it, and there is no warning.**

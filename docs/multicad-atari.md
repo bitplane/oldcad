@@ -4,6 +4,8 @@ MultiCAD is a 2D drawing and drafting program for the Atari ST by James H. (Jim)
 
 The disk carries a manual, `MANUAL.DOC`, which describes version 1.20.
 
+There's a [film of drawing a feed-store checkerboard](https://youtu.be/zC20DJAwm5s) in it.
+
 ## Starting it
 
 Run `MULTICPD.PRG`, with `MULTICAD.RSC` and the program's folders beside it. It uses the ST's high resolution (640×400, monochrome monitor).

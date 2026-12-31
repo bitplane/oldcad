@@ -2,6 +2,8 @@
 
 MiniCAD+ is a 2D drafting program with simple 3D, spreadsheets and its own Pascal-like macro language, for the Apple Macintosh. It was made by **Diehl Graphsoft, Inc.** of Ellicott City, Maryland, and published under the Graphsoft name. It is an early member of the family that later became VectorWorks. The version described here calls itself **1.0V1, 2 November 1988** (About box: "Version: 1.0"). The program's menus and splash screen spell it "MiniCad+".
 
+There's a [film of drawing a mill water wheel](https://youtu.be/AaHJCDPu76Q) in it.
+
 ## Before you run it: one copy carries a virus
 
 In the set of disk images that circulates, **the copy of MiniCad+1.0 on the first program disk is infected with the old Macintosh virus nVIR. The copy on the second program disk is clean. Use the copy from the second disk.** nVIR copies itself into the System file when an infected program is run, and from there into other programs.

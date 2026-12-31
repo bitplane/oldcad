@@ -4,6 +4,8 @@ tbxCAD is a two-dimensional drafting program for the Atari ST, STe and TT: lines
 
 Text in `this type` is as the program spells it.
 
+There's a [film of drawing a blanket chest key](https://youtu.be/egDHRL6HfkI) in it.
+
 ## What the demo will not do
 
 - **It cannot save a drawing.** `Files > Save`, `Block Save` and `METAfile` only show the About box and write nothing. Whatever you draw is lost when you quit, load another file or choose `New`. A "Do you wish to save the changes?" question does not change this.

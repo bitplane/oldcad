@@ -4,6 +4,8 @@ Home Designer is a 2D drafting program for the Commodore 128 in 40-column mode, 
 
 The disk also holds a supplement to the printed manual (revision D). Run `READ.ME` to show or print it.
 
+There's a [film of drawing a privy with a crescent moon](https://youtu.be/EcF6-kMwRMk) in it.
+
 ## Read this first
 
 - **Use a C128 with the first-issue ROMs**, or an emulator given those ROM files.

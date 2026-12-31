@@ -7,6 +7,8 @@ a renderer or to other modellers. The About box (Help > Version) reads
 "hamaPatch 2.9, Copyright (C) 2000 / 2001 / 2002". Neither it nor the program
 file names an author. The download has no manual or help file.
 
+There's a [film of drawing a gold mortar and pestle sign](https://youtu.be/pF1C4cDZIC4) in it.
+
 ## Running it
 
 - The download is one file, `hamapatch.exe`, a self-extracting ZIP. Unpack it

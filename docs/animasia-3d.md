@@ -4,6 +4,8 @@ Animasia 3-D is a 3D modelling and keyframe animation program for the Apple IIGS
 
 The author's shareware note (4 December 1998) calls it complete and not crippled, at $10 instead of the earlier $99.
 
+There's a [film of drawing a clock pendulum](https://youtu.be/rI1tgrIv0cg) in it.
+
 ## What you need and how to start
 
 - An Apple IIGS with **GS/OS System Software 6.0.1 or later** and **at least 2 MB** of memory. The author recommends a hard disk and strongly recommends an accelerator.

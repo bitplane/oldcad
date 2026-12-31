@@ -2,6 +2,8 @@
 
 CAD System C+4 draws a three-dimensional wire model in perspective on the Commodore Plus/4. You give it points (x, y, z), say which points are joined by edges, choose where you look from and what you look at, and it draws the view on the high-resolution screen. It can save the model to disk and load it again. It is one BASIC program of about 7 KB (file name `Cad System C+4 (19xx)(-)(HU).prg` in the TOSEC collection). The program names no author and no year, and no manual is known.
 
+There's a [film of drawing a picnic table](https://youtu.be/841pknyvLiY) in it.
+
 ## The one thing to know first
 
 **There is no screen for typing in points or edges.** They are BASIC `DATA` lines inside the program. The menu items for points and edges only read those lines into memory. To draw your own object you leave the program, type new `DATA` lines, and `RUN` it again. A saved object file can be loaded without touching the program.

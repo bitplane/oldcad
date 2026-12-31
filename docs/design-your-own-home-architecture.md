@@ -6,6 +6,8 @@ It draws to scale in feet and inches or in metric units, has ready-made symbols 
 fittings and electrics, and comes with libraries of house plans. Its sister programs are Design Your Own Home:
 Interiors and Landscape.
 
+There's a [film of drawing a room for a hired man](https://youtu.be/ecroBs09xxA) in it.
+
 ## What you need and how to start
 
 - An Apple IIGS with at least 768K and a mouse.

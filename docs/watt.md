@@ -2,6 +2,8 @@
 
 WATT finds mechanisms for you. You draw the path a point should follow and the areas where the fixed pivots may go; the program searches for four-bar linkages whose coupler point traces that path, lists them best first, animates the one you pick and draws graphs of it. It was made by Heron Technologies bv (Hengelo, The Netherlands). The help file credits H.J.J. Draijer, F.G.M. Kokkeler and J.J. Thomassen. The About box shows version 0.7.1, date 9/8/2000.
 
+There's a [film of drawing a linkage to lift a hay rake tooth](https://youtu.be/e2cES4LPnOQ) in it.
+
 ## What the demo cannot do
 
 **You cannot keep your work.** Save, Save As, Print, Report (HTML), Export to Excel and Import DXF all answer:

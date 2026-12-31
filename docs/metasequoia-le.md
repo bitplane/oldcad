@@ -7,6 +7,8 @@ R2.1a", is the freeware edition. It is by **O. Mizno**, Copyright (c)
 1998-2003 (Help > About reads "R2.1 ... 1998-2001"). The menus are in English or Japanese; the HTML help is mostly
 Japanese.
 
+There's a [film of drawing a wooden owl](https://youtu.be/C7rdgRtJnX8) in it.
+
 ## What LE does not have
 
 These are only in the shareware

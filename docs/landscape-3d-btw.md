@@ -10,6 +10,8 @@
 The About box reads "Landscape 1.0, Copyright 1994, Books That Work, Created using StarView".
 Drawings are saved as `.lnd` files. There is no import or export.
 
+There's a [film of drawing a shade tree for the supper table](https://youtu.be/dQSL9_KIDQ4) in it.
+
 ## Read this first
 
 - **Return saves over your file.** New, Open and Exit ask "Save changes before ...?" with **Yes**

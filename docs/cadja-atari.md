@@ -4,6 +4,8 @@ CADja 1.2 is a German 2D drafting program for the Atari ST with a black-and-whit
 Computer Technik Kieckbusch (Vielbach); its about box says `(c)1989 Michael Rauch`. This guide describes the
 free demo (`Demoversion`), program file `CADJA_D.PRG`. Screen texts are German and are quoted as shown.
 
+There's a [film of drawing a hayloft door hinge](https://youtu.be/B7GjMRcI9Ww) in it.
+
 ## What the demo refuses
 
 The demo does not write drawings. These answer `nicht in der Demoversion`:

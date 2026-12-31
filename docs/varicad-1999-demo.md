@@ -7,6 +7,8 @@ dimensioning, a library of standard machine parts, engineering calculations, 3D 
 
 All coordinates are in millimetres.
 
+There's a [film of drawing a clothesline pulley](https://youtu.be/wwSkHIsJkWs) in it.
+
 ## What the demo will and will not write
 
 At every start a notice says **"Demo verze - nezapisuje editované soubory na disk"** (demo version, does not write

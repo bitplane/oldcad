@@ -5,6 +5,8 @@ MacDraft is a two-dimensional drafting program for the Macintosh by Innovative D
 metric, puts lengths on dimension lines, and has rotation, grouping, locking, alignment and several
 drawing windows.
 
+There's a [film of drawing a parade covered wagon](https://youtu.be/qDjBoF5uTb4) in it.
+
 ## Starting it
 
 - One application file, "MacDraft" (type APPL, creator MDFT), about 200 KB. No installer, extra

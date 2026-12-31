@@ -5,6 +5,8 @@ This copy is the **German edition**: the splash screen reads "VERSACAD Macintosh
 companion VersaLINK are English). This guide gives each German word as it stands, with an English translation, so that it
 can also be followed with an English edition, whose wording may differ.
 
+There's a [film of drawing a snowshoe](https://youtu.be/Z5MmOj0DG8U) in it.
+
 ## What it is
 
 VersaCAD is a two-dimensional CAD (drafting) program by Versacad Corp. for the Macintosh: scale drawings in millimetres,

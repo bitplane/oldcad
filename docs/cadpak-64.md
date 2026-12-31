@@ -7,6 +7,8 @@ fills areas, writes text, copies and turns parts of a picture, and places object
 
 Its printed manual is the *CADPAK-64 Instruction Manual* (Abacus, 9th printing 1989).
 
+There's a [film of drawing new braces for a wheel hoe](https://youtu.be/7S2CddnMAF0) in it.
+
 ## What you need
 
 - A Commodore 64 with a 1541 disk drive. A second drive helps. Printer optional.

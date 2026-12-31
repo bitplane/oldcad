@@ -4,6 +4,8 @@ Hi Res Architectural Design, by Don Fudge and published by Avant-Garde Creations
 
 It is a picture editor, not an object editor: once something is drawn it is only dots on the 280 by 192 screen. Nothing can be selected or moved, and there is no undo. You correct a mistake by drawing black over it.
 
+There's a [film of drawing a pool table in a back room](https://youtu.be/rzDG3121qFg) in it.
+
 ## What you need
 
 - An Apple II with Applesoft BASIC (for example a IIe), a 5.25-inch drive and DOS 3.3 (the program disk boots by itself).
