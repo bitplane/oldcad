@@ -82,6 +82,7 @@ class Document:
     end: list = field(default_factory=lambda: [END, b""])
     is_symbol: bool = False
     problem: str = ""
+    damaged: bytes = b""  # the whole file, if there's a problem with it
 
     @classmethod
     def parse(cls, data, tolerant=False):
@@ -91,7 +92,7 @@ class Document:
         try:
             document._read(_Lines(data))
         except FormatError as error:
-            document.problem = str(error)
+            document.problem, document.damaged = str(error), data
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document
@@ -130,6 +131,8 @@ class Document:
         return tuple(map(_number, self.start[AREA : AREA + 4]))
 
     def to_bytes(self):
+        if self.damaged:
+            return self.damaged
         found = list(self.start)
         if not self.is_symbol:
             found += [*self.settings, b"ENDPREFS", b"VIEWS", *self.views, b"ENDVIEWS"]

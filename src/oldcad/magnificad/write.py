@@ -1,6 +1,7 @@
 """Turns a general drawing into a MagnifiCAD 1.2 file."""
 
 import math
+import unicodedata
 from dataclasses import replace
 
 from oldcad import curves, geometry, lettering
@@ -9,7 +10,7 @@ from oldcad.magnificad import tables
 from oldcad.magnificad.convert import FILLED_CORNERS, convert
 from oldcad.magnificad.document import Document, Element, Layer
 from oldcad.risccad.tables import FONT
-from oldcad.shapes import Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
+from oldcad.shapes import BY_LAYER, Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
 LAYERS = 10000  # that there's room for on the screen
@@ -42,6 +43,7 @@ LIMITS = Limits(
     groups=True,
     furthest=1e9,
     keeps=lambda shape: _is_level(shape) or _is_curve(shape),
+    keeps_fill=lambda fill: replace(fill, colour=BY_LAYER) in tables.FILLS,
 )
 
 
@@ -124,15 +126,16 @@ class _Writer:
             new.note("MagnifiCAD 1.2 can't open its own drawings again if they have a text in them")
         count = sum(len(layer.elements) for layer in layers.values())
         if source and source.is_symbol:
-            return replace(source, layers=list(layers.values()), end=source.end or [raw.END, b""]).to_bytes()
+            end = source.end or [raw.END, b""]
+            return Document(source.start, layers=list(layers.values()), end=end, is_symbol=True).to_bytes()
         if count > MOST:
             new.note(f"There are {count} elements, and MagnifiCAD 1.2 only opens {MOST} if it isn't registered")
         if source:
-            start, settings, views = source.start, list(source.settings), source.views
+            settings = list(source.settings)
             if not self.keeps_unit and len(settings) > raw.UNIT:
                 settings[raw.UNIT] = b"%d" % _codes()[new.unit]
             end = source.end or [raw.END, b""]
-            return Document(start, settings, views, list(layers.values()), end).to_bytes()
+            return Document(source.start, settings, source.views, list(layers.values()), end).to_bytes()
         settings = list(SETTINGS)
         settings[raw.UNIT] = b"%d" % _codes()[new.unit]
         edges = [b"%.6f" % edge for edge in _area(layers.values())]
@@ -230,9 +233,9 @@ class _Writer:
             return []
         self.new.note("A text became lines, as MagnifiCAD 1.2 can't open a drawing with a text in it")
         letters = lettering.KNOWN[FONT].letters
-        text = "".join(letter if letter in letters or letter.isspace() else "?" for letter in shape.text)
+        text = "".join(_nearest(letter, letters) for letter in shape.text)
         if text != shape.text:
-            self.new.note("Some of the letters became question marks, as there are no lines for them")
+            self.new.note("Some of the letters became the nearest ones that there are lines for")
         lines = lettering.lines(replace(shape, text=text, font=FONT)).lines
         look = self.look(replace(shape.pen, weight=1, dots=()), layer)
         kinds = (raw.LINE if len(points) == 2 else raw.POLYLINE for points in lines)
@@ -255,6 +258,12 @@ class _Writer:
     def number(self, fill):
         plain = [replace(one, colour=fill.colour) for one in tables.FILLS]
         return plain.index(replace(fill, back=None)) + 1
+
+
+def _nearest(letter, letters):
+    """The same letter if there's one, or else without its accent, or a question mark."""
+    plain = unicodedata.normalize("NFKD", letter)[0]
+    return next((one for one in (letter, plain) if one in letters or one.isspace()), "?")
 
 
 def _group(members):

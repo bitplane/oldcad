@@ -1,5 +1,6 @@
 """What the program's numbers stand for. The colours and patterns are the ones on its screen."""
 
+import itertools
 import math
 from dataclasses import replace
 
@@ -44,7 +45,7 @@ def dots(bits):
     start = next(place for place in range(size) if row[place] == "1" and row[place - 1] == "0")
     row = row[start:] + row[:start]
     starts = [0, *(place for place in range(1, size) if row[place] != row[place - 1]), size]
-    return tuple(after - before for before, after in zip(starts, starts[1:]))
+    return tuple(after - before for before, after in itertools.pairwise(starts))
 
 
 DASHES = tuple(map(dots, STYLES))

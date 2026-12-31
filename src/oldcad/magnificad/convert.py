@@ -5,7 +5,7 @@ import math
 from oldcad import drawing
 from oldcad.magnificad import document as raw
 from oldcad.magnificad import tables
-from oldcad.shapes import Arc, Area, BSpline, Ellipse, Line, Marker, Pen, Place, Reference, Text
+from oldcad.shapes import Arc, Area, BSpline, Ellipse, Line, Lines, Marker, Pen, Place, Reference, Text
 
 KINDS = {
     raw.POLYLINE: "polyline",
@@ -22,6 +22,8 @@ KINDS = {
     raw.GROUP: "group",
 }
 FILLED_CORNERS = 79  # that the program can fill between. It leaves anything with more empty
+WINDOW = 572  # pixels across the work area, when all of it shows
+CROSS = 2  # pixels from the middle of a point to its ends
 
 
 def convert(document, tolerant=False):
@@ -33,6 +35,9 @@ class _Converter:
     def __init__(self, document):
         self.document = document
         self.unit, self.size = tables.UNITS.get(document.unit, ("" if document.is_symbol else "mm", 1))
+        area = [edge for edge in document.area if edge is not None and math.isfinite(edge)]
+        wide = abs(area[1] - area[0]) if len(area) == 4 else 0
+        self.pixel = wide * self.size / WINDOW or self.size
         self.count = 0
 
     def run(self):
@@ -69,7 +74,15 @@ class _Converter:
         elif all(math.isfinite(value) for point in element.points for value in point):
             # The program can write a place that isn't a number, and doesn't draw what's there.
             item.shapes = self.shapes(element)
+            if element.kind == raw.POINT:
+                item.drawn, item.worked_out = [self.cross(*item.shapes[0].points[0], element)], True
         return item
+
+    def cross(self, x, y, element):
+        """What shows where a point is, which is the same size however big the drawing is."""
+        arm = self.pixel * CROSS
+        lines = [[(x - arm, y), (x + arm, y)], [(x, y - arm), (x, y + arm)]]
+        return Lines(lines, Pen(colour=tables.colour(element.colour)))
 
     def shapes(self, element):
         kind, pen = element.kind, tables.pen(element)
