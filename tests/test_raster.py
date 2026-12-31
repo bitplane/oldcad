@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from oldcad import facing, geometry, raster, solids
+from oldcad import curves, facing, geometry, parts, raster, solids
 from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
 
@@ -205,3 +205,23 @@ def test_underlined_text():
     assert ink(image)[3] > 0
     assert sum(image.convert("L").histogram()[:128]) != sum(plain.convert("L").histogram()[:128])
     assert raster.frame(drawing(text)).box[1] < raster.frame(drawing(replace(text, underlined=False))).box[1]
+
+
+def test_a_line_that_is_meant_to_be_faint():
+    picture, _ = raster.draw(drawing(Line([(0, 0), (100, 0)], Pen(0.5))), dpi=72)
+    solid, _ = raster.draw(drawing(Line([(0, 0), (100, 0)], Pen())), dpi=72)
+    assert picture.convert("L").getextrema()[0] == pytest.approx(127, abs=2)
+    assert solid.convert("L").getextrema()[0] == 0
+
+
+def test_what_is_on_the_ends_of_an_arc():
+    arc = Arc((0, 0), 50, 0, math.pi, PEN, ends=("bullet", "arrow"), end_sizes=(10, 20))
+    circle, arrow = parts.line_ends(arc, 1)
+    assert (circle.boundaries[0].centre, circle.boundaries[0].radius) == ((50, 0), 5)
+    tip, *back = arrow.boundaries[0]
+    assert tip == pytest.approx((-50, 0))
+    middle = [sum(values) / 2 for values in zip(*back, strict=True)]
+    assert math.dist(tip, middle) == pytest.approx(20)
+    assert math.hypot(*middle) == pytest.approx(50)
+    moved = curves.moved(arc, Place.at((0, 0), (2, 2)), 1)
+    assert moved.end_sizes == (20, 40)

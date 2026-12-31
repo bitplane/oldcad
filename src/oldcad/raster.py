@@ -168,7 +168,7 @@ def _whole(found, lens):
         return [shape, *parts.underlines(shape)]
     if isinstance(shape, kinds.Dimension):
         return parts.dimension(shape, 2.5 * lens.millimetre(found))
-    if isinstance(shape, kinds.Line) and any(shape.ends):
+    if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends):
         return [shape, *parts.line_ends(shape, lens.millimetre(found))]
     return [shape]
 
@@ -373,8 +373,8 @@ class _Lens:
         return []
 
     def lines(self, lines, pen, found):
-        # The thinnest is still a whole pixel, as it would fade away otherwise.
-        width = max(SUPERSAMPLE, round(pen.weight * self.dot))
+        # The thinnest is still a whole pixel, as it would fade away otherwise. One that's meant to be faint isn't.
+        width = max(SUPERSAMPLE * min(1, pen.weight), round(pen.weight * self.dot))
         if pen.inside and pen.weight > 1:
             frames = [self.inside(line, width / self.pixels(found)) for line in lines]
             if all(frames):
@@ -474,6 +474,7 @@ class _Band:
 
     def __init__(self, width, height, top, paper):
         self.image = Image.new("RGB", (width, height), paper)
+        self.paper = paper
         self.top = top
 
     def paint(self, kind, lists, colour, detail, edges):
@@ -519,6 +520,10 @@ class _Band:
         )
 
     def lines(self, lists, colour, width):
+        if width < SUPERSAMPLE:
+            share = width / SUPERSAMPLE
+            colour = tuple(round(a * share + b * (1 - share)) for a, b in zip(colour, self.paper, strict=True))
+            width = SUPERSAMPLE
         draw = ImageDraw.Draw(self.image)
         for points in lists:
             xs, ys = [x for x, _ in points], [y for _, y in points]

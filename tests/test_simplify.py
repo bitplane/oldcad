@@ -15,6 +15,7 @@ from oldcad.shapes import (
     Bezier,
     Cell,
     Colour,
+    Dimension,
     Ellipse,
     Fill,
     Line,
@@ -235,3 +236,23 @@ def test_underlined_and_slanted_texts():
     assert not any("slant" in note for note in notes)
     (kept,), _, _ = cut(replace(INK, underlines=True), text)
     assert kept.underlined
+
+
+def test_the_ends_of_arcs_and_what_can_only_be_ruled():
+    arc = Arc((0, 0), 50, 0, 2, PEN, ends=("", "arrow"), end_sizes=(0, 9))
+    assert cut(replace(SOME, ends=True), arc)[0] == [arc]
+    assert [type(shape) for shape in cut(SOME, arc)[0]] == [Arc, Area]
+    square = [(0, 0), (40, 0), (40, 40), (0, 40)]
+    ruled = Fill(lines=((1, 3),))
+    limits = replace(SOME, fills=(ruled,))
+    assert cut(limits, Area([square], ruled))[0] == [Area([square], ruled)]
+    lines, notes, _ = cut(limits, Area([square], Fill()))
+    assert {type(shape) for shape in lines} == {Line}
+    assert "became lines" in " ".join(notes)
+
+
+def test_a_dimension_that_can_stay():
+    dimension = Dimension("linear", [(0, 0), (9, 0)], pen=PEN)
+    limits = replace(SOME, keeps=lambda shape: isinstance(shape, Dimension))
+    assert cut(limits, dimension)[0] == [dimension]
+    assert [type(shape) for shape in cut(SOME, dimension)[0]] == [Line]

@@ -312,11 +312,15 @@ class _Simplifier:
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
         for shape in item.shapes:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known
-            if isinstance(shape, odd) and type(shape) not in self.limits.shapes or missing:
+            if isinstance(shape, odd) and not self.has(shape) or missing:
                 if isinstance(shape, kinds.Dimension):
                     self.note("A dimension became lines and text")
                 return item.picture
         return item.shapes if item.picture else []
+
+    def has(self, shape):
+        """Whether the format has shapes like this one."""
+        return type(shape) in self.limits.shapes or bool(self.limits.keeps and self.limits.keeps(shape))
 
     def shape(self, shape, place, layer, real, view, in_symbol):
         """The shapes to use in place of one, which can be itself."""
@@ -376,7 +380,7 @@ class _Simplifier:
         if isinstance(shape, kinds.Table):
             self.note("A table became lines and text")
             return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
-        if isinstance(shape, kinds.Dimension):
+        if isinstance(shape, kinds.Dimension) and not (self.limits.keeps and self.limits.keeps(shape)):
             return [part for piece in parts.dimension(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
@@ -385,8 +389,9 @@ class _Simplifier:
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
         if isinstance(shape, kinds.Line) and shape.hidden:
             return [replace(part, hidden=[]) for part in _with_gaps(shape)]
-        if isinstance(shape, kinds.Line) and any(shape.ends) and not self.limits.ends:
-            return [replace(shape, ends=("", "")), *parts.line_ends(shape, real)]
+        ends = self.limits.ends and type(shape) in self.limits.shapes
+        if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends) and not ends:
+            return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, real)]
         if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
             self.note("A mark for the screen was left out")
             return []
@@ -537,7 +542,8 @@ class _Simplifier:
             yield from self.fit(replace(edge, pen=pen, layer=area.layer), size, real)
 
     def area(self, shape, size=1, real=1):
-        if kinds.Area not in self.limits.shapes:
+        ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
+        if kinds.Area not in self.limits.shapes or ruled and not (shape.fill.lines or shape.fill.marks):
             yield from self.ruled(shape, size, real)
             return
         if shape.pen and self.apart(shape):
