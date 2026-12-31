@@ -206,6 +206,15 @@ def test_texts():
     assert (found.position, found.line_spacing, found.height) == (near((3, 4)), near(2, abs=1e-3), near(5, abs=1e-3))
 
 
+def test_changed_lines_stay_as_far_apart():
+    for name in ("TEXT-MULTILINE", "TEXT-MULTILINE-SPACING"):
+        drawing = oldcad.read(OWN / "fine" / f"{name}.DC")
+        [before] = drawing.source.records
+        drawing.objects[0].shapes[0].text = "FIRST LINE\nLAST"
+        [record] = written(drawing)[0].records
+        assert record.text == b"FIRST LINE\nLAST\0" and record.numbers[7] == near(before.numbers[7], abs=1)
+
+
 def test_dashes_become_the_settings():
     pens = [Pen(dashes=dashes, on_paper=True) for dashes in ((8, 4), (2, 2), (20, 2, 4, 2), (30, 3, 5, 3, 5, 3))]
     after, notes = written(made(*(Line([(0, row), (200, row)], pen) for row, pen in enumerate(pens))))

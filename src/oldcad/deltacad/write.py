@@ -25,6 +25,7 @@ from oldcad.deltacad.convert import (
     UPRIGHT,
     convert,
     font_name,
+    measures,
     unit_of,
 )
 from oldcad.deltacad.document import Document, Font, Group, Library, Record, Settings, Symbol
@@ -681,8 +682,7 @@ class _Writer:
                     long = tables.width(line, bold) * size + gap * max(0, len(line) - 1)
                     made += self.text(replace(shape, text=line, position=(x, y), length=long), layer)
                 return made
-        em = self.fonts[number]
-        step = (em.above - em.below + em.gap) / em.size * tables.FACE * size
+        step = measures(self.fonts[number])[2] * size
         more = shape.line_spacing * shape.height - step if len(lines) > 1 else 0
         if len(lines) > 1:
             wide = wide * ROOM + 2 * max(gap, 0) + size

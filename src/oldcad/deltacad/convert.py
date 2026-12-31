@@ -86,6 +86,15 @@ def font_name(font):
     return text_of(font.name) + looks
 
 
+def measures(font):
+    """How far the letters of a font go above and below their line, and lines are apart, in sizes."""
+    em, above, below, gap = font.size, font.above, font.below, font.gap
+    if not (0.5 * em < above < 2 * em and -em < below <= 0 <= gap < em):
+        # Some fonts have measures for another size. The program's DXF files use them, but its screen doesn't.
+        em, above, below, gap = tables.ARIAL
+    return tuple(tables.FACE * length / em for length in (above, -below, above - below + gap))
+
+
 def _library(library, tolerant):
     """The symbols, side by side so that they can be seen."""
     numbers = itertools.count(1)
@@ -366,11 +375,7 @@ class _Converter:
         """The name of a font, and how far its letters go above and below and lines are apart, in sizes."""
         fonts = self.document.fonts
         font = fonts[number] if 0 <= number < len(fonts) else raw.Font(*tables.ARIAL, tables.PLAIN, 0, 0, 0, b"Arial")
-        em, above, below, gap = font.size, font.above, font.below, font.gap
-        if not (0.5 * em < above < 2 * em and -em < below <= 0 <= gap < em):
-            # Some fonts have measures for another size. The program's DXF files use them, but its screen doesn't.
-            em, above, below, gap = tables.ARIAL
-        return font_name(font), *(tables.FACE * length / em for length in (above, -below, above - below + gap))
+        return font_name(font), *measures(font)
 
     def text(self, record):
         _, font, width, _, x, y, space, more, angle, points, bits = record.numbers
