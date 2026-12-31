@@ -339,6 +339,13 @@ def test_a_sheet_that_fits():
     assert points == [near((-100, 0), abs=1e-6), near((100, 0), abs=1e-6)]
 
 
+def test_a_sheet_that_fits_in_metres():
+    after, _ = written(made(Line([(1, 1), (21, 1)], PEN), sheet=None, unit="m"))
+    assert after.rows("PAGE")[0] == ["1", "2", "297", "210"]
+    points = Parts(after.records(raw.OBJECTS)[0].rows).points
+    assert points == [near((-100, 0), abs=1e-6), near((100, 0), abs=1e-6)]
+
+
 def test_white_lines():
     """Its paper is always white."""
     drawing = made(Line([(0, 0), (9, 9)], Pen(colour=Colour(rgb=(255, 255, 255)))))

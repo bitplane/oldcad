@@ -9,9 +9,10 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad import curves, geometry, parts, raster
+from oldcad import curves, geometry, parts
 from oldcad.drawing import UNITS
 from oldcad.dxf.dimensions import ALIGNED, ANGULAR, DIAMETER, RADIUS, ROTATED, THREE_POINT, measure_of, written
+from oldcad.extent import around
 from oldcad.malzkassner import dimensions, tables
 from oldcad.malzkassner import document as raw
 from oldcad.malzkassner.convert import GUIDES, PROGRAM, convert, spline
@@ -462,13 +463,7 @@ class _Writer:
                 shift = [a * self.paper / scale + b * paper for a, b in zip(view.origin, view.corner, strict=True)]
                 corner = [a + b for a, b in zip(corner, shift, strict=True)]
             return size, scale, tuple(corner)
-        flat = replace(
-            self.new, sheet=None, views={}, layers={}, objects=[replace(item, scale=None) for item in self.new.objects]
-        )
-        box = [length * self.paper for length in raster.frame(flat).box] if self.new.objects else (0, 0, 100, 100)
-        if self.new.objects:
-            # That box is in the drawing's own unit, whatever it takes a millimetre to be.
-            box = [length / UNITS.get(self.new.unit, 1) for length in box]
+        box = around(self.new) if self.new.objects else (0, 0, 100, 100)
         return self.fitted(box, scales[0] if scales else None)
 
     def fitted(self, box, smaller):
