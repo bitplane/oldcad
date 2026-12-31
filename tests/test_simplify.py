@@ -26,7 +26,7 @@ from oldcad.shapes import (
     Table,
     Text,
 )
-from oldcad.simplify import Limits, simplify
+from oldcad.simplify import Limits, at_real_size, simplify
 
 PEN = Pen()
 RED, BLUE = (200, 0, 0), (0, 0, 200)
@@ -463,3 +463,24 @@ def test_how_big_a_drawing_is():
     far = Object(9, "line", shapes=[Line([(1e6, 0), (1e6, 1)], PEN)])
     assert around(Drawing("", [*items, far], "in")) == (0, 0, 50.8, 25.4)
     assert around(Drawing("", [], "in")) == (0, 0, 0, 0)
+
+
+def test_a_text_with_several_lines_can_stay():
+    text = Text((10, 10), "one\ntwo", "", 2, 1, line_spacing=1.5)
+    drawing = Drawing("", [Object(1, "text", 1, shapes=[text])], "mm", layers={1: Layer(1, Colour(1))})
+    (kept,) = simplify(drawing, replace(SOME, line_spacing=1.5)).objects
+    assert kept.shapes[0].text == "one\ntwo"
+    # These lines would be somewhere else.
+    assert len(simplify(drawing, replace(SOME, line_spacing=2)).objects) == 2
+
+
+def test_a_sheet_with_one_view_of_everything():
+    drawing = Drawing("", [], "m", layers={1: Layer(1, Colour(1))}, sheet=Sheet("", (17, 11), "in"))
+    assert at_real_size(drawing) is drawing
+    drawing.views = {1: View(scale=50)}
+    plain = at_real_size(drawing)
+    assert (plain.sheet, plain.views, plain.layers[1].scale) == (None, {}, 50)
+    # A view that only shows some of it, or that isn't the only one, needs the sheet.
+    for views in ({1: View(scale=50, size=(1, 1))}, {1: View(scale=50), 2: View(scale=20)}):
+        drawing.views = views
+        assert at_real_size(drawing) is drawing
