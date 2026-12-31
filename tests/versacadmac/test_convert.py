@@ -193,6 +193,14 @@ def test_only_its_own_files():
         assert versacadmac.accepts(path.read_bytes()[:16])
 
 
+def test_only_the_start_of_a_file():
+    data = (FINE / "symbol.vcad.macbin").read_bytes()
+    for size in (0, 1, 2, 7, 16, 60, 128, 140, 200, 300):
+        for start in (data[:size], data[128 : 128 + size]):
+            with pytest.raises(oldcad.FormatError):
+                versacadmac.read(start)
+
+
 def test_damaged_files():
     random.seed(1)
     for name in ("everything", "symbol-two-kinds", "library", "text-40chars"):

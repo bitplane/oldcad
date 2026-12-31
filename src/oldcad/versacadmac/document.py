@@ -126,6 +126,8 @@ class Document:
         if not accepts(content):
             raise FormatError("Not a VersaCAD drawing")
         file = MacFile.parse(content, MAC_TYPES)
+        if not _starts_right(file.data):
+            raise FormatError("There's too little of the file")
         document = cls(file, b"")
         try:
             document._read(file.data)
@@ -253,7 +255,7 @@ def accepts(content):
     """Whether it could be one. Nothing in it says VersaCAD, so it's told by the codes of its first records."""
     if is_wrapped(content, MAC_TYPES):
         return content[69:73] == MAC_CREATOR and _starts_right(MacFile.parse(content, MAC_TYPES).data)
-    if 2 < len(content) <= PREFIX and content[0] == 0 and 0 < content[1] < 64:
+    if len(content) == PREFIX and content[0] == 0 and 0 < content[1] < 64:
         name = content[2 : 2 + content[1]]  # there's only the start of a wrapper so far
         if min(name) >= 32:
             return True
