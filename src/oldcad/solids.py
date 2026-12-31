@@ -20,6 +20,7 @@ class Mesh(Shape):
     pen: Pen | None = field(default_factory=Pen)
     fill: Fill | None = None  # without one, you can see through it
     smooth: float = 0  # the pen leaves out a side where two faces turn by less than this
+    hidden: list = field(default_factory=list)  # for each face, whether the pen leaves out each of its sides
 
     def _along(self):
         """The way that the faces on each side of every edge look."""
@@ -32,6 +33,8 @@ class Mesh(Shape):
 
     def sides(self):
         """For each face, whether the pen draws each of its sides."""
+        if self.hidden:
+            return [[not left_out for left_out in face] for face in self.hidden]
         if not self.smooth:
             return [[True] * len(face) for face in self.faces]
         sharp = {edge: _turn(normals) >= self.smooth for edge, normals in self._along().items()}
@@ -44,11 +47,14 @@ class Mesh(Shape):
     def edges(self):
         """Each side of a face once, as two points, apart from seams in something flat."""
         seam = min(self.smooth, SEAM)
-        return [
-            [self.points[a], self.points[b]]
-            for (a, b), normals in self._along().items()
-            if not seam or _turn(normals) >= seam
-        ]
+        shown = {edge: not seam or _turn(normals) >= seam for edge, normals in self._along().items()}
+        if self.hidden:
+            # Two faces can share a side that only one of them leaves out.
+            shown = dict.fromkeys(shown, False)
+            for face, sides in zip(self.faces, self.sides(), strict=True):
+                for a, b, side in zip(face, [*face[1:], face[0]], sides, strict=True):
+                    shown[min(a, b), max(a, b)] |= side
+        return [[self.points[a], self.points[b]] for (a, b), seen in shown.items() if seen]
 
 
 def _turn(normals):
@@ -162,7 +168,9 @@ def mirrored(mesh, point, normal):
         away = 2 * sum((a - b) * c for a, b, c in zip(corner, point, normal, strict=True)) / size
         points.append(tuple(a - away * c for a, c in zip(corner, normal, strict=True)))
     # Its faces go round the other way, to still be seen from outside.
-    return Mesh(points, [face[::-1] for face in mesh.faces], mesh.pen, mesh.fill, mesh.smooth, layer=mesh.layer)
+    hidden = [[*sides[-2::-1], sides[-1]] for sides in mesh.hidden]
+    faces = [face[::-1] for face in mesh.faces]
+    return Mesh(points, faces, mesh.pen, mesh.fill, mesh.smooth, hidden, layer=mesh.layer)
 
 
 @curves._moved.register

@@ -58,3 +58,14 @@ def test_the_order_of_many_faces():
         Piece([(0, 0, z / 50), (1, 0, z / 50), (0, 1, z / 50)], [True] * 3, z) for z in sorted(range(50), key=str)
     ]
     assert [piece.look for piece in back_to_front(pieces)] == list(range(50))
+
+
+def test_sides_that_are_left_out():
+    points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+    mesh = solids.Mesh(points, [[0, 1, 2], [0, 2, 3]], hidden=[[False, False, True], [True, False, True]])
+    assert mesh.edges == [[(0, 0, 0), (1, 0, 0)], [(1, 0, 0), (1, 1, 0)], [(1, 1, 0), (0, 1, 0)]]
+    # The same faces keep the same sides in a mirror.
+    other = solids.mirrored(mesh, (0, 0, 0), (1, 0, 0))
+    assert {frozenset((-x + 0.0, y) for x, y, _ in edge) for edge in other.edges} == {
+        frozenset((x, y) for x, y, _ in edge) for edge in mesh.edges
+    }

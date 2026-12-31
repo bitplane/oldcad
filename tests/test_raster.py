@@ -207,6 +207,13 @@ def test_underlined_text():
     assert raster.frame(drawing(text)).box[1] < raster.frame(drawing(replace(text, underlined=False))).box[1]
 
 
+def test_something_flat_from_the_side():
+    """The way that it's turned counts, though nothing in it has any height."""
+    turn = Place(y=(0, 0.5, 0.5), z=(0, -0.5, 0.5))
+    found = raster.frame(drawing(Line([(0, 0), (10, 0), (10, 10)], Pen()), views={1: View(turn=turn)}))
+    assert found.solid
+
+
 def test_a_line_that_is_meant_to_be_faint():
     picture, _ = raster.draw(drawing(Line([(0, 0), (100, 0)], Pen(0.5))), dpi=72)
     solid, _ = raster.draw(drawing(Line([(0, 0), (100, 0)], Pen())), dpi=72)

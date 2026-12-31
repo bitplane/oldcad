@@ -120,6 +120,7 @@ class View:
     ratio: float = 1  # the scale as it's written
     open: bool = True
     turn: Place | None = None  # how the model is turned to face you, if it's not from above
+    same_as: int | None = None  # another view, if this is one more window on what's in that
 
 
 @dataclass
@@ -203,7 +204,7 @@ class Drawing:
 
     def walk(self, hidden=False):
         """Every shape that there is to see, in the order to draw them. Or that there could be, with the hidden ones."""
-        seen = self._walk(hidden)
+        seen = self._walks(hidden)
         if self.layer_order or self.colour_order:
             layers = {number: place for place, number in enumerate(self.layer_order)}
             colours = {number: place for place, number in enumerate(self.colour_order)}
@@ -219,7 +220,15 @@ class Drawing:
             seen = sorted(seen, key=height)
         return seen
 
-    def _walk(self, hidden):
+    def _walks(self, hidden):
+        """Each view in turn, as some show the same objects as another."""
+        yield from self._walk(hidden)
+        for number, view in self.views.items():
+            if view.same_as is not None:
+                yield from self._walk(hidden, number)
+
+    def _walk(self, hidden, window=None):
+        """Every shape, or only the ones that a window shows because another view has them."""
         known = {item.id: item for item in self.everything()}
         left = [(item, None, None, None, None, BY_LAYER, 0) for item in reversed(self.objects)]
         count = 0
@@ -227,6 +236,13 @@ class Drawing:
             item, outer, layer, view, scale, colour, deep = left.pop()
             layer = layer if item.layer is None else item.layer
             view = view if item.view is None else item.view
+            if window is not None:
+                if view != self.views[window].same_as and view != window:
+                    left += [
+                        (child, outer, layer, view, scale, colour, deep) for child in item.children if view is None
+                    ]
+                    continue
+                view = window
             shown = view is None or view in self.views and self.views[view].open
             if not hidden and not (item.visible and shown):
                 continue
