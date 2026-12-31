@@ -1,5 +1,7 @@
 # Using 3D Landscape 1.0 (Books That Work, Windows 3.1, 1994)
 
+[![A yard with a shade tree](pictures/landscape-3d-btw.png)](https://youtu.be/dQSL9_KIDQ4)
+
 3D Landscape is a garden and yard design program published by Books That Work. It has two halves:
 
 - the **Landscape Designer**, where you draw your yard from above, plant it from a library of 437

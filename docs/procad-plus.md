@@ -1,5 +1,7 @@
 # Using ProCAD+ 1.08 evaluation copy (RISC OS)
 
+[![A ball diamond](pictures/procad-plus.png)](https://youtu.be/GtanMRjYFm8)
+
 ProCAD+ is a 2D drawing and drafting program for Acorn and other RISC OS computers, written by David Snell. It grew out of ProCAD, by the same author, first sold by Minerva Software. Its manual also mentions a Windows version, wProCAD+. This page covers version 1.08 as given out in the free evaluation archive `CADeval.arc` from the author's site (www.dsnell.co.uk).
 
 There's a [film of drawing a ball diamond](https://youtu.be/GtanMRjYFm8) in it.

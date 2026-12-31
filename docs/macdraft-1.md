@@ -1,5 +1,7 @@
 # Using MacDraft 1.2b (Macintosh, 1987)
 
+[![A covered wagon for a parade](pictures/macdraft-1.png)](https://youtu.be/qDjBoF5uTb4)
+
 MacDraft is a two-dimensional drafting program for the Macintosh by Innovative Data Design, Inc.
 ("Version 1.2b", "© Copyright 1986,1987 by I.D.D."). It draws to scale, in feet and inches or
 metric, puts lengths on dimension lines, and has rotation, grouping, locking, alignment and several

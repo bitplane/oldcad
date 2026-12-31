@@ -1,5 +1,7 @@
 # Using Design Your Own Home: Architecture 2.5 (Apple IIGS, 1989)
 
+[![The plan of a room for a hired man](pictures/design-your-own-home-architecture.png)](https://youtu.be/ecroBs09xxA)
+
 Design Your Own Home: Architecture is a floor-plan and house-design drawing program for the Apple IIGS, written by
 Rodger Smith and published by Abracadata, Ltd. (Eugene, Oregon); the program gives its version as 2.5, (C) 1989.
 It draws to scale in feet and inches or in metric units, has ready-made symbols for doors, windows, stairs, bathroom

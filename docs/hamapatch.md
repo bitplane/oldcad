@@ -1,5 +1,7 @@
 # Using hamaPatch 2.9 (Windows, 2002)
 
+[![A mortar and pestle](pictures/hamapatch.png)](https://youtu.be/pF1C4cDZIC4)
+
 hamaPatch is a freeware 3D modeller from Japan. You draw smooth spline curves
 through control points; where curves enclose an area they form a patch
 surface. You can give objects materials, add lights, and export the scene to

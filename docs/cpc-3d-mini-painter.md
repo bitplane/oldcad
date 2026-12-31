@@ -1,5 +1,7 @@
 # Using 3D Mini-Painter (Amstrad CPC BASIC, 1988/89): wire-frame solids from a profile
 
+[![A sand glass as a wire frame](pictures/cpc-3d-mini-painter.png)](https://youtu.be/BDx2CEqu6Qc)
+
 3D Mini-Painter is by **Volker Nordhoff**, a type-in listing in the German magazine **CPC Amstrad International** (1988/1989). You draw one side of an outline as points; it turns the outline round a vertical axis into a solid with 3 to 8 sides or a round one, and draws it as a wire frame. Figures can be saved as number files and the picture as a screen dump. All texts are German, written without umlauts.
 
 There's a [film of drawing a pulpit sand glass](https://youtu.be/BDx2CEqu6Qc) in it.

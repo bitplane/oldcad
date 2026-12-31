@@ -1,5 +1,7 @@
 # Using AutoSketch 2.0 (Acorn Archimedes, 1989)
 
+[![A compass rose](pictures/autosketch-acorn.png)](https://youtu.be/cehmiEGtJN4)
+
 AutoSketch 2.0 is Autodesk's small 2D drafting program, in its version for the Acorn Archimedes. It draws lines, arcs, circles, curves, boxes, polygons, filled areas and text, edits them, dimensions them, keeps them on 10 layers, reads and writes DXF, and plots. Its own `Information` box gives: release 2.0, 3 April 1989; by Ben Halpern, Kern Sibbald and John Walker; Archimedes conversion by David Thompson and Mike Somekh.
 
 It is not a desktop (window) program. It takes over the whole screen, has its own menu line and dialog boxes, and returns to the command line when you quit.

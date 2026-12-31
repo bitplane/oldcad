@@ -1,5 +1,7 @@
 # Using MiniCAD+ 1.0 (Macintosh, 1988)
 
+[![A mill water wheel](pictures/minicad-mac-1.png)](https://youtu.be/AaHJCDPu76Q)
+
 MiniCAD+ is a 2D drafting program with simple 3D, spreadsheets and its own Pascal-like macro language, for the Apple Macintosh. It was made by **Diehl Graphsoft, Inc.** of Ellicott City, Maryland, and published under the Graphsoft name. It is an early member of the family that later became VectorWorks. The version described here calls itself **1.0V1, 2 November 1988** (About box: "Version: 1.0"). The program's menus and splash screen spell it "MiniCad+".
 
 There's a [film of drawing a mill water wheel](https://youtu.be/AaHJCDPu76Q) in it.

@@ -1,5 +1,7 @@
 # Using Home Designer 2.4 (Commodore 128, 1987)
 
+[![A privy with a crescent moon](pictures/home-designer-c128.png)](https://youtu.be/EcF6-kMwRMk)
+
 Home Designer is a 2D drafting program for the Commodore 128 in 40-column mode, by James R. Kendall, copyright 1987, supplied by BRIWALL (P.O. Box 129, Kutztown, Pennsylvania). You type commands at a `#` prompt or point at them in a menu, and place points with a crosshair. Drawings are measured in feet, at a scale of .25" = 1'.
 
 The disk also holds a supplement to the printed manual (revision D). Run `READ.ME` to show or print it.

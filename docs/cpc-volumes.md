@@ -1,5 +1,7 @@
 # Using Volumes (Amstrad CPC 464, Science & Vie Micro BASIC listing, 1986)
 
+[![A ninepin](pictures/cpc-volumes.png)](https://youtu.be/yENIOqxKckA)
+
 Volumes, by Hervé Masson, is a short French BASIC program printed in the magazine *Science & Vie Micro* (SVM), issue 9/86. You draw half the outline of an object, it spins the outline round a vertical axis, and it paints the result as a shaded solid with hidden surfaces removed: vases, glasses, rings, tubes. (Magazine and issue: CPCWiki. Author: CPC-POWER, entry 6224.)
 
 It saves a **picture** of the screen. It does **not** save the object: write down your points if you want to make it again.

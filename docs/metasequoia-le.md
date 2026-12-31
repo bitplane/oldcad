@@ -1,5 +1,7 @@
 # Using Metasequoia LE 2.1a (Windows, 2003)
 
+[![A wooden owl](pictures/metasequoia-le.png)](https://youtu.be/C7rdgRtJnX8)
+
 Metasequoia (メタセコイア) is a Japanese polygon modeller: you build 3D shapes
 out of points, lines and three- or four-cornered faces, colour them, and save
 or export them. **LE** ("limited edition") 2.1a, shown as "MetasequoiaLE

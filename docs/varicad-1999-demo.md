@@ -1,5 +1,7 @@
 # Using VariCAD Demo 7.0-1.6 (Windows, Czech, 1999)
 
+[![A clothesline pulley](pictures/varicad-1999-demo.png)](https://youtu.be/wwSkHIsJkWs)
+
 VariCAD is a mechanical engineering CAD program by **VariCAD s.r.o. of Liberec, Czech Republic**. This demo, from the
 April 1999 cover CD of the Czech magazine Chip, has a Czech interface and holds the whole program: 2D drafting,
 dimensioning, a library of standard machine parts, engineering calculations, 3D solid modelling and a way to turn

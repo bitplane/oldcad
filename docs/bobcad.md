@@ -1,5 +1,7 @@
 # Using BobCAD-CAM V16.0 demo (16-bit Windows 3.1 / Windows 95, 1997)
 
+[![A serving board shaped like a fish](pictures/bobcad.png)](https://youtu.be/W9mtV9MnoDQ)
+
 BobCAD-CAM is a small CAD and CAM program: you draw a part as points, lines and arcs (with some 3-D), and it writes the
 G-code for a CNC machine from the drawing. It has no tool library or material settings in the sense of later CAM
 programs: the code follows the drawn geometry, and its format is set in a "Setup" box. The version described here is

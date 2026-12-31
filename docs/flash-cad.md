@@ -1,5 +1,7 @@
 # Using FLASH! CAD 1.8 (DOS, 1994)
 
+[![A birthday cake as a wire frame](pictures/flash-cad.png)](https://youtu.be/saxHftWGixc)
+
 FLASH! is a 2D, 3D and animation CAD program for DOS from DIGITARCH U.S.A. of Thousand Oaks,
 California (the menu screen also says "DIGITARCH Roma"). Its files are dated April 1994 and carry
 "Copyright (c) 1978-1994". The read-me says it was prepared by Fardad Farhat, with thanks to Daniele

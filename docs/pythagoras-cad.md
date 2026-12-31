@@ -1,5 +1,7 @@
 # Using Pythagoras 10.21 (ADW Software, Spanish demo for Windows, 2004)
 
+[![The contours of a washed-out bank](pictures/pythagoras-cad.png)](https://youtu.be/5KF-a1R_s_U)
+
 Pythagoras is a surveying and civil-engineering CAD program: it brings in surveyed points, draws plans, computes traverses, resections and coordinate transformations, builds terrain models with contours and volumes, and cuts profiles and cross sections. It was made by ADW Software of Vosselaar, Belgium. This guide is for the Spanish demo, **V 10.21** (licence line `Codigo: DEMO VERSION`, program file dated 15 November 2004; installer `Pyt10Demo_ESP.exe`).
 
 The demo installs **no help file and no manual**. Menu and button names are given exactly as they appear, spelling mistakes included, with the English meaning in brackets.

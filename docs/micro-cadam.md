@@ -1,5 +1,7 @@
 # Using Micro CADAM Cornerstone 1.3C (DOS, 1993)
 
+[![A gingerbread man](pictures/micro-cadam.png)](https://youtu.be/IFcA35Kws2k)
+
 Micro CADAM is a two-dimensional drafting program that began at Lockheed in the 1960s as CADAM. This PC
 version, **Cornerstone 1.3C**, was published in 1993 by Altium (formerly CADAM Inc.), an IBM company.
 The edition described here is the maker's **Free Demonstration** version. Its title screen reads

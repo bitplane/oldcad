@@ -1,5 +1,7 @@
 # Using Vector 1.55 demo (4Mation, Acorn Archimedes and Risc PC, RISC OS, 1999)
 
+[![A drum head with a sunflower](pictures/vector-riscos.png)](https://youtu.be/sii3M3Az_us)
+
 Vector is a vector drawing program for Acorn computers, written by Jonathan Marten for 4Mation (Barnstaple, Devon). The start picture reads "Copyright © 4Mation 1992-1999". This guide covers the 1.55 demonstration copy. A short section at the end covers the earlier demonstration copy, `!VectDemo`.
 
 There's a [film of drawing a sunflower drum head](https://youtu.be/sii3M3Az_us) in it.

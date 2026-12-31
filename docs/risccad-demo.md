@@ -1,5 +1,7 @@
 # Using RiscCAD Professional 8f Demo (Acorn RISC OS, 2005)
 
+[![A nine men's morris board](pictures/risccad-demo.png)](https://youtu.be/v9BYJH_LTU4)
+
 RiscCAD is a 2D drafting program for Acorn RISC OS computers by David K Buck (© 1990-2005). This guide is for the
 demonstration copy, version "8f Demo", dated 3rd March 2005.
 

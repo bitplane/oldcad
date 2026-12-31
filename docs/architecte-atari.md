@@ -1,5 +1,7 @@
 # Using L'Architecte (ARCOS) (Atari ST, 1987)
 
+[![The plan of a voting booth](pictures/architecte-atari.png)](https://youtu.be/Ec6TPkCTHRY)
+
 L'Architecte, whose files and manual call it **ARCOS**, is an architectural CAD program for the Atari ST with a monochrome
 screen. **It is in French**: menus, questions, messages and its manual. This guide gives each word as the program shows it,
 with an English translation. You draw floor plans in millimetres; each element also has a bottom and a top height, so the

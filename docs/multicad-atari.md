@@ -1,5 +1,7 @@
 # Using MultiCAD 1.30 (Atari ST, 1995)
 
+[![A checkerboard for a feed store](pictures/multicad-atari.png)](https://youtu.be/zC20DJAwm5s)
+
 MultiCAD is a 2D drawing and drafting program for the Atari ST by James H. (Jim) Taylor, dated 1993, 1994 and 1995 in its About box and written with HiSoft Lattice C5. This guide covers the freely distributable "public domain" version 1.30, which stops you at 5000 bytes of drawing data (see [The 5k limit](#the-5k-limit)).
 
 The disk carries a manual, `MANUAL.DOC`, which describes version 1.20.

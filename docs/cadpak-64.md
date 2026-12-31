@@ -1,5 +1,7 @@
 # Using CADPAK-64 version 5 (Commodore 64, 1985)
 
+[![A wheel hoe with new braces](pictures/cadpak-64.png)](https://youtu.be/7S2CddnMAF0)
+
 CADPAK-64 is a drawing and design program for the Commodore 64, written by Roy Wainwright (the menu reads
 `(c)1985 rc wainwright`) and published by Abacus Software. A drawing is one hires screen, 320 x 200 dots, that you
 work on in inches, centimetres or units of your own, and print. It draws lines, boxes, circles, ellipses and arcs,

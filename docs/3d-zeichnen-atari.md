@@ -1,5 +1,7 @@
 # Using 3D-Zeichnen (Atari ST, GFA BASIC, 1986), a perspective drawing program
 
+[![A boathouse, two marks and a dock seen from a boat](pictures/3d-zeichnen-atari.png)](https://youtu.be/xCqwK09AI3s)
+
 3D-Zeichnen (also "3 D Zeichnungs Programm") was written by Louis Vincent of Schiltigheim, France. Its manual, `ZEICHNEN.DOC`, is dated 22 November 1986. The menus and messages are in German. You enter the corners of lines as points in three dimensions, and the program shows them in three flat views and in a perspective that you look at from any position.
 
 A drawing is made only of straight lines. There are no circles, curves, text or dimensions, no units, no undo beyond removing the last point, and no export to other programs' formats. Its files are plain text.

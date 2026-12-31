@@ -1,5 +1,7 @@
 # Using RiscCAD 8.01 (Acorn RISC OS, 2001)
 
+[![A toy passenger coach](pictures/risccad-8.png)](https://youtu.be/Zh_w8mYHGLU)
+
 RiscCAD is a 2D drafting program for Acorn RISC OS computers, written by David K Buck and published on CD by APDL and
 ProAction. This guide is for the full version 8.01: installing it, drawing, saving, symbols and templates, printing,
 plotting, conversion to and from DXF and Draw files, and settings. The program's title line reads "RiscCAD © 1990-2000

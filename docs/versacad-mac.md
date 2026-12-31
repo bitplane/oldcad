@@ -1,5 +1,7 @@
 # Using VersaCAD 2.1 (Macintosh, 1989)
 
+[![A snowshoe](pictures/versacad-mac.png)](https://youtu.be/Z5MmOj0DG8U)
+
 This copy is the **German edition**: the splash screen reads "VERSACAD Macintosh EDITION, Version 2.1 D, Copyright © 1988,
 1989 Versacad Corp." Its menus, dialogs, prompts and messages are German (a few words, the Apple menu's help and the
 companion VersaLINK are English). This guide gives each German word as it stands, with an English translation, so that it

@@ -1,5 +1,7 @@
 # Using Animasia 3-D 1.1b1 (Apple IIGS, 1998)
 
+[![The pendulum of a kitchen clock](pictures/animasia-3d.png)](https://youtu.be/rI1tgrIv0cg)
+
 Animasia 3-D is a 3D modelling and keyframe animation program for the Apple IIGS by Michael "Mad Dog" Lutynski. You build solid and line objects, light them, view them through cameras, move them over time and save the result as a playable animation. Version 1.0 came out in early 1995; 1.1b1, described here, is the 1998 shareware release (its splash screen still says 1.0).
 
 The author's shareware note (4 December 1998) calls it complete and not crippled, at $10 instead of the earlier $99.

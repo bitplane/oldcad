@@ -1,5 +1,7 @@
 # Using Hi Res Architectural Design (Apple II, 1982)
 
+[![A pool table in a back room](pictures/hi-res-architectural-design.png)](https://youtu.be/rzDG3121qFg)
+
 Hi Res Architectural Design, by Don Fudge and published by Avant-Garde Creations (Eugene, Oregon), draws house floor plans on the Apple II hi-res screen. You move a cursor with the two game paddles, draw walls with single keys, stamp doors, baths, stairs and other ready-made shapes, add lettering and save the screen to disk. The screen shows lengths in feet (or inches, or metres) as you draw. It is written in Applesoft BASIC and runs under DOS 3.3.
 
 It is a picture editor, not an object editor: once something is drawn it is only dots on the 280 by 192 screen. Nothing can be selected or moved, and there is no undo. You correct a mistake by drawing black over it.

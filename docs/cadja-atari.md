@@ -1,5 +1,7 @@
 # Using CADja 1.2 Demo (Atari ST CAD, 1989)
 
+[![A hinge for a hayloft door](pictures/cadja-atari.png)](https://youtu.be/B7GjMRcI9Ww)
+
 CADja 1.2 is a German 2D drafting program for the Atari ST with a black-and-white monitor. It was published by
 Computer Technik Kieckbusch (Vielbach); its about box says `(c)1989 Michael Rauch`. This guide describes the
 free demo (`Demoversion`), program file `CADJA_D.PRG`. Screen texts are German and are quoted as shown.

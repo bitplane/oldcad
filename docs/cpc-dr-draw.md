@@ -1,5 +1,7 @@
 # Using DR Draw 1.0.1 (Amstrad CPC 6128, CP/M Plus, 1985)
 
+[![A crop rotation chart](pictures/cpc-dr-draw.png)](https://youtu.be/c8gI34LfVTQ)
+
 DR Draw is Digital Research's drawing program for diagrams, plans and charts (copyright 1984; the CPC version 1.0.1 is dated 11 November 1985 inside the program). Menu words, prompts and messages quoted here are the program's own (several are read from its message files `DRMSG40.TXT` and `DRMSG80.TXT`); what Zoom Out, Pan, Layout, Redraw, Plotter and the two screen outputs do is taken from those names.
 
 A picture is made of separate objects (lines, filled shapes, circles, arcs, text, markers, bars) that you can select, move, copy, restyle and delete. It draws through GSX, Digital Research's graphics layer, so it needs driver files as well as the program. Pictures are saved as `.PIX` files.

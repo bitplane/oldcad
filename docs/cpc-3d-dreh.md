@@ -1,5 +1,7 @@
 # Using 3D-Dreh (Amstrad CPC BASIC, 1986): wire-frame figures turned from a profile
 
+[![A bird feeder as a wire frame](pictures/cpc-3d-dreh.png)](https://youtu.be/65uhObTyE7c)
+
 3D-Dreh ("3-D-DREH-FIGUREN", *3D turned figures*) is by **Frank Müller** (the listing says "VON FRANK MUELLER") and was printed as a type-in listing in a special issue (*Sonderheft*) of the German magazine **Happy Computer**. You give it one half of an outline, as a chain of points. It turns that chain round the vertical axis in six steps and draws the result as a wire frame, from any three angles. All its texts are German and are written without umlauts.
 
 There's a [film of drawing a bird feeder](https://youtu.be/65uhObTyE7c) in it.
