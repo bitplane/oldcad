@@ -435,6 +435,24 @@ def test_colours_of_layers_and_hatches():
     assert {(type(one), one.pen.colour) for one in lines} == {(Line, red)}
 
 
+@pytest.mark.parametrize("angle", [math.pi / 2, math.pi, -math.pi, 1.5 * math.pi, 2.5 * math.pi, -math.pi / 2])
+def test_upright_text(angle):
+    """The program garbles text that's a quarter turn anticlockwise or upside down, unless it's a little off."""
+    found, notes = written(new(Text((4, 5), "1500 MM", "Geneva 14", 0.15, 0.1, angle=angle, pen=PEN)))
+    (item,) = found.objects
+    size = item.source.turn[0]
+    assert abs(size) <= math.pi - 0.0004
+    assert abs(size + math.pi / 2) > 0.0004
+    assert math.remainder(item.shapes[0].angle - angle, math.tau) == pytest.approx(0, abs=0.0006)
+    assert bool(notes) == (abs(math.remainder(angle + math.pi / 2, math.tau)) > 0.1)
+
+
+def test_text_has_the_colour_of_its_layer():
+    drawing = new(Text((4, 5), "Red", "Geneva 14", 0.15, 0.1, pen=Pen(colour=Colour(by="layer"))))
+    drawing.layers[1] = Layer(1, Colour(2, (0xDD, 8, 6)), "Red")
+    assert written(drawing)[0].objects[0].shapes[0].pen.colour.rgb == (0xDD, 8, 6)
+
+
 def test_dashes_can_have_any_length():
     dashes = [(0.5, 0.25), (1, 0.1, 0.3, 0.1, 0.05, 0.1)]
     found, notes = written(new(*(Line([(1, 1), (7, 1)], Pen(colour=BLACK, dashes=sizes)) for sizes in dashes)))

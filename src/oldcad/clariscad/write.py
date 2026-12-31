@@ -21,6 +21,7 @@ from oldcad.simplify import DOT, Limits, simplify
 
 MOST_DASHES = 6  # and gaps, in a line
 LEAST_DASH = 0.5  # points
+LEAN = 0.0005  # radians
 FURTHEST = 32000  # points, for a 16.16 number
 SMALLEST = 0.001  # points across, for a curve
 MARGIN = 36  # points around a drawing whose place on the paper isn't known
@@ -435,7 +436,8 @@ class _Builder:
         face = sum(bit for bit, word in tables.FACES.items() if word in words)
         face |= 2 * bool(shape.slant) | 4 * shape.underlined
         high, ascent = round(size * 4 / 3), size
-        colour = [level * 257 for level in shape.pen.colour.rgb or (0, 0, 0)]
+        ink = self.layer_colour if shape.pen.colour.by else shape.pen.colour
+        colour = [level * 257 for level in ink.rgb or (0, 0, 0)]
         row = struct.pack(">HhhHBBHHHH", 1, high, ascent, font, face, 0, size, *colour)
         style = self.row(raw.STYLES, row) - 1
         x, y = self.at(shape.position)
@@ -458,7 +460,12 @@ class _Builder:
         nothing = 0, 0, 0, 0
         if not shape.angle:
             return [self.record(raw.TEXT, flat, nothing, 0, 0, chunk, text)]
-        angle = -shape.angle
+        # The program doesn't show text past half a turn, and garbles it at exactly these angles.
+        angle = math.remainder(-shape.angle, math.tau)
+        for bad in (-math.pi / 2, -math.pi, math.pi):
+            if abs(angle - bad) < LEAN:
+                angle = bad + (LEAN if bad < 0 else -LEAN)
+                self.new.note("A text leans by a thirtieth of a degree, as the program garbles it otherwise")
         x += across
         middle = (flat[0] + flat[2]) / 2, (flat[1] + flat[3]) / 2
         # It turns about where it starts, and not its middle.
