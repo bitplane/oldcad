@@ -26,6 +26,7 @@ CLOSED, TOOL, KIND, SPACE, FLAGS, TEXT, POINT_KIND, TEXT_BITS = 0x0A, 0x0B, 0x0C
 DATA, POINT, BOX, OPEN, CLOSE, NUMBER, ALIGN, FONT, REFERENCE = 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1B
 MODE, SLANT, FILL_BITS, FILL_X, FILL_Y, LONG_TEXT, SCALE = 0x20, 0x21, 0x22, 0x23, 0x24, 0x28, 0x2C
 END = 0xFF
+TEXTS = {TEXT: LONG_TEXT, LONG_TEXT: TEXT}  # only one of them is in force
 # In the tables they mean something else.
 NAME, VALUE = 1, 2
 VISIBLE, LOCKED, FROZEN, LAYER_COLOUR, LAYER_STYLE, ORDER = 2, 3, 4, 5, 6, 7
@@ -273,6 +274,8 @@ class Writer:
             elif key in look and state.get(key) != look[key]:
                 self.property(key, *look[key])
                 state[key] = look[key]
+                if key in TEXTS:
+                    state.pop(TEXTS[key], None)
             elif key == TOOL and key not in look:
                 state.pop(key, None)
 
@@ -466,6 +469,8 @@ class _State:
             if self.used:
                 self.look, self.used = dict(self.look), False
             self.look[key] = kind, value
+            if key in TEXTS:
+                self.look.pop(TEXTS[key], None)
 
     def item(self):
         """A new item, which shares the look with the one before if that hasn't changed."""
@@ -477,3 +482,32 @@ class _State:
             if tool == TEXT_TOOL and kind != LETTERS or tool == INTERNAL and not inner:
                 self.look = {key: value for key, value in self.look.items() if key != TOOL}
         return Item(self.look, number)
+
+
+# Types of the values that a tool keeps, and what they're packed as.
+VARIANTS = {5: "d", 2: "h", 0x0B: "h", 0x12: "H", 3: "i", 0x13: "I", 4: "f"}
+VARIANT_TEXT = 8
+
+
+def tool_values(data):
+    """What a tool has kept about an object, by number."""
+    found = {}
+    if len(data) < 8:
+        return found
+    [count] = struct.unpack_from("<I", data, 4)
+    place = 8
+    while count and place + 12 <= len(data):
+        # The number, where the rest is, and the type of the value that's after it.
+        number, at, kind = struct.unpack_from("<III", data, place)
+        place, count = place + 12, count - 1
+        if at != place - 4:
+            break
+        letters = "I" if kind == VARIANT_TEXT else VARIANTS.get(kind)
+        if not letters or place + struct.calcsize(letters) > len(data):
+            break
+        [value] = struct.unpack_from("<" + letters, data, place)
+        place += struct.calcsize(letters)
+        if kind == VARIANT_TEXT:
+            value, place = data[place : place + value], place + value
+        found[number] = value
+    return found

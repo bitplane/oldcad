@@ -20,6 +20,7 @@ from oldcad import (
     risccad,
     svg,
     tigercad,
+    turbocad,
     versacadmac,
     xcad,
 )
@@ -37,6 +38,7 @@ FORMATS = (
     autosketch,
     felixcad,
     tigercad,
+    turbocad,
     risccad,
     microcadam,
     drafix,
