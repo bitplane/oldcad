@@ -12,7 +12,7 @@ from oldcad.autosketch2 import document as raw
 from oldcad.autosketch2.convert import DEGREE, Style, convert, open_knots
 from oldcad.autosketch2.document import Document, Record, sealed
 from oldcad.dxf.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, written
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Text
+from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Pen, Text
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 
 LONGEST_TEXT = 255  # letters
@@ -28,10 +28,17 @@ WHITE = (255, 255, 255)
 # There's no white or grey, so what's nearest to one of these is black, or isn't there if it's the paper.
 GREYS = (WHITE, (223, 223, 223), (191, 191, 191), (159, 159, 159), (127, 127, 127), (95, 95, 95), (63, 63, 63))
 
+PALE = range(len(tables.COLOURS) + 1, len(tables.COLOURS) + 4)  # greys that a filled area is nothing like in black
+
 
 def _keeps(thing):
     if isinstance(thing, Dimension):
-        if not isinstance(thing.style, Style) or not math.isfinite(thing.style.height) or thing.style.height <= 0:
+        if (
+            thing.pen.width
+            or not isinstance(thing.style, Style)
+            or not math.isfinite(thing.style.height)
+            or thing.style.height <= 0
+        ):
             return False
         ends = [thing.points[0], thing.points[-2]] if thing.kind != "angle" else [(0, 0), (1, 1)]
         return len(_dimension_text(thing)) <= dimensions.LONGEST and ends[0] != ends[1]
@@ -134,7 +141,8 @@ def _as_ours(shape, text):
         kind, points = "angle", [centre, far[1], centre, far[0], on]
     else:
         return None
-    return replace(shape, kind=kind, points=points, text=text.text or written(measure), style=style)
+    pen = Pen(colour=shape.pen.colour)
+    return Dimension(kind, points, 0, text.text or written(measure), pen, style, layer=shape.layer)
 
 
 def _dimension_text(shape):
@@ -207,7 +215,7 @@ class _Writer:
         if left < 0 and right <= PAPER[0] / 1000:
             right = 0
         need = max((right - left) / PAPER[0], (top - bottom) / PAPER[1])
-        size = _round_up(need) if need > 1 or 0 < need < 0.1 else 1
+        size = _round_up(need) if need > 1 or 0 < need < 0.3 else 1
         # Whole steps from zero, so that the corner is somewhere round.
         left, bottom = (math.floor(edge / size) * size for edge in (left, bottom))
         across, up = PAPER[0] * size, PAPER[1] * size
@@ -230,6 +238,8 @@ class _Writer:
         for shape in item.shapes:
             layer = item.layer if shape.layer is None else shape.layer
             found += self.shape(shape, layer if layer in self.new.layers else next(iter(self.new.layers)))
+        # The lines round an area go over it. The program saves them in this order too.
+        found.sort(key=lambda record: record.kind != raw.FILL)
         found += [record for child in item.children for record in self.object(child, True)]
         if len(found) < 2 and not (item.kind == "group" and found):
             return [_marked(record, inside) for record in found]
@@ -292,6 +302,8 @@ class _Writer:
         found, pen = [], shape.pen
         if self.is_paper(shape.fill.colour, layer):
             self.new.note("An area that's the colour of the paper doesn't hide what's behind it")
+        elif self.number(shape.fill.colour, layer) in PALE:
+            self.new.note("A pale grey area was left out, as it could only be black")
         else:
             look = self.look(shape.fill.colour, layer)
             for corners in self.corners(shape):
