@@ -19,7 +19,7 @@ from oldcad.microcad import document as raw
 from oldcad.microcad import letters, tables
 from oldcad.microcad.convert import PROGRAM, SLICES, UNDER, UNITS, convert, facing
 from oldcad.microcad.document import Document, Record, View
-from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Place, Text
+from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Pen, Place, Text
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 from oldcad.solids import Mesh
 
@@ -30,6 +30,7 @@ WIDTH, HEIGHT = 560, 450  # dots of the screen that there are between the icons 
 MOST_ZOOM = 3
 ROOM = 1.05  # around a drawing
 FEWEST = 200  # dots across that a drawing can be before the numbers are too coarse
+LEAST = 20  # the same, if every place is at a whole number of them
 USUAL = 1500  # dots across, for a drawing that isn't at its real size
 FURTHEST = 32000  # that a number can be from 0
 DEEPEST = 2000  # dots from the screen. The program goes wrong past 2048
@@ -264,7 +265,7 @@ class _Writer:
         real = [(raw.SIXTEENTHS, 1 / 16), (raw.FEET, 1)] if self.new.unit == "in" else [(raw.TENTHS, 0.1), (raw.OFF, 1)]
         size = max(*around, depth)
         # The bigger dots will do if everything is at a whole number of them.
-        even = (way for way in reversed(real) if _whole(points, way[1]))
+        even = (way for way in reversed(real) if _whole(points, way[1]) and (not size or size >= LEAST * way[1]))
         fine = (way for way in real if size >= FEWEST * way[1])
         found = next((way for way in itertools.chain(even, fine) if fits(way[1])), None)
         if found is None:
@@ -373,7 +374,8 @@ class _Writer:
                 return []
             layers = self.new.layers
             rgb = layers[layer].colour.rgb if layer in layers and self.original.program != PROGRAM else None
-            return [(rgb or self.clearest(), self.record(raw.POINT, place, place)) for place in shape.points[:1]]
+            place = self.screen.put(shape.points[0])
+            return [(rgb or self.clearest(), Record(raw.POINT, start=place, end=place))]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         pen = shape.pen
@@ -392,9 +394,6 @@ class _Writer:
         if isinstance(shape, Line):
             return [(rgb, record) for record in self.line(shape)]
         return [(rgb, record) for record in self.curve(shape)]
-
-    def record(self, kind, a, b, mode=0, part=0):
-        return Record(kind, start=self.screen.put(a), end=self.screen.put(b), mode=mode, slice=part)
 
     def style(self, pen):
         """The mode of the nearest line style."""
@@ -508,9 +507,10 @@ class _Writer:
             self.new.note("A text has the nearest size there is")
         back = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * KNOWN[name].starts(said)[1] * dot
         (x, y), more = shape.position[:2], shape.position[2:]
-        record = self.record(raw.TEXT, (x - back, y + UNDER * dot, *more), (0, 0), raw.LARGE * (name == letters.LARGE))
-        record.end = 0, 0, code + b"\0"
-        return [record]
+        start = self.screen.put((x - back, y + UNDER * dot, *more))
+        # The number that says where the letters are comes later, in their place.
+        end = 0, 0, code + b"\0"
+        return [Record(raw.TEXT, start=start, end=end, mode=raw.LARGE if name == letters.LARGE else 0)]
 
     # Areas.
 
@@ -583,7 +583,7 @@ class _Writer:
     def ruled(self, shape, layer, rgb):
         """Lines all over an area of a shape that the program can't fill."""
         fill, dot = shape.fill, self.screen.dot
-        shape = replace(shape, pen=shape.pen or replace(Line([]).pen, colour=fill.colour))
+        shape = replace(shape, pen=shape.pen or Pen(colour=fill.colour))
         found = self.edges(shape, layer)
         edges = [edge for edge in curves.boundaries(shape, dot / 2) if len(edge) > 2]
         heights = {point[2] if len(point) > 2 else 0 for edge in edges for point in edge}
@@ -643,6 +643,7 @@ def _registers(paper, known):
                 extra.append(raw.new_colour(numbers[rgb], [round(level * 63 / 255) for level in rgb]))
     found = [numbers[paper]]
     lines = [numbers[rgb] for rgb in known] or [usual[255, 255, 255] if paper != (255, 255, 255) else 0]
-    for place in range(1, 16):
+    for place in range(1, 15):
         found.append(lines[min(place.bit_length(), len(lines)) - 1])
-    return bytes(found), extra
+    # The last is for the pointer.
+    return bytes([*found, 63 - found[0]]), extra

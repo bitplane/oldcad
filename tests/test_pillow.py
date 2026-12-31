@@ -72,6 +72,7 @@ SAMPLES = {
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",
     "magnificad": "magnificad",
+    "microcad": "micro-cad",
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",
     "powercadd": "power-cadd",
