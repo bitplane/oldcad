@@ -190,6 +190,23 @@ def test_an_area_with_a_lot_of_corners():
     assert total == near(100 * math.sin(math.tau / 200), rel=1e-4)
 
 
+def test_a_ring_is_cut_up_without_slits():
+    rings = [
+        [(size * math.cos(turn / 90 * math.tau), size * math.sin(turn / 90 * math.tau)) for turn in range(90)]
+        for size in (2, 1)
+    ]
+    after, _ = written(made(Area(rings, Fill(Colour(rgb=(255, 0, 0))))))
+    fills = [record for record in flat(after.records) if record.kind == raw.FILL]
+    total = 0
+    for record in fills:
+        points = record.points(raw.FILL_POINTS, record.data[raw.FILL_COUNT])
+        total += abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1], strict=True))) / 2
+        # Nothing goes across the hole.
+        for a, b in zip(points, points[1:] + points[:1], strict=True):
+            assert math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (0, 0)) > 0.99
+    assert total == near((4 - 1) * 45 * math.sin(math.tau / 90), rel=1e-4)
+
+
 def test_what_a_text_says():
     text = Text((1, 1), "Ø5 ±1° é 50%%", "Other", 0.3, 0.2, underlined=True)
     after, notes = written(made(text))
@@ -210,8 +227,10 @@ def test_a_text_that_ends_somewhere_else():
 
 def test_dimensions():
     """Another program's dimension becomes one of these if it can, and this one's own can be changed."""
-    after, _ = written(oldcad.read(DATA / "risccad-8" / "dim,020"))
-    assert raw.DIMENSION in [record.kind for record in flat(after.records)]
+    original = oldcad.read(DATA / "draftchoice" / "angle.dch")
+    after, _ = written(original)
+    (record,) = [record for record in flat(after.records) if record.kind == raw.DIMENSION]
+    assert record.string(166, 20).endswith("%%d")
     drawing = oldcad.read(FINE / "d_h,de9")
     shape = drawing.objects[0].shapes[0]
     drawing.objects[0].shapes = [Dimension(shape.kind, [(2, 2), (8, 2), (4, 5)], 0, "6.000", shape.pen, shape.style)]
@@ -225,6 +244,16 @@ def test_dimensions():
     assert text.position == near((4.475, 5.15), abs=1e-3)
 
 
+def test_a_dimension_whose_points_mean_something_else():
+    """RiscCAD has the text's place first, so its dimensions stay as the lines and texts that they were drawn with."""
+    after, notes = written(oldcad.read(DATA / "risccad-8" / "dim,020"))
+    assert "A dimension became lines and text" in notes
+    records = list(flat(after.records))
+    assert raw.DIMENSION not in [record.kind for record in records]
+    level = [record.points(38, 2) for record in records if record.kind == raw.LINE]
+    assert any(line == [near((40, 245)), near((80, 245))] for line in level), level
+
+
 def test_colours_on_white_paper():
     greys = [Colour(rgb=(shade,) * 3) for shade in (0, 100, 200, 255)]
     square = [(0, 0), (1, 0), (1, 1), (0, 1)]
@@ -234,6 +263,14 @@ def test_colours_on_white_paper():
     after, notes = written(made(*(Area([square], Fill(colour)) for colour in greys)))
     assert [record.number(raw.COLOUR) for record in after.records] == [7, 7]
     assert "A pale grey area was left out, as it could only be black" in notes
+
+
+def test_the_widths_of_pens():
+    """Lines don't have a width, so one that a pen has isn't kept, and a wider one is an area."""
+    pens = Pen(width=0.35, on_paper=True), Pen(width=5, on_paper=True), Pen(width=0.35)
+    after, notes = written(made(*(Line([(0, 0), (9, 0)], pen) for pen in pens), unit="mm"))
+    assert [record.kind for record in after.records] == [raw.LINE, raw.GROUP, raw.GROUP]
+    assert "A line has the width of the plotter's pen" in notes
 
 
 def test_dashes_have_one_scale():

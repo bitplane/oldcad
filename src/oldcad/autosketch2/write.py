@@ -11,12 +11,13 @@ from oldcad.autosketch2 import dimensions, tables
 from oldcad.autosketch2 import document as raw
 from oldcad.autosketch2.convert import DEGREE, Style, convert, open_knots
 from oldcad.autosketch2.document import Document, Record, sealed
+from oldcad.dxf import triangles
 from oldcad.dxf.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, written
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Pen, Text
+from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 
 LONGEST_TEXT = 255  # letters
-MOST_POINTS = 500  # in a line
+MOST_POINTS = 2000  # in a line
 MOST_CORNERS = 100  # of an area
 MOST_IN_GROUP = 65535
 SEGMENTS = 16  # to draw each part of a curve with
@@ -24,6 +25,7 @@ PAPER = 12, 9  # the size of a new drawing
 TEXT = 0.3  # the height of its letters
 STYLE_SIZE = 0.5  # the scale of its dashes
 SCREEN = 640, 464  # dots that the drawing is shown on
+WIDEST_PEN = 0.7  # millimetres
 WHITE = (255, 255, 255)
 # There's no white or grey, so what's nearest to one of these is black, or isn't there if it's the paper.
 GREYS = (WHITE, (223, 223, 223), (191, 191, 191), (159, 159, 159), (127, 127, 127), (95, 95, 95), (63, 63, 63))
@@ -97,8 +99,31 @@ def write(original):
     placed = at_real_size(original)
     if not placed.sheet:
         placed = replace(placed, objects=[_with_dimensions(item, set(same)) for item in placed.objects])
-    new = simplify(placed, LIMITS, same=same)
+    thinner = replace(
+        placed,
+        objects=[_thinner(item, set(same)) for item in placed.objects],
+        symbols=[_thinner(item, set(same)) for item in placed.symbols],
+    )
+    new = simplify(thinner, LIMITS, same=same)
+    if (thinner.objects, thinner.symbols) != (placed.objects, placed.symbols):
+        new.note("A line has the width of the plotter's pen")
     return _Writer(new, before if whole else None, set(same)).run().to_bytes(), new.notes
+
+
+def _thinner(item, same):
+    """An object without the widths that any pen has on paper, as lines don't have one. A wide line stays a filled area."""
+    if item.id in same:
+        return item
+
+    def thin(shape):
+        pen = getattr(shape, "pen", None)
+        if pen and pen.on_paper and 0 < pen.width <= WIDEST_PEN:
+            return replace(shape, pen=replace(pen, width=0))
+        return replace(shape, parts=[thin(part) for part in shape.parts]) if isinstance(shape, Outline) else shape
+
+    drawn = None if item.drawn is None else [thin(shape) for shape in item.drawn]
+    children = [_thinner(child, same) for child in item.children]
+    return replace(item, shapes=[thin(shape) for shape in item.shapes], drawn=drawn, children=children)
 
 
 def _with_dimensions(item, same):
@@ -109,7 +134,7 @@ def _with_dimensions(item, same):
     texts = [shape for shape in item.drawn or () if isinstance(shape, Text) and not shape.on_paper]
     if len(item.shapes) == 1 and isinstance(item.shapes[0], Dimension) and texts and texts[0].height > 0:
         found = _as_ours(item.shapes[0], texts[0])
-        if found and _keeps(found):
+        if found and _keeps(found) and _looks_like(found, texts[0], item.drawn):
             return replace(item, shapes=[found], drawn=None, children=children)
     return replace(item, children=children) if children else item
 
@@ -143,6 +168,22 @@ def _as_ours(shape, text):
         return None
     pen = Pen(colour=shape.pen.colour)
     return Dimension(kind, points, 0, text.text or written(measure), pen, style, layer=shape.layer)
+
+
+def _looks_like(shape, text, drawn):
+    """Whether a dimension would be where it was drawn, as programs differ in what its points are for."""
+    data, _ = dimensions.record(shape, _dimension_text(shape))
+    tips = [struct.unpack_from("<2f", data, place) for place in (98, 106)]
+    points = []
+    for part in drawn:
+        if isinstance(part, Arc):
+            points += [curves.flatten(part, abs(part.radius) or 1)[end] for end in (0, -1)]
+        elif isinstance(part, (Line, Area)):
+            points += part.points if isinstance(part, Line) else [p for b in part.boundaries for p in b]
+    points = [point[:2] for point in points if len(point) > 1]
+    near = all(any(math.dist(tip, point) < text.height / 10 for point in points) for tip in tips)
+    middle = [sum(values) / 2 for values in zip(*tips, strict=True)]
+    return near and math.dist(middle, text.position[:2]) < math.dist(*tips) / 2 + 5 * text.height
 
 
 def _dimension_text(shape):
@@ -328,7 +369,9 @@ class _Writer:
         if len(points) <= MOST_CORNERS:
             return [points]
         self.new.note(f"An area with more than {MOST_CORNERS} corners was cut up")
-        return [piece for piece in geometry.cut_up(points, MOST_CORNERS) if len(piece) > 2]
+        # Halving one with dents or holes would leave slits, which are drawn as lines.
+        pieces = None if _is_convex(points) else triangles.pieces([points])
+        return pieces or [piece for piece in geometry.cut_up(points, MOST_CORNERS) if len(piece) > 2]
 
     def text(self, shape, layer):
         if not shape.text.strip() or not shape.height:
@@ -431,6 +474,12 @@ def _round_up(size):
 
 def _floats(sort, *values):
     return struct.pack(f"<H{len(values)}f", sort, *values)
+
+
+def _is_convex(points):
+    around = zip(points, [*points[1:], points[0]], [*points[2:], *points[:2]], strict=True)
+    turns = [(b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) for a, b, c in around]
+    return min(turns) >= 0 or max(turns) <= 0
 
 
 def _record(kind, box, look, data):
