@@ -33,6 +33,7 @@ LINES = {
 # Drawings where a number isn't what's between the points, and why.
 HALVED = "the program shows half of a length in feet at this scale"
 AT_LEAST = "the program never shows less than 0.1"
+PREFIX = "one has Custom1 in front of its number"
 OTHERS = {
     "DIMS/MC010037.XXX": "it shows the limits of a tolerance",
     "decimal-ft-1-1-2in.mdft": HALVED,
@@ -48,6 +49,10 @@ OTHERS = {
     "dim-set.tcw": "every setting was changed, and one is a factor that the length is multiplied by",
     "dim-slope-fixed-20deg.drg": "the file says 19.9 degrees, and the text is for 20",
     "dim-style-manual-75,020": "75 was typed by hand",
+    "dimension-styles-97.dc": PREFIX,
+    "dimension-styles.dc2": PREFIX,
+    "dimension-styles.dc3": PREFIX,
+    "dimension-styles.dcd": PREFIX,
     "units_arc,de9": "one was made in millimetres, and the drawing was changed to inches later",
 }
 

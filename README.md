@@ -17,13 +17,16 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
+| First CADD 1.0, Atari ST | `.dwg`, `.cmp`, `.fnt` | yes, and what its converter makes for the PC | `.dwg`, and changes to the others |
 | AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
 | AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
+| MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
+| mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
@@ -31,6 +34,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
+| DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 

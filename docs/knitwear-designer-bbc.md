@@ -54,6 +54,7 @@ The program text also has "Leave Knitting", but the menu shows only the five ite
    (or hold SHIFT down to run through). At the end it says **Press <SPACE>**.
 7. **Neckline:** "Use * and ? keys to draw neckline, <RETURN> to end". These are the keys marked `* :` and `? /`; no SHIFT is needed.
    `:` raises the middle of the front neckline by one row, `/` lowers it by one row. Press `/` nine times, then RETURN.
+   Only lowering changes the instructions: a neckline raised with `:` is drawn and saved, but the printed front is the same as a straight one.
 8. Read the front instructions (SHIFT for more), then SPACE.
 9. **Wrist to shoulder:** `70`, RETURN. Read the sleeve instructions, SPACE.
 10. The making-up instructions follow (seams, neck rib). SPACE returns to the menu.
@@ -67,7 +68,7 @@ The same for Raglan, Square and Drop Shoulder. A value outside the limits gets "
 | Inches or centimetres? | I or C |
 | Number of stitches per cm (or inch)? | 2 to 15 |
 | Number of rows per cm (or inch)? | 2 to 15 |
-| Chest size | at least 21; at most 325 divided by stitches per unit (108 cm at 3 stitches per cm) |
+| Chest size | at least 21; at most 325 divided by stitches per unit (108 cm at 3 stitches per cm). Only whole numbers count: 60.5 is used as 60 |
 | Rib length | 0 to the chest size |
 | Length to underarm | rib length to the chest size |
 | Length to neck | underarm length to underarm length plus 92 divided by stitches per unit |
@@ -112,13 +113,15 @@ holding repeats) and fix each with RETURN. Only one half is needed if you mirror
 5. **Top:** finish at the centre line (bring the point right across).
 6. **Edit? Y/N**: change points (below); you are asked again until you answer N.
 7. **Mirror? Y/N**: **Y** draws the other half. **N** lets you go on placing points round the other side until you answer N to
-   "Another point?" or see "No room" (22 points at most).
+   "Another point?" or see "No room" (22 points after the start). **Do not go that far:** an unmirrored back that reaches "No room" stops at
+   "Edit for front" with "Subscript at line 100" and nothing is saved. A back of 21 points goes through.
 
 Then come the back instructions, **Edit for front** (the back's outline, to be changed into the front, usually by lowering the neck),
-**Finished? Y/N**, the front instructions, and the sleeve, entered point by point like the back.
+**Finished? Y/N** (after **N** the editor comes up twice, so press RETURN twice before the question returns), the front instructions, and the sleeve, entered point by point like the back.
 
-**Edit keys** (shown on screen): **arrows** move the point that carries the cursor; **N** goes to the next point; **I** inserts a point
-there; **D** deletes it; **RETURN** ends the editing; **@** shifts the view to reach the top of a tall piece, and again to shift back.
+**Edit keys** (shown on screen): **arrows** move the point that carries the cursor; **N** goes to the next point; **I** makes a copy of
+the point (moving it then leaves the old position as the following point); **D** deletes, but see below; **RETURN** ends the editing; **@** shifts the view to reach the top of a tall piece, and again to shift back.
+**D** followed by RETURN does not remove the point you are on: that point stays and the **next** one disappears.
 "Arrow=Top" means that the arrow-shaped marker shows the point the program treats as the top of the armhole.
 
 ## Edit Pattern
@@ -133,11 +136,11 @@ A name that is not on the disc stops the program with "Channel at line 2830" and
 
 ## Files
 
-- **F.PATTERN**: the one saved design. Every new design saved with **Y** overwrites it. Only the measurements' results are kept (the
+- **F.PATTERN** (listed as `Pattern` if the program created it): the one saved design. Every new design saved with **Y** overwrites it. Only the measurements' results are kept (the
   tension, the unit and the outline points), not the chest size or the other answers.
 - To keep a design, press CTRL+BREAK and type `*DIR F` then `*RENAME PATTERN MYNAME`. Start again with `PAGE=&1500` and
   `CHAIN"PATMENU"`, and in Edit Pattern type `MYNAME`.
-- The programs: F.PATMENU, F.RAGLAN, F.SQUARE, F.DROP, F.FREE, F.EDIT, F.RIB (making-up text), F.KNIT (title picture),
+- The programs: F.PATMENU (menu), F.RAGLAN, F.SQUARE, F.DROP, F.FREE, F.EDIT, F.RIB (making-up text), F.KNIT (title picture),
   F.PTC (a small machine-code file that none of the listings loads), and `$.!BOOT`.
 - The original disc image has a saved F.PATTERN with only two sectors (512 bytes) before the next file. A large Freehand design may
   not fit and give "Can't extend": rename the old PATTERN out of the way, or `*DELETE F.PATTERN`, before designing.
@@ -154,4 +157,5 @@ one stitch and one row are 4 units each, Y = 20 is the cast-on edge, and the fir
 - The text waits for **SHIFT** and gives no sign that it is waiting.
 - The disc needs `*EXEC !BOOT`; SHIFT+BREAK does nothing.
 - "Save?" replaces the previous PATTERN without asking.
-- There is no way out in the menu: CTRL+BREAK. Leaving in the middle of a design can leave PATTERN unfinished.
+- There is no way out in the menu: CTRL+BREAK. Leaving in the middle of a design leaves an unfinished PATTERN (a file of zeros on a disc
+  that had none), and Edit Pattern stops on it with "Type mismatch at line 2830".

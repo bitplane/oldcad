@@ -77,8 +77,8 @@ The drawing board runs from X=000 to 240 and Y=000 to 144. The bottom line shows
 |-----|---------|--------------|
 | O | Open | Draw a new figure on this plane |
 | F | Figure | Choose the next figure. The chosen one is drawn dotted |
-| M | Magnify | Make the chosen figure bigger (one press shows `MAG= 1.20`) |
-| R | Reduce | Make the chosen figure smaller |
+| M | Magnify | Make the chosen figure bigger (one press shows `MAG= 1.20`; each press adds 0.2) |
+| R | Reduce | Make the chosen figure smaller (0.2 off `MAG` each press; at `MAG= .00` the figure is a point, the tip of a cone or pyramid) |
 | 5 6 7 8 | arrows | Move the chosen figure |
 | N | Next z | Go to the next plane. The figures are repeated on it |
 | C | Close | End the chosen figure's solid on this plane. Asks `DO YOU WANT THE TOP OPEN? Y OR N` |
@@ -134,7 +134,7 @@ The model first appears as a wire frame. The bottom line reads like this:
 MAG=001.00 ROT 000,000 Z=+00150
 ```
 
-`MAG` is the magnification, `ROT` the two viewing angles in degrees, `Z` your distance from the model. A newly made model starts at the values above.
+`MAG` is the magnification, `ROT` the two viewing angles in degrees, `Z` your distance from the model. A newly made model starts at the values above. One step of 5 to 8 turns 7 degrees, and one step of N or F changes `Z` by 20.
 
 | Key | Command | What it does |
 |-----|---------|--------------|
@@ -196,7 +196,7 @@ Wording from the program's listing and screens.
 | `No data present` | Display found nothing to show |
 | `OUT OF MEMORY Use 'D'(delete) to remove points` | While drawing: too many points. Press D |
 | `Out of memory` / `1) to try again` / `2) to return to main menu` | While displaying. Choose 1 or 2 |
-| `MEMORY FULL` | The model has reached the space available. Press any key |
+| `MEMORY FULL` | The model has reached the space available. Press any key: you are at the main menu and can save. But such a model may be too big to view: with a 16-sided figure changed on every plane for 13 planes, Display answered `Out of memory`, also after `1) to try again` |
 
 ## Traps
 
