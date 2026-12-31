@@ -1,0 +1,16 @@
+ZPCAD Zeichnung im Klartext
+
+
+Detail plane  1, pen 1, typ 1, just cen
+  x: 300.000000, y: 200.000000
+  x: 300.000000, y: -200.000000
+  x: -300.000000, y: -200.000000
+ Contents_of_Detail:
+   Detail plane  1, pen 1, typ 1, just cen
+     x: 200.000000, y: 100.000000
+     x: 200.000000, y: -100.000000
+     x: -200.000000, y: -100.000000
+    Contents_of_Detail:
+    End_of_Detail
+ End_of_Detail
+---EOF---

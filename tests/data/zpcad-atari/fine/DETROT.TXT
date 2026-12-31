@@ -1,0 +1,12 @@
+ZPCAD Zeichnung im Klartext
+
+
+Detail plane  1, pen 1, typ 1, just cen
+  x: -61.602540, y: -93.301270
+  x: 13.397460, y: -223.205081
+  x: -159.807621, y: -323.205081
+ Contents_of_Detail:
+   Line plane  1, pen 1, typ 1, just cen
+     x1: -126.506351, y1: -280.884573, x2: -64.903811, y2: -187.583302
+ End_of_Detail
+---EOF---

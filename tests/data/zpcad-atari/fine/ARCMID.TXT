@@ -1,0 +1,7 @@
+ZPCAD Zeichnung im Klartext
+
+
+Ellarc plane  1, pen 1, typ 1, just cen
+  x: 100.000000, y: 50.000000, a: 250.000000, b: 250.000000
+  w: 0.000000, u: 1.570800, v: 3.141600
+---EOF---

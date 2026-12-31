@@ -1,0 +1,6 @@
+ZPCAD Zeichnung im Klartext
+
+
+Line plane  1, pen 1, typ 1, just cen
+  x1: -246.410162, y1: -373.205081, x2: 246.410162, y2: 373.205081
+---EOF---
