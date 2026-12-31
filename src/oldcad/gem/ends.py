@@ -32,8 +32,8 @@ def with_ends(shape, ends, dot):
         return whole, None
     points, extra, thin = flat[0], [], Pen(colour=pen.colour)
     if sum(itertools.starmap(math.dist, itertools.pairwise(points))) < length:
-        # There's no room for one.
-        ends = [0 if end == ARROW else end for end in ends]
+        # There's no room for an arrow, and the Atari makes the end round instead.
+        ends = [ROUND if end == ARROW else end for end in ends]
     for end in ends:
         tip = points[0]
         if end == ROUND and pen.weight > 1:
@@ -46,4 +46,4 @@ def with_ends(shape, ends, dot):
             inside = min(length, math.dist(tip, tail)) / 2
             points = [(tip[0] + inside * math.cos(angle), tip[1] + inside * math.sin(angle)), *points[place:]]
         points = points[::-1]
-    return whole, [Line(points, pen), *extra] if extra else None
+    return whole, [Line(points, pen), *extra] if extra or whole is not shape else None

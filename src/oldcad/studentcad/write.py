@@ -145,8 +145,8 @@ class _Sheet:
         has_text = any(isinstance(found.shape, Text) for found in new.walk())
         scale = _scale(wide * UNITS, high * UNITS, (1, 2, 5) if has_text else (1,))
         if scale != 1:
-            smaller = f"{scale:g} times smaller" if scale > 1 else f"{1 / scale:g} times bigger"
-            new.note(f"It's {smaller}, to fit on the sheet")
+            smaller = f"{scale:g} times smaller, to fit on the sheet"
+            new.note(f"It's {smaller}" if scale > 1 else f"It's {1 / scale:g} times bigger, as it would be tiny")
         self.size = UNITS / scale
         self.factor = factor_for(wide * self.size, high * self.size)
         if wide or high or left or top:
@@ -457,9 +457,14 @@ class _Records:
         said = encode(shape.text)
         if any(code == ord("?") != ord(letter) for code, letter in zip(said, shape.text, strict=True)):
             self.new.note("STudent-CAD2 doesn't have some of the letters")
+        white = not _ink(shape.pen.colour)
         style = ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
         if self.was and self.was.type == raw.SIMPLE and self.was.kind == raw.TEXT:
             style |= self.was.text[2] & ~(ITALIC | UNDERLINED)
+        elif white:
+            # There's paper round its letters, so nobody could see it.
+            self.new.note("A white text became black")
+            white = False
         size = self.sheet.size / self.sheet.dot
         high, long = shape.height * size, (shape.length or shape.width * LIMITS.length_of(shape.text)) * size
 
@@ -475,7 +480,7 @@ class _Records:
             self.new.note("A text has the nearest of the six sizes that the program has")
         angle = round(math.degrees(shape.angle) / 90) % 4 * 900
         own = raw.LETTERS.pack(bytes(said), angle, style, 0, option, 0)
-        self.simple(self.sheet.at(shape.position), raw.TEXT, Look(0, 0, 0, 0, colour=_ink(shape.pen.colour)), own)
+        self.simple(self.sheet.at(shape.position), raw.TEXT, Look(0, 0, 0, 0, colour=int(not white)), own)
 
 
 def _ink(colour):
