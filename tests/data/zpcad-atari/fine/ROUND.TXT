@@ -1,0 +1,11 @@
+ZPCAD Zeichnung im Klartext
+
+
+Line plane  1, pen 1, typ 1, just cen
+  x1: 300.000000, y1: 200.000000, x2: 300.000000, y2: -120.000000
+Line plane  1, pen 1, typ 1, just cen
+  x1: -300.000000, y1: -200.000000, x2: 220.000000, y2: -200.000000
+Ellarc plane  1, pen 1, typ 1, just cen
+  x: 220.000000, y: -120.000000, a: 80.000000, b: 80.000000
+  w: 0.000000, u: 4.712389, v: 0.000000
+---EOF---

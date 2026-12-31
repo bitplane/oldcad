@@ -53,7 +53,7 @@ This walk-through makes a plate with a hole and a caption, saves it, and opens i
 3. Draw the plate: `RECTANGLE(-300,-200,300,200)` (two opposite corners).
 4. Draw the hole: `CIRCLE(0,0,100)` (centre x, centre y, radius).
 5. Make the lettering bigger, because the standard height 5 is too small to read: `TEXTSIZE(40)`
-6. Add the caption: `TEXT("PLATE 600 x 400",0,-300)`. The position is the middle of the text.
+6. Add the caption: `TEXT("PLATE 600 x 400",0,-300)`. The position is the left end of the text's base line.
 7. Save: click the `I/O` button (second of the two buttons in the middle of the panel's right side). The form `EIN- / AUSGABE` (input / output) opens. The row `ZEICHNUNG` (drawing) is already marked. Click `SPEICHERN ALS` (save as).
 8. In the file selector press **Esc** to empty the name field, type `PLATE`, press Return. The program adds `.ZNG`.
 9. It asks `PFAD ÜBERNEHMEN?` (keep this name for the drawing?): press Return for `JA` (yes). The form closes and you are back in the drawing.
@@ -82,7 +82,7 @@ If the file selector does not react to the keys and stays open, do step 11's Esc
 | `CIRCLEARC(x,y,r,u,v)` | an arc from angle u counter-clockwise to angle v |
 | `ELLIPSE(x,y,a,b,w)` | an ellipse with radii a and b, turned by w |
 | `ELLARC(x,y,a,b,w,u,v)` | part of an ellipse, from u to v |
-| `TEXT("words",x,y)` | text centred on x,y in the current size and font |
+| `TEXT("words",x,y)` | text in the current size and font, starting at x,y (the left end of its base line) |
 | `TEXTSIZE(h)` | sets character height and width |
 
 Examples: `CIRCLEARC(0,0,250,0,1.5708)` is a quarter circle; `ELLIPSE(0,0,400,200,0.5236)` is an ellipse tilted by 30 degrees; `ELLARC(0,0,400,200,0,0,4.7124)` is three quarters of one.
@@ -132,7 +132,7 @@ A detail is a small drawing placed in the big one, with its own contents.
 1. Make at least three points where its frame should be and select them.
 2. Press `DETAIL ERZEUGUNG`. The detail appears as a box crossed by its diagonals.
 3. Put things in it: select objects **and** the detail, then press `TRANSFER -> DETAIL` in the transformation menu.
-4. To edit it, select the detail and press `DETAIL ÖFFNEN` (or type `OPENDETAIL()`): the screen now shows only its contents, which you draw and delete as usual. `DETAIL SCHLIEßEN` or `CLOSEDETAIL()` returns to the parent drawing, which the help calls the "mother drawing".
+4. To edit it, select the detail and press `DETAIL ÖFFNEN` (or type `OPENDETAIL()`): the screen now shows only its contents, which you draw and delete as usual. `DETAIL SCHLIEßEN` or `CLOSEDETAIL()` returns to the parent drawing, which the help calls the "mother drawing". The drawing can't be saved while a detail is open (`ES SIND NICHT ALLE DETAILS GESCHLOSSEN`).
 
 With no detail selected, `DETAIL ÖFFNEN` answers `ES KONNTE KEIN SELEKTIERTES DETAIL GEFUNDEN WERDEN.` (no selected detail found).
 
@@ -251,6 +251,9 @@ To hatch an area, select the lines and arcs that bound it, then press `SCHRAFFUR
 - The boundary must be closed. Gaps up to `SH_EPSILON` (0.01) are accepted. Do not use lines that stick out beyond the corners.
 - Line spacing `SH_DIST` and angle `SH_ANGLE` (0.785 = 45 degrees). The menu has a field for each; the angle field shows degrees.
 - One hatch line passes through the origin, or through a point if one is selected.
+- The hatch layer in use must be visible, or there is no hatching.
+- Type `ALLSELECT()` and `SHADE()` as two separate commands.
+- A hatching on `S1`-`S4` can't be grouped with lines on another layer. Switch the hatch layers off first with `SHPLANE(-1)`.
 - Hatching takes time: wait for it before typing. A mouse button stops it, useful if the spacing was set to 0 by mistake.
 - The keys `S1`-`S4` send new hatchings to one of these four layers, so that they can be hidden quickly; the right button switches this off and hatchings go to the current layer.
 
@@ -441,6 +444,10 @@ Two functions to know before a large drawing: `RASTER(d)` or `RASTER(dx,dy)` set
 - After an error the typed text stays in the command line: press Esc to clear it.
 - A dialog box must be closed before anything else works.
 - Copy and move leave nothing selected.
+- Whole numbers above 32767 wrap round, so 100000 becomes -31072. Write large values with a decimal point: `100000.0`.
+- Mirroring an arc with `COPY_REFLECT()` can give the rest of the circle. A quarter arc came out as three quarters.
+- `TEXT("",x,y)` is refused, as a text needs at least one character.
+- Accented letters can be typed in a string as `\8E`, with the two hex digits of the Atari character code.
 - `BMASS` writes the radius, not the angle.
 - The radius lines of the sector trim functions have junk attributes; reset them before plotting.
 - The `DIVIDE` box already holds a 2: erase it first.

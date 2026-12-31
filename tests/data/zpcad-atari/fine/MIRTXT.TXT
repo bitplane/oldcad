@@ -1,0 +1,12 @@
+ZPCAD Zeichnung im Klartext
+
+
+Text plane  1, pen 1, typ 1, just cen
+>>ABC<<
+  x: 100.000000, y: 100.000000, h: 60.000000, b: 60.000000
+  w: 0.000000, sl: 1.570796, set: 0
+Text plane  1, pen 1, typ 1, just cen
+>>ABC<<
+  x: -100.000000, y: 100.000000, h: -60.000000, b: 60.000000
+  w: 3.141593, sl: 4.712389, set: 0
+---EOF---
