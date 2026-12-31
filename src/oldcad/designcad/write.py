@@ -55,6 +55,7 @@ SIMPLEX2.VFN
 LIMITS = Limits(
     program="DesignCAD",
     unit="",  # it's whatever the drawing has
+    paper=(255, 255, 255),
     shapes=(Line, Arc, Ellipse, Bezier, Area, Hatch, Text, Mesh),
     styles=tuple(tuple(map(float, style)) for style in tables.STYLES),
     fills=(Fill(),),

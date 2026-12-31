@@ -813,7 +813,9 @@ class _Maker:
         rest = bytes(8) + _corners_3d(points) + struct.pack(">H", len(points))
         rest += b"".join(struct.pack(">3iH", *point, 1) for point in points)
         return [
-            replace(self.record(raw.MESH, _box_3d(points), item, None, None, rest), children=faces, end=settings.END)
+            replace(
+                self.record(raw.MESH, _box_3d(points), item, shape.pen, None, rest), children=faces, end=settings.END
+            )
         ]
 
     def loose_faces(self, shape, points, item):

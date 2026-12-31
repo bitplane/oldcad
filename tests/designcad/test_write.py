@@ -154,3 +154,11 @@ def test_any_size(size):
 def test_an_empty_drawing():
     back, notes = again(drawing())
     assert not back.objects and not notes
+
+
+def test_white_on_black_still_shows():
+    line = Line([(0, 0), (9, 5)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    data, notes = designcad.write(Drawing("", [Object(1, "line", shapes=[line])], unit="mm", paper=(0, 0, 0)))
+    ((found,),) = (item.shapes for item in designcad.read(data).objects)
+    assert found.pen.colour.rgb == (0, 0, 0)
+    assert "Something has another colour, because the paper does" in [note.text for note in notes]

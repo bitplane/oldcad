@@ -13,6 +13,7 @@ from oldcad.drawing import Drawing, Layer, Object
 from oldcad.minicad import document as raw
 from oldcad.minicad.document import Document
 from oldcad.shapes import Arc, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"
 FINE = DATA / "fine"
@@ -224,3 +225,14 @@ def test_a_group_on_several_layers():
     lines[1].layer = None
     (group,) = again(drawing)[0].objects
     assert (group.kind, len(group.children)) == ("group", 2)
+
+
+@pytest.mark.parametrize(("pen", "fill"), [(Pen(), None), (None, Fill(Colour(rgb=(0, 0, 0)))), (Pen(), Fill())])
+def test_a_mesh_can_be_seen(pen, fill):
+    """The program has the pen on the mesh as well as on its faces."""
+    box = Mesh([(0, 0, 0), (9, 0, 0), (9, 9, 0), (0, 0, 9)], [[0, 1, 2], [0, 1, 3]], pen, fill)
+    data, _ = minicad.write(Drawing("", [Object(1, "solid", shapes=[box])], unit="mm"))
+    ((found,),) = (item.shapes for item in minicad.read(data).objects)
+    assert found.faces == box.faces
+    assert bool(found.pen) == bool(pen)
+    assert found.pen or found.fill

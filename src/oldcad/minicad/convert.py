@@ -396,14 +396,16 @@ class Maker:
         if len(record.data) < 76 + 14 * count:
             raise FormatError("a mesh is cut short")
         points = [self.reals(record.numbers(76 + 14 * place, 3)) for place in range(count)]
-        faces = []
+        faces, pen, fill = [], self.pen(record), self.fill(record)
         for child in record.children:
             if child.kind == raw.FACE:
+                if pen is None and fill is None:
+                    pen, fill = self.pen(child), self.fill(child)
                 corners = [child.number(74 + 2 * place, "H") - 1 for place in range(child.number(44, "H"))]
                 if min(corners, default=-1) < 0 or max(corners) >= count:
                     raise FormatError("a face has a corner that there isn't")
                 faces.append(corners)
-        return Mesh(points, faces, self.pen(record), self.fill(record))
+        return Mesh(points, faces, pen, fill)
 
     def wires(self, record, look, caps=False):
         """The points go along the way that it was pushed or turned, for each corner of the outline."""
