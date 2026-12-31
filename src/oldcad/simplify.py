@@ -50,6 +50,7 @@ class Limits:
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
+    even: bool = False  # a copy of a symbol can't be stretched more one way than the other
     bare: bool = True  # an area can be without a line round it
     spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
@@ -391,7 +392,8 @@ class _Simplifier:
             return
         colours = self.colours_in(target)
         kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
-        if kept and shape.target in self.symbols and where.flat and where.square and not self.turn:
+        fits = where.even if self.limits.even else where.square
+        if kept and shape.target in self.symbols and where.flat and fits and not self.turn:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))

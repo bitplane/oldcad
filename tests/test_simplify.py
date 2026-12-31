@@ -336,6 +336,15 @@ def test_windows_on_the_same_objects():
     assert item.shapes[0].points == [(50, 0), (55, 0)]
 
 
+def test_a_stretched_copy_of_a_symbol_comes_apart_if_it_has_to():
+    symbol = Object(50, "symbol", shapes=[Line([(0, 0), (1, 1)], PEN)])
+    for size, kept in (((2, 2), True), ((2, -2), True), ((2, 3), False)):
+        copy = Reference("S", Place.at((5, 5), size), 50)
+        assert isinstance(cut(SOME, copy, symbols=[symbol])[0][0], Reference)
+        (shape,), _, _ = cut(replace(SOME, even=True), copy, symbols=[symbol])
+        assert isinstance(shape, Reference) == kept
+
+
 def test_a_copy_of_a_symbol_keeps_its_colour():
     symbol = Object(5, "symbol", name="A", children=[Object(6, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
     (copy,), _, _ = cut(SOME, Reference("A", Place(), 5, Colour(rgb=BLUE)), symbols=[symbol])
