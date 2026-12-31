@@ -205,12 +205,13 @@ class _Converter:
         shape = Text(place, said, font.name, font.height * grid, font.width * grid, quarters * math.pi / 2, slant)
         shape.length, shape.underlined, shape.pen = long, bool(style & UNDERLINED), pen
         made.shapes, made.worked_out = [shape], True
+        half = self.dot / 2
         cos, sin = ((1, 0), (0, 1), (-1, 0), (0, -1))[quarters]
 
         def at(point):
-            # The last row of dots of the letters is just under the place, and those on the left are just right of it.
-            x, y = point[0] * grid, point[1] * grid - self.dot
-            return place[0] + x * cos - y * sin, place[1] + x * sin + y * cos
+            # The first dot of the row that they stand on is just right of the place and under it, and they turn around that.
+            x, y = point[0] * grid - half, point[1] * grid - half
+            return place[0] + half + x * cos - y * sin, place[1] - half + x * sin + y * cos
 
         around = [[at(point) for point in edge] for edge in edges(letters.dots(said, font, style))]
         made.drawn = [Area(around, Fill(pen.colour))] if around else []

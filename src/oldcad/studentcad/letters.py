@@ -160,6 +160,7 @@ class Font:
     height: int  # of a capital, in dots
     width: int  # of the place for a letter
     under: int  # rows below the line that the letters stand on
+    lean: int  # rows below that where slanted letters start to lean
 
     @property
     def tall(self):
@@ -173,16 +174,16 @@ class Font:
         return {(x, top - y) for y, row in enumerate(rows) for x in range(self.width) if row >> (7 - x) & 1}
 
 
-def _font(name, rows, height, width, under):
-    font = Font(name, bytes.fromhex("".join(rows.split())), height, width, under)
+def _font(name, rows, height, width, under, lean):
+    font = Font(name, bytes.fromhex("".join(rows.split())), height, width, under, lean)
     steps = dict.fromkeys(decode(range(32, 256)) + "\x7f", width)
-    KNOWN[name] = Lettering(_Edges(font), height, width, width, 2, 0, steps)
+    KNOWN[name] = Lettering(_Edges(font), height, width, width, under, 0, steps)
     return font
 
 
-SMALL = _font("Atari 6x6", _SMALL, 5, 6, 1)
-MIDDLE = _font("Atari 8x8", _MIDDLE, 7, 8, 1)
-TALL = _font("Atari 8x16", _TALL, 12, 8, 2)
+SMALL = _font("Atari 6x6", _SMALL, 5, 6, 1, 3)
+MIDDLE = _font("Atari 8x8", _MIDDLE, 7, 8, 1, 0)
+TALL = _font("Atari 8x16", _TALL, 12, 8, 2, 1)
 # The sizes from which each font is used, and how many times bigger it is then.
 SIZES = ((20, TALL, 2), (18, MIDDLE, 2), (16, SMALL, 2), (10, TALL, 1), (9, MIDDLE, 1), (-math.inf, SMALL, 1))
 OFFERED = {4: (SMALL, 1), 9: (MIDDLE, 1), 12: (TALL, 1), 18: (MIDDLE, 2), 24: (TALL, 2)}  # sizes that the program has
@@ -211,12 +212,12 @@ def dots(text, font, style):
         if style & BOLD:
             there |= {(x + 1, y) for x, y in there}
         if style & OUTLINED:
-            there = {(x + a + 1, y + b) for x, y in there for a, b in RING} - {(x + 1, y) for x, y in there}
+            there = {(x + a, y + b) for x, y in there for a, b in RING} - there
         found |= {(x + number * step(font, style), y) for x, y in there}
     if style & UNDERLINED:
-        found |= {(x, -2) for x in range(len(text) * step(font, style))}
+        found |= {(x, -font.under) for x in range(len(text) * step(font, style) + 1)}
     if style & ITALIC:
-        found = {(x + (y + font.under) // 2, y) for x, y in found}
+        found = {(x + (y + font.lean) // 2, y) for x, y in found}
     if style & LIGHT:
-        found = {(x, y) for x, y in found if (x + y) % 2}
+        found = {(x, y) for x, y in found if (x + y + font.under) % 2 == 0}
     return found
