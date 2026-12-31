@@ -166,3 +166,39 @@ def test_a_pattern_on_its_own_colour_is_not_used():
         (area,), notes, _ = cut(limits, Area([square], Fill(colour, cover=0.4, dots=dots, back=Colour(rgb=(255,) * 3))))
         assert area.fill.cover == cover
         assert note in notes
+
+
+def test_dashes_that_are_measured_on_paper():
+    layers = {1: Layer(1, Colour(rgb=RED), "WALLS", scale=10)}
+    line = Line([(0, 0), (100, 0)], Pen(dashes=(3, 1), on_paper=True))
+    styles = replace(SOME, styles=((), (2, 1)))
+    (found,), notes, _ = cut(styles, line, layers=layers)
+    assert sum(found.pen.dashes) == pytest.approx(40)
+    assert notes == ["A line has the nearest style there is"]
+    # A format where they can have any length has them on paper too.
+    free = replace(SOME, dashes=4)
+    (found,), notes, _ = cut(free, line, layers=layers)
+    assert (found.pen.dashes, found.pen.on_paper, notes) == ((3, 1), True, [])
+    (found,), _, _ = cut(free, replace(line, pen=Pen(dashes=(30, 10))), layers=layers)
+    assert (found.pen.dashes, found.pen.on_paper) == ((3, 1), True)
+
+
+def test_areas_with_holes():
+    square = [(0, 0), (9, 0), (9, 9), (0, 9)]
+    hole = Arc((4, 4), 2, 0, math.tau, PEN)
+    curve = Bezier([(1, 1), (2, 1), (2, 2), (1, 2)], PEN, 3)
+    area = Area([square, hole, curve], Fill(Colour(rgb=RED)))
+    (found,), notes, _ = cut(replace(SOME, holes=True), area)
+    assert found.boundaries[:2] == [square, hole]
+    assert isinstance(found.boundaries[2], list)
+    assert len(notes) == 1
+    (joined,), _, _ = cut(SOME, area)
+    assert len(joined.boundaries) == 1
+
+
+def test_fills_that_a_format_keeps():
+    square = [(0, 0), (9, 0), (9, 9), (0, 9)]
+    lines = Fill(Colour(by="layer"), lines=((0.5, 2),))
+    limits = replace(SOME, fills=(Fill(Colour(by="layer")),), keeps_fill=lambda fill: bool(fill.lines))
+    (found,), notes, _ = cut(limits, Area([square], lines))
+    assert (found.fill, notes) == (lines, [])
