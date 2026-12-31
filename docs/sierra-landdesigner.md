@@ -227,8 +227,8 @@ Choose **Design > Dynamic F/X**, stay in Top view and click the **Mini View** ta
 
 - **Top / 3D** tabs, or the View menu.
 - **Zoom in:** click the tool and drag a box. **Zoom out:** click the other. **View > Zoom > Zoom to Lot Size** restores.
-- **Visible Layers:** ticked items are shown: **Foliage** (off: plants become circles, much faster), **Slope Detail**, **Utilities and Symbols**, **Sprinkler Coverage**, **Plant Labels**, **Your Notes**. At first Slope Detail and Plant Labels are off.
-- **Note:** click the tool, click the point to be labelled, then double-click where the label goes. Double-click the label for **Text and Background Properties**: Font, style, Size, Strikeout, Underline, Color, Script, the **Text**, **Show Arrowhead**, **Draw Border**, **Background Color**.
+- **Visible Layers:** ticked items are shown: **Foliage** (off: plants become circles, much faster), **Slope Detail**, **Utilities and Symbols**, **Sprinkler Coverage**, **Plant Labels**, **Your Notes**. At first Slope Detail and Plant Labels are off. The ticks are saved with the design, but after opening a file a note or a mound can be drawn although its layer is unticked.
+- **Note:** click the tool, click the point to be labelled, then double-click where the label goes. Double-click the label for **Text and Background Properties**: Font, style, Size, Strikeout, Underline, Color, Script, the **Text**, **Show Arrowhead**, **Draw Border**, **Background Color**. If you delete all the text, the label turns into a tape measure showing the length of its line.
 - **Ruler:** click the tool, then click the two ends; a line appears with its length in the middle. Drag the line to move it, drag an end to change it, Del removes it, double-click the label to change its look.
 - **Camera:** the red icon in Top view is your eye for 3D. Drag it to move; turn it with its dot.
 

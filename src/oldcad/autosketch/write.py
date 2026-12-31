@@ -268,7 +268,7 @@ class _Writer:
                 dict(old.numbered), dict(old.parts), [], old.palette, None, [], old.version, list(old.order)
             )
         else:
-            settings, palette = _usual()
+            settings, _ = _usual()
             document.parts = {raw.SETTINGS: settings, raw.REPORT: bytes(4)}
             document.palette = [(bytes((*rgb, 0)), b"") for rgb in new.palette[FIRST:]]
             document.order = [raw.SETTINGS, raw.LAYERS, raw.PALETTE, raw.ENTITIES, raw.REPORT]

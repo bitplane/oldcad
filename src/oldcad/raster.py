@@ -457,6 +457,19 @@ class _Lens:
                 length = len(line) * step - gap
                 places = [(at * step + (figure - font.getlength(letter)) / 2, letter) for at, letter in enumerate(line)]
                 left, right = -capital[2], math.ceil(len(line) * step) + capital[2]
+            elif (
+                shape.length
+                and shape.letter_spacing > 0
+                # The letters can't have less than a tenth of it, as the picture of them would be too long.
+                and 0.9 * wide * length > (len(line) - 1) * shape.width * shape.letter_spacing
+            ):
+                # The letters are as wide as they'd be anyway, and the rest of the length is between them.
+                gap = shape.width * shape.letter_spacing
+                across = wide - (len(line) - 1) * gap / length
+                ends = [font.getlength(line[:place]) + place * gap / across for place in range(len(line))]
+                places = list(zip(ends, line, strict=True))
+                length += (len(line) - 1) * gap / across
+                right = math.ceil(length) + capital[2]
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
             picture = Image.new("L", (right - left, bottom - top))
             for at, letters in places:
@@ -599,8 +612,9 @@ def _chequers(size, odd):
 
 def _dotted(size, left, top, dots, dot):
     """A pattern all over a mask. It's in step with the whole picture, so that areas side by side match."""
-    tile = Image.frombytes("1", (8, 8), bytes(dots)).resize((8 * dot, 8 * dot), Image.Resampling.NEAREST)
-    step = 8 * dot
+    side = 8 if len(dots) == 8 else 16
+    step = side * dot
+    tile = Image.frombytes("1", (side, side), bytes(dots)).resize((step, step), Image.Resampling.NEAREST)
     mask = Image.new("1", size)
     for x in range(-left % step - step, size[0], step):
         for y in range(-top % step - step, size[1], step):

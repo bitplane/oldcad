@@ -58,7 +58,7 @@ class Fill:
     back: Colour | None = None  # what goes on the rest of it, if it isn't see-through
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
     marks: tuple = ()  # to draw on it, and not fill it
-    dots: tuple = ()  # 8 rows of 8 bits, from the top left, for a pattern that's in dots of the screen
+    dots: tuple = ()  # 8 rows of 8 bits from the top left, or 16 rows of two bytes, in dots of the screen
 
     @property
     def spacing(self):
@@ -275,7 +275,7 @@ class Text(Shape):
     angle: float = 0
     slant: float = 0
     align: str = "left"
-    letter_spacing: float = 0  # in widths
+    letter_spacing: float = 0  # in widths. If there's a length too, it's the space that fills it and not wider letters
     line_spacing: float = 1  # in heights
     proportional: bool = True
     mirrored: bool = False  # upside down, over its first baseline, before it's turned

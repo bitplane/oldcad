@@ -1,0 +1,8 @@
+Distance unit is Feet
+TO            NORTH         EAST
+A00            0             0            
+A01            1.216796E-06  100          
+A02            100           100          
+B03            2.433593E-06  200          Tie to parcel two
+B04            3.041991E-06  250          
+B05            50            250          

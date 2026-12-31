@@ -34,7 +34,7 @@ def keeps(thing):
     if isinstance(thing, Pen):
         return bool(tables.pattern_of(thing.name))
     if isinstance(thing, Outline):
-        return bool(box_of(thing) or slice_of(thing))
+        return bool(parts.box_of(thing) or slice_of(thing))
     if isinstance(thing, Bezier):
         return bool(corners_of(thing))
     if isinstance(thing, Ellipse):
@@ -45,37 +45,10 @@ def keeps(thing):
 
 def slice_of(outline):
     """The arc of a slice of a circle, if that's what it is."""
-    if len(outline.parts) != 3 or not outline.closed or not isinstance(outline.parts[1], (Arc, Ellipse)):
+    arc = parts.arc_of(outline)
+    if not arc or abs(arc.radii[0] - arc.radii[1]) > max(arc.radii) * CLOSE:
         return None
-    arc = outline.parts[1]
-    radii = (arc.radius, arc.radius) if isinstance(arc, Arc) else arc.radii
-    first, last = (part.points if isinstance(part, Line) else [] for part in outline.parts[::2])
-    size = max(radii) * CLOSE
-    if len(first) != 2 or len(last) != 2 or abs(radii[0] - radii[1]) > size:
-        return None
-    if math.dist(first[0], arc.centre) > size or math.dist(last[1], arc.centre) > size:
-        return None
-    angle = 0 if isinstance(arc, Arc) else arc.angle
-    return Arc(arc.centre, radii[0], arc.start + angle, arc.end + angle, arc.pen)
-
-
-def box_of(outline):
-    """The left, bottom, right and top of a level box with round corners, and how far those go across and up."""
-    round_ones = outline.parts[::2]
-    if len(outline.parts) != 8 or not outline.closed or not all(isinstance(part, Ellipse) for part in round_ones):
-        return None
-    xs, ys = zip(*(part.centre for part in round_ones), strict=True)
-    across, up = round_ones[0].radii
-    box = min(xs) - across, min(ys) - up, max(xs) + across, max(ys) + up
-    size = max(box[2] - box[0], box[3] - box[1]) * CLOSE
-    made = parts.rounded(box, across, up, outline.pen).parts
-    for part, other in zip(outline.parts, made, strict=True):
-        if type(part) is not type(other):
-            return None
-        points = zip(curves.flatten(part, size * 1000), curves.flatten(other, size * 1000), strict=False)
-        if any(math.dist(a, b) > size for a, b in points):
-            return None
-    return *box, across, up
+    return Arc(arc.centre, arc.radii[0], arc.start + arc.angle, arc.end + arc.angle, arc.pen)
 
 
 def corners_of(curve):
@@ -398,7 +371,7 @@ class _Builder:
         if isinstance(edge, Outline):
             if (arc := slice_of(edge)) is not None:
                 return self.arc(replace(arc, pen=None), fill)
-            *box, across, up = box_of(edge)
+            *box, across, up = parts.box_of(edge)
             corner = struct.pack(">2h", *_whole((2 * up * self.steps, 2 * across * self.steps)))
             return [self.boxed(raw.ROUNDED, box, pen, fill, 0, corner)]
         if isinstance(edge, Ellipse):

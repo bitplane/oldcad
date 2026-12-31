@@ -291,7 +291,7 @@ Because the file holds no coordinates, you need a `.GEO` file to see anything.
 
 ### Raster picture (.IMG)
 
-**Datei > Rasterbild.. ..speichern als** writes a GEM `.IMG` picture at a size of your choice. The dialog has **Dateityp** (file type), **Anzahl Farben** (number of colours: 2, 4 or 16), **Bildgröße** (width × height in pixels), **Speicherbedarf** (memory needed) and its own **Filter**. You are not limited to the screen size: a 1376×688 monochrome picture of a globe takes about 12 KB. Use filter 0 for the best result.
+**Datei > Rasterbild.. ..speichern als** writes a GEM `.IMG` picture at a size of your choice. The dialog has **Dateityp** (file type), **Anzahl Farben** (number of colours: 2, 4 or 16), **Bildgröße** (width × height in pixels), **Speicherbedarf** (memory needed) and its own **Filter**. With 4 MB of memory, 16 colours can be refused with `Nicht genügend Speicher für diese Operation!`. You are not limited to the screen size: a 1376×688 monochrome picture of a globe takes about 12 KB. Use filter 0 for the best result.
 
 The README says Speedo and TrueType fonts cause problems in raster output, and that the colour XIMG format was not yet supported when it was written.
 

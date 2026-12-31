@@ -42,7 +42,7 @@ class Limits:
     letters: str = "ascii"  # which ones it has
     aligns: tuple = ("left", "centre", "right")
     length_of: object = None  # a function that says how long a text is, in widths
-    line_spacing: float = 0  # in heights, if a text can have several lines
+    line_spacing: float | bool = 0  # in heights, if a text can have several lines, or True if it can be anything
     points: int = 65535  # in one line
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
@@ -55,6 +55,7 @@ class Limits:
     heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     even: bool = False  # a copy of a symbol can't be stretched more one way than the other
+    nested: bool = True  # a symbol can have copies of others in it
     bare: bool = True  # an area can be without a line round it
     spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
@@ -127,6 +128,8 @@ class _Simplifier:
                 self.new.symbols.append(symbol)
                 continue
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            if len(found) == 1 and found[0].id == symbol.id and found[0].children:
+                found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:
@@ -437,7 +440,8 @@ class _Simplifier:
             self.note("A symbol that isn't in the file was left out")
             return
         colours = self.colours_in(target)
-        kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
+        kept = kinds.Reference in self.limits.shapes and (self.limits.nested or not in_symbol)
+        kept = kept and (self.limits.symbol_colours or len(colours) < 2)
         # Something that's level can be higher up, if there are heights.
         flat = where.flat or self.heights and where.level and not any(where.z[:2]) and where.z[2] > 0
         fits = where.even if self.limits.even else where.square
@@ -522,7 +526,9 @@ class _Simplifier:
             # The letters of the format have other widths.
             longest = max((limits.length_of(self.letters(line)) for line in lines), default=0)
             shape = replace(shape, width=shape.length / (longest or 1))
-        together = limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        together = limits.line_spacing is True or (
+            limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        )
         if len(lines) > 1 and together and shape.align in limits.aligns and max(map(len, lines)) <= limits.text:
             return [*found, replace(shape, text="\n".join(map(self.letters, lines)))]
         if len(lines) > 1:

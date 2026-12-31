@@ -120,7 +120,7 @@ def test_wide_lines_and_outlines():
 
 
 def test_an_ellipse():
-    _, items, notes = written(made(Ellipse((0, 0), (4, 2), 0, 0, math.tau, PEN)))
+    _, _, notes = written(made(Ellipse((0, 0), (4, 2), 0, 0, math.tau, PEN)))
     assert notes == ["A curve became short lines"]
 
 
@@ -230,7 +230,7 @@ def test_texts():
 def test_dashes():
     drawing = made(*(Line([(0, 0), (90, 0)], pen) for pen in (Pen(dots=(16, 8)), Pen(dashes=(6, 3)))))
     _, items, notes = written(drawing)
-    assert [item.style_number for item in items][0] == 2 and items[1].style_number > 8
+    assert items[0].style_number == 2 and items[1].style_number > 8
     ours = [length * items[1].style_scale for length in tables.LIBRARY[items[1].style.decode()]]
     assert ours == near((6, 3)) or notes
 
