@@ -4,7 +4,7 @@ import math
 from dataclasses import replace
 
 from oldcad import curves
-from oldcad.shapes import Area, Fill, Line, Lines, Table, Text
+from oldcad.shapes import Area, Ellipse, Fill, Line, Lines, Outline, Pen, Table, Text
 
 ARROW = 4, 0.8  # the length and half the width of one on the end of a line, in millimetres on paper
 LETTER = 1.25  # how far it is from one letter to the next, in widths, for a font we don't have
@@ -113,3 +113,43 @@ def dimension(shape, height):
         middle = tuple(sum(values) / len(points) for values in zip(*points, strict=True))
         parts.append(Text(middle, shape.text, "", height, 0.8 * height, align="centre", pen=shape.pen))
     return parts
+
+
+def closed(edge, fill, pen):
+    """A closed line or curve, which can be filled or not, and have a line around it or not."""
+    if fill:
+        return [Area([edge], fill, pen)]
+    if not pen:
+        return []
+    return [Line(edge, pen, True) if isinstance(edge, list) else edge]
+
+
+def wedge(arc):
+    """The part of an ellipse between an arc and its centre."""
+    x, y = arc.centre
+    ends = [(x + arc.radii[0] * math.cos(angle), y + arc.radii[1] * math.sin(angle)) for angle in (arc.start, arc.end)]
+    pen = arc.pen or Pen()
+    return Outline([Line([arc.centre, ends[0]], pen), arc, Line([ends[1], arc.centre], pen)], pen, True)
+
+
+def rounded(box, across, up, pen):
+    """A box with a quarter of an ellipse for each corner."""
+    left, bottom, right, top = box
+    across, up = min(across, (right - left) / 2), min(up, (top - bottom) / 2)
+    parts, last = [], None
+    corners = (
+        (right - across, top - up),
+        (left + across, top - up),
+        (left + across, bottom + up),
+        (right - across, bottom + up),
+    )
+    for quarter, centre in enumerate(corners):
+        start = quarter * math.pi / 2
+        first = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
+        if last:
+            parts.append(Line([last, first], pen))
+        parts.append(Ellipse(centre, (across, up), 0, start, start + math.pi / 2, pen))
+        start += math.pi / 2
+        last = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
+    parts.append(Line([last, (right, top - up)], pen))
+    return Outline(parts, pen, True)
