@@ -33,8 +33,9 @@ from oldcad.solids import SOLIDS
 HEADER = b"ECWin 4.50 Drawing File: Unlabeled drawing.".ljust(65) + b"\r\n\x1a\x0e"
 HEADER = HEADER.ljust(raw.START - 1, b"\0") + b"\xff"
 MOST_POINTS = 1000  # in a line, as an object has to be shorter than 8192 bytes
-MOST_GROUPS = 254
+MOST_GROUPS = 16000  # as their table has to be shorter than 65536 bytes
 MOST_NUMBERS = 0xFFFF
+ROOM = 256  # bytes, which the table of groups grows by
 ON_SCREEN = "screen"  # what a pen is called for a while if its pattern stays the same on the screen
 ARROW = 0, 0.18, 0.08
 # The numbers of a font, after its character set.
@@ -463,7 +464,10 @@ class _Writer(Writer):
             last = max(self.parents)
             rows = b"".join(struct.pack("<2H", 1, self.parents.get(number, 0)) for number in range(1, last + 1))
             if last > len(self.source.groups if self.source else ()) or not self.same_groups:
-                self.tables[raw.GROUPS] = struct.pack("<HBBH", 6 + len(rows), 0, raw.GROUPS, MOST_GROUPS) + rows
+                # The program wants to know how much room to make for it, and crashes if that's too little.
+                room = (6 + len(rows)) // ROOM * ROOM + ROOM - 2
+                room += ROOM * (room < 6 + len(rows))
+                self.tables[raw.GROUPS] = struct.pack("<HBBH", 6 + len(rows), 0, raw.GROUPS, room) + rows
         if not self.source:
             self.tables[raw.VIEWS] = _views(left, bottom, right, top)
             return [Table(self.tables[kind]) for kind in sorted(self.tables)]

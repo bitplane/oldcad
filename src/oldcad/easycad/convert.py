@@ -158,21 +158,22 @@ class _Converter(Converter):
         return None if self.looks[fill.number].flags & raw.SEE_THROUGH else self.paper
 
     def dress(self, entity, outline, colour):
-        shapes, drawn = super().dress(entity, outline, colour)
         style = self.looks.get(entity.fill)
-        if not outline or not style or not style.flags & raw.FILLED:
-            return shapes, drawn
-        dots, thin = tables.dots(style.fill), Pen(self.weight(entity), colour=colour)
-        solid = all(byte == 0xFF for byte in dots)
-        if entity.width and not solid:
-            fill = Fill(colour, back=self.back(self.fills[style.number]), dots=tuple(dots))
-            around = thin if style.flags & raw.OUTLINED else None
-            return shapes, [Area(edges, fill, around) for edges in _bands(outline, abs(entity.width))]
+        dots = tables.dots(style.fill) if style and style.flags & raw.FILLED else tables.FILLS[0]
+        if not outline or dots == tables.FILLS[0]:
+            return super().dress(entity, outline, colour)
+        back = self.back(self.fills[style.number])
+        if entity.width:
+            # A wide line only has one colour, so one with a pattern becomes an area.
+            pen = Pen(self.weight(entity), colour=colour) if style.flags & raw.OUTLINED or not any(dots) else None
+            fill = Fill(colour, back=back, dots=tuple(dots))
+            return [Area(edges, fill, pen) for edges in _bands(outline, abs(entity.width))], None
+        shapes, drawn = super().dress(entity, outline, colour)
         closed = entity.kind == raw.SHAPE or strokes.is_closed(outline[0])
-        if closed and not entity.width and not any(dots) and not style.flags & raw.SEE_THROUGH:
+        if closed and back and not any(dots):
             # There are no dots, so it's only what hides things.
-            edges = edges_of(strokes.loops(outline))
-            return [Area(edges, Fill(self.paper)), *shapes], drawn and [Area(edges, Fill(self.paper)), *drawn]
+            hidden = Area(edges_of(strokes.loops(outline)), Fill(back))
+            return [hidden, *shapes], drawn and [hidden, *drawn]
         return shapes, drawn
 
 
