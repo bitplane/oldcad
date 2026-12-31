@@ -87,6 +87,8 @@ def test_a_new_file_has_the_same_records(path):
             text = ours.string(166, 20)
             assert (text, ours.string(274, 13)) == (theirs.string(166, 20), theirs.string(274, 13))
             places = ANGLE if text.endswith("%%d") else STRAIGHT
+            # How many lines its arc is drawn with.
+            assert places == STRAIGHT or ours.number(62) == theirs.number(62) == 8
         elif ours.kind == raw.PATH:
             assert ours.data[36:40] == theirs.data[36:40]
             places = [(42, 1), (raw.PATH_POINTS, (len(ours.data) - raw.PATH_POINTS - raw.CHECK) // 4)]

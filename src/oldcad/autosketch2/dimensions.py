@@ -15,6 +15,7 @@ OVER = 0.5  # how far that goes past the dimension's own line, and how far the t
 BESIDE, ABOVE = 0.4, 0.9  # how far an arc stays from the text in it
 LONGEST = 19  # letters in what one says
 STEPS = 2000  # to look for where an arc has to stop
+ARC_LINES = 8  # to draw each part of the arc with, which would be one straight line without it
 SIZE = 354 - 4  # of the record without its check value
 
 
@@ -40,6 +41,8 @@ def record(shape, letters):
     length = length_of(shape.text, style.font, height)
     layout = _angle if shape.kind == "angle" else _straight
     text, angle, around = layout(shape, length, put)
+    if shape.kind == "angle":
+        struct.pack_into("<I", data, 62, ARC_LINES)
     put(146, text, angle, height)
     data[166 : 166 + LONGEST] = letters.ljust(LONGEST, b"\0")
     struct.pack_into("<HxxH", data, 266, style.architectural, style.digits)
