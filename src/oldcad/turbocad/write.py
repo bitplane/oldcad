@@ -42,6 +42,7 @@ CLOSE = 1e-6  # of the size of something, for numbers that are the same
 SMOOTH = 2000  # how many times smaller than a curve the errors of its short lines are
 MOST_LETTERS = 60000
 SHORT_TEXT = 255  # letters, and longer ones have a property of their own
+SOLID_SPOTS = 1, 2, 4  # a star, a square and a disc
 MARK = 2  # millimetres on paper, for a point
 # What the class of its files is.
 CLASS = bytes.fromhex("0210486a31e5cf11a11500a024158daf")
@@ -95,6 +96,13 @@ def keeps(thing):
     return isinstance(thing, (Line, Lines, Arc, Ellipse)) and bool(thing.pen and thing.pen.width)
 
 
+def mixed(fill):
+    """Whether something is filled with dots of one colour on another, which look like a colour between the two."""
+    return (
+        bool(fill.cover < 1 and fill.back and fill.back.rgb and fill.colour.rgb) and not fill.shade and not fill.lines
+    )
+
+
 def held(curve, closed=False):
     """The kind of a curve, and the points that hold it in TurboCAD. Or None if it can't have one like it."""
     points = [tuple(point[:2]) for point in getattr(curve, "points", ())]
@@ -140,7 +148,7 @@ LIMITS = Limits(
     holes=True,
     furthest=1e9,
     keeps=keeps,
-    keeps_fill=lambda fill: bool(fill.lines) and not fill.marks,
+    keeps_fill=lambda fill: not fill.marks and (bool(fill.lines) or mixed(fill)),
 )
 
 
@@ -178,6 +186,12 @@ def write(original):
     new = simplify(real, limits, same=same, facing=facing)
     for text in notes:
         new.note(text)
+    if before and any(
+        item.drawn and any(isinstance(shape, Text) for shape in item.shapes)
+        for item in real.objects
+        if item.kind == "text" and item.id not in same
+    ):
+        new.note("Letters that were drawn as outlines are filled")
     windings = (shape for item in real.everything() if item.id not in same for shape in item.shapes)
     if any(isinstance(shape, Area) and shape.rule == "windings" for shape in windings):
         new.note("An area with overlaps may have holes where they are")
@@ -664,11 +678,13 @@ class _Writer:
         parts = self.made_by(layer, look, values, [line], closed)
         return self.item(layer, raw.PATH, PLAIN, look, list(zip(marks, points, strict=True)), *parts, around=line)
 
-    def made_by(self, layer, look, values, lines, closed=False):
+    def made_by(self, layer, look, values, lines, closed=False, solid=False):
         """What a tool keeps in an object: its settings, and what it has drawn."""
         data = raw.DATA, raw.LONG, raw.tool_data(values)
         stored = Item(self.look(layer, raw.TOOL_DATA, STORED, look), next(self.number), [data])
         look = {**look, raw.TOOL: (raw.STRING, raw.INTERNAL), raw.CLOSED: (raw.BYTE, int(closed))}
+        if solid:
+            look |= {raw.FILL: (raw.STRING, tables.SOLID), raw.FILL_COLOUR: look[raw.COLOUR]}
         points = [(0x53 if place else 0x52, point) for line in lines for place, point in enumerate(line)]
         return stored, self.item(layer, raw.PATH, DRAWN, look, points)
 
@@ -684,6 +700,11 @@ class _Writer:
                 made += self.edges(shape.boundaries, layer, {**self.pen(None), **back}, True)
             lines = [(angle, spacing * self.mm) for angle, spacing in fill.lines]
             look = self.pattern(lines, shape.boundaries, fill.colour)
+        elif mixed(fill):
+            pairs = zip(fill.colour.rgb, fill.back.rgb, strict=True)
+            rgb = [round(a * fill.cover + b * (1 - fill.cover)) for a, b in pairs]
+            look = {**solid, raw.FILL_COLOUR: (raw.LONG, _number_of(rgb))}
+            self.new.note("An area with dots has the colour that they look like")
         else:
             look = solid
         wide = fill.lines and shape.pen and pen[raw.WIDTH][1]
@@ -741,7 +762,9 @@ class _Writer:
         for x, y in points:
             look = {**self.pen(Pen()), raw.TOOL: (raw.STRING, tables.SPOT)}
             values = [(2, 5, size), (1, 0x12, kind)]
-            parts = self.made_by(layer, look, values, _spot(kind, x, y, size / 2))
+            parts = self.made_by(
+                layer, look, values, _spot(kind, x, y, size / 2), kind in SOLID_SPOTS, kind in SOLID_SPOTS
+            )
             found.append(self.item(layer, raw.PATH, ROUND, look, [(START, (x, y))], *parts))
         return found
 
