@@ -538,6 +538,8 @@ class _Band:
                 for box in _on_pixels(points):
                     draw.rectangle(box, colour)
             else:
+                # A closed one goes on to its second point, for Pillow to join the ends too.
+                points = [*points, points[1]] if len(points) > 3 and points[0] == points[-1] else points
                 draw.line(points, colour, width, joint="curve")
 
     def area(self, lists, colour, cover, dots=(), dot=1):
