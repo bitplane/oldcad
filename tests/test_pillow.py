@@ -60,6 +60,7 @@ def test_unusual_sheets_open_at_a_sensible_size(size, units, pixels):
 SAMPLES = {
     "allycad": "allycad",
     "autosketch": "autosketch",
+    "autosketch2": "autosketch-acorn",
     "clariscad": "claris-cad",
     "deltacad": "deltacad",
     "drafix": "drafix-atari",
@@ -67,7 +68,9 @@ SAMPLES = {
     "dxf": "qcad-1",
     "felixcad": "felixcad",
     "gem": "easy-draw-atari",
+    "justcad": "justcad",
     "macdraft": "macdraft-1",
+    "jwcad": "jw-cad",
     "magnificad": "magnificad",
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",
@@ -76,6 +79,7 @@ SAMPLES = {
     "tigercad": "tigercad",
     "turbocad": "turbocad-4",
     "versacadmac": "versacad-mac",
+    "visualcadd": "visual-cadd",
     "xcad": "xcad",
 }
 

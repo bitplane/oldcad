@@ -41,3 +41,14 @@ def test_the_picture_has_them_and_misses_nothing():
     picture, missing = raster.draw(drawing, size=(200, 200))
     assert not missing
     assert picture.convert("L").getextrema()[0] < 128
+
+
+def test_letters_with_their_own_steps(monkeypatch):
+    letters = {"X": lettering.strokes("0,0 4,8/0,8 4,0"), "I": lettering.strokes("0,0 0,8")}
+    steps = {"X": 6, "I": 2, " ": 3}
+    monkeypatch.setitem(lettering.KNOWN, "Uneven", lettering.Lettering(letters, 8, 4, 6, 1, 1, steps))
+    found = lettering.lines(Text((10, 0), "I XI?", "Uneven", 8, 4)).lines
+    assert [stroke[0] for stroke in found] == [(10, 0), (15, 0), (15, 8), (21, 0)]
+    # A length is to the last line that's drawn.
+    fitted = lettering.lines(Text((0, 0), "IX", "Uneven", 8, 4, length=12)).lines
+    assert max(x for stroke in fitted for x, _ in stroke) == near(12)

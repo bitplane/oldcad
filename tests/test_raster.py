@@ -215,6 +215,20 @@ def test_text_is_made_to_fit():
         assert ink(image.crop((0, 0, 424, 50)))[2] <= (3 + 10 + 50) * 4 + 1
 
 
+def test_wide_letters_take_two_places(monkeypatch):
+    """Japanese ones do in a font where the others are all as wide, whether or not there's a font here that has them."""
+    for fonts in (raster.WIDE_FONTS, ()):
+        monkeypatch.setattr(raster, "WIDE_FONTS", fonts)
+        raster._wide_font.cache_clear()
+        found = []
+        for text, places in (("小屋小", 6), ("ABCDEF", 6)):
+            words = Text((0, 0), text, "", 10, 10, proportional=False, length=10 * places)
+            image, _ = raster.draw(drawing(words, Line([(-10, -5), (90, -5)], PEN)), (424, 100))
+            found.append(ink(image.crop((0, 0, 424, 70))))
+        assert found[0][2] == pytest.approx(found[1][2], abs=25)
+    raster._wide_font.cache_clear()
+
+
 def test_underlined_text():
     text = Text((0, 0), "HH\nHH", "", 10, 10, length=50, underlined=True, line_spacing=2)
     plain, _ = raster.draw(drawing(replace(text, underlined=False)), (640, 640))

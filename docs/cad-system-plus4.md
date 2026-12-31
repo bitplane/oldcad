@@ -89,7 +89,7 @@ If you want to try them, leave the program, type `5050 getkey fl$` and `RUN`. `R
 - **2, printer:** after a screen drawing it does nothing. The program has no printer code (line 5700 only draws on the screen).
 - **3, plotter (Commodore 1520, device 6):** draw with 1 first. Then 3 sends the lines to the plotter and the program stops with `?SYNTAX ERROR IN 5820`, a second damaged line. In VICE's 1520 the drawing came out partly off the page, so expect to work on lines 5740-5830 before it is useful.
 
-`HIBAS ADATBEIRAS  RETURN` ("faulty data entry") means that every point landed on one screen column or one screen row: the points were not read, the object is a single straight line seen level and head-on, or a similar case. Press RETURN.
+`HIBAS ADATBEIRAS  RETURN` ("faulty data entry") means that every point landed on one screen column or one screen row: the points were not read, the object is a single straight line seen level and head-on, or a similar case. Press RETURN. With a view set but no points, or only one point, there is no message and the screen is just black.
 
 The view is calculated once and then reused. It is calculated again after you have visited `ALAPADATOK` or `PONTOK KOORDINATAI`, but **not after loading a file** (see below).
 
@@ -151,14 +151,14 @@ Points 1–4 are the floor, 5–8 the tops of the walls, 9 and 10 the ridge, 11�
 
 ## File format
 
-A `SEQ` file of plain text, one number per line, each line ended by a carriage return (13). The numbers are written as BASIC 3.5 prints them: a space or a minus sign, the digits, a space. Fractions have no leading zero (`.5`, `-.25`), and very small or large values use `E` notation (`1E-03`, `1E+10`).
+A `SEQ` file of plain text, one number per line, each line ended by a carriage return (13). The numbers are written as BASIC 3.5 prints them: a space or a minus sign, the digits, a space. Fractions have no leading zero (`.5`, `-.25`), and values below .01 and from 1000000000 up use `E` notation (`9.999E-03`, `1E+09`). At most 9 significant digits are kept.
 
     N                    number of points
     x, y, z              N times, one number per line
     M                    number of edge entries
     e                    M times: a point number from 1, or 0 to lift the pen
 
-When M is 0 the file still has one entry after it (the program's loop runs once), normally `999`.
+When M is 0 the file still has one entry after it (the program's loop runs once): `999` if the edge lines were read and held only `999`, or `0` if they were never read. When N is 0, one stray point of three numbers still follows it.
 
 Example: a single line from (0,0,0) to (10,0,0), with `⏎` for carriage return:
 

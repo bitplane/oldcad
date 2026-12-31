@@ -5,6 +5,7 @@ from pathlib import Path
 from oldcad import (
     allycad,
     autosketch,
+    autosketch2,
     clariscad,
     deltacad,
     drafix,
@@ -12,6 +13,8 @@ from oldcad import (
     dxf,
     felixcad,
     gem,
+    justcad,
+    jwcad,
     macdraft,
     magnificad,
     microcadam,
@@ -22,6 +25,7 @@ from oldcad import (
     tigercad,
     turbocad,
     versacadmac,
+    visualcadd,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -40,11 +44,15 @@ FORMATS = (
     tigercad,
     turbocad,
     risccad,
+    autosketch2,
     microcadam,
     drafix,
     gem,
     magnificad,
     versacadmac,
+    justcad,
+    jwcad,
+    visualcadd,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

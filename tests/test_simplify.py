@@ -498,6 +498,16 @@ def test_a_symbol_is_not_a_group_as_well():
     assert not child.children and child.shapes == inside[0].shapes
 
 
+def test_what_is_in_the_only_view_is_still_seen():
+    lines = [Object(number, "line", 1, view=number, shapes=[Line([(0, 0), (1, 1)], PEN)]) for number in (1, 2)]
+    group = Object(3, "group", 1, view=1, children=[Object(4, "circle", 1, shapes=[Arc((0, 0), 9, 0, 6.28, PEN)])])
+    drawing = Drawing("", [*lines, group], "m", sheet=Sheet("", (17, 11), "in"), views={1: View(scale=50)})
+    plain = at_real_size(drawing)
+    # Nothing shows the second, as there isn't a view with that number.
+    assert [found.object.id for found in drawing.walk()] == [found.object.id for found in plain.walk()] == [1, 4]
+    assert drawing.objects[0].view == 1
+
+
 def test_a_sheet_with_one_view_of_everything():
     drawing = Drawing("", [], "m", layers={1: Layer(1, Colour(1))}, sheet=Sheet("", (17, 11), "in"))
     assert at_real_size(drawing) is drawing
@@ -508,3 +518,12 @@ def test_a_sheet_with_one_view_of_everything():
     for views in ({1: View(scale=50, size=(1, 1))}, {1: View(scale=50), 2: View(scale=20)}):
         drawing.views = views
         assert at_real_size(drawing) is drawing
+
+
+def test_dashes_in_the_unit_of_the_drawing():
+    """Some formats keep those apart from the ones on paper, so neither has to become the other."""
+    pens = [Pen(dashes=(3, 1)), Pen(dashes=(3, 1), on_paper=True)]
+    lines = [Line([(0, 0), (100, 0)], pen) for pen in pens]
+    found, notes, _ = cut(replace(SOME, dashes=4, real_dashes=True), *lines)
+    assert not notes
+    assert [(line.pen.dashes, line.pen.on_paper) for line in found] == [((3, 1), False), ((3, 1), True)]

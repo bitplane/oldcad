@@ -94,7 +94,9 @@ The winding is the order in which you click the vertices. It determines which wa
 | **Slim/ED3** (`.3d`) | Text with a `#simple 3D file` header, point and polygon counts, and decimal RGB face colours. |
 | **POV-Ray** (`.pov`) | Export only. A cube with six quad faces produced a comment with no geometry. **Operations > Subdivide Quads** first gave twelve triangles. Add a camera and light in a separate POV-Ray scene to render the result. |
 
-File exports carry the finished mesh. NFF, GEO, PLG and Slim keep the vertices of a loose line but drop the line itself. PolyWog opens all four again. NFF is the most complete choice for this build's editable polygon data because it preserves vertex normals, UV coordinates, two-sided faces and multiple named objects. Save a copy before operations that change the mesh, especially if you need both the original faces and a triangulated export.
+File exports carry the finished mesh. NFF, GEO, PLG and Slim keep the vertices of a loose line but drop the line itself. PolyWog opens all four again. NFF is the most complete choice for this build's editable polygon data because it preserves vertex normals, UV coordinates, two-sided faces and multiple named objects. An object with no faces, only loose points or lines, loses its points in NFF, and PolyWog refuses to load that file ("NFF file has a bogus viewpoint (error 2006)"). GEO, PLG and Slim keep the points and open again. An object with no points at all can't be saved: every save command answers "Problem saving: There was nothing in that file."
+
+Save a copy before operations that change the mesh, especially if you need both the original faces and a triangulated export.
 
 ## Edit menu
 
@@ -119,7 +121,7 @@ File exports carry the finished mesh. NFF, GEO, PLG and Slim keep the vertices o
 | **Zoom In**, **Zoom Out** | Change magnification by 20 percent. The bare `z` and `Z` shortcuts zoom around the pointer. |
 | **Zoom to Selection** | Fit the selected geometry. |
 | **Zoom Reset** | Restore nominal one unit per pixel. |
-| **VR386/VScape Axes**, **WorldToolKit Axes**, **AutoCAD Axes** | Choose the axis convention for the working views. Use **Display Axes** and **Display Coordinates** to see which plane and signs you are working with. Use **Flip/Swap XYZ** to transform mesh coordinates explicitly. |
+| **VR386/VScape Axes**, **WorldToolKit Axes**, **AutoCAD Axes** | Choose the axis convention for the working views. Use **Display Axes** and **Display Coordinates** to see which plane and signs you are working with. Use **Flip/Swap XYZ** to transform mesh coordinates explicitly. The choice only changes the view: saved files are the same under all three. |
 | **Show Only Selection** | Hide unselected geometry. |
 | **Hide Selection** | Hide selected geometry. |
 | **Show Everyting** | Show the hidden geometry again. The missing letter is on the menu. |
@@ -137,10 +139,12 @@ Each constructor makes polygonal geometry centred on the origin. Start a new obj
 | **Tetrahedron**, **Octahedron**, **Cube**, **Icosahedron**, **Dodecahedron**, **(rhombic)**, **Cuboctahedron** | Enter the dimension and choose Edge Length or Radius. The rhombic entry makes the rhombic dodecahedron. |
 | **Globe** | Set its radius, latitude divisions (**phi**) and divisions around the axis (**theta**). |
 | **Torus** | Set the large and small radii and the two division counts. Use a small radius below the large radius for an open ring. |
-| **Cylinder**, **Cone** | Set radius, height and divisions around the axis. The cylinder-style requester offers end caps of triangles, a single polygon or no cap, and optional vertex normals. |
+| **Cylinder**, **Cone** | Set radius, height and divisions around the axis. The cylinder-style requester offers end caps of triangles, a single polygon or no cap, and optional vertex normals. The end-cap choice is remembered from the last time. |
 | **Box (xyz)** | Type separate width (X), height (Y) and depth (Z). |
 
 The geometry fields in these and other dialogs accept keyboard input. Press Return to commit a value before leaving a field. On a regular-solid dialog Return can also accept the dialog. Check the status in the console and use Undo if the result is wrong.
+
+In the requesters for the globe, torus, cylinder, cone and box, and in Frequency Tesselation, Return in the last field accepts the settings and closes the requester. Don't click OK after it: the click lands in the drawing and, in Vertex > Add mode, makes a stray point.
 
 ## Operations menu
 

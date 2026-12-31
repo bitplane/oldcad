@@ -1,7 +1,8 @@
 """Lettering that's made of lines, for the programs whose letters we know."""
 
+import itertools
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from oldcad.shapes import Lines, Text
 
@@ -16,6 +17,20 @@ class Lettering:
     step: float  # from the start of a letter to the start of the next
     under: float  # how far down a line under them is
     over: float  # how much longer that is than they are
+    steps: dict = field(default_factory=dict)  # one for each letter, if they aren't all as wide
+
+    def starts(self, row):
+        """Where each letter of a row starts, and where the last line of them ends."""
+        if not self.steps:
+            return [place * self.step for place in range(len(row))], len(row) * self.step - self.step + self.width
+        starts = list(itertools.accumulate((self.steps.get(letter, 0) for letter in row), initial=0))
+        return starts[:-1], max(self.reach(row), default=starts[-1])
+
+    def reach(self, row):
+        """How far along every point in a row is, for letters with their own steps."""
+        starts = itertools.accumulate((self.steps.get(letter, 0) for letter in row), initial=0)
+        letters = zip(starts, row, strict=False)
+        return [start + x for start, letter in letters for line in self.letters.get(letter, ()) for x, _ in line]
 
 
 KNOWN = {}  # by the name of the font
@@ -25,17 +40,17 @@ def lines(text: Text):
     """What a text looks like in a font that's in `KNOWN`."""
     font = KNOWN[text.font]
     rows = text.text.splitlines()
-    longest = max((len(row) * font.step - font.step + font.width for row in rows), default=0)
+    longest = max((font.starts(row)[1] for row in rows), default=0)
     wide = text.length / longest if text.length and longest else text.width / font.width
     tall = text.height / font.height
     cos, sin, lean = math.cos(text.angle), math.sin(text.angle), math.tan(text.slant)
     found = []
     for number, row in enumerate(rows):
-        length = len(row) * font.step - font.step + font.width
+        starts, length = font.starts(row)
         start = {"left": 0, "centre": -length / 2, "right": -length}[text.align]
         strokes = [
-            [(x + place * font.step, y, lean) for x, y in stroke]
-            for place, letter in enumerate(row)
+            [(x + place, y, lean) for x, y in stroke]
+            for place, letter in zip(starts, row, strict=True)
             for stroke in font.letters.get(letter, ())
         ]
         if text.underlined:

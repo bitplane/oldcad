@@ -1,0 +1,9 @@
+#simple 3D file
+points 2
+polys 0
+
+# points are stored as "point X Y Z"
+
+point -50.000000 0.000000 0.000000
+point 50.000000 0.000000 0.000000
+
