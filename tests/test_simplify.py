@@ -378,3 +378,38 @@ def test_a_dimension_that_can_stay():
     limits = replace(SOME, keeps=lambda shape: isinstance(shape, Dimension))
     assert cut(limits, dimension)[0] == [dimension]
     assert [type(shape) for shape in cut(SOME, dimension)[0]] == [Line]
+
+
+def test_styles_with_one_size_keep_what_the_format_knows():
+    pens = [Pen(width=2, on_paper=True), Pen(name="odd"), Pen(name="other")]
+    limits = replace(INK, wide_pens=True, keeps=lambda thing: isinstance(thing, Pen) and thing.name == "odd")
+    lines, notes, _ = cut(limits, *(Line([(0, 0), (9, 9)], pen) for pen in pens))
+    assert [(line.pen.width, line.pen.name) for line in lines] == [(2, ""), (0, "odd"), (0, "")]
+    assert "The line style other isn't in the file" in notes
+    assert not any("odd" in note for note in notes)
+
+
+def test_text_with_only_some_angles():
+    texts = [Text((0, 0), "abc", "", 4, 3, angle=math.radians(turn)) for turn in (90, 60, 350)]
+    found, notes, _ = cut(replace(SOME, turned_text=(0, 90)), *texts)
+    assert [text.angle for text in found] == pytest.approx([math.pi / 2, math.pi / 2, 0])
+    assert "A text has the nearest angle there is (2 times)" in notes
+
+
+def test_copies_that_a_format_can_not_have():
+    """It's asked about each place, with what goes there."""
+    line = Object(9, "symbol", 1, shapes=[Line([(0, 0), (9, 9)], PEN)])
+    asked = []
+
+    def keeps_copy(item, place):
+        asked.append(item.id)
+        return place.scale == pytest.approx((1, 1))
+
+    places = Place.at((5, 5)), Place.at((5, 5), scale=(2, 2))
+    found, notes, _ = cut(
+        replace(SOME, keeps_copy=keeps_copy), *(Reference("S", place, 9) for place in places), symbols=[line]
+    )
+    assert asked == [9, 9]
+    assert [type(shape) for shape in found] == [Reference, Line]
+    assert found[1].points == [(5, 5), (23, 23)]
+    assert "A copy of a symbol became loose shapes" in notes

@@ -42,7 +42,7 @@ class Limits:
     points: int = 65535  # in one line
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
-    turned_text: bool = True
+    turned_text: bool | tuple = True  # or the only angles that a text can have, in degrees
     slants: tuple | bool = (0,)  # that a text can have, or True if it can have any
     mirrored_text: bool = False  # it can be the wrong way round
     underlines: bool = False  # a text can be underlined
@@ -57,6 +57,7 @@ class Limits:
     furthest: float = math.inf  # that a number can be from 0
     keeps: object = None  # a function that says if a shape can stay as it is, for a format with some odd ones
     keeps_fill: object = None  # the same for a fill
+    keeps_copy: object = None  # the same for a copy of a symbol, from what's in that and the place it goes
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     holes: bool = False  # an area can have several edges
 
@@ -91,6 +92,7 @@ class _Simplifier:
         self.size = self.unit_size()
         self.tolerance = tolerance
         self.next = max(self.known, default=0) + 1
+        self.nearest = {}  # the numbers of the colours in the palette, by what they stand for
         self.numbers = {}  # of the new layers, by the old one's number and a colour
 
     def run(self):
@@ -211,7 +213,10 @@ class _Simplifier:
             return self.clearest()
         if not self.limits.palette or rgb is None:
             return colour if not self.limits.palette else kinds.Colour(0, self.limits.palette[0])
-        number = min(range(len(self.limits.palette)), key=lambda place: _apart(self.limits.palette[place], rgb))
+        if rgb not in self.nearest:
+            places = range(len(self.limits.palette))
+            self.nearest[rgb] = min(places, key=lambda place: _apart(self.limits.palette[place], rgb))
+        number = self.nearest[rgb]
         if colour.number in range(len(self.limits.palette)) and self.limits.palette[colour.number] == rgb:
             number = colour.number
         if paper and paper != self.old.paper and (rgb == self.old.paper or self.limits.palette[number] == paper):
@@ -395,12 +400,17 @@ class _Simplifier:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
+            there = kinds.Place(where.origin, *axes)
+            kept = not self.limits.keeps_copy or self.limits.keeps_copy(target, there)
+        else:
+            kept = False
+        if kept:
             colour = kinds.BY_LAYER
             if colours and not self.limits.symbol_colours:
                 colour = next(iter(colours))
             elif self.limits.own_colours and self.limits.symbol_colours:
                 colour = shape.colour if shape.colour.by else self.colour(shape.colour)
-            yield replace(shape, place=kinds.Place(where.origin, *axes), colour=colour)
+            yield replace(shape, place=there, colour=colour)
             return
         self.note("A copy of a symbol became loose shapes")
         self.deep += 1
@@ -425,7 +435,7 @@ class _Simplifier:
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
         if isinstance(shape, kinds.Line) and shape.hidden:
             return [replace(part, hidden=[]) for part in _with_gaps(shape)]
-        ends = self.limits.ends and type(shape) in self.limits.shapes
+        ends = self.limits.ends and self.has(shape)
         if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends) and not ends:
             return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, real)]
         if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
@@ -443,6 +453,12 @@ class _Simplifier:
         if shape.angle and not limits.turned_text:
             self.note("A text was made level")
             shape = replace(shape, angle=0)
+        elif limits.turned_text is not True and shape.angle:
+            turn = math.degrees(shape.angle) % 360
+            near = min((*limits.turned_text, 360), key=lambda angle: abs(angle - turn))
+            if abs(near - turn) > 0.01:
+                self.note("A text has the nearest angle there is")
+                shape = replace(shape, angle=math.radians(near % 360))
         if shape.along:
             self.note("Text along a curve became single letters")
             return parts.text_along(shape, self.tolerance)
@@ -684,10 +700,16 @@ class _Simplifier:
         near = min(limits.weights, key=lambda dots: abs(dots - weight))
         if near != weight:
             self.note("A line has the nearest width there is")
+        width = pen.width if limits.wide_pens and pen.on_paper else 0
         if limits.in_dots:
             dots = self.dots(pen, dashes) if any(dashes) else ()
             colour = pen.colour if pen.colour.by else self.colour(pen.colour)
-            return kinds.Pen(near, dots=dots, inside=pen.inside, colour=colour)
+            kept = pen.name if limits.keeps and limits.keeps(pen) else ""
+            if pen.name and not kept:
+                self.note(f"The line style {pen.name} isn't in the file")
+            return kinds.Pen(
+                near, dots=dots, width=width, on_paper=bool(width), inside=pen.inside, colour=colour, name=kept
+            )
         free = any(dashes) and len(dashes) <= limits.dashes
         style = dashes if any(dashes) else ()
         if free:
@@ -708,7 +730,6 @@ class _Simplifier:
         colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
         if limits.own_colours and limits.palette and not colour.by:
             colour = self.colour(colour)
-        width = pen.width if limits.wide_pens and pen.on_paper else 0
         return kinds.Pen(
             near,
             inside=pen.inside,
