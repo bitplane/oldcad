@@ -251,7 +251,7 @@ A linear dimension is a group of two extension lines, two arrowheads, two dimens
 
 ## Text
 
-`INSERT TEXT TEXTLOC ` opens the **text editor**. **Return** starts a new line, **Enter on the numeric keypad** accepts, **Undo** cancels. Then give the position of the text's lower left corner. Up to 800 characters.
+`INSERT TEXT TEXTLOC ` opens the **text editor**. **Return** starts a new line, **Enter on the numeric keypad** accepts, **Undo** cancels. Then give the position of the text's lower left corner. The command stays active, and **every further click places another copy**, so choose another command as soon as the text is placed. Up to 800 characters.
 
 | Words after `INSERT TEXT` | Use |
 | --- | --- |
@@ -424,8 +424,12 @@ You get two walls 2 units high. `PROJSCALE` makes the copy larger or smaller as 
 1. Type `TRANSFORM REVOLVE REVANG `, type the total angle (-360 to 360), Return.
 2. Type `REVNCOPY `, the number of new profiles, Return. It must be above zero.
 3. Optionally `REVNMESH `, a number: arcs round the axis (1 puts them at the end points). `REVFACE` makes faces between profiles; its pad icon was already lit and faces were made without typing it.
-4. Click the profile, `;`.
-5. Give two positions for the axis.
+4. Click the profile (or **ALL** on the lower pad), then `;` or the right button.
+5. Give two positions for the axis, then `;` or the right button **again**.
+
+With the mouse, **Revolve** is the curly arrow in the Transform family. The angle and number of copies are forgotten each time the command starts.
+
+**Keep the profile just off the axis.** A profile that ends on the axis itself may never finish. Ending it at X = 0.05 works. On an 8 MHz ST, a profile of 9 lines turned into 16 copies with faces, in two views, takes about two minutes, and `HIDEFACE` afterwards about six.
 
 A line parallel to the Y axis, 5 away from it, revolved 360 degrees with 8 copies gives an eight-sided drum: 8 lines, 8 faces and an arc at each end.
 
@@ -538,12 +542,12 @@ Native files begin `DYNACADD2.0` and hold coordinates in inches whatever the she
 **File > File Transfer** (Alternate+X). Import and export need an open drawing.
 
 - **In:** DEF, DXF 2D, DXF 3D, 3D2 (CAD-3D 2.0), and a merge button. In the selector type the file name **with its extension**.
-- **Out:** DEF 3.0, DXF 2D, DXF 3D, 3D2. Type a name; the extension is added.
+- **Out:** DEF 3.0, DXF 2D, DXF 3D, 3D2. Type a name; the extension is added. Writing a surfaced model can take a minute or more on an ST. The hourglass shows until it's finished.
 - The **Imagine** and **Sculpt 3D** buttons are greyed.
 
 **DEF** is DynaCADD's own exchange text. It carries 2D objects, the model and the views; `DEF300.DOC` on the disks describes it. DEF 1.0 files are not read by version 2.0 and later, and since version 3.00 the `Version` entry is required.
 
-**DXF** is compatible with AutoCAD Release 10. **DXF 2D** writes the sheet, **DXF 3D** the model; export both for a mixed part. On export, ellipses and curves become polylines, and dimensions and hatching become plain lines, filled areas and text. On import the box **DXF COLOR TRANSFORM: BACKGROUND** offers **Dark**, **Light** or **None** (keep colour numbers). Work planes come in from AutoCAD's UCS table, and polyline bulges become arcs.
+**DXF** is compatible with AutoCAD Release 10. **DXF 2D** writes only the sheet's own 2D objects, without what the views show of the model. **DXF 3D** writes the model; export both for a mixed part. On export, ellipses and curves become polylines, and dimensions and hatching become plain lines, filled areas and text. On import the box **DXF COLOR TRANSFORM: BACKGROUND** offers **Dark**, **Light** or **None** (keep colour numbers). Work planes come in from AutoCAD's UCS table, and polyline bulges become arcs.
 
 **3D2** import switches to 3D and shows the model from the top.
 
@@ -551,7 +555,7 @@ Native files begin `DYNACADD2.0` and hold coordinates in inches whatever the she
 
 Open the **Output** family or type the command.
 
-**PostScript** (`OUTPUT POSTSCRPT`): choose **Postscript** or **Encapsulated**, **Color** if wanted; extents **Drawing**, **View** or **Dbase** (the objects); scale **Drawing**, **None** or **Best Fit**; destination **Serial**, **Parallel** or **Disk**; **Mirror X**, **Mirror Y**, **Rotate**; pen weights (pens 1 to F), page size and number; then **PRINT**. The plain PostScript output has **no `%!PS` first line**: add that line yourself if a printer or converter refuses the file. **Rotate** may be preset on, which turns the drawing by 90 degrees.
+**PostScript** (`OUTPUT POSTSCRPT`): choose **Postscript** or **Encapsulated**, **Color** if wanted; extents **Drawing**, **View** or **Dbase** (the objects); scale **Drawing**, **None** or **Best Fit**; destination **Serial**, **Parallel** or **Disk**; **Mirror X**, **Mirror Y**, **Rotate**; pen weights (pens 1 to F), page size and number; then **PRINT**. On a sheet with two 3D views, only the first view and the 2D objects come out. The plain PostScript output has **no `%!PS` first line**: add that line yourself if a printer or converter refuses the file. **Rotate** may be preset on, which turns the drawing by 90 degrees.
 
 **Plotter** (`OUTPUT PLOTTER`), box **CHANGE CURRENT PLOTTER PARAMETERS**: the driver name at the top (**GEM Metafile** as supplied); **PLOT EXTENT** Drawing, View, Window, Dbase; **PLOT SCALE** None, Drawing, User, Best Fit; **PAPER SIZE** A to E, MAX, AA to AE, A4 to A0; **Save**, **Config**, **Mirror**, **Rotate**, **Inquire**, **Disk**; pens with speeds; **Serial** / **Parallel**; **PLOT**. **Config** / loading a driver: choose a `.PLT` file from `DRIVERS` (HP-GL plotters, DMPL, Calcomp-compatible and others). With **Disk** on, **PLOT** asks for a file name; the GEM driver writes a `.GEM` vector file.
 
