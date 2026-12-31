@@ -329,6 +329,7 @@ class _Converter:
             area = Area(edges, Fill(pen.colour, dots=tuple(fill.data[:8])), around)
             return [area], [replace(area, pen=None), *border] if dashes else None
         corners = curves.boundaries(Area(edges, Fill()), (strokes.size_of(outline) or 1) / strokes.FINE)
+        corners = [[point[:2] for point in points] for points in corners]
         shapes = [replace(shape, pen=pen) for shape in outline] if around else []
         if fill.type == raw.HATCH:
             hatches, lines = [], []
@@ -377,13 +378,14 @@ class _Converter:
             self.new.note("Only the lines of a symbol that fills an area are shown")
         if not reach:
             return []
-        rows = [range(math.ceil((box[axis + 2] - reach[axis] - box[axis]) / steps[axis] - 0.5) + 1) for axis in (0, 1)]
-        if len(rows[0]) * len(rows[1]) * len(lines) > MOST_COPIES:
+        counts = [(box[axis + 2] - reach[axis] - box[axis]) / steps[axis] + 0.5 for axis in (0, 1)]
+        counts = [max(0, math.ceil(count)) for count in counts]
+        if math.prod(counts) * len(lines) > MOST_COPIES:
             self.new.note("A fill has too many copies of a symbol to draw")
             return []
         edges = [pair for points in corners for pair in zip(points, [*points[1:], points[0]], strict=True)]
         found = {}
-        for x, y in itertools.product(*rows):
+        for x, y in itertools.product(*map(range, counts)):
             x, y = box[0] + (x + 0.5) * steps[0], box[1] + (y + 0.5) * steps[1]
             for points, pen in lines:
                 moved = [(a + x, b + y) for a, b, *_ in points]

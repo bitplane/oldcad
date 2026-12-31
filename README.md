@@ -12,6 +12,8 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Claris CAD 2, Macintosh | `CAD2` and stationery, bare or in MacBinary | yes | yes |
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
+| FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
+| FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |

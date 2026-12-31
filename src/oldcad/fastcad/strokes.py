@@ -234,7 +234,7 @@ def band(shape, width):
         radii = [shape.radius + width / 2, shape.radius - width / 2]
         return [Arc(shape.centre, radius, 0, math.tau, shape.pen) for radius in radii if radius > 0]
     (points,) = flat([shape])
-    points = [p for p, q in itertools.pairwise(points) if p != q]
+    points = [p[:2] for p, q in itertools.pairwise(points) if p[:2] != q[:2]]
     if len(points) < 3:
         return None
     around = [points[-1], *points, points[0]]

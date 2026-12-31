@@ -125,6 +125,8 @@ def write(original):
     ):
         late = source.start != raw.STARTS[HEADER[raw.VERSION]]
         source = before = None
+    if source and not (len(source.table(raw.SETTINGS)) >= 112 and source.styles and source.fills):
+        source = before = None  # as its tables are damaged
     same = _unchanged(before, original) if source else set()
     # A line in 3D in a file of its own stays one, and doesn't turn the drawing.
     limits = replace(LIMITS, heights=bool(source))
@@ -137,7 +139,10 @@ def write(original):
     if late:
         new.note("It's a file of an older version now, with only what that has")
     sources = {item.id: item.source for item in original.everything()} if source else {}
-    return _Writer(new, source, same, sources).run(), new.notes
+    try:
+        return _Writer(new, source, same, sources).run(), new.notes
+    except (OverflowError, struct.error) as error:
+        raise FormatError("There's a number that's too big for the file") from error
 
 
 def _unchanged(before, original):

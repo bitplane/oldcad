@@ -67,6 +67,7 @@ SAMPLES = {
     "drafix": "drafix-atari",
     "draftchoice": "draftchoice",
     "dxf": "qcad-1",
+    "fastcad": "fastcad-32",
     "felixcad": "felixcad",
     "gem": "easy-draw-atari",
     "homeplan": "home-plan-pro",

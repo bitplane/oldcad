@@ -93,7 +93,7 @@ class Table:
 
     @property
     def kind(self):
-        return self.data[BARE]
+        return self.data[BARE] if len(self.data) > BARE else -1
 
 
 @dataclass
@@ -276,6 +276,8 @@ class Document:
             return Settings()
         (inches,) = struct.unpack_from("<f", data, 60)
         arrow = struct.unpack_from("<Hff", data, 94)
+        if not all(abs(value) < FURTHEST for value in (inches, *arrow)):
+            return Settings(data[28])
         return Settings(data[28], inches, *arrow)
 
     @property
@@ -294,6 +296,8 @@ class Document:
             number, length, sections, flags = struct.unpack_from("<H4xfHH", entry, 4)
             sections = min(sections, (len(entry) - 50) // 4)
             parts = struct.unpack_from(f"<{sections}f", entry, 50)
+            if not all(abs(value) < FURTHEST for value in (length, *parts)):
+                length, parts = 1, ()
             found.append(Style(number, length, flags, string(entry[18:50]), parts))
         return found
 
