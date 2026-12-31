@@ -10,6 +10,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | MiniCAD+ 1.0, Macintosh | `.mcd`, or in MacBinary | yes | only changes to a drawing that came from it |
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
+| RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 
 ```python
