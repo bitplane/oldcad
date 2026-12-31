@@ -166,3 +166,72 @@ def test_a_pattern_on_its_own_colour_is_not_used():
         (area,), notes, _ = cut(limits, Area([square], Fill(colour, cover=0.4, dots=dots, back=Colour(rgb=(255,) * 3))))
         assert area.fill.cover == cover
         assert note in notes
+
+
+INK = Limits(
+    "Ink CAD",
+    "mm",
+    (Line, Text),
+    styles=((), (2, 2), (8, 8), (6, 2)),
+    in_dots=True,
+    palette=((0, 0, 0), RED, (255, 255, 255)),
+    paper=(0, 0, 0),
+    layer_name=0,
+    hides_layers=False,
+    slants=(0, 0.4),
+    several=True,
+)
+
+
+def test_paper_of_another_colour():
+    colours = [Colour(rgb=rgb) for rgb in ((0, 0, 0), RED, (255, 255, 255))]
+    lines, notes, new = cut(INK, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in (*colours, Colour())))
+    assert [line.pen.colour.number for line in lines] == [2, 1, 0, 2]
+    assert new.paper == (0, 0, 0)
+    assert "Something has another colour, because the paper does (2 times)" in notes
+
+
+def test_styles_with_one_size():
+    pens = [Pen(dots=(8, 8)), Pen(dashes=(1.05, 1.05)), Pen(dashes=(2, 0.7), on_paper=True), Pen(dots=(7, 1)), PEN]
+    lines, notes, _ = cut(INK, *(Line([(0, 0), (9, 9)], pen) for pen in pens))
+    assert [line.pen.dots for line in lines] == [(8, 8), (2, 2), (6, 2), (6, 2), ()]
+    assert "A line has the nearest style there is (3 times)" in notes
+
+
+def test_an_area_becomes_lines():
+    square = [(0, 0), (70, 0), (70, 70), (0, 70)]
+    lines, notes, new = cut(INK, Area([square], Fill(Colour(rgb=RED))))
+    assert len(new.objects) == 1
+    assert len(lines) == 200
+    assert (lines[-1].points, lines[-1].closed) == (square, True)
+    assert "A filled area became lines" in notes
+    lines, _, _ = cut(INK, Area([square], Fill(lines=((0, 10),)), PEN))
+    assert len(lines) == 7
+    lines, notes, _ = cut(INK, Area([square], Fill(Colour(rgb=(255, 255, 255)))))
+    assert (lines, "doesn't hide" in " ".join(notes)) == ([], True)
+
+
+def test_objects_with_several_shapes():
+    line = Line([(0, 0), (9, 9)], PEN)
+    inside = Object(8, "part", 3, shapes=[line])
+    symbol = Object(9, "symbol", name="BOLT", children=[inside, replace(inside, id=7, layer=None)])
+    layers = {number: Layer(number, Colour(rgb=RED), visible=number != 2) for number in (1, 2, 3)}
+    shapes = line, replace(line, layer=2), Reference("BOLT", Place((5, 5, 0)), 9)
+    drawing = Drawing("", [Object(1, "thing", 1, shapes=list(shapes))], "mm", layers=layers, symbols=[symbol])
+    new = simplify(drawing, INK)
+    (item,) = new.objects
+    assert (item.layer, [shape.layer for shape in item.shapes]) == (1, [None, 3, None])
+    assert item.shapes[1].points == [(5, 5), (14, 14)]
+    assert "Something hidden was left out" in [note.text for note in new.notes]
+    # In a format with one shape to an object, each has its own layer.
+    new = simplify(drawing, replace(INK, several=False))
+    assert [(item.layer, item.shapes[0].layer) for item in new.objects] == [(1, None), (3, None), (1, None)]
+
+
+def test_underlined_and_slanted_texts():
+    text = Text((0, 0), "ABC", "", 10, 10, slant=0.4, underlined=True, length=30)
+    (line, kept), notes, _ = cut(INK, text)
+    assert (line.points, kept.slant, kept.underlined) == ([(0, -2), (30, -2)], 0.4, False)
+    assert not any("slant" in note for note in notes)
+    (kept,), _, _ = cut(replace(INK, underlines=True), text)
+    assert kept.underlined
