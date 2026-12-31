@@ -93,7 +93,7 @@ For a full circle use 0 and 359.9, not 0 and 360: flipping a 0–360 arc makes i
 
 The text box has, from top and left:
 
-- `Text:` one line of up to about 60 characters, with a column ruler.
+- `Text:` one line of up to 59 characters, with a column ruler. A 60th replaces the 59th.
 - **4, 6, 13, 26:** heights in pixels for **normal** text, and a set of style buttons (bold, light, slanted, underlined, outlined).
 - **Four arrows:** direction of normal text. Only these four directions are possible.
 - **VECTOR** button: use the built-in scalable font instead.
@@ -124,7 +124,7 @@ Space, click each point; each click ends one segment and starts the next. Right 
 
 ### Regular Polygon and Regular Polyline
 
-Both open a box titled **Regular Polygon**: `Radius` (centre to corner), `#Sides` (3–128) and `Angle` (turns the shape; at 0 one corner points right). The manual says to enter a diameter; the box asks for the radius.
+Both open a box titled **Regular Polygon**: `Radius` (centre to corner), `#Sides` (3–128) and `Angle` (turns the shape; at 0 one corner points right). An angle that carries a corner past 360 degrees goes wrong: 5 sides at 90 degrees come out skewed. The manual says to enter a diameter; the box asks for the radius.
 
 Nothing appears after Ok. The shape is in the paste buffer: press **F4** and click to place its centre. The polygon is filled; the polyline is a closed outline. With many sides it makes a circle that draws much faster than a real one. The manual warns that the arithmetic is quick rather than exact.
 
@@ -136,7 +136,7 @@ Set these **before** drawing; they apply to what you add afterwards.
 - **The square at the right** shows the fill. Its dotted inner frame is the switch for the **outline** round filled shapes.
 - **Lines:** six line styles (solid and five kinds of dash).
 - **End styles:** for each end of a line, square, arrow or round. Choosing arrows at both ends gives a dimension-like line.
-- `Width:` line thickness in pixels (Esc, then type).
+- `Width:` line thickness in pixels (Esc, then type). On screen an even width looks like the odd width below it, and round ends only show on thick lines. The line settings do not change the outline of a box.
 - **Guide:** while on, new objects are marked as guides (below).
 - **Bk:** black lines; off, white lines on black.
 - **Rep, Tr, Xor, Rev:** how new objects mix with what is under them:
@@ -149,7 +149,7 @@ Ok keeps the settings, Cancel drops them.
 
 ### Guides
 
-Any object drawn with the Guide button on is a construction guide. **Tools > Guides** switches their display, and they are left out of printouts unless **Print guides** is chosen. It is the program's only kind of layer; the manual promises 32 levels for a version 1.20. Remember to switch Guide off again. **Trap:** in version 1.10 as described here, a guide line disappears at the next redraw of the screen (after Clr/Home, a zoom or loading the file), whether or not Guides is ticked. It is still in the drawing and in the file, and Mem still counts it, so do not take an empty screen to mean an empty file.
+Any object except text drawn with the Guide button on is a construction guide. **Tools > Guides** switches their display, and they are left out of printouts unless **Print guides** is chosen. It is the program's only kind of layer; the manual promises 32 levels for a version 1.20. Remember to switch Guide off again. **Trap:** in version 1.10 as described here, a guide line disappears at the next redraw of the screen (after Clr/Home, a zoom or loading the file), whether or not Guides is ticked. It is still in the drawing and in the file, and Mem still counts it, so do not take an empty screen to mean an empty file.
 
 ## Edit menu: blocks and the paste buffer
 

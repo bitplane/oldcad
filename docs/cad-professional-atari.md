@@ -137,7 +137,7 @@ and bottom rows and from the top in the left and right columns.
 | 26 | to the back | Selected objects go behind. |
 | 27 | `GROUP` | Makes one object of the selection: one frame round all of it. |
 | 28 | `UNGROUP` | Breaks selected groups into the parts they were last made from; groups inside stay. |
-| 29 | `POINTER` (finger) | The editing mode: click the outline of an object to select it, and drag to move it. Resizing, mirroring and distorting are also done with the mouse. RMT: a window that shows which objects use the present line width, a check before plotting. |
+| 29 | `POINTER` (finger) | The editing mode: click the outline of an object to select it, and drag to move it. Drag one of its handles with the **right** button to resize it evenly about its centre. With text selected, click `Fett`, `Kurs.`, `Out`, `under-line`, `Draft` or the rotate icon to change it. The help says mirroring and distorting are done with the mouse too, without saying how. RMT: a window that shows which objects use the present line width, a check before plotting. |
 
 ## Left column: constructions, files, libraries
 Most of these work on selected objects.
@@ -216,8 +216,7 @@ Most of these work on selected objects.
 - **19.** **line and text colour**: switches between black and white.
 - **20.** **`No Line`**: no outline. An unfilled or white shape then becomes invisible but is still there.
 - **21–22.** **arrow heads**: put an arrow on one end or the other of lines. The screen's arrows keep their size when you zoom.
-- **23–26.** **line types**: the first is solid, the next two dashed and dotted; the fourth is the line made in the line editor or a further
-    type.
+- **23–26.** **line types**: solid, dashed, dotted and dash-dot. More types come from the line editor.
 - **27.** **`LINIENBREITE`** (width): RMT: pens `Nr.1` to `Nr.8` = 0.18, 0.25, 0.35, 0.50, 0.70, 1.00, 1.40, 2.00 mm, or
     `Alternativ Breite in Pixeln`. Widths show on screen only when "Linienstärke anzeigen" is on. On a plotter the numbers are pens.
 - **28.** **`LINIENEDITOR`**: RMT: define your own line type.
