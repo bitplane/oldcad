@@ -115,21 +115,25 @@ On the 80-column screen the words are written out: Create, Recall, Edit, Save, D
 | `Poly` | `PICK points, press DONE when finished`. DONE closes the shape back to the first point; it is filled solid. Use `Chng`, `Styl` for an empty or patterned one |
 | `Circ` | `PICK circle center`, `PICK circle radius`, then PICK `Open` or `Fill` |
 | `Arc` | `PICK arc center`, `PICK arc radius/beginning of arc`, `PICK end of arc`, then PICK `Open` or `Fill`. The arc runs anticlockwise from the start to the end point. `Open` draws the curve alone; `Fill` draws a solid pie slice, closed through the center |
-| `Line` | `PICK points, press DONE when finished`. An open line through all the points |
+| `Line` | `PICK points, press DONE when finished`. An open line through all the points. Keep to 20: see below |
 | `Mrkr` | `PICK location(s), press DONE to finish`. Each PICK places a marker (`*`) |
 | `Bar` | `PICK corner of bar`, then `Pick opposite corner of bar`: a rectangle |
 
 A newly added object is left selected.
 
+**No more than 20 points in one `Line`, `Poly` or `Mrkr`.** The program loses the 21st point (and the 42nd) when it stores the object: 25 picks give 24 points, and the gap shows when the picture is loaded again. Split a longer line into several.
+
+In `Text`, the `!` key ends the string just as Return does. After a string you can PICK another start point and type the next one; DONE ends.
+
 ## Edit menu: Sel, Move, Copy, Undl, Del
 
 Most commands act on the **selected** object or objects.
 
-- **`Sel`** (Select): `PICK corner of rectangle`, then `PICK opposite corner of rectangle` around what you want. After that the prompt is `PICK moves second corner, DONE finishes`: **press DONE** to make the selection. Until you do, a PICK on a menu word only moves the corner.
+- **`Sel`** (Select): `PICK corner of rectangle`, then `PICK opposite corner of rectangle` around what you want. After that the prompt is `PICK moves second corner, DONE finishes`: **press DONE** to make the selection. Until you do, a PICK on a menu word only moves the corner. With two lines inside the rectangle only one was selected, so plan on changing objects one at a time.
 - **`Move`**: `PICK reference point` (any point, usually on the object), then `PICK new location, press DONE to finish`. The object moves by the distance between the two.
 - **`Copy`**: `PICK reference point`, then `PICK location(s), press DONE to finish`. Each PICK puts another copy that far from the reference point. The copy stays selected. Until the screen is redrawn it may show as a plain white outline; it has the same fill and colour as the original.
 - **`Del`** (Delete): removes the selection **at once**, without asking.
-- **`Undl`** (Undelete): brings back what was deleted. With nothing to bring back it says `No deleted element, press DONE`.
+- **`Undl`** (Undelete): brings back what was deleted. With nothing to bring back it says `No deleted element, press DONE`. Undelete before you save: deleted objects are not kept in the file.
 
 ## Edit menu: Chng (Change)
 
@@ -141,6 +145,7 @@ What you get depends on the kind of object selected. PICK one box or word; the o
 
 - **Filled shapes** (polygon, bar, circle): a strip of 14 fill patterns. From the left: empty, solid, vertical lines, horizontal lines, two directions of diagonal lines, square grid, diagonal grid, then six dot patterns of different density.
 - **Lines**: five line types: solid, long dashes, dots, dash-and-dot, and a second kind of dashes.
+- **Markers**: five shapes: `.` `+` `*` (the one you get) `o` `x`.
 - **Text**: four lettering styles, `Mach` (Machine, the screen's own letters), `Simp` (Simplex), `Comp` (Complex) and `Ital` (Italic).
 
 ### View
@@ -162,11 +167,11 @@ With Simplex text selected, `Scal` asks straight away `PICK corner of new extent
 
 ### Lout (Layout)
 
-The shape of the page: `Port` (Portrait, tall), `Land` (Landscape, wide), `Full` (called Screen on the 80-column screen: the shape of the screen).
+The shape of the page: `Port` (Portrait, tall), `Land` (Landscape, wide), `Full` (called Screen on the 80-column screen: the shape of the screen). `Full` is what a new picture has; the other two draw the page's frame on the screen, and a landscape page prints turned sideways on the paper.
 
 ### Colr (Color)
 
-A strip numbered `0` to `7`; PICK a number to give the selected object that colour. On the 40-column screen 0 is black (invisible on the black background), 1 white, 2 red and 3 to 7 green. New objects are drawn in colour 1.
+A strip numbered `0` to `7`; PICK a number to give the selected object that colour. On the 40-column screen 0 is black (invisible on the black background), 1 white, 2 red and 3 to 7 green. A new picture starts in colour 1; after that, new objects take the colour you chose last.
 
 ### Grid
 
@@ -191,6 +196,9 @@ Draws the screen again, to clean up after moving and deleting.
 - `SAMPLE1.PIX` on side 2 is the supplied example: PICK `Rec` and type `SAMPLE1`.
 - A small picture takes 640 bytes; disk B as set up above has about 28K free.
 - While you work on a picture the program keeps a file `NAME.TMP` beside it.
+- A picture with nothing in it is not saved: `Save` does nothing.
+- Saving a big picture takes a long time (96 lines, 18K: longer than any redraw). Wait for the menu to come back before you reset or change disks, or the file is cut short.
+- A picture that saved can still be too big to load on a full disk (`not enough disk space`): give it a disk with more room.
 
 ## Printing and plotting
 
