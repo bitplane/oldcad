@@ -126,6 +126,8 @@ class _Simplifier:
                 self.new.symbols.append(symbol)
                 continue
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            if len(found) == 1 and found[0].id == symbol.id and found[0].children:
+                found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:

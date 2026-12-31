@@ -472,6 +472,18 @@ def test_a_text_with_several_lines_can_stay():
     assert kept.shapes[0].text == "one\ntwo"
     # These lines would be somewhere else.
     assert len(simplify(drawing, replace(SOME, line_spacing=2)).objects) == 2
+    (kept,) = simplify(drawing, replace(SOME, line_spacing=True)).objects
+    assert kept.shapes[0].text == "one\ntwo" and kept.shapes[0].line_spacing == 1.5
+
+
+def test_a_symbol_is_not_a_group_as_well():
+    inside = [Object(3, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])]
+    use = Object(1, "symbol", 1, shapes=[Reference("Part", Place(), 2)])
+    symbol = Object(2, "symbol", name="Part", children=inside)
+    drawing = Drawing("", [use], "mm", layers={1: Layer(1, Colour(1))}, symbols=[symbol])
+    (found,) = simplify(drawing, replace(SOME, groups=True)).symbols
+    (child,) = found.children
+    assert not child.children and child.shapes == inside[0].shapes
 
 
 def test_a_sheet_with_one_view_of_everything():
