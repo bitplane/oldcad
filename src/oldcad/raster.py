@@ -393,6 +393,8 @@ class _Lens:
         if dashes and sum(dashes) > 0:
             pattern = [*dashes, *dashes] if len(dashes) % 2 else dashes
             lines = geometry.split_dashes(lines, pattern, MOST_DASHES)
+        if 0 < across * self.pixels(found) <= SUPERSAMPLE:
+            across, width = 0, SUPERSAMPLE
         if across:
             lines = [edge for line in lines if (edge := geometry.widen(line, across))]
             if pen.filled:

@@ -215,7 +215,8 @@ To change the words later, select the text and press **T**.
 
 Walls can label themselves (above). For any other distance use the **Dimension** button or
 **Options > Measure a distance**: click two points, and a *Measure* box shows the length.
-**Add dimension line** puts it in the drawing (move and click to place it); **Cancel** just
+**Add dimension line** puts it in the drawing at once, along the two points you clicked
+(click beside the object to have the line stand off it); **Cancel** just
 measures. You can type a different length in the box before adding it. The tool
 stays on afterwards; press Esc. Select the Dimension tool and press **Edit...** for the
 look of new labels (format, color, line style, font and size).
@@ -316,7 +317,7 @@ someone else, copy the `.LIB` file into their program folder; it then appears in
 | Zoom to window | Ctrl+W | then two corners |
 | Zoom to extents | Ctrl+E | the whole drawing |
 | Layers | Ctrl+L | what is shown |
-| Current view scale | Ctrl+Z | type the feet per screen inch, such as `4'` |
+| Current view scale | Ctrl+Z | type the feet per screen inch, such as `4'`, from `1/16"` to `39'` |
 | Grid size | Ctrl+D | the distance between grid points |
 | Snap to grid | Ctrl+S | points land on the grid |
 | View grid | Ctrl+G | dots on or off; a very dense grid isn't drawn |
@@ -328,7 +329,8 @@ Ctrl+S is **not** Save.
 
 **Layers** are kinds of object, not layers you choose: Areas, Dimensions, Doors, Floors,
 Lines, Lower levels, Rails, Stairs, Symbols, Text, Walls, Windows, Wire & pipe. Untick to
-hide; **View All** brings everything back. Unticking Walls also greys out Doors and Windows.
+hide; **View All** brings everything back. What's hidden isn't saved with the drawing, which
+opens with everything shown, zoomed to fit and on level 1. The grid size is saved. Unticking Walls also greys out Doors and Windows.
 
 ### Building levels
 

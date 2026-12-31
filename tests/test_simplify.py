@@ -138,6 +138,8 @@ def test_gaps_and_wide_lines():
     ]
     (area,), _, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2)))
     assert sorted(area.boundaries[0]) == [(0, -1), (0, 1), (10, -1), (10, 1)]
+    _, notes, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2, dashes=(1, 1))))
+    assert "A wide line lost its dashes" in str(notes)
 
 
 def test_what_is_dropped_is_written_down():
@@ -313,6 +315,16 @@ def test_heights_stay_if_there_is_room_for_them():
     assert notes == ["A solid became a mesh"]
     lines, notes, _ = cut(FEW, box, up)
     assert all(len(point) == 2 for line in lines for point in line.points)
+
+
+def test_a_hatch_is_not_a_solid_area():
+    limits = replace(SOME, shapes=(Line, Area), fills=(Fill(Colour(rgb=(0, 0, 0))),))
+    square = [[(0, 0), (10, 0), (10, 10), (0, 10)]]
+    lines, _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)), lines=((0, 2),))))
+    assert len(lines) > 3
+    assert all(isinstance(line, Line) for line in lines)
+    (area,), _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)))))
+    assert isinstance(area, Area)
 
 
 def test_any_style_width_and_slant():
