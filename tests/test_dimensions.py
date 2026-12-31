@@ -33,6 +33,8 @@ LINES = {
 # Drawings where a number isn't what's between the points, and why.
 HALVED = "the program shows half of a length in feet at this scale"
 AT_LEAST = "the program never shows less than 0.1"
+HUNDREDTHS = "the program shows hundredths of a millimetre"
+HALF = "it was drawn at half its size, and the numbers were typed by hand"
 PREFIX = "one has Custom1 in front of its number"
 OTHERS = {
     "DIMS/MC010037.XXX": "it shows the limits of a tolerance",
@@ -56,6 +58,13 @@ OTHERS = {
     "dimension-styles.dc2": PREFIX,
     "dimension-styles.dc3": PREFIX,
     "dimension-styles.dcd": PREFIX,
+    "edit.2d": HALF,
+    "labels.2d": HUNDREDTHS,
+    "meas-d.2d": HUNDREDTHS,
+    "meas-h.2d": HUNDREDTHS,
+    "meas-v.2d": HUNDREDTHS,
+    "piesafe.2d": HALF,
+    "plate.2d": HUNDREDTHS,
     "units_arc,de9": "one was made in millimetres, and the drawing was changed to inches later",
 }
 

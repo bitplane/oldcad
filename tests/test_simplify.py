@@ -204,6 +204,13 @@ def test_paper_of_another_colour_without_a_palette():
     assert "Something has another colour, because the paper does (2 times)" in notes
 
 
+def test_a_line_that_shows_does_not_become_the_paper():
+    limits = Limits("Mono", "", (Line,), palette=((255, 255, 255), (0, 0, 0)))
+    colours = [Colour(rgb=rgb) for rgb in ((255, 128, 64), (250, 250, 250), (255, 255, 255))]
+    lines, _, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
+    assert [line.pen.colour.number for line in lines] == [1, 0, 0]
+
+
 def test_styles_with_one_size():
     pens = [Pen(dots=(8, 8)), Pen(dashes=(1.05, 1.05)), Pen(dashes=(2, 0.7), on_paper=True), Pen(dots=(7, 1)), PEN]
     lines, notes, _ = cut(INK, *(Line([(0, 0), (9, 9)], pen) for pen in pens))

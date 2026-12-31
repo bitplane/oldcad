@@ -53,7 +53,7 @@ All drag from (2500, 2500) to (7500, 3750).
 | --- | --- |
 | `text-abc.2d` | `ABC` |
 | `text-abd.2d` | `ABD` |
-| `text-8bit.2d` | `AØ25 ±1° é µBC` in Windows-1252. (The dialog still held `ABC`, and the new text went in after the `A`.) |
+| `text-8bit.2d` | `Aø25 ±1° é µBC` in Windows-1252. (The dialog still held `ABC`, and the new text went in after the `A`.) |
 | `text-long.2d` | 300 characters (`ABCDEFGHIJ` 30 times) typed. 23 bytes stored: the first 20 characters, then `BC 14 45`. |
 
 After the restart `text-abc` and `text-abd` draw very large and run off the sheet, while
