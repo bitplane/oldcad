@@ -7,6 +7,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | X-CAD Designer, Professional and 2000, Amiga | `.xdr` | yes, but not models from its 3D programs | no |
 | DraftChoice, DOS | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
 | MiniCAD+ 1.0, Macintosh | `.mcd`, or in MacBinary | yes | only changes to a drawing that came from it |
+| Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 
 ```python
 import oldcad
@@ -41,8 +42,8 @@ that they have, and the notes say what changed. A drawing that's saved in the fo
 it came from keeps whatever wasn't changed, byte for byte.
 
 The end of the name says which format to use, and some endings belong to several programs.
-Those need the name of the format too, as in `oldcad.write(drawing, "plan.dat", format="draftchoice")`
-or `oldcad plan.xdr plan.dat --format draftchoice`.
+Those need the name of the format too, as in `oldcad.write(drawing, "plan.dwg", format="powercadd")`
+or `oldcad plan.xdr plan.dwg --format powercadd`.
 
 ## Pictures
 
