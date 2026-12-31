@@ -41,7 +41,11 @@ NAMES = [
     "rect3",
     "rotated",
     "scale-nan",
+    "symbol-grouped",
+    "symbol-moved",
+    "symbol-once",
     "symbol-parts",
+    "symbol-twice",
 ]
 
 # The program's patterns, from its screen: 16 rows of 16 dots each, from the top left.

@@ -4,7 +4,7 @@ import math
 
 from oldcad import drawing
 from oldcad.magnificad import document as raw
-from oldcad.magnificad import tables
+from oldcad.magnificad import library, tables
 from oldcad.shapes import Arc, Area, BSpline, Ellipse, Line, Lines, Marker, Pen, Place, Reference, Text
 
 KINDS = {
@@ -26,14 +26,17 @@ WINDOW = 572  # pixels across the work area, when all of it shows
 CROSS = 2  # pixels from the middle of a point to its ends
 
 
-def convert(document, tolerant=False):
-    """Damaged parts are dealt with when the file is read, so there's nothing left to be strict about."""
-    return _Converter(document).run()
+def convert(document, tolerant=False, folder=None):
+    """Damaged parts are dealt with when the file is read, so there's nothing left to be strict about.
+
+    The folder is where to look for the files of its symbols.
+    """
+    return _Converter(document, folder).run()
 
 
 class _Converter:
-    def __init__(self, document):
-        self.document = document
+    def __init__(self, document, folder=None):
+        self.document, self.folder = document, folder
         self.unit, self.size = tables.UNITS.get(document.unit, ("" if document.is_symbol else "mm", 1))
         area = [edge for edge in document.area if edge is not None and math.isfinite(edge)]
         wide = abs(area[1] - area[0]) if len(area) == 4 else 0
@@ -64,7 +67,35 @@ class _Converter:
         )
         if not document.is_symbol and document.unit not in tables.UNITS:
             new.note("The file doesn't say what unit it's in, so it's taken to be millimetres")
+        self.link(new)
         return new
+
+    def link(self, new):
+        """Put in the symbols that can be found, after everything else so that it has the same numbers without them."""
+        found, left = {}, [(item, None) for item in new.everything()]
+        while left:
+            item, outer = left.pop()
+            for shape in item.shapes:
+                if not isinstance(shape, Reference):
+                    continue
+                if shape.name not in found:
+                    document = library.load(self.folder, shape.name) if self.folder else None
+                    found[shape.name] = symbol = document and self.symbol(shape.name, document)
+                    if symbol:
+                        new.symbols.append(symbol)
+                        left += [(part, symbol) for part in _parts(symbol)]
+                symbol = found[shape.name]
+                if not symbol:
+                    new.note(f"The symbol {shape.name} is in a file of its own, which wasn't found")
+                elif outer and _has(symbol, outer, new.symbols):
+                    new.note("A symbol that has itself in it was left out")
+                else:
+                    shape.target = symbol.id
+
+    def symbol(self, name, document):
+        children = [self.object(element) for layer in document.layers for element in layer.elements]
+        self.count += 1
+        return drawing.Object(self.count, "symbol file", name=name, children=children, source=document)
 
     def object(self, element):
         self.count += 1
@@ -133,6 +164,29 @@ class _Converter:
             pen=Pen(colour=tables.colour(element.colour)),
             length=tables.length(letters, element.font, height),
         )
+
+
+def _parts(symbol):
+    """Every object in a symbol."""
+    left = [*symbol.children]
+    while left:
+        item = left.pop()
+        yield item
+        left += item.children
+
+
+def _has(symbol, other, symbols):
+    """Whether a symbol is another one, or has it inside."""
+    known = {item.id: item for item in symbols}
+    left, seen = [symbol.id], set()
+    while left:
+        number = left.pop()
+        if number in seen:
+            continue
+        seen.add(number)
+        shapes = (shape for item in _parts(known[number]) for shape in item.shapes)
+        left += [shape.target for shape in shapes if isinstance(shape, Reference) and shape.target is not None]
+    return other.id in seen
 
 
 def _beyond(end, inner):

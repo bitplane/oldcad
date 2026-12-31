@@ -48,7 +48,8 @@ def accepts(data):
     version, kind = struct.unpack_from("<HH", data, 2)
     if version not in VERSIONS and version:
         return False
-    return kind == SYMBOL or data[4:8] == b"\x02\0\x30\0"
+    # A symbol has at least how many objects are in it, and how long its name is.
+    return kind == SYMBOL and int.from_bytes(data[6:8], "little") >= 3 or data[4:8] == b"\x02\0\x30\0"
 
 
 def real(data, start=0):

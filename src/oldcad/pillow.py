@@ -16,7 +16,7 @@ class DrawingImageFile(ImageFile.ImageFile):
 
     def _open(self):
         try:
-            self.drawing = self.reader.read(self.fp.read(), tolerant=ImageFile.LOAD_TRUNCATED_IMAGES)
+            self.drawing = oldcad.read_as(self.reader, self.fp.read(), ImageFile.LOAD_TRUNCATED_IMAGES, self.filename)
             self._frame = raster.frame(self.drawing)
             missing = raster.missing_parts(self.drawing, self._frame)
         except FormatError as error:
@@ -74,9 +74,11 @@ def register(reader):
     """Let Pillow open one of the formats. There's deliberately no save handler: the files hold shapes, not pixels."""
     about = {"format": reader.PILLOW_NAME, "format_description": reader.DESCRIPTION, "reader": reader}
     plugin = type(f"{reader.PILLOW_NAME}ImageFile", (DrawingImageFile,), about)
-    Image.register_open(plugin.format, plugin, reader.accepts)
+    # Pillow would only show it the first 16 bytes, and most of these programs' files need more of a look than that.
+    Image.register_open(plugin.format, plugin)
     Image.register_extensions(plugin.format, reader.EXTENSIONS)
 
 
+Image.preinit()  # so that Pillow tries the commonest pictures before any of ours
 for _reader in oldcad.FORMATS:
     register(_reader)

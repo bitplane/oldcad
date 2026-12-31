@@ -8,10 +8,25 @@ NAME = "MagnifiCAD 1.2"
 EXTENSIONS = (".cd2", ".symbol")
 DESCRIPTION = "MagnifiCAD 1.2 drawing or symbol"
 PILLOW_NAME = "MAGNIFICAD"
+USES_FOLDER = True
 
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = [
+    "DESCRIPTION",
+    "EXTENSIONS",
+    "LIMITS",
+    "NAME",
+    "PILLOW_NAME",
+    "USES_FOLDER",
+    "Document",
+    "accepts",
+    "read",
+    "write",
+]
 
 
-def read(data, tolerant=False):
-    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file."""
-    return convert(Document.parse(data, tolerant), tolerant)
+def read(data, tolerant=False, folder=None):
+    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file.
+
+    Its symbols are in other files, which are only looked for if there's a folder that it came from.
+    """
+    return convert(Document.parse(data, tolerant), tolerant, folder)
