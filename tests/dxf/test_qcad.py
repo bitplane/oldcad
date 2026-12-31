@@ -1,15 +1,16 @@
 """The DXF files of QCad 1.4.7, which are its own drawings and have a few things that no other program writes."""
 
 import math
+import re
 from pathlib import Path
 
 import pytest
 
 
 import oldcad
-from oldcad import raster
+from oldcad import curves, raster
 from oldcad.dxf import Document
-from oldcad.shapes import Text
+from oldcad.shapes import Hatch, Lines, Text
 
 DATA = Path(__file__).parent.parent / "data"
 QCAD = DATA / "qcad-1"
@@ -95,3 +96,53 @@ def test_a_style_that_is_cut_short():
     for style in (b"Normal_ri", b"Normal_ri#x#", b"#", b"Normal_ri#0#0#0", b"Normal_ri#1e-300#2#6"):
         drawing = oldcad.read(data.replace(b"Normal_ri#40.000000#2.000000#6.000000", style))
         raster.draw(drawing)
+
+
+def printed(name):
+    """The lines in one of QCad's EPS files, in millimetres, without any that have no length."""
+    found = re.findall(r"(\d+) (\d+) moveto\s+(\d+) (\d+) lineto", (FINE / f"{name}.eps").read_text())
+    lines = [tuple(int(value) * 0.035 for value in line) for line in found]
+    return [((a, b), (c, d)) for a, b, c, d in lines if (a, b) != (c, d)]
+
+
+def levels(lines):
+    """How far the level lines go to the left and right at each height."""
+    found = {}
+    for a, b in lines:
+        if abs(a[1] - b[1]) < 0.01:
+            found.setdefault(round(a[1], 1), []).extend((a[0], b[0]))
+    return {level: (min(xs), max(xs)) for level, xs in found.items()}
+
+
+@pytest.mark.parametrize("name", ["hatch-base", "hatch-ring", "hatch-halfdisc"])
+def test_the_lines_of_a_hatch_are_where_qcad_prints_them(name):
+    (hatch,) = shapes(FINE / f"{name}.dxf", Hatch)
+    ours, theirs = levels(curves.strokes(hatch, 1e-3)), levels(printed(name))
+    assert len(ours) >= 9
+    for level, ends in ours.items():
+        assert theirs[level] == pytest.approx(ends, abs=0.1)
+    # There's a line along the lowest edge too, and the edges themselves.
+    assert len(theirs.keys() - ours.keys()) <= 2
+
+
+def test_the_pattern_and_size_of_a_hatch():
+    found = {}
+    for name in ("base", "45", "factor2"):
+        (hatch,) = shapes(FINE / f"hatch-{name}.dxf", Hatch)
+        found[name] = math.degrees(hatch.angle), hatch.spacing
+    assert found["base"] == pytest.approx((0, 2))
+    assert found["45"] == pytest.approx((45, math.sqrt(2)))
+    assert found["factor2"] == pytest.approx((0, 4))
+
+
+def test_a_honeycomb():
+    """Its picture has upright lines that are 39.3 pixels apart, at 4.7 for each millimetre."""
+    (comb,) = shapes(FINE / "hatch-honeycomb.dxf", Lines)
+    upright = sorted({round(a[0], 3) for a, b in comb.lines if abs(a[0] - b[0]) < 1e-6 and max(a[1], b[1]) < 28})
+    assert upright[1] - upright[0] == pytest.approx(39.3 / 4.7, rel=0.01)
+    assert all(20 - 1e-6 <= value <= 60 + 1e-6 for line in comb.lines for point in line for value in point)
+
+
+def test_a_pattern_that_is_not_known_has_a_note():
+    drawing = oldcad.read((FINE / "hatch-honeycomb.dxf").read_bytes().replace(b"honeycomb", b"sand"))
+    assert any("without its pattern" in str(note) for note in drawing.notes)

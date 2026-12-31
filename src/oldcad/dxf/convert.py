@@ -605,6 +605,8 @@ class _Converter:
         return shapes
 
     def read_hatch(self, entity, item, pen):
+        if self.document.from_qcad:
+            return self.qcad_hatch(entity, pen)
         edges, place = hatches.edges(entity, pen)
         if not edges:
             return None
@@ -623,6 +625,17 @@ class _Converter:
         if any(dashes for _, _, dashes in lines):
             self.drawing.note("The dashes of a hatch may start in other places")
         return [Hatch(edges, spacing, angle, replace(thin, dashes=dashes)) for angle, spacing, dashes in lines]
+
+    def qcad_hatch(self, entity, pen):
+        """One that has the name of its pattern but not its lines, and says that every arc is clockwise when none is."""
+        tags = [(code, 1 if code == 73 else value) for code, value in entity.tags]
+        edges, _ = hatches.edges(replace(entity, tags=tags), pen)
+        if not edges:
+            return None
+        lines, known = qcad.hatch(entity, edges, replace(pen, dashes=()))
+        if not known:
+            self.drawing.note("A hatch without its pattern has plain lines")
+        return [lines]
 
     def read_dimension(self, entity, item, pen):
         type_ = entity.whole(70)

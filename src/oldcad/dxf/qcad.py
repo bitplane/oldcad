@@ -4,12 +4,15 @@ import math
 import re
 from dataclasses import replace
 
+from oldcad import curves, geometry
 from oldcad.dxf import dimensions, tables
 from oldcad.dxf.document import real
 from oldcad.parts import LETTER
-from oldcad.shapes import Arc, Pen
+from oldcad.shapes import Arc, Hatch, Lines, Mark, Pen
 
 GLYPH = 0.45  # how wide most letters are without the gap after them, in heights
+LINES = {"0": (0, 2), "45": (45, math.sqrt(2)), "90": (90, 2), "135": (135, math.sqrt(2))}  # angles and spacings
+HEXAGON = 4.83  # the side of one in a honeycomb
 SMALL = 0.5  # how tall a tolerance is, in heights of the number before it
 
 
@@ -85,3 +88,21 @@ def styled(text, value):
     spacing = text.width / glyph - LETTER
     return replace(text, position=(*start, *text.position[2:]), align="left", width=glyph,
                    letter_spacing=spacing, length=0, along=curve)  # fmt: skip
+
+
+def hatch(entity, edges, pen):
+    """The lines in a hatch, and whether its pattern is known.
+
+    A file only has the pattern's name and how much bigger to make it. Its size is in the drawing's units.
+    """
+    name, size, turn = entity.text(2), abs(entity.number(41, 1)) or 1, math.radians(entity.number(52))
+    if name == "honeycomb" and not turn:
+        wide = HEXAGON * math.sqrt(3)
+        corner, low, high = (wide / 2, 0), (0, HEXAGON / 2), (wide, HEXAGON / 2)
+        ends = (corner, low), (corner, high), (low, (0, 1.5 * HEXAGON))
+        marks = [Mark(start, end, (wide, 0), (wide / 2, 1.5 * HEXAGON)) for start, end in ends]
+        boundaries = [curves.flatten(edge, HEXAGON * size / 100) for edge in edges]
+        if lines := geometry.repeated_marks(boundaries, marks, size, geometry.MOST_CORNERS):
+            return Lines(lines, pen), True
+    angle, spacing = LINES.get(name, LINES["45"])
+    return Hatch(edges, spacing * size, math.radians(angle) + turn, pen), name in LINES
