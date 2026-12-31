@@ -7,7 +7,7 @@ from dataclasses import replace
 import pytest
 
 from oldcad import curves, solids
-from oldcad.drawing import Drawing, Group, Layer, Object
+from oldcad.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.errors import FormatError
 from oldcad.shapes import (
     Arc,
@@ -279,3 +279,58 @@ def test_fills_that_a_format_keeps():
     limits = replace(SOME, fills=(Fill(Colour(by="layer")),), keeps_fill=lambda fill: bool(fill.lines))
     (found,), notes, _ = cut(limits, Area([square], lines))
     assert (found.fill, notes) == (lines, [])
+
+
+DEEP = Limits(
+    "Deep CAD",
+    "mm",
+    (Line, Arc, Area, Text),
+    styles=None,
+    heights=True,
+    wide_lines=True,
+    slants=True,
+    mirrored_text=True,
+)
+
+
+def test_heights_stay_if_there_is_room_for_them():
+    box = solids.Extrusion(Line([(0, 0), (1, 0), (1, 1)], PEN, True), (0, 0, 2))
+    up = Line([(0, 0, 0), (0, 0, 5)], PEN)
+    (mesh, line), notes, _ = cut(DEEP, box, up)
+    assert (line, len(mesh.faces), max(z for _, _, z in mesh.points)) == (up, 5, 2)
+    assert notes == ["A solid became a mesh"]
+    lines, notes, _ = cut(FEW, box, up)
+    assert all(len(point) == 2 for line in lines for point in line.points)
+
+
+def test_any_style_width_and_slant():
+    pen = Pen(width=0.5, dashes=(3, 1, 0, 1))
+    line = Line([(0, 0), (9, 0)], pen)
+    text = Text((0, 0), "a", "", 2, 1, slant=0.2, mirrored=True)
+    (wide, leaning), notes, _ = cut(DEEP, line, text)
+    assert (wide.pen.width, wide.pen.dashes) == (0.5, (3, 1, 0, 1))
+    assert (leaning.slant, leaning.mirrored, notes) == (0.2, True, [])
+    (arc,), _, _ = cut(DEEP, Arc((0, 0), 5, 0, 1, pen))
+    assert (type(arc), arc.pen.width) == (Line, 0.5)
+
+
+def test_windows_on_the_same_objects():
+    views = {1: View(open=False), 2: View(), 3: View(same_as=1, scale=2, corner=(50, 0))}
+    items = [Object(1, "line", 1, 1, shapes=[Line([(0, 0), (10, 0)], PEN)])]
+    drawing = Drawing(
+        "", items, "mm", sheet=Sheet("A4", (297, 210), "mm"), layers={1: Layer(1, Colour(rgb=RED))}, views=views
+    )
+    (item,) = simplify(drawing, SOME).objects
+    assert item.shapes[0].points == [(50, 0), (55, 0)]
+
+
+def test_a_copy_of_a_symbol_keeps_its_colour():
+    symbol = Object(5, "symbol", name="A", children=[Object(6, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
+    (copy,), _, _ = cut(SOME, Reference("A", Place(), 5, Colour(rgb=BLUE)), symbols=[symbol])
+    assert copy.colour.rgb == BLUE
+
+
+def test_a_fill_in_the_colour_of_its_layer():
+    limits = replace(SOME, palette=(RED, BLUE), fills=(Fill(),))
+    (area,), _, _ = cut(limits, Area([[(0, 0), (1, 0), (1, 1)]], Fill()))
+    assert area.fill.colour.by == "layer"

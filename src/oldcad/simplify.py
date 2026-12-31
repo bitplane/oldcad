@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad import curves, drawing, geometry, parts
 from oldcad import shapes as kinds
 from oldcad.facing import has_depth, way_to_face
-from oldcad.solids import SOLIDS, mesh
+from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
@@ -25,7 +25,7 @@ class Limits:
     program: str
     unit: str  # that its numbers are in, or "" if it can have any
     shapes: tuple  # the kinds of shape that it has
-    styles: tuple = ((),)  # the lengths of dashes and gaps that it has, which can be any size
+    styles: tuple | None = ((),)  # the lengths of dashes and gaps that it has, at any size, or None if it can have any
     in_dots: bool = False  # its styles are in dots, and only have the one size
     weights: tuple = (1,)  # how many dots across a line can be
     fills: tuple = ()
@@ -44,8 +44,11 @@ class Limits:
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
     turned_text: bool = True
     slants: tuple | bool = (0,)  # that a text can have, or True if it can have any
+    mirrored_text: bool = False  # it can be the wrong way round
     underlines: bool = False  # a text can be underlined
     wide_pens: bool = False  # a line can have any width on paper
+    wide_lines: bool = False  # a line can have any width in the drawing
+    heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     ends: bool = False  # a line can have arrowheads
     several: bool = False  # an object can have more than one shape
@@ -80,7 +83,9 @@ class _Simplifier:
         )
         self.seen = list(original.walk())
         self.depth = any(map(has_depth, self.seen))
-        self.turn = way_to_face(original, self.seen) if self.depth else None
+        # What's on a sheet is flat, however it was before.
+        self.heights = limits.heights and self.depth and not (original.sheet and original.views)
+        self.turn = way_to_face(original, self.seen) if self.depth and not self.heights else None
         self.size = self.unit_size()
         self.tolerance = tolerance
         self.next = max(self.known, default=0) + 1
@@ -97,8 +102,17 @@ class _Simplifier:
                 continue
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
+        shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:
-            self.new.objects += self.inside(item, None, None)
+            if not shown.get(item.view) or self.old.views[item.view].open:
+                self.new.objects += self.inside(item, None, None)
+        for number, view in self.old.views.items():
+            if view.same_as is None or not view.open:
+                continue
+            self.note("What a window on the sheet cuts off is still there")
+            for item in self.old.objects:
+                if item.view == view.same_as:
+                    self.new.objects += self.inside(replace(item, id=self.number(), view=number), None, None)
         self.leftovers()
         if self.limits.palette:
             self.new.palette = self.limits.palette
@@ -236,8 +250,8 @@ class _Simplifier:
     def where(self, item, view):
         """What moves a view's own places to where they are on the sheet, or changes the unit."""
         found = self.old.views.get(view)
-        if self.facing:
-            place = self.facing
+        if self.facing or self.heights:
+            place = self.facing or kinds.Place()
         elif self.turn or found and found.turn:
             place = (found and found.turn) or self.turn
         else:
@@ -326,6 +340,9 @@ class _Simplifier:
         if isinstance(shape, kinds.Reference):
             yield from self.reference(shape, place, layer, view, in_symbol)
             return
+        if isinstance(shape, SOLIDS) and self.heights:
+            yield self.solid(shape, place, real)
+            return
         if isinstance(shape, SOLIDS):
             self.note("A solid became the lines of its edges")
             lines = mesh(shape, self.tolerance / (max(place.scale) or 1)).edges
@@ -335,7 +352,18 @@ class _Simplifier:
             self.note("A text that was turned in space was put on the flat")
         for part in self.simple(shape, real):
             moved = curves.moved(part, place, self.tolerance)
-            yield from self.fit(_flat(moved), max(place.scale) or 1, real)
+            if self.heights and not place.level and isinstance(moved, kinds.Text):
+                moved = _flat(moved)
+            yield from self.fit(moved if self.heights else _flat(moved), max(place.scale) or 1, real)
+
+    def solid(self, shape, place, real):
+        """The faces of a solid, where it goes."""
+        if not isinstance(shape, Mesh):
+            self.note("A solid became a mesh")
+        found = curves.moved(mesh(shape, self.tolerance / (max(place.scale) or 1)), place, self.tolerance)
+        fill = found.fill and self.fill(found.fill)
+        pen = found.pen and self.pen(found.pen, (max(place.scale) or 1) * real)
+        return replace(found, pen=pen, fill=fill)
 
     def colours_in(self, item, deep=0):
         """The colours of everything in a symbol, where the layer's own is one of them."""
@@ -362,7 +390,11 @@ class _Simplifier:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
-            colour = next(iter(colours)) if colours and not self.limits.symbol_colours else kinds.BY_LAYER
+            colour = kinds.BY_LAYER
+            if colours and not self.limits.symbol_colours:
+                colour = next(iter(colours))
+            elif self.limits.own_colours and self.limits.symbol_colours:
+                colour = shape.colour if shape.colour.by else self.colour(shape.colour)
             yield replace(shape, place=kinds.Place(where.origin, *axes), colour=colour)
             return
         self.note("A copy of a symbol became loose shapes")
@@ -408,12 +440,12 @@ class _Simplifier:
         if shape.along:
             self.note("Text along a curve became single letters")
             return parts.text_along(shape, self.tolerance)
-        slant = shape.slant
+        slant, mirrored = shape.slant, shape.mirrored and limits.mirrored_text
         if limits.slants is not True:
             slant = min(limits.slants, key=lambda slant: abs(slant - shape.slant))
-        if abs(slant - shape.slant) > 1e-6 or shape.mirrored:
+        if abs(slant - shape.slant) > 1e-6 or mirrored != shape.mirrored:
             self.note(f"A text {'has the nearest' if slant else 'lost its'} slant, or was the wrong way round")
-        shape = replace(shape, slant=slant, mirrored=False)
+        shape = replace(shape, slant=slant, mirrored=mirrored)
         found = []
         if shape.underlined and not limits.underlines:
             found = parts.underlines(shape)
@@ -451,6 +483,15 @@ class _Simplifier:
             yield from self.area(shape, size, real)
             return
         pen = getattr(shape, "pen", None)
+        if limits.wide_lines and pen and pen.width and pen.filled and not isinstance(shape, kinds.Text):
+            across = pen.width * (real * size if pen.on_paper else 1)
+            shape = replace(shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across))
+            if limits.keeps and limits.keeps(shape):
+                yield shape
+                return
+            for points in curves.strokes(shape, self.tolerance):
+                yield from self.line(kinds.Line(points, shape.pen, layer=shape.layer))
+            return
         wide = pen and pen.width and not (limits.wide_pens and pen.on_paper)
         if wide and not isinstance(shape, kinds.Text):
             across = pen.width * (real * size if pen.on_paper else 1)
@@ -458,7 +499,9 @@ class _Simplifier:
             thin = kinds.Pen(colour=pen.colour)
             for edge in filter(None, edges):
                 if pen.filled:
-                    yield from self.area(kinds.Area([edge[:-1]], kinds.Fill(pen.colour), thin, layer=shape.layer))
+                    yield from self.area(
+                        kinds.Area([edge[:-1]], kinds.Fill(pen.colour), thin, layer=shape.layer), size, real
+                    )
                 else:
                     yield kinds.Line(edge[:-1], thin, True, layer=shape.layer)
             return
@@ -613,10 +656,12 @@ class _Simplifier:
             colour = pen.colour if pen.colour.by else self.colour(pen.colour)
             return kinds.Pen(near, dots=dots, inside=pen.inside, colour=colour)
         free = any(dashes) and len(dashes) <= limits.dashes
-        style = _nearest_style(dashes, limits.styles) if any(dashes) and not free else ()
+        style = dashes if any(dashes) else ()
         if free:
             style = tuple(length / millimetre for length in dashes)
-        elif style != dashes and any(dashes):
+        elif style and limits.styles is not None:
+            style = _nearest_style(dashes, limits.styles)
+        if not free and style != dashes and any(dashes):
             short = _best_size(dashes, style) if style else 0
             exact = style and len(style) == len(dashes)
             exact = exact and all(
