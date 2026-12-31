@@ -1,0 +1,9 @@
+TO            FROM          DIRECTION     DISTANCE
+Azimuth, 360ø full circle
+Feet
+00            00             0             0            c0A t0F ë 0PAIR
+
+01            00             270           100           c270A t100F ë 0
+
+02            01             180           100           c180A t100F ë 0
+

@@ -4,12 +4,14 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    autosketch,
     clariscad,
     deltacad,
     drafix,
     draftchoice,
     dxf,
     felixcad,
+    gem,
     jwcad,
     macdraft,
     magnificad,
@@ -33,11 +35,13 @@ FORMATS = (
     powercadd,
     macdraft,
     allycad,
+    autosketch,
     felixcad,
     tigercad,
     risccad,
     microcadam,
     drafix,
+    gem,
     magnificad,
     versacadmac,
     jwcad,
@@ -70,10 +74,17 @@ def read(source, tolerant=False):
     problem = FormatError("Not a drawing from any program that oldcad reads")
     for reader in identify(data):
         try:
-            return reader.read(data, tolerant)
+            return read_as(reader, data, tolerant, source)
         except FormatError as error:
             problem = error
     raise problem
+
+
+def read_as(reader, data, tolerant=False, source=None):
+    """Read a drawing with the module for its format. If that needs other files, they're found from the drawing's path."""
+    if source and isinstance(source, (str, Path)) and getattr(reader, "USES_FOLDER", False):
+        return reader.read(data, tolerant, folder=Path(source).parent)
+    return reader.read(data, tolerant)
 
 
 def name_of(format):

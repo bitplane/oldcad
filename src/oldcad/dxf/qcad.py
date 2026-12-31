@@ -1,0 +1,108 @@
+"""What the first QCad has in its DXF files that no other program does."""
+
+import math
+import re
+from dataclasses import replace
+
+from oldcad import curves, geometry
+from oldcad.dxf import dimensions, tables
+from oldcad.dxf.document import real
+from oldcad.parts import LETTER
+from oldcad.shapes import Arc, Hatch, Lines, Mark, Pen
+
+GLYPH = 0.45  # how wide most letters are without the gap after them, in heights
+LINES = {"0": (0, 2), "45": (45, math.sqrt(2)), "90": (90, 2), "135": (135, math.sqrt(2))}  # angles and spacings
+HEXAGON = 4.83  # the side of one in a honeycomb
+SMALL = 0.5  # how tall a tolerance is, in heights of the number before it
+
+
+def wording(value, measure, rounding, angle_places):
+    """What a dimension says, and its upper and lower tolerances, from what's to go in place of the number and those."""
+    label, upper, lower = (*(part.strip() for part in value.split(";", 2)), "", "")[:3]
+    if label in ("", "ø"):
+        angle = measure.type in (dimensions.ANGULAR, dimensions.THREE_POINT)
+        places = angle_places if angle else -math.floor(math.log10(rounding)) if rounding > 0 else 4
+        number = dimensions.written(measure, min(max(places, 0), 8))
+        label = f"Ø{number}" if label else number
+    return label, upper, lower
+
+
+def measured(entity, measure):
+    """The measure of a radius, whose second point is where its text is and not on the circle."""
+    centre, on, radius = *measure.points.values(), abs(entity.number(40))
+    away = math.dist(centre, on)
+    if not radius or not away:
+        return measure
+    on = tuple(a + (b - a) * radius / away for a, b in zip(centre, on, strict=True))
+    return replace(measure, points=dict(zip(measure.points, (centre, on), strict=True)))
+
+
+def with_tolerances(text, upper, lower):
+    """A dimension's text with its tolerances after it, one above the other and smaller."""
+    if not upper and not lower:
+        return [text]
+    height = text.height * SMALL
+    gap = height / 2
+    longest = max(map(tables.length_of, (upper, lower))) * height
+    cos, sin = math.cos(text.angle), math.sin(text.angle)
+
+    def at(along, up):
+        x, y = text.position[:2]
+        return x + along * cos - up * sin, y + along * sin + up * cos
+
+    start = (text.length - gap - longest) / 2 + gap
+    found = [replace(text, position=at(-(gap + longest) / 2, 0))]
+    for words, up in ((upper, 0.6 * text.height), (lower, -0.1 * text.height)):
+        if words:
+            length = tables.length_of(words) * height
+            found.append(
+                replace(text, position=at(start, up), text=words, height=height, width=text.width * SMALL,
+                        align="left", length=length)
+            )  # fmt: skip
+    return found
+
+
+def style(value):
+    """The font, what kind of arc it follows, whether it has a fixed width, and its three sizes, from a text's style."""
+    name, *sizes = value.split("#")
+    match = re.fullmatch(r"(.*?)(?:_r([io]))?(_fix)?", name, re.DOTALL)
+    radius = real(sizes.pop(0)) if match[2] and sizes else 0
+    letter, word = (*map(real, sizes), 0.0, 0.0)[:2]
+    return match[1], match[2] or "", bool(match[3]), (abs(radius), letter, word)
+
+
+def styled(text, value):
+    """A text in the font and with the gaps that its style says, on an arc if it has one."""
+    font, bend, fixed, (radius, letter, word) = style(value)
+    words = text.text.split(" ")
+    glyph = GLYPH * text.height
+    length = sum(tables.length_of(part) * glyph + max(0, len(part) - 1) * letter for part in words)
+    length = max(length + (len(words) - 1) * word, glyph)
+    text = replace(text, font=font, width=length / len(text.text), length=length, proportional=not fixed)
+    if not bend or radius < text.height / 100:
+        return text
+    # The place is the middle of the circle, and the angle is where on it the text starts.
+    turn = length / radius * (-1 if bend == "i" else 1)
+    curve = Arc(text.position, radius, text.angle, text.angle + turn, Pen())
+    start = tuple(a + radius * b for a, b in zip(text.position, (math.cos(text.angle), math.sin(text.angle))))
+    spacing = text.width / glyph - LETTER
+    return replace(text, position=(*start, *text.position[2:]), align="left", width=glyph,
+                   letter_spacing=spacing, length=0, along=curve)  # fmt: skip
+
+
+def hatch(entity, edges, pen):
+    """The lines in a hatch, and whether its pattern is known.
+
+    A file only has the pattern's name and how much bigger to make it. Its size is in the drawing's units.
+    """
+    name, size, turn = entity.text(2), abs(entity.number(41, 1)) or 1, math.radians(entity.number(52))
+    if name == "honeycomb" and not turn:
+        wide = HEXAGON * math.sqrt(3)
+        corner, low, high = (wide / 2, 0), (0, HEXAGON / 2), (wide, HEXAGON / 2)
+        ends = (corner, low), (corner, high), (low, (0, 1.5 * HEXAGON))
+        marks = [Mark(start, end, (wide, 0), (wide / 2, 1.5 * HEXAGON)) for start, end in ends]
+        boundaries = [curves.flatten(edge, HEXAGON * size / 100) for edge in edges]
+        if lines := geometry.repeated_marks(boundaries, marks, size, geometry.MOST_CORNERS):
+            return Lines(lines, pen), True
+    angle, spacing = LINES.get(name, LINES["45"])
+    return Hatch(edges, spacing * size, math.radians(angle) + turn, pen), name in LINES

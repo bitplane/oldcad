@@ -20,7 +20,8 @@ near = pytest.approx
 
 
 def fine(name):
-    return oldcad.read(FINE / f"{name}.cd2")
+    """A drawing on its own, without the files of its symbols."""
+    return oldcad.read((FINE / f"{name}.cd2").read_bytes())
 
 
 def shapes(name):

@@ -66,7 +66,7 @@ The menu also shows a question mark in its input legend after some actions. Use 
 
 ### Stations, branches and remarks
 
-**S** offers a prefix, automatic station numbering, and a number reset. A short prefix such as `B` gives `B00`, `B01` and so on. The supplied `SHOOT_EM` help gives a 99-station limit and asks for unique names. To branch from a previous station, type its full name at **FROM**, including its prefix. The next **TO** still has its own name. For example, `B00 → B01 → B02` and `B01 → B03` give two legs from `B01`.
+**S** offers a prefix, automatic station numbering, and a number reset. A short prefix such as `B` gives `B00`, `B01` and so on. The supplied `SHOOT_EM` help gives a 99-station limit and asks for unique names. Count the starting corner in that limit: you can enter and save a hundredth station (`99`), but after reopening only `00` to `98` are shown and plotted. Do not put a double quote in a station name, because the saved file then ends the program with `Input past end of file` when you open it. Quotes in titles and remarks are safe. To branch from a previous station, type its full name at **FROM**, including its prefix. The next **TO** still has its own name. For example, `B00 → B01 → B02` and `B01 → B03` give two legs from `B01`.
 
 The initial title and the initial corner's remark are separate fields. Later remarks can identify a monument, explain a call, or copy the wording used for that station. The map shows the strokes. **D** and **L** are where you read the remarks.
 
@@ -86,6 +86,8 @@ Set the input and output direction conventions independently with **I**. Azimuth
 | M | Mils, 6,400 to a full circle. |
 | R | Radians, 2π to a full circle. |
 | S | Signed semicircle degrees, with west at −90°. |
+
+**G, M and R do not convert.** In the 4 April 1995 build a number typed in gradians, mils or radians is stored and plotted as if it were degrees: `150` gradians plots at 150°, not 135°. Convert such directions to degrees yourself and enter them with **A**. Quadrant and semicircle input do convert.
 
 Give degrees as a decimal or use slashes between degrees, minutes, and seconds. For example `N 30/15/30 E` means 30° 15′ 30″ east of north, and `12/34.5` means 12° and 34.5 minutes. Spaces and letter case are ignored in quadrant input. Use azimuth input for a list that mixes quadrant and azimuth calls. In the output format prompt, `.` selects decimal output. The other choice displays degrees, minutes, and seconds.
 

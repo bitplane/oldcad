@@ -8,7 +8,7 @@ from unicodedata import east_asian_width
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-from oldcad import curves, geometry, lettering, parts
+from oldcad import accents, curves, geometry, lettering, parts
 from oldcad import shapes as kinds
 from oldcad.drawing import UNITS
 from oldcad.facing import has_depth, way_to_face
@@ -448,7 +448,11 @@ class _Lens:
         if shape.on_paper:
             size = self.millimetre(found)
             shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
-        font = _font_for(shape.text)
+        font = ImageFont.load_default(STAND_IN_SIZE)
+        rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
+        if other := _font_for("".join(row for row, _ in rows), font):
+            font = other
+            rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
         capital = font.getbbox("H", anchor="ls")
         tall = shape.height / -capital[1]  # the view's units in each of the font's pixels
         wide = tall * STAND_IN_WIDTH * shape.width / shape.height if shape.height else 0
@@ -456,10 +460,9 @@ class _Lens:
         flip = -1 if shape.mirrored else 1
         paints = []
         if shape.length:
-            longest = max((font.getlength(line[:MOST_LETTERS]) for line in shape.text.splitlines()), default=0)
+            longest = max((font.getlength(line) for line, _ in rows), default=0)
             wide = shape.length / longest if longest else 0
-        for number, line in enumerate(shape.text.splitlines()):
-            line = line[:MOST_LETTERS]
+        for number, (line, marks) in enumerate(rows):
             left, top, right, bottom = font.getbbox(line, anchor="ls")
             if right <= left or bottom <= top or not wide or not tall:
                 continue
@@ -469,7 +472,7 @@ class _Lens:
             if not shape.proportional and shape.width > 0 and 0 < len(line) * step < 4 * MOST_LETTERS * figure:
                 # Every letter is in the middle of a place that's as wide as a figure, or as two for a wide one.
                 across = shape.width / figure
-                most, wide_kinds = _places_in(shape)
+                most, wide_kinds = _places_in(shape, [row for row, _ in rows])
                 gap = most * step - shape.length / across if shape.length else step - figure
                 sizes = _places(line, wide_kinds)
                 starts = [0, *itertools.accumulate(sizes)]
@@ -479,10 +482,37 @@ class _Lens:
                     for at, size, letter in zip(starts, sizes, line)
                 ]
                 left, right = -capital[2], math.ceil(starts[-1] * step) + capital[2]
+            elif (
+                shape.length
+                and shape.letter_spacing > 0
+                # The letters can't have less than a tenth of it, as the picture of them would be too long.
+                and 0.9 * wide * length > (len(line) - 1) * shape.width * shape.letter_spacing
+            ):
+                # The letters are as wide as they'd be anyway, and the rest of the length is between them.
+                gap = shape.width * shape.letter_spacing
+                across = wide - (len(line) - 1) * gap / length
+                ends = [font.getlength(line[:place]) + place * gap / across for place in range(len(line))]
+                places = list(zip(ends, line, strict=True))
+                length += (len(line) - 1) * gap / across
+                right = math.ceil(length) + capital[2]
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
+            strokes = []
+            for place, mark in marks:
+                at = places[place][0] if len(places) == len(line) else font.getlength(line[:place])
+                box = font.getbbox(line[place], anchor="ls")
+                box = box[0] + at, box[1], box[2] + at, box[3]
+                strokes += accents.lines(mark, box, -capital[1])
+            if strokes:
+                room = STAND_IN_SIZE // 10
+                xs, ys = zip(*itertools.chain(*strokes), strict=True)
+                left, top = min(left, math.floor(min(xs)) - room), min(top, math.floor(min(ys)) - room)
+                right, bottom = max(right, math.ceil(max(xs)) + room), max(bottom, math.ceil(max(ys)) + room)
             picture = Image.new("L", (right - left, bottom - top))
+            pencil = ImageDraw.Draw(picture)
             for at, letters in places:
-                ImageDraw.Draw(picture).text((at - left, -top), letters, 255, font, anchor="ls")
+                pencil.text((at - left, -top), letters, 255, font, anchor="ls")
+            for stroke in strokes:
+                pencil.line([(x - left, y - top) for x, y in stroke], 255, STAND_IN_SIZE // 12, "curve")
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height
@@ -624,17 +654,9 @@ def _wide_font():
     return None
 
 
-@lru_cache(4096)
-def _lacks(letter):
-    """Whether Pillow's own font only has a box for a letter."""
-    font = ImageFont.load_default(STAND_IN_SIZE)
-    return bytes(font.getmask(letter)) == bytes(font.getmask("\uffff"))
-
-
-def _font_for(text):
-    """Pillow's own font, unless it lacks some of the letters and there's another that could have them."""
-    lacking = any(not letter.isascii() and not letter.isspace() and _lacks(letter) for letter in set(text))
-    return lacking and _wide_font() or ImageFont.load_default(STAND_IN_SIZE)
+def _font_for(text, font):
+    """Another font than the usual one, if that lacks some of the letters and there's one that could have them."""
+    return None if all(accents.has(font, letter) for letter in set(text)) else _wide_font()
 
 
 def _places(line, wide_kinds):
@@ -642,9 +664,8 @@ def _places(line, wide_kinds):
     return [2 if east_asian_width(letter) in wide_kinds else 1 for letter in line]
 
 
-def _places_in(text):
+def _places_in(text, lines):
     """The most places in any line of a text, and the kinds of letters that take up two."""
-    lines = [line[:MOST_LETTERS] for line in text.text.splitlines()]
     most, most_wide = (max(sum(_places(line, kinds)) for line in lines) for kinds in ("WF", "WFA"))
     # A sign such as ° is only wide in some fonts, and the length of the text can tell.
     known = (text.length / text.width + text.letter_spacing) / (1 + text.letter_spacing) if text.length else 0
@@ -659,8 +680,9 @@ def _chequers(size, odd):
 
 def _dotted(size, left, top, dots, dot):
     """A pattern all over a mask. It's in step with the whole picture, so that areas side by side match."""
-    tile = Image.frombytes("1", (8, 8), bytes(dots)).resize((8 * dot, 8 * dot), Image.Resampling.NEAREST)
-    step = 8 * dot
+    side = 8 if len(dots) == 8 else 16
+    step = side * dot
+    tile = Image.frombytes("1", (side, side), bytes(dots)).resize((step, step), Image.Resampling.NEAREST)
     mask = Image.new("1", size)
     for x in range(-left % step - step, size[0], step):
         for y in range(-top % step - step, size[1], step):

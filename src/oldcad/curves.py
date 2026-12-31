@@ -66,8 +66,16 @@ def _(shape: kinds.Outline, tolerance):
     points = []
     for part in shape.parts:
         found = flatten(part, tolerance)
-        points += found[1:] if points and found and points[-1] == found[0] else found
-    return flatten(points, tolerance) if shape.closed else points
+        points += found[1:] if points and found and _meet(points[-1], found[0], tolerance) else found
+    if not shape.closed:
+        return points
+    ended = len(points) > 2 and _meet(points[-1], points[0], tolerance)
+    return flatten(points[:-1] if ended else points, tolerance)
+
+
+def _meet(one, other, tolerance):
+    """Whether two ends are the same but for rounding, as a joint between them would face any way."""
+    return math.dist(one[:2], other[:2]) <= tolerance / 1000
 
 
 def strokes(shape, tolerance):
