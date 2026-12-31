@@ -4,13 +4,12 @@ import functools
 
 from oldcad.gem import tables as gem
 from oldcad.gem.tables import LINES
-from oldcad.shapes import Colour, Fill
+from oldcad.ink import INK, PAPER
+from oldcad.shapes import Fill
 from oldcad.supercad.document import A3, A4, A4_SIDEWAYS
 
 UNIT = 25.4 / 320  # millimetres
 DOT = 4  # units in a dot of the screen, in the normal view
-PALETTE = WHITE, BLACK = (255, 255, 255), (0, 0, 0)
-PAPER, INK = (Colour(number, rgb) for number, rgb in enumerate(PALETTE))
 # How wide and high the part of each sheet is that can be drawn on, in units.
 SHEETS = {A3: ("DIN A3", (3616, 5120)), A4_SIDEWAYS: ("DIN A4", (3616, 2560)), A4: ("DIN A4", (2560, 3624))}
 PATTERNS = 36

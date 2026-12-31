@@ -4,10 +4,9 @@ import functools
 
 from oldcad.gem import tables as gem
 from oldcad.gem.tables import HOLLOW, LINES
+from oldcad.ink import PALETTE, PAPER
 from oldcad.shapes import Colour, Fill
 
-PALETTE = WHITE, BLACK = (255, 255, 255), (0, 0, 0)
-PAPER, INK = (Colour(number, rgb) for number, rgb in enumerate(PALETTE))
 # The numbers of the units, as they are in the program's box from the left.
 UNITS = {5: "mm", 6: "cm", 7: "m", 8: "km", 9: "in", 10: "ft", 11: "yd"}
 # Of the layers, unless the other file has others.
