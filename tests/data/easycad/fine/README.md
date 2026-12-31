@@ -12,6 +12,7 @@ The first view in each file, "Startup", is what the picture shows. It says how w
 | `FSTY` | Fill patterns 0 to 63 in rows of eight from the bottom, each with a line round it. The last 26 are empty. |
 | `OPAQ` | On blue, a solid green box behind three others: a pattern, the same one see-through, and an empty one that isn't. Above are a box whose style has neither a line nor a fill, and a circle and an arc with dashes. |
 | `MISC` | On blue, lines, a path, wide paths with three styles, a wide box and part of an ellipse. |
+| `WDSH` | Wide paths whose styles have dashes: with nothing in them, solid without a line round them, and with a pattern. |
 | `ARR0` | The five arrowheads, at one end of a line and at both. |
 | `CURVS`, `EARC` | Splines, open and closed, a ring, a hexagon, and parts of circles and ellipses, one of them wide. |
 | `TEXT1`, `TJUST` | The styles of a text, one that's twice as wide and one at 30°. Then the nine places that a text can have around its point. |
