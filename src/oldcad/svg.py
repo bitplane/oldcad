@@ -365,21 +365,23 @@ class _Writer:
         return _Mark(text, box, box)
 
     def dotted(self, dots, colour):
-        """The name of a pattern of 8 by 8 dots."""
+        """The name of a pattern of 8 by 8 or 16 by 16 dots."""
         # A pattern can't tell which symbol it's in, so it can't have the colour of that.
         colour = _colour(self.rgb(kinds.Colour(), None)) if colour == "currentColor" else colour
         key = dots, colour
         if key not in self.defs:
             size, squares = DOT * self.millimetre, []
             self.names[key] = name = f"dots{len(self.names) + 1}"
-            for y, row in enumerate(dots):
-                squares += [f"M{x} {y}h1v1h-1z" for x in range(8) if row >> (7 - x) & 1]
+            side = 8 if len(dots) == 8 else 16
+            for place, row in enumerate(dots):
+                y, left = divmod(8 * place, side)
+                squares += [f"M{left + x} {y}h1v1h-1z" for x in range(8) if row >> (7 - x) & 1]
             self.defs[key] = _tag(
                 "pattern",
                 _tag("path", d="".join(squares) or "M0 0", fill=colour),
                 id=name,
-                width=8,
-                height=8,
+                width=side,
+                height=side,
                 patternUnits="userSpaceOnUse",
                 patternTransform=f"scale({_number(size)})",
             )
@@ -392,6 +394,9 @@ class _Writer:
         natural = _long(said) * size
         if not said.strip() or not natural or not size > 0:
             return None
+        spaced = shape.proportional and shape.length and shape.letter_spacing > 0
+        if spaced:
+            natural = shape.length * real
         wide = (shape.length * real / natural) or 1
         cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
         flip = -1 if shape.mirrored else 1
@@ -414,7 +419,7 @@ class _Writer:
             text_anchor={"left": None, "centre": "middle", "right": "end"}[shape.align],
             # The letters of whichever font there is are squeezed to be as long as they were.
             textLength=natural,
-            lengthAdjust="spacingAndGlyphs",
+            lengthAdjust="spacing" if spaced else "spacingAndGlyphs",
             text_decoration="underline" if shape.underlined else None,
             fill=look.colour(shape.pen.colour),
             xml__space="preserve",
