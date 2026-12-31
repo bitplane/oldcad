@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from oldcad import curves, geometry
 from oldcad.drawing import Attribute, Drawing, Layer, Object
-from oldcad.dxf import dimensions, hatches, tables
+from oldcad.dxf import dimensions, hatches, qcad, tables
 from oldcad.dxf import text as lettering
 from oldcad.dxf.document import real
 from oldcad.shapes import (
@@ -629,6 +629,8 @@ class _Converter:
             # Not a real kind, but the first QCad has it for an arrow.
             return [Line(_flat([entity.point(13), entity.point(14)]), pen, ends=("", "arrow"))]
         measure = _measure(entity, type_)
+        if self.document.from_qcad and measure:
+            return self.qcad_dimension(entity, item, pen, measure)
         name = entity.text(2).upper()
         text, _ = lettering.plain(str(entity.get(1, "")).strip())
         text = "" if text == "<>" else lettering.paragraphs(text).text
@@ -648,11 +650,29 @@ class _Converter:
         if item.place and block is not None and filled:
             # The picture is where it's seen, and not on the plane that it was measured on.
             item.place = None
+        return [self.dimension(entity, pen, measure, text)]
+
+    def qcad_dimension(self, entity, item, pen, measure):
+        """One that never has a picture in the file, and has its text in three parts."""
+        middle = None
+        if measure.type == dimensions.RADIUS:
+            middle, measure = measure.points[15][:2], qcad.measured(entity, measure)
+        value = str(entity.get(1, "")).strip()
+        rounding, places = self.setting("$DIMRND", 0.01), int(self.setting("$DIMADEC", 2))
+        label, upper, lower = qcad.wording(value, measure, rounding, places)
+        *lines, written = dimensions.picture(measure, label, self.setting("$DIMTXT", 5) or 5, pen, middle) or [None]
+        item.drawn = [*lines, *qcad.with_tolerances(written, upper, lower)] if written else []
+        item.worked_out = True
+        text = f"{label} {'/'.join(filter(None, (upper, lower)))}" if upper or lower else label
+        return [self.dimension(entity, pen, measure, text if value.strip(";") else "")]
+
+    @staticmethod
+    def dimension(entity, pen, measure, text):
         points = _flat(list(measure.points.values()))
         radius = measure.value if measure.type == dimensions.RADIUS else measure.value / 2
         radius = radius if measure.type in (dimensions.RADIUS, dimensions.DIAMETER) else 0
         style = {"measure": measure, "name": entity.text(3)}
-        return [Dimension(dimensions.KINDS[measure.type], points, radius, text, replace(pen, dashes=()), style)]
+        return Dimension(dimensions.KINDS[measure.type], points, radius, text, replace(pen, dashes=()), style)
 
     def read_leader(self, entity, item, pen):
         points = _flat(entity.points(10))
