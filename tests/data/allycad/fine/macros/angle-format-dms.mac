@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETANGFORMAT 3 0 12 1
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\angle-format-dms.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\angle-format-dms.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\angle-format-dms.txt"
+WRITEANYFILE "C:\cex\angle-format-dms.cex" "Y" !
+WRITEANYFILE "C:\dxf\angle-format-dms.dxf" "Y" !
+WRITEANYFILE "C:\dwg\angle-format-dms.dwg" "Y" !
+WRITEDOSALLY "C:\dos\angle-format-dms.drg" [0,0] [#]

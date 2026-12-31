@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [0,0] [50,0] [#]
+HDIM "F" [25,15] [0,0] [50,0] "WIDTH" [#]
+CLEARSEL
+STORE "C:\out\dim-own-text.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-own-text.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-own-text.txt"
+WRITEANYFILE "C:\cex\dim-own-text.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-own-text.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-own-text.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-own-text.drg" [0,0] [#]

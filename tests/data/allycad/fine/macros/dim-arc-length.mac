@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+ARC [30,0] [0,30] [-30,0] [#]
+ADIM "N" "Y" [0,30] ! ! ! [#]
+CLEARSEL
+STORE "C:\out\dim-arc-length.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-arc-length.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-arc-length.txt"
+WRITEANYFILE "C:\cex\dim-arc-length.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-arc-length.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-arc-length.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-arc-length.drg" [0,0] [#]

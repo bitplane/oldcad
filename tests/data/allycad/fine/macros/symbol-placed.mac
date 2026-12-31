@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+NEWSYMFL "C:\out\symbol.drg" "Y" "N"
+ADDSYM "BOX" [20,20] 1 0
+CLEARSEL
+STORE "C:\out\symbol-placed.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\symbol-placed.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\symbol-placed.txt"
+WRITEANYFILE "C:\cex\symbol-placed.cex" "Y" !
+WRITEANYFILE "C:\dxf\symbol-placed.dxf" "Y" !
+WRITEANYFILE "C:\dwg\symbol-placed.dwg" "Y" !
+WRITEDOSALLY "C:\dos\symbol-placed.drg" [0,0] [#]

@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 10 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\scale-1-10.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\scale-1-10.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\scale-1-10.txt"
+WRITEANYFILE "C:\cex\scale-1-10.cex" "Y" !
+WRITEANYFILE "C:\dxf\scale-1-10.dxf" "Y" !
+WRITEANYFILE "C:\dwg\scale-1-10.dwg" "Y" !
+WRITEDOSALLY "C:\dos\scale-1-10.drg" [0,0] [#]

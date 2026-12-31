@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+CURVE 5 [0,0] [10,20] [30,-10] [50,10] [#]
+CLEARSEL
+STORE "C:\out\spline-cubic.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\spline-cubic.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\spline-cubic.txt"
+WRITEANYFILE "C:\cex\spline-cubic.cex" "Y" !
+WRITEANYFILE "C:\dxf\spline-cubic.dxf" "Y" !
+WRITEANYFILE "C:\dwg\spline-cubic.dwg" "Y" !
+WRITEDOSALLY "C:\dos\spline-cubic.drg" [0,0] [#]

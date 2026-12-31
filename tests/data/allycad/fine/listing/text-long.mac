@@ -1,0 +1,22 @@
+REM Macro Dump of Drawing TEXT-LONG.DRG 
+REM AllyCAD  Dump Time: 2026-12-31   11:16
+REM Version 3.50   Compile Date  Jan  4 2008
+SETMACRODUMP 1
+CHGCOORD "C"
+SETPAPERUNITS 0
+SETPORTRAIT 0
+UNITS 0
+NEWSCALE 13 1 [0,0]
+HEMISPHR "Y"
+CHGCOORD "C"
+DIMPARM 35 1 0 2500 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETANGFORMAT 1  2  3  0
+SETPOINTDEF 0 3
+BACKCOL 255 255 255
+PARENT  "A"
+SETLAYERDEF "0" 1 0 1 1 0 1 1
+STARTPAT  "P157"
+WTEXTPARM 30 1 0      0.000 1 "Arial" 1 0 0 0 0 0 0 0 0 0 0
+TEXT [10.000000,20.000000]  "word01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30" [#]
+SETMACRODUMP 0
+END

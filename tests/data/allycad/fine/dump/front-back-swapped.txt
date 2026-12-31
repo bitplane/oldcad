@@ -1,0 +1,24 @@
+
+*************************************************
+  parent A                   object SOLID2          
+ objectbox 30.000 20.000 90.000 60.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 364 visibility 1 layer 0 object hook 30.000 20.000
+selected 0 clip 1 hatch 285147136 type 0 patnumber 161 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line       30.000     20.000     90.000     20.000     1 1 0 0 0 0
+line       90.000     20.000     90.000     60.000     1 1 0 0 0 0
+line       90.000     60.000     30.000     60.000     1 1 0 0 0 0
+line       30.000     60.000     30.000     20.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object SOLID1          
+ objectbox 0.000 0.000 60.000 40.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 364 visibility 1 layer 0 object hook 0.000 40.000
+selected 0 clip 1 hatch 268435711 type 0 patnumber 165 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line        0.000      0.000     60.000      0.000     1 1 0 0 0 0
+line       60.000      0.000     60.000     40.000     1 1 0 0 0 0
+line       60.000     40.000      0.000     40.000     1 1 0 0 0 0
+line        0.000     40.000      0.000      0.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object P168            
+ objectbox 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 124 visibility 0 layer 0 object hook 0.000 0.000
+selected 0 clip 0 hatch 0 type 0 patnumber 168 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0

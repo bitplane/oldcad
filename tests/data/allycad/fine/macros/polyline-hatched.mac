@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETLINEDEF 1 1 0 1 0 1 20 8 1
+PLINE [0,0] [30,0] [30,20] [50,20] [#]
+CLEARSEL
+STORE "C:\out\polyline-hatched.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\polyline-hatched.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\polyline-hatched.txt"
+WRITEANYFILE "C:\cex\polyline-hatched.cex" "Y" !
+WRITEANYFILE "C:\dxf\polyline-hatched.dxf" "Y" !
+WRITEANYFILE "C:\dwg\polyline-hatched.dwg" "Y" !
+WRITEDOSALLY "C:\dos\polyline-hatched.drg" [0,0] [#]

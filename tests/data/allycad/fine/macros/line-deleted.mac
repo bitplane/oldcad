@@ -1,0 +1,25 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [10,20] [60,45] [#]
+LINE [10,30] [60,55] [#]
+CLEARSEL
+SELECT [35,42.5] [#]
+DELSELECT
+CLEARSEL
+STORE "C:\out\line-deleted.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\line-deleted.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\line-deleted.txt"
+WRITEANYFILE "C:\cex\line-deleted.cex" "Y" !
+WRITEANYFILE "C:\dxf\line-deleted.dxf" "Y" !
+WRITEANYFILE "C:\dwg\line-deleted.dwg" "Y" !
+WRITEDOSALLY "C:\dos\line-deleted.drg" [0,0] [#]

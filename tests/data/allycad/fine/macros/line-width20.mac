@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+WIDTH 20
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\line-width20.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\line-width20.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\line-width20.txt"
+WRITEANYFILE "C:\cex\line-width20.cex" "Y" !
+WRITEANYFILE "C:\dxf\line-width20.dxf" "Y" !
+WRITEANYFILE "C:\dwg\line-width20.dwg" "Y" !
+WRITEDOSALLY "C:\dos\line-width20.drg" [0,0] [#]

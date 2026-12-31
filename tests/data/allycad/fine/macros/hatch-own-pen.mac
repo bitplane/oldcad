@@ -1,0 +1,24 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+STARTHATCHEX "HATCH1" 2 0 1 1.0
+LINE [0,0] [60,0] [60,40] [0,40] [0,0] [#]
+STARTPAT "AFTER"
+PLOTHAT
+CLEARSEL
+STORE "C:\out\hatch-own-pen.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\hatch-own-pen.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\hatch-own-pen.txt"
+WRITEANYFILE "C:\cex\hatch-own-pen.cex" "Y" !
+WRITEANYFILE "C:\dxf\hatch-own-pen.dxf" "Y" !
+WRITEANYFILE "C:\dwg\hatch-own-pen.dwg" "Y" !
+WRITEDOSALLY "C:\dos\hatch-own-pen.drg" [0,0] [#]

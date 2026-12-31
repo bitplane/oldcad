@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [0,0] [40,0] [#]
+PARLL1 "Y" 5 3 [20,1] [#]
+CLEARSEL
+STORE "C:\out\parallel-lines.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\parallel-lines.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\parallel-lines.txt"
+WRITEANYFILE "C:\cex\parallel-lines.cex" "Y" !
+WRITEANYFILE "C:\dxf\parallel-lines.dxf" "Y" !
+WRITEANYFILE "C:\dwg\parallel-lines.dwg" "Y" !
+WRITEDOSALLY "C:\dos\parallel-lines.drg" [0,0] [#]

@@ -1,0 +1,30 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+STARTSOLID "SOLID1" 255 0 0
+LINE [0,0] [60,0] [60,40] [0,40] [0,0] [#]
+STARTPAT "AFTER"
+STARTSOLID "SOLID2" 0 0 255
+LINE [30,20] [90,20] [90,60] [30,60] [30,20] [#]
+STARTPAT "AFTER"
+CLEARSEL
+SELECTNAME "A SOLID1"
+MOVETOFRONT
+PLOTHAT
+CLEARSEL
+STORE "C:\out\front-back-swapped.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\front-back-swapped.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\front-back-swapped.txt"
+WRITEANYFILE "C:\cex\front-back-swapped.cex" "Y" !
+WRITEANYFILE "C:\dxf\front-back-swapped.dxf" "Y" !
+WRITEANYFILE "C:\dwg\front-back-swapped.dwg" "Y" !
+WRITEDOSALLY "C:\dos\front-back-swapped.drg" [0,0] [#]

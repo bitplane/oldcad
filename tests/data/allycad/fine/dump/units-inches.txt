@@ -1,0 +1,7 @@
+
+*************************************************
+  parent A                   object P157            
+ objectbox 1.000 2.000 6.000 4.500 objectscale 1000.000 1000.000 objectrot 0.000
+ objectlength 184 visibility 1 layer 0 object hook 1.000 2.000
+selected 0 clip 1 hatch 0 type 0 patnumber 158 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line        1.000      2.000      6.000      4.500     1 1 0 0 0 0

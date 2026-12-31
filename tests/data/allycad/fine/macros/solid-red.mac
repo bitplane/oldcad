@@ -1,0 +1,24 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+STARTSOLID "SOLID1" 255 0 0
+LINE [0,0] [60,0] [60,40] [0,40] [0,0] [#]
+STARTPAT "AFTER"
+PLOTHAT
+CLEARSEL
+STORE "C:\out\solid-red.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\solid-red.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\solid-red.txt"
+WRITEANYFILE "C:\cex\solid-red.cex" "Y" !
+WRITEANYFILE "C:\dxf\solid-red.dxf" "Y" !
+WRITEANYFILE "C:\dwg\solid-red.dwg" "Y" !
+WRITEDOSALLY "C:\dos\solid-red.drg" [0,0] [#]

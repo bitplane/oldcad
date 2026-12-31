@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+FITBALLN 0 1 "Y"
+BALLOON [20,20] "A1" [#0,0] [#]
+CLEARSEL
+STORE "C:\out\balloon.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\balloon.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\balloon.txt"
+WRITEANYFILE "C:\cex\balloon.cex" "Y" !
+WRITEANYFILE "C:\dxf\balloon.dxf" "Y" !
+WRITEANYFILE "C:\dwg\balloon.dwg" "Y" !
+WRITEDOSALLY "C:\dos\balloon.drg" [0,0] [#]

@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINETYPE 1 8
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\line-pen8.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\line-pen8.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\line-pen8.txt"
+WRITEANYFILE "C:\cex\line-pen8.cex" "Y" !
+WRITEANYFILE "C:\dxf\line-pen8.dxf" "Y" !
+WRITEANYFILE "C:\dwg\line-pen8.dwg" "Y" !
+WRITEDOSALLY "C:\dos\line-pen8.drg" [0,0] [#]

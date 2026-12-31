@@ -1,0 +1,23 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+DIMPARM 35 3 0 25 8 25 25 0 "M" 5 "Arial" 30 10 "."
+LINE [0,0] [50,0] [#]
+HDIM "F" [25,15] [0,0] [50,0] ! [#]
+CLEARSEL
+STORE "C:\out\dim-witness-pen8.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-witness-pen8.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-witness-pen8.txt"
+WRITEANYFILE "C:\cex\dim-witness-pen8.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-witness-pen8.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-witness-pen8.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-witness-pen8.drg" [0,0] [#]

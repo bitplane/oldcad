@@ -18,7 +18,7 @@ There's a [film of drawing a canning funnel shelf](https://youtu.be/oRbTUoxDZaY)
 
 - A new installation can draw for one month. Keys were sold at tigercad.com, permanent or for one month, and are tied to the computer: **Extend / Upgrade** shows an ID, and takes a 16-character key of digits and letters A to F.
 - After the month, TigerCad still opens your drawings and can save them as DXF, but not create or edit them. **Make DXF copies of anything you need while it still runs.**
-- A drawing made during one free trial may be refused by another: "Sorry you can't open this drawing because it was created during a TigerCad free trial different from the one you are enjoying now." The program's advice is to upgrade, or to ask the author to upgrade and save again.
+- A drawing made during one free trial is refused by another: "Sorry you can't open this drawing because it was created during a TigerCad free trial different from the one you are enjoying now." The program's advice is to upgrade, or to ask the author to upgrade and save again.
 
 ## The screen
 
@@ -119,6 +119,8 @@ The text height of all dimensions in a drawing follows the arrow head length: ch
 - **Thickness**: Thin, Standard, Thick
 - **Broken Lines**: Continuous, Dashed, Chain
 - **Start** and **End**: Plain, Bullet, Arrow
+
+The box always opens with Standard, Continuous, Plain and Plain, whatever is in force, so set all four groups each time. The style holds for the drawing you are in; a new drawing starts plain. Clicking **End > Plain** also opens a **Region Construction To Normal** box on top: cancel that. The same happens with **Auto rotate each copy** in Paste Around an Arc, and an error box opens for **Split at Boundary** in the region boxes.
 
 **Settings > Line Styles > Parameters** sets **Arrow Length** and **Bullet Diameter** for the whole drawing.
 

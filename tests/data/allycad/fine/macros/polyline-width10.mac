@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETLINEDEF 1 1 10 0 0 0 0 0 0
+PLINE [0,0] [30,0] [30,20] [50,20] [#]
+CLEARSEL
+STORE "C:\out\polyline-width10.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\polyline-width10.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\polyline-width10.txt"
+WRITEANYFILE "C:\cex\polyline-width10.cex" "Y" !
+WRITEANYFILE "C:\dxf\polyline-width10.dxf" "Y" !
+WRITEANYFILE "C:\dwg\polyline-width10.dwg" "Y" !
+WRITEDOSALLY "C:\dos\polyline-width10.drg" [0,0] [#]

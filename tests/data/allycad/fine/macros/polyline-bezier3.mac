@@ -1,0 +1,24 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+PLINE [0,0] [30,0] [30,20] [50,20] [#]
+SELECTNAME "* *"
+SETLINEDEF 1 1 0 0 1 0 0 0 0
+LINESTYLEAPPLY 0 0 0 0 1 0 0
+CLEARSEL
+STORE "C:\out\polyline-bezier3.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\polyline-bezier3.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\polyline-bezier3.txt"
+WRITEANYFILE "C:\cex\polyline-bezier3.cex" "Y" !
+WRITEANYFILE "C:\dxf\polyline-bezier3.dxf" "Y" !
+WRITEANYFILE "C:\dwg\polyline-bezier3.dwg" "Y" !
+WRITEDOSALLY "C:\dos\polyline-bezier3.drg" [0,0] [#]

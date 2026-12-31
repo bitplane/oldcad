@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+ARRSIZE 60 20 5 0 1
+ARROW [0,0] [30,20] [#30,20] [#]
+CLEARSEL
+STORE "C:\out\arrow-slash.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\arrow-slash.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\arrow-slash.txt"
+WRITEANYFILE "C:\cex\arrow-slash.cex" "Y" !
+WRITEANYFILE "C:\dxf\arrow-slash.dxf" "Y" !
+WRITEANYFILE "C:\dwg\arrow-slash.dwg" "Y" !
+WRITEDOSALLY "C:\dos\arrow-slash.drg" [0,0] [#]

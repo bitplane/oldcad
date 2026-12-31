@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+CIRDIA [0,0] "20 40 60" [#]
+CLEARSEL
+STORE "C:\out\circles-concentric.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\circles-concentric.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\circles-concentric.txt"
+WRITEANYFILE "C:\cex\circles-concentric.cex" "Y" !
+WRITEANYFILE "C:\dxf\circles-concentric.dxf" "Y" !
+WRITEANYFILE "C:\dwg\circles-concentric.dwg" "Y" !
+WRITEDOSALLY "C:\dos\circles-concentric.drg" [0,0] [#]

@@ -79,6 +79,10 @@ current definition's real-world scale. The two rulers in the dialog relate page
 distance to drawing distance. Choose units, divisions, precision and roundoff
 there. The small numbered box where the rulers meet names the current ruler.
 Option-click advances to the next definition and Option-Shift-click goes back.
+Each object keeps the ruler it was drawn with. If something is selected when you
+change the ruler, the program asks **Do you want to replace rulers for selected
+objects?** Answer Yes to have those objects read in the new units and scale.
+
 Changing the ruler can also change the grid. A drawing's numbers depend on the
 ruler in use. For example, an inch on paper can represent four feet in the drawing.
 

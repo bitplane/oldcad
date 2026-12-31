@@ -1,0 +1,23 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+RECT [10,10] [50,40] [#]
+SELECTNAME "* *"
+ROTATE [0,0] "Y" 30 [#]
+CLEARSEL
+STORE "C:\out\rectangle-turned.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\rectangle-turned.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\rectangle-turned.txt"
+WRITEANYFILE "C:\cex\rectangle-turned.cex" "Y" !
+WRITEANYFILE "C:\dxf\rectangle-turned.dxf" "Y" !
+WRITEANYFILE "C:\dwg\rectangle-turned.dwg" "Y" !
+WRITEDOSALLY "C:\dos\rectangle-turned.drg" [0,0] [#]

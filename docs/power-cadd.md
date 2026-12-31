@@ -298,7 +298,8 @@ A spline is a smooth curve through the points you give.
   them.
 - **DELETE POINT**: pick the spline, then the point to remove.
 - **MOVE POINT**: pick the spline, the point, then its new place.
-- **ENDPOINT SLOPE**: pick the spline, an end, then the direction it should have there.
+- **ENDPOINT SLOPE**: click the spline near the end to change and press Enter. A rose of directions
+  appears at the bottom of the menu. Type the angle and press Enter.
 
 `spline_points=1` in the settings file shows the points of all splines all the time.
 
@@ -552,6 +553,7 @@ points can attach to it **only at a port**. Ports show on screen but are not plo
 The mode is set by `user_units=` in the settings file: `5` inches (default), `2` centimetres.
  Separately, **DWG FILES > NEW DRAWING** offers **US UNITS / METRIC UNITS**: this sets
 the units the drawing is **saved** in and does not change what a typed number means.
+The choice stays after you leave the program, so check it before making a drawing in the other units.
 A drawing saved as metric holds centimetre values. Loading a US drawing sets the flag back to US.
 
 
@@ -624,6 +626,9 @@ printing as a feature of the registered one.
 | PAPER ORIENTATION= | LANDSCAPE or PORTRAIT |
 | DEVICE= | two-letter name of a driver in `PLOTTERS`; HP at first |
 | Margins | LEFT, BOTTOM, RIGHT, TOP, in inches; defaults come from the driver |
+
+**Look at the scale before plotting.** The preset chosen last stays selected. If that is `1"=100'`, a 4
+inch line plots as a dot. Click `1=1` for full size.
 
 Line widths and dash lengths are not scaled with the drawing. Single-pen plotters are
 prompted for each colour in turn if the driver has `pause=1`.
