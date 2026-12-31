@@ -56,7 +56,7 @@ def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
     assert oldcad.identify(data) == ([thinking2d] if len(data) > 2 else [])
-    assert not oldcad.read(path).problem
+    assert not thinking2d.read(data).problem
 
 
 @pytest.mark.parametrize("name", NOTED)
