@@ -10,7 +10,8 @@ import pytest
 import oldcad
 from oldcad import curves, draftchoice, minicad
 from oldcad.drawing import Object
-from oldcad.minicad.document import Document, _check
+from oldcad.minicad.document import Document
+from oldcad.minicad.resources import check
 from oldcad.shapes import Area, Colour, Ellipse, Fill, Line, Pen, Text
 from oldcad.solids import Extrusion, Turned, mesh
 
@@ -104,6 +105,7 @@ def test_units_scales_and_classes():
     drawing = sample("classes")
     assert (drawing.unit, drawing.layers[1].scale) == ("mm", 2)
     assert drawing.objects[0].attributes["class"].value == "PARTS"
+    assert [item.visible for item in drawing.objects[:2]] == [False, True]
     assert drawing.objects[0].shapes[0].boundaries[0][0] == pytest.approx((-50.8, 25.4), abs=1e-4)
     texts = [shape.text for item in drawing.objects for shape in item.shapes if isinstance(shape, Text)]
     assert texts == ["101.600mm", "PLATE 4 x 2"]
@@ -132,7 +134,7 @@ def test_a_worksheet():
     assert (len(table.widths), len(table.heights)) == (3, 8)
     values = {place: cell.value for place, cell in table.cells.items()}
     assert values == {(0, 0): 10, (1, 0): 20, (2, 0): 30, (3, 0): None}
-    assert (table.cells[2, 0].formula, table.cells[3, 0].problem) == ("?", "error")
+    assert (table.cells[2, 0].formula, table.cells[3, 0].problem) == ("=A1+A2", "#FAC?")
 
 
 def test_other_shapes():
@@ -175,7 +177,7 @@ def test_colours_are_what_the_program_exports():
 def test_both_kinds_of_file_have_the_same_drawing():
     assert sample("plate").objects == oldcad.read(DATA / "plate.bin").objects
     wrapper = (DATA / "plate.bin").read_bytes()[:128]
-    assert _check(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
+    assert check(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
 
 
 def outline(shape):
@@ -238,16 +240,16 @@ def test_hiding_a_layer_changes_what_the_program_changes():
 
 
 def test_turning_one_into_another_program():
-    """The plate has its real size, though it's drawn at half of it, and the notes say what went."""
+    """The circle has its real size, though it's drawn at half of it, and the notes say what went. The box is hidden."""
     data, notes = draftchoice.write(sample("classes"))
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.unit) == ("DraftChoice", "m")
     outlines = [item.shapes[0] for item in drawing.objects if isinstance(item.shapes[0], (Line, Area))]
     points = curves.flatten(outline(outlines[0]), 0.001)
-    assert (min(points)[0], max(points)[0]) == pytest.approx((-0.0508, 0.0508), abs=1e-6)
+    assert (min(points)[0], max(points)[0]) == pytest.approx((-0.0127, 0.0127), abs=1e-6)
     texts = [shape.text for item in drawing.objects for shape in item.shapes if isinstance(shape, Text)]
     assert texts == ["101.600mm", "PLATE 4 x 2"]
-    assert "Things written about an object were left out" in map(str, notes)
+    assert "Something hidden was left out" in map(str, notes)
     data, notes = draftchoice.write(sample("millwheel"))
     text = " ".join(map(str, notes))
     assert "A solid became the lines of its edges (23 times)" in text
