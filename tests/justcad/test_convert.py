@@ -252,7 +252,7 @@ def test_cut_short():
     assert oldcad.read(data[:-1], tolerant=True).problem == "The file is cut short"
     for size in range(103):
         with pytest.raises(FormatError):
-            oldcad.read(data[:size], tolerant=True)
+            justcad.read(data[:size], tolerant=True)
 
 
 @pytest.mark.parametrize("name", ["everything.jcd", "flag.jca", "arctile.jch", "double.jcm", "dim-angle.jcd"])
