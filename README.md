@@ -6,6 +6,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 |---|---|---|---|
 | X-CAD Designer, Professional and 2000, Amiga | `.xdr` | yes, but not models from its 3D programs | no |
 | DraftChoice, DOS | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
+| AllyCAD 3, Windows | `.drg` | yes, but not from AllyCAD for DOS | `.drg` |
 | MiniCAD+ 1.0, Macintosh | `.mcd`, or in MacBinary | yes | only changes to a drawing that came from it |
 
 ```python

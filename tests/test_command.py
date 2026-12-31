@@ -19,6 +19,7 @@ WILD = [
     DATA / "minicad-mac-1" / "sheet.mcd",
     DATA / "draftchoice" / "wagon.dch",
     DATA / "draftchoice" / "testsheet.dch",
+    DATA / "allycad" / "fine" / "everything.drg",
     SAMPLE,
     DATA / "xcad" / "plain" / "fills.xdr",
 ]
