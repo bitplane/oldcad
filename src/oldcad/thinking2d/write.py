@@ -125,7 +125,7 @@ class _Sheet:
         self.size, self.left, self.top = 1, 0, 0  # in millimetres
         if stays:
             return
-        left, bottom, right, top = around(new)
+        left, bottom, right, top = around(replace(new, objects=[_with_letters(item) for item in new.objects]))
         wide, high = right - left, top - bottom
         steps = [step * 10**power for power in range(30) for step in (1, 2, 5)]
         smaller = next((step for step in steps if wide <= ROOM[0] * step and high <= ROOM[1] * step), steps[-1])
@@ -420,13 +420,24 @@ class _Writer:
             self.add(raw.TEXT, [place, place], shape.pen.colour, (), words)
             return
         self.new.note("A text became lines, as the program doesn't keep the size of one")
-        text = _plain(shape.text)
-        if text != shape.text:
+        if _plain(shape.text) != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are lines for")
-        width = shape.width or shape.height * _FONT.width / _FONT.height
-        lines = lettering.lines(replace(shape, text=text, font=LETTERS, width=width)).lines
-        for points in lines:
+        for points in _letters(shape).lines:
             self.solid(Line(points, shape.pen), max(1, _int(shape.pen.weight)), tables.SOLID)
+
+
+def _letters(shape):
+    """The lines of a text."""
+    width = shape.width or shape.height * _FONT.width / _FONT.height
+    return lettering.lines(replace(shape, text=_plain(shape.text), font=LETTERS, width=width))
+
+
+def _with_letters(item):
+    """An object with lines for its texts, as how high those go matters to where everything can be."""
+    shapes = [
+        _letters(one) if isinstance(one, Text) and one.text.strip() and one.height else one for one in item.shapes
+    ]
+    return replace(item, shapes=shapes)
 
 
 def _plain(text):
