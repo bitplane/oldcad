@@ -149,10 +149,10 @@ In all of these, the left button places points and the right button leaves.
 | `CIRC` | Click the centre, then a point a radius away sideways. The `Dia=` figure shown while drawing is really the radius. |
 | `ELLI` | Click the centre, then the corner of the box that would enclose the ellipse. |
 | `LINE` | Click both ends. **Both buttons** on the entry: a continuous line, each click pinning a point; the right button leaves and drops the part not yet pinned. If a click after a pinned point does nothing, click again. |
-| `POLY` | Click point after point. `A=` counts them; at most 127. The right button ends it; the outline is left open. Slow. The last polygon can be saved with MORE > poly S. |
+| `POLY` | Click point after point. `A=` counts them; at most 127. The right button ends it; the outline is left open. Don't close it by clicking the first point again: the program then draws one more line, to where you press the right button. Slow. The last polygon can be saved with MORE > poly S. |
 | `CLEA` | Clears the sheet **at once, without asking**. UNDO brings it back. |
 | `PEN` | Freehand: hold the left button and move. Moving fast gives separate dots. The width is the one set in `S line` (2 to start with). *(Manual: if PEN is chosen with both buttons, a line wider than 1 is horizontal.)* |
-| `ARCH` | Click the two ends, move above or below them to bend the arch, click, then the right button. |
+| `ARCH` | Click the two ends, move above them to bend the arch, click, then the right button. Bent below its ends, only the two end dots were left. |
 | `TRIA` | Triangle: click three corners. |
 | `PARA` | Parallelogram: click three corners; the fourth follows. |
 | `29`, `30` | Empty places in the menu. |
@@ -166,7 +166,8 @@ In all of these, the left button places points and the right button leaves.
 
 At the top left it asks `box/cir/ell/diam?`. Type one of the four words and press Return.
 
-- `box`, `ell` (ellipse), `diam` (diamond): it asks `width`, then `hight`.
+- `box`, `ell` (ellipse), `diam` (diamond): it asks `width`, then `hight`. For `ell` these are **half** the
+  size: 96 and 48 give an ellipse 192 inches across and 96 high.
 - `cir`: it asks `radius`.
 
 Sizes are in inches, or millimetres after `mm`. The shape hangs on the pointer; click to place it. The
