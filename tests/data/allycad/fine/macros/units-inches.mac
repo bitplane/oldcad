@@ -1,0 +1,20 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 2 " in"
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [1,2] [6,4.5] [#]
+CLEARSEL
+STORE "C:\out\units-inches.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\units-inches.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\units-inches.txt"
+WRITEANYFILE "C:\cex\units-inches.cex" "Y" !
+WRITEANYFILE "C:\dxf\units-inches.dxf" "Y" !
+WRITEANYFILE "C:\dwg\units-inches.dwg" "Y" !
+WRITEDOSALLY "C:\dos\units-inches.drg" [0,0] [#]

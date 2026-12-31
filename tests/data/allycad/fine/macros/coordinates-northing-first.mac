@@ -1,0 +1,20 @@
+DELALL "NO"
+DELGEOM "YES"
+UNITS 1 " m"
+NEWSCALE 13 1000 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETNORTHEAST 1
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\coordinates-northing-first.drg"
+IMPORTEXP "M" "Y" "* *" "C:\mac\coordinates-northing-first.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\coordinates-northing-first.txt"
+WRITEANYFILE "C:\cex\coordinates-northing-first.cex" "Y" !
+WRITEANYFILE "C:\dxf\coordinates-northing-first.dxf" "Y" !
+WRITEANYFILE "C:\dwg\coordinates-northing-first.dwg" "Y" !
+WRITEDOSALLY "C:\dos\coordinates-northing-first.drg"

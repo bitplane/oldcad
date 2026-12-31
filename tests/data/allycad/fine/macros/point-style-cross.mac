@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETPOINTDEF 34 5
+POINT [12,34] [#]
+CLEARSEL
+STORE "C:\out\point-style-cross.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\point-style-cross.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\point-style-cross.txt"
+WRITEANYFILE "C:\cex\point-style-cross.cex" "Y" !
+WRITEANYFILE "C:\dxf\point-style-cross.dxf" "Y" !
+WRITEANYFILE "C:\dwg\point-style-cross.dwg" "Y" !
+WRITEDOSALLY "C:\dos\point-style-cross.drg" [0,0] [#]

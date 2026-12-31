@@ -1,0 +1,10 @@
+
+*************************************************
+  parent A                   object P157            
+ objectbox 10.473 22.105 49.003 30.930 objectscale 1000.000 1000.000 objectrot 0.000
+ objectlength 278 visibility 1 layer 0 object hook 10.000 20.000
+selected 0 clip 1 hatch 0 type 0 patnumber 158 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+text  item: posn     10.000     20.000   pen 1 font 'Times New Roman'
+  lorg 1 , ang (10th deg)    0 , height (10th mm) 100 , width 0
+  italic 0 bold 0,balloon 0 0
+  ABC 123

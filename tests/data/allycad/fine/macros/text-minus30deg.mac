@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+WTEXTPARM 100 1 0 0 1 "Arial" 1 3300 0 0 0 0 0 0 34 0
+TEXT [10,20] "ABC 123" [#]
+CLEARSEL
+STORE "C:\out\text-minus30deg.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\text-minus30deg.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\text-minus30deg.txt"
+WRITEANYFILE "C:\cex\text-minus30deg.cex" "Y" !
+WRITEANYFILE "C:\dxf\text-minus30deg.dxf" "Y" !
+WRITEANYFILE "C:\dwg\text-minus30deg.dwg" "Y" !
+WRITEDOSALLY "C:\dos\text-minus30deg.drg" [0,0] [#]

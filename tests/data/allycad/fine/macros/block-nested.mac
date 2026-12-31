@@ -1,0 +1,28 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [0,0] [20,0] [20,10] [0,0] [#]
+SELECTNAME "* *"
+BLOCK "FLAG" [0,0]
+INSERT "FLAG" [40,20] 1 1 0 [#]
+CIR [40,20] [45,20] [#]
+SELECTNAME "* *"
+BLOCK "OUTER" [40,20]
+INSERT "OUTER" [100,50] 1 1 0 [#]
+CLEARSEL
+STORE "C:\out\block-nested.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\block-nested.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\block-nested.txt"
+WRITEANYFILE "C:\cex\block-nested.cex" "Y" !
+WRITEANYFILE "C:\dxf\block-nested.dxf" "Y" !
+WRITEANYFILE "C:\dwg\block-nested.dwg" "Y" !
+WRITEDOSALLY "C:\dos\block-nested.drg" [0,0] [#]

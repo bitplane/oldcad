@@ -1,0 +1,41 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [10,20] [60,45] [#]
+NEWLAYER "SHAPES"
+LINETYPE 1 8
+RECT [10,10] [50,40] [#]
+CIR [90,25] [105,25] [#]
+ARC [150,10] [135,25] [120,10] [#]
+ELL [90,70] 40 0.5 30 [#]
+LINETYPE 2 5
+PLINE [10,60] [40,60] [40,80] [60,80] [#]
+POINT [70,70] [#]
+NEWLAYER "NOTES"
+LINETYPE 1 1
+WTEXTPARM 100 1 0 0 1 "Arial" 1 0 0 0 0 0 0 0 34 0
+TEXT [10,100] "ABC 123" [#]
+HDIM "F" [30,-10] [10,10] [50,10] ! [#]
+ARROW [120,60] [150,80] [#150,80] [#]
+STARTSOLID "SOLID1" 255 0 0
+LINE [120,90] [150,90] [150,110] [120,110] [120,90] [#]
+STARTHATCHEX "HATCH1" 2 1 8 1.0
+LINE [80,90] [110,90] [110,110] [80,110] [80,90] [#]
+STARTPAT "AFTER"
+CLEARSEL
+STORE "C:\out\everything.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\everything.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\everything.txt"
+WRITEANYFILE "C:\cex\everything.cex" "Y" !
+WRITEANYFILE "C:\dxf\everything.dxf" "Y" !
+WRITEANYFILE "C:\dwg\everything.dwg" "Y" !
+WRITEDOSALLY "C:\dos\everything.drg" [0,0] [#]

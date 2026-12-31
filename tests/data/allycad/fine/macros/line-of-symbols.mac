@@ -1,0 +1,25 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [0,0] [20,0] [20,10] [0,0] [#]
+SELECTNAME "* *"
+BLOCK "FLAG" [0,0]
+LINESYMBOL "FLAG" 10
+LINE [0,0] [100,0] [#]
+CLEARSEL
+STORE "C:\out\line-of-symbols.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\line-of-symbols.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\line-of-symbols.txt"
+WRITEANYFILE "C:\cex\line-of-symbols.cex" "Y" !
+WRITEANYFILE "C:\dxf\line-of-symbols.dxf" "Y" !
+WRITEANYFILE "C:\dwg\line-of-symbols.dwg" "Y" !
+WRITEDOSALLY "C:\dos\line-of-symbols.drg" [0,0] [#]

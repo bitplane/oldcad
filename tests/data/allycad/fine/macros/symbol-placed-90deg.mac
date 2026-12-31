@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+NEWSYMFL "C:\out\symbol.drg" "Y" "N"
+ADDSYM "BOX" [20,20] 1 90
+CLEARSEL
+STORE "C:\out\symbol-placed-90deg.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\symbol-placed-90deg.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\symbol-placed-90deg.txt"
+WRITEANYFILE "C:\cex\symbol-placed-90deg.cex" "Y" !
+WRITEANYFILE "C:\dxf\symbol-placed-90deg.dxf" "Y" !
+WRITEANYFILE "C:\dwg\symbol-placed-90deg.dwg" "Y" !
+WRITEDOSALLY "C:\dos\symbol-placed-90deg.drg" [0,0] [#]

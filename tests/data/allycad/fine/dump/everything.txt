@@ -1,0 +1,75 @@
+
+*************************************************
+  parent A                   object P157            
+ objectbox 10.000 20.000 60.000 45.000 objectscale 1000.000 1000.000 objectrot 0.000
+ objectlength 184 visibility 1 layer 0 object hook 10.000 20.000
+selected 0 clip 0 hatch 0 type 0 patnumber 158 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line       10.000     20.000     60.000     45.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object P159            
+ objectbox 10.000 10.000 50.000 40.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 364 visibility 1 layer SHAPES object hook 10.000 10.000
+selected 0 clip 0 hatch 0 type 0 patnumber 161 lib 0 key 0 Flags: grp=1 sym=0 contdel=0 chk=0
+line       10.000     10.000     50.000     10.000     1 8 0 0 0 0
+line       50.000     10.000     50.000     40.000     1 8 0 0 0 0
+line       50.000     40.000     10.000     40.000     1 8 0 0 0 0
+line       10.000     40.000     10.000     10.000     1 8 0 0 0 0
+*************************************************
+  parent A                   object P162            
+ objectbox 63.814 10.000 150.000 105.256 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 376 visibility 1 layer SHAPES object hook 105.000 25.000
+selected 0 clip 0 hatch 0 type 0 patnumber 162 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+arc      105.000     25.000     90.000     25.000    105.000     25.000
+  radius      15.000   cw  0  line, pen, width 1 8 0 0 0 0 aspect 1 angle 0
+arc      150.000     10.000    135.000     10.000    120.000     10.000
+  radius      15.000   cw  0  line, pen, width 1 8 0 0 0 0 aspect 1 angle 0
+arc      107.321     80.000     90.000     70.000    107.321     80.000
+  radius      20.000   cw  0  line, pen, width 1 8 0 0 0 0 aspect 0.5 angle 30
+*************************************************
+  parent A                   object P163            
+ objectbox 10.000 60.000 70.000 80.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 356 visibility 1 layer SHAPES object hook 0.000 0.000
+selected 0 clip 0 hatch 0 type 0 patnumber 163 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+polyline  linet=    2 pen=5 used=0 selection=0 nvertex=4 spline=0 swid=    0 ewid=    0 closed=0
+key=0, SNode=0, ENode=0
+vertex          10         60 type=0 swidth=    0 ewidth=    0
+vertex          40         60 type=0 swidth=    0 ewidth=    0
+vertex          40         80 type=0 swidth=    0 ewidth=    0
+vertex          60         80 type=0 swidth=    0 ewidth=    0
+line       70.000     70.000     70.000     70.000     1 5 0 0 0 0
+*************************************************
+  parent A                   object P164            
+ objectbox 10.000 -10.000 150.000 110.930 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 472 visibility 1 layer NOTES object hook 10.000 100.000
+selected 0 clip 1 hatch 0 type 0 patnumber 165 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+text  item: posn     10.000    100.000   pen 1 font 'Arial'
+  lorg 1 , ang (10th deg)    0 , height (10th mm) 100 , width 0
+  italic 0 bold 0,balloon 0 0
+  ABC 123
+dim       10.000     10.000     50.000     10.000     30.000    -10.000
+pen 5 ar1 ar2 0 0 ang 0 0 0
+dim text :40.0 mm:
+arrow     120.000     60.000    150.000     80.000    30    15  5 0
+*************************************************
+  parent A                   object SOLID1          
+ objectbox 120.000 90.000 150.000 110.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 364 visibility 1 layer NOTES object hook 120.000 90.000
+selected 0 clip 0 hatch 268435711 type 0 patnumber 166 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line      120.000     90.000    150.000     90.000     1 1 0 0 0 0
+line      150.000     90.000    150.000    110.000     1 1 0 0 0 0
+line      150.000    110.000    120.000    110.000     1 1 0 0 0 0
+line      120.000    110.000    120.000     90.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object HATCH1          
+ objectbox 80.000 90.000 110.000 110.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 364 visibility 1 layer NOTES object hook 80.000 90.000
+selected 0 clip 0 hatch 251658242 type 0 patnumber 167 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+line       80.000     90.000    110.000     90.000     1 1 0 0 0 0
+line      110.000     90.000    110.000    110.000     1 1 0 0 0 0
+line      110.000    110.000     80.000    110.000     1 1 0 0 0 0
+line       80.000    110.000     80.000     90.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object AFTER           
+ objectbox 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 124 visibility 0 layer NOTES object hook 0.000 0.000
+selected 0 clip 0 hatch 0 type 0 patnumber 168 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0

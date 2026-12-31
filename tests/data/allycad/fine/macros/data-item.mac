@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+DATA [10,20] "colour=green" "Y" [#]
+CLEARSEL
+STORE "C:\out\data-item.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\data-item.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\data-item.txt"
+WRITEANYFILE "C:\cex\data-item.cex" "Y" !
+WRITEANYFILE "C:\dxf\data-item.dxf" "Y" !
+WRITEANYFILE "C:\dwg\data-item.dwg" "Y" !
+WRITEDOSALLY "C:\dos\data-item.drg" [0,0] [#]

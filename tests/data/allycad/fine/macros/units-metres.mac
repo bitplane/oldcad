@@ -1,0 +1,20 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " m"
+NEWSCALE 13 1000 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\units-metres.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\units-metres.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\units-metres.txt"
+WRITEANYFILE "C:\cex\units-metres.cex" "Y" !
+WRITEANYFILE "C:\dxf\units-metres.dxf" "Y" !
+WRITEANYFILE "C:\dwg\units-metres.dwg" "Y" !
+WRITEDOSALLY "C:\dos\units-metres.drg" [0,0] [#]

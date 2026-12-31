@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+WTEXTPARM 100 1 0 0 1 "Arial" 1 0 1 0 0 0 0 0 34 0
+TEXT [10,20] "ABC 123" [#]
+CLEARSEL
+STORE "C:\out\text-bold.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\text-bold.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\text-bold.txt"
+WRITEANYFILE "C:\cex\text-bold.cex" "Y" !
+WRITEANYFILE "C:\dxf\text-bold.dxf" "Y" !
+WRITEANYFILE "C:\dwg\text-bold.dwg" "Y" !
+WRITEDOSALLY "C:\dos\text-bold.drg" [0,0] [#]

@@ -1,0 +1,21 @@
+
+*************************************************
+  parent A                   object BOX             
+ objectbox 20.000 20.000 30.000 30.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 424 visibility 1 layer 0 object hook 20.000 20.000
+selected 0 clip 1 hatch 0 type 0 patnumber 164 lib 0 key 0 Flags: grp=1 sym=1 contdel=0 chk=0
+line       20.000     20.000     30.000     20.000     1 1 0 0 0 0
+line       30.000     20.000     30.000     30.000     1 1 0 0 0 0
+line       30.000     30.000     20.000     30.000     1 1 0 0 0 0
+line       20.000     30.000     20.000     20.000     1 1 0 0 0 0
+line       20.000     20.000     30.000     30.000     1 1 0 0 0 0
+*************************************************
+  parent A                   object BOX             
+ objectbox 60.000 20.000 70.000 30.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 424 visibility 1 layer 0 object hook 60.000 20.000
+selected 0 clip 1 hatch 0 type 0 patnumber 166 lib 0 key 0 Flags: grp=1 sym=1 contdel=0 chk=0
+line       60.000     20.000     70.000     20.000     1 1 0 0 0 0
+line       70.000     20.000     70.000     30.000     1 1 0 0 0 0
+line       70.000     30.000     60.000     30.000     1 1 0 0 0 0
+line       60.000     30.000     60.000     20.000     1 1 0 0 0 0
+line       60.000     20.000     70.000     30.000     1 1 0 0 0 0

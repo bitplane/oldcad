@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+GRID 10 5 1 8 1
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\grid.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\grid.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\grid.txt"
+WRITEANYFILE "C:\cex\grid.cex" "Y" !
+WRITEANYFILE "C:\dxf\grid.dxf" "Y" !
+WRITEANYFILE "C:\dwg\grid.dwg" "Y" !
+WRITEDOSALLY "C:\dos\grid.drg" [0,0] [#]

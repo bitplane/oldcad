@@ -1,0 +1,14 @@
+
+*************************************************
+  parent A                   object P157            
+ objectbox 13.734 8.984 26.670 20.980 objectscale 1000.000 1000.000 objectrot 0.000
+ objectlength 432 visibility 1 layer 0 object hook 20.000 15.000
+selected 0 clip 1 hatch 0 type 0 patnumber 158 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+text  item: posn     20.000     15.000   pen 5 font 'Arial'
+  lorg 4 , ang (10th deg)  368 , height (10th mm) 35 , width 0
+  italic 0 bold 0,balloon 0 0
+  323.13°
+text  item: posn     20.000     15.000   pen 5 font 'Arial'
+  lorg 6 , ang (10th deg)  368 , height (10th mm) 35 , width 0
+  italic 0 bold 0,balloon 0 0
+  50.0 mm

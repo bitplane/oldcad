@@ -1,0 +1,13 @@
+
+*************************************************
+  parent A                   object tiles           
+ objectbox 10.000 36.000 42.000 60.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 476 visibility 1 layer 0 object hook 0.000 0.000
+selected 0 clip 1 hatch 0 type 0 patnumber 159 lib 0 key 0 Flags: grp=1 sym=0 contdel=0 chk=0
+bitmap: filename = "C:\in\tiles.bmp"  pixel size = 1 1 visible = "Y" position = 10.000000 60.000000
+numclipverts = 0    bitmap angle = 0.000
+*************************************************
+  parent A                   object P160            
+ objectbox 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 -990000000000000071891546314202043068450136643874396881991352217852896654625180301810192927948800.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 124 visibility 0 layer 0 object hook 0.000 0.000
+selected 0 clip 0 hatch 0 type 0 patnumber 160 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0

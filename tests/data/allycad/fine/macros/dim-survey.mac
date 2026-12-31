@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SURVEYDM [0,0] [40,30] [#]
+CLEARSEL
+STORE "C:\out\dim-survey.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-survey.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-survey.txt"
+WRITEANYFILE "C:\cex\dim-survey.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-survey.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-survey.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-survey.drg" [0,0] [#]

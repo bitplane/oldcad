@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+CIR [0,0] [30,0] [#]
+RDIM [30,0] ! "N" [50,20] [#]
+CLEARSEL
+STORE "C:\out\dim-radius-text-out.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-radius-text-out.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-radius-text-out.txt"
+WRITEANYFILE "C:\cex\dim-radius-text-out.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-radius-text-out.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-radius-text-out.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-radius-text-out.drg" [0,0] [#]

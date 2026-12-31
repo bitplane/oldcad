@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+WTEXTPARM 100 5 0 0 1 "Arial" 1 0 0 0 0 0 0 0 34 0
+TEXT [10,20] "ABC 123" [#]
+CLEARSEL
+STORE "C:\out\text-origin5.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\text-origin5.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\text-origin5.txt"
+WRITEANYFILE "C:\cex\text-origin5.cex" "Y" !
+WRITEANYFILE "C:\dxf\text-origin5.dxf" "Y" !
+WRITEANYFILE "C:\dwg\text-origin5.dwg" "Y" !
+WRITEDOSALLY "C:\dos\text-origin5.drg" [0,0] [#]

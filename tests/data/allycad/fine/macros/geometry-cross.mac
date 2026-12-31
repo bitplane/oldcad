@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+GCROSS [20,10] [#]
+CLEARSEL
+STORE "C:\out\geometry-cross.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\geometry-cross.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\geometry-cross.txt"
+WRITEANYFILE "C:\cex\geometry-cross.cex" "Y" !
+WRITEANYFILE "C:\dxf\geometry-cross.dxf" "Y" !
+WRITEANYFILE "C:\dwg\geometry-cross.dwg" "Y" !
+WRITEDOSALLY "C:\dos\geometry-cross.drg" [0,0] [#]

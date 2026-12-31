@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINETYPE 256 1
+LINE [10,20] [60,45] [#]
+CLEARSEL
+STORE "C:\out\line-type-bylayer.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\line-type-bylayer.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\line-type-bylayer.txt"
+WRITEANYFILE "C:\cex\line-type-bylayer.cex" "Y" !
+WRITEANYFILE "C:\dxf\line-type-bylayer.dxf" "Y" !
+WRITEANYFILE "C:\dwg\line-type-bylayer.dwg" "Y" !
+WRITEDOSALLY "C:\dos\line-type-bylayer.drg" [0,0] [#]

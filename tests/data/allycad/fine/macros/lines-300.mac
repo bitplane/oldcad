@@ -1,0 +1,28 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+I=0
+WHILE (I<300)
+ {
+ X=INT(I/15)*12-120
+ Y=(I%15)*8-60
+ LINE [X,Y] [X+10,Y+5] [#]
+ I=I+1
+ }
+CLEARSEL
+STORE "C:\out\lines-300.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\lines-300.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\lines-300.txt"
+WRITEANYFILE "C:\cex\lines-300.cex" "Y" !
+WRITEANYFILE "C:\dxf\lines-300.dxf" "Y" !
+WRITEANYFILE "C:\dwg\lines-300.dwg" "Y" !
+WRITEDOSALLY "C:\dos\lines-300.drg" [0,0] [#]

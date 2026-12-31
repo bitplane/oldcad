@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+ARC [30,0] [0,30] [-30,0] [#]
+CLEARSEL
+STORE "C:\out\arc-ccw.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\arc-ccw.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\arc-ccw.txt"
+WRITEANYFILE "C:\cex\arc-ccw.cex" "Y" !
+WRITEANYFILE "C:\dxf\arc-ccw.dxf" "Y" !
+WRITEANYFILE "C:\dwg\arc-ccw.dwg" "Y" !
+WRITEDOSALLY "C:\dos\arc-ccw.drg" [0,0] [#]

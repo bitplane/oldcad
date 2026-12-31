@@ -1,0 +1,23 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINETYPE 2 8
+WIDTH 5
+CIR [20,10] [35,10] [#]
+CLEARSEL
+STORE "C:\out\circle-pen8-type2-width5.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\circle-pen8-type2-width5.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\circle-pen8-type2-width5.txt"
+WRITEANYFILE "C:\cex\circle-pen8-type2-width5.cex" "Y" !
+WRITEANYFILE "C:\dxf\circle-pen8-type2-width5.dxf" "Y" !
+WRITEANYFILE "C:\dwg\circle-pen8-type2-width5.dwg" "Y" !
+WRITEDOSALLY "C:\dos\circle-pen8-type2-width5.drg" [0,0] [#]

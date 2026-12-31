@@ -1,0 +1,22 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " mm"
+UNITS 0
+NEWSCALE 13 1 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+SETLINEDEF 1 1 0 1 0 2 255 0 0
+PLINE [0,0] [30,0] [30,20] [50,20] [#]
+CLEARSEL
+STORE "C:\out\polyline-solid.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\polyline-solid.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\polyline-solid.txt"
+WRITEANYFILE "C:\cex\polyline-solid.cex" "Y" !
+WRITEANYFILE "C:\dxf\polyline-solid.dxf" "Y" !
+WRITEANYFILE "C:\dwg\polyline-solid.dwg" "Y" !
+WRITEDOSALLY "C:\dos\polyline-solid.drg" [0,0] [#]

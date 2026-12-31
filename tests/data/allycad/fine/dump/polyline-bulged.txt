@@ -1,0 +1,14 @@
+
+*************************************************
+  parent A                   object P157            
+ objectbox 0.000 -0.000 60.000 40.000 objectscale 1.000 1.000 objectrot 0.000
+ objectlength 356 visibility 1 layer 0 object hook 0.000 0.000
+selected 0 clip 1 hatch 0 type 0 patnumber 159 lib 0 key 0 Flags: grp=0 sym=0 contdel=0 chk=0
+polyline  linet=    1 pen=1 used=0 selection=0 nvertex=6 spline=0 swid=    0 ewid=    0 closed=0
+key=0, SNode=0, ENode=0
+vertex           0          0 type=0 swidth=    0 ewidth=    0
+vertex          50 -1.1642e-015 type=0 swidth=    0 ewidth=    0
+vertex          50         10 type=2 swidth=    0 ewidth=    0
+vertex          60         10 type=0 swidth=    0 ewidth=    0
+vertex          60         10 type=0 swidth=    0 ewidth=    0
+vertex          60         40 type=0 swidth=    0 ewidth=    0

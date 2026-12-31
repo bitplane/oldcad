@@ -1,0 +1,21 @@
+DELALL "NO"
+DELGEOM "YES"
+CHGCOORD "C"
+UNITS 1 " m"
+NEWSCALE 13 100 [0,0]
+PARENT "A"
+SETANGFORMAT 1 2 3 0
+SETPOINTDEF 0 3
+ARRSIZE 30 15 5 0 0
+DIMPARM 35 1 0 25 5 25 25 0 "M" 5 "Arial" 30 10 "."
+SETLINEDEF 1 1 0 0 0 0 0 0 0
+LINE [0,0] [5,0] [#]
+HDIM "C" [1,2] [0,0] [2,0] ! [5,0] ! [#]
+CLEARSEL
+STORE "C:\out\dim-chained.drg" [0,0] [#]
+IMPORTEXP "M" "Y" "* *" "C:\mac\dim-chained.mac"
+DUMPDATA "*" "* *" "Y" "C:\txt\dim-chained.txt"
+WRITEANYFILE "C:\cex\dim-chained.cex" "Y" !
+WRITEANYFILE "C:\dxf\dim-chained.dxf" "Y" !
+WRITEANYFILE "C:\dwg\dim-chained.dwg" "Y" !
+WRITEDOSALLY "C:\dos\dim-chained.drg" [0,0] [#]
