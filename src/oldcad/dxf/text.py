@@ -17,11 +17,12 @@ def letters(value):
 
     def letter(match):
         if match[1]:
-            number = int(match[1], 16)
-            return "\N{REPLACEMENT CHARACTER}" if 0xD800 <= number < 0xE000 else chr(number)
+            return chr(int(match[1], 16))
         return bytes.fromhex(match[3]).decode(tables.MULTIBYTE[match[2]], "replace")
 
-    value = _ESCAPE.sub(letter, value) if "\\" in value else value
+    if "\\" in value:
+        # A letter with a number that's too big for four digits is in two halves.
+        value = _ESCAPE.sub(letter, value).encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
     if "^" in value:
         value = re.sub(r"\^(.)", lambda match: " " if "@" <= match[1] <= "_" else "^" + match[1].strip(" "), value)
     return value

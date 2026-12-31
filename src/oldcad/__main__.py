@@ -23,6 +23,7 @@ def main(arguments=None):
     parser.add_argument("drawing", type=Path)
     parser.add_argument("out", type=Path, nargs="?", help="where to save it, such as plan.png or plan.dch")
     parser.add_argument("--format", metavar="NAME", help="which program's kind of drawing to save, such as draftchoice")
+    parser.add_argument("--file-version", metavar="NAME", help="which version of it to save, such as 2007 for a DXF")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
     parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
     options = parser.parse_args(arguments)
@@ -36,6 +37,9 @@ def main(arguments=None):
         writer = oldcad.writer(options.out, options.format) if options.out else None
     except FormatError as error:
         parser.error(str(error))
+    if options.file_version and options.file_version.lower() not in getattr(writer, "VERSIONS", {}):
+        there = ", ".join(getattr(writer, "VERSIONS", {})) or "only one"
+        parser.error(f"there's no version {options.file_version} of that kind of file to save. There's {there}")
     try:
         if options.drawing.stat().st_size > MOST_BYTES:
             raise FormatError("The file is too big to be a drawing")
@@ -43,7 +47,7 @@ def main(arguments=None):
         if options.info:
             print(about(drawing))
         if writer:
-            for note in oldcad.write(drawing, options.out, options.format):
+            for note in oldcad.write(drawing, options.out, options.format, options.file_version):
                 print(note, file=sys.stderr)
         elif options.out:
             missing = save(drawing, options.out, options.size)

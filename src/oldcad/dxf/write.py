@@ -132,9 +132,11 @@ def _with_measures(original):
     size = TEXT_HEIGHT * _millimetre(original)
     own = {symbol.id: symbol for symbol in original.symbols if symbol.name.upper().startswith("*D")}
 
-    def change(item):
+    def change(item, on=None, scale=None):
         nonlocal number
-        children = [change(child) for child in item.children]
+        on = on if item.layer is None else item.layer
+        scale = scale or item.scale
+        children = [change(child, on, scale) for child in item.children]
         if any(new is not old for new, old in zip(children, item.children, strict=True)):
             item = replace(item, children=children)
         if len(item.shapes) != 1 or not isinstance(shape := item.shapes[0], Dimension):
@@ -153,7 +155,9 @@ def _with_measures(original):
             symbol = target.id
         else:
             number += 1
-            pictures[number] = drawing.Object(number, "dimension", shapes=drawn)
+            layer = original.layers.get(on if shape.layer is None else shape.layer)
+            scale = scale or layer and layer.scale
+            pictures[number] = drawing.Object(number, "dimension", shapes=drawn, scale=scale)
             symbol = number
         shape = replace(
             shape,
@@ -576,7 +580,8 @@ class _Writer:
         return found
 
     def text(self, shape, layer):
-        if not shape.text.strip() or shape.height <= 0:
+        text = lettering.coded(shape.text, self.page)
+        if not text.strip() or shape.height <= 0:
             return []
         across = {"left": 0, "centre": 1, "right": 2}[shape.align]
         length = tables.length_of(shape.text) * shape.width / tables.LETTER
@@ -589,7 +594,7 @@ class _Writer:
         tags = [
             *self.point(10, start),
             (40, float(shape.height)),
-            (1, lettering.coded(shape.text, self.page)),
+            (1, text),
             (50, math.degrees(shape.angle) % 360),
             (41, min(100.0, max(0.01, wide))),
             *([(51, max(-85.0, min(85.0, slant)) % 360)] if slant else []),
