@@ -286,7 +286,7 @@ def test_drawing_can_have_its_own_colours():
 
 
 def test_areas_are_over_lines():
-    """It draws one sort of thing after another, whichever was made first."""
+    """It shows them after everything else, whichever was made first."""
     builder = Builder.new(1)
     box = struct.pack("<11f", 4, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0)
     builder.add(raw.SYMBOL, box, sort=6, style=1)

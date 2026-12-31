@@ -174,24 +174,13 @@ def test_areas():
             assert len(area.boundaries) == len(edges)
 
 
-def test_what_is_over_an_area_stays_there():
-    """The program draws all the areas after the lines, so these are in a detail that's put there after it."""
+def test_says_when_an_area_hides_something():
+    """The program shows all the areas after everything else, even after lines in a detail that was put there later."""
     square = Area([[(0, 0), (2, 0), (2, 2), (0, 2)]], Fill(Colour(1)))
-    under, over = Line([(-1, 0.5), (3, 0.5)], RED), Line([(-1, 1), (3, 1)], RED)
-    apart, words = Line([(5, 0), (6, 0)], RED), Text((0.5, 1.5), "ABC", "", 0.2, 0.1, pen=RED)
-    written, notes = again(drawing(under, square, over, words, apart))
-    assert notes == []
-    seen = [
-        found.shape
-        for found in written.walk()
-        if isinstance(found.shape, (Area, Text)) or isinstance(found.shape, Line) and not found.shape.closed
-    ]
-    names = [
-        shape.text if isinstance(shape, Text) else "area" if isinstance(shape, Area) else shape.points[0][1]
-        for shape in seen
-    ]
-    assert names == [pytest.approx(0.5), pytest.approx(0), "area", pytest.approx(1), "ABC"]
-    assert len(written.symbols) == 1
+    line, apart = Line([(-1, 1), (3, 1)], RED), Line([(5, 0), (6, 0)], RED)
+    assert again(drawing(line, square, apart))[1] == []
+    _, notes = again(drawing(square, line, apart, Text((0.5, 1.5), "ABC", "", 0.2, 0.1, pen=RED)))
+    assert notes == ["Micro CADAM shows areas over all lines and texts, so some of them are hidden (2 times)"]
 
 
 def test_symbols():

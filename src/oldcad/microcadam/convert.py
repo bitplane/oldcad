@@ -79,6 +79,7 @@ class _Converter:
         self.unit = next((name for size, name in UNITS.items() if math.isclose(size, self.inch, rel_tol=1e-4)), "")
         self.symbols = {}
         self.known = {}  # the shapes in a symbol, where they are when it isn't moved
+        self.solid = {}  # whether there are filled areas in a symbol
         self.inner = {}  # whether there are colours and letters in a symbol
         self.filled = 0
         self.spacing = HATCH_SPACING
@@ -125,6 +126,7 @@ class _Converter:
         for view in views:
             found.views[view.number] = drawing.View(names.get(view.number, ""))
             found.objects += self.objects(inside[view.number], view.number, False)
+        found.objects.sort(key=self.fills)
         self.grids()
         self.shorten()
         found.groups = self.groups()
@@ -203,8 +205,8 @@ class _Converter:
     def objects(self, elements, view, in_symbol):
         """Objects for what's in a view or a detail, in the order that the program draws them.
 
-        It goes from one ring to the next, so areas are always over lines and texts, whichever was made
-        first. What's in a dimension belongs to that.
+        All the filled ones are after the rest, whichever was made first. What's in a dimension
+        belongs to that.
         """
         taken, gathered = {}, {}
         known = {element.number: element for element in elements}
@@ -230,7 +232,20 @@ class _Converter:
                 item.view = view
                 item.attributes = self.safely(self.attributes, element) or {}
                 found.append(item)
-        return found
+        return sorted(found, key=self.fills)
+
+    def fills(self, item):
+        """Whether there's an area in it that hides what's behind it."""
+        for shape in item.picture:
+            if isinstance(shape, Area) and not shape.fill.lines:
+                return True
+            if isinstance(shape, Reference) and shape.target in self.symbols:
+                if shape.target not in self.solid:
+                    self.solid[shape.target] = False  # in case it's in itself
+                    self.solid[shape.target] = any(map(self.fills, self.symbols[shape.target].children))
+                if self.solid[shape.target]:
+                    return True
+        return False
 
     def attributes(self, element):
         found, seen = {}, set()

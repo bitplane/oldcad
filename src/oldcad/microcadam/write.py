@@ -113,7 +113,6 @@ class _Writer:
         self.per_inch = next(size for size, name in UNITS.items() if name == self.unit)
         self.details = {}  # the numbers of the ones for symbols
         self.covered = {}  # the boxes of the areas in each view and detail
-        self.over = {}  # and a detail for what goes over them, until there's another area
 
     def letters(self, original):
         """The same drawing with the letters that the file has for others."""
@@ -180,22 +179,12 @@ class _Writer:
 
     def object(self, item, owner, in_symbol=False):
         for shape in item.shapes:
-            name, target = type(shape).__name__.lower(), owner
             box = self.box(shape)
-            if isinstance(shape, (Area, Reference)):
-                if self.fills(shape):
-                    self.covered.setdefault(owner, []).append(box)
-                    self.over.pop(owner, None)
+            if self.fills(shape):
+                self.covered.setdefault(owner, []).append(box)
             elif any(_meet(box, other) for other in self.covered.get(owner, ())):
-                target = self.over_areas(owner)
-            getattr(self, name)(shape, target, item.layer, in_symbol)
-
-    def over_areas(self, owner):
-        """The program draws every area over all lines and texts, but not over a detail that's put there after it."""
-        if owner not in self.over:
-            self.over[owner] = self.builder.detail()
-            self.builder.add(raw.DITTO, struct.pack("<5f2H", 0, 0, 1, 0, 1, 0, self.over[owner]), owner)
-        return self.over[owner]
+                self.new.note("Micro CADAM shows areas over all lines and texts, so some of them are hidden")
+            getattr(self, type(shape).__name__.lower())(shape, owner, item.layer, in_symbol)
 
     def children(self, number):
         return next((symbol.children for symbol in self.new.symbols if symbol.id == number), [])
