@@ -294,7 +294,7 @@ Draw and edit only in the plan view. Choose where you look from and at, then a v
 | Pt. Vise | target | click the point looked at, give "hauteur point visé ?" |
 | Centre | centre | click a point and give "Hauteur du centre ? (mm?)": it moves the picture on the screen (clicking to the right of the room moves the picture left) |
 | Angle vue | angle of view | "Angle de vision ? (degrés)", like a camera lens: `30` gives a close, large picture, `90` a small wide one. **Always type a number** (see below) |
-| Vue plan | plan view | back to drawing |
+| Vue plan | plan view | back to drawing, fitted to the screen. A scale set with Vue > Echelle is lost, so set it again |
 | Perspect. | perspective | lines run to vanishing points |
 | Axono. | axonometry | parallel lines, seen in the same direction |
 | Origine | origin | click a point in the plan (a cross marks it); the manual does not explain it |

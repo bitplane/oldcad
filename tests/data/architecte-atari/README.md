@@ -43,3 +43,8 @@ The last 8 bytes of each `.elm` (and unused text bytes) are leftovers in the pro
 
 To open COMP345, load `LIB345.DIR` first (Plan > Bibl. Comp); its picture was taken that way, after a restart.
 The other pictures of this round were also taken after a restart, except `TYPSURF_hatched.png`.
+
+## From the film
+| name | content |
+|---|---|
+| ISOLOIR | a voting booth, `film-booth.png` (opened again after a restart): Surf/Vol type 9, heights 0..1600, U of boards 40 thick, 880 x 700 outside; type 1 shelf 800 x 300 at 1000..1040 and ballot 200 x 280 at 1040..1050; a check mark (one line of 3 points at 1050); dimension 880; text "ISOLOIR". Hatching and view are in the `.des`. Uses no component. `ISOLOIR.plt`: Impr > Plotter of the same plan after opening it again (HP-GL, heights not in it) |
