@@ -5,6 +5,7 @@ the sheet with y going down. Here they're in the drawing's unit, from the bottom
 program keeps a shape as it was before it was turned or mirrored, and here it's where it ends up.
 """
 
+import itertools
 import math
 from dataclasses import replace
 
@@ -92,7 +93,7 @@ class Maker:
             if record.kind not in KINDS:
                 self.drawing.note(f"Nobody knows what a {item.kind} is, so it isn't shown")
                 continue
-            self.attempt(lambda item, record: Shapes(self, record, place).put_in(item), item, record)  # noqa: B023
+            self.attempt(lambda item, record: Shapes(self, record, place).put_in(item), item, record)
             last = item if record.flags & raw.MEASURED else None
 
     def attempt(self, make, item, record):
@@ -227,7 +228,7 @@ class Shapes:
         """A line with a pattern, as an area for each of its straight parts."""
         found = []
         for points in lines:
-            for ends in zip(points, points[1:], strict=False):
+            for ends in itertools.pairwise(points):
                 edge = geometry.widen(ends, wide)
                 found += [Area([edge], dots)] if edge else []
         return found

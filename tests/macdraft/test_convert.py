@@ -1,5 +1,6 @@
 """Drawings from MacDraft, against what was typed or drawn in the program. The READMEs next to them say what that was."""
 
+import itertools
 import math
 import random
 import struct
@@ -86,9 +87,7 @@ def test_smoothed_lines_touch_the_middles_of_the_sides():
     curve = edge(only("smooth-closed"))
     assert isinstance(curve, Bezier)
     [corners] = [item.source.points for item in sample("smooth-closed").objects]
-    middles = {
-        ((a[1] + b[1]) / 1024 + 1, HIGH - (a[0] + b[0]) / 1024 - 1) for a, b in zip(corners, corners[1:], strict=False)
-    }
+    middles = {((a[1] + b[1]) / 1024 + 1, HIGH - (a[0] + b[0]) / 1024 - 1) for a, b in itertools.pairwise(corners)}
     assert sorted(curve.points[1:][2::3]) == [near(point) for point in sorted(middles)]
 
 

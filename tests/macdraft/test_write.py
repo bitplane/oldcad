@@ -48,14 +48,63 @@ def every(records):
 
 
 # The ones whose shapes aren't turned, and have no labels in a unit that another setting picks.
-SAME = """
-    arc-270 arc-3pt arc-45 arc-across-zero arc-black arc-e-n arc-half circle-black circle-d circle-d-slant
-    dim-level dim-odd dim-slant edit-two fills-all grid-off group-2 group-mixed group-moved group-nested line-back
-    line-dash line-long line-up line-w4 many-240 metric-1to50 polygon-5 polygon-crossed oval rect-dash rect-fill-brick
-    rect-fill-none rect-fill-white rect-w2 rect-w8 rrect-c rrect-p-small scale-1-4in scale-20ft scale-2x size-2x2-far
-    smooth-closed smooth-crossed text text-bold text-lines text-lines-center text-lines-right turn-180 turn-30 turn-5
-    units-cm units-dm units-mm
-""".split()
+SAME = [
+    "arc-270",
+    "arc-3pt",
+    "arc-45",
+    "arc-across-zero",
+    "arc-black",
+    "arc-e-n",
+    "arc-half",
+    "circle-black",
+    "circle-d",
+    "circle-d-slant",
+    "dim-level",
+    "dim-odd",
+    "dim-slant",
+    "edit-two",
+    "fills-all",
+    "grid-off",
+    "group-2",
+    "group-mixed",
+    "group-moved",
+    "group-nested",
+    "line-back",
+    "line-dash",
+    "line-long",
+    "line-up",
+    "line-w4",
+    "many-240",
+    "metric-1to50",
+    "polygon-5",
+    "polygon-crossed",
+    "oval",
+    "rect-dash",
+    "rect-fill-brick",
+    "rect-fill-none",
+    "rect-fill-white",
+    "rect-w2",
+    "rect-w8",
+    "rrect-c",
+    "rrect-p-small",
+    "scale-1-4in",
+    "scale-20ft",
+    "scale-2x",
+    "size-2x2-far",
+    "smooth-closed",
+    "smooth-crossed",
+    "text",
+    "text-bold",
+    "text-lines",
+    "text-lines-center",
+    "text-lines-right",
+    "turn-180",
+    "turn-30",
+    "turn-5",
+    "units-cm",
+    "units-dm",
+    "units-mm",
+]
 POINTS = raw.LEVEL, raw.UPRIGHT
 
 
