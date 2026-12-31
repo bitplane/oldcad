@@ -67,6 +67,7 @@ TFR`Y%33O|rNUaut)<Lbs;s5bS}Lri+*-=4rOH|=MJ%kP+*-=4X+zeu9&1|On$~Dd%UN3ntS#NbQnk)B
 LIMITS = Limits(
     program="AutoSketch 5",
     unit="in",
+    paper=tables.WHITE,
     shapes=(Arc, Area, Line, Reference, Text),
     styles=tuple(dict.fromkeys(tables.LIBRARY.values())),
     dotted=tuple(dots for _, dots in tables.STYLES[1:]),
