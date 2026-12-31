@@ -6,6 +6,7 @@ from dataclasses import replace
 
 from oldcad import curves, drawing
 from oldcad.shapes import (
+    BY_SYMBOL,
     Arc,
     Area,
     Bezier,
@@ -28,6 +29,8 @@ from oldcad.visualcadd import labels, tables
 
 # Properties of an entity, and one of the drawing.
 LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
+COLOUR = 75  # where a text has the colour of its letters
+RECOLOURED = 59  # where a copy of a symbol says that it's all in the colour of the copy
 MEASURES = 12
 KINDS = {
     raw.LINE: "line",
@@ -89,11 +92,18 @@ def in_turn(lengths, size, on_paper):
     return tuple(length * size for _, length in parts)
 
 
+def copy_of(entity):
+    """The name of the symbol that something is a copy of, and whether all of it has the colour of the copy."""
+    found = entity.find(INSERT)
+    return (string(found.unpack("33s")).lower(), bool(found.unpack("B", RECOLOURED))) if found else ("", False)
+
+
 class _Converter:
     def __init__(self, document):
         self.document = document
         self.numbers = itertools.count(1)
-        self.symbols = {}  # their numbers, by the names in the file
+        self.symbols = {}  # their numbers, by the names in the file and whether they have the colour of each copy
+        self.recoloured = False
         self.styles = {}
 
     def run(self):
@@ -115,23 +125,41 @@ class _Converter:
         for number, (lengths, real) in (({} if document.line_types else tables.STYLES) | styles).items():
             self.styles[number] = in_turn(lengths, self.size if real else INCH, not real), real
         self.patterns = {string(pattern.name).lower(): pattern for pattern in document.patterns}
-        for symbol in document.symbols:
-            self.symbols.setdefault(string(symbol.name).lower(), next(self.numbers))
-        done = set()
-        for symbol in document.symbols:
-            name = string(symbol.name)
-            if name.lower() in done:
-                continue
-            done.add(name.lower())
-            inside = list(map(self.object, symbol.entities))
-            if document.header:
-                self.new.objects = inside
-                break
-            number = self.symbols[name.lower()]
-            self.new.symbols.append(drawing.Object(number, "symbol", name=name, children=inside, source=symbol))
+        if document.header:
+            self.new.objects = [self.object(entity) for symbol in document.symbols[:1] for entity in symbol.entities]
+        else:
+            self.definitions()
         self.new.objects += map(self.object, document.entities)
         self.layers()
         return self.new
+
+    def definitions(self):
+        """The symbols. One that has both copies in its own colours and in another is there twice."""
+        known = {}
+        for symbol in self.document.symbols:
+            known.setdefault(string(symbol.name).lower(), symbol)
+        left = [copy_of(entity) for entity in self.document.entities if entity.kind == raw.INSERT]
+        used = set()
+        while left:
+            name, recoloured = left.pop()
+            if name in known and (name, recoloured) not in used:
+                used.add((name, recoloured))
+                inside = (entity for entity in known[name].entities if entity.kind == raw.INSERT)
+                # The copy on the outside decides it for the ones inside.
+                left += [(copy_of(entity)[0], recoloured) for entity in inside]
+        wanted = [(name, way) for name in known for way in (False, True) if (name, way) in used or not way]
+        wanted = [(name, way) for name, way in wanted if way or (name, True) not in used or (name, False) in used]
+        for version in wanted:
+            self.symbols[version] = next(self.numbers)
+        for version in wanted:
+            symbol = known[version[0]]
+            self.recoloured = version[1]
+            inside = list(map(self.object, symbol.entities))
+            name = string(symbol.name)
+            self.new.symbols.append(
+                drawing.Object(self.symbols[version], "symbol", name=name, children=inside, source=symbol)
+            )
+        self.recoloured = False
 
     def layers(self):
         """Only the ones that have something on them, or a name, or that are hidden."""
@@ -145,6 +173,8 @@ class _Converter:
             self.new.layers[number] = drawing.Layer(number, colour, name, bool(layer.shown), bool(layer.shown))
 
     def colour(self, number):
+        if self.recoloured:
+            return BY_SYMBOL
         return Colour(number, tables.PALETTE[number] if number < len(tables.PALETTE) else tables.WHITE)
 
     def pen(self, colour, style=0, weight=0, width=0):
@@ -229,7 +259,8 @@ class _Converter:
             return []
         font = string(font)
         wide = abs(wide * aspect) or 1
-        pen = replace(pen, dashes=(), on_paper=False, name="")
+        colour = self.colour(found.unpack("H", COLOUR))
+        pen = replace(pen, dashes=(), on_paper=False, name="", colour=colour)
         length = 0
         if own:
             proportional = bool(proportional)
@@ -265,7 +296,8 @@ class _Converter:
         name, angle, across, up = found.unpack("33s3d")
         name = string(name)
         place = Place.at(point, (across, up), angle)
-        return [Reference(name, place, self.symbols.get(name.lower()), pen.colour)]
+        recoloured = self.recoloured or copy_of(entity)[1]
+        return [Reference(name, place, self.symbols.get((name.lower(), recoloured)), pen.colour)]
 
     def dimension(self, entity, points, pen):
         label = labels.Label(entity, points, self.size, self.pen)
@@ -287,9 +319,12 @@ class _Converter:
                 (side,) = sides
                 if isinstance(side, Line) and len(side.points) > 2:
                     found.append(side.points)
-                elif isinstance(side, Arc) and side.end - side.start == math.tau:
-                    found.append(side)
-                elif isinstance(side, Ellipse) and side.end - side.start == math.tau:
+                elif (
+                    isinstance(side, Arc)
+                    and side.end - side.start == math.tau
+                    or isinstance(side, Ellipse)
+                    and side.end - side.start == math.tau
+                ):
                     found.append(side)
                 elif not isinstance(side, Line):
                     found.append(Outline([side], pen, True))

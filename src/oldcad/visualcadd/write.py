@@ -140,16 +140,21 @@ class _Writer:
 
     def run(self):
         new, document = self.new, self.document
+        kept = set()
         for symbol in new.symbols:
             old = string(symbol.source.name) if symbol.id in self.same else ""
-            if old and old.lower() not in map(str.lower, self.names.values()):
+            # Two that came from the same one are still the same one.
+            others = (string(other.source.name) for other in new.symbols if other.id in self.names)
+            if old and (id(symbol.source) in kept or old.lower() not in map(str.lower, others)):
+                kept.add(id(symbol.source))
                 self.names[symbol.id] = old
         for symbol in new.symbols:
             if symbol.id not in self.names:
                 self.names[symbol.id] = self.name(symbol.name)
-        self.first_colours()
-        made = {symbol.id: self.symbol(symbol) for symbol in new.symbols}
-        document.symbols = [made[symbol.id] for symbol in self.inner_first()]
+        order = self.inner_first()
+        self.copies(order)
+        made = {self.names[symbol.id]: self.symbol(symbol) for symbol in order}
+        document.symbols = list(made.values())
         entities = [entity for item in new.objects for entity in self.entities(item)]
         if self.source and self.source.header:
             document.symbols = [replace(self.source.symbols[0], entities=entities)]
@@ -174,21 +179,35 @@ class _Writer:
                 return found
             found = f"{plain[: most - len(str(number))]}{number}"
 
-    def first_colours(self):
-        """The colours for what's in a symbol and has none of its own, as the program can't change that for each copy."""
+    def copies(self, order):
+        """Which symbols are all in the colour of each copy, and a colour for the parts of others that would be."""
+        self.recoloured = set()
+        for symbol in order:
+            ways = set()
+            for item in _tree(symbol.children):
+                for shape in item.shapes:
+                    ways.add(_colour(shape).by == "symbol")
+                    if isinstance(shape, Reference) and shape.target in self.names:
+                        ways.add(shape.target in self.recoloured)
+            if ways == {True}:
+                self.recoloured.add(symbol.id)
         self.colours = {}
-        for item in self.new.everything():
-            for shape in item.shapes:
-                if isinstance(shape, Reference):
+        for symbol in (None, *reversed(order)):
+            inside = self.new.objects if symbol is None else symbol.children
+            for item in _tree(inside):
+                for shape in item.shapes:
+                    if not isinstance(shape, Reference):
+                        continue
                     colour = shape.colour
-                    if colour.by == "layer" and item.layer in self.new.layers:
+                    if colour.by == "symbol" and symbol:
+                        colour = next(iter(self.colours.get(symbol.id, [])), Colour(0, tables.WHITE))
+                    elif colour.by and item.layer in self.new.layers:
                         colour = self.new.layers[item.layer].colour
                     self.colours.setdefault(shape.target, []).append(colour)
-        for symbol in self.new.symbols:
+        for symbol in order:
             shapes = [shape for item in _tree(symbol.children) for shape in item.shapes]
-            looks = [getattr(shape, "pen", None) or getattr(shape, "fill", None) for shape in shapes]
-            colours = self.colours.get(symbol.id, [])
-            if any(look and look.colour.by == "symbol" for look in looks) and len(set(map(self.new.rgb, colours))) > 1:
+            fixed = symbol.id not in self.recoloured and any(_colour(shape).by == "symbol" for shape in shapes)
+            if fixed and len({colour.number for colour in self.colours.get(symbol.id, [])}) > 1:
                 self.new.note("Every copy of a symbol has the colour of the first one")
 
     def inner_first(self):
@@ -232,10 +251,10 @@ class _Writer:
             way = tables.MEASURES.index(self.new.unit) if self.new.unit != "ft" else 2
             units = bytearray(UNIT_SETTINGS)
             struct.pack_into("<H", units, 10, way)
-            view = struct.pack("<2x4h4dH", 0, 0, 1200, 800, *self.view(), 1)
+            view = struct.pack("<2H4h4dH", 1, 42 + MASK, 0, 0, 1200, 800, *self.view(), 1)
             document.settings = [
                 Property(MEASURES, 3, bytes(units)),
-                Property(VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK + 2)),
+                Property(VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK)),
             ]
         found = document.setting(VIEW)
         if found and len(found.extra) >= MASK:
@@ -433,7 +452,7 @@ class _Writer:
         across, up = place.scale
         name = self.names.get(shape.target, shape.name).encode("cp1252", "replace")[: raw.NAME - 1]
         scale = across, -up if place.mirrored else up
-        data = struct.pack("<33s3d8B", name, place.angle, *scale, 0, 0, 1, 1, 0, 0, 0, 0)
+        data = struct.pack("<33s3d8B", name, place.angle, *scale, 0, 0, shape.target in self.recoloured, 1, 0, 0, 0, 0)
         return [self.entity(raw.INSERT, [place.origin], self.look(shape.colour), Property(INSERT, 1, data))]
 
     def text(self, shape):
@@ -449,25 +468,30 @@ class _Writer:
         natural = max(tables.width(line, font, spacing, shape.proportional) for line in lines) * height
         length = shape.length * self.size
         wide = length / natural if length and natural else shape.width / (tables.LETTER * shape.height)
+        look = self.look(shape.pen.colour)
         # It's as heavy as any, with the program's usual settings for what a drawing doesn't say.
         data = struct.pack(
-            "<4B4dHBxc32s6B2d2BBxfB4x",
+            "<4B4dHBxc32s2BH2B2d2BBxfB4x",
             *(0, 0, 0, 1),
             *(height, wide, shape.angle, shape.slant),
             *(400, 0, ALIGNS[shape.align], font.encode()),
-            *(0x18, 0, 0x0C, 0, 0, 0),
+            *(0x18, 0, look[0], 0, 0),
             *(spacing, shape.line_spacing),
             *(int(shape.proportional), 0, 0),
             *(1, 0),
         )
         letters = "\r\n".join(lines).encode("cp1252", "replace")
-        extra = struct.pack("<2H", 1, len(letters)) + letters + bytes(2)
-        look = self.look(shape.pen.colour)
+        extra = struct.pack("<2H", 1, len(letters)) + letters
         return [self.entity(raw.TEXT, [shape.position], look, Property(LETTERS, 2, data, extra))]
 
 
 def _closed(closed):
     return Property(CLOSED, 2, struct.pack("<H", closed))
+
+
+def _colour(shape):
+    look = shape if isinstance(shape, Reference) else getattr(shape, "fill", None) or getattr(shape, "pen", None)
+    return look.colour if look else Colour()
 
 
 def _look(entity):
