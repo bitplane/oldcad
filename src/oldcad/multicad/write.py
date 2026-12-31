@@ -7,7 +7,7 @@ from fractions import Fraction
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
 from oldcad.gem.tables import DOTS, encode
-from oldcad.ink import in_ink, is_plain
+from oldcad.ink import INK, PALETTE, PAPER, WHITE, in_ink, is_plain
 from oldcad.lettering import KNOWN
 from oldcad.multicad import document as raw
 from oldcad.multicad import letters, tables
@@ -34,7 +34,7 @@ _STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
 
 
 def _fills():
-    yield from (Fill(tables.INK), Fill(tables.PAPER))
+    yield from (Fill(INK), Fill(PAPER))
     for style in DOTS:
         for back in (True, False):
             yield tables.fill(*style, 1, back)
@@ -50,8 +50,8 @@ LIMITS = Limits(
     in_dots=True,
     weights=tuple(range(1, WIDEST + 1, 2)),
     fills=tuple(_fills()),
-    palette=tables.PALETTE,
-    paper=tables.WHITE,
+    palette=PALETTE,
+    paper=WHITE,
     layers=raw.LAYERS,
     layer_name=21,
     hides_layers=False,
@@ -382,7 +382,7 @@ class _Items:
 
 
 def _ink(colour):
-    return 0 if colour == tables.PAPER or colour.rgb == tables.WHITE else 1
+    return 0 if colour == PAPER or colour.rgb == WHITE else 1
 
 
 def _hollow(colour):

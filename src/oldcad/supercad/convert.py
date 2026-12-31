@@ -6,6 +6,7 @@ from dataclasses import replace
 
 from oldcad import curves, drawing, parts
 from oldcad.gem.tables import ITALIC, UNDERLINED, decode
+from oldcad.ink import INK, PALETTE, PAPER, WHITE
 from oldcad.shapes import Arc, Area, Ellipse, Line, Pen, Place, Reference, Text
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
@@ -37,7 +38,7 @@ ENDED = {raw.LINE: slice(4, 6), raw.ARC: slice(5, 7), raw.ELLIPSE: slice(6, 8)} 
 
 
 def convert(document):
-    return _Converter(document).run()
+    return Converter(document).run()
 
 
 def words(letters):
@@ -49,7 +50,7 @@ def is_whole(start, end):
     return abs(end - start) >= 3600
 
 
-class _Converter:
+class Converter:
     def __init__(self, document):
         self.document = document
         self.numbers = itertools.count(1)
@@ -59,7 +60,7 @@ class _Converter:
 
     def run(self):
         document = self.document
-        self.new = drawing.Drawing(PROGRAM, [], "mm", paper=tables.WHITE, palette=tables.PALETTE, source=document)
+        self.new = drawing.Drawing(PROGRAM, [], "mm", paper=WHITE, palette=PALETTE, source=document)
         self.new.problem = document.problem
         size = 0, 0
         if document.layers:
@@ -85,7 +86,7 @@ class _Converter:
             self.high = size[1]
             screen = Screen(*(math.ceil(length / DOT) for length in size))
             for number, layer in sorted(document.layers.items()):
-                self.new.layers[number] = drawing.Layer(number, tables.INK)
+                self.new.layers[number] = drawing.Layer(number, INK)
                 self.new.objects += self.objects(layer.records, number, screen, self.high)
         else:
             self.page()
@@ -93,7 +94,7 @@ class _Converter:
 
     def page(self):
         """A file of symbols as the program shows it, though all its pages are below each other."""
-        self.new.layers[1] = drawing.Layer(1, tables.INK)
+        self.new.layers[1] = drawing.Layer(1, INK)
         records = []
         for slot, library in self.document.libraries.items():
             for symbol in library.symbols:
@@ -202,7 +203,7 @@ class _Converter:
             return self.seed(values, screen), None
         fill = pen = None
         if kind in (raw.FILLED_BOX, raw.SLICE, raw.ELLIPSE_SLICE):
-            pen = Pen(colour=tables.INK)
+            pen = Pen(colour=INK)
             number = values[-1]
             if not 0 <= number < tables.PATTERNS:
                 self.new.note("A pattern has a number that oldcad doesn't know")
@@ -213,7 +214,7 @@ class _Converter:
             if style not in tables.DASHES:
                 self.new.note("A type of line has a number that oldcad doesn't know")
             weight = max(1, weight)
-            pen = Pen(weight, tables.DASHES.get(style, ()) if weight == 1 else (), colour=tables.INK)
+            pen = Pen(weight, tables.DASHES.get(style, ()) if weight == 1 else (), colour=INK)
         if kind == raw.LINE:
             edge = Line([self.at(values[:2]), self.at(values[2:4])], pen)
         elif kind in (raw.BOX, raw.FILLED_BOX):
@@ -349,7 +350,7 @@ class _Converter:
             except TooMuch:
                 self.too_much()
         # Most of it is white if it's on something black.
-        colour = tables.PAPER if 2 * len(white) > len(dots) else tables.INK
+        colour = PAPER if 2 * len(white) > len(dots) else INK
         step = letters.spacing(height, style) * DOT * UNIT
         shape = Text(
             self.at(record.values[:2]),
@@ -364,13 +365,13 @@ class _Converter:
             length=len(text) * step,
         )
         drawn = []
-        for some, colour in ((dots - white, tables.INK), (white, tables.PAPER)):
+        for some, colour in ((dots - white, INK), (white, PAPER)):
             rows, left = letters.rows_of(some)
             edges = [
                 [self.at(((x + left + a) * DOT, (y + 1 - b) * DOT)) for a, b in edge] for edge in letters.outlines(rows)
             ]
             if edges:
-                drawn.append(Area(edges, tables.fill(tables.SOLID if colour == tables.INK else tables.EMPTY)))
+                drawn.append(Area(edges, tables.fill(tables.SOLID if colour == INK else tables.EMPTY)))
         return [shape], drawn
 
 

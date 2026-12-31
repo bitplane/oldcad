@@ -8,6 +8,7 @@ from dataclasses import replace
 from oldcad import curves, drawing, parts
 from oldcad.extent import millimetre
 from oldcad.gem.tables import decode
+from oldcad.ink import INK, PALETTE, PAPER, WHITE
 from oldcad.multicad import document as raw
 from oldcad.multicad import letters, tables
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Pen
@@ -59,7 +60,7 @@ class _Converter:
 
     def run(self):
         header = self.document.header
-        self.new = drawing.Drawing(PROGRAM, [], paper=tables.WHITE, palette=tables.PALETTE, source=self.document)
+        self.new = drawing.Drawing(PROGRAM, [], paper=WHITE, palette=PALETTE, source=self.document)
         self.new.problem = self.document.problem
         if header:
             self.new.unit, self.size = unit_of(header)
@@ -72,7 +73,7 @@ class _Converter:
         used = {item.layer for item in self.document.items}
         for number in sorted(used | set(self.document.names)):
             name = self.document.names.get(number, tables.NAMES.get(number, ""))
-            self.new.layers[number] = drawing.Layer(number, tables.INK, name)
+            self.new.layers[number] = drawing.Layer(number, INK, name)
         for item in self.document.items:
             view = SHEET if header else None
             made = drawing.Object(next(self.numbers), KINDS[item.kind], item.layer, view, source=item)
@@ -93,7 +94,7 @@ class _Converter:
             pen = self.pen(*item.look[:3], item.look[5])
             if not pen:
                 # It's there, but all of it is left out.
-                pen, made.drawn, made.worked_out = Pen(colour=tables.PAPER), [], True
+                pen, made.drawn, made.worked_out = Pen(colour=PAPER), [], True
             if item.kind == raw.LINE:
                 return [Line([tuple(sizes[:2]), tuple(sizes[2:])], pen)]
             if item.kind == raw.POLYLINE:
@@ -110,7 +111,7 @@ class _Converter:
             around = [(x, y), (x + wide, y), (x + wide, y + high), (x, y + high)]
         else:
             centre, radii = tuple(sizes[:2]), tuple(abs(size) for size in sizes[2:4])
-            line = pen or Pen(colour=tables.INK)
+            line = pen or Pen(colour=INK)
             around = Arc(centre, radii[0], 0, math.tau, line)
             if item.kind == raw.ELLIPSE:
                 around = Ellipse(centre, radii, 0, 0, math.tau, line)
@@ -146,7 +147,7 @@ class _Converter:
         return mode
 
     def colour(self, number):
-        return tables.INK if number else tables.PAPER
+        return INK if number else PAPER
 
     def pen(self, width, colour, style, mode):
         """How a line looks, or None if there's nothing of it to see."""
