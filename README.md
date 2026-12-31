@@ -16,6 +16,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
+| AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
