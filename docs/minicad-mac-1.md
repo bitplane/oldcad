@@ -19,11 +19,11 @@ A virus checker of the time, such as Disinfectant, also recognises nVIR. If the 
 - The set is five disks: two program disks, a System disk and two template disks (start-up files, macros, sample drawings, symbol libraries).
 - Install by copying the program from the second program disk into a folder on your hard disk, with whatever start-up files, samples and libraries you want. No installer and no serial number are needed.
 
-**First start.** A dialog asks for **Customer Name, Company, Address** and **Phone**. Type anything, wait until the watch pointer has gone, and click **OK**. It asks only once. A splash screen follows, and then an empty drawing called Untitled.
+**First start.** A dialog asks for **Customer Name, Company, Address** and **Phone**. Fill in every field (with one left empty, OK does nothing), wait until the watch pointer has gone, and click **OK**. It asks only once. A splash screen follows, and then an empty drawing called Untitled.
 
 The program carries a master-disk check ("Your master copy is required to continue..."). The copy described here starts from a hard disk without showing it.
 
-A RAM cache of at least 32K, set in the Control Panel, speeds it up.
+**Memory.** With the 900K it asks for, arrays of copies soon give "Low on Memory". Select the program in the Finder, choose File > Get Info, and raise the preferred size, for example to 6000K. A RAM cache of at least 32K, set in the Control Panel, speeds it up.
 
 ## The screen
 
@@ -269,7 +269,9 @@ MiniCad+ gives 2D shapes a depth and lets you look at them from other directions
 
 ### Extrude, and why it seems to do nothing
 
-Select a 2D shape and choose **△ > 3D Creation > Extrude**. **There is no dialog and nothing changes on screen**, because in the top (plan) view an extrusion looks like its outline. The depth it receives is the **width of the shape**: a shape 2" wide becomes 2" deep.
+Select a 2D shape and choose **△ > 3D Creation > Extrude**. **There is no dialog and nothing changes on screen**, because in the top (plan) view an extrusion looks like its outline. The depth it receives is the **width of the shape**: a shape 2" wide becomes 2" deep. With several shapes selected it makes **one** extrusion of them all, as deep as the whole group is wide. Each newly drawn shape leaves the earlier ones selected too, so click empty paper first if you want only one.
+
+**Fill matters in 3D.** A circle filled with white renders as a closed disc and hides what is inside it. With **Fill > None** it is an open band.
 
 Set the depth with **Edit > Reshape** (⌘R): "Reshape Extrusion" has **Height**, **Width** and **Depth**.
 
@@ -456,6 +458,9 @@ Some of the program's messages and what they are about:
 - Undo covers only some commands. Save before arrays, surface operations and alignment.
 - Fill patterns, line weights and classes stay set for later objects.
 - A "Create ..." dialog left on Next Click places the object at your next click.
+- An empty X or Y field in a Create dialog turns what you type into something like `00'`, and OK then does nothing. Select the whole field first (Tab into it) and type over it.
+- Duplicate remembers its kind of array and its numbers from the last time. Look at all of them before OK. With the wrong centre or mode, the copies turn on the spot, one on top of the other.
+- A drawing saved in a turned, rendered view opens in that view.
 - Typing while no text is being entered and no dialog is open can send the view far from your drawing. Use Page > Fit To Window, or close without saving.
 - Slow down when clicking polyline corners.
 - A locked object refuses to move without telling you why.
