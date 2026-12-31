@@ -66,6 +66,7 @@ SAMPLES = {
     "dxf": "qcad-1",
     "felixcad": "felixcad",
     "gem": "easy-draw-atari",
+    "justcad": "justcad",
     "macdraft": "macdraft-1",
     "magnificad": "magnificad",
     "microcadam": "micro-cadam",
