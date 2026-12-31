@@ -1,5 +1,6 @@
 """Reads DeltaCad's files, and compares them with what was typed to make them and with its own DXF exports."""
 
+import itertools
 import math
 import struct
 import tracemalloc
@@ -173,7 +174,7 @@ def test_texts():
     lines = only("fine/TEXT-MULTILINE-CENTER")
     assert lines.text == "FIRST LINE\nSECOND LINE\nTHIRD" and lines.align == "centre"
     assert lines.position[0] == near(1)  # the middle of a box that's 2 across
-    assert only("fine/TEXT-WRAPPED").text.split() == "ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT".split()
+    assert only("fine/TEXT-WRAPPED").text.split() == ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT"]
     spaced, usual = (only(f"fine/TEXT-MULTILINE{more}") for more in ("-SPACING", ""))
     assert (spaced.line_spacing - usual.line_spacing) * usual.height == near(0.2)
     middle = only("fine/TEXT-ANCHOR-MIDDLE-CENTER")
@@ -232,7 +233,7 @@ def strokes(drawing, tolerance=1e-3):
         elif not isinstance(shape, (Marker, Reference, Dimension)):
             for points in curves.strokes(shape, tolerance):
                 # A point has a dot, which isn't in the export.
-                lines += [side for side in zip(points, points[1:], strict=False) if side[0] != side[1]]
+                lines += [side for side in itertools.pairwise(points) if side[0] != side[1]]
     return lines, texts
 
 
