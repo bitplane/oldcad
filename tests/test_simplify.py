@@ -498,6 +498,16 @@ def test_a_symbol_is_not_a_group_as_well():
     assert not child.children and child.shapes == inside[0].shapes
 
 
+def test_what_is_in_the_only_view_is_still_seen():
+    lines = [Object(number, "line", 1, view=number, shapes=[Line([(0, 0), (1, 1)], PEN)]) for number in (1, 2)]
+    group = Object(3, "group", 1, view=1, children=[Object(4, "circle", 1, shapes=[Arc((0, 0), 9, 0, 6.28, PEN)])])
+    drawing = Drawing("", [*lines, group], "m", sheet=Sheet("", (17, 11), "in"), views={1: View(scale=50)})
+    plain = at_real_size(drawing)
+    # Nothing shows the second, as there isn't a view with that number.
+    assert [found.object.id for found in drawing.walk()] == [found.object.id for found in plain.walk()] == [1, 4]
+    assert drawing.objects[0].view == 1
+
+
 def test_a_sheet_with_one_view_of_everything():
     drawing = Drawing("", [], "m", layers={1: Layer(1, Colour(1))}, sheet=Sheet("", (17, 11), "in"))
     assert at_real_size(drawing) is drawing

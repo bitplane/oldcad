@@ -80,14 +80,23 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
 
 def at_real_size(original):
     """A drawing whose sheet only has one flat view, of all there is, without that sheet. Its layers have the scale."""
-    views = list(original.views.values())
-    if not original.sheet or len(views) != 1:
+    if not original.sheet or len(original.views) != 1:
         return original
-    (view,) = views
+    ((number, view),) = original.views.items()
     if view.size or view.turn or not view.open or view.unit not in ("", original.unit):
         return original
-    layers = {number: replace(layer, scale=layer.scale or view.scale) for number, layer in original.layers.items()}
-    return replace(original, sheet=None, views={}, layers=layers)
+    layers = {key: replace(layer, scale=layer.scale or view.scale) for key, layer in original.layers.items()}
+    objects = [_without_view(item, number) for item in original.objects]
+    return replace(original, sheet=None, views={}, layers=layers, objects=objects)
+
+
+def _without_view(item, number):
+    """An object that doesn't say it's in a view that has gone, as nothing would show it."""
+    children = [_without_view(child, number) for child in item.children]
+    same = all(new is old for new, old in zip(children, item.children, strict=True))
+    if same and item.view != number:
+        return item
+    return replace(item, view=None if item.view == number else item.view, children=children)
 
 
 class _Simplifier:
