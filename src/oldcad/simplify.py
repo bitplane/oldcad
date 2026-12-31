@@ -252,8 +252,14 @@ class _Simplifier:
         paper = self.limits.paper
         if self.limits.palette and paper and rgb is None:
             return self.clearest()
-        if not self.limits.palette or rgb is None:
-            return colour if not self.limits.palette else kinds.Colour(0, self.limits.palette[0])
+        if not self.limits.palette:
+            # It can have any colour, but it still has to show.
+            if not paper or paper == self.old.paper or rgb not in (paper, self.old.paper):
+                return colour
+            self.note("Something has another colour, because the paper does")
+            return kinds.Colour(rgb=paper if rgb == self.old.paper else self.clearest().rgb)
+        if rgb is None:
+            return kinds.Colour(0, self.limits.palette[0])
         if rgb not in self.nearest:
             places = range(len(self.limits.palette))
             self.nearest[rgb] = min(places, key=lambda place: _apart(self.limits.palette[place], rgb))
@@ -789,7 +795,7 @@ class _Simplifier:
             )
         if pen.dots and not pen.dashes and pen.dots in limits.dotted:
             colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
-            colour = self.colour(colour) if limits.own_colours and limits.palette and not colour.by else colour
+            colour = self.colour(colour) if limits.own_colours and not colour.by else colour
             return kinds.Pen(near, pen.dots, width, on_paper=bool(width), inside=pen.inside, colour=colour)
         free = any(dashes) and len(dashes) <= limits.dashes
         real = free and limits.real_dashes and pen.dashes and not pen.on_paper
@@ -810,7 +816,7 @@ class _Simplifier:
         if pen.name and not (limits.keeps and limits.keeps(pen)):
             self.note(f"The line style {pen.name} isn't in the file")
         colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
-        if limits.own_colours and limits.palette and not colour.by:
+        if limits.own_colours and not colour.by:
             colour = self.colour(colour)
         return kinds.Pen(
             near,
@@ -860,11 +866,12 @@ class _Simplifier:
             self.note("An area has the nearest fill there is")
         elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
             self.note("The background of a pattern has another colour")
-        if self.limits.own_colours and self.limits.palette:
-            back = near.back and self.colour(fill.back or kinds.Colour(rgb=self.old.paper))
-            colour = fill.colour if fill.colour.by else self.colour(fill.colour)
-            return replace(near, colour=colour, back=back)
-        return replace(near, colour=fill.colour)
+        if not self.limits.own_colours:
+            return replace(near, colour=fill.colour)
+        near = replace(near, colour=fill.colour if fill.colour.by else self.colour(fill.colour))
+        if self.limits.palette and near.back:
+            near = replace(near, back=self.colour(fill.back or kinds.Colour(rgb=self.old.paper)))
+        return near
 
     def leftovers(self):
         old = self.old

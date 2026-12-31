@@ -195,6 +195,15 @@ def test_paper_of_another_colour():
     assert "Something has another colour, because the paper does (2 times)" in notes
 
 
+def test_paper_of_another_colour_without_a_palette():
+    """A format that can have any colour still has to show what's drawn."""
+    colours = [Colour(rgb=rgb) for rgb in ((0, 0, 0), RED, (255, 255, 255))]
+    limits = Limits("Test", "", (Line,), paper=(0, 0, 0))
+    lines, notes, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
+    assert [line.pen.colour.rgb for line in lines] == [(255, 255, 255), RED, (0, 0, 0)]
+    assert "Something has another colour, because the paper does (2 times)" in notes
+
+
 def test_styles_with_one_size():
     pens = [Pen(dots=(8, 8)), Pen(dashes=(1.05, 1.05)), Pen(dashes=(2, 0.7), on_paper=True), Pen(dots=(7, 1)), PEN]
     lines, notes, _ = cut(INK, *(Line([(0, 0), (9, 9)], pen) for pen in pens))
