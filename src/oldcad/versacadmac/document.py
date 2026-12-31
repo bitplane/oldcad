@@ -28,7 +28,7 @@ FURTHEST = 1e100
 PREFIX = 16  # bytes that Pillow has of a file when it asks what it is
 
 # Where the settings are.
-VERSION, TOTALS, TIME = 2, 4, 14
+VERSION, TOTALS, COLUMNS, TIME = 2, 4, 6, 14
 WINDOW_NOW, WINDOW_BASE = 0x82, 0xA2
 UNIT, SWITCHES, LEVELS = 0x14A, 0x182, 0x184
 DASHES, WIDTH_STEP = 0x1C0, 0x1C8
@@ -139,6 +139,8 @@ class Document:
         start, count, symbols, _, slots = struct.unpack_from(">5H", data, TOTALS)
         records = [data[place : place + SIZE] for place in range(0, len(data) - SIZE + 1, SIZE)]
         self.left = len(records)  # nothing is in two symbols
+        if len(records) < max(start if data[SIZE : SIZE + 2] == b"\0\2" else 0, LIBRARY_START):
+            raise FormatError("The file is cut short")
         if data[SIZE : SIZE + 2] == b"\0\2":
             self.head = data[: start * SIZE]
             self.records = self._objects(records, start, count)
@@ -197,6 +199,9 @@ class Document:
         inside = [record.to_bytes() for symbol in self.symbols for record in symbol.records]
         head = bytearray(self.head)
         listed = b"".join(record.to_bytes() for record in self.records)
+        total = (len(head) + len(listed)) // SIZE + max(self.slots, len(self.symbols)) + sum(map(len, inside)) // SIZE
+        if total > MOST_OBJECTS:
+            raise FormatError("There's more in the drawing than VersaCAD has room for")
         before = len(head) + len(listed)
         if self.library:
             slots = {symbol.number: symbol for symbol in self.symbols}
@@ -211,8 +216,6 @@ class Document:
             begin = before // SIZE + len(slots)
             total = begin + sum(map(len, inside)) // SIZE
             struct.pack_into(">4H", head, TOTALS, len(head) // SIZE, len(listed) // SIZE, len(slots), total - begin)
-        if total > MOST_OBJECTS:
-            raise FormatError("There's more in the drawing than VersaCAD has room for")
         moved = {symbol.number: place for place, symbol in slots.items()}
 
         def pack(records):

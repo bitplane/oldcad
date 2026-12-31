@@ -102,7 +102,7 @@ class _Converter:
 
     def lay_out(self):
         """Show what's in a library, in rows as the program does."""
-        columns = max(1, self.document.setting(raw.TOTALS + 2))
+        columns = max(1, self.document.setting(raw.COLUMNS))
         sizes = {}
         for symbol in self.document.symbols:
             try:
@@ -200,6 +200,9 @@ class _Converter:
             self.new.note("There's a kind of object that oldcad doesn't know")
         if record.kind == raw.POINT:
             drawn = self.spot(record)
+        elif record.kind == raw.TEXT and not self.document.switches & raw.SHOW_WORDS:
+            drawn = [line for shape in shapes for line in _where_it_is(shape)]
+            self.new.note("The program shows lines where the texts are")
         item = drawing.Object(next(self.numbers), kind, record.data[2] or None, shapes=shapes, drawn=drawn)
         switches, marks = self.document.switches, record.data[3]
         if marks & 3 and record.kind != raw.POINT and switches & raw.SHOW_MARKS:
@@ -448,3 +451,10 @@ def _other_way_up(text):
     high = -text.height if text.mirrored else text.height
     corner = Place.at(text.position, angle=text.angle).point((text.length, high))
     return replace(text, position=corner, angle=text.angle + math.pi)
+
+
+def _where_it_is(text):
+    """The lines at the bottom and the top of a text, which are drawn in place of it."""
+    high = -text.height if text.mirrored else text.height
+    place = Place.at(text.position, angle=text.angle)
+    return [Line([place.point((0, up)), place.point((text.length, up))], text.pen) for up in (0, high)]

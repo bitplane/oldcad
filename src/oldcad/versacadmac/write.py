@@ -57,7 +57,7 @@ LIMITS = Limits(
     palette=tables.COLOURS,
     layers=250,
     layer_name=0,
-    text=LETTERS,
+    text=raw.MOST_OBJECTS,
     letters="mac_roman",
     paper=(255, 255, 255),
     aligns=("left",),
@@ -78,7 +78,7 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. A library
     stays one, and anything else becomes a drawing.
     """
-    source = original.source if isinstance(original.source, Document) else None
+    source = original.source if isinstance(original.source, Document) and original.source.head else None
     before = convert(source, tolerant=True) if source else None
     if before and before == original and not source.problem:
         return source.file.to_bytes(), []
@@ -213,11 +213,11 @@ class _Writer:
         free = (cell for cell in itertools.count() if (self.shelf, cell) not in taken)
         self.slots = 0
         for place, symbol in enumerate(listed):
-            cells.setdefault(symbol.id, next(free))
+            if symbol.id not in cells:
+                cells[symbol.id] = next(free)
             self.numbers[symbol.id] = raw.LIBRARY_START + cells[symbol.id] if self.library else place + 1
         if self.library:
-            across = max(1, self.source.setting(raw.TOTALS + 2))
-            self.slots = max(self.source.slots, -(-(max(cells.values(), default=0) + 1) // across) * across)
+            self.slots = max(self.source.slots, max(cells.values(), default=0) + 1)
         for symbol in self.new.symbols:
             if symbol.id not in cells:
                 kept = first[old[symbol.id].source.number]
@@ -421,14 +421,24 @@ class _Writer:
         if not shape.length:
             # Letters are always as far apart as this.
             wide *= (1 + gap) / (1 + tables.LETTER_GAP) if gap else 1
-        letters = shape.text.encode("mac_roman", "replace")[:LETTERS]
-        linked = len(letters) > SHORT
-        data = make(
-            raw.TEXT, shape.position, "2d2B", wide, shape.height, font, len(letters) << 1 | linked, angle=shape.angle
-        )
-        if linked:
-            return [Record(data, (struct.pack(">H", raw.NOTE | raw.VALID) + letters).ljust(raw.SIZE, b"\0"))]
-        return [Record(data[:0x62] + letters + data[0x62 + len(letters) :])]
+        high = -shape.height if shape.mirrored else shape.height
+        letters = shape.text.encode("mac_roman", "replace")
+        if len(letters) > LETTERS:
+            self.new.note(f"A text with more than {LETTERS} letters was cut up")
+        place = Place.at(shape.position, angle=shape.angle)
+        found = []
+        for start in range(0, len(letters), LETTERS):
+            part = letters[start : start + LETTERS]
+            linked = len(part) > SHORT
+            values = wide, high, font, len(part) << 1 | linked
+            corner = place.point((start * wide * (1 + tables.LETTER_GAP), 0))[:2]
+            data = make(raw.TEXT, corner, "2d2B", *values, angle=shape.angle)
+            if linked:
+                note = struct.pack(">H", raw.NOTE | raw.VALID) + part
+                found.append(Record(data, note.ljust(raw.SIZE, b"\0")))
+            else:
+                found.append(Record(data[:0x62] + part + data[0x62 + len(part) :]))
+        return found
 
     def copy(self, shape, base, corner):
         """A copy of a symbol, whose own bottom left corner is what its place is for."""
@@ -482,9 +492,7 @@ class _Writer:
     def header(self, symbols):
         """The settings, which stay as they were in the file that this was read from."""
         if self.library:
-            head = self.source.head
-            across = self.source.setting(raw.TOTALS + 2)
-            return _put(head, raw.TOTALS + 2, "H", self.slots // across) if across else head
+            return self.source.head
         source = self.source and self.before.unit == self.new.unit
         head = self.source.head if self.source else _header()
         head = _put(head, raw.UNIT, "H", self.unit)
@@ -498,16 +506,14 @@ class _Writer:
             elif switches & raw.UPRIGHT:
                 self.new.note("A text that was upside down is the other way up, as the drawing keeps them upright")
         levels = list(struct.unpack_from(">16H", head, raw.LEVELS))
-        if levels[0] & raw.ALL_LEVELS:
-            levels = [0xFFFF] * 16
+        if levels[0] & raw.ALL_LEVELS and not all(layer.visible for layer in self.new.layers.values()):
+            levels = [0xFFFF & ~raw.ALL_LEVELS, *[0xFFFF] * 15]
         old = self.before.layers if source else {}
         for number, layer in self.new.layers.items():
             if number in old and old[number].visible == layer.visible or not 0 < number < 256:
                 continue
             bit = 1 << number % 16
             levels[number // 16] = levels[number // 16] | bit if layer.visible else levels[number // 16] & ~bit
-            if not layer.visible:
-                levels[0] &= ~raw.ALL_LEVELS
         return _put(head, raw.LEVELS, "16H", *levels)
 
     def upside_down(self):
