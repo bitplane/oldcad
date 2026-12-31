@@ -306,6 +306,9 @@ def test_other_files_are_not_accepted():
     assert not tigercad.accepts(head[:-1])
     assert not tigercad.accepts(head + b"more")
     assert not tigercad.accepts(HEADER.pack(1, math.nan, -1, 7))
+    # Four whole numbers and a name, as some other programs' files start.
+    assert not tigercad.accepts(struct.pack("<4I48s", 1, 100, 1, 0, b"default"))
+    assert not tigercad.accepts(struct.pack("<3I12s40x", 1, 100, 1, b"default"))
     assert not tigercad.accepts(HEADER.pack(2, -1, -1, 7))
     assert not tigercad.accepts(head + bytes([9]) + bytes(80))
 
