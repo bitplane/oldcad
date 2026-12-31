@@ -8,7 +8,6 @@ and then touch up any view with drawing tools. The About-style strings in the pr
 and **Rob Turner**; the publisher is Abracadata, Ltd. The files on the disk are dated March 1990.
 
 There's a [film of drawing a yard with a new oak](https://youtu.be/lsYIj6H7OmM) in it.
-
 ## Starting it
 
 - The program disk (volume `/DYOH.LAND`, one 800K 3.5in disk) holds no operating system to boot. Start GS/OS
@@ -172,7 +171,8 @@ House Size remembers the last width and depth, so after a custom house a plain N
 
 - Click to select (four small squares), drag to move. **Edit > Cut** (⌘X) removes the selected item.
 - Edit menu: Undo ⌘Z, Cut ⌘X, Copy ⌘C, Paste ⌘V, Clear, Select All ⌘A, Unselect All, Lock ⌘L, Unlock,
-  Group ⌘G, UnGroup, Plant Info ⌘I, Change House. Select All also marks the house; its corners show small padlocks,
+  Group ⌘G, UnGroup, Plant Info ⌘I, Change House. Group and UnGroup work only with the finishing tools; in the plan
+  the program says *"This item is available after you select USE FINISHING TOOLS under OPTIONS."* Select All also marks the house; its corners show small padlocks,
   because the house is locked.
 - Hold ⌘ and click to select several unlocked objects; *GROUP combines them into one
   object*; a locked object is *protected from accidental change*; house walls can be unlocked with the finishing
@@ -192,7 +192,7 @@ House Size remembers the last width and depth, so after a custom house a plain N
 | Show Rulers ⌘R | rulers in feet along top and left; again to hide |
 | Show Measurements ⌘M | greyed in the plan and in the side views |
 | Hide Sky & Ground, Slope... | side views only |
-| Scale... | **1/32" = 1'** or **1/16" = 1'** (default); shows drawing width 128 ft, height 88 ft; **Rescale Objects** box. At 1/32" the sheet is 256 x 176 ft; with the box ticked, house and plants are redrawn at half size, so there is more ground round them |
+| Scale... | **1/32" = 1'** or **1/16" = 1'** (default); shows drawing width 128 ft, height 88 ft; **Rescale Objects** box. The scale and the box stay as you set them for new drawings until you quit. At 1/32" the sheet is 256 x 176 ft; with the box ticked, house and plants are redrawn at half size, so there is more ground round them |
 | Auto Scroll | ticked at start |
 | Patterns... | with the finishing tools only: an editor for the 16 patterns. Click a colour, then the squares of the 8 x 8 grid; the box beside it shows the result. Ok, Cancel, Save, Load |
 | Default Patterns, Default Colors | with the finishing tools only |
@@ -203,9 +203,16 @@ House Size remembers the last width and depth, so after a custom house a plain N
 **Options > Use Finishing Tools** turns the present view into an ordinary colour drawing.
 
 - Tools: arrow, line, double line, rectangle, rounded rectangle, oval, arc, polygon, scissors, text.
-  Line, rectangle and oval: drag. Polygon: click the corners, double-click the last. Text: **first click a colour
+  Line, rectangle, oval and arc: drag (an arc is a quarter of an oval; which quarter depends on the direction of the
+  drag). Polygon: click the corners, double-click the last one; it closes itself. With Auto Scroll on, a corner near the
+  window's edge can make the view move and put the corners somewhere unexpected. A double line needs a wide line width:
+  at the thinnest it looks single. Text: **first click a colour
   that isn't white**, then the T, click in the drawing, type, and pick the arrow. With white it says *"Click on a
   color other than white or your typing may not appear."*
+- **Command-click a colour to set the line (frame) colour.** A plain click sets the fill colour.
+- **Click the fill/frame box to get more patterns:** it steps through three pages of 16 (grass and leaves, siding and
+  wood, brick and stone).
+- **Trn** with a shape selected stops its fill being painted.
 - **Clicking a colour also paints whatever is selected.** Unselect everything before you pick one, or the trees change
   colour with it.
 - The window is smaller with the finishing tools and shows another part of the drawing: use the scroll bars.
@@ -219,7 +226,14 @@ House Size remembers the last width and depth, so after a custom house a plain N
 - Custom objects (Objects menu: Custom... ⌘0, Save To, Clear Some..., Clear All, Load From Disk..., Save To Disk...)
   are greyed in the plan. The program's advice: *"Save custom objects with SAVE TO DISK
   under OBJECTS for permanent storage before you QUIT or turn off your computer."*
-- Text menu: Choose Font... ⌘F, Arrange...
+- Text menu: **Choose Font...** ⌘F: fonts Courier, Geneva, Helvetica, Shaston, Times, Venice; styles Plain, Bold,
+  Italic, Underline, Outline, Shadow; a size list that depends on the font (Shaston 8 and 16, Times and Helvetica 10 and
+  12). It changes the selected text and what you type next. **Arrange...** (*Arrange Text*): Horizontal As Is / Left /
+  Center / Right and Vertical As Is / Top / Center / Bottom. Text that reaches the right edge of the
+  sheet goes on in pieces underneath.
+- **Your own objects** (finishing tools): group the shapes, choose Objects > Save To, click Ok, pick the arrow and click
+  the group: *"Your custom object is saved. Select CUSTOM to see it."* Objects > Custom... (*Get which object?*) places
+  it. **Save To Disk...** (*Save Custom As:*) keeps the set; it is lost at Quit otherwise.
 
 ## Files
 
@@ -229,6 +243,7 @@ House Size remembers the last width and depth, so after a custom house a plain N
   A plan is about 1 to 3 KB; a finished drawing from a few KB.
 - With the finishing tools, Save As is headed **"Save Finished File As:"** and offers *NAME*.Fin. Opening a
   finished file brings the finishing tools back.
+- **Options > Patterns... > Save** writes the 16-pattern set as a file of its own.
 - **Save Paint File...** (finishing tools) saves the view as an ordinary Apple IIGS picture: file type $C1, 32,768
   bytes, a plain super hi-res screen (320 x 200, 16 colours) that paint programs read. It holds the whole sheet, as in See
   Full View, not only the part in the window. The name box says *Untitled*: type a name of your
