@@ -6,12 +6,13 @@ from fractions import Fraction
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
+from oldcad.gem.ends import ARROW
 from oldcad.gem.ink import in_black_and_white, is_plain
 from oldcad.gem.tables import DOTS, encode
 from oldcad.lettering import KNOWN
 from oldcad.multicad import document as raw
 from oldcad.multicad import letters, tables
-from oldcad.multicad.convert import ARROW, DOT, SEE_THROUGH, convert
+from oldcad.multicad.convert import DOT, SEE_THROUGH, convert
 from oldcad.multicad.document import Document, Header, Item
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Text
 from oldcad.simplify import Limits, at_real_size, simplify
