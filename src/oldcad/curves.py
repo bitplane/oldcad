@@ -120,6 +120,11 @@ def _moved(shape, place, tolerance):
     raise TypeError(f"Can't move a {type(shape).__name__}")
 
 
+def _moved_ends(shape, place):
+    size = math.sqrt(math.prod(place.scale))
+    return {"end_sizes": tuple(length * size for length in shape.end_sizes)} if any(shape.end_sizes) else {}
+
+
 def _as_line(shape, place, tolerance):
     size = max(place.scale) or 1
     points = [place.point(point) for point in flatten(shape, tolerance / size)]
@@ -129,7 +134,7 @@ def _as_line(shape, place, tolerance):
 @_moved.register
 def _(shape: kinds.Line, place, tolerance):
     hidden = [tuple(place.point(point) for point in pair) for pair in shape.hidden]
-    return {"points": moved(shape.points, place, tolerance), "hidden": hidden}
+    return {"points": moved(shape.points, place, tolerance), "hidden": hidden} | _moved_ends(shape, place)
 
 
 @_moved.register
@@ -143,7 +148,8 @@ def _(shape: kinds.Arc, place, tolerance):
         turn = place.angle
         start, end = (turn - angle if place.mirrored else turn + angle for angle in (shape.start, shape.end))
         centre = place.point(shape.centre)
-        return {"centre": centre, "radius": shape.radius * place.scale[0], "start": start, "end": end}
+        changes = {"centre": centre, "radius": shape.radius * place.scale[0], "start": start, "end": end}
+        return changes | _moved_ends(shape, place)
     radii = shape.radius, shape.radius
     ellipse = kinds.Ellipse(shape.centre, radii, 0, shape.start, shape.end, shape.pen, layer=shape.layer)
     return {"instead": moved(ellipse, place, tolerance)}

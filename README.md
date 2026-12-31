@@ -10,6 +10,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | MiniCAD+ 1.0, Macintosh | `.mcd`, or in MacBinary | yes | only changes to a drawing that came from it |
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
+| TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 
 ```python
 import oldcad
@@ -206,7 +207,7 @@ There are also manuals for these programs:
 - [ZPCAD 1.00](https://bitplane.net/dev/python/oldcad/zpcad-atari.html), Atari ST, in German. [Film](https://youtu.be/frlETo4erTI): a milk-pail yoke
 - [Cyber Sculpt 1.0](https://bitplane.net/dev/python/oldcad/cyber-sculpt-atari.html), Atari ST. [Film](https://youtu.be/Pwd0X7CV7VA): a teal decoy
 - [ARKEY CAD 1.30 demo](https://bitplane.net/dev/python/oldcad/arkey-atari.html), Atari ST. [Film](https://youtu.be/wtEilvh5CJo): a three-step mounting block
-- [DynaCADD 2.04](https://bitplane.net/dev/python/oldcad/dynacadd-atari.html), Atari ST
+- [DynaCADD 2.04](https://bitplane.net/dev/python/oldcad/dynacadd-atari.html), Atari ST. [Film](https://youtu.be/_ZlZUo4t-Qg): a bell for a ferry landing
 - [ESCAD A.63](https://bitplane.net/dev/python/oldcad/escad-atari.html), Atari ST, in German. [Film](https://youtu.be/PRAgdPq0jJ0): a flat key for a pump house
 - [GFA-DRAFT plus 1.5E](https://bitplane.net/dev/python/oldcad/gfa-draft-plus-15e.html), Atari ST. [Film](https://youtu.be/p_Rjgxcd7NA): a wheelbarrow
 - [Technobox Drafter light 2.0](https://bitplane.net/dev/python/oldcad/technobox-drafter-atari.html), Atari ST, in German. [Film](https://youtu.be/oAyLftnkKdg): a meat chopper plate
