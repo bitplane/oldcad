@@ -125,3 +125,18 @@ def test_a_text_in_another_file():
     drawing = oldcad.read(bytes(data))
     assert not drawing.objects[0].shapes and drawing.objects[0].attributes["file"].value == "Plain Text"
     assert any("another file" in note.text for note in drawing.notes)
+
+
+def test_wide_lines_with_dashes():
+    """They only show along the edges, and only if there's nothing between those."""
+    hollow, solid, dots, box = [item.shapes for item in read("WDSH").objects]
+    assert [(len(shape.points), len(shape.pen.dashes), shape.pen.width) for shape in hollow] == [(6, 4, 0)]
+    assert solid[0].pen.width == pytest.approx(0.4) and solid[0].pen.filled and not solid[0].pen.dashes
+    assert dots[0].fill.dots and dots[0].pen and len(box[0].boundaries) == 2
+
+
+def test_wide_lines_without_points():
+    data = bytearray((DATA / "fine" / "WDSH.ECW").read_bytes())
+    wide = oldcad.read(bytes(data)).objects[0].source
+    data[wide.place + 14 : wide.place + 16] = b"\0\0"
+    assert not oldcad.read(bytes(data), tolerant=True).objects[0].shapes

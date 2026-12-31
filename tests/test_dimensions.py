@@ -36,6 +36,7 @@ AT_LEAST = "the program never shows less than 0.1"
 PREFIX = "one has Custom1 in front of its number"
 OTHERS = {
     "DIMS/MC010037.XXX": "it shows the limits of a tolerance",
+    "DSTY.ECW": "mm was typed to go after the number, and the drawing is in inches",
     "decimal-ft-1-1-2in.mdft": HALVED,
     "decimal-ft-10x.mdft": AT_LEAST,
     "decimal-ft-4x.mdft": AT_LEAST,

@@ -101,7 +101,6 @@ class _Converter(Converter):
         self.looks = {style.number: style for style in document.styles}
         self.measures = {style.number: style for style in document.dimension_styles}
         self.paper = Colour(settings.paper, self.palette[settings.paper])
-        self.members = {}  # the numbers of the objects in each group
 
     def run(self):
         new = super().run()
@@ -160,16 +159,14 @@ class _Converter(Converter):
     def dress(self, entity, outline, colour):
         style = self.looks.get(entity.fill)
         dots = tables.dots(style.fill) if style and style.flags & raw.FILLED else tables.FILLS[0]
-        if entity.width and style and tables.dashes(style.line):
+        if outline and entity.width and style and tables.dashes(style.line):
             # The dashes are along both its edges, and only show if there's nothing between those.
             if style.flags & raw.FILLED:
                 entity = replace(entity, style=0)
             else:
                 (shape, *_), _ = super().dress(replace(entity, width=0, fill=0), outline, colour)
-                bands = [edges for edges in _bands(outline, abs(entity.width))]
-                return [
-                    Line(edge, shape.pen, True) for edges in bands for edge in edges if isinstance(edge, list)
-                ], None
+                edges = [edge for band in _bands(outline, abs(entity.width)) for edge in band]
+                return [Line(edge, shape.pen, True) for edge in edges], None
         if not outline or dots == tables.FILLS[0]:
             return super().dress(entity, outline, colour)
         back = self.back(self.fills[style.number])
