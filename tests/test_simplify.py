@@ -200,3 +200,15 @@ def test_windows_on_the_same_objects():
     )
     (item,) = simplify(drawing, SOME).objects
     assert item.shapes[0].points == [(50, 0), (55, 0)]
+
+
+def test_a_copy_of_a_symbol_keeps_its_colour():
+    symbol = Object(5, "symbol", name="A", children=[Object(6, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
+    (copy,), _, _ = cut(SOME, Reference("A", Place(), 5, Colour(rgb=BLUE)), symbols=[symbol])
+    assert copy.colour.rgb == BLUE
+
+
+def test_a_fill_in_the_colour_of_its_layer():
+    limits = replace(SOME, palette=(RED, BLUE), fills=(Fill(),))
+    (area,), _, _ = cut(limits, Area([[(0, 0), (1, 0), (1, 1)]], Fill()))
+    assert area.fill.colour.by == "layer"

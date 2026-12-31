@@ -348,7 +348,11 @@ class _Simplifier:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
-            colour = next(iter(colours)) if colours and not self.limits.symbol_colours else kinds.BY_LAYER
+            colour = kinds.BY_LAYER
+            if colours and not self.limits.symbol_colours:
+                colour = next(iter(colours))
+            elif self.limits.own_colours and self.limits.symbol_colours:
+                colour = shape.colour if shape.colour.by else self.colour(shape.colour)
             yield replace(shape, place=kinds.Place(where.origin, *axes), colour=colour)
             return
         self.note("A copy of a symbol became loose shapes")
@@ -597,7 +601,7 @@ class _Simplifier:
             self.note("The background of a pattern has another colour")
         if self.limits.own_colours and self.limits.palette:
             back = near.back and self.colour(fill.back or kinds.Colour(rgb=self.old.paper))
-            return replace(near, colour=self.colour(fill.colour), back=back)
+            return replace(near, colour=fill.colour if fill.colour.by else self.colour(fill.colour), back=back)
         return replace(near, colour=fill.colour)
 
     def leftovers(self):
