@@ -59,7 +59,7 @@ def test_the_same_bytes(path):
 def test_only_what_changed_is_different(path):
     drawing = oldcad.read(path)
     before = copy.deepcopy(drawing.source)
-    drawing.objects.append(model.Object(9999, "", min(drawing.layers), shapes=[Line([(0, 0), (5, 5)], PEN)]))
+    drawing.objects.append(model.Object(9999, "", min(drawing.layers, default=1), shapes=[Line([(0, 0), (5, 5)], PEN)]))
     data, notes = versacadmac.write(drawing)
     after = Document.parse(data)
     assert not notes
