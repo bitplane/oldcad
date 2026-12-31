@@ -368,6 +368,9 @@ class _Writer(Writer):
         was = self.styles.get(was.style) if was else None
         line, length = self.pattern(pen.dashes)
         about, dots, arrow = 0, 0, ARROW
+        if pen.width and line:
+            self.new.note("A wide line lost its dashes")
+            line, length = 0, 1
         if fill:
             about, dots = fill
         elif was:
