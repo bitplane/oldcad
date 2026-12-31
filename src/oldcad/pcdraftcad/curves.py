@@ -53,10 +53,8 @@ def _slopes(points, steps):
         # One curve for all of it, which is a parabola.
         one, other = steps
         middle = _mixed((rises[0], other), (rises[1], one), one + other)
-        return [tuple(2 * r - m for r, m in zip(rise, middle, strict=True)) for rise in rises[:1]] + [
-            middle,
-            tuple(2 * r - m for r, m in zip(rises[1], middle, strict=True)),
-        ]
+        ends = [tuple(2 * r - m for r, m in zip(rise, middle, strict=True)) for rise in rises]
+        return [ends[0], middle, ends[1]]
     rows = [(0, *_end(steps[0], steps[1], rises[0], rises[1]))]
     for (a, b), (one, other) in zip(itertools.pairwise(steps), itertools.pairwise(rises), strict=True):
         rows.append((b, 2 * (a + b), a, _mixed((one, 3 * b), (other, 3 * a), 1)))

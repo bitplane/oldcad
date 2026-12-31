@@ -1,6 +1,7 @@
 """The program's usual letters, SIMPLEX, traced from what it printed. A drawing doesn't say which of its fonts it had."""
 
 from oldcad.lettering import KNOWN, Lettering, strokes
+from oldcad.shapes import Text
 
 FONT = "PC-Draft-CAD SIMPLEX"
 HEIGHT = 78  # of a capital, in units for a text of size 1
@@ -127,6 +128,12 @@ KNOWN[FONT] = Lettering(
 def length_of(text):
     """How long a row of letters is, in units for a text of size 1."""
     return KNOWN[FONT].starts(text)[1]
+
+
+def text(place, said, size, angle, pen):
+    """A text whose size is what the letters are multiplied by, from the start of its first letter."""
+    length = length_of(said) * size
+    return Text(place, said, FONT, HEIGHT * size, WIDTH * size, angle, pen=pen, length=length)
 
 
 def has(letter):

@@ -4,7 +4,7 @@ import itertools
 import math
 
 from oldcad import curves, drawing, geometry
-from oldcad.lettering import KNOWN
+from oldcad.gem.ink import INK, PALETTE
 from oldcad.pcdraftcad import document as raw
 from oldcad.pcdraftcad import letters, tables
 from oldcad.pcdraftcad.curves import ROUND, double_line, smooth
@@ -13,7 +13,6 @@ from oldcad.shapes import (
     Arc,
     Area,
     Bezier,
-    Colour,
     Conic,
     Ellipse,
     Fill,
@@ -23,11 +22,9 @@ from oldcad.shapes import (
     Pen,
     Place,
     Reference,
-    Text,
 )
 
 PROGRAM = "PC-Draft-CAD"
-INK = Colour(rgb=tables.BLACK)
 KINDS = {
     raw.POINT: "point",
     raw.LINE: "line",
@@ -59,18 +56,16 @@ class _Converter:
     def __init__(self, document):
         self.document = document
         self.numbers = itertools.count(1)
-        self.scale = document.header.scale if document.header else 1
+        self.scale = document.header.scale if document.header else raw.USUAL_SCALE
         # The objects are known by their own numbers. A few in old files have none.
         self.objects = dict(enumerate(document.objects, 1))
         self.objects |= {item.number: item for item in reversed(document.objects) if item.number}
         self.symbols = {}
-        self.new = drawing.Drawing(PROGRAM, [], palette=(tables.WHITE, tables.BLACK), source=document)
+        self.new = drawing.Drawing(PROGRAM, [], palette=PALETTE, source=document)
 
     def run(self):
         new, document = self.new, self.document
-        new.problem = document.problem
-        if document.header:
-            new.unit = "in"
+        new.problem, new.unit = document.problem, "in"
         for number, layer in enumerate(document.layers, 1):
             new.layers[number] = drawing.Layer(number, INK, tables.decode(layer.name), bool(layer.shown))
             new.layers[number].was_visible = bool(layer.shown)
@@ -99,7 +94,7 @@ class _Converter:
     def beside(self):
         """Show the objects of a library in rows."""
         symbols = [symbol for symbol in self.new.symbols if symbol.children]
-        corners = [_corners(symbol.source) for symbol in symbols]
+        corners = [raw.box_of(symbol.source.elements) for symbol in symbols]
         size = GAP * max((max(right - left, low - top) for left, top, right, low in corners), default=0) or 1
         across = math.ceil(math.sqrt(len(symbols)))
         for count, (symbol, (left, _, _, low)) in enumerate(zip(symbols, corners, strict=True)):
@@ -108,6 +103,7 @@ class _Converter:
             self.new.objects.append(
                 drawing.Object(next(self.numbers), "object", shapes=[shape], name=symbol.name, worked_out=True)
             )
+        self.new.note("A library doesn't say how long its units are, so they're the program's usual 1/16 inch")
         self.new.note("The objects of a library are shown side by side, as they aren't placed anywhere")
 
     def at(self, point):
@@ -130,9 +126,8 @@ class _Converter:
             children = []
             made = drawing.Object(next(self.numbers), "object", name=tables.decode(item.name), source=item)
             for count, element in enumerate(item.elements):
-                if element == raw.Element(raw.POINT, (0, 0, 0, 0), style=element.style, width=element.width):
-                    if not count:
-                        continue  # as the program starts every object with it
+                if not count and element.kind == raw.POINT and not any(element.numbers):
+                    continue  # as the program starts every object with it
                 child = drawing.Object(next(self.numbers), KINDS[element.kind], source=element)
                 self.element(element, child, placement)
                 children.append(child)
@@ -215,7 +210,7 @@ class _Converter:
         angle = math.radians(element.turn % 360)
         back = letters.MIDDLE * size
         place = x - back * math.cos(angle), y - back * math.sin(angle)
-        return [lettering(place, said, size, angle, Pen(colour=INK))]
+        return [letters.text(place, said, size, angle, Pen(colour=INK))]
 
     # Patterns.
 
@@ -302,22 +297,6 @@ class _Converter:
     @staticmethod
     def key(pen):
         return pen.width, pen.dots
-
-
-def lettering(place, said, size, angle, pen):
-    """A text in the program's own letters, whose size is what the letters are multiplied by."""
-    font = KNOWN[letters.FONT]
-    length = letters.length_of(said) * size
-    return Text(place, said, letters.FONT, font.height * size, font.width * size, angle, pen=pen, length=length)
-
-
-def _corners(item):
-    """The left, top, right and bottom of an object, with y going down."""
-    points = [(0, 0)]
-    for element in item.elements:
-        points += element.path or element.points[: 1 if element.kind == raw.TEXT else 2]
-    xs, ys = zip(*points, strict=True)
-    return min(xs), min(ys), max(xs), max(ys)
 
 
 def _around(circles, lines):

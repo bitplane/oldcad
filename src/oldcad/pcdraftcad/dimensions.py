@@ -25,8 +25,6 @@ def figure(inches, upright=False):
 
 def dimension(element, scale, size, pen, at):
     """The dimension, and the lines and text for it, given what turns the file's places into the drawing's."""
-    from oldcad.pcdraftcad.convert import lettering
-
     upright = element.kind == raw.UP
     along, across = (1, 0) if upright else (0, 1)  # which of a point's numbers is which
     first, second = element.points
@@ -53,7 +51,7 @@ def dimension(element, scale, size, pen, at):
     else:
         start = middle + (50 - 25 * len(said) - letters.MIDDLE) * tall
         base = line - ABOVE * tall
-    text = lettering(point(start, base), said, tall * scale, math.pi / 2 if upright else 0, pen)
+    text = letters.text(point(start, base), said, tall * scale, math.pi / 2 if upright else 0, pen)
     kind = "vertical" if upright else "horizontal"
     shape = Dimension(kind, [at(first), at(second), point(ends[0], line)], pen=pen)
     return shape, [Lines(lines, pen), text]

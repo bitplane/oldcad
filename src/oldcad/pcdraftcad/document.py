@@ -26,6 +26,9 @@ SCALES = 1e-9, 1e9  # that a drawing or a copy of an object could have
 MOST_LETTERS, MOST_POINTS = 255, 64
 UNITS_OF_TEXT = 1000  # its size is kept in thousandths
 NAME = 8  # letters
+USUAL_SCALE = 0.0625  # inches in a unit of a new drawing
+FURTHEST = 32767
+NOTHING = 16000, 13823  # where the extents of a new drawing are
 
 
 @dataclass
@@ -43,6 +46,11 @@ class Element:
     @property
     def points(self):
         return self.numbers[:2], self.numbers[2:]
+
+    @property
+    def places(self):
+        """The points that count for how big its object is."""
+        return self.path or self.points[: 1 if self.kind == TEXT else 2]
 
     @property
     def pair(self):
@@ -226,6 +234,21 @@ class _Reader:
 
 def signed(number):
     return number - 0x10000 if number & 0x8000 else number
+
+
+def new_header(name=bytes(NAME + 1), scale=USUAL_SCALE, window=(14720, 13024, 17280, 14944)):
+    """The header of a new drawing, whose views all show the same window."""
+    left, top, right, bottom = window
+    base = min(max(left, 16000), right), min(max(top, 13300), bottom)  # where distances are measured from
+    view = VIEW.pack(right - left, bottom - top, left, right, top, bottom, *base)
+    return Header(name, 0, scale, view * VIEWS, (*NOTHING, *NOTHING))
+
+
+def box_of(elements):
+    """The corners of an object. It goes by the points that are stored, so a circle can be outside of it."""
+    points = [point for element in elements for point in element.places]
+    xs, ys = zip(*(points or [(0, 0)]), strict=True)
+    return min(xs), min(ys), max(xs), max(ys)
 
 
 def accepts(data):

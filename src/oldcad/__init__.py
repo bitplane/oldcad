@@ -29,6 +29,7 @@ from oldcad import (
     microcadam,
     minicad,
     multicad,
+    pcdraftcad,
     powercadd,
     risccad,
     studentcad,
@@ -77,6 +78,7 @@ FORMATS = (
     designcad,
     firstcadd,
     caddraw,
+    pcdraftcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

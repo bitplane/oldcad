@@ -14,7 +14,6 @@ DASHES = {
     7: (4, 12),
 }
 CODEPAGE = "cp437"
-WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 
 
 def decode(name):
