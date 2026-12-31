@@ -57,7 +57,7 @@ LIMITS = Limits(
     hides_layers=False,
     text=LETTERS,
     letters="cp1252",
-    length_of=lambda text: tables.width(text) * tables.CAPITAL / tables.LETTER,
+    length_of=lambda text: tables.width(text) / tables.LETTER,
     underlines=True,
     furthest=FURTHEST,
     keeps=keeps,
@@ -314,7 +314,11 @@ def _definition(original, before):
     kept = (item.name, item.attributes) == (old.name, old.attributes)
     same = _unchanged(old.children, item.children) if kept else set()
     offsets = {child.id: child.attributes.get(OFFSET) for child in item.children}
-    bare = [child if child.id in same else replace(child, attributes={}) for child in item.children]
+    # The lines of multiple lines are only drawn, as where each starts and ends isn't in the file.
+    bare = [
+        child if child.id in same else replace(child, attributes={}, shapes=child.shapes or child.drawn, drawn=None)
+        for child in item.children
+    ]
     limits = replace(LIMITS, shapes=(Arc, Line), keeps=lambda thing: isinstance(thing, Ellipse) and keeps(thing))
     new = simplify(replace(original, objects=bare), limits, same=same)
     records = []
