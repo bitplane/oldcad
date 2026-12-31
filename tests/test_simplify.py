@@ -358,6 +358,18 @@ def test_a_stretched_copy_of_a_symbol_comes_apart_if_it_has_to():
         assert isinstance(shape, Reference) == kept
 
 
+def test_symbols_inside_symbols():
+    inner = Object(50, "symbol", name="A", children=[Object(51, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
+    use = Object(61, "symbol", 1, shapes=[Reference("A", Place.at((2, 0)), 50)])
+    outer = Object(60, "symbol", name="B", children=[use])
+    for nested, kind in ((True, Reference), (False, Line)):
+        limits = replace(SOME, nested=nested)
+        (copy,), _, new = cut(limits, Reference("B", Place.at((5, 5)), 60), symbols=[inner, outer])
+        assert copy.target == 60
+        assert isinstance(new.symbols[1].children[0].shapes[0], kind)
+    assert new.symbols[1].children[0].shapes[0].points[0] == pytest.approx((2, 0))
+
+
 def test_a_copy_of_a_symbol_keeps_its_colour():
     symbol = Object(5, "symbol", name="A", children=[Object(6, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
     (copy,), _, _ = cut(SOME, Reference("A", Place(), 5, Colour(rgb=BLUE)), symbols=[symbol])
@@ -472,6 +484,18 @@ def test_a_text_with_several_lines_can_stay():
     assert kept.shapes[0].text == "one\ntwo"
     # These lines would be somewhere else.
     assert len(simplify(drawing, replace(SOME, line_spacing=2)).objects) == 2
+    (kept,) = simplify(drawing, replace(SOME, line_spacing=True)).objects
+    assert kept.shapes[0].text == "one\ntwo" and kept.shapes[0].line_spacing == 1.5
+
+
+def test_a_symbol_is_not_a_group_as_well():
+    inside = [Object(3, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])]
+    use = Object(1, "symbol", 1, shapes=[Reference("Part", Place(), 2)])
+    symbol = Object(2, "symbol", name="Part", children=inside)
+    drawing = Drawing("", [use], "mm", layers={1: Layer(1, Colour(1))}, symbols=[symbol])
+    (found,) = simplify(drawing, replace(SOME, groups=True)).symbols
+    (child,) = found.children
+    assert not child.children and child.shapes == inside[0].shapes
 
 
 def test_a_sheet_with_one_view_of_everything():

@@ -5,18 +5,21 @@ from pathlib import Path
 from oldcad import (
     allycad,
     clariscad,
+    deltacad,
     drafix,
     draftchoice,
     dxf,
     felixcad,
     gem,
     macdraft,
+    magnificad,
     microcadam,
     minicad,
     powercadd,
     risccad,
     svg,
     tigercad,
+    versacadmac,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -26,6 +29,7 @@ FORMATS = (
     draftchoice,
     minicad,
     clariscad,
+    deltacad,
     powercadd,
     macdraft,
     allycad,
@@ -35,6 +39,8 @@ FORMATS = (
     microcadam,
     drafix,
     gem,
+    magnificad,
+    versacadmac,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

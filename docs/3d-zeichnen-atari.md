@@ -60,7 +60,7 @@ Press `-` once and wait for the redraw before pressing it again, or presses can 
 
 1. Draw the outline. For a closed outline, finish on the starting point. **Do not press `*`.**
 2. Press `h`. At `ANZAHL (LETZE) PUNKTE :` ("number of (last) points") type how many of the last points to raise, and press Return.
-3. At `ERHOEHUNG :` ("raise by") type the height DZ and press Return.
+3. At `ERHOEHUNG :` ("raise by") type the height DZ and press Return. It can be negative, which puts the copy below the outline, or have decimals. Save first: raising 131 entries, which would have made a drawing of 656, dropped the program to the desktop. A drawing of 452 entries worked.
 
 The program adds the raised copy of the outline and one upright line at every counted point. A rectangle entered as five points, raised by 60, becomes a box. (In a closed outline the first corner is counted twice, so its upright is drawn twice, which does no harm.) Two points raised by 40 make a single wall.
 
@@ -135,7 +135,7 @@ The program comes with seven positions, with French names: `DEDESSUS` (from abov
 
 | entry | meaning |
 |---|---|
-| `L LOAD` | loads a drawing. It **replaces** what is on screen, without asking |
+| `L LOAD` | loads a drawing. It **replaces** the drawing in memory, without asking. The old lines stay on the screen until you press `C`. If the new drawing has fewer entries, one extra line can remain even then; it isn't part of the drawing or saved, and restarting the program before you load avoids it |
 | `S SAVE` | saves the drawing |
 | `M MERGE` | adds a saved drawing to the one on screen |
 | `Q QUIT` | asks `EXIT PROGRAMM`; `JA` (yes) leaves to the desktop, `NEIN` (no) stays. Save first |

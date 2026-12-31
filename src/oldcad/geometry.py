@@ -253,20 +253,31 @@ def repeated_marks(boundaries, marks, size, most):
 def _inside(a, b, edges):
     """The parts of a line that are in an area, given its edges."""
     (ax, ay), (dx, dy) = a, (b[0] - a[0], b[1] - a[1])
-    cuts, inside = [], False
+    cuts = [0, 1]
     for (px, py), (qx, qy) in edges:
-        # Whether the start is inside, by the edges to the right of it.
-        if (py > ay) != (qy > ay) and ax < px + (qx - px) * (ay - py) / (qy - py):
-            inside = not inside
         turn = dx * (qy - py) - dy * (qx - px)
         if turn:
             along = ((px - ax) * (qy - py) - (py - ay) * (qx - px)) / turn
             across = ((px - ax) * dy - (py - ay) * dx) / turn
-            if 0 < along < 1 and 0 <= across < 1:
+            if 0 < along < 1 and -1e-9 <= across <= 1 + 1e-9:
                 cuts.append(along)
-    places = [0, *sorted(cuts), 1]
-    kept = itertools.islice(itertools.pairwise(places), 0 if inside else 1, None, 2)
-    return [[(ax + dx * place, ay + dy * place) for place in pair] for pair in kept]
+    places = [(ax + dx * place, ay + dy * place) for place in sorted(cuts)]
+    # Each part is looked at by its middle, as a line through a corner can seem to cross both edges there or neither.
+    return [
+        [start, end]
+        for start, end in itertools.pairwise(places)
+        if start != end and _within(((start[0] + end[0]) / 2, (start[1] + end[1]) / 2), edges)
+    ]
+
+
+def _within(point, edges):
+    """Whether a point is in an area, by the edges to the right of it."""
+    x, y = point
+    inside = False
+    for (px, py), (qx, qy) in edges:
+        if (py > y) != (qy > y) and x < px + (qx - px) * (y - py) / (qy - py):
+            inside = not inside
+    return inside
 
 
 def offset(points, distance):
