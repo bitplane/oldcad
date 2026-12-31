@@ -84,6 +84,7 @@ SAMPLES = {
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",
     "multicad": "multicad-atari",
+    "northcad": "northcad-3d",
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
     "studentcad": "student-cad2",
