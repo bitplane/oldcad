@@ -72,17 +72,19 @@ LIMITS = Limits(
 )
 
 
-def write(original, version=DEFAULT):
+def write(original, version=None):
     """The bytes of a text file, and notes on what it couldn't hold.
 
     A text file that hasn't changed is written just as it was. Anything else, and every DCD file, is
-    made into a new one, with the objects that haven't changed as they were.
+    made into a new one, with the objects that haven't changed as they were. Without a version it's
+    the same kind as it came from, or a DC3.
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
-    text = source and (source.form == version or source.form in ("old", "dc2", "dc3") and version == DEFAULT)
-    if text and before == original:
+    form = source.form if source else ""
+    if before == original and form in ("old", *VERSIONS) and version in (None, form):
         return source.data, []
+    version = version or (form if form in VERSIONS else DEFAULT)
     return _Writer(original, before, VERSIONS[version]).run()
 
 
