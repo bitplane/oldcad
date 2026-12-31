@@ -66,9 +66,8 @@ LIMITS = Limits(
     program="AutoSketch 5",
     unit="in",
     shapes=(Arc, Area, Line, Reference, Text),
-    styles=tuple(
-        dict.fromkeys([*(dashes for _, dashes in tables.STYLES), *(dashes for dashes in tables.LIBRARY.values())])
-    ),
+    styles=tuple(dict.fromkeys(tables.LIBRARY.values())),
+    dotted=tuple(dots for _, dots in tables.STYLES[1:]),
     weights=tables.WEIGHTS,
     # Hatching is first, as a pattern that isn't like either is better off as lines.
     fills=(Fill(BY_LAYER, lines=((math.pi / 4, 3),)), Fill(BY_LAYER)),
@@ -503,7 +502,11 @@ class _Writer:
             edge = Line(edge, pen, True)
         hatched = bool(fill.lines or fill.marks)
         apart = pen and (shape.open or hatched and self.new.rgb(pen.colour) != self.new.rgb(fill.colour))
-        look = pen if pen and not apart else replace(pen or Pen(), colour=fill.colour, dashes=(), name="", weight=1)
+        look = (
+            pen
+            if pen and not apart
+            else replace(pen or Pen(), colour=fill.colour, dots=(), dashes=(), name="", weight=1)
+        )
         if pen is None and hatched:
             self.new.note("A hatched area has a line round it, as it can't be without one")
         made = self.look(raw.POLY, look)
@@ -553,13 +556,18 @@ class _Writer:
         made = Entity(kind)
         made.colour, made.colour_name, made.rgb = self.colour(pen.colour)
         made.width = tables.WEIGHTS.index(pen.weight) if pen.weight in tables.WEIGHTS else 0
-        if any(pen.dashes):
+        if pen.dots:
+            made.style_number, name = next(
+                (at, name) for at, (name, dots) in enumerate(tables.STYLES) if dots == pen.dots
+            )
+            made.style, made.style_scale = name.encode(), 1.0
+        elif any(pen.dashes):
             made.style_number, name, made.style_scale = self.style(pen.dashes)
             made.style = name.encode()
         return made
 
     def style(self, dashes):
-        """The line style that's most like some dashes: its number, its name and how much bigger it has to be."""
+        """The style in the program's library that's most like some dashes: its number, its name and how much bigger it is."""
         whole = sum(dashes)
 
         def apart(style):
@@ -567,11 +575,6 @@ class _Writer:
                 return 1 + abs(len(style) - len(dashes))
             return round(sum(abs(a / whole - b / sum(style)) for a, b in zip(dashes, style, strict=True)), 6)
 
-        dot = tables.DOT * self.paper_scale / tables.INCH  # inches
-        for number, (name, dots) in enumerate(tables.STYLES[1:], 1):
-            # These are always the same size on the screen, so they only do for dashes that are too.
-            if not apart(dots) and math.isclose(whole * self.size, sum(dots) * dot, rel_tol=0.05):
-                return number, name, 1.0
         sizes = {name: whole * self.size / sum(style) for name, style in tables.LIBRARY.items()}
         name = min(tables.LIBRARY, key=lambda name: (apart(tables.LIBRARY[name]), abs(math.log(sizes[name]))))
         return len(tables.STYLES) + list(tables.LIBRARY).index(name), name, sizes[name]
