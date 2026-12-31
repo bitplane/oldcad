@@ -61,8 +61,9 @@ To get the box back later: start the program, press **L** at the first design sc
 | **L** | `LISTADO` | lists all points of the plane in the middle column; Space for the next page |
 
 - A plane needs at least two points (F, one move, U); **E** does nothing before that. A single straight line is a valid plane.
+- **U** with the cross still on the last point adds nothing, and **E** adds no closing point if you are already back on the first.
 - The cross is not stopped at the edge of the drawing window: it goes out of sight while `COORDENADAS` goes on counting. Move back until it shows again.
-- **Arcs:** fix or join the start, move the cross to the end, press **A** and type the height of the arc, then Enter. A positive height bulges upwards, a negative one downwards. The arc is made of 21 straight pieces' points and drawn as a half ellipse on the line between the two ends; after it you carry on with U or E.
+- **Arcs:** fix or join the start, move the cross to the end, press **A** and type the height of the arc, then Enter. A positive height bulges upwards, a negative one downwards. The arc is stored as 21 or 22 points and drawn as a half ellipse on the line between the two ends; after it you carry on with U or E. Up and down do not depend on the direction you draw in: for a whole circle, draw an arc left to right with a positive height, then back with the same height negative.
 - **A pointed tip** (a pyramid): all planes of an object are joined point to point, so make the tip plane with the same number of points, all in the same place: F, then move and U as often as the base has corners (manual: move the cursor a little and back each time).
 - Give every plane of one object the same number of points. A new plane starts as a copy of the last one, so this happens by itself.
 
@@ -70,9 +71,9 @@ To get the box back later: start the program, press **L** at the first design sc
 
 The bar shows `Rectificar` and `Tratamiento plano`.
 
-**R, rectify** (bar: `incy decy decx incx End Camb Ret`): change the points of the plane just drawn. The cursor keys move the current point, **Return** steps to the next one, **C** takes the change and steps on, **E** leaves. Hold a key down briefly if it seems to be ignored.
+**R, rectify** (bar: `incy decy decx incx End Camb Ret`): change the points of the plane just drawn. The cursor keys move the current point, **Return** steps to the next one, **C** takes the change and steps on, **E** leaves. Hold a key down briefly if it seems to be ignored. The first press of Return leaves `PUNTO` at 1, and a held Return runs through several points, so tap it and watch `PUNTO`. The last point of a closed outline is the first corner: moving it moves both.
 
-**T, treatment.** Seven questions; type digits, `-` and `.`, at most five characters, **DEL** to correct, Enter to accept. An empty answer is 0.
+**T, treatment.** Seven questions; type digits, `-` and `.`, at most five characters, **DEL** to correct, Enter to accept. An empty answer is 0. The fifth character is taken **at once**: don't press Enter after it, or that Enter answers the next question with 0. Keep every coordinate inside -3276.8 to 3276.7: with `INCZ` 4000 the program did not finish the plane.
 
 | Question | Meaning |
 |---|---|
@@ -107,7 +108,7 @@ A full view of the body, with a panel `POSICION ESPACIAL DEL CUERPO EN COORDENAD
 | **I** | `Impres`: print the whole screen, panel and notes included. Printing is slow and keys pressed before it has finished are lost |
 | **E** | `END`: the general menu appears along the bottom of the screen |
 
-To undo turns exactly, press the opposite keys in the reverse order. Cota and save reset the body themselves.
+To undo turns exactly, press the opposite keys in the reverse order. Cota and save reset the body themselves; after turning, the reset can leave a coordinate 0.1 off in the saved file.
 
 ### A, Amplia (magnify a part): `ESTUDIO SECCIONAL`
 The body is shown with a grid over it: columns **A** to **U**, rows **9** down to **-9**. **K** and **0** are the middle of the screen. Type the column letter at `1.ZONA` and Enter, then the row number at `2.SECTOR` and Enter. A box marks the place. Then:
@@ -154,7 +155,7 @@ Appears in place of `New pl.` after other options. Procedure:
 
 | Prompt | |
 |---|---|
-| `NOMBRE DEL CUERPO` | name of the body, at most 7 characters; it is the file name |
+| `NOMBRE DEL CUERPO` | name of the body; the first 7 characters are the file name |
 | `DD/MM/AA` | date (free text, up to 12 characters) |
 | `HORA DE TERMINO` | time finished (free text) |
 | `PASSWORD` | a note identifying your work; it is shown on loading and is not asked for |

@@ -6,6 +6,7 @@ from oldcad import (
     allycad,
     autosketch,
     autosketch2,
+    cadintosh,
     clariscad,
     deltacad,
     drafix,
@@ -59,6 +60,7 @@ FORMATS = (
     mcad,
     jwcad,
     visualcadd,
+    cadintosh,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
