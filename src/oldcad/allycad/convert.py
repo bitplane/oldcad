@@ -55,7 +55,9 @@ def convert(document, tolerant=False):
 
     for number, block in enumerate(blocks, 1):
         symbol = drawing.Object(number, "block", name=block.record.text(54, 32), source=block)
+        maker.stored = maker.stored_at(block)
         symbol.children = list(objects(block.items))
+        maker.stored = 1
         symbols.append(symbol)
     return drawing.Drawing(
         program="AllyCAD",
@@ -133,6 +135,7 @@ class Maker:
         self.next = 1
         self.notes = []
         self.layer = 0
+        self.stored = 1  # how many times bigger than usual lengths in the file are, as blocks have their own scale
 
     def line_types(self):
         for number, _, length, _, places in tables.LINE_TYPES:
@@ -164,8 +167,17 @@ class Maker:
         """How long a millimetre on the paper is, on the layer that's being read."""
         return self.millimetre / self.zoom(self.layer)
 
+    def stored_at(self, block):
+        scale = block.record.get("d", 34)
+        return scale / self.document.scale if 1e-9 < scale < 1e12 else 1
+
+    def base(self, block):
+        """The place in a block that goes where it's put."""
+        size = self.stored_at(block) * self.millimetre / raw.MILLIMETRE
+        return tuple(value * size for value in block.record.all("2d", 10))
+
     def points(self, record, count, place):
-        size = self.mm / raw.MILLIMETRE
+        size = self.mm * self.stored / raw.MILLIMETRE
         numbers = [value * size + 0.0 for value in record.all(f"{2 * count}d", place)]
         return list(zip(numbers[::2], numbers[1::2], strict=True))
 
@@ -333,14 +345,14 @@ class Maker:
         number, block = self.blocks[index]
         length = math.dist(*points)
         step *= self.mm
-        width = block.record.get("d", 104) * self.mm / raw.MILLIMETRE
+        width = block.record.get("d", 104) * self.mm * self.stored_at(block) / raw.MILLIMETRE
         count = int((length - width) / step + 1 + 1e-9) if step > 0 and width < length else 0
         if count > MOST_COPIES:
             self.note("A line made of symbols has too many of them to draw")
             count = 0
         angle = math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0])
         cos, sin = math.cos(angle), math.sin(angle)
-        base = self.points(block.record, 1, 10)[0]
+        base = self.base(block)
         drawn = []
         for copy in range(count):
             place = points[0][0] + copy * step * cos, points[0][1] + copy * step * sin
@@ -363,7 +375,7 @@ class Maker:
             found = Place.at(place, scale, math.radians(angle))
             return Reference(record.text(78, 32), found, None, colour)
         number, block = self.blocks[index]
-        base = self.points(block.record, 1, 10)[0]
+        base = self.base(block)
         return self.copy(number, block, place, base, scale, math.radians(angle), colour)
 
     def arc(self, record):
@@ -429,7 +441,7 @@ class Maker:
         """Only where the picture goes, as it's in another file."""
         left, top = self.points(record, 1, 12)[0]
         across, down = record.all("2H", 28)
-        wide, high = (abs(size) * self.mm / raw.MILLIMETRE for size in record.all("2d", 32))
+        wide, high = (abs(size) * self.mm * self.stored / raw.MILLIMETRE for size in record.all("2d", 32))
         self.note(f"The picture {record.text(52, 260)} is in another file, so there's only a frame")
         right, bottom = left + across * wide, top - down * high
         return [Line([(left, top), (right, top), (right, bottom), (left, bottom)], Pen(), True)], None

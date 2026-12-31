@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import allycad, raster
+from oldcad import allycad, curves, raster
 from oldcad.allycad import document as raw
 from oldcad.allycad import patterns, tables
 from oldcad.allycad.write import SOLID, _line_type, pattern_of
@@ -28,6 +28,29 @@ def written(*shapes, scale=1.0, **fields):
     fields = {"unit": "mm", "layers": {0: Layer(0, RED, "0", scale=scale)}, **fields}
     data, notes = allycad.write(Drawing("", items, **fields))
     return allycad.read(data), [str(note) for note in notes]
+
+
+def test_symbols_are_at_the_scale_of_the_drawing():
+    """The program shows nothing of them otherwise."""
+    after = allycad.read(allycad.write(oldcad.read(DATA / "draftchoice" / "wagon.dch"))[0])
+    scales = {symbol.source.record.get("d", 34) for symbol in after.symbols}
+    assert scales == {after.source.scale} != {1}
+    records = [
+        record if record.kind != raw.BLOCK else record.changed("d", 34, after.source.scale * 2)
+        for record in after.source.records
+    ]
+    twice = allycad.read(b"".join(record.data for record in records))
+    sizes = [
+        max(abs(value) for line in _lines(one.symbols[0]) for point in line for value in point)
+        for one in (after, twice)
+    ]
+    assert sizes[1] == pytest.approx(2 * sizes[0])
+
+
+def _lines(symbol):
+    return [
+        curves.flatten(shape, 1) for item in symbol.children for shape in item.shapes if isinstance(shape, (Line, Arc))
+    ]
 
 
 def _flat(points):
@@ -201,7 +224,7 @@ def test_units(unit, number):
     assert drawing.source.one(raw.PAPER).get("H", 52) == number
     # The program only looks at the ones in the first record.
     about = drawing.source.records[0]
-    assert (about.data[33], about.get("f", 36)) == (number, drawing.source.scale)
+    assert (about.data[33], about.get("f", 36)) == (number, pytest.approx(drawing.source.scale))
     assert about.get("d", 386) == drawing.source.one(raw.PAPER).get("d", 238)
     assert drawing.objects[0].shapes[0].points[1] == pytest.approx((3, 4))
 

@@ -309,7 +309,7 @@ class _Writer:
             box = self.sizes[symbol.id]
             wide, high = self.point((box[2] - box[0], box[3] - box[1]))
             name = symbol.name.encode("cp1252", "replace")[:NAME]
-            body = struct.pack("<H2x2d8xd12x50s2dH", self.blocks[symbol.id], 0, 0, 1, name, wide, high, 1)
+            body = struct.pack("<H2x2d8xd12x50s2dH", self.blocks[symbol.id], 0, 0, self.scale, name, wide, high, 1)
             self.records.append(record(raw.BLOCK, body.ljust(raw.SHORTEST[raw.BLOCK] - raw.HEAD, b"\0")))
             for item in symbol.children:
                 self.item(item)
