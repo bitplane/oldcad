@@ -297,6 +297,8 @@ class _Builder:
             known = tables.dash(row)
             if len(known) == len(sizes) and all(abs(a - b) < 0.01 for a, b in zip(known, sizes, strict=True)):
                 return number
+        if min(sizes) < LEAST_DASH:
+            self.new.note("A dash or a gap is longer, as the shortest is half a point")
         sizes = [round(max(LEAST_DASH, size) * 65536) for size in sizes]
         sizes[1] |= 1 << 31
         return self.row(raw.DASHES, struct.pack(">7I", 2, *sizes, *[0] * (6 - len(sizes))))

@@ -403,6 +403,30 @@ def test_a_new_file_has_every_kind_of_shape():
     assert mark.points[0] == pytest.approx((1, 1), abs=1e-4)
 
 
+@pytest.mark.parametrize("align", ["left", "centre", "right"])
+@pytest.mark.parametrize("angle", [0, 0.3, -2])
+def test_text_stays_where_it_was(align, angle):
+    text = Text(
+        (4, 5), "Turned text 12.5", "Geneva 18", 0.1875, 0.1, angle=angle, align=align, underlined=True, pen=PEN
+    )
+    found, notes = written(new(text))
+    words = found.objects[0].shapes[0]
+    assert not notes
+    assert (words.text, words.align, words.underlined) == (text.text, align, True)
+    assert math.remainder(words.angle - angle, math.tau) == pytest.approx(0, abs=1e-4)
+    assert words.position == pytest.approx((4, 5), abs=0.03)
+
+
+def test_dashes_can_have_any_length():
+    dashes = [(0.5, 0.25), (1, 0.1, 0.3, 0.1, 0.05, 0.1)]
+    found, notes = written(new(*(Line([(1, 1), (7, 1)], Pen(colour=BLACK, dashes=sizes)) for sizes in dashes)))
+    assert not notes
+    for item, sizes in zip(found.objects, dashes, strict=True):
+        pen = item.shapes[0].pen
+        unit = 1 / 25.4 if pen.on_paper else 1
+        assert [size * unit for size in pen.dashes] == pytest.approx(sizes, abs=1e-3)
+
+
 def test_a_house_gets_a_scale_and_a_ruler():
     found, notes = written(new(Line([(0, 0), (12, 0), (12, 9), (0, 9)], PEN, True), unit="m", scale=100))
     assert not notes
