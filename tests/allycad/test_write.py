@@ -199,6 +199,10 @@ def test_units(unit, number):
     drawing, _ = written(Line([(1, 2), (3, 4)], PEN), unit=unit, scale=None)
     assert drawing.unit == unit
     assert drawing.source.one(raw.PAPER).get("H", 52) == number
+    # The program only looks at the ones in the first record.
+    about = drawing.source.records[0]
+    assert (about.data[33], about.get("f", 36)) == (number, drawing.source.scale)
+    assert about.get("d", 386) == drawing.source.one(raw.PAPER).get("d", 238)
     assert drawing.objects[0].shapes[0].points[1] == pytest.approx((3, 4))
 
 

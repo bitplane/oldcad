@@ -253,6 +253,11 @@ class _Writer:
         for one in records:
             if one.kind == raw.PREVIEW:
                 continue  # it's a picture of how the drawing was
+            if one.kind == raw.ABOUT and not self.source:
+                # The program goes by these, and not the ones that are with the paper.
+                number = UNIT_NUMBERS.get(self.new.unit, (OWN_UNIT,))[0]
+                one = one.changed("B", 33, number).changed("f", 36, self.scale)
+                one = one.changed("d", 386, self.millimetre * raw.MILLIMETRE)
             if one.kind == raw.PAPER and not self.source:
                 one = self.paper(one)
             if one.kind == raw.SCREEN and not self.source:
