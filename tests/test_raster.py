@@ -195,6 +195,14 @@ def test_marks_stop_at_the_edge():
     assert geometry.repeated_marks([box(0, 0, 1e9, 1e9)], (Mark((0, 5), (3, 5), (3, 0), (0, 50)),), 1, 9999) == []
 
 
+def test_a_mark_through_a_corner_stays_inside():
+    # They're a third of the area apart, so some go right through its corners.
+    marks = (Mark((-1, 0), (1, 2), (0.1, 0), (0, 0.1)),)
+    lines = geometry.repeated_marks([box(0.3, 0.3, 0.6, 0.6)], marks, 1, 99999)
+    assert len(lines) > 5
+    assert all(0.3 - 1e-6 < value < 0.6 + 1e-6 for line in lines for point in line for value in point)
+
+
 def test_a_line_that_is_all_inside():
     image, _ = raster.draw(drawing(Line(box(0, 0, 100, 100), Pen(9, inside=True), True)), (640, 640))
     assert [image.getpixel((x, 320)) for x in (16, 23, 320)] == [(255, 255, 255), (0, 0, 0), (255, 255, 255)]

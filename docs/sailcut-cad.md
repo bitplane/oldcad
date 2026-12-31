@@ -61,7 +61,7 @@ Changing the layout redistributes seams over the moulded sail. The Handbook desc
 
 | Layout | Seam direction and use |
 | --- | --- |
-| **Cross cut** | Across the sail, approximately perpendicular to the peak–clew line. A straightforward starting point. |
+| **Cross cut** | Across the sail, approximately perpendicular to the peak–clew line. A straightforward starting point. Check the last panel: whatever lies above the peak is left as one piece, which can be much wider than the cloth. With a 2000 mm luff, 2500 mm leech, 500 mm gaff and 100 mm cloth the last was 1402 mm wide. |
 | **Twist foot** | A cross-cut variant whose lower seams turn to avoid crossing the foot. |
 | **Horizontal cut** | Seams at horizontal levels, useful for inspecting or exporting chord sections. |
 | **Vertical cut** | Seams run parallel to peak–clew. |
