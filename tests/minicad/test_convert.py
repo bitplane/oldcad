@@ -225,11 +225,9 @@ def test_what_can_be_changed():
     assert [layer.visible for layer in again.layers.values()] == [False, True]
     drawing.objects.pop()
     assert len(oldcad.read(minicad.write(drawing)[0]).objects) == 1
-    drawing.layers[2].scale = 50
-    with pytest.raises(oldcad.FormatError, match="Only which layers"):
-        minicad.write(drawing)
-    with pytest.raises(oldcad.FormatError, match="came from MiniCAD"):
-        minicad.write(oldcad.read(DATA.parent / "draftchoice" / "lines.dch"))
+    drawing.layers[2].name = "OTHERS"
+    again = oldcad.read(minicad.write(drawing)[0])
+    assert again.layers[max(again.layers)].name != "PARTS"
 
 
 def test_hiding_a_layer_changes_what_the_program_changes():
@@ -264,3 +262,25 @@ def test_damage():
     drawing = oldcad.read(data[:-90], tolerant=True)
     assert drawing.problem
     assert len(drawing.objects) > 3
+
+
+@pytest.mark.parametrize(("byte", "names"), [(1, "arrow"), (6, "arrow"), (9, "bullet")])
+def test_what_is_on_the_ends(byte, names):
+    """The program's menu has five kinds, and the byte before says how many points long they are."""
+    data = bytearray((DATA / "fine" / "line-arrow1.mcd").read_bytes())
+    place = data.index(bytes([12, 1]), 2600)
+    data[place : place + 2] = 24, byte
+    (line,) = oldcad.read(bytes(data)).objects[0].shapes
+    assert [end for end in line.ends if end] == [names]
+    assert max(line.end_sizes) == pytest.approx(24 / 72)
+
+
+@pytest.mark.parametrize(("byte", "strokes"), [(13, 1), (15, 2), (17, 2), (19, 4), (21, 0)])
+def test_slashes_and_crosses(byte, strokes):
+    data = bytearray((DATA / "fine" / "line-arrow1.mcd").read_bytes())
+    data[data.index(bytes([12, 1]), 2600) + 1] = byte
+    line, *marks = oldcad.read(bytes(data)).objects[0].shapes
+    assert len(marks) == strokes
+    for mark in marks:
+        middle = [sum(values) / 2 for values in zip(*mark.points, strict=True)]
+        assert min(math.dist(middle, point) for point in line.points) < 1e-9

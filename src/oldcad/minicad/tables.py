@@ -11,7 +11,8 @@ CAPITALS = 0.75  # how much of the size of some text its capitals are tall
 # How far a line of text goes above and below its base, in sizes.
 RISE = 1, 0.25
 RISES = {20: (0.75, 0.25), 21: (0.83, 0.25)}
-ARROW = 12  # points along one
+ARROW = 12  # points along one, unless it says
+ENDS = "arrow", "arrow", "bullet", "slash", "cross"  # what can be on a line. The second arrow is wider
 FONTS = {0: "Chicago", 2: "New York", 3: "Geneva", 4: "Monaco", 20: "Times", 21: "Helvetica", 22: "Courier"}
 UNITS = {1: "in", 25.4: "mm", 2.54: "cm", 0.0254: "m", 1 / 12: "ft", 1 / 36: "yd"}  # by how many there are to an inch
 

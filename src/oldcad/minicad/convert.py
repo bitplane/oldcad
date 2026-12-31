@@ -2,6 +2,7 @@
 
 import math
 import struct
+from dataclasses import replace
 
 from oldcad import curves, parts
 from oldcad.drawing import DEEPEST, UNITS, Attribute, Drawing, Layer, Object, Step, View
@@ -240,9 +241,40 @@ class Maker:
 
     def arrows(self, record):
         """What's on the ends of a line, and how long it is."""
-        ends = tuple("arrow" if record.data[43] & bit else "" for bit in (1, 2))
-        length = tables.ARROW * self.point * self.scale
+        kind = record.data[43] >> 2
+        name = tables.ENDS[kind] if kind < len(tables.ENDS) else ""
+        length = record.data[42] * self.point * self.scale
+        ends = tuple(name if length and record.data[43] & bit else "" for bit in (1, 2))
         return ends, tuple(length if end else 0 for end in ends)
+
+    def ends(self, record, shape):
+        """A line or an arc with what's on its ends, and the strokes of that if it's a slash or a cross."""
+        ends, sizes = self.arrows(record)
+        if isinstance(shape, Arc):
+            # It goes clockwise.
+            ends, sizes = ends[::-1], sizes[::-1]
+            ways = [(shape.start, math.pi / 2), (shape.end, -math.pi / 2)]
+            x, y = shape.centre
+            spots = [
+                ((x + shape.radius * math.cos(angle), y + shape.radius * math.sin(angle)), angle + turn)
+                for angle, turn in ways
+            ]
+        else:
+            start, end = shape.points
+            way = math.atan2(end[1] - start[1], end[0] - start[0])
+            spots = [(start, way), (end, way + math.pi)]
+        if not {"slash", "cross"} & {*ends}:
+            return [replace(shape, ends=ends, end_sizes=sizes)]
+        found = [shape]
+        pen = replace(shape.pen, dots=(), name="")
+        for name, size, ((x, y), way) in zip(ends, sizes, spots, strict=True):
+            # A slash turns with the line, and a cross doesn't.
+            half = size / 2 if name == "slash" else size / math.sqrt(2)
+            turns = [] if not name else [way - math.pi / 4] if name == "slash" else [math.pi / 4, -math.pi / 4]
+            for turn in turns:
+                across, up = half * math.cos(turn), half * math.sin(turn)
+                found.append(Line([(x - across, y - up), (x + across, y + up)], pen))
+        return found
 
     def flat(self, record):
         """The shapes for anything that isn't solid."""
@@ -254,8 +286,7 @@ class Maker:
         left, bottom, right, top = self.reals(record.box)
         if kind == raw.LINE:
             # The box has its first point in place of the top and left.
-            ends, sizes = self.arrows(record)
-            return [Line([(left, top), (right, bottom)], pen, ends=ends, end_sizes=sizes)] if pen else []
+            return self.ends(record, Line([(left, top), (right, bottom)], pen)) if pen else []
         if kind in (raw.TEXT, raw.LABEL):
             return self.text(record, fill)
         corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
@@ -277,10 +308,7 @@ class Maker:
             # It says how far clockwise it goes, from the top.
             start, sweep = (math.radians(record.number(place, "H")) for place in (44, 46))
             found = _part_of(middle, radii, math.pi / 2 - start - sweep, sweep, fill, pen)
-            ends, sizes = self.arrows(record)
-            if any(ends) and isinstance(found[-1], Arc):
-                found[-1].ends, found[-1].end_sizes = ends[::-1], sizes[::-1]
-            return found
+            return found[:-1] + self.ends(record, found[-1]) if isinstance(found[-1], Arc) else found
         if kind == raw.ROUNDED:
             high, wide = self.reals(record.numbers(42, 2))
             return parts.closed(parts.rounded((left, bottom, right, top), wide / 2, high / 2, pen or Pen()), fill, pen)
@@ -291,7 +319,7 @@ class Maker:
             corners = list(zip(values[1::2], values[::2], strict=True))
             closed, smooth = data[43] & 1, data[43] & raw.SMOOTH
         if smooth and len(corners) > 2:
-            curve = Bezier((_through if smooth == raw.SMOOTH else _pulled)(corners, closed), pen or Pen(), 2)
+            curve = Bezier((through if smooth == raw.SMOOTH else pulled)(corners, closed), pen or Pen(), 2)
             return parts.closed(curve, fill, pen) if closed or not fill else [Area([curve], fill, pen, open=True)]
         return self.edge(corners, fill, pen, closed)
 
@@ -469,7 +497,7 @@ def _middle(a, b):
     return tuple((p + q) / 2 for p, q in zip(a, b, strict=True))
 
 
-def _pulled(corners, closed):
+def pulled(corners, closed):
     """The points of the curves that are pulled towards some corners, and go through the middle of each side."""
     if closed:
         sides = [_middle(a, b) for a, b in zip(corners, [*corners[1:], corners[0]], strict=True)]
@@ -480,7 +508,7 @@ def _pulled(corners, closed):
     return [*found, corners[-2], corners[-1]]
 
 
-def _through(corners, closed):
+def through(corners, closed):
     """The points of the curves that go through some corners. There are two from each to the next."""
     count = len(corners)
 

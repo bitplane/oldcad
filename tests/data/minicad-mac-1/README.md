@@ -61,3 +61,7 @@ Made at scale 1/2" = 1', units feet and inches, saved, the program quit and star
 | millwheel.mcd, .bin | ONE extrusion, 2' deep, of: ovals 7' and 6' across (fill None) and 1'4" across (white), all on the origin; one box 6" wide x 2'4" at Y 1'10" and 7 copies of it at 45° steps (Circular Array, Rotate on); one box 3" wide x 9" at Y 3'10 1/2" and 11 copies at 30°. View turned with 3D View > Rotate: Y + twice and X - once, 15° a press; then Render (Hidden Surface, Hidden Lines, no perspective) |
 | millwheel-export.txt | File > Export > Text of the same (MiniPascal: `BeginXtrd(0',2'-0")` round the shapes; the turned boxes come out as `Poly`) |
 | millwheel-export.pict | File > Export > PICT of the same view |
+
+## Saved again from files of ours (31 Dec 2026)
+`written/everything.bin` and `written/windpump.bin` are conversions that oldcad wrote from AllyCAD's `everything.drg` and X-CAD's
+`windpump.xdr`. MiniCAD+ opened each, showed it as it should be, and saved it again under this name.
