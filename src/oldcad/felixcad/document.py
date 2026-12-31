@@ -24,6 +24,8 @@ SLOTS = (
     "entities",
 )
 NOWHERE = 0xFFFFFFFF
+FURTHEST = 1e30  # that any number can be from 0
+SOMEWHERE = 1  # for a place in the program's memory, where 0 would say that there's nothing to read
 THUMBNAIL = 0x150
 PICTURE = 40 + 4 * 256 + 152 * 100  # bytes in the thumbnail, which is always the same size
 POINT, LINE, CIRCLE, ARC, FACE, TEXT, DEFINITION = 1, 2, 3, 4, 6, 7, 11
@@ -115,8 +117,8 @@ class LineType:
 
     def pack(self):
         out = _Out()
-        out.add("IHIHHd", 0, self.status, 0, 65, len(self.dashes), sum(map(abs, self.dashes)))
-        out.add("IHss", 0, self.index, self.name, self.look)
+        out.add("IHIHHd", SOMEWHERE, self.status, SOMEWHERE, 65, len(self.dashes), sum(map(abs, self.dashes)))
+        out.add("IHss", bool(self.dashes), self.index, self.name, self.look)
         out.add(f"{len(self.dashes)}d", *self.dashes)
         return bytes(out.data)
 
@@ -131,7 +133,7 @@ class Layer:
 
     def pack(self):
         out = _Out()
-        out.add("IHhHHs", 0, self.status, self.colour, self.line_type, self.index, self.name)
+        out.add("IHhHHs", SOMEWHERE, self.status, self.colour, self.line_type, self.index, self.name)
         return bytes(out.data)
 
 
@@ -150,7 +152,8 @@ class Style:
 
     def pack(self, version=4):
         out = _Out()
-        out.add("IHdddHdIII", 0, self.status, self.height, self.width, self.slant, self.turned, self.last, 0, 0, 0)
+        out.add("IHdddHd", SOMEWHERE, self.status, self.height, self.width, self.slant, self.turned, self.last)
+        out.add("III", SOMEWHERE, 0, SOMEWHERE)
         if version >= 8:
             out.add("I", 0)
         out.add("ss", self.name, self.font)
@@ -206,8 +209,11 @@ class _In:
         """One value, or a tuple of several."""
         if layout == "s":
             return self.take(self.get("H")).decode("cp1252", "replace")
+        start = self.place
         values = struct.unpack("<" + layout, self.take(struct.calcsize("<" + layout)))
-        return values if len(values) > 1 else values[0]
+        if "d" in layout and not all(-FURTHEST < value < FURTHEST for value in values):
+            raise FormatError(f"There's a number that makes no sense at {start}")
+        return values[0] if len(values) == 1 else values
 
     def count(self, least):
         """How many there are of something that takes up some bytes."""
@@ -564,7 +570,7 @@ class _Parser:
         if "entities" not in places or places[order[0]] < TABLES + 48:
             raise FormatError("The file doesn't say where its drawing is")
         first = places[order[0]]
-        size = struct.unpack_from("<I", data, 0x5C)[0] if first >= THUMBNAIL and new.version > 1 else 0
+        size = struct.unpack_from("<I", data, 0x5C)[0] if len(data) >= first >= THUMBNAIL and new.version > 1 else 0
         new.head = data[: min(THUMBNAIL, first)]
         new.thumbnail = data[THUMBNAIL : THUMBNAIL + size] if THUMBNAIL + size <= first else b""
         new.marks["start"] = data[len(new.head) + len(new.thumbnail) : first]

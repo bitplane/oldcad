@@ -267,6 +267,7 @@ class _Writer:
         points = [_deep(point) for point in points]
         deep = len({point[2] for point in points}) > 1
         line = self.entity(raw.POLYLINE, looks, follows=1, at=(0, 0, 0 if deep else points[0][2]))
+        line.values["address"] = raw.SOMEWHERE
         line.values["polyline flags"] = raw.CLOSED * bool(closed) | 8 * deep
         line.values["start width"] = line.values["end width"] = width
         for point, bulge in zip(points, bulges, strict=True):
@@ -349,6 +350,7 @@ class _Writer:
                 found.append(self.entity(raw.FACE_3D, looks, corners=corners, hidden=hidden))
             return found
         solid = self.entity(raw.POLYLINE, looks, follows=1, at=(0, 0, 0), mesh=(len(shape.points), len(cut), 0, 0))
+        solid.values["address"] = raw.SOMEWHERE
         solid.values["polyline flags"] = raw.POLYFACE
         for point in shape.points:
             corner = self.entity(raw.VERTEX, looks, at=_deep(point))
@@ -384,6 +386,8 @@ class _Writer:
                 raw.TEXT,
                 looks,
                 at=start,
+                address=raw.SOMEWHERE,
+                address_2=raw.SOMEWHERE,
                 height=shape.height,
                 angle=math.degrees(shape.angle) % 360,
                 width=width,

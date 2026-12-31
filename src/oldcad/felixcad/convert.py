@@ -31,6 +31,7 @@ from oldcad.solids import Extrusion, Mesh
 
 DIMENSIONS = ("turned", "aligned", "angle", "diameter", "radius", "angle", "ordinate")
 MODEL, LAYOUT = 1, 2  # the numbers of the views. Each window on the layout has one after them
+STRAIGHT = 1e-9  # a side that bends less than this doesn't
 MOST_DASHES = 20000  # in one object
 MOST_COPIES = 10000  # of a part in rows and columns
 INCHES = 50  # that a sheet can be across, before it's more likely to be in millimetres
@@ -92,7 +93,7 @@ def bulging(start, end, bulge, pen):
     """An arc between two points, whose bulge is how high it is for half its length. It's to the right if it's over 0."""
     across, up = end[0] - start[0], end[1] - start[1]
     along = math.hypot(across, up)
-    if not along or not bulge:
+    if not along or abs(bulge) < STRAIGHT:
         return Line([start, end], pen)
     away = (1 - bulge * bulge) / (4 * bulge)
     centre = (start[0] + end[0]) / 2 - up * away, (start[1] + end[1]) / 2 + across * away
@@ -310,7 +311,7 @@ class _Maker:
         at, thick = entity["at"], entity.get("thickness", 0)
         item.shapes = [Marker("point", [flat(at)])]
         if thick:
-            x, y, z = tilted(entity.get("direction", (0, 0, 1))).z if "direction" in entity.values else (0, 0, 1)
+            x, y, z = (tilted(entity.get("direction", (0, 0, 1))) or Place()).z
             item.shapes.append(Line([at, (at[0] + x * thick, at[1] + y * thick, at[2] + z * thick)], pen))
         style, size = self.settings.get("PDMODE", 0), self.settings.get("PDSIZE", 0)
         pen = Pen(colour=pen.colour)
@@ -574,7 +575,7 @@ class _Maker:
                 continue
             numbers = [face.get(f"corner {place}", 0) for place in range(1, 5)]
             corners = [(abs(number) - 1, number > 0) for number in numbers if number]
-            if all(place < len(points) for place, _ in corners):
+            if corners and all(place < len(points) for place, _ in corners):
                 faces.append(corners)
         item.shapes = [mesh(points, faces, pen)]
 
@@ -613,7 +614,7 @@ def dashed(shape):
             return None
         for first, last in ends:
             if isinstance(side, Arc):
-                turn = (side.end - side.start) / length
+                turn = (side.end - side.start) / (length or 1)
                 arcs.append(replace(side, start=side.start + first * turn, end=side.start + last * turn, pen=pen))
             else:
                 a, b = side.points
@@ -663,7 +664,8 @@ def _fine(part):
 
 
 def _without_repeats(points):
-    return [p for p, q in zip(points, [None, *points], strict=False) if p != q]
+    """Every point that's somewhere else on the flat than the one before it."""
+    return points[:1] + [q for p, q in itertools.pairwise(points) if math.dist(p[:2], q[:2])]
 
 
 def joined(shape, pen):
@@ -674,7 +676,8 @@ def joined(shape, pen):
     if len(points) < 3:
         return None
     around = [points[-1], *points, points[0]]
-    edges = [geometry.offset(around, side * pen.width / 2)[1:-1] for side in (1, -1)]
+    flat_around = [point[:2] for point in around]
+    edges = [geometry.offset(flat_around, side * pen.width / 2)[1:-1] for side in (1, -1)]
     if len(points[0]) == 3:
         edges = [[(*edge, point[2]) for edge, point in zip(line, points, strict=True)] for line in edges]
     return Area(edges, Fill(pen.colour))
@@ -691,7 +694,8 @@ def tapered(parts, sides, closed, pen):
         for which, other, wide, theirs in ((0, place - 1, start, 1), (1, place + 1, end, 0)):
             other = other % len(parts) if closed else other
             if 0 <= other < len(parts) and wide and sides[other][theirs] == wide:
-                near[which] = _without_repeats(_fine(parts[other]))[-2 if which == 0 else 1 :][:1]
+                beside = _without_repeats(_fine(parts[other]))
+                near[which] = [beside[-2 if which == 0 else 1]] if len(beside) > 1 else None
         left, right = [], []
         for number, point in enumerate(points):
             half = (start + (end - start) * number / (len(points) - 1)) / 2
