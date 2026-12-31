@@ -104,7 +104,7 @@ HATCHES = {
     "Dashed": ((_SLANTED, 0, 1, _LONG_DASH),),
     "Dotted": ((0, 0, 1, _DOTTED),),
 }
-HATCH_POINT = -0.125, -0.125  # where the lines are measured from, in inches
+HATCH_POINT = 0.125, 0.125  # where the lines are measured from, in inches. A PORt file has them the other way round
 STEP = 25  # millimetres to cut a whole line into
 FILLED = {5, 6, 7, 11, 12, 13, 20}  # markers
 LAST_MARKER = 26
@@ -127,7 +127,7 @@ def hatching(name, spacing, angle, corner, millimetre):
     """The marks of some hatching, for an area with its bottom left corner here, and for paper of this scale."""
     marks = []
     for turn, away, row, dashes in HATCHES[name]:
-        turn = math.radians(turn) + angle
+        turn = math.radians(turn) + angle + math.pi  # as they go left and down from there on the screen
         along, across = (math.cos(turn), math.sin(turn)), (-math.sin(turn), math.cos(turn))
         first = [
             (place + away * spacing * way - edge) / millimetre

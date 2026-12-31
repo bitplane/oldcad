@@ -184,7 +184,8 @@ def _hatch(fill):
         return "Insulation" if across else "Iron", fill.lines[0][1], first - _TURN
     ours = [_mark(mark, fill.marks[0]) for mark in fill.marks]
     for name, lines in tables.HATCHES.items():
-        angle = math.atan2(fill.marks[0].step[1], fill.marks[0].step[0]) - math.radians(lines[0][0])
+        way = math.atan2(-fill.marks[0].step[1], -fill.marks[0].step[0])
+        angle = math.remainder(way - math.radians(lines[0][0]), math.tau)
         spacing = math.hypot(*fill.marks[0].row) / lines[0][2]
         marks = tables.hatching(name, spacing, angle, (0, 0), 1) if spacing else ()
         if len(marks) == len(ours) and all(map(_near, ours, (_mark(mark, marks[0]) for mark in marks))):
