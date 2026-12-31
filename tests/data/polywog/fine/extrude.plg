@@ -1,0 +1,21 @@
+# PLG file
+# Output by PolyWog, a free 3D modeller by Ben Discoe
+
+untitled 8 6
+
+-50 0 -50
+50 0 -50
+50 0 50
+-50 0 50
+-50 50 -50
+50 50 -50
+50 50 50
+-50 50 50
+
+0x0fff 4 0 3 7 4
+0x0fff 4 3 2 6 7
+0x0fff 4 2 1 5 6
+0x0fff 4 1 0 4 5
+0x0fff 4 7 6 5 4
+0x0fff 4 0 1 2 3
+

@@ -160,7 +160,7 @@ The Window menu (New Window, Cascade, Tile Horizontally, Tile Vertically, Arrang
 - A traverse is the five files .DB1 .DB2 .DB3 .KY1 .KY2; copy, move and rename them together. The help's mention of
   "Raima Error Messages" suggests they are a Raima database.
 - Opening an old "Version 1" .RD file asks "Data Base is in Version 1 format. Do you wish to convert?" OK writes the new
-  database files beside it.
+  database files and **removes the .RD and .IRD**. Copy them first if you still need the old version.
 - Traverses from RoadEng version 2 open, but some things are ignored: culvert direction and gradient, label formatting,
   linetypes and symbols, initial backshot; version 2 itself keeps only the first radial shot, as RP.
 - File > Exit does not ask about a map made with Quick Map and never saved.
@@ -272,7 +272,7 @@ Out, Close. Print... asks the montage question again. In demonstration mode hard
   - Intersect with Current Feature: adds points where features cross the current one.
   - Buffer: a new feature offset sideways from the selected one; Enhanced group only.
 - *Modify Current Point*: Coords (the point table: click a row, change the boxes, Update List, OK); Comment ("Add Comment
-  Text to Current Point", "Comment Label"; the text is drawn at the point); Labels (Ctrl+G, "Label Selection and
+  Text to Current Point", "Comment Label"; the text is drawn at the point, and 31 characters is refused with "Field too long"); Labels (Ctrl+G, "Label Selection and
   Formatting": Azimuth, Comments, Contour Labels, Culvert Size, DXF Labels, Elevations...; Display, Offset Left/Right,
   Offset (mm.), Angle Absolute, Degrees, Font size, Font, Get Defaults, Advanced); Symbols (Ctrl+W). Labels and Symbols
   are greyed while the Status window is the active one.
@@ -333,7 +333,9 @@ open file has a model.
 ## Files and traps
 
 - .TER holds the features, the symbol and linetype names and the label formats; .TLT beside it is a text file with the
-  screen layout only.
+  screen layout, the units (`units=10000` metres, `units=3048` feet) and, under `[Datum]`, the coordinate offset.
+- Keep the two together. With large coordinates such as 500000, 5450000 the .TER only holds what's left after the
+  offset is taken away, and the offset is in the .TLT (`offset=500000,5.45e+006`).
 - Files from earlier RoadEng versions open; version 3 files cannot be read by version 2 (use DXF).
 - In the point table, check that **Add** has made its new row before typing (see the first job).
 - Opening or clearing with unsaved changes asks "Do you wish to save changes to current Terrain?"

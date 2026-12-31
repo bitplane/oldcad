@@ -1,0 +1,13 @@
+nff
+version 2.1
+// Output by PolyWog, a free 3D modeller by Ben Discoe
+
+untitled
+4
+-50.000000 0.000000 -50.000000
+50.000000 0.000000 -50.000000
+50.000000 0.000000 50.000000
+-50.000000 0.000000 50.000000
+1
+4 0 1 2 3 0xffffff
+

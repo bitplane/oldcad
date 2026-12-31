@@ -1,0 +1,16 @@
+#simple 3D file
+points 5
+polys 1
+
+# points are stored as "point X Y Z"
+
+point -50.000000 0.000000 -25.000000
+point 50.000000 0.000000 -25.000000
+point 75.000000 0.000000 25.000000
+point 0.000000 0.000000 75.000000
+point -75.000000 0.000000 25.000000
+
+# polygons are stored as "poly N p1 ... pN color"
+
+poly 5 0 1 2 3 4 255 255 255
+
