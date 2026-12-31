@@ -15,7 +15,7 @@ from oldcad.gem.tables import encode
 from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.stcad import document as raw
-from oldcad.stcad.convert import convert
+from oldcad.stcad.convert import BASE, convert
 from oldcad.stcad.document import Document, Record
 from oldcad.studentcad.letters import TALL
 
@@ -26,7 +26,7 @@ STEPS = 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8  # for the scale of a new drawing
 FINE = 0.4  # dots that short lines can be from a curve
 COARSEST = 4  # dots, before things are left out
 NEAR = 1.25  # how many times bigger or smaller a text can be without a note
-UNDER = 2  # dots from what letters stand on to a line under them
+UNDER = 2  # dots from the row that letters stand on to a line under them
 CLOSEST = 3  # dots between the lines of a hatch
 
 LIMITS = Limits(
@@ -99,11 +99,14 @@ class _Writer:
         if not self.on_screen:
             self.fit([box for _, thing in things if (box := self.box(thing))])
             things = self.things(FINE / 2 / self.size)
+        most = 0
         for fine in (FINE, 1, 2, COARSEST):
             found = [(records, thing) for number, thing in things if (records := self.records(thing, fine)) is not None]
-            if sum(len(records) for records, thing in found if not isinstance(thing, _Filling)) <= MOST:
+            count = sum(len(records) for records, thing in found if not isinstance(thing, _Filling))
+            most = max(most, count)
+            if count <= MOST:
                 break
-        if fine != FINE:
+        if count < most:
             self.new.note("Curves are rougher, as the program only has room for 800 things", fine / self.size)
         return self.chosen(found)
 
@@ -263,12 +266,13 @@ class _Writer:
             spare = left and right and right[0] - left[0] - wide
             share = {"left": 0, "centre": 0.5, "right": 1}[shape.align]
             place = left and right and (left[0] + _whole(spare * share), left[1])
+        place = place and (place[0], place[1] + BASE)
         if not place or not self.on_screen and self.outside([place]) and self.outside([self.at(corners[0])]):
             self.once("Something was too far away for the screen, and was left out")
             return None
         x, y = place
         if not self.on_screen:
-            inside = max(SCREEN[0], min(x, SCREEN[2] + 1 - wide)), max(SCREEN[1] + TALL.tall, min(y, SCREEN[3] - UNDER))
+            inside = max(SCREEN[0], min(x, SCREEN[2] + 1 - wide)), max(SCREEN[1] + TALL.tall, min(y, SCREEN[3] + 1))
             if inside != place:
                 self.once("A text was moved to be on the screen")
             x, y = inside
@@ -283,7 +287,8 @@ class _Writer:
         if len(said) > raw.MOST_LETTERS:
             self.once(f"A text with more than {raw.MOST_LETTERS} letters was cut up")
         if shape.underlined:
-            found.append(Record(raw.LINE, x, y + UNDER, x2=x + len(said) * TALL.width - 1, y2=y + UNDER))
+            low = y - BASE + UNDER
+            found.append(Record(raw.LINE, x, low, x2=x + len(said) * TALL.width - 1, y2=low))
         return found
 
     # What there's room for.
@@ -320,7 +325,14 @@ class _Writer:
                 self.once("A filled area became lines")
             room -= count
             chosen += [(place, record) for record in fresh]
-        return [record for _, record in sorted(chosen, key=lambda one: one[0])]
+
+        def order(one):
+            # A text has paper round it, which mustn't hide any lines if it's bigger than it was.
+            place, record = one
+            kind = 0 if isinstance(found[place][1], _Filling) else 1 if record.kind == raw.TEXT else 2
+            return 0 if self.on_screen else kind, place
+
+        return [record for _, record in sorted(chosen, key=order)]
 
 
 def _corners(shape):

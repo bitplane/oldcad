@@ -10,6 +10,7 @@ from oldcad.stcad import document as raw
 from oldcad.studentcad.letters import TALL
 
 PROGRAM = "ST CAD"
+BASE = 3  # dots from the place of a text up to the row that its letters stand on
 NAMES = {
     raw.LINE: "line",
     raw.ON: "line on",
@@ -68,9 +69,15 @@ def _shapes(record):
     said = record.text[: raw.MOST_LETTERS]
     if not said:
         return [], None
+    place = place[0], place[1] + BASE
     text = Text(place, said, TALL.name, TALL.height, TALL.width, length=TALL.width * len(said), pen=pen)
+    # A text covers what's behind it, with paper round its letters.
+    rows = TALL.tall - TALL.under
+    left, right, low, high = place[0] - 0.5, place[0] + text.length - 0.5, -TALL.under - 0.5, rows - 0.5
+    corners = [(x, place[1] + y) for x, y in ((left, low), (right, low), (right, high), (left, high))]
+    drawn = [Area([corners], Fill(PAPER))]
     dots = {(x + TALL.width * number, y) for number, letter in enumerate(said) for x, y in TALL.dots(letter)}
-    return [text], [_dots(place, dots)] if dots else []
+    return [text], [*drawn, _dots(place, dots)] if dots else drawn
 
 
 def _dots(place, dots):
