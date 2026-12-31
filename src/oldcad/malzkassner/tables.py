@@ -31,6 +31,9 @@ FILLS, OUTLINES = (FILLED, BOTH, ERASER, RUBBED), (CONTOUR, BOTH, RUBBED, 5)
 OWN_MODE, OWN_FILL, OWN_COLOUR, OWN_WIDTH, OWN_PATTERN = 2, 4, 8, 16, 32
 ALL = OWN_MODE | OWN_FILL | OWN_COLOUR | OWN_WIDTH | OWN_PATTERN
 SHOWN = 1  # what a layer says if it can be seen
+USUAL_LAYER = 3  # one that can be changed too
+SOLID = 8704  # what the program writes for a plain fill
+GUIDE = 0, 0, 255  # the colour for guide lines
 
 # The number of each kind of object, which is also written in it.
 NUMBERS = {
@@ -70,6 +73,10 @@ ARROWS, NUMBER_FONT, FONT, FRAME_FONT = 220, 225, 235, 236
 ALIGNS = {1: "centre", 2: "right"}  # and 3 fills the lines
 UNDERLINED, ITALIC = 2, 1
 BOLD = 600  # how heavy that is, out of 1000
+PLAIN, HEAVY = 400, 700  # what fonts usually are
+FONTS = ("arial", "times new roman", "courier new", "symbol", "wingdings")  # that every Windows has
+TEXT_SIZE = 5  # millimetres
+SMALLER = 0.6  # the size of the tolerances, for each one of the text
 LEAN = 0.2126  # radians, of an italic letter
 # Parts of the size of a font.
 CAPITAL = 0.716  # how high one is

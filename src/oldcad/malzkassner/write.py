@@ -1,0 +1,903 @@
+"""Turns a general drawing into a Malz++Kassner CAD file.
+
+What came from one keeps its tables, and whatever hasn't changed keeps its records. Anything else gets a new
+sheet with one coordinate system, whose scale is the drawing's.
+"""
+
+import itertools
+import math
+from dataclasses import dataclass, replace
+
+from oldcad import curves, geometry, parts, raster
+from oldcad.drawing import UNITS
+from oldcad.dxf.dimensions import ALIGNED, ANGULAR, DIAMETER, RADIUS, ROTATED, THREE_POINT, measure_of, written
+from oldcad.malzkassner import dimensions, tables
+from oldcad.malzkassner import document as raw
+from oldcad.malzkassner.convert import GUIDES, PROGRAM, convert, spline
+from oldcad.malzkassner.document import HEADS, Document, Record, Section, colour_of, quoted
+from oldcad.malzkassner.document import written as number
+from oldcad.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Lines,
+    Marker,
+    Outline,
+    Pen,
+    Place,
+    Reference,
+    Text,
+)
+from oldcad.simplify import DOT, Limits, at_real_size, simplify
+
+FURTHEST = 1e9  # in the drawing's unit
+MOST_POINTS = 1000  # in a line, as the program doesn't open bigger objects
+MOST_PIECES = 1000  # of all the edges of an area
+MOST_LETTERS = 8000  # in a text
+MOST_DASHES = 32  # dashes and gaps in a line type
+PAIRS = 2  # lines in a hatching have a point at each end
+SHEETS = (210, 297), (297, 420), (420, 594), (594, 841), (841, 1189)
+FORMATS = {(210, 297): 1, (297, 420): 2, (420, 594): 6, (594, 841): 9}  # the program's numbers for those
+UPRIGHT, SIDEWAYS = 1, 2
+SCALES = 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000  # times smaller that things usually are on paper
+USED = 0.9  # how much of a sheet a drawing can take up
+ALIGNS = {"left": 0, **{name: number for number, name in tables.ALIGNS.items()}}
+STROKED = "Arial"  # for the fonts of programs that make their letters out of lines
+LINE_END = "\r\n"
+# The settings of each kind of dimension. The first two are how many decimals it has, and whether the program works
+# out the number by itself.
+SETTINGS = {
+    dimensions.DISTANCE: (2, 1, 0, 0, 0, 1, 2, 1, 2, 1, 1, 1, 0, 0, 0, 10, 0, 1),
+    dimensions.RADIUS: (2, 1, 0, 0, 0, 1, 2, 0, 0, 0, 0, 1, 1, 2, 0, 10, 0, 1),
+    dimensions.DIAMETER: (2, 1, 0, 0, 0, 1, 2, 1, 2, 1, 1, 1, 1, 0, 0, 10, 0, 1),
+    dimensions.ANGLE: (2, 1, 0, 0, 0, 1, 2, 1, 2, 1, 1, 1, 0, 0, 0, 10, 0, 1),
+}
+TYPES = {
+    ALIGNED: dimensions.DISTANCE,
+    ROTATED: dimensions.DISTANCE,
+    RADIUS: dimensions.RADIUS,
+    DIAMETER: dimensions.DIAMETER,
+    ANGULAR: dimensions.ANGLE,
+    THREE_POINT: dimensions.ANGLE,
+}
+
+
+@dataclass
+class _Ours:
+    """The style of a dimension that the program has. Its last points are the place and the size of the text."""
+
+    kind: str
+    font: str
+    colour: Colour
+
+
+def _keeps(thing):
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, _Ours)
+    if isinstance(thing, Bezier):
+        return thing.degree == 3 or thing.degree == 4 and _through(thing) is not None
+    if isinstance(thing, Outline):
+        return all(
+            isinstance(part, (Line, Arc, Ellipse)) or isinstance(part, Bezier) and part.degree == 3
+            for part in thing.parts
+        )
+    return False
+
+
+def _through(curve):
+    """The points of a curve like the ones that the program draws through points, or None if it's something else."""
+    points = curve.points[::4]
+    if len(points) < 3 or len(curve.points) % 4 != 1 or any(a == b for a, b in itertools.pairwise(points)):
+        return None
+    size = max(math.dist(points[0], point) for point in points)
+    same = all(math.dist(a, b) <= 1e-7 * size for a, b in zip(curve.points, spline(points), strict=True))
+    return points if same else None
+
+
+LIMITS = Limits(
+    program=PROGRAM,
+    unit="",
+    shapes=(Line, Lines, Arc, Ellipse, Area, Text, Marker, Reference),
+    fills=(Fill(),),
+    weights=tuple(range(1, 30)),
+    layers=10000,
+    layer_name=100,
+    text=1000,
+    letters="cp1252",
+    length_of=lambda text: tables.length_of(text) / tables.LETTER,
+    line_spacing=True,
+    points=MOST_POINTS,
+    slants=True,
+    mirrored_text=True,
+    underlines=True,
+    wide_pens=True,
+    dashes=MOST_DASHES,
+    ends=True,
+    holes=True,
+    furthest=FURTHEST,
+    keeps=_keeps,
+)
+
+
+def write(original):
+    """The bytes of a file, and notes on what it couldn't hold."""
+    source = original.source if isinstance(original.source, Document) else None
+    before = convert(source) if source else None
+    if before and before == original:
+        return source.to_bytes(), []
+    if before and not _same_sheet(before, original):
+        source = before = None  # as every place in the file would be another one
+    same = _unchanged(before, original) if before else set()
+    plain = replace(
+        original,
+        objects=[_with_dimensions(item, same) for item in original.objects],
+        symbols=[_with_dimensions(item, same) for item in original.symbols],
+    )
+    real = at_real_size(plain)
+    limits = LIMITS if original.unit in (*tables.NAMES.values(), "") else replace(LIMITS, unit="mm")
+    new = simplify(real, replace(limits, first_layer=min((1, *original.layers))), same=same)
+    # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
+    on_sheet = bool(original.sheet and original.views) and real is plain
+    return _Writer(original, new, source, before, same, on_sheet).run(), new.notes
+
+
+def _same_sheet(before, original):
+    if before.problem or (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
+        return False
+    scales = {layer.scale for drawing in (before, original) for layer in drawing.layers.values()}
+    return len(scales) < 2
+
+
+def _unchanged(before, original):
+    """The numbers of the objects and symbols that can keep their records."""
+    were = {item.id: item for item in (*before.objects, *before.symbols)}
+    names = {item.id: item.name for item in original.symbols}
+    renamed = {item.id for item in before.symbols if names.get(item.id) != item.name}
+
+    def usable(item):
+        targets = {shape.target for shape in item.shapes if isinstance(shape, Reference)}
+        return not targets & renamed and all(map(usable, item.children))
+
+    return {
+        item.id
+        for item in (*original.objects, *original.symbols)
+        if item.source is not None and were.get(item.id) == item and usable(item)
+    }
+
+
+def _with_dimensions(item, same):
+    """An object whose dimensions are ones that this program has, if they can be, whatever it came from."""
+    if item.id in same:
+        return item
+    children = [_with_dimensions(child, same) for child in item.children]
+    alone = len(item.shapes) == 1 and isinstance(item.shapes[0], Dimension) and item.drawn != []
+    if alone and (found := _as_ours(item.shapes[0], item.drawn or ())):
+        return replace(item, shapes=[found], drawn=None, children=children)
+    return replace(item, children=children) if children else item
+
+
+def _as_ours(shape, drawn):
+    measure = measure_of(shape)
+    texts = [part for part in drawn if isinstance(part, Text)]
+    if not measure or measure.type not in TYPES or drawn and len(texts) != 1:
+        return None
+    kind, points = TYPES[measure.type], {code: point[:2] for code, point in measure.points.items()}
+    way = 0
+    if kind == dimensions.DISTANCE:
+        a, b, on = (points[code] for code in (13, 14, 10))
+        way = math.atan2(b[1] - a[1], b[0] - a[0])
+        if measure.type == ROTATED and abs(math.sin(way - measure.angle)) > 1e-6:
+            return None  # as the program's always go along what they measure
+        found, roles, middle = [a, b, on], ("first", "second", "line"), None
+    elif kind == dimensions.ANGLE:
+        centre, start, end = measure.arc
+        on = points[10] if measure.type == THREE_POINT else points.get(16, points[14])
+        radius = math.dist(centre, on)
+        sides = [(centre[0] + radius * math.cos(turn), centre[1] + radius * math.sin(turn)) for turn in (start, end)]
+        found, roles = [centre, *sides, on], ("corner", "start", "end", "line")
+        middle, way = on, (start + end) / 2 + math.pi / 2
+    else:
+        first, edge = points[10], points[15]
+        centre = first if kind == dimensions.RADIUS else tuple((p + q) / 2 for p, q in zip(first, edge, strict=True))
+        way = math.atan2(edge[1] - centre[1], edge[0] - centre[0])
+        found, roles, middle = [centre, edge], ("centre", "edge"), None
+    text = texts[0] if texts else None
+    if text and (text.on_paper or len(text.text.splitlines()) != 1 or text.mirrored or text.height <= 0):
+        return None
+    if text and kind != dimensions.ANGLE and abs(math.sin(text.angle - way)) > 0.01:
+        return None  # as its letters don't go along the line, where the program would put them
+    if text:
+        along = {"left": 0.5, "centre": 0, "right": -0.5}[text.align] * (text.length or len(text.text) * text.width)
+        x, y = text.position[:2]
+        place = x + along * math.cos(text.angle), y + along * math.sin(text.angle)
+        found += [place, (0, 0), (text.height / tables.CAPITAL, 0)]
+        said, style = text.text, _Ours(kind, text.font, text.pen.colour)
+    else:
+        middle = middle or tuple((p + q) / 2 for p, q in zip(found[0], found[1], strict=True))
+        found += [middle, (0, 0), (0, 0)]
+        said, style = shape.text or written(measure, 2), _Ours(kind, STROKED, shape.pen.colour)
+    return Dimension(
+        shape.kind,
+        found,
+        0,
+        said,
+        replace(shape.pen, dashes=(), dots=()),
+        style,
+        roles=(*roles, "", "", ""),
+        layer=shape.layer,
+    )
+
+
+class _Writer:
+    def __init__(self, original, new, source, before, same, on_sheet):
+        self.original, self.new, self.source, self.before, self.same = original, new, source, before, same
+        self.symbols = {item.id: item for item in new.symbols}
+        self.visible = (0, 0, 0) if sum(original.paper) > 382 else (255, 255, 255)
+        self.paper = UNITS.get(new.unit, 1)
+        self.sheet, self.scale, self.origin = self.find_sheet(on_sheet)
+        self.size = self.paper / self.scale  # millimetres on paper that something 1 long has
+        self.names, self.blocks, self.doing = {}, [], []
+        self.coloured = {}
+        self.inside = False  # a symbol, where places are from its own origin
+        rows = source.rows("LINE") if source else []
+        self.line_rows = rows[1:]
+        self.patterns = {
+            tuple(raw.number(field) for field in row[4:]): raw.whole(row[1]) for row in self.line_rows if len(row) > 4
+        }
+        self.new_patterns = []
+
+    def run(self):
+        for symbol in self.new.symbols:
+            if symbol.id in self.same:
+                self.names[symbol.id] = symbol.name
+        for symbol in self.new.symbols:
+            if symbol.source is not None or not symbol.name or not self.source:
+                self.block(symbol.id)
+        objects = [record for item in self.new.objects for record in self.object(item)]
+        sections = [] if self.source else self.new_sections()
+        for section in self.source.sections if self.source else ():
+            if section.name in (raw.BLOCKS, raw.OBJECTS):
+                continue
+            if section.name == "LAYER":
+                section = _section("LAYER", self.layer_rows())
+            elif section.name == "LINE" and self.new_patterns:
+                rows = [_flat(row) for row in self.line_rows]
+                section = _section("LINE", [f"{len(rows) + len(self.new_patterns)}", *rows, *self.new_patterns])
+            sections.append(section)
+        last = sections.pop() if sections and sections[-1].name == "EXIT" else Section("EXIT", f"=EXIT=;{LINE_END}")
+        if self.new_patterns and not any(section.name == "LINE" for section in sections):
+            place = next((place for place, one in enumerate(sections) if one.name == "LAYER"), len(sections))
+            sections.insert(place, _section("LINE", [f"{len(self.new_patterns)}", *self.new_patterns]))
+        if self.blocks:
+            sections.append(_records(raw.BLOCKS, self.blocks))
+        library = self.source and not self.source.section(raw.OBJECTS) and self.source.section("LIBRARY")
+        if objects or not library:
+            sections.append(_records(raw.OBJECTS, objects))
+        head = self.source.head if self.source else HEADS[0] + LINE_END * 2
+        return Document(head, [*sections, last]).to_bytes()
+
+    # The sheet and the tables.
+
+    def find_sheet(self, on_sheet):
+        """The size of the sheet in millimetres, how many times smaller things are on it, and where 0, 0 is from its middle."""
+        original = self.original
+        scales = [layer.scale for layer in self.new.layers.values() if layer.scale]
+        if original.sheet:
+            size = original.millimetres
+            view = next(iter(original.views.values()), None) if not on_sheet else None
+            scale = view.scale if view else 1 if on_sheet or not scales else scales[0]
+            corner = [-length / 2 for length in size]
+            if view:
+                paper = UNITS[original.sheet.unit]
+                shift = [a * self.paper / scale + b * paper for a, b in zip(view.origin, view.corner, strict=True)]
+                corner = [a + b for a, b in zip(corner, shift, strict=True)]
+            return size, scale, tuple(corner)
+        flat = replace(
+            self.new, sheet=None, views={}, layers={}, objects=[replace(item, scale=None) for item in self.new.objects]
+        )
+        box = [length * self.paper for length in raster.frame(flat).box] if self.new.objects else (0, 0, 100, 100)
+        if self.new.objects:
+            # That box is in the drawing's own unit, whatever it takes a millimetre to be.
+            box = [length / UNITS.get(self.new.unit, 1) for length in box]
+        return self.fitted(box, scales[0] if scales else None)
+
+    def fitted(self, box, smaller):
+        """A sheet that everything fits on, with it in the middle, for a drawing that doesn't have one."""
+        left, bottom, right, top = box
+        across, up = right - left, top - bottom
+        found = None
+        for scale in (smaller,) if smaller else SCALES:
+            for sides in SHEETS if smaller else SHEETS[:2]:
+                size = sides[::-1] if across >= up else sides
+                if not found and across <= USED * size[0] * scale and up <= USED * size[1] * scale:
+                    found = size, scale
+        if not found:
+            size = SHEETS[-1][::-1] if across >= up else SHEETS[-1]
+            scale = smaller or max(across / size[0], up / size[1]) / USED
+            found = size, scale
+            if smaller:
+                found = tuple(max(length / scale / USED, 1) for length in (across, up)), scale
+        size, scale = found
+        return size, scale, (-(left + right) / 2 / scale, -(bottom + top) / 2 / scale)
+
+    def new_sections(self):
+        wide, high = (number(length) for length in self.sheet)
+        turned = self.sheet[0] > self.sheet[1]
+        sides = tuple(sorted(round(length, 6) for length in self.sheet))
+        page = f"{number(FORMATS.get(sides, 0))},{SIDEWAYS if turned else UPRIGHT},{wide},{high}"
+        unit = next((code for code, name in tables.NAMES.items() if name == self.new.unit), 1)
+        x, y = self.origin
+        grid = number(10 * self.scale / self.paper)
+        system = f",,{number(1 / self.scale)},,,{number(x)},{number(y)},{unit},1,,,4,1,{grid},{grid},1,{grid},{grid}"
+        title = quoted(f"1:{self.scale:.6g}" if self.scale >= 1 else f"{1 / self.scale:.6g}:1")
+        return [
+            _section("DRAWING", ['"","","","","",""']),
+            _section("PAGE", [page]),
+            _section("SYSTEM", ["1", f"{title},1,{LINE_END}{system}"]),
+            _section("LAYER", self.layer_rows()),
+            _section("WINDOW", ["5", *["1,,,,,1"] * 5]),
+        ]
+
+    def layer_rows(self):
+        old = {}
+        rows = self.source.rows("LAYER") if self.source else []
+        for row in rows[1:]:
+            if len(row) > 2:
+                old[raw.whole(row[1])] = row
+        known = self.before.layers if self.before else {}
+        found = []
+        for index, layer in self.new.layers.items():
+            if not index:
+                continue
+            row, was = old.get(index), known.get(index)
+            if not row and was == layer:
+                continue  # as it isn't in the table, but things are on it
+            if row and was and (was.name, was.visible) == (layer.name, layer.visible):
+                found.append(_flat(row))
+                continue
+            look = row[2:-1] if row else ["", "", "", "//", "//", ".25", "", "8704", ""] * 2
+            state = raw.whole(row[-1]) if row else tables.USUAL_LAYER
+            state = state | tables.SHOWN if layer.visible else state & ~tables.SHOWN
+            found.append(_flat([quoted(layer.name or f"Ebene {index}"), str(index), *look, number(state)]))
+        current = rows[0][2] if rows and len(rows[0]) > 2 else ""
+        if current not in map(str, self.new.layers):
+            current = str(next((index for index in self.new.layers if index), ""))
+        return [f"{len(found)},,{current}", *found]
+
+    def pattern(self, pen):
+        """The number of the line type with a pen's dashes, which are written in 1/100 of its width."""
+        if not any(pen.dashes):
+            return 0
+        lengths = pen.dashes * 2 if len(pen.dashes) % 2 else pen.dashes
+        width = max(pen.width, tables.THINNEST)
+        lengths = tuple(max(1.0, float(f"{length / width * 100:.6g}")) for length in lengths)
+        for known, index in self.patterns.items():
+            if len(known) == len(lengths) and all(
+                math.isclose(a, b, rel_tol=1e-4) for a, b in zip(known, lengths, strict=True)
+            ):
+                return index
+        index = max((*self.patterns.values(), 0)) + 1
+        self.patterns[lengths] = index
+        self.new_patterns.append(
+            f'"{index}",{index},{LINE_END}{len(lengths) // 2},,{",".join(number(length) for length in lengths)}'
+        )
+        return index
+
+    # Symbols.
+
+    def block(self, target):
+        """Write a symbol, after the ones that are in it. Gives its name, or None if it can't be used here."""
+        if target in self.doing:
+            return None
+        symbol = self.symbols[target]
+        done = target in self.names and target not in self.same
+        if done or any(record is symbol.source for record in self.blocks):
+            return self.names[target]
+        self.doing.append(target)
+        if target in self.same:
+            self.names[target] = symbol.name
+            for item in _all(symbol):
+                for shape in item.shapes:
+                    if isinstance(shape, Reference) and shape.target in self.symbols:
+                        self.block(shape.target if shape.target in self.same else self.plain(shape))
+            self.blocks.append(symbol.source)
+        else:
+            name = symbol.name or f"Block {target}"
+            taken = {name.lower() for name in self.names.values()} | {
+                item.name.lower() for item in self.new.symbols if item.id in self.same
+            }
+            tries = itertools.chain((name,), (f"{name}-{count}" for count in itertools.count(2)))
+            name = self.names[target] = next(one for one in tries if one.lower() not in taken)
+            before, self.inside = self.inside, True
+            members = [record for child in _all(symbol) for record in self.object(child)]
+            self.inside = before
+            box = "1e+300,1e+300,-1e+300,-1e+300"
+            text = f"|BLK|{LINE_END},2,,,,//,//,.25,,{tables.SOLID},,{quoted(name)},{LINE_END}{box};{LINE_END}"
+            self.blocks.append(Record(raw.BLOCK, f"{text},999,,;{LINE_END}", members, f",999;{LINE_END}"))
+        self.doing.pop()
+        return self.names[target]
+
+    def plain(self, shape):
+        """The number of the symbol that a copy says how it looks, as that's in the file too."""
+        return next((item.id for item in self.new.symbols if item.id in self.same and item.name == shape.name), None)
+
+    def takes_colour(self, target, deep=0):
+        """Whether anything in a symbol has the colour of its copy."""
+        if target not in self.coloured:
+            self.coloured[target] = False
+            looks = []
+            for item in _all(self.symbols[target]):
+                for shape in item.shapes:
+                    looks += [getattr(shape, "pen", None), getattr(shape, "fill", None)]
+                    if isinstance(shape, Reference) and shape.colour.by == "symbol" and shape.target in self.symbols:
+                        self.coloured[target] |= self.takes_colour(shape.target)
+            self.coloured[target] |= any(look and look.colour.by == "symbol" for look in looks)
+        return self.coloured[target]
+
+    # Objects.
+
+    def object(self, item):
+        if item.id in self.same and item.source is not None:
+            for part in _all(item):
+                for shape in part.shapes:
+                    if isinstance(shape, Reference) and shape.target in self.symbols:
+                        target = shape.target if shape.target in self.same else self.plain(shape)
+                        if target is not None:
+                            self.block(target)
+            return [item.source]
+        found = []
+        for shape in item.shapes:
+            layer = item.layer if shape.layer is None else shape.layer
+            found += self.shape(shape, layer or 0)
+        for child in item.children:
+            found += self.object(child)
+        return found
+
+    def at(self, point):
+        x, y = point[:2]
+        left, bottom = (0, 0) if self.inside else self.origin
+        return x * self.size + left, y * self.size + bottom
+
+    def point(self, tag, point):
+        return self.spot(tag, self.at(point))
+
+    def spot(self, tag, point):
+        """The row for a point that's in millimetres already."""
+        return f",{tag or ''},3,1,{','.join(number(value) for value in point)};"
+
+    def rgb(self, colour, layer):
+        if colour.by == "symbol":
+            colour = Colour(by="layer")
+        return self.new.rgb(colour, layer) or self.visible
+
+    def look(self, mode, fill, pen, layer):
+        """The fields that say how something looks. What it's in can only change the colours that say so."""
+        kept = 0
+        if self.inside or self.source:
+            kept = tables.ALL
+            for colour, bit in (fill, tables.OWN_FILL), (pen.colour, tables.OWN_COLOUR):
+                if colour.by == "symbol" and self.inside:
+                    kept &= ~bit
+        width = pen.width or (pen.weight * DOT if pen.weight > 1 else 0)
+        fields = [kept, 0, mode, colour_of(self.rgb(fill, layer)), colour_of(self.rgb(pen.colour, layer)), width]
+        fields += [self.pattern(replace(pen, width=width))]
+        return ",".join(field if isinstance(field, str) else number(field) for field in fields)
+
+    def record(self, kind, look, layer, rows):
+        kind_number = number(tables.NUMBERS[kind])
+        first = f"|OBJ {kind}|{LINE_END},,{look},{tables.SOLID},{number(layer)},{kind_number};{LINE_END}"
+        return Record(kind, first + "".join(row + LINE_END for row in rows) + f",999,,;{LINE_END}")
+
+    def drawn(self, kind, pen, layer, rows, fill=None):
+        """A record for something that's lines, and is filled as well if there's a fill."""
+        mode = tables.CONTOUR if not fill else tables.BOTH if pen else tables.FILLED
+        look = self.look(mode, fill.colour if fill else Colour(rgb=(0, 0, 0)), pen or Pen(colour=fill.colour), layer)
+        return self.record(kind, look, layer, rows)
+
+    def shape(self, shape, layer):
+        name = type(shape).__name__.lower()
+        return getattr(self, "add_" + name)(shape, layer)
+
+    def add_line(self, shape, layer):
+        points = [point[:2] for point in shape.points]
+        if any(shape.ends) and not shape.closed:
+            return self.with_ends(shape, layer)
+        if len(points) == 2 and not shape.closed:
+            rows = [self.point(tables.START, points[0]), self.point(tables.END, points[1])]
+            return [self.drawn("Line", shape.pen, layer, rows)]
+        if shape.closed and points[0] == points[-1]:
+            points = points[:-1]
+        kind = "Surface" if shape.closed and len(points) > 2 else "Curve"
+        return [self.drawn(kind, shape.pen, layer, self.edge(points))]
+
+    def with_ends(self, shape, layer):
+        """A line or an arc with arrowheads. The program's are always as big as its pen is wide."""
+        pen = shape.pen
+        size = tables.HEAD * max(pen.width, tables.THINNEST)
+        kinds = {"": tables.NOTHING, "arrow": tables.ARROW, "bullet": tables.DOT}
+        wanted = {"arrow": size, "bullet": size * tables.DOT_SIZE * 2 / tables.HEAD}
+        fits = all(
+            not end or math.isclose(long * self.size, wanted[end], rel_tol=0.01)
+            for end, long in zip(shape.ends, shape.end_sizes, strict=True)
+        )
+        plain = replace(shape, ends=("", ""), end_sizes=(0, 0))
+        if not fits or any(pen.dashes) and not isinstance(shape, (Line, Arc)):
+            pieces = [plain, *parts.line_ends(shape, 1 / self.size)]
+            return [record for piece in pieces for record in self.shape(piece, layer)]
+        first, last = (number(kinds[end]) for end in shape.ends)
+        arrows = f",{tables.ARROWS},,,{first},,{last},;"
+        if isinstance(shape, Arc):
+            return [self.drawn("LineCurved", pen, layer, [*self.arc_rows(plain), arrows])]
+        return [self.drawn("LineStr", pen, layer, [*self.edge([point[:2] for point in shape.points]), arrows])]
+
+    def add_lines(self, shape, layer):
+        pairs = [line for line in shape.lines if len(line) == PAIRS]
+        found = [
+            record
+            for line in shape.lines
+            if len(line) > PAIRS
+            for record in self.add_line(Line(line, shape.pen), layer)
+        ]
+        for start in range(0, len(pairs), MOST_POINTS // PAIRS):
+            lines = pairs[start : start + MOST_POINTS // PAIRS]
+            rows = [
+                self.point(tag, point)
+                for line in lines
+                for tag, point in zip((tables.START, tables.END), line, strict=True)
+            ]
+            found.append(self.drawn("Hatch", shape.pen, layer, rows))
+        return found
+
+    def arc_rows(self, shape):
+        """The rows for a circle or an arc."""
+        x, y = self.at(shape.centre)
+        radius = abs(shape.radius) * self.size
+        rows = [self.spot(tables.CENTRE, (x, y))]
+        if abs(shape.end - shape.start) >= math.tau - 1e-9:
+            return [*rows, self.spot(tables.RADIUS, (x + radius, y))]
+        ends = [(x + radius * math.cos(angle), y + radius * math.sin(angle)) for angle in (shape.start, shape.end)]
+        rows += [self.spot(tables.RADIUS, ends[0]), *(self.spot(tables.SWEEP, end) for end in ends)]
+        return [*rows, _way(shape)]
+
+    def add_arc(self, shape, layer, fill=None):
+        if any(shape.ends):
+            return self.with_ends(shape, layer)
+        whole = abs(shape.end - shape.start) >= math.tau - 1e-9
+        return [self.drawn("Circle" if whole else "CircArc", shape.pen, layer, self.arc_rows(shape), fill)]
+
+    def ellipse_rows(self, shape):
+        x, y = self.at(shape.centre)
+        cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+        across, up = (abs(radius) * self.size for radius in shape.radii)
+
+        def on(angle):
+            a, b = across * math.cos(angle), up * math.sin(angle)
+            return x + a * cos - b * sin, y + a * sin + b * cos
+
+        rows = [
+            self.spot(tables.CENTRE, (x, y)),
+            self.spot(tables.HALF_AXIS, (x + across * cos, y + across * sin)),
+            self.spot(tables.HALF_AXIS, (x - up * sin, y + up * cos)),
+        ]
+        if abs(shape.end - shape.start) >= math.tau - 1e-9:
+            return rows
+        return [*rows, self.spot(tables.SWEEP, on(shape.start)), self.spot(tables.SWEEP, on(shape.end)), _way(shape)]
+
+    def add_ellipse(self, shape, layer, fill=None):
+        whole = abs(shape.end - shape.start) >= math.tau - 1e-9
+        if not all(shape.radii):
+            return self.add_line(Line(curves.flatten(shape, 1 / self.size), shape.pen), layer)
+        return [self.drawn("Ellipse" if whole else "ElliArc", shape.pen, layer, self.ellipse_rows(shape), fill)]
+
+    def add_bezier(self, shape, layer):
+        if points := _through(shape) if shape.degree == 4 else None:
+            return [self.drawn("Spline", shape.pen, layer, self.edge(points))]
+        found = []
+        most = MOST_POINTS // 3 * 3
+        for start in range(0, len(shape.points) - 3, most):
+            piece = replace(shape, points=shape.points[start : start + most + 1])
+            found.append(self.drawn("Curve", shape.pen, layer, self.edge(piece)))
+        return found
+
+    def add_outline(self, shape, layer):
+        rows = self.edge(shape)
+        if len(rows) > MOST_POINTS:
+            return [record for part in shape.parts for record in self.shape(replace(part, pen=shape.pen), layer)]
+        return [self.drawn("Surface" if shape.closed else "Curve", shape.pen, layer, rows)]
+
+    def edge(self, edge):
+        """The rows for a list of points or a curve."""
+        if isinstance(edge, list):
+            return [self.point(tables.END if place else tables.START, point) for place, point in enumerate(edge)]
+        pieces = edge.parts if isinstance(edge, Outline) else [edge]
+        rows, last = [], None
+        for piece in pieces:
+            start = _ends(piece)[0]
+            if not rows:
+                rows.append(self.point(tables.START, start))
+            elif math.dist(last, start) * self.size > 1e-6:
+                rows.append(self.point(tables.END, start))
+            rows += self.piece(piece)
+            last = _ends(piece)[1]
+        return rows
+
+    def piece(self, piece):
+        """The rows for part of an edge, without where it starts."""
+        if isinstance(piece, Line):
+            points = [*piece.points, piece.points[0]] if piece.closed else piece.points
+            return [self.point(tables.END, point) for point in points[1:]]
+        if isinstance(piece, Bezier):
+            tags = itertools.cycle((tables.LEAVE, tables.ARRIVE, tables.END))
+            return [self.point(tag, point) for tag, point in zip(tags, piece.points[1:], strict=False)]
+        if isinstance(piece, Ellipse):
+            return self.piece(_as_bezier(piece))
+        turn = piece.end - piece.start
+        # Something that ends where it starts needs to be in two parts.
+        steps = max(1, math.ceil(abs(turn) / math.pi - 1e-9))
+        rows = []
+        for step in range(1, steps + 1):
+            angle = piece.start + turn * step / steps
+            on = tuple(
+                c + abs(piece.radius) * f(angle) for c, f in zip(piece.centre, (math.cos, math.sin), strict=False)
+            )
+            half = abs(turn) / steps / 2
+            height = math.cos(half) / math.sin(half) / 2 if half else 0
+            height = 0 if abs(height) < 1e-12 else math.copysign(1, turn) * height
+            rows += [self.point(tables.ARC, on), f",{tables.BEND},2,2,{1 if turn >= 0 else -1},{number(height)};"]
+        return rows
+
+    def add_area(self, shape, layer):
+        if shape.open and shape.pen:
+            lines = [replace(shape, pen=None)]
+            lines += [
+                Line(edge, shape.pen) if isinstance(edge, list) else replace(edge, pen=shape.pen)
+                for edge in shape.boundaries
+            ]
+            return [record for part in lines for record in self.shape(part, layer)]
+        if len(shape.boundaries) == 1 and isinstance(shape.boundaries[0], (Arc, Ellipse)):
+            edge = shape.boundaries[0]
+            if abs(edge.end - edge.start) >= math.tau - 1e-9 and (isinstance(edge, Arc) or all(edge.radii)):
+                rows = self.arc_rows(edge) if isinstance(edge, Arc) else self.ellipse_rows(edge)
+                return [
+                    self.drawn("Circle" if isinstance(edge, Arc) else "Ellipse", shape.pen, layer, rows, shape.fill)
+                ]
+        rows = [row for edge in shape.boundaries for row in self.edge(edge)]
+        if len(rows) <= MOST_PIECES:
+            return [self.drawn("Surface", shape.pen, layer, rows, shape.fill)]
+        self.new.note("An area with too many corners was cut up")
+        edges = curves.boundaries(shape, 0.01 / self.size)
+        groups = geometry.separate(edges)
+        pieces = [part for group in groups for part in geometry.cut_up(geometry.join_holes(group), MOST_PIECES - 1)]
+        found = [
+            self.drawn("Surface", None, layer, self.edge(list(points)), shape.fill)
+            for points in pieces
+            if len(points) > 2
+        ]
+        for edge in edges if shape.pen else ():
+            closed = [*edge, edge[0]]
+            for start in range(0, len(closed) - 1, MOST_POINTS - 1):
+                found += self.add_line(Line(closed[start : start + MOST_POINTS], shape.pen), layer)
+        return found
+
+    def add_marker(self, shape, layer):
+        count = {"point": 1, **{name: many for name, (_, many) in GUIDES.items()}}.get(shape.kind)
+        if count is None or len(shape.points) < count:
+            self.new.note("A mark for the screen was left out")
+            return []
+        if shape.kind == "point":
+            return [
+                self.drawn(
+                    "Mark", Pen(colour=Colour(rgb=self.visible)), layer, [self.point(tables.PLACE, shape.points[0])]
+                )
+            ]
+        kind, many = GUIDES[shape.kind]
+        tags = {"GeoLine": (tables.START, tables.END), "GeoCircle": (tables.CENTRE, tables.RADIUS)}
+        tags = tags.get(kind, (tables.CENTRE, tables.HALF_AXIS, tables.HALF_AXIS))
+        rows = [self.point(tag, point) for tag, point in zip(tags, shape.points[:many], strict=True)]
+        return [self.drawn(kind, Pen(width=0.1, on_paper=True, colour=Colour(rgb=tables.GUIDE)), layer, rows)]
+
+    def add_reference(self, shape, layer):
+        name = self.block(shape.target) if shape.target in self.symbols else None
+        if name is None:
+            self.new.note("A symbol that isn't in the file was left out")
+            return []
+        x, y = self.at(shape.place.origin)
+        flags, colour = 0, "//"
+        if self.takes_colour(shape.target):
+            inherits = self.inside and shape.colour.by == "symbol"
+            flags = tables.OWN_FILL | tables.OWN_COLOUR if not inherits else 0
+            colour = colour_of(self.rgb(shape.colour, layer))
+        across, up = (",".join(number(value) for value in axis[:2]) for axis in (shape.place.x, shape.place.y))
+        text = LINE_END.join(
+            (
+                "|INS|",
+                f',1,{number(flags)},,,{colour},{colour},,,{tables.SOLID},{number(layer)},"*",',
+                f"{quoted(name)},",
+                f"{across},",
+                f"{up},",
+                f"{number(x)},{number(y)};",
+                ",999,,;",
+                "",
+            )
+        )
+        return [Record(raw.INSERT, text)]
+
+    # Texts.
+
+    def font(self, name, underlined=False):
+        """The rows for a font, and whether it's a bold one."""
+        bold = name.endswith(dimensions.BOLD)
+        name = name.removesuffix(dimensions.BOLD)
+        if self.original.program != PROGRAM and name.lower() not in tables.FONTS:
+            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            name = STROKED
+        weight = tables.HEAVY if bold else tables.PLAIN
+        return f"1,{number(tables.UNDERLINED * underlined)},{weight},{quoted(name[:31])},"
+
+    def add_text(self, shape, layer):
+        if not shape.text.strip() or not shape.height > 0 or not shape.width > 0:
+            return []
+        rows = shape.text.split("\n")
+        up = shape.height * self.size / tables.CAPITAL
+        wide = shape.width * self.size / tables.LETTER
+        spacing = shape.letter_spacing * tables.LETTER
+        if shape.length and spacing:
+            # The space between the letters is part of how long it is, so they're narrower than that.
+            longest = max(tables.length_of(row) for row in rows)
+            whole = max(tables.length_of(row) + spacing * max(0, len(row) - 1) for row in rows)
+            wide *= longest / whole if whole > 0 else 1
+        lean = math.tan(shape.slant)
+        cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+        side = -1 if shape.mirrored else 1
+        across = wide * cos, wide * sin
+        upright = up * (lean * cos - side * sin), up * (lean * sin + side * cos)
+        between = shape.line_spacing * tables.CAPITAL
+        found, start = [], 0
+        while start < len(rows):
+            count = len(rows) - start
+            while count > 1 and sum(map(len, rows[start : start + count])) + count > MOST_LETTERS:
+                count = (count + 1) // 2
+            down = start * between
+            x, y = self.at(shape.position)
+            place = x - down * upright[0], y - down * upright[1]
+            colour = shape.pen.colour
+            words = quoted(raw.NEW_LINE.join(rows[start : start + count])[:MOST_LETTERS])
+            look = self.look(tables.FILLED, colour, Pen(colour=colour), layer)
+            text = [
+                f",{tables.TEXT},8,{MOST_LETTERS},{words};",
+                f",{tables.FONT},,,{self.font(shape.font, shape.underlined)}",
+                f"{look},{tables.SOLID},{number(layer)},",
+                *(f"{number(a)},{number(b)}," for a, b in (across, upright, place)),
+                f"{number(spacing)},4,{number(between)},{number(ALIGNS[shape.align])};",
+            ]
+            found.append(self.record("StdText", look, layer, text))
+            start += count
+        return found
+
+    def add_dimension(self, shape, layer):
+        style, points = shape.style, [self.at(point) for point in shape.points]
+        *points, place, low, high = points
+        size = math.dist(low, high)
+        settings = list(SETTINGS[style.kind])
+        if not size:
+            # Nobody knows how it was drawn, so the text goes over the middle of the line.
+            size, settings[2], settings[3] = tables.TEXT_SIZE, 1, 1
+        words = self.measured(shape, style.kind, points, settings)
+        if style.kind == dimensions.DISTANCE:
+            a, b, on = points
+            tagged = [(tables.START, a), (tables.END, b), (0, b), (0, on), (0, place), (0, place), (0, place)]
+        elif style.kind == dimensions.ANGLE:
+            corner, start, end, on = points
+            tagged = [(tables.START, corner), (tables.END, start), (tables.START, corner), (tables.END, end)]
+            tagged += [(0, on), (0, place), (0, place)]
+        else:
+            centre, edge = points
+            tagged = [(tables.CENTRE, centre), (tables.RADIUS, edge), (0, edge), (0, centre), (0, place), (0, place)]
+        look = self.look(tables.CONTOUR, Colour(rgb=(0, 0, 0)), shape.pen, layer)
+        own = self.look(tables.FILLED, style.colour, Pen(colour=style.colour), layer)
+        rows = [self.spot(tag, point) for tag, point in tagged]
+        for part, text in enumerate((*words, "", "")):
+            rows.append(f",{tables.TEXT},8,{-250 if part == 1 else 250},{quoted(text[:250])};")
+        rows += [
+            f",{tables.NUMBER_FONT},,,{self.font(style.font)}",
+            f"{own},{tables.SOLID},{number(layer)},{number(size)},{number(size * tables.SMALLER)},",
+            ",4,1,",
+            ",".join(number(value) for value in settings) + ";",
+        ]
+        return [self.record(style.kind, look, layer, rows)]
+
+    def measured(self, shape, kind, points, settings):
+        """What a dimension says, as what's before the number, that, and what's after it.
+
+        If the number is what the program would work out, it can, and else it's told not to.
+        """
+        a, b = points[:2]
+        value = math.dist(a, b) / self.size
+        if kind == dimensions.DIAMETER:
+            value *= 2
+        elif kind == dimensions.ANGLE:
+            value = math.degrees(_sweep(*points[:4]))
+        said = shape.text
+        for places in range(5):
+            text = f"{value:.{places}f}"
+            text = text.rstrip("0").rstrip(".") if places else text
+            text = text.replace(".", ",")
+            before, found, after = said.partition(text)
+            if found and math.isclose(
+                raw.number(text.replace(",", ".")), value, rel_tol=1e-9, abs_tol=0.5 * 10**-places
+            ):
+                if not (before[-1:] + after[:1]).strip("0123456789,.") and (before[-1:] + after[:1]).strip():
+                    continue  # as it's only part of the number
+                if places < 2 and abs(value - round(value, 2)) > 0.005:
+                    continue
+                settings[0] = places
+                return before, text, after
+        settings[1] = 0
+        return "", said, ""
+
+
+def _sweep(corner, start, end, on):
+    """The angle from one side to the other, past a point."""
+    start, end, on = (math.atan2(y - corner[1], x - corner[0]) for x, y in (start, end, on))
+    turn = (end - start) % math.tau
+    return turn if (on - start) % math.tau <= turn else math.tau - turn
+
+
+def _way(shape):
+    return f",{tables.WAY},2,1,{1 if shape.end >= shape.start else -1};"
+
+
+def _ends(piece):
+    """Where part of an edge starts and ends."""
+    if isinstance(piece, Line):
+        return piece.points[0][:2], (piece.points[0] if piece.closed else piece.points[-1])[:2]
+    if isinstance(piece, Bezier):
+        return piece.points[0][:2], piece.points[-1][:2]
+    points = curves.flatten(piece, math.inf)
+    return points[0][:2], points[-1][:2]
+
+
+def _as_bezier(shape):
+    """Part of an ellipse as Bézier curves, which are too short for anybody to see the difference."""
+    turn = shape.end - shape.start
+    steps = max(1, math.ceil(abs(turn) / (math.pi / 8)))
+    step = turn / steps
+    reach = 4 / 3 * math.tan(step / 4)
+    points = [(math.cos(shape.start), math.sin(shape.start))]
+    for place in range(steps):
+        a, b = shape.start + step * place, shape.start + step * (place + 1)
+        points += [
+            (math.cos(a) - reach * math.sin(a), math.sin(a) + reach * math.cos(a)),
+            (math.cos(b) + reach * math.sin(b), math.sin(b) - reach * math.cos(b)),
+            (math.cos(b), math.sin(b)),
+        ]
+    place = Place.at(shape.centre[:2], shape.radii, shape.angle)
+    return Bezier([place.point(point) for point in points], shape.pen)
+
+
+def _all(item):
+    yield item
+    for child in item.children:
+        yield from _all(child)
+
+
+def _flat(row):
+    """The fields of a row of a table, with the program's line ends if it has several parts."""
+    head, rest = row[:2], row[2:]
+    if len(rest) == 19:
+        return LINE_END.join((",".join(head) + ",", ",".join(rest[:9]) + ",", ",".join(rest[9:])))
+    return f"{','.join(head)},{LINE_END}{','.join(rest)}"
+
+
+def _section(name, rows):
+    text = "".join(f"{row};{LINE_END}" for row in rows)
+    return Section(name, f"={name}=;{LINE_END}{text}=END=;{LINE_END * 2}")
+
+
+def _records(name, records):
+    return Section(name, f"={name}=;{LINE_END}", records, f"|END|{LINE_END},999;{LINE_END}=END=;{LINE_END * 2}")

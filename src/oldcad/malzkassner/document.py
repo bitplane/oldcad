@@ -97,6 +97,11 @@ def colour(text):
     return tuple(round(255 * min(1, max(0, number(part)))) for part in parts)
 
 
+def colour_of(rgb):
+    """The field for a red, green and blue from 0 to 255."""
+    return "/".join(written(round(part / 255, 5)) for part in rgb)
+
+
 def letters(text):
     """What a text in quotes says."""
     if len(text) < 2 or text[0] != '"' or text[-1] != '"':

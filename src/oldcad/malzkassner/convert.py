@@ -54,6 +54,8 @@ KINDS = {
     "GeoCircle": "guide circle",
     "GeoElli": "guide ellipse",
 }
+# The marks that only help to draw, with the name that each has in the file and how many points.
+GUIDES = {"guide line": ("GeoLine", 2), "guide circle": ("GeoCircle", 2), "guide ellipse": ("GeoElli", 3)}
 SYMBOL, COPY, DIMENSION = "symbol", "copy", "dimension"
 WHITE = (255, 255, 255)
 MOST_SYMBOLS = 5000  # with all the ways that they can look
@@ -285,7 +287,7 @@ class _Converter:
         points = [point for point, _ in itertools.groupby(parts.points)]
         if len(points) < 3:
             return _seen([Line(points, look.pen)], look)
-        return _seen([Bezier(_spline(points), look.pen, degree=4)], look)
+        return _seen([Bezier(spline(points), look.pen, degree=4)], look)
 
     def make_curve(self, parts, look):
         return _seen([_path(contour, look.pen, False) for contour in _contours(parts)], look)
@@ -448,7 +450,7 @@ def _wedge(curve):
     return Outline([curve, Line([ends[-1], curve.centre, ends[0]], curve.pen)], curve.pen, closed=True)
 
 
-def _spline(points):
+def spline(points):
     """The curve that the program draws through points, as Bézier curves with five points each.
 
     Through any three points in a row there's a curve of two cubics that's straight at its ends. Between two points
