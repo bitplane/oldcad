@@ -32,7 +32,7 @@ Restart Windows after Setup. Open **Terrain 98** in Program Manager or run `C:\T
 2. In **Modify Current Point Coordinates**, fill the first X, Y, Z and Comment fields with `100`, `200`, `10`, and `Toe`. Click **Add** (`Alt+A`) to commit that row and start another.
 3. Enter `140`, `200`, `22`, `Crest`. Click **Add** and enter `150`, `230`, `18`, `Shoulder`. Click **OK** to finish. In this dialog the default button can remain **Add**, so use the actual **OK** button or tab to it and press **Space**. If an extra row appears, select it and use **Delete**.
 4. Pan the plan to the feature if it falls near the edge, or use a wider plan scale to locate it. Step through its records with `Ctrl+N` or `Ctrl+B`. The status readout for the third point is X 150, Y 230, Elev 18 and station approximately 71.6.
-5. **File → Save As** takes a short DOS-style name such as `RIDGE.TER`. Keep its matching `RIDGE.TLT` with it. Reopen the TER with **File → Open**.
+5. **File → Save As** takes a short DOS-style name such as `RIDGE.TER`. Keep its matching `RIDGE.TLT` with it. The X and Y values in the TER are relative to the `offset=X,Y` line of the TLT, so with large coordinates a TER on its own is in the wrong place. Reopen the TER with **File → Open**.
 
 To sketch with a mouse, use **Draw** in the New Feature dialog. Click in the plan for each vertex, then switch back to **Select** when the feature is complete. **Insert Points with mouse** adds vertices to the current feature. **Edit Points with mouse** adjusts existing vertices. **Snap to point** and **Snap to grid** can be configured independently in Plan Options. The `+` beside grid snap controls spacing and origin. The regular display grid has its own settings. Terrain Help's **Tracing with the Mouse** topic covers tracing existing features and entering elevations during mouse work.
 
@@ -61,7 +61,7 @@ In **Select with mouse** mode click near a point or segment. The current feature
 | **Shape** | Change the shape of the selected features through the shape dialog. |
 | **Intersect with Current Feature** | Insert vertices in other features where they cross the current feature. With only the current feature selected, Terrain considers displayed features. With additional selections, it limits the operation to them. |
 | **Modify Current Point → Coords / Add Comment / Labels / Symbols** | Edit exact coordinates, the point comment, its label formatting, or its symbol. |
-| **Edit Labels with Mouse / Add Labels with Mouse** | Move and edit existing annotation, or place annotation. A floating label has its own position. A point comment moves with its vertex. |
+| **Edit Labels with Mouse / Add Labels with Mouse** | Move and edit existing annotation, or place annotation. A floating label has its own position. A point comment moves with its vertex. It holds at most 25 characters, and longer text in an imported ASCII file is cut. |
 | **Copy to Clipboard → Active Window Graphics** | Copy a graphic of the active drawable window for pasting into a Windows application. Help also describes copying selected features as Terrain ASCII with the export group enabled. |
 
 For contour/elevation labels, feature names, slope, station, azimuth and point numbers, use the label list accessible from **View → Active Window (Plan) Options → Labels +**. Help describes formatting in paper units, placement along a line or at a point, angle offsets, optional connector lines, and keeping text upright. **View → Default Font** changes the general font used by the windows.

@@ -8,6 +8,13 @@ from oldcad.tigercad import tables
 
 COLOUR = Colour(tables.PALETTE.index(tables.MEASURES), tables.MEASURES)
 KINDS = "linear", "radius", "diameter", "angle"
+ROUND = "centre", "towards", "", ""
+ROLES = {
+    "linear": ("first", "second", "line", "way"),
+    "radius": ROUND,
+    "diameter": ROUND,
+    "angle": ("corner", "", "start", "end"),
+}
 
 
 @dataclass(frozen=True)

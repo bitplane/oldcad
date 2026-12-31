@@ -260,14 +260,14 @@ def test_dimensions():
     assert text.position == near((4.475, 5.15), abs=1e-3)
 
 
-def test_a_dimension_whose_points_mean_something_else():
-    """RiscCAD has the text's place first, so its dimensions stay as the lines and texts that they were drawn with."""
+def test_a_dimension_with_its_points_in_another_order():
+    """RiscCAD has the text's place first."""
     after, notes = written(oldcad.read(DATA / "risccad-8" / "dim,020"))
-    assert "A dimension became lines and text" in notes
-    records = list(flat(after.records))
-    assert raw.DIMENSION not in [record.kind for record in records]
-    level = [record.points(38, 2) for record in records if record.kind == raw.LINE]
-    assert any(line == [near((40, 245)), near((80, 245))] for line in level), level
+    assert "A dimension became lines and text" not in notes
+    [item] = [item for item in autosketch2.read(after.to_bytes()).objects if isinstance(item.shapes[0], Dimension)]
+    assert item.shapes[0].text == "40"
+    assert item.shapes[0].points[:2] == [near((40, 225)), near((80, 225))]
+    assert [near((40, 245)), near((80, 245))] in [line.points for line in item.drawn if isinstance(line, Line)]
 
 
 def test_colours_on_white_paper():

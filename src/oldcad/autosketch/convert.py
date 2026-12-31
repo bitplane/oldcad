@@ -347,8 +347,12 @@ class _Converter:
         rest = [rest[0] * size if item.kind == raw.ROUND else rest[0]] if rest else []
         radius = rest[0] if item.kind == raw.ROUND else 0
         words = "" if text == "<>" else text
-        made.shapes = [Dimension(dimensions.KINDS[kind], points, radius, words, pen, style)]
         made.drawn = dimensions.drawn(kind, points, rest, style, pen)
+        roles = dimensions.ROLES[kind]
+        if "way" in roles:
+            length = math.dist(*points[:2]) or 1
+            points.append((points[0][0] + length * math.cos(rest[0]), points[0][1] + length * math.sin(rest[0])))
+        made.shapes = [Dimension(dimensions.KINDS[kind], points, radius, words, pen, style, roles=roles)]
         made.worked_out = True
 
 

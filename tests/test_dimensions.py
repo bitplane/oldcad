@@ -1,0 +1,232 @@
+"""What a dimension measures in a DXF file is the number that the program itself shows for it."""
+
+import itertools
+import math
+import re
+from dataclasses import replace
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+import oldcad
+from oldcad import curves, dxf
+from oldcad.drawing import UNITS
+from oldcad.dxf.dimensions import ANGULAR, THREE_POINT, measure_of
+from oldcad.shapes import Dimension, Place, Reference, Text
+
+DATA = Path(__file__).parent / "data"
+FOLDERS = sorted(folder.name for folder in DATA.iterdir() if folder.is_dir())
+PICTURES = (".bmp", ".gif", ".jpg", ".md", ".png")
+
+# Kinds that stay as lines and text in a DXF file, and why. A new kind only belongs here if it has a reason.
+LINES = {
+    "angular dimension": "Claris CAD only keeps the lines that it was drawn with, which are cut short",
+    "arc length": "DXF has none",
+    "length": "it's along an arc, and DXF has none",
+    "datum": "it's TurboCAD's word for an ordinate",
+    "oblique": "nothing here writes the slope of the lines that go up to it",
+    "ordinate": "the points that these programs keep haven't been matched to DXF's",
+    "coordinate": "it's a place and not a length",
+    **dict.fromkeys(("balloon", "bubble", "centre", "label", "leader", "pointer"), "it only has a text"),
+}
+# Drawings where a number isn't what's between the points, and why.
+HALVED = "the program shows half of a length in feet at this scale"
+AT_LEAST = "the program never shows less than 0.1"
+OTHERS = {
+    "DIMS/MC010037.XXX": "it shows the limits of a tolerance",
+    "decimal-ft-1-1-2in.mdft": HALVED,
+    "decimal-ft-10x.mdft": AT_LEAST,
+    "decimal-ft-4x.mdft": AT_LEAST,
+    "decimal-ft-half.mdft": HALVED,
+    "dim-ang.tcw": "it goes more than half way round two lines",
+    "dim-hor-limits-flx21.flx": "it shows the limits of a tolerance",
+    "dim-hor-limits.flx": "it shows the limits of a tolerance",
+    "dim-metric-comma.jcd": "the program's metres aren't quite 100 of its centimetres",
+    "dim-metric-point.jcd": "the program's metres aren't quite 100 of its centimetres",
+    "dim-rad.tcw": "it goes more than half way round two lines",
+    "dim-set.tcw": "every setting was changed, and one is a factor that the length is multiplied by",
+    "dim-slope-fixed-20deg.drg": "the file says 19.9 degrees, and the text is for 20",
+    "dim-style-manual-75,020": "75 was typed by hand",
+    "units_arc,de9": "one was made in millimetres, and the drawing was changed to inches later",
+}
+
+NUMBER = re.compile(
+    r"(\d+/\d+|(?:\d+\.?\d*|\.\d+)(?:\s+\d+/\d+)?)\s*(mm\b|cm\b|dm\b|m\b|ft\b|in\b|['\"]|)", re.IGNORECASE
+)
+SIZES = {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "in": 25.4, '"': 25.4, "ft": 304.8, "'": 304.8}
+
+
+def walk(items):
+    for item in items:
+        yield item
+        yield from walk(item.children)
+
+
+def dimensions(drawing):
+    """Each dimension, and the text that's drawn for it."""
+    symbols = {symbol.id: symbol for symbol in drawing.symbols}
+    for item in walk([*drawing.objects, *drawing.symbols]):
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                drawn = list(item.drawn or ())
+                for part in drawn[:]:
+                    if isinstance(part, Reference) and part.target in symbols:
+                        drawn += [found for child in walk(symbols[part.target].children) for found in child.picture]
+                texts = [part.text for part in drawn if isinstance(part, Text)]
+                yield shape, " ".join(texts) or shape.text
+
+
+def number(text):
+    """A number like 1, .5, 2.50, 3/4 or 1 1/2, and how much it can be off by from rounding."""
+    parts = text.split()
+    size = float(sum(Fraction(part.rstrip(".")) for part in parts))
+    if "/" in parts[-1]:
+        return size, 0.5 / int(parts[-1].split("/")[1])
+    return size, 0.5 * 10.0 ** -len(parts[0].partition(".")[2])
+
+
+def shown(text, unit):
+    """The lengths that a text can stand for in a drawing's unit, each with its rounding, or none if it has no number."""
+    found = list(NUMBER.finditer(re.sub(r"(\d),(\d)", r"\1.\2", text)))
+    if not found:
+        return []
+    size, off = number(found[0][1])
+    name = found[0][2].lower()
+    one = UNITS.get(unit, 0)
+    if not one:
+        return [(size, off)]  # as its unit is only a word
+    if not name:
+        return [(size * other / one, off * other / one) for other in {one, *SIZES.values()}]
+    size, off = size * SIZES[name], off * SIZES[name]
+    for before, after in itertools.pairwise(found):
+        # Feet and then inches, or metres and then centimetres.
+        between = before.string[before.end() : after.start()]
+        if between.strip(" -") or not after[2] or SIZES[after[2].lower()] >= SIZES[before[2].lower()]:
+            break
+        more, off = (part * SIZES[after[2].lower()] for part in number(after[1]))
+        size += more
+    return [(size / one, off / one)]
+
+
+def degrees(text):
+    """The angles that a text can stand for, which is only one."""
+    found = re.search(r"(\d+\.?\d*)(?:°\s*(\d+)'\s*(\d+)\")?", text)
+    if not found:
+        return []
+    size, off = number(found[1])
+    return [(size + int(found[2] or 0) / 60 + int(found[3] or 0) / 3600, off)]
+
+
+def wrong(shape, text, unit):
+    """What's wrong with what a dimension measures, if anything is."""
+    measure = measure_of(shape)
+    if not measure:
+        numbers = shown(text, unit)
+        return f"{text} isn't measured" if numbers and numbers[0][0] and shape.kind not in LINES else ""
+    angle = measure.type in (ANGULAR, THREE_POINT)
+    value = math.degrees(measure.value) if angle else measure.value
+    numbers = degrees(text) if angle else shown(text, unit)
+    if not numbers or any(abs(value - size) <= off * 1.001 + 1e-5 * value for size, off in numbers):
+        return ""
+    return f"{text} is measured as {value}"
+
+
+def read(path):
+    """A drawing, or nothing if it isn't one or it's DXF, which says itself what its dimensions measure."""
+    if path.suffix.lower() in PICTURES or not path.is_file():
+        return None
+    data = path.read_bytes()
+    readers = oldcad.identify(data)
+    if len(readers) != 1 or readers == [dxf]:
+        return None
+    try:
+        return oldcad.read(data)
+    except oldcad.FormatError:
+        return None
+
+
+def named(name):
+    folder, name = name.split("/", 1)
+    [path] = (DATA / folder).glob(f"**/{name}")
+    return read(path)
+
+
+@pytest.mark.parametrize("folder", FOLDERS)
+def test_a_dimension_measures_what_it_shows(folder):
+    found = []
+    for path in sorted((DATA / folder).rglob("*")):
+        if not (drawing := read(path)):
+            continue
+        problems = [
+            f"{path.relative_to(DATA)}, {shape.kind}: {problem}"
+            for shape, text in dimensions(drawing)
+            if (problem := wrong(shape, text, drawing.unit))
+        ]
+        if not {path.name, f"{path.parent.name}/{path.name}"} & {*OTHERS}:
+            found += problems
+        elif not problems:
+            found.append(f"{path.relative_to(DATA)} doesn't have to be in OTHERS")
+    assert not found, "\n".join(found)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "autosketch/dim-angular.skf",
+        "claris-cad/dim-vert.cad.bin",
+        "deltacad/DIMANGLE.DC",
+        "deltacad/DIMPOLAR.DC",
+        "justcad/dim-rotated30.jcd",
+        "micro-cadam/DIMS/MC010041.XXX",
+        "risccad-8/coach,020",
+        "tigercad/dim-angle-45-other-side.tgc",
+        "visual-cadd/MILLDIAL.VCD",
+    ],
+)
+def test_the_file_says_so_too(name):
+    before = named(name)
+    after = dxf.read(dxf.write(before)[0])
+    found = [(shape, text) for shape, text in dimensions(after) if measure_of(shape)]
+    assert len(found) == sum(measure_of(shape) is not None for shape, _ in dimensions(before)) > 0
+    assert not [problem for shape, text in found if (problem := wrong(shape, text, before.unit))]
+
+
+def test_roles_hold_when_it_is_moved():
+    place = Place.at((100, 50), (2, 2), 0.7)
+    checked = 0
+    names = "deltacad/DIMANGLE.DC", "tigercad/dim-radius.tgc", "visual-cadd/DIMSLANT.VCD", "justcad/dim-rotated30.jcd"
+    for name in names:
+        for shape, _ in dimensions(named(name)):
+            if not shape.roles or shape.kind in ("horizontal", "vertical"):
+                continue  # the kind of those is the way that they go
+            before, after = measure_of(shape), measure_of(curves.moved(shape, place, 0.01))
+            size = 1 if before.type in (ANGULAR, THREE_POINT) else 2
+            assert (after.type, after.value) == (before.type, pytest.approx(size * before.value))
+            checked += 1
+    assert checked == 4
+
+
+def test_points_in_any_order():
+    points = [(5, 9), (0, 0), (8, 6)]
+    made = Dimension("horizontal", points, roles=("line", "first", "second"))
+    assert measure_of(made).points == {13: (0, 0), 14: (8, 6), 10: (5, 9)}
+    assert measure_of(made).value == 8
+    assert measure_of(replace(made, kind="linear")).value == 10
+    assert measure_of(Dimension("linear", [*points, (0, 3)], roles=(*made.roles, "way"))).value == pytest.approx(6)
+    # Roles that aren't for these points are no use.
+    assert measure_of(replace(made, points=points[:2])) is None
+    assert measure_of(replace(made, roles=("line", "first", ""))) is None
+
+
+def test_circles():
+    towards = Dimension("diameter", [(1, 1), (1, 9)], 2, roles=("centre", "towards"))
+    assert measure_of(towards).points == {10: pytest.approx((1, -1)), 15: pytest.approx((1, 3))}
+    assert measure_of(replace(towards, kind="radius")).points == {10: (1, 1), 15: pytest.approx((1, 3))}
+
+
+@pytest.mark.parametrize(("on", "angle"), [((3, 1), 30), ((-1, 3), 150), ((-3, -1), 30), ((1, -3), 150)])
+def test_an_angle_between_lines_is_the_one_with_the_arc(on, angle):
+    sides = [(1, 0), (4, 0), (math.cos(math.pi / 6), 0.5), (4 * math.cos(math.pi / 6), 2), on]
+    made = Dimension("angle", sides, roles=("first", "first end", "second", "second end", "line"))
+    assert math.degrees(measure_of(made).value) == pytest.approx(angle)

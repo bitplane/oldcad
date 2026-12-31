@@ -373,18 +373,38 @@ class _Converter:
         points = [line_ends(lines[sort])[0] for sort in (2, 3) if sort in lines]
         if len(points) < 2:
             points = [line_ends(lines[sort])[end] for sort, end in ((1, 0), (6, 1)) if sort in lines]
-        radius = 0
+        roles, radius = (), 0
         if arcs:
-            points.insert(0, arcs[0].centre)
-            radius = arcs[0].radius
+            centre, radius = arcs[0].centre, arcs[0].radius
+            if kind == "angle":
+                # A line can start at the corner, and then only its other end says which way it goes.
+                ends = [line_ends(lines[sort]) for sort in (2, 3) if sort in lines]
+                if len(ends) == 2:
+                    points = [far if math.dist(near, centre) < 1e-6 * radius else near for near, far in ends]
+                roles = "corner", "first", "second", "line"
+            points.insert(0, centre)
         elif kind == "radius" and points:
-            value = self.value(element)
-            radius = value if value else 0
+            # The line goes on from the circle to the text.
+            radius = self.value(element) or 0
+            roles = "centre", "towards", ""
+        elif kind == "diameter" and len(points) == 2:
+            # It starts on the circle, and goes on in the same way.
+            radius = (self.value(element) or 0) / 2
+            if radius and (length := math.dist(*points)):
+                points.append(tuple(a + (b - a) * radius / length for a, b in zip(*points, strict=True)))
+                roles = "edge", "", "centre", ""
+        elif len(points) == 2:
+            roles = "first", "second", "line"
+            if 1 in lines:
+                # It isn't level or upright if it was turned after it was made.
+                points += line_ends(lines[1])
+                roles = "first", "second", "line", "line end", ""
         if texts:
             points.append(texts[0].position)
+        roles = roles[: len(points)]
         text = " ".join(" ".join(text.text for text in texts).split())
         pen = replace(items[0].shapes[0].pen) if items and hasattr(items[0].shapes[0], "pen") else Pen()
-        return Dimension(kind, points, radius, text, pen, style=element.sort)
+        return Dimension(kind, points, radius, text, pen, style=element.sort, roles=roles)
 
     def value(self, element):
         numbers = element.listed()
