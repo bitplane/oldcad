@@ -76,6 +76,7 @@ SAMPLES = {
     "risccad": "risccad-8",
     "tigercad": "tigercad",
     "versacadmac": "versacad-mac",
+    "visualcadd": "visual-cadd",
     "xcad": "xcad",
 }
 

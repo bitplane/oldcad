@@ -22,6 +22,7 @@ from oldcad import (
     svg,
     tigercad,
     versacadmac,
+    visualcadd,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -45,6 +46,7 @@ FORMATS = (
     magnificad,
     versacadmac,
     jwcad,
+    visualcadd,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
