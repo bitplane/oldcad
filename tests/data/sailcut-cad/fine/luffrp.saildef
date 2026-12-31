@@ -1,0 +1,57 @@
+<!DOCTYPE Sailcut>
+<CSailDoc>
+ <CSailDef name="saildef">
+  <enumSailCut value="CROSS" name="sailCut"/>
+  <enumSailType value="MAINSAIL" name="sailType"/>
+  <real value="4000" name="LOA"/>
+  <real value="3000" name="foreI"/>
+  <real value="1000" name="foreJ"/>
+  <real value="1000" name="tackX"/>
+  <real value="500" name="tackY"/>
+  <real value="2000" name="luffL"/>
+  <real value="0" name="rake"/>
+  <real value="90" name="gaffDeg"/>
+  <real value="500" name="gaffL"/>
+  <real value="2000" name="footL"/>
+  <real value="2500" name="leechL"/>
+  <real value="100" name="luffR"/>
+  <real value="0" name="gaffR"/>
+  <real value="0" name="leechR"/>
+  <real value="0" name="footR"/>
+  <int value="30" name="luffRP"/>
+  <int value="50" name="gaffRP"/>
+  <int value="50" name="leechRP"/>
+  <int value="50" name="footRP"/>
+  <real value="500" name="clothW"/>
+  <real value="10" name="seamW"/>
+  <real value="20" name="leechHemW"/>
+  <real value="10" name="hemsW"/>
+  <real value="0" name="twistDeg"/>
+  <real value="0" name="sheetDeg"/>
+  <CSailMould name="mould">
+   <int value="50" name="vertpos"/>
+   <vector size="3" name="profile">
+    <CProfile name="0">
+     <real value="0" name="depth"/>
+     <real value="0" name="kleech"/>
+     <real value="0" name="kluff"/>
+    </CProfile>
+    <CProfile name="1">
+     <real value="0" name="depth"/>
+     <real value="0" name="kleech"/>
+     <real value="0" name="kluff"/>
+    </CProfile>
+    <CProfile name="2">
+     <real value="0" name="depth"/>
+     <real value="0" name="kleech"/>
+     <real value="0" name="kluff"/>
+    </CProfile>
+   </vector>
+  </CSailMould>
+  <string value="Base" name="sailID"/>
+  <int value="3" name="nbSections"/>
+  <int value="3" name="nbGores"/>
+  <int value="1" name="nbLuffGores"/>
+  <int value="168" name="dihedralDeg"/>
+ </CSailDef>
+</CSailDoc>
