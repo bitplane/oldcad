@@ -76,11 +76,15 @@ Prepick objects before a geometric transformation. Choose **Self** or **Copy**, 
 
 Use **Arrange → Group** to make a selection act as one object. **Ungroup** returns its elements to individual selection. **Move to front** and **Move to back** reorder an object within its own layer. A diagonal stipple sometimes spreads across the drawing field after opening or leaving a hatched project. Start the program again to get the white background back.
 
+The unregistered program stops at 100 elements. A copy that would pass the limit shows a message for each element it can't make, so you may have to click **OK** many times.
+
 ### Attributes and layers
 
 Open **View → Color Palette** for the current drawing colour. Open **View → Hatch Palette** for the current fill. The latter shows a blank swatch, a solid swatch and patterned swatches. Set line style and width in the **Lines** menu. Newly drawn outlines pick up colour, line style, weight and active layer. To apply a hatch, choose its swatch, select **Set Hatch** from the attributes row, then click the boundary of a supported outline such as a rectangle or closed polyline. **Set Color**, **Set Line Style**, **Set Line Weight** and **Set Layer** similarly apply the current value. **Set All** applies them together with the current fill. Text and symbols have fewer applicable attributes than outlines.
 
 **Arrange → Layers…** shows a numbered list. **Add** opens empty entry fields. Enter an unused layer number and a name, press Return in the name field to add the row, then click the row and **OK** to activate it. The new layer’s number and name should appear at the bottom of the project window. Choose **Show** or **Hide** for the selected layer, or **Delete** to remove it. Use **Set Layer** or the Layer field in **Element Information…** to move existing geometry to a different layer. Save before deleting layers.
+
+**Save before using Element Information on a line.** Changing a line's X position there can crash the Amiga (Software Failure 8100 0005). Move lines with the **Move** tool instead.
 
 **Arrange → Element Information…** shows the type, layer, X/Y and applicable line type, line weight, colour and fill fields. Change X/Y to position the entity. Depending on type the requester also shows line length and angle, polygon side count, circle radius, ellipse X/Y radii, arc radius and angles, text/font controls, group member count, or symbol file and placement factors. Stippled fields are unavailable. Select a single object for straightforward editing. **Previous** and **Next** step through several selected objects.
 

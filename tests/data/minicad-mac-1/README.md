@@ -43,6 +43,16 @@ Saved, the Mac shut down and restarted, each opened again (`pictures/NAME.png`).
 | classes | the plate of the guide (4" x 2" box, 1" circle, horizontal dimension, text), units mm, scale 1:2, the box assigned to a new class PARTS, PARTS set Invisible (so the box does not show) |
 | sweep | rectangle X 0..1, Y 0..2 swept (no dialog, full turn about its left edge); saved in Top view. `pictures/sweep-front.png` = Front view before saving (a circle of 1" radius) |
 
+## Colours (31 Dec 2026)
+Imported as text with File > Import > Text and saved by the program.
+
+| file | contents |
+|---|---|
+| colours | fill colours red and green (front, back), pen colours blue and yellow: rectangles with fill patterns 2, 1 and 5 (the last with pen pattern 1), an oval with fill pattern 13, and a line |
+| colours-export.txt | File > Export > Text of the same |
+
+`pictures/millwheel-with-line.png` is millwheel with a line from (0,0) to (2'-6",1'-8") added to the file by oldcad, as the program shows it.
+
 ## The mill water wheel of the film (31 Dec 2026)
 Made at scale 1/2" = 1', units feet and inches, saved, the program quit and started again, and opened (`pictures/millwheel.png`: it opens turned and rendered, as saved).
 

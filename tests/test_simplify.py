@@ -268,6 +268,17 @@ def test_areas_with_holes():
     assert len(joined.boundaries) == 1
 
 
+def test_an_area_with_a_hole_and_too_many_corners():
+    corners = [(50 * math.cos(angle / 50 * math.pi), 50 * math.sin(angle / 50 * math.pi)) for angle in range(100)]
+    area = Area([corners, Arc((0, 0), 9, 0, math.tau, PEN)], Fill(Colour(rgb=RED)), PEN)
+    found, notes, _ = cut(replace(SOME, holes=True, points=20), area)
+    areas = [shape for shape in found if isinstance(shape, Area)]
+    assert len(areas) > 1
+    assert all(len(edge) < 20 and not one.pen for one in areas for edge in one.boundaries)
+    assert any(isinstance(shape, Arc) for shape in found)
+    assert "An area with too many corners was cut up" in notes
+
+
 def test_slanted_text():
     text = Text((0, 0), "abc", "", 2, 1, slant=0.2)
     (found,), notes, _ = cut(SOME, text)

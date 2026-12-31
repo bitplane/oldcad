@@ -17,7 +17,7 @@ VERSION = 2151
 LAYERS = 256  # that the program always writes
 SYMBOL_NAME = 12  # letters
 SCREEN = 600, 360  # pixels to fit the drawing in when it opens
-SPACING = 0.0635  # of a line style, if it doesn't have dashes to say
+PAGE = 0.27  # metres across on paper, for a drawing that doesn't say what scale it's at
 # What the program starts with. The sixth and seventh are the decimals and the unit.
 CHOICES = (2, 0, 1, 7, 6, 2, 1, 1, 0, 3, 1, 1, 1, 10, 1, 1, 1, 0, 0, 0, 0, 0, 1, 255, 0, 2, 2, 1, 1, 3, 2, 0, 0)
 SWITCHES = bytes((0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1))
@@ -57,6 +57,9 @@ LIMITS = Limits(
     own_colours=False,
     layers=LAYERS,
     layer_name=12,
+    points=200,  # it counts them in a byte
+    bare=False,
+    spacing=True,
     text=255,
     letters="cp437",
     aligns=("left",),
@@ -83,15 +86,18 @@ def write(original):
             same = [item.id for item in original.everything() if were.get(item.id) == item]
     new = simplify(original, LIMITS, same=same)
     document = Document(source.version, banner=source.banner) if same else Document(VERSION, banner=True)
-    document.records = _settings(new, source if same else None)
+    left, bottom, right, top = _around(new)
+    usual = max(right - left, top - bottom) / PAGE or 1
+    steps = {number: (layer.scale or usual) * tables.STEP / 1000 for number, layer in new.layers.items()}
+    document.records = _settings(new, source if same else None, min(steps.values()))
     numbers = {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}
     for symbol in new.symbols:
-        records = [record for item in symbol.children for record in _records(item, same, numbers)]
+        records = [record for item in symbol.children for record in _records(item, same, numbers, steps)]
         name = symbol.name.encode("cp437", "replace")[:SYMBOL_NAME]
         document.records.append(Record(raw.SYMBOL, struct.pack("<HB", len(records), len(name)) + name))
         document.records += records
     for item in new.objects:
-        document.records += _records(item, same, numbers)
+        document.records += _records(item, same, numbers, steps)
     return document.to_bytes(), new.notes
 
 
@@ -99,7 +105,7 @@ def _reals(*values):
     return b"".join(map(pack_real, values))
 
 
-def _settings(new, source):
+def _settings(new, source, step):
     layers = []
     for number in range(1, LAYERS + 1):
         layer = new.layers.get(number) or drawing.Layer(number, new.layers[min(new.layers)].colour)
@@ -116,7 +122,7 @@ def _settings(new, source):
     margin = 4 / scale
     window = left - margin, bottom - margin, VERSION, scale, grid, grid, grid / 4, grid / 4
     text = 40 * grid / 200
-    sizes = 1, 0, 1.57, grid, grid, grid / 4, grid / 4, text, 1.2, text / 2, text / 2, text / 10, 1.5708, 1
+    sizes = 1, 0, 1.57, grid, grid, grid / 4, grid / 4, text, 1.2, step, step, step / 5, 1.5708, 1
     unit = next((number for number, (name, _, _) in tables.UNITS.items() if name == new.unit), 2)
     choices = [*CHOICES[:6], unit, *CHOICES[7:]]
     return [
@@ -158,15 +164,20 @@ def _around(new):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def _records(item, same, numbers):
+def _records(item, same, numbers, steps):
     if item.id in same and isinstance(item.source, Record):
         return [item.source]
     layer = item.layer if item.layer is not None else 1
-    return [record for shape in item.shapes for record in _shape(shape, layer, numbers)]
+    return [
+        record
+        for shape in item.shapes
+        for record in _shape(shape, layer, numbers, steps.get(layer, min(steps.values())))
+    ]
 
 
-def _look(layer, pen=None, fill=None):
-    look = Look(layer=layer, width=tables.NO_LINE, spacing=SPACING)
+def _look(layer, step, pen=None, fill=None):
+    """`step` is how long the size that dashes and hatches start as is in the drawing."""
+    look = Look(layer=layer, spacing=step)
     if pen:
         look.width = tables.WEIGHTS.index(pen.weight) if pen.weight in tables.WEIGHTS else 2
         named = {name: number for number, name in tables.STYLE_NAMES.items()}
@@ -174,7 +185,10 @@ def _look(layer, pen=None, fill=None):
         if any(pen.dashes):
             look.style, look.spacing = _style(pen.dashes)
     if fill:
-        look.fill = next(number for known, number in FILLS if known == replace(fill, colour=known.colour))
+        plain = fill.spaced(1)
+        known, look.fill = next(pair for pair in FILLS if pair[0].spaced(1) == replace(plain, colour=pair[0].colour))
+        if fill.spacing and not (pen and any(pen.dashes)):
+            look.spacing = step * fill.spacing / known.spacing
     return look
 
 
@@ -187,7 +201,7 @@ def _style(dashes):
     raise FormatError("DraftChoice has no line style like that")
 
 
-def _shape(shape, layer, numbers):
+def _shape(shape, layer, numbers, step):
     """The records for a shape that's been cut down to the ones that there are."""
     pen, fill = getattr(shape, "pen", None), None
     outline, closed = shape, True
@@ -196,7 +210,7 @@ def _shape(shape, layer, numbers):
         outline = shape.boundaries[0]
         if isinstance(outline, list):
             outline = Line(outline, pen, closed)
-    look = _look(layer, pen, fill)
+    look = _look(layer, step, pen, fill)
 
     def record(kind, *values, after=b""):
         head = struct.pack("<HBBBBH", look.style, look.width, look.font, look.fill, 0, look.layer)
@@ -205,13 +219,11 @@ def _shape(shape, layer, numbers):
     if isinstance(outline, Text):
         return record(raw.TEXT, *_text(outline, look), after=_letters(outline.text)) if outline.text.strip() else []
     if isinstance(outline, Reference):
-        look.width = 0
         place = outline.place
         across, up = place.scale
         values = *place.origin[:2], across, -up if place.mirrored else up, place.angle, 0
         return record(raw.USE, *values, after=struct.pack("<H", numbers[outline.target]))
     if isinstance(outline, Marker):
-        look.width = 0
         return [found for point in outline.points for found in record(raw.MARK, *point)]
     if isinstance(outline, (Arc, Ellipse)):
         return _round(outline, record)
