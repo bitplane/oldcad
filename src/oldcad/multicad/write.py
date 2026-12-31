@@ -267,13 +267,13 @@ class _Items:
         if isinstance(shape, Line):
             if len(shape.points) == 2:
                 self.add(raw.LINE, [*self.at(shape.points[0]), *self.at(shape.points[1])], look)
-            elif plain and shape.closed and _is_box(shape.points):
+            elif plain and shape.closed and parts.is_box(shape.points):
                 self.box(shape.points, _hollow(look[1]))
             else:
                 points = [*shape.points, shape.points[0]] if shape.closed else shape.points
                 self.add(raw.POLYLINE, [value for point in points for value in self.at(point)], [*look, 0])
             return
-        shape = _straight(shape)
+        shape = parts.untilted(shape)
         if shape is None or isinstance(shape, Ellipse) and shape.angle:
             self.new.note("A curve became short lines", self.paper.dot / 4)
             for points in curves.strokes(shape, self.paper.dot / 4):
@@ -320,7 +320,7 @@ class _Items:
         around = pen and (_ink(pen.colour) == colour and pen.weight == 1 and not any(pen.dots) and not shape.open)
         look = interior, colour, style, int(bool(around)), mode, 0
         edge = shape.boundaries[0]
-        edge = edge if isinstance(edge, list) else _straight(edge)
+        edge = edge if isinstance(edge, list) else parts.untilted(edge)
         whole = not isinstance(edge, list) and abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
         if not isinstance(edge, list) and (not whole or isinstance(edge, Ellipse) and edge.angle):
             self.new.note("A curve became short lines", self.paper.dot / 4)
@@ -328,7 +328,7 @@ class _Items:
             edge = edge[:-1] if math.dist(edge[0], edge[-1]) < 1e-9 else edge
         if not isinstance(edge, list):
             self.round(edge, look)
-        elif _is_box(edge):
+        elif parts.is_box(edge):
             self.box(edge, look)
         else:
             for points in geometry.cut_up(edge, MOST_POINTS) if len(edge) > MOST_POINTS else [edge]:
@@ -388,28 +388,6 @@ def _ink(colour):
 def _hollow(colour):
     """The look of an area that's only a line round what's behind it."""
     return tables.HOLLOW, colour, 1, 1, SEE_THROUGH, 0
-
-
-def _is_box(points):
-    """Whether some corners are of an upright rectangle."""
-    if len(points) != 4:
-        return False
-    a, b, c, d = points
-    if a[0] == b[0]:
-        b, d = d, b
-    return a[1] == b[1] and b[0] == c[0] and c[1] == d[1] and d[0] == a[0] and a[0] != b[0] and a[1] != d[1]
-
-
-def _straight(shape):
-    """An ellipse that's turned by quarters, without that."""
-    if not isinstance(shape, Ellipse) or not shape.angle:
-        return shape
-    quarters = shape.angle / (math.pi / 2)
-    if abs(quarters - round(quarters)) > 1e-9:
-        return shape
-    turn = round(quarters) * math.pi / 2
-    radii = shape.radii[::-1] if round(quarters) % 2 else shape.radii
-    return replace(shape, radii=radii, angle=0, start=shape.start + turn, end=shape.end + turn)
 
 
 def _degrees(angle):
