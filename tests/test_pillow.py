@@ -68,6 +68,7 @@ SAMPLES = {
     "dxf": "qcad-1",
     "felixcad": "felixcad",
     "gem": "easy-draw-atari",
+    "homeplan": "home-plan-pro",
     "justcad": "justcad",
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",

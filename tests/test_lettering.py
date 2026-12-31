@@ -65,3 +65,15 @@ def test_strokes_from_dots():
         [(3, 3), (3, 4)],
         [(4, 0), (4, 0)],
     ]
+
+
+def test_a_thick_letter_is_an_outline():
+    """It'd look like a ladder with a line between every two dots."""
+    assert sorted(lettering.strokes_of_dots([0b11] * 4, 2)) == [
+        [(0, 0), (0, 3)],
+        [(0, 0), (1, 0)],
+        [(0, 3), (1, 3)],
+        [(1, 0), (1, 3)],
+    ]
+    # Every dot is still there.
+    assert [(1, 1), (1, 1)] in lettering.strokes_of_dots([0b111] * 3, 3)
