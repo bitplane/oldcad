@@ -502,6 +502,8 @@ class _Simplifier:
             across = pen.width * (real * size if pen.on_paper else 1)
             edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
             thin = kinds.Pen(colour=pen.colour)
+            if any(pen.dashes) or any(pen.dots):
+                self.note("A wide line lost its dashes")
             for edge in filter(None, edges):
                 if pen.filled:
                     yield from self.area(
