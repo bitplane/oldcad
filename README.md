@@ -16,6 +16,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
+| MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 

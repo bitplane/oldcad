@@ -10,6 +10,7 @@ from oldcad import (
     dxf,
     felixcad,
     macdraft,
+    magnificad,
     microcadam,
     minicad,
     powercadd,
@@ -33,6 +34,7 @@ FORMATS = (
     risccad,
     microcadam,
     drafix,
+    magnificad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
