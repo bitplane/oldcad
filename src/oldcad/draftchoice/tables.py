@@ -100,9 +100,8 @@ DOTS = {
 DOTS = {number: tuple(bytes.fromhex(rows)) for number, rows in DOTS.items()}
 
 HATCH_SOLID = 66
-SPACING = (
-    25.4 / 16
-)  # millimetres on paper between the lines of a hatch on the screen. Plots have them twice as far apart
+STEP = 25.4 / 8  # millimetres on paper that the size of dashes and hatches starts as
+SPACING = STEP / 2  # between the lines of a hatch on the screen. Plots have them twice as far apart
 _LEVEL, _UP, _RISING, _FALLING = 0, math.pi / 2, math.pi / 4, -math.pi / 4
 
 

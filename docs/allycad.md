@@ -1244,8 +1244,8 @@ A point is `[x,y]`, `[#]` ends a list of points, `!` accepts what the program pr
 | `NEWLAYER "name"` | Make a layer current, creating it. **Run:** works. |
 | `SHOWLAYER "Walls,ELEC"` | Show these layers. |
 | `EDITLAY` | Layer Control box. |
-| `SETLAYERDEF name V K P L W X Y` | Set up a layer: visible, locked, pen, line type, width (unused), magnification (X counts). |
-| `SETLAYERDEFINDEX index name V K L P W X Y` | The same by position; note L before P here. |
+| `SETLAYERDEF name V K L P W X Y` | Set up a layer: visible, locked, line type, pen, width (unused), magnification (X counts). |
+| `SETLAYERDEFINDEX index name V K L P W X Y` | The same by position. |
 | `LAYNAME "B" "name"` | Name layer B. |
 | `LOCKLAYER "name" 1/0` | Lock or unlock a layer. |
 | `ALLLAYER "Y/N"` | "N": operations reach all unlocked layers; "Y": only the current one. |

@@ -53,7 +53,7 @@ compares what it reads with the numbers here. The layout is in `../../notes/form
 | EL0.DWG | Ellipse, centre (0,0), radii 2 and 1, axis at 0 degrees |  | png | yes |
 | EL30.DWG | Ellipse, ratio 2, axis at 30 degrees, through (2,0): radii 2.6458 and 1.3229 | EL0; slope (and with it size) | png | yes |
 | EARC.DWG | Elliptical arc, centre (0,0), radii 2 and 1, from (2,0) to (0,1) | EL0; arc | png | yes |
-| ERARC.DWG | Elliptical arc at 30 degrees: centre (1,1), radii 1.3229 and 0.6614, from (1.866,0.5) to (1.367,1.636) |  | png | yes |
+| ERARC.DWG | Elliptical arc at 30 degrees: centre (1,1), radii 1.3229 and 0.6614, from (2,1) to (1,1.734). The file has its ends as (1.866,0.5) and (1.367,1.636), before the turn |  | png | yes |
 | SPL0.DWG | Spline through (-2,0), (-1,1), (1,-1), (2,0); end directions 45 and 45 degrees |  | png | yes |
 | SPL7.DWG | Spline through (-3,0), (-2,1), (-1,-1), (0,0.5), (1,-0.5), (2,1), (3,0); end directions 45 and -45 |  | png | yes |
 | SPLSL.DWG | SPL7 with ENDPOINT SLOPE 90 at the first point | SPL7; start direction | png | yes |

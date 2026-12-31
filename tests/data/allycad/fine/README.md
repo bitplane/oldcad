@@ -54,7 +54,7 @@ Good to know:
 | layer-walls | line on layer WALLS | `line`: layer | picture | yes |
 | layer-renamed | line on layer WALLS, renamed DOORS | `layer-walls`: layer name | picture | yes |
 | layer-locked | line on layer WALLS | `layer-walls`: layer locked | picture | yes |
-| layer-pen-type | line on layer WALLS | `layer-walls`: layer pen 8, line type 2 (SETLAYERDEF) | picture | yes |
+| layer-pen-type | line on layer WALLS | `layer-walls`: layer line type 8, pen 2 (SETLAYERDEF) | picture | yes |
 | layer-magnified | line on layer WALLS | `layer-walls`: layer magnification 0.5 | picture | yes |
 | layer-three | one line each on layers 0, WALLS, NOTES |  | picture | yes |
 | layer-current-0 | line on layer WALLS | `layer-walls`: the current layer is 0 again | picture | yes |

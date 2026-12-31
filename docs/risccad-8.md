@@ -284,7 +284,7 @@ Adjust or Menu on the Construction icon opens the toolbox; Menu on a tool in it 
 | Stretch | two corners of a box, a reference point, a destination: nodes inside the box move, so joined lines stay joined. Objects in groups only if *Utilities > Stretch groups* is ticked |
 | Break | cuts a line, circle or arc at a picked point (a circle becomes an arc with a 1° gap). *Points only* just places a point. Not in groups |
 | Trim | changes the length of a line, the size of a circle or arc, by a set value (negative shortens) or dynamically; then accept or reject. Not in groups |
-| Fillet | line/line, line/circle (line first), circle/circle; pick both, move to the wanted fillet, click. *Trim lines* and *Full circle* switches |
+| Fillet | line/line, line/circle (line first), circle/circle; pick both, move to the wanted fillet, click. *Trim lines* and *Full circle* switches. On RISC OS 4.02 a fillet between two lines draws no arc, and with *Trim lines* on, both lines run off to the corner of the paper. Leave the corner open and draw a quarter circle with the Arc tool instead |
 | Chamfer | pick each line at the end to be chamfered, then the position. *Trim lines* switch |
 | Join | pick two lines at the ends that are to meet. Not in groups |
 
