@@ -41,7 +41,7 @@ class Limits:
     letters: str = "ascii"  # which ones it has
     aligns: tuple = ("left", "centre", "right")
     length_of: object = None  # a function that says how long a text is, in widths
-    line_spacing: float = 0  # in heights, if a text can have several lines
+    line_spacing: float | bool = 0  # in heights, if a text can have several lines, or True if it can be anything
     points: int = 65535  # in one line
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
@@ -127,6 +127,8 @@ class _Simplifier:
                 self.new.symbols.append(symbol)
                 continue
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            if len(found) == 1 and found[0].id == symbol.id and found[0].children:
+                found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:
@@ -523,7 +525,9 @@ class _Simplifier:
             # The letters of the format have other widths.
             longest = max((limits.length_of(self.letters(line)) for line in lines), default=0)
             shape = replace(shape, width=shape.length / (longest or 1))
-        together = limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        together = limits.line_spacing is True or (
+            limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        )
         if len(lines) > 1 and together and shape.align in limits.aligns and max(map(len, lines)) <= limits.text:
             return [*found, replace(shape, text="\n".join(map(self.letters, lines)))]
         if len(lines) > 1:

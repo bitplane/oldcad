@@ -5,6 +5,7 @@ from pathlib import Path
 from oldcad import (
     allycad,
     clariscad,
+    deltacad,
     drafix,
     draftchoice,
     dxf,
@@ -27,6 +28,7 @@ FORMATS = (
     draftchoice,
     minicad,
     clariscad,
+    deltacad,
     powercadd,
     macdraft,
     allycad,
