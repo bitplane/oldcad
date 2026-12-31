@@ -196,6 +196,14 @@ def test_areas_with_holes():
     assert len(joined.boundaries) == 1
 
 
+def test_slanted_text():
+    text = Text((0, 0), "abc", "", 2, 1, slant=0.2)
+    (found,), notes, _ = cut(SOME, text)
+    assert (found.slant, len(notes)) == (0, 1)
+    (found,), notes, _ = cut(replace(SOME, slants=True), text)
+    assert (found.slant, notes) == (0.2, [])
+
+
 def test_fills_that_a_format_keeps():
     square = [(0, 0), (9, 0), (9, 9), (0, 9)]
     lines = Fill(Colour(by="layer"), lines=((0.5, 2),))

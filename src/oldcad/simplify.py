@@ -48,6 +48,7 @@ class Limits:
     keeps_fill: object = None  # the same for a fill
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     holes: bool = False  # an area can have several edges
+    slants: bool = False  # text can lean over
 
 
 def simplify(original, limits, tolerance=None, same=(), facing=None):
@@ -368,9 +369,10 @@ class _Simplifier:
         if shape.along:
             self.note("Text along a curve became single letters")
             return parts.text_along(shape, self.tolerance)
-        if shape.slant or shape.mirrored:
+        slant = shape.slant if limits.slants else 0
+        if slant != shape.slant or shape.mirrored:
             self.note("A text lost its slant, or was the wrong way round")
-            shape = replace(shape, slant=0, mirrored=False)
+            shape = replace(shape, slant=slant, mirrored=False)
         found = []
         lines = shape.text.splitlines()
         if shape.length and limits.length_of:
