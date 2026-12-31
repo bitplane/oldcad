@@ -77,6 +77,7 @@ A drawing has six layers. Nothing can be drawn until a layer is active.
    active.
 
 **Save every layer as well as the drawing.** The `.ZNG` file holds only the names of the layer files, not the shapes.
+If a layer has not been saved yet when you press `s`, the program asks for its `.BID` name first.
 
 ## The tools
 
@@ -114,9 +115,10 @@ reads `0.00 X 0.00`), and click once more. The **right button throws an unfinish
 Then:
 
 - **Move:** press the **right** button on the selection. A dotted outline now follows the mouse; let go of the button,
-  move, and **click the left button** to put it down.
+  move, and **click the right button** to put it down. If that does nothing, try the left button.
 - **Copy:** press `Insert` or click tool 11. A copy appears at once, 1 cm to the right and 1 cm down with the standard
   settings, and the copy is now the selection. Move it as above.
+  If *Objekte kopieren* is set to more than 01, it first asks how often: the set number, 1 x, or **Abbruch** (cancel).
 - **Delete:** press `Delete` or click tool 12. The program does **not** ask first.
 - **Deselect:** click on an empty spot.
 
@@ -141,7 +143,8 @@ these commands, but `*`, `(`, `)` and `+` did nothing under EmuTOS, with a US or
 
 Choose the **A** tool, move the pointer into the drawing area, type the text, press `Return`, move the text into place
 and click. While the text tool is chosen, letter keys go into the text; choose another tool before using key commands.
-Type at a moderate speed.
+Type slowly: the whole line is redrawn after every key, and keys typed meanwhile are lost, more of them the longer the
+line is. The font draws nothing for ä ö ü Ä Ö Ü, though the file keeps them.
 
 **Textattribute** (`t`): **Höhe** (height, mm; starts at 2.0), **Neigung** (slant, degrees), **Winkel** (angle of the
 line of text, degrees), **Stärke** (stroke thickness, pixels). **Winkel** is chosen when the window opens, so click the box
@@ -163,7 +166,7 @@ text settings. **OK** closes.
 
 | Key | Menu (*Datei*) | Does |
 |---|---|---|
-| `z` | Zeichnung .. laden | load a drawing |
+| `z` | Zeichnung .. laden | load a drawing (under a US EmuTOS press `y`) |
 | `s` | Zeichnung .. speichern | save the drawing |
 | `g` | Bildebene / Symboldatei .. laden | load a layer or symbol file: then click the button it goes into |
 | `j` | .. speichern | save a layer or symbol file: then click its button |

@@ -54,8 +54,8 @@ To get it back, start the program, press **Alt+L**, press Escape, type `FIRST.MD
 | Ctrl+T | Text | See [Text](#text). |
 | Ctrl+B | Box (rectangle) | Width, height, bottom left corner, repeat grid. |
 | Ctrl+P | Polygon | No dialog. Click each corner; the right button closes and fills it. |
-| Ctrl+I | Ellipse | Horizontal and vertical radius, begin and end angle, centre, repeat grid. |
-| Ctrl+O | Elliptical arc | As the ellipse, with angles. |
+| Ctrl+I | Ellipse | Horizontal and vertical radius, centre, repeat grid. The begin and end angles in the dialog are ignored. |
+| Ctrl+O | Elliptical arc | As the ellipse, drawn anticlockwise from the begin angle to the end angle. |
 | Ctrl+N | Polyline | Click the points; the right button ends. |
 
 - A box with no width or height typed is stored but cannot be seen.
@@ -112,7 +112,7 @@ The rest of this section is:
 
 ## Blocks (BLOCK)
 
-Press **F1**, then hold the left button and drag a box; what is marked turns black.
+Press **F1**, then hold the left button and drag a box from its top left corner to its bottom right (dragging upward marks nothing); what is marked turns black.
 
 | Key | Action |
 |---|---|
@@ -126,7 +126,7 @@ Press **F1**, then hold the left button and drag a box; what is marked turns bla
 | Shift+F8 | The same for the whole drawing; it changes the stored sizes. |
 | F9 | **Change level** of the clipboard's contents. |
 
-F5 to F9 change the clipboard, so paste afterwards to see the result. By angle, bit image text, rectangles and ellipses are left out of the rotated copy. Mirroring a circle stored as an arc from 0 to 360 degrees can make it vanish; use 0 to 359.9.
+F5 to F9 change the clipboard, so paste afterwards to see the result. By angle, bit image text, rectangles and ellipses are left out of the rotated copy, according to the manual. In 1.30 a rectangle turned by 45 degrees stayed in, but upright. Mirroring a circle stored as an arc from 0 to 360 degrees can make it vanish; use 0 to 359.9.
 
 With the start setting **Cut Refer.: Block** (see Preferences) a mouse-pasted copy hangs from the pointer by the top left corner of the marked box; **Origin** uses the drawing's origin.
 
@@ -174,7 +174,7 @@ Symbols have a fixed size and at scale 1 are far too big for an A4 sheet in inch
 
 ## Layers (LAY)
 
-**Ctrl+X** opens "Levels": 16 levels with a **Display** column (which are visible), editable names (4 is "Text", 16 "Guides") and a **Draw** column (the one new objects go on). Buttons: **User** (your previous display choice), **All** (show the levels in use), **Refresh** (close and redraw), **Ok** (close without redraw), **Cancel**. **Ctrl+V** shows all levels and **Ctrl+W** hides all.
+**Ctrl+X** opens "Levels": 16 levels with a **Display** column (which are visible), editable names (4 is "Text", 16 "Guides") and a **Draw** column (the one new objects go on). Buttons: **User** (your previous display choice), **All** (show the levels in use), **Refresh** (close and redraw), **Ok** (close without redraw), **Cancel**. **Ctrl+V** shows all levels and **Ctrl+W** hides all. A level you hide in **Display** is shown again after the drawing is saved and loaded.
 
 ## Views (LOOK and keys)
 
@@ -199,7 +199,7 @@ A drawing may open at a different magnification from the one you saved it at. If
 | `DRGS\NAME.MDF` | Drawing: the program's own binary format. |
 | `INFFILES\NAME.INF` | Settings saved with each drawing under the same name (746 bytes), read back when it is loaded. |
 | `INFFILES\MULTICAD.INF` | Your default settings, written by Preferences > Save. |
-| `*.BLK` | A saved block: the objects only, without a drawing header. |
+| `*.BLK` | A saved block: the objects only, without a drawing header, with positions measured from the top left corner of the marked box. |
 | `CADJA\*.ASC` | CADja ASCII drawings. |
 | `LIBS\` | The symbol libraries (`ARCH`, `MECH`, `ELEC`, each `.LIB` and `.LIX`). |
 | `FONTS\` | Vector fonts. |
