@@ -461,7 +461,10 @@ class Maker:
                 continue
             part = self.object(child, None)
             solids = []
-            for shape in part.shapes:
+            # What's on the ends of a line doesn't get any depth, and nor does anything that isn't an outline.
+            for shape in part.shapes[:1] if child.kind == raw.LINE else part.shapes:
+                if isinstance(shape, (Marker, Reference, Table, Text)):
+                    continue
                 pen, fill = self.pen(child), self.fill(child)
                 if isinstance(shape, Area):
                     outline = shape.boundaries[0]

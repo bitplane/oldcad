@@ -9,6 +9,7 @@ import pytest
 from oldcad import curves, solids
 from oldcad.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.errors import FormatError
+from oldcad.extent import around
 from oldcad.shapes import (
     Arc,
     Area,
@@ -348,6 +349,15 @@ def test_windows_on_the_same_objects():
     assert item.shapes[0].points == [(50, 0), (55, 0)]
 
 
+def test_a_stretched_copy_of_a_symbol_comes_apart_if_it_has_to():
+    symbol = Object(50, "symbol", shapes=[Line([(0, 0), (1, 1)], PEN)])
+    for size, kept in (((2, 2), True), ((2, -2), True), ((2, 3), False)):
+        copy = Reference("S", Place.at((5, 5), size), 50)
+        assert isinstance(cut(SOME, copy, symbols=[symbol])[0][0], Reference)
+        (shape,), _, _ = cut(replace(SOME, even=True), copy, symbols=[symbol])
+        assert isinstance(shape, Reference) == kept
+
+
 def test_a_copy_of_a_symbol_keeps_its_colour():
     symbol = Object(5, "symbol", name="A", children=[Object(6, "line", 1, shapes=[Line([(0, 0), (1, 1)], PEN)])])
     (copy,), _, _ = cut(SOME, Reference("A", Place(), 5, Colour(rgb=BLUE)), symbols=[symbol])
@@ -413,3 +423,43 @@ def test_copies_that_a_format_can_not_have():
     assert [type(shape) for shape in found] == [Reference, Line]
     assert found[1].points == [(5, 5), (23, 23)]
     assert "A copy of a symbol became loose shapes" in notes
+
+
+def test_groups_stay_for_a_format_that_has_them():
+    dot = Object(3, "dot", shapes=[Arc((1, 1), 1, 0, 1, PEN)])
+    group = Object(1, "group", 1, children=[Object(2, "line", shapes=[Line([(0, 0), (1, 2)], PEN)]), dot])
+    drawing = Drawing("", [group], "mm", layers={1: Layer(1, Colour(rgb=RED))})
+    new = simplify(drawing, replace(SOME, groups=True))
+    assert [len(item.children) for item in new.objects] == [2]
+    assert not new.notes
+    assert "came apart" in str(simplify(drawing, SOME).notes[0])
+
+
+def test_layers_can_start_from_0_and_never_share_a_number():
+    lines = [Object(number, "line", number, shapes=[Line([(0, 0), (1, 2)], PEN)]) for number in (2, 40, 50)]
+    drawing = Drawing("", lines, "mm", layers={number: Layer(number, Colour(rgb=RED)) for number in range(1, 99)})
+    new = simplify(drawing, replace(SOME, layers=3, first_layer=0))
+    assert [item.layer for item in new.objects] == [2, 0, 1]
+    assert [item.layer for item in simplify(drawing, replace(SOME, layers=3)).objects] == [2, 1, 3]
+
+
+def test_curves_are_as_fine_as_the_sheet_that_they_are_on():
+    drawing = Drawing(
+        "",
+        [Object(1, "arc", 1, 1, shapes=[Arc((0, 0), 1e6, 0, math.pi, PEN)])],
+        "mm",
+        sheet=Sheet("", (420, 297), "mm"),
+        layers={1: Layer(1, Colour(rgb=RED))},
+        views={1: View(scale=1e4)},
+    )
+    new = simplify(drawing, replace(FEW, points=9999))
+    assert len(new.objects[0].shapes[0].points) > 50
+
+
+def test_how_big_a_drawing_is():
+    line = Line([(0, 0), (2, 1)], PEN)
+    items = [Object(number, "line", shapes=[line]) for number in range(3)]
+    assert around(Drawing("", items, "in")) == (0, 0, 50.8, 25.4)
+    far = Object(9, "line", shapes=[Line([(1e6, 0), (1e6, 1)], PEN)])
+    assert around(Drawing("", [*items, far], "in")) == (0, 0, 50.8, 25.4)
+    assert around(Drawing("", [], "in")) == (0, 0, 0, 0)

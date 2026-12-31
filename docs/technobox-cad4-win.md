@@ -352,9 +352,11 @@ From the top:
 As supplied, this draws 45° hatching. An outline with a gap gives a wrong result or none.
 
 Double click the button for `Schraffur`: `Schraffurmuster` (pattern) `Einfache Schraffur` (single),
-`Kreuzschraffur` (cross), `Mit einer Farbe füllen` (colour fill), `Mit einer Bitmap füllen` (bitmap fill);
+or `Kreuzschraffur` (cross);
 for each set of lines `Winkel` (angle), `Abstand` (spacing), `Stift` (pen) and `Art` (line type), and for the
-second set an `Offset`.
+second set an `Offset`. The settings belong to the open drawing, but only the drawn strokes are saved, so
+another drawing starts with the supplied ones again. Mark the outline first: with nothing marked you get
+`Es sind keine Elemente markiert!`.
 
 ## Dimensions (toolbox `Bemaßung`)
 
@@ -423,8 +425,8 @@ colour), and `Hintergrundbitmap`: load a bitmap as a backdrop, with its position
 switch (see Marking); `Fangradius` (catch radius).
 
 **Linienart... (`Linienparameter`).** For each of the eight pens a width and, by sliders, an RGB colour. For each
-line type A–F a pattern as a list of lengths in 1/100 mm (or 1/1000 inch): `500;200;100;200;0` means 5 mm
-drawn, 2 mm gap, 1 mm drawn, 2 mm gap, repeat; 0 ends the list; at most 16 values. The pen and line
+line type A–F a pattern as a list of lengths in 1/100 mm (or 1/1000 inch): `500,200,100,200,0` means 5 mm
+drawn, 2 mm gap, 1 mm drawn, 2 mm gap, repeat; 0 ends the list; at most 16 values. The changed table is saved with the drawing. The pen and line
 type selected when you close the box become current.
 
 **Raster... (`Raster`).** `Linealraster` (ruler grid) or `2D-Punktraster` (dot grid, selected as supplied),

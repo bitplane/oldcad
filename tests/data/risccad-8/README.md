@@ -66,3 +66,10 @@ track line y 150. Dimensions and notes layer (red): text "PRAIRIE LINE" 10mm; di
 
 ## coachwin,020
 The window symbol saved with Shift-F3 from the clipboard: a group of two rectangles (8 lines) and a sash bar, reference point bottom left.
+
+## plots.json
+
+What the program drew for our own files, from its DXF drivers. All in millimetres.
+- `dimensions`: 210 dimensions, pointers and bubbles. Each has the object as it's stored, in hex, and then its lines (two points), circles (centre and radius) and texts (place, height, letters, angle), from the DXF driver.
+- `letters`: some texts with every letter from 32 to 255, as they're stored, and their lines from the "Exploded DXF" driver.
+- `symbols`: the lines and circles of two drawings in `fine/`, from the "Exploded DXF" driver, which leaves out the filled boxes.

@@ -15,6 +15,7 @@ from oldcad.facing import has_depth, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
+PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
 
@@ -33,6 +34,7 @@ class Limits:
     paper: tuple | None = None  # the colour of its paper, if it's always the same
     own_colours: bool = True  # that aren't the layer's
     layers: int = 256
+    first_layer: int = 1  # the number of the first of them
     layer_name: int = 255  # letters, or 0 if layers don't have names
     hides_layers: bool = True  # a layer can be hidden
     text: int = 255  # letters
@@ -50,10 +52,12 @@ class Limits:
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
+    even: bool = False  # a copy of a symbol can't be stretched more one way than the other
     bare: bool = True  # an area can be without a line round it
     spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
     several: bool = False  # an object can have more than one shape
+    groups: bool = False  # an object can have others in it
     furthest: float = math.inf  # that a number can be from 0
     keeps: object = None  # a function that says if a shape can stay as it is, for a format with some odd ones
     keeps_fill: object = None  # the same for a fill
@@ -99,6 +103,10 @@ class _Simplifier:
         self.new.unit = self.limits.unit or self.old.unit
         self.across = self.extent()
         self.tolerance = self.tolerance or self.across / FINENESS or 1e-6
+        known = self.old.views or any(layer.scale for layer in self.old.layers.values())
+        known = known or any(found.scale for found in self.seen)
+        # A drawing that doesn't say what scale it's at is taken to fit on a page.
+        self.paper = 1 if known else max(1, self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE)
         self.layers()
         for symbol in self.old.symbols:
             if symbol.id in self.same:
@@ -133,21 +141,26 @@ class _Simplifier:
         return drawing.UNITS.get(self.old.unit, 1) / drawing.UNITS[self.limits.unit]
 
     def extent(self):
-        """Roughly how big the drawing is, in its own unit."""
+        """Roughly how big the drawing is, in the new unit."""
         points = []
         for found in self.seen:
-            shape = found.shape
-            if isinstance(shape, SOLIDS):
-                shape = kinds.Marker("", mesh(shape, math.inf).points)
-            box = _corners(shape)
-            points += [found.place.point(point) for point in box] if found.place else box
+            size = self.zoom(found.view)
+            points += [tuple(value * size for value in point) for point in _placed_corners(found)]
         points = [point[:2] for point in points if all(map(math.isfinite, point))]
         if not points:
             return 0
         xs, ys = zip(*points, strict=True)
         # A stray point doesn't make the rest any coarser.
         xs, ys = (sorted(values)[len(values) // 20 : len(values) - len(values) // 20] for values in (xs, ys))
-        return max(xs[-1] - xs[0], ys[-1] - ys[0]) * self.size
+        return max(xs[-1] - xs[0], ys[-1] - ys[0])
+
+    def zoom(self, view):
+        """How long something in a view that's 1 long gets."""
+        view = self.old.views.get(view)
+        if not view or not self.old.sheet or self.facing or self.heights:
+            return self.size
+        to = drawing.UNITS[self.limits.unit] if self.limits.unit else drawing.UNITS[self.old.sheet.unit]
+        return drawing.UNITS.get(view.unit or self.old.unit, 1) / view.scale / to
 
     def layers(self):
         limits = self.limits
@@ -155,17 +168,18 @@ class _Simplifier:
             self.note("Nobody knows what unit it's in, so it's taken to be millimetres")
         used = {found.layer for found in self.old.walk(hidden=True)}
         kept = {number: layer for number, layer in self.old.layers.items() if number in used or not self.old.objects}
+        first, last = limits.first_layer, limits.first_layer + limits.layers - 1
         names = set()
         for number, layer in self.old.layers.items():
             # The ones with nothing on them only stay if there's room.
-            if number not in kept and max(self.old.layers) > limits.layers:
+            if number not in kept and max(self.old.layers) > last:
                 continue
             if len(self.new.layers) >= limits.layers:
                 self.note(f"{limits.program} only has {limits.layers} layers, so some were put together")
-                self.numbers[number, None] = limits.layers
+                self.numbers[number, None] = last
                 continue
-            new = number if 1 <= number <= limits.layers and not self.numbers else len(self.new.layers) + 1
-            new = number if max(self.old.layers) <= limits.layers and min(self.old.layers) >= 1 else new
+            free = next(place for place in range(first, last + 1) if place not in self.new.layers)
+            new = number if first <= number <= last and number not in self.new.layers else free
             self.numbers[number, None] = new
             if layer.name and not limits.layer_name:
                 self.note(f"{limits.program} doesn't have names for layers")
@@ -178,7 +192,7 @@ class _Simplifier:
                 visible=layer.visible or not limits.hides_layers,
             )
         if not self.new.layers:
-            self.new.layers[1] = drawing.Layer(1, self.clearest())
+            self.new.layers[first] = drawing.Layer(first, self.clearest())
         scales = {layer.scale for number, layer in kept.items() if layer.scale}
         if len(scales) > 1:
             self.note("Its layers have different scales, and everything is at its real size now")
@@ -243,7 +257,9 @@ class _Simplifier:
         if self.new.layers[plain].colour.rgb == near.rgb:
             return plain
         if (layer, near.number) not in self.numbers:
-            free = next((n for n in range(1, self.limits.layers + 1) if n not in self.new.layers), None)
+            first = self.limits.first_layer
+            numbers = range(first, first + self.limits.layers)
+            free = next((number for number in numbers if number not in self.new.layers), None)
             if free is None:
                 self.note("There's no layer left for some of the colours")
                 return plain
@@ -313,8 +329,13 @@ class _Simplifier:
             on = together[0].layer
             together = [replace(part, layer=None if part.layer == on else part.layer) for part in together]
             found.append(drawing.Object(item.id, item.kind, on, shapes=together))
-        for child in item.children:
-            found += self.inside(child, place, layer, in_symbol, view, scale)
+        inner = [part for child in item.children for part in self.inside(child, place, layer, in_symbol, view, scale)]
+        if self.limits.groups and inner:
+            for part in found:
+                part.id = self.number()
+            on = self.numbers.get((layer, None))
+            return [drawing.Object(item.id, item.kind, on, name=item.name, children=found + inner)]
+        found += inner
         if item.children and not in_symbol and not copied:
             self.note("A group or part came apart")
         return found
@@ -327,19 +348,23 @@ class _Simplifier:
         """How long a millimetre on the paper is, in the old unit."""
         found = self.old.layers.get(layer)
         view = self.old.views.get(view)
-        scale = scale or found and found.scale or view and view.scale or 1
+        scale = scale or found and found.scale or view and view.scale or self.paper
         return scale / drawing.UNITS.get(view and view.unit or self.old.unit, 1)
 
     def best(self, item):
         """What an object is if the format has that, or what the program drew for it."""
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
         for shape in item.shapes:
-            missing = isinstance(shape, kinds.Reference) and shape.target not in self.known
+            missing = isinstance(shape, kinds.Reference) and shape.target not in self.known and not self.built_in(shape)
             if isinstance(shape, odd) and not self.has(shape) or missing:
                 if isinstance(shape, kinds.Dimension):
                     self.note("A dimension became lines and text")
                 return item.picture
         return item.shapes if item.picture else []
+
+    def built_in(self, shape):
+        """Whether a reference is to a symbol that the format always has."""
+        return shape.target is None and bool(self.limits.keeps and self.limits.keeps(shape))
 
     def has(self, shape):
         """Whether the format has shapes like this one."""
@@ -391,12 +416,18 @@ class _Simplifier:
     def reference(self, shape, place, layer, view, in_symbol):
         where = shape.place.inside(place)
         target = self.known.get(shape.target)
+        if self.built_in(shape):
+            yield replace(shape, place=where)
+            return
         if target is None:
             self.note("A symbol that isn't in the file was left out")
             return
         colours = self.colours_in(target)
         kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
-        if kept and shape.target in self.symbols and where.flat and where.square and not self.turn:
+        # Something that's level can be higher up, if there are heights.
+        flat = where.flat or self.heights and where.level and not any(where.z[:2]) and where.z[2] > 0
+        fits = where.even if self.limits.even else where.square
+        if kept and shape.target in self.symbols and flat and fits and not self.turn:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
@@ -415,7 +446,7 @@ class _Simplifier:
         self.note("A copy of a symbol became loose shapes")
         self.deep += 1
         if self.deep < drawing.DEEPEST:
-            for item in self.inside(target, where, layer, in_symbol, view, copied=True):
+            for item in _every(self.inside(target, where, layer, in_symbol, view, copied=True)):
                 yield from (
                     replace(part, layer=item.layer if part.layer is None else part.layer) for part in item.shapes
                 )
@@ -481,7 +512,7 @@ class _Simplifier:
             self.note("A text with several lines became several texts")
         for number, line in enumerate(lines):
             line = self.letters(line)
-            down = number * shape.line_spacing * shape.height
+            down = number * shape.line_spacing * shape.height * (-1 if shape.mirrored else 1)
             along = 0
             if shape.align not in limits.aligns:
                 along = limits.length_of(line) * shape.width * (-0.5 if shape.align == "centre" else -1)
@@ -599,6 +630,9 @@ class _Simplifier:
             spacing = DOT * dot / (0.5 if fill.shade else fill.cover or 1)
             lines = geometry.hatch_lines(edges, spacing, 0, geometry.MOST_CORNERS)
             pen = pen or thin
+            if self.limits.wide_pens and spacing == DOT * dot:
+                # Lines this thick don't have gaps between them.
+                thin = replace(thin, width=DOT, on_paper=True)
         if lines:
             self.note("A filled area became lines")
         for points in lines:
@@ -715,7 +749,7 @@ class _Simplifier:
         if free:
             style = tuple(length / millimetre for length in dashes)
         elif style and limits.styles is not None:
-            style = _nearest_style(dashes, limits.styles)
+            style = nearest_style(dashes, limits.styles)
         if not free and style != dashes and any(dashes):
             short = _best_size(dashes, style) if style else 0
             exact = style and len(style) == len(dashes)
@@ -746,7 +780,7 @@ class _Simplifier:
         if not dots:
             size = DOT * (1 if pen.on_paper else self.dot_size())
             dots = tuple(length / size for length in dashes)
-        near = _nearest_style(dots, self.limits.styles, sized=True)
+        near = nearest_style(dots, self.limits.styles, sized=True)
         if near != dots:
             self.note("A line has the nearest style there is")
         return near
@@ -754,7 +788,7 @@ class _Simplifier:
     def dot_size(self):
         """How long a millimetre on paper is in the new unit, for a drawing that's all at one scale."""
         scales = [layer.scale for layer in self.old.layers.values() if layer.scale]
-        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / 270
+        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE
         return (scales[0] if scales else max(1, paper)) / drawing.UNITS.get(self.new.unit, 1)
 
     def fill(self, fill):
@@ -802,6 +836,22 @@ class _Simplifier:
             for shape in item.shapes:
                 if any(abs(value) > self.limits.furthest for point in _corners(shape) for value in point[:2]):
                     raise drawing.FormatError(f"Something is too far away for {self.limits.program}")
+
+
+def _placed_corners(found):
+    """The corners of a shape where it's seen."""
+    shape = found.shape
+    if isinstance(shape, SOLIDS):
+        shape = kinds.Marker("", mesh(shape, math.inf).points)
+    points = _corners(shape)
+    return [found.place.point(point) for point in points] if found.place else points
+
+
+def _every(objects):
+    """The objects, and all that are in them."""
+    for item in objects:
+        yield item
+        yield from _every(item.children)
 
 
 def _corners(shape):
@@ -897,7 +947,8 @@ def _best_size(dashes, style):
     return sum(dashes) / sum(style) * (len(style) / len(dashes) if len(dashes) > len(style) else 1)
 
 
-def _nearest_style(dashes, styles, sized=False):
+def nearest_style(dashes, styles, sized=False):
+    """The style that looks most like some dashes, where their size can matter too."""
     whole = sum(dashes)
 
     def apart(style):

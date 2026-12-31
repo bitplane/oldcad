@@ -1,0 +1,57 @@
+"""Lettering that's made of lines, for the programs whose letters we know."""
+
+import math
+from dataclasses import dataclass
+
+from oldcad.shapes import Lines, Text
+
+
+@dataclass(frozen=True)
+class Lettering:
+    """Letters on a grid, from the left end of the line that they stand on."""
+
+    letters: dict  # the lines in each one, as lists of points
+    height: float  # of a capital, in steps of the grid
+    width: float  # of a letter
+    step: float  # from the start of a letter to the start of the next
+    under: float  # how far down a line under them is
+    over: float  # how much longer that is than they are
+
+
+KNOWN = {}  # by the name of the font
+
+
+def lines(text: Text):
+    """What a text looks like in a font that's in `KNOWN`."""
+    font = KNOWN[text.font]
+    rows = text.text.splitlines()
+    longest = max((len(row) * font.step - font.step + font.width for row in rows), default=0)
+    wide = text.length / longest if text.length and longest else text.width / font.width
+    tall = text.height / font.height
+    cos, sin, lean = math.cos(text.angle), math.sin(text.angle), math.tan(text.slant)
+    found = []
+    for number, row in enumerate(rows):
+        length = len(row) * font.step - font.step + font.width
+        start = {"left": 0, "centre": -length / 2, "right": -length}[text.align]
+        strokes = [
+            [(x + place * font.step, y, lean) for x, y in stroke]
+            for place, letter in enumerate(row)
+            for stroke in font.letters.get(letter, ())
+        ]
+        if text.underlined:
+            strokes.append([(0, -font.under, 0), (length + font.over, -font.under, 0)])
+        for stroke in strokes:
+            points = []
+            for x, y, slope in stroke:
+                up = y * tall
+                along = (x + start) * wide + up * slope
+                up = (up - number * text.line_spacing * text.height) * (-1 if text.mirrored else 1)
+                place = text.position[0] + along * cos - up * sin, text.position[1] + along * sin + up * cos
+                points.append((*place, *text.position[2:]))
+            found.append(points)
+    return Lines(found, text.pen, layer=text.layer)
+
+
+def strokes(code):
+    """The lines in a letter, from their points. For an X they're "0,0 4,8/0,8 4,0"."""
+    return [[tuple(map(float, point.split(","))) for point in line.split()] for line in code.split("/") if line]

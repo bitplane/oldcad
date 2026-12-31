@@ -131,6 +131,7 @@ LIMITS = Limits(
     ends=True,
     in_dots=True,
     several=True,
+    groups=True,
     keeps=keeps,
 )
 
@@ -276,6 +277,16 @@ class _Writer:
         fills = {number: tables.fill(number, 255, 0, self.dots) for number in PATTERNS}
         return replace(LIMITS, fills=tuple(fills.values()), keeps_copy=_keeps_copy(self.known), **more)
 
+    def on_one_layer(self, item):
+        """An object, or what's in it if that's on several layers, as a group is only on one."""
+        layers = {inside.layer for inside in _all_in(item)} - {None}
+        if not item.children or len(layers) < 2:
+            yield replace(item, layer=min(layers, default=item.layer))
+            return
+        self.note("A group or part came apart")
+        for child in item.children:
+            yield from self.on_one_layer(replace(child, layer=item.layer if child.layer is None else child.layer))
+
     def make(self, item, maker):
         """The records for an object that has been cut down, with its name and its class."""
         about = self.known.get(item.id)
@@ -284,14 +295,15 @@ class _Writer:
         if shapes and len(shapes) < len(item.shapes):
             self.note("A mark for the screen was left out")
         records = [record for shape in maker.together(shapes or item.shapes) for record in maker.shape(shape, item)]
-        if not records:
+        inner = [record for child in item.children for record in self.make(child, maker)]
+        if not records and not inner:
             return []
         number = self.class_of(about) if about else 0
-        records = [_in_class(record, number) for record in records]
+        records = [_in_class(record, number) for record in records] + inner
         name = about.name if about and about.kind != "symbol" else ""
         if len(records) > 1:
             records = [_in_class(maker.group(records), number)]
-        return [_named(records[0], self.name_of(name))]
+        return [_named(records[0], self.name_of(name)) if name or not inner else records[0]]
 
 
 def _all_shown(items):
@@ -343,9 +355,10 @@ class _Changed(_Writer):
             if item.id in same:
                 lists[item.layer].append(item.source)
                 continue
-            scale = original.layers[item.layer].scale or 1
-            maker = _Maker(self, new, source.steps, scale / drawing.UNITS.get(original.unit, 1))
-            lists[item.layer] += self.make(item, maker)
+            for part in self.on_one_layer(item):
+                scale = original.layers[part.layer].scale or 1
+                maker = _Maker(self, new, source.steps, scale / drawing.UNITS.get(original.unit, 1))
+                lists[part.layer] += self.make(part, maker)
         records = [source.layers[0]]
         for number, record in enumerate(source.layers[1:], 1):
             data = bytearray(record.data)
@@ -403,15 +416,16 @@ class _New(_Writer):
             new.note("Everything was moved to the middle of the page")
             maker.shift = tuple(-value for value in middle)
         lists = {number: [] for number in new.layers}
-        for item in new.objects:
+        items = [part for item in new.objects for part in self.on_one_layer(item)]
+        for item in items:
             lists[item.layer if item.layer in lists else min(lists)] += self.make(item, maker)
         if self.solid:
             origin, axes = (*maker.shift, 0), (self.turn.x, self.turn.y, self.turn.z)
         else:
             origin, axes = (0, 0, 0), (Place.x, Place.y, Place.z)
-        order = [item.layer for item in new.objects if item.layer in new.layers]
+        order = [item.layer for item in items if item.layer in new.layers]
         if order != sorted(order, key=list(new.layers).index) and any(
-            isinstance(shape, Area) for item in new.objects for shape in item.shapes
+            isinstance(shape, Area) for item in new.everything() for shape in item.shapes
         ):
             new.note("Things are drawn one layer after another, so some may cover others")
         if not next(iter(new.layers.values())).visible:
@@ -539,7 +553,7 @@ def _inner_first(symbols):
     def add(symbol, deep=0):
         if symbol.id in done or deep > drawing.DEEPEST:
             return
-        for item in symbol.children:
+        for item in _all_in(symbol):
             for shape in item.shapes:
                 if isinstance(shape, Reference) and shape.target in known:
                     add(known[shape.target], deep + 1)
@@ -861,17 +875,30 @@ class _Maker:
         found = self.record(raw.GROUP, box, None, None, None, bytes(8) + b"\0\xc8\0\xc8")
         return Record(found.data, children=records, end=settings.END)
 
+    def without_points(self, records):
+        """The records that aren't points, or groups of nothing else."""
+        found = []
+        for record in records:
+            if record.kind == raw.GROUP:
+                inside = self.without_points(record.children)
+                record = replace(record, children=inside) if inside else None
+            elif record.kind == raw.LOCUS:
+                self.writer.note("A mark for the screen was left out")
+                record = None
+            found += [record] if record else []
+        return found
+
     def symbol(self, symbol, name):
         self.in_symbol = True
         records = [record for item in symbol.children for record in self.writer.make(item, self)]
         self.in_symbol = False
-        drawn = [record for record in records if record.kind != raw.LOCUS]
-        if drawn and len(drawn) < len(records):
-            self.writer.note("A mark for the screen was left out")
-            records = drawn
-        inside = (
-            self.group(records) if records else self.record(raw.GROUP, (0,) * 4, None, rest=bytes(8) + b"\0\xc8\0\xc8")
-        )
+        records = self.without_points(records) or records
+        if len(records) == 1 and records[0].kind == raw.GROUP:
+            inside = records[0]
+        elif records:
+            inside = self.group(records)
+        else:
+            inside = self.record(raw.GROUP, (0,) * 4, None, rest=bytes(8) + b"\0\xc8\0\xc8")
         rest = bytes(8) + b"\0\xc8\0\xc8" + bytes(2) + settings.letters(self.writer.names[name], 22) + b"\x0c\3"
         found = self.record(raw.SYMBOL, _sides(inside), None, rest=rest.ljust(308 - 42, b"\0"))
         self.symbols[symbol.id] = name, _sides(inside)

@@ -2,10 +2,23 @@
 
 from pathlib import Path
 
-from oldcad import allycad, clariscad, draftchoice, felixcad, minicad, powercadd, tigercad, xcad
+from oldcad import (
+    allycad,
+    clariscad,
+    draftchoice,
+    dxf,
+    felixcad,
+    microcadam,
+    minicad,
+    powercadd,
+    risccad,
+    svg,
+    tigercad,
+    xcad,
+)
 from oldcad.errors import FormatError
 
-FORMATS = (xcad, draftchoice, minicad, clariscad, powercadd, allycad, felixcad, tigercad)
+FORMATS = (xcad, draftchoice, minicad, clariscad, powercadd, allycad, felixcad, tigercad, risccad, microcadam, dxf)
 # Each of these belongs to many programs, whose files have nothing else in common.
 SHARED_EXTENSIONS = (".cad", ".drw", ".dwg")
 
@@ -50,16 +63,24 @@ def writer(path, name=None):
     A file's name has the first of the format's extensions. If other programs use that one too, it can't
     be told which of them is meant, so it raises FormatError until it's given the format's name.
     """
-    writers = {name_of(format): format for format in FORMATS if hasattr(format, "write")}
+    writers = {name_of(format): format for format in (*FORMATS, svg) if hasattr(format, "write")}
     if name is not None:
         if name.lower() not in writers:
             raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
         return writers[name.lower()]
-    extension = Path(path).suffix.lower()
+    extension = extension_of(path)
     found = {name: format for name, format in writers.items() if format.EXTENSIONS[0] == extension}
     if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
         raise FormatError(f"Several programs use {extension}, so it needs the name of the format: {_listed(found)}")
     return next(iter(found.values()), None)
+
+
+def extension_of(path):
+    """What the end of a name says a file is. RISC OS has a type for that, which is after a comma elsewhere."""
+    name, comma, kind = Path(path).name.lower().rpartition(",")
+    if name and len(kind) == 3 and set(kind) <= set("0123456789abcdef"):
+        return comma + kind
+    return Path(path).suffix.lower()
 
 
 def _listed(names):
@@ -67,14 +88,19 @@ def _listed(names):
     return f"{', '.join(most)} or {last}" if most else last
 
 
-def write(drawing, path, format=None):
+def write(drawing, path, format=None, version=None):
     """Save a drawing, and give a list of notes on what the format couldn't hold.
 
     The format is the one that the file's name says, or the one that's named, such as "draftchoice".
+    Some formats have several versions, and `version` picks one, such as "2007" for a DXF.
     """
     module = writer(path, format)
     if not module:
-        raise FormatError(f"There's nothing here that writes {Path(path).suffix or 'files without an extension'}")
-    data, notes = module.write(drawing)
+        raise FormatError(f"There's nothing here that writes {extension_of(path) or 'files without an extension'}")
+    versions = getattr(module, "VERSIONS", {})
+    if version is not None and version.lower() not in versions:
+        there = f" There's {_listed(versions)}" if versions else ""
+        raise FormatError(f"{module.NAME} files don't have a version called {version} to write.{there}")
+    data, notes = module.write(drawing, version.lower()) if version else module.write(drawing)
     Path(path).write_bytes(data)
     return notes

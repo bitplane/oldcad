@@ -212,3 +212,15 @@ def test_what_the_program_saved_again(name):
         )
         if our.kind not in (raw.LAYER, raw.GROUP, raw.SYMBOL):
             assert our.data[14:42] == their.data[14:42]
+
+
+def test_a_group_on_several_layers():
+    layers = {number: Layer(number, BLACK, f"L{number}") for number in (1, 2)}
+    lines = [Object(number, "line", number - 1, shapes=[Line([(0, 0), (9, number)], PEN)]) for number in (2, 3)]
+    drawing = Drawing("x", [Object(1, "group", 1, children=lines)], "mm", layers=layers)
+    found, notes = again(drawing)
+    assert [item.layer for item in found.objects] == [1, 2]
+    assert notes == {"A group or part came apart"}
+    lines[1].layer = None
+    (group,) = again(drawing)[0].objects
+    assert (group.kind, len(group.children)) == ("group", 2)
