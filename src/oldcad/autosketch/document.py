@@ -6,7 +6,6 @@ Numbers have their low byte first, and a text has its length before it. Everythi
 inches, whatever unit the program shows.
 """
 
-import math
 import struct
 from dataclasses import dataclass, field
 
@@ -19,7 +18,7 @@ SYMBOLS, PALETTE, ENTITIES, REPORT = "Symbol Definitions", "Color Palette", "Ent
 ORDER = SETTINGS, LAYERS, FIELDS, SCENES, SYMBOLS, PALETTE, ENTITIES, REPORT
 LINE, CIRCLE, ARC, POLY = "SxDbLine", "SxDbCircle", "SxDbArc", "SxDbPoly"
 TEXT, MARKER, INSERT, GRID = "SxDbText", "SxDbMarker", "SxDbInsert", "SxDbGrid"
-DIMENSION = "SxDbDim"  # what the kinds of dimension start with
+DIMENSION, ROUND = "SxDbDim", "SxDbDimDia"  # what the kinds of dimension start with, and the one for circles
 NEW = 4  # the version of the lists of entities that AutoSketch 5.01 writes. 3 is a little older
 BY_LAYER, BY_SYMBOL = -1, -2
 SOLID, HATCH = 1, 2  # kinds of fill
@@ -27,6 +26,7 @@ FURTHEST = 1e30
 COLOURS = 240  # in the palette
 # Settings, by their numbers.
 CURRENT_COLOUR, CURRENT_WIDTH, SHOWN_UNIT = 1, 2, 0x1E
+DIGITS, ANGLE_DIGITS = 0x20, 0x9C  # of dimensions that don't say
 PAGE, SCALE, SPACING, INVERSE, PAPER, NEXT = 0x28, 0x49, 0x5A, 0x8E, 0x8F, 0xC2
 _SIZES = {1: "i", 2: "i", 3: "d", 5: "2d", 6: "6d", 9: "2i"}
 _NAMED, _TEXTS = (3, 4), (0x48, 0x60, 0xC5, 0xC9)  # a number with a name after it, and only a name
@@ -344,7 +344,3 @@ class Bytes:
 def accepts(data):
     """Whether it could be one, from the start of it."""
     return data.startswith(MAGIC)
-
-
-def finite(*values):
-    return all(math.isfinite(value) for value in values)
