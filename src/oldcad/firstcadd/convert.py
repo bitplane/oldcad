@@ -122,7 +122,9 @@ class _Converter:
     def copy(self, record, inside):
         name, copy = record.name, Copy.of(record)
         place = Place.at(copy.origin, copy.scale, math.radians(copy.angle))
-        shape = Reference(_text(name), place, self.numbers.get(name), Colour(tables.pen(record.colour, 0).colour.number))
+        shape = Reference(
+            _text(name), place, self.numbers.get(name), Colour(tables.pen(record.colour, 0).colour.number)
+        )
         if name not in self.components:
             self.new.note("A component that isn't in the file was left out")
         elif inside is not None and inside in self.names_in(name):
