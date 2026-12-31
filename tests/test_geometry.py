@@ -89,3 +89,7 @@ def test_clipping():
     assert geometry.clip_line([(3, 3), (4, 4), (5, 3)], box) == [[(3, 3), (4, 4), (5, 3)]]
     assert sorted(geometry.clip_area(SQUARE[:4], box)) == [(2, 2), (2, 8), (8, 2), (8, 8)]
     assert geometry.clip_area([(0, 0), (1, 0), (1, 1)], box) == []
+
+
+def test_a_circle_too_big_to_count_its_steps():
+    assert geometry.turn_steps(1e200, 1, 1e-200) == geometry.MOST_STEPS

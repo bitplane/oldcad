@@ -20,6 +20,7 @@ WILD = [
     DATA / "minicad-mac-1" / "sheet.mcd",
     DATA / "draftchoice" / "wagon.dch",
     DATA / "draftchoice" / "testsheet.dch",
+    DATA / "allycad" / "fine" / "everything.drg",
     SAMPLE,
     DATA / "xcad" / "plain" / "fills.xdr",
 ]
@@ -52,7 +53,9 @@ def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys):
         with pytest.raises(SystemExit) as error:
             main(wrong)
         assert error.value.code == 2
-    assert "no format called xcad to write. There's draftchoice" in capsys.readouterr().err
+    message = capsys.readouterr().err
+    assert "no format called xcad to write. There's " in message
+    assert "draftchoice" in message
 
 
 @pytest.mark.parametrize(

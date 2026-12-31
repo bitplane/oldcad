@@ -6,8 +6,10 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 |---|---|---|---|
 | X-CAD Designer, Professional and 2000, Amiga | `.xdr` | yes, but not models from its 3D programs | no |
 | DraftChoice, DOS | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
+| AllyCAD 3, Windows | `.drg` | yes, but not from AllyCAD for DOS | `.drg` |
 | MiniCAD+ 1.0, Macintosh | `.mcd`, or in MacBinary | yes | only changes to a drawing that came from it |
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
+| FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
 
 ```python
 import oldcad
