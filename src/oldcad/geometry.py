@@ -11,7 +11,7 @@ MOST_CORNERS = 2000000  # to look at for one object's hatching
 def turn_steps(radius, angle, tolerance):
     """How many straight lines to use for part of a circle, to stay within a tolerance of it."""
     steps = max(abs(angle) / (math.pi / 2), abs(angle) * math.sqrt(radius / (8 * tolerance)))
-    return min(MOST_STEPS, max(1, math.ceil(steps)))
+    return max(1, math.ceil(min(MOST_STEPS, steps)))
 
 
 def flatten_ellipse(centre, radii, angle, start, end, tolerance):
