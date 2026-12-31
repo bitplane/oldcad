@@ -13,6 +13,7 @@ from oldcad import (
     draftchoice,
     dxf,
     felixcad,
+    firstcadd,
     gem,
     homeplan,
     justcad,
@@ -59,6 +60,7 @@ FORMATS = (
     jwcad,
     visualcadd,
     cadintosh,
+    firstcadd,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
