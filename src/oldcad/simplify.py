@@ -589,7 +589,9 @@ class _Simplifier:
         pen = getattr(shape, "pen", None)
         if limits.wide_lines and pen and pen.width and pen.filled and not isinstance(shape, kinds.Text):
             across = pen.width * (real * size if pen.on_paper else 1)
-            shape = replace(shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across))
+            shape = replace(
+                shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across, round=pen.round)
+            )
             if limits.keeps and limits.keeps(shape):
                 yield shape
                 return
