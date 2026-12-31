@@ -87,6 +87,23 @@ Coordinates are the file's own words; 910 units are one inch on Letter paper, x 
 | `MIX.GEM` | Rectangle, straight line, ellipse, circular sector and the text "MIXED 42" on one page. |  | png |
 | `MANY.GEM` | RBASE copied with Select All + Edit > Copy 7 times: 128 rectangles, many on top of one another. | RBASE | png |
 
+## Patterns, pages and what oldcad wrote
+
+All opened again.
+
+| File | Contents | Picture |
+|---|---|---|
+| `TBRICK.GEM` | RFBRICK with Pattern > Transparent. | png |
+| `UPAT.GEM` | RBASE, transparent, with a User Pattern: one dot in each of the first eight rows, from the top left and one further right each time. | png |
+| `UPAT2.GEM` | RBASE, transparent, with the last swatch but one, whose diagonal lines are also saved as a user pattern. | png |
+| `PLEGL.GEM` | RBASE on Legal, landscape. | png |
+| `PDBLP.GEM`, `PDBLL.GEM` | RBASE on Double, portrait and landscape. The program says that the landscape page is 4297 by 2780 tenths of a millimetre, but its units make it 4318 by 2794. | png |
+| `PB5P.GEM`, `PB5L.GEM` | RBASE on B5, portrait and landscape. | png |
+| `PA4L.GEM` | RBASE on A4, landscape. | png |
+| `PA3P.GEM`, `PA3L.GEM` | RBASE on A3, portrait and landscape. | png |
+| `SHAPES.GEM` | Made by oldcad, then opened in Easy-Draw and saved again there. Fills, a shadow, round shapes, line ends and widths, groups and four texts. | png |
+| `LETTERS.GEM` | The same way: polylines of 60 to 128 points, one of 300 in pieces, and texts in all three faces. | png |
+
 ## Not here
 
-Elliptical variants of flip and rotate, Arc/Pie angle editing, Break Poly, image placement and user pattern (there is a placed image and a PAT file one folder up), align and even spacing, rulers, metric grid spacing other than what A4 set, Double, B5 and A3 paper, Dutch in further sizes, accented and very long text. The program has no layers, dimensions, symbols or 3D.
+Elliptical variants of flip and rotate, Arc/Pie angle editing, Break Poly, image placement (there is a placed image one folder up), align and even spacing, rulers, metric grid spacing other than what A4 set, Dutch in further sizes, accented and very long text. The program has no layers, dimensions, symbols or 3D.

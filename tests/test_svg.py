@@ -153,3 +153,23 @@ def test_the_command_without_pillow(tmp_path):
         subprocess.run([sys.executable, "-c", code, str(DATA / name), str(out)], check=True, capture_output=True)
         assert ElementTree.parse(out).getroot().tag == f"{SVG}svg"
     assert main([str(DATA / "xcad" / "symbols.xdr"), str(out), "--format", "svg"]) == 0
+
+
+def test_patterns_of_sixteen_dots():
+    picture = tree(drawing(Area([SQUARE], Fill(RED, dots=(0x80,) + (0,) * 31))))
+    pattern = next(picture.iter(f"{SVG}pattern"))
+    assert float(pattern.get("width")) == 2 * float(small_pattern().get("width"))
+
+
+def small_pattern():
+    picture = tree(drawing(Area([SQUARE], Fill(RED, dots=(0x80,) + (0,) * 7))))
+    return next(picture.iter(f"{SVG}pattern"))
+
+
+def test_spaced_letters():
+    text = Text((0, 0), "AB", "Swiss", 10, 6, pen=Pen(), length=100)
+    ways = []
+    for spacing in (0, 5):
+        text.letter_spacing = spacing
+        ways += [found.get("lengthAdjust") for found in tree(drawing(text)).iter() if found.get("lengthAdjust")]
+    assert ways == ["spacingAndGlyphs", "spacing"]

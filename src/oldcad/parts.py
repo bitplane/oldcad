@@ -7,6 +7,7 @@ from oldcad import curves
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Lines, Outline, Pen, Table, Text
 
 ARROW = 4, 0.8  # the length and half the width of one on the end of a line, in millimetres on paper
+CLOSE = 1e-6  # of the size of something, for numbers that are the same
 UNDER = 0.2  # how far under the letters a line goes, in heights
 LETTER = 1.25  # how far it is from one letter to the next, in widths, for a font we don't have
 
@@ -196,3 +197,38 @@ def rounded(box, across, up, pen):
         last = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
     parts.append(Line([last, (right, top - up)], pen))
     return Outline(parts, pen, True)
+
+
+def arc_of(outline):
+    """The arc of a wedge, as part of an ellipse, if that's what an outline is."""
+    if len(outline.parts) != 3 or not outline.closed or not isinstance(outline.parts[1], (Arc, Ellipse)):
+        return None
+    arc = outline.parts[1]
+    if isinstance(arc, Arc):
+        arc = Ellipse(arc.centre, (arc.radius, arc.radius), 0, arc.start, arc.end, arc.pen)
+    first, last = (part.points if isinstance(part, Line) else [] for part in outline.parts[::2])
+    size = max(arc.radii) * CLOSE
+    if len(first) != 2 or len(last) != 2:
+        return None
+    if math.dist(first[0], arc.centre) > size or math.dist(last[1], arc.centre) > size:
+        return None
+    return arc
+
+
+def box_of(outline):
+    """The left, bottom, right and top of a level box with round corners, and how far those go across and up."""
+    round_ones = outline.parts[::2]
+    if len(outline.parts) != 8 or not outline.closed or not all(isinstance(part, Ellipse) for part in round_ones):
+        return None
+    xs, ys = zip(*(part.centre for part in round_ones), strict=True)
+    across, up = round_ones[0].radii
+    box = min(xs) - across, min(ys) - up, max(xs) + across, max(ys) + up
+    size = max(box[2] - box[0], box[3] - box[1]) * CLOSE
+    made = rounded(box, across, up, outline.pen).parts
+    for part, other in zip(outline.parts, made, strict=True):
+        if type(part) is not type(other):
+            return None
+        points = zip(curves.flatten(part, size * 1000), curves.flatten(other, size * 1000), strict=False)
+        if any(math.dist(a, b) > size for a, b in points):
+            return None
+    return *box, across, up
