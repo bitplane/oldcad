@@ -12,6 +12,7 @@ from dataclasses import replace
 from oldcad import curves, drawing, parts
 from oldcad.macfile import MacFile
 from oldcad.shapes import (
+    BY_LAYER,
     Arc,
     Area,
     Bezier,
@@ -29,7 +30,7 @@ from oldcad.shapes import (
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 from oldcad.versacadmac import document as raw
 from oldcad.versacadmac import tables
-from oldcad.versacadmac.convert import MOST_SIDES, STEP, USUAL_GROUPS, convert
+from oldcad.versacadmac.convert import MOST_SIDES, USUAL_GROUPS, convert
 from oldcad.versacadmac.document import Document, Record, Symbol
 
 LETTERS = 124  # in a text
@@ -38,7 +39,7 @@ NAME, GROUP_NAME = 8, 7  # letters
 MOST_WIDTH = 31
 MARGIN = 1.1  # how much bigger the window is than what's in it
 SHELF = "drawing"  # the library that new symbols are in, by name
-ARROW_START, ARROW_END = 0x4000, 4
+ARROW_END = 4
 HEIGHTS = "top", "bottom"
 MOST_HEIGHT = 1e30  # as they're in fewer bytes
 GRIDS = 0x102, 0x114, 0x126  # lengths that go with the size of the window
@@ -62,7 +63,10 @@ LIMITS = Limits(
     aligns=("left",),
     length_of=tables.width,
     degree=3,
-    wide_pens=True,
+    wide_lines=True,
+    keeps=lambda shape: isinstance(shape, (Arc, Ellipse, Line)) or isinstance(shape, Bezier) and len(shape.points) == 4,
+    mirrored_text=True,
+    nested=False,
     ends=True,
     furthest=1e30,
 )
@@ -121,7 +125,9 @@ class _Writer:
         self.known = {symbol.id: symbol for symbol in new.symbols}
         self.numbers = {}  # of the records for the symbols
         self.boxes = {}
+        self.kept_symbols = [symbol for symbol in new.symbols if symbol.id in same]
         self.pattern = self.find_pattern()
+        self.step = self.find_step()
         self.groups = self.find_groups()
 
     def run(self):
@@ -154,6 +160,20 @@ class _Writer:
                 self.new.note("Some dashes have another length, as a drawing only has one for each style", count=count)
         return pattern
 
+    def find_step(self):
+        """How much wider each step of width is, in inches in the drawing."""
+        if self.library:
+            return 1 / 64
+        old = struct.unpack_from(">d", self.source.head if self.source else _header(), raw.WIDTH_STEP)[0]
+        if self.same and old > 0:
+            return old
+        shapes = [shape for item in self.new.everything() for shape in item.shapes if not isinstance(shape, Text)]
+        widths = [shape.pen.width for shape in shapes if getattr(shape, "pen", None) and shape.pen.width > 0]
+        if not widths:
+            return old if old > 0 else 1 / 64
+        inch = drawing.UNITS["in"] / drawing.UNITS[self.new.unit]
+        return max(min(widths), max(widths) / (MOST_WIDTH - 1)) / inch
+
     def find_groups(self):
         """The name of the group that each object is in."""
         found, used = {}, {*USUAL_GROUPS}
@@ -175,30 +195,42 @@ class _Writer:
 
     def symbols(self):
         """The symbols, each with a place in a library."""
-        were = {item.id: item for item in self.before.symbols} if self.before else {}
-        taken, cells, names = set(), {}, set()
-        for symbol in self.new.symbols:
-            if symbol.id in were:
-                old = were[symbol.id].source
-                cells[symbol.id] = old.cell
-                taken.add((old.library, old.cell))
+        old = {item.id: item for item in self.before.symbols} if self.before else {}
+        were, first, listed = {}, {}, []
+        # One symbol in the file can have several here, for the looks that its copies have.
+        for symbol in sorted(self.new.symbols, key=lambda symbol: symbol.id not in self.same):
+            source = old[symbol.id].source if symbol.id in old else None
+            if source and source.number not in first:
+                were[symbol.id] = old[symbol.id]
+                first[source.number] = symbol.id
+            elif source and symbol.id in self.same:
+                continue
+            listed.append(symbol)
+        order = {symbol.id: place for place, symbol in enumerate(self.new.symbols)}
+        listed.sort(key=lambda symbol: order[symbol.id])
+        cells = {number: item.source.cell for number, item in were.items()}
+        taken, names = {(item.source.library, item.source.cell) for item in were.values()}, set()
         free = (cell for cell in itertools.count() if (self.shelf, cell) not in taken)
         self.slots = 0
-        for place, symbol in enumerate(self.new.symbols):
+        for place, symbol in enumerate(listed):
             cells.setdefault(symbol.id, next(free))
             self.numbers[symbol.id] = raw.LIBRARY_START + cells[symbol.id] if self.library else place + 1
         if self.library:
             across = max(1, self.source.setting(raw.TOTALS + 2))
             self.slots = max(self.source.slots, -(-(max(cells.values(), default=0) + 1) // across) * across)
+        for symbol in self.new.symbols:
+            if symbol.id not in cells:
+                kept = first[old[symbol.id].source.number]
+                self.numbers[symbol.id], cells[symbol.id] = self.numbers[kept], cells[kept]
         self.cells = cells
         found = []
-        for symbol in self.new.symbols:
+        for symbol in listed:
             number = self.numbers[symbol.id]
             wide, high = self.box(symbol.id)[2:]
             left, bottom = self.corner(symbol.id)
             wide, high = wide - left, high - bottom
             old = were.get(symbol.id)
-            if old and symbol.id in self.same:
+            if symbol.id in self.same:
                 data = old.source.data
                 records = [self.again(record) for record in old.source.records]
             else:
@@ -239,8 +271,9 @@ class _Writer:
     def again(self, record):
         """A record from the file that this was read from, with the new number of any symbol."""
         if record.shown and record.kind == raw.PLACED:
-            olds = {symbol.source.number: symbol.id for symbol in self.before.symbols}
-            number = self.numbers.get(olds.get(record.number(0x7C)), 0)
+            number = next(
+                (self.numbers[one.id] for one in self.kept_symbols if one.source.number == record.number(0x7C)), 0
+            )
             return Record(_put(record.data, 0x7C, "H", number))
         return record
 
@@ -308,9 +341,12 @@ class _Writer:
 
         pen = getattr(shape, "pen", None)
         colour = self.colour(pen.colour if pen else None, base[2])
-        width = max(1, min(MOST_WIDTH, round(pen.width / STEP))) if pen else 1
-        if pen and pen.width and abs(width * STEP - pen.width) > 0.1 * pen.width:
-            self.new.note("The width of a line is the nearest one there is, as they go up by 1/64 inch")
+        width = 1
+        if pen and pen.width and not isinstance(shape, Text):
+            step = self.step * drawing.UNITS["in"] / drawing.UNITS[self.new.unit]
+            width = 1 + max(1, min(MOST_WIDTH - 1, round(pen.width / step)))
+            if abs((width - 1) * step - pen.width) > 0.1 * pen.width:
+                self.new.note("The width of a line is the nearest one there is, as they're all in steps")
         base = base[:4] + bytes((width, 1, 0, _style(pen.dashes) if pen else 1)) + base[8:]
         if isinstance(shape, Reference):
             return [self.copy(shape, base, corner)]
@@ -357,15 +393,18 @@ class _Writer:
             points.append(points[0])
         if len(points) > 2:
             self.new.note("A line with corners became separate lines")
-        found = [
-            make(raw.LINE, start, "2d", end[0] - start[0], end[1] - start[1])
-            for start, end in itertools.pairwise(points)
-        ]
+        pieces = [[*pair] for pair in itertools.pairwise(points)]
         begin, end = shape.ends
         if begin:
-            found[0] = _put(found[0], 0, "H", struct.unpack_from(">H", found[0])[0] | ARROW_START)
-        if end:
-            found[-1] = found[-1][:3] + bytes((found[-1][3] | ARROW_END,)) + found[-1][4:]
+            # Only the end of a line can have an arrowhead, so this one goes backwards.
+            if end and len(pieces) == 1:
+                (start, stop), middle = points, tuple(sum(values) / 2 for values in zip(*points, strict=True))
+                pieces = [[start, middle], [middle, stop]]
+            pieces[0].reverse()
+        found = [make(raw.LINE, start, "2d", stop[0] - start[0], stop[1] - start[1]) for start, stop in pieces]
+        for place, name in ((0, begin), (-1, end)):
+            if name:
+                found[place] = found[place][:3] + bytes((found[place][3] | ARROW_END,)) + found[place][4:]
         if "bullet" in shape.ends:
             self.new.note("The bullet on the end of a line became an arrowhead")
         return list(map(Record, found))
@@ -394,21 +433,40 @@ class _Writer:
     def copy(self, shape, base, corner):
         """A copy of a symbol, whose own bottom left corner is what its place is for."""
         place, target = shape.place, shape.target
-        left, bottom, right, top = self.box(target)
+        right, top = self.box(target)[2:]
         start = self.corner(target)
         x, y = place.point(start)[:2]
         across, up = place.scale
         up = -up if place.mirrored else up
         wide, high = (right - start[0]) * across, (top - start[1]) * abs(up)
         data = _put(base, 0x1C, "2d", x - corner[0], y - corner[1])
-        # Nothing here has a pen, as what's in the symbol has its own.
-        data = data[:3] + bytes(5) + data[8:0x44] + bytes(8) + data[0x4C:]
+        level, colour, width, style = self.look(shape, base[2])
+        if place.mirrored and target not in self.same and self.has_text(target):
+            self.new.note("The text in a mirrored copy of a symbol is the right way round")
+        data = data[:2] + bytes((level, 0, width, 0, 0, style)) + data[8:]
         data = _put(data, 0x3C, "d", place.angle)
-        data = _put(data, 0x4E, "H", raw.PLACED << 12)
+        data = _put(data, 0x4E, "H", raw.PLACED << 12 | colour)
         olds = {symbol.id: symbol.source for symbol in self.before.symbols} if self.before else {}
         name, cell = olds[target].library if target in olds else self.shelf, self.cells[target]
         data = data[:0x50] + name.encode("mac_roman").ljust(9, b"\0") + struct.pack(">H", 0x8000 | cell) + data[0x5B:]
         return Record(_put(data, 0x5C, "4dH", abs(wide), high, across, up, self.numbers[target]))
+
+    def look(self, shape, level):
+        """The level, colour, width and style that a copy gives to all of its symbol, or 0 for what's there."""
+        symbol = self.known[shape.target]
+        if symbol.id in self.same:
+            own, *look = (*symbol.source.look, 0, 0, 0, 0)[:4]
+            return level if own else 0, *look
+        looks = {part.pen.colour.by for item in symbol.children for part in item.shapes if hasattr(part, "pen")}
+        if len(looks) > 1 and any(looks):
+            self.new.note("Some of a symbol doesn't have the colour of its copy")
+        colour = 0
+        if len(looks) == 1 and any(looks):
+            colour = self.colour(BY_LAYER if "layer" in looks else shape.colour, level)
+        return 0 if any(item.layer for item in symbol.children) else level, colour, 0, 0
+
+    def has_text(self, number):
+        return any(isinstance(shape, Text) for item in self.known[number].children for shape in item.shapes)
 
     def colour(self, colour, layer):
         if colour is None:
@@ -428,7 +486,7 @@ class _Writer:
         source = self.source and self.before.unit == self.new.unit
         head = self.source.head if self.source else _header()
         head = _put(head, raw.UNIT, "H", self.unit)
-        head = _put(head, raw.DASHES, "d", self.pattern)
+        head = _put(_put(head, raw.DASHES, "d", self.pattern), raw.WIDTH_STEP, "d", self.step)
         if not source:
             head = self.window(head)
         levels = list(struct.unpack_from(">16H", head, raw.LEVELS))

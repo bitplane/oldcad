@@ -30,12 +30,10 @@ PREFIX = 16  # bytes that Pillow has of a file when it asks what it is
 # Where the settings are.
 VERSION, TOTALS, TIME = 2, 4, 14
 WINDOW_NOW, WINDOW_BASE = 0x82, 0xA2
-UNIT, SWITCHES, LEVELS, OUTPUT = 0x14A, 0x182, 0x184, 0x1AE
-DASHES, WIDTH_STEP, OFFSET = 0x1C0, 0x1C8, 0x1E8
+UNIT, SWITCHES, LEVELS = 0x14A, 0x182, 0x184
+DASHES, WIDTH_STEP = 0x1C0, 0x1C8
 SHOW_WORDS, SHOW_TEMPLATES, SHOW_MARKS = 0x1000, 2, 1
 ALL_LEVELS = 1
-DASHES_IN_DRAWING = 0x80
-GROUP = 0x23A
 
 
 @dataclass
@@ -98,6 +96,7 @@ class Symbol:
     data: bytes
     number: int  # of its own record, which its copies have
     records: list = field(default_factory=list)
+    look: tuple = ()  # what a copy gives to everything in it, if that isn't nothing
 
     @property
     def library(self):
@@ -261,7 +260,7 @@ def accepts(content):
 def _starts_right(data):
     if len(data) < TOTALS + 10:
         return False
-    first, version, start, count, symbols, records, slots = struct.unpack_from(">7H", data)
+    first, version, start, _, symbols, records, slots = struct.unpack_from(">7H", data)
     if first != 1 or version not in VERSIONS or not start:
         return False
     if len(data) <= SIZE + 2:

@@ -4,8 +4,8 @@ from oldcad.minicad.tables import COLOURS
 from oldcad.versacadmac import letters
 
 LAST_COLOUR = len(COLOURS) - 1
-UNITS = {1: "in", 3: "in", 4: "ft", 5: "ft", 8: "mm", 9: "m", 10: "km", 11: "cm"}
-CODES = {"in": 1, "ft": 4, "mm": 8, "m": 9, "km": 10, "cm": 11}
+UNITS = {1: "in", 2: "in", 3: "in", 4: "ft", 5: "ft", 6: "ft", 7: "mi", 8: "mm", 9: "m", 10: "km", 11: "cm"}
+CODES = {"in": 1, "ft": 6, "mi": 7, "mm": 8, "m": 9, "km": 10, "cm": 11}
 # Parts of each pattern that are dashes and gaps, from the file that the program has them in.
 STYLES = (
     (),
