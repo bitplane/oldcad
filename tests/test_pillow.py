@@ -89,6 +89,7 @@ SAMPLES = {
     "studentcad": "student-cad2",
     "supercad": "supercad",
     "technobox": "technobox-cad4-win",
+    "thinking2d": "thinking2d",
     "tigercad": "tigercad",
     "turbocad": "turbocad-4",
     "versacadmac": "versacad-mac",
