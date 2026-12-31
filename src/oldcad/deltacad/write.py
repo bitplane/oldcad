@@ -718,7 +718,7 @@ class _Writer:
     # Dimensions, which only come from the program itself.
 
     def dimension(self, shape, layer):
-        style, points = shape.style, [point[:2] for point in shape.points]
+        style, points = shape.style, [point[:2] for point in shape.points[:3]]
         turn, flipped = _moved(style.points, points)
         if turn:
             points, style = labels.turned(style, points, turn, flipped)

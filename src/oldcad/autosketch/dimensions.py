@@ -18,6 +18,17 @@ KINDS = {
     9: "aligned",
 }
 ANGULAR, RADIUS, DIAMETER, CENTRE, ORDINATE = 4, 5, 6, 7, 8
+# What the points are, where a straight one has one more that says which way it goes.
+STRAIGHT = "first", "second", "line", "", "way"
+ROUND = "centre", "towards", ""
+ROLES = {
+    **dict.fromkeys(KINDS, STRAIGHT),
+    ANGULAR: ("first", "first end", "second", "second end", "line", ""),
+    RADIUS: ROUND,
+    DIAMETER: ROUND,
+    CENTRE: (),
+    ORDINATE: (),
+}
 # Bits of the settings. The lowest five are the number of the marker that's its arrow.
 MARKER = 0x1F
 ABOVE, BELOW, ALONG, SIGN = 0x20, 0x40, 0x80, 0x100  # above and below only count for a text that's along the line

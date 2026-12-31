@@ -113,7 +113,8 @@ def dimension_of(element, document):
             points[3] = points[2]
     style = dimensions.Style(document.arrow if document.arrow > 0 else 1, element.text)
     kind = dimensions.KINDS[element.measures]
-    return Dimension(kind, points, radius, pen=Pen(colour=dimensions.COLOUR), style=style)
+    pen, roles = Pen(colour=dimensions.COLOUR), dimensions.ROLES[kind]
+    return Dimension(kind, points, radius, pen=pen, style=style, roles=roles)
 
 
 def _ends(shape):

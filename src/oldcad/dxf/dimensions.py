@@ -11,6 +11,24 @@ ROTATED, ALIGNED, ANGULAR, DIAMETER, RADIUS, THREE_POINT, ORDINATE = range(7)
 KINDS = ("linear", "aligned", "angle between lines", "diameter", "radius", "angle", "ordinate")
 ANGLES = {"horizontal": 0, "vertical": math.pi / 2}
 STRAIGHT = ("linear", "aligned", "along", "level")
+STRAIGHTEST = 1e-6  # how much a line can lean and still count as level, or as along another
+SIDES = {13: "first", 10: "second end", 15: "second", 14: "first end", 16: "line"}
+# What the points of a dimension are if it doesn't say, by its kind and how many there are.
+USUAL = {
+    **{(kind, 2): ("first", "second") for kind in STRAIGHT},
+    **{(kind, 3): ("first", "second", "line") for kind in (*STRAIGHT, *ANGLES, "turned")},
+    ("radius", 2): ("centre", "edge"),
+    ("radius", 3): ("centre", "edge", ""),
+    ("diameter", 2): ("far", "edge"),
+    ("diameter", 3): ("centre", "edge", ""),
+    ("radial", 1): ("centre",),
+    ("radial", 2): ("centre", "edge"),
+    ("diametric", 1): ("centre",),
+    ("diametric", 2): ("far", "edge"),
+    ("angle", 3): ("corner", "first", "second"),
+    ("angle", 4): ("corner", "first", "second", "line"),
+    ("angle", 5): tuple(SIDES.values()),
+}
 
 
 @dataclass
@@ -50,7 +68,14 @@ class Measure:
             ways = [_way(middle, max(points[a], points[b], key=lambda point: math.dist(middle, point)))
                     for a, b in ((13, 14), (15, 10))]  # fmt: skip
         at = _way(middle, on)
-        for start, end in (ways, ways[::-1]):
+        found = [ways, ways[::-1]]
+        if self.type == ANGULAR:
+            # The arc is in any of the four parts that two lines make, and never goes round more than half a turn.
+            (a, b), half = ways, math.pi
+            found += [(b, a + half), (a + half, b), (a, b + half), (b + half, a), (a + half, b + half)]
+            found += [(b + half, a + half)]
+            found = [(start, end) for start, end in found if (end - start) % math.tau <= half + 1e-9]
+        for start, end in found:
             if (at - start) % math.tau <= (end - start) % math.tau:
                 return middle, start, start + (end - start) % math.tau
         return middle, ways[0], ways[0] + (ways[1] - ways[0]) % math.tau
@@ -71,42 +96,75 @@ def _meet(a, b, c, d):
 
 def measure_of(shape):
     """What any program's dimension measures, or None if it's not something that DXF has."""
-    found = _measured(shape, shape.style if isinstance(shape.style, dict) else {})
+    style = shape.style if isinstance(shape.style, dict) else {}
+    if isinstance(found := style.get("measure"), Measure):
+        found = replace(found, points=dict(zip(found.points, shape.points, strict=True)))
+    else:
+        found = _measured(shape, style)
     return found if found and found.value > 0 else None
 
 
 def _measured(shape, style):
-    kind, points, count = shape.kind, shape.points, len(shape.points)
-    if isinstance(found := style.get("measure"), Measure):
-        return replace(found, points=dict(zip(found.points, points, strict=True)))
-    if kind in ANGLES and count == 3 or "angle" in style and count == 3 and kind in ("along", "turned"):
-        codes = dict(zip((13, 14, 10), points, strict=True))
-        return Measure(ROTATED, codes, ANGLES.get(kind, style.get("angle", 0)))
-    if count in (2, 3) and kind in STRAIGHT:
-        return Measure(ALIGNED, {13: points[0], 14: points[1], 10: points[-1]})
-    if kind in ("radius", "diameter") and count == 3:
-        # The middle comes first, and the last is where the text is.
-        far = tuple(2 * a - b for a, b in zip(points[0], points[1], strict=True))
-        points = [points[0] if kind == "radius" else far, points[1]]
-    elif kind in ("radial", "diametric") and count == 1 and shape.radius > 0:
+    roles = shape.roles or USUAL.get((shape.kind, len(shape.points)), ())
+    if len(roles) != len(shape.points):
+        return None
+    points = {role: point for role, point in zip(roles, shape.points, strict=True) if role}
+    try:
+        if "centre" in points or "edge" in points:
+            return _across(shape, points)
+        if "first end" in points:
+            return Measure(ANGULAR, {code: points[role] for code, role in SIDES.items()})
+        if "corner" in points:
+            return _angle(shape, points)
+        return _straight(shape, points, style)
+    except KeyError:
+        return None  # as one of them isn't there
+
+
+def _straight(shape, points, style):
+    first, second = points["first"], points["second"]
+    codes = {13: first, 14: second, 10: points.get("line", second)}
+    start, end = (first, points["way"]) if "way" in points else (codes[10], points.get("line end", codes[10]))
+    if start[:2] != end[:2]:
+        angle = math.remainder(_way(start, end), math.pi)
+        lean = math.sin(angle - _way(first, second))
+        if min(abs(math.sin(angle)), abs(math.cos(angle))) > STRAIGHTEST and abs(lean) < STRAIGHTEST:
+            return Measure(ALIGNED, codes)
+        return Measure(ROTATED, codes, angle)
+    if shape.kind in ANGLES:
+        return Measure(ROTATED, codes, ANGLES[shape.kind])
+    if shape.kind in ("along", "turned") and "angle" in style and "line" in points:
+        return Measure(ROTATED, codes, style["angle"])
+    return Measure(ALIGNED, codes) if shape.kind in STRAIGHT else None
+
+
+def _across(shape, points):
+    """A radius or a diameter."""
+    edge, far = points.get("edge"), points.get("far")
+    centre = None if edge and far else points["centre"]
+    whole = shape.kind in ("diameter", "diametric")
+    if "towards" in points or not edge:
+        radius = shape.radius or edge and math.dist(centre[:2], edge[:2])
         angle = getattr(shape.text_style, "angle", math.pi / 4)
-        x, y = points[0][:2]
-        across, up = shape.radius * math.cos(angle), shape.radius * math.sin(angle)
-        points = [(x, y) if kind == "radial" else (x - across, y - up), (x + across, y + up)]
-    if kind in ("radius", "diameter", "radial", "diametric") and len(points) == 2:
-        return Measure(RADIUS if kind in ("radius", "radial") else DIAMETER, {10: points[0], 15: points[1]})
-    if kind != "angle":
-        return None
-    if count == 5:
-        return Measure(ANGULAR, dict(zip((13, 10, 15, 14, 16), points, strict=True)))
-    if count == 4:
-        return Measure(THREE_POINT, dict(zip((15, 13, 14, 10), points, strict=True)))
-    if count != 3:
-        return None
-    middle, start, end = points
-    between = _way(middle, start) + _short(_way(middle, end) - _way(middle, start)) / 2
-    reach = shape.radius or math.dist(middle, start)
-    on = middle[0] + reach * math.cos(between), middle[1] + reach * math.sin(between)
+        if to := next((to for to in (points.get("towards"), edge) if to and to[:2] != centre[:2]), None):
+            angle = _way(centre, to)
+        edge = centre[0] + radius * math.cos(angle), centre[1] + radius * math.sin(angle)
+    if not whole:
+        return Measure(RADIUS, {10: points["centre"], 15: edge})
+    far = far or tuple(2 * a - b for a, b in zip(centre[:2], edge[:2], strict=True))
+    return Measure(DIAMETER, {10: far, 15: edge})
+
+
+def _angle(shape, points):
+    middle = points["corner"]
+    turns = "start" in points
+    start, end = (points[role] for role in (("start", "end") if turns else ("first", "second")))
+    on = points.get("line")
+    if not on:
+        turn = _way(middle, end) - _way(middle, start)
+        between = _way(middle, start) + (turn % math.tau if turns else _short(turn)) / 2
+        reach = shape.radius or math.dist(middle[:2], start[:2])
+        on = middle[0] + reach * math.cos(between), middle[1] + reach * math.sin(between)
     return Measure(THREE_POINT, {13: start, 14: end, 15: middle, 10: on})
 
 

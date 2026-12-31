@@ -308,7 +308,14 @@ class _Converter:
         style = label.style
         radius = math.dist(*points[:2]) if entity.kind in (raw.RADIAL, raw.DIAMETER) else 0
         typed = style.strings[2].replace("\r", "").strip("\n") if style.typed else ""
-        return [Dimension(DIMENSIONS[entity.kind], points, radius, typed, pen)], drawn
+        roles = {raw.LINEAR: ("first", "second", "line"), raw.ANGULAR: ("corner", "first", "second", "line")}
+        roles = roles.get(entity.kind, ("centre", "edge", "towards"))
+        roles += ("",) * (len(points) - len(roles))
+        if entity.kind == raw.LINEAR:
+            (x, y), length = points[0], math.dist(*points[:2]) or 1
+            points.append((x + length * math.cos(label.angle), y + length * math.sin(label.angle)))
+            roles += ("way",)
+        return [Dimension(DIMENSIONS[entity.kind], points, radius, typed, pen, roles=roles)], drawn
 
     def edges(self, entity, pen):
         """The boundaries of a filled area, as lists of points or closed shapes."""

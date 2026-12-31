@@ -178,13 +178,10 @@ class Maker:
         item.scale = scales.pop() if len(scales) == 1 else None
         lines = [shape for child in children for shape in child.shapes if isinstance(shape, Line)]
         texts = [shape.text for shape in shapes if isinstance(shape, Text)]
-        if item.kind == "linear dimension":
-            points = [line.points[0] for line in lines if not any(line.ends)][:2]
-        else:
-            points = [point for line in lines[:1] for point in line.points]
+        points, roles = _measured(lines) if item.kind in ("linear dimension", "dimension") else ([], ())
         points = points or [point for line in lines[:1] for point in line.points]
         pen = lines[0].pen if lines else Pen()
-        item.shapes = [Dimension(item.kind, points, text=" ".join(texts), pen=pen)]
+        item.shapes = [Dimension(item.kind, points, text=" ".join(texts), pen=pen, roles=roles)]
         item.drawn = shapes
         item.children = []
 
@@ -195,6 +192,24 @@ class Maker:
             for which, place in library_items(self.document, layer):
                 if 0 < which <= len(names) and (number, place) in self.members:
                     self.drawing.groups.append(Group(names[which - 1], [self.members[number, place]]))
+
+
+def _measured(lines):
+    """The points of a dimension between two places, and what they are, or none if it isn't one.
+
+    Its first two lines go out from what's measured, and the ones with arrows go straight across them.
+    """
+    sides = [line.points for line in lines if not any(line.ends)][:2]
+    arrows = [line.points for line in lines if any(line.ends)]
+    if len(sides) < 2 or not arrows:
+        return [side[0] for side in sides], ()
+    across = max(arrows, key=lambda points: math.dist(points[0], points[-1]))
+    (ax, ay), (bx, by) = across[0], across[-1]
+    for start, *_, end in sides:
+        x, y = end[0] - start[0], end[1] - start[1]
+        if abs(x * (bx - ax) + y * (by - ay)) > 0.01 * math.hypot(x, y) * math.hypot(bx - ax, by - ay):
+            return [side[0] for side in sides], ()
+    return [sides[0][0], sides[1][0], across[0], across[-1]], ("first", "second", "line", "line end")
 
 
 def library_items(document, layer):

@@ -11,6 +11,11 @@ from oldcad.justcad import tables
 from oldcad.shapes import Arc, Line, Text
 
 KINDS = {raw.LINEAR: "linear", raw.RADIAL: "radius", raw.LEADER: "leader", raw.ANGULAR: "angle"}
+ROLES = {
+    raw.LINEAR: ("first", "second", "line", "line end", ""),
+    raw.RADIAL: ("centre", "", "", "edge", ""),
+    raw.ANGULAR: ("corner", "first", "second", "line"),
+}
 GAP = 0.666  # from what's measured to the line that goes up from it, in sizes of an arrow
 HALF = 0.25  # half the width of an arrow
 BESIDE = 0.2, 0.625  # how far right of a line's end its text is, and how far over it the top is

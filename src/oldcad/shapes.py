@@ -325,7 +325,19 @@ class Marker(Shape):
 
 @dataclass
 class Dimension(Shape):
-    """A measurement. How it's written is up to the program."""
+    """A measurement. How it's written is up to the program.
+
+    Programs keep its points in different orders, so `roles` has a word for what each one is:
+
+    - "first" and "second" are what a length is between, "line" is on the line with the arrows, and that goes
+      towards "way" from "first", or towards "line end" from "line". Without those the kind says which way it is.
+    - "centre" and "edge" are of a circle, and "far" is the other end of a diameter. The measurement can point
+      "towards" somewhere instead, if the shape has a radius.
+    - "corner" is of an angle, with "first" and "second" on its sides and "line" on the arc, or "start" and "end"
+      if it always goes anticlockwise. It can be between two lines, from "first" to "first end" and from "second"
+      to "second end".
+    - "" is anything else, like the place for the text.
+    """
 
     kind: str
     points: list
@@ -334,3 +346,4 @@ class Dimension(Shape):
     pen: Pen = field(default_factory=Pen)
     style: object = None  # the program's own settings
     text_style: object = None
+    roles: tuple = ()  # or nothing if they're in the usual order, which `dxf.dimensions` has
