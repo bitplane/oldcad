@@ -4,9 +4,10 @@ import math
 from dataclasses import replace
 
 from oldcad import curves
-from oldcad.shapes import Area, Fill, Line, Lines, Table, Text
+from oldcad.shapes import Area, Fill, Line, Lines, Pen, Table, Text
 
 ARROW = 4, 0.8  # the length and half the width of one on the end of a line, in millimetres on paper
+UNDER = 0.2  # how far under the letters a line goes, in heights
 LETTER = 1.25  # how far it is from one letter to the next, in widths, for a font we don't have
 
 
@@ -103,6 +104,26 @@ def text_along(shape: Text, tolerance):
             letters.append(replace(shape, position=point, text=letter, angle=angle, along=None, align="left"))
         at += shape.width * (LETTER + shape.letter_spacing)
     return letters
+
+
+def underlines(shape: Text):
+    """The line under each line of a text."""
+    cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+    rows = shape.text.splitlines()
+    letters = max(map(len, rows), default=0)
+    found = []
+    for number, row in enumerate(rows):
+        longest = shape.length or letters * shape.width
+        length = longest * len(row) / letters if letters else 0
+        start = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]
+        up = -shape.height * (UNDER + number * shape.line_spacing) * (-1 if shape.mirrored else 1)
+        ends = [
+            (shape.position[0] + x * cos - up * sin, shape.position[1] + x * sin + up * cos, *shape.position[2:])
+            for x in (start, start + length)
+        ]
+        if length:
+            found.append(Line(ends, Pen(colour=shape.pen.colour), layer=shape.layer))
+    return found
 
 
 def dimension(shape, height):
