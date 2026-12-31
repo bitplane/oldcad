@@ -23,7 +23,8 @@ The shareware package is `top1117.zip`, on
 3. Type `cd \FLASH!` and then `FLASH!`, with the exclamation mark.
 4. It asks for the operator's name. Return takes `ARCHI`, which sets it up for architecture (feet
    and inches). `ENGINEER` sets it up for engineering. The name of the last session can
-   carry on where it left off or start with an empty screen.
+   carry on where it left off: the program asks `Continue the previous edit session? (Y/N)`. Y brings the
+   last screen back, saved or not.
 5. A shareware notice comes up; press Esc. If the manual comes up, press Esc and wait, as it can take a
    while to leave.
 
@@ -364,7 +365,7 @@ TEXT, DIM, LOAD, SAVE, MOVE, QUIT.
 **COPY** RANDOM, LINEAR, RADIAL, each by **CC**, **MLT** or **SNG**; **MOVE** by the same.
 
 - **RANDOM SNG:** click the group (it turns white), click the handle, click each new place; `.` ends.
-  An outline follows the cursor. Copy has `90100`, `ROTAT`, `+90`, `180`, `-90`, `MIR X`, `MIR Y`,
+  An outline follows the cursor; F10 places it at an exact distance from the handle. Copy has `90100`, `ROTAT`, `+90`, `180`, `-90`, `MIR X`, `MIR Y`,
   `ZAXIS` (height of a 3D copy), `CUTIT`. **MOVE SNG** works the same way, with `2ZERO` in place of
   the last two.
 - **CUTIT:** the group placed cuts away construction lines under its bounding box. A door dropped on

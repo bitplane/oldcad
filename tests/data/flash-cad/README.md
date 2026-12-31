@@ -37,3 +37,12 @@ The grey rectangle in pictures is the overview's view frame, not part of the dra
 | LEVL0003.DGB | the same with the 4 x 2 rectangle on level 11: two levels (pair with LEVL0002) | reopened |
 
 All sizes are inches. ARC00005 radius 5, BOX10X05 10 x 5 etc. above are inches too.
+
+## NINETY.DGB (from the film)
+A birthday cake, saved in the film and loaded again after a restart. Inches, drawn from the keyboard. Three 3D blocks
+from 12-sided polygons (radius 8, 6, 4; colours 6, 5, 1; bases 0, 4, 8; height 4 each), nine hexagonal candles by
+radial copy (colour 2, base 12, height 3), nine four-sided flames (colour 3, base 15, height 1), four hexagonal cherries
+(colour 2, base 4, height 1; one block and three group copies at 90 degrees), a set-off dimension `1'-4''` and the
+text `NINETY` (size 3 x 2). `NINETY.DXF` is the same drawing exported after the take, loaded afresh and saved with SAVE FILES > DXF (group names
+kept). `NINETY.png` is the overview
+(F1) and `NINETY-3d.png` the perspective view (F2), both after loading.
