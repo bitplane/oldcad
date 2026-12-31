@@ -1,0 +1,5 @@
+N01
+G20 X0.0 Y0.0 ABCDEFGHIJKL
+G01 X2.0 Y0.0             
+M00
+%
