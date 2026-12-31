@@ -51,7 +51,7 @@ class _Converter:
         self.new = drawing.Drawing(
             "Jw_cad", [], "mm", paper=tables.BLACK, palette=tables.PENS, problem=document.problem, source=document
         )
-        self.dot = 1
+        self.dot = self.paper = 1
         self.scales = [1] * GROUPS
         self.sizes, self.pens = tables.SIZES, tables.SIZE_PENS
         self.helpers = []

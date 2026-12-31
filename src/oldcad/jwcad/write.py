@@ -99,7 +99,7 @@ class _Writer:
                 layer = item.layer if shape.layer is None else shape.layer
                 layer = min(self.layers) if layer is None else layer
                 if isinstance(shape, Text):
-                    waiting.append((shape, layer, size, move))
+                    waiting.append((len(self.texts) + len(waiting), shape, layer, size, move))
                 else:
                     self.shape(item, shape, layer, size, move)
         self.sizes(waiting)
@@ -200,7 +200,7 @@ class _Writer:
         """The nearest scale that there is. Real sizes stay the same, so things get another size on the paper."""
         near = min(max(scale, SMALLEST_SCALE), BIGGEST_SCALE)
         if near >= WHOLE - 0.25:
-            near = round(near)
+            near = math.floor(near + 0.5)
         elif near >= 1:
             near = round(2 * near) / 2
         else:
@@ -376,7 +376,7 @@ class _Writer:
             taken |= set(range(11))  # as it only has the numbers of the sizes
         wanted = Counter()
         texts = []
-        for shape, layer, size, move in waiting:
+        for place, shape, layer, size, move in waiting:
             pen = self.pen(shape.pen.colour, layer)
             if pen is None or not shape.text.strip() or not shape.height or not shape.length:
                 continue
@@ -386,7 +386,7 @@ class _Writer:
             look = wide, shape.height * zoom / tables.CAPITAL, wide * max(0, shape.letter_spacing)
             look = tuple(min(raw.LARGEST_SCALE, max(least, round(tenths))) for tenths, least in zip(look, (1, 1, 0)))
             wanted[look, pen] += 1
-            texts.append((shape, layer, size, move, look, pen))
+            texts.append((place, shape, layer, size, move, look, pen))
         slots = {}
         for (look, pen), _ in wanted.most_common():
             free = [slot for slot in range(1, 11) if slot not in taken]
@@ -404,8 +404,9 @@ class _Writer:
                     self.note("A text has the colour of the others of its size")
             taken.add(slot)
             slots[look, pen] = slot
-        for shape, layer, size, move, look, pen in texts:
-            self.text(shape, layer, size, move, slots[look, pen], table)
+        for place, shape, layer, size, move, look, pen in texts:
+            # Between the ones that were kept, so that all of them are in the same order.
+            self.texts.insert(place, self.text(shape, layer, size, move, slots[look, pen], table))
         self.table, self.pens = table, pens
 
     def on_paper(self, layer):
@@ -422,7 +423,7 @@ class _Writer:
         end = start[0] + long * cos, start[1] + long * sin
         letters = shape.text.encode(LETTERS, "replace").replace(b"\0", b" ")
         ends = (self.place(point, 1, (0, 0)) for point in (start, end))
-        self.texts.append(raw.Text(*ends, letters, slot, layer))
+        return raw.Text(*ends, letters, slot, layer)
 
     # The rest of the file
 
