@@ -27,7 +27,7 @@ from oldcad.visualcadd import document as raw
 from oldcad.visualcadd import labels, tables
 
 # Properties of an entity, and one of the drawing.
-LOOK, LETTERS, INSERT, PATTERN, SOLID, CLOSED = 33, 2, 9, 10, 17, 32
+LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
 MEASURES = 12
 KINDS = {
     raw.LINE: "line",
@@ -57,6 +57,7 @@ INCH = 25.4  # in millimetres
 DOT = 0.01  # inches that a dot in a line is long, so that it shows
 BOLD = 600  # how heavy the letters of a bold font are, at least
 FLATNESS = 1e-4  # how far from the edge of a hatch its lines can end, compared with its size
+CLOSE = 1e-6  # how nearly a row of dashes starts where the last one does, compared with their length
 MOST_LINES = 50000  # in one hatch
 MOST_WORK = 5000000  # sides to look at, for all of the lines in one
 
@@ -67,6 +68,25 @@ def convert(document):
 
 def string(data):
     return data.split(b"\0")[0].decode("cp1252", "replace")
+
+
+def in_turn(lengths, size, on_paper):
+    """The lengths of dashes and gaps in turn, from ones where the gaps are less than 0 and dots are 0."""
+    dot = DOT if on_paper else sum(map(abs, lengths)) / 100
+    parts = []
+    for length in lengths:
+        solid, length = length >= 0, abs(length) or dot
+        if parts and parts[-1][0] == solid:
+            parts[-1][1] += length
+        else:
+            parts.append([solid, length])
+    if len(parts) % 2 and len(parts) > 1:
+        parts[0][1] += parts.pop()[1]
+    if len(parts) < 2:
+        return ()
+    if not parts[0][0]:
+        parts.append(parts.pop(0))
+    return tuple(length * size for _, length in parts)
 
 
 class _Converter:
@@ -91,7 +111,9 @@ class _Converter:
             source=document,
             problem=document.problem,
         )
-        self.styles = {style.number: self.style(style) for style in document.line_types}
+        styles = {style.number: (style.dashes, style.kind == raw.REAL_SIZE) for style in document.line_types}
+        for number, (lengths, real) in (({} if document.line_types else tables.STYLES) | styles).items():
+            self.styles[number] = in_turn(lengths, self.size if real else INCH, not real), real
         self.patterns = {string(pattern.name).lower(): pattern for pattern in document.patterns}
         for symbol in document.symbols:
             self.symbols.setdefault(string(symbol.name).lower(), next(self.numbers))
@@ -110,25 +132,6 @@ class _Converter:
         self.new.objects += map(self.object, document.entities)
         self.layers()
         return self.new
-
-    def style(self, style):
-        """The dashes and gaps of a line type, and whether they're in the drawing's unit."""
-        dot = DOT if style.kind != raw.REAL_SIZE else sum(map(abs, style.dashes)) / 100
-        joined = []
-        for length in style.dashes:
-            solid, length = length >= 0, abs(length) or dot
-            if joined and joined[-1][0] == solid:
-                joined[-1][1] += length
-            else:
-                joined.append([solid, length])
-        if len(joined) % 2 and len(joined) > 1:
-            joined[0][1] += joined.pop()[1]
-        if len(joined) < 2:
-            return (), False
-        if not joined[0][0]:
-            joined.append(joined.pop(0))
-        real = style.kind == raw.REAL_SIZE
-        return tuple(length * (self.size if real else INCH) for _, length in joined), real
 
     def layers(self):
         """Only the ones that have something on them, or a name, or that are hidden."""
@@ -295,10 +298,8 @@ class _Converter:
         return found
 
     def fill(self, entity, pen):
-        found = entity.find(SOLID)
-        colour = self.colour(found.unpack("H", 4)) if found else pen.colour
         edges = self.edges(entity, pen)
-        return [Area(edges, Fill(colour), Pen(colour=colour))] if edges else []
+        return [Area(edges, Fill(pen.colour), Pen(colour=pen.colour))] if edges else []
 
     def hatch(self, entity, pen):
         """The families of lines in a hatch, and all of the lines, as those can start and stop anywhere."""
@@ -306,8 +307,9 @@ class _Converter:
         edges = self.edges(entity, pen)
         if not found or not edges:
             return [], None
-        name, angle, scale, colour = found.unpack("33s2d4xH")
-        pen = Pen(colour=self.colour(colour))
+        name, angle, scale = found.unpack("33s2d")
+        # The pattern has a colour of its own too, which the program doesn't use.
+        pen = Pen(colour=pen.colour)
         name = string(name)
         scale *= self.size
         drawn = [Line(edge, pen, True) if isinstance(edge, list) else replace(edge, pen=pen) for edge in edges]
@@ -315,7 +317,7 @@ class _Converter:
         if not pattern:
             self.new.note(f"The pattern {name} of a hatch isn't in the file")
             return [Area(edges, Fill(pen.colour, cover=0.25), pen)], None
-        shapes, lines = [], []
+        shapes, lines, exact = [], [], True
         area = Area(edges, Fill())
         xs, ys = zip(*(point for points in curves.boundaries(area, math.inf) for point in points), strict=True)
         size = max(max(xs) - min(xs), max(ys) - min(ys))
@@ -326,13 +328,16 @@ class _Converter:
             spacing = abs(strokes.step[1] * scale)
             if not spacing:
                 continue
-            dashes = self.style(raw.LineType(b"", 0, raw.REAL_SIZE, strokes.count, strokes.lengths))[0]
-            dashes = tuple(length * abs(scale) / self.size for length in dashes)
+            dashes = in_turn(strokes.dashes, abs(scale), False)
             shapes.append(Hatch(edges, spacing, angle + strokes.angle, replace(pen, dashes=dashes)))
+            repeat = sum(dashes)
+            shifted = abs(math.remainder(strokes.step[0] * scale, repeat)) > repeat * CLOSE if repeat else False
+            exact = exact and not shifted and strokes.start == (0, 0)
             lines += self.strokes(corners, middle, strokes, angle, scale, MOST_LINES - len(lines))
         if lines:
             drawn.append(Lines(lines, pen))
-        return shapes, drawn
+        # A pattern whose rows are shifted is only its lines, as there's no other way to say that.
+        return (shapes, drawn) if exact else (drawn, None)
 
     def strokes(self, corners, middle, strokes, angle, scale, most):
         """All of the lines of one family, measured from the middle of what they're in."""
