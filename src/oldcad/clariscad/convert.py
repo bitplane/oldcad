@@ -455,6 +455,7 @@ class Shapes:
                 angle=-angle,
                 slant=tables.SLANT if face & 2 else 0,
                 align=align,
+                underlined=bool(face & 4),
                 line_spacing=step / (size * tables.CAPITALS),
                 pen=Pen(colour=self.colour((red, green, blue))),
                 on_paper=True,

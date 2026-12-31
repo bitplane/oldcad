@@ -28,7 +28,7 @@ BY_SYMBOL = Colour(by="symbol")  # the colour of the reference that puts it in t
 class Pen:
     """How a line looks. It has either a weight or a width."""
 
-    weight: float = 1  # in dots, which are the same size whatever the scale is
+    weight: float = 1  # in dots, which are the same size whatever the scale is. Less than 1 is fainter
     dots: tuple = ()  # lengths of dashes and gaps, in dots
     width: float = 0
     dashes: tuple = ()  # lengths of dashes and gaps
@@ -147,7 +147,8 @@ class Line(Shape):
     pen: Pen
     closed: bool = False
     hidden: list = field(default_factory=list)  # pairs of points on it, with a gap between each two
-    ends: tuple = ("", "")  # what's on each end, such as "arrow"
+    ends: tuple = ("", "")  # what's on each end: "arrow" or "bullet"
+    end_sizes: tuple = (0, 0)  # how long each of those is, or 0 for the usual size on paper
 
 
 @dataclass
@@ -167,6 +168,8 @@ class Arc(Shape):
     start: float
     end: float
     pen: Pen
+    ends: tuple = ("", "")  # the same as for a line
+    end_sizes: tuple = (0, 0)
 
 
 @dataclass
@@ -263,6 +266,7 @@ class Text(Shape):
     line_spacing: float = 1  # in heights
     proportional: bool = True
     mirrored: bool = False  # upside down, over its first baseline, before it's turned
+    underlined: bool = False
     pen: Pen = field(default_factory=Pen)
     on_paper: bool = False  # the height and width are in millimetres on the paper
     length: float = 0  # of its longest line, if the program says. The letters are made to fit it

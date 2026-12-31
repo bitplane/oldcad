@@ -4,9 +4,10 @@ import math
 from dataclasses import replace
 
 from oldcad import curves
-from oldcad.shapes import Area, Ellipse, Fill, Line, Lines, Outline, Pen, Table, Text
+from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Lines, Outline, Pen, Table, Text
 
 ARROW = 4, 0.8  # the length and half the width of one on the end of a line, in millimetres on paper
+UNDER = 0.2  # how far under the letters a line goes, in heights
 LETTER = 1.25  # how far it is from one letter to the next, in widths, for a font we don't have
 
 
@@ -26,21 +27,43 @@ def arrow(tip, angle, length, half, kind="notch", pen=None, fill=None):
     points = [at(*corner) for corner in corners]
     if kind == "wire":
         return Line(points, pen)
-    return Area([points], fill or Fill(pen.colour), pen)
+    return Area([points], fill or Fill(pen.colour, cover=min(1, pen.weight)), pen)
 
 
 def line_ends(line, millimetre):
-    """What's on the ends of a line, given how long a millimetre on the paper is."""
+    """What's on the ends of a line or an arc, given how long a millimetre on the paper is."""
+    pen = replace(line.pen, dashes=(), dots=())
+    found = []
+    for place, (name, size) in enumerate(zip(line.ends, line.end_sizes, strict=True)):
+        length, half = ARROW[0] * millimetre, ARROW[1] * millimetre
+        if size:
+            length, half = size, size * ARROW[1] / ARROW[0]
+        tip, tail = _end_of(line, place, length)
+        if not name or tip is None:
+            continue
+        if name == "bullet":
+            circle = Arc(tip, length / 2, 0, math.tau, pen)
+            found.append(Area([circle], Fill(pen.colour, cover=min(1, pen.weight)), pen))
+        else:
+            angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
+            found.append(arrow(tip, angle, length, half, "delta", pen))
+    return [replace(part, layer=line.layer) for part in found]
+
+
+def _end_of(line, last, length):
+    """The first or last point, and one that's on the way back from there."""
+    if isinstance(line, Arc):
+        start, end = (line.end, line.start) if last else (line.start, line.end)
+        turn = math.copysign(2 * math.asin(min(1, length / (2 * line.radius))) if line.radius else 0, end - start)
+        (x, y), more = line.centre[:2], line.centre[2:]
+        return [
+            (x + line.radius * math.cos(angle), y + line.radius * math.sin(angle), *more)
+            for angle in (start, start + turn)
+        ]
     points = line.points
     if len(points) < 2:
-        return []
-    length, half = (size * millimetre for size in ARROW)
-    found = []
-    for name, tip, tail in ((line.ends[0], points[0], points[1]), (line.ends[1], points[-1], points[-2])):
-        if name:
-            angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
-            found.append(arrow(tip, angle, length, half, "delta", replace(line.pen, dashes=(), dots=())))
-    return [replace(part, layer=line.layer) for part in found]
+        return None, None
+    return (points[-1], points[-2]) if last else (points[0], points[1])
 
 
 def cell_name(row, column):
@@ -103,6 +126,26 @@ def text_along(shape: Text, tolerance):
             letters.append(replace(shape, position=point, text=letter, angle=angle, along=None, align="left"))
         at += shape.width * (LETTER + shape.letter_spacing)
     return letters
+
+
+def underlines(shape: Text):
+    """The line under each line of a text."""
+    cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+    rows = shape.text.splitlines()
+    letters = max(map(len, rows), default=0)
+    found = []
+    for number, row in enumerate(rows):
+        longest = shape.length or letters * shape.width
+        length = longest * len(row) / letters if letters else 0
+        start = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]
+        up = -shape.height * (UNDER + number * shape.line_spacing) * (-1 if shape.mirrored else 1)
+        ends = [
+            (shape.position[0] + x * cos - up * sin, shape.position[1] + x * sin + up * cos, *shape.position[2:])
+            for x in (start, start + length)
+        ]
+        if length:
+            found.append(Line(ends, Pen(colour=shape.pen.colour), layer=shape.layer))
+    return found
 
 
 def dimension(shape, height):

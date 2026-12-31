@@ -2,12 +2,14 @@
 
 from pathlib import Path
 
-from oldcad import clariscad, draftchoice, minicad, xcad
+from oldcad import allycad, clariscad, draftchoice, felixcad, minicad, powercadd, tigercad, xcad
 from oldcad.errors import FormatError
 
-FORMATS = (xcad, draftchoice, minicad, clariscad)
+FORMATS = (xcad, draftchoice, minicad, clariscad, powercadd, allycad, felixcad, tigercad)
+# Each of these belongs to many programs, whose files have nothing else in common.
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg")
 
-__all__ = ["FORMATS", "FormatError", "identify", "read", "write", "writer"]
+__all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 
 
 def _load(source):
@@ -37,17 +39,42 @@ def read(source, tolerant=False):
     raise problem
 
 
-def writer(path):
-    """The module that writes files with a name like this, or None. It's the first of a format's extensions."""
-    found = Path(path).suffix.lower()
-    return next((format for format in FORMATS if hasattr(format, "write") and format.EXTENSIONS[0] == found), None)
+def name_of(format):
+    """The short name of a format, such as "draftchoice"."""
+    return format.__name__.rpartition(".")[2]
 
 
-def write(drawing, path):
-    """Save a drawing in the format that the name says, and give a list of notes on what it couldn't hold."""
-    format = writer(path)
-    if not format:
+def writer(path, name=None):
+    """The module that writes a format, given its name or the name of a file, or None if nothing writes files like that.
+
+    A file's name has the first of the format's extensions. If other programs use that one too, it can't
+    be told which of them is meant, so it raises FormatError until it's given the format's name.
+    """
+    writers = {name_of(format): format for format in FORMATS if hasattr(format, "write")}
+    if name is not None:
+        if name.lower() not in writers:
+            raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
+        return writers[name.lower()]
+    extension = Path(path).suffix.lower()
+    found = {name: format for name, format in writers.items() if format.EXTENSIONS[0] == extension}
+    if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
+        raise FormatError(f"Several programs use {extension}, so it needs the name of the format: {_listed(found)}")
+    return next(iter(found.values()), None)
+
+
+def _listed(names):
+    *most, last = sorted(names)
+    return f"{', '.join(most)} or {last}" if most else last
+
+
+def write(drawing, path, format=None):
+    """Save a drawing, and give a list of notes on what the format couldn't hold.
+
+    The format is the one that the file's name says, or the one that's named, such as "draftchoice".
+    """
+    module = writer(path, format)
+    if not module:
         raise FormatError(f"There's nothing here that writes {Path(path).suffix or 'files without an extension'}")
-    data, notes = format.write(drawing)
+    data, notes = module.write(drawing)
     Path(path).write_bytes(data)
     return notes

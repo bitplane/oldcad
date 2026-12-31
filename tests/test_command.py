@@ -2,6 +2,7 @@
 
 import random
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 from PIL import Image
@@ -19,6 +20,7 @@ WILD = [
     DATA / "minicad-mac-1" / "sheet.mcd",
     DATA / "draftchoice" / "wagon.dch",
     DATA / "draftchoice" / "testsheet.dch",
+    DATA / "allycad" / "fine" / "everything.drg",
     SAMPLE,
     DATA / "xcad" / "plain" / "fills.xdr",
 ]
@@ -39,6 +41,48 @@ def test_another_kind_of_drawing(tmp_path, capsys):
     assert oldcad.read(out).program == "DraftChoice"
     with pytest.raises(oldcad.FormatError, match="nothing here that writes .xdr"):
         oldcad.write(oldcad.read(out), tmp_path / "out.xdr")
+
+
+def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys):
+    out = tmp_path / "out.dat"
+    text = SAMPLE.with_name("text.xdr")
+    assert main([str(text), str(out), "--format", "DraftChoice"]) == 0
+    assert oldcad.read(out).program == "DraftChoice"
+    capsys.readouterr()
+    for wrong in ([str(text), str(out), "--format", "xcad"], [str(text), "--info", "--format", "draftchoice"]):
+        with pytest.raises(SystemExit) as error:
+            main(wrong)
+        assert error.value.code == 2
+    message = capsys.readouterr().err
+    assert "no format called xcad to write. There's " in message
+    assert "draftchoice" in message
+
+
+@pytest.mark.parametrize(
+    ("extensions", "message"),
+    [
+        ([".cad"], "Several programs use .cad, so it needs the name of the format: first$"),
+        ([".abc", ".abc"], "Several programs use .abc, so it needs the name of the format: first or second$"),
+    ],
+)
+def test_an_extension_that_several_programs_use(tmp_path, monkeypatch, capsys, extensions, message):
+    formats = []
+    for name, extension in zip(("first", "second"), extensions, strict=False):
+        format = ModuleType(f"oldcad.{name}")
+        format.EXTENSIONS, format.accepts = (extension,), lambda data: False
+        format.write = lambda drawing, name=name: (name.encode(), [])
+        formats.append(format)
+    monkeypatch.setattr(oldcad, "FORMATS", (oldcad.xcad, *formats))
+    drawing, out = oldcad.read(SAMPLE), tmp_path / f"out{extensions[0]}"
+    with pytest.raises(oldcad.FormatError, match=message):
+        oldcad.write(drawing, out)
+    with pytest.raises(SystemExit) as error:
+        main([str(SAMPLE), str(out)])
+    assert error.value.code == 2
+    assert "Several programs use" in capsys.readouterr().err
+    assert not out.exists()
+    assert oldcad.write(drawing, out, format="first") == []
+    assert out.read_bytes() == b"first"
 
 
 def test_ways_to_fail(tmp_path, capsys):

@@ -19,6 +19,8 @@ from oldcad.macfile import MacFile
 from oldcad.shapes import Area, Bezier, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.simplify import DOT, Limits, simplify
 
+MOST_DASHES = 6  # and gaps, in a line
+LEAST_DASH = 0.5  # points
 FURTHEST = 32000  # points, for a 16.16 number
 SMALLEST = 0.001  # points across, for a curve
 MARGIN = 36  # points around a drawing whose place on the paper isn't known
@@ -63,7 +65,9 @@ LIMITS = Limits(
     turned_arcs=False,
     wide_pens=True,
     ends=True,
-    slanted_text=True,
+    slants=(0, tables.SLANT),
+    underlines=True,
+    dashes=MOST_DASHES,
     points=8000,
     keeps=keeps,
 )
@@ -103,7 +107,7 @@ def write(original):
         used = {found.layer for found in original.walk(hidden=True)}
         layers = {number: layer for number, layer in layers.items() if number in used}
         layers = layers or dict(itertools.islice(original.layers.items(), 1))
-    limits = replace(LIMITS, unit="" if original.unit in drawing.UNITS else "mm", styles=_styles(original))
+    limits = replace(LIMITS, unit="" if original.unit in drawing.UNITS else "mm")
     runs = []
     for scale, items in itertools.groupby(plain, _scales(original)):
         runs.append(
@@ -166,17 +170,6 @@ def _with_id(record, number):
     data[16] |= raw.HAS_ID
     struct.pack_into(">I", data, 28, number)
     return replace(record, data=bytes(data))
-
-
-def _styles(original):
-    """The dashes that there can be, which are any with up to three pairs."""
-    found = {()} | set(tables.DASHES)
-    for seen in original.walk(hidden=True):
-        pen = getattr(seen.shape, "pen", None)
-        dashes = pen and (pen.dashes or pen.dots)
-        if dashes and len(dashes) in (2, 4, 6) and min(dashes) > 0:
-            found.add(tuple(dashes))
-    return tuple(sorted(found, key=lambda dashes: (len(dashes), dashes)))
 
 
 class _Builder:
@@ -299,11 +292,12 @@ class _Builder:
         return struct.unpack_from(">I", self.tables[raw.PENS][number - 1], 4)[0] / 65536
 
     def dash(self, sizes):
+        sizes = (sizes * 2 if len(sizes) % 2 else sizes)[:MOST_DASHES]
         for number, row in enumerate(self.tables[raw.DASHES], 1):
             known = tables.dash(row)
             if len(known) == len(sizes) and all(abs(a - b) < 0.01 for a, b in zip(known, sizes, strict=True)):
                 return number
-        sizes = [max(1, round(size * 65536)) for size in sizes]
+        sizes = [round(max(LEAST_DASH, size) * 65536) for size in sizes]
         sizes[1] |= 1 << 31
         return self.row(raw.DASHES, struct.pack(">7I", 2, *sizes, *[0] * (6 - len(sizes))))
 
@@ -430,7 +424,7 @@ class _Builder:
         words = shape.font.split()
         font = next((number for number, name in tables.FONTS.items() if shape.font.startswith(name)), tables.GENEVA)
         face = sum(bit for bit, word in tables.FACES.items() if word in words)
-        face |= 2 * bool(shape.slant)
+        face |= 2 * bool(shape.slant) | 4 * shape.underlined
         high, ascent = round(size * 4 / 3), size
         colour = [level * 257 for level in shape.pen.colour.rgb or (0, 0, 0)]
         row = struct.pack(">HhhHBBHHHH", 1, high, ascent, font, face, 0, size, *colour)
