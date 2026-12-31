@@ -210,7 +210,7 @@ class Measure:
             one, other = _along(a, up, away), _along(b, up, away)
             if self.settings[13] == 2:
                 # Only one half of it is there, as far as somebody pointed.
-                other = _along(one, way, _dot(_from(a, place), way))
+                other = _along(one, way, _dot(_from(a, self.points[4]), way))
                 b = None
             return one, other, a, b
         centre, edge, to, place = self.points[:4]
@@ -237,8 +237,9 @@ class Measure:
             first, second = _way(a, a_end), _way(b, b_end)
             one, other = a_end, b_end
         else:
-            centre, _, one, other, place = self.points[:5]
+            centre, edge, one, other, place = self.points[:5]
             first, second = _way(centre, one), _way(centre, other)
+            one, other = (_along(centre, way, math.dist(centre, edge)) for way in (first, second))
         start, end, at = (math.atan2(y, x) for x, y in (first, second, _from(centre, place)))
         turn = (end - start) % math.tau
         if (at - start) % math.tau > turn:
@@ -269,6 +270,8 @@ class Measure:
 
     def picture(self):
         """The lines, arrows and text."""
+        if not self.settings[11]:
+            return self.words(self.points[-1], (1, 0))
         if self.kind in (ANGLE, ARC):
             return self.round_picture()
         a, b, first, second = self.line()
@@ -318,7 +321,7 @@ class Measure:
         above = OVER * self.size if self.settings[3] else _dot(_from(middle, place), up)
         at = _along(_along(middle, way, along), up, above)
         if not self.settings[11]:
-            at, way = place, (1, 0)
+            at = place
         elif self.settings[4]:
             way = _readable(_across(way))
         up = _across(way)

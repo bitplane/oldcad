@@ -240,12 +240,12 @@ class _Converter:
 
     def make_linestr(self, parts, look):
         line = Line(parts.points, replace(look.pen, dashes=look.pen.dashes))
-        heads = parts.row(tables.ARROWS)[3:7]
+        heads = parts.row(tables.ARROWS)[4:8]
         return self.with_ends(line, heads, look, *dimensions.ends(parts.points, heads, look.pen))
 
     def make_linecurved(self, parts, look):
         arc = _arc(parts, look.pen)
-        heads = parts.row(tables.ARROWS)[3:7]
+        heads = parts.row(tables.ARROWS)[4:8]
         return self.with_ends(arc, heads, look, *dimensions.arc_ends(arc, heads, look.pen))
 
     def with_ends(self, line, heads, look, longer, drawn):
