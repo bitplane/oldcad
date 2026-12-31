@@ -48,8 +48,8 @@ START = (
     Record(raw.AREA_COLOUR, (), (1,), 1),
     Record(raw.EDGE, (), (1,), 1),
 )
-# The settings of the page: the number of figures is the third, of texts the fourth, and then the kind of page.
-FIGURES, TEXTS, PAPER = 2, 3, 4
+# Places in the settings of the page: how many figures and texts there are, its size, and how far apart the grid is.
+FIGURES, TEXTS, PAPER, GRID = 2, 3, 4, 13
 SETTINGS = (raw.PAGE, VERSION, 0, 0, 0, 0, 1, 0, 0, 7, 1, 1, 0, 228, 0, 0, 1, 1, 1, 0, 1, 1, *[-21846, 21845] * 8)
 # The settings that each kind of call needs, in the order that Easy-Draw writes them.
 ORDER = {
@@ -212,6 +212,7 @@ class _Paper:
     def use(self, number):
         self.number = number
         size, (right, low), _ = tables.PAGES[number]
+        size = tables.WRONG_SIZE if size == tables.PAGES[5][0] else size
         self.header = (-1, raw.WHOLE, 101, raw.FROM_TOP, 0, 0, 0, 0, *size, -right, low, right, -low, *[0] * 10)
 
     @property
@@ -287,8 +288,9 @@ class _Builder:
         if source:
             kinds = [record for record in source.records if record.extra in (raw.KIND, raw.METRIC, raw.INCHES)]
         else:
-            settings[PAPER] = self.paper.number
-            kind = raw.METRIC if self.paper.number >= tables.METRIC_PAGES else raw.INCHES
+            settings[PAPER], kind = self.paper.number, raw.INCHES
+            if self.paper.number >= tables.METRIC_PAGES:
+                settings[GRID], kind = 360, raw.METRIC
             kinds = [Record(raw.ESCAPE, (), values, raw.EXTRA) for values in ((raw.KIND, 3), (kind, 0))]
         points = [point for record in self.records for point in _reach(record)]
         if points:
