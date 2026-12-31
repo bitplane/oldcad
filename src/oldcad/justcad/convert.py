@@ -20,6 +20,7 @@ KINDS = {
     raw.LEADER: "leader",
     raw.ANGULAR: "dimension",
 }
+PROGRAM = "JustCad"
 ALIGNS = "left", "right", "centre"
 CLOSE = 1e-3  # of the height of a text, for a point that's on its top
 WIDEST = 2  # times longer or shorter than usual that a text can be
@@ -43,7 +44,7 @@ class _Converter:
 
     def run(self):
         document = self.document
-        self.new = drawing.Drawing("JustCad", [], "in", tables.BLACK, palette=tables.PENS, source=document)
+        self.new = drawing.Drawing(PROGRAM, [], "in", tables.BLACK, palette=tables.PENS, source=document)
         self.new.problem = document.problem
         if document.kind == raw.HATCH:
             self.new.objects = [self.hatch()]
@@ -100,7 +101,8 @@ class _Converter:
             return Marker("point", [point(record.numbers(2))])
         if kind == raw.TEXT:
             return self.text(record)
-        return self.dimension(record, pen)
+        # The style that's in one of the others isn't used.
+        return self.dimension(record, Pen(colour=self.colour(record)))
 
     def plain(self, record, radius, angles):
         """A line, circle or arc, given where the last two of its numbers are."""
@@ -150,7 +152,6 @@ class _Converter:
             angle = record.doubles(68)[0]
             places = [*places[:3], places[4]]
             radius = abs(record.numbers(1, raw.RADIUS)[0]) / raw.STEPS
-            pen = Pen(colour=pen.colour)
         angle = math.radians(angle) if kind in (raw.LINEAR, raw.ANGULAR) and abs(angle) <= raw.FURTHEST else 0
         height = abs(height) if raw.STEPS / raw.FURTHEST < abs(height) < raw.FURTHEST else size
         arrow = round(arrow) if arrow in (raw.CLOSED, raw.OPEN, raw.SLASH) else raw.CLOSED

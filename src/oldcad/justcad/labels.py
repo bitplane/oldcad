@@ -4,7 +4,7 @@ The rules are from what the program exports for them. Places are in inches, with
 """
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from oldcad.justcad import document as raw
 from oldcad.justcad import tables
@@ -27,7 +27,7 @@ class Style:
     height: float  # of the text, as it's stored
     angle: float  # of the text
     font: str
-    line: int = 0  # the style of its lines
+    line: int = 0  # the style of its lines, which the program draws solid
 
 
 def text_shape(corner, text, font, height, pen, angle=0, **more):
@@ -73,8 +73,7 @@ class Drawer:
         }[self.style.kind](*self.shape.points)
         if self.shape.text.strip():
             corner, style = self.shape.points[-1], self.style
-            plain = replace(self.pen, dots=())
-            self.found.append(text_shape(corner, self.shape.text, style.font, style.height, plain, style.angle))
+            self.found.append(text_shape(corner, self.shape.text, style.font, style.height, self.pen, style.angle))
         return self.found
 
     def line(self, *points, closed=False):
@@ -85,7 +84,7 @@ class Drawer:
         side = back + math.pi / 2
         half = HALF * self.size
         if self.style.arrow == raw.SLASH:
-            corners = [along(along(tip, back, half * turn), side, half * turn) for turn in (-1, 1)]
+            corners = [along(along(tip, back, half * turn), side, -half * turn) for turn in (-1, 1)]
             self.line(*corners)
             return
         base = along(tip, back, self.size)
@@ -112,9 +111,8 @@ class Drawer:
         self.line(along(tip, back, self.room), elbow)
         self.head(tip, back)
         self.line(elbow, end)
-        for turn in range(2):
-            arm = turn * math.pi / 2
-            self.line(along(centre, arm, -self.size), along(centre, arm, self.size))
+        for turn in range(4):
+            self.line(centre, along(centre, turn * math.pi / 2, self.size))
 
     def leader(self, tip, elbow, end, _):
         back = way(tip, elbow)

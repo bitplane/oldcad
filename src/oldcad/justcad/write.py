@@ -4,6 +4,7 @@ What came from one stays the same kind of file, and whatever hasn't changed keep
 becomes a drawing.
 """
 
+import itertools
 import math
 import struct
 from dataclasses import replace
@@ -11,19 +12,20 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.justcad import document as raw
 from oldcad.justcad import labels, tables
-from oldcad.justcad.convert import ALIGNS, OFFSET, TALL, WIDE, convert
+from oldcad.justcad.convert import ALIGNS, OFFSET, PROGRAM, TALL, WIDE, convert
 from oldcad.justcad.document import Document, Record, Settings, Strand, Tile
 from oldcad.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
 LETTERS = 99  # in a text, which is where the program stops when one is typed
-MOST_RECORDS = 50000
+MOST_RECORDS = 50000  # which is what the program was tried with. It stops at 60000
 FURTHEST = 1e9  # inches
 CLOSE = 1e-9
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
 HEIGHT = 4.0  # inches, of a text or an arrow, unless something says otherwise
 LAYERS_IN_LIST = 256
 METRIC = b"br"
+FONTS = "Arial", "Courier New", "MS Sans Serif", "MS Serif", "Palatino Linotype", "Tahoma", "Times New Roman", "Verdana"
 POINTS = {raw.LINEAR: 5, raw.RADIAL: 5, raw.LEADER: 4, raw.ANGULAR: 4}
 
 
@@ -56,7 +58,6 @@ LIMITS = Limits(
     text=LETTERS,
     letters="cp1252",
     length_of=lambda text: tables.width(text) * tables.CAPITAL / tables.LETTER,
-    points=2,
     underlines=True,
     furthest=FURTHEST,
     keeps=keeps,
@@ -113,6 +114,14 @@ def _steps(*points):
     return [value for x, y in points for value in (x * raw.STEPS, -y * raw.STEPS)]
 
 
+def _sides(shape):
+    """Each side of a line on its own, as the program has them, or any other shape."""
+    if not isinstance(shape, Line):
+        return [shape]
+    points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+    return [replace(shape, points=list(ends), closed=False) for ends in itertools.pairwise(points)]
+
+
 def _style(pen):
     return tables.DASHES.index(pen.dots) if pen.dots in tables.DASHES else 0
 
@@ -162,7 +171,12 @@ class _Writer:
                     made.append(left.pop(0)[1])
                 made.append(record)
             else:
-                made += [record for shape in item.shapes if (record := self.record(shape, item.layer))]
+                made += [
+                    record
+                    for shape in item.shapes
+                    for part in _sides(shape)
+                    if (record := self.record(part, item.layer))
+                ]
         made += [record for _, record in left]
         if len(made) > MOST_RECORDS:
             raise FormatError(f"JustCad can only have {MOST_RECORDS} objects, and this needs {len(made)}")
@@ -250,12 +264,16 @@ class _Writer:
         sizes = height * raw.STEPS, ALIGNS.index(shape.align), int(shape.underlined), 0
         numbers = [*_steps(corner), *sizes, *_steps(place)]
         at = {48: ("<f", length * raw.STEPS), 52: ("<d", math.degrees(shape.angle) % 360)}
-        words = (value.encode("cp1252", "replace") for value in (shape.text, shape.font or "MS Sans Serif"))
+        font = shape.font
+        if self.original.program != PROGRAM and font not in FONTS:
+            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            font = FONTS[0]
+        words = (value.encode("cp1252", "replace") for value in (shape.text, font))
         return Record(raw.TEXT, _data(raw.NUMBERS, numbers, at), colour, layer, 0, *words)
 
     def dimension(self, shape, layer, colour):
         look, places = shape.style, [point[:2] for point in shape.points]
-        size, height, line, angle = look.size * raw.STEPS, look.height * raw.STEPS, _style(shape.pen), 0.0
+        size, height, line, angle = look.size * raw.STEPS, look.height * raw.STEPS, look.line, 0.0
         if look.kind in (raw.LINEAR, raw.ANGULAR):
             angle = math.degrees(look.angle) % 360
         at = {52: ("<d", angle), 60: ("<d", height)}
@@ -304,7 +322,7 @@ def _definition(original, before):
         if child.id in same:
             records.append(child.source)
             continue
-        for shape in child.shapes:
+        for shape in (part for whole in child.shapes for part in _sides(whole)):
             colour = new.rgb(shape.pen.colour) or tables.PENS[tables.AQUA]
             if colour == tables.BLACK:
                 new.note("Something that was the colour of the paper was left out")
