@@ -436,20 +436,22 @@ class _Writer:
         right, top = self.box(target)[2:]
         start = self.corner(target)
         x, y = place.point(start)[:2]
-        across, up = place.scale
-        up = -up if place.mirrored else up
-        wide, high = (right - start[0]) * across, (top - start[1]) * abs(up)
+        (across, up), angle = place.scale, place.angle
+        wide, high = (right - start[0]) * across, (top - start[1]) * up
+        if place.mirrored:
+            # This way round, the program keeps the texts in it readable.
+            across, angle = -across, angle + math.pi
         data = _put(base, 0x1C, "2d", x - corner[0], y - corner[1])
         level, colour, width, style = self.look(shape, base[2])
         if place.mirrored and target not in self.same and self.has_text(target):
             self.new.note("The text in a mirrored copy of a symbol is the right way round")
         data = data[:2] + bytes((level, 0, width, 0, 0, style)) + data[8:]
-        data = _put(data, 0x3C, "d", place.angle)
+        data = _put(data, 0x3C, "d", angle)
         data = _put(data, 0x4E, "H", raw.PLACED << 12 | colour)
         olds = {symbol.id: symbol.source for symbol in self.before.symbols} if self.before else {}
         name, cell = olds[target].library if target in olds else self.shelf, self.cells[target]
         data = data[:0x50] + name.encode("mac_roman").ljust(9, b"\0") + struct.pack(">H", 0x8000 | cell) + data[0x5B:]
-        return Record(_put(data, 0x5C, "4dH", abs(wide), high, across, up, self.numbers[target]))
+        return Record(_put(data, 0x5C, "4dH", wide, high, across, up, self.numbers[target]))
 
     def look(self, shape, level):
         """The level, colour, width and style that a copy gives to all of its symbol, or 0 for what's there."""
@@ -489,6 +491,12 @@ class _Writer:
         head = _put(_put(head, raw.DASHES, "d", self.pattern), raw.WIDTH_STEP, "d", self.step)
         if not source:
             head = self.window(head)
+        if self.upside_down():
+            (switches,) = struct.unpack_from(">H", head, raw.SWITCHES)
+            if not self.same:
+                head = _put(head, raw.SWITCHES, "H", switches & ~raw.UPRIGHT)
+            elif switches & raw.UPRIGHT:
+                self.new.note("A text that was upside down is the other way up, as the drawing keeps them upright")
         levels = list(struct.unpack_from(">16H", head, raw.LEVELS))
         if levels[0] & raw.ALL_LEVELS:
             levels = [0xFFFF] * 16
@@ -501,6 +509,12 @@ class _Writer:
             if not layer.visible:
                 levels[0] &= ~raw.ALL_LEVELS
         return _put(head, raw.LEVELS, "16H", *levels)
+
+    def upside_down(self):
+        """Whether there's something new that the program would turn by half, to keep it upright."""
+        items = [item for item in self.new.everything() if item.id not in self.same]
+        shapes = [shape for item in items for shape in item.shapes]
+        return any(isinstance(shape, Text) and tables.upside_down(shape.angle) for shape in shapes)
 
     def window(self, head):
         """A new window with room for everything."""

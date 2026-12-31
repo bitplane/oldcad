@@ -1,5 +1,7 @@
 """What the numbers in VersaCAD's files stand for."""
 
+import math
+
 from oldcad.minicad.tables import COLOURS
 from oldcad.versacadmac import letters
 
@@ -22,6 +24,7 @@ FONTS = (
     *("Simplex", "Duplex", "Triplex", "IDuplex", "ITriplex", "Math", "Sign"),
 )
 LETTER_GAP = letters.STEP / letters.WIDTH - 1  # after each letter, in widths
+ANGLE = 1e-9  # radians that can be left out
 SCREEN_INCH = 17.7  # how many of its inches on paper are across the whole of the drawing on the screen
 
 
@@ -34,6 +37,12 @@ def font(number):
     """The name of a font. The later ones belong to the printer, and the screen shows Stick for them."""
     name = FONTS[number - 1] if 0 < number <= len(FONTS) else "Stick" if number >= 100 else str(number)
     return f"VersaCAD {name}"
+
+
+def upside_down(angle):
+    """Whether the program turns a text with this angle to be read, if the drawing says to. It does for a quarter
+    turn to the right, and not for one to the left."""
+    return math.pi / 2 + ANGLE < angle % math.tau <= 3 * math.pi / 2 + ANGLE
 
 
 def width(text):

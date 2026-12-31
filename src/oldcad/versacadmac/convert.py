@@ -15,7 +15,7 @@ USUAL_GROUPS = "", "neu", "new"  # that everything is in, until somebody names a
 MOST_SIDES = 1000
 TICK, SLASHES = 1, (2, 3, 4, 5)  # what can be on the end of a dimension
 PAST = 3 / 16  # inches that a line goes past the last two kinds of slash
-MOST_VARIED = 100000  # objects in the versions of symbols that have the look of a copy
+MOST_VARIED = 300000  # objects to go through for the versions of symbols that have the look of a copy
 STEP = 1 / 64  # inches in the drawing for each step of width after the first, in a library
 ARROW = 0.15625, math.radians(8)  # inches, and half the angle at the tip
 SLASHED = 0.14  # inches that the ends of a slash are across and up from its middle
@@ -54,6 +54,7 @@ class _Converter:
         self.symbols = {symbol.number: next(self.numbers) for symbol in document.symbols}
         self.known = {symbol.number: symbol for symbol in document.symbols}
         self.varied, self.room = {}, MOST_VARIED
+        self.copy = (False, False), 0  # whether it's mirrored across and up, and its angle
         for symbol in document.symbols:
             number = self.symbols[symbol.number]
             inside = self.objects(self.inside(symbol))
@@ -134,36 +135,43 @@ class _Converter:
         """The number of the symbol for a copy, which can give its own look to everything in it.
 
         The model has no copies like that, so there's another symbol for each look. The program also
-        keeps texts readable in a mirrored copy, so those are the wrong way round in its symbol.
+        keeps texts readable in a mirrored or turned copy, so those are changed in its symbol.
         """
         symbol = self.known.get(record.number(0x7C))
         if not symbol:
             return None
-        flips = tuple(size < 0 for size in place)
-        if not any(flips) or not any(part.kind == raw.TEXT and part.shown for part in symbol.records):
-            flips = False, False
-        look = bool(record.data[2]), record.colour, record.data[4], record.data[7], *flips
         number = self.symbols[symbol.number]
-        if not any(look):
+        look = bool(record.data[2]), record.colour, record.data[4], record.data[7]
+        copy = tuple(size < 0 for size in place), record.rotation
+        plain = (False, False), 0
+        texts = [part.rotation for part in symbol.records if part.shown and part.kind == raw.TEXT]
+        self.room -= len(texts)
+        if self.room < 0:
+            self.new.note("Some copies of symbols have too many looks to show them")
             return number
+        turns = tuple(self.turns(angle, copy) for angle in texts)
+        changed = bool(texts) and (any(copy[0]) or turns != tuple(self.turns(angle, plain) for angle in texts))
+        if not any(look) and not changed:
+            return number
+        look = *look, *((copy[0], turns) if changed else ())
         if (number, look) not in self.varied:
             self.room -= len(symbol.records)
-            if self.room < 0:
-                self.new.note("Some copies of symbols have too many looks to show them")
-                return number
             groups, self.groups = self.groups, {}
+            self.copy = copy if changed else plain
             children = self.objects([_dressed(part, look) for part in self.inside(symbol)])
-            self.groups = groups
-            if any(flips):
-                for item in children:
-                    item.shapes = [
-                        _readable(shape, flips) if isinstance(shape, Text) else shape for shape in item.shapes
-                    ]
+            self.copy, self.groups = plain, groups
             new = drawing.Object(next(self.numbers), "symbol", name=symbol.name, children=children)
             new.source = replace(symbol, look=look)
             self.new.symbols.append(new)
             self.varied[number, look] = new.id
         return self.varied[number, look]
+
+    def turns(self, angle, copy):
+        """Whether a text is the other way up than its angle says, in a copy of a symbol."""
+        (_, up), turn = copy
+        angle = math.pi - angle if up else angle
+        other = bool(self.document.switches & raw.UPRIGHT) and tables.upside_down(angle + turn)
+        return other != up
 
     def objects(self, records):
         found = []
@@ -295,21 +303,28 @@ class _Converter:
             angle += math.pi
         mirrored = (wide < 0) != (high < 0)
         wide, high = abs(wide), abs(high)
-        return [
-            Text(
-                record.place,
-                text,
-                tables.font(record.data[0x60]),
-                high,
-                wide,
-                angle,
-                letter_spacing=tables.LETTER_GAP,
-                proportional=False,
-                mirrored=mirrored,
-                pen=replace(self.pen(record), dashes=(), width=0),
-                length=tables.width(text) * wide,
-            )
-        ]
+        text = Text(
+            record.place,
+            text,
+            tables.font(record.data[0x60]),
+            high,
+            wide,
+            angle,
+            letter_spacing=tables.LETTER_GAP,
+            proportional=False,
+            mirrored=mirrored,
+            pen=replace(self.pen(record), dashes=(), width=0),
+            length=tables.width(text) * wide,
+        )
+        flips, _ = self.copy
+        if any(flips):
+            text = _mirrored(text, flips)
+        if self.turns(record.rotation, self.copy):
+            text = _other_way_up(text)
+        if any(flips):
+            # The copy mirrors it again.
+            text = curves.moved(text, Place.at((0, 0), tuple(-1 if flip else 1 for flip in flips)), text.height)
+        return [text]
 
     def _bezier(self, record):
         x, y = record.place
@@ -408,7 +423,7 @@ class _Converter:
 
 def _dressed(record, look):
     """Something in a symbol, with what a copy of it gives to all of it."""
-    level, colour, width, style = look[:4]
+    level, colour, width, style, *_ = look
     data = bytearray(record.data)
     if level:
         data[2] = 0  # so it's on the same one as the copy
@@ -418,11 +433,18 @@ def _dressed(record, look):
     return raw.Record(bytes(data), record.note)
 
 
-def _readable(text, flips):
-    """A text that's the wrong way round, so that a mirrored copy of it can be read."""
+def _mirrored(text, flips):
+    """A text where it is in a mirrored copy of a symbol, though its letters aren't mirrored."""
     across, up = flips
-    angle = -text.angle if up else text.angle
     x, y = (-value if flip else value for value, flip in zip(text.position, flips, strict=True))
-    start = Place.at((x, y), angle=angle).point((-text.length if across else 0, -text.height if up else 0))
-    back = Place.at((0, 0), tuple(-1 if flip else 1 for flip in flips))
-    return curves.moved(replace(text, position=start, angle=angle), back, text.height)
+    angle = -text.angle if up else text.angle
+    high = -text.height if text.mirrored else text.height
+    start = Place.at((x, y), angle=angle).point((-text.length if across else 0, -high if up else 0))
+    return replace(text, position=start, angle=angle)
+
+
+def _other_way_up(text):
+    """The same text turned by half, in the place that it was."""
+    high = -text.height if text.mirrored else text.height
+    corner = Place.at(text.position, angle=text.angle).point((text.length, high))
+    return replace(text, position=corner, angle=text.angle + math.pi)

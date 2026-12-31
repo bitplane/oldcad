@@ -32,7 +32,7 @@ VERSION, TOTALS, TIME = 2, 4, 14
 WINDOW_NOW, WINDOW_BASE = 0x82, 0xA2
 UNIT, SWITCHES, LEVELS = 0x14A, 0x182, 0x184
 DASHES, WIDTH_STEP = 0x1C0, 0x1C8
-SHOW_WORDS, SHOW_TEMPLATES, SHOW_MARKS = 0x1000, 2, 1
+SHOW_WORDS, UPRIGHT, SHOW_TEMPLATES, SHOW_MARKS = 0x1000, 0x800, 2, 1
 ALL_LEVELS = 1
 
 
@@ -178,7 +178,7 @@ class Document:
 
     @property
     def switches(self):
-        return self.setting(SWITCHES) if not self.library else SHOW_WORDS | SHOW_TEMPLATES | SHOW_MARKS
+        return self.setting(SWITCHES) if not self.library else SHOW_WORDS | UPRIGHT | SHOW_TEMPLATES | SHOW_MARKS
 
     @property
     def unit(self):
