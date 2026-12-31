@@ -57,6 +57,39 @@ def test_unusual_sheets_open_at_a_sensible_size(size, units, pixels):
     assert image.info["dpi"][0] == pytest.approx(pixels[0] / (size[0] * (1, 0, 0, 1e6, 25.4)[units] / 25.4))
 
 
+SAMPLES = {
+    "allycad": "allycad",
+    "clariscad": "claris-cad",
+    "deltacad": "deltacad",
+    "drafix": "drafix-atari",
+    "draftchoice": "draftchoice",
+    "dxf": "qcad-1",
+    "felixcad": "felixcad",
+    "gem": "easy-draw-atari",
+    "macdraft": "macdraft-1",
+    "magnificad": "magnificad",
+    "microcadam": "micro-cadam",
+    "minicad": "minicad-mac-1",
+    "powercadd": "power-cadd",
+    "risccad": "risccad-8",
+    "tigercad": "tigercad",
+    "versacadmac": "versacad-mac",
+    "xcad": "xcad",
+}
+
+
+@pytest.mark.parametrize("reader", oldcad.FORMATS, ids=lambda reader: reader.__name__.split(".")[-1])
+def test_opens_every_format(reader):
+    """Pillow has to find the format by itself, from the start of the file or all of it."""
+    folder = DATA.parent / SAMPLES[reader.__name__.split(".")[-1]]
+    paths = [path for path in sorted(folder.rglob("*")) if path.is_file() and path.stat().st_size < 100_000]
+    paths = [path for path in paths if oldcad.identify(path.read_bytes()) == [reader]][:3]
+    assert paths
+    for path in paths:
+        with Image.open(path) as image:
+            assert image.format == reader.PILLOW_NAME
+
+
 def test_sizes():
     line = entity(1025, LINE, points(0, 50, 200, 50))
     image = open_drawing(build.plain(line), dpi=254)

@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from oldcad import curves, facing, geometry, parts, raster, solids
+from oldcad import accents, curves, facing, geometry, parts, raster, solids
 from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
 
@@ -272,3 +272,22 @@ def test_spaced_letters_keep_their_width():
         return sum(columns)
 
     assert 0 < widths(14) < widths(0) / 3
+
+
+def test_letters_with_accents():
+    """The font for these has none, so the accents are drawn on the plain ones."""
+    font = raster.ImageFont.load_default(raster.STAND_IN_SIZE)
+    assert accents.plain("Höhe", font) == ("Hohe", [(1, "\u0308")])
+    assert accents.plain("ßø", font) == ("sso", [(2, "\u0338")])
+    assert accents.plain("½ \u0301", font)[0] == "½ "
+    for spaced in (False, True):
+        pictures = [
+            raster.draw(drawing(Text((0, 0), text, "", 10, 10, proportional=not spaced)), (300, 300))[0]
+            for text in ("aou", "äöü", "aöu", "çøÅ")
+        ]
+        assert len({picture.tobytes() for picture in pictures}) == len(pictures)
+    pair = [Text((x, 0), text, "", 10, 10) for x, text in ((0, "A"), (30, "Ä"))]
+    image, _ = raster.draw(drawing(*pair), (600, 300))
+    halves = [ink(image.crop(part)) for part in ((0, 0, 300, 300), (300, 0, 600, 300))]
+    assert halves[1][1] < halves[0][1]  # the dots are above
+    assert halves[1][3] == halves[0][3]
