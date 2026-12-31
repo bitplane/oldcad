@@ -27,6 +27,7 @@ FLATNESS = 0.5  # how far a curve can be from where it should be, in supersample
 MOST_POINTS = 5000000  # in a picture
 MOST_DASHES = 200000  # in one object: only a damaged file needs more
 MOST_LETTERS = 1000  # in a line of text
+INSET = 0.37  # how much of a shape a line that's all inside it can take up
 FURTHEST = 1e30  # that anything can be from the middle
 STAND_IN_SIZE = 100
 STAND_IN_WIDTH = 1.7  # how much Pillow's letters are stretched to be as wide as X-CAD's usually are
@@ -293,7 +294,7 @@ class _Lens:
         flat = self.flat(found)
         pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
         ink = pen and self.colour(pen.colour, layer, found)
-        weight = pen and max(1, round(pen.weight * self.dot))
+        weight = pen and max(SUPERSAMPLE, round(pen.weight * self.dot))
         if isinstance(shape, (*SOLIDS, kinds.Area)):
             if isinstance(shape, kinds.Area):
                 points = geometry.join_holes(curves.boundaries(shape, flat))
@@ -370,7 +371,12 @@ class _Lens:
         return []
 
     def lines(self, lines, pen, found):
-        width = max(1, round(pen.weight * self.dot))
+        # The thinnest is still a whole pixel, as it would fade away otherwise.
+        width = max(SUPERSAMPLE, round(pen.weight * self.dot))
+        if pen.inside and pen.weight > 1:
+            frames = [self.inside(line, width / self.pixels(found)) for line in lines]
+            if all(frames):
+                return [("area", frame, pen.colour, 1) for frame in frames]
         across, dashes = pen.width, pen.dashes
         if pen.on_paper:
             size = self.millimetre(found)
@@ -398,18 +404,36 @@ class _Lens:
         for angle, spacing in fill.lines:
             spacing *= self.millimetre(found)
             lines = geometry.hatch_lines(boundaries, spacing, angle, geometry.MOST_CORNERS)
-            paints.append(("lines", lines, fill.colour, max(1, round(self.dot))))
-        if not fill.lines:
+            paints.append(("lines", lines, fill.colour, max(SUPERSAMPLE, round(self.dot))))
+        if fill.marks:
+            lines = geometry.repeated_marks(boundaries, fill.marks, self.millimetre(found), geometry.MOST_CORNERS)
+            paints.append(("lines", lines, fill.colour, max(SUPERSAMPLE, round(self.dot))))
+        elif fill.dots:
+            paints.append(("dots", boundaries, fill.colour, (fill.dots, max(1, round(self.dot)))))
+        elif not fill.lines:
             paints.append(("area", boundaries, fill.colour, cover))
         if shape.pen:
             paints += self.lines(curves.strokes(shape, flat), shape.pen, found)
         return paints
 
+    def inside(self, line, width):
+        """Both edges of a line that's all inside a closed one. A small shape gets a thinner one."""
+        if len(line) < 4 or math.dist(line[0], line[-1]) > width / 100:
+            return None
+        points = line[:-1]
+        xs, ys = zip(*points, strict=True)
+        width = min(width, INSET * min(max(xs) - min(xs), max(ys) - min(ys)))
+        turn = sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(points, [*points[1:], points[0]], strict=True))
+        try:
+            return points, geometry.offset([points[-1], *points, points[0]], math.copysign(width, turn))[1:-1]
+        except ZeroDivisionError:
+            return None
+
     def text(self, shape, found):
         """Pillow's own font, in the place of one that isn't in the file."""
         if shape.on_paper:
             size = self.millimetre(found)
-            shape = replace(shape, height=shape.height * size, width=shape.width * size)
+            shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
         font = ImageFont.load_default(STAND_IN_SIZE)
         capital = font.getbbox("H", anchor="ls")
         tall = shape.height / -capital[1]  # the view's units in each of the font's pixels
@@ -417,6 +441,9 @@ class _Lens:
         cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
         flip = -1 if shape.mirrored else 1
         paints = []
+        if shape.length:
+            longest = max((font.getlength(line[:MOST_LETTERS]) for line in shape.text.splitlines()), default=0)
+            wide = shape.length / longest if longest else 0
         for number, line in enumerate(shape.text.splitlines()):
             line = line[:MOST_LETTERS]
             left, top, right, bottom = font.getbbox(line, anchor="ls")
@@ -424,7 +451,7 @@ class _Lens:
                 continue
             length = font.getlength(line)
             across = wide
-            if not shape.proportional:
+            if not shape.proportional and not shape.length:
                 across = shape.width * (len(line) * (1 + shape.letter_spacing) - shape.letter_spacing) / length
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
             picture = Image.new("L", (right - left, bottom - top))
@@ -475,6 +502,8 @@ class _Band:
         ]
         if kind == "lines":
             self.lines(clipped, colour, detail)
+        elif clipped and kind == "dots":
+            self.area(clipped, colour, 1, *detail)
         elif clipped:
             self.area(clipped, colour, detail)
 
@@ -495,11 +524,14 @@ class _Band:
                 # Pillow doesn't draw a line that goes nowhere, but X-CAD puts a dot there.
                 left, top = round(xs[0] - width / 2), round(ys[0] - width / 2)
                 draw.rectangle((left, top, left + width - 1, top + width - 1), colour)
+            elif width == SUPERSAMPLE and all(a[0] == b[0] or a[1] == b[1] for a, b in itertools.pairwise(points)):
+                for box in _on_pixels(points):
+                    draw.rectangle(box, colour)
             else:
                 draw.line(points, colour, width, joint="curve")
 
-    def area(self, lists, colour, cover):
-        if len(lists) == 1 and cover == 1:
+    def area(self, lists, colour, cover, dots=(), dot=1):
+        if len(lists) == 1 and cover == 1 and not dots:
             ImageDraw.Draw(self.image).polygon(lists[0], colour)
             return
         lists = [geometry.clip_area(points, (0, 0, *self.image.size)) for points in lists]
@@ -515,7 +547,9 @@ class _Band:
             ImageDraw.Draw(part).polygon([(x - box[0], y - box[1]) for x, y in points], 1)
             place = box[0] - left, box[1] - top, box[2] - left, box[3] - top
             mask.paste(ImageChops.logical_xor(mask.crop(place), part), place)
-        if cover == 0.5:
+        if dots:
+            mask = ImageChops.logical_and(mask, _dotted(size, left, top + self.top, dots, dot))
+        elif cover == 0.5:
             # Every other pixel, which come out as an even mix.
             mask = ImageChops.logical_and(mask, _chequers(size, left + top + self.top))
         elif cover < 1:
@@ -551,3 +585,41 @@ def _chequers(size, odd):
     row = (size[0] + 7) // 8
     rows = b"\xaa" * row, b"\x55" * row
     return Image.frombytes("1", size, b"".join(rows[(y + odd) % 2] for y in range(size[1])))
+
+
+def _dotted(size, left, top, dots, dot):
+    """A pattern all over a mask. It's in step with the whole picture, so that areas side by side match."""
+    tile = Image.frombytes("1", (8, 8), bytes(dots)).resize((8 * dot, 8 * dot), Image.Resampling.NEAREST)
+    step = 8 * dot
+    mask = Image.new("1", size)
+    for x in range(-left % step - step, size[0], step):
+        for y in range(-top % step - step, size[1], step):
+            mask.paste(tile, (x, y))
+    return mask
+
+
+def _on_pixels(points):
+    """The boxes of a thin line that only goes across and up, moved so that each fills whole pixels."""
+    closed = points[0] == points[-1]
+    ends = [points[-2] if closed else None, *points[:-1]], [*points[1:], points[1] if closed else None]
+    found = []
+    for before, (x, y), after in zip(ends[0], points, ends[1], strict=True):
+        upright = [other[0] == x and other[1] != y for other in (before, after) if other]
+        level = [other[1] == y and other[0] != x for other in (before, after) if other]
+        found.append(
+            (
+                x // SUPERSAMPLE * SUPERSAMPLE if any(upright) else x,
+                y // SUPERSAMPLE * SUPERSAMPLE if any(level) else y,
+                any(upright) and any(level),
+            )
+        )
+    for a, b in itertools.pairwise(found):
+        if a[:2] == b[:2]:
+            continue
+        across = a[1] == b[1]
+        low, high = sorted((a, b), key=lambda point: point[0] if across else point[1])
+        more = SUPERSAMPLE - 1 if high[2] else 0
+        if across:
+            yield low[0], low[1], high[0] + more, low[1] + SUPERSAMPLE - 1
+        else:
+            yield low[0], low[1], low[0] + SUPERSAMPLE - 1, high[1] + more

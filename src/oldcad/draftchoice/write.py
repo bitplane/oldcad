@@ -50,7 +50,8 @@ LIMITS = Limits(
     unit="m",
     shapes=(Arc, Area, Bezier, Ellipse, Line, Marker, Reference, Text),
     styles=tables.STYLES,
-    weights=tables.WEIGHTS,
+    weights=(*tables.WEIGHTS, tables.WIDEST),
+    symbol_colours=False,
     fills=tuple(fill for fill, _ in FILLS),
     palette=tables.COLOURS,
     own_colours=False,
@@ -167,7 +168,7 @@ def _records(item, same, numbers):
 def _look(layer, pen=None, fill=None):
     look = Look(layer=layer, width=tables.NO_LINE, spacing=SPACING)
     if pen:
-        look.width = tables.WEIGHTS.index(pen.weight)
+        look.width = tables.WEIGHTS.index(pen.weight) if pen.weight in tables.WEIGHTS else 2
         named = {name: number for number, name in tables.STYLE_NAMES.items()}
         look.style = named.get(pen.name, 0)
         if any(pen.dashes):
@@ -224,6 +225,10 @@ def _shape(shape, layer, numbers):
     if len(points) == 2 and not outline.closed and not fill:
         return record(raw.LINE, *points[0], *_step(*points))
     points = [*points, points[0]] if outline.closed else points
+    if pen and pen.inside:
+        look.font = tables.BOX
+        if pen.weight == tables.WIDEST:
+            look.width = look.font = tables.NO_LINE
     return record(raw.POLYLINE, *points[0], after=_steps(points))
 
 

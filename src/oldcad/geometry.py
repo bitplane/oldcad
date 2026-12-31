@@ -216,6 +216,58 @@ def hatch_lines(boundaries, spacing, angle, most):
     return lines
 
 
+def repeated_marks(boundaries, marks, size, most):
+    """Short lines all over an area, cut off at its edges. There aren't any if there'd be too many."""
+    xs, ys = [x for points in boundaries for x, _ in points], [y for points in boundaries for _, y in points]
+    left, bottom, right, top = min(xs), min(ys), max(xs), max(ys)
+    edges = [pair for points in boundaries for pair in zip(points, [*points[1:], points[0]], strict=True)]
+    lines = []
+    for mark in marks:
+        (ax, ay), (bx, by), step, row = (
+            tuple(value * size for value in pair) for pair in (mark.start, mark.end, mark.step, mark.row)
+        )
+        turn = step[0] * row[1] - step[1] * row[0]
+        if not turn or (right - left) * (top - bottom) / abs(turn) * max(10, len(edges)) > most:
+            continue
+        # Which steps and rows the corners of the area are at, and one more for a mark that starts outside.
+        corners = [(x - ax - left, y - ay - bottom) for x in (left, right) for y in (bottom, top)]
+        steps = [(x * row[1] - y * row[0]) / turn for x, y in corners]
+        rows = [(y * step[0] - x * step[1]) / turn for x, y in corners]
+        more = 1 + math.ceil(math.dist((ax, ay), (bx, by)) / min(math.hypot(*step), math.hypot(*row)))
+        for i in range(math.floor(min(steps)) - more, math.ceil(max(steps)) + more + 1):
+            for j in range(math.floor(min(rows)) - more, math.ceil(max(rows)) + more + 1):
+                x, y = left + i * step[0] + j * row[0], bottom + i * step[1] + j * row[1]
+                a, b = (x + ax, y + ay), (x + bx, y + by)
+                if (
+                    max(a[0], b[0]) < left
+                    or min(a[0], b[0]) > right
+                    or max(a[1], b[1]) < bottom
+                    or min(a[1], b[1]) > top
+                ):
+                    continue
+                lines += _inside(a, b, edges)
+    return lines
+
+
+def _inside(a, b, edges):
+    """The parts of a line that are in an area, given its edges."""
+    (ax, ay), (dx, dy) = a, (b[0] - a[0], b[1] - a[1])
+    cuts, inside = [], False
+    for (px, py), (qx, qy) in edges:
+        # Whether the start is inside, by the edges to the right of it.
+        if (py > ay) != (qy > ay) and ax < px + (qx - px) * (ay - py) / (qy - py):
+            inside = not inside
+        turn = dx * (qy - py) - dy * (qx - px)
+        if turn:
+            along = ((px - ax) * (qy - py) - (py - ay) * (qx - px)) / turn
+            across = ((px - ax) * dy - (py - ay) * dx) / turn
+            if 0 < along < 1 and 0 <= across < 1:
+                cuts.append(along)
+    places = [0, *sorted(cuts), 1]
+    kept = itertools.islice(itertools.pairwise(places), 0 if inside else 1, None, 2)
+    return [[(ax + dx * place, ay + dy * place) for place in pair] for pair in kept]
+
+
 def offset(points, distance):
     """A line to the left of another one, with sharp corners."""
     ways = []

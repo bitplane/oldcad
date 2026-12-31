@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from oldcad import facing, raster, solids
+from oldcad import facing, geometry, raster, solids
 from oldcad.drawing import Drawing, Layer, Object, View
-from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Pen, Place, Reference, Table, Text
+from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
 
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 PEN = Pen()
@@ -150,3 +150,48 @@ def test_see_through_and_ruled_areas():
     assert level == (191, 191, 255)
     ruled = Area([box(0, 0, 10, 10)], Fill(BLUE, lines=((0, 5),)))
     assert raster.draw(drawing(ruled), size=(200, 200))[0].getpixel((100, 60)) == (255, 255, 255)
+
+
+def test_thin_lines_are_whole_pixels():
+    """However small the picture is, and wherever a line is between two pixels."""
+    for place in (1, 1.3, 1.5, 1.9):
+        lines = drawing(Line(box(0, 0, 10, 10), PEN, True), Line([(0, 3 + place), (10, 3 + place)], PEN))
+        for size in ((20, 20), (97, 97)):
+            levels = raster.draw(lines, size)[0].convert("L").histogram()
+            assert levels[0] > 4 * size[0] * 0.8
+            assert sum(levels[1:255]) < 0.02 * levels[0] + 4
+
+
+def test_patterns_of_dots_and_marks():
+    dots = Fill(dots=(0xF0,) * 4 + (0,) * 4)
+    marks = Fill(marks=(Mark((2, 2), (6, 2), (10, 0), (0, 10)),))
+    layers = {0: Layer(0, BLUE, scale=1)}
+    size = 640, 640  # which has 6 pixels to the millimetre
+    image, missing = raster.draw(drawing(Area([box(0, 0, 100, 100)], dots), layers=layers), size)
+    assert not missing
+    assert image.convert("L").resize((1, 1)).getpixel((0, 0)) == pytest.approx(255 * (1 - 0.25 / 1.06**2), abs=5)
+    image, _ = raster.draw(drawing(Area([box(0, 0, 100, 100)], marks), layers=layers), size)
+    dark = sum(image.convert("L").histogram()[:128])
+    assert dark == pytest.approx(100 * 4 * 6 * round(6 * 25.4 / 72 / 2.1), rel=1)
+    assert ink(image)[0] == pytest.approx((3 + 2) * 6, abs=3)
+
+
+def test_marks_stop_at_the_edge():
+    lines = geometry.repeated_marks(
+        [box(0, 0, 10, 10), box(4, 4, 6, 6)], (Mark((0, 5), (3, 5), (3, 0), (0, 50)),), 1, 9999
+    )
+    assert sum(math.dist(*line) for line in lines) == pytest.approx(8)
+    assert all(not 4 < (a[0] + b[0]) / 2 < 6 for a, b in lines)
+    assert geometry.repeated_marks([box(0, 0, 1e9, 1e9)], (Mark((0, 5), (3, 5), (3, 0), (0, 50)),), 1, 9999) == []
+
+
+def test_a_line_that_is_all_inside():
+    image, _ = raster.draw(drawing(Line(box(0, 0, 100, 100), Pen(9, inside=True), True)), (640, 640))
+    assert [image.getpixel((x, 320)) for x in (16, 23, 320)] == [(255, 255, 255), (0, 0, 0), (255, 255, 255)]
+
+
+def test_text_is_made_to_fit():
+    for text in ("i", "WWWWWW"):
+        words, line = Text((0, 0), text, "", 10, 10, length=50), Line([(-10, -5), (90, -5)], PEN)
+        image, _ = raster.draw(drawing(words, line), (424, 100))
+        assert ink(image.crop((0, 0, 424, 50)))[2] <= (3 + 10 + 50) * 4 + 1

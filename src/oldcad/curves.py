@@ -233,7 +233,11 @@ def _(shape: kinds.Text, place, tolerance):
     if abs(lean) > 1e-9:
         changes["slant"] = math.atan(math.tan(shape.slant) + lean)
     if not shape.on_paper:
-        changes |= {"width": shape.width * wider, "height": shape.height * abs(cross) / wider}
+        changes |= {
+            "length": shape.length * wider,
+            "width": shape.width * wider,
+            "height": shape.height * abs(cross) / wider,
+        }
     if shape.along:
         changes["along"] = moved(shape.along, place, tolerance)
     return changes

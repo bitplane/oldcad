@@ -83,15 +83,23 @@ def fill_of(number):
     if number in (tables.SOLID, tables.HATCH_SOLID):
         return Fill()
     if number in tables.HATCHES:
-        name, lines = tables.HATCHES[number]
-        return Fill(pattern="" if number in tables.KNOWN_LINES else name, lines=lines)
+        _, lines, marks = tables.HATCHES[number]
+        return Fill(lines=lines, marks=marks)
     if not 1 <= number < 65:
         return None
+    dots = tables.DOTS.get(number, ())
+    known = dots or number in tables.GREYS
     return Fill(
-        pattern="" if number in tables.GREYS else tables.PATTERNS.get(number, f"number {number}"),
-        cover=tables.GREYS.get(number, 0 if number == 1 else 0.35),
+        pattern="" if known else tables.PATTERNS.get(number, f"number {number}"),
+        cover=tables.GREYS.get(number) or (0 if number == 1 else sum(row.bit_count() for row in dots) / 64 or 0.35),
         back=None if clear else colour_of(0),
+        dots=dots,
     )
+
+
+def _is_spoilt(look, record):
+    """Whether it's a box that was drawn without a line. The program gives it a very wide one when it opens it."""
+    return record.kind == raw.POLYLINE and look.width == look.font == tables.NO_LINE
 
 
 class Maker:
@@ -105,7 +113,7 @@ class Maker:
 
     def object(self, number, record, in_symbol=False):
         look = self.document.look(record)
-        shape, drawn = self.shape(record, look, self.pen(look), fill_of(look.fill))
+        shape, drawn = self.shape(record, look, self.pen(look, record), self.fill(look, record))
         item = drawing.Object(
             id=number,
             kind=raw.OBJECTS[record.kind],
@@ -125,14 +133,20 @@ class Maker:
             return True  # their widths are something else
         return not (15 <= look.width < tables.NO_LINE or self.old and look.style == tables.OLD_HIDDEN)
 
-    def pen(self, look):
+    def fill(self, look, record):
+        return None if _is_spoilt(look, record) else fill_of(look.fill)
+
+    def pen(self, look, record):
+        if _is_spoilt(look, record):
+            return Pen(tables.WIDEST, inside=True)
         if look.width == tables.NO_LINE:
             return None
         styles, names = (tables.OLD_STYLES, tables.OLD_STYLE_NAMES) if self.old else (tables.STYLES, tables.STYLE_NAMES)
         pattern = styles[look.style] if look.style < len(styles) else ()
         dashes = tuple(length * look.spacing for length in pattern) if look.spacing > 0 else ()
         weight = tables.WEIGHTS[min(look.width, 2)]
-        return Pen(weight, dashes=dashes, name=names.get(look.style, "") if look.spacing > 0 else "")
+        inside = weight > 1 and record.kind == raw.POLYLINE and look.font == tables.BOX
+        return Pen(weight, inside=inside, dashes=dashes, name=names.get(look.style, "") if look.spacing > 0 else "")
 
     def shape(self, record, look, pen, fill):
         """What a record is, and the lines and text that the program would make for it if that isn't in the file."""

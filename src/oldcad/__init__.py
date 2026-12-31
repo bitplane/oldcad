@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from oldcad import draftchoice, xcad
+from oldcad import draftchoice, minicad, xcad
 from oldcad.errors import FormatError
 
-FORMATS = (xcad, draftchoice)
+FORMATS = (xcad, draftchoice, minicad)
 
 __all__ = ["FORMATS", "FormatError", "identify", "read", "write", "writer"]
 

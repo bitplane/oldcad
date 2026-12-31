@@ -28,19 +28,22 @@ PLOTTED = {
 # The same next to the screen, which has crosses for the points that objects are held by, and the program's own letters.
 SHOWN = {
     "arcs": (2090, 0.5),
-    "boxes": (2090, 7),
+    "boxes": (2090, 0.5),
     "curves": (2090, 0.5),
     "dims": (2090, 1),
+    "fills": (2090, 0.5),
     "feet": (17.6 / 0.3048, 5),
+    "hatches": (2090, 2.5),
     "layers": (2090, 0.5),
     "measures": (2090, 1),
     "shapes": (2090, 0.5),
-    "shed": (104.4, 23),  # hatching has another spacing on the screen
+    "shed": (104.4, 6),
     "styles": (2090, 4.5),
     "symbols": (2090, 0.5),
+    "testsheet": (2090, 20),
     "tapes": (2090, 1),
-    "text1": (2090, 18),
-    "wagon": (17.6 / 0.3048, 22),
+    "text1": (2090, 16),
+    "wagon": (17.6 / 0.3048, 18),
     "widths": (2090, 5),
 }
 

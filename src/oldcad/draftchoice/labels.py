@@ -33,7 +33,8 @@ def written(position, text, height, width, angle, pen, align="left"):
     down = tables.BASELINE * height
     x, y = position[0] - math.sin(angle) * down, position[1] + math.cos(angle) * down
     capital, letter = height * tables.CAPITALS, width * tables.LETTER_WIDTH
-    return Text((x, y), text, "0", capital, letter, angle, align=align, pen=pen)
+    length = width * tables.length_of(text)
+    return Text((x, y), text, "0", capital, letter, angle, align=align, pen=pen, length=length)
 
 
 def head(tip, angle, length, half, kind, pen, fill=None):

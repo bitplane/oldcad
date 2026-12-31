@@ -14,6 +14,9 @@ DATA = Path(__file__).parent / "data"
 SAMPLE = DATA / "xcad" / "symbols.xdr"
 # One of each format, which between them have most kinds of object.
 WILD = [
+    DATA / "minicad-mac-1" / "classes.mcd",
+    DATA / "minicad-mac-1" / "sweep.bin",
+    DATA / "minicad-mac-1" / "sheet.mcd",
     DATA / "draftchoice" / "wagon.dch",
     DATA / "draftchoice" / "testsheet.dch",
     SAMPLE,

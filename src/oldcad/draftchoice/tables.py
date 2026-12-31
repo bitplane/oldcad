@@ -2,6 +2,8 @@
 
 import math
 
+from oldcad.shapes import Mark
+
 NAME = "DraftChoice"
 COLOURS = (
     (0, 0, 0),
@@ -85,23 +87,81 @@ PATTERNS |= dict(
         21,
     )
 )
+# The dots of the patterns that are in our test drawings, from the screen. The rest are only grey.
+DOTS = {
+    10: "7887877878878778",
+    14: "8822882288228822",
+    16: "aa55aa55aa55aa55",
+    22: "1010ff020202ff10",
+    23: "0040e0f1fbf1e040",
+    28: "11ff444444ff1111",
+    45: "000c12e100c0211e",
+}
+DOTS = {number: tuple(bytes.fromhex(rows)) for number, rows in DOTS.items()}
+
 HATCH_SOLID = 66
-SPACING = 3  # millimetres on paper between the lines of a hatch
+SPACING = (
+    25.4 / 16
+)  # millimetres on paper between the lines of a hatch on the screen. Plots have them twice as far apart
 _LEVEL, _UP, _RISING, _FALLING = 0, math.pi / 2, math.pi / 4, -math.pi / 4
-_SLOPING = SPACING * math.sqrt(0.5)
-# The lines of each hatch. The rest of the names only have something plain in place of theirs.
+
+
+def _marks(*marks):
+    """Some short lines, given in spacings."""
+    return tuple(Mark(*(tuple(value * SPACING for value in pair) for pair in mark)) for mark in marks)
+
+
+def _flemish():
+    """Long and short bricks in turn, with a gap between them."""
+    sides = [(x + 2 * row, row) for row in (0, 1) for x in (0.42, 0.61, 1.82, 2.01)]
+    return _marks(*(((x, y - 0.41), (x, y + 0.41), (4, 0), (0, 2)) for x, y in sides))
+
+
+_SQUARE = (0, 2), (2, 0)
+_SLOPE = math.sqrt(0.5)
+# The lines of each hatch, and any short ones. They're from the screen and the plot of the same drawing.
 HATCHES = {
-    67: ("horizontal hatch", ((_LEVEL, SPACING),)),
-    68: ("vertical hatch", ((_UP, SPACING),)),
-    69: ("cross hatch", ((_RISING, _SLOPING), (_FALLING, _SLOPING))),
-    70: ("slash hatch", ((_FALLING, _SLOPING),)),
-    71: ("backslash hatch", ((_RISING, _SLOPING),)),
+    67: ("horizontal", ((_LEVEL, SPACING),), ()),
+    68: ("vertical", ((_UP, SPACING),), ()),
+    69: ("cross", ((_RISING, SPACING), (_FALLING, SPACING)), ()),
+    70: ("slash", ((_FALLING, SPACING),), ()),
+    71: ("backslash", ((_RISING, SPACING),), ()),
+    72: (
+        "parquet",
+        (),
+        _marks(
+            ((0, 0.1), (1.78, 1.88), (4 * _SLOPE, 4 * _SLOPE), (0, 2)),
+            ((1.28, 0.62), (-0.5, 2.4), (-4 * _SLOPE, 4 * _SLOPE), (0, 2)),
+        ),
+    ),
+    73: ("Flemish", ((_LEVEL, SPACING),), _flemish()),
+    74: ("plus", (), _marks(((0.5, 0), (1.5, 0), *_SQUARE), ((1, 0), (1, 1), *_SQUARE))),
+    75: (
+        "diamond",
+        (),
+        _marks(
+            *(
+                ((0.25 + a, 1.27 + b), (0.25 + b, 1.27 - a), (_SLOPE, _SLOPE), (0, 4 * _SLOPE))
+                for a, b in ((0.255, 0), (0, -0.255), (-0.255, 0), (0, 0.255))
+            )
+        ),
+    ),
+    76: (
+        "box",
+        (),
+        _marks(
+            ((1, 0), (2, 0), *_SQUARE),
+            ((1, 1), (2, 1), *_SQUARE),
+            ((1, 0), (1, 1), *_SQUARE),
+            ((2, 0), (2, 1), *_SQUARE),
+        ),
+    ),
+    77: ("brick", ((_LEVEL, SPACING),), _marks(((0, 0), (0, 1), *_SQUARE), ((1, 1), (1, 2), *_SQUARE))),
+    78: ("double slash", ((_RISING, SPACING),), ()),
+    79: ("grid", ((_LEVEL, SPACING), (_UP, SPACING)), ()),
 }
-HATCHES |= {
-    number: (f"{name} hatch", ((_LEVEL, SPACING), (_UP, SPACING)))
-    for number, name in enumerate(["parquet", "Flemish", "plus", "diamond", "box", "brick", "double slash", "grid"], 72)
-}
-KNOWN_LINES = {67, 68, 69, 70, 71}
+BOX = 4  # a kind of polyline, whose width is all inside it
+WIDEST = 31  # dots across the line that the program gives a box that was drawn without one
 
 UNITS = {
     1: ("mm", "MM", 0.001),
@@ -114,8 +174,15 @@ UNITS = {
     8: ("mi", "MI", 1609.344),
 }
 ARROWS = ("notch", "delta", "wire", "half", "slash")
-# How far some letters move the text on, in its widths. The others are near enough to one size.
-LETTERS = {**dict.fromkeys("0123456789.", 0.645), "'": 0.349, '"': 0.533, "-": 0.528, " ": 0.683, "/": 0.586}
+# How far each letter moves the text on, in thousandths of its width.
+_LETTERS = """
+I292 l294 !312 i312 ,314 |326 `347 '349 :367 ;410 j413 ]438 [445 (476 {480 )485 }485 *511 r524 -528 "533 f563 t566
+?582 /586 +644 .645 0645 1645 2645 3645 4645 5645 6645 7645 8645 9645 ^669 J675 $718 n730 &733 h735 c746 k750 e753
+d755 g755 s755 b758 p758 q758 u758 x758 ~761 y766 o773 L781 =786 P790 z790 _801 v813 >813 <821 E844 F848 H848 \\856
+R861 U862 #864 B867 Z874 a879 S884 D894 N902 T910 X922 Y925 K929 V929 C930 Q968 G970 O972 W973 m977 A980 M980 %980
+@980 w982
+"""
+LETTERS = {" ": 0.683} | {letter[0]: int(letter[1:]) / 1000 for letter in _LETTERS.split()}
 OTHER_LETTERS = 0.85
 CAPITALS = 0.75  # of the height of text
 BASELINE = 0.2145

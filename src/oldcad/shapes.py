@@ -34,8 +34,19 @@ class Pen:
     dashes: tuple = ()  # lengths of dashes and gaps
     on_paper: bool = False  # the width and dashes are in millimetres on the paper
     filled: bool = True  # or just the outline of a wide line
+    inside: bool = False  # all of its weight is inside a closed line, and not half of it
     colour: Colour = BY_LAYER
     name: str = ""  # of a style that isn't in the file
+
+
+@dataclass(frozen=True)
+class Mark:
+    """A short line that's repeated over an area, in millimetres on paper from its bottom left corner."""
+
+    start: tuple
+    end: tuple
+    step: tuple  # how far it is to the next one
+    row: tuple  # and to the next row of them
 
 
 @dataclass
@@ -46,6 +57,8 @@ class Fill:
     cover: float = 1  # how much of the area gets the colour
     back: Colour | None = None  # what goes on the rest of it, if it isn't see-through
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
+    marks: tuple = ()  # to draw on it, and not fill it
+    dots: tuple = ()  # 8 rows of 8 bits, from the top left, for a pattern that's in dots of the screen
 
 
 @dataclass(frozen=True)
@@ -252,6 +265,7 @@ class Text(Shape):
     mirrored: bool = False  # upside down, over its first baseline, before it's turned
     pen: Pen = field(default_factory=Pen)
     on_paper: bool = False  # the height and width are in millimetres on the paper
+    length: float = 0  # of its longest line, if the program says. The letters are made to fit it
     along: Shape | None = None  # a curve for it to follow, from its start, and not a straight line
 
 
