@@ -1,0 +1,17 @@
+"""Reads and writes drawings from MacDraft 1.2, for the Macintosh."""
+
+from oldcad.macdraft.convert import convert
+from oldcad.macdraft.document import Document, accepts
+from oldcad.macdraft.write import LIMITS, write
+
+NAME = "MacDraft"
+EXTENSIONS = (".mdft",)
+DESCRIPTION = "MacDraft 1.2 drawing"
+PILLOW_NAME = "MACDRAFT"
+
+__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+
+
+def read(data, tolerant=False):
+    """Read a drawing from bytes, with or without a MacBinary header. A tolerant one gives what it can."""
+    return convert(Document.parse(data, tolerant), tolerant)
