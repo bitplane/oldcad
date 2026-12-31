@@ -4,11 +4,12 @@ import itertools
 import math
 import struct
 
+from oldcad import parts
 from oldcad.drawing import DEEPEST, Attribute, Drawing, Layer, Object, Step, View
 from oldcad.errors import FormatError
 from oldcad.minicad import document as raw
 from oldcad.minicad import tables
-from oldcad.shapes import Area, Cell, Ellipse, Fill, Line, Outline, Pen, Place, Reference, Table, Text
+from oldcad.shapes import Area, Cell, Ellipse, Fill, Line, Pen, Place, Reference, Table, Text
 from oldcad.solids import Extrusion, Mesh, Turned
 
 KINDS = {
@@ -192,7 +193,7 @@ class Maker:
             return [Area([corners], fill or Fill(tables.colour(0)), None), self.worksheet(record, pen or Pen())]
         middle, radii = ((left + right) / 2, (bottom + top) / 2), ((right - left) / 2, (top - bottom) / 2)
         if kind == raw.OVAL:
-            return _closed(Ellipse(middle, radii, 0, 0, math.tau, pen), fill, pen)
+            return parts.closed(Ellipse(middle, radii, 0, 0, math.tau, pen), fill, pen)
         if kind == raw.QUARTER:
             quarter = record.number(44) - 1
             if quarter:
@@ -201,10 +202,10 @@ class Maker:
             centre = left if quarter in (0, 3) else right, bottom if quarter < 2 else top
             size = right - left, top - bottom
             arc = Ellipse(centre, size, 0, quarter * math.pi / 2, (quarter + 1) * math.pi / 2, pen)
-            return [*([Area([_wedge(arc)], fill, None)] if fill else []), *([arc] if pen else [])]
+            return [*([Area([parts.wedge(arc)], fill, None)] if fill else []), *([arc] if pen else [])]
         if kind == raw.ROUNDED:
             high, wide = self.reals(record.numbers(42, 2))
-            return _closed(_rounded((left, bottom, right, top), wide / 2, high / 2, pen or Pen()), fill, pen)
+            return parts.closed(parts.rounded((left, bottom, right, top), wide / 2, high / 2, pen or Pen()), fill, pen)
         closed = True
         if kind in (raw.POLYGON, raw.FREEHAND):
             count = record.number(44, "H")
@@ -212,7 +213,7 @@ class Maker:
             corners = list(zip(values[1::2], values[::2], strict=True))
             closed = bool(record.number(42, "H") & 1)
         if closed:
-            return _closed(corners, fill, pen)
+            return parts.closed(corners, fill, pen)
         return [Line(corners, pen)] if not fill and pen else [Area([corners], fill, pen, open=True)] if fill else []
 
     def text(self, record, fill):
@@ -327,41 +328,3 @@ class Maker:
             part.shapes = solids if child.kind not in raw.HAS_LIST else part.shapes
             item.children.append(part)
             before = part
-
-
-def _closed(edge, fill, pen):
-    if fill:
-        return [Area([edge], fill, pen)]
-    if not pen:
-        return []
-    return [Line(edge, pen, True) if isinstance(edge, list) else edge]
-
-
-def _wedge(arc):
-    """The part of an ellipse between an arc and its centre."""
-    x, y = arc.centre
-    ends = [(x + arc.radii[0] * math.cos(angle), y + arc.radii[1] * math.sin(angle)) for angle in (arc.start, arc.end)]
-    pen = arc.pen or Pen()
-    return Outline([Line([arc.centre, ends[0]], pen), arc, Line([ends[1], arc.centre], pen)], pen, True)
-
-
-def _rounded(box, across, up, pen):
-    left, bottom, right, top = box
-    across, up = min(across, (right - left) / 2), min(up, (top - bottom) / 2)
-    parts, last = [], None
-    corners = (
-        (right - across, top - up),
-        (left + across, top - up),
-        (left + across, bottom + up),
-        (right - across, bottom + up),
-    )
-    for quarter, centre in enumerate(corners):
-        start = quarter * math.pi / 2
-        first = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
-        if last:
-            parts.append(Line([last, first], pen))
-        parts.append(Ellipse(centre, (across, up), 0, start, start + math.pi / 2, pen))
-        start += math.pi / 2
-        last = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
-    parts.append(Line([last, (right, top - up)], pen))
-    return Outline(parts, pen, True)

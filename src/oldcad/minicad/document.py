@@ -6,16 +6,17 @@ are whatever was in the Mac's memory at the time, so all of it is kept as it was
 """
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from oldcad import macfile
 from oldcad.errors import FormatError
+from oldcad.macfile import MacFile
 
 START = bytes.fromhex("0000081800000000")  # how long the settings are, and nothing
 SETTINGS = 0x818
 MAGIC = bytes.fromhex("05792ca4")
 STEPS, PER_INCH, FACING = 454, 460, 642  # places in the settings
-MAC_HEADER = 128  # bytes that hold a Macintosh file's name, type and sizes, if it has been wrapped up
-MAC_TYPE = b"CAD+"
+MAC_TYPES = (b"CAD+",)
 DEEPEST = 50
 
 END = 0
@@ -93,21 +94,17 @@ class Document:
     lists: list  # the records before the layers: the classes, the names of the symbols and one more
     layers: list  # the first of them has the symbols
     end: bytes = b""  # and anything that's after it
-    wrapper: bytes = b""  # the Mac's own header, if the file has one
-    extra: bytes = b""  # and what comes after the drawing
+    file: MacFile = field(default_factory=lambda: MacFile(b""))  # that it was in
     problem: str = ""
 
     @classmethod
     def parse(cls, data, tolerant=False):
-        wrapper = extra = b""
-        if is_wrapped(data):
-            size = struct.unpack_from(">I", data, 83)[0]
-            wrapper, extra = data[:MAC_HEADER], data[MAC_HEADER + size :]
-            data = data[MAC_HEADER : MAC_HEADER + size]
+        file = MacFile.parse(data, MAC_TYPES)
+        data = file.data
         if not data.startswith(START):
             raise FormatError("Not a drawing from MiniCAD+ 1.0")
         reader = _Reader(data, tolerant)
-        document = cls(data[:SETTINGS], [], [], wrapper=wrapper, extra=extra)
+        document = cls(data[:SETTINGS], [], [], file=file)
         if len(data) < SETTINGS:
             raise FormatError("The file is cut short, before any of the drawing")
         records, document.end = reader.records(0)
@@ -146,41 +143,12 @@ class Document:
 
     def to_bytes(self):
         records = b"".join(record.to_bytes() for record in [*self.lists, *self.layers])
-        data = self.settings + records + self.end
-        if not self.wrapper:
-            return data
-        old = struct.unpack_from(">I", self.wrapper, 83)[0]
-        if old == len(data):
-            return self.wrapper + data + self.extra
-        header = bytearray(self.wrapper)
-        struct.pack_into(">I", header, 83, len(data))
-        struct.pack_into(">H", header, 124, _check(header[:124]))
-        # Each part of the file starts on another 128 bytes.
-        return bytes(header) + data + bytes(-len(data) % 128) + self.extra[-old % 128 :]
-
-
-def _check(data):
-    """The sum that the wrapper has of itself."""
-    total = 0
-    for byte in data:
-        total ^= byte << 8
-        for _ in range(8):
-            total = (total << 1 ^ (0x1021 if total & 0x8000 else 0)) & 0xFFFF
-    return total
-
-
-def is_wrapped(data):
-    return len(data) > MAC_HEADER and data[0] == 0 and data[65:69] == MAC_TYPE
+        return replace(self.file, data=self.settings + records + self.end).to_bytes()
 
 
 def accepts(data):
-    """Whether it could be one, going by its start. A short start of a wrapped one only has its name."""
-    if data.startswith(START):
-        return True
-    if len(data) <= 65:
-        name = data[2 : 2 + data[1]] if len(data) > 2 and data[0] == 0 and 0 < data[1] < 64 else b""
-        return bool(name) and min(name) >= 32
-    return is_wrapped(data) and data[MAC_HEADER:].startswith(START)
+    """Whether it could be one, going by its start."""
+    return macfile.accepts(data, MAC_TYPES, START)
 
 
 class _Reader:
