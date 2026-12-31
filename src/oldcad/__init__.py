@@ -4,6 +4,7 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    autosketch2,
     clariscad,
     drafix,
     draftchoice,
@@ -33,6 +34,7 @@ FORMATS = (
     felixcad,
     tigercad,
     risccad,
+    autosketch2,
     microcadam,
     drafix,
     magnificad,
