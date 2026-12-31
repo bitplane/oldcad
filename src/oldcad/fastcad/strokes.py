@@ -49,12 +49,12 @@ def curve(path, pen):
 
 
 def _bezier(path, pen):
-    points = path.points[: len(path.points) - (len(path.points) - 1) % 3]
+    """One curve, as the program doesn't draw any more of them, which can be cut short."""
+    points, last = path.points[:4], len(path.points) - 1
     if len(points) < 4:
         return [Line(path.points, pen, path.closed)]
-    last = len(path.points) - 1
-    if len(points) == 4 and 0 <= path.start < path.end < last:
-        points = _cut(points, path.start / last, path.end / last)
+    if 0 <= path.start < path.end < last == 3:
+        points = _cut(points, path.start / 3, path.end / 3)
     return [Bezier(points, pen)]
 
 

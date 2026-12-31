@@ -52,6 +52,7 @@ KINDS = {
     raw.NOTE: "note",
 }
 STROKED = raw.LINE, raw.PATH, raw.CIRCLE, raw.ARC, raw.ELLIPSE, raw.ELLIPTIC, raw.LINE_3D, raw.PATH_3D
+ARROWED = raw.LINE, raw.PATH, raw.ARC, raw.ELLIPTIC
 DIMENSIONS = raw.LENGTH, raw.ANGLE, raw.RADIUS, raw.ORDINATE
 MOST_COPIES = 5000  # of a symbol that fills an area
 MOST_DRAWN = 200000  # shapes in the copies that need their own dashes or hatches
@@ -88,6 +89,7 @@ class _Converter:
         self.numbers = itertools.count(1)
         self.styles = {style.number: style for style in document.styles}
         self.fills = {fill.number: fill for fill in document.fills}
+        self.hidden = {layer.number for layer in document.layers if layer.flags & raw.HIDDEN}
         self.fonts = document.fonts
         self.settings = document.settings
         self.definitions = {}
@@ -149,6 +151,9 @@ class _Converter:
         )
 
     def colour(self, entity):
+        """The colour of an object, which the next one can have too if this one is really drawn."""
+        if entity.colour != tables.SAME and (entity.layer in self.hidden or entity.kind in (raw.LINE_3D, raw.PATH_3D)):
+            return Colour(entity.colour, tables.PALETTE[entity.colour])
         if entity.colour != tables.SAME:
             self.last = Colour(entity.colour, tables.PALETTE[entity.colour])
         return self.last
@@ -278,12 +283,13 @@ class _Converter:
             if not filled and not hollow:
                 self.new.note("A wide line has a pattern that isn't shown")
         if width or not whole or hollow or deep:
-            shapes = [replace(shape, pen=pen) for shape in outline]
-            return shapes, self.stroke(entity, outline, pen, style)
+            shapes, heads = [replace(shape, pen=pen) for shape in outline], self.heads(entity, outline, pen)
+            drawn = self.stroke(outline, pen, style)
+            return [*shapes, *heads], drawn and [*drawn, *heads]
         return self.area(entity, outline, fill, filled, pen, style)
 
-    def stroke(self, entity, outline, pen, style):
-        """The arrowheads, dashes and edges that the shapes alone don't have, or None if they have it all."""
+    def stroke(self, outline, pen, style):
+        """The dashes and edges that the shapes alone don't have, or None if they have it all."""
         drawn, same = [], True
         for shape in outline:
             parts = [replace(shape, pen=pen)]
@@ -297,23 +303,23 @@ class _Converter:
                 parts = [Area(parts, Fill(pen.colour))] if pen.filled else parts
                 same = False
             drawn += parts
-        ends = [bool(entity.flags & flag) for flag in (raw.AT_START, raw.AT_END)]
-        if (
-            any(ends)
-            and entity.kind in (raw.LINE, raw.PATH, raw.ARC, raw.ELLIPTIC)
-            and not strokes.is_closed(outline[0])
-        ):
-            same = False
-            settings, thin = self.settings, labels.plain(pen)
-            for tip, way in _ends(outline[0], ends, settings.arrow_length):
-                drawn += labels.head(settings.arrow, tip, way, settings.arrow_length, settings.arrow_height, thin)
         return None if same else drawn
+
+    def heads(self, entity, outline, pen):
+        """The arrowheads of a line or a curve."""
+        ends = [bool(entity.flags & flag) for flag in (raw.AT_START, raw.AT_END)]
+        if not any(ends) or entity.kind not in ARROWED or strokes.is_closed(outline[0]):
+            return []
+        settings, thin = self.settings, labels.plain(pen)
+        size = settings.arrow_length, settings.arrow_height
+        tips = _ends(outline[0], ends, settings.arrow_length)
+        return [part for tip, way in tips for part in labels.head(settings.arrow, tip, way, *size, thin)]
 
     def area(self, entity, outline, fill, filled, pen, style):
         """Something that goes all the way round, and what's in it."""
         edges = _edges(strokes.loops(outline))
         around = pen if fill.outlined else None
-        dashes = around and self.stroke(entity, outline, pen, style)
+        dashes = around and self.stroke(outline, pen, style)
         border = dashes or ([replace(shape, pen=pen) for shape in outline] if around else [])
         thin = Pen(colour=pen.colour)
         if filled:

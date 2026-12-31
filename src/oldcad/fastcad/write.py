@@ -9,7 +9,7 @@ from oldcad import curves, drawing
 from oldcad.errors import FormatError
 from oldcad.fastcad import document as raw
 from oldcad.fastcad import strokes, tables
-from oldcad.fastcad.convert import INCH, convert
+from oldcad.fastcad.convert import ARROWED, INCH, convert
 from oldcad.fastcad.document import Document, Entity, Table
 from oldcad.shapes import (
     BY_SYMBOL,
@@ -170,6 +170,8 @@ def _marked(item, same, source=None):
     shapes = [shape for shape in item.shapes if not isinstance(shape, Lines)]
     if not shapes or not was or was.kind != raw.TEXT and fill != raw.SYMBOLS:
         shapes = item.shapes
+    if was and was.kind in ARROWED and was.flags & (raw.AT_START | raw.AT_END):
+        shapes = shapes[:1]  # which is what the arrowheads are on
     shapes = [
         replace(shape, pen=replace(shape.pen, filled=True, name=HOLLOW))
         if getattr(shape, "pen", None) and shape.pen.width and not shape.pen.filled and not isinstance(shape, Text)
@@ -367,6 +369,8 @@ class _Writer:
             type_ = {known.number: known.type for known in self.fills}.get(was.fill)
             fill = was.fill if type_ in (raw.SYMBOLS, raw.PICTURE) else None
         look = self.pen(shape.pen, fill, flags)
+        if was and len(parts) == 1 and was.width and shape.pen.width and was.style:
+            look = (*look[:3], was.style, *look[4:])  # as a pen can't have dashes on paper and a width in the drawing
         return [self.entity(kind, body, look) for kind, body in (self.stroke(part) for part in parts)]
 
     def new_ink(self):
@@ -573,7 +577,7 @@ class _Writer:
         return self.add_fill("", kind, outlined, data)
 
     def add_style(self, name, length, flags, parts, number=None):
-        number = self.free(self.styles) if number is None else number
+        number = max(self.free(self.styles), FIRST + 1) if number is None else number
         name = name or f"Style {number}"
         entry = struct.pack("<H4xfHH32s", number, length, len(parts), flags, name.encode())
         entry += struct.pack(f"<{len(parts)}f", *parts)
@@ -650,12 +654,14 @@ class _Writer:
         struct.pack_into("<I", settings, 108, self.number)
         self.tables[raw.SETTINGS] = bytes(settings)
         self.tables[raw.LAYERS] = self.layer_table()
-        for kind, place, spare in ((raw.STYLES, 18, 0), (raw.FILLS, 16, 4)):
+        for kind, place, spare in ((raw.STYLES, 18, 152), (raw.FILLS, 16, 4)):
             entries, last = self.added[kind], {raw.STYLES: self.styles, raw.FILLS: self.fills}[kind][-1].number
             if entries:
                 old = raw.entries(self.tables.get(kind, b""), place, 10)
                 old = old[: len(self.styles) - len(entries)] if kind == raw.STYLES else old
-                data = struct.pack("<2HH", 1, max(last + 1, FIRST), len(self.styles))[: place - 12]
+                data = struct.pack("<2HH", 1, max(last + 1, FIRST + (kind == raw.STYLES)), len(self.styles))[
+                    : place - 12
+                ]
                 self.tables[kind] = _table(kind, data + b"".join([*old, *entries]) + bytes(spare))
         if self.added[raw.FONTS]:
             old = self.tables.get(raw.FONTS, b"")[14:]
@@ -692,18 +698,18 @@ class _Writer:
         size = max(right - left, (top - bottom) * 4 / 3, 1e-6 * max(1, abs(left), abs(top))) * 1.1
         view = size, size * 0.75, (left + right) / 2, (bottom + top) / 2
         data = bytearray(126)
-        struct.pack_into("<HI", data, 0, 1, 0x78)
+        struct.pack_into("<HHHI", data, 0, 0, 1, 0, 0x78)
         data[10:18] = b"unnamed\0"
         struct.pack_into("<H", data, 42, 1)
         struct.pack_into("<4f", data, 46, *view)
         struct.pack_into("<4fH", data, 78, 0.1, 0.1, 0.9, 0.9, 0x4000)
-        data[96:109] = b"Unnamed view\0"
+        data[98:111] = b"Unnamed view\0"
         self.tables[raw.VIEW_SETS] = _table(raw.VIEW_SETS, bytes(data))
         data = struct.pack("<I4f", 0, *view).ljust(44, b"\0") + struct.pack("<2f", 1, 1)
         self.tables[raw.VIEWS] = _table(raw.VIEWS, data.ljust(84, b"\0"))
         unit = size / 11
-        data = struct.pack("<IH6f", 0, 4, 0, *(unit * share for share in (0.25, 0.18, 0.0625, 0.18, 0.08)))
-        data = data.ljust(38, b"\0") + struct.pack("<fB", 0.5, 3)
+        data = struct.pack("<2I5f", 4, 0, *(unit * share for share in (0.25, 0.18, 0.0625, 0.18, 0.08)))
+        data = data.ljust(36, b"\0") + struct.pack("<fB", 0.5, 3)
         data = data.ljust(74, b"\0") + b"Standard"
         self.tables[raw.DIMENSION_STYLES] = _table(raw.DIMENSION_STYLES, data.ljust(106, b"\0"))
 
@@ -711,7 +717,7 @@ class _Writer:
 def _settings():
     """The first table of a new drawing."""
     data = bytearray(116)
-    struct.pack_into("<IBBxxHBxH", data, 0, 128, 4, 21, 0, 1, STANDARD)
+    struct.pack_into("<BBxxHBxH", data, 0, 4, HEADER[raw.VERSION], 0, 1, STANDARD)
     data[44:46] = b"\1\1"
     struct.pack_into("<BBB", data, 53, 5, 4, 0)
     struct.pack_into("<3f", data, 60, 0.2, 1, 150)
@@ -721,8 +727,8 @@ def _settings():
 
 def _table(kind, data):
     size = len(data) + 12
-    head = struct.pack("<IBBH", size, 0, kind, 0)
-    return head + struct.pack("<I", size if kind != raw.VIEWS else 0) + data
+    again = 0 if kind in (raw.LAYERS, raw.VIEWS, raw.DIMENSION_STYLES) else size
+    return struct.pack("<IBBHI", size, 0, kind, 0, again) + data
 
 
 def _inner(entity):

@@ -4,7 +4,7 @@ We drew all of these for this purpose in the demo of FastCAD 32 5.16 for Windows
 
 `.fcw` is the program's own format, uncompressed. The program opened every one again after a restart.
 
-`screen/` has each one as the program showed it then. It's 98.3 pixels to an inch, with 0,0 near the bottom left, except for `farmm`, `viewset2` and the three of `school-orchard`, where a foot is 7.68 pixels and 0,0 is at pixel 93,614. Five have no picture, as nothing shows there: `far` is far outside the view, `symdef` has no placed symbol, and the program never shows lines from its 3D menu, `line3`, `path3` and `poly3`.
+`screen/` has each one as the program showed it then. It's 98.3 pixels to an inch, with 0,0 near the bottom left, except for `farmm` and `viewset2`, which show a smaller part, and the three of `school-orchard`, where a foot is 7.68 pixels and 0,0 is at pixel 93,614. Five have no picture, as nothing shows there: `far` is far outside the view, `symdef` has no placed symbol, and the program never shows lines from its 3D menu, `line3`, `path3` and `poly3`.
 
 Positions are x,y in inches from 0,0, y going up, unless it says so. Angles are in degrees, counterclockwise from the right. An object is green, colour 1, on layer STANDARD, with no width, no fill and a solid line, except where it says so. The order is the order of drawing.
 
