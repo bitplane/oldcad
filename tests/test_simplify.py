@@ -9,6 +9,7 @@ import pytest
 from oldcad import curves, solids
 from oldcad.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.errors import FormatError
+from oldcad.extent import around
 from oldcad.shapes import (
     Arc,
     Area,
@@ -138,6 +139,8 @@ def test_gaps_and_wide_lines():
     ]
     (area,), _, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2)))
     assert sorted(area.boundaries[0]) == [(0, -1), (0, 1), (10, -1), (10, 1)]
+    _, notes, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2, dashes=(1, 1))))
+    assert "A wide line lost its dashes" in str(notes)
 
 
 def test_what_is_dropped_is_written_down():
@@ -315,6 +318,16 @@ def test_heights_stay_if_there_is_room_for_them():
     assert all(len(point) == 2 for line in lines for point in line.points)
 
 
+def test_a_hatch_is_not_a_solid_area():
+    limits = replace(SOME, shapes=(Line, Area), fills=(Fill(Colour(rgb=(0, 0, 0))),))
+    square = [[(0, 0), (10, 0), (10, 10), (0, 10)]]
+    lines, _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)), lines=((0, 2),))))
+    assert len(lines) > 3
+    assert all(isinstance(line, Line) for line in lines)
+    (area,), _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)))))
+    assert isinstance(area, Area)
+
+
 def test_any_style_width_and_slant():
     pen = Pen(width=0.5, dashes=(3, 1, 0, 1))
     line = Line([(0, 0), (9, 0)], pen)
@@ -334,6 +347,15 @@ def test_windows_on_the_same_objects():
     )
     (item,) = simplify(drawing, SOME).objects
     assert item.shapes[0].points == [(50, 0), (55, 0)]
+
+
+def test_a_stretched_copy_of_a_symbol_comes_apart_if_it_has_to():
+    symbol = Object(50, "symbol", shapes=[Line([(0, 0), (1, 1)], PEN)])
+    for size, kept in (((2, 2), True), ((2, -2), True), ((2, 3), False)):
+        copy = Reference("S", Place.at((5, 5), size), 50)
+        assert isinstance(cut(SOME, copy, symbols=[symbol])[0][0], Reference)
+        (shape,), _, _ = cut(replace(SOME, even=True), copy, symbols=[symbol])
+        assert isinstance(shape, Reference) == kept
 
 
 def test_a_copy_of_a_symbol_keeps_its_colour():
@@ -366,3 +388,78 @@ def test_a_dimension_that_can_stay():
     limits = replace(SOME, keeps=lambda shape: isinstance(shape, Dimension))
     assert cut(limits, dimension)[0] == [dimension]
     assert [type(shape) for shape in cut(SOME, dimension)[0]] == [Line]
+
+
+def test_styles_with_one_size_keep_what_the_format_knows():
+    pens = [Pen(width=2, on_paper=True), Pen(name="odd"), Pen(name="other")]
+    limits = replace(INK, wide_pens=True, keeps=lambda thing: isinstance(thing, Pen) and thing.name == "odd")
+    lines, notes, _ = cut(limits, *(Line([(0, 0), (9, 9)], pen) for pen in pens))
+    assert [(line.pen.width, line.pen.name) for line in lines] == [(2, ""), (0, "odd"), (0, "")]
+    assert "The line style other isn't in the file" in notes
+    assert not any("odd" in note for note in notes)
+
+
+def test_text_with_only_some_angles():
+    texts = [Text((0, 0), "abc", "", 4, 3, angle=math.radians(turn)) for turn in (90, 60, 350)]
+    found, notes, _ = cut(replace(SOME, turned_text=(0, 90)), *texts)
+    assert [text.angle for text in found] == pytest.approx([math.pi / 2, math.pi / 2, 0])
+    assert "A text has the nearest angle there is (2 times)" in notes
+
+
+def test_copies_that_a_format_can_not_have():
+    """It's asked about each place, with what goes there."""
+    line = Object(9, "symbol", 1, shapes=[Line([(0, 0), (9, 9)], PEN)])
+    asked = []
+
+    def keeps_copy(item, place):
+        asked.append(item.id)
+        return place.scale == pytest.approx((1, 1))
+
+    places = Place.at((5, 5)), Place.at((5, 5), scale=(2, 2))
+    found, notes, _ = cut(
+        replace(SOME, keeps_copy=keeps_copy), *(Reference("S", place, 9) for place in places), symbols=[line]
+    )
+    assert asked == [9, 9]
+    assert [type(shape) for shape in found] == [Reference, Line]
+    assert found[1].points == [(5, 5), (23, 23)]
+    assert "A copy of a symbol became loose shapes" in notes
+
+
+def test_groups_stay_for_a_format_that_has_them():
+    dot = Object(3, "dot", shapes=[Arc((1, 1), 1, 0, 1, PEN)])
+    group = Object(1, "group", 1, children=[Object(2, "line", shapes=[Line([(0, 0), (1, 2)], PEN)]), dot])
+    drawing = Drawing("", [group], "mm", layers={1: Layer(1, Colour(rgb=RED))})
+    new = simplify(drawing, replace(SOME, groups=True))
+    assert [len(item.children) for item in new.objects] == [2]
+    assert not new.notes
+    assert "came apart" in str(simplify(drawing, SOME).notes[0])
+
+
+def test_layers_can_start_from_0_and_never_share_a_number():
+    lines = [Object(number, "line", number, shapes=[Line([(0, 0), (1, 2)], PEN)]) for number in (2, 40, 50)]
+    drawing = Drawing("", lines, "mm", layers={number: Layer(number, Colour(rgb=RED)) for number in range(1, 99)})
+    new = simplify(drawing, replace(SOME, layers=3, first_layer=0))
+    assert [item.layer for item in new.objects] == [2, 0, 1]
+    assert [item.layer for item in simplify(drawing, replace(SOME, layers=3)).objects] == [2, 1, 3]
+
+
+def test_curves_are_as_fine_as_the_sheet_that_they_are_on():
+    drawing = Drawing(
+        "",
+        [Object(1, "arc", 1, 1, shapes=[Arc((0, 0), 1e6, 0, math.pi, PEN)])],
+        "mm",
+        sheet=Sheet("", (420, 297), "mm"),
+        layers={1: Layer(1, Colour(rgb=RED))},
+        views={1: View(scale=1e4)},
+    )
+    new = simplify(drawing, replace(FEW, points=9999))
+    assert len(new.objects[0].shapes[0].points) > 50
+
+
+def test_how_big_a_drawing_is():
+    line = Line([(0, 0), (2, 1)], PEN)
+    items = [Object(number, "line", shapes=[line]) for number in range(3)]
+    assert around(Drawing("", items, "in")) == (0, 0, 50.8, 25.4)
+    far = Object(9, "line", shapes=[Line([(1e6, 0), (1e6, 1)], PEN)])
+    assert around(Drawing("", [*items, far], "in")) == (0, 0, 50.8, 25.4)
+    assert around(Drawing("", [], "in")) == (0, 0, 0, 0)

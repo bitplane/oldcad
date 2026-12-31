@@ -76,6 +76,9 @@ commands below, start RexxMast in Workbench if it is not already running.
   some box tools produced zero-length geometry even when the pointer
   appeared to move. If a count increases and the view is blank
   or shows a dot, use Undo or Clear and retry while watching the readout.
+- **A click takes the point where the crosshairs are, which can be behind the arrow.** Move
+  across the plan to the point and wait for the orange lines to reach it. A click just after
+  the pointer has jumped, as with an absolute mouse in an emulator, records the old position.
 - Slide the **PULL ME UP TO SEE** bar on the lower Amiga screen upward
   to reveal **Other Views**. Select an elevation with BACK, FRONT, RIGHT
   or LEFT on the View panel. Pull the drafting screen back over the
@@ -102,7 +105,11 @@ commands below, start RexxMast in Workbench if it is not already running.
 4. To label the plan, choose **Utility > Add Text**, click the text
    field, type a short label and accept it. Then pick the label's
    insertion point. In 2.0, reopening can append a tiny box-like glyph
-   to the displayed label. The saved text in the sample remains intact.
+   to the displayed label. The next save writes it into the label,
+   one character longer each time that you open and save. A label holds 20
+   characters. The field keeps the last one, so clear it with Ctrl+X first.
+   **Project > Clear** leaves old labels in the saved `.TEXT` file, so restart
+   the program before a new drawing that has text.
 5. Use **Project > Save As** and follow the file steps below.
 
 ### Free-form foundation pad
@@ -163,7 +170,7 @@ use units of 1/60 inch.
 | Set Pan Z Increment | Set the distance in inches that UP and DN change the working/viewing height. |
 | Set Current Height | Set the working elevation in inches for subsequently placed items. |
 | Add Text | Enter a label and pick its insertion point. |
-| Set Roof Pitch | Enter the rise per 12 inches of run before placing roofing. |
+| Set Roof Pitch | Enter the rise per 12 inches of run before placing roofing. It starts at 5 in 12. |
 | Draw/Freeform Line | Pick points for a non-building line. Read the command prompt for the repeat/stop behavior. |
 | Add Dimensions | Pick the points to measure, following the prompt. Use Display to show or hide the result. |
 | Deck Joist Size | The deck setup includes joist size and centers, in inches. |
@@ -203,7 +210,7 @@ pad was exercised as above. Numbers in parentheses are program part codes.
 
 | Command | What it places or sets |
 | --- | --- |
-| Landscape > Survey (500) | Pick a site point and give its survey altitude in feet when prompted. |
+| Landscape > Survey (500) | Give the altitude in feet in the box that opens (UP, UP 10, OK), pick a run of points at that height, then press STOP. |
 | Add Trees (50000), Add Bushes (55000) | Pick positions for site symbols. |
 | Add Pavement | Rectangular (600) or Free Form (601) pavement. |
 | Show Topography / Hide Topography | Show or hide the survey overlay. |
@@ -225,7 +232,7 @@ pad was exercised as above. Numbers in parentheses are program part codes.
 | Add 1 Step (67046), Add 5 Steps (67047), Add 8 Steps (67048), Add 13 Steps (67049) | Place stairs at the current height. |
 | Add Wall Covering, RemoveWall Covering | Select a wall and its finish or remove the finish. |
 | Add Rect. Ceiling (203), Free Form Ceiling (204) | Pick a rectangular or free-form ceiling. |
-| Lumber | Pick a stock section and place the member. |
+| Lumber | Pick a stock section and give its height in inches. Each pick then places one post. |
 
 The wall-covering list runs from painted or papered sheetrock and plaster
 through two paneling grades, brick, clapboard, siding, wood shingling and
@@ -244,9 +251,9 @@ The untried choices are listed from the 2.0 menus and part captions.
 | Make Windows | Casements in 20, 24 and 40-inch widths and a 120 × 72-inch size (35019–35037). Pick a start on a wall and its opening side. |
 | Make More Windows | Double-hung styles in 20, 26, 30, 32, 38 and 42-inch widths (35001–35018). |
 | Make A Door | Plain doorway, exterior, interior, French, sliding glass, patio and garage doors (30000–30020). Select the wall and follow the opening and hinge prompts. |
-| Lights ,Outlets etc. | Electric plug, electric switch, cheap and expensive lights and breaker box. |
+| Lights ,Outlets etc. | Electric plug, electric switch, cheap and expensive lights and breaker box. Plugs and switches need a point on a wall, then the side that they face. |
 | Make Sink | Kitchen sink, bathroom sink, corner sink, wash basin, water meter and water heater. |
-| Make Floor Coverings | Hardwood, carpet, ceramic tile, cheap vinyl or expensive vinyl (210–250). |
+| Make Floor Coverings | Hardwood, carpet, ceramic tile, cheap vinyl or expensive vinyl (210–250). Select a floor at one of its blue crosshairs. |
 | Remove Floor Covering | Select the covering to strip. |
 
 The captions include catalogue numbers rather than drawing record IDs.

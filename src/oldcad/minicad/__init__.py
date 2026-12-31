@@ -1,4 +1,4 @@
-"""Reads drawings from MiniCAD+ 1.0, for the Macintosh, and writes changes to them."""
+"""Reads drawings from MiniCAD+ 1.0, for the Macintosh, and writes them."""
 
 from oldcad.minicad.convert import convert
 from oldcad.minicad.document import Document, accepts

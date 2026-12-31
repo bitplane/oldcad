@@ -35,6 +35,16 @@ SHOWN = {
     "symbol": 1.3,
     "text": 1,
 }
+# The same for the fine ones, with 1.3 allowed for all of them. An empty one has 0.6.
+FINE = """
+arc-30-120 arc-ellipse arc-minutes classes-eight-hidden25 dim-angular extrude-from1to3 extrude-moved
+extrude-view-back extrude-view-bottom extrude-view-front extrude-view-left extrude-view-right line-arrow3
+line-arrow6 line-dash1 line-dash2 line-dash3 line-dash4 line-dash5 line-dash6 line-pen10 line-pen72 mesh-from-extrude
+multi-extrude origin-moved poly-closed-bezier poly-closed-cubic poly-open-bezier poly3d rect-class-hidden
+rect-fill13 rect-fill36 rrect-unequal scale-1to48 scale-2to1 sweep-line-seg90 symbol-fliphor symbol-folder
+symbol-nested symbol-rot30 text-bold-italic text-flip1 text-flip2 text-font-times text-just-centre
+text-just-right text-rot270 text-rot90 text-space3 text-space4 text-underline units-mm units-type5
+"""
 
 
 @pytest.fixture(autouse=True)
@@ -70,6 +80,14 @@ def test_matches_what_it_shows(name):
     share = wrong_pixels(ours(name), screen(name))
     print(f"{name}: {share:.2f} wrong in a thousand, {SHOWN[name]} allowed")
     assert share <= SHOWN[name]
+
+
+@pytest.mark.parametrize("name", FINE.split())
+def test_the_fine_ones_match_what_it_shows(name, monkeypatch):
+    monkeypatch.setattr("tests.minicad.test_pictures.DATA", DATA / "fine")
+    share = wrong_pixels(ours(name), screen(name))
+    print(f"{name}: {share:.2f} wrong in a thousand, 1.3 allowed")
+    assert share <= 1.3
 
 
 def test_hides_what_the_program_hides():

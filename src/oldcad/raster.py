@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-from oldcad import curves, geometry, parts
+from oldcad import curves, geometry, lettering, parts
 from oldcad import shapes as kinds
 from oldcad.drawing import UNITS
 from oldcad.facing import has_depth, way_to_face
@@ -19,7 +19,6 @@ PAGE = 270  # millimetres that a drawing without a scale is taken to be across o
 THINNEST = 20  # times longer that one side can be than the other, if there's no sheet
 EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
 BORDER = 0.03  # to leave round a drawing without a sheet
-STRAY = 50  # times bigger that something far away has to make the picture, to be left out of it
 SUPERSAMPLE = 4
 BAND_PIXELS = 1 << 23  # supersampled pixels to hold at once
 MARGIN = 1 << 14  # how far outside the picture Pillow can be asked to draw
@@ -66,7 +65,7 @@ def frame(drawing):
         boxes += [box for box in with_text if box]
     if not boxes:
         return Frame(EMPTY, turn, solid)
-    box, strays = _without_strays(boxes)
+    box, strays = geometry.without_strays(boxes)
     (left, bottom, right, top) = box
     longest = max(right - left, top - bottom) or 1
     # Something that's nearly a line still needs a picture.
@@ -76,24 +75,6 @@ def frame(drawing):
     known = drawing.views or any(layer.scale for layer in drawing.layers.values()) or any(found.scale for found in seen)
     paper = 1 if known or not longest else longest / PAGE
     return Frame((x - wide, y - high, x + wide, y + high), turn, solid, strays, paper)
-
-
-def _without_strays(boxes):
-    """A box around the others, without any few that would make it far too big."""
-    middles = [((left + right) / 2, (bottom + top) / 2) for left, bottom, right, top in boxes]
-    middle = [sorted(values)[len(values) // 2] for values in zip(*middles, strict=True)]
-    boxes = sorted(boxes, key=lambda box: max(abs(box[0] - middle[0]), abs(box[1] - middle[1])))
-    around = [boxes[0]]
-    for box in boxes[1:]:
-        last = around[-1]
-        around.append((*map(min, last[:2], box[:2]), *map(max, last[2:], box[2:])))
-    most = max(1, len(boxes) // STRAY) if len(boxes) > 2 else 0
-    for strays in range(most, 0, -1):
-        kept, more = around[-strays - 1], around[-strays]
-        size, bigger = (max(box[2] - box[0], box[3] - box[1]) for box in (kept, more))
-        if size > 0 and bigger > size * STRAY:
-            return kept, strays
-    return around[-1], 0
 
 
 def size_at(millimetres, dpi):
@@ -123,7 +104,7 @@ def missing_parts(drawing, view=None):
     for found in drawing.walk():
         shape = found.shape
         pen = getattr(shape, "pen", None)
-        if isinstance(shape, kinds.Text):
+        if isinstance(shape, kinds.Text) and shape.font not in lettering.KNOWN:
             missing.add(f"font {shape.font}".strip())
         elif isinstance(shape, kinds.Reference):
             missing.add(f"symbol {shape.name}")
@@ -165,6 +146,11 @@ def _whole(found, lens):
         return parts.table(shape)
     if isinstance(shape, kinds.Text) and shape.along:
         return parts.text_along(shape, lens.flat(found))
+    if isinstance(shape, kinds.Text) and shape.font in lettering.KNOWN:
+        if shape.on_paper:
+            size = lens.millimetre(found)
+            shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
+        return [lettering.lines(shape)]
     if isinstance(shape, kinds.Text) and shape.underlined and not shape.on_paper:
         return [shape, *parts.underlines(shape)]
     if isinstance(shape, kinds.Dimension):
@@ -393,6 +379,8 @@ class _Lens:
         if dashes and sum(dashes) > 0:
             pattern = [*dashes, *dashes] if len(dashes) % 2 else dashes
             lines = geometry.split_dashes(lines, pattern, MOST_DASHES)
+        if 0 < across * self.pixels(found) <= SUPERSAMPLE:
+            across, width = 0, SUPERSAMPLE
         if across:
             lines = [edge for line in lines if (edge := geometry.widen(line, across))]
             if pen.filled:
@@ -458,13 +446,21 @@ class _Lens:
             left, top, right, bottom = font.getbbox(line, anchor="ls")
             if right <= left or bottom <= top or not wide or not tall:
                 continue
-            length = font.getlength(line)
-            across = wide
-            if not shape.proportional and not shape.length:
-                across = shape.width * (len(line) * (1 + shape.letter_spacing) - shape.letter_spacing) / length
+            length, across, places = font.getlength(line), wide, [(0, line)]
+            figure = font.getlength("0")
+            step = figure * (1 + shape.letter_spacing)
+            if not shape.proportional and shape.width > 0 and 0 < len(line) * step < 4 * MOST_LETTERS * figure:
+                # Every letter is in the middle of a place that's as wide as a figure.
+                across = shape.width / figure
+                most = max(len(line[:MOST_LETTERS]) for line in shape.text.splitlines())
+                gap = most * step - shape.length / across if shape.length else step - figure
+                length = len(line) * step - gap
+                places = [(at * step + (figure - font.getlength(letter)) / 2, letter) for at, letter in enumerate(line)]
+                left, right = -capital[2], math.ceil(len(line) * step) + capital[2]
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
             picture = Image.new("L", (right - left, bottom - top))
-            ImageDraw.Draw(picture).text((-left, -top), line, 255, font, anchor="ls")
+            for at, letters in places:
+                ImageDraw.Draw(picture).text((at - left, -top), letters, 255, font, anchor="ls")
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height

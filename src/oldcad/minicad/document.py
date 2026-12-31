@@ -5,31 +5,41 @@ each have a list of their own after them. A lot of the settings, and parts of th
 are whatever was in the Mac's memory at the time, so all of it is kept as it was.
 """
 
+import math
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from oldcad import macfile
 from oldcad.errors import FormatError
+from oldcad.macfile import MacFile
+from oldcad.minicad import tables
 
 START = bytes.fromhex("0000081800000000")  # how long the settings are, and nothing
 SETTINGS = 0x818
 MAGIC = bytes.fromhex("05792ca4")
-STEPS, PER_INCH, FACING = 454, 460, 642  # places in the settings
-MAC_HEADER = 128  # bytes that hold a Macintosh file's name, type and sizes, if it has been wrapped up
-MAC_TYPE = b"CAD+"
+STEPS, PER_INCH, ORIGIN, FACING, SHOWN = 454, 460, 566, 642, 1806  # places in the settings
+MAC_TYPES, MAC_CREATOR = (b"CAD+",), b"CADP"
+CLASS_SIZE, NAME_SIZE = 22, 26  # bytes for each one in their lists
+NOT_FILLED, HIDDEN = 1, 255  # how what's in a class is shown, if not as it is
+SMOOTH = 0xC0  # the bits of a polygon that's a curve through its points. With only the upper one, it's pulled to them
 DEEPEST = 50
 
 END = 0
-LINE, RECTANGLE, OVAL, POLYGON = 2, 3, 4, 5
+LINE, RECTANGLE, OVAL, POLYGON, ARC = 2, 3, 4, 5, 6
 LABEL, FREEHAND, TEXT, GROUP = 7, 8, 10, 11
 QUARTER, ROUNDED, PLACED, SYMBOL = 12, 13, 15, 16
-WORKSHEET, EXTRUSION, LAYER = 18, 24, 31
-SYMBOLS, SWEEP, CLASSES, MESH, LAST = 33, 34, 35, 42, 43
-HAS_LIST = (GROUP, SYMBOL, EXTRUSION, LAYER, SWEEP)
+LOCUS, WORKSHEET, PICTURE = 17, 18, 22
+EXTRUSION, POLYGON_3D, LAYER = 24, 25, 31
+NAMES, SWEEP, CLASSES = 33, 34, 35
+SEVERAL, MESH, FACE = 38, 40, 41  # several outlines that were pushed together, and a mesh with its faces
+WIRES, VIEW = 42, 43  # the points that the program worked out for a solid, and a view that was saved
+HAS_LIST = (GROUP, SYMBOL, EXTRUSION, LAYER, SWEEP, MESH)
 SMALLEST = {
     LINE: 44,
     RECTANGLE: 42,
     OVAL: 42,
     POLYGON: 46,
+    ARC: 48,
     LABEL: 62,
     FREEHAND: 46,
     TEXT: 62,
@@ -38,21 +48,36 @@ SMALLEST = {
     ROUNDED: 50,
     PLACED: 98,
     SYMBOL: 57,
+    LOCUS: 34,
     WORKSHEET: 54,
+    PICTURE: 42,
     EXTRUSION: 132,
+    POLYGON_3D: 74,
     LAYER: 156,
     SWEEP: 166,
-    MESH: 32,
+    SEVERAL: 132,
+    MESH: 76,
+    FACE: 74,
+    WIRES: 32,
 }
 
 
 def extended(data, place=0):
     """One of the Mac's 80 bit numbers."""
     top, bits = struct.unpack_from(">HQ", data, place)
+    if not bits:
+        return 0.0
     power = (top & 0x7FFF) - 16446
     if power > 900:
         raise FormatError("A number is too big")
     return (-1 if top & 0x8000 else 1) * bits * 2.0**power
+
+
+def to_extended(number):
+    if not number:
+        return bytes(10)
+    share, power = math.frexp(abs(number))
+    return struct.pack(">HQ", power + 16382 | (0x8000 if number < 0 else 0), round(share * (1 << 64)))
 
 
 def letters(data, place):
@@ -90,24 +115,20 @@ class Record:
 @dataclass
 class Document:
     settings: bytes
-    lists: list  # the records before the layers: the classes, the names of the symbols and one more
+    lists: list  # the records before the layers: the classes, the names and the views
     layers: list  # the first of them has the symbols
     end: bytes = b""  # and anything that's after it
-    wrapper: bytes = b""  # the Mac's own header, if the file has one
-    extra: bytes = b""  # and what comes after the drawing
+    file: MacFile = field(default_factory=lambda: MacFile(b""))  # that it was in
     problem: str = ""
 
     @classmethod
     def parse(cls, data, tolerant=False):
-        wrapper = extra = b""
-        if is_wrapped(data):
-            size = struct.unpack_from(">I", data, 83)[0]
-            wrapper, extra = data[:MAC_HEADER], data[MAC_HEADER + size :]
-            data = data[MAC_HEADER : MAC_HEADER + size]
+        file = MacFile.parse(data, MAC_TYPES)
+        data = file.data
         if not data.startswith(START):
             raise FormatError("Not a drawing from MiniCAD+ 1.0")
         reader = _Reader(data, tolerant)
-        document = cls(data[:SETTINGS], [], [], wrapper=wrapper, extra=extra)
+        document = cls(data[:SETTINGS], [], [], file=file)
         if len(data) < SETTINGS:
             raise FormatError("The file is cut short, before any of the drawing")
         records, document.end = reader.records(0)
@@ -127,60 +148,54 @@ class Document:
         return extended(self.settings, PER_INCH)
 
     @property
+    def origin(self):
+        """The x and y that are shown as 0, in the file's own numbers. What's stored doesn't move with it."""
+        return struct.unpack_from(">2i", self.settings, ORIGIN)[::-1]
+
+    @property
     def facing(self):
-        """Where the x, y and z axes point when it's looked at."""
-        rows = [struct.unpack_from(">3i", self.settings, FACING + 12 * row) for row in range(3)]
-        return [tuple(value / (1 << 30) for value in row) for row in rows]
+        """Where the x, y and z axes point when it's looked at, and where 0 goes."""
+        rows = [struct.unpack_from(">3i", self.settings, FACING + 12 * row) for row in range(4)]
+        return [tuple(value / (1 << 30) for value in row) for row in rows[:3]], rows[3]
+
+    def _list(self, kind, start, size):
+        for record in self.lists:
+            if record.kind == kind and len(record.data) >= 20:
+                count = min(record.number(18, "H") + 1, (len(record.data) - 20) // size)
+                return [letters(record.data[: 20 + size * (place + 1)], start + size * place) for place in range(count)]
+        return []
 
     @property
     def classes(self):
-        for record in self.lists:
-            if record.kind == CLASSES:
-                count = record.number(18, "H") + 1
-                return [
-                    letters(record.data, 20 + 22 * place)
-                    for place in range(count)
-                    if 42 + 22 * place <= len(record.data)
-                ]
-        return []
+        return self._list(CLASSES, 20, CLASS_SIZE)
+
+    @property
+    def names(self):
+        """What objects and symbols are called. They have the numbers of these, and the first is for nothing."""
+        return self._list(NAMES, 24, NAME_SIZE)
+
+    def shown(self, number):
+        """Whether what's in a class is shown: 0 if it is, 1 if it has no fill then, or 255 if it isn't."""
+        return self.settings[SHOWN + number]
+
+    @property
+    def patterns(self):
+        """The dots of the patterns that are in the file, by number."""
+        found = {}
+        for (kind, number), content in self.file.resources.items():
+            number -= tables.FIRST_RESOURCE
+            if kind == tables.PATTERN and tables.FIRST <= number <= tables.LAST and len(content) >= 28:
+                found[number] = tuple(content[20:28])
+        return found
 
     def to_bytes(self):
         records = b"".join(record.to_bytes() for record in [*self.lists, *self.layers])
-        data = self.settings + records + self.end
-        if not self.wrapper:
-            return data
-        old = struct.unpack_from(">I", self.wrapper, 83)[0]
-        if old == len(data):
-            return self.wrapper + data + self.extra
-        header = bytearray(self.wrapper)
-        struct.pack_into(">I", header, 83, len(data))
-        struct.pack_into(">H", header, 124, _check(header[:124]))
-        # Each part of the file starts on another 128 bytes.
-        return bytes(header) + data + bytes(-len(data) % 128) + self.extra[-old % 128 :]
-
-
-def _check(data):
-    """The sum that the wrapper has of itself."""
-    total = 0
-    for byte in data:
-        total ^= byte << 8
-        for _ in range(8):
-            total = (total << 1 ^ (0x1021 if total & 0x8000 else 0)) & 0xFFFF
-    return total
-
-
-def is_wrapped(data):
-    return len(data) > MAC_HEADER and data[0] == 0 and data[65:69] == MAC_TYPE
+        return replace(self.file, data=self.settings + records + self.end).to_bytes()
 
 
 def accepts(data):
-    """Whether it could be one, going by its start. A short start of a wrapped one only has its name."""
-    if data.startswith(START):
-        return True
-    if len(data) <= 65:
-        name = data[2 : 2 + data[1]] if len(data) > 2 and data[0] == 0 and 0 < data[1] < 64 else b""
-        return bool(name) and min(name) >= 32
-    return is_wrapped(data) and data[MAC_HEADER:].startswith(START)
+    """Whether it could be one, going by its start."""
+    return macfile.accepts(data, MAC_TYPES, START)
 
 
 class _Reader:
@@ -208,6 +223,9 @@ class _Reader:
             found.append(record)
             if record.kind in HAS_LIST:
                 record.children, record.end = self.records(deep + 1)
+            elif record.kind == SEVERAL and self.data[self.place + 12 : self.place + 14] == bytes([0, WIRES]):
+                # The program forgets to end this list, and then it can't open the file again itself.
+                record.children = [self.record()]
         return found, b""
 
     def record(self):

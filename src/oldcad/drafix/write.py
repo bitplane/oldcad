@@ -52,7 +52,8 @@ LIMITS = Limits(
     line_spacing=tables.LINE_SPACING,
     points=CORNERS,
     slants=(0, tables.SLANT),
-    uneven_symbols=False,
+    even=True,
+    keeps_copy=lambda target, place: not place.mirrored,
     furthest=raw.FURTHEST / 100,
 )
 
@@ -74,7 +75,7 @@ def write(original):
     unit = original.unit if original.unit in tables.UNITS else "in"
     groups = [group for group in original.groups if group.name == GROUP]
     others = [group for group in original.groups if group.name != GROUP]
-    new = simplify(replace(original, groups=others), replace(limits, unit=unit), same=same)
+    new = simplify(at_real_size(replace(original, groups=others)), replace(limits, unit=unit), same=same)
     return _Writer(original, new, before, source, same, groups).run(), new.notes
 
 

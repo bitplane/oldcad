@@ -176,7 +176,7 @@ Things that are to be stretched (slanted text, rescaled components) should not c
 ### DRAWING
 | Keys | Command | What it does |
 |---|---|---|
-| `LD` | Load | Reads a `.DWG` and **adds** it to what is on screen. |
+| `LD` | Load | Reads a `.DWG` and **adds** it to what is on screen. A single dashed line can look solid just after loading; `ZL` shows the dashes. |
 | `SD` | Save | Writes `NAME.DWG`; Return accepts the offered name. |
 | `SA` | Save ASCII | Writes `NAME.TXT`. |
 | `PD` | Plot | Prints; see below. |
@@ -282,6 +282,6 @@ It works on components (`.CMP`) too. The PC form is the same list of records wit
 4. After `PD` with `F`, `N` at the preview question prints immediately.
 5. Window edits ignore anything that sticks out of the window.
 6. Component scale and rotation carry over to later placings.
-7. `ED` also throws away loaded components, and `CX` removes all placings.
+7. `ED` also throws away loaded components, and `CX` removes all placings. **Save before `CX`, and make sure every placing is on the current layer.** With one on another layer and `AL` off, saves can write an empty 10-byte `.DWG` and `SA` can freeze, until you start the program again.
 8. Keep a `.DWG` before using `OR`, which moves everything, and save often.
 9. Save with `SD` before using `SA`: writing the text file has been seen to freeze the program.

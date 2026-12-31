@@ -10,7 +10,8 @@ import pytest
 import oldcad
 from oldcad import curves, draftchoice, minicad
 from oldcad.drawing import Object
-from oldcad.minicad.document import Document, _check
+from oldcad.macfile import checksum
+from oldcad.minicad.document import Document
 from oldcad.shapes import Area, Colour, Ellipse, Fill, Line, Pen, Text
 from oldcad.solids import Extrusion, Turned, mesh
 
@@ -104,6 +105,7 @@ def test_units_scales_and_classes():
     drawing = sample("classes")
     assert (drawing.unit, drawing.layers[1].scale) == ("mm", 2)
     assert drawing.objects[0].attributes["class"].value == "PARTS"
+    assert [item.visible for item in drawing.objects[:2]] == [False, True]
     assert drawing.objects[0].shapes[0].boundaries[0][0] == pytest.approx((-50.8, 25.4), abs=1e-4)
     texts = [shape.text for item in drawing.objects for shape in item.shapes if isinstance(shape, Text)]
     assert texts == ["101.600mm", "PLATE 4 x 2"]
@@ -132,7 +134,7 @@ def test_a_worksheet():
     assert (len(table.widths), len(table.heights)) == (3, 8)
     values = {place: cell.value for place, cell in table.cells.items()}
     assert values == {(0, 0): 10, (1, 0): 20, (2, 0): 30, (3, 0): None}
-    assert (table.cells[2, 0].formula, table.cells[3, 0].problem) == ("?", "error")
+    assert (table.cells[2, 0].formula, table.cells[3, 0].problem) == ("=A1+A2", "#FAC?")
 
 
 def test_other_shapes():
@@ -175,7 +177,7 @@ def test_colours_are_what_the_program_exports():
 def test_both_kinds_of_file_have_the_same_drawing():
     assert sample("plate").objects == oldcad.read(DATA / "plate.bin").objects
     wrapper = (DATA / "plate.bin").read_bytes()[:128]
-    assert _check(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
+    assert checksum(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
 
 
 def outline(shape):
@@ -223,11 +225,9 @@ def test_what_can_be_changed():
     assert [layer.visible for layer in again.layers.values()] == [False, True]
     drawing.objects.pop()
     assert len(oldcad.read(minicad.write(drawing)[0]).objects) == 1
-    drawing.layers[2].scale = 50
-    with pytest.raises(oldcad.FormatError, match="Only which layers"):
-        minicad.write(drawing)
-    with pytest.raises(oldcad.FormatError, match="came from MiniCAD"):
-        minicad.write(oldcad.read(DATA.parent / "draftchoice" / "lines.dch"))
+    drawing.layers[2].name = "OTHERS"
+    again = oldcad.read(minicad.write(drawing)[0])
+    assert again.layers[max(again.layers)].name != "PARTS"
 
 
 def test_hiding_a_layer_changes_what_the_program_changes():
@@ -238,16 +238,16 @@ def test_hiding_a_layer_changes_what_the_program_changes():
 
 
 def test_turning_one_into_another_program():
-    """The plate has its real size, though it's drawn at half of it, and the notes say what went."""
+    """The circle has its real size, though it's drawn at half of it, and the notes say what went. The box is hidden."""
     data, notes = draftchoice.write(sample("classes"))
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.unit) == ("DraftChoice", "m")
     outlines = [item.shapes[0] for item in drawing.objects if isinstance(item.shapes[0], (Line, Area))]
     points = curves.flatten(outline(outlines[0]), 0.001)
-    assert (min(points)[0], max(points)[0]) == pytest.approx((-0.0508, 0.0508), abs=1e-6)
+    assert (min(points)[0], max(points)[0]) == pytest.approx((-0.0127, 0.0127), abs=1e-6)
     texts = [shape.text for item in drawing.objects for shape in item.shapes if isinstance(shape, Text)]
     assert texts == ["101.600mm", "PLATE 4 x 2"]
-    assert "Things written about an object were left out" in map(str, notes)
+    assert "Something hidden was left out" in map(str, notes)
     data, notes = draftchoice.write(sample("millwheel"))
     text = " ".join(map(str, notes))
     assert "A solid became the lines of its edges (23 times)" in text
@@ -262,3 +262,25 @@ def test_damage():
     drawing = oldcad.read(data[:-90], tolerant=True)
     assert drawing.problem
     assert len(drawing.objects) > 3
+
+
+@pytest.mark.parametrize(("byte", "names"), [(1, "arrow"), (6, "arrow"), (9, "bullet")])
+def test_what_is_on_the_ends(byte, names):
+    """The program's menu has five kinds, and the byte before says how many points long they are."""
+    data = bytearray((DATA / "fine" / "line-arrow1.mcd").read_bytes())
+    place = data.index(bytes([12, 1]), 2600)
+    data[place : place + 2] = 24, byte
+    (line,) = oldcad.read(bytes(data)).objects[0].shapes
+    assert [end for end in line.ends if end] == [names]
+    assert max(line.end_sizes) == pytest.approx(24 / 72)
+
+
+@pytest.mark.parametrize(("byte", "strokes"), [(13, 1), (15, 2), (17, 2), (19, 4), (21, 0)])
+def test_slashes_and_crosses(byte, strokes):
+    data = bytearray((DATA / "fine" / "line-arrow1.mcd").read_bytes())
+    data[data.index(bytes([12, 1]), 2600) + 1] = byte
+    line, *marks = oldcad.read(bytes(data)).objects[0].shapes
+    assert len(marks) == strokes
+    for mark in marks:
+        middle = [sum(values) / 2 for values in zip(*mark.points, strict=True)]
+        assert min(math.dist(middle, point) for point in line.points) < 1e-9

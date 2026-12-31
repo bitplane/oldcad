@@ -351,8 +351,8 @@ Balloon Help, About 3D Landscape....
 - A `.lnd` file is plain text. Its first line is `Landscape 1.0`, followed by settings (grid, plot
   size, latitude, soil, north, terrain heights) and one block for each item, measured in feet from
   the bottom left corner.
-- **File > New** keeps the plot size, grid and label settings and the north direction of the
-  drawing before.
+- **File > New** keeps the plot size, grid and label settings, the north direction, the latitude and
+  the Local Conditions of the drawing before.
 - **Print Setup...** is the usual Windows choice of printer, orientation, paper and source.
 - **Print...** offers "Scale To Fit Page" or "Print To Scale:" 1, 1/2, 1/4, 1/8, 1/16, 1/32 or
   1/64 inch to the foot, and shows how many pages that takes. To get a file instead of paper,
