@@ -150,7 +150,7 @@ The tool opens a dialog:
 
 Press Ok and click the position. Special characters: Ctrl+Shift+D degree, Ctrl+Shift+O diameter, Ctrl+Shift+U micro, Ctrl+Shift++ plus/minus, Ctrl+Shift+: divide.
 
-Traps: the dialog **remembers Angle, Radius and Shape** from the last time, so check them or a new label comes out tilted or curved. The romans font draws nothing for micro, plus/minus and divide, although the characters are kept in the file.
+Traps: the dialog **remembers Angle, Radius and Shape** from the last time, so check them or a new label comes out tilted or curved. The Normal font draws nothing for é and %, and the romans font nothing for micro, plus/minus and divide, although the characters are kept in the file.
 
 ### Dimensions
 A panel at the top left has a diameter-sign box, a label field and upper and lower tolerance fields. Leave the label empty to show the measured value.
@@ -228,7 +228,7 @@ The tools, in palette order:
 
 ## Colour, width, style
 
-The three toolbar lists set the attributes of new objects (change existing ones with the Attributes tool). Width runs from 0 to 8. Styles are solid, dash, dot, dash-dot and dash-dot-dot.
+The three toolbar lists set the attributes of new objects, and keep their setting for new drawings (change existing ones with the Attributes tool). Width runs from 0 to 8. Styles are solid, dash, dot, dash-dot and dash-dot-dot.
 
 ## Layers
 
@@ -246,14 +246,14 @@ Buttons above the list: show all, hide all, **+** add, **-** remove, attributes/
 
 View > Show/hide library browser. The top pane holds folders (3rd, misc, screws, templates). Double-click a folder to open it, click a subfolder to see previews, click a preview. Fill in the boxes that become active (**Height, Length, Factor, Angle**), press **Insert**, then give the target point on the drawing. Layers the part uses are created as needed.
 
-For example screws > M4 offers M4_hex and M4_nut; the hex screw starts with Length 10, Factor 1.0, Angle 0.0 and brings layers SOLID, DASHED and CENTER.
+For example screws > M4 offers M4_hex and M4_nut; the hex screw starts with Length 10, Factor 1.0, Angle 0.0 (the factor enlarges the head and thickness, not the length) and brings layers SOLID, DASHED and CENTER.
 
 ### Making your own library parts
 Save each part as a DXF under `~/.qcad/libraries/`, `/usr/local/qcad/libraries/` or `/usr/share/qcad/libraries/`; folders of the same name are merged, and two more paths can be set in the preferences. The drawing's zero point is the insertion point. Common layer names: OBJECT, AUXILIARY, DIM, TEXT, HATCH. Parts that are usually drawn at size 1 let the user type the size into Factor. For a stretchable part add one line on a layer named `_stretch_XY_n`, where `n` is the length as drawn and `XY` is `ll`, `lr`, `lc` (length to the left, right, both) or `hu`, `hd`, `hc` (height up, down, both); the line marks where to stretch and is not inserted.
 
 ## Your own fonts and hatch patterns
 
-- **Fonts** (CXF) live in `/usr/share/qcad/fonts`, `/usr/local/qcad/fonts` or `~/.qcad/fonts`. Open one like a drawing: each character sits in a marked range, with the frame on layer "Border" and the glyphs on layer "Letters". Anything outside a range is lost when saved as a font, so keep a DXF copy too.
+- **Fonts** (CXF) live in `/usr/share/qcad/fonts`, `/usr/local/qcad/fonts` or `~/.qcad/fonts`. Install a font there before you open it: File > Open shows the *installed* font of that file name, not the file you picked, and Courier if there is none. Open one like a drawing: each character sits in a marked range, with the frame on layer "Border" and the glyphs on layer "Letters". Anything outside a range is lost when saved as a font, so keep a DXF copy too.
 - **Patterns:** draw lines inside a 100 x 100 square and save it as DXF in the hatch pattern folder (`/usr/share/qcad/hatches`). Only lines are allowed.
 
 ## Preferences
