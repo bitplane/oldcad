@@ -38,6 +38,7 @@ CLOSE = 1e-3
 # Settings that are lengths in the drawing, and grow when it's to a smaller scale.
 LENGTHS = raw.SPACING, 0x61, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0xBC, 0xCA, 0xD5, 0xEF
 ON_PAPER = 0x27  # the same as the page, in inches on the paper
+_TURN = math.pi / 4  # of the lines in most hatching
 UP = struct.pack("<3d", 0, 0, 1)  # which way everything faces
 # The settings of a new drawing, and then the red, green and blue of each colour in its palette.
 _SIZE = 3275
@@ -111,7 +112,7 @@ def write(original):
         unit=unit,
         palette=_palette(original, source),
         keeps=keeps,
-        keeps_fill=lambda fill: _ruled(fill) or any(_alike(fill, known) for known, _ in kept),
+        keeps_fill=lambda fill: _hatch(fill) or any(_alike(fill, known) for known, _ in kept),
     )
     new = simplify(at_real_size(original), limits, same=same)
     return _Writer(original, new, before, source, same, kept).run(), new.notes
@@ -165,13 +166,41 @@ def _alike(one, other):
     return (one.pattern, one.lines, one.marks) == (other.pattern, other.lines, other.marks)
 
 
-def _ruled(fill):
-    """Whether it's lines one way, or also as many across them, which can be at any angle."""
-    if fill.marks or fill.pattern or len(fill.lines) not in (1, 2):
-        return False
-    first, last = fill.lines[0][0], fill.lines[-1][0]
-    apart = {round(spacing, 6) for _, spacing in fill.lines}
-    return len(fill.lines) == 1 or len(apart) == 1 and abs(math.cos(last - first)) < CLOSE
+def _hatch(fill):
+    """The name of the program's own hatching that a fill is, with its spacing on paper and how far it's turned."""
+    if fill.pattern or not (fill.lines or fill.marks):
+        return None
+    if fill.lines:
+        first, last = fill.lines[0][0], fill.lines[-1][0]
+        apart = {round(spacing, 6) for _, spacing in fill.lines}
+        across = len(fill.lines) == 2 and len(apart) == 1 and abs(math.cos(last - first)) < CLOSE
+        if len(fill.lines) > 1 and not across:
+            return None
+        return "Insulation" if across else "Iron", fill.lines[0][1], first - _TURN
+    ours = [_mark(mark, fill.marks[0]) for mark in fill.marks]
+    for name, lines in tables.HATCHES.items():
+        angle = math.atan2(fill.marks[0].step[1], fill.marks[0].step[0]) - math.radians(lines[0][0])
+        spacing = math.hypot(*fill.marks[0].row) / lines[0][2]
+        marks = tables.hatching(name, spacing, angle, (0, 0), 1) if spacing else ()
+        if len(marks) == len(ours) and all(map(_near, ours, (_mark(mark, marks[0]) for mark in marks))):
+            return name, spacing, angle
+    return None
+
+
+def _mark(mark, first):
+    """What matters about a mark: the way it goes, its length, the gap, its rows and how far it is from the first."""
+    step, length = math.hypot(*mark.step), math.dist(mark.start, mark.end)
+    way = [part / step for part in mark.step] if step else (0, 0)
+    whole = math.isclose(step, length, rel_tol=1e-6)
+    away = [there - start for there, start in zip(mark.start, first.start, strict=True)]
+    turned = way[0] * first.step[1] - way[1] * first.step[0]
+    # Only lines that go the same way have to be a certain distance from each other.
+    across = 0 if abs(turned) > CLOSE * math.hypot(*first.step) else away[1] * way[0] - away[0] * way[1]
+    return (*way, 0 if whole else length, 0 if whole else step, *mark.row, across)
+
+
+def _near(one, other):
+    return all(math.isclose(a, b, abs_tol=CLOSE) for a, b in zip(one, other, strict=True))
 
 
 def _bulges(outline):
@@ -484,10 +513,9 @@ class _Writer:
             if known:
                 made.fill_name, made.pattern, made.pattern_number = known.fill_name, known.pattern, known.pattern_number
             else:
-                angle, spacing = fill.lines[0]
+                name, spacing, angle = _hatch(fill)
                 size = spacing / tables.INCH * self.paper_scale / self.spacing
-                name = "Iron" if len(fill.lines) == 1 else "Insulation"
-                made.fill_name, made.pattern = name.encode(), (size, angle - math.pi / 4, 0, 0, 0)
+                made.fill_name, made.pattern = name.encode(), (size, angle, 0, 0, 0)
                 made.pattern_number = list(tables.HATCHES).index(name) + 1
         else:
             made.fill = raw.SOLID
