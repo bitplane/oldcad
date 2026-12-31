@@ -8,7 +8,7 @@ import struct
 from collections import Counter
 from dataclasses import replace
 
-from oldcad import curves, parts
+from oldcad import curves, geometry, parts
 from oldcad.cadintosh import document as raw
 from oldcad.cadintosh import labels, tables
 from oldcad.cadintosh.convert import (
@@ -47,6 +47,7 @@ from oldcad.shapes import (
 )  # fmt: skip
 from oldcad.simplify import PAGE, Limits, at_real_size, simplify
 
+MOST_POINTS = 2000  # in a line or around an area. The program was tried with these, and an area with 2500 goes wrong
 CLOSE = 1e-6  # of the size of something, for numbers that are the same
 FURTHEST = 1e9  # millimetres
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
@@ -105,7 +106,7 @@ LIMITS = Limits(
     layer_name=31,
     letters="mac_roman",
     length_of=lambda text: tables.width(text) / tables.FIGURE,
-    points=5000,
+    points=MOST_POINTS,
     slants=True,
     ends=True,
     wide_pens=True,
@@ -496,27 +497,33 @@ class _Writer:
         return found
 
     def filled(self, shape, looks, kind, spacing, angle):
-        edges, corners = [], []
+        edges, corners, fine = [], [], 0.01 / self.size
         for edge in shape.boundaries:
             if isinstance(edge, Arc):
                 edge = Ellipse(edge.centre, (edge.radius, edge.radius), 0, edge.start, edge.end, edge.pen)
             if isinstance(edge, Ellipse) and _whole(edge) and (not edge.angle or edge.radii[0] == edge.radii[1]):
-                centre, radii = self.point(edge.centre), self.point(edge.radii)
-                edges.append(struct.pack(">H4d", raw.ROUND, *centre, *radii))
-                corners += _corners(centre, radii, 0)
+                edges.append((self.point(edge.centre), self.point(edge.radii)))
+                corners.append(None)
                 continue
-            fine = 0.01 / self.size
             points = [self.point(point) for point in (edge if isinstance(edge, list) else curves.flatten(edge, fine))]
             if len(points) > 1 and points[0] == points[-1]:
                 points.pop()
-            if len(points) < 3:
-                continue
-            corners += points
-            edges.append(struct.pack(">H", len(points)) + _packed([*points, points[0]]))
+            if len(points) > 2:
+                edges.append(points)
+                corners.append(points)
+        values = {"kind": kind, "spacing": spacing, "angle": math.degrees(angle) % 180, **looks}
         if not edges or not spacing:
             return []
-        values = {"kind": kind, "spacing": spacing, "angle": math.degrees(angle) % 180, "box": _bounds(corners)}
-        return [Record.new(raw.HATCH, b"".join(edges), count=(len(edges) - 2) & 0xFFFF, **values, **looks)]
+        if sum(len(points) for points in corners if points) <= MOST_POINTS:
+            return [_filled(edges, corners, values)]
+        self.new.note("An area with too many corners was cut up")
+        flat = [
+            points or curves.flatten(Ellipse(*edge, 0, 0, math.tau, Pen()), 0.01)[:-1]
+            for edge, points in zip(edges, corners, strict=True)
+        ]
+        joined = [geometry.join_holes(group) for group in geometry.separate(flat)]
+        pieces = [piece for points in joined for piece in geometry.cut_up(points, MOST_POINTS - 1)]
+        return [_filled([piece], [piece], values) for piece in pieces if len(piece) > 2]
 
     def text(self, shape, layer):
         letters = shape.text.replace("\n", " ").encode("mac_roman", "replace")[:255]
@@ -579,6 +586,20 @@ class _Writer:
             "angle": math.degrees(place.angle) % 360, "box": [value for corner in corners for value in self.point(corner)],
         }  # fmt: skip
         return [Record.new(raw.COPY, layer=layer, scale=self.main, **values)]
+
+
+def _filled(edges, corners, values):
+    """The record for an area. An edge is either corners, or the centre and radii of an ellipse if it has none."""
+    data, reach = [], []
+    for edge, points in zip(edges, corners, strict=True):
+        if points is None:
+            centre, radii = edge
+            data.append(struct.pack(">H4d", raw.ROUND, *centre, *radii))
+            reach += _corners(centre, radii, 0)
+        else:
+            data.append(struct.pack(">H", len(points)) + _packed([*points, points[0]]))
+            reach += points
+    return Record.new(raw.HATCH, b"".join(data), count=(len(edges) - 2) & 0xFFFF, box=_bounds(reach), **values)
 
 
 def _reach(shape):
