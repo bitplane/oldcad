@@ -31,6 +31,7 @@ from oldcad.simplify import Limits, at_real_size, simplify
 LETTERS = 1000  # in a text
 CORNERS = 10000  # of a poly
 NAME = 100  # letters in the name of a layer or a symbol
+MOST = 256  # colours that something can have by number
 CURRENT, EDITABLE = 0, 1  # states of a layer
 SHEETS = (8.5, 11), (17, 11), (22, 17), (34, 22), (44, 34)  # A to E, in inches
 MARGIN = 0.5  # inches
@@ -39,6 +40,7 @@ CLOSE = 1e-3
 LENGTHS = raw.SPACING, 0x61, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0xBC, 0xCA, 0xD5, 0xEF
 ON_PAPER = 0x27  # the same as the page, in inches on the paper
 _TURN = math.pi / 4  # of the lines in most hatching
+CORNER = 0xD3  # how far left and below 0, 0 the page starts, which it's put back to when it's saved
 UP = struct.pack("<3d", 0, 0, 1)  # which way everything faces
 # The settings of a new drawing, and then the red, green and blue of each colour in its palette.
 _SIZE = 3275
@@ -121,7 +123,11 @@ def _palette(original, source):
     """The colours that a file can have. A new one gets the drawing's own in place of the usual ones."""
     plain = [rgb for _, rgb in tables.COLOURS]
     if source:
-        return (*plain, *(tuple(rgb[:3]) for rgb, _ in source.palette))
+        # A layer can have a colour that isn't in the palette.
+        known = [*plain, *(tuple(rgb[:3]) for rgb, _ in source.palette)]
+        known += [(0, 0, 0)] * (MOST - len(known))
+        layers = (layer.colour.rgb for layer in original.layers.values())
+        return (*known, *dict.fromkeys(tuple(rgb) for rgb in layers if rgb and tuple(rgb) not in known))
     colours = {layer.colour: number for number, layer in original.layers.items()}
     for item in original.everything():
         for shape in item.picture:
@@ -309,6 +315,8 @@ class _Writer:
                 self.patch(document, number, settings[number][1] * scale / old)
         page = (*corner, 0, *(place + length * scale for place, length in zip(corner, size, strict=True)), 0)
         self.patch(document, raw.PAGE, *page)
+        if CORNER in settings:
+            self.patch(document, CORNER, *(-place for place in corner))
         self.patch(document, ON_PAPER, 0, 0, 0, *size, 0)
         self.patch(document, raw.PAPER, *size)
         self.patch(document, raw.SCALE, scale, scale)
@@ -380,7 +388,8 @@ class _Writer:
             made = old.get(was.name.encode("cp1252", "replace")) if was else None
             made = replace(made, name=self.on[number]) if made else Layer(self.on[number], state=EDITABLE)
             if not was or was.colour != layer.colour:
-                made.colour = layer.colour.number or 0
+                number = layer.colour.number or 0
+                made.colour = number if number < MOST else int.from_bytes(bytes(layer.colour.rgb), "little")
             if not was or was.visible != layer.visible:
                 made.state = EDITABLE if layer.visible else HIDDEN
             found.append(made)
@@ -467,8 +476,8 @@ class _Writer:
             made.kind = raw.CIRCLE
             if end - start < math.tau - 1e-9:
                 made.kind = raw.ARC
-                start %= math.tau
-                made.geometry += struct.pack("<2d", start, (end - min(shape.start, shape.end) + start) % math.tau)
+                # The end is always the bigger one, even if that's more than a full turn.
+                made.geometry += struct.pack("<2d", start % math.tau, start % math.tau + end - start)
             made.geometry += UP + bytes(8) + struct.pack("<I", 1)
             return made
         made.kind = raw.POLY
@@ -548,7 +557,7 @@ class _Writer:
             number = plain.index(rgb)
             return number, tables.COLOURS[number][0].encode(), bytes((*rgb, 0))
         palette = self.new.palette
-        number = palette.index(rgb) if rgb in palette else 0
+        number = min(range(min(len(palette), MOST)), key=lambda place: math.dist(palette[place], rgb))
         return number, b"RGB(%d,%d,%d)" % rgb, bytes((*rgb, 0))
 
     def look(self, kind, pen):
