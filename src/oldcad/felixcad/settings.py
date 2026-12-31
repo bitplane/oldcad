@@ -1,0 +1,136 @@
+"""The settings that are in every FelixCAD drawing, in the order that they're in the file.
+
+The names are the program's own. A "z" is a string with a zero byte after it, and the others
+are as in the `struct` module.
+"""
+
+import struct
+
+ORDER = """
+SAVED:d AFLAGS ANGBASE:d ANGDIR ATTDIA ATTMODE ATTREQ AUNITS AUPREC AXISMODE AXISUNIT:2d BLIPMODE CECOLOR CELTYPE:z
+CHAMFERA:d CHAMFERB:d CLAYER:z CMDNAMES:z COORDS CVPORT DBMOD DIMALOAD DIMALT DIMALTD DIMALTF:d DIMAPOST:z DIMASO
+DIMASZ:d DIMBLK:z DIMBLK1:z DIMBLK2:z DIMCEN:d DIMCLRD DIMCLRE DIMCLRT DIMDLE:d DIMDLI:d DIMEXE:d DIMEXO:d DIMGAP:d
+DIMLAYER DIMLFAC:d DIMLIM DIMLINE DIMLMOD DIMNR:I DIMPOST:z DIMRND:d DIMSAH DIMSCALE:d DIMSE1 DIMSE2 DIMSHO DIMSOXD
+DIMSTYLE:z DIMTAD DIMTFAC:d DIMTIH DIMTIX DIMTM:d DIMTMSTR:z DIMTOFL DIMTOH DIMTOL DIMTP:d DIMTPSTR:z DIMTSTYLE:z
+DIMTSZ:d DIMTVP:d DIMTXT:d DIMZIN DRAGMODE DWGCODEPAGE DWGNAME:z DWGPREFIX:z DWGTITLED DWGWRITE ELEVATION:d
+EXTMAX:3d EXTMIN:3d FASTZOOM FILLETRAD:d FILLMODE FRONTZ:d GRIDMODE GRIDUNIT:2d HANDLES HPANG:d HPDOUBLE HPNAME:z
+HPNR:I HPSCALE:d HPSPACE:d HPUSRANG:d INSBASE:3d INSNAME:z LASTANGLE:d LASTBLKNR LASTPOINT:3d LIMCHECK LIMMAX:2d
+LIMMIN:2d LSPALOAD:z LTSCALE:d LUNITS LUPREC MAXACTVP MENUNAME:z MIRRTEXT ORTHOMODE OSMODE HPFILE:z PDMODE PDSIZE:d
+PELEVATION:d PEXTMAX:3d PEXTMIN:3d PLIMCHECK PLIMMAX:2d PLIMMIN:2d PLINEGEN PLINEWID:d PREVCMD:z PREVUCSORG:3d
+PREVUCSXDIR:3d PREVUCSYDIR:3d PSLTSCALE PUCSNAME:z PUCSORG:3d PUCSXDIR:3d PUCSYDIR:3d QTEXTMODE REGENMODE SAVEFILE:z
+SAVENAME:z SHADEDGE SHADEDIF SKETCHINC:d SKPOLY SNAPANG:d SNAPBASE:2d SNAPISOPAIR SNAPMODE SNAPSTYLE SNAPUNIT:2d
+SPLFRAME SPLINESEGS SPLINETYPE SURFTAB1 SURFTAB2 SURFTYPE SURFU SURFV SYSCODEPAGE:z TARGET:3d TDCREATE:d TDINDWG:d
+TDUPDATE:d TDUSRTIMER:d TEXTSIZE:d TEXTSTYLE:z THICKNESS:d TILEMODE TRACEWID:d TRIMMODE UBLNR:I UCSFOLLOW UCSICON
+UCSNAME:z UCSORG:3d UCSXDIR:3d UCSYDIR:3d UNITMODE USERI1 USERI2 USERI3 USERI4 USERI5 USERR1:d USERR2:d USERR3:d
+USERR4:d USERR5:d USERS1:z USERS2:z USERS3:z USERS4:z USERS5:z USRTIMER VIEWCTR:2d VIEWDIR:3d VIEWMODE VIEWSIZE:d
+VIEWTWIST:d VISRETAIN WORLDUCS WORLDVIEW XREFCTL PREVUCSNAME:z HPASO INT_DUMMY2 STR_DUMMY1:z STR_DUMMY2:z BACKZ:d
+DBL_DUMMY2:d PNT_DUMMY1:3d PNT_DUMMY2:3d HANDSEED:Q
+"""
+LATER = "SAVED2:d MIRRHATCH GROUPSEL AGNR:I HPDELASO INT_DUMMY3 INT_DUMMY4"  # which older files lack
+
+
+def _split(order):
+    return tuple((name, layout or "H") for name, _, layout in (word.partition(":") for word in order.split()))
+
+
+SETTINGS, MORE_SETTINGS = _split(ORDER), _split(LATER)
+
+# What a new drawing has in them, apart from 0 and nothing at all.
+AWAY = 1e20
+NEW = {
+    "SAVED": 2449861.4602,  # these two are the same in every file, so they must be about the program
+    "SAVED2": 2450501.5281,
+    "ATTMODE": 1,
+    "ATTREQ": 1,
+    "CECOLOR": 256,
+    "CELTYPE": "BYLAYER",
+    "CLAYER": "0",
+    "COORDS": 1,
+    "DIMALTD": 2,
+    "DIMALTF": 25.4,
+    "DIMASO": 1,
+    "DIMASZ": 0.18,
+    "DIMCEN": 0.09,
+    "DIMDLI": 0.38,
+    "DIMEXE": 0.18,
+    "DIMEXO": 0.0625,
+    "DIMGAP": 0.09,
+    "DIMLAYER": 0xFFFF,
+    "DIMLFAC": 1.0,
+    "DIMNR": 0xFFFFFFFF,
+    "DIMSCALE": 1.0,
+    "DIMSHO": 1,
+    "DIMSTYLE": "*UNNAMED",
+    "DIMTFAC": 1.0,
+    "DIMTIH": 1,
+    "DIMTOH": 1,
+    "DIMTXT": 0.18,
+    "DRAGMODE": 2,
+    "DWGCODEPAGE": 2,
+    "EXTMAX": (-AWAY,) * 3,
+    "EXTMIN": (AWAY,) * 3,
+    "FASTZOOM": 1,
+    "FILLMODE": 1,
+    "GRIDUNIT": (1.0, 1.0),
+    "HPNR": 0xFFFFFFFF,
+    "HPSCALE": 1.0,
+    "HPSPACE": 1.0,
+    "HPUSRANG": 45.0,
+    "LIMMAX": (12.0, 9.0),
+    "LTSCALE": 1.0,
+    "LUNITS": 2,
+    "LUPREC": 2,
+    "MAXACTVP": 16,
+    "MENUNAME": "FCAD",
+    "PEXTMAX": (-AWAY,) * 3,
+    "PEXTMIN": (AWAY,) * 3,
+    "PLIMMAX": (12.0, 9.0),
+    "PREVUCSXDIR": (1.0, 0.0, 0.0),
+    "PREVUCSYDIR": (0.0, 1.0, 0.0),
+    "PSLTSCALE": 1,
+    "PUCSXDIR": (1.0, 0.0, 0.0),
+    "PUCSYDIR": (0.0, 1.0, 0.0),
+    "REGENMODE": 1,
+    "SHADEDGE": 1,
+    "SHADEDIF": 70,
+    "SKETCHINC": 0.1,
+    "SNAPUNIT": (1.0, 1.0),
+    "SPLINESEGS": 8,
+    "SPLINETYPE": 6,
+    "SURFTAB1": 6,
+    "SURFTAB2": 6,
+    "SURFTYPE": 6,
+    "SURFU": 6,
+    "SURFV": 6,
+    "TEXTSIZE": 0.2,
+    "TEXTSTYLE": "STANDARD",
+    "TILEMODE": 1,
+    "TRACEWID": 0.05,
+    "TRIMMODE": 1,
+    "UBLNR": 0xFFFFFFFF,
+    "UCSICON": 1,
+    "UCSXDIR": (1.0, 0.0, 0.0),
+    "UCSYDIR": (0.0, 1.0, 0.0),
+    "USRTIMER": 1,
+    "VIEWDIR": (0.0, 0.0, 1.0),
+    "VIEWSIZE": 9.0,
+    "WORLDUCS": 1,
+    "WORLDVIEW": 1,
+    "HPASO": 1,
+    "HANDSEED": 1,
+    "GROUPSEL": 1,
+    "AGNR": 0xFFFFFFFF,
+}
+
+
+def pack(values):
+    """The bytes of the settings, with 0 or nothing for the ones that aren't given."""
+    out = b""
+    for name, layout in (*SETTINGS, *MORE_SETTINGS):
+        if layout == "z":
+            out += values.get(name, "").encode("cp1252", "replace") + b"\0"
+            continue
+        nothing = struct.unpack("<" + layout, bytes(struct.calcsize("<" + layout)))
+        value = values.get(name, nothing)
+        out += struct.pack("<" + layout, *(value if isinstance(value, tuple) else (value,)))
+    return out
