@@ -78,13 +78,16 @@ class Fill:
 class Place:
     """Where something goes, which way it faces and what size it is.
 
-    A point goes to `origin`, plus its x, y and z along each of the three axes.
+    A point goes to `origin`, plus its x, y and z along each of the three axes. If there's an `eye`,
+    which is where somebody looks from, it then goes towards that or away from it, to where it's seen
+    on the plane at 0. Things further off get smaller, and their heights still say what's in front.
     """
 
     origin: tuple = (0, 0, 0)
     x: tuple = (1, 0, 0)
     y: tuple = (0, 1, 0)
     z: tuple = (0, 0, 1)
+    eye: tuple | None = None
 
     @classmethod
     def at(cls, position, scale=(1, 1), angle=0, mirrored=False):
@@ -132,11 +135,31 @@ class Place:
 
     def point(self, point):
         """Where a point goes. It only gets a height if it had one, or if the place isn't flat."""
+        moved = self._put(point)
+        if self.eye:
+            size = self._nearness(moved[2])
+            moved = tuple(eye + (value - eye) * size for value, eye in zip(moved, (*self.eye[:2], 0), strict=True))
+        return moved[:2] if len(point) == 2 and self.flat else moved
+
+    def _put(self, point):
         x, y, z = point if len(point) == 3 else (*point, 0)
-        moved = tuple(
+        return tuple(
             origin + x * a + y * b + z * c for origin, a, b, c in zip(self.origin, self.x, self.y, self.z, strict=True)
         )
-        return moved[:2] if len(point) == 2 and self.flat else moved
+
+    def _nearness(self, height):
+        """How many times bigger something looks than it would at 0. What's behind the eye is taken to be close to it."""
+        away = self.eye[2]
+        return away / max(away - height, away / 1000)
+
+    def seen_at(self, point):
+        """The place without its eye, for something flat that's all as far away as this point is."""
+        height = self._put(point)[2]
+        size = self._nearness(height)
+        left, low = self.eye[:2]
+        axes = ((a * size, b * size, c) for a, b, c in (self.x, self.y, self.z))
+        x, y, z = self.origin
+        return Place((left + (x - left) * size, low + (y - low) * size, z), *axes)
 
     def direction(self, point):
         """Which way and how far something points, wherever it is."""
@@ -145,8 +168,8 @@ class Place:
 
     def inside(self, outer):
         """This place, when it's in something that has a place of its own."""
-        origin = outer.point(self.origin)
-        return Place(origin, *(outer.direction(axis) for axis in (self.x, self.y, self.z)))
+        eye = outer.eye or self.eye and outer.point(self.eye)
+        return Place(outer._put(self.origin), *(outer.direction(axis) for axis in (self.x, self.y, self.z)), eye)
 
 
 @dataclass

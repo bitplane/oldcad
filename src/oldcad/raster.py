@@ -219,7 +219,7 @@ class _Lens:
         scale = tuple(length * self.sheet_unit for length in self.scale)
         left, low = self.view.box[:2]
         left, bottom = left * self.scale[0], self.bottom + low * self.scale[1]
-        turn = self.turn(found) if self.view.solid else None
+        turn = self.turn(found)
 
         def go(point):
             if turn:
@@ -325,8 +325,8 @@ class _Lens:
                 self.points += sum(map(len, shape.faces))
                 paint = self.colour(fill.colour, layer, found)
                 return [Piece(points, sides, (paint, ink, weight)) for points, sides in lists if len(points) > 2]
-            paint = self.colour(fill.colour, layer, found)
-            return [Piece([put(p) for p in points], sides, (paint, ink, weight)) for points, sides in lists]
+            look = self.colour(fill.colour, layer, found), ink, weight, fill.dots
+            return [Piece([put(p) for p in points], sides, look) for points, sides in lists]
         pieces = []
         for kind, lines, colour, width in self.shape(shape, found):
             if kind == "lines":
@@ -350,9 +350,12 @@ class _Lens:
         ]
         paints, everywhere = [], (0, 0, math.inf, math.inf)
         for piece in back_to_front(small):
-            paint, ink, weight = piece.look
+            paint, ink, weight, *dots = piece.look
             points = [(x * size, -y * size) for x, y, _ in piece.points]
-            if paint:
+            if paint and any(dots):
+                # A pattern is flat colours, which the light doesn't change.
+                paints.append(("dots", [points], paint, (dots[0], max(1, round(self.dot))), everywhere))
+            elif paint:
                 x, y, z = piece.normal if piece.normal[2] >= 0 else (-value for value in piece.normal)
                 light = 0.6 + 0.4 * max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2])
                 paint = tuple(round(level * light) for level in paint)

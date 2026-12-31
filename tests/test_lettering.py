@@ -52,3 +52,16 @@ def test_letters_with_their_own_steps(monkeypatch):
     # A length is to the last line that's drawn.
     fitted = lettering.lines(Text((0, 0), "IX", "Uneven", 8, 4, length=12)).lines
     assert max(x for stroke in fitted for x, _ in stroke) == near(12)
+
+
+def test_strokes_from_dots():
+    # A 7 with a hole in its leg, and a dot by itself.
+    rows = [0b11110, 0b00010, 0b00100, 0b00000, 0b01001]
+    found = lettering.strokes_of_dots(rows, 5)
+    assert sorted(sorted(line) for line in found) == [
+        [(0, 4), (3, 4)],
+        [(1, 0), (1, 0)],
+        [(2, 2), (3, 3)],
+        [(3, 3), (3, 4)],
+        [(4, 0), (4, 0)],
+    ]

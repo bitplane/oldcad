@@ -70,3 +70,30 @@ def lines(text: Text):
 def strokes(code):
     """The lines in a letter, from their points. For an X they're "0,0 4,8/0,8 4,0"."""
     return [[tuple(map(float, point.split(","))) for point in line.split()] for line in code.split("/") if line]
+
+
+def strokes_of_dots(rows, across):
+    """The lines in a letter that's made of dots, given its rows from the top, with the leftmost dot in the highest bit.
+
+    Dots that touch are joined up, corner to corner only where nothing else joins them. One on its own is a line
+    that goes nowhere. The last row is at 0.
+    """
+    dots = {(x, len(rows) - 1 - y) for y, row in enumerate(rows) for x in range(across) if row >> (across - 1 - x) & 1}
+    found, joined = [], set()
+    for step_x, step_y in ((1, 0), (0, 1), (1, 1), (1, -1)):
+        steps = set()
+        for x, y in dots:
+            there = x + step_x, y + step_y
+            corner = step_x and step_y and ({(x + step_x, y), (x, y + step_y)} & dots)
+            if there in dots and not corner:
+                steps.add((x, y))
+        for x, y in sorted(steps):
+            if (x - step_x, y - step_y) in steps:
+                continue
+            end = x, y
+            while end in steps:
+                joined.add(end)
+                end = end[0] + step_x, end[1] + step_y
+            joined.add(end)
+            found.append([(x, y), end])
+    return found + [[dot, dot] for dot in sorted(dots - joined)]

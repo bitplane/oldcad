@@ -180,6 +180,8 @@ def _(shape: Mesh, place, tolerance):
 
 @curves._moved.register
 def _(shape: Extrusion, place, tolerance):
+    if place.eye:
+        return {"instead": curves.moved(shape.mesh(tolerance / (max(place.scale) or 1)), place, tolerance)}
     return {"outline": curves.moved(shape.outline, place, tolerance), "push": place.direction(shape.push)}
 
 

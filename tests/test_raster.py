@@ -305,3 +305,20 @@ def test_letters_with_accents():
     halves = [ink(image.crop(part)) for part in ((0, 0, 300, 300), (300, 0, 600, 300))]
     assert halves[1][1] < halves[0][1]  # the dots are above
     assert halves[1][3] == halves[0][3]
+
+
+def test_patterns_with_heights():
+    stripes = Fill(RED, cover=0.5, dots=(255, 255, 255, 255, 0, 0, 0, 0))
+    area = Area([[(x, y, 3) for x, y in box(0, 0, 10, 10)]], stripes)
+    items = [Object(1, "", view=1, shapes=[area])]
+    image, _ = raster.draw(Drawing("", items, "mm", views={1: View(turn=Place())}), size=(106, 106))
+    assert {image.getpixel((53, y)) for y in range(30, 80)} == {(255, 0, 0), (255, 255, 255)}
+
+
+def test_near_things_are_bigger_in_a_view_with_an_eye():
+    views = {1: View(turn=Place(eye=(0, 0, 10)))}
+    lines = [Line([(-1, side, high), (1, side, high)], PEN) for side, high in ((-1, -10), (1, 5))]
+    items = [Object(n, "", view=1, shapes=[line]) for n, line in enumerate(lines)]
+    image, _ = raster.draw(Drawing("", items, "mm", views=views), size=(400, 400))
+    near, far = (ink(image.crop((0, *span))) for span in ((0, 400, 100), (image.height - 100, 400, image.height)))
+    assert near[2] - near[0] == pytest.approx(4 * (far[2] - far[0]), rel=0.1)
