@@ -417,6 +417,24 @@ def test_text_stays_where_it_was(align, angle):
     assert words.position == pytest.approx((4, 5), abs=0.03)
 
 
+def test_colours_of_layers_and_hatches():
+    """Its layers have no colours, and its patterns are only dots."""
+    red, by_layer = Colour(2, (0xDD, 8, 6)), Colour(by="layer")
+    square = [[(1, 1), (3, 1), (3, 3), (1, 3)]]
+    drawing = new(
+        Line([(0, 0), (1, 1)], Pen(colour=by_layer)),
+        Area(square, Fill(by_layer)),
+        Area(square, Fill(by_layer, lines=((0, 5),))),
+    )
+    drawing.layers[1] = Layer(1, red, "Red")
+    found, notes = written(drawing)
+    line, area, *lines = (item.shapes[0] for item in found.objects)
+    assert "A filled area became lines" in notes
+    assert (line.pen.colour, area.fill) == (red, Fill(red))
+    assert len(lines) > 5
+    assert {(type(one), one.pen.colour) for one in lines} == {(Line, red)}
+
+
 def test_dashes_can_have_any_length():
     dashes = [(0.5, 0.25), (1, 0.1, 0.3, 0.1, 0.05, 0.1)]
     found, notes = written(new(*(Line([(1, 1), (7, 1)], Pen(colour=BLACK, dashes=sizes)) for sizes in dashes)))

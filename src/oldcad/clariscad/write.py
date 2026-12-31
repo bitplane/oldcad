@@ -57,6 +57,7 @@ LIMITS = Limits(
     shapes=(Line, Area, Ellipse, Marker, Text),
     styles=((), *((*dash,) for dash in tables.DASHES)),
     palette=tables.COLOURS,
+    paper=(255, 255, 255),
     fills=(Fill(tables.colour(2)), *(tables.fill(n, tables.DOTS, tables.COLOURS) for n in tables.PATTERNS)),
     layers=255,
     layer_name=31,
@@ -122,6 +123,7 @@ def write(original):
     for scale, run in runs:
         builder.use(scale)
         for item in run.objects:
+            builder.layer_colour = new.layers[item.layer].colour if item.layer in new.layers else tables.colour(2)
             records = builder.lists[item.layer if item.layer in builder.lists else min(builder.lists)]
             if item.id in same:
                 records += item.source if isinstance(item.source, list) else [item.source]
@@ -270,6 +272,10 @@ class _Builder:
         rows.append(row)
         return len(rows)
 
+    def colour(self, colour):
+        """The pattern that's all of a colour. The program's layers don't have any."""
+        return tables.number_of(self.layer_colour if colour.by else colour, self.colours)
+
     def pen(self, pen):
         """The number of the pen, its width, its pattern and the number of its dashes."""
         if pen is None:
@@ -285,7 +291,7 @@ class _Builder:
         if any(pen.dashes):
             size = 1 / tables.POINT if pen.on_paper else self.unit
             dash = self.dash([length * size for length in pen.dashes])
-        pattern = pattern_of(pen.name) or tables.number_of(pen.colour, self.colours)
+        pattern = pattern_of(pen.name) or self.colour(pen.colour)
         return number, self.pen_width(number), pattern, dash
 
     def pen_width(self, number):
@@ -307,8 +313,9 @@ class _Builder:
         if fill is None:
             return tables.NOTHING
         if not fill.dots:
-            return tables.number_of(fill.colour, self.colours)
-        if fill.colour.rgb != (0, 0, 0) or fill.back and fill.back.rgb != (255, 255, 255):
+            return self.colour(fill.colour)
+        ink = self.layer_colour if fill.colour.by else fill.colour
+        if ink.rgb != (0, 0, 0) or fill.back and fill.back.rgb != (255, 255, 255):
             self.new.note("A pattern became black and white")
         return tables.DOTS.index(fill.dots) + 1
 
