@@ -491,7 +491,7 @@ class _Converter:
         x, y, z = position
         position = x + down * math.sin(angle), y - down * math.cos(angle), z
         slant = math.radians(entity.number(51))
-        return Text(
+        found = Text(
             _flat([position])[0],
             text,
             self.font(style),
@@ -505,6 +505,7 @@ class _Converter:
             pen=replace(pen, dashes=(), weight=1),
             length=length,
         )
+        return qcad.styled(found, entity.text(7)) if self.document.from_qcad else found
 
     @staticmethod
     def font(style):

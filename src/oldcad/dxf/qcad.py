@@ -1,10 +1,15 @@
 """What the first QCad has in its DXF files that no other program does."""
 
 import math
+import re
 from dataclasses import replace
 
 from oldcad.dxf import dimensions, tables
+from oldcad.dxf.document import real
+from oldcad.parts import LETTER
+from oldcad.shapes import Arc, Pen
 
+GLYPH = 0.45  # how wide most letters are without the gap after them, in heights
 SMALL = 0.5  # how tall a tolerance is, in heights of the number before it
 
 
@@ -52,3 +57,31 @@ def with_tolerances(text, upper, lower):
                         align="left", length=length)
             )  # fmt: skip
     return found
+
+
+def style(value):
+    """The font, what kind of arc it follows, whether it has a fixed width, and its three sizes, from a text's style."""
+    name, *sizes = value.split("#")
+    match = re.fullmatch(r"(.*?)(?:_r([io]))?(_fix)?", name, re.DOTALL)
+    radius = real(sizes.pop(0)) if match[2] and sizes else 0
+    letter, word = (*map(real, sizes), 0.0, 0.0)[:2]
+    return match[1], match[2] or "", bool(match[3]), (abs(radius), letter, word)
+
+
+def styled(text, value):
+    """A text in the font and with the gaps that its style says, on an arc if it has one."""
+    font, bend, fixed, (radius, letter, word) = style(value)
+    words = text.text.split(" ")
+    glyph = GLYPH * text.height
+    length = sum(tables.length_of(part) * glyph + max(0, len(part) - 1) * letter for part in words)
+    length = max(length + (len(words) - 1) * word, glyph)
+    text = replace(text, font=font, width=length / len(text.text), length=length, proportional=not fixed)
+    if not bend or radius < text.height / 100:
+        return text
+    # The place is the middle of the circle, and the angle is where on it the text starts.
+    turn = length / radius * (-1 if bend == "i" else 1)
+    curve = Arc(text.position, radius, text.angle, text.angle + turn, Pen())
+    start = tuple(a + radius * b for a, b in zip(text.position, (math.cos(text.angle), math.sin(text.angle))))
+    spacing = text.width / glyph - LETTER
+    return replace(text, position=(*start, *text.position[2:]), align="left", width=glyph,
+                   letter_spacing=spacing, length=0, along=curve)  # fmt: skip
