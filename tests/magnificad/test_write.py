@@ -200,6 +200,9 @@ def test_colours_points_and_dashes():
     assert line.pen == Pen(4, (8, 8), colour=Colour(5, (204, 68, 68)))
     assert point.points == [(3, 4)]
     assert "A colour became the nearest one there is" in notes
+    drawing, notes = written(*[Line([(0, 0), (9, 0)], Pen(width=wide, on_paper=True)) for wide in (0.1, 0.7, 5)])
+    assert [item.shapes[0].pen.weight for item in drawing.objects] == [1, 2, 4]
+    assert any("widths" in note for note in notes)
 
 
 def test_groups_with_several_layers_come_apart():

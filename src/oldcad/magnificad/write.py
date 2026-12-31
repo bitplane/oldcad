@@ -11,7 +11,7 @@ from oldcad.magnificad.convert import FILLED_CORNERS, convert
 from oldcad.magnificad.document import Document, Element, Layer
 from oldcad.risccad.tables import FONT
 from oldcad.shapes import BY_LAYER, Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 10000  # that there's room for on the screen
 CREATED = 567993600  # the start of 1996, in seconds since that of 1978
@@ -39,6 +39,7 @@ LIMITS = Limits(
     slants=True,
     mirrored_text=True,
     underlines=True,
+    wide_pens=True,
     several=True,
     groups=True,
     furthest=1e9,
@@ -237,7 +238,7 @@ class _Writer:
         if text != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are lines for")
         lines = lettering.lines(replace(shape, text=text, font=FONT)).lines
-        look = self.look(replace(shape.pen, weight=1, dots=()), layer)
+        look = self.look(replace(shape.pen, weight=1, width=0, dots=()), layer)
         kinds = (raw.LINE if len(points) == 2 else raw.POLYLINE for points in lines)
         found = [Element(kind, points=self.points(points), **look) for kind, points in zip(kinds, lines, strict=True)]
         return [_group(found)] if len(found) > 1 else found
@@ -247,7 +248,11 @@ class _Writer:
 
     def look(self, pen, layer):
         near = {found: bits for bits, found in zip(tables.STYLES, tables.DASHES, strict=True)}
-        weight = min(max(round(pen.weight), tables.WEIGHTS[0]), tables.WEIGHTS[-1])
+        weight = pen.weight
+        if pen.width:
+            self.new.note("The widths of its lines became dots of the screen, from 1 to 4")
+            weight = pen.width / DOT
+        weight = min(max(round(weight), tables.WEIGHTS[0]), tables.WEIGHTS[-1])
         return {"colour": self.colour(pen.colour, layer), "dashes": near[tuple(pen.dots)], "weight": weight}
 
     def colour(self, colour, layer):
