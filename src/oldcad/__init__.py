@@ -33,6 +33,7 @@ from oldcad import (
     powercadd,
     risccad,
     studentcad,
+    supercad,
     svg,
     technobox,
     thinking2d,
@@ -81,6 +82,7 @@ FORMATS = (
     designcad,
     firstcadd,
     caddraw,
+    supercad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

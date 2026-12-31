@@ -88,6 +88,7 @@ SAMPLES = {
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
     "studentcad": "student-cad2",
+    "supercad": "supercad",
     "technobox": "technobox-cad4-win",
     "thinking2d": "thinking2d",
     "tigercad": "tigercad",
