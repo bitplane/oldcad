@@ -1,6 +1,7 @@
 """Turns the records of a STudent-CAD2 drawing into a general drawing."""
 
 import math
+from dataclasses import replace
 
 from oldcad import drawing, parts
 from oldcad.gem import tables as gem
@@ -73,8 +74,16 @@ class _Converter:
         self.new.problem = self.document.problem
         self.sized = False  # whether anything has a size that's in dots
         made = [self.object(number, record) for number, record in enumerate(self.document.records, 1)]
-        for item, parent in zip(made, self.parents(), strict=True):
-            (self.new.objects if parent is None else made[parent].children).append(item)
+        parents = self.parents()
+        # Things are drawn in the order of the file, but it doesn't matter where in that a macro is itself.
+        first = [math.inf if one.type == raw.MACRO else place for place, one in enumerate(self.document.records)]
+        for place, record in enumerate(self.document.records):
+            above = parents[place]
+            while record.type != raw.MACRO and above is not None:
+                first[above], above = min(first[above], place), parents[above]
+        for place in sorted(range(len(made)), key=first.__getitem__):
+            parent = parents[place]
+            (self.new.objects if parent is None else made[parent].children).append(made[place])
         if self.sized and self.factor != 1:
             what = "Letters, round corners and arrows have one size on the screen, so they're as at the zoom factor"
             self.new.note(f"{what} {self.factor:g}")
@@ -140,7 +149,13 @@ class _Converter:
         if record.kind in (raw.LINE, raw.ARC, raw.ELLIPSE_ARC) and (ARROW in ends or ROUND in ends):
             self.sized |= ARROW in ends
             made.shapes[0], made.drawn = with_ends(made.shapes[0], ends, self.dot)
-            made.worked_out = made.drawn is not None
+        if pen.dots:
+            # The gaps cover what's behind them.
+            made.drawn = [
+                replace(made.shapes[0], pen=replace(pen, dots=(), colour=PAPER)),
+                *(made.drawn or made.shapes),
+            ]
+        made.worked_out = made.drawn is not None
 
     def fill(self, look):
         """What an area is filled with. Even one that isn't filled hides what's behind it."""
@@ -183,10 +198,10 @@ class _Converter:
         self.sized = True
         pen = Pen(colour=INK if record.look.colour else PAPER)
         font, times = letters.font_of(size)
-        grid, quarters = times * self.dot, (angle + 450) // 900 % 4
-        long = letters.length(said, font, style) * grid
+        tall, quarters = times * self.dot, (angle + 450) // 900 % 4
+        long = letters.length(said, font, times, style) * self.dot
         place, slant = self.at(record.x, record.y), letters.LEAN if style & ITALIC else 0
-        shape = Text(place, said, font.name, font.height * grid, font.width * grid, quarters * math.pi / 2, slant)
+        shape = Text(place, said, font.name, font.height * tall, font.width * tall, quarters * math.pi / 2, slant)
         shape.length, shape.underlined, shape.pen = long, bool(style & UNDERLINED), pen
         made.shapes, made.worked_out = [shape], True
         half = self.dot / 2
@@ -194,8 +209,10 @@ class _Converter:
 
         def at(point):
             # The first dot of the row that they stand on is just right of the place and under it, and they turn around that.
-            x, y = point[0] * grid - half, point[1] * grid - half
+            x, y = point[0] * self.dot - half, point[1] * self.dot - half
             return place[0] + half + x * cos - y * sin, place[1] - half + x * sin + y * cos
 
-        around = [[at(point) for point in edge] for edge in edges(letters.dots(said, font, style))]
-        made.drawn = [Area(around, Fill(pen.colour))] if around else []
+        # A text covers what's behind it, with paper round its letters.
+        for dots, colour in ((letters.cell, PAPER), (letters.dots, pen.colour)):
+            around = [[at(point) for point in edge] for edge in edges(dots(said, font, times, style))]
+            made.drawn = [*(made.drawn or []), Area(around, Fill(colour))] if around else made.drawn

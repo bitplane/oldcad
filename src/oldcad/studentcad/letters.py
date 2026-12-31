@@ -194,30 +194,52 @@ def font_of(size):
     return next((font, times) for least, font, times in SIZES if size >= least)
 
 
-def step(font, style):
-    """How far it is from one letter to the next, in dots of the font."""
-    return font.width + 2 * bool(style & OUTLINED)
+def step(font, times, style):
+    """How far it is from one letter to the next, in dots of the screen."""
+    return font.width * times + 2 * bool(style & OUTLINED)
 
 
-def length(text, font, style=0):
-    """How long a line of text is, in dots of its font."""
-    return KNOWN[font.name].starts(text)[1] + 2 * bool(style & OUTLINED) * len(text)
+def length(text, font, times, style=0):
+    """How long a line of text is, in dots of the screen."""
+    return KNOWN[font.name].starts(text)[1] * times + 2 * bool(style & OUTLINED) * len(text)
 
 
-def dots(text, font, style):
+def dots(text, font, times, style):
     """All the dots of a text in a style, from the left end of the line that it stands on."""
     found = set()
     for number, letter in enumerate(text):
         there = font.dots(letter)
         if style & BOLD:
             there |= {(x + 1, y) for x, y in there}
+        there = _bigger(there, times)
         if style & OUTLINED:
             there = {(x + a, y + b) for x, y in there for a, b in RING} - there
-        found |= {(x + number * step(font, style), y) for x, y in there}
+        found |= {(x + number * step(font, times, style), y) for x, y in there}
     if style & UNDERLINED:
-        found |= {(x, -font.under) for x in range(len(text) * step(font, style) + 1)}
-    if style & ITALIC:
-        found = {(x + (y + font.lean) // 2, y) for x, y in found}
+        rows = range(-font.under * times, (1 - font.under) * times)
+        found |= {(x, y) for x in range(len(text) * step(font, times, style) + times) for y in rows}
+    found = _leaning(found, font, times, style)
     if style & LIGHT:
-        found = {(x, y) for x, y in found if (x + y + font.under) % 2 == 0}
+        found = {(x, y) for x, y in found if (x + y + font.under * times) % 2 == 0}
     return found
+
+
+def cell(text, font, times, style):
+    """All the dots that a text covers what's behind it with."""
+    more = bool(style & OUTLINED)
+    rows = range(-font.under * times - more, (font.tall - font.under) * times + more)
+    found = {(x - more, y) for x in range(len(text) * step(font, times, style)) for y in rows}
+    return _leaning(found, font, times, style)
+
+
+def _bigger(dots, times):
+    more = range(times)
+    return {(x * times + a, y * times + b) for x, y in dots for a in more for b in more} if times > 1 else dots
+
+
+def _leaning(dots, font, times, style):
+    if not style & ITALIC:
+        return dots
+    # Every second row is a dot further along, however big the letters are. Only where that starts gets bigger.
+    start, odd = divmod(font.lean - font.under, 2)
+    return {(x + start * times + (y + font.under * times + odd) // 2, y) for x, y in dots}

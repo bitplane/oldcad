@@ -1,5 +1,6 @@
 """What the Atari draws on the ends of lines, whose size is in dots."""
 
+import itertools
 import math
 from dataclasses import replace
 
@@ -30,6 +31,9 @@ def with_ends(shape, ends, dot):
     if not flat or len(flat[0]) < 2:
         return whole, None
     points, extra, thin = flat[0], [], Pen(colour=pen.colour)
+    if sum(itertools.starmap(math.dist, itertools.pairwise(points))) < length:
+        # There's no room for one.
+        ends = [0 if end == ARROW else end for end in ends]
     for end in ends:
         tip = points[0]
         if end == ROUND and pen.weight > 1:

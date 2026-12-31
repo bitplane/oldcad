@@ -55,7 +55,7 @@ LIMITS = Limits(
     text=raw.MOST_LETTERS,
     letters="utf-8",
     aligns=("left",),
-    length_of=lambda text: letters.length(text, letters.TALL) / letters.TALL.width,
+    length_of=lambda text: letters.length(text, letters.TALL, 1) / letters.TALL.width,
     turned_arcs=False,
     turned_text=(0, 90, 180, 270),
     slants=(0, letters.LEAN),
@@ -238,7 +238,7 @@ class _Records:
         if record.type == raw.SIMPLE and record.kind == raw.TEXT:
             said, angle, style, _, size, _ = record.text
             font, times = letters.font_of(size)
-            long = _whole(letters.length(said, font, style) * times * self.sheet.dot)
+            long = _whole(letters.length(said, font, times, style) * self.sheet.dot)
             high = _whole(font.height * times * self.sheet.dot)
             x, y = record.x, record.y
             along, up = ((long, 0), (0, -long), (-long, 0), (0, long))[(angle + 450) // 900 % 4], None
@@ -465,7 +465,7 @@ class _Records:
 
         def apart(option):
             font, times = letters.OFFERED[option]
-            length = letters.length(shape.text, font, style) * times
+            length = letters.length(shape.text, font, times, style)
             longer = abs(math.log(length / long)) if length and long > 0 else 0
             return abs(math.log(font.height * times / high)) + longer * (2 if length > long else 1)
 
