@@ -3,7 +3,6 @@
 All that the program has is lines, in groups. Whatever came from there and hasn't changed keeps its rows.
 """
 
-import re
 import unicodedata
 from dataclasses import replace
 
@@ -20,10 +19,9 @@ MOST_POINTS = (
     255  # in one object. The program cuts up a longer one and leaves a gap, and the first part loses its looks
 )
 MOST_RECORDS = 10000  # which is what the program was tried with
-FURTHEST = 1e6  # that a number can be from 0
+FURTHEST = 2e6  # that a number can be from 0. At ten million the program shows nothing
 FINEST = 2.0**-24  # of a number, is as fine as the program's are
 WIDEST = 1 / 150  # of a drawing, for a line that can be shown as a single one
-ENDED = re.compile(rb"\n[ \t\r]*\n\s*$")
 LEAN = 1e-3  # of its height, for a drawing that has no width
 
 
@@ -95,7 +93,7 @@ class _Writer:
             for place, record in enumerate(found):
                 joined = place < len(found) - 1
                 # What's the same keeps its rows, unless it's joined to something else or nothing ends it.
-                if record.joined != joined or not ENDED.search(record.rows):
+                if record.joined != joined or not _ended(record.rows):
                     record = replace(record, joined=joined, rows=b"")
                 records.append(record)
         if len(records) > MOST_RECORDS:
@@ -109,13 +107,14 @@ class _Writer:
             return 0
         return max(max(values) - min(values) for values in zip(*(point[:2] for point in points), strict=True))
 
-    def records(self, item, layer):
+    def records(self, item, layer, same=False):
         """The records for an object and everything in it."""
         layer = layer if item.layer is None else item.layer
-        if item.id in self.same and not item.children:
+        same = same or item.id in self.same
+        if same and not item.children:
             return [item.source]
         found = [record for shape in item.shapes for record in self.shape(shape, layer)]
-        return found + [record for child in item.children for record in self.records(child, layer)]
+        return found + [record for child in item.children for record in self.records(child, layer, same)]
 
     def shape(self, shape, layer):
         layer = layer if shape.layer is None else shape.layer
@@ -190,6 +189,11 @@ class _Writer:
         where = records.index(long)
         records[where] = replace(long, points=[*long.points[:-1], (x + move, y)], rows=b"")
         self.new.note("A line leans a little, as mCAD stops when it opens a drawing without any width", move)
+
+
+def _ended(rows):
+    """Whether there's an empty row at the end, so that something else can come after."""
+    return rows[len(rows.rstrip()) :].count(b"\n") > 1
 
 
 def _places(shape):

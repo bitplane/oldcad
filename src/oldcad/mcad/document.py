@@ -1,7 +1,8 @@
 """What's in an mCAD file, which is text.
 
 Each object is the points of one line, with a pair of numbers to a row. Then there can be `*L` with the number of a
-line style, `*>` if the next object is in the same group, and `*C` with the number of a pen. An empty row ends it.
+line style, `*>` if the next object is in the same group, and `*C` with the number of a pen. An empty row ends it, and
+so does one with words, which the program passes over.
 """
 
 import re
@@ -14,9 +15,10 @@ MOST_DATA = 1000000  # points in a file, which is far more than an Amiga had roo
 FURTHEST = 9e18  # is as big as the program's numbers get
 LONGEST = 200  # letters in a row that belongs to a drawing, with a comment
 
-_NUMBER = rb"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d{1,3})?"
+_NUMBER = rb"-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d{1,3})?"
 _POINT = re.compile(rb"[ \t]*(%b)[ \t]+(%b)(?=\s|$)" % (_NUMBER, _NUMBER))
 _SETTING = re.compile(rb"\*([CL])[ \t]*(\d{1,4})(?=\s|$)")
+_WORDS = re.compile(rb"[A-Za-z;#!/(\"'][\t -~]*\r?\n?")
 _JOINED = re.compile(rb"\*>(?=\s|$)")
 
 
@@ -95,18 +97,18 @@ class _Parser:
 
     def run(self):
         data = self.data
-        ended = False  # an empty row has come after the object
+        ended = False  # something has come after the object that isn't part of it
         while self.place < len(data):
             end = data.find(b"\n", self.place) + 1 or len(data)
             row = data[self.place : end]
             point = _POINT.match(row)
             blank = not row.strip()
-            if self.record.points and not blank and (ended or point and self.marked):
+            if ended and not blank:
                 self.finish()
                 ended = False
             if point:
                 self.point(point)
-            elif blank:
+            elif blank or _WORDS.fullmatch(row):
                 ended = bool(self.record.points)
             elif self.record.points and row.startswith(b"*"):
                 self.setting(row)
