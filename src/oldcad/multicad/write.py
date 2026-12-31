@@ -6,13 +6,14 @@ from fractions import Fraction
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
+from oldcad.gem.ink import in_black_and_white, is_plain
 from oldcad.gem.tables import DOTS, encode
 from oldcad.lettering import KNOWN
 from oldcad.multicad import document as raw
 from oldcad.multicad import letters, tables
 from oldcad.multicad.convert import ARROW, DOT, SEE_THROUGH, convert
 from oldcad.multicad.document import Document, Header, Item
-from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Reference, Text
+from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
 REPLACE = 1  # the usual writing mode
@@ -32,10 +33,6 @@ _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
 _STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
 
 
-def _is_plain(fill):
-    return not (fill.dots or fill.lines or fill.marks or fill.shade or fill.pattern or fill.cover < 1)
-
-
 def _fills():
     yield from (Fill(tables.INK), Fill(tables.PAPER))
     for style in DOTS:
@@ -43,7 +40,6 @@ def _fills():
             yield tables.fill(*style, 1, back)
 
 
-GREYS = [tables.fill(2, style) for style in range(1, 9)]  # the ones that are only even dots
 WIDTH = KNOWN[letters.LINE].width
 LIMITS = Limits(
     program="MultiCAD",
@@ -69,7 +65,7 @@ LIMITS = Limits(
     ends=True,
     furthest=raw.LARGEST / 10,
     keeps=lambda thing: isinstance(thing, Arc) or isinstance(thing, Ellipse) and not thing.angle,
-    keeps_fill=lambda fill: (fill.dots in _FILLS or _is_plain(fill)) and not fill.lines and not fill.marks,
+    keeps_fill=lambda fill: (fill.dots in _FILLS or is_plain(fill)) and not fill.lines and not fill.marks,
 )
 
 
@@ -90,7 +86,7 @@ def write(original):
     else:
         source = source if source and not source.header and not original.sheet else None
     paper = _Paper(original, source)
-    plain, coloured = _in_ink(at_real_size(original), same)
+    plain, coloured = in_black_and_white(at_real_size(original), same)
     if source and not source.header:
         plain.unit = paper.unit  # as a block doesn't have one, and nothing changes that
     new = simplify(plain, replace(LIMITS, unit=paper.unit), same=same)
@@ -113,57 +109,6 @@ def write(original):
     elif size > FREE:
         new.note(f"It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}")
     return data, new.notes
-
-
-def _in_ink(original, same):
-    """The drawing in black and white, and whether it had any colours."""
-    coloured = False
-
-    def ink(colour, layer=None):
-        nonlocal coloured
-        rgb = original.rgb(colour, layer)
-        if rgb is not None and tuple(rgb) == tuple(original.paper):
-            return tables.PAPER
-        coloured |= rgb is not None and tuple(rgb) != tables.BLACK and original.paper == tables.WHITE
-        return tables.INK
-
-    def filled(fill, layer):
-        colour, back = ink(fill.colour, layer), fill.back and ink(fill.back, layer)
-        rgb = original.rgb(fill.colour, layer)
-        plain = _is_plain(fill)
-        if colour == tables.INK and plain and rgb and any(rgb) and tuple(original.paper) == tables.WHITE:
-            # A light colour is a light pattern.
-            red, green, blue = rgb
-            dark = 1 - (0.3 * red + 0.59 * green + 0.11 * blue) / 255
-            return min(GREYS, key=lambda grey: abs(grey.cover - dark))
-        if back == colour:
-            back = tables.PAPER if colour == tables.INK else tables.INK
-        return replace(fill, colour=colour, back=back)
-
-    def changed(shape, layer):
-        layer = layer if shape.layer is None else shape.layer
-        looks = {}
-        if getattr(shape, "pen", None):
-            looks["pen"] = replace(shape.pen, colour=ink(shape.pen.colour, layer))
-        if getattr(shape, "fill", None):
-            looks["fill"] = filled(shape.fill, layer)
-        if isinstance(shape, Reference):
-            looks["colour"] = tables.INK
-        return replace(shape, **looks)
-
-    def inside(item, layer=None):
-        if item.id in same:
-            return item
-        layer = layer if item.layer is None else item.layer
-        drawn = item.drawn and [changed(shape, layer) for shape in item.drawn]
-        shapes = [changed(shape, layer) for shape in item.shapes]
-        return replace(item, shapes=shapes, drawn=drawn, children=[inside(child, layer) for child in item.children])
-
-    objects = [inside(item) for item in original.objects]
-    symbols = [inside(item) for item in original.symbols]
-    layers = {number: replace(layer, colour=tables.INK) for number, layer in original.layers.items()}
-    plain = replace(original, objects=objects, symbols=symbols, layers=layers)
-    return replace(plain, paper=tables.WHITE, palette=tables.PALETTE), coloured
 
 
 class _Paper:
