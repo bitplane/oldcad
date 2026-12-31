@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 import oldcad
-import oldcad.pillow  # noqa: F401
+import oldcad.pillow
 from oldcad import magnificad
 from oldcad.magnificad import library
 from oldcad.shapes import Line, Reference

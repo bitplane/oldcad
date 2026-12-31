@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-
 import oldcad
 from oldcad import curves, raster
 from oldcad.dxf import Document
