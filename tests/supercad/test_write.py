@@ -249,6 +249,12 @@ def test_nothing_is_still_a_drawing():
     assert found.kind == raw.DRAWING and found.layers[1].records == []
 
 
+def test_a_file_can_be_too_big_for_the_program():
+    lines = [Line([(10, 10 + n / 10), (50, 10 + n / 10)], INK) for n in range(1650)]
+    assert any("can't open more" in note for note in written(made(*lines))[1])
+    assert written(made(*lines[:1600]))[1] == []
+
+
 def test_something_very_far_away():
     found, notes = written(made(Line([(10, 10), (1e9, 10)], INK), Arc((0, 0), 1e7, 0, 1, INK)))
     assert max(abs(value) for record in found.layers[1].records for value in record.values) <= 8000

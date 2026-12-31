@@ -29,6 +29,7 @@ from oldcad.supercad.document import Document, Layer, Library, Record, Symbol
 from oldcad.supercad.screen import Screen, TooMuch
 from oldcad.supercad.tables import DOT, UNIT
 
+MOST = 32767  # bytes in a file. The program said that it couldn't load a bigger one
 MOST_LETTERS = 60  # that a text had when the program showed it. Nobody knows if it can have more
 WIDTHS = 1, 3, 5, 7  # dots
 LEAST_SCALE, MOST_SCALE = 3, 40  # tenths, where the program's buttons stop
@@ -104,7 +105,10 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    return _Writer(original, source, before).run()
+    data, notes = _Writer(original, source, before).run()
+    if len(data) > MOST:
+        notes.append(drawing.Note(f"It takes up {len(data)} bytes, and SuperCAD can't open more than {MOST}"))
+    return data, notes
 
 
 class _Writer:
