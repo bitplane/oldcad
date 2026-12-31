@@ -196,9 +196,35 @@ def _decimals(value, places):
     return f"{max(value, 10**-places):.{places}f}"
 
 
-def line_step(font, size):
-    """How far it is from one line of text to the next, in points."""
-    return round(size * 4 / 3)
+def heights(font, size):
+    """How far the top of a text is over its first line, and how far it is from that to the next, in points."""
+    if (font, size) in MEASURED:
+        return MEASURED[font, size]
+    ascent, step = HEIGHTS.get(font, HEIGHTS[GENEVA])
+    return round(size * ascent / 12), round(size * step / 12)
+
+
+# Of the fonts in System 7.5, for the usual size, and for the ones that aren't that times something.
+HEIGHTS = {
+    0: (12, 16),
+    2: (12, 16),
+    GENEVA: (12, 16),
+    4: (12, 16),
+    13: (10, 13),
+    16: (10, 15),
+    20: (9, 12),
+    21: (10, 14),
+    22: (10, 12),
+    23: (13, 18),
+}
+MEASURED = {
+    (2, 24): (21, 29),
+    (GENEVA, 9): (10, 12),
+    (GENEVA, 18): (18, 23),
+    (GENEVA, 24): (22, 29),
+    (21, 24): (20, 25),
+    (22, 24): (17, 23),
+}
 
 
 # What a new drawing starts with. A lot of it isn't known, and is the same in every file.

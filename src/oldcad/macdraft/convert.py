@@ -33,7 +33,9 @@ KINDS = {
     raw.UPRIGHT: "line",
 }
 TO_CORNER = 0.5523  # how far from the middle of a side towards its corner a curve's handles are
-ARROW = 9, 3  # the length and half the width of an arrowhead, in points
+ARROW = 4.5, 1.5  # the length and half the width of an arrowhead, in widths of the line
+LEAST_ARROW = 2  # points, for the line that it's worked out from
+INSET = 3  # how far from its tip the line goes, in widths
 LABEL_EDGE = 2.5  # points on each side of the letters of a label, in its box
 LABEL_DOWN = 12  # points from the top of that to where the letters stand
 TEXT_EDGE = 0.125  # the same for a text, in sizes of it
@@ -120,8 +122,7 @@ class Maker:
             downs, rights = zip(*record.points, strict=True)
             middle = (min(rights) + max(rights)) / 2 * size, -(min(downs) + max(downs)) / 2 * size
         else:
-            top, left, bottom, right = record.box
-            middle = (left + right) / 2 * size, -(top + bottom) / 2 * size
+            middle = middle_of(record.box, size)
         cos, sin = exact_turn(-degrees)
         way = -1 if mirrored else 1
         turned = Place((0, 0, 0), (way * cos, way * sin, 0), (-sin, cos, 0))
@@ -182,6 +183,7 @@ class Shapes:
         """Give an object its shapes, and what the program draws if that isn't the same."""
         kind = self.record.kind
         if kind == raw.TEXT:
+            self.place = quarter(self.place, middle_of(self.record.box, self.size))
             item.shapes = self.moved(self.text())
             return
         if kind in raw.WITH_POINTS:
@@ -194,24 +196,28 @@ class Shapes:
             return
         item.shapes = self.moved(self.around(self.edge()))
         wide = self.pen and self.pen.width * self.maker.scale.ratio / tables.UNITS[self.maker.unit]
-        out = {0: -0.5, 2: 0.5}.get(self.record.side, 0)
-        boxed = kind not in raw.WITH_POINTS and kind not in (raw.ARC, raw.WIDE_ARC)
-        sharp = kind == raw.RECTANGLE and self.pen and not self.pen.dashes
-        if not self.pen or not (self.pen.name or boxed and self.record.weight and (out or sharp)):
+        out = {0: -0.5, 2: 0.5}.get(self.record.side, 0) if kind not in raw.WITH_POINTS else 0
+        if not self.pen or not (self.pen.name or self.record.weight):
             return
-        # The line isn't in the middle of the edge, or it has a pattern or square corners.
-        grown = out * wide if boxed else 0
+        # The line isn't in the middle of the edge, or it has a pattern, or its corners need to be sharp.
         item.worked_out = True
-        if not self.pen.name and not sharp:
-            item.drawn = self.moved(self.around(self.edge(grown)))
-            return
-        item.drawn = self.moved([Area([self.edge(grown)], self.fill)] if self.fill else [])
+        grown = out * wide
+        shapes = self.around(self.edge(grown))
         dots = tables.fill(self.record.ink, self.maker.patterns)
-        if boxed:
-            item.drawn += self.moved([Area([self.edge(grown + wide / 2), self.edge(grown - wide / 2)], dots)])
+        inside = [replace(shape, pen=None) for shape in shapes if isinstance(shape, Area)]
+        if kind not in raw.WITH_POINTS and kind not in (raw.ARC, raw.WIDE_ARC) and not self.pen.dashes:
+            ring = Area([self.edge(grown + wide / 2), self.edge(grown - wide / 2)], dots)
+            item.drawn = self.moved([*inside, ring])
             return
-        [stroke] = [shape for shape in item.shapes if getattr(shape, "pen", None)]
-        item.drawn += self.dotted(curves.strokes(stroke, FLATNESS * self.maker.point), wide, dots)
+        [stroke] = [shape for shape in shapes if getattr(shape, "pen", None)]
+        lines = curves.strokes(stroke, FLATNESS * self.maker.point)
+        for points in lines:
+            if points[0] == points[-1]:
+                # It starts halfway along a side, as the ends of a line don't make a corner.
+                half = tuple((a + b) / 2 for a, b in zip(*points[:2], strict=True))
+                points[:] = [half, *points[1:], half]
+        strokes = self.dotted(lines, wide, dots) if self.pen.name else [Line(points, self.pen) for points in lines]
+        item.drawn = self.moved([*inside, *strokes])
 
     def dotted(self, lines, wide, dots):
         """A line with a pattern, as an area for each of its straight parts."""
@@ -259,12 +265,12 @@ class Shapes:
                 return [(left, top), (right, top), (right, bottom), (left, bottom)]
             return parts.rounded((left, bottom, right, top), corner[1], corner[0], pen)
         if kind in (raw.ARC, raw.WIDE_ARC):
-            return self.arc(centre, across, pen)
+            return self.arc(centre, across, grown, pen)
         if math.isclose(across, up, rel_tol=1e-9):
             return Arc(centre, across, 0, math.tau, pen)
         return Ellipse(centre, (across, up), 0, 0, math.tau, pen)
 
-    def arc(self, centre, radius, pen):
+    def arc(self, centre, radius, grown, pen):
         """Part of a circle. Its angles are only in whole degrees, but the points at its ends are exact."""
         first, sweep, *places = self.record.numbers("8h", 40)
         ends = places[2:6] if self.record.kind == raw.ARC else places[:2] + places[4:6]
@@ -275,7 +281,7 @@ class Shapes:
             exact = math.atan2(y - centre[1], x - centre[0])
             exact = near + math.remainder(exact - near, math.tau)
             angles.append(exact if abs(exact - near) < math.radians(2) else near)
-        return Arc(centre, radius, *angles, pen)
+        return Arc(centre, max(0, radius + grown), *angles, pen)
 
     def line(self, item, points):
         """A straight line, which can have arrowheads. One that's measured always has both."""
@@ -284,7 +290,8 @@ class Shapes:
         flags = self.record.flags
         both = flags & raw.MEASURED
         ends = tuple("arrow" if flags & bit or both else "" for bit in (raw.ARROW_AT_START, raw.ARROW_AT_END))
-        length, half = (size * self.maker.point for size in ARROW)
+        weight = tables.WEIGHTS[self.record.weight]
+        length, half = (size * max(LEAST_ARROW, weight) * self.maker.point for size in ARROW)
         sizes = tuple(length if end else 0 for end in ends)
         line = curves.moved(Line(points, self.pen), self.place, 0)
         item.shapes = [replace(line, ends=ends, end_sizes=sizes)]
@@ -292,9 +299,15 @@ class Shapes:
             return
         wide = self.pen.width * self.maker.scale.ratio / tables.UNITS[self.maker.unit]
         look = tables.fill(self.record.ink, self.maker.patterns)
-        item.drawn = self.dotted([line.points], wide, look) if self.pen.name else [line]
-        item.worked_out = True
         first, last = line.points
+        way = math.atan2(last[1] - first[1], last[0] - first[0])
+        inset = min(INSET * wide, math.dist(first, last) / 2)
+        ways = inset if ends[0] else 0, -inset if ends[1] else 0
+        points = [
+            (x + size * math.cos(way), y + size * math.sin(way)) for (x, y), size in zip(line.points, ways, strict=True)
+        ]
+        item.drawn = self.dotted([points], wide, look) if self.pen.name else [replace(line, points=points)]
+        item.worked_out = True
         for end, tip, tail in zip(ends, (first, last), (last, first), strict=True):
             if end:
                 angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
@@ -315,7 +328,7 @@ class Shapes:
         align = tables.ALIGNS.get(align, "left")
         x = {"left": point, "centre": 0, "right": -point}[align]
         longest = max(map(len, lines))
-        step = tables.line_step(font, size) * tables.SPACINGS[min(spacing, 2)]
+        step = tables.heights(font, size)[1] * tables.SPACINGS[min(spacing, 2)]
         shape = Text(
             (x, 0),
             text,
@@ -335,6 +348,20 @@ class Shapes:
                 shape, height=shape.height * size, width=shape.width * size, length=shape.length * size, on_paper=True
             )
         return [shape]
+
+
+def middle_of(box, size):
+    top, left, bottom, right = box
+    return (left + right) / 2 * size, -(top + bottom) / 2 * size
+
+
+def quarter(place, middle):
+    """The same place but with its angle rounded to a quarter of a turn, as text can't have any other."""
+    way = -1 if place.x[0] * place.y[1] < place.x[1] * place.y[0] else 1
+    cos, sin = exact_turn(-90 * math.floor(math.degrees(math.atan2(place.y[0], place.y[1])) / 90 + 0.5 + 1e-9))
+    turned = Place((0, 0, 0), (way * cos, way * sin, 0), (-sin, cos, 0))
+    was, now = place.point(middle), turned.point(middle)
+    return replace(turned, origin=(was[0] - now[0], was[1] - now[1], 0))
 
 
 def smooth(points, pen):

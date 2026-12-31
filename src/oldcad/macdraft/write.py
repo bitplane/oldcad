@@ -109,7 +109,7 @@ LIMITS = Limits(
     line_spacing=LINE,
     points=MOST_POINTS,
     turned_arcs=False,
-    turned_text=tuple(range(360)),
+    turned_text=(0, 90, 180, 270),
     slants=(0, tables.SLANT),
     mirrored_text=True,
     underlines=True,
@@ -483,7 +483,7 @@ class _Builder:
         whole = [
             pick(pair) for pick, pair in zip((min, min, max, max), zip(line.page_box, page, strict=True), strict=True)
         ]
-        line = Record(line.data[:16] + struct.pack(">4h", *whole) + line.data[24:])
+        line = Record(line.data[:16] + struct.pack(">4h", *whole) + line.data[24:28] + raw.HAS_LABEL + line.data[32:])
         return [line, Record(data)]
 
     def text(self, shape):
@@ -501,13 +501,14 @@ class _Builder:
         rows = shape.text.split("\n")
         wide = (shape.length or shape.width * max(map(len, rows))) / point
         room = size * max(tables.room_for(row, style & 1) for row in rows)
-        if not shape.font.startswith(f"{tables.FONTS[font]} {size}") or wide < 0.8 * room:
+        if not shape.font.startswith(f"{tables.FONTS[font]} {size}") or not shape.length or wide < 0.8 * room:
             wide = max(wide, room)
         wide += 0.25 * size
         side = next(number for number, name in tables.ALIGNS.items() if name == shape.align)
         left = {"left": 0, "centre": -wide / 2, "right": -wide}[shape.align]
         edge = {"left": 1, "centre": 0, "right": -1}[shape.align]
-        box = -size, left, (len(rows) - 1) * tables.line_step(font, size) + size * DOWN, left + wide
+        ascent, step = tables.heights(font, size)
+        box = -ascent, left, (len(rows) - 1) * step + size * DOWN, left + wide
         # It's turned about the middle of its box, and starts a point from its edge.
         angle = -shape.angle + (math.pi if shape.mirrored else 0)
         middle = (box[1] + box[3]) / 2, (box[0] + box[2]) / 2

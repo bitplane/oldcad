@@ -36,6 +36,8 @@ LOCKED = 0x80  # in byte 12
 MIRRORED, METRIC_UNIT, FIRST_METRIC_UNIT = 0x200, 0xC00, 0x400  # in the word at 14
 ITALIC, UNDERLINED = 2, 4
 
+HAS_LABEL = b"\x01\0\0\0"  # at 28 for a line that's measured, and the program adds an address to it
+
 LEAST_RECORD, LEAST_SHAPE, LEAST_TEXT = 24, 40, 58
 DEEPEST = 100  # groups in groups
 PATTERN = 30  # the length of a changed pattern
