@@ -47,7 +47,7 @@ def head(kind, tip, angle, length, height, pen):
 def text(letters, fonts, pen):
     """A text, given the numbers in the file, or None if there's nothing to see of it."""
     rows = letters.text.replace("\r", "").rstrip("\n").split("\n")
-    if letters.style & 1:
+    if letters.style & raw.DOWN:
         rows = list("".join(rows))  # below each other
     height, stretch = abs(letters.height), abs(letters.stretch)
     if not height or not stretch or not any(row.strip() for row in rows):
@@ -64,7 +64,7 @@ def text(letters, fonts, pen):
     x, y = letters.position
     cos, sin = math.cos(letters.angle), math.sin(letters.angle)
     length = max(tables.length_of(row, font) for row in rows) * height * stretch
-    bold = letters.style & 16
+    bold = letters.style & raw.BOLD
     fixed = font == tables.COURIER
     capital = tables.COURIER_CAPITAL if fixed else tables.CAPITAL
     wide = tables.STEP * (1 - tables.BETWEEN) if fixed else tables.LETTER
@@ -75,12 +75,12 @@ def text(letters, fonts, pen):
         capital * height,
         wide * height * stretch,
         letters.angle,
-        tables.ITALIC if letters.style & 32 else 0,
+        tables.ITALIC if letters.style & raw.ITALIC else 0,
         ("left", "centre", "right")[column],
         tables.BETWEEN / (1 - tables.BETWEEN) if fixed else 0,
         spacing / capital,
         not fixed,
-        underlined=bool(letters.style & 64),
+        underlined=bool(letters.style & raw.UNDERLINED),
         pen=pen,
         length=length,
     )

@@ -32,6 +32,7 @@ CLOSED = 0x80
 HIDDEN, FROZEN = 1, 2  # flags of a layer
 DRAWN_FIRST, FITTED, ON_PAPER = 1, 4, 8  # flags of a line style
 DOTS, HATCH, PICTURE, SYMBOLS = range(4)  # types of fill
+DOWN, BOLD, ITALIC, UNDERLINED, STRUCK = 1, 16, 32, 64, 128  # styles of a text, the first with its letters in a column
 NAME = 32  # bytes for one
 
 _LOOK = {24: struct.Struct("<BBxHHHHfI"), 28: struct.Struct("<BxBx3xHHHHfI")}  # after the length and kind
@@ -281,7 +282,7 @@ class Document:
     def layers(self):
         return [
             Layer(*struct.unpack_from("<HB", entry, 4), string(entry[10:]))
-            for entry in _entries(self.table(LAYERS), 16, 11)
+            for entry in entries(self.table(LAYERS), 16, 11)
         ]
 
     @property
@@ -289,7 +290,7 @@ class Document:
         table = self.table(STYLES)
         count = int.from_bytes(table[16:18], "little")
         found = []
-        for entry in _entries(table, 18, 50)[:count]:
+        for entry in entries(table, 18, 50)[:count]:
             number, length, sections, flags = struct.unpack_from("<H4xfHH", entry, 4)
             sections = min(sections, (len(entry) - 50) // 4)
             parts = struct.unpack_from(f"<{sections}f", entry, 50)
@@ -299,7 +300,7 @@ class Document:
     @property
     def fills(self):
         found = []
-        for entry in _entries(self.table(FILLS), 16, 10):
+        for entry in entries(self.table(FILLS), 16, 10):
             kind, start, number, outlined = struct.unpack_from("<BBHB", entry, 4)
             found.append(Fill(number, kind, bool(outlined), string(entry[9:]), entry[start:]))
         return found
@@ -309,15 +310,15 @@ class Document:
         """The names of the fonts by their numbers."""
         table = self.table(FONTS)
         if self.start == STARTS[24]:
-            return {int.from_bytes(entry[4:6], "little"): string(entry[8:40]) for entry in _entries(table, 18, 40)}
+            return {int.from_bytes(entry[4:6], "little"): string(entry[8:40]) for entry in entries(table, 18, 40)}
         count = int.from_bytes(table[12:14], "little")
-        entries = [table[place : place + 80] for place in range(14, len(table) - 79, 80)][:count]
+        parts = [table[place : place + 80] for place in range(14, len(table) - 79, 80)][:count]
         # Windows sets the lowest bit of the pitch when the letters aren't all as wide as each other.
-        spare = {entry: "" if entry[3] & 1 else "Courier New" for entry in entries}
-        return {int.from_bytes(entry[:2], "little"): string(entry[48:]) or spare[entry] for entry in entries}
+        spare = {entry: "" if entry[3] & 1 else "Courier New" for entry in parts}
+        return {int.from_bytes(entry[:2], "little"): string(entry[48:]) or spare[entry] for entry in parts}
 
 
-def _entries(table, place, least):
+def entries(table, place, least):
     """The entries of a table, which each start with their own length. After the last there's a 0, or rubbish."""
     found = []
     while place + 4 <= len(table):

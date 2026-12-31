@@ -216,9 +216,7 @@ class _Converter:
     def text(self, item, letters, colour):
         pen = Pen(colour=colour)
         if font := labels.text(letters, self.fonts, pen):
-            item.shapes = [font]
-            if letters.style & 128:
-                item.drawn, item.worked_out = [font, *_struck(font)], True
+            item.shapes = [font, *(_struck(font) if letters.style & raw.STRUCK else [])]
 
     def outline(self, entity):
         """The lines and curves that something is made of, without how they look."""
@@ -342,7 +340,8 @@ class _Converter:
                     lines.append(Lines(found, inner))
             return [*hatches, *shapes], [*lines, *border]
         if fill.type == raw.SYMBOLS:
-            return [*shapes], [*self.pattern(fill, corners, pen.colour), *border]
+            pattern = self.pattern(fill, corners, pen.colour)
+            return [*pattern, *shapes], [*pattern, *border] if dashes else None
         if fill.type == raw.PICTURE:
             self.new.note("A picture that fills an area is in another file, and isn't shown")
         else:
@@ -356,7 +355,7 @@ class _Converter:
         return replace(pen, dashes=tuple(dash * INCH for dash in dashes) if on_paper else dashes, on_paper=on_paper)
 
     def pattern(self, fill, corners, colour):
-        """The parts of the copies of a symbol that are in an area. They start half a step from its corner."""
+        """The parts of the copies of a symbol that are in an area. The first is half a step from its corner."""
         *steps, across, up, angle = raw.numbers("5f", fill.data)
         name = raw.string(fill.data[20:])
         symbol, box = self.definitions.get(name), raw.corners([point for points in corners for point in points])
@@ -372,13 +371,7 @@ class _Converter:
             self.new.note("Only the lines of a symbol that fills an area are shown")
         if not reach:
             return []
-        rows = [
-            range(
-                math.floor((box[axis] - reach[axis + 2] - box[axis]) / steps[axis] - 0.5),
-                math.ceil((box[axis + 2] - reach[axis] - box[axis]) / steps[axis] - 0.5) + 1,
-            )
-            for axis in (0, 1)
-        ]
+        rows = [range(math.ceil((box[axis + 2] - reach[axis] - box[axis]) / steps[axis] - 0.5) + 1) for axis in (0, 1)]
         if len(rows[0]) * len(rows[1]) * len(lines) > MOST_COPIES:
             self.new.note("A fill has too many copies of a symbol to draw")
             return []

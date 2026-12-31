@@ -33,8 +33,8 @@ def curve(path, pen):
     if path.type not in (raw.B_SPLINE, raw.THROUGH):
         return []
     if path.type == raw.B_SPLINE and whole:
-        around = [points[-1], *points, *points[:2]] if path.closed else [_past(*points[1::-1]), *points]
-        return [BSpline(around if path.closed else [*around, _past(*points[-2:])], pen)]
+        around = [points[-1], *points, *points[:2]] if path.closed else [past(*points[1::-1]), *points]
+        return [BSpline(around if path.closed else [*around, past(*points[-2:])], pen)]
     if whole:
         end = pieces
     if end <= start:
@@ -62,7 +62,7 @@ def _mix(points, *shares):
     return tuple(sum(share * value for share, value in zip(shares, values, strict=True)) for values in zip(*points))
 
 
-def _past(before, last):
+def past(before, last):
     """As far past the last point as the one before is from it."""
     return _mix((before, last), -1, 2)
 
@@ -72,7 +72,7 @@ def _around(points, closed, number):
     count = len(points)
     if closed:
         return [points[place % count] for place in range(number - 1, number + 3)]
-    points = [_past(*points[1::-1]), *points, _past(*points[-2:])]
+    points = [past(*points[1::-1]), *points, past(*points[-2:])]
     return points[number : number + 4]
 
 
