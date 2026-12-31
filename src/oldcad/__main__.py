@@ -22,6 +22,7 @@ def main(arguments=None):
     )
     parser.add_argument("drawing", type=Path)
     parser.add_argument("out", type=Path, nargs="?", help="where to save it, such as plan.png or plan.dch")
+    parser.add_argument("--format", metavar="NAME", help="which program's kind of drawing to save, such as draftchoice")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
     parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
     options = parser.parse_args(arguments)
@@ -29,14 +30,20 @@ def main(arguments=None):
         parser.error("it needs somewhere to save it, or --info")
     if options.size and min(options.size) < 1:
         parser.error("a picture can't be that small")
+    if options.format and not options.out:
+        parser.error("--format needs somewhere to save the drawing")
+    try:
+        writer = oldcad.writer(options.out, options.format) if options.out else None
+    except FormatError as error:
+        parser.error(str(error))
     try:
         if options.drawing.stat().st_size > MOST_BYTES:
             raise FormatError("The file is too big to be a drawing")
         drawing = oldcad.read(options.drawing, tolerant=True)
         if options.info:
             print(about(drawing))
-        if options.out and oldcad.writer(options.out):
-            for note in oldcad.write(drawing, options.out):
+        if writer:
+            for note in oldcad.write(drawing, options.out, options.format):
                 print(note, file=sys.stderr)
         elif options.out:
             missing = save(drawing, options.out, options.size)

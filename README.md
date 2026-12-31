@@ -40,6 +40,10 @@ Old formats can't hold everything, so what they lack is swapped for the nearest 
 that they have, and the notes say what changed. A drawing that's saved in the format that
 it came from keeps whatever wasn't changed, byte for byte.
 
+The end of the name says which format to use, and some endings belong to several programs.
+Those need the name of the format too, as in `oldcad.write(drawing, "plan.dat", format="draftchoice")`
+or `oldcad plan.xdr plan.dat --format draftchoice`.
+
 ## Pictures
 
 ```bash
