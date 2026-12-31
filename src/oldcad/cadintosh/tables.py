@@ -1,6 +1,7 @@
 """What's the same for every CADintosh drawing, and isn't in the file: its line styles, fonts and patterns."""
 
 import math
+import struct
 import unicodedata
 
 from oldcad.shapes import Colour, Fill
@@ -11,6 +12,7 @@ DOT = 25.4 / 72  # millimetres, for something that's in dots of the screen
 # The dashes and gaps of each line style, in dots of the screen. The first is solid, and so is a break line, which
 # has a zigzag here and there.
 SOLID, BREAK = 1, 5
+BREAK_NAME = "break"
 DASHES = {SOLID: (), 2: (46, 6), 3: (38, 5, 3, 5), 4: (30, 5, 3, 5, 3, 5), BREAK: (), 6: (6, 4)}
 
 # What can be on the end of a line, by its number.
@@ -41,6 +43,8 @@ ALIKE = {
     "consolas": 22,
 }  # words in the names of others
 FIXED = "Monaco", "Courier"
+SYSTEM = "Chicago", "Charcoal"  # which look the same on a newer Mac
+WIDER = 0.92, 1.04, 1.1  # how wide its capitals, figures and other letters are, next to those of Helvetica
 FIGURE = 0.556  # how wide a figure is, in sizes of the font
 FIXED_WIDTH = 0.6
 CAPITAL = 0.72  # how high a capital is
@@ -165,4 +169,68 @@ def width(text, font=""):
     letters = [part for part in unicodedata.normalize("NFD", text) if not unicodedata.combining(part)]
     if font in FIXED:
         return FIXED_WIDTH * len(letters)
-    return sum(WIDTHS[ord(part) - 32] / 1000 if " " <= part <= "~" else FIGURE for part in letters)
+    widths = [WIDTHS[ord(part) - 32] / 1000 if " " <= part <= "~" else FIGURE for part in letters]
+    if font in SYSTEM:
+        sizes = [WIDER[0 if part.isupper() else 1 if part.isdecimal() else 2] for part in letters]
+        widths = [wide * size for wide, size in zip(widths, sizes, strict=True)]
+    return sum(widths)
+
+
+PENS = 25, 35, 50, 70, 100, 120  # the widths of the program's own pens in 1/100 mm, from the first
+
+BY_PEN = 0xD59  # a setting: things have the colours and widths of their pens, and not their own
+
+# The settings of a new drawing, by where they are. Everything else in them is 0.
+SETTINGS = {
+    0x000: "0000001003500900002d",
+    0x010: "0000000200000000",
+    0x02C: "013100000131",
+    0x248: "03313a31",  # the scale, as it's written
+    0x5EA: "09540007000100010001000100000006",
+    0x601: "23",
+    0x620: "04496e6368",
+    0x62B: "0101000001",
+    0x635: "0101",
+    0x63B: "010000000101000008010000010001000001",
+    0x681: "010001000200020003000300010001",
+    0x6B0: "01",
+    0x6BE: "0100ffffffffffffeeee",
+    0x6CC: "777777777777666666666666",
+    0x6DC: "ffffffff0000ffff01000001",
+    0x6EC: "01000001000000480048",
+    0x6FB: "6401f40100001e",
+    0x709: "2800040254031c",  # where the window is
+    0x72B: "0100320001",
+    0x73D: "0c0001",
+    0x74D: "0100000001",
+    0x75F: "010001",
+    0x76D: "020002000400010000",
+    0xAA6: "03494e3b",  # what starts and ends a page for a plotter
+    0xBA6: "0350473b",
+    0xCA6: "0100",
+    0xD1D: "0100010001000100010001000100010002000100010001",
+    0xD55: "ff001900000064",  # with colours and widths that belong to each thing, and not to its pen
+    0xD63: "6400640064",
+    0xD87: "0100000364636d",
+    0xDA3: "060006",
+    0xDB5: "02",
+    0xF43: "80" + "ff" * 128 + "000018",  # every layer can be seen
+}
+# And its lengths, most of them in millimetres.
+LENGTHS = {
+    0x776: (1.0, 0.0, 0.0, 2.0, 3.5, 1.0, 5.0, 3.5, 2.0, 3.5, 1.0, 1.0, 1.0, 0.03937, 1.0, 10.0, 10.0, 0.0, 90.0),
+    0x81E: (10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 0.25, 0.35, 0.5, 0.7, 1.0, 1.2, 0.35, 0.05, 0.0, 0.0, 1.0),
+    0x906: (-137.0, -92.5, 25.4 / 72, 10.0, 0.05, 7.5, 0.0, 1.0, 1.0, 10.0, 0.3),
+    0x95E: (10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 5.0, 0.05, 100.0),
+    0xCA8: (210.0, 297.0, 420.0, 594.0, 841.0, 1189.0, 100.0, 297.0, 210.0, 297.0, 420.0, 594.0, 841.0, 100.0),
+}
+
+
+def new_settings(size):
+    settings = bytearray(size)
+    for place, text in SETTINGS.items():
+        data = bytes.fromhex(text)
+        settings[place : place + len(data)] = data
+    for place, lengths in LENGTHS.items():
+        struct.pack_into(f">{len(lengths)}d", settings, place, *lengths)
+    return bytes(settings)

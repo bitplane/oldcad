@@ -32,6 +32,7 @@ MIDDLE = 124  # bytes of memory between the lists and the counts
 ENTRY, LIBRARY_SYMBOLS = 26, 1024  # bytes in the list of a library, and how many of them
 LIBRARY_START = len(LIBRARY_MARK) + ENTRY * LIBRARY_SYMBOLS  # of the first symbol
 LIBRARY_VERSION = b"\xff\xff"
+ENTRY_END = b"\x02\x01"
 FURTHEST = 1e12
 
 LINE, ARC, TEXT, DIMENSION, COPY, CURVE, SYMBOL, HATCH = "line", "arc", "text", "dimension", "copy", "curve", "symbol", "hatch"  # fmt: skip
@@ -40,7 +41,8 @@ STORED = LINE, ARC, TEXT, DIMENSION, COPY, CURVE, HATCH, SYMBOL  # and of the re
 IN_LIBRARY = LINE, ARC, TEXT, DIMENSION, CURVE, HATCH
 
 SIZES = {LINE: 64, ARC: 70, TEXT: 180, DIMENSION: 190, COPY: 120, CURVE: 78, HATCH: 80, SYMBOL: 62}  # that all have
-SYMBOL_NAME = 32  # where that is, in 20 bytes
+SYMBOL_NAME, LONGEST_NAME = 32, 19  # where that is, and how many letters it can have
+USUAL_FLAGS = 0x6000  # of a dimension
 JUNK = {TEXT: ("arrow", "box", "stretch"), DIMENSION: ("box", "third")}  # numbers that can be left from anything
 ROUND = 0xFFFF  # in place of how many sides an edge has
 BOX = 0x08  # in the flags of a text
@@ -80,7 +82,7 @@ class Record:
     data: bytes
 
     @classmethod
-    def new(cls, kind, tail=b"", **values):
+    def new(cls, kind, tail=b"", /, **values):
         return cls(kind, bytes(SIZES[kind]) + tail).changed(**values)
 
     def get(self, name):

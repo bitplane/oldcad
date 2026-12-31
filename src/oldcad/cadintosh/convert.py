@@ -4,19 +4,33 @@ import itertools
 import math
 import struct
 from collections import Counter
+from dataclasses import replace
 
 from oldcad import drawing, parts
 from oldcad.cadintosh import document as raw
 from oldcad.cadintosh import labels, tables
 from oldcad.shapes import (
-    Arc, Area, Bezier, BSpline, Colour, Dimension, Ellipse, Hatch, Line, Marker, Pen, Place, Reference, Text,
+    Arc,
+    Area,
+    Bezier,
+    BSpline,
+    Colour,
+    Dimension,
+    Ellipse,
+    Hatch,
+    Line,
+    Marker,
+    Pen,
+    Place,
+    Reference,
+    Text,
 )  # fmt: skip
 
 PROGRAM = "CADintosh"
 POLYLINE, CURVED, SPLINE, MARKERS, ELLIPSE, ROUNDED = 0, 1, 2, 3, 11, 12  # the kinds of curve
 START_SHIFT, END_SHIFT = 3, 6  # bits, of what's on the ends of a line
 ENDLESS = 0x03  # a bit for each end
-ENDLESS_NAME, SCALE_NAME = "endless", "scale"  # attributes
+ENDLESS_NAME, SCALE_NAME, CODE_NAME = "endless", "scale", "code"  # attributes
 ALIGNS = "left", "centre", "right"
 CENTRE_POINT, USUAL_POINT = 4, 6  # which of the nine points around a text is its place
 SCALE_CODE = "^07"  # a text that shows the drawing's scale
@@ -213,16 +227,17 @@ class _Converter:
         ]
         names = tuple("arrow" if end == tables.ARROW else "" for end in ends)
         lengths = tuple(size if name else 0 for name, (_, size) in zip(names, sizes, strict=True))
-        shape = Line([first, second], self.pen(record), ends=names, end_sizes=lengths)
-        item.shapes = [shape]
+        plain = Line([first, second], self.pen(record))
+        # Only arrows are something that other programs have too.
+        others = labels.ends(plain, [(0, 0) if name else end for name, end in zip(names, sizes, strict=True)])
+        broken = record.get("style") == tables.BREAK
+        pen = replace(plain.pen, name=tables.BREAK_NAME) if broken else plain.pen
+        item.shapes = [replace(plain, pen=pen, ends=names, end_sizes=lengths), *others]
         if flags & ENDLESS:
             item.attributes[ENDLESS_NAME] = drawing.Attribute(("", "start", "end", "both")[flags & ENDLESS])
-        broken = record.get("style") == tables.BREAK
-        if any(end in tables.END_SIZES for end in ends) or broken:
-            plain = Line([first, second], shape.pen)
-            item.drawn = [labels.zigzag(plain, tables.DOT * self.ratio) if broken else plain]
-            item.drawn += labels.ends(plain, sizes)
-            item.worked_out = True
+        if any(names) or broken:
+            line = labels.zigzag(plain, tables.DOT * self.ratio) if broken else plain
+            item.drawn, item.worked_out = [line, *labels.ends(plain, sizes)], True
         if not self.seen(record):
             item.drawn, item.worked_out = [], True
 
@@ -255,19 +270,14 @@ class _Converter:
         shape.position = labels.along(shape.position, (math.cos(angle), math.sin(angle)),
                                       shape.length * ALIGNS.index(shape.align) / 2)  # fmt: skip
         item.shapes = [shape]
-        extra = []
         flags, arrow = record.get("flags"), self.point(record.get("arrow"))
         thin = Pen(width=record.get("width") / 100, on_paper=True, colour=self.colour(record))
         if all(abs(value) <= raw.FURTHEST for value in arrow) and box[0] != box[1]:
-            extra = labels.around(box, flags, arrow, thin, self.ratio)
-        shown = letters
-        if letters == SCALE_CODE and self.document.settings:
-            shown = self.document.scale or letters
-        if extra or shown != letters:
-            words = Text(**{**vars(shape), "text": shown})
-            if shown != letters:
-                words.length = height * tables.width(shown, font)
-            item.drawn, item.worked_out = [words, *extra], True
+            item.shapes += labels.around(box, flags, arrow, thin, self.ratio)
+        if letters == SCALE_CODE and self.document.settings and self.document.scale:
+            item.attributes[CODE_NAME] = drawing.Attribute(letters)
+            shape.text = self.document.scale
+            shape.length = height * tables.width(shape.text, font)
 
     def boxed(self, record, letters, box, pen):
         """A text with several lines, from the top of its box. Its first style is taken to be that of all of it."""

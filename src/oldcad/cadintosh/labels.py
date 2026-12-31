@@ -140,7 +140,7 @@ class _Dimension:
         # The line goes on under the text if that's to one side.
         words = [dot((corner[0] - on[0], corner[1] - on[1]), ahead) for corner in style.box[:2]]
         tail = 0 if inside else TAIL * style.arrow
-        low, high = min(words) if min(words) < start else start, max(words) if max(words) > end else end
+        low, high = min(start, min(words)), max(end, max(words))
         self.line(along(on, ahead, min(low, start - tail)), along(on, ahead, max(high, end + tail)))
 
     def radial(self, tip):
