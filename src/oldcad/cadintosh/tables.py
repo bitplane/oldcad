@@ -183,7 +183,7 @@ BY_PEN = 0xD59  # a setting: things have the colours and widths of their pens, a
 # The settings of a new drawing, by where they are. Everything else in them is 0.
 SETTINGS = {
     0x000: "0000001003500900002d",
-    0x010: "0000000200000000",
+    0x010: "00000002000005d0",  # a drawing without this is "corrupted"
     0x02C: "013100000131",
     0x248: "03313a31",  # the scale, as it's written
     0x5EA: "09540007000100010001000100000006",

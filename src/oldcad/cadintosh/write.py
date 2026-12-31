@@ -206,7 +206,7 @@ class _Writer:
             source = self.source = None
         self.notes()
         document = self.blank() if source is None else replace(source, problem="")
-        records = self.all_symbols()
+        inside, records = self.all_symbols(), []
         groups = self.groups()
         for item in self.new.objects:
             if item.id in self.same:
@@ -215,7 +215,8 @@ class _Writer:
                 found = [record for shape in item.shapes for record in self.records(shape, item.layer)]
             group = groups.get(item.id, 0)
             records += [record if record.get("group") == group else record.changed(group=group) for record in found]
-        document.records = records
+        # The program stops at the first thing that's in a symbol when it looks for the rest.
+        document.records = records + inside
         self.dress(document)
         return document.to_bytes()
 
@@ -235,7 +236,7 @@ class _Writer:
     def blank(self):
         settings = tables.new_settings(raw.SETTINGS)
         file = MacFile.new("Drawing.CAD", raw.MAC_TYPE, raw.CREATOR, b"")
-        return Document(settings, middle=bytes(raw.MIDDLE), end=bytes(4), file=file,
+        return Document(settings, middle=raw.MIDDLE_BYTES, end=bytes(4), file=file,
                         names=[usual_name(number).encode() for number in range(raw.LAYERS)])  # fmt: skip
 
     def dress(self, document):

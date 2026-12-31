@@ -28,7 +28,12 @@ SETTINGS = 0x27C8  # bytes
 LAYERS = 1024
 VARIABLE, VIEW, PRINT_AREA = 256, 176, 242  # the lengths of the records in the three lists
 VIEW_SHOWN, VIEW_BOX = 20, 144  # which layers a view has, and its left, bottom, right and top
-MIDDLE = 124  # bytes of memory between the lists and the counts
+MIDDLE = 124  # bytes between the lists and the counts, and what they are in every newer drawing. It won't open without
+MIDDLE_BYTES = bytes.fromhex(
+    "4cdf18084e7591c8343cffce60ee28572054508c2203610000184a426be8204160da00000000000000000000000000004e56"
+    "ffe048e71f002d41fff02d7c00000001ffec42aeffe82d6cfff8ffe42d6cfffcffe061ffffffd05a6b0000d22d48fffc2478"
+    "1ff4242a00045342262efffc4483c4832d42fff400000020"
+)
 ENTRY, LIBRARY_SYMBOLS = 26, 1024  # bytes in the list of a library, and how many of them
 LIBRARY_START = len(LIBRARY_MARK) + ENTRY * LIBRARY_SYMBOLS  # of the first symbol
 LIBRARY_VERSION = b"\xff\xff"
