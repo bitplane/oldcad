@@ -17,6 +17,8 @@ DRAWING, FIGURE = b"jw_cad(c)data", b"jw_cad(c)sym"
 LETTERS = "cp932"
 SETTINGS, SETTING = 200, 200  # where the three lines of settings start, and how long each is
 DOTS = 518  # across a sheet, on the usual screen
+HELPERS, MOST_HELPERS = 800, 100  # points for building up a drawing, which are in the head. The first place isn't used
+PENS = 1709  # the pen of each of the 11 sizes of letters
 SIZES = 1731  # the widths of the 11 sizes of letters, then their heights, then the gaps between letters
 SCALES = 1797
 FRACTIONS = 22  # a byte that's "f" when the scales are floats, which take up more room
@@ -65,11 +67,11 @@ class Arc:
     style: int
     pen: int
     layer: int
-    memory: int = 0
-    marks: tuple = (0, 0)
+    mark: int = 0
+    memory: tuple = (0, 0)
 
     def to_bytes(self):
-        look = self.style, self.pen, self.layer, self.memory, *self.marks
+        look = self.style, self.pen, self.layer, self.memory[0], self.mark, self.memory[1]
         return ARC.pack(*self.centre, self.radius, self.flatness, *self.angles, *look)
 
 
@@ -97,6 +99,14 @@ class Point:
 
     def to_bytes(self):
         return POINT.pack(*self.place, self.layer, self.pen, self.mark, self.memory)
+
+
+@dataclass(frozen=True)
+class Helper:
+    """A point that's only there to snap to, and isn't printed."""
+
+    place: tuple
+    layer: int
 
 
 @dataclass
@@ -134,8 +144,9 @@ class Document:
             x1, y1, x2, y2, *look = data.unpack(LINE)
             self.lines.append(Line((x1, y1), (x2, y2), *look[:4], tuple(look[4:])))
         for _ in range(arcs):
-            x, y, radius, flatness, *more = data.unpack(ARC)
-            self.arcs.append(Arc((x, y), radius, flatness, tuple(more[:3]), *more[3:7], tuple(more[7:])))
+            x, y, radius, flatness, *angles, style, pen, layer, first, mark, last = data.unpack(ARC)
+            arc = Arc((x, y), radius, flatness, tuple(angles), style, pen, layer, mark, (first, last))
+            self.arcs.append(arc)
         if figure:
             self._points(data, points)
         for _ in range(texts):
@@ -198,6 +209,20 @@ class Document:
         return _whole(self.settings(0), 11, 256)
 
     @property
+    def helpers(self):
+        if self.figure:
+            return []
+        first = self.settings(0)
+        count = min(_whole(first, 4, MOST), MOST_HELPERS)
+        room = MOST_HELPERS + 1
+        numbers = struct.unpack_from(f"<{2 * room}f{room}B", self.head, HELPERS)
+        found = zip(numbers[1:], numbers[room + 1 :], numbers[2 * room + 1 :], strict=False)
+        points = [Helper((x, y), layer) for (x, y, layer), _ in zip(found, range(count), strict=False)]
+        if not all(abs(value) <= FURTHEST for point in points for value in point.place):
+            raise FormatError("There's a number that can't be right")
+        return points
+
+    @property
     def dots(self):
         """How many dots there are across the sheet. The oldest files don't say."""
         first = self.settings(0)
@@ -218,6 +243,11 @@ class Document:
         """The width, height and gap of each size of letters, in tenths of a millimetre."""
         found = struct.unpack_from("<33H", self.head, SIZES)
         return list(zip(found[:11], found[11:22], found[22:], strict=True))
+
+    @property
+    def pens(self):
+        """The pen that each size of letters is drawn with."""
+        return struct.unpack_from("<11H", self.head, PENS)
 
     def _after_scales(self, place):
         return place + (GROUPS * 2 if self.fractions else 0)

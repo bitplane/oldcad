@@ -10,6 +10,7 @@ from oldcad import (
     draftchoice,
     dxf,
     felixcad,
+    jwcad,
     macdraft,
     magnificad,
     microcadam,
@@ -39,6 +40,7 @@ FORMATS = (
     drafix,
     magnificad,
     versacadmac,
+    jwcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
