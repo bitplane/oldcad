@@ -11,6 +11,8 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
+| most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
+| web browsers and drawing programs | `.svg` | no | yes |
 
 ```python
 import oldcad
@@ -47,6 +49,16 @@ it came from keeps whatever wasn't changed, byte for byte.
 The end of the name says which format to use, and some endings belong to several programs.
 Those need the name of the format too, as in `oldcad.write(drawing, "plan.dwg", format="powercadd")`
 or `oldcad plan.xdr plan.dwg --format powercadd`.
+
+A DXF is the way into a modern CAD program. It's written as R12, which old and new programs
+can open. Ask for 2007 to keep curves, hatches, line weights and exact colours as they are, with
+`oldcad.write(drawing, "plan.dxf", version="2007")` or `oldcad plan.xdr plan.dxf --file-version 2007`.
+R12 can't say what unit it's in, so its numbers are always millimetres, or inches if the drawing
+was in feet or inches.
+
+An SVG is as big as the real thing, or as the sheet if there is one. Each layer is a group with
+its name, and text can still be edited. Solids are drawn from the same side as in a picture, with
+what's behind them hidden.
 
 ## Pictures
 

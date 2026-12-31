@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from oldcad import allycad, draftchoice, dxf, felixcad, minicad, powercadd, tigercad, xcad
+from oldcad import allycad, draftchoice, dxf, felixcad, minicad, powercadd, svg, tigercad, xcad
 from oldcad.errors import FormatError
 
 FORMATS = (xcad, draftchoice, minicad, powercadd, allycad, felixcad, tigercad, dxf)
@@ -50,7 +50,7 @@ def writer(path, name=None):
     A file's name has the first of the format's extensions. If other programs use that one too, it can't
     be told which of them is meant, so it raises FormatError until it's given the format's name.
     """
-    writers = {name_of(format): format for format in FORMATS if hasattr(format, "write")}
+    writers = {name_of(format): format for format in (*FORMATS, svg) if hasattr(format, "write")}
     if name is not None:
         if name.lower() not in writers:
             raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
