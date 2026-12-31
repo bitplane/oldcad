@@ -1,8 +1,9 @@
-"""What's the same in every Technobox CAD4 drawing, and isn't in the file: the size of its letters and arrows."""
+"""What isn't in a Technobox CAD4 file, like the size of letters and marks, and what a new one starts with."""
 
 import unicodedata
 
-from oldcad.svg import WIDTHS
+from oldcad.shapes import Pen
+from oldcad.svg import WIDTHS as LETTERS
 
 # The size of the font that the program asks Windows for, in heights of a text.
 FONT = 1.3736
@@ -46,7 +47,45 @@ MARKS = {
 CIRCLES = {2: (1,), 4: (0.5,), 7: (1,), 8: (1,), 9: (1, 0.75), 10: (1, 0.75)}
 # What each kind of dimension measures. The ones for a length have their text or arrows in other places.
 LENGTHS, ANGLES, RADII, DIAMETERS, LEADER = (1, 2, 3, 4), (7, 8, 9, 10), (11, 12), (13, 14, 15), 16
-CURVE = b"Curve"  # the name of a group that's the lines of a curve
+CURVE, SPLINE = b"Curve", b"B-spline"  # the name of a group that's the lines of a curve, and what it says about it
+GROUP = 9  # the pen and line type of a group, which mean nothing
+
+# The pens and line types that the program has when it starts, in 1/100 mm. The first colour is the paper's.
+WIDTHS = 18, 25, 35, 50, 70, 100, 140, 200
+COLOURS = (
+    (255, 255, 255),
+    (255, 0, 0),
+    (0, 0, 255),
+    (0, 255, 0),
+    (0, 0, 0),
+    (255, 255, 0),
+    (255, 0, 255),
+    (0, 255, 255),
+    (128, 128, 128),
+)
+PATTERNS = (), (600, 160), (80, 160), (600, 160, 80, 160), (300, 160), (800, 160, 80, 160, 80, 160)
+THIN = Pen(width=0.25, on_paper=True)
+# Its settings, such as the size of new texts and how far apart the lines of a hatch are.
+HOW_MANY = 151  # there are of both
+# fmt: off
+NUMBERS = {
+    0: 5, 1: 2, 2: 1, 3: 0.67, 4: 10, 5: 1, 6: 45, 7: 10, 8: 5, 10: 45, 11: 10, 12: 10, 13: 45, 15: 5,
+    16: 8421504, 17: 10, 18: 1, 19: 1, 20: 2, 21: 10, 22: 7, 23: 3.5, 25: 1, 26: 1, 27: 1, 28: 60, 29: 8421376,
+    31: 135, 32: 5, 33: 1, 34: 10, 35: 10, 36: 10, 37: 10, 38: 10, 39: 10, 40: 10, 41: 10, 43: 0.5, 44: 1, 45: 1,
+    46: 1, 47: -2, 48: 1, 49: 2, 50: 1, 52: 1, 53: 1, 54: 1, 55: 10, 56: 10, 57: 30, 58: 150, 59: 10, 60: 30,
+    61: 150, 62: 10, 63: 30, 64: 150, 65: 10, 66: 30, 67: 150, 70: 12632256, 71: 65280, 72: 3.5, 76: 297, 77: 210,
+    80: 279.18, 81: 197.4, 82: 297, 83: 210, 84: 1, 95: 20, 96: 20, 101: 297, 102: 210, 103: 90, 110: 10,
+}
+SWITCHES = (
+    9, 7, 8191, 1, 4, 0, 16, 90, 0, 1, 5, 0, 1, 3, 0, 1, 0, 6, 2, 33, 0, 2, 0, 0, 2, 2, 1, 1, 1, 1, 1, 6, 0, 2, 2,
+    0, 0, 2, 2, 1, 1, 1, 2, 16, 0, 0, 8, 0, 1, 1, 75, 70, 764, 532, 0, 207, 372, 452, 225, 0, 698, 330, 315, 261,
+    664, 468, 94, 1, 1, 2, 7, 0, 0, 0, 1, 0, 0, 4144, 0, 4144, 0, 4115, 0, 0, 0, 1, 0, 0, 4, 4, 1, 1, 1, 1, 1, 1,
+    5, 1, 1, 2, 1, 0,
+)
+# fmt: on
+# Fonts that come with Windows, and what kind each is.
+SWISS, ROMAN, MODERN = 0x22, 0x12, 0x31
+FONTS = {"arial": SWISS, "times new roman": ROMAN, "courier new": MODERN}
 
 
 def width(text):
@@ -54,7 +93,7 @@ def width(text):
     found = 0
     for letter in unicodedata.normalize("NFD", text):
         if not unicodedata.combining(letter):
-            found += WIDTHS[ord(letter) - 32] if " " <= letter <= "~" else WIDTHS[ord("0") - 32]
+            found += LETTERS[ord(letter) - 32] if " " <= letter <= "~" else LETTERS[ord("0") - 32]
     return found / 1000 * FONT
 
 

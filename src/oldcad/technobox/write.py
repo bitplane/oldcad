@@ -1,0 +1,534 @@
+"""Turns a general drawing into a Technobox CAD4 file.
+
+What came from one keeps its tables, and whatever hasn't changed keeps its records. Anything else gets a new
+sheet with the program's usual settings, and pens and line types that are set to what the drawing needs.
+"""
+
+import itertools
+import math
+import struct
+from dataclasses import dataclass, field, replace
+
+from oldcad import curves
+from oldcad.drawing import UNITS
+from oldcad.shapes import Arc, Area, Colour, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
+from oldcad.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.technobox import document as raw
+from oldcad.technobox import tables
+from oldcad.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, convert
+from oldcad.technobox.document import Document, Record, Row
+
+FURTHEST = 1e9  # millimetres
+PENS, LINE_TYPES = 8, 6  # that the program lets you pick
+MOST_DASHES = 14  # dashes and gaps in a line type
+WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
+LEAN = math.radians(tables.UPRIGHT - tables.ITALIC)
+SHEETS = (297, 210), (420, 297), (594, 420), (841, 594), (1189, 841)
+SCALES = 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000  # times smaller that things usually are on paper
+USED = 0.9  # how much of a sheet a drawing can take up
+# What the program calls each kind of dimension that other drawings have.
+MEASURES = {"angle": 7, "angular": 7, "radius": 11, "diameter": 13, "leader": 16}
+
+LIMITS = Limits(
+    program=PROGRAM,
+    unit="mm",
+    shapes=(Line, Lines, Arc, Ellipse, Text, Marker),
+    weights=tuple(range(1, 9)),
+    first_layer=0,
+    layer_name=31,
+    text=512,
+    letters="cp1252",
+    length_of=lambda text: tables.width(text) / tables.LETTER,
+    line_spacing=True,
+    slants=(0, LEAN),
+    underlines=True,
+    wide_pens=True,
+    dashes=MOST_DASHES,
+    several=True,
+    groups=True,
+    furthest=FURTHEST,
+)
+
+
+def write(original):
+    """The bytes of a file, and notes on what it couldn't hold."""
+    source = original.source if isinstance(original.source, Document) else None
+    before = convert(source) if source else None
+    if before and before == original:
+        return source.to_bytes(), []
+    were = {item.id: item for item in before.objects} if before else {}
+    same = {item.id for item in original.objects if were.get(item.id) == item} if original.unit == "mm" else set()
+    plain = replace(original, objects=[_plain(item) for item in original.objects])
+    plain.symbols = [_plain(item) for item in original.symbols]
+    plain = at_real_size(plain)
+    new = simplify(plain, LIMITS, same=same)
+    for note in new.notes:
+        if note.text == "A copy of a symbol became loose shapes":
+            note.text = "A copy of a symbol has shapes of its own"
+    return _Writer(original, new, source, same).run(), new.notes
+
+
+def _plain(item):
+    """An object whose dimensions have hollow arrows, as the program's own do."""
+    children = [_plain(child) for child in item.children]
+    if not item.drawn or not any(isinstance(shape, Dimension) for shape in item.shapes):
+        return replace(item, children=children) if children else item
+    drawn = []
+    for shape in item.drawn:
+        if isinstance(shape, Area):
+            edges = [edge for edge in shape.boundaries if isinstance(edge, list)]
+            if len(edges) == len(shape.boundaries):
+                pen = shape.pen or replace(tables.THIN, colour=shape.fill.colour)
+                drawn += [Line(edge, pen, closed=True, layer=shape.layer) for edge in edges]
+                continue
+        drawn.append(shape)
+    return replace(item, shapes=drawn, drawn=None, children=children, kind="dimension " + _measure(item))
+
+
+def _measure(item):
+    return next(shape.kind for shape in item.shapes if isinstance(shape, Dimension))
+
+
+@dataclass
+class _Group:
+    """What kind of group the shapes of an object belong in."""
+
+    kind: int
+    look: int = tables.GROUP
+    name: bytes = b""
+    info: bytes = b""
+
+
+@dataclass
+class _Box:
+    """The left, bottom, right and top of some points."""
+
+    sides: tuple = (math.inf, math.inf, -math.inf, -math.inf)
+
+    def add(self, *points):
+        left, bottom, right, top = self.sides
+        for x, y in points:
+            left, bottom, right, top = min(left, x), min(bottom, y), max(right, x), max(top, y)
+        self.sides = left, bottom, right, top
+
+    def join(self, sides):
+        self.add(sides[:2], sides[2:])
+
+
+@dataclass
+class _Slots:
+    """The pens or the line types, which are few, so each is set to something the drawing needs."""
+
+    settings: list
+    kept: set = field(default_factory=set)  # the places of the ones in use
+
+    def exact(self, wanted):
+        if wanted not in self.settings:
+            return None
+        place = self.settings.index(wanted)
+        self.kept.add(place)
+        return place
+
+    def claim(self, wanted):
+        """Set one that isn't in use, or give None if there's none left."""
+        place = next((place for place in range(len(self.settings)) if place not in self.kept), None)
+        if place is not None:
+            self.settings[place] = wanted
+            self.kept.add(place)
+        return place
+
+
+class _Writer:
+    def __init__(self, original, new, source, same):
+        self.original, self.new, self.source, self.same = original, new, source, same
+        self.document = replace(source) if source else _new_document()
+        self.fonts = [replace(font) for font in self.document.fonts]
+        self.known = {}  # what's in the original, by number
+        left = [*original.objects, *original.symbols]
+        while left:
+            item = left.pop()
+            self.known[item.id] = item
+            left += item.children
+        colours = [tables.rgb(colour) for colour in self.document.colours[1 : PENS + 1]]
+        self.pens = _Slots(list(zip(colours, self.document.widths, strict=False)))
+        self.types = _Slots([tuple(pattern) if len(pattern) > 1 else () for pattern in self.document.patterns[:-1]])
+        self.types.settings[0] = ()
+        self.types.kept.add(0)
+        self.looks = {}
+        self.number = 0
+
+    def run(self):
+        for item in self.new.objects:
+            if item.id in self.same:
+                self.keep(item.source)
+        records = []
+        for item in self.new.objects:
+            records += [item.source] if item.id in self.same else self.object(item)
+        document = self.document
+        document.records = [record for record in records if record]
+        document.fonts = self.fonts
+        document.layers = self.layers()
+        document.preview = b"\xff" * raw.PREVIEW
+        self.set_head()
+        return document.to_bytes()
+
+    def keep(self, record):
+        """Leave the pens and line types of a record as they are."""
+        self.number = max(self.number, record.number)
+        if record.kind not in raw.GROUPS:
+            if 0 < record.pen <= PENS:
+                self.pens.kept.add(record.pen - 1)
+            if 0 < record.line_type <= LINE_TYPES:
+                self.types.kept.add(record.line_type - 1)
+        for member in record.members:
+            self.keep(member)
+
+    # The tables.
+
+    def layers(self):
+        old = {row.number: row for row in self.document.layers if row.number != raw.GONE}
+        rows, active = [], False
+        for number, layer in self.new.layers.items():
+            row = old.get(number)
+            name = layer.name.encode("cp1252", "replace")
+            if row and (row.name, bool(row.flags & raw.VISIBLE)) == (name, layer.visible):
+                rows.append(replace(row))
+            else:
+                flags = (row.flags if row else 0) & (raw.LOCKED | raw.ACTIVE)
+                flags = flags | raw.VISIBLE if layer.visible else raw.HIDDEN
+                data = (name or b"Ebene %d" % number).ljust(raw.LAYER - 4, b"\0")
+                rows.append(Row(number, flags, data))
+            active = active or bool(rows[-1].flags & raw.ACTIVE)
+        if not active:
+            # There always has to be one for new things to go on, and it can't be hidden.
+            row = next((row for row in rows if row.flags & raw.VISIBLE), rows[0])
+            row.flags = raw.VISIBLE | raw.ACTIVE
+        return rows
+
+    def font(self, name):
+        """What a text says for a font, given its name."""
+        known = {font.name.decode("cp1252", "replace").lower(): font.number for font in self.fonts}
+        known.pop("", None)
+        if name.lower() not in known and self.original.program != PROGRAM and name.lower() not in tables.FONTS:
+            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            name = "Arial"
+        if name.lower() not in known:
+            number = next(number for number in itertools.count() if number not in known.values())
+            family = tables.FONTS.get(name.lower(), tables.SWISS)
+            face = name.encode("cp1252", "replace")[:31].ljust(32, b"\0")
+            data = struct.pack("<5h8B", 0, 0, 0, 0, 400, 0, 0, 0, 0, 3, 2, 1, family) + face
+            self.fonts.append(Row(number, raw.VISIBLE | raw.ACTIVE, data))
+            return number + 1
+        return known[name.lower()] + 1
+
+    def set_head(self):
+        document = self.document
+        head = bytearray(document.head)
+        colours = [tables.stored(rgb) for rgb, _ in self.pens.settings]
+        struct.pack_into(f"<{PENS + 1}I", head, raw.COLOURS, tables.stored(self.original.paper), *colours)
+        struct.pack_into(f"<{PENS}H", head, raw.WIDTHS, *(width for _, width in self.pens.settings))
+        for number, pattern in enumerate(self.types.settings):
+            old = document.patterns[number]
+            if pattern != (old if len(old) > 1 else ()):
+                row = [*pattern, *[0] * raw.PATTERN][: raw.PATTERN]
+                struct.pack_into(f"<{raw.PATTERN}H", head, raw.PATTERNS + 2 * raw.PATTERN * number, *row)
+        document.numbers = list(document.numbers)
+        placed = self.sheet()
+        if placed:
+            scale, left, bottom, width, height = placed
+            struct.pack_into("<d", head, raw.SCALE, scale)
+            struct.pack_into("<4d", head, raw.SHEET, left, bottom, width, height)
+            struct.pack_into("<4d", head, raw.VIEW, left, bottom, left + width, bottom + height)
+            if len(document.numbers) > max(raw.SIZES):
+                for place, value in zip(raw.SIZES, (width, height, scale), strict=True):
+                    document.numbers[place] = value
+                if self.original.unit in ("in", "ft", "yd", "mi"):
+                    document.numbers[raw.UNIT] = UNITS["in"]
+        document.head = bytes(head)
+
+    def sheet(self):
+        """The scale and the left, bottom, width and height of the sheet in real millimetres, or None if it's the same."""
+        original, old = self.original, self.document
+        scales = [layer.scale for layer in original.layers.values() if layer.scale]
+        views = [view for view in original.views.values() if view.same_as is None]
+        flat = original.sheet and len(views) <= 1 and not any(view.turn or view.size for view in views)
+        if flat:
+            view = views[0] if views else None
+            smaller = view.scale if view else scales[0] if scales else 1
+            size = tuple(length * smaller for length in original.millimetres)
+            unit = UNITS.get(view.unit or original.unit, 1) if view else 1
+            corner = tuple(-place * unit for place in view.origin) if view else (0, 0)
+            if view and any(view.corner):
+                paper = UNITS[original.sheet.unit]
+                corner = tuple(a - b * paper * smaller for a, b in zip(corner, view.corner, strict=True))
+            if (
+                old.records
+                and original.source
+                and _same((old.scale, *old.corner, *old.sheet), (1 / smaller, *corner, *size))
+            ):
+                return None
+            return 1 / smaller, *corner, *size
+        if original.sheet:
+            return 1, 0, 0, *original.millimetres
+        return self.fitted(scales[0] if scales else None)
+
+    def fitted(self, smaller):
+        """A sheet that everything fits on, for a drawing that doesn't have one."""
+        box = _Box()
+        for record in self.document.records:
+            box.join(record.box)
+        if not self.document.records:
+            box.join((0, 0, 100, 100))
+        left, bottom, right, top = box.sides
+        across, up = right - left, top - bottom
+        for scale in (smaller,) if smaller else SCALES:
+            for sides in SHEETS:
+                wide, high = (length * scale for length in (sides if across >= up else sides[::-1]))
+                if across <= USED * wide and up <= USED * high:
+                    if left >= 0 and bottom >= 0 and right <= wide and top <= high:
+                        return 1 / scale, 0, 0, wide, high
+                    return 1 / scale, (left + right - wide) / 2, (bottom + top - high) / 2, wide, high
+        scale = smaller or SCALES[-1]
+        wide, high = (max(length / USED, scale) for length in (across, up))
+        return 1 / scale, (left + right - wide) / 2, (bottom + top - high) / 2, wide, high
+
+    # The records.
+
+    def object(self, item):
+        """The records for an object that isn't in the file, or has changed."""
+        group = self.group_of(item)
+        records = [record for shape in item.shapes for record in self.shape(shape, item, group)]
+        members = [record for child in item.children for record in self.object(child)]
+        if not group or not records + members or len(records + members) == 1 and not (group.name or members):
+            return records + members
+        records += members
+        if group.kind == raw.HATCH and any(record.kind != raw.LINE for record in records):
+            group = _Group(raw.SYMBOL)
+        if group.kind == raw.SYMBOL and group.info != tables.SPLINE and records[0].kind != raw.MARK:
+            records.insert(0, self.reference_points(records))
+        return [self.group(group, records)]
+
+    def group_of(self, item):
+        """The group that the program would have made for an object, or None if its parts are loose."""
+        original = self.known.get(item.id)
+        shapes = original.shapes if original else []
+        if original and original.kind == "dimension" or any(isinstance(shape, Dimension) for shape in shapes):
+            measured = next((shape.kind for shape in shapes if isinstance(shape, Dimension)), "")
+            if original.source and isinstance(original.source, Record) and original.source.kind == raw.DIMENSION:
+                return _Group(raw.DIMENSION, original.source.look)
+            return _Group(raw.DIMENSION, MEASURES.get(measured, 1))
+        copies = [shape for shape in shapes if isinstance(shape, Reference)]
+        if copies:
+            return _Group(raw.SYMBOL, name=self.name(copies[0].name))
+        if original and (original.kind == CURVE or len(shapes) == 1 and isinstance(shapes[0], curves.CURVES)):
+            one = len(item.shapes) == 1 and isinstance(item.shapes[0], Line)
+            return _Group(raw.SYMBOL, name=tables.CURVE, info=tables.SPLINE) if one else None
+        filled = shapes and all(isinstance(shape, (Area, Hatch, Lines)) for shape in shapes)
+        if filled or original and original.kind == "hatching":
+            return _Group(raw.HATCH)
+        if item.children or len(item.shapes) > 1:
+            return _Group(raw.SYMBOL, name=self.name(item.name))
+        return None
+
+    def name(self, name):
+        found = name.encode("cp1252", "replace")
+        if len(found) >= raw.NAME:
+            self.new.note(f"A symbol's name was cut to {raw.NAME - 1} letters")
+        return found[: raw.NAME - 1]
+
+    def record(self, kind, look, layer, box, body, **more):
+        self.number += 1
+        return Record(kind, look, layer, tuple(box), self.number, body, **more)
+
+    def group(self, group, members):
+        box = _Box()
+        for member in members:
+            if member.kind != raw.MARK or member.mark != raw.PLACED or len(members) == 1:
+                box.join(member.box)
+        body = struct.pack("<I4d", 0, *box.sides)
+        if group.kind == raw.SYMBOL:
+            info = group.info + b"\0"
+            body += group.name.ljust(raw.NAME, b"\0") + info + b"\0" * (len(info) % 2)
+        return self.record(group.kind, group.look, members[0].layer, box.sides, body, members=members)
+
+    def reference_points(self, members):
+        """The mark for where a group was put, which goes along the bottom of it."""
+        box = _Box()
+        for member in members:
+            box.join(member.box)
+        left, bottom, right, _ = box.sides
+        right = right if right > left else left + 1
+        return self.placed((left, bottom), (right, bottom), members[0].layer)
+
+    def placed(self, first, second, layer):
+        body = struct.pack("<H5d", raw.PLACED, *first, 0, *second)
+        box = (first[0] - 1, first[1] - 1, first[0] + 1, first[1] + 1)
+        return self.record(raw.MARK, 0, layer, box, body)
+
+    def shape(self, shape, item, group):
+        """The records for a shape. A line with several sides has one for each."""
+        layer = shape.layer if shape.layer is not None else item.layer
+        layer = layer if layer is not None else min(self.new.layers)
+        if isinstance(shape, Marker):
+            if shape.kind != REFERENCE or len(shape.points) != 2:
+                self.new.note("A mark for the screen was left out")
+                return []
+            return [self.placed(*(point[:2] for point in shape.points), layer)]
+        look = self.look(shape.pen, item, layer)
+        if isinstance(shape, Text):
+            return self.text(shape, look, layer)
+        if isinstance(shape, (Line, Lines)):
+            lines = shape.lines if isinstance(shape, Lines) else [shape.points]
+            if isinstance(shape, Line) and shape.closed and len(shape.points) > 2:
+                lines = [[*shape.points, shape.points[0]]]
+            sides = [pair for line in lines for pair in itertools.pairwise(point[:2] for point in line)]
+            return [self.line(a, b, look, layer) for a, b in sides]
+        x, y = shape.centre[:2]
+        start, end = (math.degrees(angle) for angle in sorted((shape.start, shape.end)))
+        whole = end - start >= 360 - 1e-7
+        start, end = (0, 360) if whole else (start % 360, end % 360)
+        round_one = isinstance(shape, Arc) or math.isclose(*shape.radii, rel_tol=1e-9)
+        if round_one:
+            radius = shape.radius if isinstance(shape, Arc) else shape.radii[0]
+            turn = 0 if whole or isinstance(shape, Arc) else math.degrees(shape.angle)
+            start, end = (start, end) if whole else ((start + turn) % 360, (end + turn) % 360)
+            body = struct.pack("<5d", x, y, radius, start, end)
+            box = _round_box((x, y), (radius, radius), 0, start, end)
+            return [self.record(raw.ARC, look, layer, box, body)]
+        angle = math.degrees(shape.angle) % 360
+        body = struct.pack("<7d", x, y, *shape.radii, angle, start, end)
+        box = _round_box((x, y), shape.radii, shape.angle, start, end)
+        return [self.record(raw.ELLIPSE, look, layer, box, body)]
+
+    def line(self, first, second, look, layer):
+        box = _Box()
+        box.add(first, second)
+        body = struct.pack("<4d", *first, second[0] - first[0], second[1] - first[1])
+        return self.record(raw.LINE, look, layer, box.sides, body)
+
+    def text(self, shape, look, layer):
+        rows = shape.text.splitlines()
+        if not shape.text.strip() or not shape.height > 0:
+            return []
+        height = shape.height / tables.CAPITAL
+        usual = height * max(map(tables.width, rows))
+        if shape.length and usual > WIDER * shape.length:
+            # The letters can't be squeezed, so a narrower text has to be smaller to fit.
+            self.new.note("A text is smaller, as the letters are wider")
+            height *= shape.length / usual
+            usual = shape.length
+        space = shape.line_spacing * shape.height - height
+        name = shape.font.removesuffix(tables.BOLD)
+        align = next(bits for bits, name in ALIGNS.items() if name == shape.align) << 4
+        flags = align | raw.UNDERLINED * shape.underlined | raw.BOLD * shape.font.endswith(tables.BOLD)
+        # A line type means nothing for letters, but without one they wouldn't show.
+        look = look & ~7 | 1
+        x, y = shape.position[:2]
+        length = shape.length if shape.length and self.original.program == PROGRAM else usual
+        body = struct.pack("<6d", x, y, math.degrees(shape.angle) % 360, space, length, height)
+        body += raw.LEAN.pack(tables.ITALIC if shape.slant else tables.UPRIGHT, flags, self.font(name))
+        letters = "\r\n".join(rows).encode("cp1252", "replace") + b"\0"
+        body += letters + b"\0" * (len(letters) % 2)
+        left = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]
+        cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+        box = _Box()
+        for along in (left, left + length):
+            for up in (1.2 * height, -height / 3 - (len(rows) - 1) * (height + space)):
+                box.add((x + along * cos - up * sin, y + along * sin + up * cos))
+        return [self.record(raw.TEXT, look, layer, box.sides, body)]
+
+    # Pens.
+
+    def look(self, pen, item, layer):
+        """The pen and the line type for something, as they are in its record."""
+        colour = pen.colour
+        if colour.by == "symbol":
+            original = self.known.get(item.id)
+            copies = [shape for shape in original.shapes if isinstance(shape, Reference)] if original else []
+            colour = copies[0].colour if copies else Colour(by="layer")
+        rgb = self.new.rgb(colour, layer) or self.new.rgb(self.new.layers[layer].colour) or (0, 0, 0)
+        width = min(65535, max(1, round(pen.width * 100))) if pen.width else 0
+        dashes = tuple(min(65535, max(1, round(length * 100))) for length in pen.dashes)
+        key = tuple(rgb), width, pen.weight, dashes
+        if key not in self.looks:
+            self.looks[key] = self.pen(*key[:3]) + 1 << 3 | self.line_type(dashes) + 1
+        return self.looks[key]
+
+    def pen(self, rgb, width, weight):
+        pens = self.pens
+        wanted = width or round(weight * DOT * 100)
+        place = pens.exact((rgb, wanted))
+        if place is None and not width and weight <= 1:
+            # It only has to be thin.
+            place = next((place for place, (other, _) in enumerate(pens.settings) if other == rgb), None)
+            pens.kept |= {place} - {None}
+        if place is None:
+            place = pens.claim((rgb, wanted))
+        if place is None:
+            self.new.note(f"A line has the nearest pen, as there are only {PENS}")
+
+            def apart(place):
+                other, thick = pens.settings[place]
+                return sum((a - b) ** 2 for a, b in zip(other, rgb, strict=True)), abs(thick - wanted)
+
+            place = min(range(PENS), key=apart)
+        return place
+
+    def line_type(self, dashes):
+        if len(dashes) % 2:
+            dashes = dashes * 2 if 2 * len(dashes) <= MOST_DASHES else dashes[:-1]
+        place = self.types.exact(dashes)
+        if place is None:
+            place = self.types.claim(dashes)
+        if place is None:
+            self.new.note(f"A line has the nearest style, as there are only {LINE_TYPES}")
+            broken = range(1, LINE_TYPES)
+            place = min(broken, key=lambda place: _unlike(self.types.settings[place], dashes))
+        return place
+
+
+def _unlike(style, dashes):
+    """How far two line types are from each other. The number of dashes matters the most."""
+    return abs(len(style) - len(dashes)), abs(sum(style) - sum(dashes))
+
+
+def _same(one, other):
+    return all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9) for a, b in zip(one, other, strict=True))
+
+
+def _round_box(centre, radii, angle, start, end):
+    """The box of part of an ellipse, whose angle is in radians and the others in degrees."""
+    (x, y), (across, up) = centre, radii
+    cos, sin = math.cos(angle), math.sin(angle)
+    start, turn = math.radians(start), math.radians((end - start) % 360 or 360)
+    # Where it's furthest to a side, up or down.
+    sides = math.atan2(-up * sin, across * cos), math.atan2(up * cos, across * sin)
+    angles = [start, start + turn]
+    for side in (*sides, *(side + math.pi for side in sides)):
+        side = start + (side - start) % math.tau
+        if side <= start + turn:
+            angles.append(side)
+    box = _Box()
+    for place in angles:
+        a, b = across * math.cos(place), up * math.sin(place)
+        box.add((x + a * cos - b * sin, y + a * sin + b * cos))
+    return box.sides
+
+
+def _new_document():
+    """An empty drawing with the program's usual settings."""
+    head = bytearray(raw.HEAD)
+    struct.pack_into("<d", head, raw.SCALE, 1)
+    struct.pack_into("<4d", head, raw.SHEET, 0, 0, *SHEETS[0])
+    for number, pattern in enumerate(tables.PATTERNS):
+        struct.pack_into(f"<{len(pattern)}H", head, raw.PATTERNS + 2 * raw.PATTERN * number, *pattern)
+    struct.pack_into(f"<{PENS}H", head, raw.WIDTHS, *tables.WIDTHS)
+    colours = [tables.stored(rgb) for rgb in tables.COLOURS]
+    struct.pack_into(f"<{len(colours)}I", head, raw.COLOURS, *colours)
+    numbers = [0.0] * tables.HOW_MANY
+    for place, value in tables.NUMBERS.items():
+        numbers[place] = float(value)
+    switches = [0] * tables.HOW_MANY
+    for place, value in enumerate(tables.SWITCHES):
+        switches[place] = value
+    return Document(bytes(head), numbers=numbers, switches=struct.pack(f"<{len(switches)}h", *switches))

@@ -29,6 +29,8 @@ PREVIEW = 8192  # bytes in the small picture, which has 256 rows of 256 dots
 FONT, NUMBER, SWITCH, VARIABLE, WORDS, LAYER = 54, 8, 2, 30, 532, 58
 GONE = 0xFFFF  # the number of a layer or font that was deleted
 VISIBLE, ACTIVE, LOCKED = 2, 4, 8
+HIDDEN = 1
+SIZES = 82, 83, 84  # which of the numbers are the width, height and scale of the sheet again
 UNIT = 27  # which of the numbers says how many millimetres there are to the unit
 
 MARK, LINE, ARC, ELLIPSE, HATCH, TEXT, DIMENSION, SYMBOL = 1, 2, 3, 4, 10, 12, 13, 20
