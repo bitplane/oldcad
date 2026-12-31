@@ -118,13 +118,15 @@ class _Writer:
         self.refused = set()  # symbols that there's no room for
         self.only_symbols = False  # it's a file of those, and nothing has been drawn
         self.paper = _Paper(original)
+        if before and source.kind == raw.LIBRARY and before.objects == original.objects:
+            # The page isn't in the file, so it doesn't matter how big that is.
+            self.only_symbols, self.paper = True, _Paper(replace(original, objects=[]))
         if not before or (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
             return
         if self.paper.scale != 1 or not all(1 <= number <= raw.LAYERS for number in original.layers):
             return
         were = {item.id: item for item in before.everything()}
         self.same_symbols = {item.id for item in original.symbols if were.get(item.id) == item}
-        self.only_symbols = source.kind == raw.LIBRARY and before.objects == original.objects
         if source.kind != raw.LIBRARY:
             self.same = {item.id for item in original.objects if were.get(item.id) == item}
 
@@ -307,7 +309,7 @@ class _Paper:
         size = _size(self.number)
         edge = EDGE * self.scale
         far = [length * self.scale - edge for length in size]
-        if left < edge or bottom < edge or right > far[0] or top > far[1]:
+        if seen and (left < edge or bottom < edge or right > far[0] or top > far[1]):
             self.notes.append("It was moved to the middle of the sheet")
             self.offset = tuple(length / 2 - place / self.scale for length, place in zip(size, middle, strict=True))
 
@@ -421,8 +423,10 @@ class _Pencil:
             for part in shape.parts:
                 self.line(replace(part, pen=pen))
             return
-        if isinstance(shape, (Arc, Ellipse)) and self.arc(shape, ends, look):
-            return
+        if isinstance(shape, (Arc, Ellipse)):
+            if self.arc(shape, ends, look):
+                return
+            self.new.note("A curve became short lines")
         points = self.flat(shape)
         if getattr(shape, "closed", False):
             corners = [tuple(map(_whole, point)) for point in points[:-1]]
