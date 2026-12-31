@@ -127,3 +127,23 @@ def test_moving_an_area_keeps_its_curves():
     found = curves.moved(area, Place.at((1, 1), (2, 2)), FINE)
     assert (found.boundaries[0].radius, found.boundaries[1][1]) == (4, (3, 1))
     assert isinstance(area.boundaries[0], shapes.Arc)
+
+
+def test_what_is_far_away_is_smaller():
+    place = Place(eye=(0, 0, 100))
+    assert place.point((10, 20, 0)) == pytest.approx((10, 20, 0))
+    assert place.point((10, 20, -100)) == pytest.approx((5, 10, -50))
+    assert place.point((10, 20, 50)) == pytest.approx((20, 40, 100))
+    # From an eye that's to one side, things go towards that.
+    assert Place(eye=(10, 0, 100)).point((0, 0, -100)) == pytest.approx((5, 0, -50))
+
+
+def test_places_that_you_are_close_to():
+    inner, outer = PLACES[2], Place((1, 2, 3), (1, 0, 0), (0, 0.6, 0.8), (0, -0.8, 0.6), eye=(1, 1, 50))
+    assert inner.inside(outer).point((3, 4, 5)) == pytest.approx(outer.point(inner.point((3, 4, 5))))
+    text = curves.moved(Text((10, 0, -100), "A", "", 2, 1), Place(eye=(0, 0, 100)), FINE)
+    assert (text.position[:2], text.height) == (pytest.approx((5, 0)), pytest.approx(1))
+    circle = curves.moved(Arc((10, 0, -100), 4, 0, math.tau, PEN), Place(eye=(0, 0, 100)), FINE)
+    assert (type(circle), circle.radius) == (Arc, pytest.approx(2))
+    leaning = curves.moved(SHAPES[4], outer, FINE)
+    assert leaning.points[-1] == pytest.approx(outer.point((3, 0)))

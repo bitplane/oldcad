@@ -14,10 +14,12 @@ from oldcad import (
     dxf,
     felixcad,
     gem,
+    homeplan,
     justcad,
     jwcad,
     macdraft,
     magnificad,
+    microcad,
     microcadam,
     minicad,
     powercadd,
@@ -51,14 +53,16 @@ FORMATS = (
     gem,
     magnificad,
     versacadmac,
+    microcad,
     justcad,
+    homeplan,
     jwcad,
     visualcadd,
     cadintosh,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
-SHARED_EXTENSIONS = (".cad", ".drw", ".dwg")
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".pln")
 
 __all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 

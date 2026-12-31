@@ -12,6 +12,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Claris CAD 2, Macintosh | `CAD2` and stationery, bare or in MacBinary | yes | yes |
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
+| MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
@@ -21,6 +22,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
+| Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |

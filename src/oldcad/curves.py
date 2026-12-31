@@ -106,6 +106,8 @@ def moved(shape, place, tolerance):
     """A shape somewhere else. Curves stay curves if they can, and are lines to within a tolerance if they can't."""
     if isinstance(shape, list):
         return [place.point(point) for point in shape]
+    if place.eye:
+        shape, place = _seen(shape, place, tolerance)
     changes = {}
     if getattr(shape, "pen", None):
         changes["pen"] = _moved_pen(shape.pen, place)
@@ -113,6 +115,19 @@ def moved(shape, place, tolerance):
     if "instead" in changes:
         shape, changes = changes.pop("instead"), {}
     return replace(shape, **changes)
+
+
+def _seen(shape, place, tolerance):
+    """A shape to move to a place with an eye. Something that's all as far away doesn't need the eye any more."""
+    if isinstance(shape, (kinds.Text, kinds.Table)):
+        return shape, place.seen_at(shape.position)
+    if isinstance(shape, (kinds.Arc, kinds.Ellipse)) and place.level:
+        return shape, place.seen_at(shape.centre)
+    if isinstance(shape, kinds.Hatch):
+        return kinds.Lines(strokes(shape, tolerance), shape.pen, layer=shape.layer), place
+    if isinstance(shape, (kinds.Spline, kinds.Bezier, kinds.BSpline, kinds.Conic)):
+        return kinds.Line(flatten(shape, tolerance / (max(place.scale) or 1)), shape.pen, layer=shape.layer), place
+    return shape, place
 
 
 def _moved_pen(pen, place):
