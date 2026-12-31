@@ -213,11 +213,11 @@ def test_a_line_that_shows_does_not_become_the_paper():
 
 def test_the_scale_of_all_the_layers_is_the_scale_of_the_sheet():
     line = Object(1, "line", layer=1, shapes=[Line([(0, 0), (240, 0)], Pen())])
-    drawing = Drawing(unit="in", sheet=Sheet("", (8, 10), "in"), layers={1: Layer("", scale=24)}, objects=[line])
+    drawing = Drawing(unit="in", sheet=Sheet("", (8, 10), "in"), layers={1: Layer("", None, scale=24)}, objects=[line])
     seen = with_a_view(drawing)
     assert seen.views[1].scale == 24 and seen.objects[0].view == 1 and seen.layers[1].scale is None
     assert at_real_size(seen).layers == drawing.layers
-    drawing.layers[2] = Layer("", scale=48)
+    drawing.layers[2] = Layer("", None, scale=48)
     assert with_a_view(drawing) is drawing
 
 
