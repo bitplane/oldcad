@@ -92,6 +92,9 @@ class _Converter:
             self.symbol(name)
         self.inside = Place.at(self.origin, (1 / self.size, 1 / self.size))
         self.new.objects = [self.object(record) for record in document.records(raw.OBJECTS)]
+        if self.new.views:
+            for item in self.new.objects:
+                item.view = 1
         for item in self.new.everything():
             if item.layer is not None and item.layer not in self.new.layers:
                 self.new.layers[item.layer] = drawing.Layer(item.layer, Colour(rgb=(0, 0, 0)), scale=self.scale)
@@ -101,8 +104,9 @@ class _Converter:
         """Do some of the work. If the file is damaged there, that's written down and the rest can go on."""
         try:
             return work(*given)
-        except (FormatError, IndexError, OverflowError) as error:
-            self.new.problem = self.new.problem or str(error) or "Something is missing"
+        except (IndexError, OverflowError, ValueError) as error:
+            problem = str(error) if isinstance(error, FormatError) else "Something is missing"
+            self.new.problem = self.new.problem or problem
             return None
 
     def system(self):
@@ -162,6 +166,7 @@ class _Converter:
             known = self.symbols.get((name, ()))
         if known is not None:
             return known
+        plain = self.symbol(name) if handed else None
         record = self.blocks[name]
         number = self.symbols[name, handed] = next(self.numbers)
         item = drawing.Object(number, SYMBOL, name=name, source=None if handed else record)
@@ -171,6 +176,11 @@ class _Converter:
         self.trying(self.attributes, item, record.rows)
         item.children = [self.object(member) for member in record.members]
         self.inside, self.handed = before
+        if handed and _alike(item, next(one for one in self.new.symbols if one.id == plain)):
+            # Everything in it has its own look, whatever the copy says.
+            self.new.symbols.remove(item)
+            self.symbols[name, handed] = plain
+            return plain
         return number
 
     def attributes(self, item, rows):
@@ -374,6 +384,12 @@ class _Look:
         self.pen = Pen(width=width, dashes=dashes, on_paper=True, colour=colour)
         self.unseen = self.mode in (tables.FILLED, tables.ERASER)
         self.text_colour = self.fill if self.mode in (tables.FILLED, tables.BOTH) else colour
+
+
+def _alike(one, other):
+    """Whether two symbols from the same block have the same in them."""
+    looks = ([(item.layer, item.shapes, item.drawn) for item in symbol.children] for symbol in (one, other))
+    return next(looks) == next(looks)
 
 
 def _pairs(rows):

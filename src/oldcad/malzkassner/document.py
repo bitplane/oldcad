@@ -99,7 +99,7 @@ def colour(text):
 
 def colour_of(rgb):
     """The field for a red, green and blue from 0 to 255."""
-    return "/".join(written(round(part / 255, 5)) for part in rgb)
+    return "/".join(written(round(part / 255, 3)) for part in rgb)
 
 
 def letters(text):

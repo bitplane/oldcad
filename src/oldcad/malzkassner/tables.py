@@ -77,6 +77,7 @@ PLAIN, HEAVY = 400, 700  # what fonts usually are
 FONTS = ("arial", "times new roman", "courier new", "symbol", "wingdings")  # that every Windows has
 TEXT_SIZE = 5  # millimetres
 SMALLER = 0.6  # the size of the tolerances, for each one of the text
+UNEVEN = 0.02  # how different the height and the width of letters can be before the program sees that
 LEAN = 0.2126  # radians, of an italic letter
 # Parts of the size of a font.
 CAPITAL = 0.716  # how high one is
@@ -87,6 +88,12 @@ RISE = 0.905  # from the line that the letters stand on to the top of the row
 def length_of(text):
     """How long a row of letters is, in sizes of the font."""
     return sum(LETTERS[ord(letter) - 32] if " " <= letter <= "~" else 556 for letter in text) / 1000
+
+
+def even(across, up):
+    """Whether letters have their usual shape. If they don't, the program draws them as areas and never underlines them."""
+    (a, b), (c, d) = across, up
+    return math.hypot(a - d, b + c) <= UNEVEN * math.hypot(a, b)
 
 
 # The ends of a line. Their sizes are in widths of the line, or of one of 0.1 mm if it's thinner.

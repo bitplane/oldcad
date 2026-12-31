@@ -92,7 +92,7 @@ class Lettering:
             letter_spacing=spacing / tables.LETTER,
             line_spacing=between / tables.CAPITAL,
             mirrored=size < 0,
-            underlined=self.underlined,
+            underlined=self.underlined and tables.even(self.across, self.up),
             pen=self.pen,
             length=max(0, longest * wide),
         )

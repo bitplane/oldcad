@@ -6,6 +6,7 @@ sheet with one coordinate system, whose scale is the drawing's.
 
 import itertools
 import math
+import re
 from dataclasses import dataclass, replace
 
 from oldcad import curves, geometry, parts, raster
@@ -41,6 +42,8 @@ MOST_NAME = 63  # letters in the name of a layer or a block
 MOST_PIECES = 3000  # of all the edges of an area
 MOST_LETTERS = 8000  # in a text
 MOST_DASHES = 32  # dashes and gaps in a line type
+WHITE, BLACK = (255, 255, 255), (0, 0, 0)
+PALE = 230  # red, green and blue that are all more than this can't be seen on white
 PAIRS = 2  # lines in a hatching have a point at each end
 SHEETS = (210, 297), (297, 420), (420, 594), (594, 841), (841, 1189)
 FORMATS = {(210, 297): 1, (297, 420): 2, (420, 594): 6, (594, 841): 9}  # the program's numbers for those
@@ -109,7 +112,7 @@ LIMITS = Limits(
     unit="",
     shapes=(Line, Lines, Arc, Ellipse, Area, Text, Marker, Reference),
     fills=(Fill(),),
-    weights=tuple(range(1, 30)),
+    weights=tuple(range(1, 100)),
     layers=10000,
     layer_name=MOST_NAME,
     text=1000,
@@ -144,10 +147,10 @@ def write(original):
         symbols=[_with_dimensions(item, same) for item in original.symbols],
     )
     real = at_real_size(plain)
-    limits = LIMITS if original.unit in (*tables.NAMES.values(), "") else replace(LIMITS, unit="mm")
-    new = simplify(real, replace(limits, first_layer=min((1, *original.layers))), same=same)
     # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
     on_sheet = bool(original.sheet and original.views) and real is plain
+    limits = LIMITS if not on_sheet and original.unit in tables.NAMES.values() else replace(LIMITS, unit="mm")
+    new = simplify(real, replace(limits, first_layer=min((1, *original.layers))), same=same)
     return _Writer(original, new, source, before, same, on_sheet).run(), new.notes
 
 
@@ -397,7 +400,6 @@ class _Writer:
     def __init__(self, original, new, source, before, same, on_sheet):
         self.original, self.new, self.source, self.before, self.same = original, new, source, before, same
         self.symbols = {item.id: item for item in new.symbols}
-        self.visible = (0, 0, 0) if sum(original.paper) > 382 else (255, 255, 255)
         self.paper = UNITS.get(new.unit, 1)
         self.sheet, self.scale, self.origin = self.find_sheet(on_sheet)
         self.size = self.paper / self.scale  # millimetres on paper that something 1 long has
@@ -574,7 +576,7 @@ class _Writer:
             tries = itertools.chain((name,), (f"{name[: MOST_NAME - 6]}-{count}" for count in itertools.count(2)))
             name = self.names[target] = next(one for one in tries if one.lower() not in taken)
             before, self.inside = self.inside, True
-            members = [record for child in _all(symbol) for record in self.object(child)]
+            members = self.object(symbol)
             self.inside = before
             box = "1e+300,1e+300,-1e+300,-1e+300"
             text = f"|BLK|{LINE_END},2,,,,//,//,.25,,{tables.SOLID},,{quoted(name)},{LINE_END}{box};{LINE_END}"
@@ -586,17 +588,19 @@ class _Writer:
         """The number of the symbol that a copy says how it looks, as that's in the file too."""
         return next((item.id for item in self.new.symbols if item.id in self.same and item.name == shape.name), None)
 
-    def takes_colour(self, target, deep=0):
-        """Whether anything in a symbol has the colour of its copy."""
+    def takes_colour(self, target):
+        """Whether anything in a symbol has the colour of its copy, or of the layer that the copy is on."""
         if target not in self.coloured:
-            self.coloured[target] = False
-            looks = []
+            self.coloured[target] = found = set()
             for item in _all(self.symbols[target]):
                 for shape in item.shapes:
-                    looks += [getattr(shape, "pen", None), getattr(shape, "fill", None)]
-                    if isinstance(shape, Reference) and shape.colour.by == "symbol" and shape.target in self.symbols:
-                        self.coloured[target] |= self.takes_colour(shape.target)
-            self.coloured[target] |= any(look and look.colour.by == "symbol" for look in looks)
+                    layer = item.layer if shape.layer is None else shape.layer
+                    looks = [getattr(shape, "pen", None), getattr(shape, "fill", None)]
+                    colours = [look.colour for look in looks if look]
+                    if isinstance(shape, Reference) and shape.target in self.symbols:
+                        inner = self.takes_colour(shape.target)
+                        colours += [shape.colour] * ("symbol" in inner) + [Colour(by="layer")] * ("layer" in inner)
+                    found.update(colour.by for colour in colours if _handed(colour, layer))
         return self.coloured[target]
 
     # Objects.
@@ -613,7 +617,7 @@ class _Writer:
         found = []
         for shape in item.shapes:
             layer = item.layer if shape.layer is None else shape.layer
-            found += self.shape(shape, layer or 0)
+            found += self.shape(shape, layer)
         for child in item.children:
             found += self.object(child)
         return found
@@ -628,12 +632,19 @@ class _Writer:
 
     def spot(self, tag, point):
         """The row for a point that's in millimetres already."""
-        return f",{tag or ''},3,1,{','.join(number(value) for value in point)};"
+        return f",{tag or ''},3,1,{','.join(number(round(value, 10)) for value in point)};"
 
     def rgb(self, colour, layer):
         if colour.by == "symbol":
             colour = Colour(by="layer")
-        return self.new.rgb(colour, layer) or self.visible
+        rgb = self.new.rgb(colour, layer) or BLACK
+        if self.original.paper == WHITE:
+            return rgb
+        # The paper is always white here, so what's that colour wouldn't show any more.
+        found = WHITE if rgb == self.original.paper else BLACK if min(rgb) > PALE else rgb
+        if found != rgb:
+            self.new.note("Something has another colour, because the paper does")
+        return found
 
     def look(self, mode, fill, pen, layer):
         """The fields that say how something looks. What it's in can only change the colours that say so."""
@@ -641,7 +652,7 @@ class _Writer:
         if self.inside or self.source:
             kept = tables.ALL
             for colour, bit in (fill, tables.OWN_FILL), (pen.colour, tables.OWN_COLOUR):
-                if colour.by == "symbol" and self.inside:
+                if self.inside and _handed(colour, layer):
                     kept &= ~bit
         width = pen.width or (pen.weight * DOT if pen.weight > 1 else 0)
         fields = [kept, 0, mode, colour_of(self.rgb(fill, layer)), colour_of(self.rgb(pen.colour, layer)), width]
@@ -650,7 +661,7 @@ class _Writer:
 
     def record(self, kind, look, layer, rows):
         kind_number = number(tables.NUMBERS[kind])
-        first = f"|OBJ {kind}|{LINE_END},,{look},{tables.SOLID},{number(layer)},{kind_number};{LINE_END}"
+        first = f"|OBJ {kind}|{LINE_END},,{look},{tables.SOLID},{number(layer or 0)},{kind_number};{LINE_END}"
         return Record(kind, first + "".join(row + LINE_END for row in rows) + f",999,,;{LINE_END}")
 
     def drawn(self, kind, pen, layer, rows, fill=None):
@@ -799,7 +810,7 @@ class _Writer:
             return self.piece(_as_bezier(piece))
         turn = piece.end - piece.start
         # Something that ends where it starts needs to be in two parts.
-        steps = max(1, math.ceil(abs(turn) / math.pi - 1e-9))
+        steps = 2 if abs(turn) > 0.99 * math.tau else 1
         rows = []
         for step in range(1, steps + 1):
             angle = piece.start + turn * step / steps
@@ -852,9 +863,7 @@ class _Writer:
             return []
         if shape.kind == "point":
             return [
-                self.drawn(
-                    "Mark", Pen(colour=Colour(rgb=self.visible)), layer, [self.point(tables.PLACE, shape.points[0])]
-                )
+                self.drawn("Mark", Pen(colour=Colour(rgb=BLACK)), layer, [self.point(tables.PLACE, shape.points[0])])
             ]
         kind, many = GUIDES[shape.kind]
         tags = {"GeoLine": (tables.START, tables.END), "GeoCircle": (tables.CENTRE, tables.RADIUS)}
@@ -869,15 +878,17 @@ class _Writer:
             return []
         x, y = self.at(shape.place.origin)
         flags, colour = 0, "//"
-        if self.takes_colour(shape.target):
-            inherits = self.inside and shape.colour.by == "symbol"
-            flags = tables.OWN_FILL | tables.OWN_COLOUR if not inherits else 0
-            colour = colour_of(self.rgb(shape.colour, layer))
+        if taken := self.takes_colour(shape.target):
+            wanted = shape.colour if "symbol" in taken else Colour(by="layer")
+            flags = tables.OWN_FILL | tables.OWN_COLOUR if not (self.inside and _handed(wanted, layer)) else 0
+            colour = colour_of(self.rgb(wanted, layer))
+            if len(taken) > 1 and self.new.rgb(wanted, layer) != self.new.rgb(Colour(by="layer"), layer):
+                self.new.note("All of a symbol that hasn't a colour of its own has the one of the copy")
         across, up = (",".join(number(value) for value in axis[:2]) for axis in (shape.place.x, shape.place.y))
         text = LINE_END.join(
             (
                 "|INS|",
-                f',1,{number(flags)},,,{colour},{colour},,,{tables.SOLID},{number(layer)},"*",',
+                f',1,{number(flags)},,,{colour},{colour},,,{tables.SOLID},{number(layer or 0)},"*",',
                 f"{quoted(name)},",
                 f"{across},",
                 f"{up},",
@@ -903,7 +914,10 @@ class _Writer:
     def add_text(self, shape, layer):
         if not shape.text.strip() or not shape.height > 0 or not shape.width > 0:
             return []
-        rows = shape.text.split("\n")
+        if raw.NEW_LINE in shape.text:
+            # The program starts a new line there.
+            self.new.note(f"{PROGRAM} doesn't have some of the letters")
+        rows = shape.text.replace(raw.NEW_LINE, "?").split("\n")
         up = shape.height * self.size / tables.CAPITAL
         wide = shape.width * self.size / tables.LETTER
         spacing = shape.letter_spacing * tables.LETTER
@@ -919,6 +933,9 @@ class _Writer:
         upright = up * (lean * cos - side * sin), up * (lean * sin + side * cos)
         between = shape.line_spacing * tables.CAPITAL
         found, start = [], 0
+        if shape.underlined and not tables.even(across, upright):
+            found = [record for line in parts.underlines(shape) for record in self.shape(line, layer)]
+            shape = replace(shape, underlined=False)
         while start < len(rows):
             count = len(rows) - start
             while count > 1 and sum(map(len, rows[start : start + count])) + count > MOST_LETTERS:
@@ -932,7 +949,7 @@ class _Writer:
             text = [
                 f",{tables.TEXT},8,{MOST_LETTERS},{words};",
                 f",{tables.FONT},,,{self.font(shape.font, shape.underlined)}",
-                f"{look},{tables.SOLID},{number(layer)},",
+                f"{look},{tables.SOLID},{number(layer or 0)},",
                 *(f"{number(a)},{number(b)}," for a, b in (across, upright, place)),
                 f"{number(spacing)},4,{number(between)},{number(ALIGNS[shape.align])};",
             ]
@@ -976,7 +993,7 @@ class _Writer:
             rows.append(f",{tables.TEXT},8,{-250 if part == 1 else 250},{quoted(text[:250])};")
         rows += [
             f",{tables.NUMBER_FONT},,,{self.font(style.font)}",
-            f"{own},{tables.SOLID},{number(layer)},{number(size)},{number(size * tables.SMALLER)},",
+            f"{own},{tables.SOLID},{number(layer or 0)},{number(size)},{number(size * tables.SMALLER)},",
             ",4,1,",
             ",".join(number(value) for value in settings) + ";",
         ]
@@ -994,22 +1011,21 @@ class _Writer:
         elif kind == dimensions.ANGLE:
             value = math.degrees(_sweep(*points[:4]))
         said = shape.text
-        for places in range(5):
+        for places in (2, 3, 4, 1, 0):
             text = f"{value:.{places}f}"
             text = text.rstrip("0").rstrip(".") if places else text
-            text = text.replace(".", ",")
-            before, found, after = said.partition(text)
-            if found and math.isclose(
-                raw.number(text.replace(",", ".")), value, rel_tol=1e-9, abs_tol=0.5 * 10**-places
-            ):
-                if not (before[-1:] + after[:1]).strip("0123456789,.") and (before[-1:] + after[:1]).strip():
-                    continue  # as it's only part of the number
-                if places < 2 and abs(value - round(value, 2)) > 0.005:
-                    continue
+            # It can't be only part of a longer number.
+            alone = rf"(?<![\d.,]){re.escape(text.replace('.', ','))}(?![.,]?\d)"
+            if found := re.search(alone, said):
                 settings[0] = places
-                return before, text, after
+                return said[: found.start()], found[0], said[found.end() :]
         settings[1] = 0
         return "", said, ""
+
+
+def _handed(colour, layer):
+    """Whether something in a symbol gets its colour from the copy, or from the layer that this is on."""
+    return colour.by == "symbol" or bool(colour.by) and not layer
 
 
 def _sweep(corner, start, end, on):
