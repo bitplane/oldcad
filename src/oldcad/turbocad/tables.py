@@ -30,7 +30,9 @@ WINDOWS_STEP = 8 / 89.5 * INCH  # on paper from one line to the next, across or 
 CROSSED, WINDINGS, FROM_BOX = 1, 4, 16
 # Bits of a text.
 ITALIC, BOLD, STRUCK, HIDDEN, CAPITALS, UNDERLINED, BOXED = 1, 2, 4, 8, 64, 256, 4096
+STRETCHED = 2  # the way of drawing a text that fits it in its box
 OUTLINES = 3  # the way of drawing a text that keeps its letters in the file
+STRIKE = 0.26  # how far above its line the one through a text is, in sizes
 ALIGNS = "left", "centre", "right"
 # What draws an object.
 CURVE, DOUBLE, SPOT = b"TCW30CURVE", b"TCW25DblLine", b"TCW30POINT"

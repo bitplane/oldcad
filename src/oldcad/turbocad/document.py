@@ -54,8 +54,8 @@ BARE = 0x50, 0x51, 0x64  # properties of later versions without any value
 LAYOUT, WIDE, NEXT = 1, 2, 3  # in the head: the version, the size of numbers and the number for the next object
 VERSIONS = {0x270: "3", 0x280: "3", 0x290: "4", 0x300: "5", 0x310: "6", 0x320: "7"}
 KNOWN = 0x290
-START = re.compile(rb"\x02..\0\0\x01\x06(..)\x02\x06(..)\x03\x07", re.S)  # of Contents
-OBJECTS = re.compile(rb"[\x07\x0a]....\x0c\x05\x01\x0e\x07", re.S)  # where the drawing begins
+START = re.compile(rb"\x02..\0\0\x01\x06(..)\x02\x06(..)\x03\x07", re.DOTALL)  # of Contents
+OBJECTS = re.compile(rb"[\x07\x0a]....\x0c\x05\x01\x0e\x07", re.DOTALL)  # where the drawing begins
 FIRST_CODE = b"\x06\xe9\x03\x06"  # which extended data from a DXF file begins with
 DEEPEST = 60  # objects in objects
 INTERNAL, TEXT_TOOL = b"Internal", b"TCW40TEXT"
@@ -151,7 +151,7 @@ class Document:
     @property
     def settings(self):
         """Their names and values, which are all text."""
-        found = (dict((part[0], part[2]) for part in entry) for entry in self.entries(SETTINGS))
+        found = ({part[0]: part[2] for part in entry} for entry in self.entries(SETTINGS))
         return {entry[NAME]: entry.get(VALUE, b"") for entry in found if NAME in entry}
 
 
@@ -511,3 +511,12 @@ def tool_values(data):
             value, place = data[place : place + value], place + value
         found[number] = value
     return found
+
+
+def tool_data(values):
+    """The other way round, from a number, a type and a value for each thing."""
+    parts, place = [], 8
+    for number, kind, value in values:
+        parts.append(struct.pack("<III" + VARIANTS[kind], number, place + 8, kind, value))
+        place += len(parts[-1])
+    return struct.pack("<II", place, len(parts)) + b"".join(parts)

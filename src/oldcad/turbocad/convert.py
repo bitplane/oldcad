@@ -468,8 +468,11 @@ class _Converter:
             self.new.note("Some areas aren't filled, as they have a picture for a pattern")
             return None
         families = self.families(item, value)
-        thin = Pen(colour=ink)
-        shapes = [Hatch(loops, abs(family.step[1]), family.angle, thin) for family in families if family.step[1]]
+        shapes = [
+            Hatch(loops, abs(family.step[1]), family.angle, Pen(dashes=tables.dashes(family.dashes), colour=ink))
+            for family in families
+            if family.step[1]
+        ]
         return shapes + (self.lines(edges, pen, closed) if pen else []), families
 
     def families(self, item, lines):
@@ -612,7 +615,9 @@ class _Converter:
             # Its letters are never back to front.
             low_left = points[3]
             along = -along[0], -along[1]
-        height, wide = math.hypot(*up), math.hypot(*along)
+        rows = text.count("\n") + 1
+        # The box is around all of its lines.
+        height, wide = math.hypot(*up) / rows, math.hypot(*along)
         box = item.own(raw.BOX)
         if box and abs(along[1]) <= SMALL * wide and 0 < box[1] - box[0] < 1e30:
             # The points are only right until the font is changed.
@@ -626,7 +631,7 @@ class _Converter:
         shift = tables.ALIGNS.index(align) / 2 * wide
         size = height / font.cell
         angle = math.atan2(along[1], along[0])
-        x, y = shift, font.below * size
+        x, y = shift, font.below * size + (rows - 1) * height
         cos, sin = math.cos(angle), math.sin(angle)
         place = low_left[0] + x * cos - y * sin, low_left[1] + x * sin + y * cos, *low_left[2:]
         pen = Pen(colour=ink)
@@ -645,8 +650,7 @@ class _Converter:
         )
         new.shapes = [made]
         if bits & tables.STRUCK:
-            rows = [row * font.cell * size - 0.26 * size for row in range(text.count("\n") + 1)]
-            for down in rows:
+            for down in (row * height - tables.STRIKE * size for row in range(rows)):
                 ends = [(across * cos + down * sin, across * sin - down * cos) for across in (-shift, wide - shift)]
                 new.shapes.append(Line([(place[0] + a, place[1] + b) for a, b in ends], pen))
         if bits & tables.BOXED:
