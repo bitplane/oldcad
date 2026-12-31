@@ -14,7 +14,7 @@ from oldcad.gem import document as raw
 from oldcad.gem import tables
 from oldcad.gem.convert import ARROW, PAGE, ROUND, SQUARE, Figure, convert
 from oldcad.gem.document import Document, Record
-from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Pen, Reference, Text
+from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Reference, Text
 from oldcad.simplify import Limits, simplify
 
 MOST_POINTS = 128  # in one line, which is what GEM can take
@@ -25,6 +25,7 @@ NEAR = 3  # units that a thing can be off and still be in line with another
 MARGIN = 0.95  # how much of the page a drawing takes up, at most
 VERSION = 226
 WIDE = 10  # units for each dot of a pen
+ROOM = 1.15  # for how much wider letters can be than they are here
 LETTER = 0.6  # sizes, for how wide a letter usually is
 # What there is before the first figure, as Easy-Draw writes it.
 START = (
@@ -50,6 +51,14 @@ START = (
 # The settings of the page: the number of figures is the third, of texts the fourth, and then the kind of page.
 FIGURES, TEXTS, PAPER = 2, 3, 4
 SETTINGS = (raw.PAGE, VERSION, 0, 0, 0, 0, 1, 0, 0, 7, 1, 1, 0, 228, 0, 0, 1, 1, 1, 0, 1, 1, *[-21846, 21845] * 8)
+# The settings that each kind of call needs, in the order that Easy-Draw writes them.
+ORDER = {
+    "area": (raw.MODE, raw.INTERIOR, raw.STYLE, raw.USER_PATTERN, raw.AREA_COLOUR, raw.EDGE),
+    "line": (raw.LINE_TYPE, raw.LINE_WIDTH, raw.ENDS, raw.LINE_COLOUR),
+    "text": (raw.TEXT_COLOUR, raw.MODE, raw.FONT, raw.POINTS, raw.EFFECTS),
+    "": (),
+}
+_LINES_AROUND = raw.ARC, raw.ELLIPSE_ARC, raw.ROUNDED
 _STYLES = {dots: number for number, dots in reversed(tables.DOTS.items())}
 _LINES = {tables.dashes(mask): number for number, mask in tables.LINES.items()}
 
@@ -68,9 +77,8 @@ def keeps(thing):
 
 def _fills():
     """Every pattern, on white and with nothing behind it."""
-    for back in (tables.WHITE, None):
-        colour = back and Fill().colour
-        yield from (tables.fill(*style, Fill().colour, colour) for style in tables.DOTS)
+    for back in (Colour(0, tables.WHITE), None):
+        yield from (tables.fill(*style, Colour(1, tables.BLACK), back) for style in tables.DOTS)
 
 
 LIMITS = Limits(
@@ -349,13 +357,19 @@ class _Builder:
         else:
             self.count += 1
             self.texts += item.kind == "text"
-        for call, record in source.settings.items():
-            self.set(call, *record.values, points=record.points)
+        wanted = dict(source.settings)
         for record in records:
-            self.records.append(record)
             if record.call in raw.SETTINGS:
-                self.settings[record.call] = record
+                wanted[record.call] = record
+                continue
+            # Easy-Draw forgets how an area is filled if the settings of its line come before it.
+            for call in ORDER[_drawn_with(record)]:
+                if call in wanted:
+                    self.set(call, *wanted[call].values, points=wanted[call].points)
+            self.records.append(record)
             self.images |= record.call == raw.ESCAPE and record.sub == raw.IMAGE
+            if record.extra == raw.NO_LINE:
+                self.settings.pop(raw.LINE_TYPE, None)
         return 1
 
     # From shapes to figures.
@@ -470,7 +484,10 @@ class _Builder:
             return 1
         if figure.shadow:
             self.extra(raw.SHADOW)
-            self.colour_area(replace(figure.shadow, dots=(), cover=1))
+            self.set(raw.MODE, 1)
+            self.set(raw.INTERIOR, tables.FULL)
+            self.set(raw.STYLE, 1)
+            self.set(raw.AREA_COLOUR, self.number(figure.shadow.colour))
             self.inside(replace(figure, points=self.shifted(figure)))
         if figure.kind == "wedge":
             self.extra(raw.SLICE, 0)
@@ -491,6 +508,7 @@ class _Builder:
             self.around(figure)
         else:
             self.extra(raw.NO_LINE)
+            self.settings.pop(raw.LINE_TYPE, None)  # as the next one has no line either if this isn't there again
         self.extra(raw.FIGURE_END)
         if figure.shadow:
             self.extra(raw.SHADOW_END)
@@ -591,7 +609,11 @@ class _Builder:
         point = self.paper.at(shape.position)
         length = self.paper.long(shape.length) if shape.length else 0
         usual = tables.width(text, font) * size * 25.4 / 72 * self.paper.steps[0]
-        line = point, text, length or _whole(usual), shape.letter_spacing > 0, (font, size, look, shape.pen.colour)
+        # Letters that don't fit are put on another line, or lost.
+        spaced = shape.letter_spacing > 0 and length > usual * ROOM
+        if not spaced and not usual / ROOM <= length <= usual * ROOM:
+            length = _whole(usual)
+        line = point, text, length, spaced, (font, size, look, shape.pen.colour)
         block = found[-1] if found and isinstance(found[-1], list) else None
         if block and block[0][4] == line[4] and abs(block[0][0][0] - point[0]) <= NEAR:
             step = tables.SIZES[size][1] * self.paper.steps[0] / tables.WHOLE_STEPS
@@ -634,7 +656,14 @@ class _Builder:
         (x, y), spaced = block[0][0], any(line[3] for line in block)
         wide = max(line[2] for line in block)
         high = down + len(block) * step
-        self.extra(raw.BLOCK, int(spaced), x, _whole(y - down), min(wide + (0 if spaced else 20), 32767), _whole(high))
+        self.extra(
+            raw.BLOCK,
+            int(spaced),
+            x,
+            _whole(y - down),
+            min(wide if spaced else _whole(wide * ROOM * 1.2), 32767),
+            _whole(high),
+        )
         for number, (point, text, length, *_) in enumerate(block):
             if number:
                 self.extra(raw.NEW_LINE, -32768)
@@ -647,6 +676,15 @@ def _whole_turn(edge):
     if isinstance(edge, (Arc, Ellipse)):
         return abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
     return edge.closed
+
+
+def _drawn_with(record):
+    """Which settings a call uses."""
+    if record.extra == raw.BLOCK or record.call == raw.TEXT or record.call == raw.SHAPE and record.sub == raw.SPACED:
+        return "text"
+    if record.call == raw.LINE or record.call == raw.SHAPE and record.sub in _LINES_AROUND:
+        return "line"
+    return "area" if record.call in (raw.AREA, raw.SHAPE) else ""
 
 
 def _reach(record):
