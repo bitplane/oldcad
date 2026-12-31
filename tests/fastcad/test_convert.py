@@ -1,5 +1,6 @@
 """What's in FastCAD's files, against what was typed into it and what it wrote to other formats."""
 
+import itertools
 import math
 from pathlib import Path
 
@@ -62,7 +63,7 @@ def test_curves_go_where_the_program_says(name):
     assert len(points) > 5
 
     def away(point):
-        return min(_to_line(point, a, b) for a, b in zip(ours, ours[1:], strict=False))
+        return min(_to_line(point, a, b) for a, b in itertools.pairwise(ours))
 
     # Its own points are on the curve, and the lines between them cut the corners a little.
     assert max(map(away, points)) < 0.02

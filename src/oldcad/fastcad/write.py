@@ -569,9 +569,10 @@ class _Writer:
         dashes += [0] * (len(dashes) % 2)
         for known in self.styles:
             others = strokes.in_turn(known)
-            if bool(known.flags & raw.ON_PAPER) == pen.on_paper and len(others) == len(dashes):
-                if all(math.isclose(a, b, rel_tol=CLOSE, abs_tol=1e-9) for a, b in zip(others, dashes, strict=True)):
-                    return known.number
+            if bool(known.flags & raw.ON_PAPER) != pen.on_paper or len(others) != len(dashes):
+                continue
+            if all(math.isclose(a, b, rel_tol=CLOSE, abs_tol=1e-9) for a, b in zip(others, dashes, strict=True)):
+                return known.number
         flags, whole = raw.DRAWN_FIRST | (raw.ON_PAPER if pen.on_paper else 0), sum(dashes)
         return self.add_style("", whole, flags, tuple(length / whole for length in dashes))
 

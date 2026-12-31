@@ -11,6 +11,7 @@ from oldcad.shapes import Arc, Bezier, BSpline, Line
 
 MOST_DASHES = 20000  # in one object
 MOST_LINES = 50000  # in one hatch
+MOST_NEAR = 500  # parts of an outline to look through for the next one
 MOST_WORK = 5000000  # sides to look at, for all of the lines in one
 FINE = 5000  # how many times smaller than a curve the errors of the lines that stand for it are
 
@@ -256,7 +257,10 @@ def is_closed(shape):
 def loops(shapes):
     """Lists of the shapes that make a closed line together, joined at the ends that are nearest to each other."""
     found, left = [[shape] for shape in shapes if is_closed(shape)], [shape for shape in shapes if not is_closed(shape)]
-    ends = {id(shape): (lambda points: (points[0], points[-1]))(curves.flatten(shape, math.inf)) for shape in left}
+    ends = {}
+    for shape in left:
+        points = curves.flatten(shape, math.inf)
+        ends[id(shape)] = points[0], points[-1]
     close = 1e-4 * size_of(shapes)
     while left:
         chain = [left.pop(0)]
@@ -264,7 +268,7 @@ def loops(shapes):
         while left and math.dist(first, last) > close:
             away, number, turn = min(
                 (math.dist(last, end), number, turn)
-                for number, shape in enumerate(left)
+                for number, shape in enumerate(left[:MOST_NEAR])
                 for turn, end in enumerate(ends[id(shape)])
             )
             if away > max(close, math.dist(first, last)):

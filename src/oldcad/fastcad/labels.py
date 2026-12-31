@@ -1,5 +1,6 @@
 """Draws dimensions and arrowheads as FastCAD does, since the file only has the points and the settings."""
 
+import itertools
 import math
 import struct
 from dataclasses import replace
@@ -152,9 +153,9 @@ def _outside(points, corners):
         return [points]
     edges = list(zip(corners, [*corners[1:], corners[0]], strict=True))
     found = []
-    for a, b in zip(points, points[1:], strict=False):
+    for a, b in itertools.pairwise(points):
         cuts = sorted({0, 1, *(place for part in geometry._inside(a, b, edges) for place in _places(a, b, part))})
-        for start, end in zip(cuts, cuts[1:], strict=False):
+        for start, end in itertools.pairwise(cuts):
             middle = tuple(p + (q - p) * (start + end) / 2 for p, q in zip(a, b, strict=True))
             if geometry._within(middle, edges):
                 continue
