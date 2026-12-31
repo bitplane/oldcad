@@ -57,3 +57,11 @@ separate from those above. Filed, machine restarted, called; each PNG is that sc
 | HATCH,1 | MC010024.XXX | HATCH-1.png | detail: square side 1; dittos at (-1.5,0) hatched 135 and (1.5,0) hatched 45 |
 | AUX,1 | MC010025.XXX | AUX-1.png | PV: triangle (-3,0) (-2,0) (-2,1.5); a second view SI (orthographic, line of sight the upright side, placed at (1,0)) holding one projection line through (-2,1.5) |
 | ORG,1 | MC010026.XXX | ORG-1.png | a second origin at about (-1,-1) turned 30 degrees; circle r 0.25 at (1,0) from it |
+
+## From the film
+
+| file | content |
+|---|---|
+| `film-gingerbread/MC010022.XXX` | GINGER,1: a gingerbread man, 4.00 x 4.50 inches, for a cookie cutter. Half keyed point by point, corners of radius 0.22, mirrored about a centre line; one detail (two circles, one red) placed five times; piping on the arms in colour 2; three dimensions |
+| `film-gingerbread/GINGER-1.png` | the program's screen after a restart and a call |
+| `film-gingerbread/DEMO00.XXX`, `DEMO11.XXX` | the directory files that go with it |

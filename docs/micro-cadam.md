@@ -230,8 +230,8 @@ CL gives dash-dot and a light weight; DASH gives dashes. TY stays in COLOR or ST
 `/CORNER/CHAMFER/` with `/TRIM ALL/TRIM #1/TRIM #2/NO TRIM/` and `/CONVEX/CONCAVE/PIGTAIL/`
 
 SELECT two elements. For a **corner**, key the radius and then INDICATE in the quarter to keep. Radius
-0 is a sharp corner. If you indicate before keying, the radius shown is used; `YN erase corner` takes
-it back. For a **chamfer**, give line 1, line 2, the length and the angle (45 is offered), then
+0 is a sharp corner. Key the radius each time: the prompt shows one, but indicating without keying can leave the
+corner sharp. `YN erase corner` takes the corner back. For a **chamfer**, give line 1, line 2, the length and the angle (45 is offered), then
 INDICATE.
 
 ### RL — relimit (trim, extend, break)
@@ -358,7 +358,7 @@ changed: INDICATE again to move the figure, YN erases it, /RETURN/ accepts it.
 | Word | Measures | SELECT |
 |---|---|---|
 | HZ | horizontal distance | two lines or points |
-| VT | vertical distance | two lines or points (bottom, then top) |
+| VT | vertical distance | two points (bottom, then top). A line followed by a point is not accepted: key a point (PT) first where there is none, such as the top of a circle |
 | PR | aligned (parallel to a slope) | the line to run along, then the two points |
 | AN | angle | one line, then the other. The angle given may be the outside one (`315°0'0"`) |
 | RD | radius (`.750 R`) | a circle or arc |
@@ -479,7 +479,8 @@ and ERASE switch between, display and remove origins.
 The size is how much you see: a bigger number is further away (0.001 to 1000). Pressing SELECT
 and INDICATE together switches to WN in the middle of any operation, and again switches back.
 F3 redraws; Ctrl-Break stops a redraw. `Off window` messages mean the window is too small for
-what you are making: make the number larger.
+what you are making: make the number larger. A called drawing opens at window size 1, whatever
+size it was filed at, so set the window again if something is off the screen.
 
 ### FL — files
 
