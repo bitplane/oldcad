@@ -195,3 +195,10 @@ def test_text_is_made_to_fit():
         words, line = Text((0, 0), text, "", 10, 10, length=50), Line([(-10, -5), (90, -5)], PEN)
         image, _ = raster.draw(drawing(words, line), (424, 100))
         assert ink(image.crop((0, 0, 424, 50)))[2] <= (3 + 10 + 50) * 4 + 1
+
+
+def test_something_flat_from_the_side():
+    """The way that it's turned counts, though nothing in it has any height."""
+    turn = Place(y=(0, 0.5, 0.5), z=(0, -0.5, 0.5))
+    found = raster.frame(drawing(Line([(0, 0), (10, 0), (10, 10)], Pen()), views={1: View(turn=turn)}))
+    assert found.solid

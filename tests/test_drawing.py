@@ -3,7 +3,7 @@
 import pytest
 
 from oldcad import drawing as model
-from oldcad.drawing import Drawing, Layer, Object
+from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.errors import FormatError
 from oldcad.shapes import BY_SYMBOL, Colour, Line, Pen, Place, Reference
 
@@ -83,3 +83,12 @@ def test_notes_are_counted():
     for error in (0.1, 0.25, 0.2):
         drawing.note("A curve became lines", error)
     assert [str(note) for note in drawing.notes] == ["A curve became lines (3 times), up to 0.25 away"]
+
+
+def test_two_windows_on_the_same_objects():
+    views = {1: View("model", open=False), 2: View("sheet"), 3: View("a", same_as=1), 4: View("b", same_as=1)}
+    part = Object(1, "part", children=[line(2)], view=1)
+    drawing = Drawing("", [part, line(3, view=2)], views=views)
+    assert [(found.object.id, found.view) for found in drawing.walk()] == [(3, 2), (2, 3), (2, 4)]
+    views[4].open = False
+    assert [(found.object.id, found.view) for found in drawing.walk()] == [(3, 2), (2, 3)]

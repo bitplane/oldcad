@@ -54,7 +54,8 @@ class Frame:
 def frame(drawing):
     """A good way to show a drawing: its sheet if it has one, or everything in it."""
     seen = list(drawing.walk())
-    solid = any(map(has_depth, seen))
+    tilted = any(view.open and view.turn and not view.turn.flat for view in drawing.views.values())
+    solid = tilted or any(map(has_depth, seen))
     turn = way_to_face(drawing, seen) if solid else None
     if drawing.sheet and not solid:
         return Frame((0, 0, *drawing.millimetres))
