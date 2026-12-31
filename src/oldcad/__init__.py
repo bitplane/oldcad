@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from oldcad import allycad, draftchoice, felixcad, minicad, powercadd, tigercad, xcad
+from oldcad import allycad, draftchoice, felixcad, microcadam, minicad, powercadd, tigercad, xcad
 from oldcad.errors import FormatError
 
-FORMATS = (xcad, draftchoice, minicad, powercadd, allycad, felixcad, tigercad)
+FORMATS = (xcad, draftchoice, minicad, powercadd, allycad, felixcad, tigercad, microcadam)
 # Each of these belongs to many programs, whose files have nothing else in common.
 SHARED_EXTENSIONS = (".cad", ".drw", ".dwg")
 
