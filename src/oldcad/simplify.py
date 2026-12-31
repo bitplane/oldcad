@@ -202,7 +202,9 @@ class _Simplifier:
             if number not in kept and max(self.old.layers) > last:
                 continue
             if len(self.new.layers) >= limits.layers:
-                self.note(f"{limits.program} only has {limits.layers} layers, so some were put together")
+                self.note(
+                    f"{limits.program} only has {limits.layers} layer{'s' * (limits.layers > 1)}, so some were put together"
+                )
                 self.numbers[number, None] = last
                 continue
             free = next(place for place in range(first, last + 1) if place not in self.new.layers)
