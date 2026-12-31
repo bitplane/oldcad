@@ -7,6 +7,7 @@ sheet with the program's usual settings, and pens and line types that are set to
 import itertools
 import math
 import struct
+from collections import Counter
 from dataclasses import dataclass, field, replace
 
 from oldcad import curves
@@ -19,8 +20,10 @@ from oldcad.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, convert
 from oldcad.technobox.document import Document, Record, Row
 
 FURTHEST = 1e9  # millimetres
+DRAWING = 1  # what a file starts with, where a library has a 2
 PENS, LINE_TYPES = 8, 6  # that the program lets you pick
 MOST_DASHES = 14  # dashes and gaps in a line type
+THIN, THICKEST_THIN = 35, 50  # 1/100 mm, for a line without a width
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
 LEAN = math.radians(tables.UPRIGHT - tables.ITALIC)
 SHEETS = (297, 210), (420, 297), (594, 420), (841, 594), (1189, 841)
@@ -60,12 +63,14 @@ def write(original):
     same = {item.id for item in original.objects if were.get(item.id) == item} if original.unit == "mm" else set()
     plain = replace(original, objects=[_plain(item) for item in original.objects])
     plain.symbols = [_plain(item) for item in original.symbols]
-    plain = at_real_size(plain)
-    new = simplify(plain, LIMITS, same=same)
+    real = at_real_size(plain)
+    new = simplify(real, LIMITS, same=same)
     for note in new.notes:
         if note.text == "A copy of a symbol became loose shapes":
             note.text = "A copy of a symbol has shapes of its own"
-    return _Writer(original, new, source, same).run(), new.notes
+    # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
+    on_sheet = bool(original.sheet and original.views) and real is plain
+    return _Writer(original, new, source, same, on_sheet).run(), new.notes
 
 
 def _plain(item):
@@ -139,8 +144,9 @@ class _Slots:
 
 
 class _Writer:
-    def __init__(self, original, new, source, same):
+    def __init__(self, original, new, source, same, on_sheet):
         self.original, self.new, self.source, self.same = original, new, source, same
+        self.on_sheet = on_sheet
         self.document = replace(source) if source else _new_document()
         self.fonts = [replace(font) for font in self.document.fonts]
         self.known = {}  # what's in the original, by number
@@ -155,12 +161,14 @@ class _Writer:
         self.types.settings[0] = ()
         self.types.kept.add(0)
         self.looks = {}
+        self.visible = (0, 0, 0) if sum(original.paper) > 382 else (255, 255, 255)
         self.number = 0
 
     def run(self):
         for item in self.new.objects:
             if item.id in self.same:
                 self.keep(item.source)
+        self.choose_pens()
         records = []
         for item in self.new.objects:
             records += [item.source] if item.id in self.same else self.object(item)
@@ -203,7 +211,14 @@ class _Writer:
             # There always has to be one for new things to go on, and it can't be hidden.
             row = next((row for row in rows if row.flags & raw.VISIBLE), rows[0])
             row.flags = raw.VISIBLE | raw.ACTIVE
-        return rows
+        # A record finds its layer by counting, so those that aren't there have to be rows as well.
+        rows = {row.number: row for row in rows}
+        old = dict(enumerate(self.document.layers))
+        empty = Row(raw.GONE, 0, bytes(raw.LAYER - 4))
+        return [
+            rows.get(number) or (old[number] if number in old and old[number].number == raw.GONE else empty)
+            for number in range(max(max(rows) + 1, len(old)))
+        ]
 
     def font(self, name):
         """What a text says for a font, given its name."""
@@ -216,7 +231,7 @@ class _Writer:
             number = next(number for number in itertools.count() if number not in known.values())
             family = tables.FONTS.get(name.lower(), tables.SWISS)
             face = name.encode("cp1252", "replace")[:31].ljust(32, b"\0")
-            data = struct.pack("<5h8B", 0, 0, 0, 0, 400, 0, 0, 0, 0, 3, 2, 1, family) + face
+            data = struct.pack("<5h8B", *tables.LETTER_SIZE, 0, 0, 400, 0, 0, 0, 0, 3, 2, 1, family) + face
             self.fonts.append(Row(number, raw.VISIBLE | raw.ACTIVE, data))
             return number + 1
         return known[name.lower()] + 1
@@ -250,10 +265,8 @@ class _Writer:
         """The scale and the left, bottom, width and height of the sheet in real millimetres, or None if it's the same."""
         original, old = self.original, self.document
         scales = [layer.scale for layer in original.layers.values() if layer.scale]
-        views = [view for view in original.views.values() if view.same_as is None]
-        flat = original.sheet and len(views) <= 1 and not any(view.turn or view.size for view in views)
-        if flat:
-            view = views[0] if views else None
+        if original.sheet and not self.on_sheet:
+            view = next(iter(original.views.values()), None)
             smaller = view.scale if view else scales[0] if scales else 1
             size = tuple(length * smaller for length in original.millimetres)
             unit = UNITS.get(view.unit or original.unit, 1) if view else 1
@@ -273,7 +286,7 @@ class _Writer:
         return self.fitted(scales[0] if scales else None)
 
     def fitted(self, smaller):
-        """A sheet that everything fits on, for a drawing that doesn't have one."""
+        """A sheet that everything fits on, with it in the middle, for a drawing that doesn't have one."""
         box = _Box()
         for record in self.document.records:
             box.join(record.box)
@@ -285,8 +298,6 @@ class _Writer:
             for sides in SHEETS:
                 wide, high = (length * scale for length in (sides if across >= up else sides[::-1]))
                 if across <= USED * wide and up <= USED * high:
-                    if left >= 0 and bottom >= 0 and right <= wide and top <= high:
-                        return 1 / scale, 0, 0, wide, high
                     return 1 / scale, (left + right - wide) / 2, (bottom + top - high) / 2, wide, high
         scale = smaller or SCALES[-1]
         wide, high = (max(length / USED, scale) for length in (across, up))
@@ -439,37 +450,63 @@ class _Writer:
 
     # Pens.
 
-    def look(self, pen, item, layer):
-        """The pen and the line type for something, as they are in its record."""
+    def wanted(self, pen, item, layer):
+        """The colour and width of a pen, where one that only has to be thin has no width."""
         colour = pen.colour
         if colour.by == "symbol":
             original = self.known.get(item.id)
             copies = [shape for shape in original.shapes if isinstance(shape, Reference)] if original else []
             colour = copies[0].colour if copies else Colour(by="layer")
-        rgb = self.new.rgb(colour, layer) or self.new.rgb(self.new.layers[layer].colour) or (0, 0, 0)
-        width = min(65535, max(1, round(pen.width * 100))) if pen.width else 0
+        layer = self.new.layers.get(layer)
+        rgb = self.new.rgb(colour if not colour.by or not layer else layer.colour) or self.visible
+        width = pen.width * 100 or (pen.weight * DOT * 100 if pen.weight > 1 else 0)
+        return tuple(rgb), min(65535, max(1, round(width))) if width else 0
+
+    def look(self, pen, item, layer):
+        """The pen and the line type for something, as they are in its record."""
         dashes = tuple(min(65535, max(1, round(length * 100))) for length in pen.dashes)
-        key = tuple(rgb), width, pen.weight, dashes
+        key = self.wanted(pen, item, layer), dashes
         if key not in self.looks:
-            self.looks[key] = self.pen(*key[:3]) + 1 << 3 | self.line_type(dashes) + 1
+            self.looks[key] = self.pen(*key[0]) + 1 << 3 | self.line_type(dashes) + 1
         return self.looks[key]
 
-    def pen(self, rgb, width, weight):
-        pens = self.pens
-        wanted = width or round(weight * DOT * 100)
-        place = pens.exact((rgb, wanted))
-        if place is None and not width and weight <= 1:
-            # It only has to be thin.
-            place = next((place for place, (other, _) in enumerate(pens.settings) if other == rgb), None)
-            pens.kept |= {place} - {None}
-        if place is None:
-            place = pens.claim((rgb, wanted))
+    def choose_pens(self):
+        """Give the pens that aren't in use to what the drawing has the most of, and to every colour before every width."""
+        counts = Counter()
+        left = [item for item in self.new.objects if item.id not in self.same]
+        while left:
+            item = left.pop()
+            left += item.children
+            for shape in item.shapes:
+                if not isinstance(shape, Marker):
+                    layer = item.layer if shape.layer is None else shape.layer
+                    many = len(shape.lines) if isinstance(shape, Lines) else 1
+                    counts[self.wanted(shape.pen, item, layer)] += many
+        found = [look for look, _ in counts.most_common()]
+        missing = [look for look in found if self.fitting(*look) is None]
+        first = {}
+        for look in missing:
+            first.setdefault(look[0], look)
+        for rgb, width in [*first.values(), *missing]:
+            if self.fitting(rgb, width) is None:
+                self.pens.claim((rgb, width or THIN))
+
+    def fitting(self, rgb, width):
+        """The place of a pen that's just right, which is then in use, or None."""
+        for place, (other, thick) in enumerate(self.pens.settings):
+            if other == rgb and (thick == width or not width and thick <= THICKEST_THIN):
+                self.pens.kept.add(place)
+                return place
+        return None
+
+    def pen(self, rgb, width):
+        place = self.fitting(rgb, width)
         if place is None:
             self.new.note(f"A line has the nearest pen, as there are only {PENS}")
 
             def apart(place):
-                other, thick = pens.settings[place]
-                return sum((a - b) ** 2 for a, b in zip(other, rgb, strict=True)), abs(thick - wanted)
+                other, thick = self.pens.settings[place]
+                return sum((a - b) ** 2 for a, b in zip(other, rgb, strict=True)), abs(thick - (width or THIN))
 
             place = min(range(PENS), key=apart)
         return place
@@ -518,7 +555,8 @@ def _round_box(centre, radii, angle, start, end):
 def _new_document():
     """An empty drawing with the program's usual settings."""
     head = bytearray(raw.HEAD)
-    struct.pack_into("<d", head, raw.SCALE, 1)
+    struct.pack_into("<H", head, 0, DRAWING)
+    struct.pack_into("<Hd", head, raw.VERSION, raw.VERSIONS[0], 1)
     struct.pack_into("<4d", head, raw.SHEET, 0, 0, *SHEETS[0])
     for number, pattern in enumerate(tables.PATTERNS):
         struct.pack_into(f"<{len(pattern)}H", head, raw.PATTERNS + 2 * raw.PATTERN * number, *pattern)

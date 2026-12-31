@@ -15,6 +15,7 @@ from oldcad.errors import FormatError
 
 HEAD = 1102  # bytes before the tables
 SIZE = 4  # where it says how many bytes there are before the records
+VERSION, VERSIONS = 12, range(4000, 5000)  # 4000 or 4010. The program won't open anything without it
 SCALE = 14  # how many times larger things are on paper
 SHEET = 22  # its left, bottom, width and height, as they'd be without the scale
 PATTERNS = 86
@@ -249,10 +250,11 @@ def accepts(data):
         return False
     fonts, numbers, switches, variables, words, layers = _counts(data)
     tables = fonts * FONT + numbers * NUMBER + switches * SWITCH + variables * VARIABLE + words * WORDS + layers * LAYER
-    (scale,) = struct.unpack_from("<d", data, SCALE)
+    version, scale = struct.unpack_from("<Hd", data, VERSION)
     *corner, width, height = struct.unpack_from("<4d", data, SHEET)
     return (
         _size(data) == HEAD + tables + PREVIEW
+        and version in VERSIONS
         and layers > 0
         and 0 < scale < FURTHEST
         and all(0 < length < FURTHEST for length in (width, height))

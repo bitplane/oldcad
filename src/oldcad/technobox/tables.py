@@ -85,6 +85,7 @@ SWITCHES = (
 # fmt: on
 # Fonts that come with Windows, and what kind each is.
 SWISS, ROMAN, MODERN = 0x22, 0x12, 0x31
+LETTER_SIZE = 112, 44  # the height and width that it always gives a font, which don't matter
 FONTS = {"arial": SWISS, "times new roman": ROMAN, "courier new": MODERN}
 
 
