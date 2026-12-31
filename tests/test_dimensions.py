@@ -49,6 +49,8 @@ OTHERS = {
     "dim-set.tcw": "every setting was changed, and one is a factor that the length is multiplied by",
     "dim-slope-fixed-20deg.drg": "the file says 19.9 degrees, and the text is for 20",
     "dim-style-manual-75,020": "75 was typed by hand",
+    "dimfix.fcw": "12.5 was typed by hand",
+    "dimfixstr.fcw": "12.5 was typed by hand",
     "dimension-styles-97.dc": PREFIX,
     "dimension-styles.dc2": PREFIX,
     "dimension-styles.dc3": PREFIX,

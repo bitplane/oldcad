@@ -11,6 +11,7 @@ from dataclasses import replace
 from oldcad import curves, drawing
 from oldcad.caddraw import dimensions, tables
 from oldcad.caddraw import document as raw
+from oldcad.malzkassner.convert import spline  # which has the same authors, and draws them the same way
 from oldcad.shapes import (
     BY_LAYER,
     Arc,
@@ -337,42 +338,6 @@ def _spline(record, look):
     if len(points) < 3:
         return [Line(record.points, look.pen)]
     return [Bezier(spline(points), look.pen, degree=4)]
-
-
-def spline(points):
-    """The curve that the program draws through points, as Bézier curves with five points each.
-
-    Through any three points in a row there's a curve of two cubics, which is straight at its ends. Between two
-    points the program goes bit by bit from the curve round the first of them to the one round the second.
-    """
-    lengths = [math.dist(a, b) for a, b in itertools.pairwise(points)]
-    slopes = [None]  # how fast the curve round each point goes through it
-    for (a, b, c), before, after in zip(zip(points, points[1:], points[2:], strict=False), lengths, lengths[1:],
-                                        strict=False):  # fmt: skip
-        whole = before + after
-        slopes.append(tuple(((q - p) / before * after + (r - q) / after * before) / whole
-                            for p, q, r in zip(a, b, c, strict=True)))  # fmt: skip
-    found = [points[0]]
-    for place, (a, b) in enumerate(itertools.pairwise(points)):
-        third, halves = lengths[place] / 3, []
-        if place:
-            leave = tuple(p + slope * third for p, slope in zip(a, slopes[place], strict=True))
-            halves.append((a, leave, _middle(leave, b), b))
-        if place < len(points) - 2:
-            arrive = tuple(p - slope * third for p, slope in zip(b, slopes[place + 1], strict=True))
-            halves.append((a, _middle(a, arrive), arrive, b))
-        first, last = halves[0], halves[-1]
-        # One curve fades into the other, which makes a curve that has one more point.
-        for step in range(1, 4):
-            found.append(
-                tuple((p * step + q * (4 - step)) / 4 for p, q in zip(last[step - 1], first[step], strict=True))
-            )
-        found.append(b)
-    return found
-
-
-def _middle(a, b):
-    return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
 
 
 def _outline(record, look):

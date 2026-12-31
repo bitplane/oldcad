@@ -17,6 +17,7 @@ from oldcad.caddraw.convert import KINDS, PROGRAM, convert
 from oldcad.caddraw.document import Document, Record, Symbol
 from oldcad.dxf import dimensions as measures
 from oldcad.errors import FormatError
+from oldcad.malzkassner.convert import spline
 from oldcad.shapes import (
     Arc,
     Area,
@@ -47,6 +48,7 @@ THINNEST, THICKEST = 0.1, 0.35  # that one with dashes can be, to get those righ
 ROUGHLY = 0.1  # how wrong a dash or a gap can be, for all of them being 1 long
 MOST_DASHES = 20000  # that one line is cut up into
 NUMBER = 1 << 16
+FINE = 2000  # times smaller than a spline that its distance can be from the lines in its place, in an outline
 DECIMALS = 2  # in what a dimension says
 CLOSE = 1e-6
 GROUP_AT = 64  # in a record
@@ -409,6 +411,8 @@ class _Writer:
             if isinstance(shape, Outline) and not shape.closed:
                 return self.shape(_chain(shape), layer)
             return [self.closed([edge], layer, shape.pen, tables.OUTLINE)]
+        if isinstance(shape, Bezier) and shape.degree == 4:
+            return [self.record(raw.SPLINE, [at(point) for point in _through(shape)], layer, shape.pen)]
         if isinstance(shape, Bezier):
             points = [at(point) for point in _cubic(shape)]
             step = 3 * (MOST // EACH)
@@ -694,6 +698,18 @@ def _pattern(fill):
     return None
 
 
+def _through(curve):
+    """The points that a curve goes through, if it's a spline like the program's own."""
+    points = [point[:2] for point in curve.points[::4]]
+    if len(points) < 3 or len(points) * EACH > MOST or len(curve.points) != 4 * len(points) - 3:
+        return None
+    if any(a == b for a, b in itertools.pairwise(points)):
+        return None
+    size = max(math.dist(points[0], point) for point in points)
+    same = all(math.dist(a[:2], b) <= CLOSE * size for a, b in zip(curve.points, spline(points), strict=True))
+    return points if same else None
+
+
 def _keeps(thing):
     """Whether something can stay as it is: a dimension that was checked before, or a line or an edge."""
     if isinstance(thing, Dimension):
@@ -701,6 +717,8 @@ def _keeps(thing):
     if isinstance(thing, Outline):
         known = all(isinstance(part, (Arc, Ellipse, Line)) or _keeps(part) for part in thing.parts)
         return bool(thing.parts) and known and _cost(thing) <= MOST
+    if isinstance(thing, Bezier) and thing.degree == 4:
+        return _through(thing) is not None
     if isinstance(thing, Bezier):
         return thing.degree in (2, 3) and (len(thing.points) - 1) % thing.degree == 0 and len(thing.points) > 1
     if isinstance(thing, Lines):
@@ -775,6 +793,9 @@ def _steps(edge):
     for part in edge.parts if isinstance(edge, Outline) else [edge]:
         if isinstance(part, Outline):
             inner = _steps(part)
+        elif isinstance(part, Bezier) and part.degree == 4:
+            size = max(math.dist(part.points[0], point) for point in part.points)
+            inner = [[point] for point in curves.flatten(part, size / FINE)]
         elif isinstance(part, (Bezier, Arc, Ellipse)):
             points = _cubic(part) if isinstance(part, Bezier) else _bent(part)
             inner = [points[:1], *(points[start : start + 3] for start in range(1, len(points), 3))]

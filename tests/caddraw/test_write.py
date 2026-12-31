@@ -12,6 +12,7 @@ from oldcad.caddraw import document as raw
 from oldcad.caddraw import tables
 from oldcad.caddraw.document import Document
 from oldcad.errors import FormatError
+from oldcad.malzkassner.convert import spline
 from oldcad.shapes import (
     Arc,
     Area,
@@ -100,7 +101,20 @@ def test_a_new_file_looks_the_same(path):
 
 @pytest.mark.parametrize(
     "name",
-    ["corners", "circles", "ellipses", "hole", "nested", "mixout", "widths", "styles", "fills", "modes", "hatch"],
+    [
+        "corners",
+        "circles",
+        "ellipses",
+        "hole",
+        "nested",
+        "mixout",
+        "widths",
+        "styles",
+        "fills",
+        "modes",
+        "hatch",
+        "spline",
+    ],
 )
 def test_a_new_file_has_the_same_records(name):
     """What was read is written from the shapes alone, and compared with what the program saved."""
@@ -120,7 +134,8 @@ def test_a_new_file_has_the_same_records(name):
         assert one.kind == old.get(other.kind, other.kind)
         assert one.points == [near(point, abs=1e-6) for point in other.points] or one.kind == raw.CIRCLE
         assert (one.numbers, one.fill, one.line, one.layer) == (other.numbers, other.fill, other.line, other.layer)
-        assert one.box == near(other.box, abs=1e-6)
+        # That of a spline goes round the curve in one and round its points in the other. The program doesn't mind.
+        assert one.box == near(other.box, abs=1e-6) or name == "spline"
         if other.fill == tables.FILLED:
             assert one.fill == other.fill  # and there's no line to compare
         elif other.style and name != "styles":
@@ -260,6 +275,14 @@ def test_an_area_with_a_hole_and_curves():
     middle = tuple(sum(values) / 2 for values in ((record.box[0], record.box[2]), (record.box[1], record.box[3])))
     ends = [math.dist(p, middle) for n, p in zip(record.numbers, record.points, strict=True) if n == raw.CURVE_END]
     assert ends == near([20] * 4 + [10] * 4, abs=1e-6)
+
+
+def test_an_area_with_a_spline_round_it():
+    curve = spline([(0, 0), (20, 30), (50, 0)])
+    after, _ = written(made(Area([Bezier(curve, PEN, degree=4)], Fill(RED), PEN)))
+    (record,) = after.records
+    assert (record.kind, record.fill) == (raw.OUTLINE, 2)
+    assert len(record.points) > 10
 
 
 def test_the_program_cannot_draw_many_points_at_once():
