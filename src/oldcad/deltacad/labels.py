@@ -6,7 +6,7 @@ The rules are from what the program exports for them. Everything here is in the 
 
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from oldcad.deltacad import tables
 from oldcad.shapes import Arc, Area, Fill, Line, Text
@@ -36,6 +36,25 @@ class Style:
 def plain(text):
     """The text of a dimension without the codes for fractions, which its program draws as they are in other texts."""
     return re.sub(r"\\\\FR\((.*?)\)", r"\1", text)
+
+
+def turned(style, points, turn, flipped):
+    """The points and the style of a dimension that's turned over from left to right if it's flipped, and then turned.
+
+    `turn` is a complex number, which has how much bigger it gets too.
+    """
+    size, angle = abs(turn), math.degrees(math.atan2(turn.imag, turn.real))
+    if abs(turn - 1) < 1e-9 and not flipped:
+        return points, style
+    kind, (start, end) = style.kind, style.angles
+    start, end = (angle - start, angle - end) if flipped else (angle + start, angle + end)
+    if kind == ANGLE and flipped:
+        # It goes anticlockwise from the first of its lines.
+        start, end, points = end, start, [points[1], points[0], points[2]]
+    kind = SLOPING if kind in (HORIZONTAL, VERTICAL) else kind
+    angles = start % 360, end % 360
+    more = {"points": tuple(points), "size": style.size * size, "width": style.width * size}
+    return points, replace(style, kind=kind, angles=angles, **more)
 
 
 def text_shape(position, text, font, size, pen, angle=0, **more):

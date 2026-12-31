@@ -2,9 +2,10 @@
 
 import itertools
 import math
+from dataclasses import replace
 
 from oldcad import drawing
-from oldcad.curves import flatten
+from oldcad.curves import flatten, moved
 from oldcad.deltacad import document as raw
 from oldcad.deltacad import labels, tables
 from oldcad.errors import FormatError
@@ -22,6 +23,7 @@ from oldcad.shapes import (
     Pen,
     Place,
     Reference,
+    Text,
 )
 
 KINDS = {
@@ -47,6 +49,7 @@ MIRRORED = 1
 ACROSS = {0: 0, 2: 0.5, 4: 1}
 TOP, MIDDLE, BASELINE, BOTTOM = 0, 8, 0x10, 0x18
 CENTRED, RIGHT, FULL, SEVERAL = 0x20, 0x40, 0x60, 0x80
+MOST_COPIED = 50000  # shapes, for the groups whose texts are the other way up
 IN_A_ROW = 8  # symbols of a library, side by side
 METRIC = {"mm": 25.4, "m": 0.0254}  # to an inch
 
@@ -95,6 +98,7 @@ def _library(library, tolerant):
         converter = _Converter(symbol.document, numbers, tolerant, new)
         name = f"{text_of(symbol.section)}: {text_of(symbol.name)}"
         inside = converter.objects(symbol.document.records)
+        converter.right_way_up(inside)
         new.problem = new.problem or converter.problem
         made = drawing.Object(next(numbers), "symbol", name=name, children=inside, source=symbol)
         new.symbols += [made, *converter.symbols]
@@ -131,6 +135,7 @@ class _Converter:
             self.size *= change
             self.inch *= change
         self.new = new or drawing.Drawing("DeltaCad 2.4", [], self.unit, paper=tables.WHITE, palette=tables.COLOURS)
+        self.above = {}  # how far the letters of a font go above their line, by its name
         self.layers = {}  # their numbers in the new drawing
         for number, name in document.layers:
             self.layer(number, text_of(name))
@@ -145,8 +150,14 @@ class _Converter:
                 number, name = self.groups[group.number]
                 inside = self.objects(group.records)
                 self.symbols.append(drawing.Object(number, "group", name=name, children=inside, source=group))
+        self.known = {symbol.id: symbol for symbol in self.symbols}
+        self.room = MOST_COPIED
+        self.written = {}  # which of them have texts and dimensions
+        for symbol in self.symbols:
+            self.right_way_up(symbol.children)
 
     def drawing(self, objects):
+        self.right_way_up(objects)
         self.new.objects = objects
         self.new.symbols = self.symbols
         return self.new
@@ -178,6 +189,58 @@ class _Converter:
                 raise
             self.problem = self.problem or str(error)
         return item
+
+    def right_way_up(self, objects):
+        """Draw what's in some of the groups, as their letters are never back to front and those of dimensions are level."""
+        for item in objects:
+            for shape in item.shapes:
+                if not isinstance(shape, Reference) or shape.target not in self.known:
+                    continue
+                odd = shape.place.mirrored, abs(shape.place.angle) > 1e-9
+                if not any(odd) or not any(a and b for a, b in zip(odd, self.letters(shape.target), strict=True)):
+                    continue
+                drawn = list(itertools.islice(self.placed(self.known[shape.target], shape.place), self.room + 1))
+                if len(drawn) <= self.room:
+                    self.room -= len(drawn)
+                    item.drawn, item.worked_out = drawn, True
+
+    def letters(self, number):
+        """Whether there are any texts in a group, and whether there are dimensions."""
+        if number not in self.written:
+            self.written[number] = False, False  # in case it's in itself
+            texts = dimensions = False
+            for shape in (shape for item in self.known[number].children for shape in item.shapes):
+                dimensions |= isinstance(shape, Dimension)
+                texts |= isinstance(shape, (Text, Dimension))
+                if isinstance(shape, Reference) and shape.target in self.known:
+                    inside = self.letters(shape.target)
+                    texts, dimensions = texts | inside[0], dimensions | inside[1]
+            self.written[number] = texts, dimensions
+        return self.written[number]
+
+    def placed(self, symbol, place, deep=0):
+        """Everything in a group, where it goes."""
+        for item in symbol.children if deep < drawing.DEEPEST else []:
+            [first] = item.shapes[:1] or [None]
+            if isinstance(first, Reference):
+                if first.target in self.known:
+                    yield from self.placed(self.known[first.target], first.place.inside(place), deep + 1)
+                continue
+            parts = [moved(shape, place, self.size) for shape in item.picture if not isinstance(first, Dimension)]
+            if isinstance(first, Dimension):
+                turn = -complex(*place.x[:2]) if place.mirrored else complex(*place.x[:2])
+                points, style = labels.turned(first.style, [place.point(p) for p in first.points], turn, place.mirrored)
+                parts = self.labelled(points, style, first.text, first.pen, abs(turn))
+            for part in parts:
+                if isinstance(part, Text) and part.mirrored:
+                    # It takes up the same room.
+                    align = {"left": "right", "right": "left"}.get(part.align, part.align)
+                    part = replace(part, angle=part.angle + math.pi, align=align, mirrored=False)
+                yield replace(part, layer=item.layer)
+
+    def labelled(self, points, style, text, pen, size=1):
+        """The lines and the text of a dimension that's this many times bigger."""
+        return labels.Drawer(self.settings, self.inch * size, self.above[style.font], pen).draw(points, style, text)
 
     def shapes(self, record):
         """What it is, and what's drawn for it if that isn't the same."""
@@ -221,7 +284,15 @@ class _Converter:
         pen = self.pen(record, math.dist(*ends))
         arrows = tuple("arrow" if record.subtype & bit else "" for bit in (FIRST_ARROW, LAST_ARROW))
         sizes = tuple(self.settings.arrow * self.inch if arrow else 0 for arrow in arrows)
-        return [Line(ends, pen, ends=arrows, end_sizes=sizes)], self.broken([ends], pen)
+        drawn = self.broken([ends], pen)
+        if any(arrows):
+            drawer = labels.Drawer(self.settings, self.inch, 0, pen)
+            drawer.line(*ends)
+            for tip, tail, arrow in zip(ends, ends[::-1], arrows, strict=True):
+                if arrow:
+                    drawer.head(tip, math.atan2(tip[1] - tail[1], tip[0] - tail[0]))
+            drawn = drawer.found
+        return [Line(ends, pen, ends=arrows, end_sizes=sizes)], drawn
 
     def broken(self, lines, pen):
         """What's drawn for lines with a break in the middle."""
@@ -263,7 +334,8 @@ class _Converter:
         if isinstance(edge, list):
             sides = [list(side) for side in itertools.pairwise([*edge, *edge[:1]])]
             return [Line(edge, pen, True)] if edge else [], self.broken(sides, pen)
-        edge.pen = Pen(pen.weight, colour=pen.colour) if pen.name else pen
+        # Only what has straight sides or is round can have dashes.
+        edge.pen = Pen(pen.weight, colour=pen.colour) if pen.name or kind == raw.SPLINE else pen
         return [edge], None
 
     def arc(self, record, centre):
@@ -361,7 +433,8 @@ class _Converter:
             raise FormatError("A text has no size")
         pen = Pen(round(abs(self.settings.thickness[tables.THIN]) / tables.DOT, 6) or 1, colour=self.colour(record))
         text = labels.plain(style.text)
-        drawn = labels.Drawer(self.settings, self.inch, above, pen).draw(points, style, text)
+        self.above[name] = above
+        drawn = self.labelled(points, style, text, pen)
         return [Dimension(labels.KINDS[record.pattern], points, text=text, pen=pen, style=style)], drawn
 
     def group(self, record):
@@ -412,6 +485,6 @@ def broken(ends, settings, inch):
     if not 0 < gap < length:
         return ends
     cos, sin = (ends[1][0] - x) / length, (ends[1][1] - y) / length
-    middle = length / 2
-    corners = (middle - gap / 2, 0), (middle, -high / 2), (middle, high / 2), (middle + gap / 2, 0)
+    middle, high = length / 2, 2 / 3 * high
+    corners = (middle - gap / 2, 0), (middle - gap / 6, -high), (middle + gap / 6, high), (middle + gap / 2, 0)
     return [ends[0], *((x + a * cos - b * sin, y + a * sin + b * cos) for a, b in corners), ends[1]]

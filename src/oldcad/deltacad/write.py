@@ -496,7 +496,7 @@ class _Writer:
         if shape.closed:
             return self.closed(points, layer, look)
         count = len(points) - 1
-        if count >= CORNERS and not any(shape.ends):
+        if count >= CORNERS and not any(shape.ends) and look["pattern"] == tables.SOLID:
             self.new.note("A line with many corners became a curve with straight sides")
             corners = [points[0]]
             for a, b in itertools.pairwise(points):
@@ -504,20 +504,24 @@ class _Writer:
             return self.curve(corners, layer, look)
         if count > 1:
             self.new.note("A line with corners became a line for each side")
-        made, sizes = [], self.settings.arrow * self.inch
+        made, size = [], self.settings.arrow * self.inch
+        # A line with the program's own arrowheads can't have dashes too.
+        whole = look["pattern"] == tables.SOLID
+        own = tuple(whole and end == "arrow" for end in shape.ends)
         for number, (a, b) in enumerate(itertools.pairwise(points)):
             start, end = self.places((a, b))
             if start == end and count > 1:
                 continue
-            arrows = shape.ends[0] == "arrow" and number == 0, shape.ends[1] == "arrow" and number == count - 1
-            made.append(self.side(start, end, layer, look, arrows))
-        for end, size in zip(shape.ends, shape.end_sizes, strict=True):
-            if end == "arrow" and abs((size or sizes) - sizes) > 0.02 * sizes:
-                self.new.note("The arrowheads are all the same size")
-        odd = tuple("" if end == "arrow" else end for end in shape.ends)
-        if any(odd):
+            made.append(self.side(start, end, layer, look, (own[0] and number == 0, own[1] and number == count - 1)))
+        if any(
+            mine and abs((length or size) - size) > 0.02 * size
+            for mine, length in zip(own, shape.end_sizes, strict=True)
+        ):
+            self.new.note("The arrowheads are all the same size")
+        rest = tuple("" if mine else end for mine, end in zip(own, shape.ends, strict=True))
+        if any(rest):
             pen = replace(shape.pen, dashes=(), name="")
-            for part in parts.line_ends(replace(shape, ends=odd, pen=pen), self.inch / INCH):
+            for part in parts.line_ends(replace(shape, ends=rest, pen=pen), self.inch / INCH):
                 made += self.area(part, layer)
         return made
 
@@ -533,7 +537,8 @@ class _Writer:
             way |= min(SLOPES - 1, SLOPES * low // high) << 2 | STEEP * (abs(up) > across)
         way |= FIRST_ARROW * arrows[0] | LAST_ARROW * arrows[1]
         box = start[0], max(start[1], end[1]), end[0], min(start[1], end[1])
-        return self.record(raw.LINE, layer, look["colour"], box, (), (), b"", look["pattern"], look["weight"], way)
+        pattern = {0: look["pattern"], 1: tables.ARROW, 2: tables.TWO_ARROWS}[sum(arrows)]
+        return self.record(raw.LINE, layer, look["colour"], box, (), (), b"", pattern, look["weight"], way)
 
     def closed(self, points, layer, look):
         places = self.places(points)
@@ -547,6 +552,9 @@ class _Writer:
 
     def curve(self, points, layer, look):
         places = self.places(points)
+        if look["pattern"] != tables.SOLID:
+            self.new.note("A curve lost its dashes")
+            look = {**look, "pattern": tables.SOLID}
         closed = CLOSED if places[0] == places[-1] else 0
         if len(set(places)) < 2:
             return []
@@ -660,6 +668,19 @@ class _Writer:
                 usual *= shape.length / (SQUEEZED * wide)
             gap = (shape.length - usual) / (longest - 1)
             wide = shape.length
+            if gap > 0 and len(lines) > 1:
+                # The program cuts these into more lines, however much room there is.
+                self.new.note("A text with several lines became several texts")
+                made = []
+                for place, line in enumerate(lines):
+                    down = place * shape.line_spacing * shape.height
+                    x, y = (
+                        shape.position[0] + down * math.sin(shape.angle),
+                        shape.position[1] - down * math.cos(shape.angle),
+                    )
+                    long = tables.width(line, bold) * size + gap * max(0, len(line) - 1)
+                    made += self.text(replace(shape, text=line, position=(x, y), length=long), layer)
+                return made
         em = self.fonts[number]
         step = (em.above - em.below + em.gap) / em.size * tables.FACE * size
         more = shape.line_spacing * shape.height - step if len(lines) > 1 else 0
@@ -669,7 +690,7 @@ class _Writer:
         anchor, justified = {"left": (0, 0), "centre": (2, CENTRED), "right": (4, RIGHT)}[shape.align]
         bits = anchor | justified | BASELINE | SEVERAL * (len(lines) > 1)
         tenths = round(math.degrees(shape.angle) * 10) % 3600
-        way = {0: 0, 900: 1, 1800: 2, 2700: 3}.get(tenths, 4)
+        way = tenths // 900 + 4 * bool(tenths % 900)  # it isn't drawn if this doesn't fit
         x, y = self.steps(*shape.position[:2])
         numbers = (
             len(letters),
@@ -698,32 +719,26 @@ class _Writer:
 
     def dimension(self, shape, layer):
         style, points = shape.style, [point[:2] for point in shape.points]
-        kind, (start, end) = style.kind, style.angles
         turn, flipped = _moved(style.points, points)
-        size = 1
         if turn:
-            size, angle = abs(turn), math.degrees(math.atan2(turn.imag, turn.real))
-            if abs(turn - 1) > CLOSE or flipped:
-                start, end = (angle - start, angle - end) if flipped else (angle + start, angle + end)
-                if kind == labels.ANGLE and flipped:
-                    # It goes anticlockwise from the first of its lines.
-                    start, end, points = end, start, [points[1], points[0], points[2]]
-                kind = labels.SLOPING if kind in (labels.HORIZONTAL, labels.VERTICAL) else kind
-        elif kind in (labels.SLOPING, labels.DIAMETER, labels.RADIUS):
+            points, style = labels.turned(style, points, turn, flipped)
+        elif style.kind in (labels.SLOPING, labels.DIAMETER, labels.RADIUS):
             start = math.degrees(math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0]))
-            end = start + 90 if kind == labels.SLOPING else end
+            style = replace(style, angles=(start, start + 90 if style.kind == labels.SLOPING else style.angles[1]))
         number, bold, _ = self.font(style.font, style.font.endswith("Italic"))
-        text, wide = style.text, style.width * size
+        text, wide = style.text, style.width
         if shape.text != labels.plain(text):
-            text, wide = shape.text, tables.width(shape.text, bold) * style.size * size
+            text, wide = shape.text, tables.width(shape.text, bold) * style.size
         letters = text.encode("cp1252", "replace") + b"\0"
         places = [value for place in self.places(points) for value in place]
-        points = max(1, round(style.size * size / self.inch * tables.POINT * 1000))
-        angles = (round(angle % 360 * raw.STEPS) for angle in (start, end))
+        points = max(1, round(style.size / self.inch * tables.POINT * 1000))
+        angles = (round(angle % 360 * raw.STEPS) for angle in style.angles)
         numbers = len(letters), number, *self.steps(wide), 1, *places, points, *angles
         box = _around(list(zip(places[::2], places[1::2], strict=True)))
         colour = self.colour(shape.pen.colour, layer)
-        return [self.record(raw.DIMENSION, layer, colour, box, numbers, (), letters, kind, style.flags, style.subtype)]
+        return [
+            self.record(raw.DIMENSION, layer, colour, box, numbers, (), letters, style.kind, style.flags, style.subtype)
+        ]
 
 
 def _moved(old, new):

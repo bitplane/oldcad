@@ -119,7 +119,7 @@ class Settings:
     # The dash and the gap of each line pattern: phantom, centre, hidden, cutting and stitch.
     styles: tuple = ((0.125, 0.0626), (0.125, 0.0625), (0.125, 0.03125), (0.25, 0.0625), (0.0625, 0.0625))
     gap: float = 0.1  # in a break line
-    zigzag: float = 0.25  # how wide the break is
+    zigzag: float = 0.25  # 3/4 of how wide the break is
     long: tuple = (0.25, 1.5)  # the least and the most that the long dashes of a line can be
     arrow: float = 0.1875  # how long an arrowhead is
     memory: int = 0

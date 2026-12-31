@@ -77,7 +77,7 @@ def test_a_line_goes_any_way():
     ],
 )
 def test_arrows_are_on_the_right_end(name, at):
-    line = only(f"fine/{name}")
+    [[line]] = [item.shapes for item in oldcad.read(DATA / "fine" / f"{name}.DC").objects]
     assert {point for point, end in zip(line.points, line.ends, strict=True) if end} == at
 
 
@@ -253,8 +253,8 @@ def furthest(lines, others):
 
 # What the export doesn't have, or has another way.
 CURVES = {"SPLINE", "SPLCLOSE", "fine/SPLINE-OPEN", "fine/SPLINE-CLOSED", "fine/EVERYTHING"}  # only go to each point
-PARTS = {"DIMLEAD", "fine/STYLE-BREAK"}  # there's no arrowhead or break
-ARROWS = {"fine/TEMPLATE-SIZE-A-LANDSCAPE", "fine/TEMPLATE-SIZE-D", "fine/POLYGON-FILLED"}  # are in triangles
+PARTS = "DIMLEAD", "fine/STYLE-BREAK", "fine/ARROW", "fine/STYLE-ARROW", "fine/STYLE-DOUBLE"  # no arrowhead or break
+TRIANGLES = {"fine/TEMPLATE-SIZE-A-LANDSCAPE", "fine/TEMPLATE-SIZE-D", "fine/POLYGON-FILLED"}
 
 
 @pytest.mark.parametrize("path", DRAWINGS, ids=name)
@@ -263,12 +263,13 @@ def test_it_has_what_the_export_has(path):
     theirs, others = strokes(oldcad.read(path.with_suffix(".DXF")))
     if name(path) not in CURVES:
         # It has 3 or 4 places in its numbers, and its arcs are lines from one point to the next here.
-        assert name(path) in PARTS or furthest(ours, theirs) < 0.012
-        assert name(path) in ARROWS or furthest(theirs, ours) < 0.012
+        assert name(path).startswith(PARTS) or furthest(ours, theirs) < 0.012
+        assert name(path) in TRIANGLES or furthest(theirs, ours) < 0.012
     assert sum(len(text.text.split("\n")) for text in texts) == len(others)
     # Fonts from Wine have lines that are too close in the export, but not on the screen.
+    # Its blocks turn the labels of dimensions, and the program doesn't.
     for one, other in zip(texts, others, strict=False):
-        if len(texts) == len(others):
+        if len(texts) == len(others) and name(path) != "GRPXFORM":
             assert one.angle % math.tau == near(other.angle % math.tau, abs=1e-3)
             side = {"left": 0, "centre": 0.5, "right": 1}[one.align] * one.length
             start = one.position[0] - side * math.cos(one.angle), one.position[1] - side * math.sin(one.angle)
