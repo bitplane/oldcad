@@ -293,7 +293,7 @@ class _Converter:
     def font(self, number):
         """The name of a font, and how far its letters go above and below and lines are apart, in sizes."""
         fonts = self.document.fonts
-        font = fonts[number] if number < len(fonts) else raw.Font(*tables.ARIAL, tables.PLAIN, 0, 0, 0, b"Arial")
+        font = fonts[number] if 0 <= number < len(fonts) else raw.Font(*tables.ARIAL, tables.PLAIN, 0, 0, 0, b"Arial")
         em, above, below, gap = font.size, font.above, font.below, font.gap
         if not (0.5 * em < above < 2 * em and -em < below <= 0 <= gap < em):
             # Some fonts have measures for another size. The program's DXF files use them, but its screen doesn't.

@@ -57,7 +57,7 @@ CORNERS = 16  # that an open line can have before it's put in one curve, and not
 SMOOTH = 2000  # how many times smaller than a curve the errors of its short lines are
 SQUEEZED = 0.8  # how much narrower a text can get by having its letters closer together
 LOOSE = 1.02  # how much wider or narrower one can be without that
-ROOM = 1.1  # how much more than its longest line a text gets, so that it isn't cut into more lines
+ROOM = 1.5  # how much more than its longest line a text gets, so that it isn't cut into more lines
 MARGIN = 0.02  # round a symbol in a library
 THINNEST = 0.001  # inches
 SLOPES = 8  # that the way of a line is counted in
@@ -692,7 +692,7 @@ class _Writer:
         ]
         colour = self.colour(shape.pen.colour, layer)
         box = _around(self.places(corners))
-        return [self.record(raw.TEXT, layer, colour, box, numbers, (), letters, way)]
+        return [self.record(raw.TEXT, layer, colour, box, numbers, (), letters, way, tables.THIN)]
 
     # Dimensions, which only come from the program itself.
 
