@@ -71,7 +71,7 @@ DEFAULTS = {
     raw.TEXT_BITS: (raw.WORD, 0),
     raw.ALIGN: (raw.WORD, 0),
     raw.FONT: (raw.STRING, b"Times New Roman"),
-    raw.MODE: (raw.WORD, 1),
+    raw.MODE: (raw.WORD, 0),
     raw.SLANT: (raw.REAL, 0.0),
 }
 DASHED = {

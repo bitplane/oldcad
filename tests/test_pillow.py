@@ -74,6 +74,7 @@ SAMPLES = {
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
     "tigercad": "tigercad",
+    "turbocad": "turbocad-4",
     "versacadmac": "versacad-mac",
     "xcad": "xcad",
 }

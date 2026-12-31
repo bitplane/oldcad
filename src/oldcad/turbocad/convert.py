@@ -66,6 +66,12 @@ def named(properties, key, default=None):
     return next((part[2] for part in properties if part[0] == key), default)
 
 
+def _meets(points):
+    """Whether a line ends where it starts. The last point can be a rounding away from it."""
+    size = max(abs(value) for point in points for value in point)
+    return math.dist(points[0], points[-1]) <= SMALL * size
+
+
 def flat(point):
     """A point with a height only if it's not on the paper."""
     if not all(math.isfinite(value) and abs(value) < 1e30 for value in point):
@@ -434,7 +440,7 @@ class _Converter:
         found = []
         for edge in edges:
             joined = closed and len(edge) > 2
-            points = edge[:-1] if joined and len(edge) > 3 and edge[0] == edge[-1] else edge
+            points = edge[:-1] if joined and len(edge) > 3 and _meets(edge) else edge
             found.append(Line(points * 2 if len(points) == 1 else points, pen, joined))
         return found
 
@@ -452,7 +458,7 @@ class _Converter:
             "open": not closed and all(isinstance(edge, list) for edge in edges),
         }
         loops = [
-            edge[:-1] if closed and isinstance(edge, list) and len(edge) > 3 and edge[0] == edge[-1] else edge
+            edge[:-1] if closed and isinstance(edge, list) and len(edge) > 3 and _meets(edge) else edge
             for edge in edges
         ]
         kind, value = self.patterns.get(name, (tables.WINDOWS, None))
@@ -587,7 +593,7 @@ class _Converter:
         elif kind != tables.B_SPLINE:
             return []
         elif closed:
-            loop = points[:-1] if points[0] == points[-1] else points
+            loop = points[:-1] if _meets(points) else points
             edge = BSpline([loop[-1], *loop, *loop[:2]], pen)
         else:
             before, after = (
