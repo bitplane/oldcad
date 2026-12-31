@@ -20,8 +20,9 @@ from oldcad.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, convert
 from oldcad.technobox.document import Document, Record, Row
 
 FURTHEST = 1e9  # millimetres
-DRAWING = 1  # what a file starts with, where a library has a 2
+DRAWING = 1  # what a file starts with, where a library has one more than its symbols
 PENS, LINE_TYPES = 8, 6  # that the program lets you pick
+SOLID = 6  # the place of another one after them, which always is
 MOST_DASHES = 14  # dashes and gaps in a line type
 THIN, THICKEST_THIN = 35, 50  # 1/100 mm, for a line without a width
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
@@ -158,11 +159,13 @@ class _Writer:
         colours = [tables.rgb(colour) for colour in self.document.colours[1 : PENS + 1]]
         self.pens = _Slots(list(zip(colours, self.document.widths, strict=False)))
         self.types = _Slots([tuple(pattern) if len(pattern) > 1 else () for pattern in self.document.patterns[:-1]])
-        self.types.settings[0] = ()
-        self.types.kept.add(0)
+        if not self.types.settings[0]:
+            self.types.kept.add(0)  # so that there's always one without dashes to pick
         self.looks = {}
         self.visible = (0, 0, 0) if sum(original.paper) > 382 else (255, 255, 255)
         self.number = 0
+        # The most symbols that a library has numbers for. A drawing doesn't number them.
+        self.symbols = max((record.options >> 8 for record in self.document.records), default=0)
 
     def run(self):
         for item in self.new.objects:
@@ -171,7 +174,10 @@ class _Writer:
         self.choose_pens()
         records = []
         for item in self.new.objects:
-            records += [item.source] if item.id in self.same else self.object(item)
+            made = [item.source] if item.id in self.same else self.object(item)
+            if item.id not in self.same:
+                self.give_options(item, made)
+            records += made
         document = self.document
         document.records = [record for record in records if record]
         document.fonts = self.fonts
@@ -190,6 +196,22 @@ class _Writer:
                 self.types.kept.add(record.line_type - 1)
         for member in record.members:
             self.keep(member)
+
+    def give_options(self, item, records):
+        """In a library, everything has the number of the symbol that it's in."""
+        original = self.known.get(item.id)
+        if original and isinstance(original.source, Record):
+            options = original.source.options
+        elif self.symbols > 1 and records and records[0].kind == raw.SYMBOL:
+            self.symbols += 1
+            options = self.symbols << 8
+        else:
+            return
+        left = list(records)
+        while left:
+            record = left.pop()
+            record.options = options
+            left += record.members
 
     # The tables.
 
@@ -239,6 +261,8 @@ class _Writer:
     def set_head(self):
         document = self.document
         head = bytearray(document.head)
+        if self.symbols > 1:
+            struct.pack_into("<H", head, 0, max(self.symbols + 1, *struct.unpack_from("<H", head)))
         colours = [tables.stored(rgb) for rgb, _ in self.pens.settings]
         struct.pack_into(f"<{PENS + 1}I", head, raw.COLOURS, tables.stored(self.original.paper), *colours)
         struct.pack_into(f"<{PENS}H", head, raw.WIDTHS, *(width for _, width in self.pens.settings))
@@ -295,7 +319,7 @@ class _Writer:
         left, bottom, right, top = box.sides
         across, up = right - left, top - bottom
         for scale in (smaller,) if smaller else SCALES:
-            for sides in SHEETS:
+            for sides in SHEETS if smaller else SHEETS[:2]:
                 wide, high = (length * scale for length in (sides if across >= up else sides[::-1]))
                 if across <= USED * wide and up <= USED * high:
                     return 1 / scale, (left + right - wide) / 2, (bottom + top - high) / 2, wide, high
@@ -337,8 +361,9 @@ class _Writer:
         filled = shapes and all(isinstance(shape, (Area, Hatch, Lines)) for shape in shapes)
         if filled or original and original.kind == "hatching":
             return _Group(raw.HATCH)
-        if item.children or len(item.shapes) > 1:
-            return _Group(raw.SYMBOL, name=self.name(item.name))
+        name = item.name or original.name if original else item.name
+        if item.children or name or len(item.shapes) > 1:
+            return _Group(raw.SYMBOL, name=self.name(name))
         return None
 
     def name(self, name):
@@ -389,6 +414,8 @@ class _Writer:
         if isinstance(shape, Text):
             return self.text(shape, look, layer)
         if isinstance(shape, (Line, Lines)):
+            if group and group.kind == raw.DIMENSION and (arrow := self.arrow(shape, look, layer)):
+                return [arrow]
             lines = shape.lines if isinstance(shape, Lines) else [shape.points]
             if isinstance(shape, Line) and shape.closed and len(shape.points) > 2:
                 lines = [[*shape.points, shape.points[0]]]
@@ -410,6 +437,23 @@ class _Writer:
         body = struct.pack("<7d", x, y, *shape.radii, angle, start, end)
         box = _round_box((x, y), shape.radii, shape.angle, start, end)
         return [self.record(raw.ELLIPSE, look, layer, box, body)]
+
+    def arrow(self, shape, look, layer):
+        """The program's own mark for an arrow, if that's what a shape is."""
+        if not isinstance(shape, Line) or not shape.closed or len(shape.points) != 3:
+            return None
+        a, b, c = (point[:2] for point in shape.points)
+        size = max(math.dist(a, b), math.dist(b, c), math.dist(c, a))
+        for tip, one, other in (a, b, c), (b, c, a), (c, a, b):
+            middle = (one[0] + other[0]) / 2, (one[1] + other[1]) / 2
+            long, wide = math.dist(tip, middle), math.dist(one, other)
+            if long > wide / 2 > 0 and abs(math.dist(tip, one) - math.dist(tip, other)) < 1e-4 * size:
+                angle = math.degrees(math.atan2(middle[1] - tip[1], middle[0] - tip[0])) % 360
+                up = wide / 2 / tables.MARKS[raw.ARROW][0][1][1]
+                body = struct.pack("<H5d", raw.ARROW, *tip, angle, long, up)
+                box = tip[0] - long, tip[1] - up, tip[0] + long, tip[1] + up
+                return self.record(raw.MARK, look, layer, box, body)
+        return None
 
     def line(self, first, second, look, layer):
         box = _Box()
@@ -515,6 +559,8 @@ class _Writer:
         if len(dashes) % 2:
             dashes = dashes * 2 if 2 * len(dashes) <= MOST_DASHES else dashes[:-1]
         place = self.types.exact(dashes)
+        if place is None and not dashes:
+            return SOLID
         if place is None:
             place = self.types.claim(dashes)
         if place is None:

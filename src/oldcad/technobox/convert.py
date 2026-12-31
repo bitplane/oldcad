@@ -103,9 +103,9 @@ class _Converter:
             if record.kind == raw.HATCH:
                 item.shapes = [Lines(lines, pen)]
                 return item
-            if record.name == tables.CURVE and all(a[1] == b[0] for a, b in itertools.pairwise(lines)):
+            if record.name == tables.CURVE and (points := _chain(lines)):
                 item.kind, item.name = CURVE, ""
-                item.shapes = [Line([lines[0][0], *(line[1] for line in lines)], pen)]
+                item.shapes = [Line(points, pen)]
                 return item
         item.children = [self.object(member) for member in record.members]
         return item
@@ -239,6 +239,14 @@ class _Converter:
 def _drawn(record):
     """Whether it has a pen and a line type. The program doesn't show anything that lacks one."""
     return bool(record.pen and record.line_type) or record.kind == raw.MARK and record.mark == raw.PLACED
+
+
+def _chain(lines):
+    """The points of one line that goes through all of these, or None. The program has some of them backwards."""
+    for ends in lines, [line[::-1] for line in lines]:
+        if all(math.dist(a[1], b[0]) < CLOSE for a, b in itertools.pairwise(ends)):
+            return [ends[0][0], *(line[1] for line in ends)]
+    return None
 
 
 def _ends(record):

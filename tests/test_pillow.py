@@ -76,6 +76,7 @@ SAMPLES = {
     "minicad": "minicad-mac-1",
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
+    "technobox": "technobox-cad4-win",
     "tigercad": "tigercad",
     "turbocad": "turbocad-4",
     "versacadmac": "versacad-mac",
