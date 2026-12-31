@@ -1,5 +1,7 @@
 """What the numbers in MiniCAD+'s records stand for."""
 
+import struct
+
 from oldcad.shapes import Colour, Fill
 
 POINT = 25.4 / 72  # millimetres
@@ -20,6 +22,9 @@ SLANT = 0.25  # radians
 SPACINGS = {3: 1.5, 4: 2}  # how much further apart the lines of a text are
 
 NOTHING, WHITE, BLACK = 0, 1, 2
+# The patterns that are in the file and not in the program, which are resources with a number that's higher than theirs.
+FIRST, LAST = 36, 71
+PATTERN, FIRST_RESOURCE = b"ppat", 2000
 # How long the dashes and gaps of each style are, in dots. Patterns below 0 are these.
 STYLES = ((), (3, 3), (7, 3), (15, 3), (19, 3), (1, 2), (9, 3, 1, 2))
 # The patterns from number 1. The ones from 36 are only what a new drawing has, as every file has its own.
@@ -67,3 +72,18 @@ def fill(pattern, front, back, dots=DOTS):
     rows = tuple(dots.get(pattern, ()))
     cover = sum(row.bit_count() for row in rows) / 64 if rows else 0.35
     return Fill(colour(front), "" if rows else f"number {pattern}", cover=cover, back=colour(back), dots=rows)
+
+
+def resources(dots):
+    """What a file has to have for its patterns, given the dots of each. The program won't open one without them."""
+    return {
+        (PATTERN, FIRST_RESOURCE + number): _pattern(number, bytes(dots[number])) for number in range(FIRST, LAST + 1)
+    }
+
+
+def _pattern(number, rows):
+    # A picture of 8 by 8 dots, at 72 to an inch, whose colours are after its dots.
+    picture = struct.pack(">IH4h2H3I", 0, 0x8001, 0, 0, 8, 8, 0, 0, 8, 72, 72)
+    picture += struct.pack(">4H3I", 0, 1, 1, 1, 0, 86, 0)
+    colours = struct.pack(">I2H", 1134 + number, 0, 1) + struct.pack(">8H", 0, *[0xFFFF] * 3, 1, 0, 0, 0)
+    return struct.pack(">H3IhI", 1, 28, 78, 0, -1, 0) + rows + picture + rows + colours

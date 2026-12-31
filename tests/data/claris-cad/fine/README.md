@@ -8,7 +8,7 @@ Positions below are in inches from the sheet's top left corner, **x to the right
 program's own readout shows y upwards). Ruler 1 is 1 inch = 1 inch unless a row says otherwise.
 Line, pen 0.1 mm, black, Geneva 12 are the defaults.
 
-Every file was opened again in the program after a restart, and each picture is that reopened window
+Every file was opened again in the program after a restart, and each picture, for those that have one, is that window
 (the Stationery opens as Untitled; PICT and MacDraw II open after a conversion notice).
 The `.cad.bin` files are `CAD2`, `.cst.bin` is Stationery (`CST2`), `.pict.bin` PICT, `.md2.bin` MacDraw II (`DRWG`).
 
@@ -100,6 +100,11 @@ Format findings from these pairs: `../../notes/format.md`.
 | `dim-radius.cad.bin` | circ-r1 with a radius dimension. | dim-diam | png | yes |
 | `many-200.cad.bin` | 200 circles of radius 1/8, 20 across by 10 down, centres from (0.5,0.5) every 0.375 (Linear Duplicate). |  | png | yes |
 | `mix.cad.bin` | Line, rectangle, circle, arc, closed triangle, text MIX 1, hatched rectangle, line with dimension. |  | png | yes |
+| `mix-turned.cad.bin` | mix with everything selected and turned 14° clockwise by dragging with Rotate. | mix: angle |  | yes |
+| `text-para-turned.cad.bin` | text-para turned 16° clockwise the same way. | text-para: angle |  | yes |
+| `ellipse-turned.cad.bin` | ellipse turned 10.5° clockwise. | ellipse: angle |  | yes |
+| `ellarc-turned.cad.bin` | ellarc turned 10.5° clockwise. | ellarc: angle |  | yes |
+| `spline-6.cad.bin` | Spline through (1,4) (2,1) (3,3) (4,1) (5.5,2) (6.5,4). | spline: more points |  | yes |
 | `mix-stationery.cst.bin` | mix saved as Stationery. | mix: file type | png | yes |
 | `mix-pict.pict.bin` | mix exported as PICT. | mix: format | png | yes |
 | `mix-macdraw.md2.bin` | mix exported as MacDraw II 1.1. | mix: format | png | yes |
@@ -108,7 +113,7 @@ Format findings from these pairs: `../../notes/format.md`.
 
 - **Ordinate dimension**: the tool gave only a `.000` datum or nothing with the mouse sequences tried.
 - **Accented text**: the Option key could not be sent through this emulator setup.
-- **Turned text, justification, lowercase/UPPERCASE styles, outline, shadow, underline**: not drawn.
+- **Justification, lowercase/UPPERCASE styles, outline, shadow, underline**: not drawn.
 - **Mirror tool, Align, Join, Reshape, Trim, Clean Up, Polar Duplicate, Smooth**: not drawn.
 - **Negative coordinates, very large numbers, other sheet sizes and dimension standards**: not drawn
   (`ln-origin` moves the ruler zero; the stored positions are sheet positions).

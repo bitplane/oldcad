@@ -3,7 +3,7 @@
 import math
 import struct
 
-from oldcad import curves
+from oldcad import curves, parts
 from oldcad.drawing import DEEPEST, UNITS, Attribute, Drawing, Layer, Object, Step, View
 from oldcad.errors import FormatError
 from oldcad.minicad import document as raw
@@ -16,7 +16,6 @@ from oldcad.shapes import (
     Fill,
     Line,
     Marker,
-    Outline,
     Pen,
     Place,
     Reference,
@@ -268,7 +267,7 @@ class Maker:
             return self.edge(corners, fill, pen, record.number(42, "H") & 1)
         middle, radii = ((left + right) / 2, (bottom + top) / 2), ((right - left) / 2, (top - bottom) / 2)
         if kind == raw.OVAL:
-            return _closed(Ellipse(middle, radii, 0, 0, math.tau, pen), fill, pen)
+            return parts.closed(Ellipse(middle, radii, 0, 0, math.tau, pen), fill, pen)
         if kind == raw.QUARTER:
             quarter = (record.number(44, "H") - 1) % 4
             centre = left if quarter in (0, 3) else right, bottom if quarter < 2 else top
@@ -284,7 +283,7 @@ class Maker:
             return found
         if kind == raw.ROUNDED:
             high, wide = self.reals(record.numbers(42, 2))
-            return _closed(_rounded((left, bottom, right, top), wide / 2, high / 2, pen or Pen()), fill, pen)
+            return parts.closed(parts.rounded((left, bottom, right, top), wide / 2, high / 2, pen or Pen()), fill, pen)
         closed, smooth = True, 0
         if kind in (raw.POLYGON, raw.FREEHAND):
             count = record.number(44, "H")
@@ -293,12 +292,12 @@ class Maker:
             closed, smooth = data[43] & 1, data[43] & raw.SMOOTH
         if smooth and len(corners) > 2:
             curve = Bezier((_through if smooth == raw.SMOOTH else _pulled)(corners, closed), pen or Pen(), 2)
-            return _closed(curve, fill, pen) if closed or not fill else [Area([curve], fill, pen, open=True)]
+            return parts.closed(curve, fill, pen) if closed or not fill else [Area([curve], fill, pen, open=True)]
         return self.edge(corners, fill, pen, closed)
 
     def edge(self, corners, fill, pen, closed):
         if closed:
-            return _closed(corners, fill, pen)
+            return parts.closed(corners, fill, pen)
         return [Area([corners], fill, pen, open=True)] if fill else [Line(corners, pen)] if pen else []
 
     def text(self, record, fill):
@@ -453,26 +452,16 @@ class Maker:
             before = part
 
 
-def _closed(edge, fill, pen):
-    if fill:
-        return [Area([edge], fill, pen)]
-    if not pen:
-        return []
-    return [Line(edge, pen, True) if isinstance(edge, list) else edge]
-
-
 def _part_of(centre, radii, start, sweep, fill, pen):
     """Part of an oval, with what's between it and the centre if that's filled."""
     look, end = pen or Pen(), start + sweep
     round_one = math.isclose(*radii, rel_tol=1e-9)
     arc = Arc(centre, radii[0], start, end, look) if round_one else Ellipse(centre, radii, 0, start, end, look)
     if sweep >= math.tau:
-        return _closed(Ellipse(centre, radii, 0, 0, math.tau, look), fill, pen)
+        return parts.closed(Ellipse(centre, radii, 0, 0, math.tau, look), fill, pen)
     found = [arc] if pen else []
     if fill:
-        ends = [(centre[0] + radii[0] * math.cos(at), centre[1] + radii[1] * math.sin(at)) for at in (start, end)]
-        edge = Outline([Line([centre, ends[0]], look), arc, Line([ends[1], centre], look)], look, True)
-        found.insert(0, Area([edge], fill, None))
+        found.insert(0, Area([parts.wedge(Ellipse(centre, radii, 0, start, end, look))], fill, None))
     return found
 
 
@@ -508,25 +497,3 @@ def _through(corners, closed):
         arriving = tuple(value - way for value, way in zip(there, ways(place + 1), strict=True))
         found += [leaving, _middle(leaving, arriving), arriving, there]
     return found
-
-
-def _rounded(box, across, up, pen):
-    left, bottom, right, top = box
-    across, up = min(across, (right - left) / 2), min(up, (top - bottom) / 2)
-    parts, last = [], None
-    corners = (
-        (right - across, top - up),
-        (left + across, top - up),
-        (left + across, bottom + up),
-        (right - across, bottom + up),
-    )
-    for quarter, centre in enumerate(corners):
-        start = quarter * math.pi / 2
-        first = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
-        if last:
-            parts.append(Line([last, first], pen))
-        parts.append(Ellipse(centre, (across, up), 0, start, start + math.pi / 2, pen))
-        start += math.pi / 2
-        last = centre[0] + across * round(math.cos(start)), centre[1] + up * round(math.sin(start))
-    parts.append(Line([last, (right, top - up)], pen))
-    return Outline(parts, pen, True)

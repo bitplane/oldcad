@@ -10,8 +10,8 @@ import pytest
 import oldcad
 from oldcad import curves, draftchoice, minicad
 from oldcad.drawing import Object
+from oldcad.macfile import checksum
 from oldcad.minicad.document import Document
-from oldcad.minicad.resources import check
 from oldcad.shapes import Area, Colour, Ellipse, Fill, Line, Pen, Text
 from oldcad.solids import Extrusion, Turned, mesh
 
@@ -177,7 +177,7 @@ def test_colours_are_what_the_program_exports():
 def test_both_kinds_of_file_have_the_same_drawing():
     assert sample("plate").objects == oldcad.read(DATA / "plate.bin").objects
     wrapper = (DATA / "plate.bin").read_bytes()[:128]
-    assert check(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
+    assert checksum(wrapper[:124]) == int.from_bytes(wrapper[124:126], "big")
 
 
 def outline(shape):

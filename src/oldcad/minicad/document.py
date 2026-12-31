@@ -7,16 +7,18 @@ are whatever was in the Mac's memory at the time, so all of it is kept as it was
 
 import math
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from oldcad import macfile
 from oldcad.errors import FormatError
-from oldcad.minicad import resources
+from oldcad.macfile import MacFile
+from oldcad.minicad import tables
 
 START = bytes.fromhex("0000081800000000")  # how long the settings are, and nothing
 SETTINGS = 0x818
 MAGIC = bytes.fromhex("05792ca4")
 STEPS, PER_INCH, ORIGIN, FACING, SHOWN = 454, 460, 566, 642, 1806  # places in the settings
-MAC_TYPE = b"CAD+"
+MAC_TYPES = (b"CAD+",)
 CLASS_SIZE, NAME_SIZE = 22, 26  # bytes for each one in their lists
 NOT_FILLED, HIDDEN = 1, 255  # how what's in a class is shown, if not as it is
 SMOOTH = 0xC0  # the bits of a polygon that's a curve through its points. With only the upper one, it's pulled to them
@@ -116,19 +118,17 @@ class Document:
     lists: list  # the records before the layers: the classes, the names and the views
     layers: list  # the first of them has the symbols
     end: bytes = b""  # and anything that's after it
-    wrapper: bytes = b""  # the Mac's own header, if the file has one
-    extra: bytes = b""  # and what comes after the drawing
+    file: MacFile = field(default_factory=lambda: MacFile(b""))  # that it was in
     problem: str = ""
 
     @classmethod
     def parse(cls, data, tolerant=False):
-        wrapper = extra = b""
-        if is_wrapped(data):
-            wrapper, data, extra = resources.unwrap(data)
+        file = MacFile.parse(data, MAC_TYPES)
+        data = file.data
         if not data.startswith(START):
             raise FormatError("Not a drawing from MiniCAD+ 1.0")
         reader = _Reader(data, tolerant)
-        document = cls(data[:SETTINGS], [], [], wrapper=wrapper, extra=extra)
+        document = cls(data[:SETTINGS], [], [], file=file)
         if len(data) < SETTINGS:
             raise FormatError("The file is cut short, before any of the drawing")
         records, document.end = reader.records(0)
@@ -181,36 +181,21 @@ class Document:
     @property
     def patterns(self):
         """The dots of the patterns that are in the file, by number."""
-        return resources.patterns(self.extra[-self._size % resources.BLOCK :]) if self.wrapper else {}
-
-    @property
-    def _size(self):
-        return struct.unpack_from(">I", self.wrapper, resources.SIZES)[0]
+        found = {}
+        for (kind, number), content in self.file.resources.items():
+            number -= tables.FIRST_RESOURCE
+            if kind == tables.PATTERN and tables.FIRST <= number <= tables.LAST and len(content) >= 28:
+                found[number] = tuple(content[20:28])
+        return found
 
     def to_bytes(self):
         records = b"".join(record.to_bytes() for record in [*self.lists, *self.layers])
-        data = self.settings + records + self.end
-        if not self.wrapper:
-            return data
-        if self._size == len(data):
-            return self.wrapper + data + self.extra
-        # Each part of the file starts on another 128 bytes.
-        rest = self.extra[-self._size % resources.BLOCK :]
-        return resources.resized(self.wrapper, len(data)) + data + bytes(-len(data) % resources.BLOCK) + rest
-
-
-def is_wrapped(data):
-    return len(data) > resources.BLOCK and data[0] == 0 and data[65:69] == MAC_TYPE
+        return replace(self.file, data=self.settings + records + self.end).to_bytes()
 
 
 def accepts(data):
-    """Whether it could be one, going by its start. A short start of a wrapped one only has its name."""
-    if data.startswith(START):
-        return True
-    if len(data) <= 65:
-        name = data[2 : 2 + data[1]] if len(data) > 2 and data[0] == 0 and 0 < data[1] < 64 else b""
-        return bool(name) and min(name) >= 32
-    return is_wrapped(data) and data[resources.BLOCK :].startswith(START)
+    """Whether it could be one, going by its start."""
+    return macfile.accepts(data, MAC_TYPES, START)
 
 
 class _Reader:

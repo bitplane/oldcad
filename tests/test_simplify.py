@@ -138,6 +138,8 @@ def test_gaps_and_wide_lines():
     ]
     (area,), _, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2)))
     assert sorted(area.boundaries[0]) == [(0, -1), (0, 1), (10, -1), (10, 1)]
+    _, notes, _ = cut(SOME, Line([(0, 0), (10, 0)], Pen(width=2, dashes=(1, 1))))
+    assert "A wide line lost its dashes" in str(notes)
 
 
 def test_what_is_dropped_is_written_down():
