@@ -58,7 +58,9 @@ def convert(document, tolerant=False):
         unit="m",
         paper=tables.PAPER,
         layers={
-            layer.number: drawing.Layer(layer.number, colour_of(layer.colour), layer.name, layer.visible)
+            layer.number: drawing.Layer(
+                layer.number, colour_of(layer.colour), layer.name, layer.visible, scale=document.scale
+            )
             for layer in document.layers
         },
         symbols=symbols,
@@ -97,9 +99,9 @@ def fill_of(number):
     )
 
 
-def _is_spoilt(look, record):
-    """Whether it's a box that was drawn without a line. The program gives it a very wide one when it opens it."""
-    return record.kind == raw.POLYLINE and look.width == look.font == tables.NO_LINE
+def _is_spoilt(look):
+    """Whether it was drawn without a line. The program gives it a very wide one when it opens it, and no fill."""
+    return look.width == tables.NO_LINE
 
 
 class Maker:
@@ -113,7 +115,7 @@ class Maker:
 
     def object(self, number, record, in_symbol=False):
         look = self.document.look(record)
-        shape, drawn = self.shape(record, look, self.pen(look, record), self.fill(look, record))
+        shape, drawn = self.shape(record, look, self.pen(look, record), self.fill(look))
         item = drawing.Object(
             id=number,
             kind=raw.OBJECTS[record.kind],
@@ -133,14 +135,17 @@ class Maker:
             return True  # their widths are something else
         return not (15 <= look.width < tables.NO_LINE or self.old and look.style == tables.OLD_HIDDEN)
 
-    def fill(self, look, record):
-        return None if _is_spoilt(look, record) else fill_of(look.fill)
+    def fill(self, look):
+        fill = None if _is_spoilt(look) else fill_of(look.fill)
+        if fill and fill.spacing and look.spacing > 0 and self.document.scale:
+            size = look.spacing * 1000 / tables.STEP / self.document.scale
+            # The program rounds it, but doesn't draw it any different.
+            return fill if abs(size - 1) < 0.01 else fill.spaced(fill.spacing * size)
+        return fill
 
     def pen(self, look, record):
-        if _is_spoilt(look, record):
-            return Pen(tables.WIDEST, inside=True)
-        if look.width == tables.NO_LINE:
-            return None
+        if _is_spoilt(look):
+            return Pen(tables.WIDEST, inside=record.kind == raw.POLYLINE)
         styles, names = (tables.OLD_STYLES, tables.OLD_STYLE_NAMES) if self.old else (tables.STYLES, tables.STYLE_NAMES)
         pattern = styles[look.style] if look.style < len(styles) else ()
         dashes = tuple(length * look.spacing for length in pattern) if look.spacing > 0 else ()
@@ -300,15 +305,25 @@ class Maker:
         left, top, wide, high, across = numbers
         rows = record.word(place)
         place += 2
-        runs = []
+        runs, tall = [], {}  # by where they start and end, with the first row that they're in
+
+        def finish(tall, row):
+            for (start, end), first in tall.items():
+                x, x2, y, y2 = left + start * wide, left + end * wide, top - first * high, top - row * high
+                runs.append([(x, y), (x2, y), (x2, y2), (x, y2)])
+
         for row in range(rows):
-            count = record.word(place)
+            count, here = record.word(place), {}
             # The first run is just how wide the row is.
             for run in range(1, count):
                 start, end = record.word(place + 2 + 4 * run), record.word(place + 4 + 4 * run)
-                x, x2, y, y2 = left + start * wide, left + end * wide, top - row * high, top - (row + 1) * high
-                runs.append([(x, y), (x2, y), (x2, y2), (x, y2)])
+                # One that's just like the one above it makes that taller.
+                first = tall.pop((start, end), row)
+                here[start, end] = first
             place += 2 + 4 * count
+            finish(tall, row)
+            tall = here
+        finish(tall, rows)
         right, bottom = left + across * wide, top - rows * high
         frame = [(left, top), (right, top), (right, bottom), (left, bottom)]
         return [*([Area(runs, Fill())] if runs else []), Line(frame, Pen(), True)]

@@ -3,12 +3,14 @@
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import oldcad
 from oldcad import raster
+from oldcad.drawing import Object
 from oldcad.minicad import tables
 from oldcad.minicad.document import Document
+from oldcad.shapes import Line, Pen
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"
@@ -40,13 +42,14 @@ def rough(monkeypatch):
     monkeypatch.setattr(raster, "SUPERSAMPLE", 1)
 
 
-def ours(name):
+def ours(name, *more, mode="L"):
     drawing = oldcad.read(DATA / f"{name}.mcd")
+    drawing.objects += more
     frame = raster.frame(drawing)
     size = 640, 480
     x, y = MIDDLE
     frame.box = -x / SCALE, (y - size[1]) / SCALE, (size[0] - x) / SCALE, y / SCALE
-    return raster.render(drawing, size, (SCALE, SCALE), 1 / SCALE, frame).convert("L").crop(INSIDE)
+    return raster.render(drawing, size, (SCALE, SCALE), 1 / SCALE, frame).convert(mode).crop(INSIDE)
 
 
 def screen(name):
@@ -89,6 +92,36 @@ def test_hides_what_the_program_hides():
     share = wrong_pixels(wheel.point(lambda level: 255 * (level > 60)), lines.crop(INSIDE))
     print(f"millwheel: {share:.2f} wrong in a thousand")
     assert share < 4
+
+
+def test_shows_the_same_colours():
+    with Image.open(DATA / "pictures" / "colours.png") as image:
+        theirs = image.convert("RGB").crop(INSIDE)
+    mine = ours("colours", mode="RGB")
+    # The middle of the two solid ones, and half of each colour in the two patterns.
+    for middle in ((213, 191), (393, 191)):
+        assert mine.getpixel(middle) == theirs.getpixel(middle)
+    for box in ((160, 355, 270, 395), (360, 365, 420, 395)):
+        for colour in ((255, 0, 0), (0, 255, 0)):
+            counts = [{c: n for n, c in one.crop(box).getcolors()}.get(colour, 0) for one in (mine, theirs)]
+            assert counts[0] == pytest.approx(counts[1], rel=0.2)
+
+
+def test_a_line_that_is_added_goes_over_the_solids():
+    """It isn't turned as they are. Above the pointer, the program's two pictures only differ where the line is."""
+    line = Object(9999, "line", 1, shapes=[Line([(0, 0), (30, 20)], Pen())])
+    pictures = []
+    for name in ("millwheel", "millwheel-with-line"):
+        with Image.open(DATA / "pictures" / f"{name}.png") as image:
+            pictures.append(image.convert("L").crop(INSIDE))
+    theirs, mine = (
+        ImageChops.difference(*pair).crop((270, 120, 390, 188)).point(lambda level: 255 * (level > 60))
+        for pair in (pictures, (ours("millwheel"), ours("millwheel", line)))
+    )
+    assert mine.getbbox() == pytest.approx(theirs.getbbox(), abs=2)
+    near = mine.filter(ImageFilter.MaxFilter(3))
+    missed = ImageChops.subtract(theirs, near).histogram()[255]
+    assert missed < 0.05 * theirs.histogram()[255]
 
 
 def test_the_colours_of_a_mac():

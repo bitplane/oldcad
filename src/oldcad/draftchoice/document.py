@@ -203,6 +203,13 @@ class Document:
         return 0.005, 0.005
 
     @property
+    def scale(self):
+        """How many times smaller it is on paper, from the size that hatches start as. None if it doesn't say."""
+        record = self.one(NEW_SIZES)
+        size = record.reals(54, 1)[0] * 8 / 0.0254 if record else 0
+        return round(size, 6) if 1e-6 < size < 1e9 else None
+
+    @property
     def unit(self):
         """The number of the unit that sizes are written in, and how many decimals they have."""
         if record := self.one(CHOICES):

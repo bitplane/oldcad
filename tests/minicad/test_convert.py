@@ -151,6 +151,27 @@ def test_an_unchanged_file_is_written_as_it_was(path):
     assert minicad.write(oldcad.read(data)) == (data, [])
 
 
+def test_colours_are_what_the_program_exports():
+    """The fill's colours and the pen's are different, so that they can't be mixed up."""
+    text = (DATA / "colours-export.txt").read_text("mac_roman").replace("\r", "\n")
+    found = re.findall(r"(\w+)\((\d+),(\d+),(\d+)\)", text.split("{Object Creation Code}")[1])
+    colours = {name: tuple(int(level) // 257 for level in levels) for name, *levels in found}
+    drawing = sample("colours")
+    solid, back, oval, light, line = (item.shapes[0] for item in drawing.objects)
+    assert solid.fill.colour.rgb == oval.fill.colour.rgb == light.fill.colour.rgb == colours["FillFore"]
+    assert back.fill.colour.rgb == oval.fill.back.rgb == light.fill.back.rgb == colours["FillBack"]
+    assert solid.pen.colour.rgb == line.pen.colour.rgb == colours["PenFore"]
+    assert light.pen.colour.rgb == colours["PenBack"]
+    # What's written has them where the program has them.
+    item = drawing.objects[0]
+    theirs = item.source.data[20:24]
+    item.source, item.attributes = None, {}
+    drawing.objects.append(drawing.objects.pop(0))
+    drawing.objects[-1].id = 9999
+    ours = oldcad.read(minicad.write(drawing)[0]).objects[-1].source.data[20:24]
+    assert (ours[0], ours[2]) == (theirs[0], theirs[2])
+
+
 def test_both_kinds_of_file_have_the_same_drawing():
     assert sample("plate").objects == oldcad.read(DATA / "plate.bin").objects
     wrapper = (DATA / "plate.bin").read_bytes()[:128]
