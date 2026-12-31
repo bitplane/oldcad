@@ -686,10 +686,11 @@ class _Writer:
             look = self.pattern(lines, shape.boundaries, fill.colour)
         else:
             look = solid
-        if shape.open and shape.pen:
-            # The line round it doesn't close.
+        wide = fill.lines and shape.pen and pen[raw.WIDTH][1]
+        if shape.pen and (shape.open or wide):
+            # The line round it doesn't close, or would make the box bigger that the pattern starts from.
             made += self.edges(shape.boundaries, layer, {**self.pen(None), **look}, True)
-            return made + [part for edge in shape.boundaries for part in self.edges([edge], layer, pen, False)]
+            return made + [part for edge in shape.boundaries for part in self.edges([edge], layer, pen, not shape.open)]
         return made + self.edges(shape.boundaries, layer, {**pen, **look}, True)
 
     def pattern(self, lines, boundaries, ink):
@@ -710,6 +711,7 @@ class _Writer:
             ]
             self.add_pattern(name, tables.FAMILIES, families)
             self.patterns[name] = others
+        # They start from the corner of the box, and the turn is about 0,0, so it moves that corner too.
         cos, sin = math.cos(turn), math.sin(turn)
         lowest = min(corners, key=lambda point: point[1] * cos - point[0] * sin)
         left, _, bottom, _ = _box(corners)
@@ -719,8 +721,8 @@ class _Writer:
             raw.FILL_ANGLE: (raw.FLOAT, _float(turn)),
             raw.FILL_SCALE: (raw.FLOAT, _float(spacing)),
             raw.FILL_BITS: (raw.WORD, tables.FROM_BOX),
-            raw.FILL_X: (raw.FLOAT, _float(lowest[0] - left)),
-            raw.FILL_Y: (raw.FLOAT, _float(lowest[1] - bottom)),
+            raw.FILL_X: (raw.FLOAT, _float(lowest[0] * cos + lowest[1] * sin - left)),
+            raw.FILL_Y: (raw.FLOAT, _float(lowest[1] * cos - lowest[0] * sin - bottom)),
         }
 
     def marker(self, shape, layer):

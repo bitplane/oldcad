@@ -330,7 +330,7 @@ class _Converter:
         self.invisible(item, new)
 
     def invisible(self, item, new):
-        if not self.pen(item) and not any(isinstance(shape, Area) for shape in new.shapes):
+        if not self.pen(item) and not any(isinstance(shape, (Area, Hatch)) for shape in new.shapes):
             new.visible = False
 
     def finished(self, items):
@@ -486,11 +486,14 @@ class _Converter:
         found = []
         for more in (0, math.pi / 2) if bits & tables.CROSSED else (0,):
             cos, sin = math.cos(turn + more), math.sin(turn + more)
+            # The turn is about 0,0, so it moves the corner that they start from too.
+            left, bottom = x * cos - y * sin, x * sin + y * cos
             for line in lines:
                 numbers = [value for _, value in line]
                 angle, across, up, along, apart = numbers[:5]
                 dashes = tuple(value * size for value in numbers[6:-1])
-                start = x + (across * cos - up * sin) * size, y + (across * sin + up * cos) * size
+                across, up = across * size, up * size
+                start = left + across * cos - up * sin, bottom + across * sin + up * cos
                 values = (angle, *start, along, apart, size, *dashes)
                 if not all(map(math.isfinite, values)):
                     raise FormatError("A pattern has something that isn't a number")
