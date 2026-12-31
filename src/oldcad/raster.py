@@ -258,12 +258,14 @@ class _Lens:
 
     def paints(self):
         """Each thing to paint: a kind, some lists of points, a colour, a width or cover, and the view's edges."""
-        flat, pieces = [], []
+        done, flat, pieces = [], [], []
         for found in self.drawing.walk():
             go, edges = self.place(found), self.edges(found)
             for shape in _whole(found, self):
                 layer = found.layer if shape.layer is None else shape.layer
-                if self.view.solid and not isinstance(shape, kinds.Text):
+                # Something that isn't turned goes over or under the solids by its order in the file.
+                in_order = self.view.solid and not self.turn(found)
+                if self.view.solid and not in_order and not isinstance(shape, kinds.Text):
                     pieces += self.pieces(shape, found, layer)
                     continue
                 for kind, lists, colour, detail in self.shape(shape, found):
@@ -271,11 +273,15 @@ class _Lens:
                     lists = [[go(point) for point in points] for points in lists]
                     if any(not abs(value) < FURTHEST for points in lists for point in points for value in point):
                         continue
-                    flat.append((kind, lists, self.colour(colour, layer, found), detail, edges))
+                    if in_order and pieces:
+                        done += self.faces(pieces)
+                        pieces = []
+                    paint = kind, lists, self.colour(colour, layer, found), detail, edges
+                    (done if in_order else flat).append(paint)
             if self.points > MOST_POINTS:
                 self.drawing.note("There's too much in the drawing to show all of it")
                 break
-        return [*self.faces(pieces), *flat]
+        return [*done, *self.faces(pieces), *flat]
 
     def colour(self, colour, layer, found):
         rgb = self.drawing.rgb(colour, layer, found.colour)

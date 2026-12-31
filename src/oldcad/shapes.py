@@ -8,7 +8,7 @@ x axis.
 """
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -59,6 +59,19 @@ class Fill:
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
     marks: tuple = ()  # to draw on it, and not fill it
     dots: tuple = ()  # 8 rows of 8 bits, from the top left, for a pattern that's in dots of the screen
+
+    @property
+    def spacing(self):
+        """How far apart its lines or marks are, or 0 if it has none."""
+        return self.lines[0][1] if self.lines else math.hypot(*self.marks[0].step) if self.marks else 0
+
+    def spaced(self, spacing):
+        """The same with its lines and marks closer together or further apart."""
+        size = spacing / self.spacing if self.spacing else 1
+        lines = tuple((angle, round(apart * size, 9)) for angle, apart in self.lines)
+        ends = [(mark.start, mark.end, mark.step, mark.row) for mark in self.marks]
+        marks = (Mark(*(tuple(round(value * size, 9) for value in pair) for pair in mark)) for mark in ends)
+        return replace(self, lines=lines, marks=tuple(marks))
 
 
 @dataclass(frozen=True)

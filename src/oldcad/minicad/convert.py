@@ -4,7 +4,7 @@ import itertools
 import math
 import struct
 
-from oldcad.drawing import Attribute, Drawing, Layer, Object, Step, View
+from oldcad.drawing import DEEPEST, Attribute, Drawing, Layer, Object, Step, View
 from oldcad.errors import FormatError
 from oldcad.minicad import document as raw
 from oldcad.minicad import tables
@@ -30,6 +30,7 @@ KINDS = {
     raw.MESH: "mesh",
 }
 SOLIDS = (raw.EXTRUSION, raw.SWEEP)
+SAVED, FLAT = 1, 2  # the numbers of the views
 HEADINGS = 3  # rows of a worksheet that aren't cells
 MOST_POINTS = 500000
 
@@ -72,7 +73,8 @@ class Maker:
             "MiniCAD+",
             [],
             unit,
-            views={1: View("saved", turn=turn)},
+            # Only what's solid is turned. The rest stays flat on the screen.
+            views={SAVED: View("saved", turn=turn), FLAT: View("flat")},
             palette=tables.COLOURS,
             problem=document.problem,
             source=document,
@@ -124,9 +126,8 @@ class Maker:
         return found
 
     def object(self, record, layer):
-        item = Object(
-            self.next, KINDS.get(record.kind, f"kind {record.kind}"), layer, 1 if layer else None, source=record
-        )
+        view = (SAVED if self.is_solid(record) else FLAT) if layer else None
+        item = Object(self.next, KINDS.get(record.kind, f"kind {record.kind}"), layer, view, source=record)
         self.next += 1
         if record.data[16] and record.data[16] < len(self.classes):
             item.attributes["class"] = Attribute(self.classes[record.data[16]])
@@ -147,6 +148,14 @@ class Maker:
             self.drawing.note(f"Nobody knows what a {item.kind} is, so it isn't shown")
         return item
 
+    def is_solid(self, record, deep=0):
+        """Whether there's anything solid in it."""
+        if record.kind == raw.PLACED and deep < DEEPEST:
+            symbols = self.drawing.source.layers[0].children
+            number = record.number(44, "H")
+            return 0 < number <= len(symbols) and self.is_solid(symbols[number - 1], deep + 1)
+        return record.kind in (*SOLIDS, raw.MESH) or any(self.is_solid(child, deep) for child in record.children)
+
     def reals(self, values):
         return tuple(value / self.steps for value in values)
 
@@ -155,7 +164,8 @@ class Maker:
         return Place(self.reals(record.numbers(origin, 3)) if origin else (0, 0, 0), *rows)
 
     def pen(self, record):
-        pattern, weight, front, back = record.data[18:22]
+        pattern, weight = record.data[18:20]
+        front, back = record.data[22:24]
         if pattern == tables.NOTHING:
             return None
         colour = tables.colour(back if pattern == tables.WHITE else front)
@@ -164,8 +174,7 @@ class Maker:
         return Pen(width=width, on_paper=bool(width), colour=colour, name=name)
 
     def fill(self, record):
-        # The colours are taken to be in the same order as the pen's.
-        return tables.fill(record.number(24, "H"), record.data[22], record.data[23])
+        return tables.fill(record.number(24, "H"), record.data[20], record.data[21])
 
     def flat(self, record):
         """The shapes for anything that isn't solid."""
@@ -226,7 +235,7 @@ class Maker:
             width,
             line_spacing=high / capital if capital else 1,
             length=right - left,
-            pen=Pen(colour=tables.colour(record.data[20])),
+            pen=Pen(colour=tables.colour(record.data[22])),
         )
         box = [(left, top), (right, top), (right, bottom), (left, bottom)]
         return [Area([box], fill, None), words] if fill else [words]

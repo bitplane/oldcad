@@ -111,7 +111,7 @@ class _Maker:
             pattern, front = tables.BLACK, pen.colour.number
             weight = min(255, max(tables.THIN + 1, round(pen.width / tables.MIL))) if pen.width else 1
         number, over, under = self.fill(fill)
-        head = struct.pack(">BBBBBBBB", self.number, 0, pattern, weight, _number(front), 0, over, under)
+        head = struct.pack(">BBBBBBBB", self.number, 0, pattern, weight, over, under, _number(front), 0)
         body = struct.pack(">IHH", 0, kind, 0) + head + struct.pack(">H4i", number, top, left, bottom, right) + rest
         return Record(struct.pack(">I", len(body) + 8) + raw.MAGIC + body, text)
 

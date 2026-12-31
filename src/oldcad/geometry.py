@@ -341,6 +341,72 @@ def clip_line(points, box):
     return runs
 
 
+def separate(boundaries):
+    """Groups of the boundaries that could be holes in each other. The groups are side by side."""
+    boxes = []
+    for points in filter(None, boundaries):
+        xs, ys = zip(*(point[:2] for point in points), strict=True)
+        boxes.append([min(xs), min(ys), max(xs), max(ys), [points]])
+    boxes.sort(key=lambda box: box[0])
+    groups = []
+    for box in boxes:
+        # Touching isn't enough, as something in a hole has to be further in.
+        near = [other for other in groups if box[0] < other[2] and box[1] < other[3] and box[3] > other[1]]
+        for other in near:
+            groups.remove(other)
+            box = [
+                min(box[0], other[0]),
+                min(box[1], other[1]),
+                max(box[2], other[2]),
+                max(box[3], other[3]),
+                other[4] + box[4],
+            ]
+        groups.append(box)
+    return [box[4] for box in groups]
+
+
+def cut_up(points, most):
+    """Parts of an area that have few enough corners, from halving it again and again."""
+    if len(points) <= most:
+        return [points]
+    found, left = [], [(points, 0)]
+    while left:
+        points, deep = left.pop()
+        if len(points) <= most or deep > 40:
+            found.append(points[:most])
+            continue
+        sizes = [max(values) - min(values) for values in zip(*points, strict=True)]
+        axis = sizes.index(max(sizes))
+        middle = min(point[axis] for point in points) + sizes[axis] / 2
+        for way in (1, -1):
+            half = _clip(points, axis, middle, way)
+            if len(half) > 2:
+                left.append((half, deep + 1))
+    return found
+
+
+def _clip(points, axis, middle, way):
+    """The part of an area on one side of a level or upright line."""
+    kept = []
+    for a, b in zip(points, [*points[1:], points[0]], strict=True):
+        here, there = (a[axis] - middle) * way, (b[axis] - middle) * way
+        if here >= 0:
+            kept.append(a)
+        if here * there < 0:
+            part = here / (here - there)
+            cut = [p + (q - p) * part for p, q in zip(a, b, strict=True)]
+            cut[axis] = middle
+            kept.append(tuple(cut))
+    # Only the ends matter of a run along the cut.
+    return [
+        point
+        for before, point, after in zip(
+            [kept[-1:] and kept[-1], *kept[:-1]], kept, [*kept[1:], kept[0]] if kept else [], strict=True
+        )
+        if not (before[axis] == point[axis] == after[axis] == middle)
+    ]
+
+
 def join_holes(boundaries):
     """One boundary that goes along each of them in turn, through slits with no width."""
     boundaries = [points for points in boundaries if points]

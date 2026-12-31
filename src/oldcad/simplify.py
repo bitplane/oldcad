@@ -42,6 +42,8 @@ class Limits:
     turned_text: bool = True
     wide_pens: bool = False  # a line can have any width on paper
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
+    bare: bool = True  # an area can be without a line round it
+    spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
     furthest: float = math.inf  # that a number can be from 0
     keeps: object = None  # a function that says if a shape can stay as it is, for a format with some odd ones
@@ -139,7 +141,7 @@ class _Simplifier:
             new = number if max(self.old.layers) <= limits.layers and min(self.old.layers) >= 1 else new
             self.numbers[number, None] = new
             name = self.name(layer.name, names)
-            self.new.layers[new] = replace(layer, number=new, name=name, colour=self.colour(layer.colour), scale=None)
+            self.new.layers[new] = replace(layer, number=new, name=name, colour=self.colour(layer.colour))
         if not self.new.layers:
             self.new.layers[1] = drawing.Layer(1, self.clearest())
         scales = {layer.scale for number, layer in kept.items() if layer.scale}
@@ -485,7 +487,8 @@ class _Simplifier:
                         yield from self.line(kinds.Line(boundary, pen, not shape.open, layer=shape.layer))
                     else:
                         yield from self.fit(replace(boundary, pen=shape.pen, layer=shape.layer), size, real)
-            boundaries, pen = [geometry.join_holes(curves.boundaries(shape, self.tolerance))], None
+            groups = geometry.separate(curves.boundaries(shape, self.tolerance))
+            boundaries, pen = [geometry.join_holes(group) for group in groups], None
         elif boundaries and not isinstance(boundaries[0], list):
             edge = boundaries[0]
             kept = self.limits.keeps and self.limits.keeps(edge)
@@ -498,11 +501,19 @@ class _Simplifier:
                 self.note("A curve became short lines", self.tolerance)
                 points = curves.flatten(edge, self.tolerance)
                 boundaries = [points[:-1] if math.dist(points[0], points[-1]) < 1e-12 else points]
-        if boundaries and isinstance(boundaries[0], list) and len(boundaries[0]) + 1 > self.limits.points:
-            self.note("An area with too many corners was left out")
-            return
-        if boundaries and len(boundaries[0] if isinstance(boundaries[0], list) else "one") > 2:
-            yield replace(shape, boundaries=boundaries, fill=fill, pen=pen, rule="overlaps")
+        if any(isinstance(points, list) and len(points) + 1 > self.limits.points for points in boundaries):
+            self.note("An area with too many corners was cut up")
+            if pen:
+                yield from self.line(kinds.Line(boundaries[0], pen, not shape.open, layer=shape.layer))
+                pen = None
+            boundaries = [part for points in boundaries for part in geometry.cut_up(points, self.limits.points - 1)]
+        if pen is None and not self.limits.bare:
+            pen = kinds.Pen(self.limits.weights[0])
+            if fill.cover < 1 or fill.spacing:
+                self.note("An area has a thin line round it, as it can't be without one")
+        for boundary in boundaries:
+            if not isinstance(boundary, list) or len(boundary) > 2:
+                yield replace(shape, boundaries=[boundary], fill=fill, pen=pen, rule="overlaps")
 
     def apart(self, area):
         """Whether the line around an area can't be part of it."""
@@ -552,9 +563,14 @@ class _Simplifier:
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
         # A pattern whose background is the same colour as its dots would only be a solid area.
         rgb = fill.colour.rgb
+        wanted = fill.spacing if self.limits.spacing else 0
+        if wanted:
+            plain = plain.spaced(1)
         fills = [one for one in self.limits.fills if not (one.cover < 1 and one.back and rgb and one.back.rgb == rgb)]
-        near = min(fills, key=lambda other: _fill_apart(plain, _plain_fill(other)))
-        if _plain_fill(near) != plain:
+        known = [_plain_fill(one.spaced(1) if wanted else one) for one in fills]
+        near, same = min(zip(fills, known, strict=True), key=lambda pair: _fill_apart(plain, pair[1]))
+        near = near.spaced(wanted) if wanted else near
+        if same != plain:
             self.note("An area has the nearest fill there is")
         elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
             self.note("The background of a pattern has another colour")
