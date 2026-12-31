@@ -111,7 +111,7 @@ class Converter:
             return None
         xs, ys = [0], [0]
         for record in self.loose(records):
-            for x, y in _reach(record):
+            for x, y in reach_of(record):
                 xs.append(x)
                 ys.append(y)
         left, top = (max(-FURTHEST, math.floor(min(values) / DOT) - 2) for values in (xs, ys))
@@ -173,7 +173,7 @@ class Converter:
         slot, number, x, y, _, _, turn, mirror, scale = record.values
         target = self.symbols.get((slot, number))
         made.name = target.name if target else f"{slot}/{number}"
-        place = Place.at(self.at((x, y)), *_place_of(turn, mirror, scale))
+        place = Place.at(self.at((x, y)), *place_of(turn, mirror, scale))
         made.shapes = [Reference(made.name, place, target and target.id)]
         if not target:
             self.new.note("A symbol isn't in the file, and SuperCAD doesn't show anything for it")
@@ -375,7 +375,7 @@ class Converter:
         return [shape], drawn
 
 
-def _place_of(turn, mirror, scale):
+def place_of(turn, mirror, scale):
     """The scale, angle and mirroring of a place, for a copy of a symbol. Left to right is upside down and half a turn."""
     size = max(scale, 1) / 10
     quarters = _quarters(turn) + (2 if mirror & LEFT_TO_RIGHT else 0)
@@ -439,7 +439,7 @@ def placed(record, copy):
     return replace(record, values=tuple(values))
 
 
-def _reach(record):
+def reach_of(record):
     """Points that show how far something goes, in units."""
     kind, values = record.kind, record.values
     if kind in (raw.LINE, raw.BOX, raw.FILLED_BOX):

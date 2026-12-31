@@ -261,11 +261,11 @@ def outlines(rows):
     sides = {}
     for y in {*rows, *(row + 1 for row in rows)}:
         here, below = rows.get(y, 0), rows.get(y - 1, 0)
-        for start, end in _runs(here & ~below):
+        for start, end in runs(here & ~below):
             sides.setdefault((start, y), []).append((end, y))
-        for start, end in _runs(below & ~here):
+        for start, end in runs(below & ~here):
             sides.setdefault((end, y), []).append((start, y))
-        for start, end in _runs(here):
+        for start, end in runs(here):
             sides.setdefault((end, y), []).append((end, y + 1))
             sides.setdefault((start, y + 1), []).append((start, y))
     found = []
@@ -284,7 +284,7 @@ def outlines(rows):
     return found
 
 
-def _runs(bits):
+def runs(bits):
     """Where each run of ones starts and ends."""
     while bits:
         low = bits & -bits

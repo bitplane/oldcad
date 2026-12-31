@@ -126,6 +126,14 @@ class Screen:
                 self.rows[down] ^= 1 << across
         return white
 
+    def black(self, y, x, bits):
+        """The ones of some bits that are black already, where the lowest of them is at x."""
+        if not 0 <= y - self.top < self.high:
+            return 0
+        right = x - self.left
+        row = self.rows[y - self.top]
+        return (row >> right if right >= 0 else row << -right) & bits
+
     def flood(self, x, y, dots):
         """Fill from a point to whatever isn't white, and give the rows of what that was."""
         x, y = x - self.left, y - self.top
