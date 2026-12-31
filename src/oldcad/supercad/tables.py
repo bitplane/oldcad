@@ -3,8 +3,8 @@
 import functools
 
 from oldcad.gem import tables as gem
+from oldcad.gem.ink import INK, PAPER
 from oldcad.gem.tables import LINES
-from oldcad.ink import INK, PAPER
 from oldcad.shapes import Fill
 from oldcad.supercad.document import A3, A4, A4_SIDEWAYS
 

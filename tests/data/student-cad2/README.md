@@ -19,7 +19,7 @@ Texts can have the end of an older text behind them, such as "tten" from "Schatt
 | File | What is in it |
 |---|---|
 | leer | Nothing. The file has 0 bytes |
-| linien | 23 lines. 1200 across and 100 down from 500,500, 500,700 ... 500,1500: types 1 to 6, width 1. The same from 2200,500, 2200,800 ... 2200,1700: type 1, widths 1, 3, 5, 7, 9. 1300 across and 100 down from 4000,300, 4000,600 ... 4000,2700: width 5, with begin and end 1 1, 2 1, 3 1, 1 2, 2 2, 3 2, 1 3, 2 3, 3 3, where 1 is an arrow, 2 round, 3 flat. Then thin 1700,2200 to 500,2900, 2200,2600 to 3000,2600, 3400,2900 to 3400,2100 |
+| linien | 23 lines. 1200 across and 100 down from 500,500, 500,700 ... 500,1500: types 1 to 6, width 1. The same from 2200,500, 2200,800 ... 2200,1700: type 1, widths 1, 3, 5, 7, 9. 1300 across and 100 down from 4000,300, 4000,600 ... 4000,2700: width 5, with end and begin 1 1, 2 1, 3 1, 1 2, 2 2, 3 2, 1 3, 2 3, 3 3, where 1 is an arrow, 2 round, 3 flat. Then thin 1700,2200 to 500,2900, 2200,2600 to 3000,2600, 3400,2900 to 3400,2100 |
 | formen | One of each of the 13 kinds. Line 500,500 1500,1000. Rectangle 2000,500 3000,900. Rounded 3300,500 4500,1200. Circle 5300,700 radius 400. Ellipse 1100,1600, 800 by 300. Arc 2500,2000 radius 500, 0 to 90 degrees. Elliptic arc 4000,2000, 800 by 300, 0 to 90. The fillable ones, not filled: rectangle 300,2300 700,2900, rounded 900,2300 1500,2800, circle 2000,2600 radius 290, ellipse 3000,2700, 500 by 200, slice 5200,2000 radius 400, 0 to 90, elliptic slice 4900,2900, 800 by 100, 0 to 90 |
 | muster | 41 objects. Rectangles 500 by 300, six in a row, at x 300, 1000, 1700, 2400, 3100, 3800. At y 200, 600, 1100 and 1500: filling 2 with patterns 1, 2, 2, 4, 5 ... 19, 21, 21, 22, 23, 24. At y 2000 and 2400: filling 3 with hatchings 1 to 9, 11, 11, 12. We hit the wrong square three times, so patterns 3 and 20 and hatching 10 are missing. They are in `nachtrag`. Rectangle 4700,900 5900,1300 without filling. Then with hatching 1: circle 5000,1900 radius 290, slice 5700,2000 radius 300, 0 to 90 degrees, rectangle 4700,2500 5300,2900 without outline, and 5500,2500 6000,2900 with it. The last two have type 1, width 1, ends 3 |
 | bogenm | A macro file, all marked. Six columns at x 500 to 5500, from 0 to 90, 30 to 120, 90 to 270, 200 to 310, 270 to 45 and 10 to 350 degrees. In each: arc at y 400 radius 300, elliptic arc at y 1100, 300 by 200, slice at y 1900 radius 300, elliptic slice at y 2600, 300 by 100 |
@@ -45,3 +45,17 @@ Texts can have the end of an older text behind them, such as "tten" from "Schatt
 | table | A macro file. The first EIGHT out of `hall`, 6150,2880 8550,4470, with eight chairs. 32 records |
 | row | A macro file. The first ROW out of `hall`, 6150,2880 15750,4470, with 32 chairs. 131 records |
 | nachtrag | The three fillings that `muster` doesn't have. Rectangles 1000 by 600 at 500,500, 2000,500 and 3500,500: pattern 3, pattern 20, hatching 10 |
+
+## Files that other software wrote
+
+The ones in `written/` were put together record by record, to see what STudent-CAD2 does with things that its menus don't make. It opened them all, and the pictures are its whole screen at factor 1.0, only `MADE` at 1.4. Position 0,0 is at 1,61 from the upper left.
+
+| File | What is in it |
+|---|---|
+| ORDR | Black and patterned squares over each other, some in macros. Things are drawn in the order of their own records, wherever the record of the macro is. White boxes, lines and a white text on nothing |
+| BACK | Texts, dashed lines and white things on a black rectangle. A text has white paper behind it, and so have the gaps in a line. A white text is a white block |
+| SMAL, BIGT | "Qg Hxp" in sizes 16 and 4, and 18 and 24: plain, bold, light, slanted, underlined, outlined, and bold and slanted |
+| ENDS | Arrows and round ends on lines of widths 1 to 9 and others. A line that's too short for its arrow gets a round end |
+| ARCS | Arcs and slices with odd angles, and small rounded boxes |
+| MADE_OURS, MADE | One of each thing that a writer can say, and the same after STudent-CAD2 saved it |
+| CHNG | `macros` with a macro renamed, one line fewer, and a text and a grey triangle more, saved by STudent-CAD2 |

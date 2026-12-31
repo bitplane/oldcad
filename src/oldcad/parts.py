@@ -215,28 +215,6 @@ def arc_of(outline):
     return arc
 
 
-def is_box(points):
-    """Whether some corners are of an upright rectangle."""
-    if len(points) != 4:
-        return False
-    a, b, c, d = points
-    if a[0] == b[0]:
-        b, d = d, b
-    return a[1] == b[1] and b[0] == c[0] and c[1] == d[1] and d[0] == a[0] and a[0] != b[0] and a[1] != d[1]
-
-
-def straight(shape):
-    """An ellipse that's turned by quarters, without that."""
-    if not isinstance(shape, Ellipse) or not shape.angle:
-        return shape
-    quarters = shape.angle / (math.pi / 2)
-    if abs(quarters - round(quarters)) > 1e-9:
-        return shape
-    turn = round(quarters) * math.pi / 2
-    radii = shape.radii[::-1] if round(quarters) % 2 else shape.radii
-    return replace(shape, radii=radii, angle=0, start=shape.start + turn, end=shape.end + turn)
-
-
 def box_of(outline):
     """The left, bottom, right and top of a level box with round corners, and how far those go across and up."""
     round_ones = outline.parts[::2]
@@ -254,3 +232,25 @@ def box_of(outline):
         if any(math.dist(a, b) > size for a, b in points):
             return None
     return *box, across, up
+
+
+def is_box(points):
+    """Whether some corners are of an upright rectangle."""
+    if len(points) != 4:
+        return False
+    a, b, c, d = points
+    if a[0] == b[0]:
+        b, d = d, b
+    return a[1] == b[1] and b[0] == c[0] and c[1] == d[1] and d[0] == a[0] and a[0] != b[0] and a[1] != d[1]
+
+
+def untilted(shape):
+    """An ellipse that's turned by quarters, without that. Anything else stays as it is."""
+    if not isinstance(shape, Ellipse) or not shape.angle:
+        return shape
+    quarters = shape.angle / (math.pi / 2)
+    if abs(quarters - round(quarters)) > 1e-9:
+        return shape
+    turn = round(quarters) * math.pi / 2
+    radii = shape.radii[::-1] if round(quarters) % 2 else shape.radii
+    return replace(shape, radii=radii, angle=0, start=shape.start + turn, end=shape.end + turn)

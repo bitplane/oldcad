@@ -5,8 +5,9 @@ import math
 from dataclasses import replace
 
 from oldcad import curves, drawing, parts
-from oldcad.gem.tables import ITALIC, UNDERLINED, decode
-from oldcad.ink import INK, PALETTE, PAPER, WHITE
+from oldcad.gem.ends import with_ends
+from oldcad.gem.ink import INK, PALETTE, PAPER
+from oldcad.gem.tables import ITALIC, UNDERLINED, WHITE, decode
 from oldcad.shapes import Arc, Area, Ellipse, Line, Pen, Place, Reference, Text
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
@@ -16,8 +17,6 @@ from oldcad.supercad.tables import DOT, UNIT
 
 PROGRAM = "SuperCAD"
 UPSIDE_DOWN, LEFT_TO_RIGHT = 1, 2  # bits for how a copy of a symbol is mirrored
-ARROW, ROUND = 1, 2  # what's on the end of a line
-ARROW_LENGTH, ARROW_HALF, LEAST_ARROW = 3, 1.5, 3  # in widths of the line, which counts as three dots if it's thinner
 PAGE = 1480  # units from one page of symbols to the next
 DEEPEST = 8  # symbols inside symbols, which the program never makes
 MOST_SHAPES = 100000  # to work out for the copies of symbols
@@ -223,7 +222,7 @@ class Converter:
         else:
             edge = self.round(record, pen)
         ends = values[ENDED[kind]] if kind in ENDED else ()
-        shape, drawn = self.with_ends(edge, ends) if any(ends) else (edge, None)
+        shape, drawn = with_ends(edge, ends, DOT * UNIT) if any(ends) else (edge, None)
         if screen:
             self.show(record, edge, (drawn or [])[1:], screen)
         if fill:
@@ -245,33 +244,6 @@ class Converter:
             return Arc(centre, radii[0], start, start + turn, pen)
         edge = Ellipse(centre, tuple(radii), 0, start, start + turn, pen)
         return edge if whole or not filled else parts.wedge(edge)
-
-    def with_ends(self, shape, ends):
-        """A line with something on its ends, whose sizes are in dots, and what the program draws for it."""
-        pen = shape.pen
-        dot = DOT * UNIT
-        wide = max(pen.weight, LEAST_ARROW)
-        length, half = ((share * wide + 1) * dot for share in (ARROW_LENGTH, ARROW_HALF))
-        if hasattr(shape, "ends"):
-            named = tuple("arrow" if end == ARROW else "" for end in ends)
-            shape = replace(shape, ends=named, end_sizes=tuple(length * bool(name) for name in named))
-        plain = replace(shape, ends=("", ""), end_sizes=(0, 0)) if hasattr(shape, "ends") else shape
-        points, extra, thin = curves.flatten(plain, dot / 10), [], Pen(colour=pen.colour)
-        if len(points) < 2:
-            return shape, None
-        for end in ends:
-            tip = points[0]
-            if end == ROUND and pen.weight > 1:
-                extra.append(Area([Arc(tip, pen.weight * dot / 2, 0, math.tau, thin)], tables.fill(tables.SOLID)))
-            elif end == ARROW:
-                place = next((n for n, point in enumerate(points) if math.dist(point, tip) >= length), len(points) - 1)
-                tail = points[place]
-                angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
-                extra.append(parts.arrow(tip, angle, length, half, "delta", thin))
-                inside = min(length, math.dist(tip, tail)) / 2
-                points = [(tip[0] + inside * math.cos(angle), tip[1] + inside * math.sin(angle)), *points[place:]]
-            points = points[::-1]
-        return shape, [Line(points, pen), *extra] if extra else None
 
     # What depends on the screen.
 

@@ -10,19 +10,16 @@ from dataclasses import replace
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around, points_of
-from oldcad.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, encode
-from oldcad.ink import INK, PALETTE, PAPER, WHITE, in_ink, is_plain
+from oldcad.gem.ends import ARROW, ROUND, arrow_size
+from oldcad.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
+from oldcad.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, WHITE, encode
 from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Pen, Place, Reference, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
 from oldcad.supercad.convert import (
-    ARROW,
-    ARROW_LENGTH,
     ENDED,
-    LEAST_ARROW,
     PROGRAM,
-    ROUND,
     Converter,
     convert,
     place_of,
@@ -54,7 +51,6 @@ _STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
 _PATTERNS = {
     tables.dots_of(number): number for number in reversed(range(tables.PATTERNS)) if tables.dots_of(number) is not None
 }
-GREYS = [tables.fill(number) for number in range(1, 8)]
 HIDES = "Some areas don't hide what's behind them"
 EFFECTS = BOLD | LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
 
@@ -64,7 +60,7 @@ def _is_kept(thing):
     if isinstance(thing, Outline):
         arc = parts.arc_of(thing)
         return bool(arc) and _is_kept(arc)
-    return isinstance(thing, Arc) or isinstance(thing, Ellipse) and not parts.straight(thing).angle
+    return isinstance(thing, Arc) or isinstance(thing, Ellipse) and not parts.untilted(thing).angle
 
 
 LIMITS = Limits(
@@ -132,7 +128,7 @@ class _Writer:
 
     def run(self):
         same = self.same | self.same_symbols
-        plain, coloured = in_ink(self.paper.scaled(at_real_size(self.original)), GREYS, same)
+        plain, coloured = in_black_and_white(self.paper.scaled(at_real_size(self.original)), same)
         if self.only_symbols:
             plain = replace(plain, objects=[])
         self.sources = {item.id: item.source for item in self.original.everything()}
@@ -463,7 +459,7 @@ class _Pencil:
     def ends(self, shape):
         """What's on the ends of a line as the file has them, or None if it can't."""
         named, sizes = getattr(shape, "ends", ("", "")), getattr(shape, "end_sizes", (0, 0))
-        usual = DOT * (ARROW_LENGTH * max(shape.pen.weight, LEAST_ARROW) + 1)
+        usual, _ = arrow_size(shape.pen.weight, DOT)
         found = [ARROW if name == "arrow" else 0 for name in named]
         for name, size in zip(named, sizes, strict=True):
             if name and (name != "arrow" or size and not 0.5 < self.long(size) / usual < 2):
@@ -494,7 +490,7 @@ class _Pencil:
 
     def round(self, shape):
         """The numbers of an arc or part of an ellipse, and if it goes the other way, or None if it can't be one."""
-        shape = parts.straight(shape)
+        shape = parts.untilted(shape)
         single = isinstance(shape, Arc)
         if not single and shape.angle:
             return None
@@ -854,7 +850,7 @@ def _pattern(fill):
     # White dots are on black, or on nothing that anybody can see.
     if fill.back != INK:
         return tables.EMPTY
-    return min(range(1, 8), key=lambda other: abs(GREYS[other - 1].cover - (1 - tables.fill(number).cover)))
+    return min(range(1, 8), key=lambda other: abs(tables.fill(other).cover - (1 - tables.fill(number).cover)))
 
 
 def _whole(value):

@@ -6,12 +6,13 @@ from fractions import Fraction
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
+from oldcad.gem.ends import ARROW
+from oldcad.gem.ink import in_black_and_white, is_plain
 from oldcad.gem.tables import DOTS, encode
-from oldcad.ink import INK, PALETTE, PAPER, WHITE, in_ink, is_plain
 from oldcad.lettering import KNOWN
 from oldcad.multicad import document as raw
 from oldcad.multicad import letters, tables
-from oldcad.multicad.convert import ARROW, DOT, SEE_THROUGH, convert
+from oldcad.multicad.convert import DOT, SEE_THROUGH, convert
 from oldcad.multicad.document import Document, Header, Item
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Text
 from oldcad.simplify import Limits, at_real_size, simplify
@@ -34,13 +35,12 @@ _STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
 
 
 def _fills():
-    yield from (Fill(INK), Fill(PAPER))
+    yield from (Fill(tables.INK), Fill(tables.PAPER))
     for style in DOTS:
         for back in (True, False):
             yield tables.fill(*style, 1, back)
 
 
-GREYS = [tables.fill(2, style) for style in range(1, 9)]  # the ones that are only even dots
 WIDTH = KNOWN[letters.LINE].width
 LIMITS = Limits(
     program="MultiCAD",
@@ -50,8 +50,8 @@ LIMITS = Limits(
     in_dots=True,
     weights=tuple(range(1, WIDEST + 1, 2)),
     fills=tuple(_fills()),
-    palette=PALETTE,
-    paper=WHITE,
+    palette=tables.PALETTE,
+    paper=tables.WHITE,
     layers=raw.LAYERS,
     layer_name=21,
     hides_layers=False,
@@ -87,7 +87,7 @@ def write(original):
     else:
         source = source if source and not source.header and not original.sheet else None
     paper = _Paper(original, source)
-    plain, coloured = in_ink(at_real_size(original), GREYS, same)
+    plain, coloured = in_black_and_white(at_real_size(original), same)
     if source and not source.header:
         plain.unit = paper.unit  # as a block doesn't have one, and nothing changes that
     new = simplify(plain, replace(LIMITS, unit=paper.unit), same=same)
@@ -273,7 +273,7 @@ class _Items:
                 points = [*shape.points, shape.points[0]] if shape.closed else shape.points
                 self.add(raw.POLYLINE, [value for point in points for value in self.at(point)], [*look, 0])
             return
-        shape = parts.straight(shape)
+        shape = parts.untilted(shape)
         if shape is None or isinstance(shape, Ellipse) and shape.angle:
             self.new.note("A curve became short lines", self.paper.dot / 4)
             for points in curves.strokes(shape, self.paper.dot / 4):
@@ -320,7 +320,7 @@ class _Items:
         around = pen and (_ink(pen.colour) == colour and pen.weight == 1 and not any(pen.dots) and not shape.open)
         look = interior, colour, style, int(bool(around)), mode, 0
         edge = shape.boundaries[0]
-        edge = edge if isinstance(edge, list) else parts.straight(edge)
+        edge = edge if isinstance(edge, list) else parts.untilted(edge)
         whole = not isinstance(edge, list) and abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
         if not isinstance(edge, list) and (not whole or isinstance(edge, Ellipse) and edge.angle):
             self.new.note("A curve became short lines", self.paper.dot / 4)
@@ -382,7 +382,7 @@ class _Items:
 
 
 def _ink(colour):
-    return 0 if colour == PAPER or colour.rgb == WHITE else 1
+    return 0 if colour == tables.PAPER or colour.rgb == tables.WHITE else 1
 
 
 def _hollow(colour):
