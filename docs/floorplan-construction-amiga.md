@@ -40,7 +40,7 @@ For the pull-downs, move to the top of the FLO screen and hold the right mouse b
 ## Draw a plan
 
 1. Decide the scale before drawing. Start with **Clr Scrn**, then choose **Large Grid** or **Small Grid** if you want dots. Save before applying a grid to an existing drawing. A grid added to a drawing made in the current session keeps the artwork, but a grid applied right after loading a drawing can replace it.
-2. Select **Line** or press **l**. Press the left button at one end, drag to the other end and release. Select Line again for each segment. You can trace a room perimeter with individual thin lines, or build it from copied wall pieces for thick or studded walls.
+2. Select **Line** or press **l**. Press the left button at one end, drag to the other end and release. Select Line again for each segment. Very long diagonal lines (about 600 pixels across and 300 or more down) stop with `MEMORY ERROR! Not enough memory for that operation!` and leave only the first dot, so draw them in shorter pieces. You can trace a room perimeter with individual thin lines, or build it from copied wall pieces for thick or studded walls.
 3. Select **Load Room** and click the square beside **Walls**. A library sheet opens over the plan. Drag a rectangle with the left button around just the piece you want. Leave its printed name or size outside the rectangle unless you want those pixels on the plan. Releasing the button captures the rectangle and returns to the drawing.
 4. Press **p** or select **Paste**, move the piece into position and left-click once to place it. The piece follows the pointer by the centre of the clip. Press **p** again to reuse the same clip. Escape and right-click don't cancel a pending paste. To get out of it, place the piece and use **Undo Last**.
 5. Leave a gap for a door or window. For instance, clip the 30-inch door swing from Walls and align its baseline with a gap in the room outline. Turn or flip the clip before pasting to put the hinge and swing on the desired sides. You can correct an edge with **Erase** and redraw it with **Line**.
@@ -89,7 +89,7 @@ Use the Large Grid with full-size pieces and the Small Grid with the correspondi
 
 | Command | Operation |
 | --- | --- |
-| Clip, **c** | Bring up the current object sheet. Drag a rectangle around the pixels to copy, then release. |
+| Clip, **c** | Bring up the current object sheet. Drag a rectangle a little outside the pixels to copy, then release. Ink on the edge of the rectangle can be left out. |
 | Paste, **p** | Preview the current clip at the pointer. Left-click to stamp it once. The underlying picture and the clip combine as pixels. Where a stippled chair and desk overlap, both patterns show. |
 | Line, **l** | Draw one straight thin line with a left drag. Repeat the command to draw another segment. |
 | Erase, **e** | Drag out a rectangle to clear that part of the drawing. It clears every mark in the rectangle, including any grid dots there. |
@@ -100,7 +100,7 @@ Use the Large Grid with full-size pieces and the Small Grid with the correspondi
 | --- | --- |
 | Clr Scrn | Replace the current page with a blank page. Choose **Continue** or **Cancel**. |
 | Load Room | Choose one of the room sheets from FLO DATA. |
-| Large Grid | Apply widely spaced dots for full-size pieces. Start with a blank page for predictable results. |
+| Large Grid | Apply widely spaced dots for full-size pieces. It can replace everything on the page, so put it down before you draw. |
 | Small Grid | Apply closely spaced dots for the reduced-size pieces. Start with a blank page for predictable results. |
 | Grid=ENGLISH / Grid=METRIC | Switch the grid unit convention for the next grid. The menu item shows the current choice. |
 | Menu Bar, **m** | Show or hide the on-page System and Edit panels. The right-button pull-downs remain available. |

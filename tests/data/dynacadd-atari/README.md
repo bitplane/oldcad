@@ -30,3 +30,16 @@ Coordinates below are as typed, in the drawing units of that sheet. Native files
 - Third session: `edits-before`, `edits` and `dxf-import` were opened again after a restart and looked as their pictures (the `edits` fillet arc again did not show). `figure.png`: `SQ.FIG` inserted on a new sheet after a restart, at (2,11). `postscript.png`: `IMP.PS` with `%!PS` added, rendered by Ghostscript on A4 at 60 dpi; same objects as `dxf-import`, turned 90 degrees (Rotate was on).
 - `edits2.png` was taken in the same run, before saving (before the layer copy, whose circle lies exactly on the first one). `extrusion.png` is `X4.DEF` read into a new part; `extrusion-native.png` is the native `X4.PRT` and sheet opened after a restart. `revolve.png`: `REVSW` opened after a restart (`TILT` was in the GCP menu). `plot-gem` has no picture.
 - DXF 2D, DEF and 3D2 were each read back once (DEF restored both views; 3D2 showed the model from the top).
+
+## ferry-bell (the film's drawing)
+Part `BELL`, sheet `SHEET`, inches, 34 x 22, full size. 3D: a half outline through (X,Z) 6,0 / 5.8,0.6 / 4.7,1.8 / 4,3.6 / 3.6,5.6 / 3.2,7.2 / 2.3,8.2 / 1,8.6 / 1,10 / .05,10 (Y = 0), 9 lines, revolved 360 degrees about the Z axis with `REVNCOPY` 16 and faces. Two views: Front (origin at 9,5.5 on the sheet, window 1.5,3 to 17,18) and Iso (origin 25.5,7, window 17.5,2 to 33.5,20). 2D: horizontal dimension (`12.000`), vertical dimension (`10.000`), text `FERRY BELL` at 13,0.8; dimension and title lettering 0.75 x 0.75 in.
+
+| File | Written by | Read back after a restart |
+| --- | --- | --- |
+| `BELL.PRT`, `BELL/SHEET.DPT`, `BELL/SHEET.DWG` | File > Save Part | yes: `pictures/ferry-bell.png` (wire frame; the hidden-line picture is not saved) |
+| `BELL.DEF` | DEF Out 3.0 | yes, into a new part: both views, dimensions, title (`ferry-bell-def.png`, taken while the second view was still being drawn) |
+| `BELL2D.DXF` | DXF Out 2D | yes: only the sheet's 2D objects (dimensions and title), no bell (`ferry-bell-dxf2d.png`) |
+| `BELL3D.DXF` | DXF Out 3D | yes: the model, no sizes (`ferry-bell-dxf3d.png`) |
+| `BELL.3D2` | 3D2 Out | yes: the model seen from the top (`ferry-bell-3d2.png`) |
+| `BELL.PS` | OUTPUT POSTSCRPT, Drawing, Best Fit, Rotate, parallel port | rendered by Ghostscript after adding `%!PS` (`ferry-bell-ps.png`). Only the first (Front) view came out, with the dimensions and title |
+| `BELL.GEM` | OUTPUT PLOTTER, GEM Metafile, Disk, Dbase, Best Fit, A | not read back (the program has no GEM import) |
