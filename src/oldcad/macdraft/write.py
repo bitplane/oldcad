@@ -14,7 +14,7 @@ from oldcad.macdraft import tables
 from oldcad.macdraft.convert import TO_CORNER, convert, smooth
 from oldcad.macdraft.document import Document, Record
 from oldcad.macfile import MacFile
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Outline, Pen, Text
+from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Outline, Pen, Text
 from oldcad.simplify import DOT, Limits, simplify
 
 FURTHEST = 32767  # steps, or 576ths of an inch on paper
@@ -146,7 +146,7 @@ def write(original):
     limits.keeps = lambda thing: paper.measures(thing) if isinstance(thing, Dimension) else keeps(thing)
     new = simplify(plain, limits, same=same)
     paper.fit(new, original)
-    builder = _Builder(new, paper, patterns)
+    builder = _Builder(new, paper, patterns, own)
     records = builder.objects(new.objects, same)
     if source:
         return replace(source, records=records).to_bytes(), new.notes
@@ -242,8 +242,11 @@ class _Paper:
             self.offset = tuple(half - place for half, place in zip(sheet, middle, strict=True))
             if original.millimetres:
                 new.note("Everything was moved to be on the paper")
-        # It keeps to whole steps, and with it the lengths between them.
         height = self.size[1] / tables.PAGE_UNITS * self.inch
+        if inside:
+            # The window opens at the top of the sheet, which can be higher than before.
+            self.offset = 0, height - size[1] * self.inch
+        # It keeps to whole steps, and with it the lengths between them.
         across, up = (round(value * self.steps) for value in (self.offset[0], height - self.offset[1]))
         self.offset = across / self.steps, height - up / self.steps
 
@@ -251,7 +254,10 @@ class _Paper:
         """Whether the program would show a dimension just like this."""
         if not self.code or shape.kind != "linear" or len(shape.points) != 2 or shape.radius:
             return False
-        return not shape.text or self.metric_unit(shape) is not None
+        unit = 0 if not shape.text else self.metric_unit(shape)
+        # The program garbles most metric lengths that aren't whole.
+        garbled = self.kind == tables.METRIC and not self.source and "." in self.label(shape, unit or 0)
+        return unit is not None and not garbled
 
     def metric_unit(self, shape):
         """Which of its units gives a dimension the text that it has, or None if none does."""
@@ -298,7 +304,8 @@ class _Paper:
 class _Builder:
     """Makes the records of a file."""
 
-    def __init__(self, new, paper, patterns):
+    def __init__(self, new, paper, patterns, own):
+        self.behind = Fill(tables.WHITE) if own else None  # the program's own texts hide what's under them
         self.new, self.paper, self.patterns = new, paper, patterns
         self.steps, self.code = paper.steps, paper.code
         self.on_paper = tables.PAGE_UNITS / paper.inch
@@ -524,7 +531,7 @@ class _Builder:
         turn = round(math.degrees(angle)) % 360 | raw.MIRRORED * shape.mirrored
         more = struct.pack(">4x8BHhH", style, 0, font, size, side, 2, 0, tables.AS_TYPED, 1, len(letters), 1) + letters
         steps = [value * point * self.steps for value in (down, across, *box)]
-        return [self.record(raw.TEXT, steps[:2], steps[2:], page, more + bytes(2), Pen(), turn=turn)]
+        return [self.record(raw.TEXT, steps[:2], steps[2:], page, more + bytes(2), Pen(), self.behind, turn=turn)]
 
 
 def _box_of(points):
@@ -610,5 +617,5 @@ def _reach(shape):
     edge = shape.boundaries[0] if isinstance(shape, Area) else shape
     if isinstance(edge, (Arc, Ellipse)):
         size = edge.radius if isinstance(edge, Arc) else max(edge.radii)
-        return curves.flatten(edge, size / 100)
+        return curves.flatten(edge, size / 100 or 1)
     return edge if isinstance(edge, list) else curves.flatten(edge, math.inf)

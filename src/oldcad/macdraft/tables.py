@@ -183,7 +183,7 @@ def length_shown(units, code, places, feet, inches, metric_unit):
         above, rest = divmod(length, whole) if whole else (0, length)
         rest, part = divmod(rest, 1)
         rest = f"{rest or ''}  {part}" if part else str(rest)
-    return f"{above:.0f}' {rest}\"" if whole and inches else f'{rest}"'
+    return f"{above:.0f}' {rest}\"" if above and inches else f'{rest}"'
 
 
 FIRST_WITH_FEET = 8

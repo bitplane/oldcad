@@ -38,6 +38,7 @@ ITALIC, UNDERLINED = 2, 4
 
 HAS_LABEL = b"\x01\0\0\0"  # at 28 for a line that's measured, and the program adds an address to it
 
+SHORT = 16  # as much as some programs look at first
 LEAST_RECORD, LEAST_SHAPE, LEAST_TEXT = 24, 40, 58
 DEEPEST = 100  # groups in groups
 PATTERN = 30  # the length of a changed pattern
@@ -214,6 +215,8 @@ def accepts(content):
     """Whether it could be one, from as much of the start of it as there is."""
     if not macfile.accepts(content, (MAC_TYPE,), MARK):
         return False
+    if SHORT < len(content) <= macfile.HEADER and not content.startswith(MARK):
+        return False  # only a name, and a whole file is more than that
     data = MacFile.parse(content, (MAC_TYPE,)).data if len(content) > macfile.HEADER else content
     if len(data) < START:
         return True

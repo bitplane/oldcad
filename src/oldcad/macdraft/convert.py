@@ -185,6 +185,9 @@ class Shapes:
         if kind == raw.TEXT:
             self.place = quarter(self.place, middle_of(self.record.box, self.size))
             item.shapes = self.moved(self.text())
+            if self.fill and item.shapes:
+                # The box behind the letters hides what's under them.
+                item.drawn = [*self.moved([Area([self.edge()], self.fill)]), *item.shapes]
             return
         if kind in raw.WITH_POINTS:
             points = [self.at(*point) for point in self.record.points]
@@ -234,8 +237,14 @@ class Shapes:
     def at(self, down, across):
         return across * self.size, -down * self.size
 
+    def is_closed(self):
+        points = self.record.points
+        return len(points) > 2 and points[0] == points[-1]
+
     def around(self, edge):
         """What's inside an edge, and the line around it. An arc is a slice, whose straight sides have no line."""
+        if isinstance(edge, list) and self.record.kind in raw.WITH_POINTS and not self.is_closed():
+            return [*([Area([edge], self.fill)] if self.fill else []), *([Line(edge, self.pen)] if self.pen else [])]
         if not isinstance(edge, Arc) or abs(edge.end - edge.start) >= math.tau:
             return parts.closed(edge, self.fill, self.pen)
         found = [edge] if self.pen else []
@@ -250,14 +259,14 @@ class Shapes:
         pen = self.pen or Pen()
         if kind in raw.WITH_POINTS:
             points = [self.at(*point) for point in record.points]
-            points = points[:-1] if points[0] == points[-1] and len(points) > 2 else points
+            points = points[:-1] if self.is_closed() else points
             return smooth(points, pen) if kind == raw.SMOOTHED else points
         top, left, bottom, right = record.box
         left, bottom, right, top = *self.at(bottom, left), *self.at(top, right)
         left, bottom, right, top = left - grown, bottom - grown, right + grown, top + grown
         across, up = max(0, right - left) / 2, max(0, top - bottom) / 2
         centre = (left + right) / 2, (bottom + top) / 2
-        if kind == raw.RECTANGLE:
+        if kind in (raw.RECTANGLE, raw.TEXT):
             return [(left, top), (right, top), (right, bottom), (left, bottom)]
         if kind == raw.ROUNDED:
             corner = [max(0, abs(length) * self.size / 2 + grown) for length in record.numbers("2h", 40)]
