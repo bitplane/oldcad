@@ -60,7 +60,7 @@ def missing(one, other):
     return ImageChops.subtract(one, other.filter(ImageFilter.MaxFilter(3))).histogram()[255]
 
 
-@pytest.mark.parametrize(("path", "picture"), pictures())
+@pytest.mark.parametrize(("path", "picture"), list(pictures()))
 def test_a_picture_is_like_the_screen(path, picture):
     with Image.open(picture) as screen:
         theirs = ink(screen).crop(PART)
