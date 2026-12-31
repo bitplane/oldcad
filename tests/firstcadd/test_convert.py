@@ -251,6 +251,20 @@ def test_the_pc_s_kind_of_file_has_the_same_in_it(name):
     assert [symbol.children for symbol in there.symbols] == [symbol.children for symbol in here.symbols]
 
 
+def test_a_file_that_was_converted_back():
+    """The converter doesn't write the last row, and its 0 isn't quite that. The program opens those files."""
+    data = (DATA / "COMP.DWG").read_bytes()
+    zero = raw.pack_float(raw.NOTHING)
+    document = Document.parse(data)
+    for record in document.records:
+        points = (tuple(value or raw.NOTHING for value in point) for point in record.points)
+        rows = b"".join(raw._row(number, point, False) for number, point in enumerate(points, 1))
+        record.rows = rows + record.rows[len(rows) :]
+    document.end = b""
+    assert zero == b"\x80\0\0\0" and zero in document.to_bytes()
+    assert oldcad.read(document.to_bytes()).objects == oldcad.read(data).objects
+
+
 def test_a_component_or_font_shows_what_it_has():
     for name, kinds in (("PAD.CMP", [Line, Arc]), ("PADPC.CMP", [Line, Arc]), ("fine/L1.CMP", [Line, Line])):
         assert [type(seen.shape) for seen in oldcad.read(DATA / name).walk()] == kinds

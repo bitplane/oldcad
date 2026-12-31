@@ -81,6 +81,12 @@ class Document:
         kinds = [record.kind for record in self.records if record.kind in POINTS and record.kind not in SHAPES]
         return bool(kinds) and self.records[-1].kind == LETTER_END and {*kinds} == {LETTER, LETTER_END}
 
+    @property
+    def is_converted(self):
+        """Whether the converter made it from one for the PC, going by how it writes 0. It leaves out the last row."""
+        rows = (row for record in self.records if record.rows for row in _point_rows(record))
+        return any(pack_float(NOTHING) in (row[2:6], row[6:]) for row in rows)
+
     @classmethod
     def parse(cls, data, tolerant=False):
         for_pc = _is_for_pc(data)
@@ -101,7 +107,7 @@ class Document:
                 break
             document.records.append(record)
         else:
-            if not for_pc and not document.is_font:
+            if not for_pc and not document.is_font and not document.is_converted:
                 document.problem = CUT
         if not document.problem:
             document.problem = _unbalanced(document.records)
@@ -202,12 +208,12 @@ def _record(data, place, for_pc):
         if int.from_bytes(row[:2], order) != number + 1:
             raise FormatError(f"A point is out of order at {start + ROW * number}")
         if for_pc:
-            point = tuple(0.0 if abs(value) <= NOTHING else value for value in struct.unpack("<2f", row[2:]))
+            point = struct.unpack("<2f", row[2:])
             if not all(map(math.isfinite, point)):
                 raise FormatError(f"A number is damaged at {start + ROW * number}")
         else:
             point = unpack_float(row[2:6]), unpack_float(row[6:])
-        record.points.append(point)
+        record.points.append(tuple(0.0 if abs(value) <= NOTHING else value for value in point))
     if kind in NAMED:
         name = rows[ROW * points :]
         record.name = name[1 : 1 + name[0]] if for_pc else name.partition(b"\0")[0]

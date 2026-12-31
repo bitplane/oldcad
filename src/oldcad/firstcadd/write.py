@@ -194,7 +194,7 @@ class _Writer:
             new.note(f"First CADD 1.0 only has room for {DEFINITIONS} different letters, and leaves the rest out")
         # The ones that were in the file already stay in the same order.
         definitions = sorted(
-            (*letters, *self.components.values()), key=lambda found: self.order.get(_key(found), math.inf)
+            (*self.components.values(), *letters), key=lambda found: self.order.get(_key(found), math.inf)
         )
         records = [record for found in definitions for record in found] + loose
         document = Document(records, bool(self.source and self.source.for_pc))
