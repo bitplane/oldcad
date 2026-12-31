@@ -200,7 +200,7 @@ The four **Inherit** items in the Appearance menu switch off parts of the follow
 
 ## Animation
 
-Time is written `minutes:seconds.hundredths`. Each object has attributes (position, orientation, size, colour, visibility and so on), and each can have key moments.
+Time is written `minutes:seconds.frames`. The last part counts **frames, not hundredths**: at 3 frames a second, one step back from `00:02.00` is `00:01.02`, and typing 50 there gives `00:16.02`. Each object has attributes (position, orientation, size, colour, visibility and so on), and each can have key moments.
 
 **Make motion:** set the time (Command-T, or the arrows beside `Time:`), then change the object. With **Animation > Auto-Tweening** (Command-E, on by default) the program joins the old value to the new one with a gradual change, a tween. With it off, the change is recorded as a separate key moment with no tween: the Timeline shows a lone mark at that time.
 
@@ -290,5 +290,7 @@ The **Ground** is the floor grid and the **Anchor** a movable reference point.
 - BackSpace deletes the selected objects when you are not typing in a box.
 - Lathe on an open path does nothing and says nothing. Lathe wants two points, Ring and Spiral one, Path Extrude a selected surface.
 - New lights cannot be seen until the Lights group is made visible.
+- A click inside the outline of a large object picks that object, even over a smaller one inside it. Make a surrounding object (a case, a room) last, or pick by name.
+- When turning or moving with key moments set, hold the button still for a moment at both ends of the drag: a quick drag can be lost. Control-drag with Rotate turns about 1 degree per pixel.
 - Everything is slow on an unaccelerated IIGS: wait for one step to finish before the next. Box appearance and hidden groups help.
 - With Auto-Tweening on, moving something at a later time animates the whole stretch since its last key moment. Mark the attribute first if it should stay still until then. Turn Auto-Tweening off before repositioning cameras you do not want to move gradually.
