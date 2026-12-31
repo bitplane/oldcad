@@ -157,7 +157,7 @@ class _Converter:
         arrow = round(arrow) if arrow in (raw.CLOSED, raw.OPEN, raw.SLASH) else raw.CLOSED
         text, font = (value.decode("cp1252", "replace") for value in (record.text, record.font))
         style = labels.Style(kind, arrow, size, height, angle, font, line)
-        return Dimension(labels.KINDS[kind], places, radius, text, pen, style)
+        return Dimension(labels.KINDS[kind], places, radius, text, pen, style, roles=labels.ROLES.get(kind, ()))
 
     # The definitions, which each have one thing in them.
 

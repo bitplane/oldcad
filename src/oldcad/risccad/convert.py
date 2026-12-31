@@ -152,6 +152,7 @@ class _Converter:
             letters = labels.worded(points, style, self.scale, self.document.unit)
             shapes = labels.dimension(points, style, letters, pen, self.font)
             whole = Dimension(labels.KINDS[record.kind], self.points(record, len(points)), 0, letters, pen, style)
+            whole.roles = labels.roles_of(style)
             if style.code in labels.ROUND:
                 whole.radius = math.dist(*whole.points[-2:])
         return [whole], self.on_paper(shapes)

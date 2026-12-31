@@ -57,6 +57,27 @@ def turned(style, points, turn, flipped):
     return points, replace(style, kind=kind, angles=angles, **more)
 
 
+def measured(points, style):
+    """More points that say what's measured, from the angles that it has, and what they all are."""
+    first, last, label = points
+    start, end = (math.radians(degrees) for degrees in style.angles)
+    if style.kind == SLOPING:
+        return [_along(first, start, math.dist(first, last) or 1)], ("first", "second", "line", "way")
+    if style.kind == ANGLE:
+        corner = corner_of(points, start, end)
+        sides = [_along(corner, way, math.dist(corner, label)) for way in (start, end)]
+        return [corner, *sides], ("", "", "", "corner", "start", "end")
+    return [], ("far", "edge", "") if style.kind == DIAMETER else ()
+
+
+def corner_of(points, start, end):
+    """Where the sides of an angle meet, given the two points that they go through and which way they go."""
+    first, last = points[:2]
+    across = math.sin(end - start)
+    x, y = last[0] - first[0], last[1] - first[1]
+    return _along(first, start, (x * math.sin(end) - y * math.cos(end)) / across) if abs(across) > 1e-6 else first
+
+
 def text_shape(position, text, font, size, pen, angle=0, **more):
     """A text, given the size of its font in the units of the drawing."""
     slant = tables.SLANT if font.endswith("Italic") else 0
@@ -220,11 +241,7 @@ class Drawer:
         """An arc from one line to another, anticlockwise."""
         first, last, label = self.points
         start, end = (math.radians(degrees) for degrees in self.style.angles)
-        across = math.sin(end - start)
-        x, y = last[0] - first[0], last[1] - first[1]
-        centre = first
-        if abs(across) > 1e-6:
-            centre = _along(first, start, (x * math.sin(end) - y * math.cos(end)) / across)
+        centre = corner_of(self.points, start, end)
         radius = math.dist(centre, label)
         if not radius:
             return

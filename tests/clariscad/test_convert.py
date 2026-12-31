@@ -226,7 +226,7 @@ def test_dimensions_say_what_the_program_does():
     dimension = fine("dim-lin").objects[1]
     assert dimension.kind == "linear dimension"
     assert dimension.shapes[0].text == "3.000"
-    assert math.dist(*dimension.shapes[0].points) == pytest.approx(3, abs=1e-3)
+    assert math.dist(*dimension.shapes[0].points[:2]) == pytest.approx(3, abs=1e-3)
     assert fine("dim-radius").objects[1].kind == "radius"
     assert fine("dim-diam").objects[1].kind == "diameter"
 

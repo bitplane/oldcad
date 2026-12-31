@@ -222,13 +222,21 @@ class Label:
             self.line(a, ends[0])
             self.line(ends[1], b)
 
+    @property
+    def angle(self):
+        """Which way the line of a straight one goes."""
+        (a, b), (way, angle) = self.points[:2], self.way.unpack("B2xd")
+        if way == ALONG:
+            return math.atan2(b[1] - a[1], b[0] - a[0])
+        return angle if way == TURNED else math.pi / 2 if way == UPRIGHT else 0
+
+    @property
+    def way(self):
+        return self.entity.find(WAY) or raw.Property(WAY, 0, b"\1")
+
     def linear(self):
         a, b, place = self.points[:3]
-        way, where, angle = (self.entity.find(WAY) or raw.Property(WAY, 0, b"\1")).unpack("2Bxd")
-        if way == ALONG:
-            angle = math.atan2(b[1] - a[1], b[0] - a[0])
-        elif way != TURNED:
-            angle = math.pi / 2 if way == UPRIGHT else 0
+        angle, where = self.angle, self.way.unpack("2B")[1]
         cos, sin = math.cos(angle), math.sin(angle)
         if cos < -TINY or abs(cos) <= TINY and sin < 0:
             cos, sin = -cos, -sin

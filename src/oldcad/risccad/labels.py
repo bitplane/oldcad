@@ -84,6 +84,13 @@ def worded(points, style, scale, unit):
     return f"{style.before}{written(value / unit, style.decimals)}{style.after}" if value else ""
 
 
+def roles_of(style):
+    """What each point of a dimension is."""
+    if style.code in STRAIGHT:
+        return "line", "first", "second"
+    return ("", "centre", "edge") if ROUND[style.code][1] else ("edge", "centre", "")
+
+
 def _along(point, angle, length):
     return point[0] + math.cos(angle) * length, point[1] + math.sin(angle) * length
 
