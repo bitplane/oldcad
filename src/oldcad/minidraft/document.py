@@ -24,7 +24,8 @@ COUNTS = {LINE: 4, CIRCLE: 3, ARC: 5, LABEL: 2, BOX: 4, ELLIPSE: 4, ELLIPSE_ARC:
 LOOK = 6  # bytes. A polygon has one less
 NINE_PINS, MORE_PINS = 5, 39  # printers, with 9 and 24 pins
 INCH = {NINE_PINS: 72, MORE_PINS: 180}  # how many dots of each printer are in one
-CORNER = 1000, 1000  # where the bottom left of the sheet always is
+CORNER = 1000, 1000  # where the bottom left of a sheet on its side always is
+TOP = 1399  # where the top of an upright one is
 SMALLEST, LARGEST = 50, 2000  # millimetres that a side of the sheet can have. Old versions left dots in their place
 
 
@@ -62,6 +63,11 @@ class Header:
         if not all(SMALLEST <= side <= LARGEST for side in self.size) or not self.dot:
             return None
         return self.size[::-1] if self.landscape else self.size
+
+    @property
+    def corner(self):
+        """Where the bottom left of the sheet is."""
+        return CORNER if self.landscape else (CORNER[0], TOP - self.sheet[1] / self.dot)
 
     @property
     def dot(self):

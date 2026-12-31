@@ -9,8 +9,10 @@ from oldcad.extent import points_of
 from oldcad.gem.ends import with_ends
 from oldcad.gem.tables import DOTS, HOLLOW, ITALIC, UNDERLINED, decode
 from oldcad.minidraft import document as raw
-from oldcad.multicad import letters, tables
+from oldcad.minidraft import letters
+from oldcad.multicad import tables
 from oldcad.multicad.convert import WHOLE, weight_of
+from oldcad.multicad.letters import edges
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Lines, Pen, Text
 from oldcad.studentcad import letters as system
 
@@ -18,12 +20,10 @@ PROGRAM = "MiniDraft"
 SHEET = 1  # the number of the one view
 PLAIN, GUIDES = 1, 2  # layers. The program only has a mark on each guide
 REPLACE, SEE_THROUGH, MIXED, OPPOSITE = 1, 2, 3, 4  # writing modes
-BASE = 15  # units that the size of the program's own letters is at 100%
-BOLD, LEFTWARDS, UPSIDE_DOWN = 1, 0x40, 0x80  # looks of those letters
+LEFTWARDS, OVER = 0x40, 0x80  # looks of those letters: right to left, and upside down
 FILLED = 1  # the font whose letters are areas
-# The Atari's letters by their height, and how many times bigger it makes them.
-SIZES = ((26, system.TALL, 2), (13, system.TALL, 1), (12, system.MIDDLE, 2), (8, system.SMALL, 2))
-SIZES = (*SIZES, (6, system.MIDDLE, 1), (0, system.SMALL, 1))
+FONTS = {13: system.TALL, 6: system.MIDDLE, 4: system.SMALL}  # the Atari's letters, by the height that each is made for
+BIGGEST = 2  # times that the Atari makes them bigger, at most
 KINDS = {
     raw.LINE: "line",
     raw.CIRCLE: "circle",
@@ -44,7 +44,8 @@ def convert(document):
 
 def font_of(height):
     """The Atari's letters for a height, and how many times bigger they are."""
-    return next((font, times) for least, font, times in SIZES if height >= least)
+    made = next((least for least in FONTS if height >= least), min(FONTS))
+    return FONTS[made], min(height / made, BIGGEST)
 
 
 class _Converter:
@@ -72,7 +73,7 @@ class _Converter:
     def sheet(self, header):
         """Put the drawing on its sheet, unless some of it is somewhere else."""
         size = [side / header.dot for side in header.sheet]
-        start = [place - corner for place, corner in zip(self.origin, raw.CORNER, strict=True)]
+        start = [place - corner for place, corner in zip(self.origin, header.corner, strict=True)]
         for found in self.new.walk():
             for point in points_of(found.shape):
                 away = [place + more for place, more in zip(point, start, strict=True)]
@@ -183,18 +184,20 @@ class _Converter:
         up = font.under * times  # from there to the row that the letters stand on
         place = x - up * sin, y + up * cos
         shape = Text(place, text, font.name, font.height * times, font.width * times, quarters * math.pi / 2, pen=pen)
-        shape.length, shape.underlined = system.length(text, font, times, style), bool(style & UNDERLINED)
+        whole = int(times) if times in (1, BIGGEST) else 1
+        zoom = times / whole
+        shape.length, shape.underlined = system.length(text, font, whole, style) * zoom, bool(style & UNDERLINED)
         shape.slant = system.LEAN if style & ITALIC else 0
 
         def at(point):
-            x, y = point[0] - 0.5, point[1] - 0.5
+            x, y = point[0] * zoom - 0.5, point[1] * zoom - 0.5
             return place[0] + x * cos - y * sin, place[1] + x * sin + y * cos
 
         made.drawn, made.worked_out = [], True
         covers = [(system.cell, tables.PAPER)] if self.mode(mode) == REPLACE else []
         for dots, ink in (*covers, (system.dots, pen.colour)):
-            edges = [[at(point) for point in edge] for edge in letters.edges(dots(text, font, times, style))]
-            made.drawn += [Area(edges, Fill(ink))] if edges else []
+            around = [[at(point) for point in edge] for edge in edges(dots(text, font, whole, style))]
+            made.drawn += [Area(around, Fill(ink))] if around else []
         return [shape]
 
     def text(self, record, made):
@@ -205,9 +208,10 @@ class _Converter:
         if not text.strip() or size <= 0:
             return []
         name = letters.FILLED if font == FILLED else letters.LINE
-        way = (letters.LEFTWARDS if look & LEFTWARDS else 0) | (letters.UPSIDE_DOWN if look & UPSIDE_DOWN else 0)
         pen, angle = Pen(colour=self.colour(colour)), math.radians(angle / 10)
-        shape = letters.placed(self.at(x, y), text, name, BASE * size / 100, angle, way, pen)
+        shape = letters.placed(
+            self.at(x, y), text, name, size / 100, angle, bool(look & LEFTWARDS), bool(look & OVER), pen
+        )
         if name == letters.FILLED:
             made.drawn, made.worked_out = letters.filled(shape, self.fill(interior, colour, style, mode), pen), True
         return [shape]
