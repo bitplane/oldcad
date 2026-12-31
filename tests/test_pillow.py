@@ -76,6 +76,7 @@ SAMPLES = {
     "microcad": "micro-cad",
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",
+    "multicad": "multicad-atari",
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
     "tigercad": "tigercad",
