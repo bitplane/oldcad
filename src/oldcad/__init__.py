@@ -55,11 +55,19 @@ def writer(path, name=None):
         if name.lower() not in writers:
             raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
         return writers[name.lower()]
-    extension = Path(path).suffix.lower()
+    extension = extension_of(path)
     found = {name: format for name, format in writers.items() if format.EXTENSIONS[0] == extension}
     if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
         raise FormatError(f"Several programs use {extension}, so it needs the name of the format: {_listed(found)}")
     return next(iter(found.values()), None)
+
+
+def extension_of(path):
+    """What the end of a name says a file is. RISC OS has a type for that, which is after a comma elsewhere."""
+    name, comma, kind = Path(path).name.lower().rpartition(",")
+    if name and len(kind) == 3 and set(kind) <= set("0123456789abcdef"):
+        return comma + kind
+    return Path(path).suffix.lower()
 
 
 def _listed(names):
@@ -74,7 +82,7 @@ def write(drawing, path, format=None):
     """
     module = writer(path, format)
     if not module:
-        raise FormatError(f"There's nothing here that writes {Path(path).suffix or 'files without an extension'}")
+        raise FormatError(f"There's nothing here that writes {extension_of(path) or 'files without an extension'}")
     data, notes = module.write(drawing)
     Path(path).write_bytes(data)
     return notes
