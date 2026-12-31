@@ -36,8 +36,9 @@ from oldcad.shapes import (
 from oldcad.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e9  # in the drawing's unit
-MOST_POINTS = 1000  # in a line, as the program doesn't open bigger objects
-MOST_PIECES = 1000  # of all the edges of an area
+MOST_POINTS = 3000  # in a line, as the program doesn't open bigger objects
+MOST_NAME = 63  # letters in the name of a layer or a block
+MOST_PIECES = 3000  # of all the edges of an area
 MOST_LETTERS = 8000  # in a text
 MOST_DASHES = 32  # dashes and gaps in a line type
 PAIRS = 2  # lines in a hatching have a point at each end
@@ -74,6 +75,10 @@ class _Ours:
     kind: str
     font: str
     colour: Colour
+    head: int = tables.ARROW
+    lines: tuple = (1, 1)  # whether there's one from each end of what's measured
+    gap: float = 0  # before those start
+    long: float = 0  # how big the arrowheads were
 
 
 def _keeps(thing):
@@ -106,7 +111,7 @@ LIMITS = Limits(
     fills=(Fill(),),
     weights=tuple(range(1, 30)),
     layers=10000,
-    layer_name=100,
+    layer_name=MOST_NAME,
     text=1000,
     letters="cp1252",
     length_of=lambda text: tables.length_of(text) / tables.LETTER,
@@ -182,55 +187,210 @@ def _with_dimensions(item, same):
 
 
 def _as_ours(shape, drawn):
+    """A dimension with the points that the program would need, or None if it can't have one that looks like it."""
     measure = measure_of(shape)
     texts = [part for part in drawn if isinstance(part, Text)]
     if not measure or measure.type not in TYPES or drawn and len(texts) != 1:
         return None
     kind, points = TYPES[measure.type], {code: point[:2] for code, point in measure.points.items()}
-    way = 0
-    if kind == dimensions.DISTANCE:
-        a, b, on = (points[code] for code in (13, 14, 10))
-        way = math.atan2(b[1] - a[1], b[0] - a[0])
-        if measure.type == ROTATED and abs(math.sin(way - measure.angle)) > 1e-6:
-            return None  # as the program's always go along what they measure
-        found, roles, middle = [a, b, on], ("first", "second", "line"), None
-    elif kind == dimensions.ANGLE:
+    found = _Drawn(drawn, texts[0]) if drawn else None
+    pen = replace(shape.pen, dashes=(), dots=())
+    if kind == dimensions.ANGLE:
         centre, start, end = measure.arc
         on = points[10] if measure.type == THREE_POINT else points.get(16, points[14])
         radius = math.dist(centre, on)
         sides = [(centre[0] + radius * math.cos(turn), centre[1] + radius * math.sin(turn)) for turn in (start, end)]
-        found, roles = [centre, *sides, on], ("corner", "start", "end", "line")
-        middle, way = on, (start + end) / 2 + math.pi / 2
+        roles, middle = ("corner", "start", "end", "line"), on
+        if found and not found.round(centre, on, sides):
+            return None
+        places = [centre, *(found.starts if found else sides), on]
+    elif kind == dimensions.DISTANCE:
+        a, b, on = (points[code] for code in (13, 14, 10))
+        way = math.atan2(b[1] - a[1], b[0] - a[0])
+        if measure.type == ROTATED and abs(math.sin(way - measure.angle)) > 1e-6:
+            return None  # as the program's always go along what they measure
+        up = -math.sin(way), math.cos(way)
+        high = _dot(up, _from(a, on))
+        ends = [(x + high * up[0], y + high * up[1]) for x, y in (a, b)]
+        places, roles = [a, b, ends[0]], ("first", "second", "line")
+        middle = _middle(*ends)
+        if found and not found.straight(ends, (a, b)):
+            return None
     else:
         first, edge = points[10], points[15]
-        centre = first if kind == dimensions.RADIUS else tuple((p + q) / 2 for p, q in zip(first, edge, strict=True))
-        way = math.atan2(edge[1] - centre[1], edge[0] - centre[0])
-        found, roles, middle = [centre, edge], ("centre", "edge"), None
-    text = texts[0] if texts else None
-    if text and (text.on_paper or len(text.text.splitlines()) != 1 or text.mirrored or text.height <= 0):
-        return None
-    if text and kind != dimensions.ANGLE and abs(math.sin(text.angle - way)) > 0.01:
-        return None  # as its letters don't go along the line, where the program would put them
-    if text:
-        along = {"left": 0.5, "centre": 0, "right": -0.5}[text.align] * (text.length or len(text.text) * text.width)
-        x, y = text.position[:2]
-        place = x + along * math.cos(text.angle), y + along * math.sin(text.angle)
-        found += [place, (0, 0), (text.height / tables.CAPITAL, 0)]
-        said, style = text.text, _Ours(kind, text.font, text.pen.colour)
+        centre = first if kind == dimensions.RADIUS else _middle(first, edge)
+        places, roles = [centre, edge, centre], ("centre", "edge", "")
+        middle = _middle(centre, edge) if kind == dimensions.RADIUS else centre
+        if found and not (found.radius(places) if kind == dimensions.RADIUS else found.diameter(places)):
+            return None
+    if found:
+        text = texts[0]
+        said, style = text.text, _Ours(kind, text.font, text.pen.colour, found.head, found.lines, found.gap, found.long)
+        places += [found.place, (0, 0), (text.height / tables.CAPITAL, 0)]
     else:
-        middle = middle or tuple((p + q) / 2 for p, q in zip(found[0], found[1], strict=True))
-        found += [middle, (0, 0), (0, 0)]
         said, style = shape.text or written(measure, 2), _Ours(kind, STROKED, shape.pen.colour)
-    return Dimension(
-        shape.kind,
-        found,
-        0,
-        said,
-        replace(shape.pen, dashes=(), dots=()),
-        style,
-        roles=(*roles, "", "", ""),
-        layer=shape.layer,
-    )
+        places += [middle, (0, 0), (0, 0)]
+    return Dimension(shape.kind, places, 0, said, pen, style, roles=(*roles, "", "", ""), layer=shape.layer)
+
+
+class _Drawn:
+    """What another program drew for a dimension, to find out whether this one would draw about the same."""
+
+    def __init__(self, drawn, text):
+        self.text, self.fits = text, True
+        self.near = text.height / 10
+        self.segments, self.arcs, self.filled = [], [], []
+        for part in drawn:
+            if isinstance(part, Line):
+                points = [point[:2] for point in (*part.points, *part.points[:1] * part.closed)]
+                self.segments += [pair for pair in itertools.pairwise(points) if pair[0] != pair[1]]
+            elif isinstance(part, Arc):
+                self.arcs.append(part)
+            elif isinstance(part, Area) and all(isinstance(edge, list) for edge in part.boundaries):
+                self.filled += [[point[:2] for point in edge] for edge in part.boundaries]
+            elif not isinstance(part, Text):
+                self.fits = False
+        self.head, self.lines, self.gap, self.long = tables.NOTHING, (0, 0), 0, 0
+        self.starts = []
+        length = text.length or len(text.text) * text.width
+        along = {"left": 0.5, "centre": 0, "right": -0.5}[text.align] * length
+        x, y = text.position[:2]
+        self.place = x + along * math.cos(text.angle), y + along * math.sin(text.angle)
+
+    def on_line(self, point, way):
+        """The segments along a line, as where they start and end on it. They're taken away from the others."""
+        up = -way[1], way[0]
+        found, left = [], []
+        for pair in self.segments:
+            if all(abs(_dot(up, _from(point, end))) < self.near for end in pair):
+                found.append(sorted(_dot(way, _from(point, end)) for end in pair))
+            else:
+                left.append(pair)
+        self.segments = left
+        return found
+
+    def written(self, on, way):
+        """Whether the text goes along a line, and that doesn't cross it."""
+        text, angle = self.text, math.atan2(way[1], way[0])
+        up = -math.sin(text.angle), math.cos(text.angle)
+        high = _dot(up, _from(on, self.place))
+        plain = not (text.on_paper or text.mirrored) and text.height > 0 and len(text.text.splitlines()) == 1
+        turned = math.cos(text.angle) < -1e-6 or abs(math.cos(text.angle)) <= 1e-6 and math.sin(text.angle) < 0
+        return (
+            self.fits
+            and plain
+            and not turned
+            and abs(math.sin(text.angle - angle)) < 0.01
+            and (high > 0 or high < -text.height)
+        )
+
+    def up_to(self, points, ends):
+        """Whether there are lines from what's measured, and how far from that they start."""
+        lines, gaps = [], []
+        for point, end in zip(points, ends, strict=True):
+            long = math.dist(point, end)
+            found = self.on_line(point, _way(point, end)) if long > self.near else []
+            lines.append(int(bool(found)))
+            if found:
+                gaps.append(max(0, min(start for start, _ in found)))
+        self.lines, self.gap = tuple(lines), min(gaps, default=0)
+
+    def heads(self, tips):
+        """What's on the ends of the line. False if there's something else as well."""
+        if self.filled:
+            self.head = tables.ARROW
+            self.long = max(min(max(math.dist(tip, point) for point in edge) for tip in tips) for edge in self.filled)
+            return not self.segments
+        if not self.segments:
+            return True
+        far = [min(max(math.dist(end, tip) for end in pair) for tip in tips) for pair in self.segments]
+        if all(any(math.dist(_middle(*pair), tip) < self.near for tip in tips) for pair in self.segments):
+            self.head, self.long = tables.SLASH, max(far) * tables.HEAD / tables.STROKE
+            return True
+        ending = [any(math.dist(end, tip) < self.near for tip in tips for end in pair) for pair in self.segments]
+        self.head = tables.OPEN if all(ending) else tables.HOLLOW
+        self.long = max((long for long, ends in zip(far, ending, strict=True) if ends), default=0)
+        return max(far) < 1.01 * self.long  # as the other lines only join those
+
+    def straight(self, ends, points):
+        way, long = _way(*ends), math.dist(*ends)
+        found = self.on_line(ends[0], way)
+        if not found or min(found)[0] > self.near or max(end for _, end in found) < long - self.near or self.arcs:
+            return False
+        reached = 0
+        for start, end in sorted(found):
+            if start - reached > self.near:
+                return False
+            reached = max(reached, end)
+        self.up_to(points, ends)
+        return self.written(ends[0], way) and self.heads(ends)
+
+    def radius(self, places):
+        """The program's line goes from the circle to anywhere else, with the arrowhead on the circle."""
+        centre, edge, _ = places
+        way, radius = _way(centre, edge), math.dist(centre, edge)
+        found = self.on_line(centre, way)
+        if not found or self.arcs:
+            return False
+        start, end = min(found)[0], max(end for _, end in found)
+        if min(abs(start - radius), abs(end - radius)) > self.near:
+            return False
+        other = start if abs(end - radius) < self.near else end
+        places[2] = centre[0] + way[0] * other, centre[1] + way[1] * other
+        return self.written(centre, way) and self.heads([edge])
+
+    def diameter(self, places):
+        centre, edge, _ = places
+        way, radius = _way(centre, edge), math.dist(centre, edge)
+        up = -way[1], way[0]
+        for pair in list(self.segments):
+            high = _dot(up, _from(centre, pair[0]))
+            if abs(high - _dot(up, _from(centre, pair[1]))) > self.near:
+                continue
+            middle = centre[0] + high * up[0], centre[1] + high * up[1]
+            ends = [(middle[0] + side * radius * way[0], middle[1] + side * radius * way[1]) for side in (-1, 1)]
+            points = [(centre[0] + side * radius * way[0], centre[1] + side * radius * way[1]) for side in (-1, 1)]
+            segments = self.segments
+            if self.straight(ends, points):
+                places[2] = middle
+                return True
+            self.segments = segments
+        return False
+
+    def round(self, centre, on, sides):
+        radius, lines = math.dist(centre, on), []
+        if not self.arcs or any(
+            math.dist(arc.centre[:2], centre) > self.near or abs(arc.radius - radius) > self.near for arc in self.arcs
+        ):
+            return False
+        for side in sides:
+            way = _way(centre, side)
+            found = self.on_line(centre, way)
+            # It can start on either side of the arc.
+            start = max((min(found)[0], max(found)[1]), key=lambda far: abs(far - radius)) if found else radius
+            lines.append(int(bool(found)))
+            self.starts.append((centre[0] + way[0] * start, centre[1] + way[1] * start) if start > self.near else side)
+        self.lines = tuple(lines)
+        out = _way(centre, self.place)
+        at = centre[0] + radius * out[0], centre[1] + radius * out[1]
+        return self.written(at, (-out[1], out[0])) and self.heads(sides)
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1]
+
+
+def _from(a, b):
+    return b[0] - a[0], b[1] - a[1]
+
+
+def _way(a, b):
+    long = math.dist(a, b) or 1
+    return (b[0] - a[0]) / long, (b[1] - a[1]) / long
+
+
+def _middle(a, b):
+    return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
 
 
 class _Writer:
@@ -407,11 +567,11 @@ class _Writer:
                         self.block(shape.target if shape.target in self.same else self.plain(shape))
             self.blocks.append(symbol.source)
         else:
-            name = symbol.name or f"Block {target}"
+            name = (symbol.name or f"Block {target}")[:MOST_NAME]
             taken = {name.lower() for name in self.names.values()} | {
                 item.name.lower() for item in self.new.symbols if item.id in self.same
             }
-            tries = itertools.chain((name,), (f"{name}-{count}" for count in itertools.count(2)))
+            tries = itertools.chain((name,), (f"{name[: MOST_NAME - 6]}-{count}" for count in itertools.count(2)))
             name = self.names[target] = next(one for one in tries if one.lower() not in taken)
             before, self.inside = self.inside, True
             members = [record for child in _all(symbol) for record in self.object(child)]
@@ -526,7 +686,8 @@ class _Writer:
             for end, long in zip(shape.ends, shape.end_sizes, strict=True)
         )
         plain = replace(shape, ends=("", ""), end_sizes=(0, 0))
-        if not fits or any(pen.dashes) and not isinstance(shape, (Line, Arc)):
+        whole = isinstance(shape, Arc) and abs(shape.end - shape.start) >= math.tau - 1e-9
+        if whole or not fits or any(pen.dashes) and not isinstance(shape, (Line, Arc)):
             pieces = [plain, *parts.line_ends(shape, 1 / self.size)]
             return [record for piece in pieces for record in self.shape(piece, layer)]
         first, last = (number(kinds[end]) for end in shape.ends)
@@ -562,7 +723,7 @@ class _Writer:
             return [*rows, self.spot(tables.RADIUS, (x + radius, y))]
         ends = [(x + radius * math.cos(angle), y + radius * math.sin(angle)) for angle in (shape.start, shape.end)]
         rows += [self.spot(tables.RADIUS, ends[0]), *(self.spot(tables.SWEEP, end) for end in ends)]
-        return [*rows, _way(shape)]
+        return [*rows, _round(shape)]
 
     def add_arc(self, shape, layer, fill=None):
         if any(shape.ends):
@@ -586,7 +747,7 @@ class _Writer:
         ]
         if abs(shape.end - shape.start) >= math.tau - 1e-9:
             return rows
-        return [*rows, self.spot(tables.SWEEP, on(shape.start)), self.spot(tables.SWEEP, on(shape.end)), _way(shape)]
+        return [*rows, self.spot(tables.SWEEP, on(shape.start)), self.spot(tables.SWEEP, on(shape.end)), _round(shape)]
 
     def add_ellipse(self, shape, layer, fill=None):
         whole = abs(shape.end - shape.start) >= math.tau - 1e-9
@@ -788,6 +949,16 @@ class _Writer:
             # Nobody knows how it was drawn, so the text goes over the middle of the line.
             size, settings[2], settings[3] = tables.TEXT_SIZE, 1, 1
         words = self.measured(shape, style.kind, points, settings)
+        settings[5] = settings[7] = style.head
+        if style.kind == dimensions.RADIUS:
+            settings[7] = tables.NOTHING
+        else:
+            settings[9:11] = style.lines
+        settings[16] = style.gap * self.size
+        if style.long and not math.isclose(
+            style.long * self.size, tables.HEAD * max(shape.pen.width, tables.THINNEST), rel_tol=0.1
+        ):
+            self.new.note("The arrowheads of a dimension have the size that the program gives them")
         if style.kind == dimensions.DISTANCE:
             a, b, on = points
             tagged = [(tables.START, a), (tables.END, b), (0, b), (0, on), (0, place), (0, place), (0, place)]
@@ -796,8 +967,8 @@ class _Writer:
             tagged = [(tables.START, corner), (tables.END, start), (tables.START, corner), (tables.END, end)]
             tagged += [(0, on), (0, place), (0, place)]
         else:
-            centre, edge = points
-            tagged = [(tables.CENTRE, centre), (tables.RADIUS, edge), (0, edge), (0, centre), (0, place), (0, place)]
+            centre, edge, on = points
+            tagged = [(tables.CENTRE, centre), (tables.RADIUS, edge), (0, edge), (0, on), (0, place), (0, place)]
         look = self.look(tables.CONTOUR, Colour(rgb=(0, 0, 0)), shape.pen, layer)
         own = self.look(tables.FILLED, style.colour, Pen(colour=style.colour), layer)
         rows = [self.spot(tag, point) for tag, point in tagged]
@@ -848,7 +1019,7 @@ def _sweep(corner, start, end, on):
     return turn if (on - start) % math.tau <= turn else math.tau - turn
 
 
-def _way(shape):
+def _round(shape):
     return f",{tables.WAY},2,1,{1 if shape.end >= shape.start else -1};"
 
 
