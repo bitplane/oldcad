@@ -8,9 +8,23 @@ from oldcad import geometry
 from oldcad.designcad import dimensions, tables, walls
 from oldcad.designcad import document as raw
 from oldcad.drawing import Attribute, Drawing, Group, Layer, Object
-from oldcad.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Lines, Pen, Place
 from oldcad.parts import LETTER
-from oldcad.shapes import Reference, Text
+from oldcad.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Hatch,
+    Line,
+    Lines,
+    Pen,
+    Place,
+    Reference,
+    Text,
+)
 from oldcad.solids import Mesh
 from oldcad.turbocad.hatching import Family, strokes
 
@@ -230,11 +244,15 @@ class _Maker:
             return
         left, right, top = points[:3]
         angle, align = math.atan2(right[1] - left[1], right[0] - left[0]), "left"
+        place = left
         if self.document.form != "old":
-            # The box is always level, and what it's turned by has a number of its own.
-            angle += math.radians(record.scale)
             align = {1: "centre", 2: "right"}.get(record.style, "left")
-        item.shapes.append(self.words(record, left, math.dist(left, top), angle, align, math.dist(left, right), pen))
+        if record.kind == raw.FLAT_TEXT and align != "left":
+            place = tuple(a + (b - a) * record.style / 2 for a, b in zip(left, right, strict=True))
+        elif record.kind != raw.FLAT_TEXT:
+            # The box is level and starts at the place, and what it's turned by has a number of its own.
+            angle += math.radians(record.scale)
+        item.shapes.append(self.words(record, place, math.dist(left, top), angle, align, math.dist(left, right), pen))
 
     def words(self, record, position, height, angle, align, length, pen):
         look = record.look
@@ -247,7 +265,6 @@ class _Maker:
             math.remainder(angle, math.tau),
             math.radians(12) if look[3:4] == "1" else 0,
             align,
-            underlined=look[4:5] == "1",
             pen=pen,
             length=length,
         )

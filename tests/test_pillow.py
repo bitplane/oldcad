@@ -64,6 +64,7 @@ SAMPLES = {
     "cadintosh": "cadintosh-classic",
     "clariscad": "claris-cad",
     "deltacad": "deltacad",
+    "designcad": "designcad",
     "drafix": "drafix-atari",
     "draftchoice": "draftchoice",
     "dxf": "qcad-1",

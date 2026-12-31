@@ -16,6 +16,7 @@ from oldcad.errors import FormatError
 from oldcad.shapes import Place
 
 DIMENSIONS = range(74, 82)
+FLAT_TEXT, TEXT = 3, 13  # which are the same but for where the corners are
 ATTRIBUTE, HATCH, ON_ARC, SYMBOL = 15, 17, 22, 26
 MESH, ROW, WINDOW = 32, 33, 91
 WITH_TEXT = {3, 13, ATTRIBUTE, HATCH, ON_ARC, SYMBOL, *DIMENSIONS}

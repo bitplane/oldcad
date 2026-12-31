@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 from oldcad import geometry
 from oldcad.curves import flatten
+from oldcad.geometry import _distance
 from oldcad.shapes import Arc, Pen
 
 LINE, ARC = 92, 95
@@ -110,9 +111,9 @@ def _inside(a, b, area):
             places.add(min(1, max(0, ((meet[0] - a[0]) * x + (meet[1] - a[1]) * y) / length**2)))
     found = []
     for start, end in itertools.pairwise(sorted(places)):
-        if (end - start) * length > NEAR * max(1, length):
-            if _deep_in(_at(a, b, (start + end) / 2), area, length * NEAR):
-                found.append((start, end))
+        long = (end - start) * length > NEAR * max(1, length)
+        if long and _deep_in(_at(a, b, (start + end) / 2), area, length * NEAR):
+            found.append((start, end))
     return found
 
 
@@ -120,7 +121,7 @@ def _deep_in(point, area, near):
     inside = False
     x, y = point[:2]
     for p, q in zip(area, [*area[1:], area[0]], strict=True):
-        if geometry._distance((x, y), p[:2], q[:2]) <= near:
+        if _distance((x, y), p[:2], q[:2]) <= near:
             return False
         if (p[1] > y) != (q[1] > y) and x < p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]):
             inside = not inside

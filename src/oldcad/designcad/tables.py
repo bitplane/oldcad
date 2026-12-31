@@ -23,6 +23,12 @@ COLOURS = (
     (255, 0, 255),
 )
 
+
+def nearest(rgb):
+    """The number of the most similar colour."""
+    return min(range(1, len(COLOURS)), key=lambda number: math.dist(rgb, COLOURS[number]))
+
+
 # Dashes and gaps, which are made to fit in the line's scale. The first is a plain line.
 STYLES = (
     (),
@@ -94,7 +100,8 @@ MARK_SIDE = 0.65  # how big the square or circle on a mark is, next to its cross
 
 # The hatches that are simple enough to measure in a picture of them: the angle of each set of lines in degrees, a point
 # that one goes through, how far along the next one starts, how far away that is, and its dashes and gaps.
-STEP = 1.25 * math.sqrt(2)
+LINES_APART = 1.25
+STEP = LINES_APART * math.sqrt(2)
 HATCHES = {
     "ANSI31": [(45, (0, 0), 0, 1.25, ())],
     "ANSI32": [(45, (0, 0), 0, 3.75, ()), (45, (-STEP, 0), 0, 3.75, ())],
@@ -103,7 +110,7 @@ HATCHES = {
     "ANSI37": [(45, (0, 0), 0, 1.25, ()), (135, (0, 0), 0, 1.25, ())],
     "BRICK": [(0, (0, 0), 0, 2.5, ()), (90, (0, 0), 2.5, 2.5, (2.5, -2.5))],
     "DASH": [(0, (0, 0), 1.25, 1.25, (1.25, -1.25))],
-    "LINES": [(0, (0, 0), 0, 1.25, ())],
+    "LINES": [(0, (0, 0), 0, LINES_APART, ())],
     "NET": [(0, (0, 0), 0, 1.25, ()), (90, (0, 0), 0, 1.25, ())],
     "NET3": [(0, (0, 0), 0, 1.25, ()), (60, (0, 0), 0, 1.25, ()), (120, (0, 0), 0, 1.25, ())],
 }
