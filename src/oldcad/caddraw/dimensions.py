@@ -153,12 +153,6 @@ def _up_to(point, on, pen):
     return [Line([point, _along(on, _way(point, on), tables.BEYOND)], pen)] if length > 1e-9 else []
 
 
-def _ends(record):
-    """Where the arc of an angle starts and ends."""
-    centre, near = record.points[0], record.points[4]
-    return [_along(centre, angle, math.dist(centre, near)) for angle in record.pairs[0]]
-
-
 def picture(record, pen):
     """The lines, arrows and letters of a dimension."""
     points, settings = record.points, record.settings
@@ -169,9 +163,7 @@ def picture(record, pen):
     else:
         centre = points[0]
         if record.kind == raw.ANGLE:
-            # The program works out the ends of the arc again, and they aren't always where the file has them.
-            first, second = points[1:3]
-            one, other = _ends(record)
+            first, second, _, one, other = points[1:6]
         else:
             first, second, _, one, other = points[2:7]
         arc = Arc(centre, math.dist(centre, one), *sweep(*record.pairs[0]), pen)
@@ -198,8 +190,7 @@ def meaning(record, pen):
             return Dimension("diameter", [first, second, one, other], radius, text, pen, roles=roles)
         return Dimension("aligned", [first, second, one], 0, text, pen, roles=("first", "second", "line"))
     if record.kind == raw.ANGLE:
-        centre = points[0]
-        one, other = _ends(record)
+        centre, *_, one, other = points[:6]
         start, end = sweep(*record.pairs[0])
         middle = _along(centre, (start + end) / 2, math.dist(centre, one))
         return Dimension("angle", [centre, one, other, middle], 0, text, pen, roles=("corner", "start", "end", "line"))

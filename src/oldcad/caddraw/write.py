@@ -43,8 +43,9 @@ MOST, EACH, MOST_IN_HATCH = 2000, 20, 3000
 SHEET, USED = (210, 297), 0.9  # the one that the program has if it doesn't know better, and how much of it to fill
 SCALES = 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000  # times smaller that things usually are on paper
 THIN = 0.25  # millimetres, for a line that doesn't have a width
-THINNEST, THICKEST = 0.05, 0.5  # that one with dashes can be, to get those right
-ROUGHLY = 0.1  # how wrong the lengths of dashes can be without a note
+THINNEST, THICKEST = 0.1, 0.35  # that one with dashes can be, to get those right
+ROUGHLY = 0.1  # how wrong a dash or a gap can be, for all of them being 1 long
+MOST_DASHES = 20000  # that one line is cut up into
 NUMBER = 1 << 16
 DECIMALS = 2  # in what a dimension says
 CLOSE = 1e-6
@@ -166,7 +167,8 @@ class _Paper:
             size = original.millimetres
             place.origin = tuple(-length / 2 for length in size)
             if real is original:
-                place.on_sheet = bool(original.views)
+                scale = next((layer.scale for layer in original.layers.values() if layer.scale), 1)
+                place.on_sheet, place.scale = bool(original.views), 1 if original.views else 1 / scale
                 return place
             view = next(iter(original.views.values()))
             unit, sheet = drawing.UNITS.get(original.unit, 1), drawing.UNITS[original.sheet.unit]
@@ -280,8 +282,12 @@ class _Writer:
         if not isinstance(shape, Dimension):
             return [shape]
         layer = self.original.layers.get(item.layer)
-        scale = item.scale or layer and layer.scale or 1
-        return parts.dimension(shape, 2.5 * scale / drawing.UNITS.get(self.original.unit, 1))
+        scale = item.scale or layer and layer.scale or 1 / (self.place.scale or 1)
+        height = tables.TEXT_HEIGHT * scale / drawing.UNITS.get(self.original.unit, 1)
+        measure = measures.measure_of(shape)
+        if not measure:
+            return parts.dimension(shape, height)
+        return measures.picture(measure, shape.text, height, shape.pen or Pen())
 
     def split(self, shape, item):
         """The shapes to use for one with a look or letters that this format doesn't have."""
@@ -326,13 +332,14 @@ class _Writer:
             return None
         if measure.type == measures.THREE_POINT:
             number, sign = _number(math.degrees(measure.value)), "°"
+            own = number + sign
         else:
             if self.place.scale != 1 or self.place.on_sheet:
                 return None
-            number, sign = _number(measure.value * drawing.UNITS.get(self.original.unit, 1)), ""
-        text = shape.text or "<>"
-        if "<>" in text:
-            text = text.replace("<>", measures.written(measure))
+            unit = drawing.UNITS.get(self.original.unit, 1)
+            number, sign = _number(measure.value * unit), ""
+            own = SIGNS.get(measure.type, "") + number if unit == 1 else measures.written(measure)
+        text = (shape.text or "<>").replace("<>", own)
         before, found, after = text.partition(number)
         if not found or (before + " ")[-1] in DIGITS or (after + " ")[0] in DIGITS or sign and sign != after[:1]:
             return None
@@ -375,13 +382,15 @@ class _Writer:
         if isinstance(shape, Area):
             return self.area(shape, layer)
         if isinstance(shape, Dimension):
-            return [self.dimension(shape, layer)]
+            return [self.dimension(replace(shape, pen=self.solid(shape.pen or Pen())), layer)]
         if isinstance(shape, Text):
             if shape.font != letters.FONT:  # as it was only made now, for something else
                 self.new.note("A text became lines")
                 shape = replace(shape, font=letters.FONT)
             lines = [_twice(line) for line in lettering.lines(shape).lines]
             return self.lines(lines, replace(shape.pen, width=0), layer)
+        if not self.style(shape.pen):
+            return self.cut_up(shape, layer)
         if isinstance(shape, Lines):
             lines = [line for line in shape.lines if len(line) > 1]
             if len(lines) > 1 and all(len(line) == 2 for line in lines):
@@ -446,8 +455,10 @@ class _Writer:
         """An area, with the line round it if it has one."""
         mode = tables.FILLED if shape.pen is None else tables.FILLED + 1
         pen, edges = shape.pen or Pen(), shape.boundaries
-        if shape.open and shape.pen:
-            lines = [Line(edge, pen) if isinstance(edge, list) else edge for edge in edges]
+        if shape.pen and (shape.open or not self.style(shape.pen)):
+            lines = [
+                Line(edge, pen, not shape.open) if isinstance(edge, list) else replace(edge, pen=pen) for edge in edges
+            ]
             return [
                 *self.area(replace(shape, pen=None, open=False), layer),
                 *(record for line in lines for record in self.shape(line, layer)),
@@ -495,10 +506,10 @@ class _Writer:
             kind = raw.ANGLE
             centre, start, end = replace(measure, points=points).arc
             radius = math.dist(centre, points[10])
-            on = [_around_from(centre, radius, angle) for angle in (end, start)]
+            on = [_around_from(centre, radius, angle) for angle in (start, end)]
             sides = sorted((points[13], points[14]), key=lambda point: _apart(_way(centre, point), start))
             middle = _around_from(centre, radius, (start + end) / 2)
-            placed = [centre, *sides, *on, middle, middle]
+            placed = [centre, *sides, middle, *on, middle]
             pairs = [(start % math.tau, end % math.tau), (_upright((start + end) / 2 - math.pi / 2), 0)]
         elif measure.type in (measures.RADIUS, measures.DIAMETER):
             a, b = points[10], points[15]
@@ -569,23 +580,34 @@ class _Writer:
         width = pen.width if pen.on_paper and not pen.dashes else pen.width * self.place.scale
         width = width or (pen.weight * DOT if pen.weight > 1 else 0)
         width = min((NUMBER - 1) / 100, max(0.01, width)) if width else 0
-        dashes = pen.dashes
-        if not any(dashes):
+        if not any(pen.dashes):
             return (tables.FULL, width) if width else (tables.HAIRLINE, THIN)
-        dashes = dashes * 2 if len(dashes) % 2 else dashes
-        length = sum(dashes)
-        # The kind that has as many parts, or almost, and then the size that's the nearest.
+        dashes, length = pen.dashes * (1 + len(pen.dashes) % 2), sum(pen.dashes) * (1 + len(pen.dashes) % 2)
         found = []
         for number, style in tables.STYLES.items():
             wide = width or min(THICKEST, max(THINNEST, length / sum(style)))
-            unlike = abs(len(style) - len(dashes)) + 2 * ((style[0] < style[1]) != (dashes[0] < dashes[1]))
-            found.append((unlike, round(abs(math.log(wide * sum(style) / length)), 6), number, wide))
-        unlike, wrong, number, wide = min(found)
-        if unlike or wrong > ROUGHLY:
-            self.new.note("A line has the nearest style there is")
-        return number, wide
+            wrong = [abs(sum(style) * wide - length)]
+            wrong += [abs(part * wide - dash) for part, dash in zip(style, dashes, strict=False)]
+            if len(style) == len(dashes) and max(wrong) <= ROUGHLY * length:
+                found.append((abs(wide - (width or THIN)), number, wide))
+        return min(found)[1:] if found else None
+
+    def solid(self, pen):
+        """A pen without its dashes, if the program doesn't have a style for those."""
+        return pen if self.style(pen) else replace(pen, dashes=())
+
+    def cut_up(self, shape, layer):
+        """A line whose dashes the program doesn't have, as short lines that are all one thing."""
+        self.new.note("A line became short ones, as there's no style with its dashes")
+        lines = curves.strokes(shape, 0.02 / self.place.scale)
+        dashes = tuple(length / self.place.scale for length in shape.pen.dashes)
+        found = geometry.split_dashes(lines, dashes, MOST_DASHES)
+        pairs = [_twice(line)[:] for line in found]
+        pairs = [list(pair) for line in pairs for pair in itertools.pairwise(line)]
+        return self.shape(Lines(pairs * (2 if len(pairs) == 1 else 1), self.solid(shape.pen)), layer)
 
 
+SIGNS = {measures.RADIUS: "R ", measures.DIAMETER: "Ø "}  # as the program has them
 DIGITS = frozenset("0123456789.,")
 LIKE = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "…": "...", "•": "·", "⌀": "Ø",
                       "Ω": "O", "€": "E", "\t": " ", "Œ": "OE", "œ": "oe", "Š": "S", "š": "s", "Ž": "Z", "ž": "z",
