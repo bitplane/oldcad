@@ -8,13 +8,18 @@ import pytest
 import oldcad
 from oldcad import draftchoice, raster, shapes
 from oldcad.draftchoice import document as raw
+from oldcad.draftchoice import tables
+from oldcad.draftchoice.convert import fill_of
 from oldcad.draftchoice.document import Document, pack_real, real
-from oldcad.shapes import Pen
+from oldcad.drawing import Drawing, Object
+from oldcad.shapes import Area, Pen
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "draftchoice"
 NAMES = sorted(path.stem for path in DATA.glob("*.dch"))
 MM = 0.001
+# What a fill shows in. The program gives the others one too.
+SHAPES = set(raw.OBJECTS) - set(raw.LABELS) - {raw.USE, raw.PICTURE, raw.TEXT, raw.MARK, raw.LINE}
 
 
 def sample(name):
@@ -152,6 +157,48 @@ def test_shapes_are_the_same_when_they_are_written_and_read(name):
         for mine, theirs in zip(one.shapes, other.shapes, strict=True):
             assert type(mine) is type(theirs)
             assert flat(mine) == pytest.approx(flat(theirs), abs=1e-9)
+
+
+@pytest.mark.parametrize("name", ["hatches", "fills", "shed", "testsheet", "widths"])
+def test_looks_are_the_same_as_the_program_writes(name):
+    """The program shows nothing of a hatch whose spacing is too big, and a line of width 255 is as wide as a road."""
+    theirs = Document.parse((DATA / f"{name}.dch").read_bytes())
+    ours = Document.parse(draftchoice.write(from_nothing(sample(name)))[0])
+    looks = []
+    for document in (theirs, ours):
+        found = [document.look(record) for record in document.records if record.kind in SHAPES]
+        # Two of the hatches look the same, so either will do.
+        looks.append([look for look in found if look.fill > tables.SOLID and look.width < tables.NO_LINE])
+    assert [(fill_of(look.fill), look.width) for look in looks[1]] == [
+        (fill_of(look.fill), look.width) for look in looks[0]
+    ]
+    sizes = [[look.spacing for look in found] for found in looks]
+    assert sizes[1] == pytest.approx(sizes[0], rel=0.01)
+    assert ours.one(raw.NEW_SIZES).reals(54, 1) == pytest.approx(theirs.one(raw.NEW_SIZES).reals(54, 1), rel=0.01)
+
+
+def test_nothing_new_has_the_width_that_the_program_spoils():
+    """An area without a line gets the thinnest."""
+    drawing = Drawing("", [Object(1, "", 1, shapes=[Area([[(0, 0), (9, 0), (9, 9)]], shapes.Fill())])], "mm")
+    document = Document.parse(draftchoice.write(drawing)[0])
+    assert [document.look(record).width for record in document.records if record.kind == raw.POLYLINE] == [0]
+
+
+def test_outlines_have_few_enough_corners():
+    """The program counts them in one byte: it showed 44 of 300, and nothing of 256."""
+    many = [(math.cos(turn / 500 * math.pi) * 90, math.sin(turn / 500 * math.pi) * 90) for turn in range(1000)]
+    holes = [[(x / size, y / size) for x, y in many] for size in (1, 2)]
+    drawing = Drawing("", [Object(1, "", 1, shapes=[Area(holes, shapes.Fill())])], "mm")
+    for one in (drawing, from_nothing(sample("picture"))):
+        data, _ = draftchoice.write(one)
+        lines = [record for record in Document.parse(data).records if record.kind == raw.POLYLINE]
+        # What an outline has before its points is 14 bytes for its look, 12 for its start and 4 for the count.
+        assert max((len(record.data) - 30) // 12 for record in lines) < 256
+    images = [
+        raster.draw(one, (300, 300))[0].convert("L") for one in (drawing, oldcad.read(draftchoice.write(drawing)[0]))
+    ]
+    black = [sum(image.histogram()[:40]) for image in images]
+    assert black[1] == pytest.approx(black[0], rel=0.05)  # as there's a thin line round each part
 
 
 def flat(thing):

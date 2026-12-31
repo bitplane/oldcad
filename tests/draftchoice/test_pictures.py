@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 import oldcad
 from oldcad import raster
+from oldcad.shapes import Line
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "draftchoice"
@@ -57,7 +58,8 @@ def ours(name, scale, corner, size):
     """Our picture, with this many pixels to the metre, and 0,0 at the given pixel."""
     drawing = oldcad.read(DATA / f"{name}.dch")
     frame = raster.frame(drawing)
-    scale /= 1000
+    # Everything is on paper in a picture, at the scale that the file says.
+    scale *= (drawing.source.scale or 1) / 1000
     left, base = corner
     frame.box = -left / scale, -(size[1] - base) / scale, (size[0] - left) / scale, base / scale
     return raster.render(drawing, size, (scale, scale), 1 / scale, frame)
@@ -105,6 +107,18 @@ def test_matches_what_it_shows(name):
     share = wrong_pixels(ink(ours(name, scale, (-1, 396), theirs.size)), ink(theirs))
     print(f"{name}: {share:.2f} wrong in a thousand, {most} allowed")
     assert share <= most
+
+
+def test_a_box_without_a_line_gets_a_wide_one():
+    """The program shows nothing of its fill, and nothing that it wrote has any other kind of record like that."""
+    *_, item = oldcad.read(DATA / "none.dch").objects
+    [shape] = item.shapes
+    assert (item.source.data[2], item.source.data[4]) == (255, 16)
+    assert isinstance(shape, Line)
+    assert shape.pen.inside
+    with Image.open(DATA / "screen" / "none.png") as screen:
+        theirs = screen.convert("RGB").crop((2, 2, 600, 396))
+    assert wrong_pixels(ink(ours("none", 2090, (-1, 396), theirs.size)), ink(theirs)) < 0.5
 
 
 def test_the_colours_of_the_wagon():

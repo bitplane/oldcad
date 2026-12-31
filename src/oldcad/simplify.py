@@ -50,6 +50,8 @@ class Limits:
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
+    bare: bool = True  # an area can be without a line round it
+    spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
     several: bool = False  # an object can have more than one shape
     furthest: float = math.inf  # that a number can be from 0
@@ -172,7 +174,6 @@ class _Simplifier:
                 name=name,
                 colour=self.colour(layer.colour),
                 visible=layer.visible or not limits.hides_layers,
-                scale=None,
             )
         if not self.new.layers:
             self.new.layers[1] = drawing.Layer(1, self.clearest())
@@ -329,11 +330,15 @@ class _Simplifier:
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
         for shape in item.shapes:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known
-            if isinstance(shape, odd) and type(shape) not in self.limits.shapes or missing:
+            if isinstance(shape, odd) and not self.has(shape) or missing:
                 if isinstance(shape, kinds.Dimension):
                     self.note("A dimension became lines and text")
                 return item.picture
         return item.shapes if item.picture else []
+
+    def has(self, shape):
+        """Whether the format has shapes like this one."""
+        return type(shape) in self.limits.shapes or bool(self.limits.keeps and self.limits.keeps(shape))
 
     def shape(self, shape, place, layer, real, view, in_symbol):
         """The shapes to use in place of one, which can be itself."""
@@ -411,7 +416,7 @@ class _Simplifier:
         if isinstance(shape, kinds.Table):
             self.note("A table became lines and text")
             return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
-        if isinstance(shape, kinds.Dimension):
+        if isinstance(shape, kinds.Dimension) and not (self.limits.keeps and self.limits.keeps(shape)):
             return [part for piece in parts.dimension(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
@@ -420,8 +425,9 @@ class _Simplifier:
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
         if isinstance(shape, kinds.Line) and shape.hidden:
             return [replace(part, hidden=[]) for part in _with_gaps(shape)]
-        if isinstance(shape, kinds.Line) and any(shape.ends) and not self.limits.ends:
-            return [replace(shape, ends=("", "")), *parts.line_ends(shape, real)]
+        ends = self.limits.ends and type(shape) in self.limits.shapes
+        if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends) and not ends:
+            return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, real)]
         if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
             self.note("A mark for the screen was left out")
             return []
@@ -585,7 +591,9 @@ class _Simplifier:
             yield from self.fit(replace(edge, pen=pen, layer=area.layer), size, real)
 
     def area(self, shape, size=1, real=1):
-        if kinds.Area not in self.limits.shapes:
+        ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
+        ruled = ruled and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
+        if kinds.Area not in self.limits.shapes or ruled and not (shape.fill.lines or shape.fill.marks):
             yield from self.ruled(shape, size, real)
             return
         if shape.pen and self.apart(shape):
@@ -610,14 +618,32 @@ class _Simplifier:
                         yield from self.line(kinds.Line(boundary, pen, not shape.open, layer=shape.layer))
                     else:
                         yield from self.fit(replace(boundary, pen=shape.pen, layer=shape.layer), size, real)
-            boundaries, pen = [geometry.join_holes(curves.boundaries(shape, self.tolerance))], None
+            groups = geometry.separate(curves.boundaries(shape, self.tolerance))
+            boundaries, pen = [geometry.join_holes(group) for group in groups], None
         elif boundaries:
             boundaries = [self.edge(boundaries[0])]
-        if boundaries and isinstance(boundaries[0], list) and len(boundaries[0]) + 1 > self.limits.points:
-            self.note("An area with too many corners was left out")
-            return
-        if boundaries and len(boundaries[0] if isinstance(boundaries[0], list) else "one") > 2:
-            yield replace(shape, boundaries=boundaries, fill=fill, pen=pen, rule="overlaps")
+        whole = self.limits.holes
+        if any(isinstance(points, list) and len(points) + 1 > self.limits.points for points in boundaries):
+            whole = False
+            self.note("An area with too many corners was cut up")
+            if pen:
+                for boundary in boundaries:
+                    if isinstance(boundary, list):
+                        yield from self.line(kinds.Line(boundary, pen, not shape.open, layer=shape.layer))
+                    else:
+                        yield replace(boundary, pen=pen, layer=shape.layer)
+                pen = None
+            if len(boundaries) > 1:
+                groups = geometry.separate(curves.boundaries(replace(shape, boundaries=boundaries), self.tolerance))
+                boundaries = [geometry.join_holes(group) for group in groups]
+            boundaries = [part for points in boundaries for part in geometry.cut_up(points, self.limits.points - 1)]
+        if pen is None and not self.limits.bare:
+            pen = kinds.Pen(self.limits.weights[0])
+            if fill.cover < 1 or fill.spacing:
+                self.note("An area has a thin line round it, as it can't be without one")
+        boundaries = [edge for edge in boundaries if not isinstance(edge, list) or len(edge) > 2]
+        for group in [boundaries] if whole and boundaries else [[edge] for edge in boundaries]:
+            yield replace(shape, boundaries=group, fill=fill, pen=pen, rule="overlaps")
 
     def edge(self, edge):
         """The edge of an area, as its corners if the format doesn't have what it's made of."""
@@ -713,9 +739,14 @@ class _Simplifier:
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
         # A pattern whose background is the same colour as its dots would only be a solid area.
         rgb = fill.colour.rgb
+        wanted = fill.spacing if self.limits.spacing else 0
+        if wanted:
+            plain = plain.spaced(1)
         fills = [one for one in self.limits.fills if not (one.cover < 1 and one.back and rgb and one.back.rgb == rgb)]
-        near = min(fills, key=lambda other: _fill_apart(plain, _plain_fill(other)))
-        if _plain_fill(near) != plain:
+        known = [_plain_fill(one.spaced(1) if wanted else one) for one in fills]
+        near, same = min(zip(fills, known, strict=True), key=lambda pair: _fill_apart(plain, pair[1]))
+        near = near.spaced(wanted) if wanted else near
+        if same != plain:
             self.note("An area has the nearest fill there is")
         elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
             self.note("The background of a pattern has another colour")

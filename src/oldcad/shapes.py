@@ -8,7 +8,7 @@ x axis.
 """
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ BY_SYMBOL = Colour(by="symbol")  # the colour of the reference that puts it in t
 class Pen:
     """How a line looks. It has either a weight or a width."""
 
-    weight: float = 1  # in dots, which are the same size whatever the scale is
+    weight: float = 1  # in dots, which are the same size whatever the scale is. Less than 1 is fainter
     dots: tuple = ()  # lengths of dashes and gaps, in dots
     width: float = 0
     dashes: tuple = ()  # lengths of dashes and gaps
@@ -59,6 +59,19 @@ class Fill:
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
     marks: tuple = ()  # to draw on it, and not fill it
     dots: tuple = ()  # 8 rows of 8 bits, from the top left, for a pattern that's in dots of the screen
+
+    @property
+    def spacing(self):
+        """How far apart its lines or marks are, or 0 if it has none."""
+        return self.lines[0][1] if self.lines else math.hypot(*self.marks[0].step) if self.marks else 0
+
+    def spaced(self, spacing):
+        """The same with its lines and marks closer together or further apart."""
+        size = spacing / self.spacing if self.spacing else 1
+        lines = tuple((angle, round(apart * size, 9)) for angle, apart in self.lines)
+        ends = [(mark.start, mark.end, mark.step, mark.row) for mark in self.marks]
+        marks = (Mark(*(tuple(round(value * size, 9) for value in pair) for pair in mark)) for mark in ends)
+        return replace(self, lines=lines, marks=tuple(marks))
 
 
 @dataclass(frozen=True)
@@ -147,7 +160,8 @@ class Line(Shape):
     pen: Pen
     closed: bool = False
     hidden: list = field(default_factory=list)  # pairs of points on it, with a gap between each two
-    ends: tuple = ("", "")  # what's on each end, such as "arrow"
+    ends: tuple = ("", "")  # what's on each end: "arrow" or "bullet"
+    end_sizes: tuple = (0, 0)  # how long each of those is, or 0 for the usual size on paper
 
 
 @dataclass
@@ -167,6 +181,8 @@ class Arc(Shape):
     start: float
     end: float
     pen: Pen
+    ends: tuple = ("", "")  # the same as for a line
+    end_sizes: tuple = (0, 0)
 
 
 @dataclass

@@ -1,0 +1,2462 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$INSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$EXTMIN
+ 10
+1.0
+ 20
+-2.2
+ 30
+0.0
+  9
+$EXTMAX
+ 10
+11.025
+ 20
+7.366025
+ 30
+0.0
+  9
+$LIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$LIMMAX
+ 10
+0.0
+ 20
+0.0
+  9
+$ORTHOMODE
+ 70
+     0
+  9
+$REGENMODE
+ 70
+     1
+  9
+$FILLMODE
+ 70
+     1
+  9
+$QTEXTMODE
+ 70
+     0
+  9
+$MIRRTEXT
+ 70
+     1
+  9
+$DRAGMODE
+ 70
+     2
+  9
+$LTSCALE
+ 40
+1.0
+  9
+$OSMODE
+ 70
+     0
+  9
+$ATTMODE
+ 70
+     1
+  9
+$TEXTSIZE
+ 40
+0.2
+  9
+$TRACEWID
+ 40
+0.05
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+0
+  9
+$CELTYPE
+  6
+CONTINUOUS
+  9
+$CECOLOR
+ 62
+   256
+  9
+$DIMSCALE
+ 40
+1.0
+  9
+$DIMASZ
+ 40
+0.18
+  9
+$DIMEXO
+ 40
+0.0625
+  9
+$DIMDLI
+ 40
+0.38
+  9
+$DIMRND
+ 40
+0.0
+  9
+$DIMDLE
+ 40
+0.0
+  9
+$DIMEXE
+ 40
+0.18
+  9
+$DIMTP
+ 40
+0.0
+  9
+$DIMTM
+ 40
+0.0
+  9
+$DIMTXT
+ 40
+0.18
+  9
+$DIMCEN
+ 40
+0.09
+  9
+$DIMTSZ
+ 40
+0.0
+  9
+$DIMTOL
+ 70
+     0
+  9
+$DIMLIM
+ 70
+     0
+  9
+$DIMTIH
+ 70
+     1
+  9
+$DIMTOH
+ 70
+     1
+  9
+$DIMSE1
+ 70
+     0
+  9
+$DIMSE2
+ 70
+     0
+  9
+$DIMTAD
+ 70
+     0
+  9
+$DIMZIN
+ 70
+     0
+  9
+$DIMBLK
+  1
+
+  9
+$DIMASO
+ 70
+     1
+  9
+$DIMSHO
+ 70
+     1
+  9
+$DIMPOST
+  1
+
+  9
+$DIMAPOST
+  1
+
+  9
+$DIMALT
+ 70
+     0
+  9
+$DIMALTD
+ 70
+     2
+  9
+$DIMALTF
+ 40
+25.4
+  9
+$DIMLFAC
+ 40
+1.0
+  9
+$DIMTOFL
+ 70
+     0
+  9
+$DIMTVP
+ 40
+0.0
+  9
+$DIMTIX
+ 70
+     0
+  9
+$DIMSOXD
+ 70
+     0
+  9
+$DIMSAH
+ 70
+     0
+  9
+$DIMBLK1
+  1
+
+  9
+$DIMBLK2
+  1
+
+  9
+$DIMSTYLE
+  2
+STANDARD
+  9
+$DIMCLRD
+ 70
+     0
+  9
+$DIMCLRE
+ 70
+     0
+  9
+$DIMCLRT
+ 70
+     0
+  9
+$DIMTFAC
+ 40
+1.0
+  9
+$DIMGAP
+ 40
+0.09
+  9
+$LUNITS
+ 70
+     2
+  9
+$LUPREC
+ 70
+     4
+  9
+$AXISMODE
+ 70
+     0
+  9
+$AXISUNIT
+ 10
+0.0
+ 20
+0.0
+  9
+$SKETCHINC
+ 40
+0.1
+  9
+$FILLETRAD
+ 40
+0.0
+  9
+$AUNITS
+ 70
+     0
+  9
+$AUPREC
+ 70
+     0
+  9
+$MENU
+  1
+acad
+  9
+$ELEVATION
+ 40
+0.0
+  9
+$PELEVATION
+ 40
+0.0
+  9
+$THICKNESS
+ 40
+0.0
+  9
+$LIMCHECK
+ 70
+     0
+  9
+$BLIPMODE
+ 70
+     1
+  9
+$CHAMFERA
+ 40
+0.0
+  9
+$CHAMFERB
+ 40
+0.0
+  9
+$SKPOLY
+ 70
+     0
+  9
+$TDCREATE
+ 40
+0.000000000
+  9
+$TDUPDATE
+ 40
+0.000000000
+  9
+$TDINDWG
+ 40
+0.0000000000
+  9
+$TDUSRTIMER
+ 40
+0.0000000000
+  9
+$USRTIMER
+ 70
+     1
+  9
+$ANGBASE
+ 50
+0.0
+  9
+$ANGDIR
+ 70
+     0
+  9
+$PDMODE
+ 70
+     2
+  9
+$PDSIZE
+ 40
+0.0
+  9
+$PLINEWID
+ 40
+0.0
+  9
+$COORDS
+ 70
+     0
+  9
+$SPLFRAME
+ 70
+     0
+  9
+$SPLINETYPE
+ 70
+     6
+  9
+$SPLINESEGS
+ 70
+     8
+  9
+$ATTDIA
+ 70
+     0
+  9
+$ATTREQ
+ 70
+     1
+  9
+$HANDLING
+ 70
+     0
+  9
+$HANDSEED
+  5
+              68
+  9
+$SURFTAB1
+ 70
+     6
+  9
+$SURFTAB2
+ 70
+     6
+  9
+$SURFTYPE
+ 70
+     6
+  9
+$SURFU
+ 70
+     6
+  9
+$SURFV
+ 70
+     6
+  9
+$UCSNAME
+  2
+
+  9
+$UCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$PUCSNAME
+  2
+
+  9
+$PUCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$USERI1
+ 70
+     0
+  9
+$USERI2
+ 70
+     0
+  9
+$USERI3
+ 70
+     0
+  9
+$USERI4
+ 70
+     0
+  9
+$USERI5
+ 70
+     0
+  9
+$USERR1
+ 40
+0.0
+  9
+$USERR2
+ 40
+0.0
+  9
+$USERR3
+ 40
+0.0
+  9
+$USERR4
+ 40
+0.0
+  9
+$USERR5
+ 40
+0.0
+  9
+$WORLDVIEW
+ 70
+     1
+  9
+$SHADEDGE
+ 70
+     3
+  9
+$SHADEDIF
+ 70
+    70
+  9
+$TILEMODE
+ 70
+     1
+  9
+$MAXACTVP
+ 70
+    16
+  9
+$PINSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMCHECK
+ 70
+     0
+  9
+$PEXTMIN
+ 10
+1.000000E+20
+ 20
+1.000000E+20
+ 30
+1.000000E+20
+  9
+$PEXTMAX
+ 10
+-1.000000E+20
+ 20
+-1.000000E+20
+ 30
+-1.000000E+20
+  9
+$PLIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$PLIMMAX
+ 10
+12.0
+ 20
+9.0
+  9
+$UNITMODE
+ 70
+     0
+  9
+$VISRETAIN
+ 70
+     0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+ 70
+     1
+  0
+VPORT
+  2
+*ACTIVE
+ 70
+     0
+ 10
+0.0
+ 20
+0.0
+ 11
+1.0
+ 21
+1.0
+ 12
+36.0
+ 22
+36.0
+ 13
+0.0
+ 23
+0.0
+ 14
+1.0
+ 24
+1.0
+ 15
+0.0
+ 25
+0.0
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 40
+76.0
+ 41
+1.604229
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 50
+0.0
+ 51
+0.0
+ 71
+     0
+ 72
+   100
+ 73
+     1
+ 74
+     1
+ 75
+     0
+ 76
+     0
+ 77
+     0
+ 78
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+ 70
+     2
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+     0
+  3
+Corel Visual CADD Translation
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+LTYPE
+  2
+SOLID
+ 70
+     0
+  3
+Corel Visual CADD Translation
+ 72
+    65
+ 73
+     2
+ 40
+1.0
+ 49
+1.0
+ 49
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     4
+  0
+LAYER
+  2
+Layer-1
+ 70
+     0
+ 62
+    12
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Layer-2
+ 70
+     0
+ 62
+    12
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Layer-3
+ 70
+     0
+ 62
+    12
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+Layer-0
+ 70
+     0
+ 62
+    12
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     2
+  0
+STYLE
+  2
+VC-TEXTSTYLE0
+ 70
+     0
+ 40
+0.2
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+0.2
+  3
+TXT
+  4
+
+  0
+STYLE
+  2
+VC-TEXTSTYLE1
+ 70
+     0
+ 40
+0.2
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+0.2
+  3
+HELVET
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+  2
+*D0
+ 70
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+1.0
+ 20
+0.3
+ 30
+0.0
+ 11
+1.241481
+ 21
+0.364705
+ 31
+0.0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+1.0
+ 20
+0.3
+ 30
+0.0
+ 11
+1.241481
+ 21
+0.235295
+ 31
+0.0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+11.0
+ 20
+0.3
+ 30
+0.0
+ 11
+10.758519
+ 21
+0.235295
+ 31
+0.0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+11.0
+ 20
+0.3
+ 30
+0.0
+ 11
+10.758519
+ 21
+0.364705
+ 31
+0.0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+1.0
+ 20
+-1.5
+ 30
+0.0
+ 11
+1.0
+ 21
+-2.2
+ 31
+0.0
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+11.0
+ 20
+-1.5
+ 30
+0.0
+ 11
+11.0
+ 21
+-2.2
+ 31
+0.0
+  0
+TEXT
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+ 10
+5.334381
+ 20
+0.15
+ 30
+0.0
+ 40
+0.3
+  1
+0.8333'
+  7
+VC-TEXTSTYLE0
+  0
+ENDBLK
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+    10
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+1.0
+ 20
+1.0
+ 30
+0.0
+ 11
+11.0
+ 21
+1.0
+ 31
+0.0
+  0
+POLYLINE
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   129
+  0
+VERTEX
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+1.0
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+4.0
+ 20
+2.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+4.0
+ 20
+5.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+1.0
+ 20
+5.0
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-1
+  6
+CONTINUOUS
+ 62
+     3
+  0
+CIRCLE
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+6.0
+ 20
+3.5
+ 30
+0.0
+ 40
+1.0
+  0
+ARC
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.0
+ 20
+3.0
+ 30
+0.0
+ 40
+1.0
+ 50
+0.0
+ 51
+180.0
+  0
+POLYLINE
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   133
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+11.0
+ 20
+6.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.992115
+ 20
+6.125333
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.968583
+ 20
+6.24869
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.929776
+ 20
+6.368125
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.876307
+ 20
+6.481754
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.809017
+ 20
+6.587785
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.728969
+ 20
+6.684547
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.637424
+ 20
+6.770513
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.535827
+ 20
+6.844328
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.425779
+ 20
+6.904827
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.309017
+ 20
+6.951057
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.187381
+ 20
+6.982287
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.062791
+ 20
+6.998027
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.937209
+ 20
+6.998027
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.812619
+ 20
+6.982287
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.690983
+ 20
+6.951057
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.574221
+ 20
+6.904827
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.464173
+ 20
+6.844328
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.362576
+ 20
+6.770513
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.271031
+ 20
+6.684547
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.190983
+ 20
+6.587785
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.123693
+ 20
+6.481754
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.070224
+ 20
+6.368125
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.031417
+ 20
+6.24869
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.007885
+ 20
+6.125333
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.0
+ 20
+6.0
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.007885
+ 20
+5.874667
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.031417
+ 20
+5.75131
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.070224
+ 20
+5.631875
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.123693
+ 20
+5.518246
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.190983
+ 20
+5.412215
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.271031
+ 20
+5.315453
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.362576
+ 20
+5.229487
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.464173
+ 20
+5.155672
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.574221
+ 20
+5.095173
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.690983
+ 20
+5.048943
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.812619
+ 20
+5.017713
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+9.937209
+ 20
+5.001973
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.062791
+ 20
+5.001973
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.187381
+ 20
+5.017713
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.309017
+ 20
+5.048943
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.425779
+ 20
+5.095173
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.535827
+ 20
+5.155672
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.637424
+ 20
+5.229487
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.728969
+ 20
+5.315453
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.809017
+ 20
+5.412215
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.876307
+ 20
+5.518246
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.929776
+ 20
+5.631875
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.968583
+ 20
+5.75131
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+10.992115
+ 20
+5.874667
+ 30
+0.0
+ 70
+     8
+  0
+VERTEX
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+ 10
+11.0
+ 20
+6.0
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-2
+  6
+CONTINUOUS
+ 62
+     1
+  0
+POLYLINE
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   129
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+3.5
+ 20
+6.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+3.0
+ 20
+7.366025
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+2.0
+ 20
+7.366025
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+1.5
+ 20
+6.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+2.0
+ 20
+5.633975
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+3.0
+ 20
+5.633975
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+  0
+POLYLINE
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   132
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+4.5
+ 20
+6.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+5.5
+ 20
+7.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+6.5
+ 20
+6.0
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+7.5
+ 20
+7.0
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+  0
+POINT
+  8
+Layer-3
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+6.0
+ 20
+5.5
+ 30
+0.0
+  0
+POLYLINE
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   129
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+1.5
+ 20
+2.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+3.5
+ 20
+2.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+3.5
+ 20
+4.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+1.5
+ 20
+4.5
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+  0
+DIMENSION
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+  2
+*D0
+ 10
+6.0
+ 20
+0.3
+ 30
+0.0
+ 11
+6.0
+ 21
+0.3
+ 31
+0.0
+ 70
+     1
+ 13
+1.0
+ 23
+1.0
+ 33
+0.0
+ 14
+11.0
+ 24
+1.0
+ 34
+0.0
+  0
+TEXT
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+    12
+ 10
+4.5
+ 20
+4.8
+ 30
+0.0
+ 40
+1.2
+  1
+MIX
+  7
+VC-TEXTSTYLE1
+  0
+POLYLINE
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 66
+     1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 70
+   129
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+1.5
+ 20
+2.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+3.5
+ 20
+2.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+3.5
+ 20
+4.5
+ 30
+0.0
+  0
+VERTEX
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+1.5
+ 20
+4.5
+ 30
+0.0
+  0
+SEQEND
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+  0
+LINE
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+2.5
+ 20
+3.5
+ 30
+0.0
+ 11
+3.5
+ 21
+3.5
+ 31
+0.0
+  0
+LINE
+  8
+Layer-0
+  6
+CONTINUOUS
+ 62
+     3
+ 10
+2.5
+ 20
+2.5
+ 30
+0.0
+ 11
+2.5
+ 21
+3.5
+ 31
+0.0
+  0
+ENDSEC
+  0
+EOF
