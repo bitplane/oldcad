@@ -169,16 +169,17 @@ class _Simplifier:
         used = {found.layer for found in self.old.walk(hidden=True)}
         kept = {number: layer for number, layer in self.old.layers.items() if number in used or not self.old.objects}
         names = set()
+        first, last = limits.first_layer, limits.first_layer + limits.layers - 1
         for number, layer in self.old.layers.items():
             # The ones with nothing on them only stay if there's room.
-            if number not in kept and max(self.old.layers) > limits.layers:
+            if number not in kept and max(self.old.layers) > last:
                 continue
             if len(self.new.layers) >= limits.layers:
                 self.note(f"{limits.program} only has {limits.layers} layers, so some were put together")
                 self.numbers[number, None] = max(self.new.layers)
                 continue
-            first, last = limits.first_layer, limits.first_layer + limits.layers - 1
-            new = number if first <= number <= last and not self.numbers else len(self.new.layers) + first
+            free = next(n for n in range(first, last + 1) if n not in self.new.layers)
+            new = number if first <= number <= last and not self.numbers else free
             new = number if max(self.old.layers) <= last and min(self.old.layers) >= first else new
             self.numbers[number, None] = new
             if layer.name and not limits.layer_name:
