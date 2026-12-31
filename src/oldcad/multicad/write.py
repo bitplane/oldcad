@@ -177,6 +177,7 @@ class _Paper:
                 self.stretch = 1
             return
         self.stretch = 1
+        scales = {layer.scale for layer in original.layers.values() if layer.scale}
         millimetre = 1 / drawing.UNITS[self.unit]
         if original.sheet:
             self.use(original.millimetres)
@@ -188,13 +189,14 @@ class _Paper:
                 self.offset = tuple(
                     start * size + place * inch for start, place in zip(view.origin, view.corner, strict=True)
                 )
-            else:
+            elif original.views:
                 self.unit = "mm" if self.unit in ("km", "m") else self.unit
+            elif len(scales) == 1:
+                (self.scale,) = scales
             return
         self.chosen = True
         left, bottom, right, top = around(original)
         wide, high = right - left, top - bottom
-        scales = {layer.scale for layer in original.layers.values() if layer.scale}
         self.scale = scales.pop() if len(scales) == 1 else 0
         found = self.scale and next((size for size in SHEETS if _fits(wide, high, size, self.scale)), None)
         if not found:
@@ -350,8 +352,8 @@ class _Items:
             self.add(raw.ELLIPSE, [*self.at(shape.centre), *map(self.long, shape.radii)], look)
 
     def box(self, points, look):
-        left, bottom = self.at(map(min, *points))
-        right, top = self.at(map(max, *points))
+        left, bottom = self.at(tuple(map(min, *points)))
+        right, top = self.at(tuple(map(max, *points)))
         self.add(raw.RECTANGLE, [left, bottom, right - left, top - bottom], look)
 
     def area(self, shape):
