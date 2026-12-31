@@ -27,6 +27,7 @@ class Limits:
     unit: str  # that its numbers are in, or "" if it can have any
     shapes: tuple  # the kinds of shape that it has
     styles: tuple | None = ((),)  # the lengths of dashes and gaps that it has, at any size, or None if it can have any
+    dotted: tuple = ()  # the styles that it has in dots as well, which only have the one size
     in_dots: bool = False  # its styles are in dots, and only have the one size
     weights: tuple = (1,)  # how many dots across a line can be
     fills: tuple = ()
@@ -760,6 +761,10 @@ class _Simplifier:
             return kinds.Pen(
                 near, dots=dots, width=width, on_paper=bool(width), inside=pen.inside, colour=colour, name=kept
             )
+        if pen.dots and not pen.dashes and pen.dots in limits.dotted:
+            colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
+            colour = self.colour(colour) if limits.own_colours and limits.palette and not colour.by else colour
+            return kinds.Pen(near, pen.dots, width, on_paper=bool(width), inside=pen.inside, colour=colour)
         free = any(dashes) and len(dashes) <= limits.dashes
         style = dashes if any(dashes) else ()
         if free:
