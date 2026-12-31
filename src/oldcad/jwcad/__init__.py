@@ -1,14 +1,15 @@
-"""Reads drawings and figures from Jw_cad for DOS, a Japanese drafting program."""
+"""Reads and writes drawings and figures from Jw_cad for DOS, a Japanese drafting program."""
 
 from oldcad.jwcad.convert import convert
 from oldcad.jwcad.document import Document, accepts
+from oldcad.jwcad.write import LIMITS, write
 
 NAME = "Jw_cad 2"
 EXTENSIONS = (".jwc", ".jwk")
 DESCRIPTION = "Jw_cad drawing or figure"
 PILLOW_NAME = "JWCAD"
 
-__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "accepts", "read"]
+__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

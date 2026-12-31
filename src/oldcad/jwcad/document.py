@@ -32,6 +32,7 @@ LAYER_NAME, GROUP_NAME = 8, 16  # bytes
 NAMES = GROUPS * LAYERS * LAYER_NAME + GROUPS * GROUP_NAME
 MEMO, MEMOS = 32, 5
 FIGURE_HEAD = 400
+PREVIEW, PREVIEW_MARGIN = (88, 88), 4  # the room that a figure has in the list that it's picked from, in dots
 ANGLE = 65536  # to a degree
 FURTHEST = 1e30
 MOST = 1 << 16  # of one kind of thing, as the program counts them in 16 bits
@@ -180,8 +181,7 @@ class Document:
 
     def settings(self, line):
         """The parts of one of the lines of settings, as text."""
-        start = SETTINGS + line * SETTING
-        return _settings(self.head[start : start + SETTING])
+        return settings_in(self.head, line)
 
     @property
     def counts(self):
@@ -308,9 +308,10 @@ class _Bytes:
         return found
 
 
-def _settings(line):
-    """The parts of a line of settings, which can have older ones after its end."""
-    return line.split(b"\0")[0].split(b"\n")[0].split(b",")
+def settings_in(head, line):
+    """The parts of one of the lines of settings, which can have older ones after its end."""
+    start = SETTINGS + line * SETTING
+    return bytes(head[start : start + SETTING]).split(b"\0")[0].split(b"\n")[0].split(b",")
 
 
 def _whole(parts, place, limit):
@@ -333,5 +334,5 @@ def accepts(data):
     """Whether it could be one, from the start of it."""
     if not data.startswith((DRAWING, FIGURE)):
         return False
-    first = _settings(data[SETTINGS : SETTINGS + SETTING])
+    first = settings_in(data, 0)
     return len(first) > 8 and all(part.isdigit() for part in first[:4])

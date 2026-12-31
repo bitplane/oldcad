@@ -6,8 +6,8 @@ from oldcad import drawing
 from oldcad.errors import FormatError
 from oldcad.jwcad import tables
 from oldcad.jwcad.document import ANGLE, GROUPS, LARGEST_SCALE, LAYERS, LETTERS, Arc, Line, Point, Text
-from oldcad.shapes import Area, Colour, Ellipse, Fill, Marker, Pen
 from oldcad.shapes import Arc as RoundArc
+from oldcad.shapes import Area, Colour, Ellipse, Fill, Marker, Pen
 from oldcad.shapes import Line as Polyline
 from oldcad.shapes import Text as Lettering
 
@@ -84,7 +84,7 @@ class _Converter:
             return
         self.sizes, self.pens = document.sizes, document.pens
         self.helpers = document.helpers
-        self.scales = list(document.scales)
+        self.scales = [float(f"{scale:.7g}") for scale in document.scales]  # as 0.2 is a bit more in a short float
         for scale in self.scales:
             if not 0 < scale <= LARGEST_SCALE:
                 raise FormatError("One of the scales can't be right")
