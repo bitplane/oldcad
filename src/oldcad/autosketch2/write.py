@@ -366,10 +366,13 @@ class _Writer:
         points = [point for point, last in zip(points, [points[-1], *points], strict=False) if point != last]
         if len(points) < 3:
             return []
-        if len(points) <= MOST_CORNERS:
+        few = len(points) <= MOST_CORNERS
+        if few and not _meets_itself(points):
             return [points]
-        self.new.note(f"An area with more than {MOST_CORNERS} corners was cut up")
-        # Halving one with dents or holes would leave slits, which are drawn as lines.
+        if not few:
+            self.new.note(f"An area with more than {MOST_CORNERS} corners was cut up")
+        # Halving one with dents or holes would leave slits, which are drawn as lines. The program can fill
+        # something that meets itself, but only its edges are in the DXF that it writes.
         pieces = None if _is_convex(points) else triangles.pieces([points])
         return pieces or [piece for piece in geometry.cut_up(points, MOST_CORNERS) if len(piece) > 2]
 
@@ -474,6 +477,25 @@ def _round_up(size):
 
 def _floats(sort, *values):
     return struct.pack(f"<H{len(values)}f", sort, *values)
+
+
+def _meets_itself(points):
+    """Whether an area crosses or touches itself, as one does that goes round a hole."""
+    if _is_convex(points):
+        return False
+    edges = list(zip(points, [*points[1:], points[0]], strict=True))
+
+    def side(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    def boxes_meet(a, b, c, d):
+        return all(max(a[i], b[i]) >= min(c[i], d[i]) and max(c[i], d[i]) >= min(a[i], b[i]) for i in (0, 1))
+
+    return any(
+        boxes_meet(a, b, c, d) and side(a, b, c) * side(a, b, d) <= 0 and side(c, d, a) * side(c, d, b) <= 0
+        for number, (a, b) in enumerate(edges)
+        for c, d in edges[number + 2 : len(edges) - (number == 0)]
+    )
 
 
 def _is_convex(points):

@@ -175,7 +175,9 @@ def test_an_area_is_behind_its_edges():
     edges = [[(0, 0), (4, 0), (4, 4), (0, 4)], [(1, 1), (2, 1), (2, 2), (1, 2)]]
     after, _ = written(made(Area(edges, Fill(red), Pen(colour=black))))
     (group,) = after.records
-    assert [(record.kind, record.number(raw.COLOUR)) for record in group.members] == [(17, 1), (4, 7), (4, 7)]
+    looks = [(record.kind, record.number(raw.COLOUR)) for record in group.members]
+    # It's in pieces because of the hole.
+    assert looks[-2:] == [(4, 7), (4, 7)] and len(looks) > 3 and set(looks[:-2]) == {(17, 1)}
 
 
 def test_an_area_with_a_lot_of_corners():
@@ -207,6 +209,18 @@ def test_a_ring_is_cut_up_without_slits():
         for a, b in zip(points, points[1:] + points[:1], strict=True):
             assert math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (0, 0)) > 0.99
     assert total == near((4 - 1) * 45 * math.sin(math.tau / 90), rel=1e-4)
+
+
+def test_an_area_that_meets_itself_is_in_pieces():
+    """AutoSketch's own DXF only has the edges of a fill like the line round a wide circle, and all of any other."""
+    dent = [(0, 0), (4, 0), (4, 4), (2, 1), (0, 4)]
+    crossed = [(0, 0), (4, 4), (4, 0), (0, 4)]
+    after, _ = written(made(*(Area([points], Fill(Colour(rgb=(255, 0, 0)))) for points in (dent, crossed))))
+    assert [record.kind for record in after.records] == [raw.FILL, raw.GROUP]
+    after, _ = written(made(Arc((0, 0), 5, 0, math.tau, Pen(width=1))))
+    (group,) = after.records
+    fills = [record for record in group.members if record.kind == raw.FILL]
+    assert len(fills) > 4 and max(record.data[raw.FILL_COUNT] for record in fills) <= 4
 
 
 def test_what_a_text_says():
