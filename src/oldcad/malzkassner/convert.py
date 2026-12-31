@@ -54,10 +54,12 @@ KINDS = {
     "GeoCircle": "guide circle",
     "GeoElli": "guide ellipse",
 }
+LEAST = {"Line": 2, "Zigzag": 2, "Spline": 2, "LineStr": 2, "Mark": 1, "GeoLine": 2, "GeoCircle": 2, "GeoElli": 3}
 # The marks that only help to draw, with the name that each has in the file and how many points.
 GUIDES = {"guide line": ("GeoLine", 2), "guide circle": ("GeoCircle", 2), "guide ellipse": ("GeoElli", 3)}
 SYMBOL, COPY, DIMENSION = "symbol", "copy", "dimension"
 WHITE = (255, 255, 255)
+MOST_SCALE = 1e6  # of a copy
 MOST_SYMBOLS = 5000  # with all the ways that they can look
 DEEPEST = 20  # copies in copies that each say how things look
 ZIGZAG = 30  # millimetres from one to the next
@@ -81,8 +83,8 @@ class _Converter:
         self.new = drawing.Drawing(PROGRAM, [], "mm", WHITE, source=document)
         self.new.problem = document.problem
         self.scale, self.size, self.origin, self.inside = 1, 1, (0, 0), Place()
-        self.pens = self.looks("PEN")
-        self.layer_looks = self.looks("LAYER")
+        self.pens = self.trying(self.looks, "PEN") or {}
+        self.layer_looks = self.trying(self.looks, "LAYER") or {}
         self.patterns = self.trying(self.dashes) or {}
         self.trying(self.system)
         self.trying(self.layers)
@@ -104,7 +106,7 @@ class _Converter:
         """Do some of the work. If the file is damaged there, that's written down and the rest can go on."""
         try:
             return work(*given)
-        except (IndexError, OverflowError, ValueError) as error:
+        except (ArithmeticError, IndexError, ValueError) as error:
             problem = str(error) if isinstance(error, FormatError) else "Something is missing"
             self.new.problem = self.new.problem or problem
             return None
@@ -199,7 +201,8 @@ class _Converter:
         look, *others = record.rows
         item.layer = raw.whole(look[10])
         library, name = raw.letters(look[11]), raw.letters(look[12])
-        a, b, c, d, x, y = (raw.number(field) for field in look[13:19])
+        a, b, c, d = raw.finite(*look[13:17], most=MOST_SCALE)
+        x, y = raw.finite(*look[17:19])
         self.attributes(item, others)
         target = None
         if library == "*" and name in self.blocks:
@@ -220,6 +223,8 @@ class _Converter:
         if record.kind in dimensions.KINDS:
             item.kind = DIMENSION
             made = self.dimension(parts, record.kind)
+        elif make and len(parts.points) < LEAST.get(record.kind, 0):
+            raise FormatError("An object doesn't have all of its points")
         elif make:
             made = make(parts, _Look(self, parts.look, parts.layer))
         else:
@@ -300,10 +305,10 @@ class _Converter:
         return _seen([Bezier(spline(points), look.pen, degree=4)], look)
 
     def make_curve(self, parts, look):
-        return _seen([_path(contour, look.pen, False) for contour in _contours(parts)], look)
+        return _seen([_path(contour, look.pen, False) for contour in _contours(parts) if len(contour) > 1], look)
 
     def make_surface(self, parts, look):
-        return _filled([_path(contour, look.pen, True) for contour in _contours(parts)], look)
+        return _filled([_path(contour, look.pen, True) for contour in _contours(parts) if len(contour) > 1], look)
 
     def make_hatch(self, parts, look):
         points = [point for tag, point in parts.tagged if tag in (tables.START, tables.END)]
@@ -323,7 +328,7 @@ class _Converter:
 
     def make_stdtext(self, parts, look):
         own = _Look(self, parts.style, parts.layer)
-        a, b, c, d, x, y = (raw.number(field) for field in parts.style[9:15])
+        a, b, c, d, x, y = raw.finite(*parts.style[9:15])
         spacing, _, between, align = (*parts.style[15:], "", "", "", "")[:4]
         style = dimensions.Lettering(parts.font, own.text_colour, (a, b), (c, d))
         words = parts.texts[0].replace(raw.NEW_LINE, "\n")

@@ -135,6 +135,28 @@ def test_only_what_changed_is_different():
     assert Parts(objects[-1].rows).points == [near((-104, -147.5)), near((-103, -145.5))]
 
 
+def test_a_new_symbol():
+    path = OURS / "21-block.t4g"
+    drawing, before = oldcad.read(path), Document.parse(path.read_bytes())
+    line = model.Object(1000, "", None, shapes=[Line([(0, 0), (2, 0)], PEN)])
+    drawing.symbols.append(model.Object(999, "symbol", name="Neu", children=[line]))
+    after, notes = written(drawing)
+    assert not notes
+    *old, new = after.records(raw.BLOCKS)
+    assert old == before.records(raw.BLOCKS)
+    assert (raw.letters(new.rows[0][11]), [record.kind for record in new.members]) == ("Neu", ["Line"])
+    assert after.records(raw.OBJECTS) == before.records(raw.OBJECTS)
+
+
+def test_an_older_file_becomes_a_new_one():
+    """The program doesn't want the objects of version 4.5 in a file from version 4."""
+    data = (OURS / "fine" / "line.t4g").read_bytes()
+    drawing = oldcad.read(data.replace(raw.STARTS[0], raw.STARTS[-1]))
+    assert malzkassner.write(drawing)[0].startswith(raw.STARTS[-1])
+    drawing.objects.append(model.Object(999, "line", 1, shapes=[Line([(1, 1), (2, 3)], PEN)]))
+    assert written(drawing)[0].head.startswith(raw.HEADS[0])
+
+
 def test_a_changed_layer():
     path = OURS / "20-two-layers.t4g"
     drawing, before = oldcad.read(path), Document.parse(path.read_bytes())

@@ -75,10 +75,11 @@ def number_or(row, place, usual):
     return number(row[place]) if len(row) > place and row[place] else usual
 
 
-def _finite(*fields):
+def finite(*fields, most=MOST_FAR):
+    """The numbers in fields that say where something is or how big, if they make sense."""
     found = tuple(map(number, fields))
-    if any(abs(value) > MOST_FAR for value in found):
-        raise FormatError("A point is far too far away")
+    if any(abs(value) > most for value in found):
+        raise FormatError("Something is far too far away or too big")
     return found
 
 
@@ -203,7 +204,7 @@ class Parts:
         for row in rows[1:]:
             number = tag(row)
             if row[2:4] == ["3", "1"]:
-                self.tagged.append((number, _finite(row[4], row[5])))
+                self.tagged.append((number, finite(row[4], row[5])))
             elif number == 101:
                 self.ways.append(number_or(row, 4, 1))
             elif number == 102:

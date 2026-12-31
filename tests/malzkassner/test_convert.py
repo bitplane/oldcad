@@ -250,6 +250,24 @@ def _try(data):
         malzkassner.write(drawing)
 
 
+def test_an_object_without_points():
+    line, points = b"|OBJ Line|", b",1,3,1,-55,-48.5;"
+    data = (OURS / "fine/line.t4g").read_bytes()
+    place = data.index(points, data.index(line))
+    drawing = oldcad.read(data[:place] + data[place + len(points) :], tolerant=True)
+    assert (drawing.problem, drawing.objects[0].shapes) == ("An object doesn't have all of its points", [])
+    raster.draw(drawing, (60, 60))
+
+
+def test_a_huge_copy():
+    data = (OURS / "fine/blkrot30.t4g").read_bytes()
+    place = data.index(b'"ECK",', data.index(b"|INS|")) + 6
+    end = data.index(b",", place + 3)
+    drawing = oldcad.read(data[:place] + b"\r\n1e+200" + data[end:], tolerant=True)
+    assert "too big" in drawing.problem
+    raster.draw(drawing, (60, 60))
+
+
 def test_a_block_in_itself():
     data = (OURS / "fine/blkrot30.t4g").read_bytes()
     copy = data[data.rindex(b"|INS|") : data.rindex(b"|END|")]

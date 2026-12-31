@@ -138,8 +138,9 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    if before and not _same_sheet(before, original):
-        source = before = None  # as every place in the file would be another one
+    if before and (source.head.startswith(HEADS[-1]) or not _same_sheet(before, original)):
+        # What's new would be wrong in an older file, and in one whose places all mean something else.
+        source = before = None
     same = _unchanged(before, original) if before else set()
     plain = replace(
         original,
@@ -417,8 +418,10 @@ class _Writer:
         for symbol in self.new.symbols:
             if symbol.id in self.same:
                 self.names[symbol.id] = symbol.name
+        # What a copy makes of a symbol is only written if a changed one needs it.
+        looks = {item.id for item in self.before.symbols if item.source is None} if self.before else ()
         for symbol in self.new.symbols:
-            if symbol.source is not None or not symbol.name or not self.source:
+            if symbol.id not in looks:
                 self.block(symbol.id)
         objects = [record for item in self.new.objects for record in self.object(item)]
         sections = [] if self.source else self.new_sections()
@@ -509,7 +512,7 @@ class _Writer:
         old = {}
         rows = self.source.rows("LAYER") if self.source else []
         for row in rows[1:]:
-            if len(row) > 2:
+            if len(row) > 2 and row[0].startswith('"'):
                 old[raw.whole(row[1])] = row
         known = self.before.layers if self.before else {}
         found = []
