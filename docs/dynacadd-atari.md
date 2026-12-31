@@ -2,6 +2,8 @@
 
 DynaCADD is Ditek International's program for 2D drafting and 3D wire-frame and surface modelling. This guide covers the Atari release that calls itself **VERSION 2.04.06**, Copyright (c) 1988-1992, with program files dated November 1993. You work on a **part**. A part has one 3D model and one or more **drawing sheets**; each sheet holds 2D drafting objects and can show the model through several views.
 
+There's a [film of drawing a bell for a ferry landing](https://youtu.be/_ZlZUo4t-Qg) in it.
+
 ## Installing and starting
 
 **Files.** The program comes on four disks, `DCDISK1` to `DCDISK4`. On a hard disk, the contents of all four can be copied into one folder, for example `C:\DYNACADD`, keeping the subfolders (`CONFIG`, `DRIVERS`, `FONTS`, `PARTS`, `RESOURCE`). `INSTALL.TOS` is the supplied "DynaCADD Hard Drive Installation Utility" (version 2.00, 1991); it starts by asking `Install Version (T)-TT (S)-ST [B]-Both`.
