@@ -10,6 +10,7 @@ import struct
 from dataclasses import dataclass
 
 HEADER = 128  # bytes, and each part of the file starts on a multiple of it
+START = 16  # bytes, which is all that Pillow has when it asks what a file is
 MOST_RESOURCES = 10000
 
 
@@ -67,10 +68,13 @@ def is_wrapped(content, kinds):
 
 
 def accepts(content, kinds, starts):
-    """Whether it could be one of these types, going by how the data fork starts. A short start only has a name."""
+    """Whether it could be one of these types, going by how the data fork starts.
+
+    The start of a file only has its name, and a file that's shorter than its header isn't one of them.
+    """
     if content.startswith(starts):
         return True
-    if len(content) <= 65:
+    if len(content) <= START:
         name = content[2 : 2 + content[1]] if len(content) > 2 and content[0] == 0 and 0 < content[1] < 64 else b""
         return bool(name) and min(name) >= 32
     return is_wrapped(content, kinds) and content[HEADER + _more(content) :].startswith(starts)
