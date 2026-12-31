@@ -1,0 +1,19 @@
+TO            FROM          DIRECTION     DISTANCE
+Azimuth, 360ø full circle
+Feet
+00            00             0             0            
+c0A t0F ë 0BIT OF EVERYTHING              Iron pin
+01            00             45            100           cn45eA t100F ë 0
+Stone wall
+02            01             135           50            cs45eA t50F ë 0
+
+03            02             180           100.5         c180A t100/6F ë 0
+Feet and inches
+04            03             270           98.425        c270A t30M ë 0
+Metres
+05            04             315           40.5          c315A t40.5F ë 0
+
+06            02             45            25            c45A t25F ë 0
+Side shot
+07            06             30.25833      12.25         c30/15/30A t12.25F ë 0
+
