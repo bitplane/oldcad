@@ -51,6 +51,8 @@ CLOSE = 1e-6  # of the size of something, for numbers that are the same
 FURTHEST = 1e9  # millimetres
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
 SCALES = [step * 10**power for power in range(7) for step in (1, 2, 5)]  # how many times smaller things are on paper
+FILLED = 0.9  # how much of its window a drawing can fill
+CLOSEST = -3  # in halvings, that it starts at
 WIDTHS = {1: 25, 2: 70, 3: 100, 4: 140}  # in 1/100 mm, of lines that are measured in dots
 MOST_SYMBOLS = raw.FIRST_SYMBOL - raw.LOWEST_SYMBOL
 MOST_WIDTH = 65535
@@ -205,8 +207,8 @@ class _Writer:
         if source and source.symbols is not None:
             source = self.source = None
         self.notes()
-        document = self.blank() if source is None else replace(source, problem="")
         inside, records = self.all_symbols(), []
+        document = self.blank() if source is None else replace(source, problem="")
         groups = self.groups()
         for item in self.new.objects:
             if item.id in self.same:
@@ -234,7 +236,19 @@ class _Writer:
     # The parts of a file.
 
     def blank(self):
-        settings = tables.new_settings(raw.SETTINGS)
+        settings = bytearray(tables.new_settings(raw.SETTINGS))
+        points = [
+            self.point(point) for item in self.new.objects for shape in item.shapes for point in self.reach(shape)
+        ]
+        if points:
+            # The window opens on all of it.
+            left, bottom, right, top = _bounds(points)
+            wide, high = tables.WINDOW
+            need = max((right - left) / wide, (top - bottom) / high) / tables.DOT / FILLED
+            size = tables.DOT * 2 ** max(math.ceil(math.log2(need)) if need else 0, CLOSEST)
+            corner = (left + right - wide * size) / 2, (bottom + top - high * size) / 2
+            struct.pack_into(">3d", settings, tables.VIEW, *corner, size)
+        settings = bytes(settings)
         file = MacFile.new("Drawing.CAD", raw.MAC_TYPE, raw.CREATOR, b"")
         return Document(settings, middle=raw.MIDDLE_BYTES, end=bytes(4), file=file,
                         names=[usual_name(number).encode() for number in range(raw.LAYERS)])  # fmt: skip
@@ -339,6 +353,14 @@ class _Writer:
         return replace(self.source, symbols=found, problem="").to_bytes()
 
     # Shapes.
+
+    def reach(self, shape):
+        """Some points that show how far a shape goes, or a copy of a symbol."""
+        if not isinstance(shape, Reference):
+            return _reach(shape)
+        left, bottom, right, top = self.boxes.get(shape.target, (0.0, 0.0, 0.0, 0.0))
+        corners = ((left, bottom), (right, bottom), (right, top), (left, top))
+        return [shape.place.point(corner)[:2] for corner in corners]
 
     def records(self, shape, layer):
         layer = self.layer if layer is None else layer

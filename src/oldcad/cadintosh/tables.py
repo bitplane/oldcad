@@ -180,6 +180,9 @@ PENS = 25, 35, 50, 70, 100, 120  # the widths of the program's own pens in 1/100
 
 BY_PEN = 0xD59  # a setting: things have the colours and widths of their pens, and not their own
 
+VIEW = 0x906  # settings: the left and bottom of what the window shows, and the length of a dot, in millimetres on paper
+WINDOW = 776, 524  # dots, for a new drawing
+
 # The settings of a new drawing, by where they are. Everything else in them is 0.
 SETTINGS = {
     0x000: "0000001003500900002d",
