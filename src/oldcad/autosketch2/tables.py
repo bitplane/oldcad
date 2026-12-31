@@ -99,14 +99,14 @@ def _lettering(height, width, *codes):
 
 
 STANDARD = "AutoSketch txt"
-# What the fonts are called here, by their names in a file. The rest come with the program too.
+# What the fonts are called here, by their names in a file. The last ones are signs for maps, sums and music.
 FONTS = {
     "txt": STANDARD,
     "monotxt": "AutoSketch monotxt",
     "romans": "AutoSketch romans",
     "romanc": "AutoSketch romanc",
     "italicc": "AutoSketch italicc",
-    "scriptc": "scriptc",
+    "scriptc": "AutoSketch scriptc",
     "symap": "symap",
     "symath": "symath",
     "symusic": "symusic",
@@ -118,3 +118,4 @@ lettering.KNOWN[FONTS["monotxt"]] = _lettering(
 lettering.KNOWN[FONTS["romans"]] = _lettering(21, 14, letters.ROMANS)
 lettering.KNOWN[FONTS["romanc"]] = _lettering(21, 16, letters.ROMANC)
 lettering.KNOWN[FONTS["italicc"]] = _lettering(21, 16, letters.ITALICC)
+lettering.KNOWN[FONTS["scriptc"]] = _lettering(21, 16, letters.SCRIPTC)
