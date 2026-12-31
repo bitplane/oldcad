@@ -130,6 +130,7 @@ Each folder has its own README, with what is in every file:
 - `home-designer-c128`: 13 drawings (`.seq`) and a text library part from Home Designer 2.4
 - `hi-res-architectural-design`: 12 screen pictures (`.bin`), one of them a house floor plan, from Hi Res Architectural
   Design
+- `animasia-3d`: 8 worlds, an animation and an exported picture from Animasia 3-D
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
