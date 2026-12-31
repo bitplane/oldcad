@@ -194,7 +194,7 @@ def test_texts():
             Text((10, 10), "One\nTwo", "Arial", line_spacing=1.5, **looks),
             Text((10, 10), "é° 日", "Tahoma", align="right", underlined=True, **looks),
             Text((10, 10), "Up", "ROMANS", angle=math.pi / 2, **looks),
-            Text((10, 10), "x" * 400, "Arial", **looks),
+            Text((10, 10), "x" * 2000, "Arial", **looks),
             Text((10, 10), "squeezed", "Arial", length=1, **looks),
         )
     )
@@ -209,7 +209,7 @@ def test_texts():
     # The font of another program is Arial here.
     assert (up.font, right.font, up.doubles(52)[0]) == (b"Arial", b"Tahoma", near(90))
     assert up.numbers(2) == near((120 - 24 * tables.FONT, -120))
-    assert b"".join(record.text for record in long) == b"x" * 400
+    assert b"".join(record.text for record in long) == b"x" * 2000
     assert max(len(record.text) for record in long) <= justcad.LIMITS.text
     assert small.numbers(3)[2] == near(12 / tables.width("squeezed"))
     assert "A text is smaller, as the letters are wider" in notes

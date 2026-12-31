@@ -79,11 +79,11 @@ class Drawer:
     def line(self, *points, closed=False):
         self.found.append(Line(list(points), self.pen, closed))
 
-    def head(self, tip, back):
+    def head(self, tip, back, slash=True):
         """An arrow, given the way from its tip to its tail."""
         side = back + math.pi / 2
         half = HALF * self.size
-        if self.style.arrow == raw.SLASH:
+        if self.style.arrow == raw.SLASH and slash:
             corners = [along(along(tip, back, half * turn), side, -half * turn) for turn in (-1, 1)]
             self.line(*corners)
             return
@@ -106,7 +106,9 @@ class Drawer:
 
     def radial(self, centre, elbow, end, tip, _):
         out = way(centre, tip)
-        back = way(tip, elbow, out)
+        # The arrow is always outside of the circle, even if the label's inside.
+        inside = math.dist(centre, elbow) < math.dist(centre, tip)
+        back = out if inside else way(tip, elbow, out)
         self.line(along(centre, out, self.size), tip)
         self.line(along(tip, back, self.room), elbow)
         self.head(tip, back)
@@ -118,7 +120,7 @@ class Drawer:
         back = way(tip, elbow)
         self.line(along(tip, back, self.room), elbow)
         self.line(elbow, end)
-        self.head(tip, back)
+        self.head(tip, back, slash=False)  # as it's an open arrow instead
 
     def angular(self, corner, first, last, _):
         radius = self.shape.radius

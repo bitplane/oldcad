@@ -17,7 +17,7 @@ from oldcad.justcad.document import Document, Record, Settings, Strand, Tile
 from oldcad.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
-LETTERS = 99  # in a text, which is where the program stops when one is typed
+LETTERS = 900  # in a text. The program stops at 99 when one is typed, but this many can be loaded and saved
 MOST_RECORDS = 50000  # which is what the program was tried with. It stops at 60000
 FURTHEST = 1e9  # inches
 CLOSE = 1e-9

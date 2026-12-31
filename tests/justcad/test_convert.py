@@ -5,6 +5,7 @@ import math
 import random
 import struct
 import tracemalloc
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -12,8 +13,8 @@ import pytest
 import oldcad
 from oldcad import justcad, raster
 from oldcad.errors import FormatError
-from oldcad.justcad import tables
-from oldcad.justcad.document import Document
+from oldcad.justcad import labels, tables
+from oldcad.justcad.document import LEADER, Document
 from oldcad.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
 
 DATA = Path(__file__).parents[1] / "data"
@@ -178,6 +179,22 @@ def test_dimensions():
     assert across.points[:4] == [(100, -200), (220, -200), (100, -160), (220, -160)]
     leader = only("leader")
     assert (leader.kind, leader.text, leader.points[:2]) == ("leader", "REF", [(200, -200), near((260, -140))])
+
+
+def test_dimensions_it_draws_in_another_way():
+    """These were made by changing a file, and the numbers are from what the program exported then."""
+    drawing = sample("fine/dim-radius.jcd")
+    shape = next(shape for item in drawing.objects for shape in item.shapes if isinstance(shape, Dimension))
+    style = replace(shape.style, size=4, arrow=1)
+    centre, elbow, tip = (100, -100), (120, -80), (142.4264, -57.57359)
+    inside = replace(shape, points=[centre, elbow, (124, -80), tip, (124.8, -77.5)], style=style)
+    lines = [found.points for found in labels.Drawer(inside).draw() if isinstance(found, Line)]
+    assert [near((145.2548, -54.74517), abs=1e-3), elbow] in lines
+    # A slash is an open arrow on a leader.
+    points = [(400, -250), (450, -220), (454, -220), (454.8, -217.5)]
+    leader = replace(shape, points=points, style=replace(style, kind=LEADER, arrow=3))
+    arrow = labels.Drawer(leader).draw()[2]
+    assert arrow.points == [near((402.9155, -247.0845)), (400, -250), near((403.9445, -248.7995))]
 
 
 def test_layers():
