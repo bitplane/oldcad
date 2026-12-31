@@ -241,3 +241,26 @@ def test_what_is_on_the_ends_of_an_arc():
     assert math.hypot(*middle) == pytest.approx(50)
     moved = curves.moved(arc, Place.at((0, 0), (2, 2)), 1)
     assert moved.end_sizes == (20, 40)
+
+
+def test_patterns_of_sixteen_dots():
+    """Only the top left quarter of each sixteen by sixteen is filled."""
+    fill = Fill(dots=(0xFF, 0) * 8 + (0,) * 16)
+    image, missing = raster.draw(drawing(Area([box(0, 0, 100, 100)], fill)), (400, 400))
+    assert not missing
+    share = sum(image.convert("L").point(lambda level: 255 * (level < 128)).histogram()[128:]) / 400**2
+    assert share == pytest.approx(0.25 * (100 / 106) ** 2, abs=0.03)
+
+
+def test_spaced_letters_keep_their_width():
+    """The same length can be filled by wider letters, or by the space between them."""
+    text = Text((0, 0), "II", "Swiss", 10, 6, pen=PEN, length=100)
+    edge = Line([(0, 20), (100, 20)], PEN)
+
+    def widths(spacing):
+        image, _ = raster.draw(drawing(edge, replace(text, letter_spacing=spacing)), (1060, 400))
+        image = image.crop((0, image.height // 2, image.width, image.height)).convert("L")
+        columns = [min(image.crop((x, 0, x + 1, image.height)).tobytes()) < 128 for x in range(image.width)]
+        return sum(columns)
+
+    assert 0 < widths(14) < widths(0) / 3

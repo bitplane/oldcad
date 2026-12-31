@@ -460,7 +460,8 @@ class _Lens:
             elif (
                 shape.length
                 and shape.letter_spacing > 0
-                and wide * length > (len(line) - 1) * shape.width * shape.letter_spacing
+                # The letters can't have less than a tenth of it, as the picture of them would be too long.
+                and 0.9 * wide * length > (len(line) - 1) * shape.width * shape.letter_spacing
             ):
                 # The letters are as wide as they'd be anyway, and the rest of the length is between them.
                 gap = shape.width * shape.letter_spacing
