@@ -18,7 +18,7 @@ There's a [film of drawing a rooftop Christmas barn](https://youtu.be/02fLrrjA84
 | Move | 78 | third fire line | only the AMX mouse has it |
 | Cancel | 76 | "Fire 2" | the usual single fire button |
 
-A one- or two-button joystick is not enough: several screens wait for **Move** and nothing else (disc catalogue, mirroring, "Are you sure?"). Execute and Cancel also type a character into the keyboard buffer (Cancel types RETURN); Move types nothing. That causes the trap described under "Leftover button presses". No key on the CPC keyboard stands in for Move, and the cursor keys do not move the pointer. In an emulator, use AMX mouse emulation, or map something to CPC key 78 (keyboard line 9, bit 6). Plain Caprice32 has no way to send it; in its keyboard joystick mode Z is Cancel and X is Execute.
+A one- or two-button joystick is not enough: several screens wait for **Move** and nothing else (disc catalogue, mirroring, "Are you sure?"). The program makes every one of these also type a character into the keyboard buffer: Cancel types RETURN, Move types DEL, Execute and the four directions type CHR$(0). That causes the trap described under "Leftover button presses". No key on the CPC keyboard stands in for Move, and the cursor keys do not move the pointer. In an emulator, use AMX mouse emulation, or map something to CPC key 78 (keyboard line 9, bit 6). Plain Caprice32 has no way to send it; in its keyboard joystick mode Z is Cancel and X is Execute.
 
 ## Starting
 
@@ -73,6 +73,17 @@ Characters typed by Execute and Cancel wait in the keyboard buffer and **answer 
 
 Look at the top box before typing. If no prompt is waiting, move the pointer well down to close any menu and choose the item again: each try uses up some of the leftovers. Check that a saved file is there with Catalogue Disc.
 
+**The cure.** Start the program by hand instead of with `RUN"ZICON`, and switch the typing off (this is what `ZICON.BAS` does, with one line added and without the title picture). At `Ready` type:
+
+```
+KEY 0,"goto 40"+CHR$(13)
+MEMORY &7FFF:LOAD"zicon.rsx",&8500:CALL &8500:LOAD"dump.bin",&9000
+FOR a=&85A9 TO &85D3 STEP 7:POKE a,255:NEXT
+MODE 2:RUN"init"
+```
+
+Then the pointer and buttons work as before but type nothing: prompts wait for you, and one press of Execute in Sketch gives one point. Where the program says "Press a button to CONTINUE", or after a press in Sketch, it may then wait for a key on the keyboard: press the space bar (in Sketch, once after each press of Move, Execute or Cancel). The files saved are the same.
+
 ## Your first object: a box
 
 1. Point at **UTILITIES** and press Execute. Move down to **TubeMaker** and press Execute.
@@ -96,6 +107,8 @@ Look at the top box before typing. If no prompt is waiting, move the pointer wel
 
 A name of more than 8 characters is asked again. An empty name cancels.
 
+A disc holds 64 directory entries, and `.BAK` copies count. A SAVE to a full disc showed no message, saved nothing and switched the drive back to A.
+
 ## UTILITIES menu
 
 ### TubeMaker
@@ -107,7 +120,12 @@ Makes a prism, or a flat regular polygon. It needs an empty memory. It asks:
 - **Side Size:** sets the width. It is **not exactly the length of a side**: the corners are placed at a radius of *Side Size × cos(180°/sides)*. With 4 sides the side really is Side Size; with 3 sides of "100" the radius is 50 and a side 86.6; with 8 sides of "50" the radius is 46.2 and a side 35.4.
 - **Level size:** distance between levels.
 
-The object is centred and named TUBE. The first corner is on the +X axis, so a 4-sided tube looks like a diamond until you spin it. There is room for 400 points and 700 lines.
+The object is centred and named TUBE. The first corner is on the +X axis, so a 4-sided tube looks like a diamond until you spin it. There is room for 400 points and 700 lines (400 sides with 1 level works).
+
+Two limits that stop it without a proper message:
+
+- With 2 or more levels, **sides × levels must not be more than 350**, because it writes sides × levels joining lines before dropping the last ring of them. 35 sides × 10 levels works; 36 × 10 stays at "Please Wait".
+- **Level size × (levels + 1) must not be more than 32767**, or it stops with `Overflow in 1780`. Sizes are whole numbers: 33.3 is taken as 33.
 
 ### Sketch
 
@@ -138,7 +156,7 @@ The reason: line 1700, which should build the sphere, contains a `GOSUB` with no
 
 "Execute = Line add, Move = Line Take, Cancel = Crush Data". Choose with the matching button.
 
-- **Line add:** a small square follows the pointer, up and to the left of its tip. Put a point inside the square and press **Move**; it beeps and the square marks the point. Do the same on a second point: the line is drawn. Repeat for more. **Cancel** ends: "Lines Added = 1" (the count), then press a button.
+- **Line add:** a small square follows the pointer, up and to the left of its tip. Put a point inside the square and press **Move**; it beeps and the square marks the point. Do the same on a second point: the line is drawn. Repeat for more. **Cancel** ends: "Lines Added = 1" (the count), then press a button. After you have picked the first point of a pair, Cancel does nothing unless the square is on a point: put it on any point and press Cancel.
 - **Line Take:** the same, picking the two ends of each line to remove. It ends with "Lines Removed =".
 - **Crush Data:** removes points that no line uses and says how many ("Points Removed ="). **One pass can leave some behind:** of two unused points that follow each other it removes only the first. Run it again until it reports 0.
 
@@ -146,13 +164,13 @@ Edit cannot create or move points; use Sketch to create and the lasso to move th
 
 ### Mirror
 
-Asks three times: "Press MOVE TO Mirror X", then "Mirror Y", then "Mirror Z". **Move** mirrors on that axis (you see it at once), **Cancel** skips it. Execute is ignored. The mirror is about the origin: mirroring X changes the sign of every x.
+Asks three times: "Press MOVE TO Mirror X", then "Mirror Y", then "Mirror Z". **Move** mirrors on that axis (you see it at once) and goes on to the next. **Cancel** leaves it as it is, but in practice **ends Mirror altogether**, because the same press is read again at the next questions. Releasing Execute at the wrong moment (it is still down from choosing Mirror) can pass over an axis, so look at which question is shown. To mirror only Y: Mirror, Move, Move, Cancel (X and Y are mirrored), then Mirror, Move, Cancel (X is put back). To mirror only Z: Move three times, then Move, Move, Cancel. The mirror is about the origin: mirroring X changes the sign of every x.
 
-The Cancel presses used to skip axes leave RETURNs waiting, so a SAVE straight afterwards may seem to do nothing: choose **SAVE one File** again until the `Enter SAVE name` prompt stays.
+The Cancel press leaves a RETURN waiting, so a SAVE straight afterwards may seem to do nothing: choose **SAVE one File** again until the `Enter SAVE name` prompt stays.
 
 ### Re-Origin
 
-Meant to move the point of the screen that the object is drawn and rotated about. The top box shows "EXECUTE TO EXIT RE-ORIGIN". Move the pointer and press **Move** to put the origin there; **Cancel** returns it to the middle of the screen; **Execute** leaves. When tried in an emulator, the prompt went away after the pointer was moved or Move was pressed, and the object stayed where it was.
+Meant to move the point of the screen that the object is drawn and rotated about. The top box shows "EXECUTE TO EXIT RE-ORIGIN". Move the pointer and press **Move** to put the origin there; **Cancel** returns it to the middle of the screen; **Execute** leaves. In an emulator, the prompt went away after the pointer was moved or Move was pressed, and the object stayed where it was.
 
 ## STATUS menu
 

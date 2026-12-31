@@ -8,8 +8,8 @@ A = (20.48, 99.24), B = (119.94, 158.54), C = (70.44, 129.12).
 |---|---|
 | 01-line.t4g | one line A-B, width 0, both colours black |
 | 02-line-width07.t4g | as 01, width 0.7 |
-| 03-line-outputred.t4g | as 01, **output** colour red (black on screen) and width 0.25 |
-| 04-line-screenred.t4g | as 01, **screen** colour red |
+| 03-line-outputred.t4g | as 01, **fill** colour red (so the line stays black) and width 0.25 |
+| 04-line-screenred.t4g | as 01, **line** colour red |
 | 05-rect.t4g | rectangle, corners A and B (stored as a Surface with 4 points) |
 | 05-rect.emf | 05 exported as Enhanced Metafile; not reopened |
 | 06-circle.t4g | circle, centre C, through (119.94, 129.12) |

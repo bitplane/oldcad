@@ -61,6 +61,7 @@ SAMPLES = {
     "allycad": "allycad",
     "autosketch": "autosketch",
     "autosketch2": "autosketch-acorn",
+    "caddraw": "cad-draw",
     "cadintosh": "cadintosh-classic",
     "clariscad": "claris-cad",
     "deltacad": "deltacad",

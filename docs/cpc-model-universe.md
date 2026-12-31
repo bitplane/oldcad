@@ -63,7 +63,8 @@ The screen is a front view: x to the right, y up. z doesn't show here; watch the
 The arrow is the cursor; the small cross stays at the origin. The start point has no mark of its own.
 In **S** (slow) a tap moves a very short way, 1 or 2 units. Holding a cursor key switches to **F** (fast, 8 units a
 step); letting go returns to S. Tap, and read the numbers, when you need an exact place.
-Lines that end at the same point share one vertex. The program has the messages `TOO MANY LINES!` and
+The cursor goes no further than 250 either side of the origin on x, y and z. Lines that end at the same point share
+one vertex. f7 without moving the cursor still adds a line, of no length. The program has the messages `TOO MANY LINES!` and
 `TOO MANY VERTS!`.
 At the start J chooses a joystick and M a mouse instead of the keyboard (K).
 
@@ -72,20 +73,24 @@ Each operation works on the whole model and returns to this menu.
 
 - **DESIGN MODE** - back to drawing.
 - **VIEWPOINT** - `AXIS ?` Type a number and Return. It turns the model itself by a quarter turn, so it changes what
-  is saved. 1: a point (x, y, z) goes to (-z, y, x). 3: it goes to (x, z, -y).
-- **POSITION** - `AX.±FA.?` Type the axis letter and the distance together, e.g. `x20` or `y-10`, to shift the model.
+  is saved. A point (x, y, z) goes to: 1: (-z, y, x); 2: (z, y, -x); 3: (x, z, -y); 4: (x, -z, y).
+- **POSITION** - `AX.±FA.?` Type the axis letter and the distance together, e.g. `x20` or `y-10`, to shift the model. Shifts add up.
   The program has the message `ERROR: SHIFT EXCEEDS 250!`.
-- **ENLARGE** - `FACTOR ? <÷10` The factor in tenths, two digits from 10 to 99: `20` doubles the size, `15` is 1.5
-  times. A minus sign divides instead: `-20` halves it. `2`, `0.5` and `05` are not accepted.
+- **ENLARGE** - `FACTOR ? <÷10` The factor in tenths, two digits from 10 to 99: `20` is twice the size, `15` 1.5
+  times. A minus sign divides instead: `-20` is half size. The factor counts from the model's unenlarged size, not from
+  the size it has now: `20` twice still gives twice the size, and `20` followed by `-20` gives half size, not the
+  original. A POSITION shift already made is enlarged with the model. `2`, `0.5` and `05` are not accepted.
 - **CIRCLE** - `PLANE ?` two axis letters, e.g. `xy`; `RADIUS ?` e.g. `40`; `SECT. ?` the number of straight sides,
-  e.g. `8`. The circle is added as that many lines around the cursor: leave the cursor at the origin for a circle there, or
-  move it first (e.g. up to z 60) to put a ring somewhere else. With 6 sections, a circle in plane `xz` comes out turned
-  30 degrees against one in plane `xy`, so for matching levels draw both in `xy` and turn the model afterwards.
+  e.g. `8`. The circle is added as that many lines around the cursor: leave the cursor at the origin for a circle there, or move it first
+  (e.g. up to z 60) to put a ring somewhere else. The first corner is on the +x side of the centre for plane `xy` (`yx`
+  gives the same circle) and on the +z side for `xz` and `yz`. So a 6-section circle in `xz` is turned 30 degrees
+  against one in `xy`; for matching levels draw both in `xy` and turn the model afterwards.
 - **EXTEND** - `DIST. ?` then `JOIN ?` Copies the drawing a distance along z, to make a solid shape from a flat one.
   With `y` the copies of the points are joined to the originals.
-- **EXT. FLAG** - RESET, UPDATE or SAME: which part of the model the next EXTEND copies. After RESET it copies the
-  whole model (EXTEND with `y` on the 12-line cube gave 32 lines, 16 vertices). After UPDATE, an EXTEND with nothing
-  newly drawn added nothing. SAME is the third choice.
+- **EXT. FLAG** - which part of the model the next EXTEND copies. At first it is the whole model. UPDATE: only what
+  is added from now on (after UPDATE, an EXTEND with nothing newly drawn adds nothing). RESET: the whole model again.
+  SAME: leaves the starting point where it was, so after UPDATE, draw, EXTEND, SAME, EXTEND copies everything added
+  since the UPDATE once more, including the first copy of it.
 - **MAIN MENU**.
 
 A prompt that reappears empty didn't accept what you typed.
@@ -126,12 +131,12 @@ The panel shows ORIGIN, the model's place: at first x 0, y 0, z -336.
 ## Files
 - **SAVE FILE** asks `Enter output filename:`. Up to the usual 8 characters; put `b:` in front for drive B (without
   it the file goes to the current drive). No
-  extension is added (the samples end in `.3D`). Saving over a file keeps the old one as `.BAK`.
+  extension is added (the samples end in `.3D`). Saving over a file keeps the old one as `.BAK`. With no lines in the
+  model, SAVE FILE goes back to the menu and writes nothing. Colours and the display view are not saved with a model.
 - **LOAD FILE** asks `Enter input filename:`. Type the whole name, e.g. `disc.3d`. For other kinds of file the
   program has the message `ERROR: FILE WAS NOT PRODUCED BY THIS PROGRAM`.
 - **CATALOG** lists the disk in the current drive and its free space; press any key to go back.
-- The first time the program goes to drive B you may see the CPC's own `disc missing` message with a disk in the drive.
-  Press **R** (retry) and it carries on.
+- The first time the program goes to drive B you may see the CPC's own `disc missing` message, with a disk in the drive. Press **R** (retry) and it carries on.
 - **DESTROY FILE** is for deleting a file; its texts are `DESTROY` and `ARE YOU SURE ? (y OR n)`.
 - There is no import or export of other 3D formats. Model files are the program's own and are scrambled on disk.
 - Samples on side A: TRIA, JOYS, DSQU, HOUS, TIEF, HEXS, JETT, TXMU, BLOB, PYRA and DISC, all `.3D`.
@@ -147,7 +152,7 @@ BRT.CYAN, LIME GREEN, PAS.GREEN, PAS.CYAN, BRT.YELLOW, PAS.YELLOW, WHITE.
 ## Plotter and other output
 OUTPUT > BASIC passes the lines of the current view to the loader program.
 - With the normal loader (`run"disc`, choice 1) they go to the printer port as plotter commands, one per line:
-  a few setup commands (`M0,-270`, `I`, `M2,36`, `D2,297,477,297,477,36,2,36`), then `M x, y` (move) and `D x, y`
+  a few setup commands (`M0,-270`, `I`, `M2,36`, `D2,297,477,297,477,36,2,36`), then `M x , y` (move) and `D x , y`
   (draw) for each line of the model, then `H` and `A`. The loader multiplies the screen coordinates by 0.75. The setup
   commands are in lines 230-270 of `MODEL.BAS`, to change for another plotter.
 - The other loader, `run"model2`, is written to save them as `image.bin` instead: four 16-bit numbers per line
