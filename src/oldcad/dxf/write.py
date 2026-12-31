@@ -11,6 +11,7 @@ from oldcad.dxf import text as lettering
 from oldcad.dxf.convert import convert
 from oldcad.dxf.document import Document
 from oldcad.errors import FormatError
+from oldcad.extent import millimetre, points_of
 from oldcad.hiding import normal_of
 from oldcad.shapes import (
     BY_LAYER,
@@ -25,17 +26,15 @@ from oldcad.shapes import (
     Fill,
     Hatch,
     Line,
-    Lines,
     Marker,
     Outline,
     Pen,
     Place,
     Reference,
-    Table,
     Text,
 )
-from oldcad.simplify import DOT, PAGE, Limits, simplify
-from oldcad.solids import SOLIDS, Mesh, mesh
+from oldcad.simplify import DOT, Limits, simplify
+from oldcad.solids import Mesh
 
 VERSIONS = {"r12": "AC1009", "2007": "AC1021"}
 DEFAULT = "r12"
@@ -129,7 +128,7 @@ def _with_measures(original):
     """The same drawing, with the picture of each dimension that DXF also has as a symbol."""
     number = max((item.id for item in original.everything()), default=0)
     pictures = {}
-    size = TEXT_HEIGHT * _millimetre(original)
+    size = TEXT_HEIGHT * millimetre(original)
     own = {symbol.id: symbol for symbol in original.symbols if symbol.name.upper().startswith("*D")}
 
     def change(item, on=None, scale=None):
@@ -202,23 +201,6 @@ def _wording(shapes, measure):
     return "" if text == dimensions.written(measure) else text
 
 
-def _millimetre(original):
-    """How long a millimetre on paper is in the drawing, which is a guess if it doesn't say what scale it's at."""
-    unit = 1 / drawing.UNITS.get(original.unit, 1)
-    if original.sheet and original.views:
-        return unit  # as what's written is the sheet
-    scales = [thing.scale for thing in (*original.layers.values(), *original.views.values()) if thing.scale]
-    scales += [item.scale for item in original.everything() if item.scale]
-    if scales:
-        return unit * scales[0]
-    points = []
-    for found in original.walk():
-        some = [point for point in _some(found.shape) if all(map(math.isfinite, point))]
-        points += [found.place.point(point) for point in some] if found.place else some
-    size = max((max(values) - min(values) for values in zip(*(p[:2] for p in points), strict=True)), default=0)
-    return max(unit, size / PAGE)
-
-
 def _number(value):
     """A number without an exponent, as many old programs don't know them."""
     if not math.isfinite(value):
@@ -236,7 +218,7 @@ class _Writer:
         self.paper = original.paper
         # How many of the new units there are in one of the old, for what hasn't been scaled already.
         unit_size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS.get(new.unit, 1) if new.unit else 1
-        self.millimetre = _millimetre(original) * unit_size
+        self.millimetre = millimetre(original) * unit_size
         self.unit_size = unit_size
         self.handle = 0
         self.lines = {}  # the names of styles, by their dashes
@@ -828,7 +810,7 @@ class _Writer:
         """Make room for what's in a symbol."""
         if self.owner != self.records[MODEL]:
             return
-        points = [point for item in symbol.children for shape in item.shapes for point in _some(shape)]
+        points = [point for item in symbol.children for shape in item.shapes for point in points_of(shape)]
         points = [point for point in points if all(map(math.isfinite, point))]
         if points:
             xs, ys = zip(*(point[:2] for point in points), strict=True)
@@ -899,7 +881,7 @@ class _Writer:
 
     @staticmethod
     def fineness_of(shape):
-        points = _some(shape)
+        points = points_of(shape)
         size = max((max(values) - min(values) for values in zip(*(p[:2] for p in points), strict=True)), default=0)
         return size / 1000 or 1
 
@@ -913,7 +895,7 @@ class _Writer:
         settings.append(("$DWGCODEPAGE", (3, "ansi_1252" if self.old else "ANSI_1252")))
         if not self.old:
             settings += [("$HANDSEED", (5, "FFFF")), ("$INSUNITS", (70, tables.UNITS.get(self.new.unit, 0)))]
-            settings.append(("$MEASUREMENT", (70, int(self.new.unit in ("mm", "cm", "m", "km")))))
+            settings.append(("$MEASUREMENT", (70, int(self.new.unit not in ("in", "ft", "yd", "mi")))))
         corner, far = [(10, left), (20, low)], [(10, right), (20, high)]
         settings += [
             ("$INSBASE", (10, 0.0), (20, 0.0), (30, 0.0)),
@@ -1068,34 +1050,6 @@ def _is_convex(points):
         a, c = points[number - 1], points[(number + 1) % len(points)]
         turns.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
     return all(turn >= 0 for turn in turns) or all(turn <= 0 for turn in turns)
-
-
-def _some(shape):
-    """Points that show about how far something goes."""
-    if isinstance(shape, Arc):
-        (x, y), reach = shape.centre[:2], shape.radius
-        return [(x - reach, y - reach), (x + reach, y + reach)]
-    if isinstance(shape, Ellipse):
-        (x, y), reach = shape.centre[:2], max(map(abs, shape.radii))
-        return [(x - reach, y - reach), (x + reach, y + reach)]
-    if isinstance(shape, Reference):
-        return [shape.place.origin[:2]]
-    if isinstance(shape, Text):
-        length = tables.length_of(shape.text) * shape.width / tables.LETTER
-        away = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]
-        (x, y), cos, sin = shape.position[:2], math.cos(shape.angle), math.sin(shape.angle)
-        return [(x + along * cos, y + along * sin) for along in (away, away + length)]
-    if isinstance(shape, (Area, Hatch)):
-        return [point for edge in shape.boundaries if edge for point in curves.flatten(edge, math.inf)]
-    if isinstance(shape, SOLIDS):
-        return mesh(shape, math.inf).points
-    if isinstance(shape, (Marker, Dimension)):
-        return shape.points
-    if isinstance(shape, Lines):
-        return [point for points in shape.lines for point in points]
-    if isinstance(shape, Table):
-        return [shape.position]
-    return curves.flatten(shape, math.inf)
 
 
 def _clamped(points, weights, knots, degree):
