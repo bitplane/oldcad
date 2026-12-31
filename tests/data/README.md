@@ -154,6 +154,8 @@ Each folder has its own README, with what is in every file:
 - `versacad-mac`: drawings (`.vcad`), a symbol library and 3D models (`.3D`) from VersaCAD 2.1 for the Macintosh
 - `minicad-mac-1`: 23 drawings (`.mcd` data forks and MacBinary) with the program's pictures, and PICT and text exports of
   one
+- `architecte-atari`: 16 plans (`.des` and `.elm`) and two component libraries with the program's pictures, and two HP-GL
+  plots
 - `jil2d`: a wrench for a feed grinder and 35 smaller drawings from JIL2D 1b for the Atari ST, each also as a figure, with
   a font, bitmaps and screen pictures.
 - `st-cad`: an oil lantern, 24 smaller drawings, a template and a symbol library, from ST-CAD 1.63

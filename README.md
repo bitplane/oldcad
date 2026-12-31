@@ -191,6 +191,7 @@ There are also manuals for these programs:
 - [MacDraft 1.2b](https://bitplane.net/dev/python/oldcad/macdraft-1.html), Classic Mac
 - [VersaCAD 2.1](https://bitplane.net/dev/python/oldcad/versacad-mac.html), Classic Mac
 - [MiniCAD+ 1.0](https://bitplane.net/dev/python/oldcad/minicad-mac-1.html), Classic Mac
+- [L'Architecte (ARCOS)](https://bitplane.net/dev/python/oldcad/architecte-atari.html), Atari ST
 - [JIL2D](https://bitplane.net/dev/python/oldcad/jil2d.html), Atari ST. [Film](https://youtu.be/hHLaEU78WNg): a wrench for a feed grinder
 - [ST-CAD](https://bitplane.net/dev/python/oldcad/st-cad.html), Atari ST. [Film](https://youtu.be/vNAE1plgyaU): an oil lantern
 - [ST CAD by Yaron Kidron](https://bitplane.net/dev/python/oldcad/st-cad-kidron.html), Atari ST, not the ST-CAD above
