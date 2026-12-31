@@ -9,6 +9,7 @@ from oldcad import (
     draftchoice,
     dxf,
     felixcad,
+    gem,
     macdraft,
     microcadam,
     minicad,
@@ -33,6 +34,7 @@ FORMATS = (
     risccad,
     microcadam,
     drafix,
+    gem,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
