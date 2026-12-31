@@ -207,7 +207,7 @@ class Document:
         try:
             read(document)
         except FormatError as error:
-            if not tolerant:
+            if not tolerant or not (document.settings or document.symbols):
                 raise
             document.problem = str(error)
         return document

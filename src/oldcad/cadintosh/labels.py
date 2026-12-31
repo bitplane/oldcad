@@ -27,7 +27,7 @@ ROLES = {
     DIAMETER: ("far", "edge", ""),
     RADIUS: ("edge", "centre", ""),
     ANGLE: ("start", "end", "corner", ""),
-    REFERENCE: ("", "", "", ""),
+    REFERENCE: ("first", "second", "line", "line end"),
 }
 ROOM = 3  # arrows that a length needs to have them between its lines
 TAIL = 1.5  # arrows from one to the end of its line, when it's outside
@@ -65,6 +65,12 @@ def way(start, end, usual=(1.0, 0.0)):
 
 def dot(a, b):
     return a[0] * b[0] + a[1] * b[1]
+
+
+def level_with(base, point, box):
+    """Where something is as far up from a base as a point is, for a text in a box."""
+    up = way(box[0], box[3])
+    return along(base, up, dot((point[0] - base[0], point[1] - base[1]), up))
 
 
 def polar(centre, angle, radius):

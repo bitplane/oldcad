@@ -315,7 +315,7 @@ class _Converter:
             labels.DIAMETER: [first, second, box[0]],
             labels.RADIUS: [first, second, box[0]],
             labels.ANGLE: [first, second, third, box[0]],
-            labels.REFERENCE: [first, second, third, box[0]],
+            labels.REFERENCE: [first, second, third, labels.level_with(third, first, box)],
         }.get(kind, [first, second, labels.along(box[0], labels.way(box[3], box[0]), style.under)])
         radius = abs(record.get("radius")) * self.ratio if kind not in labels.LINEAR else 0
         text = record.text.decode("mac_roman")

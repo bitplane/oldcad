@@ -425,7 +425,8 @@ class _Writer:
 
     def ends(self, shape):
         """The arrows of a line as the program has them, and shapes for those that it can't have."""
-        settings = self.source.settings if self.source else tables.new_settings(raw.SETTINGS)
+        # A library has none of its own.
+        settings = self.source and self.source.settings or tables.new_settings(raw.SETTINGS)
         usual = struct.unpack_from(">d", settings, tables.END_SIZES[tables.ARROW])[0] / self.size
         found, others = 0, []
         for place, (name, size) in enumerate(zip(shape.ends, shape.end_sizes, strict=True)):
