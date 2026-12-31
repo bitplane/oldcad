@@ -13,6 +13,7 @@ from oldcad import (
     felixcad,
     gem,
     justcad,
+    jwcad,
     macdraft,
     magnificad,
     microcadam,
@@ -45,6 +46,7 @@ FORMATS = (
     magnificad,
     versacadmac,
     justcad,
+    jwcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

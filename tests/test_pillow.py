@@ -69,6 +69,7 @@ SAMPLES = {
     "gem": "easy-draw-atari",
     "justcad": "justcad",
     "macdraft": "macdraft-1",
+    "jwcad": "jw-cad",
     "magnificad": "magnificad",
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",

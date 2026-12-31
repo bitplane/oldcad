@@ -3,6 +3,8 @@
 import itertools
 import math
 from dataclasses import dataclass, replace
+from functools import lru_cache
+from unicodedata import east_asian_width
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -30,6 +32,21 @@ INSET = 0.37  # how much of a shape a line that's all inside it can take up
 FURTHEST = 1e30  # that anything can be from the middle
 STAND_IN_SIZE = 100
 STAND_IN_WIDTH = 1.7  # how much Pillow's letters are stretched to be as wide as X-CAD's usually are
+# Fonts with Chinese, Japanese and Korean letters, which Pillow's own doesn't have. The first that's installed is used.
+WIDE_FONTS = (
+    "NotoSansCJK-Regular.ttc",
+    "NotoSansCJKjp-Regular.otf",
+    "ipag.ttf",
+    "TakaoGothic.ttf",
+    "VL-Gothic-Regular.ttf",
+    "DroidSansFallbackFull.ttf",
+    "DroidSansFallback.ttf",
+    "wqy-microhei.ttc",
+    "msgothic.ttc",
+    "YuGothM.ttc",
+    "ヒラギノ角ゴシック W3.ttc",
+    "Hiragino Sans GB.ttc",
+)
 SYMBOL_DOTS = 5  # half the size of the cross for a symbol that isn't in the file
 LIGHT = (-0.35, 0.45, 0.82)  # which way it is to the light, from things that face you
 
@@ -432,13 +449,16 @@ class _Lens:
             size = self.millimetre(found)
             shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
         font = ImageFont.load_default(STAND_IN_SIZE)
+        rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
+        if other := _font_for("".join(row for row, _ in rows), font):
+            font = other
+            rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
         capital = font.getbbox("H", anchor="ls")
         tall = shape.height / -capital[1]  # the view's units in each of the font's pixels
         wide = tall * STAND_IN_WIDTH * shape.width / shape.height if shape.height else 0
         cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
         flip = -1 if shape.mirrored else 1
         paints = []
-        rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
         if shape.length:
             longest = max((font.getlength(line) for line, _ in rows), default=0)
             wide = shape.length / longest if longest else 0
@@ -450,13 +470,18 @@ class _Lens:
             figure = font.getlength("0")
             step = figure * (1 + shape.letter_spacing)
             if not shape.proportional and shape.width > 0 and 0 < len(line) * step < 4 * MOST_LETTERS * figure:
-                # Every letter is in the middle of a place that's as wide as a figure.
+                # Every letter is in the middle of a place that's as wide as a figure, or as two for a wide one.
                 across = shape.width / figure
-                most = max(len(row) for row, _ in rows)
+                most, wide_kinds = _places_in(shape, [row for row, _ in rows])
                 gap = most * step - shape.length / across if shape.length else step - figure
-                length = len(line) * step - gap
-                places = [(at * step + (figure - font.getlength(letter)) / 2, letter) for at, letter in enumerate(line)]
-                left, right = -capital[2], math.ceil(len(line) * step) + capital[2]
+                sizes = _places(line, wide_kinds)
+                starts = [0, *itertools.accumulate(sizes)]
+                length = starts[-1] * step - gap
+                places = [
+                    (at * step + (figure + (size - 1) * step - font.getlength(letter)) / 2, letter)
+                    for at, size, letter in zip(starts, sizes, line)
+                ]
+                left, right = -capital[2], math.ceil(starts[-1] * step) + capital[2]
             elif (
                 shape.length
                 and shape.letter_spacing > 0
@@ -616,6 +641,35 @@ class _Band:
         matrix = a, b, a * x + b * y, d, e, d * x + e * y
         how = Image.Transform.AFFINE, matrix, Image.Resampling.BILINEAR
         self.image.paste(colour, (left, top), picture.transform((right - left, bottom - top), *how))
+
+
+@lru_cache(1)
+def _wide_font():
+    """A font for the letters that Pillow's own doesn't have, or None if there isn't one here."""
+    for name in WIDE_FONTS:
+        try:
+            return ImageFont.truetype(name, STAND_IN_SIZE)
+        except OSError:
+            continue
+    return None
+
+
+def _font_for(text, font):
+    """Another font than the usual one, if that lacks some of the letters and there's one that could have them."""
+    return None if all(accents.has(font, letter) for letter in set(text)) else _wide_font()
+
+
+def _places(line, wide_kinds):
+    """How many places each letter takes up, in a font where they're all as wide or twice as wide as a figure."""
+    return [2 if east_asian_width(letter) in wide_kinds else 1 for letter in line]
+
+
+def _places_in(text, lines):
+    """The most places in any line of a text, and the kinds of letters that take up two."""
+    most, most_wide = (max(sum(_places(line, kinds)) for line in lines) for kinds in ("WF", "WFA"))
+    # A sign such as ° is only wide in some fonts, and the length of the text can tell.
+    known = (text.length / text.width + text.letter_spacing) / (1 + text.letter_spacing) if text.length else 0
+    return (most_wide, "WFA") if most < most_wide and known > (most + most_wide) / 2 else (most, "WF")
 
 
 def _chequers(size, odd):
