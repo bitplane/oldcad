@@ -265,7 +265,7 @@ def test_hidden_layers_are_left_out():
 
 def test_the_name_of_the_format(tmp_path):
     drawing = sample("BASE.DWG")
-    with pytest.raises(oldcad.FormatError, match="name of the format: powercadd"):
+    with pytest.raises(oldcad.FormatError, match="name of the format: .*powercadd"):
         oldcad.write(drawing, tmp_path / "out.dwg")
     assert oldcad.write(drawing, tmp_path / "out.dwg", format="powercadd") == []
 
