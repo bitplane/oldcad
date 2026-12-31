@@ -12,6 +12,7 @@ from oldcad import (
     drafix,
     draftchoice,
     dxf,
+    fastcad,
     felixcad,
     gem,
     homeplan,
@@ -65,6 +66,7 @@ FORMATS = (
     jwcad,
     visualcadd,
     cadintosh,
+    fastcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

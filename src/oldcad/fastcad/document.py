@@ -165,9 +165,9 @@ class Label:
     arrow: int
     flags: int
     height: float
-    arrow_length: float
-    gap: float
     past: float
+    gap: float
+    arrow_length: float
     arrow_height: float
     plus: float
     minus: float
@@ -191,7 +191,7 @@ def letters(body):
 
 
 def label(body):
-    *values, places = numbers("3H9fB", body)
+    *values, places = numbers("3H8fB", body)
     texts = body[39:72].split(b"\0")
     before, after = (texts + [b"", b""])[:2]
     return Label(*values, places, string(before), string(after), body[72:])
@@ -200,11 +200,11 @@ def label(body):
 def attribute(entity):
     """The tag, question and value of an attribute, and how its text looks."""
     body, start = entity.body, len(entity.head) + BARE
-    *places, _, x, y, height, stretch, angle, spacing = numbers("3IH6f", body, 2)
+    *places, font, x, y, height, stretch, angle, spacing, style, column = numbers("3IH6fIB", body, 2)
     if min(places) < start:
         raise FormatError("An attribute says that its texts are somewhere else")
     tag, question, value = (string(body[place - start :]) for place in places)
-    return tag, question, value, Letters(0, (x, y), height, stretch, angle, spacing, 0, 0, value)
+    return tag, question, value, Letters(font, (x, y), height, stretch, angle, spacing, style, column, value)
 
 
 def name_of(entity):
@@ -312,7 +312,9 @@ class Document:
             return {int.from_bytes(entry[4:6], "little"): string(entry[8:40]) for entry in _entries(table, 18, 40)}
         count = int.from_bytes(table[12:14], "little")
         entries = [table[place : place + 80] for place in range(14, len(table) - 79, 80)][:count]
-        return {int.from_bytes(entry[:2], "little"): string(entry[48:]) for entry in entries}
+        # Windows sets the lowest bit of the pitch when the letters aren't all as wide as each other.
+        spare = {entry: "" if entry[3] & 1 else "Courier New" for entry in entries}
+        return {int.from_bytes(entry[:2], "little"): string(entry[48:]) or spare[entry] for entry in entries}
 
 
 def _entries(table, place, least):
