@@ -508,3 +508,12 @@ def test_a_sheet_with_one_view_of_everything():
     for views in ({1: View(scale=50, size=(1, 1))}, {1: View(scale=50), 2: View(scale=20)}):
         drawing.views = views
         assert at_real_size(drawing) is drawing
+
+
+def test_dashes_in_the_unit_of_the_drawing():
+    """Some formats keep those apart from the ones on paper, so neither has to become the other."""
+    pens = [Pen(dashes=(3, 1)), Pen(dashes=(3, 1), on_paper=True)]
+    lines = [Line([(0, 0), (100, 0)], pen) for pen in pens]
+    found, notes, _ = cut(replace(SOME, dashes=4, real_dashes=True), *lines)
+    assert not notes
+    assert [(line.pen.dashes, line.pen.on_paper) for line in found] == [((3, 1), False), ((3, 1), True)]
