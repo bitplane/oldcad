@@ -56,7 +56,7 @@ def write(original):
     only_shown = bool(shown) and len(shown) == len(original.objects)
     if not only_shown:
         same -= shown
-    limits = replace(LIMITS, keeps_copy=_Copies(original, same).fits)
+    limits = replace(LIMITS, keeps_copy=_Copies(original).fits)
     new = simplify(at_real_size(original), limits, same=same)
     if len(new.symbols) > DEFINITIONS:
         shapes = tuple(kind for kind in LIMITS.shapes if kind is not Reference)
@@ -89,7 +89,7 @@ def _has_copy(item):
 class _Copies:
     """Which copies the program would draw as they are, as it doesn't stretch curves or anything that's turned."""
 
-    def __init__(self, original, same):
+    def __init__(self, original):
         self.symbols = {item.id: item for item in original.symbols}
         self.about = {}
 
