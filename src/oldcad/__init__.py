@@ -9,11 +9,13 @@ from oldcad import (
     cadintosh,
     clariscad,
     deltacad,
+    designcad,
     drafix,
     draftchoice,
     dxf,
     fastcad,
     felixcad,
+    firstcadd,
     gem,
     homeplan,
     justcad,
@@ -67,6 +69,8 @@ FORMATS = (
     visualcadd,
     cadintosh,
     fastcad,
+    designcad,
+    firstcadd,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

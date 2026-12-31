@@ -19,6 +19,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
+| First CADD 1.0, Atari ST | `.dwg`, `.cmp`, `.fnt` | yes, and what its converter makes for the PC | `.dwg`, and changes to the others |
 | AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
 | AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
@@ -34,6 +35,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | TurboCAD 4, Windows | `.tcw`, `.tct` | yes, and much of what versions 3 to 7 save | yes |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
+| DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 

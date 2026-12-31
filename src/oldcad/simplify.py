@@ -393,7 +393,17 @@ class _Simplifier:
                 if isinstance(shape, kinds.Dimension):
                     self.note("A dimension became lines and text")
                 return item.picture
+            if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
+                self.note("Hatching became lines")
+                return item.drawn
         return item.shapes if item.picture else []
+
+    def only_named(self, fill):
+        """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""
+        known = fill.lines or fill.marks or fill.dots or fill.shade or fill.cover != 1
+        kept = self.limits.keeps_fill and self.limits.keeps_fill(fill)
+        named = [other.pattern for other in self.limits.fills]
+        return bool(fill.pattern) and not known and not kept and fill.pattern not in named
 
     def built_in(self, shape):
         """Whether a reference is to a symbol that the format always has."""
