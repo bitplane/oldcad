@@ -40,6 +40,7 @@ class Limits:
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
     turned_text: bool = True
+    slanted_text: bool = False
     wide_pens: bool = False  # a line can have any width on paper
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     ends: bool = False  # a line can have arrowheads
@@ -365,9 +366,9 @@ class _Simplifier:
         if shape.along:
             self.note("Text along a curve became single letters")
             return parts.text_along(shape, self.tolerance)
-        if shape.slant or shape.mirrored:
+        if shape.slant and not limits.slanted_text or shape.mirrored:
             self.note("A text lost its slant, or was the wrong way round")
-            shape = replace(shape, slant=0, mirrored=False)
+            shape = replace(shape, slant=shape.slant if limits.slanted_text else 0, mirrored=False)
         found = []
         lines = shape.text.splitlines()
         if shape.length and limits.length_of:
