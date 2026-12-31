@@ -1,5 +1,7 @@
 # Using DynaCADD 2.04 (Atari ST, 1993)
 
+[![A bell for a ferry landing](pictures/dynacadd-atari.png)](https://youtu.be/_ZlZUo4t-Qg)
+
 DynaCADD is Ditek International's program for 2D drafting and 3D wire-frame and surface modelling. This guide covers the Atari release that calls itself **VERSION 2.04.06**, Copyright (c) 1988-1992, with program files dated November 1993. You work on a **part**. A part has one 3D model and one or more **drawing sheets**; each sheet holds 2D drafting objects and can show the model through several views.
 
 There's a [film of drawing a bell for a ferry landing](https://youtu.be/_ZlZUo4t-Qg) in it.
