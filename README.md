@@ -25,9 +25,12 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
+| mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
+| CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
 | TurboCAD 4, Windows | `.tcw`, `.tct` | yes, and much of what versions 3 to 7 save | yes |
+| Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |

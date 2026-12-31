@@ -54,7 +54,7 @@ The files are read by `../../notes/read_cadintosh.py`; see `../../notes/format.m
 | slice-line.cad | Slice line (0,0)-(60,0), text `AA`, viewing direction picked by a click above. Stored as 2 lines, 2 texts, 2 X-lines (arrows). |  | picture | yes |
 | text.cad | Horizontal text `HELLO` at (0,0), 3.5 mm, font word 0, catch point bottom left. | base of the texts | picture | yes |
 | text-45.cad | Text at an angle: `HELLO` at 45 degrees. | text: angle | picture | yes |
-| text-long.cad | 94 characters at (-100,0). | text: length | picture | yes |
+| text-long.cad | 91 characters at (-100,0). | text: length | picture | yes |
 | text-accents.cad | Meant to be `café naïve`; the é and the space were lost in typing. Stored `cafna\x95ve` (MacRoman), shown as `cafnaïve`. | text: non-ASCII | picture | yes |
 | text-h10.cad | `HELLO`, height 10 mm (typed 0.3937007874 inch; stored 9.99999999996). * | text-frame: height | picture | yes |
 | text-slant15.cad | Inclination 15 degrees. * | text-frame: inclination, frame | picture | yes |

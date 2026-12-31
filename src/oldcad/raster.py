@@ -402,13 +402,15 @@ class _Lens:
             lines = geometry.split_dashes(lines, pattern, MOST_DASHES)
         if 0 < across * self.pixels(found) <= SUPERSAMPLE:
             across, width = 0, SUPERSAMPLE
+        # A dot is a pixel on X-CAD's own screen, however wide the line is.
+        dots = [count * self.dot / self.pixels(found) for count in pen.dots]
+        if across and pen.filled:
+            lines = geometry.split_dashes(lines, dots, MOST_DASHES) if dots else lines
+            edges = (geometry.widen(line, across) for line in lines)
+            return [("area", [edge], pen.colour, 1) for edge in edges if edge]
         if across:
             lines = [edge for line in lines if (edge := geometry.widen(line, across))]
-            if pen.filled:
-                return [("area", [edge], pen.colour, 1) for edge in lines]
-        if pen.dots:
-            # A dot is a pixel on X-CAD's own screen, however wide the line is.
-            dots = [count * self.dot / self.pixels(found) for count in pen.dots]
+        if dots:
             lines = geometry.split_dashes(lines, dots, MOST_DASHES)
         return [("lines", lines, pen.colour, width)]
 

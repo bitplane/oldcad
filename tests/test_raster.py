@@ -322,3 +322,14 @@ def test_near_things_are_bigger_in_a_view_with_an_eye():
     image, _ = raster.draw(Drawing("", items, "mm", views=views), size=(400, 400))
     near, far = (ink(image.crop((0, *span))) for span in ((0, 400, 100), (image.height - 100, 400, image.height)))
     assert near[2] - near[0] == pytest.approx(4 * (far[2] - far[0]), rel=0.1)
+
+
+def test_a_wide_line_keeps_its_dashes():
+    """They're in dots of the screen, and its width isn't."""
+
+    def drawn(pen):
+        line = Line(points=[(0, 0), (80, 0)], pen=pen)
+        return raster.draw(drawing(line), (600, 100))[0].convert("L").histogram()[0]
+
+    solid, dashed = (drawn(Pen(width=2, on_paper=True, dots=dots)) for dots in ((), (10, 10)))
+    assert solid * 0.4 < dashed < solid * 0.6
