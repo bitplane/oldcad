@@ -394,7 +394,8 @@ class _Writer:
             if not was or was.visible != layer.visible:
                 made.state = EDITABLE if layer.visible else HIDDEN
             found.append(made)
-        if not any(layer.state == CURRENT for layer in found):
+        had = not self.source or any(layer.state == CURRENT for layer in self.source.layers)
+        if had and not any(layer.state == CURRENT for layer in found):
             next((layer for layer in found if layer.state == EDITABLE), found[0]).state = CURRENT
         return found
 
@@ -630,7 +631,7 @@ class _Writer:
             return name
         if "courier" in name.lower():
             return "Courier New"
-        return "Times New Roman" if is_serif(name) else "Arial"
+        return "Times New Roman" if is_serif(name) or name.lower().endswith(" serif") else "Arial"
 
 
 def _usual():

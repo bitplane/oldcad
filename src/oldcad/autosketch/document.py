@@ -86,7 +86,7 @@ class Entity:
 
     def to_bytes(self, version):
         body = bytes(8) + self.look(version) + self.geometry
-        return text(self.kind.encode("cp1252")) + struct.pack("<I", len(body)) + body
+        return text(self.kind.encode("latin-1")) + struct.pack("<I", len(body)) + body
 
 
 @dataclass
@@ -165,7 +165,7 @@ class Document:
             self.numbered[tag] = data.take(data.number())
         readers = {LAYERS: self._layers, PALETTE: self._palette, SYMBOLS: self._symbols, ENTITIES: self._entities}
         while size := data.number():
-            name = data.text().decode("cp1252", "replace")
+            name = data.text().decode("latin-1")
             self.order.append(name)
             whole = len(data.whole) - data.place
             part = Bytes(data.take(min(size, whole)))
@@ -246,7 +246,7 @@ class Document:
         found.append(bytes(4))
         for name in self.order:
             part = made[name]() if name in made else self.parts[name]
-            found += [struct.pack("<I", len(part)), text(name.encode("cp1252")), part]
+            found += [struct.pack("<I", len(part)), text(name.encode("latin-1")), part]
         return b"".join(found) + bytes(4)
 
     def _list(self, items):
@@ -307,7 +307,7 @@ class Bytes:
 
     def items(self, found, count, version):
         for _ in range(count):
-            kind = self.text().decode("cp1252", "replace")
+            kind = self.text().decode("latin-1")
             body = Bytes(self.take(self.number()))
             if any(body.take(8)):
                 raise FormatError("There's an entity that doesn't start as it should")
