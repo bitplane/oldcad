@@ -4,9 +4,9 @@
 
 GIGA-CAD Plus is a German 3D design program for the Commodore 64 by Stefan Vilsmeier and Stefan Lippstreu, published by Markt & Technik in 1986 as a book with disks. Its Info screen calls it version 2.0. It is the enlarged successor of Vilsmeier's Giga-CAD. You build objects out of flat polygons, turn and move them, and have them drawn as wire frames, with hidden lines removed, or shaded with a light source. It can also draw pictures at 640 × 400 and 1000 × 640 points across several files, and calculate short animations ("films").
 
-The full manual is Stefan Vilsmeier, *GIGA-CAD Plus auf dem C64/C128*, Markt & Technik 1986 (scan: <https://archive.org/details/giga-cad-plus-auf-dem-c-64-c-128>).
 
 There's a [film of drawing a water stand for an old dog](https://youtu.be/h5veHHZed-E) in it.
+The full manual is Stefan Vilsmeier, *GIGA-CAD Plus auf dem C64/C128*, Markt & Technik 1986 (scan: <https://archive.org/details/giga-cad-plus-auf-dem-c-64-c-128>).
 
 ## What you need
 
@@ -162,7 +162,7 @@ These keys work while a surface blinks.
 | **SHIFT + \*** | the same, but throw the original away; use it when that face would end up inside the solid |
 | **L** | delete the blinking surface |
 | **W** | repeat: asks `Funktion ?` (**+** duplicate only, **\*** duplicate and join, **SHIFT + \*** join and drop the inner face), then how often, then a macro name. The stored matrix is applied each time. A spiral stair is one step, a matrix "turn and raise", and W |
-| **.** (full stop) | pull a point out of the surface: a 3D cursor appears; move it, press **.** again, and triangles join the point to the surface. SHIFT +. drops the base. Repeated on the new triangles it makes rough, "fractal" landscapes |
+| **.** (full stop) | pull a point out of the surface: a 3D cursor appears; move it, press **.** again, and triangles join the point to the surface. SHIFT + . drops the base. Repeated on the new triangles it makes rough, "fractal" landscapes |
 | **M** / **SHIFT + M** | add the surface to a named part / choose which part |
 | **V** / **SHIFT + V** | apply / choose whether this surface's edge lines are drawn in shaded pictures |
 | **←** | fix and finish |
@@ -308,9 +308,11 @@ Use your own disk. Format it with **Disk**, **C**, `n:meine objekte,01` before y
 | `C. Diskettenkommando senden` | send a command to the drive |
 | `D. Directory anzeigen` | list the disk; CTRL slows it; Space returns |
 
-In the **Editor**, *Disk* saves and loads single named parts instead of the whole object: it asks for the *Makro* name and then the file name (RETURN keeps the same name); files get the prefix `ma.`. Loading a part whose name already exists asks for a new one. The variable axis can be saved there too.
+In the **Editor**, *Disk* works on single named parts instead of the whole object. Its lists read `a. Makro`, `b. Variable Achse`, `c. Transformations-Matrize`. For a part it asks `Makro-Name ?` and then `File -Name ?` (RETURN keeps the same name); files get the prefix `ma.`. Loading a part whose name already exists asks for a new one.
 
-**Save an object:** Disk, **B**, **a**, `Objekt: File -Name ?`, type the name, RETURN, then **←**. **Load:** Disk, **A**, **a**, name, RETURN, ←. Loading replaces what you have.
+Saving a **matrix** (here or in the start menu) asks one thing more after the file name: `Matrize # ?`, the matrix 1 to 3 to be saved. Without an answer nothing is written. **An empty object cannot be saved:** `a. Objekt` then returns to the menu without asking for a name.
+
+**Save an object:** Disk, **B**, **a**, `Objekt : File -Name ?`, type the name, RETURN, then **←**. **Load:** Disk, **A**, **a**, name, RETURN, ←. Loading replaces what you have.
 
 ### File names
 
@@ -342,7 +344,7 @@ Save the object first. To load a picture: **Disk**, **A**, **d**, name; keys 1 a
 
 ### Object files
 
-`ob.NAME` starts with three numbers as text (surface entries, points, named parts), then 3 bytes per surface (first point, flags: low bits the number of the named part, bit 7 set for a hole in the surface before it), then 6 bytes per point (X, Y, Z as signed 16-bit little-endian, in **1/16 units**, Z positive downwards), then the part names, each ending in a carriage return. Entry 0 and point 0 are dummies.
+`ob.NAME` starts with three numbers as text (surface entries, points, named parts), then 3 bytes per surface (first point, flags: low bits the number of the named part, bit 6 set if its edge lines are drawn in shaded pictures, bit 7 set for a hole in the surface before it), then 6 bytes per point (X, Y, Z as signed 16-bit little-endian, in **1/16 units**, Z positive downwards), then the part names, each ending in a carriage return. Entry 0 and point 0 are dummies.
 
 Objects of the older Giga-CAD (64'er-Sonderheft 6/86) have a different format and show as a tangle of lines. Convert them with `GIGA.CONVERTER`: it asks for the old object name, then the new one; keep old and new on separate disks. Very large old objects need shrinking first (Form, key 0).
 
@@ -437,7 +439,7 @@ With the original system disk left in the drive, hidden-line and shaded pictures
 |---|---|
 | anywhere | ← back / finish; letters choose menu entries; J/N answer questions |
 | Flächen (2D) | fire corner, L delete corner, SHIFT+CLR/HOME clear, C arc, @ hole, R rotation, ← finish |
-| blinking surface or part | 1-9, A-C, 0 transform; + copy; \* join; SHIFT+\* join and drop; W repeat;. pull point; L delete; M, SHIFT+M, V, SHIFT+V; P place axis; f1 apply, f2 undo, f3 record, f5 choose matrix; ← fix |
+| blinking surface or part | 1-9, A-C, 0 transform; + copy; \* join; SHIFT+\* join and drop; W repeat; . pull point; L delete; M, SHIFT+M, V, SHIFT+V; P place axis; f1 apply, f2 undo, f3 record, f5 choose matrix; ← fix |
 | Korrektur | + - step, SHIFT +/- ten, L delete, ↑ lift, f3/f1 redraw off/on, ← leave |
 | 3D-Editor | joystick move, fire+joystick depth, ↑ corner, L delete corner, CLR/HOME clear, F make movable, ← finish |
 | picture screen | 1/2 screens, M multicolour, f-keys colours, R frame, S save, ← leave |
