@@ -452,13 +452,21 @@ class _Lens:
             left, top, right, bottom = font.getbbox(line, anchor="ls")
             if right <= left or bottom <= top or not wide or not tall:
                 continue
-            length = font.getlength(line)
-            across = wide
-            if not shape.proportional and not shape.length:
-                across = shape.width * (len(line) * (1 + shape.letter_spacing) - shape.letter_spacing) / length
+            length, across, places = font.getlength(line), wide, [(0, line)]
+            figure = font.getlength("0")
+            step = figure * (1 + shape.letter_spacing)
+            if not shape.proportional and shape.width > 0 and 0 < len(line) * step < 4 * MOST_LETTERS * figure:
+                # Every letter is in the middle of a place that's as wide as a figure.
+                across = shape.width / figure
+                most = max(len(line[:MOST_LETTERS]) for line in shape.text.splitlines())
+                gap = most * step - shape.length / across if shape.length else step - figure
+                length = len(line) * step - gap
+                places = [(at * step + (figure - font.getlength(letter)) / 2, letter) for at, letter in enumerate(line)]
+                left, right = -capital[2], math.ceil(len(line) * step) + capital[2]
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
             picture = Image.new("L", (right - left, bottom - top))
-            ImageDraw.Draw(picture).text((-left, -top), line, 255, font, anchor="ls")
+            for at, letters in places:
+                ImageDraw.Draw(picture).text((at - left, -top), letters, 255, font, anchor="ls")
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height
