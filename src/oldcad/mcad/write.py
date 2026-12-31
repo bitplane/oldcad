@@ -15,11 +15,9 @@ from oldcad.mcad.document import Document, Record
 from oldcad.shapes import Line, Marker, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
-MOST_POINTS = (
-    255  # in one object. The program cuts up a longer one and leaves a gap, and the first part loses its looks
-)
+MOST_POINTS = 255  # in one object. The program cuts up a longer one, with a gap, and the first part loses its colour
 MOST_RECORDS = 10000  # which is what the program was tried with
-FURTHEST = 2e6  # that a number can be from 0. At ten million the program shows nothing
+FURTHEST = 2e6  # that a number can be from 0. The bigger they are, the longer the program takes to show anything
 FINEST = 2.0**-24  # of a number, is as fine as the program's are
 WIDEST = 1 / 150  # of a drawing, for a line that can be shown as a single one
 LEAN = 1e-3  # of its height, for a drawing that has no width

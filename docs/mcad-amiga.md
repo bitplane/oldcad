@@ -252,6 +252,12 @@ addressable pin count and feed spacing against the printer’s graphics mode.
   failure is unknown. A fresh launch recovered all files that had been saved.
 - A drawing that holds only one vertical line crashes mCAD when you open it. Add
   something else before you save.
+- An empty drawing saves as an empty file, and mCAD doesn't start if you give it that
+  file to open.
+- An object can have 255 points. If a file has a longer one, mCAD cuts it up when it
+  opens the file. That leaves a gap, and the first part turns black and solid.
+- Big drawings take a while on an A1200. One with 1,800 objects took about 25 seconds to
+  open, and one with 10,000 took more than a minute.
 - Project Open and Part Open were checked with 1.2.5. Exact compatibility
   with other executable releases is unverified. The two bundled sample
   drawings use the same grammar as fresh 1.2.5 saves.
