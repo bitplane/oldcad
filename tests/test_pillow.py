@@ -86,6 +86,7 @@ SAMPLES = {
     "multicad": "multicad-atari",
     "powercadd": "power-cadd",
     "risccad": "risccad-8",
+    "stcad": "st-cad-kidron",
     "studentcad": "student-cad2",
     "technobox": "technobox-cad4-win",
     "tigercad": "tigercad",
