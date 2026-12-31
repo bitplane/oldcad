@@ -46,6 +46,7 @@ There is a pointer (a small cross) that you move with the keyboard; **Return** c
 | `0` | jump to `fin` (end), which goes back one menu level |
 | `i` | jump to the middle of the front view |
 | `k` | jump to the middle of the top view |
+| `-` `+` | make the step smaller or larger by one (down to 1 unit), for positions between the tens |
 
 The number and letter keys only move the pointer; press Return afterwards. The bottom line shows the pointer's `X`, `Y`, `Z` in the
 program's units. In the front view right is +X and up is +Z. In the top view moving **up** gives **negative** Y.
@@ -76,7 +77,8 @@ the menu works again when the program asks for a new `origine` or `Centre`.
 - `point`: it asks `Point`: place it in a view (that gives two coordinates), then at `Coord Y` (or `X`, `Z`) give the third in another view.
 - `recta`: rectangle, as above. Starting it in another view makes the program ask for the third coordinate (`< X >`, `< Y >` or `< Z >`).
 - `ellip`: ellipse. `Centre ellipse`, then `Rayon Horizontal` (horizontal radius), `Rayon Vertical` (vertical radius), then the third
-  coordinate. It is made of 25 points and 25 edges.
+  coordinate. It is made of 25 points and 25 edges. Drawn in the **top view**, it is stored with its Y the other way round: clicked at
+  Y=-30, it lies at Y=+30. The top view only shows this after the drawing is loaded again, but the 3D view shows it at once.
 - `polyg`: a line of several segments. At `Polygone < origine >` place the first point, then each next one with Return; when you have them
   all, put the pointer on the `OK` box and press Return. It then asks `Coordonnee < Y >` for the depth. The line is left open: it does not
   join the last point to the first. Its menu offers `eleva` and `annul`.
@@ -88,24 +90,29 @@ the menu works again when the program asks for a new `origine` or `Centre`.
 - `annul`: cancel. In a shape's menu it removes the shape just drawn. It removes the edges; the points stay in the object and are saved.
 
 In the shape menus, `eleva` extrudes the shape along the third axis (`Elevation X`, `Y` or `Z`). The rectangle menu also offers `joint`
-(join): it lights a `joint` box and asks for a new `origine`, the start of another rectangle to be joined on.
+(join): it lights a `joint` box and asks for a new `origine`, the start of another rectangle. Draw that with two
+corners and the third coordinate, and four edges join its corners to the first one's.
 
 ### outil: tools (`mode outils`)
 The rows are `arete`, `objet`, `destr`, `obser`, `flip`, `optim`.
 - `arete` (edge): `creat` asks `Creat:Sommet de depart` then `Creat:Sommet extremite` (make an edge: start point, end point); `effac` asks
   `Efface:Sommet de depart` / `extremite` (erase one). There is an `OK` box. Pointing near a corner can draw a small mark there. In an
   emulator, pointing at two corners of a rectangle with Return, or with `OK`, left its edges unchanged; how a point is accepted is not known.
-- `objet` (`Manipulations des objets`): several objects. `nuobj` (object number, by its name), `copie` (copy), `effac` (erase, by its name). The box shows an object
+- `objet` (`Manipulations des objets`): up to 40 objects, each with its own points and view angles, all saved in one file. After loading,
+  object 1 is the current one. `nuobj` (object number, by its name), `copie` (copy), `effac` (erase, by its name). The box shows an object
   number, changed with `<-` `->`. `copie` first asks for the source, `Objet Depart non vide` (source object, which must not be empty), and
   then for the destination, `Objet Arrivee vide` (destination object, empty): set the number and press Return on `OK` for each. To copy object
   1: `copie`, `OK` with the box at 1, then `->` to 2, `OK`. An empty source is not accepted. Check what you save after a refused copy by loading
   it again: one object saved just then held its points but opened with empty views.
-- `destr` (destroy): asks `Confirmation du Choix (o/n)`; `o` empties the views. There is no undo, so save first.
+- `destr` (destroy): asks `Confirmation du Choix (o/n)`; `o` empties the views and removes the points. There is no undo, so save first.
 - `obser` (`Position Observateur`, where you look from): `horiz`, `verti`, `paral`, `persp`. `horiz` asks `donner angle horizontal` (give
   the horizontal angle): the box starts at 45, each arrow press changes it by 5; Return on the box redraws the 3D view. `verti` is the same
-  for the vertical angle (`donner angle vertical`, from the program's texts). `persp` gives a perspective 3D view, `paral` a parallel one. The flat views do not change.
-- `flip` (`Flip Objet`): mirror the object: `flipX`, `flipY`, `flipZ`, `fl.XY`, `fl.XZ`, `fl.YZ`. Choosing one acts at once.
-- `optim`: optimise (`Debut Optimisation`, `Optimisation termine`: started, finished). It does **not** remove points that have no edges:
+  for the vertical angle (`donner angle vertical`, from the program's texts). `persp` gives a perspective 3D view, `paral` a parallel one. The flat views do not change. The two angles are saved with
+  each object, but perspective is not.
+- `flip` (`Flip Objet`): mirror the object: `flipX` changes the sign of X, and `fl.XY` exchanges X and Y. `flipY`, `flipZ`, `fl.XZ` and
+  `fl.YZ` do the same for the others. Choosing one acts at once.
+- `optim`: optimise (`Debut Optimisation`, `Optimisation termine`: started, finished). It merges points in the same place, so a full turn of `revol` gets
+  smaller. It does **not** remove points that have no edges:
   a rectangle carrying four such points still had them after `optim` and saving.
 
 ### trans, rotat, elast: move, turn, stretch
@@ -125,25 +132,30 @@ Return (`fin`) goes back to the axis menu, and once more to `commande`. Example:
 
 ### zoom
 `Facteur de Zoom` (zoom factor), with `1.0` in the box above `fin`. `->` multiplies it by 1.2 (`<-` divides, from the program's code); Return
-on the box carries it out and the box goes back to `1.0`. One `->` makes a cube 60 units wide into one 72 wide.
+on the box carries it out and the box goes back to `1.0`. One `->` makes a cube 60 units wide into one 72 wide. This changes the object
+itself and its saved coordinates, not only the view.
 
 ### affic: display (`Mode Affichage`)
 - `G.ecr` (grand ecran, big screen): the 3D view fills the drawing area.
 - `4vues`: the four views.
 - `scene` (`Mode Scene`): arrange objects in a scene, shown in one big view. Rows: `nouve` (new), `place`, `effac`, `objet`, `impri`; the box
   shows an object number. `place` (`Placer Objet`) puts the object where the pointer is when you press Return. `effac` is for removing one
-  (`Efface objet en scene`).
+  (`Efface objet en scene`). The places are saved in the drawing's file. To place another object, choose it first with `outil` > `objet` >
+  `nuobj`.
 
 ### disk: files (`Utilitaire Fichier`)
-`charg` (load, row 2), `sauve` (save, row 3), `quit` (row 9). A bad name gives `Nom de Fichier incorect`.
+`charg` (load, row 2), `sauve` (save, row 3), `quit` (row 9). A bad name gives `Nom de Fichier incorect`. **Do not use the
+digit 0 in a name**: it jumps to `fin` and is lost, so `a0b1c2d3` is saved as `AB1C2D3`. An empty drawing is not saved.
 
 ### impri, <- ->
-`impri` (imprimer, print) asks `Confirmation du Choix (o/n)`; `n` leaves without printing. `<-` and `->` change the number boxes.
+`impri` (imprimer, print) asks `Confirmation du Choix (o/n)`; `o` prints the four views (in `scene`, the scene) on an Epson-compatible
+printer, without the menu and bottom line, and `n` leaves without printing. `<-` and `->` change the number boxes.
 
 ## Files
 An object is saved as two files on the current drive: `NAME.DT1` (the edges) and `NAME.DT2` (the points). Keep them together. The disc
 comes with three example objects, `SCEPTRE`, `SIGLE` and `VASE`: load one with `disk`, `charg`.
 
 Both start with two 16-bit numbers, the item count and the item size. `DT2` holds Turbo Pascal 6-byte real numbers, three (x, y, z) for each
-point. `DT1` holds 16-bit integers: 41 groups of four (the first group gives the number of points and of edges), then each edge as a pair
-of point numbers counted from 0.
+point. `DT1` holds 16-bit integers: 41 groups of four (the totals, then for each of the 40 objects its number of points, of edges and
+its two view angles), then each edge as a pair of point numbers counted from 0 within its object, then 40 pairs with the place of each
+object in the scene.
