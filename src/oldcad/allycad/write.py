@@ -25,7 +25,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.simplify import DOT, Limits, simplify
+from oldcad.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 250
 NAME = 31  # letters
@@ -150,6 +150,7 @@ def write(original):
         if before == original:
             return source.to_bytes(), []
         same = _unchanged(before, original)
+    original = at_real_size(original)
     unit = original.sheet.unit if original.sheet else original.unit
     limits = replace(LIMITS, unit=unit if unit in drawing.UNITS else "mm")
     new = simplify(original, limits, same=same)

@@ -33,12 +33,14 @@ class Limits:
     paper: tuple | None = None  # the colour of its paper, if it's always the same
     own_colours: bool = True  # that aren't the layer's
     layers: int = 256
+    first_layer: int = 1  # its number
     layer_name: int = 255  # letters, or 0 if layers don't have names
     hides_layers: bool = True  # a layer can be hidden
     text: int = 255  # letters
     letters: str = "ascii"  # which ones it has
     aligns: tuple = ("left", "centre", "right")
     length_of: object = None  # a function that says how long a text is, in widths
+    line_spacing: float = 0  # in heights, if a text can have several lines
     points: int = 65535  # in one line
     degree: int = 0  # of a Bézier curve
     turned_arcs: bool = True  # it can have part of an ellipse that's also turned
@@ -49,6 +51,7 @@ class Limits:
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
+    uneven_symbols: bool = True  # a symbol can be mirrored, or stretched more one way than the other
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     ends: bool = False  # a line can have arrowheads
     several: bool = False  # an object can have more than one shape
@@ -65,7 +68,19 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     The objects with the numbers in `same` are left alone, as they came from that format. `facing` is
     a place that turns it to be looked at, if that isn't the usual way.
     """
-    return _Simplifier(original, limits, tolerance, set(same), facing).run()
+    return _Simplifier(at_real_size(original), limits, tolerance, set(same), facing).run()
+
+
+def at_real_size(original):
+    """A drawing whose sheet only has one flat view, of all there is, without that sheet. Its layers have the scale."""
+    views = list(original.views.values())
+    if not original.sheet or len(views) != 1:
+        return original
+    (view,) = views
+    if view.size or view.turn or not view.open or view.unit not in ("", original.unit):
+        return original
+    layers = {number: replace(layer, scale=layer.scale or view.scale) for number, layer in original.layers.items()}
+    return replace(original, sheet=None, views={}, layers=layers)
 
 
 class _Simplifier:
@@ -158,10 +173,11 @@ class _Simplifier:
                 continue
             if len(self.new.layers) >= limits.layers:
                 self.note(f"{limits.program} only has {limits.layers} layers, so some were put together")
-                self.numbers[number, None] = limits.layers
+                self.numbers[number, None] = max(self.new.layers)
                 continue
-            new = number if 1 <= number <= limits.layers and not self.numbers else len(self.new.layers) + 1
-            new = number if max(self.old.layers) <= limits.layers and min(self.old.layers) >= 1 else new
+            first, last = limits.first_layer, limits.first_layer + limits.layers - 1
+            new = number if first <= number <= last and not self.numbers else len(self.new.layers) + first
+            new = number if max(self.old.layers) <= last and min(self.old.layers) >= first else new
             self.numbers[number, None] = new
             if layer.name and not limits.layer_name:
                 self.note(f"{limits.program} doesn't have names for layers")
@@ -175,7 +191,7 @@ class _Simplifier:
                 scale=None,
             )
         if not self.new.layers:
-            self.new.layers[1] = drawing.Layer(1, self.clearest())
+            self.new.layers[limits.first_layer] = drawing.Layer(limits.first_layer, self.clearest())
         scales = {layer.scale for number, layer in kept.items() if layer.scale}
         if len(scales) > 1:
             self.note("Its layers have different scales, and everything is at its real size now")
@@ -237,7 +253,8 @@ class _Simplifier:
         if self.new.layers[plain].colour.rgb == near.rgb:
             return plain
         if (layer, near.number) not in self.numbers:
-            free = next((n for n in range(1, self.limits.layers + 1) if n not in self.new.layers), None)
+            first = self.limits.first_layer
+            free = next((n for n in range(first, first + self.limits.layers) if n not in self.new.layers), None)
             if free is None:
                 self.note("There's no layer left for some of the colours")
                 return plain
@@ -390,6 +407,7 @@ class _Simplifier:
             return
         colours = self.colours_in(target)
         kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
+        kept = kept and (self.limits.uneven_symbols or where.even and not where.mirrored)
         if kept and shape.target in self.symbols and where.flat and where.square and not self.turn:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
@@ -460,6 +478,9 @@ class _Simplifier:
             # The letters of the format have other widths.
             longest = max((limits.length_of(self.letters(line)) for line in lines), default=0)
             shape = replace(shape, width=shape.length / (longest or 1))
+        together = limits.line_spacing and math.isclose(limits.line_spacing, shape.line_spacing, rel_tol=0.01)
+        if len(lines) > 1 and together and shape.align in limits.aligns and max(map(len, lines)) <= limits.text:
+            return [*found, replace(shape, text="\n".join(map(self.letters, lines)))]
         if len(lines) > 1:
             self.note("A text with several lines became several texts")
         for number, line in enumerate(lines):
@@ -591,8 +612,11 @@ class _Simplifier:
 
     def area(self, shape, size=1, real=1):
         ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
-        ruled = ruled and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
-        if kinds.Area not in self.limits.shapes or ruled and not (shape.fill.lines or shape.fill.marks):
+        lined = bool(shape.fill.lines or shape.fill.marks)
+        unruled = self.limits.fills and not any(fill.lines or fill.marks for fill in self.limits.fills)
+        odd = ruled and not lined or unruled and lined
+        odd = odd and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
+        if kinds.Area not in self.limits.shapes or odd:
             yield from self.ruled(shape, size, real)
             return
         if shape.pen and self.apart(shape):
