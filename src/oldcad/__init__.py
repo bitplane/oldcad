@@ -13,6 +13,8 @@ from oldcad import (
     dxf,
     felixcad,
     gem,
+    justcad,
+    jwcad,
     macdraft,
     magnificad,
     microcadam,
@@ -22,6 +24,7 @@ from oldcad import (
     svg,
     tigercad,
     versacadmac,
+    visualcadd,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -45,6 +48,9 @@ FORMATS = (
     gem,
     magnificad,
     versacadmac,
+    justcad,
+    jwcad,
+    visualcadd,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

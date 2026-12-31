@@ -259,7 +259,7 @@ then **E**xport or **I**mport. Pick the type from the list, then name the file.
 |---|---|
 | KCF | a KeyCAD drawing |
 | LIB | the drawing's symbols as a library |
-| DXF | AutoCAD text DXF, **coordinates in metres** |
+| DXF | AutoCAD text DXF, **coordinates in metres**. Everything goes on one layer with continuous lines, ellipses come out as circles, symbols are exploded, and dimensions, leaders and tapes are left out |
 | PLT | no file: it says **Use PLOT to FILE to Create HPGL file** (see above) |
 | PCX | Z-Soft bitmap of the screen. It asks **Invert Bits at time of saving**: REVERSE inverts the colours, CANCEL keeps them; the file is written either way |
 | BIN | "Basic BSAVE" picture of a window you mark. The file gets the extension **.SCR**, not .BIN |
@@ -301,8 +301,12 @@ SETUP opens **CIRCLE DEFAULTS**; the method stays until you change it:
 - **Diameter**: two points at opposite ends.
 - **Point**: three points on the circle (counter-clockwise, and not in a straight line, *from its
   help*).
-- **Ellipse**, used with the **ASPECT** field (1.000). Be aware that with ASPECT 0.500, giving a
-  typed centre and point still drew a round circle.
+- **Ellipse**: centre, then the corner of the box round the ellipse. Centre `5,4` and then `8,5`
+  gives a radius of 3 across and 1 up.
+
+**ASPECT** (1.000) in the same box squeezes or stretches circles drawn by **Radius**, not ellipses:
+the upright radius is the radius divided by ASPECT, so 0.500 gives a shape twice as tall as it is
+wide. It stays in force until you set it back to 1.
 
 **Arc** (`D A`). Centre, start point, end point. The prompt says **( clockwise )** or **( Counter
 Clockwise )**; change it with the **DIR** button. With centre 5,4 and start 7,4, ending at 5,6
@@ -320,7 +324,7 @@ gives a quarter circle counter-clockwise and three quarters clockwise.
 - **EDIT**: pick a text and press Esc; it opens in the **ENTER TEXT** box. Change it and press
   Enter. Insert, Delete, Home, End and the arrows work.
 
-The font files supplied are `NFONT.FNT` (the default), `ROMAN.FNT`, `ITALIC.FNT`, `SCRIPT.FNT`
+Type accented letters with Alt and the number on the numeric keypad (Alt+130 is é). They are saved, but NFONT does not draw them. The font files supplied are `NFONT.FNT` (the default), `ROMAN.FNT`, `ITALIC.FNT`, `SCRIPT.FNT`
 and `ORNATE.FNT`.
 
 **A second font has to be loaded again after a restart.** Text placed in the secondary font does not show when the drawing is
@@ -395,7 +399,7 @@ spacing. A circular array copies round a centre, turning each copy; the angle is
 TOTAL unless you set it. Sweep 3d offsets and turns copies for a pseudo-3D effect.
 
 **Mirror**: select, give the **Vertical Reflection Line**, then answer **FLIP or MIRROR?**:
-MIRROR keeps the original, FLIP replaces it. The line is always vertical. To mirror up and down,
+MIRROR keeps the original, FLIP replaces it. FLIP does not mirror a placed symbol: only its reference point moves across. The line is always vertical. To mirror up and down,
 rotate 90, mirror, and rotate back.
 
 **Trim**: pick the cutting lines, Esc, then touch each line on the side to be cut off. Esc ends.

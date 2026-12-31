@@ -40,10 +40,10 @@ def plain(text, font):
     found, marks = [], []
     for letter in text:
         parts = letter
-        if not _has(font, letter):
+        if not has(font, letter):
             parts = OTHERS.get(letter) or unicodedata.normalize("NFD", letter)
             bases = [part for part in parts if not unicodedata.combining(part)]
-            if not all(_has(font, base) for base in bases):
+            if not all(has(font, base) for base in bases):
                 parts = letter
         for part in parts:
             if part in ABOVE or part in BELOW or part == ACROSS:
@@ -67,6 +67,6 @@ def lines(mark, box, capital):
 
 
 @lru_cache(maxsize=4096)
-def _has(font, letter):
+def has(font, letter):
     """Whether a font has a letter, and not just the box that it has for any that it lacks."""
     return letter.isascii() or letter.isspace() or bytes(font.getmask(letter)) != bytes(font.getmask("\uffff"))

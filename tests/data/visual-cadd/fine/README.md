@@ -126,7 +126,7 @@ The program keeps some settings from one drawing to the next, so two files can d
 
 | File | Contents | Picture | Also saved as |
 | --- | --- | --- | --- |
-| LAYNAMED.VCD | layer 1 renamed WALLS | picture |  |
+| LAYNAMED.VCD | layer 1 was renamed WALLS, but the file does not hold the name | picture |  |
 | LAYHIDE.VCD | layer 1 hidden (Visual CADD warns of hidden layers on opening) | picture |  |
 | LAYLOCK.VCD | layer 1 with editing switched off (pencil button of the Layer Manager) | picture |  |
 | LAYHID2.VCD | both lines, layer 1 hidden: the picture shows one line of the two | picture |  |

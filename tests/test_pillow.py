@@ -68,7 +68,9 @@ SAMPLES = {
     "dxf": "qcad-1",
     "felixcad": "felixcad",
     "gem": "easy-draw-atari",
+    "justcad": "justcad",
     "macdraft": "macdraft-1",
+    "jwcad": "jw-cad",
     "magnificad": "magnificad",
     "microcadam": "micro-cadam",
     "minicad": "minicad-mac-1",
@@ -76,6 +78,7 @@ SAMPLES = {
     "risccad": "risccad-8",
     "tigercad": "tigercad",
     "versacadmac": "versacad-mac",
+    "visualcadd": "visual-cadd",
     "xcad": "xcad",
 }
 
