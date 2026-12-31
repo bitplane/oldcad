@@ -54,6 +54,7 @@ class Limits:
     heights: bool = False  # every point can have a height, and solids can be meshes
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     even: bool = False  # a copy of a symbol can't be stretched more one way than the other
+    nested: bool = True  # a symbol can have copies of others in it
     bare: bool = True  # an area can be without a line round it
     spacing: bool = False  # the lines of a hatch can be any distance apart
     ends: bool = False  # a line can have arrowheads
@@ -436,7 +437,8 @@ class _Simplifier:
             self.note("A symbol that isn't in the file was left out")
             return
         colours = self.colours_in(target)
-        kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
+        kept = kinds.Reference in self.limits.shapes and (self.limits.nested or not in_symbol)
+        kept = kept and (self.limits.symbol_colours or len(colours) < 2)
         # Something that's level can be higher up, if there are heights.
         flat = where.flat or self.heights and where.level and not any(where.z[:2]) and where.z[2] > 0
         fits = where.even if self.limits.even else where.square

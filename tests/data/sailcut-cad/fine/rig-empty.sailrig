@@ -1,0 +1,6 @@
+<!DOCTYPE Sailcut>
+<CSailDoc>
+ <CRigDef name="rigdef">
+  <vector size="0" name="rigsail"/>
+ </CRigDef>
+</CSailDoc>

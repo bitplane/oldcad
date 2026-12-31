@@ -95,7 +95,13 @@ Use **Reset** in the filter dialog to restore the default criteria.
   copy. **Move**, **Rotate** and **Scale** act on the selection. Linear and radial
   dimension values survive Scale for use in enlarged details. The help suggests
   a small Stretch to recalculate them.
-- **Fillet** rounds two lines or arcs. Select them away from the intersection
+- What they ask for: **Move** and **Copy** a reference point and its new position,
+  and Copy places another copy at each further left click. **Mirror Copy** the
+  two ends of the mirror line. **Rotate** a centre and degrees, positive being
+  counterclockwise. **Scale** a reference point, then separate X and Y factors.
+  **Radial Copy** a centre, the total angle and the number of copies with the
+  original included.
+- **Fillet** rounds two lines or arcs. It takes a radius, or a click inside the corner. Select them away from the intersection
   and enter the radius. **Delete** removes the selection. **Change** edits its
   properties. **Deselect All** or choosing a drawing tool clears the selection.
 

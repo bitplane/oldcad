@@ -17,6 +17,7 @@ from oldcad import (
     risccad,
     svg,
     tigercad,
+    versacadmac,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -35,6 +36,7 @@ FORMATS = (
     microcadam,
     drafix,
     magnificad,
+    versacadmac,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
