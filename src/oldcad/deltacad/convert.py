@@ -93,14 +93,13 @@ def _library(library, tolerant):
     boxes = []
     for symbol in library.symbols:
         converter = _Converter(symbol.document, numbers, tolerant, new)
-        base = tuple(-value * converter.size for value in symbol.base)
         name = f"{text_of(symbol.section)}: {text_of(symbol.name)}"
         inside = converter.objects(symbol.document.records)
         new.problem = new.problem or converter.problem
-        made = drawing.Object(next(numbers), "symbol", name=name, children=inside, place=Place.at(base), source=symbol)
+        made = drawing.Object(next(numbers), "symbol", name=name, children=inside, source=symbol)
         new.symbols += [made, *converter.symbols]
-        left, top, right, bottom = ((value - symbol.base[side % 2]) for side, value in enumerate(symbol.box))
-        boxes.append((made, *(value * converter.size for value in (left, bottom, right, top))))
+        left, top, right, bottom = (value * converter.size for value in symbol.box)
+        boxes.append((made, left, bottom, right, top))
     size = 1.25 * max((max(box[3] - box[1], box[4] - box[2]) for box in boxes), default=0) or 1
     for number, (symbol, left, bottom, right, top) in enumerate(boxes):
         row, column = divmod(number, IN_A_ROW)
@@ -292,25 +291,23 @@ class _Converter:
         return math.atan2(sin, cos)
 
     def font(self, number):
-        """The name of a font, and how far its letters and the gap between lines go above and below, in sizes."""
+        """The name of a font, and how far its letters go above and below and lines are apart, in sizes."""
         fonts = self.document.fonts
         font = fonts[number] if number < len(fonts) else raw.Font(*tables.ARIAL, tables.PLAIN, 0, 0, 0, b"Arial")
-        high = font.above - font.below
-        if not (0 < font.above <= high and 0 <= font.gap <= high):
-            _, above, below, gap = tables.ARIAL
-            return font_name(font), above / (above - below), 1 + gap / (above - below)
-        return font_name(font), font.above / high, 1 + font.gap / high
+        em, above, below, gap = font.size, font.above, font.below, font.gap
+        if not (0.5 * em < above < 2 * em and -em < below <= 0 <= gap < em):
+            # Some fonts have measures for another size. The program's DXF files use them, but its screen doesn't.
+            em, above, below, gap = tables.ARIAL
+        return font_name(font), *(tables.FACE * length / em for length in (above, -below, above - below + gap))
 
     def text(self, record):
         _, font, width, _, x, y, space, more, angle, points, bits = record.numbers
-        name, above, step = self.font(font)
+        name, above, below, step = self.font(font)
         size = points / 1000 / tables.POINT * self.inch
         if size <= 0:
             raise FormatError("A text has no size")
         step = step * size + more * self.size
-        words = labels.plain(
-            record.text.split(b"\0\0")[0].rstrip(b"\0").replace(b"\0", b"\n").decode("cp1252", "replace")
-        )
+        words = record.text.rstrip(b"\0").replace(b"\0", b"\n").decode("cp1252", "replace")
         lines = words.split("\n")
         angle = math.radians(angle / 10)
         wide, space = width * self.size, space * self.size
@@ -321,7 +318,7 @@ class _Converter:
             TOP: -above * size,
             MIDDLE: (down - above * size) / 2,
             BASELINE: 0,
-            BOTTOM: down + (1 - above) * size,
+            BOTTOM: down + below * size,
         }[bits & BOTTOM]
         cos, sin = math.cos(angle), math.sin(angle)
         x, y = self.point((x, y))
@@ -348,21 +345,22 @@ class _Converter:
         points = [self.point(point) for point in zip(numbers[4:10:2], numbers[5:11:2], strict=True)]
         if record.pattern >= len(labels.KINDS):
             raise FormatError("There's a kind of dimension that oldcad doesn't know")
-        name, above, _ = self.font(numbers[1])
+        name, above, _, _ = self.font(numbers[1])
         style = labels.Style(
             record.pattern,
             record.weight,
             record.subtype,
             (numbers[11] / raw.STEPS, numbers[12] / raw.STEPS),
             tuple(points),
-            numbers[10] / 1000,
+            numbers[10] / 1000 / tables.POINT * self.inch,
             numbers[2] * self.size,
             name,
+            text_of(record.text),
         )
         if style.size <= 0:
             raise FormatError("A text has no size")
         pen = Pen(round(abs(self.settings.thickness[tables.THIN]) / tables.DOT, 6) or 1, colour=self.colour(record))
-        text = labels.plain(text_of(record.text))
+        text = labels.plain(style.text)
         drawn = labels.Drawer(self.settings, self.inch, above, pen).draw(points, style, text)
         return [Dimension(labels.KINDS[record.pattern], points, text=text, pen=pen, style=style)], drawn
 

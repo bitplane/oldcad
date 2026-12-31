@@ -31,6 +31,7 @@ DOT = 0.01  # inches, which is how wide a normal line is unless the drawing says
 
 POINT = 72  # to an inch
 CAPITAL = 0.716  # how high one is, in sizes of the font
+FACE = 19 / 16  # of the size, which is what the numbers of a font are taken from
 LETTER = 0.556  # how wide a figure is
 SLANT = 0.2126  # radians, of an italic letter
 PLAIN, BOLD = 400, 700

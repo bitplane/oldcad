@@ -27,15 +27,15 @@ class Style:
     subtype: int
     angles: tuple  # in degrees: of the line and of the ones that go up to it, or the first and last of an arc
     points: tuple  # as they were when those were its angles
-    size: float  # of its text, in points
-    width: float  # of its text, in the units of the drawing
+    size: float  # of its text, in the units of the drawing
+    width: float  # of its text, the same way
     font: str
+    text: str  # with its codes for fractions
 
 
 def plain(text):
-    """A text without the codes for fractions."""
-    text = re.sub(r"\\\\FR\((.*?)\)", r"\1", text)
-    return re.sub(r"\\\((\d+)[/\\](\d+)\)", r"\1/\2", text)
+    """The text of a dimension without the codes for fractions, which its program draws as they are in other texts."""
+    return re.sub(r"\\\\FR\((.*?)\)", r"\1", text)
 
 
 def text_shape(position, text, font, size, pen, angle=0, **more):
@@ -62,7 +62,7 @@ class Drawer:
 
     def draw(self, points, style, text):
         self.style, self.text, self.points = style, text, points
-        self.high = style.size / tables.POINT * self.inch
+        self.high = style.size
         self.space = self.settings.space * self.inch
         if style.kind == POINTER:
             self.pointer()
@@ -173,22 +173,20 @@ class Drawer:
         self.head(last, way + math.pi * inwards)
         if whole and not inwards:
             self.head(first, way + math.pi)
-        upright = abs(math.sin(way)) > abs(math.cos(way))
-        low, high = sorted((first[upright], last[upright]))
-        if low <= label[upright] <= high:
+        side = int(abs(math.sin(way)) > abs(math.cos(way)) - 1e-6)
+        low, high = sorted((first[side], last[side]))
+        if low <= label[side] <= high:
             self.label(label, _readable(way) if self.style.flags & ALONG else 0)
+            room = self.room(way)
             for end, out in ((first, way + math.pi), (last, way)):
                 if inwards:
                     self.line(end, _along(end, out, self.settings.outside * self.inch))
-                    continue
-                angle = math.atan2(end[1] - label[1], end[0] - label[0])
-                room = self.room(angle)
-                if math.dist(end, label) > room:
-                    self.line(end, _along(label, angle, room))
+                elif abs(end[side] - label[side]) > room * abs((math.cos(way), math.sin(way))[side]):
+                    self.line(end, _along(label, out, room))
             return
-        near, far = sorted((first, last), key=lambda end: math.dist(end, label))
-        self.line(near if inwards else far, label)
-        self.leader(label, 0 if label[0] >= (first[0] + last[0]) / 2 else math.pi)
+        after = abs(last[side] - label[side]) < abs(first[side] - label[side])
+        self.line(last if after == inwards else first, label)
+        self.leader(label, 0 if math.cos(way) * (1 if after else -1) > 1e-6 else math.pi)
 
     def pointer(self):
         tip, elbow, label = self.points
@@ -222,7 +220,12 @@ class Drawer:
             self.found.append(Arc(centre, radius, start - stub, start, self.pen))
         else:
             room = self.room(middle + math.pi / 2) / radius
-            parts = [(start, middle - room), (middle + room, end)] if middle < end else [(start, end)]
+            if middle < end:
+                parts = [(start, middle - room), (middle + room, end)]
+            elif middle - end < start + math.tau - middle:
+                parts = [(start, middle - room)]
+            else:
+                parts = [(middle + room - math.tau, end)]
             self.found += [Arc(centre, radius, low, high, self.pen) for low, high in parts if high > low]
         half = self.settings.arrow * self.inch / radius / 2
         self.head(ends[0], start - math.pi / 2 + half + inwards * (math.pi - 2 * half))
