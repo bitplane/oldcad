@@ -15,6 +15,7 @@ from oldcad.facing import has_depth, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
+PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
 
@@ -95,6 +96,10 @@ class _Simplifier:
         self.new.unit = self.limits.unit or self.old.unit
         self.across = self.extent()
         self.tolerance = self.tolerance or self.across / FINENESS or 1e-6
+        known = self.old.views or any(layer.scale for layer in self.old.layers.values())
+        known = known or any(found.scale for found in self.seen)
+        # A drawing that doesn't say what scale it's at is taken to fit on a page.
+        self.paper = 1 if known else max(1, self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE)
         self.layers()
         for symbol in self.old.symbols:
             if symbol.id in self.same:
@@ -321,7 +326,7 @@ class _Simplifier:
         """How long a millimetre on the paper is, in the old unit."""
         found = self.old.layers.get(layer)
         view = self.old.views.get(view)
-        scale = scale or found and found.scale or view and view.scale or 1
+        scale = scale or found and found.scale or view and view.scale or self.paper
         return scale / drawing.UNITS.get(view and view.unit or self.old.unit, 1)
 
     def best(self, item):
@@ -386,7 +391,9 @@ class _Simplifier:
             return
         colours = self.colours_in(target)
         kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
-        if kept and shape.target in self.symbols and where.flat and where.square and not self.turn:
+        # Something that's level can be higher up, if there are heights.
+        flat = where.flat or self.heights and where.level and not any(where.z[:2]) and where.z[2] > 0
+        if kept and shape.target in self.symbols and flat and where.square and not self.turn:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
@@ -459,7 +466,7 @@ class _Simplifier:
             self.note("A text with several lines became several texts")
         for number, line in enumerate(lines):
             line = self.letters(line)
-            down = number * shape.line_spacing * shape.height
+            down = number * shape.line_spacing * shape.height * (-1 if shape.mirrored else 1)
             along = 0
             if shape.align not in limits.aligns:
                 along = limits.length_of(line) * shape.width * (-0.5 if shape.align == "centre" else -1)
@@ -700,7 +707,7 @@ class _Simplifier:
     def dot_size(self):
         """How long a millimetre on paper is in the new unit, for a drawing that's all at one scale."""
         scales = [layer.scale for layer in self.old.layers.values() if layer.scale]
-        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / 270
+        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE
         return (scales[0] if scales else max(1, paper)) / drawing.UNITS.get(self.new.unit, 1)
 
     def fill(self, fill):
