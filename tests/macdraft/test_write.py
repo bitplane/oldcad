@@ -205,11 +205,8 @@ def test_what_it_does_not_have():
     assert notes == ["A colour became the nearest one there is", "A line has the nearest width there is"]
 
 
-@pytest.mark.parametrize("name", ["risccad-8/coach,020", "claris-cad/seed-drying-screen.cad.bin", "xcad/fine/all.xcd"])
+@pytest.mark.parametrize("name", ["risccad-8/coach,020", "claris-cad/seed-drying-screen.cad.bin", "risccad-8/all,020"])
 def test_drawings_from_other_programs(name):
-    path = DATA / name
-    if not path.exists():
-        pytest.skip("not one of these")
-    data, _ = macdraft.write(oldcad.read(path))
+    data, _ = macdraft.write(oldcad.read(DATA / name))
     drawing = oldcad.read(data)
     assert drawing.program == "MacDraft" and macdraft.write(drawing)[0] == data
