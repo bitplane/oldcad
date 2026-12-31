@@ -82,13 +82,12 @@ class Record:
 
     @property
     def group(self):
-        return _letters(self.data[0x44:0x4C])
+        return letters(self.data[0x44:0x4C])
 
     @property
     def text(self):
         size = self.data[0x61] >> 1
-        letters = self.note[2 : 2 + size] if self.data[0x61] & 1 else self.data[0x62 : 0x62 + size]
-        return _letters(letters)
+        return letters(self.note[2 : 2 + size] if self.data[0x61] & 1 else self.data[0x62 : 0x62 + size])
 
     def to_bytes(self):
         return self.data + self.note
@@ -102,11 +101,11 @@ class Symbol:
 
     @property
     def library(self):
-        return _letters(self.data[2:11])
+        return letters(self.data[2:11])
 
     @property
     def name(self):
-        return _letters(self.data[11:20])
+        return letters(self.data[11:20])
 
     @property
     def cell(self):
@@ -243,7 +242,8 @@ class Document:
         return b"".join(found)
 
 
-def _letters(data):
+def letters(data):
+    """A name or a text, which ends at the first zero."""
     return data.split(b"\0")[0].decode("mac_roman")
 
 
