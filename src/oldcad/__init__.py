@@ -6,6 +6,7 @@ from oldcad import (
     allycad,
     autosketch,
     autosketch2,
+    caddraw,
     cadintosh,
     clariscad,
     deltacad,
@@ -69,6 +70,7 @@ FORMATS = (
     cadintosh,
     designcad,
     firstcadd,
+    caddraw,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
@@ -108,6 +110,8 @@ def read_as(reader, data, tolerant=False, source=None):
     """Read a drawing with the module for its format. If that needs other files, they're found from the drawing's path."""
     if source and isinstance(source, (str, Path)) and getattr(reader, "USES_FOLDER", False):
         return reader.read(data, tolerant, folder=Path(source).parent)
+    if source and isinstance(source, (str, Path)) and getattr(reader, "USES_PATH", False):
+        return reader.read(data, tolerant, path=Path(source))
     return reader.read(data, tolerant)
 
 
