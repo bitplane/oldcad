@@ -41,8 +41,10 @@ LEAST = {
     PARABOLA: 4, PARABOLA_ON_THREE: 4, BEZIER: 2, SPLINE: 2, OUTLINE: 1, MARK: 1,
     ARROW: 2, CURVED_ARROW: 4, LENGTH: 5, ANGLE: 7, ARC_LENGTH: 8,
 }  # fmt: skip
-WITH_ANGLES = (ARC, ARC_ON_THREE, SECTOR, RING_SECTOR, ELLIPSE_ARC, ELLIPSE_SECTOR, ELLIPSE_RING_SECTOR, CURVED_ARROW)
-WITH_ANGLES += (ANGLE, ARC_LENGTH)
+# And how many pairs of angles.
+PAIRS = dict.fromkeys(
+    (ARC, ARC_ON_THREE, SECTOR, RING_SECTOR, ELLIPSE_ARC, ELLIPSE_SECTOR, ELLIPSE_RING_SECTOR, CURVED_ARROW, LENGTH), 1
+) | {ANGLE: 2, ARC_LENGTH: 2}
 WITH_ENDS = (ARROW, CURVED_ARROW)
 DIMENSIONS = (LENGTH, ANGLE, ARC_LENGTH)
 
@@ -58,6 +60,7 @@ SIZES = {PAIR: 18, SETTING: 18, POLYGON_ANGLE: 18, TEXT: 18}  # and so has a poi
 
 SYMBOL = struct.Struct("<12xIH4d4x2dH64s")  # its size, its box, how wide and high it is, its number and its name
 SYMBOL_HEAD = 200
+IN_USE = b"\x0d"  # is at the start of each, and the program doesn't show it otherwise
 
 # The other file, with the settings.
 LAYERS, LAYER, LAYER_COUNT = 0x2B3E, struct.Struct("<18s2H4B2x"), 256
@@ -109,7 +112,7 @@ class Record:
         """Whether it has everything that there should be in one of its kind."""
         return (
             len(self.points) >= LEAST.get(self.kind, 0)
-            and bool(self.pairs) >= (self.kind in WITH_ANGLES)
+            and len(self.pairs) >= PAIRS.get(self.kind, 0)
             and len(self.settings) >= 8 * (self.kind in (*WITH_ENDS, *DIMENSIONS))
             and len(self.texts) >= 5 * (self.kind in DIMENSIONS)
         )
@@ -142,10 +145,10 @@ class Settings:
     def __post_init__(self):
         self.sheet = struct.unpack_from("<2d", self.data, SHEET)
         (self.unit,) = struct.unpack_from("<H", self.data, UNIT)
-        self.layers = {}  # the name, whether it's shown, and its colour if it has one for everything
+        self.layers = []  # the name, whether it's shown, and its colour if it has one for everything
         for number in range(LAYER_COUNT):
             name, shown, dyed, *rgb, _ = LAYER.unpack_from(self.data, LAYERS + number * LAYER.size)
-            self.layers[number] = cut(name), bool(shown), tuple(rgb) if dyed else None
+            self.layers.append((cut(name), bool(shown), tuple(rgb) if dyed else None))
 
     @classmethod
     def beside(cls, path):

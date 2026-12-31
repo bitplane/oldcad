@@ -58,7 +58,6 @@ LIMITS = Limits(
     weights=tuple(range(1, 33)),
     fills=(Fill(),),
     paper=tables.PAPER,
-    first_layer=0,
     layers=raw.LAYER_COUNT,
     layer_name=0,
     hides_layers=False,
@@ -140,6 +139,7 @@ def _symbol(name, number, records):
     box = _around([record.box for record in records]) or (0, 0, 0, 0)
     name = name.encode("cp1252", "replace")[: raw.SHORT - 1]
     head = raw.SYMBOL.pack(0, raw.SYMBOL_HEAD, *box, box[2] - box[0], box[3] - box[1], number, name)
+    head = raw.IN_USE + head[len(raw.IN_USE) :]
     return Symbol(head.ljust(raw.SYMBOL_HEAD, b"\0"), records)
 
 
@@ -341,7 +341,7 @@ class _Writer:
             own = SIGNS.get(measure.type, "") + number if unit == 1 else measures.written(measure)
         text = (shape.text or "<>").replace("<>", own)
         before, found, after = text.partition(number)
-        if not found or (before + " ")[-1] in DIGITS or (after + " ")[0] in DIGITS or sign and sign != after[:1]:
+        if not found or (" " + before)[-1] in DIGITS or (after + " ")[0] in DIGITS or sign and sign != after[:1]:
             return None
         if measure.type == measures.ROTATED:
             # The program always measures from one point to the other.
@@ -388,7 +388,7 @@ class _Writer:
                 self.new.note("A text became lines")
                 shape = replace(shape, font=letters.FONT)
             lines = [_twice(line) for line in lettering.lines(shape).lines]
-            return self.lines(lines, replace(shape.pen, width=0), layer)
+            return self.lines(lines, replace(shape.pen, width=0, dashes=()), layer)
         if not self.style(shape.pen):
             return self.cut_up(shape, layer)
         if isinstance(shape, Lines):
@@ -563,7 +563,7 @@ class _Writer:
         xs, ys = zip(*points, strict=True)
         box = box or (min(xs), min(ys), max(xs), max(ys))
         head = raw.RECORD.pack(
-            raw.RECORD.size + len(body), raw.RECORD.size, *box, kind, layer, 0, 0, *line, 0, *fore, 0, *back, 0,
+            raw.RECORD.size + len(body), raw.RECORD.size, *box, kind, layer - 1, 0, 0, *line, 0, *fore, 0, *back, 0,
             clear, mode, pattern, style, round(width * 100),
         )  # fmt: skip
         return Record(head + body)

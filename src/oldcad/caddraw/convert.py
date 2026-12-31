@@ -104,14 +104,14 @@ class _Converter:
         corner = (half / 2 + place for half, place in zip(settings.sheet, self.document.origin, strict=True))
         origin = tuple(place * self.size for place in corner)
         self.new.views[1] = drawing.View(scale=self.scale, ratio=self.scale, origin=origin)
-        for number, (_, _, colour) in settings.layers.items():
+        for number, (_, _, colour) in enumerate(settings.layers, 1):
             if colour:
                 self.dyed.add(number)
 
     def layers(self):
         """The layers that are in use, and the ones that have a name or something else of their own."""
         used = {item.layer for item in self.new.everything() if item.layer is not None}
-        said = self.settings.layers if self.settings else {}
+        said = dict(enumerate(self.settings.layers, 1)) if self.settings else {}
         for number in sorted(used | {number for number, (name, seen, _) in said.items() if name or not seen}):
             name, seen, colour = said.get(number, ("", True, None))
             colour = Colour(rgb=colour) if colour else BLACK
@@ -140,9 +140,10 @@ class _Converter:
             self.new.objects.append(drawing.Object(next(self.numbers), SYMBOL, shapes=[copy]))
 
     def object(self, record):
-        item = drawing.Object(next(self.numbers), KINDS.get(record.kind, ""), record.layer, source=record)
+        # The program counts layers from 1, but the file from 0.
+        item = drawing.Object(next(self.numbers), KINDS.get(record.kind, ""), record.layer + 1, source=record)
         item.view = 1 if self.settings else None
-        look = _Look(record, record.layer in self.dyed)
+        look = _Look(record, record.layer + 1 in self.dyed)
         make = _MAKERS.get(record.kind)
         if not make:
             self.new.note("There's something that oldcad doesn't know")
