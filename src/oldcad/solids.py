@@ -7,6 +7,7 @@ from oldcad import curves, geometry
 from oldcad.hiding import normal_of
 from oldcad.shapes import Fill, Line, Pen, Shape
 
+SEAM = 1e-5  # radians between two faces that are really one
 SMOOTH = 0.35  # radians between two of the flat sides that stand for a curve
 
 
@@ -20,19 +21,20 @@ class Mesh(Shape):
     fill: Fill | None = None  # without one, you can see through it
     smooth: float = 0  # the pen leaves out a side where two faces turn by less than this
 
-    def sides(self):
-        """For each face, whether the pen draws each of its sides."""
-        if not self.smooth:
-            return [[True] * len(face) for face in self.faces]
+    def _along(self):
+        """The way that the faces on each side of every edge look."""
         beside = {}
         for face in self.faces:
             normal = normal_of([self.points[place] for place in face]) or (0, 0, 0)
             for a, b in zip(face, [*face[1:], face[0]], strict=True):
                 beside.setdefault((min(a, b), max(a, b)), []).append(normal)
-        sharp = {
-            edge: len(normals) != 2 or abs(sum(p * q for p, q in zip(*normals, strict=True))) < math.cos(self.smooth)
-            for edge, normals in beside.items()
-        }
+        return beside
+
+    def sides(self):
+        """For each face, whether the pen draws each of its sides."""
+        if not self.smooth:
+            return [[True] * len(face) for face in self.faces]
+        sharp = {edge: _turn(normals) >= self.smooth for edge, normals in self._along().items()}
         return [
             [sharp[min(a, b), max(a, b)] for a, b in zip(face, [*face[1:], face[0]], strict=True)]
             for face in self.faces
@@ -40,12 +42,20 @@ class Mesh(Shape):
 
     @property
     def edges(self):
-        """Each side of a face once, as two points."""
-        found = {}
-        for face in self.faces:
-            for a, b in zip(face, [*face[1:], face[0]], strict=True):
-                found.setdefault((min(a, b), max(a, b)), [self.points[a], self.points[b]])
-        return list(found.values())
+        """Each side of a face once, as two points, apart from seams in something flat."""
+        seam = min(self.smooth, SEAM)
+        return [
+            [self.points[a], self.points[b]]
+            for (a, b), normals in self._along().items()
+            if not seam or _turn(normals) >= seam
+        ]
+
+
+def _turn(normals):
+    """The angle between the faces on each side of an edge, which is as big as can be if there aren't two."""
+    if len(normals) != 2:
+        return math.inf
+    return math.acos(min(1, abs(sum(p * q for p, q in zip(*normals, strict=True)))))
 
 
 @dataclass

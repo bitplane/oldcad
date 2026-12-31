@@ -5,6 +5,7 @@ import math
 MOST_FACES = 30000  # to put in their exact order. More are sorted by their middles
 MOST_CUTS = 200000  # pieces to end up with
 NEAR = 1e-7  # how far from a plane still counts as on it, for a drawing about 1 across
+EDGE_ON = 1e-6  # how little a face can be turned towards you, before it's only a line
 
 
 class Piece:
@@ -85,6 +86,8 @@ def back_to_front(pieces):
             done += _by_middle(group)
             continue
         # The biggest face is likely to be a wall or a floor, which cuts the least.
+        # A face that's edge on has no front or back to paint in order, so its lines would go over half of what hides it.
+        faces = [piece for piece in faces if abs(piece.normal[2]) > EDGE_ON] or faces
         chosen = max(faces[:: max(1, len(faces) // 16)], key=_size)
         normal = chosen.normal
         away = sum(a * b for a, b in zip(normal, chosen.points[0], strict=True))

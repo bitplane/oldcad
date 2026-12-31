@@ -2,6 +2,7 @@
 
 import itertools
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -152,3 +153,16 @@ def test_a_long_bezier_in_pieces():
     limits = Limits("Curvy CAD", "mm", (Line, Bezier), degree=2)
     assert [len(found.points) for found in cut(limits, curve)[0]] == [3, 3]
     assert isinstance(cut(limits, Bezier([(0, 0), (1, 1), (2, 1), (3, 0)], PEN))[0][0], Line)
+
+
+def test_a_pattern_on_its_own_colour_is_not_used():
+    """Black dots on black would only be a solid area."""
+    square = [(0, 0), (9, 0), (9, 9), (0, 9)]
+    black, dots = Colour(rgb=(0, 0, 0)), (0xE0, 0x70, 0x38, 0x1C, 0x0E, 0x07, 0x83, 0xC1)
+    fills = (Fill(cover=0.4, dots=dots, back=black), Fill(cover=0.25), Fill())
+    limits = replace(SOME, fills=fills, own_colours=False)
+    nearest, other = "An area has the nearest fill there is", "The background of a pattern has another colour"
+    for colour, cover, note in ((black, 0.25, nearest), (Colour(rgb=RED), 0.4, other)):
+        (area,), notes, _ = cut(limits, Area([square], Fill(colour, cover=0.4, dots=dots, back=Colour(rgb=(255,) * 3))))
+        assert area.fill.cover == cover
+        assert note in notes

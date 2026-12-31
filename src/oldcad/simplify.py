@@ -550,9 +550,14 @@ class _Simplifier:
         if not self.limits.fills:
             return fill
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
-        near = min(self.limits.fills, key=lambda other: _fill_apart(plain, _plain_fill(other)))
+        # A pattern whose background is the same colour as its dots would only be a solid area.
+        rgb = fill.colour.rgb
+        fills = [one for one in self.limits.fills if not (one.cover < 1 and one.back and rgb and one.back.rgb == rgb)]
+        near = min(fills, key=lambda other: _fill_apart(plain, _plain_fill(other)))
         if _plain_fill(near) != plain:
             self.note("An area has the nearest fill there is")
+        elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
+            self.note("The background of a pattern has another colour")
         if self.limits.own_colours and self.limits.palette:
             back = near.back and self.colour(fill.back or kinds.Colour(rgb=self.old.paper))
             return replace(near, colour=self.colour(fill.colour), back=back)

@@ -91,7 +91,7 @@ PATTERNS |= dict(
 DOTS = {
     10: "7887877878878778",
     14: "8822882288228822",
-    16: "aa55aa55aa55aa55",
+    16: "aa55aa55aa55aa55",  # which is a guess, as it was never clear on a screen
     22: "1010ff020202ff10",
     23: "0040e0f1fbf1e040",
     28: "11ff444444ff1111",
