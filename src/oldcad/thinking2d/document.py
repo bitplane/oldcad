@@ -221,5 +221,8 @@ def _read(data):
 
 
 def accepts(data):
-    """Whether it's a drawing, even a damaged one. One with nothing in it is only two zeros."""
-    return _read(data) is not None
+    """Whether it's a drawing, even a damaged one.
+
+    One with nothing in it is only two zeros. Those could be from anything, so they don't count here.
+    """
+    return any(data[:3]) and _read(data) is not None

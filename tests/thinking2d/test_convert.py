@@ -55,7 +55,7 @@ NOTED = noted()
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == [thinking2d]
+    assert oldcad.identify(data) == ([thinking2d] if len(data) > 2 else [])
     assert not oldcad.read(path).problem
 
 
@@ -73,6 +73,7 @@ def test_numbers_in_the_notes(name):
 
 def test_an_empty_drawing():
     assert thinking2d.read(bytes(2)).objects == []
+    assert not thinking2d.accepts(bytes(2))
 
 
 def test_places_are_hundredths_of_a_millimetre():
