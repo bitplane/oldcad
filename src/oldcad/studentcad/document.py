@@ -54,6 +54,7 @@ SIZES = {
     PLAIN_ELLIPSE: 2,
 }
 FILLED = BOX, ROUNDED, CIRCLE, ELLIPSE, SLICE, ELLIPSE_SLICE
+CIRCLES = CIRCLE, SLICE, ARC, PLAIN_CIRCLE  # with one radius
 BOXES = BOX, ROUNDED, PLAIN_BOX, PLAIN_ROUNDED
 MOST_NAME, MOST_LETTERS = 11, 35  # letters that the program takes
 MEMORY = 1 << 24  # bytes that a 68000 can have, as the numbers of objects are places in it
@@ -140,6 +141,23 @@ class Record:
         """The other corner of a box, or the other end of a line."""
         y, x = self.own
         return x, y
+
+    @property
+    def radii(self):
+        """How far something round goes across and up."""
+        *_, up, across = 0, *self.own
+        return (abs(across),) * 2 if self.kind in CIRCLES else (abs(across), abs(up))
+
+    @property
+    def reach(self):
+        """The left, top, right and bottom, with the whole circle for part of one, but only the place of a text."""
+        if self.type == MACRO or self.kind not in SIZES:
+            return self.x, self.y, self.x, self.y
+        if self.kind in (*BOXES, LINE):
+            x, y = self.corner
+            return min(x, self.x), min(y, self.y), max(x, self.x), max(y, self.y)
+        across, up = self.radii
+        return self.x - across, self.y - up, self.x + across, self.y + up
 
     @property
     def text(self):

@@ -6,7 +6,7 @@ from dataclasses import replace
 from oldcad import curves, parts
 from oldcad.shapes import Arc, Area, Fill, Line, Pen
 
-ARROW, ROUND = 1, 2  # as the Atari counts them. Anything else is flat
+ARROW, ROUND, FLAT = 1, 2, 3  # as the programs count them. Anything else is flat too
 ARROW_LENGTH, ARROW_HALF, LEAST_ARROW = 3, 1.5, 3  # in widths of the line, which counts as three dots if it's thinner
 
 

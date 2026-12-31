@@ -22,8 +22,7 @@ PAGE = 4  # the factor that shows the whole width of the sheet
 FACTORS = 1, 1.4, 1.8, 2, 3, PAGE  # from the usual one on
 CORNER = 10  # dots across and up in each round corner
 DEEPEST = 60  # macros inside macros
-CIRCLES = raw.CIRCLE, raw.PLAIN_CIRCLE
-ELLIPSES = raw.ELLIPSE, raw.PLAIN_ELLIPSE
+OWN_PICTURE = "the program's own picture"  # to fill something with
 NAMES = {
     raw.BOX: "filled rectangle",
     raw.ROUNDED: "filled rounded rectangle",
@@ -55,34 +54,19 @@ def factor_for(width, height):
     return next((one for one in FACTORS if width <= WINDOW[0] * one and height <= WINDOW[1] * one), PAGE)
 
 
-def reach(record):
-    """The left, top, right and bottom of an object, with the whole circle for part of one, but not the ends of a text."""
-    if record.type == raw.MACRO or record.kind not in raw.SIZES:
-        return record.x, record.y, record.x, record.y
-    if record.kind in (*raw.BOXES, raw.LINE):
-        x, y = record.corner
-        return min(x, record.x), min(y, record.y), max(x, record.x), max(y, record.y)
-    across, up = _radii(record)
-    return record.x - across, record.y - up, record.x + across, record.y + up
-
-
-def _radii(record):
-    round_one = record.kind in (*CIRCLES, raw.SLICE, raw.ARC)
-    return (abs(record.own[-1]),) * 2 if round_one else (abs(record.own[-1]), abs(record.own[-2]))
+def usual_factor(document):
+    boxes = [one.reach for one in document.records if one.type == raw.SIMPLE and one.visible]
+    if not boxes:
+        return 1
+    left, top, right, bottom = zip(*boxes, strict=True)
+    return factor_for(max(right) - min(left), max(bottom) - min(top))
 
 
 class _Converter:
     def __init__(self, document, factor):
         self.document = document
-        self.factor = factor or self.usual_factor()
+        self.factor = factor or usual_factor(document)
         self.dot = DOT * self.factor / UNITS
-
-    def usual_factor(self):
-        boxes = [reach(one) for one in self.document.records if one.type == raw.SIMPLE and one.visible]
-        if not boxes:
-            return 1
-        left, top, right, bottom = zip(*boxes, strict=True)
-        return factor_for(max(right) - min(left), max(bottom) - min(top))
 
     def run(self):
         self.new = drawing.Drawing(PROGRAM, [], paper=PAPER.rgb, palette=PALETTE, source=self.document)
@@ -162,7 +146,7 @@ class _Converter:
         """What an area is filled with. Even one that isn't filled hides what's behind it."""
         paper, ink = PAPER, INK if look.colour else PAPER
         if look.filling == raw.OWN:
-            return Fill(ink, "the program's own picture", cover=0.5, back=paper)
+            return Fill(ink, OWN_PICTURE, cover=0.5, back=paper)
         if not look.filling or not look.colour:
             return Fill(paper)
         if look.filling == raw.SOLID:
@@ -176,18 +160,18 @@ class _Converter:
         if kind == raw.LINE:
             return [middle, self.at(*record.corner)]
         if kind in raw.BOXES:
-            left, top, right, bottom = reach(record)
+            left, top, right, bottom = record.reach
             (left, top), (right, bottom) = self.at(left, top), self.at(right, bottom)
             if kind in (raw.BOX, raw.PLAIN_BOX):
                 return [(left, top), (right, top), (right, bottom), (left, bottom)]
             self.sized = True
             return parts.rounded((left, bottom, right, top), CORNER * self.dot, CORNER * self.dot, pen)
-        across, up = (radius / UNITS for radius in _radii(record))
+        across, up = (radius / UNITS for radius in record.radii)
         start, turn = 0, math.tau
         if len(record.own) > 2:
             end, start = record.own[:2]
             start, turn = math.radians(start % 3600 / 10), math.radians((end - start) % 3600 / 10)
-        if kind in (*CIRCLES, raw.ARC):
+        if kind in raw.CIRCLES and kind != raw.SLICE:
             return Arc(middle, across, start, start + turn, pen)
         found = Ellipse(middle, (across, up), 0, start, start + turn, pen)
         return parts.wedge(found) if kind in (raw.SLICE, raw.ELLIPSE_SLICE) else found

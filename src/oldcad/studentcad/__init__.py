@@ -2,13 +2,14 @@
 
 from oldcad.studentcad.convert import convert
 from oldcad.studentcad.document import Document, accepts
+from oldcad.studentcad.write import LIMITS, write
 
 NAME = "STudent-CAD2 3.5"
 EXTENSIONS = (".zei",)
 DESCRIPTION = "STudent-CAD2 drawing"
 PILLOW_NAME = "STUDENTCAD"
 
-__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "accepts", "read"]
+__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):
