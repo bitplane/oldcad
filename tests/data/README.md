@@ -274,6 +274,7 @@ Each folder has its own README, with what is in every file:
 - `home-plan-dos`: floor plans (`.PLN`) from Home Plan 3.1 for DOS
 - `ai-cad`: survey points (`.XYZ`), observations and an export from AI-CAD
 - `flash-cad`: 26 drawings (`.DGB`), two DXF exports and a plot file from FLASH! CAD
+- `micro-cadam`: 24 drawings (`.XXX`) with the program's pictures, DXF both ways and a printer file
 - `generic-cadd`: a drill jig in every format, and 25 smaller drawings, from Generic CADD 6.0 for DOS, with its plots, bitmaps and a macro, and with screen
   pictures.
 - `cascade-draw`: a drill jig and 29 smaller drawings from Cascade DRAW, 1990, for DOS. With a screen

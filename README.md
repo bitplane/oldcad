@@ -94,6 +94,7 @@ There are also manuals for these programs:
 - [Home Plan 3.1](https://bitplane.net/dev/python/oldcad/home-plan-dos.html), DOS. [Film](https://youtu.be/tZpPrT0dkaE): a new house for an old river scow
 - [AI-CAD 1.13](https://bitplane.net/dev/python/oldcad/ai-cad.html), PC-98 DOS. [Film](https://youtu.be/WPqykDoY0tM): an old mill ring
 - [FLASH! CAD 1.8](https://bitplane.net/dev/python/oldcad/flash-cad.html), DOS
+- [Micro CADAM Cornerstone 1.3C](https://bitplane.net/dev/python/oldcad/micro-cadam.html), DOS
 - [Generic CADD](https://bitplane.net/dev/python/oldcad/generic-cadd.html), DOS. [Film](https://youtu.be/bSNtnimwfZY): a drill jig for drawer pulls
 - [Cascade DRAW](https://bitplane.net/dev/python/oldcad/cascade-draw.html), DOS. [Film](https://youtu.be/qA-jIjPx1nI): a sliding shutter for a cellar vent
 - [PD CADD demo](https://bitplane.net/dev/python/oldcad/pd-cadd.html), DOS. [Film](https://youtu.be/ZA2RA0zuupg): a carrier for nursery pots
