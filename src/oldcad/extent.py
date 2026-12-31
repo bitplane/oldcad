@@ -2,7 +2,8 @@
 
 import math
 
-from oldcad import curves, drawing
+from oldcad import curves, drawing, geometry
+from oldcad.facing import has_depth, way_to_face
 from oldcad.shapes import Arc, Area, Dimension, Ellipse, Hatch, Lines, Marker, Reference, Table, Text
 from oldcad.simplify import PAGE
 from oldcad.solids import SOLIDS, mesh
@@ -51,3 +52,23 @@ def millimetre(original):
         points += [found.place.point(point) for point in some] if found.place else some
     size = max((max(values) - min(values) for values in zip(*(p[:2] for p in points), strict=True)), default=0)
     return max(unit, size / PAGE)
+
+
+def around(original):
+    """The left, bottom, right and top of a drawing at its real size, in millimetres.
+
+    It's only rough, and a few things that are very far from the rest aren't in it.
+    """
+    seen, boxes = list(original.walk()), []
+    turn = way_to_face(original, seen) if any(map(has_depth, seen)) else None
+    for found in seen:
+        points, view = points_of(found.shape), original.views.get(found.view)
+        points = [found.place.point(point) for point in points] if found.place else points
+        turned = (view and view.turn) or turn
+        points = [turned.point(point) for point in points] if turned else points
+        points = [point[:2] for point in points if all(map(math.isfinite, point))]
+        if points:
+            unit = drawing.UNITS.get((view and view.unit) or original.unit, 1)
+            xs, ys = ([value * unit for value in values] for values in zip(*points, strict=True))
+            boxes.append((min(xs), min(ys), max(xs), max(ys)))
+    return geometry.without_strays(boxes)[0] if boxes else (0, 0, 0, 0)
