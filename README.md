@@ -22,6 +22,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
+| Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
