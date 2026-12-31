@@ -77,6 +77,7 @@ SAMPLES = {
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",
     "magnificad": "magnificad",
+    "malzkassner": "malz-kassner-cad-45",
     "mcad": "mcad-amiga",
     "microcad": "micro-cad",
     "microcadam": "micro-cadam",

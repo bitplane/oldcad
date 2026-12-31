@@ -33,6 +33,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
 | TurboCAD 4, Windows | `.tcw`, `.tct` | yes, and much of what versions 3 to 7 save | yes |
+| Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
