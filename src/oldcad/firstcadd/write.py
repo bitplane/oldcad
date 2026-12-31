@@ -16,7 +16,7 @@ from oldcad.simplify import Limits, at_real_size, simplify
 CURVES = Spline, Bezier, BSpline, Conic, Ellipse
 OWN_FONT = b"OLDCAD"  # the name of the one that new letters are in
 DEFINITIONS = 255  # that the program has room for, of components and also of letters
-CURVE_POINTS = 100  # in one curve that's written here. The program stops working with 1000
+CURVE_POINTS = 100  # in one curve that's written here. It's fine with 300, and got stuck with 1000
 FINENESS = 2000  # how many times smaller than a curve its errors have to be
 SHARP = math.radians(30)  # a turn that makes a corner and not a curve
 SAME = 1e-6  # how far off a number can be and still be the same, as a part of the biggest
@@ -137,6 +137,7 @@ class _Writer:
         self.components = {}
         self.numbers = {}  # of the components, by name
         self.names = {}  # of the components, by the number of the symbol
+        self.order = {}  # of the definitions in the file that the drawing came from
         self.in_symbol = False
         if source:
             self.collect(source)
@@ -149,6 +150,7 @@ class _Writer:
                 known = self.letters if record.kind == raw.LETTER else self.components
                 members = []
                 known.setdefault(record.name, members)
+                self.order.setdefault((record.kind, record.name), len(self.order))
             if members is not None:
                 members.append(record)
             if record.kind in raw.STARTS.values():
@@ -190,7 +192,11 @@ class _Writer:
         letters = [found for name, found in self.letters.items() if self.only_shown or name in used]
         if len(letters) > DEFINITIONS:
             new.note(f"First CADD 1.0 only has room for {DEFINITIONS} different letters, and leaves the rest out")
-        records = [record for found in (*letters, *self.components.values()) for record in found] + loose
+        # The ones that were in the file already stay in the same order.
+        definitions = sorted(
+            (*letters, *self.components.values()), key=lambda found: self.order.get(_key(found), math.inf)
+        )
+        records = [record for found in definitions for record in found] + loose
         document = Document(records, bool(self.source and self.source.for_pc))
         if document.for_pc or document.is_font:
             document.end = b""
@@ -233,8 +239,9 @@ class _Writer:
         layer = item.layer or 0
         if isinstance(shape, Marker):
             # The colour isn't in the shape, but in the sign that was drawn for it.
-            drawn = self.known[item.id].drawn if item.id in self.known else None
-            colour = self.colour(drawn[0].pen.colour if drawn else None, layer)
+            old = self.known.get(item.id)
+            ours = old and isinstance(old.source, Record) and old.drawn
+            colour = self.colour(ours[0].pen.colour if ours else None, layer)
             return [Record(raw.POINT, colour=colour, points=[point[:2]]) for point in shape.points]
         if isinstance(shape, Reference):
             return [self.copy(shape, layer)]
@@ -344,6 +351,10 @@ class _Writer:
                 else self.new.layers[min(self.new.layers)].colour
             )
         return colour.number
+
+
+def _key(definition):
+    return definition[0].kind, definition[0].name
 
 
 def _style(pen):
