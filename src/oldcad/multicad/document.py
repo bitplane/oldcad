@@ -90,6 +90,7 @@ class Document:
     header: Header | None = None  # which a block doesn't have
     items: list = field(default_factory=list)
     problem: str = ""
+    rest: bytes = b""  # what couldn't be read after that
     names: dict = field(default_factory=dict)  # of the layers, from the other file
 
     @classmethod
@@ -108,7 +109,7 @@ class Document:
         except FormatError as error:
             if not tolerant:
                 raise
-            document.problem = str(error)
+            document.problem, document.rest = str(error), data[place:]
         return document
 
     def read_names(self, data):
@@ -121,7 +122,7 @@ class Document:
 
     def to_bytes(self):
         start = self.header.to_bytes() if self.header else b""
-        return start + b"".join(item.to_bytes() for item in self.items)
+        return start + b"".join(item.to_bytes() for item in self.items) + self.rest
 
 
 def _item(data, place):

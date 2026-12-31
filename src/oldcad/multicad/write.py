@@ -17,7 +17,7 @@ from oldcad.simplify import Limits, at_real_size, simplify
 
 REPLACE = 1  # the usual writing mode
 MOST_POINTS = 255  # that there's room for in one line or area
-MOST_LETTERS = 64  # that the program's own box takes
+MOST_LETTERS = 65  # that the program's own box takes. It crashed when a file had 160
 WIDEST = 21  # dots
 FREE = 5000  # bytes that the free version can work on
 MOST = 249000  # bytes that there's room for, unless somebody gives it more
@@ -32,6 +32,10 @@ _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
 _STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
 
 
+def _is_plain(fill):
+    return not (fill.dots or fill.lines or fill.marks or fill.shade or fill.pattern or fill.cover < 1)
+
+
 def _fills():
     yield from (Fill(tables.INK), Fill(tables.PAPER))
     for style in DOTS:
@@ -39,6 +43,7 @@ def _fills():
             yield tables.fill(*style, 1, back)
 
 
+GREYS = [tables.fill(2, style) for style in range(1, 9)]  # the ones that are only even dots
 WIDTH = KNOWN[letters.LINE].width
 LIMITS = Limits(
     program="MultiCAD",
@@ -64,7 +69,7 @@ LIMITS = Limits(
     ends=True,
     furthest=raw.LARGEST / 10,
     keeps=lambda thing: isinstance(thing, Arc) or isinstance(thing, Ellipse) and not thing.angle,
-    keeps_fill=lambda fill: fill.dots in _FILLS and not fill.lines and not fill.marks,
+    keeps_fill=lambda fill: (fill.dots in _FILLS or _is_plain(fill)) and not fill.lines and not fill.marks,
 )
 
 
@@ -86,6 +91,8 @@ def write(original):
         source = source if source and not source.header and not original.sheet else None
     paper = _Paper(original, source)
     plain, coloured = _in_ink(at_real_size(original), same)
+    if source and not source.header:
+        plain.unit = paper.unit  # as a block doesn't have one, and nothing changes that
     new = simplify(plain, replace(LIMITS, unit=paper.unit), same=same)
     if coloured:
         new.note("Its colours are black and white, as the Atari's screen was")
@@ -104,7 +111,7 @@ def write(original):
     if size > MOST:
         new.note(f"It takes up {size} bytes, and MultiCAD only has room for {MOST}, unless it's set to have more")
     elif size > FREE:
-        new.note(f"It takes up {size} bytes, and the free version of MultiCAD only opens {FREE} to work on")
+        new.note(f"It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}")
     return data, new.notes
 
 
@@ -123,11 +130,12 @@ def _in_ink(original, same):
     def filled(fill, layer):
         colour, back = ink(fill.colour, layer), fill.back and ink(fill.back, layer)
         rgb = original.rgb(fill.colour, layer)
-        plain = not (fill.dots or fill.lines or fill.marks or fill.shade or fill.pattern or fill.cover < 1)
-        if colour == tables.INK and plain and rgb and tuple(original.paper) == tables.WHITE:
+        plain = _is_plain(fill)
+        if colour == tables.INK and plain and rgb and any(rgb) and tuple(original.paper) == tables.WHITE:
             # A light colour is a light pattern.
             red, green, blue = rgb
-            return replace(fill, colour=colour, cover=1 - (0.3 * red + 0.59 * green + 0.11 * blue) / 255, back=PAPER)
+            dark = 1 - (0.3 * red + 0.59 * green + 0.11 * blue) / 255
+            return min(GREYS, key=lambda grey: abs(grey.cover - dark))
         if back == colour:
             back = tables.PAPER if colour == tables.INK else tables.INK
         return replace(fill, colour=colour, back=back)
@@ -151,7 +159,6 @@ def _in_ink(original, same):
         shapes = [changed(shape, layer) for shape in item.shapes]
         return replace(item, shapes=shapes, drawn=drawn, children=[inside(child, layer) for child in item.children])
 
-    PAPER = tables.PAPER
     objects = [inside(item) for item in original.objects]
     symbols = [inside(item) for item in original.symbols]
     layers = {number: replace(layer, colour=tables.INK) for number, layer in original.layers.items()}
@@ -388,14 +395,13 @@ class _Items:
     def text(self, shape):
         if not shape.text.strip() or shape.height <= 0:
             return
-        said = encode(shape.text)
-        if any(code == ord("?") != ord(letter) for code, letter in zip(said, shape.text, strict=True)):
-            self.new.note("MultiCAD doesn't have some of the letters")
-        said, angle = bytes(said), math.degrees(shape.angle) % 360
+        said, angle = bytes(encode(shape.text)), math.degrees(shape.angle) % 360
         colour = _ink(shape.pen.colour)
         if shape.font == letters.SYSTEM and not shape.mirrored and self.label(shape, said, angle, colour):
             return
         name = shape.font if shape.font in letters.FONTS else letters.LINE
+        if set(shape.text) - {" "} - set(KNOWN[name].letters):
+            self.new.note("MultiCAD doesn't have some of the letters")
         grid = shape.height / KNOWN[name].height
         usual = letters.length(shape.text, name) * grid
         if shape.length and usual > shape.length * LONGER:
@@ -421,7 +427,10 @@ class _Items:
             return False
         up = points / 13 * dot if points > letters.SMALL else 0
         x, y = shape.position[0] + up * math.sin(shape.angle), shape.position[1] - up * math.cos(shape.angle)
-        look = (quarters % 4 * 900).to_bytes(2, "big") + bytes((points, 0, colour, REPLACE))
+        effects = 0
+        if isinstance(self.was, Item) and self.was.kind == raw.LABEL:
+            effects = self.was.look[3] & (letters.THICK | letters.LIGHT | letters.OUTLINED)
+        look = (quarters % 4 * 900).to_bytes(2, "big") + bytes((points, effects, colour, REPLACE))
         self.add(raw.LABEL, self.at((x, y)), look, said)
         return True
 

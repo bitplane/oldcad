@@ -641,7 +641,7 @@ def placed(point, said, name, size, angle, orientation, pen):
 
 def label(point, said, angle, points, effects, pen, size):
     """A text in the Atari's own letters, and what it looks like. The size is that of a printer's dot."""
-    points = min(points, BIG)
+    points = max(1, min(points, BIG))
     if points > SMALL:
         grid = points / 13 * size
         wide, up = grid, grid
