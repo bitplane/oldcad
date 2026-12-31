@@ -1,0 +1,300 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$INSBASE
+ 10
+0.0000
+ 20
+0.0000
+  9
+$EXTMIN
+ 10
+0.3820
+ 20
+0.0001
+  9
+$EXTMAX
+ 10
+2.6180
+ 20
+0.9999
+  9
+$LIMMIN
+ 10
+0.3820
+ 20
+0.0001
+  9
+$LIMMAX
+ 10
+2.6180
+ 20
+0.9999
+  9
+$VIEWCTR
+ 10
+1.5000
+ 20
+0.5000
+  9
+$VIEWSIZE
+ 40
+1.516914
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+default
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+     1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+    64
+  3
+Solid line
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+     1
+  0
+LAYER
+  2
+default
+ 70
+    64
+ 62
+     7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+POLYLINE
+  8
+default
+ 66
+     1
+ 70
+     1
+  0
+VERTEX
+  8
+default
+ 10
+2.6134
+ 20
+0.7628
+ 42
+0.2041
+  0
+VERTEX
+  8
+default
+ 10
+2.4903
+ 20
+0.9056
+ 42
+0.0920
+  0
+VERTEX
+  8
+default
+ 10
+2.2163
+ 20
+0.9866
+ 42
+0.0514
+  0
+VERTEX
+  8
+default
+ 10
+1.8333
+ 20
+0.9935
+ 42
+0.0392
+  0
+VERTEX
+  8
+default
+ 10
+1.3995
+ 20
+0.9253
+ 42
+0.0392
+  0
+VERTEX
+  8
+default
+ 10
+0.9811
+ 20
+0.7923
+ 42
+0.0515
+  0
+VERTEX
+  8
+default
+ 10
+0.6416
+ 20
+0.6148
+ 42
+0.0920
+  0
+VERTEX
+  8
+default
+ 10
+0.4328
+ 20
+0.4199
+ 42
+0.2041
+  0
+VERTEX
+  8
+default
+ 10
+0.3865
+ 20
+0.2371
+ 42
+0.2043
+  0
+VERTEX
+  8
+default
+ 10
+0.5096
+ 20
+0.0943
+ 42
+0.0920
+  0
+VERTEX
+  8
+default
+ 10
+0.7836
+ 20
+0.0133
+ 42
+0.0514
+  0
+VERTEX
+  8
+default
+ 10
+1.1666
+ 20
+0.0064
+ 42
+0.0392
+  0
+VERTEX
+  8
+default
+ 10
+1.6004
+ 20
+0.0746
+ 42
+0.0392
+  0
+VERTEX
+  8
+default
+ 10
+2.0188
+ 20
+0.2076
+ 42
+0.0515
+  0
+VERTEX
+  8
+default
+ 10
+2.3583
+ 20
+0.3851
+ 42
+0.0919
+  0
+VERTEX
+  8
+default
+ 10
+2.5671
+ 20
+0.5800
+ 42
+0.2041
+  0
+SEQEND
+  8
+default
+  0
+ENDSEC
+  0
+EOF

@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from oldcad import allycad, draftchoice, felixcad, minicad, powercadd, risccad, tigercad, xcad
+from oldcad import allycad, clariscad, draftchoice, dxf, felixcad, minicad, powercadd, risccad, svg, tigercad, xcad
 from oldcad.errors import FormatError
 
-FORMATS = (xcad, draftchoice, minicad, powercadd, allycad, felixcad, tigercad, risccad)
+FORMATS = (xcad, draftchoice, minicad, clariscad, powercadd, allycad, felixcad, tigercad, risccad, dxf)
 # Each of these belongs to many programs, whose files have nothing else in common.
 SHARED_EXTENSIONS = (".cad", ".drw", ".dwg")
 
@@ -50,7 +50,7 @@ def writer(path, name=None):
     A file's name has the first of the format's extensions. If other programs use that one too, it can't
     be told which of them is meant, so it raises FormatError until it's given the format's name.
     """
-    writers = {name_of(format): format for format in FORMATS if hasattr(format, "write")}
+    writers = {name_of(format): format for format in (*FORMATS, svg) if hasattr(format, "write")}
     if name is not None:
         if name.lower() not in writers:
             raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
@@ -75,14 +75,19 @@ def _listed(names):
     return f"{', '.join(most)} or {last}" if most else last
 
 
-def write(drawing, path, format=None):
+def write(drawing, path, format=None, version=None):
     """Save a drawing, and give a list of notes on what the format couldn't hold.
 
     The format is the one that the file's name says, or the one that's named, such as "draftchoice".
+    Some formats have several versions, and `version` picks one, such as "2007" for a DXF.
     """
     module = writer(path, format)
     if not module:
         raise FormatError(f"There's nothing here that writes {extension_of(path) or 'files without an extension'}")
-    data, notes = module.write(drawing)
+    versions = getattr(module, "VERSIONS", {})
+    if version is not None and version.lower() not in versions:
+        there = f" There's {_listed(versions)}" if versions else ""
+        raise FormatError(f"{module.NAME} files don't have a version called {version} to write.{there}")
+    data, notes = module.write(drawing, version.lower()) if version else module.write(drawing)
     Path(path).write_bytes(data)
     return notes

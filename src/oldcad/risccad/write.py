@@ -9,12 +9,13 @@ from fractions import Fraction
 
 from oldcad import drawing
 from oldcad.errors import FormatError
+from oldcad.extent import around
 from oldcad.risccad import document as raw
 from oldcad.risccad import labels, tables
 from oldcad.risccad.convert import convert, dimension_of, pointer_of, symbol_shapes
 from oldcad.risccad.document import Document, Record
 from oldcad.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
-from oldcad.simplify import Limits, around, nearest_style, simplify
+from oldcad.simplify import Limits, nearest_style, simplify
 
 FURTHEST = 2.1e6  # millimetres, where the numbers in the file end
 THICKEST = 255  # tenths of a millimetre

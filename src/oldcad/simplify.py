@@ -15,6 +15,7 @@ from oldcad.facing import has_depth, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
+PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
 
@@ -99,6 +100,10 @@ class _Simplifier:
         self.new.unit = self.limits.unit or self.old.unit
         self.across = self.extent()
         self.tolerance = self.tolerance or self.across / FINENESS or 1e-6
+        known = self.old.views or any(layer.scale for layer in self.old.layers.values())
+        known = known or any(found.scale for found in self.seen)
+        # A drawing that doesn't say what scale it's at is taken to fit on a page.
+        self.paper = 1 if known else max(1, self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE)
         self.layers()
         for symbol in self.old.symbols:
             if symbol.id in self.same:
@@ -337,7 +342,7 @@ class _Simplifier:
         """How long a millimetre on the paper is, in the old unit."""
         found = self.old.layers.get(layer)
         view = self.old.views.get(view)
-        scale = scale or found and found.scale or view and view.scale or 1
+        scale = scale or found and found.scale or view and view.scale or self.paper
         return scale / drawing.UNITS.get(view and view.unit or self.old.unit, 1)
 
     def best(self, item):
@@ -412,8 +417,10 @@ class _Simplifier:
             self.note("A symbol that isn't in the file was left out")
             return
         colours = self.colours_in(target)
-        kept = self.has(shape) and (self.limits.symbol_colours or len(colours) < 2)
-        if kept and shape.target in self.symbols and where.flat and where.square and not self.turn:
+        kept = kinds.Reference in self.limits.shapes and (self.limits.symbol_colours or len(colours) < 2)
+        # Something that's level can be higher up, if there are heights.
+        flat = where.flat or self.heights and where.level and not any(where.z[:2]) and where.z[2] > 0
+        if kept and shape.target in self.symbols and flat and where.square and not self.turn:
             # The symbol has been scaled already, so this place mustn't do it again.
             size = 1 / self.size
             axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
@@ -487,7 +494,7 @@ class _Simplifier:
             self.note("A text with several lines became several texts")
         for number, line in enumerate(lines):
             line = self.letters(line)
-            down = number * shape.line_spacing * shape.height
+            down = number * shape.line_spacing * shape.height * (-1 if shape.mirrored else 1)
             along = 0
             if shape.align not in limits.aligns:
                 along = limits.length_of(line) * shape.width * (-0.5 if shape.align == "centre" else -1)
@@ -525,6 +532,8 @@ class _Simplifier:
             across = pen.width * (real * size if pen.on_paper else 1)
             edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
             thin = kinds.Pen(colour=pen.colour)
+            if any(pen.dashes) or any(pen.dots):
+                self.note("A wide line lost its dashes")
             for edge in filter(None, edges):
                 if pen.filled:
                     yield from self.area(
@@ -618,7 +627,12 @@ class _Simplifier:
     def area(self, shape, size=1, real=1):
         ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
         ruled = ruled and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
-        if kinds.Area not in self.limits.shapes or ruled and not (shape.fill.lines or shape.fill.marks):
+        hatched = bool(shape.fill.lines or shape.fill.marks)
+        if hatched and self.limits.fills and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill)):
+            # A solid area or some dots would be nothing like it.
+            ruled = not any(fill.lines or fill.marks for fill in self.limits.fills)
+            hatched = not ruled
+        if kinds.Area not in self.limits.shapes or ruled and not hatched:
             yield from self.ruled(shape, size, real)
             return
         if shape.pen and self.apart(shape):
@@ -751,7 +765,7 @@ class _Simplifier:
     def dot_size(self):
         """How long a millimetre on paper is in the new unit, for a drawing that's all at one scale."""
         scales = [layer.scale for layer in self.old.layers.values() if layer.scale]
-        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / 270
+        paper = self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE
         return (scales[0] if scales else max(1, paper)) / drawing.UNITS.get(self.new.unit, 1)
 
     def fill(self, fill):
@@ -799,25 +813,6 @@ class _Simplifier:
             for shape in item.shapes:
                 if any(abs(value) > self.limits.furthest for point in _corners(shape) for value in point[:2]):
                     raise drawing.FormatError(f"Something is too far away for {self.limits.program}")
-
-
-def around(original):
-    """The left, bottom, right and top of a drawing at its real size, in millimetres.
-
-    It's only rough, and a few things that are very far from the rest aren't in it.
-    """
-    seen, boxes = list(original.walk()), []
-    turn = way_to_face(original, seen) if any(map(has_depth, seen)) else None
-    for found in seen:
-        points, view = _placed_corners(found), original.views.get(found.view)
-        turned = (view and view.turn) or turn
-        points = [turned.point(point) for point in points] if turned else points
-        points = [point[:2] for point in points if all(map(math.isfinite, point))]
-        if points:
-            size = drawing.UNITS.get((view and view.unit) or original.unit, 1)
-            xs, ys = ([value * size for value in values] for values in zip(*points, strict=True))
-            boxes.append((min(xs), min(ys), max(xs), max(ys)))
-    return geometry.without_strays(boxes)[0] if boxes else (0, 0, 0, 0)
 
 
 def _placed_corners(found):

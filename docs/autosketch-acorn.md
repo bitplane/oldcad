@@ -139,7 +139,7 @@ New objects get the current colour, line type and layer.
 | **Undo** (F1) | Takes back the last operation. |
 | **Redo** (F2) | Puts it back. |
 | **Erase** (F3) | Click the object; it is gone. |
-| **Group** (A9) | Choose objects with a window; they become one object. They are drawn dotted while being picked. |
+| **Group** (A9) | Choose objects with a window, and more with another one. They are drawn dotted while being picked. **They become one object when you choose the next command**, so do that before you save. |
 | **Ungroup** (A10) | Click a group to take it apart. |
 | **Move** (F5) | Object, `From point:`, `To point:`. |
 | **Copy** (F6) | The same, but the original stays. |
@@ -286,7 +286,7 @@ Set the numbers first in `Settings` > `Box Array` or `Settings` > `Ring Array`.
 | **Save** | Saves under the current name; an unnamed drawing is asked for a name. |
 | **Save as** | `Save as file`: click the name box, type, Return, `OK`. |
 | **Make DXF** | Writes the drawing as ASCII DXF into `DXF`. The drawing's name is offered; for an untitled drawing type one, or you get `Unable to open DXF file.` In a drawing with groups, a DXF made straight after `Open` has the drawing's disc path in the block names (such as `HOSTFS.YARD.SKD-G1`); after `Save as` they are just `SKD-G1` and so on |
-| **Read DXF** | `Select DXF file`: tick the box beside a name, `OK`. The objects are **added to the drawing on screen**, so choose `New` first if you want only the file. Text DXF only: `BINARY DXF format is not supported.`; things it does not know are reported as `Ignored … entity.` |
+| **Read DXF** | `Select DXF file`: tick the box beside a name, `OK`. The objects are **added to the drawing on screen**, so choose `New` first if you want only the file. Text DXF only: `BINARY DXF format is not supported.`; things it does not know are reported as `Ignored … entity.` The file must have a `TABLES` section. Save your work first, as AutoSketch can stop answering after `Error in DXF file on line ...`. |
 | **Make sprite** | Saves the screen, or a part of it, as a RISC OS sprite in `SPRITE`. `OK` to the question means only a part, `CANCEL` the whole screen. |
 | **Pen info, Plot area, Plot name, Plot** | See section 12. |
 | **Information** | Version, authors and the current set-up. |

@@ -1,0 +1,142 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$INSBASE
+ 10
+0.0000
+ 20
+0.0000
+  9
+$EXTMIN
+ 10
+-0.4067
+ 20
+-0.1010
+  9
+$EXTMAX
+ 10
+0.4067
+ 20
+0.0658
+  9
+$LIMMIN
+ 10
+-0.4067
+ 20
+-0.1010
+  9
+$LIMMAX
+ 10
+0.4067
+ 20
+0.0658
+  9
+$VIEWCTR
+ 10
+0.0000
+ 20
+-0.0176
+  9
+$VIEWSIZE
+ 40
+0.551815
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$CLAYER
+  8
+default
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+ 70
+     1
+  0
+LAYER
+  2
+default
+ 70
+    64
+ 62
+     7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+ 70
+     1
+  0
+STYLE
+  2
+COMPLEX
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+0.2
+  3
+complex
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+ 70
+     0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+TEXT
+  8
+default
+ 10
+-0.3169
+ 20
+-0.0183
+ 40
+0.1263
+  1
+SLOT A
+  7
+COMPLEX
+  0
+ENDSEC
+  0
+EOF
