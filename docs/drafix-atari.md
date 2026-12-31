@@ -26,6 +26,8 @@ There's a [film of drawing a chain guard for a delivery bicycle](https://youtu.b
   **Params > Font > Mode > Detailed font**, then **Display > Redraw**.
 - **Setting Extent overrun to 0.25 crashes it** (Params > Dimens > Lengths). It also crashed once in
   **Draw > Dimen > Contin** with no linear dimension to carry on from, so draw one first.
+- **A typed point far off the sheet can crash it.** On the 17 by 11 inch B sheet, a line typed from
+  `-20,-10` to `20,10` closes the program. From `-10,-6` to `10,6` works.
 - **Save often.** Under the EmuTOS system a bus error can also strike
   while a pick list is opening.
 - **Pen 0 is White.** On a monochrome screen, anything drawn or changed to pen 0 disappears from
