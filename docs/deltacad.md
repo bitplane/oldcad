@@ -40,7 +40,7 @@ When a command asks for an existing object, move the pointer until the object hi
 | File menu | Use |
 | --- | --- |
 | **New** | Choose a template and drawing scale. Use Default for a blank drawing. Temporary sheets are named Sheet1, Sheet2, and so on until saved. |
-| **Open** | Choose a drawing or DXF, or type its full path. A DXF extension invokes the importer. Other extensions are treated as native drawing files. |
+| **Open** | Choose a drawing or DXF, or type its full path. Coordinates above about 21,474 units come out wrong when a DXF is imported. A DXF extension invokes the importer. Other extensions are treated as native drawing files. |
 | **Symbols** (Ctrl+Y) | Browse and paste symbols or maintain a library. See [Symbol libraries](#symbol-libraries). |
 | **Close** (Ctrl+F4) | Close the active drawing window. Confirm whether to save a modified drawing. |
 | **Save** (Ctrl+S) | Save the active drawing. A new drawing opens the Save As dialog. |

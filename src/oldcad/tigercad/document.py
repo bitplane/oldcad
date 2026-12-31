@@ -20,6 +20,7 @@ PART = START.size - 4  # what's before each part of a dimension, which is the st
 MEASURED = 8 + PART + SIZES[LINE] + PART + SIZES[ARC]
 DEEPEST = 4  # regions inside regions. There's no use for even one
 FURTHEST = 1e30
+SMALLEST = 1e-6  # that an arrow could be. Other files often have small whole numbers here, which look like less
 
 
 @dataclass
@@ -140,7 +141,7 @@ def accepts(data):
     if len(data) < HEADER.size:
         return False
     version, arrow, bullet, _ = HEADER.unpack_from(data)
-    if version != 1 or not all(size == UNSET or 0 <= size < FURTHEST for size in (arrow, bullet)):
+    if version != 1 or not all(size in (UNSET, 0) or SMALLEST < size < FURTHEST for size in (arrow, bullet)):
         return False
     if len(data) < HEADER.size + START.size:
         return len(data) == HEADER.size

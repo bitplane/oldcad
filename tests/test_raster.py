@@ -163,6 +163,15 @@ def test_thin_lines_are_whole_pixels():
             assert sum(levels[1:255]) < 0.02 * levels[0] + 4
 
 
+def test_a_narrow_width_is_a_whole_pixel_too():
+    thin, wide = Pen(width=0.01, colour=PEN.colour), Pen(width=1, colour=PEN.colour)
+    pictures = [
+        raster.draw(drawing(Line([(0, 5), (10, 5)], pen), Line(box(0, 0, 10, 10), PEN, True)), (97, 97))[0]
+        for pen in (PEN, thin, wide)
+    ]
+    assert pictures[0].tobytes() == pictures[1].tobytes() != pictures[2].tobytes()
+
+
 def test_patterns_of_dots_and_marks():
     dots = Fill(dots=(0xF0,) * 4 + (0,) * 4)
     marks = Fill(marks=(Mark((2, 2), (6, 2), (10, 0), (0, 10)),))
