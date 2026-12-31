@@ -163,12 +163,13 @@ def _whole(found, lens):
         return parts.table(shape)
     if isinstance(shape, kinds.Text) and shape.along:
         return parts.text_along(shape, lens.flat(found))
-    if isinstance(shape, kinds.Text) and shape.font in lettering.KNOWN:
+    if isinstance(shape, kinds.Text) and (shape.font in lettering.KNOWN or shape.underlined):
         if shape.on_paper:
             size = lens.millimetre(found)
-            shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
-        return [lettering.lines(shape)]
-    if isinstance(shape, kinds.Text) and shape.underlined and not shape.on_paper:
+            sizes = {name: getattr(shape, name) * size for name in ("height", "width", "length")}
+            shape = replace(shape, **sizes, on_paper=False)
+        if shape.font in lettering.KNOWN:
+            return [lettering.lines(shape)]
         return [shape, *parts.underlines(shape)]
     if isinstance(shape, kinds.Dimension):
         return parts.dimension(shape, 2.5 * lens.millimetre(found))
