@@ -119,7 +119,7 @@ class View:
     corner: tuple = (0, 0)  # where the bottom left corner is on the sheet, in the sheet's unit
     ratio: float = 1  # the scale as it's written
     open: bool = True
-    turn: Place | None = None  # how the model is turned to face you, if it's not from above
+    turn: Place | None = None  # how the model is turned to face you, and where you are if that matters
     same_as: int | None = None  # another view, if this is one more window on what's in that
 
 
