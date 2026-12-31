@@ -48,6 +48,13 @@ def test_what_fits_stays_the_same():
     assert cut(SOME, arc)[:2] == ([arc], [])
 
 
+def test_what_is_only_drawn_is_kept():
+    line = Line([(0, 0), (9, 0)], PEN)
+    seen, unseen = Object(1, "wall", 1, drawn=[line]), Object(2, "wall", 1, shapes=[line], drawn=[])
+    new = simplify(Drawing("", [seen, unseen], unit="mm", layers={1: Layer(1, Colour(rgb=RED))}), SOME)
+    assert [item.shapes for item in new.objects] == [[line]]
+
+
 def test_units():
     (line,), notes, _ = cut(FEW, Line([(0, 0), (1, 2)], PEN), unit="in")
     assert (line.points, notes) == ([(0, 0), (25.4, 50.8)], [])
