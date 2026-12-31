@@ -309,7 +309,7 @@ def test_other_files_from_the_program_are_not_drawings(name):
 @pytest.mark.parametrize("name", ["mix", "text-para", "layer-two", "spline"])
 def test_damaged_files(name):
     data = (DATA / "fine" / f"{name}.cad.bin").read_bytes()
-    size = 128 + int.from_bytes(data[83:87])
+    size = 128 + int.from_bytes(data[83:87], "big")
     for end in range(0, size, 97):
         for tolerant in (False, True):
             try:
