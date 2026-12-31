@@ -1,0 +1,16 @@
+"""Reads and writes drawings and symbol libraries from DeltaCad 2.4, for Windows."""
+
+from oldcad.deltacad.convert import convert
+from oldcad.deltacad.document import Document, Library, accepts, parse
+
+NAME = "DeltaCad 2.4"
+EXTENSIONS = (".dc", ".sym")
+DESCRIPTION = "DeltaCad 2.4 drawing or symbols"
+PILLOW_NAME = "DELTACAD"
+
+__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "Library", "accepts", "read"]
+
+
+def read(data, tolerant=False):
+    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file."""
+    return convert(parse(data, tolerant), tolerant)

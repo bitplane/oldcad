@@ -6,6 +6,7 @@ then the ones that are in it. A symbol library has a list of names, and a whole 
 have their low byte first, and there are 10000 to a unit.
 """
 
+import math
 import struct
 from dataclasses import dataclass, field
 
@@ -108,6 +109,57 @@ class Font:
 
 
 @dataclass
+class Settings:
+    """What the header says about a drawing. The lengths are in inches on paper."""
+
+    scale: float = 1  # how many units there are to an inch on paper
+    middle: tuple = (0, 0)  # of what's seen when it's opened, in steps
+    view: float = 0  # how many times smaller it is then, or 0 to show all of it
+    thickness: tuple = (0.005, 0.01, 0.02)  # of thin, normal and thick lines
+    # The dash and the gap of each line pattern: phantom, centre, hidden, cutting and stitch.
+    styles: tuple = ((0.125, 0.0626), (0.125, 0.0625), (0.125, 0.03125), (0.25, 0.0625), (0.0625, 0.0625))
+    gap: float = 0.1  # in a break line
+    zigzag: float = 0.25  # how wide the break is
+    long: tuple = (0.25, 1.5)  # the least and the most that the long dashes of a line can be
+    arrow: float = 0.1875  # how long an arrowhead is
+    memory: int = 0
+    ratio: float = 3  # how many times longer it is than wide
+    before: float = 0.0625  # from a point that's measured to the line that goes up from it
+    after: float = 0.125  # how far that line goes past the arrowhead
+    space: float = 0.0625  # round the text of a dimension
+    leader: float = 0.1875  # the level part of a line that goes to a text
+    outside: float = 0.375  # the line of an arrow that points in from the outside
+    zooms: int = 1  # texts and arrowheads get bigger with everything else on the screen
+    layer: int = 0  # the one to draw on
+    shown: bytes = b"\x01".ljust(32, b"\0")  # a bit for each layer
+
+    FORM = struct.Struct("<5sd2id17d2id7i32s")
+
+    @classmethod
+    def parse(cls, header):
+        _, scale, x, y, view, *sizes, arrow, memory, ratio, b, a, s, le, o, zooms, layer, shown = cls.FORM.unpack(
+            header
+        )
+        if not all(map(math.isfinite, (scale, view, ratio, *sizes))) or scale <= 0:
+            raise FormatError("One of the settings isn't a number that it could be")
+        styles = tuple(zip(sizes[3:13:2], sizes[4:13:2], strict=True))
+        lengths = (length / STEPS for length in (b, a, s, le, o))
+        found = scale, (x, y), view, tuple(sizes[:3]), styles, *sizes[13:15], tuple(sizes[15:])
+        return cls(*found, arrow / STEPS, memory, ratio, *lengths, zooms, layer, shown)
+
+    def to_bytes(self):
+        styles = [length for style in self.styles for length in style]
+        sizes = *self.thickness, *styles, self.gap, self.zigzag, *self.long
+        lengths = self.before, self.after, self.space, self.leader, self.outside
+        lengths = [round(length * STEPS) for length in lengths]
+        start = MAGIC, self.scale, *self.middle, self.view, *sizes, round(self.arrow * STEPS), self.memory, self.ratio
+        return self.FORM.pack(*start, *lengths, self.zooms, self.layer, self.shown)
+
+    def shows(self, layer):
+        return bool(self.shown[layer // 8] >> layer % 8 & 1)
+
+
+@dataclass
 class Document:
     header: bytes
     layers: list = field(default_factory=list)  # pairs of a number and a name
@@ -153,8 +205,9 @@ class Document:
         if count not in (None, found):
             raise FormatError("There aren't as many objects as the file says")
 
-    def setting(self, form, place):
-        return struct.unpack_from(form, self.header, place)
+    @property
+    def settings(self):
+        return Settings.parse(self.header)
 
     def to_bytes(self, counted=False):
         found = [self.header, struct.pack("<I", len(self.layers))]
@@ -301,3 +354,8 @@ def _is_library(data):
 def accepts(data):
     """Whether it could be one, from the start of it."""
     return _is_drawing(data) or _is_library(data)
+
+
+def parse(data, tolerant=False):
+    """A drawing or a library, whichever it is."""
+    return (Library if _is_library(data) else Document).parse(data, tolerant)
