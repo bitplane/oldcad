@@ -103,7 +103,7 @@ class _Converter:
         self.document = document
         self.numbers = itertools.count(1)
         self.symbols = {}  # their numbers, by the names in the file and whether they have the colour of each copy
-        self.recoloured = False
+        self.recoloured = None  # it's True or False inside a symbol
         self.styles = {}
 
     def run(self):
@@ -159,7 +159,7 @@ class _Converter:
             self.new.symbols.append(
                 drawing.Object(self.symbols[version], "symbol", name=name, children=inside, source=symbol)
             )
-        self.recoloured = False
+        self.recoloured = None
 
     def layers(self):
         """Only the ones that have something on them, or a name, or that are hidden."""
@@ -296,7 +296,7 @@ class _Converter:
         name, angle, across, up = found.unpack("33s3d")
         name = string(name)
         place = Place.at(point, (across, up), angle)
-        recoloured = self.recoloured or copy_of(entity)[1]
+        recoloured = copy_of(entity)[1] if self.recoloured is None else self.recoloured
         return [Reference(name, place, self.symbols.get((name.lower(), recoloured)), pen.colour)]
 
     def dimension(self, entity, points, pen):

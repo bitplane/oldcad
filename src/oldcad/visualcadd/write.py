@@ -199,6 +199,10 @@ class _Writer:
                     if not isinstance(shape, Reference):
                         continue
                     colour = shape.colour
+                    whole = shape.target in self.recoloured
+                    if whole and (symbol is None or symbol.id in self.recoloured and symbol.id not in self.colours):
+                        # Each copy says it. That only works for the ones that aren't inside others.
+                        continue
                     if colour.by == "symbol" and symbol:
                         colour = next(iter(self.colours.get(symbol.id, [])), Colour(0, tables.WHITE))
                     elif colour.by and item.layer in self.new.layers:
@@ -206,7 +210,7 @@ class _Writer:
                     self.colours.setdefault(shape.target, []).append(colour)
         for symbol in order:
             shapes = [shape for item in _tree(symbol.children) for shape in item.shapes]
-            fixed = symbol.id not in self.recoloured and any(_colour(shape).by == "symbol" for shape in shapes)
+            fixed = any(_colour(shape).by == "symbol" for shape in shapes)
             if fixed and len({colour.number for colour in self.colours.get(symbol.id, [])}) > 1:
                 self.new.note("Every copy of a symbol has the colour of the first one")
 
@@ -230,7 +234,7 @@ class _Writer:
     def symbol(self, symbol):
         if symbol.id in self.same:
             return symbol.source
-        self.symbol_colour = next(iter(self.colours.get(symbol.id, [])), self.symbol_colour)
+        self.symbol_colour = next(iter(self.colours.get(symbol.id, [])), Colour(0, tables.WHITE))
         entities = [entity for item in symbol.children for entity in self.entities(item)]
         return Symbol(self.names[symbol.id].encode("cp1252", "replace").ljust(raw.NAME, b"\0"), entities)
 

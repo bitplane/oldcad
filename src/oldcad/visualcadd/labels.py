@@ -1,5 +1,6 @@
 """Draws dimensions and leaders the way the program does, from the settings that are stored in each of them."""
 
+import itertools
 import math
 from dataclasses import dataclass, replace
 
@@ -26,6 +27,7 @@ class Style:
     gap: float  # from the text to the line
     above: float
     tolerance: int
+    level: int  # it's never turned
     more: float
     less: float
     times: float  # to multiply it by
@@ -41,12 +43,12 @@ class Style:
     @classmethod
     def of(cls, entity):
         found = entity.find(TEXT) or raw.Property(TEXT, 0, b"")
-        height, gap, above, tolerance, more, less = found.unpack("3dH2d")
+        height, gap, above, tolerance, level, more, less = found.unpack("3d2B2d")
         times, has_prefix, has_suffix, typed = found.unpack("d2x3H", 50)
         wide, _, spacing, line_spacing, proportional = found.unpack("4dB", 74)
         strings = strings_of(found.extra)
         strings = (*strings, "", "", "")[:3]
-        numbers = height, gap, above, tolerance, more, less, times, has_prefix, has_suffix, typed
+        numbers = height, gap, above, tolerance, level, more, less, times, has_prefix, has_suffix, typed
         return cls(*numbers, wide, spacing, line_spacing, proportional, strings)
 
     def width(self, text):
@@ -173,6 +175,11 @@ class Label:
         height = self.style.height
         up = -height / 2 if up is None else up
         cos, sin = math.cos(angle), math.sin(angle)
+        if self.style.level:
+            # It has its middle where it would have been.
+            x, y = along * self.size, (up + height / 2) * self.size
+            middle = middle[0] + x * cos - y * sin, middle[1] + x * sin + y * cos
+            angle, along, up, cos, sin = 0, 0, -height / 2, 1, 0
         pen = self.pens[LETTERS]
         for row, start, rise in rows if pen and height > 0 else ():
             if not row.strip():
@@ -267,13 +274,18 @@ class Label:
 
         flipped = cos < -TINY or abs(cos) <= TINY and sin < 0
         upright = angle + math.pi if flipped else angle
-        gap = (self.entity.find(SHOULDER) or raw.Property(SHOULDER, 0, b"")).unpack("d", 8)
+        shoulder, gap = (self.entity.find(SHOULDER) or raw.Property(SHOULDER, 0, b"")).unpack("2d")
         sign = "Ø" if across else "R"
         value = (2 * radius if across else radius) / self.size
         if away > radius:
             self.arrow(at(radius), angle + math.pi if across else angle, FIRST_ARROW)
             self.line(at(-radius if across else radius), place)
             along = gap + self.rows(value, sign)[1] / 2
+            if self.style.level:
+                flipped = place[0] <= centre[0]
+                upright = 0
+                along += shoulder
+                self.line(place, (place[0] + (-shoulder if flipped else shoulder) * self.size, place[1]))
             self.text(value, place, upright, sign, along=-along if flipped else along)
         else:
             self.arrow(at(radius), angle + math.pi, FIRST_ARROW)
@@ -333,7 +345,7 @@ class Label:
                     if way < turn and left <= radius * math.cos(start + way) <= left + 2 * wide
                 ]
         cuts.sort()
-        for a, b in zip(cuts, cuts[1:], strict=False):
+        for a, b in itertools.pairwise(cuts):
             x, y = radius * math.cos(start + (a + b) / 2), radius * math.sin(start + (a + b) / 2)
             hidden = left < x < left + 2 * wide and bottom < y < bottom + 2 * high
             if b - a > TINY and (len(cuts) == 2 or not hidden):
