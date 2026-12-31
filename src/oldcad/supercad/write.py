@@ -12,7 +12,7 @@ from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around, points_of
 from oldcad.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, encode
 from oldcad.ink import INK, PALETTE, PAPER, WHITE, in_ink, is_plain
-from oldcad.shapes import Arc, Area, Ellipse, Line, Outline, Pen, Place, Reference, Text
+from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Pen, Place, Reference, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
@@ -35,14 +35,17 @@ from oldcad.supercad.tables import DOT, UNIT
 MOST_LETTERS = 60  # that a text had when the program showed it. Nobody knows if it can have more
 WIDTHS = 1, 3, 5, 7  # dots
 LEAST_SCALE, MOST_SCALE = 3, 40  # tenths, where the program's buttons stop
+SMALL = 20  # times bigger than what isn't filled of an area, if that doesn't matter
+SAFE = 2  # dots from the edge of an area, for where a fill starts
 MOST_FLOODS = 40  # in one area
 FEW_FLOODS = 8  # any more in a black area are lines instead
 FURTHEST = 8000  # units from the corner of the sheet. Anything that goes further is cut off
 LARGEST = 4000  # units, for a radius
 MARGIN = 0.95  # how much of the sheet a drawing takes up, at most
 CLOSE = 1.04  # how much bigger than the part to draw on a sheet can be, as that leaves out the edges of the paper
+EDGE = 0.5  # millimetres that have to be free at the edge of a sheet
 TINY = 0.02  # of the sheet, for a drawing that's made bigger
-LONGER = 1.02  # how much longer a text can be than it was
+LONGER = 1.1  # how much longer a text can be than it was
 NAME = raw.NAME - 1  # letters
 PAGE = 640, 356  # dots that a page of symbols has, for their cells
 CELL = 104  # dots, which is the narrowest one, as the name goes in it
@@ -208,6 +211,10 @@ class _Writer:
         return Document(raw.DRAWING, layers, libraries, order)
 
 
+def _is_mark(item):
+    return bool(item.picture) and all(isinstance(shape, Marker) for shape in item.picture)
+
+
 def _is_fussy(item, deep=0):
     """Whether something in a symbol only looks right in a copy that has its own size."""
     if deep > drawing.DEEPEST:
@@ -236,7 +243,9 @@ class _Paper:
     def __init__(self, original):
         self.notes = []
         self.scale, self.offset = 1, (0, 0)  # millimetres in the drawing for each on the sheet, and then on that
-        if original.sheet:
+        scales = {layer.scale for layer in original.layers.values() if layer.scale}
+        if original.sheet and (original.views or len(scales) == 1):
+            self.scale = 1 if original.views else scales.pop()
             self.for_sheet(original)
         else:
             self.choose(original)
@@ -271,7 +280,9 @@ class _Paper:
 
     def choose(self, original):
         """Find a sheet and a scale for a drawing that doesn't have one."""
-        left, bottom, right, top = around(original)
+        # Marks aren't written, so they don't need any room.
+        seen = [item for item in original.objects if item.children or not _is_mark(item)]
+        left, bottom, right, top = around(replace(original, objects=seen))
         needed = right - left, top - bottom
         known = {layer.scale for layer in original.layers.values() if layer.scale}
         known |= {item.scale for item in original.everything() if item.scale}
@@ -294,8 +305,10 @@ class _Paper:
             self.notes.append(f"It's at 1:{self.scale:g} on the sheet")
         middle = (left + right) / 2, (bottom + top) / 2
         size = _size(self.number)
-        inside = left >= 0 and bottom >= 0 and right <= size[0] * self.scale and top <= size[1] * self.scale
-        if not inside:
+        edge = EDGE * self.scale
+        far = [length * self.scale - edge for length in size]
+        if left < edge or bottom < edge or right > far[0] or top > far[1]:
+            self.notes.append("It was moved to the middle of the sheet")
             self.offset = tuple(length / 2 - place / self.scale for length, place in zip(size, middle, strict=True))
 
     @staticmethod
@@ -304,7 +317,7 @@ class _Paper:
         fits = [
             number
             for number in tables.SHEETS
-            if all(need <= length * scale for need, length in zip(needed, _size(number), strict=True))
+            if all(need <= (length - 2 * EDGE) * scale for need, length in zip(needed, _size(number), strict=True))
         ]
         return min(fits, key=lambda number: math.prod(_size(number)), default=None)
 
@@ -479,6 +492,8 @@ class _Pencil:
         """The numbers of an arc or part of an ellipse, and if it goes the other way, or None if it can't be one."""
         shape = parts.straight(shape)
         single = isinstance(shape, Arc)
+        if not single and shape.angle:
+            return None
         radii = [_whole(self.long(radius)) for radius in ((shape.radius,) if single else shape.radii)]
         middle = self.place(shape.centre)
         if not _is_near([middle]) or max(radii) > LARGEST or min(radii) < 1:
@@ -581,8 +596,8 @@ class _Pencil:
                     self.new.note("An area has a thin line round it, as it can't be without one")
                 for edge, points in zip(shape.boundaries, edges, strict=False):
                     # Lines that meet leave no gap for the fill to get out, and an arc might.
-                    if len(shape.boundaries) == 1 and not isinstance(edge, list) and _is_solid(edge):
-                        self.line(replace(edge, pen=thin) if not isinstance(edge, Outline) else Line(edge, thin))
+                    if len(shape.boundaries) == 1 and not isinstance(edge, (list, Outline)) and _is_solid(edge):
+                        self.line(replace(edge, pen=thin))
                     else:
                         self.run([*points, points[0]], (0, 0), (1, 1))
             if area:
@@ -622,10 +637,23 @@ class _Pencil:
         return found
 
     def widest(self, rows):
-        """The middle of the longest run of dots in some rows."""
-        found = ((end - start, start, y) for y, row in rows.items() for start, end in letters.runs(row))
+        """The best place to start a fill in some rows of dots, which is in the longest run of them.
+
+        If it can, it stays away from the edges, as those can be a dot further on in another size or in a copy of a
+        symbol. In a symbol there has to be room for that.
+        """
+        inner = rows
+        for _ in range(SAFE):
+            inner = {
+                y: left
+                for y, row in inner.items()
+                if (left := row & row << 1 & row >> 1 & inner.get(y - 1, 0) & inner.get(y + 1, 0))
+            }
+        if not inner and self.sight.screen.endless:
+            return None
+        found = ((end - start, start, y) for y, row in (inner or rows).items() for start, end in letters.runs(row))
         long, start, y = max(found, default=(0, 0, 0))
-        return long and (self.sight.screen.left + start + long // 2, y)
+        return (self.sight.screen.left + start + long // 2, y) if long else None
 
     def fill(self, area, number):
         """Flood all the white places in an area."""
@@ -635,7 +663,10 @@ class _Pencil:
         dots = tables.dots_of(number) or bytes([255] * 8)
         most = FEW_FLOODS if number == tables.SOLID else MOST_FLOODS
         while white and len(records) < most:
-            x, y = self.widest(white)
+            start = self.widest(white)
+            if not start:
+                break
+            x, y = start
             before = list(screen.rows)
             found = screen.flood(x, y, dots)
             if self.is_in(found, area):
@@ -650,13 +681,14 @@ class _Pencil:
             return
         if number != tables.SOLID:
             self.records += records
-            self.new.note("A pattern is missing in some small parts of an area, as there are too many of them")
+            if SMALL * sum(map(int.bit_count, white.values())) > sum(map(int.bit_count, area.rows)):
+                self.new.note("A pattern is missing in some small parts of an area, as there are too many of them")
             return
         screen.rows = kept
-        for y, row in self.white(area).items():
+        for y, row in _rows(area):
             for start, end in letters.runs(row):
                 level = y * DOT + DOT // 2
-                ends = (screen.left + start) * DOT + DOT // 2, level, (screen.left + end - 1) * DOT + DOT // 2, level
+                ends = (area.left + start) * DOT + DOT // 2, level, (area.left + end - 1) * DOT + DOT // 2, level
                 self.add(Record(raw.LINE, (*ends, 0, 0, 1, 1)))
 
     # Texts and copies.
