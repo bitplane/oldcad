@@ -1,0 +1,305 @@
+"""The shapes in a drawing, and how they look.
+
+These are plain descriptions, with curves kept as curves. A point is (x, y), or (x, y, z)
+when the file gives it a height, with y going up and z towards you. Places and sizes are
+real ones, in the drawing's unit, however small they are on paper. The few that belong to
+the paper say so, and are in millimetres. Angles are in radians, anticlockwise from the
+x axis.
+"""
+
+import math
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Colour:
+    """The program's own number for a colour, or its red, green and blue, or both."""
+
+    number: int | None = None
+    rgb: tuple | None = None
+    by: str = ""  # "layer" or "symbol" if it depends on where the shape is
+
+
+BY_LAYER = Colour(by="layer")
+BY_SYMBOL = Colour(by="symbol")  # the colour of the reference that puts it in the drawing
+
+
+@dataclass
+class Pen:
+    """How a line looks. It has either a weight or a width."""
+
+    weight: float = 1  # in dots, which are the same size whatever the scale is
+    dots: tuple = ()  # lengths of dashes and gaps, in dots
+    width: float = 0
+    dashes: tuple = ()  # lengths of dashes and gaps
+    on_paper: bool = False  # the width and dashes are in millimetres on the paper
+    filled: bool = True  # or just the outline of a wide line
+    colour: Colour = BY_LAYER
+    name: str = ""  # of a style that isn't in the file
+
+
+@dataclass
+class Fill:
+    colour: Colour = BY_LAYER
+    pattern: str = ""  # the name of one that isn't in the file
+    shade: str = ""  # "half-tone" or "shadow", which let some of what's behind show through
+    cover: float = 1  # how much of the area gets the colour
+    back: Colour | None = None  # what goes on the rest of it, if it isn't see-through
+    lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
+
+
+@dataclass(frozen=True)
+class Place:
+    """Where something goes, which way it faces and what size it is.
+
+    A point goes to `origin`, plus its x, y and z along each of the three axes.
+    """
+
+    origin: tuple = (0, 0, 0)
+    x: tuple = (1, 0, 0)
+    y: tuple = (0, 1, 0)
+    z: tuple = (0, 0, 1)
+
+    @classmethod
+    def at(cls, position, scale=(1, 1), angle=0, mirrored=False):
+        """A place on the flat. Something mirrored is put upside down, before it's turned."""
+        cos, sin = math.cos(angle), math.sin(angle)
+        across, up = scale
+        up = -up if mirrored else up
+        origin = (*position, 0) if len(position) == 2 else tuple(position)
+        return cls(origin, (cos * across, sin * across, 0), (-sin * up, cos * up, 0))
+
+    @property
+    def level(self):
+        """Whether what's flat stays level, though it may be higher up."""
+        return not (self.x[2] or self.y[2])
+
+    @property
+    def flat(self):
+        """Whether what's flat stays where it is on the paper."""
+        return self.level and not self.origin[2]
+
+    @property
+    def angle(self):
+        return math.atan2(self.x[1], self.x[0])
+
+    @property
+    def scale(self):
+        """How much wider and taller things on the flat get."""
+        return math.hypot(*self.x), math.hypot(*self.y)
+
+    @property
+    def mirrored(self):
+        return self.x[0] * self.y[1] - self.x[1] * self.y[0] < 0
+
+    @property
+    def square(self):
+        """Whether what was upright on the flat still is, so it's only been moved, turned, stretched or mirrored."""
+        slope = sum(a * b for a, b in zip(self.x, self.y, strict=True))
+        return abs(slope) <= 1e-9 * math.prod(self.scale)
+
+    @property
+    def even(self):
+        """Whether circles stay round."""
+        across, up = self.scale
+        return self.square and math.isclose(across, up, rel_tol=1e-9)
+
+    def point(self, point):
+        """Where a point goes. It only gets a height if it had one, or if the place isn't flat."""
+        x, y, z = point if len(point) == 3 else (*point, 0)
+        moved = tuple(
+            origin + x * a + y * b + z * c for origin, a, b, c in zip(self.origin, self.x, self.y, self.z, strict=True)
+        )
+        return moved[:2] if len(point) == 2 and self.flat else moved
+
+    def direction(self, point):
+        """Which way and how far something points, wherever it is."""
+        x, y, z = point if len(point) == 3 else (*point, 0)
+        return tuple(x * a + y * b + z * c for a, b, c in zip(self.x, self.y, self.z, strict=True))
+
+    def inside(self, outer):
+        """This place, when it's in something that has a place of its own."""
+        origin = outer.point(self.origin)
+        return Place(origin, *(outer.direction(axis) for axis in (self.x, self.y, self.z)))
+
+
+@dataclass
+class Shape:
+    layer: int | None = field(default=None, kw_only=True)  # if it's not the object's own
+
+
+@dataclass
+class Line(Shape):
+    points: list
+    pen: Pen
+    closed: bool = False
+    hidden: list = field(default_factory=list)  # pairs of points on it, with a gap between each two
+    ends: tuple = ("", "")  # what's on each end, such as "arrow"
+
+
+@dataclass
+class Lines(Shape):
+    """Several lines with the same pen."""
+
+    lines: list
+    pen: Pen
+
+
+@dataclass
+class Arc(Shape):
+    """Part of a circle. It's clockwise if the end is less than the start."""
+
+    centre: tuple
+    radius: float
+    start: float
+    end: float
+    pen: Pen
+
+
+@dataclass
+class Ellipse(Shape):
+    centre: tuple
+    radii: tuple
+    angle: float
+    start: float
+    end: float
+    pen: Pen
+
+
+@dataclass
+class Spline(Shape):
+    """A curve through every point, mixed from the circles through each three of them."""
+
+    points: list
+    pen: Pen
+    closed: bool = False
+
+
+@dataclass
+class Bezier(Shape):
+    """Bézier curves that follow on from each other, each starting at the last point of the one before."""
+
+    points: list
+    pen: Pen
+    degree: int = 3
+
+
+@dataclass
+class BSpline(Shape):
+    """A curve that's pulled towards its points."""
+
+    points: list
+    pen: Pen
+    degree: int = 3
+    knots: tuple = ()  # one more than the points and the degree together. Without any, they're evenly spaced
+    weights: tuple = ()  # one for each point, if some pull harder
+
+
+@dataclass
+class Conic(Shape):
+    """Part of an ellipse, parabola or hyperbola, that leaves for a corner and arrives from it."""
+
+    start: tuple
+    corner: tuple
+    end: tuple
+    weight: float  # less than 1 is an ellipse, 1 a parabola and more a hyperbola
+    pen: Pen
+
+
+@dataclass
+class Outline(Shape):
+    """Lines and curves joined end to end. Their own pens don't count."""
+
+    parts: list
+    pen: Pen
+    closed: bool = False
+
+
+@dataclass
+class Area(Shape):
+    """A filled area. Each boundary is a list of points, or one of the shapes above."""
+
+    boundaries: list
+    fill: Fill
+    pen: Pen | None = None  # for its outline
+    rule: str = "overlaps"  # are holes. Or "windings", or "first" if all the others are holes in the first
+    open: bool = False  # the pen leaves out the line that closes each boundary
+
+
+@dataclass
+class Hatch(Shape):
+    """Parallel lines across an area."""
+
+    boundaries: list
+    spacing: float
+    angle: float
+    pen: Pen
+
+
+@dataclass
+class Text(Shape):
+    position: tuple  # of the left, middle or right of the first line, at the bottom of its capitals
+    text: str
+    font: str
+    height: float  # of a capital
+    width: float  # of a letter
+    angle: float = 0
+    slant: float = 0
+    align: str = "left"
+    letter_spacing: float = 0  # in widths
+    line_spacing: float = 1  # in heights
+    proportional: bool = True
+    mirrored: bool = False  # upside down, over its first baseline, before it's turned
+    pen: Pen = field(default_factory=Pen)
+    on_paper: bool = False  # the height and width are in millimetres on the paper
+    along: Shape | None = None  # a curve for it to follow, from its start, and not a straight line
+
+
+@dataclass
+class Cell:
+    value: object = None  # a number or some text, as the program last worked it out
+    formula: str = ""
+    problem: str = ""  # why there's no value
+
+
+@dataclass
+class Table(Shape):
+    """Rows of cells, from the top left."""
+
+    position: tuple  # of the top left corner
+    widths: list  # of its columns
+    heights: list  # of its rows
+    cells: dict  # by row and column, from 0
+    pen: Pen
+    text_height: float = 0
+
+
+@dataclass
+class Reference(Shape):
+    """A copy of a symbol or an object, which stays where it is in the tree. A symbol may not be in the file."""
+
+    name: str
+    place: Place = Place()
+    target: int | None = None  # the number of the object, if it's in the file
+    colour: Colour = BY_LAYER  # for the shapes that take it from here
+
+
+@dataclass
+class Marker(Shape):
+    """A sign for a place, which shows on the screen at one size and isn't printed."""
+
+    kind: str
+    points: list
+
+
+@dataclass
+class Dimension(Shape):
+    """A measurement. How it's written is up to the program."""
+
+    kind: str
+    points: list
+    radius: float = 0  # which only means something if it measures a circle
+    text: str = ""  # to use in place of the measurement
+    pen: Pen = field(default_factory=Pen)
+    style: object = None  # the program's own settings
+    text_style: object = None

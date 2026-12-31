@@ -7,7 +7,19 @@ from oldcad.errors import FormatError
 
 FORMATS = (xcad,)
 
-__all__ = ["FORMATS", "FormatError", "read"]
+__all__ = ["FORMATS", "FormatError", "identify", "read"]
+
+
+def _load(source):
+    if isinstance(source, (bytes, bytearray, memoryview)):
+        return bytes(source)
+    return source.read() if hasattr(source, "read") else Path(source).read_bytes()
+
+
+def identify(source):
+    """The modules for the formats that a file could be in, going by what's in it. There's hardly ever more than one."""
+    data = _load(source)
+    return [reader for reader in FORMATS if reader.accepts(data)]
 
 
 def read(source, tolerant=False):
@@ -15,11 +27,11 @@ def read(source, tolerant=False):
 
     A damaged file raises FormatError. A tolerant read gives what's there before the damage.
     """
-    if isinstance(source, (bytes, bytearray, memoryview)):
-        data = bytes(source)
-    else:
-        data = source.read() if hasattr(source, "read") else Path(source).read_bytes()
-    for reader in FORMATS:
-        if reader.accepts(data):
+    data = _load(source)
+    problem = FormatError("Not a drawing from any program that oldcad reads")
+    for reader in identify(data):
+        try:
             return reader.read(data, tolerant)
-    raise FormatError("Not a drawing from any program that oldcad reads")
+        except FormatError as error:
+            problem = error
+    raise problem

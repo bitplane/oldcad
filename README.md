@@ -16,8 +16,11 @@ for item in drawing.objects:
 ```
 
 Curves stay as curves, text stays as text, and everything has its real coordinates,
-in the units that it was drawn in. The shapes are described in `oldcad.drawing`, and
-`item.source` has X-CAD's own version of an object, for anything that they leave out.
+in the units that it was drawn in. The shapes are described in `oldcad.shapes`, and the
+ones with some depth in `oldcad.solids`. The tree of objects that they're in is described
+in `oldcad.drawing`, and `drawing.walk()` follows it and gives every shape that there is
+to see, with the copies of symbols where they belong. `item.source` has the program's own
+version of an object, for anything that they leave out.
 
 X-CAD also keeps the lines that it drew for each object, which are in `item.drawn`.
 That's how text and symbols look right without X-CAD's fonts and symbol files. Use
@@ -41,9 +44,14 @@ with Image.open("plan.xdr") as image:
 
 Leave out `load()` to draw at 72 DPI, or use `load(dpi=300)`. Sheets can be anything
 from a few millimetres to a few miles, so ones that would be tiny or huge at 72 DPI
-open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing`.
+open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing`, and
+`image.info["missing"]` lists what isn't in the file, such as fonts and symbols, which have
+something plain in their place.
 
-It looks like X-CAD 2000 on the screen, without the marks that it doesn't print:
+There's a command too. `oldcad plan.xdr plan.png` draws a file, `oldcad --info plan.xdr`
+says what it is, and `oldcad --help` has its exit codes for use in a script.
+
+X-CAD's drawings look like they do in X-CAD 2000, without the marks that it doesn't print:
 
 - Every layer is shown, as X-CAD shows them all again when it opens a drawing.
   `drawing.layers[1].was_visible` says if one was showing when it was saved.

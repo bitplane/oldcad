@@ -1,11 +1,30 @@
-"""Turns what X-CAD keeps into the general shapes in `oldcad.drawing`."""
+"""Turns what X-CAD keeps into a general drawing."""
 
 import math
 
-from oldcad import drawing, geometry
+from oldcad import curves, drawing, geometry
+from oldcad.shapes import (
+    BY_LAYER,
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Hatch,
+    Line,
+    Lines,
+    Marker,
+    Pen,
+    Place,
+    Reference,
+    Spline,
+    Text,
+)
 from oldcad.xcad import document as xcad
 
 UNITS = ("mm", "cm", "m", "km", "in", "ft", "mi")
+UNITS_IN_MM = tuple(drawing.UNITS[unit] for unit in UNITS)
 # X-CAD 2000's own colours, for a file without any.
 PALETTE = ((0, 0, 0), (255, 255, 255), (170, 0, 0), (0, 136, 238), (153, 153, 170), (238, 0, 238), (238, 136, 136))
 PALETTE += ((0, 136, 0),)
@@ -35,6 +54,8 @@ def convert(document):
         paper=palette[1 if document.revision >= LIGHT_PAPER else 0],
         layers=_layers(document, palette),
         layer_lists={choice.name: choice.layers for choice in lists},
+        unit=next(iter(views.values())).unit,
+        sheet=_sheet(document.sheet),
         views=views,
         objects=[
             maker.object(entity) for entity in document.entities if entity.index >= 34 and entity.kind > xcad.ATTRIBUTE
@@ -45,12 +66,20 @@ def convert(document):
     )
 
 
+def _colour(palette, number):
+    return Colour(number & 7, palette[number & 7])
+
+
+def _sheet(sheet):
+    return drawing.Sheet(sheet.name, (sheet.width, sheet.height), UNITS[sheet.units])
+
+
 def _layers(document, palette):
     # A layer's colour has a high bit to say if it was showing. X-CAD shows them all again.
     colours = (document.setting(4) or b"").ljust(256, b"\x80")
     names = {block.value.layer: block.value.name for block in document.settings if (block.kind, block.sub) == (2, 1)}
     return {
-        number: drawing.Layer(number, palette[colour & 7], names.get(number, ""), was_visible=bool(colour & 128))
+        number: drawing.Layer(number, _colour(palette, colour), names.get(number, ""), was_visible=bool(colour & 128))
         for number, colour in enumerate(colours[:256])
     }
 
@@ -65,7 +94,7 @@ def _view(entity, viewport, sheet):
         name=viewport.name,
         size=(viewport.width, viewport.height),
         unit=UNITS[viewport.units],
-        zoom=viewport.scale / sheet.scale,
+        scale=UNITS_IN_MM[viewport.units] * sheet.scale / (viewport.scale * UNITS_IN_MM[sheet.units]),
         origin=(viewport.x_origin, viewport.y_origin),
         corner=(viewport.sheet_x, viewport.sheet_y),
         ratio=entity.one(18) or 1.0,
@@ -89,7 +118,7 @@ def _dots(style):
 
 
 def _hard_pen(weight, style):
-    return drawing.Pen(weight=max(1, weight), dots=_dots(style))
+    return Pen(weight=max(1, weight), dots=_dots(style))
 
 
 def _parameter(angle, major, minor):
@@ -106,7 +135,7 @@ class _Maker:
         self.names = names
 
     def object(self, entity):
-        shapes = _shapes(entity, self.pen(entity), self.fill(entity))
+        shapes = _shapes(entity, self.pen(entity), *self.fill(entity))
         viewport = self.viewports.get(entity.viewport, (None, None))[1]
         drawn = None
         if self.has_strokes:
@@ -139,27 +168,28 @@ class _Maker:
         if isinstance(font, xcad.HardFont):
             return _hard_pen(font.weight, font.style)
         if isinstance(font, xcad.NamedFont):
-            return drawing.Pen(name=font.name)
+            return Pen(name=font.name)
         if isinstance(font, xcad.SoftFont):
             pen = _hard_pen(font.weight, font.style)
             pen.width = font.width if font.flags & 1 else 0
             pen.dashes = tuple(abs(dash) for dash in font.dashes)
             pen.filled = bool(font.flags & 32)
-            pen.colour = self.palette[font.colour & 7] if font.flags & 64 else None
+            pen.colour = _colour(self.palette, font.colour) if font.flags & 64 else BY_LAYER
             pen.name = font.name
             return pen
-        return drawing.Pen()
+        return Pen()
 
     def fill(self, entity):
+        """How an area is filled, and the pen for its outline."""
         font = entity.one(4)
         if not isinstance(font, xcad.PolygonFont):
-            return drawing.Fill()
-        return drawing.Fill(
-            colour=self.palette[font.colour & 7] if font.flags & 64 else None,
-            outlined=bool(font.flags & 128),
+            return Fill(), None
+        fill = Fill(
+            colour=_colour(self.palette, font.colour) if font.flags & 64 else BY_LAYER,
             pattern=font.pattern if font.type & 8 else "",
             shade="shadow" if font.type & 32 else "half-tone" if font.flags & 8 else "",
         )
+        return fill, Pen() if font.flags & 128 else None
 
     def drawn(self, entity, strokes, viewport):
         """What X-CAD drew, in the viewport's own units."""
@@ -172,23 +202,22 @@ class _Maker:
         ]
         style = strokes.style
         if strokes.kind == xcad.VECTORS:
-            shape = drawing.Lines(lists, _hard_pen(style >> 8, style & 255))
+            shape = Lines(lists, _hard_pen(style >> 8, style & 255))
         elif strokes.kind == xcad.MARK:
-            shape = drawing.Marker(MARKS.get(style, "dot"), lists[0])
+            shape = Marker(MARKS.get(style, "dot"), lists[0])
         else:
-            fill = drawing.Fill(
-                colour=self.palette[style & 7] if style & 16 else None,
-                outlined=bool(style & 32),
+            fill = Fill(
+                colour=_colour(self.palette, style) if style & 16 else BY_LAYER,
                 pattern=strokes.pattern,
                 shade="shadow" if style & 512 else "half-tone" if style & 256 else "",
             )
-            shape = drawing.Area(lists, fill)
+            shape = Area(lists, fill, Pen() if style & 32 else None)
         if strokes.layer_offset:
             shape.layer = (entity.layer + strokes.layer_offset) % 256
         return shape
 
 
-def _shapes(entity, pen, fill):
+def _shapes(entity, pen, fill, outline):
     """What an entity is, from its coordinates. This is empty if any of them are missing."""
     kind = entity.kind
     boundaries = [points for points in entity.all(3) if points]
@@ -198,8 +227,13 @@ def _shapes(entity, pen, fill):
             return []
         name = DIMENSIONS[details.type] if details.type < len(DIMENSIONS) else "unknown"
         return [
-            drawing.Dimension(
-                name, details.points, details.radius, entity.one(12) or "", entity.one(17), entity.one(11)
+            Dimension(
+                name,
+                details.points,
+                details.radius,
+                entity.one(12) or "",
+                style=entity.one(17),
+                text_style=entity.one(11),
             )
         ]
     if not boundaries:
@@ -207,24 +241,22 @@ def _shapes(entity, pen, fill):
     points = boundaries[0]
     if kind in (xcad.LINE, xcad.STRING, xcad.NETLINE):
         ends = [tuple(end) for end in entity.one(20) or []]
-        return [
-            drawing.Line(points, pen, points[0] == points[-1] and len(points) > 2, list(zip(ends[::2], ends[1::2])))
-        ]
+        return [Line(points, pen, points[0] == points[-1] and len(points) > 2, list(zip(ends[::2], ends[1::2])))]
     if kind == xcad.ARC and (size := entity.one(5)):
-        return [drawing.Arc(points[0], size.radius, size.start, size.end, pen)]
+        return [Arc(points[0], size.radius, size.start, size.end, pen)]
     if kind == xcad.ELLIPSE and (size := entity.one(6)):
         start, end = (_parameter(angle, size.major, size.minor) for angle in (size.start, size.end))
-        return [drawing.Ellipse(points[0], (size.major, size.minor), size.angle, start, end, pen)]
+        return [Ellipse(points[0], (size.major, size.minor), size.angle, start, end, pen)]
     if kind == xcad.SPLINE:
         closed = any(block.kind == 3 and block.sub == 4 for block in entity.blocks)
-        return [drawing.Spline(points, pen, closed)]
+        return [Spline(points, pen, closed)]
     if kind == xcad.POLYGON:
-        return [drawing.Area(boundaries, fill)]
+        return [Area(boundaries, fill, outline)]
     if kind == xcad.HATCH and (lines := entity.one(8)):
-        return [drawing.Hatch(boundaries, lines.spacing, lines.angle, pen)]
+        return [Hatch(boundaries, lines.spacing, lines.angle, pen)]
     if kind == xcad.TEXT and (style := entity.one(11)):
         return [
-            drawing.Text(
+            Text(
                 position=points[0],
                 text=entity.one(12) or "",
                 font=style.font,
@@ -242,9 +274,9 @@ def _shapes(entity, pen, fill):
         ]
     if kind == xcad.SYMBOL and (place := entity.one(16)):
         scale = place.x_scale, place.y_scale
-        return [drawing.Reference(entity.one(12) or "", points[0], scale, place.angle, bool(place.flags & 1))]
+        return [Reference(entity.one(12) or "", Place.at(points[0], scale, place.angle, bool(place.flags & 1)))]
     if kind in (xcad.POINT, xcad.TEXT_NODE, xcad.TERMINAL):
-        return [drawing.Marker(xcad.KINDS[kind], points)]
+        return [Marker(xcad.KINDS[kind], points)]
     return []
 
 
@@ -253,25 +285,19 @@ def _same(shapes, drawn, tolerance):
     if len(shapes) != 1 or len(drawn) != 1 or drawn[0].layer is not None:
         return False
     shape, strokes = shapes[0], drawn[0]
-    if isinstance(shape, drawing.Area) and isinstance(strokes, drawing.Area):
-        return shape.fill == strokes.fill and _match(shape.boundaries, strokes.boundaries, tolerance)
-    if not isinstance(strokes, drawing.Lines) or len(strokes.lines) != 1:
+    if isinstance(shape, Area) and isinstance(strokes, Area):
+        same = shape.fill == strokes.fill and shape.pen == strokes.pen
+        return same and _match(shape.boundaries, strokes.boundaries, tolerance)
+    if not isinstance(strokes, Lines) or len(strokes.lines) != 1:
         return False
     if getattr(shape, "pen", None) != strokes.pen:
         return False
     line = strokes.lines[0]
-    if isinstance(shape, drawing.Line):
+    if isinstance(shape, Line):
         return not shape.hidden and _match([shape.points], [line], tolerance)
-    if isinstance(shape, drawing.Spline):
-        curve = geometry.flatten_spline(shape.points, shape.closed, tolerance)
-    elif isinstance(shape, drawing.Arc):
-        radii = shape.radius, shape.radius
-        curve = geometry.flatten_ellipse(shape.centre, radii, 0, shape.start, shape.end, tolerance)
-    elif isinstance(shape, drawing.Ellipse):
-        curve = geometry.flatten_ellipse(shape.centre, shape.radii, shape.angle, shape.start, shape.end, tolerance)
-    else:
+    if not isinstance(shape, (Arc, Ellipse, Spline)):
         return False
-    return geometry.follows(line, curve, 2 * tolerance)
+    return geometry.follows(line, curves.flatten(shape, tolerance), 2 * tolerance)
 
 
 def _match(ours, theirs, tolerance):

@@ -1,0 +1,592 @@
+"""Draws any drawing as a picture, with Pillow."""
+
+import itertools
+import math
+from dataclasses import dataclass, replace
+
+from PIL import Image, ImageChops, ImageDraw, ImageFont
+
+from oldcad import curves, geometry, parts
+from oldcad import shapes as kinds
+from oldcad.drawing import UNITS
+from oldcad.hiding import Piece, back_to_front
+from oldcad.solids import SOLIDS, Extrusion, mesh
+
+DEFAULT_DPI = 72
+SMALLEST, LARGEST = 640, 2048  # the longest side of a picture, unless it's given a size
+THINNEST = 20  # times longer that one side can be than the other, if there's no sheet
+EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
+BORDER = 0.03  # to leave round a drawing without a sheet
+STRAY = 50  # times bigger that something far away has to make the picture, to be left out of it
+SUPERSAMPLE = 4
+BAND_PIXELS = 1 << 23  # supersampled pixels to hold at once
+MARGIN = 1 << 14  # how far outside the picture Pillow can be asked to draw
+FLATNESS = 0.5  # how far a curve can be from where it should be, in supersampled pixels
+MOST_POINTS = 5000000  # in a picture
+MOST_DASHES = 200000  # in one object: only a damaged file needs more
+MOST_LETTERS = 1000  # in a line of text
+FURTHEST = 1e30  # that anything can be from the middle
+STAND_IN_SIZE = 100
+STAND_IN_WIDTH = 1.7  # how much Pillow's letters are stretched to be as wide as X-CAD's usually are
+SYMBOL_DOTS = 5  # half the size of the cross for a symbol that isn't in the file
+LIGHT = (-0.35, 0.45, 0.82)  # which way it is to the light, from things that face you
+
+
+@dataclass
+class Frame:
+    """What to show, and how."""
+
+    box: tuple  # the left, bottom, right and top of it on paper, in millimetres
+    turn: kinds.Place | None = None  # how to turn a solid, if it's the same for all of it
+    solid: bool = False  # it has depth, so nearer things hide what's behind them
+    strays: int = 0  # shapes that are too far away to show
+
+    @property
+    def millimetres(self):
+        left, bottom, right, top = self.box
+        return right - left, top - bottom
+
+
+def three_quarter():
+    """From the front, to the right and above."""
+    round_, down = math.radians(-35), math.radians(60)
+    cos, sin, across, up = math.cos(round_), math.sin(round_), math.cos(down), math.sin(down)
+    return kinds.Place(
+        x=(cos, sin * across, -sin * up),
+        y=(-sin, cos * across, -cos * up),
+        z=(0, up, across),
+    )
+
+
+def frame(drawing):
+    """A good way to show a drawing: its sheet if it has one, or everything in it."""
+    seen = list(drawing.walk())
+    solid = any(map(_has_depth, seen))
+    turn = _way_to_face(drawing, seen) if solid else None
+    if drawing.sheet and not solid:
+        return Frame((0, 0, *drawing.millimetres))
+    lens = _Lens(drawing, Frame(EMPTY, turn, solid), (1, 1), 0)
+    boxes = []
+    for found in seen:
+        with_text = [lens.box(shape, found) for shape in _whole(found, lens)]
+        boxes += [box for box in with_text if box]
+    if not boxes:
+        return Frame(EMPTY, turn, solid)
+    box, strays = _without_strays(boxes)
+    (left, bottom, right, top) = box
+    longest = max(right - left, top - bottom) or 1
+    # Something that's nearly a line still needs a picture.
+    wide, high = (max(length, longest / THINNEST) for length in (right - left, top - bottom))
+    x, y = (left + right) / 2, (bottom + top) / 2
+    wide, high = wide / 2 + longest * BORDER, high / 2 + longest * BORDER
+    return Frame((x - wide, y - high, x + wide, y + high), turn, solid, strays)
+
+
+def _has_depth(found):
+    if isinstance(found.shape, SOLIDS):
+        return True
+    if found.place and not found.place.flat:
+        return True
+    return any(len(point) == 3 and point[2] for point in _corners(found.shape))
+
+
+def _corners(shape):
+    """Some of the points of a flat shape, which show if it has any depth."""
+    for name in ("points", "lines", "boundaries", "parts"):
+        for point in getattr(shape, name, ()):
+            if isinstance(point, kinds.Shape):
+                yield from _corners(point)
+            elif isinstance(point, list):
+                yield from point
+            else:
+                yield point
+    for name in ("centre", "position", "start", "corner"):
+        if isinstance(point := getattr(shape, name, None), tuple):
+            yield point
+
+
+def _way_to_face(drawing, seen):
+    if any(view.turn for view in drawing.views.values()):
+        return None  # the file knows, and it can be different for each view
+    solids = [found for found in seen if isinstance(found.shape, SOLIDS)]
+    if any(found.object.trade for found in seen):
+        return kinds.Place()
+    upright = [isinstance(found.shape, Extrusion) and not any(found.shape.push[:2]) for found in solids]
+    if solids and all(upright) and len(solids) < len(seen):
+        return kinds.Place()  # flat things with heights are for reading as a plan
+    return three_quarter()
+
+
+def _without_strays(boxes):
+    """A box around the others, without any few that would make it far too big."""
+    middles = [((left + right) / 2, (bottom + top) / 2) for left, bottom, right, top in boxes]
+    middle = [sorted(values)[len(values) // 2] for values in zip(*middles, strict=True)]
+    boxes = sorted(boxes, key=lambda box: max(abs(box[0] - middle[0]), abs(box[1] - middle[1])))
+    around = [boxes[0]]
+    for box in boxes[1:]:
+        last = around[-1]
+        around.append((*map(min, last[:2], box[:2]), *map(max, last[2:], box[2:])))
+    most = max(1, len(boxes) // STRAY) if len(boxes) > 2 else 0
+    for strays in range(most, 0, -1):
+        kept, more = around[-strays - 1], around[-strays]
+        size, bigger = (max(box[2] - box[0], box[3] - box[1]) for box in (kept, more))
+        if size > 0 and bigger > size * STRAY:
+            return kept, strays
+    return around[-1], 0
+
+
+def size_at(millimetres, dpi):
+    return tuple(max(1, math.ceil(length * density / 25.4)) for length, density in zip(millimetres, dpi, strict=True))
+
+
+def usual_dpi(millimetres):
+    """72, unless the picture would be tiny or huge."""
+    longest = max(millimetres) / 25.4
+    return min(max(DEFAULT_DPI, SMALLEST / longest), LARGEST / longest)
+
+
+def draw(drawing, size=None, dpi=None):
+    """A picture of a drawing, which fits in a size in pixels if it's given one, and notes on what it lacks."""
+    view = frame(drawing)
+    lengths = view.millimetres
+    dpi = dpi or (min(pixels * 25.4 / length for pixels, length in zip(size, lengths, strict=True)) if size else None)
+    dpi = dpi or usual_dpi(lengths)
+    size = size_at(lengths, (dpi, dpi))
+    Image._decompression_bomb_check(size)
+    return render(drawing, size, (dpi / 25.4,) * 2, 25.4 / usual_dpi(lengths), view), missing_parts(drawing, view)
+
+
+def missing_parts(drawing, view=None):
+    """What can't be drawn, or only roughly, because the file doesn't have it."""
+    missing = set()
+    for found in drawing.walk():
+        shape = found.shape
+        pen = getattr(shape, "pen", None)
+        if isinstance(shape, kinds.Text):
+            missing.add(f"font {shape.font}".strip())
+        elif isinstance(shape, kinds.Reference):
+            missing.add(f"symbol {shape.name}")
+        elif isinstance(shape, kinds.Dimension):
+            missing.add("dimensions")
+        elif isinstance(shape, kinds.Area) and shape.fill.pattern:
+            missing.add(f"pattern {shape.fill.pattern}")
+        elif isinstance(shape, curves.STROKES) and pen.name:
+            missing.add(f"line style {pen.name}")
+    if view and view.strays:
+        missing.add(f"{view.strays} shapes far away from the others")
+    return sorted(missing)
+
+
+def render(drawing, size, scale, dot, view=None):
+    """Draw everything, given how many pixels to a millimetre there are and how many millimetres to a dot."""
+    view = view or frame(drawing)
+    pixels = tuple(length * SUPERSAMPLE for length in size)
+    lens = _Lens(drawing, view, tuple(length * SUPERSAMPLE for length in scale), pixels[1], dot)
+    paints = lens.paints()
+    image = Image.new("RGB", size)
+    rows = max(1, BAND_PIXELS // (pixels[0] * SUPERSAMPLE))
+    for top in range(0, size[1], rows):
+        height = min(rows, size[1] - top)
+        band = _Band(pixels[0], height * SUPERSAMPLE, top * SUPERSAMPLE, drawing.paper)
+        for paint in paints:
+            band.paint(*paint)
+        image.paste(band.image.reduce(SUPERSAMPLE), (0, top))
+    return image
+
+
+def _whole(found, lens):
+    """A shape where it's seen, in simpler parts if it has to be."""
+    shape = found.shape
+    if found.place:
+        size = max(found.place.scale) or 1
+        shape = curves.moved(shape, found.place, lens.flat(found) * min(1, size))
+    if isinstance(shape, kinds.Table):
+        return parts.table(shape)
+    if isinstance(shape, kinds.Text) and shape.along:
+        return parts.text_along(shape, lens.flat(found))
+    if isinstance(shape, kinds.Dimension):
+        return parts.dimension(shape, 2.5 * lens.millimetre(found))
+    return [shape]
+
+
+class _Lens:
+    """Works out where the shapes go, in supersampled pixels."""
+
+    def __init__(self, drawing, view, scale, bottom, dot=1):
+        self.drawing = drawing
+        self.view = view
+        self.scale = scale
+        self.bottom = bottom
+        self.dot = dot * min(scale)
+        self.sheet_unit = UNITS[drawing.sheet.unit] if drawing.sheet else 1
+        self.points = 0
+
+    def zoom(self, found):
+        """How many of the sheet's units there are to each of the shape's own."""
+        view = self.drawing.views.get(found.view)
+        unit = UNITS.get(view and view.unit or self.drawing.unit, 1)
+        layer = self.drawing.layers.get(found.layer)
+        scale = found.scale or layer and layer.scale or view and view.scale or 1
+        return unit / (scale * self.sheet_unit)
+
+    def pixels(self, found):
+        """How many pixels there are to each of the shape's units."""
+        return self.zoom(found) * self.sheet_unit * min(self.scale)
+
+    def flat(self, found):
+        return FLATNESS / self.pixels(found)
+
+    def millimetre(self, found):
+        """How long one on the paper is, in the shape's units."""
+        return min(self.scale) / self.pixels(found)
+
+    def turn(self, found):
+        view = self.drawing.views.get(found.view)
+        return view and view.turn or self.view.turn
+
+    def place(self, found):
+        """A function that says where a point goes."""
+        view, zoom = self.drawing.views.get(found.view), self.zoom(found)
+        origin, corner = (view.origin, view.corner) if view else ((0, 0), (0, 0))
+        scale = tuple(length * self.sheet_unit for length in self.scale)
+        left, low = self.view.box[:2]
+        left, bottom = left * self.scale[0], self.bottom + low * self.scale[1]
+        turn = self.turn(found) if self.view.solid else None
+
+        def go(point):
+            if turn:
+                point = turn.point(point)
+            x, y = (
+                ((place + start) * zoom + edge) * size for place, start, edge, size in zip(point, origin, corner, scale)
+            )
+            return x - left, bottom - y
+
+        return go
+
+    def edges(self, found):
+        """The left, top, right and bottom of the view that a shape is in."""
+        view = self.drawing.views.get(found.view)
+        if view is None or view.size is None:
+            return 0, 0, math.inf, math.inf
+        zoom = self.zoom(found)
+        (left, low), (width, height) = view.corner, view.size
+        across, up = (length * self.sheet_unit for length in self.scale)
+        x, y = self.view.box[0] * self.scale[0], self.bottom + self.view.box[1] * self.scale[1]
+        right, high = left + width * zoom, low + height * zoom
+        return left * across - x, y - high * up, right * across - x, y - low * up
+
+    def box(self, shape, found):
+        """The left, bottom, right and top of a shape on paper, in millimetres."""
+        go = self.place(found)
+        points = []
+        if isinstance(shape, SOLIDS):
+            points = [go(point) for point in mesh(shape, self.flat(found) * 100).points]
+        elif isinstance(shape, kinds.Area):
+            points = [go(point) for boundary in curves.boundaries(shape, self.flat(found)) for point in boundary]
+        elif isinstance(shape, kinds.Reference):
+            points = [go(shape.place.origin[:2])]
+        else:
+            for _, lists, _, _ in self.shape(shape, found):
+                points += [go(point) for line in lists for point in line]
+        points = [point for point in points if all(abs(value) < FURTHEST for value in point)]
+        if not points:
+            return None
+        xs, ys = zip(*points, strict=True)
+        return min(xs), -max(ys), max(xs), -min(ys)
+
+    def paints(self):
+        """Each thing to paint: a kind, some lists of points, a colour, a width or cover, and the view's edges."""
+        flat, pieces = [], []
+        for found in self.drawing.walk():
+            go, edges = self.place(found), self.edges(found)
+            for shape in _whole(found, self):
+                layer = found.layer if shape.layer is None else shape.layer
+                if self.view.solid and not isinstance(shape, kinds.Text):
+                    pieces += self.pieces(shape, found, layer)
+                    continue
+                for kind, lists, colour, detail in self.shape(shape, found):
+                    self.points += sum(map(len, lists))
+                    lists = [[go(point) for point in points] for points in lists]
+                    if any(not abs(value) < FURTHEST for points in lists for point in points for value in point):
+                        continue
+                    flat.append((kind, lists, self.colour(colour, layer, found), detail, edges))
+            if self.points > MOST_POINTS:
+                self.drawing.note("There's too much in the drawing to show all of it")
+                break
+        return [*self.faces(pieces), *flat]
+
+    def colour(self, colour, layer, found):
+        rgb = self.drawing.rgb(colour, layer, found.colour)
+        if rgb is None:
+            return (0, 0, 0) if sum(self.drawing.paper) > 382 else (255, 255, 255)
+        return tuple(rgb)
+
+    def pieces(self, shape, found, layer):
+        """The faces and lines of something with depth, in pixels and with heights that match."""
+        go, turn = self.place(found), self.turn(found) or kinds.Place()
+        deep = self.pixels(found)
+
+        def put(point):
+            return *go(point), turn.point((*point, 0) if len(point) == 2 else point)[2] * deep
+
+        flat = self.flat(found)
+        pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
+        ink = pen and self.colour(pen.colour, layer, found)
+        weight = pen and max(1, round(pen.weight * self.dot))
+        if isinstance(shape, (*SOLIDS, kinds.Area)):
+            if isinstance(shape, kinds.Area):
+                points = geometry.join_holes(curves.boundaries(shape, flat))
+                lists = [(points, [bool(pen) and len(shape.boundaries) == 1] * len(points))]
+            else:
+                shape = mesh(shape, flat)
+                corners = [put(point) for point in shape.points]
+                if fill is None:
+                    self.points += 2 * len(shape.points)
+                    lines = [[put(point) for point in edge] for edge in shape.edges]
+                    return [Piece(line, [True, False], (None, ink, weight)) for line in lines if pen]
+                lists = [
+                    ([corners[place] for place in face], sides if pen else [False] * len(face))
+                    for face, sides in zip(shape.faces, shape.sides(), strict=True)
+                ]
+                self.points += sum(map(len, shape.faces))
+                paint = self.colour(fill.colour, layer, found)
+                return [Piece(points, sides, (paint, ink, weight)) for points, sides in lists if len(points) > 2]
+            paint = self.colour(fill.colour, layer, found)
+            return [Piece([put(p) for p in points], sides, (paint, ink, weight)) for points, sides in lists]
+        pieces = []
+        for kind, lines, colour, width in self.shape(shape, found):
+            if kind == "lines":
+                colour = self.colour(colour, layer, found)
+                for line in lines:
+                    self.points += len(line)
+                    line = [put(point) for point in line]
+                    for a, b in itertools.pairwise(line):
+                        pieces.append(Piece([a, b], [True, False], (None, colour, width)))
+        return pieces
+
+    def faces(self, pieces):
+        """Paint the nearest last. Faces that look away from the light are darker."""
+        if not pieces:
+            return []
+        pieces = [piece for piece in pieces if all(abs(value) < FURTHEST for point in piece.points for value in point)]
+        size = max((abs(value) for piece in pieces for point in piece.points for value in point), default=0) or 1
+        small = [
+            Piece([(x / size, -y / size, z / size) for x, y, z in piece.points], piece.sides, piece.look)
+            for piece in pieces
+        ]
+        paints, everywhere = [], (0, 0, math.inf, math.inf)
+        for piece in back_to_front(small):
+            paint, ink, weight = piece.look
+            points = [(x * size, -y * size) for x, y, _ in piece.points]
+            if paint:
+                x, y, z = piece.normal if piece.normal[2] >= 0 else (-value for value in piece.normal)
+                light = 0.6 + 0.4 * max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2])
+                paint = tuple(round(level * light) for level in paint)
+                paints.append(("area", [points], paint, 1, everywhere))
+            if ink:
+                around = [*points, points[0]] if paint else points
+                lines = [[a, b] for a, b, side in zip(around, around[1:], piece.sides) if side]
+                if lines:
+                    paints.append(("lines", lines, ink, weight, everywhere))
+        return paints
+
+    def shape(self, shape, found):
+        """What to paint for a flat shape, in its own units."""
+        flat = self.flat(found)
+        if isinstance(shape, curves.STROKES):
+            lines = curves.strokes(shape, flat)
+            return self.lines(lines, shape.pen, found)
+        if isinstance(shape, kinds.Area):
+            return self.area(shape, found)
+        if isinstance(shape, kinds.Text):
+            return self.text(shape, found)
+        if isinstance(shape, kinds.Reference):
+            x, y = shape.place.origin[:2]
+            arm = SYMBOL_DOTS * self.dot / self.pixels(found)
+            cross = [[(x - arm, y - arm), (x + arm, y + arm)], [(x - arm, y + arm), (x + arm, y - arm)]]
+            return self.lines(cross, kinds.Pen(colour=shape.colour), found)
+        # Markers are only for the screen.
+        return []
+
+    def lines(self, lines, pen, found):
+        width = max(1, round(pen.weight * self.dot))
+        across, dashes = pen.width, pen.dashes
+        if pen.on_paper:
+            size = self.millimetre(found)
+            across, dashes = across * size, tuple(dash * size for dash in dashes)
+        if dashes and sum(dashes) > 0:
+            pattern = [*dashes, *dashes] if len(dashes) % 2 else dashes
+            lines = geometry.split_dashes(lines, pattern, MOST_DASHES)
+        if across:
+            lines = [edge for line in lines if (edge := geometry.widen(line, across))]
+            if pen.filled:
+                return [("area", [edge], pen.colour, 1) for edge in lines]
+        if pen.dots:
+            # A dot is a pixel on X-CAD's own screen, however wide the line is.
+            dots = [count * self.dot / self.pixels(found) for count in pen.dots]
+            lines = geometry.split_dashes(lines, dots, MOST_DASHES)
+        return [("lines", lines, pen.colour, width)]
+
+    def area(self, shape, found):
+        flat, fill = self.flat(found), shape.fill
+        boundaries = curves.boundaries(shape, flat)
+        cover = 0.5 if fill.shade else fill.cover
+        paints = []
+        if fill.back:
+            paints.append(("area", boundaries, fill.back, 1))
+        for angle, spacing in fill.lines:
+            spacing *= self.millimetre(found)
+            lines = geometry.hatch_lines(boundaries, spacing, angle, geometry.MOST_CORNERS)
+            paints.append(("lines", lines, fill.colour, max(1, round(self.dot))))
+        if not fill.lines:
+            paints.append(("area", boundaries, fill.colour, cover))
+        if shape.pen:
+            paints += self.lines(curves.strokes(shape, flat), shape.pen, found)
+        return paints
+
+    def text(self, shape, found):
+        """Pillow's own font, in the place of one that isn't in the file."""
+        if shape.on_paper:
+            size = self.millimetre(found)
+            shape = replace(shape, height=shape.height * size, width=shape.width * size)
+        font = ImageFont.load_default(STAND_IN_SIZE)
+        capital = font.getbbox("H", anchor="ls")
+        tall = shape.height / -capital[1]  # the view's units in each of the font's pixels
+        wide = tall * STAND_IN_WIDTH * shape.width / shape.height if shape.height else 0
+        cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
+        flip = -1 if shape.mirrored else 1
+        paints = []
+        for number, line in enumerate(shape.text.splitlines()):
+            line = line[:MOST_LETTERS]
+            left, top, right, bottom = font.getbbox(line, anchor="ls")
+            if right <= left or bottom <= top or not wide or not tall:
+                continue
+            length = font.getlength(line)
+            across = wide
+            if not shape.proportional:
+                across = shape.width * (len(line) * (1 + shape.letter_spacing) - shape.letter_spacing) / length
+            start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
+            picture = Image.new("L", (right - left, bottom - top))
+            ImageDraw.Draw(picture).text((-left, -top), line, 255, font, anchor="ls")
+            corners = []
+            for x, y in ((left, top), (right, top), (left, bottom)):
+                up = -y * tall - number * shape.line_spacing * shape.height
+                along = (x - start) * across + up * lean
+                up *= flip
+                corner = shape.position[0] + along * cos - up * sin, shape.position[1] + along * sin + up * cos
+                corners.append((*corner, *shape.position[2:]))
+            paints.append(("picture", [corners], shape.pen.colour, picture))
+        return paints
+
+
+class _Band:
+    """Some rows of the picture, in supersampled pixels."""
+
+    def __init__(self, width, height, top, paper):
+        self.image = Image.new("RGB", (width, height), paper)
+        self.top = top
+
+    def paint(self, kind, lists, colour, detail, edges):
+        """Paint what's in this band and inside the view."""
+        if kind == "picture":
+            self.picture(lists[0], colour, detail, edges)
+            return
+        near = self.near(edges, detail + 1 if kind == "lines" else 1)
+        if near[0] >= near[2] or near[1] >= near[3]:
+            return
+        # Lines keep their exact slope from one band to the next if they aren't cut at the edges.
+        far = self.near(edges, MARGIN)
+        clip = geometry.clip_line if kind == "lines" else geometry.clip_area
+        clipped = []
+        for points in lists:
+            if len(points) < 2:
+                continue
+            xs, ys = [x for x, _ in points], [y for _, y in points]
+            if max(xs) < near[0] or min(xs) > near[2] or max(ys) < near[1] or min(ys) > near[3]:
+                continue
+            if min(xs) < far[0] or max(xs) > far[2] or min(ys) < far[1] or max(ys) > far[3]:
+                clipped += clip(points, far) if kind == "lines" else [clip(points, far)]
+            else:
+                clipped.append(points)
+        # Pillow rounds towards zero, which isn't the same way for what's above the band.
+        clipped = [
+            [(math.floor(x), math.floor(y) - self.top) for x, y in points] for points in clipped if len(points) > 1
+        ]
+        if kind == "lines":
+            self.lines(clipped, colour, detail)
+        elif clipped:
+            self.area(clipped, colour, detail)
+
+    def near(self, edges, margin):
+        """The part of a view that's in this band, or within a margin of it."""
+        return (
+            max(edges[0], -margin),
+            max(edges[1], self.top - margin),
+            min(edges[2], self.image.width + margin),
+            min(edges[3], self.top + self.image.height + margin),
+        )
+
+    def lines(self, lists, colour, width):
+        draw = ImageDraw.Draw(self.image)
+        for points in lists:
+            xs, ys = [x for x, _ in points], [y for _, y in points]
+            if max(xs) - min(xs) < 1 and max(ys) - min(ys) < 1:
+                # Pillow doesn't draw a line that goes nowhere, but X-CAD puts a dot there.
+                left, top = round(xs[0] - width / 2), round(ys[0] - width / 2)
+                draw.rectangle((left, top, left + width - 1, top + width - 1), colour)
+            else:
+                draw.line(points, colour, width, joint="curve")
+
+    def area(self, lists, colour, cover):
+        if len(lists) == 1 and cover == 1:
+            ImageDraw.Draw(self.image).polygon(lists[0], colour)
+            return
+        lists = [geometry.clip_area(points, (0, 0, *self.image.size)) for points in lists]
+        lists = [points for points in lists if points]
+        if not lists:
+            return
+        boxes = [self.box(points) for points in lists]
+        left, top = min(box[0] for box in boxes), min(box[1] for box in boxes)
+        size = max(box[2] for box in boxes) - left, max(box[3] for box in boxes) - top
+        mask = Image.new("1", size)
+        for points, box in zip(lists, boxes, strict=True):
+            part = Image.new("1", (box[2] - box[0], box[3] - box[1]))
+            ImageDraw.Draw(part).polygon([(x - box[0], y - box[1]) for x, y in points], 1)
+            place = box[0] - left, box[1] - top, box[2] - left, box[3] - top
+            mask.paste(ImageChops.logical_xor(mask.crop(place), part), place)
+        if cover == 0.5:
+            # Every other pixel, which come out as an even mix.
+            mask = ImageChops.logical_and(mask, _chequers(size, left + top + self.top))
+        elif cover < 1:
+            mask = mask.convert("L").point(lambda level: round(level * cover))
+        self.image.paste(colour, (left, top), mask)
+
+    def box(self, points):
+        """The whole pixels that hold some points."""
+        xs, ys = [x for x, _ in points], [y for _, y in points]
+        return math.floor(min(xs)), math.floor(min(ys)), math.floor(max(xs)) + 1, math.floor(max(ys)) + 1
+
+    def picture(self, corners, colour, picture, edges):
+        """Paint through a mask, given where its top left, top right and bottom left corners go."""
+        (ax, ay), (bx, by), (cx, cy) = ((x, y - self.top) for x, y in corners)
+        xs, ys = (ax, bx, cx, bx + cx - ax), (ay, by, cy, by + cy - ay)
+        left, top = max(0, min(xs), edges[0]), max(0, min(ys), edges[1] - self.top)
+        right = min(self.image.width, max(xs), edges[2])
+        bottom = min(self.image.height, max(ys), edges[3] - self.top)
+        across, down = (bx - ax, by - ay), (cx - ax, cy - ay)
+        size = across[0] * down[1] - across[1] * down[0]
+        if left >= right or top >= bottom or abs(size) < 1:
+            return
+        left, top, right, bottom = math.floor(left), math.floor(top), math.ceil(right), math.ceil(bottom)
+        a, b = down[1] / size * picture.width, -down[0] / size * picture.width
+        d, e = -across[1] / size * picture.height, across[0] / size * picture.height
+        x, y = left - ax, top - ay
+        matrix = a, b, a * x + b * y, d, e, d * x + e * y
+        how = Image.Transform.AFFINE, matrix, Image.Resampling.BILINEAR
+        self.image.paste(colour, (left, top), picture.transform((right - left, bottom - top), *how))
+
+
+def _chequers(size, odd):
+    row = (size[0] + 7) // 8
+    rows = b"\xaa" * row, b"\x55" * row
+    return Image.frombytes("1", size, b"".join(rows[(y + odd) % 2] for y in range(size[1])))

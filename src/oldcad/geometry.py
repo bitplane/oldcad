@@ -5,6 +5,7 @@ import math
 
 MOST_STEPS = 2000  # in a curve: only a damaged file needs more
 MOST_SPLINE_STEPS = 200000
+MOST_CORNERS = 2000000  # to look at for one object's hatching
 
 
 def turn_steps(radius, angle, tolerance):
@@ -14,7 +15,7 @@ def turn_steps(radius, angle, tolerance):
 
 
 def flatten_ellipse(centre, radii, angle, start, end, tolerance):
-    """Part of an ellipse, which is clockwise if the end is less than the start."""
+    """Part of an ellipse, which is clockwise if the end is less than the start. It's level if its centre has a height."""
     turn = max(-math.tau, min(math.tau, end - start))
     steps = turn_steps(max(map(abs, radii)), turn, tolerance)
     cos, sin = math.cos(angle), math.sin(angle)
@@ -22,7 +23,7 @@ def flatten_ellipse(centre, radii, angle, start, end, tolerance):
     for step in range(steps + 1):
         at = start + turn * step / steps
         x, y = radii[0] * math.cos(at), radii[1] * math.sin(at)
-        points.append((centre[0] + x * cos - y * sin, centre[1] + x * sin + y * cos))
+        points.append((centre[0] + x * cos - y * sin, centre[1] + x * sin + y * cos, *centre[2:]))
     return points
 
 
@@ -81,6 +82,59 @@ def flatten_spline(points, closed, tolerance):
         for step in range(1, steps + 1):
             part = step / steps
             curve.append(tuple(p + (q - p) * part for p, q in zip(*(way.at(part) for way in ways), strict=True)))
+    return curve
+
+
+def _bends(points, degree, tolerance):
+    """How many straight lines to use for a curve that's pulled towards some points."""
+    most = 0
+    for a, b, c in zip(points, points[1:], points[2:]):
+        most = max(most, math.hypot(*(p - 2 * q + r for p, q, r in zip(a, b, c, strict=True))))
+    return min(MOST_STEPS, max(1, math.ceil(math.sqrt(degree * (degree - 1) * most / (8 * tolerance)))))
+
+
+def flatten_bezier(points, tolerance):
+    """One Bézier curve, with as many points as it likes between its ends."""
+    curve = [tuple(points[0])]
+    steps = _bends(points, len(points) - 1, tolerance)
+    for step in range(1, steps):
+        left = points
+        part = step / steps
+        while len(left) > 1:
+            left = [tuple(p + (q - p) * part for p, q in zip(a, b, strict=True)) for a, b in itertools.pairwise(left)]
+        curve.append(left[0])
+    return [*curve, tuple(points[-1])]
+
+
+def flatten_b_spline(points, degree, knots, weights, tolerance):
+    """A B-spline. Its knots are evenly spaced if there aren't any, so it doesn't reach the points at its ends."""
+    count = len(points)
+    degree = min(degree, count - 1)
+    knots = list(knots) or list(range(count + degree + 1))
+    if degree < 1 or len(knots) != count + degree + 1 or any(b < a for a, b in itertools.pairwise(knots)):
+        return [tuple(point) for point in points]
+    weights = weights or (1,) * count
+    # Weights are one more direction, which is divided out at the end.
+    lifted = [(*(value * weight for value in point), weight) for point, weight in zip(points, weights, strict=True)]
+    least = min(map(abs, weights)) or 1
+    most = max(1, min(MOST_STEPS, MOST_SPLINE_STEPS // count))
+    curve = []
+    for span in range(degree, count):
+        start, end = knots[span], knots[span + 1]
+        if start == end:
+            continue
+        bends = _bends(points[span - degree : span + 1], degree, tolerance)
+        steps = min(most, math.ceil(bends * math.sqrt(max(map(abs, weights)) / least)))
+        for step in range(0 if not curve else 1, steps + 1):
+            at = start + (end - start) * step / steps
+            left = lifted[span - degree : span + 1]
+            for level in range(1, degree + 1):
+                for place in range(degree, level - 1, -1):
+                    low, high = knots[place + span - degree], knots[place + 1 + span - level]
+                    part = (at - low) / (high - low)
+                    left[place] = tuple(p + (q - p) * part for p, q in zip(left[place - 1], left[place], strict=True))
+            *point, weight = left[degree]
+            curve.append(tuple(value / weight for value in point))
     return curve
 
 
@@ -233,3 +287,15 @@ def clip_line(points, box):
             run = [a, b]
             runs.append(run)
     return runs
+
+
+def join_holes(boundaries):
+    """One boundary that goes along each of them in turn, through slits with no width."""
+    boundaries = [points for points in boundaries if points]
+    joined = list(boundaries[0]) if boundaries else []
+    for hole in boundaries[1:]:
+        # The nearest corners, out of enough of them to be close.
+        ours, theirs = (range(0, len(points), max(1, len(points) // 100)) for points in (joined, hole))
+        here, there = min(((a, b) for a in ours for b in theirs), key=lambda p: math.dist(joined[p[0]], hole[p[1]]))
+        joined[here + 1 : here + 1] = [*hole[there:], *hole[: there + 1], joined[here]]
+    return joined

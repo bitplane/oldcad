@@ -1,178 +1,37 @@
 """What a drawing is made of, whichever program it came from.
 
-These are plain descriptions, with curves kept as curves. Nothing here is in pixels.
-Places and sizes are in the units of the view that the object is in, with y going up.
-Angles are in radians, anticlockwise from the x axis.
+A drawing is a tree of objects, and each of them is in it once. An object has shapes, or
+other objects in it, or both. Symbols are kept beside the tree, and a `Reference` puts a
+copy of one somewhere. `Drawing.walk` follows all of that, and gives the shapes that
+there are to see.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
-UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "mi": 1609344}  # in millimetres
+from oldcad.errors import FormatError
+from oldcad.shapes import BY_LAYER, Colour, Place, Reference, Shape
 
-
-@dataclass
-class Pen:
-    """How a line looks. It has either a weight or a width."""
-
-    weight: float = 1  # in dots, which are the same size whatever the view's scale is
-    dots: tuple = ()  # lengths of dashes and gaps, in dots
-    width: float = 0  # in the view's units
-    dashes: tuple = ()  # lengths of dashes and gaps, in the view's units
-    filled: bool = True  # or just the outline of a wide line
-    colour: tuple | None = None  # None is the layer's colour
-    name: str = ""  # of a style that isn't in the file
+UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "yd": 914.4, "mi": 1609344}  # in millimetres
+MOST_SEEN = 500000  # shapes in a drawing, when every copy of a symbol is counted
+DEEPEST = 100  # symbols inside symbols
 
 
 @dataclass
-class Fill:
-    colour: tuple | None = None  # None is the layer's colour
-    outlined: bool = False  # in the layer's colour
-    pattern: str = ""  # the name of one that isn't in the file
-    shade: str = ""  # "half-tone" or "shadow", which let some of what's behind show through
-
-
-@dataclass
-class Shape:
-    layer: int | None = field(default=None, kw_only=True)  # if it's not the object's own
-
-
-@dataclass
-class Line(Shape):
-    points: list
-    pen: Pen
-    closed: bool = False
-    hidden: list = field(default_factory=list)  # pairs of points on it, with a gap between each two
-
-
-@dataclass
-class Lines(Shape):
-    """Several lines with the same pen."""
-
-    lines: list
-    pen: Pen
-
-
-@dataclass
-class Arc(Shape):
-    centre: tuple
-    radius: float
-    start: float
-    end: float
-    pen: Pen
-
-
-@dataclass
-class Ellipse(Shape):
-    centre: tuple
-    radii: tuple
-    angle: float
-    start: float
-    end: float
-    pen: Pen
-
-
-@dataclass
-class Spline(Shape):
-    """A curve through every point, mixed from the circles through each three of them."""
-
-    points: list
-    pen: Pen
-    closed: bool = False
-
-
-@dataclass
-class Area(Shape):
-    """A filled area. Where its boundaries overlap, there's a hole."""
-
-    boundaries: list
-    fill: Fill
-
-
-@dataclass
-class Hatch(Shape):
-    """Parallel lines across an area."""
-
-    boundaries: list
-    spacing: float
-    angle: float
-    pen: Pen
-
-
-@dataclass
-class Text(Shape):
-    position: tuple  # of the left, middle or right of the first line, at the bottom of its capitals
-    text: str
-    font: str
-    height: float  # of a capital
-    width: float  # of a letter
-    angle: float = 0
-    slant: float = 0
-    align: str = "left"
-    letter_spacing: float = 0  # in widths
-    line_spacing: float = 1  # in heights
-    proportional: bool = True
-    mirrored: bool = False  # upside down, over its first baseline, before it's turned
-    pen: Pen = field(default_factory=Pen)
-
-
-@dataclass
-class Reference(Shape):
-    """A copy of a symbol, which may not be in the file."""
-
-    name: str
-    position: tuple
-    scale: tuple = (1, 1)
-    angle: float = 0
-    mirrored: bool = False  # upside down, before it's turned
-
-
-@dataclass
-class Marker(Shape):
-    """A sign for a place, which shows on the screen at one size and isn't printed."""
+class Step:
+    """One thing that was done to make an object, such as "extrude" or "cut"."""
 
     kind: str
-    points: list
+    objects: list = field(default_factory=list)  # the numbers of the ones it was done with
+    values: dict = field(default_factory=dict)
 
 
 @dataclass
-class Dimension(Shape):
-    """A measurement. How it's written is up to the program."""
+class Attribute:
+    """Something written about an object, which isn't drawn."""
 
-    kind: str
-    points: list
-    radius: float = 0  # which only means something if it measures a circle
-    text: str = ""  # to use in place of the measurement
-    style: object = None  # the program's own settings
-    text_style: object = None
-
-
-@dataclass
-class Object:
-    """Something in the drawing.
-
-    `shapes` is what it is, and `drawn` is the lines and areas that the program made
-    from that and kept in the file. It's None if the file was saved without them, and
-    empty if the program had nothing to draw. `exact` says that the shapes alone give
-    the same picture as `drawn` does, only smoother.
-    """
-
-    id: int
-    kind: str
-    layer: int
-    view: int
-    shapes: list
-    drawn: list | None = None
-    exact: bool = False
-    visible: bool = True
-    depth: int = 0
-    attributes: dict = field(default_factory=dict)
-    relations: list = field(default_factory=list)
-    source: object = field(default=None, repr=False)  # what the program's own reader gave
-
-    @property
-    def picture(self):
-        """The shapes to draw it from."""
-        return self.shapes if self.exact or self.drawn is None else self.drawn
+    value: object
+    kind: str = ""  # what sort of value, such as "length" or "price", if the program says
+    unit: str = ""
 
 
 @dataclass
@@ -185,58 +44,214 @@ class Relation:
 
 
 @dataclass
-class Layer:
-    number: int
-    colour: tuple
+class Object:
+    """Something in the drawing.
+
+    `shapes` is what it is. `drawn` is the finished lines and areas that the program made
+    from that and kept in the file. It's None if the file was saved without them, and
+    empty if the program had nothing to draw. `worked_out` says that oldcad made `drawn`,
+    as the file only has what's needed to make it. `exact` says that the shapes alone give
+    the same picture as `drawn` does, only smoother.
+    """
+
+    id: int
+    kind: str
+    layer: int | None = None  # None is the layer of whatever it's in
+    view: int | None = None
+    shapes: list = field(default_factory=list)
+    drawn: list | None = None
+    exact: bool = False
+    worked_out: bool = False
+    visible: bool = True
+    depth: int = 0
     name: str = ""
-    visible: bool = True  # when the program opens the drawing
-    was_visible: bool = True  # when it was saved
+    children: list = field(default_factory=list)  # which are only in this object, and move with it
+    place: Place | None = None  # which moves its shapes and children
+    scale: float | None = None  # how many times smaller it is on paper, if it has its own
+    recipe: list = field(default_factory=list)  # the steps that made it
+    attributes: dict = field(default_factory=dict)
+    relations: list = field(default_factory=list)
+    trade: object = None  # what it is in a trade, such as `oldcad.buildings.Wall`
+    source: object = field(default=None, repr=False)  # what the program's own reader gave
+
+    @property
+    def picture(self):
+        """The shapes to draw it from."""
+        return self.shapes if self.exact or self.drawn is None else self.drawn
 
 
 @dataclass
-class View:
-    """An area of the sheet with a scale and units of its own. The first one is the whole sheet."""
+class Group:
+    """Objects that are picked up together. They can be in other groups too, and it doesn't move them."""
+
+    name: str
+    members: list  # their numbers
+
+
+@dataclass
+class Layer:
+    number: int
+    colour: Colour
+    name: str = ""
+    visible: bool = True  # when the program opens the drawing
+    was_visible: bool = True  # when it was saved
+    scale: float | None = None  # how many times smaller it is on paper, if it has its own
+
+
+@dataclass
+class Sheet:
+    """The paper."""
 
     name: str
     size: tuple
     unit: str
-    zoom: float = 1  # the sheet's units in each of the view's units
+
+
+@dataclass
+class View:
+    """A window on the drawing, which has a place on the sheet."""
+
+    name: str = ""
+    size: tuple | None = None  # in its own unit, or None for all there is
+    unit: str = ""  # that its objects are in, if it's not the drawing's
+    scale: float = 1  # how many times smaller things are on the sheet, so 100 is 1:100
     origin: tuple = (0, 0)  # where (0, 0) is, from the bottom left corner
-    corner: tuple = (0, 0)  # where the bottom left corner is on the sheet
-    ratio: float = 1  # the scale as it's written, so 100 is 1:100
+    corner: tuple = (0, 0)  # where the bottom left corner is on the sheet, in the sheet's unit
+    ratio: float = 1  # the scale as it's written
     open: bool = True
+    turn: Place | None = None  # how the model is turned to face you, if it's not from above
 
-    def place(self, point):
-        """Where a point is on the sheet."""
-        return tuple(
-            (place + origin) * self.zoom + corner
-            for place, origin, corner in zip(point, self.origin, self.corner, strict=True)
-        )
 
-    @property
-    def box(self):
-        """The left, bottom, right and top of the area on the sheet."""
-        (left, bottom), (width, height) = self.corner, self.size
-        return left, bottom, left + width * self.zoom, bottom + height * self.zoom
+@dataclass
+class Note:
+    """Something that isn't the same as it was in the program or the file."""
+
+    text: str
+    count: int = 1
+    error: float = 0  # how far from its right place anything is, at most
+
+    def __str__(self):
+        times = f" ({self.count} times)" if self.count > 1 else ""
+        return f"{self.text}{times}" + (f", up to {self.error:.3g} away" if self.error else "")
+
+
+@dataclass
+class Seen:
+    """A shape as it's seen, which can be many times for one in a symbol."""
+
+    shape: Shape
+    object: Object  # which has the shape in it
+    layer: int | None
+    view: int | None
+    place: Place | None = None  # where to move the shape to, if it isn't there already
+    scale: float | None = None  # from the object or what it's in
+    colour: Colour = BY_LAYER  # for anything that takes its symbol's colour
 
 
 @dataclass
 class Drawing:
     program: str
-    paper: tuple  # its colour
-    layers: dict
-    layer_lists: dict  # names for choices of layers, with their numbers
-    views: dict
     objects: list  # in the order to draw them
+    unit: str = ""  # of every place and size that isn't on paper. It's empty if nobody knows
+    paper: tuple = (255, 255, 255)  # its colour
+    sheet: Sheet | None = None
+    layers: dict = field(default_factory=dict)
+    layer_lists: dict = field(default_factory=dict)  # names for choices of layers, with their numbers
+    views: dict = field(default_factory=dict)
+    symbols: list = field(default_factory=list)  # objects that are only seen where a reference puts them
+    groups: list = field(default_factory=list)
     palette: tuple = ()
+    layer_order: list = field(default_factory=list)  # the lowest first, if it wins over the order of the objects
+    colour_order: list = field(default_factory=list)  # the same for the numbers of colours
+    notes: list = field(default_factory=list)
     problem: str = ""  # why some of it is missing, if the file was damaged
     source: object = field(default=None, repr=False)
 
     @property
-    def sheet(self):
-        return self.views[0]
-
-    @property
     def millimetres(self):
-        """The size of the sheet in millimetres."""
+        """The size of the sheet in millimetres, if there is one."""
+        if self.sheet is None:
+            return None
         return tuple(length * UNITS[self.sheet.unit] for length in self.sheet.size)
+
+    def note(self, text, error=0, count=1):
+        """Write down something that's not as it was. The same thing again is only counted."""
+        for note in self.notes:
+            if note.text == text:
+                note.count += count
+                note.error = max(note.error, error)
+                return
+        self.notes.append(Note(text, count, error))
+
+    def everything(self):
+        """Every object once, including the ones in symbols and in other objects."""
+        left = [*reversed(self.objects), *reversed(self.symbols)]
+        while left:
+            item = left.pop()
+            yield item
+            left += reversed(item.children)
+
+    def rgb(self, colour, layer=None, symbol=BY_LAYER):
+        """The red, green and blue of a colour, for something on a layer and in a symbol. It's None if nobody knows."""
+        if colour.by == "symbol":
+            colour = symbol
+        if colour.by:
+            colour = self.layers[layer].colour if layer in self.layers else Colour()
+        if colour.rgb is None and colour.number is not None and 0 <= colour.number < len(self.palette):
+            return self.palette[colour.number]
+        return colour.rgb
+
+    def walk(self, hidden=False):
+        """Every shape that there is to see, in the order to draw them. Or that there could be, with the hidden ones."""
+        seen = self._walk(hidden)
+        if self.layer_order or self.colour_order:
+            layers = {number: place for place, number in enumerate(self.layer_order)}
+            colours = {number: place for place, number in enumerate(self.colour_order)}
+
+            def height(found):
+                colour = getattr(found.shape, "fill", None) or getattr(found.shape, "pen", None)
+                colour = colour.colour if colour else found.colour
+                colour = found.colour if colour.by == "symbol" else colour
+                if colour.by and found.layer in self.layers:
+                    colour = self.layers[found.layer].colour
+                return layers.get(found.layer, -1), colours.get(colour.number, -1)
+
+            seen = sorted(seen, key=height)
+        return seen
+
+    def _walk(self, hidden):
+        known = {item.id: item for item in self.everything()}
+        left = [(item, None, None, None, None, BY_LAYER, 0) for item in reversed(self.objects)]
+        count = 0
+        while left:
+            item, outer, layer, view, scale, colour, deep = left.pop()
+            layer = layer if item.layer is None else item.layer
+            view = view if item.view is None else item.view
+            shown = view is None or view in self.views and self.views[view].open
+            if not hidden and not (item.visible and shown):
+                continue
+            place = outer
+            if item.place:
+                place = item.place.inside(outer) if outer else item.place
+            scale = scale if item.scale is None else item.scale
+            inside = []
+            for shape in item.picture:
+                number = layer if shape.layer is None else shape.layer
+                if not hidden and number in self.layers and not self.layers[number].visible:
+                    continue
+                count += 1
+                if count > MOST_SEEN:
+                    raise FormatError("The drawing has too many copies of its symbols")
+                target = known.get(shape.target) if isinstance(shape, Reference) else None
+                if target is None or deep >= DEEPEST:
+                    yield Seen(shape, item, number, view, place, scale, colour)
+                    continue
+                where = shape.place.inside(place) if place else shape.place
+                own = colour if shape.colour.by == "symbol" else shape.colour
+                if own.by and number in self.layers:
+                    own = self.layers[number].colour
+                # An object that's already somewhere is copied from where its shapes are, before it's moved.
+                copy = replace(target, place=None, visible=True, view=None)
+                inside.append((copy, where, number, view, scale, own, deep + 1))
+            left += [(child, place, layer, view, scale, colour, deep) for child in reversed(item.children)]
+            left += reversed(inside)

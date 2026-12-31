@@ -51,7 +51,7 @@ PLAIN = {"softfonts": 0.5, "curves": 0.1, "fills": 0.5}
 @pytest.fixture(autouse=True)
 def rough(monkeypatch):
     """Draw as X-CAD does, without smooth edges."""
-    monkeypatch.setattr(oldcad.pillow, "SUPERSAMPLE", 1)
+    monkeypatch.setattr(oldcad.raster, "SUPERSAMPLE", 1)
 
 
 def wrong_pixels(ours, theirs, tolerance=128):

@@ -1,0 +1,87 @@
+"""Turns a drawing into a picture, or says what it is.
+
+It ends with 0 if all went well, 1 if the file isn't a drawing that it can read, 2 if it was
+asked for the wrong thing, 3 if the file is damaged but some of it could be read (and was
+drawn), and 4 if a file couldn't be opened or saved.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import oldcad
+from oldcad.errors import FormatError
+
+FINE, UNREADABLE, WRONG, DAMAGED, NO_FILE = range(5)
+MOST_BYTES = 256 << 20
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(
+        prog="oldcad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("drawing", type=Path)
+    parser.add_argument("picture", type=Path, nargs="?", help="where to save it, such as plan.png")
+    parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
+    parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
+    options = parser.parse_args(arguments)
+    if not options.picture and not options.info:
+        parser.error("it needs somewhere to save the picture, or --info")
+    if options.size and min(options.size) < 1:
+        parser.error("a picture can't be that small")
+    try:
+        if options.drawing.stat().st_size > MOST_BYTES:
+            raise FormatError("The file is too big to be a drawing")
+        drawing = oldcad.read(options.drawing, tolerant=True)
+        if options.info:
+            print(about(drawing))
+        if options.picture:
+            missing = save(drawing, options.picture, options.size)
+            for text in [*map(str, drawing.notes), *(f"Missing: {part}" for part in missing)]:
+                print(text, file=sys.stderr)
+    except FormatError as error:
+        print(f"{options.drawing}: {error}", file=sys.stderr)
+        return UNREADABLE
+    except ImportError:
+        print("Pictures need Pillow, from: pip install oldcad[pillow]", file=sys.stderr)
+        return WRONG
+    except OSError as error:
+        print(error, file=sys.stderr)
+        return NO_FILE
+    if drawing.problem:
+        print(f"{options.drawing}: {drawing.problem}", file=sys.stderr)
+        return DAMAGED
+    return FINE
+
+
+def about(drawing):
+    """A few lines on what a drawing is."""
+    everything = list(drawing.everything())
+    kinds = {}
+    for item in everything:
+        kinds[item.kind] = kinds.get(item.kind, 0) + 1
+    lines = [f"Program: {drawing.program}", f"Unit: {drawing.unit or 'unknown'}"]
+    if drawing.sheet:
+        lines.append(f"Sheet: {drawing.sheet.size[0]:g} x {drawing.sheet.size[1]:g} {drawing.sheet.unit}")
+    lines.append(f"Objects: {len(everything)}")
+    lines += [f"  {kind}: {count}" for kind, count in sorted(kinds.items())]
+    lines += [f"Note: {note}" for note in drawing.notes]
+    if drawing.problem:
+        lines.append(f"Problem: {drawing.problem}")
+    return "\n".join(lines)
+
+
+def save(drawing, path, size=None):
+    """Save a picture, and give a list of what's missing from it."""
+    from oldcad import raster
+
+    image, missing = raster.draw(drawing, size)
+    try:
+        image.save(path)
+    except ValueError as error:
+        raise OSError(f"{path}: {error}") from error
+    return missing
+
+
+if __name__ == "__main__":
+    sys.exit(main())

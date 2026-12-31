@@ -5,8 +5,10 @@ from oldcad.xcad.document import Document, accepts
 
 NAME = "X-CAD"
 EXTENSIONS = (".xdr",)
+DESCRIPTION = "X-CAD 2D drawing"
+PILLOW_NAME = "XCAD"
 
-__all__ = ["EXTENSIONS", "NAME", "Document", "accepts", "read"]
+__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "accepts", "read"]
 
 
 def read(data, tolerant=False):
