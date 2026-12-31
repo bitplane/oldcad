@@ -8,6 +8,7 @@ from oldcad import (
     autosketch2,
     caddraw,
     cadintosh,
+    cadvantage,
     clariscad,
     deltacad,
     designcad,
@@ -77,6 +78,7 @@ FORMATS = (
     designcad,
     firstcadd,
     caddraw,
+    cadvantage,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
