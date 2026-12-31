@@ -56,3 +56,13 @@ A3 drawings (420 x 297 mm), filetype &020 (&021 for the plot file). Objects are 
 | allhpgl,021 | all,020 plotted to a file with the default driver: HPGL | - |
 
 Program by David K Buck; produced by APDL and ProAction.
+
+## coach,020 (picture: coach.png, taken after quitting RiscCAD and opening the file again)
+Side view of a toy passenger coach, A3, drawn in 8.01 for the film. Layer 7 (Hatching, red): roof group of 4 lines and 2 arcs
+(R14, x 68-292, y 244-264) with a solid fill (0.5mm) group. Layer 10 (Heavy_outlines, dark green, 1.5mm): body, 4 lines,
+x 76-285, y 178-244. Layer 9 (Light_outlines, dark blue): five inserts of one symbol (groups, 28 x 36, left edges x 86, 126, 166,
+206, 246, y 196). Layer 11 (black, 1mm): four wheel groups (rim R13, hub R4, 6 spokes; centres x 92, 124, 236, 268, y 163) and the
+track line y 150. Dimensions and notes layer (red): text "PRAIRIE LINE" 10mm; dimensions 209, 114 and 40.
+
+## coachwin,020
+The window symbol saved with Shift-F3 from the clipboard: a group of two rectangles (8 lines) and a sash bar, reference point bottom left.
