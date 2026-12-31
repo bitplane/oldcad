@@ -131,11 +131,11 @@ Press Shift+`z`. The top line shows `file: N bytes`, the size of the drawing, an
 - `s`: save. `Name`, ENTER; then `Kassette/Microdrive?`.
 - `l`: load. `Name`, ENTER; then `Kassette/Microdrive?`.
 
-Answer the last question with a small `k` (cassette) or `m` (Microdrive) and ENTER. **Anything else, also a capital K, silently returns to the menu without saving.** A name longer than 10 characters is cut; an empty name is saved as `CAD-FILE`. Loading replaces the drawing in memory.
+Answer the last question with a small `k` (cassette) or `m` (Microdrive) and ENTER. **Anything else, also a capital K, silently returns to the menu without saving.** A name longer than 10 characters is cut to 10; an empty name is saved as `CAD-FILE`. Loading replaces the drawing in memory.
 
 At `Start tape, then press any key.` press a letter. **Do not press Space**: that is BREAK, which stops the program and leaves half a file on the tape.
 
-For Microdrive (needs Interface 1), saving also asks ` ERASE ?`; `j` (*ja*, yes) deletes an older file of that name first, which the Microdrive needs before it can reuse a name.
+For Microdrive (needs Interface 1), saving also asks ` ERASE ?`; `j` (*ja*, yes) deletes an older file of that name first, which the Microdrive needs before it can reuse a name. The cartridge must have been formatted before loading the program, for example with `FORMAT "m";1;"cad"`. After a Microdrive save the `CAD/Save/Load` menu stays: `c` and ENTER go back to the drawing.
 
 In Fuse, to keep a drawing as a file: empty the tape first (Media → Tape → Clear), save in the program, then Media → Tape → Write and give a name ending in `.tzx` or `.tap`. To load it later, start the program, open that tape file (Media → Tape → Open) and use `l`.
 
