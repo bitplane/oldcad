@@ -6,6 +6,7 @@ import math
 import re
 import struct
 import zlib
+from collections import Counter
 from dataclasses import replace
 
 from oldcad import curves, drawing
@@ -24,6 +25,7 @@ ALWAYS = 8  # a bit that's set in every poly
 FLAGS = 6  # what most items have
 NAME = 8  # letters of a symbol's name
 LAST_PEN = 15
+MOST_USES = 0xFFFFFFFF  # that there's room for
 ROUND = 1e-3  # how far a filled circle's corners can be from it, in radii
 SHEETS = (17, 11), (22, 17), (34, 22), (44, 34)  # B to E, in inches
 MARGIN = 0.75, 0.5  # inches at the left, and at the other three sides
@@ -134,9 +136,13 @@ class _Writer:
             old = self.source.symbols[0]
             return Document(symbols=[replace(old, items=items, box=self.box(items))]).to_bytes()
         document = Document(symbols=symbols, **lists)
-        for symbol in symbols:
-            every = itertools.chain(*lists.values(), *(one.items for one in symbols))
-            symbol.uses = sum(item.kind == raw.INSERT and item.text == symbol.name for item in every)
+        # One inside another symbol counts for each copy of that, which comes after it in the file.
+        uses = Counter(item.text for name in raw.LISTS for item in lists[name] if item.kind == raw.INSERT)
+        for symbol in reversed(symbols):
+            symbol.uses = min(uses[symbol.name], MOST_USES)
+            inside = Counter(item.text for item in symbol.items if item.kind == raw.INSERT)
+            for name, count in inside.items():
+                uses[name] += count * symbol.uses
         document.names = {
             number: layer.name.encode("cp437", "replace") + b"\0"
             for number, layer in self.new.layers.items()

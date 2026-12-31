@@ -27,6 +27,7 @@ FIELDS, FIELD = 0x5E, 32
 MEASURE, CORNER = 0x1E2, 0x2C6
 PROJECT = "title", "project", "company", "number", "revision", "draftsman"
 OPEN_SYMBOL = struct.pack(">HHI", 0, SYMBOL, 0)  # how a symbol file starts
+NAMED, LONGEST = 0x24, 64  # where the name in one is, and how many bytes it can have
 
 
 @dataclass
@@ -64,7 +65,7 @@ class Symbol:
     name: bytes
     box: tuple  # the left, bottom, right and top of what's in it
     items: list = field(default_factory=list)
-    uses: int = 0  # how many copies of it there are, with the ones inside other symbols
+    uses: int = 0  # how many copies of it are seen, with the ones in each copy of another symbol
     memory: bytes = bytes(12)
 
     def to_bytes(self):
@@ -233,9 +234,11 @@ def accepts(data):
     """Whether it could be one, from the start of it."""
     if data.startswith(MAGIC):
         return len(data) >= HEADER and int.from_bytes(data[0x20:0x22], "big") == VERSION
-    if not data.startswith(OPEN_SYMBOL) or len(data) < 0x28:
+    if not data.startswith(OPEN_SYMBOL) or len(data) < NAMED:
         return False
     # A symbol file has no name in it to tell it by.
     left, bottom, right, top = struct.unpack_from(">4f", data, len(OPEN_SYMBOL))
-    end = data.find(b"\0", 0x24)
-    return -FURTHEST <= left <= right <= FURTHEST and -FURTHEST <= bottom <= top <= FURTHEST and end > 0x24
+    if not (-FURTHEST <= left <= right <= FURTHEST and -FURTHEST <= bottom <= top <= FURTHEST):
+        return False
+    end = data.find(b"\0", NAMED, NAMED + LONGEST)
+    return end > NAMED and int.from_bytes(data[end + 1 : end + 3], "big") in NUMBERS and data.endswith(bytes(2))
