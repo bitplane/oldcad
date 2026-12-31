@@ -6,6 +6,7 @@ import math
 MOST_STEPS = 2000  # in a curve: only a damaged file needs more
 MOST_SPLINE_STEPS = 200000
 MOST_CORNERS = 2000000  # to look at for one object's hatching
+STRAY = 50  # times bigger that something far away has to make the picture, to be left out of it
 
 
 def turn_steps(radius, angle, tolerance):
@@ -417,3 +418,21 @@ def join_holes(boundaries):
         here, there = min(((a, b) for a in ours for b in theirs), key=lambda p: math.dist(joined[p[0]], hole[p[1]]))
         joined[here + 1 : here + 1] = [*hole[there:], *hole[: there + 1], joined[here]]
     return joined
+
+
+def without_strays(boxes):
+    """A box around the others, without any few that would make it far too big, and how many those are."""
+    middles = [((left + right) / 2, (bottom + top) / 2) for left, bottom, right, top in boxes]
+    middle = [sorted(values)[len(values) // 2] for values in zip(*middles, strict=True)]
+    boxes = sorted(boxes, key=lambda box: max(abs(box[0] - middle[0]), abs(box[1] - middle[1])))
+    around = [boxes[0]]
+    for box in boxes[1:]:
+        last = around[-1]
+        around.append((*map(min, last[:2], box[:2]), *map(max, last[2:], box[2:])))
+    most = max(1, len(boxes) // STRAY) if len(boxes) > 2 else 0
+    for strays in range(most, 0, -1):
+        kept, more = around[-strays - 1], around[-strays]
+        size, bigger = (max(box[2] - box[0], box[3] - box[1]) for box in (kept, more))
+        if size > 0 and bigger > size * STRAY:
+            return kept, strays
+    return around[-1], 0
