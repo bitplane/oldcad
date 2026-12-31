@@ -15,14 +15,15 @@ from oldcad.pcdraftcad.document import Document, Element, Layer, Object, Placeme
 from oldcad.shapes import Arc, Area, Conic, Ellipse, Line, Lines, Reference, Text
 from oldcad.simplify import DOT, Limits, at_real_size, simplify
 
-BIGGEST = 16000  # units that a new drawing is across or up, so that there's room around it
+BIGGEST = 15000  # units that a new drawing is across or up, so that there's room around it
 MIDDLE = 16000  # where the middle of a new drawing goes
+LEAST_SCALE = 1e-8  # as a smaller one doesn't look like a scale
 LARGEST_TEXT = 65.535
 LONGER = 1.02  # how much longer a text can be than it was
 WHOLE = 1e-4  # how far from a whole number of degrees something can be, as there's nothing smaller
 SCREEN = 4 / 3  # how much wider than high a view is
 SEEN = 0.8  # how much of a view a new drawing takes up, as the program's panel covers some of the rest
-_STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
+_STYLES = {dots: number for number, dots in tables.DASHES.items() if number}
 
 
 def _full(shape):
@@ -170,8 +171,8 @@ class _Writer:
         high = max(40, 2 * up / SEEN, 2 * across / SEEN / SCREEN)
         wide = high * SCREEN
         # The panel is on the right.
-        window = MIDDLE - across - wide * 0.05, MIDDLE - high / 2, 0, 0
-        window = *window[:2], window[0] + wide, window[1] + high
+        left, top = min(MIDDLE - across - wide * 0.05, raw.FURTHEST - wide), MIDDLE - high / 2
+        window = left, top, left + wide, top + high
         header = raw.new_header(scale=scale, window=tuple(_whole(value) for value in window))
         header.extents = tuple(map(_whole, extents))
         return header
@@ -187,7 +188,7 @@ class _Writer:
         self.kept(symbols, copies)
         for number, symbol in symbols.items():
             if number in copies and number not in self.symbols:
-                self.symbol(symbol, max(max(place.scale) for place in copies[number]))
+                self.symbol(symbol, copies[number])
         layers = {number: self.layer(layer) for number, layer in sorted(new.layers.items())}
         loose = {}
         for item in new.objects:
@@ -246,16 +247,18 @@ class _Writer:
         name = tables.encode(layer.name)[: raw.NAME].ljust(raw.NAME + 1, b"\0")
         return Layer(name, int(layer.visible))
 
-    def symbol(self, symbol, biggest):
+    def symbol(self, symbol, places):
         """A new object for a symbol, in finer units if its copies are bigger than it is."""
         grid = self.plain_grid()
         if not any(child.id in self.same for child in symbol.children):
             points = [point for child in symbol.children for shape in child.shapes for point in _points(shape)]
             left, bottom, right, top = _around(points)
             size = max(right - left, top - bottom)
-            scale = self.header.scale / (biggest or 1)
+            scale = self.header.scale / (max(max(place.scale) for place in places) or 1)
             scale = max(scale, size / (2 * BIGGEST))
-            far = max(map(abs, (left, bottom, right, top)), default=0) / scale > 2 * BIGGEST
+            far = max(map(abs, (left, bottom, right, top))) / scale > 2 * BIGGEST
+            origins = [self.grid.exact(place.origin) for place in places]
+            far |= any(abs(value) > raw.FURTHEST for origin in origins for value in origin)
             grid = _Grid(scale, ((left + right) / 2, (bottom + top) / 2) if far else (0, 0))
         name = tables.encode(symbol.name)[: raw.NAME]
         elements = [Element(raw.POINT, (0, 0, 0, 0))] if name else []
@@ -377,7 +380,7 @@ def _moved(element, across, up):
 
 def _nice_scale(size, unit):
     """Inches in a unit, so that something this big fits."""
-    least = size / BIGGEST
+    least = max(size / BIGGEST, LEAST_SCALE)
     steps = [raw.USUAL_SCALE * 2.0**power for power in range(-40, 60)]
     if unit != "in":
         steps = [step * 10.0**power / 25.4 for power in range(-12, 12) for step in (1, 2, 5)]
