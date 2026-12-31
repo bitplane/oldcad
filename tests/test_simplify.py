@@ -168,7 +168,129 @@ def test_a_pattern_on_its_own_colour_is_not_used():
         assert note in notes
 
 
-DEEP = Limits("Deep CAD", "mm", (Line, Arc, Area, Text), styles=None, heights=True, wide_lines=True, slanted_text=True)
+INK = Limits(
+    "Ink CAD",
+    "mm",
+    (Line, Text),
+    styles=((), (2, 2), (8, 8), (6, 2)),
+    in_dots=True,
+    palette=((0, 0, 0), RED, (255, 255, 255)),
+    paper=(0, 0, 0),
+    layer_name=0,
+    hides_layers=False,
+    slants=(0, 0.4),
+    several=True,
+)
+
+
+def test_paper_of_another_colour():
+    colours = [Colour(rgb=rgb) for rgb in ((0, 0, 0), RED, (255, 255, 255))]
+    lines, notes, new = cut(INK, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in (*colours, Colour())))
+    assert [line.pen.colour.number for line in lines] == [2, 1, 0, 2]
+    assert new.paper == (0, 0, 0)
+    assert "Something has another colour, because the paper does (2 times)" in notes
+
+
+def test_styles_with_one_size():
+    pens = [Pen(dots=(8, 8)), Pen(dashes=(1.05, 1.05)), Pen(dashes=(2, 0.7), on_paper=True), Pen(dots=(7, 1)), PEN]
+    lines, notes, _ = cut(INK, *(Line([(0, 0), (9, 9)], pen) for pen in pens))
+    assert [line.pen.dots for line in lines] == [(8, 8), (2, 2), (6, 2), (6, 2), ()]
+    assert "A line has the nearest style there is (3 times)" in notes
+
+
+def test_an_area_becomes_lines():
+    square = [(0, 0), (70, 0), (70, 70), (0, 70)]
+    lines, notes, new = cut(INK, Area([square], Fill(Colour(rgb=RED))))
+    assert len(new.objects) == 1
+    assert len(lines) == 200
+    assert (lines[-1].points, lines[-1].closed) == (square, True)
+    assert "A filled area became lines" in notes
+    lines, _, _ = cut(INK, Area([square], Fill(lines=((0, 10),)), PEN))
+    assert len(lines) == 7
+    lines, notes, _ = cut(INK, Area([square], Fill(Colour(rgb=(255, 255, 255)))))
+    assert (lines, "doesn't hide" in " ".join(notes)) == ([], True)
+
+
+def test_objects_with_several_shapes():
+    line = Line([(0, 0), (9, 9)], PEN)
+    inside = Object(8, "part", 3, shapes=[line])
+    symbol = Object(9, "symbol", name="BOLT", children=[inside, replace(inside, id=7, layer=None)])
+    layers = {number: Layer(number, Colour(rgb=RED), visible=number != 2) for number in (1, 2, 3)}
+    shapes = line, replace(line, layer=2), Reference("BOLT", Place((5, 5, 0)), 9)
+    drawing = Drawing("", [Object(1, "thing", 1, shapes=list(shapes))], "mm", layers=layers, symbols=[symbol])
+    new = simplify(drawing, INK)
+    (item,) = new.objects
+    assert (item.layer, [shape.layer for shape in item.shapes]) == (1, [None, 3, None])
+    assert item.shapes[1].points == [(5, 5), (14, 14)]
+    assert "Something hidden was left out" in [note.text for note in new.notes]
+    # In a format with one shape to an object, each has its own layer.
+    new = simplify(drawing, replace(INK, several=False))
+    assert [(item.layer, item.shapes[0].layer) for item in new.objects] == [(1, None), (3, None), (1, None)]
+
+
+def test_underlined_and_slanted_texts():
+    text = Text((0, 0), "ABC", "", 10, 10, slant=0.4, underlined=True, length=30)
+    (line, kept), notes, _ = cut(INK, text)
+    assert (line.points, kept.slant, kept.underlined) == ([(0, -2), (30, -2)], 0.4, False)
+    assert not any("slant" in note for note in notes)
+    (kept,), _, _ = cut(replace(INK, underlines=True), text)
+    assert kept.underlined
+
+
+def test_dashes_that_are_measured_on_paper():
+    layers = {1: Layer(1, Colour(rgb=RED), "WALLS", scale=10)}
+    line = Line([(0, 0), (100, 0)], Pen(dashes=(3, 1), on_paper=True))
+    styles = replace(SOME, styles=((), (2, 1)))
+    (found,), notes, _ = cut(styles, line, layers=layers)
+    assert sum(found.pen.dashes) == pytest.approx(40)
+    assert notes == ["A line has the nearest style there is"]
+    # A format where they can have any length has them on paper too.
+    free = replace(SOME, dashes=4)
+    (found,), notes, _ = cut(free, line, layers=layers)
+    assert (found.pen.dashes, found.pen.on_paper, notes) == ((3, 1), True, [])
+    (found,), _, _ = cut(free, replace(line, pen=Pen(dashes=(30, 10))), layers=layers)
+    assert (found.pen.dashes, found.pen.on_paper) == ((3, 1), True)
+
+
+def test_areas_with_holes():
+    square = [(0, 0), (9, 0), (9, 9), (0, 9)]
+    hole = Arc((4, 4), 2, 0, math.tau, PEN)
+    curve = Bezier([(1, 1), (2, 1), (2, 2), (1, 2)], PEN, 3)
+    area = Area([square, hole, curve], Fill(Colour(rgb=RED)))
+    (found,), notes, _ = cut(replace(SOME, holes=True), area)
+    assert found.boundaries[:2] == [square, hole]
+    assert isinstance(found.boundaries[2], list)
+    assert len(notes) == 1
+    (joined,), _, _ = cut(SOME, area)
+    assert len(joined.boundaries) == 1
+
+
+def test_slanted_text():
+    text = Text((0, 0), "abc", "", 2, 1, slant=0.2)
+    (found,), notes, _ = cut(SOME, text)
+    assert (found.slant, len(notes)) == (0, 1)
+    (found,), notes, _ = cut(replace(SOME, slants=True), text)
+    assert (found.slant, notes) == (0.2, [])
+
+
+def test_fills_that_a_format_keeps():
+    square = [(0, 0), (9, 0), (9, 9), (0, 9)]
+    lines = Fill(Colour(by="layer"), lines=((0.5, 2),))
+    limits = replace(SOME, fills=(Fill(Colour(by="layer")),), keeps_fill=lambda fill: bool(fill.lines))
+    (found,), notes, _ = cut(limits, Area([square], lines))
+    assert (found.fill, notes) == (lines, [])
+
+
+DEEP = Limits(
+    "Deep CAD",
+    "mm",
+    (Line, Arc, Area, Text),
+    styles=None,
+    heights=True,
+    wide_lines=True,
+    slants=True,
+    mirrored_text=True,
+)
 
 
 def test_heights_stay_if_there_is_room_for_them():

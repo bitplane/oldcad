@@ -263,6 +263,7 @@ class Text(Shape):
     line_spacing: float = 1  # in heights
     proportional: bool = True
     mirrored: bool = False  # upside down, over its first baseline, before it's turned
+    underlined: bool = False
     pen: Pen = field(default_factory=Pen)
     on_paper: bool = False  # the height and width are in millimetres on the paper
     length: float = 0  # of its longest line, if the program says. The letters are made to fit it

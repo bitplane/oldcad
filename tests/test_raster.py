@@ -1,6 +1,7 @@
 """Pictures of drawings, whichever program they came from."""
 
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -195,6 +196,15 @@ def test_text_is_made_to_fit():
         words, line = Text((0, 0), text, "", 10, 10, length=50), Line([(-10, -5), (90, -5)], PEN)
         image, _ = raster.draw(drawing(words, line), (424, 100))
         assert ink(image.crop((0, 0, 424, 50)))[2] <= (3 + 10 + 50) * 4 + 1
+
+
+def test_underlined_text():
+    text = Text((0, 0), "HH\nHH", "", 10, 10, length=50, underlined=True, line_spacing=2)
+    plain, _ = raster.draw(drawing(replace(text, underlined=False)), (640, 640))
+    image, _ = raster.draw(drawing(text), (640, 640))
+    assert ink(image)[3] > 0
+    assert sum(image.convert("L").histogram()[:128]) != sum(plain.convert("L").histogram()[:128])
+    assert raster.frame(drawing(text)).box[1] < raster.frame(drawing(replace(text, underlined=False))).box[1]
 
 
 def test_something_flat_from_the_side():

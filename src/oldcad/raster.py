@@ -165,6 +165,8 @@ def _whole(found, lens):
         return parts.table(shape)
     if isinstance(shape, kinds.Text) and shape.along:
         return parts.text_along(shape, lens.flat(found))
+    if isinstance(shape, kinds.Text) and shape.underlined and not shape.on_paper:
+        return [shape, *parts.underlines(shape)]
     if isinstance(shape, kinds.Dimension):
         return parts.dimension(shape, 2.5 * lens.millimetre(found))
     if isinstance(shape, kinds.Line) and any(shape.ends):
