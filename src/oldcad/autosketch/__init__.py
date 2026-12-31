@@ -2,13 +2,14 @@
 
 from oldcad.autosketch.convert import convert
 from oldcad.autosketch.document import Document, accepts
+from oldcad.autosketch.write import LIMITS, write
 
 NAME = "AutoSketch 5"
 EXTENSIONS = (".skf", ".skt")
 DESCRIPTION = "AutoSketch 5 drawing or template"
 PILLOW_NAME = "AUTOSKETCH"
 
-__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "accepts", "read"]
+__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

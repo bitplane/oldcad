@@ -21,7 +21,7 @@ ANGULAR, RADIUS, DIAMETER, CENTRE, ORDINATE = 4, 5, 6, 7, 8
 # Bits of the settings. The lowest five are the number of the marker that's its arrow.
 MARKER = 0x1F
 ABOVE, BELOW, ALONG, SIGN = 0x20, 0x40, 0x80, 0x100  # above and below only count for a text that's along the line
-AT_FIRST, AT_SECOND = 0x800, 0x1000  # or both, if the text was put somewhere
+AT_FIRST, AT_SECOND = 0x800, 0x1000  # or both, if the text was put somewhere by hand
 FROM_OUTSIDE, ONE_ARROW = 0x2000, 0x4000  # of a radius, and of a diameter
 NO_FIRST, NO_SECOND = 0x10000, 0x20000  # lines from what's measured
 ROOM = 0.75  # above and below the middle of a text, in heights
@@ -155,39 +155,52 @@ class _Maker:
         )
         for point, end, flag in ((first, a, NO_FIRST), (second, b, NO_SECOND)):
             there = _towards(point, end)
-            if there and not self.has(flag):
+            if math.dist(point, end) > settings.gap and not self.has(flag):
                 self.line(_along(point, there, settings.gap), _along(end, there, settings.beyond))
-        way = _towards(a, b) or way
+        way = _towards(a, b) or (1, 0)
         size = math.dist(a, b)
         text, wide = self.length(size)
-        turn, half, (x, y) = self.placed(way, wide)
-        broken = not (x or y)
-        put = self.has(AT_FIRST | AT_SECOND)
-        inside = put or size >= 2 * (half + settings.tail)
-        middle = size / 2
-        if put:
-            middle = _dot(_from(a, label), way)
-        elif not inside:
-            middle = size + settings.tail + half
-        elif self.has(AT_FIRST):
-            middle = settings.tail + half
-        elif self.has(AT_SECOND):
-            middle = size - settings.tail - half
-        if inside:
-            ends = min(0, middle), max(size, middle)
-            if broken:
-                self.line(_along(a, way, ends[0]), _along(a, way, max(ends[0], middle - half)))
-                self.line(_along(a, way, ends[1]), _along(a, way, min(ends[1], middle + half)))
-            else:
-                self.line(_along(a, way, ends[0]), _along(a, way, ends[1]))
+        turn, half, moved = self.placed(way, wide)
+        if self.has(AT_FIRST | AT_SECOND):
+            inside, place = size >= 2 * settings.tail, label
+            gap = self.crossing(a, way, label, turn, wide)
         else:
+            inside = size >= 2 * (half + settings.tail)
+            middle = size / 2 if inside else size + settings.tail + half
+            if inside and self.has(AT_FIRST):
+                middle = settings.tail + half
+            elif inside and self.has(AT_SECOND):
+                middle = size - settings.tail - half
+            gap = None if any(moved) else (middle - half, middle + half)
+            place = _along(a, way, middle)
+            place = place[0] + moved[0], place[1] + moved[1]
+        if inside:
+            for start, end in [(0, gap[0]), (gap[1], size)] if gap else [(0, size)]:
+                start, end = max(start, 0), min(end, size)
+                if start < end:
+                    self.line(_along(a, way, start), _along(a, way, end))
+        else:
+            under = not self.has(AT_FIRST | AT_SECOND) and any(moved)
             self.line(a, _along(a, way, -settings.tail))
-            self.line(b, _along(b, way, settings.tail + (0 if broken else 2 * half)))
+            self.line(b, _along(b, way, settings.tail + (2 * half if under else 0)))
         angle = math.atan2(way[1], way[0])
         self.arrow(a, angle if inside else angle + math.pi)
         self.arrow(b, angle + math.pi if inside else angle)
-        place = _along(a, way, middle)
-        self.text(text, (place[0] + x, place[1] + y), turn)
+        self.text(text, place, turn)
+
+    def crossing(self, point, way, middle, turn, wide):
+        """Where a line goes into the box around a text and out of it, if it does."""
+        start, end = -math.inf, math.inf
+        away, across = _from(point, middle), _way(turn)
+        for axis, half in ((across, wide / 2), ((-across[1], across[0]), ROOM * self.settings.height)):
+            speed, there = _dot(way, axis), _dot(away, axis)
+            if abs(speed) < NOTHING:
+                if abs(there) >= half:
+                    return None
+                continue
+            near, far = sorted(((there - half) / speed, (there + half) / speed))
+            start, end = max(start, near), min(end, far)
+        return (start, end) if start < end else None
 
     def angular(self, points):
         settings = self.settings
@@ -222,6 +235,8 @@ class _Maker:
         if not inside:
             middle = start - tail - half
         turn, _, moved = self.placed(_way(middle + math.pi / 2), wide)
+        if any(moved) and (_dot(moved, _way(middle)) > 0) != self.has(ABOVE):
+            moved = -moved[0], -moved[1]  # as above means away from the corner
         spans = [(start, start + size)]
         if not inside:
             spans = [(start - tail, start), (start + size, start + size + tail)]

@@ -56,6 +56,7 @@ class _Converter:
         self.numbers = itertools.count(1)
         self.problem = document.problem
         self.layers = {}  # their numbers, by name
+        self.inside = False  # a symbol, where everything is on the layer that the symbol is put on
         self.names = {name: number for number, (name, _) in enumerate(tables.COLOURS)}
 
     def run(self):
@@ -84,7 +85,9 @@ class _Converter:
             if symbol.name not in done:
                 done.add(symbol.name)
                 name = symbol.name.decode("cp1252", "replace")
+                self.inside = True
                 inside = self.objects(symbol.items)
+                self.inside = False
                 number = self.symbols[symbol.name]
                 self.new.symbols.append(drawing.Object(number, "symbol", name=name, children=inside, source=symbol))
         for group in document.groups:
@@ -111,16 +114,17 @@ class _Converter:
     def sheet(self):
         """The paper, and where the drawing is on it."""
         size, page = self.settings.get(raw.PAPER), self.settings.get(raw.PAGE)
-        scale = self.settings.get(raw.SCALE, (0,))
-        if not (isinstance(size, tuple) and isinstance(page, tuple) and isinstance(scale, tuple) and len(page) == 6):
+        if not (isinstance(size, tuple) and isinstance(page, tuple) and len(page) == 6):
             return
-        if not all(1 / LARGEST < length < LARGEST for length in (*size, scale[0])):
+        if not (all(1 / LARGEST < length < LARGEST for length in size) and all(abs(at) < raw.FURTHEST for at in page)):
             return
-        if not all(abs(place) < raw.FURTHEST for place in page):
+        # The file also has the scale as it was typed, but some old drawings have another one there.
+        scale = float(f"{(page[3] - page[0]) / size[0]:.9g}")
+        if not 1 / LARGEST < scale < LARGEST:
             return
         self.new.sheet = drawing.Sheet("", size, "in")
         origin = -page[0] * self.size, -page[1] * self.size
-        self.new.views[SHEET] = drawing.View(scale=scale[0], ratio=scale[0], origin=origin)
+        self.new.views[SHEET] = drawing.View(scale=scale, ratio=scale, origin=origin)
 
     @property
     def millimetre(self):
@@ -131,9 +135,8 @@ class _Converter:
     def objects(self, items, view=None):
         found = []
         for item in items:
-            made = drawing.Object(
-                next(self.numbers), KINDS.get(item.kind, ""), self.layer(item.layer), view, source=item
-            )
+            layer = None if self.inside else self.layer(item.layer)
+            made = drawing.Object(next(self.numbers), KINDS.get(item.kind, ""), layer, view, source=item)
             for name, kind, value in item.fields:
                 words = value.decode("cp1252", "replace")
                 made.attributes[name.decode("cp1252", "replace")] = drawing.Attribute(words, VALUES.get(kind[0], ""))
@@ -183,7 +186,8 @@ class _Converter:
 
     def pen(self, item):
         known = {layer.name: layer for layer in self.document.layers}
-        layer = known.get(item.layer, raw.Layer(b""))
+        layer = known.get(item.layer) if not self.inside else None
+        layer = layer or raw.Layer(b"")
         width, style = item.width, item.style.decode("cp1252", "replace")
         width = layer.width if width == raw.BY_LAYER else width
         if style.lower().replace("-", " ") == "by layer":
@@ -346,6 +350,34 @@ class _Converter:
         made.shapes = [Dimension(dimensions.KINDS[kind], points, radius, words, pen, style)]
         made.drawn = dimensions.drawn(kind, points, rest, style, pen)
         made.worked_out = True
+
+
+def curve_points(shape):
+    """The bits of a poly that's this curve, and its points, or nothing if there isn't one."""
+    if (
+        isinstance(shape, BSpline)
+        and len(shape.points) > 3
+        and shape.degree == 3
+        and not (shape.knots or shape.weights)
+    ):
+        found = [(SPLINE, shape.points[1:-1]), (SPLINE | CLOSED, shape.points[:-3])]
+        made = _spline
+    elif isinstance(shape, Bezier) and shape.degree == 3 and len(shape.points) > 6 and len(shape.points) % 3 == 1:
+        found = [(FITTED, shape.points[::3]), (FITTED | CLOSED, shape.points[:-1:3])]
+        made = _fitted
+    else:
+        return None
+    size = max(max(values) - min(values) for values in zip(*(point[:2] for point in shape.points), strict=True))
+    for bits, points in found:
+        if len(points) > 1:
+            again = made(points, shape.pen, bool(bits & CLOSED)).points
+            if len(again) == len(shape.points) and all(map(_near, again, shape.points, [size] * len(again))):
+                return bits, points
+    return None
+
+
+def _near(a, b, size):
+    return math.dist(a[:2], b[:2]) <= size * 1e-6
 
 
 def _spline(points, pen, closed):
