@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-from oldcad import curves, geometry, lettering, parts
+from oldcad import accents, curves, geometry, lettering, parts
 from oldcad import shapes as kinds
 from oldcad.drawing import UNITS
 from oldcad.facing import has_depth, way_to_face
@@ -438,11 +438,11 @@ class _Lens:
         cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
         flip = -1 if shape.mirrored else 1
         paints = []
+        rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
         if shape.length:
-            longest = max((font.getlength(line[:MOST_LETTERS]) for line in shape.text.splitlines()), default=0)
+            longest = max((font.getlength(line) for line, _ in rows), default=0)
             wide = shape.length / longest if longest else 0
-        for number, line in enumerate(shape.text.splitlines()):
-            line = line[:MOST_LETTERS]
+        for number, (line, marks) in enumerate(rows):
             left, top, right, bottom = font.getbbox(line, anchor="ls")
             if right <= left or bottom <= top or not wide or not tall:
                 continue
@@ -452,15 +452,29 @@ class _Lens:
             if not shape.proportional and shape.width > 0 and 0 < len(line) * step < 4 * MOST_LETTERS * figure:
                 # Every letter is in the middle of a place that's as wide as a figure.
                 across = shape.width / figure
-                most = max(len(line[:MOST_LETTERS]) for line in shape.text.splitlines())
+                most = max(len(row) for row, _ in rows)
                 gap = most * step - shape.length / across if shape.length else step - figure
                 length = len(line) * step - gap
                 places = [(at * step + (figure - font.getlength(letter)) / 2, letter) for at, letter in enumerate(line)]
                 left, right = -capital[2], math.ceil(len(line) * step) + capital[2]
             start = {"left": 0, "centre": length / 2, "right": length}[shape.align]
+            strokes = []
+            for place, mark in marks:
+                at = places[place][0] if len(places) == len(line) else font.getlength(line[:place])
+                box = font.getbbox(line[place], anchor="ls")
+                box = box[0] + at, box[1], box[2] + at, box[3]
+                strokes += accents.lines(mark, box, -capital[1])
+            if strokes:
+                room = STAND_IN_SIZE // 10
+                xs, ys = zip(*itertools.chain(*strokes), strict=True)
+                left, top = min(left, math.floor(min(xs)) - room), min(top, math.floor(min(ys)) - room)
+                right, bottom = max(right, math.ceil(max(xs)) + room), max(bottom, math.ceil(max(ys)) + room)
             picture = Image.new("L", (right - left, bottom - top))
+            pencil = ImageDraw.Draw(picture)
             for at, letters in places:
-                ImageDraw.Draw(picture).text((at - left, -top), letters, 255, font, anchor="ls")
+                pencil.text((at - left, -top), letters, 255, font, anchor="ls")
+            for stroke in strokes:
+                pencil.line([(x - left, y - top) for x, y in stroke], 255, STAND_IN_SIZE // 12, "curve")
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height
