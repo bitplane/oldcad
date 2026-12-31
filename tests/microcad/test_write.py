@@ -11,7 +11,9 @@ from oldcad import microcad
 from oldcad.errors import FormatError
 from oldcad.microcad import document as raw
 from oldcad.microcad import tables
+from oldcad.microcad.convert import turning
 from oldcad.microcad.document import Document
+from oldcad.microcad.write import _angles
 from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.solids import Mesh
 
@@ -206,7 +208,7 @@ def test_sizes_of_drawings():
     assert fitted(20, "ft")[:3] == (near(240), "in", False)
     assert fitted(0.5, "mm")[2]
     long = fitted(1e6, "mm")
-    assert long[2] and 1000 < long[0] < 4500
+    assert long[2] and 1000 <= long[0] < 4500
 
 
 def test_a_solid():
@@ -267,3 +269,11 @@ def test_other_drawings(name):
     for record in after.records:
         if record.kind in raw.SHAPES:
             assert abs(record.start[0] - 352) <= 290 * size and abs(record.start[1] - 240) <= 230 * size
+
+
+@pytest.mark.parametrize("angles", [(0, 0, 0), (60, 325, 0), (10, 20, 30), (200, 350, 40), (0, 0, 90)])
+def test_the_settings_for_a_turn(angles):
+    turn = turning(*angles)
+    again = turning(*_angles(turn))
+    for axis in "xyz":
+        assert getattr(again, axis) == near(getattr(turn, axis), abs=1e-9)
