@@ -593,7 +593,12 @@ class _Simplifier:
     def area(self, shape, size=1, real=1):
         ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
         ruled = ruled and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
-        if kinds.Area not in self.limits.shapes or ruled and not (shape.fill.lines or shape.fill.marks):
+        hatched = bool(shape.fill.lines or shape.fill.marks)
+        if hatched and self.limits.fills and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill)):
+            # A solid area or some dots would be nothing like it.
+            ruled = not any(fill.lines or fill.marks for fill in self.limits.fills)
+            hatched = not ruled
+        if kinds.Area not in self.limits.shapes or ruled and not hatched:
             yield from self.ruled(shape, size, real)
             return
         if shape.pen and self.apart(shape):
