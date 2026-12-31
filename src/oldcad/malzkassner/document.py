@@ -23,6 +23,7 @@ MOST = 256 << 20  # bytes in a packed one
 ENCODING = "latin-1"  # which has a letter for every byte, so nothing's lost on the way
 OBJECTS, BLOCKS = "OBJECT", "BLOCK"
 INSERT, BLOCK, END = "INS", "BLK", "END"
+MOST_FAR = 1e12  # millimetres
 LAST = "999"  # the number of the row that ends an object, or a list of them
 NUMBER = re.compile(r"-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 QUOTED = r'"[^"\\]*(?:\\.[^"\\]*)*"'
@@ -66,6 +67,18 @@ def number(text):
     found = float(text)
     if not math.isfinite(found):
         raise FormatError("A number is far too big")
+    return found
+
+
+def number_or(row, place, usual):
+    """The number at a place in a row, or the usual one if there's none."""
+    return number(row[place]) if len(row) > place and row[place] else usual
+
+
+def _finite(*fields):
+    found = tuple(map(number, fields))
+    if any(abs(value) > MOST_FAR for value in found):
+        raise FormatError("A point is far too far away")
     return found
 
 
@@ -134,6 +147,11 @@ def fields(row):
             return found
 
 
+def tag(row):
+    """The number that says what a row of an object is, or 0."""
+    return int(row[1]) if len(row) > 2 and not row[0] and row[1].isdecimal() and len(row[1]) < 9 else 0
+
+
 def rows_of(text):
     """The rows in part of a file, each as a list of its fields."""
     found, place = [], 0
@@ -161,6 +179,45 @@ class Record:
 
     def written(self):
         return self.text + "".join(member.written() for member in self.members) + self.end
+
+
+class Parts:
+    """What's in the rows of an object: how it looks, its points, and what else there is."""
+
+    def __init__(self, rows):
+        first = (*rows[0], *[""] * 12)
+        self.look = first[2:9]
+        self.layer = whole(first[10])
+        self.tagged = []  # the points, each with its number
+        self.ways = []  # 1 if an arc goes anticlockwise, and -1 if it's clockwise
+        self.bends = []  # the same for an arc between two points, with how far its middle is from the line between them
+        self.texts = []
+        self.font = ()
+        self.style = ()  # what comes after the font: how the text looks, and then its sizes and settings
+        self.others = {}
+        for row in rows[1:]:
+            number = tag(row)
+            if row[2:4] == ["3", "1"]:
+                self.tagged.append((number, _finite(row[4], row[5])))
+            elif number == 101:
+                self.ways.append(number_or(row, 4, 1))
+            elif number == 102:
+                self.bends.append((number_or(row, 4, 1), number_or(row, 5, 0)))
+            elif number == 110:
+                self.texts.append(letters(row[4]))
+            elif number in (225, 235, 236):
+                self.font, self.style = row[4:8], row[8:]
+            else:
+                self.others[number] = row
+
+    @property
+    def points(self):
+        return [point for _, point in self.tagged]
+
+    def row(self, number):
+        if number not in self.others:
+            raise FormatError("Part of an object is missing")
+        return self.others[number]
 
 
 @dataclass
