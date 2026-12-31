@@ -1,0 +1,641 @@
+"""Cuts a drawing down to what an old format can hold, before anything is written.
+
+What a format can't hold is swapped for the nearest thing that it can: another way of
+saying the same, or several simpler shapes, or lines that are close enough. What's left
+over is dropped. Every change is counted in the notes of the new drawing.
+"""
+
+import itertools
+import math
+from dataclasses import dataclass, replace
+
+from oldcad import curves, drawing, geometry, parts
+from oldcad import shapes as kinds
+from oldcad.facing import has_depth, way_to_face
+from oldcad.solids import SOLIDS, mesh
+
+DOT = 0.35  # millimetres on paper, for a line that's measured in dots
+FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
+
+
+@dataclass
+class Limits:
+    """What a format can hold."""
+
+    program: str
+    unit: str  # that its numbers are in, or "" if it can have any
+    shapes: tuple  # the kinds of shape that it has
+    styles: tuple = ((),)  # the lengths of dashes and gaps that it has, which can be any size
+    weights: tuple = (1,)  # how many dots across a line can be
+    fills: tuple = ()
+    palette: tuple = ()  # the red, green and blue of each of its colours
+    own_colours: bool = True  # that aren't the layer's
+    layers: int = 256
+    layer_name: int = 255  # letters
+    text: int = 255  # letters
+    letters: str = "ascii"  # which ones it has
+    aligns: tuple = ("left", "centre", "right")
+    length_of: object = None  # a function that says how long a text is, in widths
+    points: int = 65535  # in one line
+    degree: int = 0  # of a Bézier curve
+    turned_arcs: bool = True  # it can have part of an ellipse that's also turned
+    furthest: float = math.inf  # that a number can be from 0
+    keeps: object = None  # a function that says if a shape can stay as it is, for a format with some odd ones
+
+
+def simplify(original, limits, tolerance=None, same=()):
+    """A copy of a drawing that a format can hold, with notes on what was lost.
+
+    The objects with the numbers in `same` are left alone, as they came from that format.
+    """
+    return _Simplifier(original, limits, tolerance, set(same)).run()
+
+
+class _Simplifier:
+    def __init__(self, original, limits, tolerance, same):
+        self.same = same
+        self.known = {item.id: item for item in original.everything()}
+        self.symbols = {item.id for item in original.symbols}
+        self.deep = 0
+        self.old = original
+        self.limits = limits
+        self.new = replace(
+            original, objects=[], symbols=[], layers={}, views={}, groups=[], notes=[], sheet=None, source=None
+        )
+        self.seen = list(original.walk())
+        self.depth = any(map(has_depth, self.seen))
+        self.turn = way_to_face(original, self.seen) if self.depth else None
+        self.size = self.unit_size()
+        self.tolerance = tolerance
+        self.next = max(self.known, default=0) + 1
+        self.numbers = {}  # of the new layers, by the old one's number and a colour
+
+    def run(self):
+        self.new.unit = self.limits.unit or self.old.unit
+        self.tolerance = self.tolerance or self.extent() / FINENESS or 1e-6
+        self.layers()
+        for symbol in self.old.symbols:
+            if symbol.id in self.same:
+                self.new.symbols.append(symbol)
+                continue
+            found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
+        for item in self.old.objects:
+            self.new.objects += self.inside(item, None, None)
+        self.leftovers()
+        if self.limits.palette:
+            self.new.palette = self.limits.palette
+        return self.new
+
+    def note(self, text, error=0):
+        self.new.note(text, error)
+
+    def unit_size(self):
+        """How many of the new units there are in one of the old."""
+        if not self.limits.unit or self.old.unit == self.limits.unit:
+            return 1
+        return drawing.UNITS.get(self.old.unit, 1) / drawing.UNITS[self.limits.unit]
+
+    def extent(self):
+        """Roughly how big the drawing is, in its own unit."""
+        points = []
+        for found in self.seen:
+            shape = found.shape
+            if isinstance(shape, SOLIDS):
+                shape = kinds.Marker("", mesh(shape, math.inf).points)
+            box = _corners(shape)
+            points += [found.place.point(point) for point in box] if found.place else box
+        points = [point[:2] for point in points if all(map(math.isfinite, point))]
+        if not points:
+            return 0
+        xs, ys = zip(*points, strict=True)
+        # A stray point doesn't make the rest any coarser.
+        xs, ys = (sorted(values)[len(values) // 20 : len(values) - len(values) // 20] for values in (xs, ys))
+        return max(xs[-1] - xs[0], ys[-1] - ys[0]) * self.size
+
+    def layers(self):
+        limits = self.limits
+        if self.old.unit not in drawing.UNITS and limits.unit:
+            self.note("Nobody knows what unit it's in, so it's taken to be millimetres")
+        used = {found.layer for found in self.old.walk(hidden=True)}
+        kept = {number: layer for number, layer in self.old.layers.items() if number in used or not self.old.objects}
+        names = set()
+        for number, layer in self.old.layers.items():
+            # The ones with nothing on them only stay if there's room.
+            if number not in kept and max(self.old.layers) > limits.layers:
+                continue
+            if len(self.new.layers) >= limits.layers:
+                self.note(f"{limits.program} only has {limits.layers} layers, so some were put together")
+                self.numbers[number, None] = limits.layers
+                continue
+            new = number if 1 <= number <= limits.layers and not self.numbers else len(self.new.layers) + 1
+            new = number if max(self.old.layers) <= limits.layers and min(self.old.layers) >= 1 else new
+            self.numbers[number, None] = new
+            name = self.name(layer.name, names)
+            self.new.layers[new] = replace(layer, number=new, name=name, colour=self.colour(layer.colour), scale=None)
+        if not self.new.layers:
+            self.new.layers[1] = drawing.Layer(1, self.clearest())
+        scales = {layer.scale for number, layer in kept.items() if layer.scale}
+        if len(scales) > 1:
+            self.note("Its layers have different scales, and everything is at its real size now")
+        self.names = names
+
+    def name(self, name, names):
+        """A name that fits, and isn't the same as another."""
+        most = self.limits.layer_name
+        plain = self.letters(name)
+        short = plain[:most]
+        if short != plain:
+            self.note(f"A layer's name was cut to {most} letters")
+        number = 1
+        while short and short in names:
+            number += 1
+            short = f"{plain[: most - len(str(number)) - 1]}-{number}"
+        names.add(short)
+        return short
+
+    def letters(self, text):
+        """The text with a question mark for each letter that the format lacks."""
+        found = text.encode(self.limits.letters, "replace").decode(self.limits.letters)
+        if found != text:
+            self.note(f"{self.limits.program} doesn't have some of the letters")
+        return found
+
+    def colour(self, colour):
+        """The nearest colour that there is."""
+        rgb = self.old.rgb(colour)
+        if not self.limits.palette or rgb is None:
+            return colour if not self.limits.palette else kinds.Colour(0, self.limits.palette[0])
+        number = min(range(len(self.limits.palette)), key=lambda place: _apart(self.limits.palette[place], rgb))
+        if colour.number in range(len(self.limits.palette)) and self.limits.palette[colour.number] == rgb:
+            number = colour.number
+        if self.limits.palette[number] != rgb:
+            self.note("A colour became the nearest one there is")
+        return kinds.Colour(number, self.limits.palette[number])
+
+    def clearest(self):
+        """The colour that shows up best on the paper."""
+        palette = self.limits.palette or ((0, 0, 0), (255, 255, 255))
+        number = max(range(len(palette)), key=lambda place: _apart(palette[place], self.old.paper))
+        return kinds.Colour(number, palette[number])
+
+    def layer_for(self, layer, colour):
+        """The layer to put something on. If only layers can have colours, there can be another for each colour."""
+        plain = self.numbers.get((layer, None), next(iter(self.new.layers)))
+        if colour is None or colour.by or self.limits.own_colours:
+            return plain
+        near = self.colour(colour)
+        if self.new.layers[plain].colour.rgb == near.rgb:
+            return plain
+        if (layer, near.number) not in self.numbers:
+            free = next((n for n in range(1, self.limits.layers + 1) if n not in self.new.layers), None)
+            if free is None:
+                self.note("There's no layer left for some of the colours")
+                return plain
+            name = self.name(f"{self.new.layers[plain].name[: self.limits.layer_name - 3]}-{near.number}", self.names)
+            self.new.layers[free] = replace(self.new.layers[plain], number=free, name=name, colour=near)
+            self.numbers[layer, near.number] = free
+            self.note("A layer was split, because each can only have one colour")
+        return self.numbers[layer, near.number]
+
+    def where(self, item, view):
+        """What moves a view's own places to where they are on the sheet, or changes the unit."""
+        found = self.old.views.get(view)
+        if self.turn or found and found.turn:
+            place = (found and found.turn) or self.turn
+        else:
+            place = kinds.Place()
+        size = self.size
+        if found and self.old.sheet:
+            sheet = drawing.UNITS[self.old.sheet.unit]
+            zoom = drawing.UNITS.get(found.unit or self.old.unit, 1) / found.scale / sheet
+            to = sheet / drawing.UNITS[self.limits.unit] if self.limits.unit else 1
+            origin = tuple(
+                (start * zoom + corner) * to for start, corner in zip(found.origin, found.corner, strict=True)
+            )
+            if found.scale != 1:
+                self.note("What's in a view is the size that it is on the sheet")
+            return place.inside(kinds.Place.at(origin, (zoom * to, zoom * to)))
+        return place.inside(kinds.Place((0, 0, 0), (size, 0, 0), (0, size, 0), (0, 0, size)))
+
+    def inside(self, item, place, layer, in_symbol=False, view=None, scale=None, copied=False):
+        """What an object and everything in it become."""
+        if item.id in self.same and not copied:
+            return [item]
+        layer = layer if item.layer is None else item.layer
+        view = view if item.view is None else item.view
+        scale = scale or item.scale
+        if not item.visible or view in self.old.views and not self.old.views[view].open:
+            self.note("Something hidden was left out")
+            return []
+        if place is None:
+            place = self.where(item, view)
+        elif in_symbol and place == kinds.Place():
+            place = kinds.Place((0, 0, 0), (self.size, 0, 0), (0, self.size, 0), (0, 0, self.size))
+        if item.place and not copied:
+            place = item.place.inside(place)
+        real = self.real_size(layer, scale, view)
+        found = []
+        for shape in self.best(item):
+            number = layer if shape.layer is None else shape.layer
+            for part in self.shape(shape, place, number, real, view, in_symbol):
+                on = None if number is None else self.layer_for(number, _colour_of(part))
+                known = not found and len(item.picture) == 1
+                found.append(drawing.Object(item.id if known else self.number(), item.kind, on, shapes=[part]))
+        for child in item.children:
+            found += self.inside(child, place, layer, in_symbol, view, scale)
+        if item.children and not in_symbol and not copied:
+            self.note("A group or part came apart")
+        return found
+
+    def number(self):
+        self.next += 1
+        return self.next - 1
+
+    def real_size(self, layer, scale, view):
+        """How long a millimetre on the paper is, in the old unit."""
+        found = self.old.layers.get(layer)
+        view = self.old.views.get(view)
+        scale = scale or found and found.scale or view and view.scale or 1
+        return scale / drawing.UNITS.get(view and view.unit or self.old.unit, 1)
+
+    def best(self, item):
+        """What an object is if the format has that, or what the program drew for it."""
+        odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
+        for shape in item.shapes:
+            missing = isinstance(shape, kinds.Reference) and shape.target not in self.known
+            if isinstance(shape, odd) and type(shape) not in self.limits.shapes or missing:
+                if isinstance(shape, kinds.Dimension):
+                    self.note("A dimension became lines and text")
+                return item.picture
+        return item.shapes if item.picture else []
+
+    def shape(self, shape, place, layer, real, view, in_symbol):
+        """The shapes to use in place of one, which can be itself."""
+        if isinstance(shape, kinds.Reference):
+            yield from self.reference(shape, place, layer, view, in_symbol)
+            return
+        if isinstance(shape, SOLIDS):
+            self.note("A solid became the lines of its edges")
+            lines = mesh(shape, self.tolerance / (max(place.scale) or 1)).edges
+            pen = shape.pen or kinds.Pen(colour=shape.fill.colour if shape.fill else kinds.BY_LAYER)
+            shape = kinds.Lines(lines, pen)
+        elif self.depth and not place.level and isinstance(shape, kinds.Text):
+            self.note("A text that was turned in space was put on the flat")
+        for part in self.simple(shape, real):
+            moved = curves.moved(part, place, self.tolerance)
+            yield from self.fit(_flat(moved), max(place.scale) or 1)
+
+    def reference(self, shape, place, layer, view, in_symbol):
+        where = shape.place.inside(place)
+        target = self.known.get(shape.target)
+        if target is None:
+            self.note("A symbol that isn't in the file was left out")
+            return
+        if (
+            kinds.Reference in self.limits.shapes
+            and shape.target in self.symbols
+            and where.flat
+            and where.square
+            and not self.turn
+        ):
+            # The symbol has been scaled already, so this place mustn't do it again.
+            size = 1 / self.size
+            axes = (tuple(length * size for length in axis) for axis in (where.x, where.y, where.z))
+            yield replace(shape, place=kinds.Place(where.origin, *axes), colour=kinds.BY_LAYER)
+            return
+        self.note("A copy of a symbol became loose shapes")
+        self.deep += 1
+        if self.deep < drawing.DEEPEST:
+            for item in self.inside(target, where, layer, in_symbol, view, copied=True):
+                yield from item.shapes
+        self.deep -= 1
+
+    def simple(self, shape, real):
+        """The shape in parts, if it's of a kind that's more than one thing."""
+        if isinstance(shape, kinds.Table):
+            self.note("A table became lines and text")
+            return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
+        if isinstance(shape, kinds.Dimension):
+            return [part for piece in parts.dimension(shape, 2.5 * real) for part in self.simple(piece, real)]
+        if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
+            return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
+        if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:
+            self.note("Hatching became lines")
+            return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
+        if isinstance(shape, kinds.Line) and shape.hidden:
+            return [replace(part, hidden=[]) for part in _with_gaps(shape)]
+        if isinstance(shape, kinds.Line) and any(shape.ends):
+            return [replace(shape, ends=("", "")), *parts.line_ends(shape, real)]
+        if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
+            self.note("A mark for the screen was left out")
+            return []
+        if isinstance(shape, kinds.Text):
+            return self.text(shape, real)
+        return [shape]
+
+    def text(self, shape, real):
+        limits = self.limits
+        if shape.on_paper:
+            shape = replace(shape, height=shape.height * real, width=shape.width * real, on_paper=False)
+        if shape.along:
+            self.note("Text along a curve became single letters")
+            return parts.text_along(shape, self.tolerance)
+        if shape.slant or shape.mirrored:
+            self.note("A text lost its slant, or was the wrong way round")
+            shape = replace(shape, slant=0, mirrored=False)
+        found = []
+        lines = shape.text.splitlines()
+        if len(lines) > 1:
+            self.note("A text with several lines became several texts")
+        for number, line in enumerate(lines):
+            line = self.letters(line)
+            down = number * shape.line_spacing * shape.height
+            along = 0
+            if shape.align not in limits.aligns:
+                along = limits.length_of(line) * shape.width * (-0.5 if shape.align == "centre" else -1)
+            pieces = [line[start : start + limits.text] for start in range(0, len(line), limits.text)]
+            if len(pieces) > 1:
+                self.note(f"A text with more than {limits.text} letters was cut up")
+            for piece in pieces:
+                cos, sin = math.cos(shape.angle), math.sin(shape.angle)
+                x, y = shape.position[:2]
+                position = x + along * cos + down * sin, y + along * sin - down * cos, *shape.position[2:]
+                align = shape.align if shape.align in limits.aligns else "left"
+                found.append(replace(shape, position=position, text=piece, align=align))
+                along += limits.length_of(piece) * shape.width if limits.length_of else 0
+        return found
+
+    def fit(self, shape, size):
+        """Something flat, as shapes that the format has."""
+        limits = self.limits
+        if limits.keeps and limits.keeps(shape):
+            yield replace(shape)
+            return
+        if isinstance(shape, kinds.Area):
+            yield from self.area(shape)
+            return
+        pen = getattr(shape, "pen", None)
+        if pen and pen.width and not isinstance(shape, kinds.Text):
+            across = pen.width * (1 if not pen.on_paper else size / drawing.UNITS.get(self.old.unit, 1))
+            edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
+            thin = kinds.Pen(colour=pen.colour)
+            for edge in filter(None, edges):
+                if pen.filled:
+                    yield from self.area(kinds.Area([edge[:-1]], kinds.Fill(pen.colour), thin, layer=shape.layer))
+                else:
+                    yield kinds.Line(edge[:-1], thin, True, layer=shape.layer)
+            return
+        if pen:
+            shape = replace(shape, pen=self.pen(pen))
+        if isinstance(shape, kinds.Bezier) and shape.degree == limits.degree and kinds.Bezier in limits.shapes:
+            for start in range(0, len(shape.points) - shape.degree, shape.degree):
+                yield replace(shape, points=shape.points[start : start + shape.degree + 1])
+            return
+        if type(shape) in limits.shapes and not isinstance(shape, kinds.Bezier):
+            turned = isinstance(shape, kinds.Ellipse) and shape.angle and abs(shape.end - shape.start) < math.tau
+            if isinstance(shape, kinds.Line):
+                yield from self.line(shape)
+                return
+            if not turned or limits.turned_arcs:
+                yield shape
+                return
+        if isinstance(shape, kinds.Arc) and kinds.Ellipse in limits.shapes:
+            radii = shape.radius, shape.radius
+            yield kinds.Ellipse(shape.centre, radii, 0, shape.start, shape.end, shape.pen, layer=shape.layer)
+            return
+        if isinstance(shape, kinds.Outline):
+            for part in shape.parts:
+                yield from self.fit(replace(part, pen=pen, layer=shape.layer), size)
+            if shape.closed:
+                ends = (
+                    curves.flatten(shape.parts[0], self.tolerance)[0],
+                    curves.flatten(shape.parts[-1], self.tolerance)[-1],
+                )
+                if math.dist(*ends) > self.tolerance:
+                    yield from self.line(kinds.Line(list(ends[::-1]), shape.pen, layer=shape.layer))
+            return
+        if isinstance(shape, curves.CURVES):
+            self.note("A curve became short lines", self.tolerance)
+            yield from self.line(kinds.Line(curves.flatten(shape, self.tolerance), shape.pen, layer=shape.layer))
+            return
+        self.note(f"A {type(shape).__name__.lower()} was left out")
+
+    def line(self, shape):
+        points = shape.points
+        most = self.limits.points
+        if len(points) < 2:
+            return
+        if len(points) + shape.closed <= most:
+            yield shape
+            return
+        self.note(f"A line with more than {most} points was cut up")
+        points = curves.flatten(shape, self.tolerance)
+        for start in range(0, len(points) - 1, most - 1):
+            yield replace(shape, points=points[start : start + most], closed=False)
+
+    def area(self, shape):
+        fill = self.fill(shape.fill)
+        pen = shape.pen and self.pen(shape.pen)
+        boundaries = shape.boundaries
+        if len(boundaries) > 1:
+            if shape.rule == "windings":
+                self.note("An area with overlaps may have holes where they are")
+            if pen:
+                for boundary in boundaries:
+                    if isinstance(boundary, list):
+                        yield from self.line(kinds.Line(boundary, pen, not shape.open, layer=shape.layer))
+                    else:
+                        yield from self.fit(replace(boundary, pen=shape.pen, layer=shape.layer), 1)
+            boundaries, pen = [geometry.join_holes(curves.boundaries(shape, self.tolerance))], None
+        elif boundaries and not isinstance(boundaries[0], list):
+            edge = boundaries[0]
+            kept = self.limits.keeps and self.limits.keeps(edge)
+            simple = type(edge) in self.limits.shapes and not isinstance(edge, kinds.Bezier)
+            if isinstance(edge, kinds.Bezier):
+                simple = edge.degree == self.limits.degree and len(edge.points) == edge.degree + 1
+            if isinstance(edge, kinds.Ellipse) and edge.angle and abs(edge.end - edge.start) < math.tau:
+                simple = simple and self.limits.turned_arcs
+            if not kept and not simple:
+                self.note("A curve became short lines", self.tolerance)
+                points = curves.flatten(edge, self.tolerance)
+                boundaries = [points[:-1] if math.dist(points[0], points[-1]) < 1e-12 else points]
+        if boundaries and isinstance(boundaries[0], list) and len(boundaries[0]) + 1 > self.limits.points:
+            self.note("An area with too many corners was left out")
+            return
+        if boundaries and len(boundaries[0] if isinstance(boundaries[0], list) else "one") > 2:
+            yield replace(shape, boundaries=boundaries, fill=fill, pen=pen, rule="overlaps")
+
+    def pen(self, pen):
+        """The nearest pen that there is."""
+        limits = self.limits
+        weight = pen.weight
+        dashes = pen.dashes or tuple(dots * DOT * self.dot_size() for dots in pen.dots)
+        near = min(limits.weights, key=lambda dots: abs(dots - weight))
+        if near != weight:
+            self.note("A line has the nearest width there is")
+        style = _nearest_style(dashes, limits.styles) if any(dashes) else ()
+        if style != dashes and any(dashes):
+            short = _best_size(dashes, style) if style else 0
+            exact = style and len(style) == len(dashes)
+            exact = exact and all(
+                math.isclose(a, b * short, abs_tol=1e-9 * short) for a, b in zip(dashes, style, strict=True)
+            )
+            if not exact:
+                self.note("A line has the nearest style there is")
+            style = tuple(length * short for length in style) if not exact else dashes
+        if pen.name and not (limits.keeps and limits.keeps(pen)):
+            self.note(f"The line style {pen.name} isn't in the file")
+        colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
+        return kinds.Pen(near, dashes=style, colour=colour, name=pen.name)
+
+    def dot_size(self):
+        """How long a millimetre on paper is in the new unit, for a drawing that's all at one scale."""
+        scales = [layer.scale for layer in self.old.layers.values() if layer.scale]
+        paper = self.extent() * drawing.UNITS.get(self.new.unit, 1) / 270
+        return (scales[0] if scales else max(1, paper)) / drawing.UNITS.get(self.new.unit, 1)
+
+    def fill(self, fill):
+        """The nearest fill that there is."""
+        if not self.limits.fills:
+            return fill
+        plain = replace(fill, colour=kinds.BY_LAYER)
+        if fill.shade:
+            plain = replace(plain, shade="", cover=0.5)
+        near = min(self.limits.fills, key=lambda other: _fill_apart(plain, other))
+        if near != plain:
+            self.note("An area has the nearest fill there is")
+        return replace(near, colour=fill.colour)
+
+    def leftovers(self):
+        old = self.old
+        lost = {
+            "Things written about an object were left out": any(item.attributes for item in self.known.values()),
+            "How an object was made was left out": any(item.recipe for item in self.known.values()),
+            "What an object belongs with was left out": any(item.relations for item in self.known.values()),
+            "The groups were left out": bool(old.groups),
+            "The order of the layers or colours was left out": bool(old.layer_order or old.colour_order),
+        }
+        for text, happened in lost.items():
+            if happened:
+                self.note(text)
+        self.new.layer_lists = {}
+        self.new.layer_order, self.new.colour_order = [], []
+        for item in self.new.everything():
+            for shape in item.shapes:
+                if any(abs(value) > self.limits.furthest for point in _corners(shape) for value in point[:2]):
+                    raise drawing.FormatError(f"Something is too far away for {self.limits.program}")
+
+
+def _corners(shape):
+    """Points that show roughly how far a shape goes."""
+    if isinstance(shape, list):
+        return shape
+    if isinstance(shape, (kinds.Arc, kinds.Ellipse)):
+        reach = shape.radius if isinstance(shape, kinds.Arc) else max(shape.radii)
+        (x, y), more = shape.centre[:2], shape.centre[2:]
+        return [(x - reach, y - reach, *more), (x + reach, y + reach, *more)]
+    if isinstance(shape, kinds.Conic):
+        return [shape.start, shape.corner, shape.end]
+    if isinstance(shape, kinds.Reference):
+        return [shape.place.origin[:2]]
+    found = getattr(shape, "points", None)
+    if found is not None:
+        return found
+    if hasattr(shape, "position"):
+        return [shape.position]
+    several = getattr(shape, "lines", None) or getattr(shape, "boundaries", None) or getattr(shape, "parts", [])
+    return [point for part in several for point in _corners(part)]
+
+
+def _flat(shape):
+    """A shape without any heights."""
+    if isinstance(shape, list):
+        return [point[:2] for point in shape]
+    changes = {}
+    for name in ("centre", "position", "start", "corner", "end"):
+        if isinstance(value := getattr(shape, name, None), tuple):
+            changes[name] = value[:2]
+    if hasattr(shape, "points"):
+        changes["points"] = _flat(shape.points)
+    if hasattr(shape, "boundaries"):
+        changes["boundaries"] = [_flat(boundary) for boundary in shape.boundaries]
+    if hasattr(shape, "parts"):
+        changes["parts"] = [_flat(part) for part in shape.parts]
+    return replace(shape, **changes)
+
+
+def _colour_of(shape):
+    look = getattr(shape, "fill", None) or getattr(shape, "pen", None)
+    return look.colour if look else None
+
+
+def _apart(one, other):
+    """How different two colours look, roughly."""
+    return sum(share * (a - b) ** 2 for share, a, b in zip((3, 6, 1), one, other, strict=True))
+
+
+def _with_gaps(line):
+    """The pieces of a line between its hidden parts, which each have two ends on it."""
+    points = curves.flatten(line, 0)
+    starts = [0]
+    for a, b in itertools.pairwise(points):
+        starts.append(starts[-1] + math.dist(a, b))
+
+    def along(point):
+        best = min(range(len(points) - 1), key=lambda place: _off(point, points[place], points[place + 1]))
+        return starts[best] + math.dist(points[best], point)
+
+    gaps = sorted(sorted(map(along, pair)) for pair in line.hidden)
+    place, kept = 0, []
+    for start, end in gaps:
+        if start > place:
+            kept.append((place, start))
+        place = max(place, end)
+    if place < starts[-1]:
+        kept.append((place, starts[-1]))
+    return [replace(line, points=_part(points, starts, *ends), closed=False) for ends in kept]
+
+
+def _part(points, starts, first, last):
+    def at(distance):
+        for place in range(len(points) - 1):
+            if distance <= starts[place + 1]:
+                share = (distance - starts[place]) / ((starts[place + 1] - starts[place]) or 1)
+                return tuple(p + (q - p) * share for p, q in zip(points[place], points[place + 1], strict=True))
+        return points[-1]
+
+    between = [point for point, start in zip(points, starts, strict=True) if first < start < last]
+    return [at(first), *between, at(last)]
+
+
+def _off(point, a, b):
+    return math.dist(a, point) + math.dist(point, b) - math.dist(a, b)
+
+
+def _best_size(dashes, style):
+    """How big a style has to be for its whole pattern to be as long as some dashes."""
+    return sum(dashes) / sum(style) * (len(style) / len(dashes) if len(dashes) > len(style) else 1)
+
+
+def _nearest_style(dashes, styles):
+    whole = sum(dashes)
+
+    def apart(style):
+        if len(style) != len(dashes):
+            return 1 + abs(len(style) - len(dashes))
+        return sum(abs(a / whole - b / sum(style)) for a, b in zip(dashes, style, strict=True))
+
+    return min((style for style in styles if style), key=apart, default=())
+
+
+def _fill_apart(one, other):
+    if one == other:
+        return 0
+    if bool(one.lines) != bool(other.lines):
+        return 100
+    if one.lines:
+        turn = sum(abs(math.sin(a[0] - b[0])) for a, b in zip(one.lines, other.lines, strict=False))
+        return turn + 5 * abs(len(one.lines) - len(other.lines)) + 0.1 * (one.pattern != other.pattern)
+    apart = abs(one.cover - other.cover) + 0.5 * (bool(one.back) != bool(other.back))
+    return apart + (0 if one.pattern == other.pattern else 0.05 if not other.pattern else 0.3)

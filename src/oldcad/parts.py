@@ -6,6 +6,7 @@ from dataclasses import replace
 from oldcad import curves
 from oldcad.shapes import Area, Fill, Line, Lines, Table, Text
 
+ARROW = 4, 0.8  # the length and half the width of one on the end of a line, in millimetres on paper
 LETTER = 1.25  # how far it is from one letter to the next, in widths, for a font we don't have
 
 
@@ -26,6 +27,20 @@ def arrow(tip, angle, length, half, kind="notch", pen=None, fill=None):
     if kind == "wire":
         return Line(points, pen)
     return Area([points], fill or Fill(pen.colour), pen)
+
+
+def line_ends(line, millimetre):
+    """What's on the ends of a line, given how long a millimetre on the paper is."""
+    points = line.points
+    if len(points) < 2:
+        return []
+    length, half = (size * millimetre for size in ARROW)
+    found = []
+    for name, tip, tail in ((line.ends[0], points[0], points[1]), (line.ends[1], points[-1], points[-2])):
+        if name:
+            angle = math.atan2(tail[1] - tip[1], tail[0] - tip[0])
+            found.append(arrow(tip, angle, length, half, "delta", replace(line.pen, dashes=(), dots=())))
+    return [replace(part, layer=line.layer) for part in found]
 
 
 def cell_name(row, column):

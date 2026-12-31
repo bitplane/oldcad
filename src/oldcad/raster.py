@@ -9,11 +9,13 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad import curves, geometry, parts
 from oldcad import shapes as kinds
 from oldcad.drawing import UNITS
+from oldcad.facing import has_depth, way_to_face
 from oldcad.hiding import Piece, back_to_front
-from oldcad.solids import SOLIDS, Extrusion, mesh
+from oldcad.solids import SOLIDS, mesh
 
 DEFAULT_DPI = 72
 SMALLEST, LARGEST = 640, 2048  # the longest side of a picture, unless it's given a size
+PAGE = 270  # millimetres that a drawing without a scale is taken to be across on paper
 THINNEST = 20  # times longer that one side can be than the other, if there's no sheet
 EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
 BORDER = 0.03  # to leave round a drawing without a sheet
@@ -40,6 +42,7 @@ class Frame:
     turn: kinds.Place | None = None  # how to turn a solid, if it's the same for all of it
     solid: bool = False  # it has depth, so nearer things hide what's behind them
     strays: int = 0  # shapes that are too far away to show
+    paper: float = 1  # millimetres in the box to each one on paper, for a drawing that doesn't say what scale it's at
 
     @property
     def millimetres(self):
@@ -47,22 +50,11 @@ class Frame:
         return right - left, top - bottom
 
 
-def three_quarter():
-    """From the front, to the right and above."""
-    round_, down = math.radians(-35), math.radians(60)
-    cos, sin, across, up = math.cos(round_), math.sin(round_), math.cos(down), math.sin(down)
-    return kinds.Place(
-        x=(cos, sin * across, -sin * up),
-        y=(-sin, cos * across, -cos * up),
-        z=(0, up, across),
-    )
-
-
 def frame(drawing):
     """A good way to show a drawing: its sheet if it has one, or everything in it."""
     seen = list(drawing.walk())
-    solid = any(map(_has_depth, seen))
-    turn = _way_to_face(drawing, seen) if solid else None
+    solid = any(map(has_depth, seen))
+    turn = way_to_face(drawing, seen) if solid else None
     if drawing.sheet and not solid:
         return Frame((0, 0, *drawing.millimetres))
     lens = _Lens(drawing, Frame(EMPTY, turn, solid), (1, 1), 0)
@@ -79,42 +71,9 @@ def frame(drawing):
     wide, high = (max(length, longest / THINNEST) for length in (right - left, top - bottom))
     x, y = (left + right) / 2, (bottom + top) / 2
     wide, high = wide / 2 + longest * BORDER, high / 2 + longest * BORDER
-    return Frame((x - wide, y - high, x + wide, y + high), turn, solid, strays)
-
-
-def _has_depth(found):
-    if isinstance(found.shape, SOLIDS):
-        return True
-    if found.place and not found.place.flat:
-        return True
-    return any(len(point) == 3 and point[2] for point in _corners(found.shape))
-
-
-def _corners(shape):
-    """Some of the points of a flat shape, which show if it has any depth."""
-    for name in ("points", "lines", "boundaries", "parts"):
-        for point in getattr(shape, name, ()):
-            if isinstance(point, kinds.Shape):
-                yield from _corners(point)
-            elif isinstance(point, list):
-                yield from point
-            else:
-                yield point
-    for name in ("centre", "position", "start", "corner"):
-        if isinstance(point := getattr(shape, name, None), tuple):
-            yield point
-
-
-def _way_to_face(drawing, seen):
-    if any(view.turn for view in drawing.views.values()):
-        return None  # the file knows, and it can be different for each view
-    solids = [found for found in seen if isinstance(found.shape, SOLIDS)]
-    if any(found.object.trade for found in seen):
-        return kinds.Place()
-    upright = [isinstance(found.shape, Extrusion) and not any(found.shape.push[:2]) for found in solids]
-    if solids and all(upright) and len(solids) < len(seen):
-        return kinds.Place()  # flat things with heights are for reading as a plan
-    return three_quarter()
+    known = drawing.views or any(layer.scale for layer in drawing.layers.values()) or any(found.scale for found in seen)
+    paper = 1 if known or not longest else longest / PAGE
+    return Frame((x - wide, y - high, x + wide, y + high), turn, solid, strays, paper)
 
 
 def _without_strays(boxes):
@@ -206,6 +165,8 @@ def _whole(found, lens):
         return parts.text_along(shape, lens.flat(found))
     if isinstance(shape, kinds.Dimension):
         return parts.dimension(shape, 2.5 * lens.millimetre(found))
+    if isinstance(shape, kinds.Line) and any(shape.ends):
+        return [shape, *parts.line_ends(shape, lens.millimetre(found))]
     return [shape]
 
 
@@ -238,7 +199,7 @@ class _Lens:
 
     def millimetre(self, found):
         """How long one on the paper is, in the shape's units."""
-        return min(self.scale) / self.pixels(found)
+        return min(self.scale) * self.view.paper / self.pixels(found)
 
     def turn(self, found):
         view = self.drawing.views.get(found.view)

@@ -3,9 +3,10 @@
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageChops, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
 import oldcad.pillow
+from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "xcad"
 # How many pixels in a thousand can be wrong in what it printed.
@@ -52,16 +53,6 @@ PLAIN = {"softfonts": 0.5, "curves": 0.1, "fills": 0.5}
 def rough(monkeypatch):
     """Draw as X-CAD does, without smooth edges."""
     monkeypatch.setattr(oldcad.raster, "SUPERSAMPLE", 1)
-
-
-def wrong_pixels(ours, theirs, tolerance=128):
-    """How many pixels in a thousand are lighter or darker than anything next to them in the other picture."""
-    counts = []
-    for one, other in ((ours, theirs), (theirs, ours)):
-        darker = ImageChops.subtract(one.filter(ImageFilter.MinFilter(3)), other)
-        lighter = ImageChops.subtract(other, one.filter(ImageFilter.MaxFilter(3)))
-        counts.append(sum(ImageChops.lighter(darker, lighter).histogram()[tolerance + 1 :]))
-    return max(counts) * 1000 / (ours.width * ours.height)
 
 
 def printed_blocks(picture):

@@ -1,10 +1,11 @@
 # oldcad
 
-A Python library that reads drawings from old CAD programs.
+A Python library that reads drawings from old CAD programs, and writes some of them.
 
-It reads 2D drawings (`.xdr`) from X-CAD, for the Amiga. That
-covers X-CAD Designer, X-CAD Professional and X-CAD 2000. Models from X-CAD's 3D
-programs are in another format, which it doesn't read.
+| program | files | reads | writes |
+|---|---|---|---|
+| X-CAD Designer, Professional and 2000, Amiga | `.xdr` | yes, but not models from its 3D programs | no |
+| DraftChoice, DOS | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
 
 ```python
 import oldcad
@@ -27,6 +28,17 @@ That's how text and symbols look right without X-CAD's fonts and symbol files. U
 `item.picture` for whichever is best to draw from: the real shapes when they give the
 same picture as those lines, and the lines when they don't.
 
+## Saving
+
+```python
+for note in oldcad.write(drawing, "plan.dch"):
+    print(note)
+```
+
+Old formats can't hold everything, so what they lack is swapped for the nearest thing
+that they have, and the notes say what changed. A drawing that's saved in the format that
+it came from keeps whatever wasn't changed, byte for byte.
+
 ## Pictures
 
 ```bash
@@ -48,8 +60,8 @@ open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing
 `image.info["missing"]` lists what isn't in the file, such as fonts and symbols, which have
 something plain in their place.
 
-There's a command too. `oldcad plan.xdr plan.png` draws a file, `oldcad --info plan.xdr`
-says what it is, and `oldcad --help` has its exit codes for use in a script.
+There's a command too. `oldcad plan.xdr plan.png` draws a file, `oldcad plan.xdr plan.dch`
+turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
 
 X-CAD's drawings look like they do in X-CAD 2000, without the marks that it doesn't print:
 
@@ -307,7 +319,7 @@ There are also manuals for these programs:
 
 ## Limits
 
-- `Image.save()` can't write these, as the format holds shapes and not pixels.
+- `Image.save()` can't write these, as they hold shapes and not pixels.
 - X-CAD can save drawings without the lines that it drew. Those have their text in
   Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
   drawing. Whatever's affected is listed in `image.info["missing"]`.

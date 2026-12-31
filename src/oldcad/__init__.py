@@ -2,12 +2,12 @@
 
 from pathlib import Path
 
-from oldcad import xcad
+from oldcad import draftchoice, xcad
 from oldcad.errors import FormatError
 
-FORMATS = (xcad,)
+FORMATS = (xcad, draftchoice)
 
-__all__ = ["FORMATS", "FormatError", "identify", "read"]
+__all__ = ["FORMATS", "FormatError", "identify", "read", "write", "writer"]
 
 
 def _load(source):
@@ -35,3 +35,19 @@ def read(source, tolerant=False):
         except FormatError as error:
             problem = error
     raise problem
+
+
+def writer(path):
+    """The module that writes files with a name like this, or None. It's the first of a format's extensions."""
+    found = Path(path).suffix.lower()
+    return next((format for format in FORMATS if hasattr(format, "write") and format.EXTENSIONS[0] == found), None)
+
+
+def write(drawing, path):
+    """Save a drawing in the format that the name says, and give a list of notes on what it couldn't hold."""
+    format = writer(path)
+    if not format:
+        raise FormatError(f"There's nothing here that writes {Path(path).suffix or 'files without an extension'}")
+    data, notes = format.write(drawing)
+    Path(path).write_bytes(data)
+    return notes

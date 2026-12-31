@@ -216,7 +216,7 @@ def hatch_lines(boundaries, spacing, angle, most):
     return lines
 
 
-def _offset(points, distance):
+def offset(points, distance):
     """A line to the left of another one, with sharp corners."""
     ways = []
     for a, b in itertools.pairwise(points):
@@ -237,7 +237,7 @@ def widen(points, width):
     points = [p for p, q in zip(points, [None, *points]) if p != q]
     if len(points) < 2:
         return []
-    left, right = _offset(points, width / 2), _offset(points, -width / 2)
+    left, right = offset(points, width / 2), offset(points, -width / 2)
     return [*left, *reversed(right), left[0]]
 
 

@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from oldcad import raster, solids
+from oldcad import facing, raster, solids
 from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Pen, Place, Reference, Table, Text
 
@@ -111,7 +111,7 @@ def test_solids_that_go_through_each_other():
 def test_wires_stay_wires():
     cube = solids.Extrusion(Line(box(0, 0, 10, 10), PEN, True), (0, 0, 10))
     turned = raster.frame(drawing(cube))
-    assert turned.turn == raster.three_quarter()
+    assert turned.turn == facing.three_quarter()
     image, _ = raster.draw(drawing(cube), size=(300, 300))
     share = image.convert("L").histogram()[255] / (image.width * image.height)
     assert share > 0.9

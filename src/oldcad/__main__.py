@@ -1,4 +1,4 @@
-"""Turns a drawing into a picture, or says what it is.
+"""Turns a drawing into a picture or another kind of drawing, or says what it is.
 
 It ends with 0 if all went well, 1 if the file isn't a drawing that it can read, 2 if it was
 asked for the wrong thing, 3 if the file is damaged but some of it could be read (and was
@@ -21,12 +21,12 @@ def main(arguments=None):
         prog="oldcad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("drawing", type=Path)
-    parser.add_argument("picture", type=Path, nargs="?", help="where to save it, such as plan.png")
+    parser.add_argument("out", type=Path, nargs="?", help="where to save it, such as plan.png or plan.dch")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
     parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
     options = parser.parse_args(arguments)
-    if not options.picture and not options.info:
-        parser.error("it needs somewhere to save the picture, or --info")
+    if not options.out and not options.info:
+        parser.error("it needs somewhere to save it, or --info")
     if options.size and min(options.size) < 1:
         parser.error("a picture can't be that small")
     try:
@@ -35,8 +35,11 @@ def main(arguments=None):
         drawing = oldcad.read(options.drawing, tolerant=True)
         if options.info:
             print(about(drawing))
-        if options.picture:
-            missing = save(drawing, options.picture, options.size)
+        if options.out and oldcad.writer(options.out):
+            for note in oldcad.write(drawing, options.out):
+                print(note, file=sys.stderr)
+        elif options.out:
+            missing = save(drawing, options.out, options.size)
             for text in [*map(str, drawing.notes), *(f"Missing: {part}" for part in missing)]:
                 print(text, file=sys.stderr)
     except FormatError as error:

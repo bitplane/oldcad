@@ -13,7 +13,12 @@ from oldcad.__main__ import main
 DATA = Path(__file__).parent / "data"
 SAMPLE = DATA / "xcad" / "symbols.xdr"
 # One of each format, which between them have most kinds of object.
-WILD = [SAMPLE, DATA / "xcad" / "plain" / "fills.xdr"]
+WILD = [
+    DATA / "draftchoice" / "wagon.dch",
+    DATA / "draftchoice" / "testsheet.dch",
+    SAMPLE,
+    DATA / "xcad" / "plain" / "fills.xdr",
+]
 
 
 def test_a_picture(tmp_path, capsys):
@@ -22,6 +27,15 @@ def test_a_picture(tmp_path, capsys):
     with Image.open(out) as image:
         assert max(image.size) == 300
     assert "Program: X-CAD" in capsys.readouterr().out
+
+
+def test_another_kind_of_drawing(tmp_path, capsys):
+    out = tmp_path / "out.dch"
+    assert main([str(SAMPLE.with_name("text.xdr")), str(out)]) == 0
+    assert "A text lost its slant" in capsys.readouterr().err
+    assert oldcad.read(out).program == "DraftChoice"
+    with pytest.raises(oldcad.FormatError, match="nothing here that writes .xdr"):
+        oldcad.write(oldcad.read(out), tmp_path / "out.xdr")
 
 
 def test_ways_to_fail(tmp_path, capsys):

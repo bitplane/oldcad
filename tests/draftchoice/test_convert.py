@@ -1,0 +1,186 @@
+"""DraftChoice's files as general drawings, and back again."""
+
+import math
+from pathlib import Path
+
+import pytest
+
+import oldcad
+from oldcad import draftchoice, raster, shapes
+from oldcad.draftchoice import document as raw
+from oldcad.draftchoice.document import Document, pack_real, real
+from oldcad.shapes import Pen
+from tests.pictures import wrong_pixels
+
+DATA = Path(__file__).parents[1] / "data" / "draftchoice"
+NAMES = sorted(path.stem for path in DATA.glob("*.dch"))
+MM = 0.001
+
+
+def sample(name):
+    return oldcad.read(DATA / f"{name}.dch")
+
+
+def near(*numbers):
+    return pytest.approx(tuple(number * MM for number in numbers), abs=1e-9)
+
+
+def shape(name, place):
+    """One shape, after the frame of the sheet, which is the first object."""
+    (found,) = sample(name).objects[place].shapes
+    return found
+
+
+@pytest.mark.parametrize(
+    ("data", "value"),
+    [("820000000040", 3), ("800000000080", -0.5), ("000000000000", 0), ("810000000000", 1)],
+)
+def test_numbers(data, value):
+    assert real(bytes.fromhex(data)) == value
+    assert pack_real(value) == bytes.fromhex(data)
+
+
+def test_numbers_that_are_hard_to_write():
+    assert pack_real(1e-300) == bytes(6)
+    assert real(pack_real(2 - 1e-15)) == 2
+    for value in (1e300, math.inf, math.nan):
+        with pytest.raises(oldcad.FormatError):
+            pack_real(value)
+
+
+def test_a_drawing():
+    drawing = sample("layers")
+    assert (drawing.program, drawing.unit, drawing.problem) == ("DraftChoice", "m", "")
+    assert [(layer.name, layer.colour.number) for layer in list(drawing.layers.values())[:3]] == [
+        ("WALLS", 7),
+        ("DOORS", 4),
+        ("BLACK", 0),
+    ]
+    assert [number for number, layer in drawing.layers.items() if not layer.visible] == [5]
+    assert [item.layer for item in drawing.objects] == [1, 1, 2, 3, 4, 5, 6, 20]
+
+
+def test_shapes_are_what_was_typed():
+    """From the list of what was drawn, in the notes beside the files."""
+    line = shape("lines", 4)
+    assert (line.points[0], line.points[1]) == (near(160.5, 20.25), near(250.125, 99.875))
+    circle = shape("shapes", 3)
+    assert (circle.centre, circle.radius) == (near(150, 40), pytest.approx(20 * MM))
+    ellipse = shape("shapes", 7)
+    assert (ellipse.centre, ellipse.radii) == (near(150, 100), near(10, 25))
+    assert shape("shapes", 8).points[0] == near(220, 100)
+    assert len(shape("shapes", 8).points) == 6
+    bezier = shape("curves", 1)
+    assert [bezier.points[0], *bezier.points[1:]] == [near(20, 20), near(50, 80), near(100, 30)]
+    text = shape("text1", 1)
+    assert (text.text, text.height) == ("Left", pytest.approx(6 * MM))
+
+
+def test_symbols():
+    drawing = sample("symbols")
+    assert [(symbol.name, len(symbol.children)) for symbol in drawing.symbols] == [("PANE", 3), ("RING", 1)]
+    uses = [item.shapes[0] for item in drawing.objects if item.kind == "symbol"]
+    assert [use.name for use in uses] == ["PANE"] * 3
+    assert uses[2].place.origin[:2] == near(130, 110)
+    assert (uses[2].place.scale[0], uses[2].place.angle) == (pytest.approx(1.2), pytest.approx(math.radians(30)))
+
+
+def test_labels():
+    drawing = sample("feet")
+    texts = [part.text for item in drawing.objects for part in item.drawn or [] if isinstance(part, shapes.Text)]
+    assert texts == ["11'-0\"", "4'-6\""]
+    dimensions = [item for item in drawing.objects if item.kind == "dimension"]
+    assert all(item.worked_out for item in dimensions)
+    assert dimensions[0].shapes[0].style["unit"] == "ft"
+    texts = [part.text for item in sample("measures").objects for part in item.drawn or [] if hasattr(part, "text")]
+    assert texts[:2] == ["R30.00 MM", "Ø60.00 MM"]
+
+
+def test_a_file_from_an_older_program():
+    """The example from the notes on the format, which programs from 1991 and 1994 both opened."""
+    data = bytes.fromhex(
+        "00009900 02003000 000000000000 000000000000 880000000019 870000000048"
+        "810000000000 810000000000 800000000000 800000000000"
+        "11002600 0000000000000100 7ca4dfbe0e1c 810000000000 810000000000 820000000040 800000000080 01000000"
+    )
+    drawing = oldcad.read(data)
+    assert drawing.objects[0].shapes == [shapes.Line([(1, 1), (4, 0.5)], Pen())]
+    assert drawing.objects[0].layer == 1
+    assert Document.parse(data).to_bytes() == data
+
+
+@pytest.mark.parametrize("path", sorted(DATA.glob("**/*.dch")) + sorted(DATA.glob("other/*.sym")), ids=lambda p: p.name)
+def test_an_unchanged_file_is_written_as_it_was(path):
+    data = path.read_bytes()
+    assert Document.parse(data).to_bytes() == data
+    assert draftchoice.write(oldcad.read(data)) == (data, [])
+
+
+def from_nothing(drawing):
+    """The same drawing without anything that came straight from the file."""
+    drawing.source = None
+    for item in drawing.everything():
+        item.source = None
+    return drawing
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_drawing_that_is_written_again_looks_the_same(name):
+    drawing = sample(name)
+    data, notes = draftchoice.write(from_nothing(sample(name)))
+    again = oldcad.read(data)
+    assert not again.problem
+    view = raster.frame(drawing)
+    scale = 600 / view.millimetres[0]
+    pictures = [
+        raster.render(one, (600, 440), (scale, scale), 1 / scale, view).convert("L") for one in (drawing, again)
+    ]
+    assert wrong_pixels(*pictures) < 0.5  # only the ends of labels, whose letters aren't as wide in our font
+    allowed = "A dimension became", "DraftChoice doesn't have some of the letters", "Something hidden"
+    assert all(str(note).startswith(allowed) for note in notes)
+
+
+@pytest.mark.parametrize(
+    "name", ["lines", "shapes", "arcs", "curves", "styles", "widths", "fills", "symbols", "hatches"]
+)
+def test_shapes_are_the_same_when_they_are_written_and_read(name):
+    before = from_nothing(sample(name))
+    after = from_nothing(oldcad.read(draftchoice.write(before)[0]))
+    assert after.layers == before.layers
+    for one, other in zip(before.objects, after.objects, strict=True):
+        assert (one.layer, len(one.shapes)) == (other.layer, len(other.shapes))
+        for mine, theirs in zip(one.shapes, other.shapes, strict=True):
+            assert type(mine) is type(theirs)
+            assert flat(mine) == pytest.approx(flat(theirs), abs=1e-9)
+
+
+def flat(thing):
+    """All the numbers in a shape, in one list."""
+    if isinstance(thing, bool) or thing is None or isinstance(thing, str):
+        return []
+    if isinstance(thing, (int, float)):
+        return [thing]
+    if isinstance(thing, shapes.Reference):
+        return [value for axis in (thing.place.origin, thing.place.x, thing.place.y) for value in axis]
+    if isinstance(thing, (list, tuple)):
+        return [number for part in thing for number in flat(part)]
+    return [number for part in vars(thing).values() for number in flat(part)]
+
+
+def test_a_changed_drawing_keeps_the_rest_as_it_was():
+    drawing = sample("wagon")
+    drawing.objects.append(oldcad.drawing.Object(9999, "line", 3, shapes=[shapes.Line([(0, 0), (1, 1)], Pen())]))
+    data, notes = draftchoice.write(drawing)
+    old, new = Document.parse((DATA / "wagon.dch").read_bytes()), Document.parse(data)
+    objects = [[record for record in document.records if record.kind in raw.OBJECTS] for document in (old, new)]
+    assert (objects[1][:-1], notes) == (objects[0], [])
+    assert objects[1][-1].kind == raw.LINE
+
+
+def test_damage():
+    data = (DATA / "wagon.dch").read_bytes()
+    with pytest.raises(oldcad.FormatError, match="cut short"):
+        oldcad.read(data[:-20])
+    drawing = oldcad.read(data[:-20], tolerant=True)
+    assert "cut short" in drawing.problem
+    assert len(drawing.objects) > 80
