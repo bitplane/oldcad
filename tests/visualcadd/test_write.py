@@ -84,7 +84,17 @@ def test_a_new_file_has_the_same_entities(path):
     known = [entity for entity in before.entities if entity.kind != raw.ATTRIBUTE]
     assert len(after.entities) == len(known)
     for ours, theirs in zip(after.entities, known, strict=True):
-        if ours.kind in (raw.LINE, raw.CONTOUR, raw.CIRCLE, raw.POINT, raw.INSERT, raw.TEXT, raw.BEZIER, raw.CURVE):
+        if ours.kind in (
+            raw.LINE,
+            raw.CONTOUR,
+            raw.CIRCLE,
+            raw.POINT,
+            raw.INSERT,
+            raw.TEXT,
+            raw.BEZIER,
+            raw.CURVE,
+            raw.ELLIPSE,
+        ):
             assert (look(ours)[0], *look(ours)[2:]) == (look(theirs)[0], *look(theirs)[2:])
             assert ours.kind == raw.POINT or look(ours)[1] == look(theirs)[1]
         assert look(ours)[0] == look(theirs)[0]
@@ -95,6 +105,8 @@ def test_a_new_file_has_the_same_entities(path):
             assert (one and (one.index, len(one.data), one.extra)) == (
                 other and (other.index, len(other.data), other.extra)
             )
+        if ours.kind == raw.INSERT:
+            assert ours.find(INSERT).data[57:] == theirs.find(INSERT).data[57:]
     # Drawn again it's the same too.
     again = oldcad.read(visualcadd.write(drawing)[0])
     for one, other in zip(again.walk(), drawing.walk(), strict=True):
@@ -235,11 +247,15 @@ def test_a_symbol_with_both_kinds_of_copies():
     assert after.entities[:-1] == document.entities
 
 
-def test_the_colour_of_text():
-    """The letters have one of their own, apart from the one that the entity has."""
+def test_the_colour_and_layer_of_text():
+    """The program goes by the ones that are with the letters, and not by the ones that every entity has."""
     after, _ = written(made(Text((0, 0), "ABC", "HELVET", 1, 0.65, pen=Pen(colour=colour(9)))))
     [text] = after.entities
-    assert (text.find(LOOK).unpack("H"), text.find(LETTERS).unpack("H", 75)) == (9, 9)
+    assert text.find(LOOK).unpack("2H") == text.find(LETTERS).unpack("2H", 75) == (9, 0)
+    found = text.find(LOOK)
+    found.data = b"\1\0\1\0" + found.data[4:]
+    [item] = oldcad.read(after.to_bytes()).objects
+    assert (item.layer, item.shapes[0].pen.colour.number) == (0, 9)
 
 
 def test_text_is_as_long_as_it_was():
@@ -298,4 +314,7 @@ def test_other_formats(name):
     assert again.objects
     # A second time there's nothing left to lose.
     _, more = visualcadd.write(forget(again))
-    assert {note.text for note in more} <= {"A hatch has a line around it, as it always does in Visual CADD"}
+    assert {note.text for note in more} <= {
+        "A hatch has a line around it, as it always does in Visual CADD",
+        "Visual CADD doesn't keep the name of a layer if it's only a number",
+    }

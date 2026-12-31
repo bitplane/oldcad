@@ -153,6 +153,9 @@ class _Writer:
                 self.names[symbol.id] = self.name(symbol.name)
         order = self.inner_first()
         self.copies(order)
+        # Where each symbol is in the file, which its copies say too.
+        names = dict.fromkeys(self.names[symbol.id].encode("cp1252", "replace") for symbol in order)
+        self.places = {name: place for place, name in enumerate(names)}
         made = {self.names[symbol.id]: self.symbol(symbol) for symbol in order}
         document.symbols = list(made.values())
         entities = [entity for item in new.objects for entity in self.entities(item)]
@@ -246,6 +249,8 @@ class _Writer:
             shown = self.new.layers.get(number)
             if shown:
                 name = shown.name.encode("cp1252", "replace")
+                if name.isdigit() and name != layer.name:
+                    self.new.note("Visual CADD doesn't keep the name of a layer if it's only a number")
                 layer.name, layer.shown = name, int(shown.visible)
 
     def settings(self):
@@ -364,7 +369,7 @@ class _Writer:
             if whole:
                 return [self.entity(raw.CIRCLE, [shape.centre[:2], at(shape.start)], look)]
             return [self.entity(raw.ARC, points, look)]
-        axes = [at(angle) for angle in (math.pi, 0, -math.pi / 2, math.pi / 2)]
+        axes = [at(angle) for angle in (math.pi, 0, math.pi / 2, -math.pi / 2)]
         return [self.entity(raw.ELLIPSE if whole else raw.ELLIPTIC, axes + points, look)]
 
     def loops(self, edges, look):
@@ -456,7 +461,8 @@ class _Writer:
         across, up = place.scale
         name = self.names.get(shape.target, shape.name).encode("cp1252", "replace")[: raw.NAME - 1]
         scale = across, -up if place.mirrored else up
-        data = struct.pack("<33s3d8B", name, place.angle, *scale, 0, 0, shape.target in self.recoloured, 1, 0, 0, 0, 0)
+        flags = self.places.get(name, 0), shape.target in self.recoloured, 1, 0, 0, 0, 0
+        data = struct.pack("<33s3dH6B", name, place.angle, *scale, *flags)
         return [self.entity(raw.INSERT, [place.origin], self.look(shape.colour), Property(INSERT, 1, data))]
 
     def text(self, shape):
@@ -475,11 +481,11 @@ class _Writer:
         look = self.look(shape.pen.colour)
         # It's as heavy as any, with the program's usual settings for what a drawing doesn't say.
         data = struct.pack(
-            "<4B4dHBxc32s2BH2B2d2BBxfB4x",
+            "<4B4dHBxc32s2B2H2d2BBxfB4x",
             *(0, 0, 0, 1),
             *(height, wide, shape.angle, shape.slant),
             *(400, 0, ALIGNS[shape.align], font.encode()),
-            *(0x18, 0, look[0], 0, 0),
+            *(0x18, 0, *look[:2]),
             *(spacing, shape.line_spacing),
             *(int(shape.proportional), 0, 0),
             *(1, 0),

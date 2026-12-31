@@ -29,7 +29,7 @@ from oldcad.visualcadd import labels, tables
 
 # Properties of an entity, and one of the drawing.
 LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
-COLOUR = 75  # where a text has the colour of its letters
+COLOUR = 75  # where a text has the colour of its letters, and then its layer
 RECOLOURED = 59  # where a copy of a symbol says that it's all in the colour of the copy
 MEASURES = 12
 KINDS = {
@@ -189,7 +189,11 @@ class _Converter:
         found = entity.find(LOOK)
         if not found:
             return 0, None, 0, 0, 0
-        return *found.unpack("4H"), found.unpack("f", 12)
+        colour, layer, *more = found.unpack("4H")
+        if entity.kind == raw.TEXT and entity.find(LETTERS):
+            # It has its own, which are the ones that count.
+            colour, layer = entity.find(LETTERS).unpack("2H", COLOUR)
+        return colour, layer, *more, found.unpack("f", 12)
 
     def object(self, entity):
         colour, layer, *more = self.looks(entity)
@@ -259,8 +263,7 @@ class _Converter:
             return []
         font = string(font)
         wide = abs(wide * aspect) or 1
-        colour = self.colour(found.unpack("H", COLOUR))
-        pen = replace(pen, dashes=(), on_paper=False, name="", colour=colour)
+        pen = replace(pen, dashes=(), on_paper=False, name="")
         length = 0
         if own:
             proportional = bool(proportional)
