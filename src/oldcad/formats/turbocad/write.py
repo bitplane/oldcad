@@ -11,8 +11,8 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.turbocad import dimensions, tables
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad import tables
 from oldcad.formats.turbocad.convert import MAIN, convert
 from oldcad.formats.turbocad.document import Document, Item, Section
 from oldcad.model.drawing import UNITS
@@ -21,6 +21,7 @@ from oldcad.model.shapes import (
     Area,
     Bezier,
     BSpline,
+    Dimension,
     Ellipse,
     Fill,
     Hatch,
@@ -34,6 +35,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import compound, curves
+from oldcad.shared.dimensions import places_of, remade
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import DOT, Limits, simplify
 from oldcad.shared.typefaces import length_of
@@ -48,6 +50,7 @@ MARK = 2  # millimetres on paper, for a point
 CLASS = bytes.fromhex("0210486a31e5cf11a11500a024158daf")
 VERSION = b"00|TURBOCAD\r\n00|FILTER\r\n"
 # Bits of an object that say what sort it is. The rest are the same for all of them.
+MEASURED = 0x70000843  # a dimension
 ROOT, PLAIN, ROUND, STORED, DRAWN, SYMBOL = 0x70020103, 0x70000003, 0x70000043, 0x70000213, 0x70000083, 0x70002203
 # Kinds of point: where a line starts and goes on, and what holds a curve.
 START, NEXT, HELD, PULLED = 0xF2, 0xF3, 0x82, 0x1892
@@ -88,7 +91,9 @@ DASHED = {
 
 
 def keeps(thing):
-    """Whether something odd can stay: a wide line or arc, or a curve like the program's own."""
+    """Whether something odd can stay: a wide line or arc, or a curve or dimension like the program's own."""
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, dimensions.Style)
     if isinstance(thing, Outline):
         return thing.closed and len(thing.parts) == 1 and held(thing.parts[0], True) is not None
     if isinstance(thing, (Bezier, BSpline)):
@@ -182,7 +187,7 @@ def write(original):
         replace(item, shapes=item.drawn) if item.id not in same and _dashed(item) and item.drawn else item
         for item in real.objects
     ]
-    real = replace(real, objects=drawn)
+    real = remade(replace(real, objects=drawn), same, lambda item: dimensions.as_ours(item, unit))
     limits = replace(LIMITS, unit=unit, weights=tuple(sorted(weights)))
     new = simplify(real, limits, same=same, facing=facing)
     for text in notes:
@@ -283,6 +288,7 @@ class _Writer:
         self.renamed = {}
         self.styles, self.patterns = {}, {}
         self.more_styles, self.more_patterns = [], []
+        self.decimals = self.find_decimals()
 
     def free_number(self):
         if not self.source:
@@ -294,6 +300,16 @@ class _Writer:
             found.append((item.number or 0) + 1)
             left += item.children
         return max(found)
+
+    def find_decimals(self):
+        """How many decimals lengths have, which is the same for a whole drawing."""
+        if self.source:
+            return int(_number(self.source.settings.get(b"$LUPREC", b"2")))
+        styles = [
+            shape.style for item in self.new.everything() for shape in item.shapes if isinstance(shape, Dimension)
+        ]
+        found = [places_of(style.number) for style in styles if style.number and "/" not in style.number]
+        return min(max(found, default=2), dimensions.MOST_DECIMALS)
 
     def run(self):
         new = self.new
@@ -353,6 +369,7 @@ class _Writer:
             b"$LUNAME": unit,
             b"$LUPAPER1": b"mm" if metric else b"in",
             b"$LUFACTORS": b",".join([factor] * 3),
+            b"$LUPREC": b"%d" % self.decimals,
             b"$PAPERW": f"{size[0] * 10:.0f}".encode(),
             b"$PAPERH": f"{size[1] * 10:.0f}".encode(),
         }
@@ -363,7 +380,7 @@ class _Writer:
             del wanted[b"$LUFACTORS"]
         else:
             wanted[b"$PSCALE"] = b"1 : %g" % self.scale
-        for name in (b"$LUNITSYS", b"$LUNAME", b"$LUPAPER1", b"$PAPERW", b"$PAPERH"):
+        for name in (b"$LUPREC", b"$LUNITSYS", b"$LUNAME", b"$LUPAPER1", b"$PAPERW", b"$PAPERH"):
             if name in known:  # the unit is the same, or this wouldn't be the source
                 del wanted[name]
         found = []
@@ -527,7 +544,10 @@ class _Writer:
             on = layer if item.layer is None else item.layer
             if on is None and not in_symbol:
                 on = min(self.new.layers)
-            shapes = [part for shape in item.shapes for part in self.shape(shape, on)]
+            if item.shapes and isinstance(item.shapes[0], Dimension):
+                shapes = [self.dimension(item.shapes[0], on)]
+            else:
+                shapes = [part for shape in item.shapes for part in self.shape(shape, on)]
             if not item.children:
                 made += shapes
                 continue
@@ -688,6 +708,33 @@ class _Writer:
             look |= {raw.FILL: (raw.STRING, tables.SOLID), raw.FILL_COLOUR: look[raw.COLOUR]}
         points = [(0x53 if place else 0x52, point) for line in lines for place, point in enumerate(line)]
         return stored, self.item(layer, raw.PATH, DRAWN, look, points)
+
+    def dimension(self, shape, layer):
+        """A dimension, with its settings. The program draws it when it opens the file."""
+        style = shape.style
+        font = tables.font(style.font or "Arial")
+        letters = shape.radius or dimensions.USUAL_SIZE * self.mm
+        settings = dimensions.settings_for(
+            shape, letters, self.decimals, font.cell / font.capital, self.colour(shape.pen.colour)
+        )
+        says, own = (
+            words.replace("\0", "").encode("cp1252", "replace")[:SHORT_TEXT]
+            for words in dimensions.says(shape, settings, self.decimals, self.new.unit)
+        )
+        look = {
+            **self.pen(shape.pen),
+            raw.FILL_COLOUR: (raw.LONG, tables.LIKE_PEN),
+            raw.FONT: (raw.STRING, (style.font or "Arial").encode("cp1252", "replace")[:31]),
+            raw.TEXT: (raw.STRING, says),
+            raw.TOOL: (raw.STRING, next(tool for tool, word in tables.DIMENSIONS.items() if word == shape.kind)),
+        }
+        points = list(zip(dimensions.POINTS[shape.kind], shape.points, strict=True))
+        made = self.item(layer, raw.PATH, MEASURED, look, points, (raw.DATA, raw.LONG, own + b"\0"))
+        values = [(number, kind, settings[number]) for number, kind, _ in dimensions.SETTINGS]
+        data = [(raw.DATA, raw.LONG, raw.tool_data(values))]
+        stored = Item(self.look(layer, raw.TOOL_DATA, STORED, look), next(self.number), data)
+        made.inside.insert(len(points), stored)
+        return made
 
     def area(self, shape, layer):
         fill, made = shape.fill, []
@@ -862,12 +909,16 @@ def _forget_numbers(item):
 
 def _even(root):
     """The same objects, where each says everything that another one does, so that nothing is left over from that."""
-    every, left = set(), [root]
+    every, left, alone = set(), [root], False
     while left:
         item = left.pop()
         every |= set(item.look)
         left += item.children
+        # One that the program hasn't drawn yet only has its settings in it.
+        alone = alone or item.get(raw.TOOL) in tables.DIMENSIONS and len(item.children) == 1
     needed = {key: value for key, value in DEFAULTS.items() if key in every}
+    if alone:
+        needed[raw.TOOL] = raw.STRING, b""  # or what comes after a dimension would be one too
 
     def even(item):
         look = {**needed, **item.look}

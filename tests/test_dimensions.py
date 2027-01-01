@@ -12,9 +12,20 @@ import pytest
 import oldcad
 from oldcad.formats import dxf
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Place, Reference, Text
+from oldcad.model.shapes import Dimension, Line, Place, Reference, Text
 from oldcad.shared import curves
-from oldcad.shared.dimensions import ANGULAR, THREE_POINT, measure_of
+from oldcad.shared.dimensions import (
+    ANGULAR,
+    THREE_POINT,
+    Reading,
+    extension,
+    head_at,
+    measure_of,
+    reading,
+    remade,
+    wording,
+)
+from tests.dimension_sheet import SHEET, STRAIGHT, sheet
 
 DATA = Path(__file__).parent / "data"
 FOLDERS = sorted(folder.name for folder in DATA.iterdir() if folder.is_dir())
@@ -269,3 +280,52 @@ def test_an_angle_between_lines_is_the_one_with_the_arc(on, angle):
     sides = [(1, 0), (4, 0), (math.cos(math.pi / 6), 0.5), (4 * math.cos(math.pi / 6), 2), on]
     made = Dimension("angle", sides, roles=("first", "first end", "second", "second end", "line"))
     assert math.degrees(measure_of(made).value) == pytest.approx(angle)
+
+
+def test_reading_finds_the_number_that_was_measured():
+    measure = measure_of(SHEET["level"][1])
+    assert reading("2 x 100.0 mm", measure) == Reading("2 x ", "100.0", " mm")
+    assert reading("2 x 50", measure) is None
+
+
+def test_a_fraction_is_a_number_too():
+    shape = Dimension("linear", [(0, 0), (35.5, 0), (0, 5), (1, 5)], roles=STRAIGHT)
+    assert reading('35 1/2"', measure_of(shape)) == Reading("", "35 1/2", '"')
+
+
+@pytest.mark.parametrize("name", [name for name in SHEET if name != "angle"])
+def test_arrows_are_found_where_they_were_drawn(name):
+    item = next(item for item in sheet(name).objects if isinstance(item.shapes[0], Dimension))
+    measure = measure_of(item.shapes[0])
+    assert head_at(item.drawn, measure.tips[1], measure, 1)[0] == "arrow"
+
+
+def test_arrows_outside_a_narrow_place_are_found():
+    measure = measure_of(Dimension("linear", [(0, 0), (10, 0), (0, 5), (1, 5)], roles=STRAIGHT))
+    outside = [Line([(0, 5), (-5, 4.35), (-5, 5.65)][1:2] + [(0, 5), (-5, 5.65)])]
+    name, size = head_at(outside, measure.tips[0], measure, 0.4)
+    assert name == "open" and size == pytest.approx(5.04, abs=0.01)
+
+
+def test_the_line_from_what_is_measured():
+    lines = [Line([(0, 1), (0, 7)])]
+    assert extension(lines, (0, 0), (0, 5), 0.5) == pytest.approx((1, 2))
+    assert extension([], (0, 0), (0, 5), 0.5) is None
+
+
+def test_an_object_with_two_dimensions_becomes_two():
+    drawing = sheet("level", "upright")
+    first, second = (item for item in drawing.objects if isinstance(item.shapes[0], Dimension))
+    first.shapes += second.shapes
+    first.drawn += second.drawn
+    drawing.objects.remove(second)
+    new = remade(drawing, set(), lambda item: item)
+    made = [item for item in new.objects if isinstance(item.shapes[0], Dimension)]
+    assert [len(item.shapes) for item in made] == [1, 1]
+    assert [wording(item.drawn) for item in made] == ["100", "80"]
+    assert len({item.id for item in new.objects}) == len(new.objects)
+
+
+def test_one_that_cannot_be_made_stays():
+    drawing = sheet("level")
+    assert remade(drawing, set(), lambda item: None).objects == drawing.objects

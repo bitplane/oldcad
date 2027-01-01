@@ -13,8 +13,10 @@ import oldcad
 from oldcad.formats import designcad
 from oldcad.formats.designcad.document import Document
 from oldcad.model.drawing import Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
 from oldcad.model.solids import Mesh
+from oldcad.shared.dimensions import measure_of, picture
+from tests.dimension_sheet import SHEET, STRAIGHT, found, sheet
 
 DATA = Path(__file__).parents[1] / "data" / "designcad"
 TEXTS = sorted(path for path in DATA.rglob("*") if path.suffix in (".dc2", ".dc3"))
@@ -162,3 +164,53 @@ def test_white_on_black_still_shows():
     ((found,),) = (item.shapes for item in designcad.read(data).objects)
     assert found.pen.colour.rgb == (0, 0, 0)
     assert "Something has another colour, because the paper does" in [note.text for note in notes]
+
+
+NUMBERED = [name for name in SHEET if name != "only words"]
+
+
+@pytest.mark.parametrize("version", ("dc2", "dc3"))
+def test_dimensions_of_another_program_stay_dimensions(version):
+    after, notes = again(sheet(*NUMBERED), version)
+    assert not any("dimension" in note for note in notes)
+    assert found(after) == [
+        *(("100", "100"), ("80", "80"), ("100", "100"), ("85.29", "85.2925")),
+        *(("R50", "R50"), ("Ø100", "Ø100"), ("60.26°", "60.2551°"), ("100", "about 100")),
+    ]
+
+
+@pytest.mark.parametrize("name", NUMBERED)
+def test_a_dimension_without_a_picture(name):
+    after, _ = again(sheet(name, drawn=False))
+    assert found(after) == found(again(sheet(name))[0])
+
+
+def test_a_dimension_always_has_its_number():
+    """The program works it out, so one that says something else has to be lines and a text."""
+    after, notes = again(sheet("only words"))
+    assert not found(after) and "A dimension became lines and text" in notes
+    assert [text.text for text in shapes(after, Text)] == ["see note"]
+
+
+def test_an_angle_with_its_text_outside_is_lines():
+    """The program would take it for the rest of the way round."""
+    drawing = sheet("angle")
+    item = drawing.objects[1]
+    item.drawn = [replace(shape, position=(60, 220)) if isinstance(shape, Text) else shape for shape in item.drawn]
+    assert not found(again(drawing)[0])
+
+
+@pytest.mark.parametrize("text", ("35.50", "35 1/2", "35.5 mm", "2 x 35.5", "35' 6\""))
+def test_a_number_is_written_the_same_way(text):
+    shape = Dimension("linear", [(0, 0), (35.5, 0), (0, 15), (1, 15)], text=text, roles=STRAIGHT, pen=PEN)
+    after, _ = again(drawing(shape))
+    assert [said for _, said in found(after)] == [text]
+
+
+def test_arrows_go_outside_when_there_is_no_room():
+    shape = Dimension("linear", [(0, 0), (3, 0), (0, 15), (1, 15)], roles=STRAIGHT, pen=PEN)
+    new = drawing(shape)
+    new.objects[0].drawn = picture(measure_of(shape), "", 2, PEN)
+    [record] = [record for record in Document.parse(designcad.write(new)[0]).records if record.kind == 75]
+    xs = [point[0] / 8 for point in record.points[6:10]]
+    assert xs[0] < xs[1] == pytest.approx(0) and xs[3] == pytest.approx(3) and xs[2] > 3

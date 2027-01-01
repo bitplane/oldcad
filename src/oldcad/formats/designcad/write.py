@@ -5,13 +5,14 @@ import itertools
 import math
 from dataclasses import replace
 
+from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
-from oldcad.formats.designcad import tables, walls
 from oldcad.formats.designcad.convert import convert
 from oldcad.formats.designcad.document import Document, Record
-from oldcad.model.shapes import Arc, Area, Bezier, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves
+from oldcad.shared import curves, extent
+from oldcad.shared.dimensions import remade
 from oldcad.shared.simplify import Limits, simplify
 
 DEFAULT = "dc3"
@@ -21,6 +22,7 @@ SMALLEST = 1e-4  # that a number in the file can be, as the program only writes 
 LAYERS = 255
 FILLED = 1000  # lines across a drawing to fill something in with
 SLANT = 12  # degrees that the program's italics lean, more or less
+LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 LETTER = 0.75  # how wide a letter is next to its height
 PLAIN = "4000001034"  # how an ordinary font looks
 HEAVY = "700"  # what a bold one starts with
@@ -71,7 +73,12 @@ LIMITS = Limits(
     wide_lines=True,
     heights=True,
     holes=True,
-    keeps=lambda shape: isinstance(shape, Bezier) and shape.degree == 3,
+    keeps=lambda shape: (
+        isinstance(shape, Bezier)
+        and shape.degree == 3
+        or isinstance(shape, Dimension)
+        and isinstance(shape.style, dimensions.Made)
+    ),
 )
 
 
@@ -123,7 +130,9 @@ class _Writer:
 
     def run(self):
         limits = replace(LIMITS, heights=self.axes == 3)
-        new = simplify(self.original, limits, same=self.same)
+        usual = LETTERS * extent.millimetre(self.original)
+        original = remade(self.original, self.same, lambda item: dimensions.as_ours(item, usual), placed=False)
+        new = simplify(original, limits, same=self.same)
         if new.unit:
             new.note("unit-lost: The file doesn't say what unit its numbers are in")
         for item in self.original.objects:
@@ -170,6 +179,7 @@ class _Writer:
             Hatch: self.hatch,
             Text: self.text,
             Mesh: self.mesh,
+            Dimension: self.dimension,
         }[type(shape)]
         self.layer = layer
         return make(shape)
@@ -281,6 +291,11 @@ class _Writer:
         record.font = "Arial" if strokes or not shape.font else shape.font
         record.strokes = shape.font if strokes else ""
         yield record
+
+    def dimension(self, shape):
+        made, looks = shape.style, self.looks(shape.pen)
+        looks |= {"scale": made.head / math.dist(*shape.points[-2:]) * shape.radius, "width": 0}
+        yield Record(made.kind, self.at(*shape.points), text=made.text, look=PLAIN, font="Arial", **looks)
 
     def mesh(self, shape):
         self.solids += 1

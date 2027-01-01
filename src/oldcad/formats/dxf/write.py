@@ -188,22 +188,7 @@ def _inside(shapes, symbols):
 
 def _wording(shapes, measure):
     """What the picture of a dimension says, if it isn't only what it measures."""
-    texts = [shape for shape in shapes if isinstance(shape, Text) and not shape.along]
-    if not texts:
-        return ""
-    # Some programs write a sign and the number as two texts, side by side.
-    first = texts[0]
-    cos, sin = math.cos(first.angle), math.sin(first.angle)
-    places = [
-        (
-            (x - first.position[0]) * cos + (y - first.position[1]) * sin,
-            (y - first.position[1]) * cos - (x - first.position[0]) * sin,
-        )
-        for x, y in (text.position[:2] for text in texts)
-    ]
-    if any(abs(up) > first.height / 100 for _, up in places):
-        return ""
-    text = "".join(texts[number].text.strip() for number in sorted(range(len(texts)), key=lambda n: places[n]))
+    text = dimensions.wording(shapes)
     return "" if text == dimensions.written(measure) else text
 
 

@@ -13,7 +13,7 @@ from oldcad.formats.autosketch2.document import Document, Record, sealed
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.shared import curves, geometry, lettering, triangles
-from oldcad.shared.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, written
+from oldcad.shared.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, reaches, remade, written
 from oldcad.shared.fonts import autosketch
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
@@ -99,7 +99,7 @@ def write(original):
         ]
     placed = at_real_size(original)
     if not placed.sheet:
-        placed = replace(placed, objects=[_with_dimensions(item, set(same)) for item in placed.objects])
+        placed = remade(placed, same, _with_dimension, placed=False)
     thinner = replace(
         placed,
         objects=[_thinner(item, set(same)) for item in placed.objects],
@@ -127,17 +127,14 @@ def _thinner(item, same):
     return replace(item, shapes=[thin(shape) for shape in item.shapes], drawn=drawn, children=children)
 
 
-def _with_dimensions(item, same):
-    """An object whose dimensions are ones that this program has, if they can be, whatever it came from."""
-    if item.place or item.id in same:
-        return item
-    children = [_with_dimensions(child, same) for child in item.children]
+def _with_dimension(item):
+    """A dimension of this program's for one from another, if it'd look about the same."""
     texts = [shape for shape in item.drawn or () if isinstance(shape, Text) and not shape.on_paper]
-    if len(item.shapes) == 1 and isinstance(item.shapes[0], Dimension) and texts and texts[0].height > 0:
-        found = _as_ours(item.shapes[0], texts[0])
-        if found and _keeps(found) and _looks_like(found, texts[0], item.drawn):
-            return replace(item, shapes=[found], drawn=None, children=children)
-    return replace(item, children=children) if children else item
+    if not texts or texts[0].height <= 0:
+        return None
+    found = _as_ours(item.shapes[0], texts[0])
+    fits = found and _keeps(found) and _looks_like(found, texts[0], item.drawn)
+    return replace(item, shapes=[found], drawn=None) if fits else None
 
 
 def _as_ours(shape, text):
@@ -158,13 +155,10 @@ def _as_ours(shape, text):
         kind, points = "horizontal" if level else "vertical", [points[code] for code in (13, 14, 10)]
     elif measure.type in (ANGULAR, THREE_POINT):
         centre, start, end = measure.arc
-        on = points[10] if measure.type == THREE_POINT else points.get(16, points[14])
         if end - start > math.pi - 1e-6:
             return None
-        far = [(centre[0] + math.cos(angle), centre[1] + math.sin(angle)) for angle in (start, end)]
-        radius = math.dist(centre, on)
-        far = [tuple(c + (p - c) * radius for c, p in zip(centre, point, strict=True)) for point in far]
-        kind, points = "angle", [centre, far[1], centre, far[0], on]
+        first, last = measure.tips
+        kind, points = "angle", [centre, last, centre, first, measure.on]
     else:
         return None
     pen = Pen(colour=shape.pen.colour)
@@ -175,14 +169,7 @@ def _looks_like(shape, text, drawn):
     """Whether a dimension would be where it was drawn, as programs differ in what its points are for."""
     data, _ = dimensions.record(shape, _dimension_text(shape))
     tips = [struct.unpack_from("<2f", data, place) for place in (98, 106)]
-    points = []
-    for part in drawn:
-        if isinstance(part, Arc):
-            points += [curves.flatten(part, abs(part.radius) or 1)[end] for end in (0, -1)]
-        elif isinstance(part, (Line, Area)):
-            points += part.points if isinstance(part, Line) else [p for b in part.boundaries for p in b]
-    points = [point[:2] for point in points if len(point) > 1]
-    near = all(any(math.dist(tip, point) < text.height / 10 for point in points) for tip in tips)
+    near = reaches(drawn, tips, text.height / 10)
     middle = [sum(values) / 2 for values in zip(*tips, strict=True)]
     return near and math.dist(middle, text.position[:2]) < math.dist(*tips) / 2 + 5 * text.height
 
