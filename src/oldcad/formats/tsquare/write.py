@@ -113,11 +113,11 @@ class _Writer:
             paper = Paper(original, PROGRAM, _sheets(), 1, (A3, A3))
             self.sheet, self.scale, self.offset, self.notes = paper.number, paper.scale, paper.offset, paper.notes
             original = paper.scaled(original)
-        if source and not self.symbol and (before.sheet, before.views) == (original.sheet, original.views):
+        if source and not self.symbol and (before.sheets, before.views) == (original.sheets, original.views):
             self.scale, self.offset = source.scale, source.origin
         self.datum = self.offset if max(map(abs, self.offset)) < FURTHEST else (0, 0)
         self.boxes = {}
-        if before and (before.unit, before.sheet, before.views) == (original.unit, original.sheet, original.views):
+        if before and (before.unit, before.sheets, before.views) == (original.unit, original.sheets, original.views):
             were = {item.id: item for item in before.objects}
             self.same = {
                 item.id: item.source for item in original.objects if item.source and were.get(item.id) == _unfound(item)
@@ -137,7 +137,7 @@ class _Writer:
             if item.id in self.same or not any(isinstance(shape, Reference) for shape in item.shapes):
                 continue
             left, bottom, right, top = around(
-                replace(original, objects=[replace(item, view=None)], views={}, sheet=None)
+                replace(original, objects=[replace(item, view=None)], views={}, sheets=[])
             )
             found[item.id] = *self.at((left, bottom)), *self.at((right, top))
         return found

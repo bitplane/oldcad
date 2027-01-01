@@ -47,7 +47,7 @@ def convert(document, beside=nothing):
     new.objects = maker.objects(document.items)
     new.symbols = symbols.found
     if not document.symbol:
-        new.sheet = drawing.Sheet("", raw.SHEETS[int(document.head[raw.SHEET])], "mm")
+        new.sheets = [drawing.Sheet("", raw.SHEETS[int(document.head[raw.SHEET])], "mm")]
         new.views[SHEET] = drawing.View(scale=size, ratio=size, origin=(left * size, bottom * size))
     new.layers = {number: drawing.Layer(number, tables.COLOURS[0]) for number in range(1, raw.LEVELS + 1)}
     return new

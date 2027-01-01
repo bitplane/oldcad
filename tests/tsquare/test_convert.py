@@ -67,8 +67,8 @@ def test_one_line(name, points):
 
 def test_sheets_scales_and_levels():
     for name, size in {"sheet-a0": (1189, 841), "sheet-a4": (297, 210), "base-line": (420, 297)}.items():
-        assert read(f"fine/{name}").sheet.size == size
-    assert read("sheeta1").sheet.size == (841, 594)
+        assert read(f"fine/{name}").front.size == size
+    assert read("sheeta1").front.size == (841, 594)
     for name, scale in {"scale50": 50, "fine/line-scale-1000": 1000, "fine/line-scale-0.1": 0.1}.items():
         assert read(name).views[1].scale == near(scale)
     drawing = read("fine/line-origin-moved")

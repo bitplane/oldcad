@@ -120,7 +120,7 @@ def test_everything_that_is_drawn():
         Hatch([[(10, 40), (50, 40), (50, 80)]], 3, 0.5, blue),
         Text((10, 100), "Plan", height=5, width=4, pen=blue),
     )
-    new = again(made(*shapes, sheet=Sheet("", (420, 297), "mm"), views={1: View()}))
+    new = again(made(*shapes, sheets=[Sheet("", (420, 297), "mm")], views={1: View()}))
     # They're in the order of their kinds.
     line, circle, arc, hatch, text, wide = new
     assert line.points == [(10, 10), (60, 10)]
