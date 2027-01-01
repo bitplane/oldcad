@@ -41,6 +41,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | ArCon+ 5.0, Windows | `.acp` | yes, with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions | no, as too little of a project is known to make one |
 | FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
+| 3D Landscape 1.0, Windows 3.1 | `.lnd` | yes, with plants as circles, as their pictures come with the program, and without the shape of the ground | yes, with lines as edging, areas as the ground with the nearest colour, and texts as notes |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
@@ -66,6 +67,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CAD-M, Commodore 64 | `.seq`, as all three of these are when they're copied from a disk | yes, in 3D | yes, with everything as polygons in 3 colours, 252 at most, and it opens in the program |
 | CAD GEM, Commodore 64 | `.seq` | yes, in 3D | yes, with everything as lines in one colour, and it opens in the program if its name on the disk starts with byte 1 |
 | Giga-CAD 1.0, Commodore 64 | `.seq`, for `ob.` objects and `ma.` macros, but not those of GIGA-CAD Plus | yes, in 3D | objects, with everything as surfaces in one colour, and changes to a macro. It opens in the program |
+| Anim8or 0.9, Windows | `.an8` | yes, the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does | yes, with solids and areas as meshes, and lines and texts all in black |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |

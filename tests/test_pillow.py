@@ -59,6 +59,7 @@ def test_unusual_sheets_open_at_a_sensible_size(size, units, pixels):
 
 SAMPLES = {
     "allycad": "allycad",
+    "anim8or": "anim8or",
     "arcon": "arcon",
     "arcade": "arcade-atari",
     "autosketch": "autosketch",
@@ -90,6 +91,7 @@ SAMPLES = {
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",
     "keycad": "keycad",
+    "landscape": "landscape-3d-btw",
     "magnificad": "magnificad",
     "malzkassner": "malz-kassner-cad-45",
     "mastercad": "master-cad",

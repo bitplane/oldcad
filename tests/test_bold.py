@@ -19,6 +19,7 @@ OWN = {"minidraft": {"font": "Atari 8x16", "height": 1.2, "width": 0.8}}
 WRITERS = {oldcad.name_of(format): format for format in oldcad.FORMATS if hasattr(format, "write")}
 BOLD = [
     "allycad",
+    "anim8or",
     "cadprofessional",
     "cadvantage",
     "clariscad",
@@ -43,6 +44,7 @@ BOLD = [
     "turbocad",
     "winrail",
 ]
+ALWAYS = ["landscape"]  # only has bold texts, which its own tests check
 
 
 def drawing(text):
@@ -65,7 +67,7 @@ def test_it_comes_back(name, bold):
     assert [found.bold for found in texts(oldcad.read(data))] == [bold]
 
 
-@pytest.mark.parametrize("name", sorted(WRITERS.keys() - {*BOLD}))
+@pytest.mark.parametrize("name", sorted(WRITERS.keys() - {*BOLD, *ALWAYS}))
 def test_it_is_noted_where_there_is_none(name):
     text = Text((10, 10), "Gate", "Arial", 5, 4, bold=True, pen=Pen(colour=BLACK))
     data, notes = WRITERS[name].write(drawing(text))
