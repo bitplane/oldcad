@@ -9,9 +9,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, deltacad
-from oldcad.deltacad import document as raw
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Marker, Reference, Text
+from oldcad.formats import deltacad
+from oldcad.formats.deltacad import document as raw
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Marker, Reference, Text
+from oldcad.shared import curves
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "deltacad"

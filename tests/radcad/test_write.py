@@ -10,13 +10,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import radcad, raster
 from oldcad.errors import FormatError
-from oldcad.radcad import document as raw
-from oldcad.radcad.document import Document
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Spline, Text
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.formats import radcad
+from oldcad.formats.radcad import document as raw
+from oldcad.formats.radcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Spline, Text
+from oldcad.model.solids import Extrusion, Mesh, Turned
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "rad-cad"

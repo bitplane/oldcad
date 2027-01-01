@@ -10,10 +10,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import raster, technobox
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Dimension, Ellipse, Line, Lines, Marker, Text
-from oldcad.technobox.document import HEAD, Document
+from oldcad.formats import technobox
+from oldcad.formats.technobox.document import HEAD, Document
+from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Lines, Marker, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "technobox-cad4-win"

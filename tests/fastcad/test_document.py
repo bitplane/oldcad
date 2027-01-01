@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import fastcad
 from oldcad.errors import FormatError
-from oldcad.fastcad import document as raw
-from oldcad.fastcad.implode import explode
+from oldcad.formats import fastcad
+from oldcad.formats.fastcad import document as raw
+from oldcad.formats.fastcad.implode import explode
 
 DATA = Path(__file__).parents[1] / "data"
 FILES = sorted(path for path in (DATA / "fastcad-32").rglob("*") if path.suffix in (".fcw", ".fsc", ".fct"))

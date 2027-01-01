@@ -6,10 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, xtrkcad
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.xtrkcad import document as raw
+from oldcad.formats import xtrkcad
+from oldcad.formats.xtrkcad import document as raw
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "xtrkcad"

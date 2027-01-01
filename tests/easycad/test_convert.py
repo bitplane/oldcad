@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad.shapes import Arc, Area, Dimension, Ellipse, Line, Reference, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data" / "easycad"
 GREEN, RED, BLUE, YELLOW = (0, 255, 0), (255, 0, 0), (0, 0, 255), (255, 255, 0)
@@ -114,7 +114,7 @@ def test_curves():
     green, red, purple = shapes(read("CURV450"))
     assert green.points == near([(1, 5), (2, 7), (4, 4), (5, 5)])
     for curve, ends in ((red, [(1, 3), (5, 4)]), (purple, [(1, 1), (5, 2)])):
-        points = oldcad.curves.flatten(curve, 0.01)
+        points = oldcad.shared.curves.flatten(curve, 0.01)
         assert [points[0], points[-1]] == near(ends)
 
 

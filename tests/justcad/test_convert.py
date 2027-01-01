@@ -11,11 +11,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import justcad, raster
 from oldcad.errors import FormatError
-from oldcad.justcad import labels, tables
-from oldcad.justcad.document import LEADER, Document
-from oldcad.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
+from oldcad.formats import justcad
+from oldcad.formats.justcad import labels, tables
+from oldcad.formats.justcad.document import LEADER, Document
+from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "justcad"

@@ -9,12 +9,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import radcad, raster
 from oldcad.errors import FormatError
-from oldcad.radcad import document as raw
-from oldcad.radcad.document import Document, Record
-from oldcad.shapes import Line, Marker
-from oldcad.solids import Mesh
+from oldcad.formats import radcad
+from oldcad.formats.radcad import document as raw
+from oldcad.formats.radcad.document import Document, Record
+from oldcad.model.shapes import Line, Marker
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "rad-cad"

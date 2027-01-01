@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import raster, sunsetcad
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Line, Lines, Text
-from oldcad.sunsetcad import document as raw
-from oldcad.sunsetcad import tables
-from oldcad.sunsetcad.convert import convert
-from oldcad.sunsetcad.document import Document
+from oldcad.formats import sunsetcad
+from oldcad.formats.sunsetcad import document as raw
+from oldcad.formats.sunsetcad import tables
+from oldcad.formats.sunsetcad.convert import convert
+from oldcad.formats.sunsetcad.document import Document
+from oldcad.model.shapes import Arc, Area, Line, Lines, Text
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "sunsetcad"
 FILES = sorted(MINE.rglob("*.SSD"))

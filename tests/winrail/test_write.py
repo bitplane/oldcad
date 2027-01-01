@@ -6,12 +6,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, winrail
-from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Text
-from oldcad.solids import Mesh
-from oldcad.winrail import document as raw
-from oldcad.winrail.document import Document
+from oldcad.formats import winrail
+from oldcad.formats.winrail import document as raw
+from oldcad.formats.winrail.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "winrail"

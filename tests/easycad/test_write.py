@@ -7,9 +7,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing, easycad, raster
-from oldcad.easycad import document as raw
-from oldcad.shapes import (
+from oldcad.formats import easycad
+from oldcad.formats.easycad import document as raw
+from oldcad.model import drawing
+from oldcad.model.shapes import (
     BY_SYMBOL,
     Arc,
     Area,
@@ -24,6 +25,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -109,7 +111,7 @@ def test_new_shapes():
 def test_an_area_with_lines_and_curves_round_it():
     """The parts of a shape can't be plain lines, so they're paths with two points."""
     edge = [Line([(0, 0), (8, 0)], PEN), Arc((4, 0), 4, 0, math.pi, PEN)]
-    after, _ = again(new(Area([oldcad.shapes.Outline(edge, PEN, True)], Fill(RED))))
+    after, _ = again(new(Area([oldcad.model.shapes.Outline(edge, PEN, True)], Fill(RED))))
     (entity,) = after.source.entities
     assert [part.head[0] for part in entity.items] == [0, 3]
 

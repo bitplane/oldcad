@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
-from oldcad.shapes import Text
+from oldcad.model.shapes import Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "deltacad"
 # What's drawn on in pictures of the whole program, by their size.

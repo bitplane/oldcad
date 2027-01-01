@@ -11,13 +11,12 @@ from dataclasses import replace
 import pytest
 
 import oldcad
-from oldcad import microcadam, raster
-from oldcad.curves import flatten
-from oldcad.drawing import Drawing, Layer, Object
 from oldcad.errors import FormatError
-from oldcad.microcadam import document as raw
-from oldcad.microcadam.document import Document
-from oldcad.shapes import (
+from oldcad.formats import microcadam
+from oldcad.formats.microcadam import document as raw
+from oldcad.formats.microcadam.document import Document
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import (
     BY_SYMBOL,
     Arc,
     Area,
@@ -34,6 +33,8 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared import raster
+from oldcad.shared.curves import flatten
 from tests.microcadam.files import DATA, FILES, drop_sources, fine, label
 
 PEN = Pen(colour=Colour(0))

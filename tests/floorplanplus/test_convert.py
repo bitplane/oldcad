@@ -9,13 +9,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, floorplanplus, raster
-from oldcad.buildings import Opening, Wall
 from oldcad.errors import FormatError
-from oldcad.floorplanplus import document as raw
-from oldcad.floorplanplus import labels
-from oldcad.floorplanplus.document import Document
-from oldcad.shapes import Area, Dimension, Line, Lines, Reference, Text
+from oldcad.formats import floorplanplus
+from oldcad.formats.floorplanplus import document as raw
+from oldcad.formats.floorplanplus import labels
+from oldcad.formats.floorplanplus.document import Document
+from oldcad.model.buildings import Opening, Wall
+from oldcad.model.shapes import Area, Dimension, Line, Lines, Reference, Text
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "floorplan-plus"

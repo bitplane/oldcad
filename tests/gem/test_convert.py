@@ -9,10 +9,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import gem, raster
-from oldcad.gem import tables
-from oldcad.gem.document import Document
-from oldcad.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
+from oldcad.formats import gem
+from oldcad.formats.gem import tables
+from oldcad.formats.gem.document import Document
+from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "easy-draw-atari"

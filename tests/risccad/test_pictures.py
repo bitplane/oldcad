@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 FINE = Path(__file__).parents[1] / "data" / "risccad-8" / "fine"

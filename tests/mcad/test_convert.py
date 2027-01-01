@@ -11,11 +11,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import mcad, raster
 from oldcad.errors import FormatError
-from oldcad.mcad import document, tables
-from oldcad.mcad.document import Document
-from oldcad.shapes import Line, Marker
+from oldcad.formats import mcad
+from oldcad.formats.mcad import document, tables
+from oldcad.formats.mcad.document import Document
+from oldcad.model.shapes import Line, Marker
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "mcad-amiga"

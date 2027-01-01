@@ -8,12 +8,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, draftchoice, minicad
-from oldcad.drawing import Object
-from oldcad.macfile import checksum
-from oldcad.minicad.document import Document
-from oldcad.shapes import Area, Colour, Ellipse, Fill, Line, Pen, Text
-from oldcad.solids import Extrusion, Turned, mesh
+from oldcad.formats import draftchoice, minicad
+from oldcad.formats.minicad.document import Document
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.model.solids import Extrusion, Turned, mesh
+from oldcad.shared import curves
+from oldcad.shared.macfile import checksum
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"
 FILES = sorted([*DATA.glob("*.mcd"), *DATA.glob("*.bin")])

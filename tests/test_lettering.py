@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from oldcad import lettering, raster
-from oldcad.drawing import Drawing, Object
-from oldcad.shapes import Pen, Text
+from oldcad.model.drawing import Drawing, Object
+from oldcad.model.shapes import Pen, Text
+from oldcad.shared import lettering, raster
 
 near = pytest.approx
 

@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import versacadmac
-from oldcad.shapes import Arc, Bezier, Colour, Ellipse, Line, Marker, Pen, Place, Reference, Text
-from oldcad.versacadmac.document import LINE, PLACED, POLYGON, RECTANGLE, ROUND, TEXT, Document
+from oldcad.formats import versacadmac
+from oldcad.formats.versacadmac.document import LINE, PLACED, POLYGON, RECTANGLE, ROUND, TEXT, Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Bezier, Colour, Ellipse, Line, Marker, Pen, Place, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data"
 HERE = DATA / "versacad-mac"

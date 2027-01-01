@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "xtrkcad"
 PRINTS = sorted((MINE / "fine" / "prints").glob("*.png"))

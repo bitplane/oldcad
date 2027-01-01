@@ -11,12 +11,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import thinking2d
 from oldcad.errors import FormatError
-from oldcad.shapes import Area, Bezier, Dimension, Ellipse, Line, Marker, Outline, Text
-from oldcad.thinking2d import document as raw
-from oldcad.thinking2d.convert import convert
-from oldcad.thinking2d.document import Document, Record
+from oldcad.formats import thinking2d
+from oldcad.formats.thinking2d import document as raw
+from oldcad.formats.thinking2d.convert import convert
+from oldcad.formats.thinking2d.document import Document, Record
+from oldcad.model.shapes import Area, Bezier, Dimension, Ellipse, Line, Marker, Outline, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "thinking2d"

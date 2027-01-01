@@ -6,10 +6,10 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.drawing import UNITS
-from oldcad.microcad.convert import UNITS as STEPS
-from oldcad.shapes import Text
+from oldcad.formats.microcad.convert import UNITS as STEPS
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "micro-cad"
 SIZE = 640, 480

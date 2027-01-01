@@ -7,13 +7,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import arcade, raster
-from oldcad import drawing as model
-from oldcad.arcade import document as raw
-from oldcad.arcade import tables
-from oldcad.arcade.document import Document
-from oldcad.arcade.write import MOST_CORNERS, MOST_LETTERS
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.formats import arcade
+from oldcad.formats.arcade import document as raw
+from oldcad.formats.arcade import tables
+from oldcad.formats.arcade.document import Document
+from oldcad.formats.arcade.write import MOST_CORNERS, MOST_LETTERS
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "arcade-atari"

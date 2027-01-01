@@ -7,9 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, turbocad
-from oldcad.shapes import (
+from oldcad.formats import turbocad
+from oldcad.formats.turbocad import document as raw
+from oldcad.formats.turbocad import tables
+from oldcad.formats.turbocad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -25,9 +28,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.turbocad import document as raw
-from oldcad.turbocad import tables
-from oldcad.turbocad.document import Document
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 TESTS = Path(__file__).parents[1] / "data"

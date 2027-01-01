@@ -8,12 +8,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import desi, raster
-from oldcad import drawing as model
-from oldcad.desi import document as raw
-from oldcad.desi.document import Document
-from oldcad.desi.letters import SLANT
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import desi
+from oldcad.formats.desi import document as raw
+from oldcad.formats.desi.document import Document
+from oldcad.formats.desi.letters import SLANT
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "desi-iii"

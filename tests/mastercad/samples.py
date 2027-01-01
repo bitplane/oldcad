@@ -4,9 +4,9 @@ import math
 from pathlib import Path
 
 import oldcad
-from oldcad import drawing as model
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Lines, Pen, Place, Text
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Lines, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Mesh, Turned
 
 DATA = Path(__file__).parents[1] / "data" / "master-cad"
 BLACK, WHITE, RED, GREY = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0), (128, 128, 128)))

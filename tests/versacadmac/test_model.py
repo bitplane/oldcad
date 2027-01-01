@@ -7,8 +7,9 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster, versacadmac
-from oldcad.shapes import Line
+from oldcad.formats import versacadmac
+from oldcad.model.shapes import Line
+from oldcad.shared import raster
 
 HERE = Path(__file__).parents[1] / "data" / "versacad-mac" / "3d"
 near = pytest.approx

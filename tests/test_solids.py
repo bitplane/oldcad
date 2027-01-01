@@ -5,10 +5,12 @@ import math
 
 import pytest
 
-from oldcad import raster, solids, svg
-from oldcad.drawing import Drawing, Object, View
-from oldcad.hiding import Piece, back_to_front
-from oldcad.shapes import Arc, Colour, Fill, Line, Pen, Place
+from oldcad.formats import svg
+from oldcad.model import solids
+from oldcad.model.drawing import Drawing, Object, View
+from oldcad.model.shapes import Arc, Colour, Fill, Line, Pen, Place
+from oldcad.shared import raster
+from oldcad.shared.hiding import Piece, back_to_front
 
 PEN = Pen()
 SQUARE = Line([(1, 0), (2, 0), (2, 1), (1, 1)], PEN, True)

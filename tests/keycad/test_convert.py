@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import keycad, shapes
 from oldcad.errors import FormatError
-from oldcad.keycad import document as raw
-from oldcad.keycad import letters, tables
-from oldcad.keycad.document import Document, Record, pack
+from oldcad.formats import keycad
+from oldcad.formats.keycad import document as raw
+from oldcad.formats.keycad import letters, tables
+from oldcad.formats.keycad.document import Document, Record, pack
+from oldcad.model import shapes
 
 DATA = Path(__file__).parents[1] / "data" / "keycad"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix in (".KCF", ".LIB"))

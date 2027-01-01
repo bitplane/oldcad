@@ -7,9 +7,9 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import curves, raster
-from oldcad.drawing import UNITS
-from oldcad.shapes import Marker, Reference
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Marker, Reference
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data" / "first-cadd-atari"
 PART = 0, 20, 534, 347  # of the screen, without the menu and what's written above and below the drawing

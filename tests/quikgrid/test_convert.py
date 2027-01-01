@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import quikgrid, raster
 from oldcad.errors import FormatError
-from oldcad.quikgrid import contours
-from oldcad.quikgrid.convert import cells
-from oldcad.quikgrid.document import Document
-from oldcad.shapes import Lines
-from oldcad.solids import Mesh
+from oldcad.formats import quikgrid
+from oldcad.formats.quikgrid import contours
+from oldcad.formats.quikgrid.convert import cells
+from oldcad.formats.quikgrid.document import Document
+from oldcad.model.shapes import Lines
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "quikgrid"
 FINE = DATA / "fine"

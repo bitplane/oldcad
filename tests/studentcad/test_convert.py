@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import studentcad
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Ellipse, Line, Outline, Text
-from oldcad.studentcad import document as raw
-from oldcad.studentcad.convert import OWN_PICTURE, convert
-from oldcad.studentcad.document import Document, Look, Record
+from oldcad.formats import studentcad
+from oldcad.formats.studentcad import document as raw
+from oldcad.formats.studentcad.convert import OWN_PICTURE, convert
+from oldcad.formats.studentcad.document import Document, Look, Record
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "student-cad2"

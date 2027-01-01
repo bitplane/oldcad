@@ -7,15 +7,15 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import northcad
-from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.errors import FormatError
-from oldcad.northcad import document as raw
-from oldcad.northcad import tables
-from oldcad.northcad.convert import facing
-from oldcad.northcad.write import MOST_LINES
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Marker, Pen, Place, Text
-from oldcad.solids import Extrusion, Turned
+from oldcad.formats import northcad
+from oldcad.formats.northcad import document as raw
+from oldcad.formats.northcad import tables
+from oldcad.formats.northcad.convert import facing
+from oldcad.formats.northcad.write import MOST_LINES
+from oldcad.model.drawing import Drawing, Layer, Object, View
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Marker, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Turned
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "northcad-3d"

@@ -6,11 +6,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import landscape, raster
-from oldcad.buildings import Opening, Wall, wall
-from oldcad.landscape.document import Document
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.formats import landscape
+from oldcad.formats.landscape.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.buildings import Opening, Wall, wall
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "landscape-3d-btw"
 PEN = Pen()

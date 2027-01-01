@@ -5,11 +5,11 @@ import re
 import pytest
 
 import oldcad
-from oldcad import cobra
-from oldcad.cobra.document import Animation, Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Lines, Marker
-from oldcad.solids import Mesh
+from oldcad.formats import cobra
+from oldcad.formats.cobra.document import Animation, Document
+from oldcad.model.shapes import Lines, Marker
+from oldcad.model.solids import Mesh
 from tests.cobra.samples import DATA
 
 OBJECTS = sorted([*DATA.rglob("*.OBJ"), *DATA.rglob("*.BAK")])

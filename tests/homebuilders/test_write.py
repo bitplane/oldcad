@@ -11,15 +11,16 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import homebuilders, raster
-from oldcad.buildings import Opening, Wall
 from oldcad.errors import FormatError
-from oldcad.homebuilders import document as raw
-from oldcad.homebuilders import tables
-from oldcad.homebuilders.document import Document
-from oldcad.homebuilders.write import MOST, MOST_CORNERS
-from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.formats import homebuilders
+from oldcad.formats.homebuilders import document as raw
+from oldcad.formats.homebuilders import tables
+from oldcad.formats.homebuilders.document import Document
+from oldcad.formats.homebuilders.write import MOST, MOST_CORNERS
+from oldcad.model import drawing as model
+from oldcad.model.buildings import Opening, Wall
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "home-builders-cad" / "fine"

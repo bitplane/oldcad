@@ -6,11 +6,11 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
-from oldcad.drawing import UNITS
-from oldcad.protocad import views
-from oldcad.protocad.convert import PAPER
-from oldcad.shapes import Place
+from oldcad.formats.protocad import views
+from oldcad.formats.protocad.convert import PAPER
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Place
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "protocad-3d"

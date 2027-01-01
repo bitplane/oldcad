@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad import shapes as kinds
+from oldcad.model import shapes as kinds
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "jw-cad"
 SHEET = 121, 97, 639, 463  # where it is on the screen

@@ -6,13 +6,15 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import draftchoice, raster, shapes
-from oldcad.draftchoice import document as raw
-from oldcad.draftchoice import tables
-from oldcad.draftchoice.convert import fill_of
-from oldcad.draftchoice.document import Document, pack_real, real
-from oldcad.drawing import Drawing, Object
-from oldcad.shapes import Area, Pen
+from oldcad.formats import draftchoice
+from oldcad.formats.draftchoice import document as raw
+from oldcad.formats.draftchoice import tables
+from oldcad.formats.draftchoice.convert import fill_of
+from oldcad.formats.draftchoice.document import Document, pack_real, real
+from oldcad.model import shapes
+from oldcad.model.drawing import Drawing, Object
+from oldcad.model.shapes import Area, Pen
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "draftchoice"
@@ -216,7 +218,7 @@ def flat(thing):
 
 def test_a_changed_drawing_keeps_the_rest_as_it_was():
     drawing = sample("wagon")
-    drawing.objects.append(oldcad.drawing.Object(9999, "line", 3, shapes=[shapes.Line([(0, 0), (1, 1)], Pen())]))
+    drawing.objects.append(oldcad.model.drawing.Object(9999, "line", 3, shapes=[shapes.Line([(0, 0), (1, 1)], Pen())]))
     data, notes = draftchoice.write(drawing)
     old, new = Document.parse((DATA / "wagon.dch").read_bytes()), Document.parse(data)
     objects = [[record for record in document.records if record.kind in raw.OBJECTS] for document in (old, new)]

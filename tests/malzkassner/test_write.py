@@ -6,13 +6,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import malzkassner, raster
 from oldcad.errors import FormatError
-from oldcad.malzkassner import document as raw
-from oldcad.malzkassner import tables
-from oldcad.malzkassner.document import Document, Parts
-from oldcad.shapes import (
+from oldcad.formats import malzkassner
+from oldcad.formats.malzkassner import document as raw
+from oldcad.formats.malzkassner import tables
+from oldcad.formats.malzkassner.document import Document, Parts
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -28,6 +28,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"

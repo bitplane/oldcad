@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "arcade-atari"
 LEFT, TOP = 19, 35  # dots beside the sheet, which patterns are measured from
@@ -96,7 +96,7 @@ def test_a_file_of_symbols_has_a_picture():
 
 
 def test_every_letter_has_lines():
-    from oldcad.arcade import letters
+    from oldcad.formats.arcade import letters
 
     font = letters.KNOWN[letters.FONT]
     assert set(font.letters) == {chr(code) for code in range(33, 127)}

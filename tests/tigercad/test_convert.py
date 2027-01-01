@@ -10,12 +10,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, tigercad
-from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text
-from oldcad.tigercad import dimensions
-from oldcad.tigercad.convert import convert
-from oldcad.tigercad.document import HEADER, START, Document
+from oldcad.formats import tigercad
+from oldcad.formats.tigercad import dimensions
+from oldcad.formats.tigercad.convert import convert
+from oldcad.formats.tigercad.document import HEADER, START, Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "tigercad"
 FILES = sorted(DATA.glob("**/*.tgc"))
@@ -152,7 +153,7 @@ def test_a_region_can_be_in_any_order_and_direction():
         part = chance.choice(owner.boundary)
         part.body = part.body[16:] + part.body[:16]
         (area,) = (s for item in convert(drawing.source).objects for s in item.shapes if isinstance(s, Area))
-        points = oldcad.curves.flatten(area.boundaries[0], 1)
+        points = oldcad.shared.curves.flatten(area.boundaries[0], 1)
         assert len(points) == 7
         assert abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in itertools.pairwise(points))) / 2 == near(22400)
 
@@ -289,7 +290,7 @@ def test_dimensions_of_other_programs_become_lines():
 
 
 def test_other_formats_get_arrows_and_dimensions_as_lines():
-    data, notes = oldcad.draftchoice.write(sample("dim-large-angle"))
+    data, notes = oldcad.formats.draftchoice.write(sample("dim-large-angle"))
     assert "A dimension became lines and text" in [note.text for note in notes]
     assert len(oldcad.read(data).objects) >= 5
 

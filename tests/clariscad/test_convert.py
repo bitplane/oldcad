@@ -13,14 +13,15 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import clariscad, curves, draftchoice
-from oldcad.buildings import Wall
-from oldcad.clariscad import document as raw
-from oldcad.clariscad.document import Document
-from oldcad.clariscad.write import turned_box
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.macfile import MacFile
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.formats import clariscad, draftchoice
+from oldcad.formats.clariscad import document as raw
+from oldcad.formats.clariscad.document import Document
+from oldcad.formats.clariscad.write import turned_box
+from oldcad.model.buildings import Wall
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.shared import curves
+from oldcad.shared.macfile import MacFile
 
 DATA = Path(__file__).parents[1] / "data" / "claris-cad"
 FILES = [path for folder in (DATA, DATA / "fine") for path in sorted(folder.glob("*.c[as][dt].bin"))]

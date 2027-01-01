@@ -9,10 +9,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import autosketch, raster
-from oldcad.autosketch import tables
-from oldcad.autosketch.document import INSERT, Document
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Line, Reference, Text
+from oldcad.formats import autosketch
+from oldcad.formats.autosketch import tables
+from oldcad.formats.autosketch.document import INSERT, Document
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Line, Reference, Text
+from oldcad.shared import raster
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "autosketch"

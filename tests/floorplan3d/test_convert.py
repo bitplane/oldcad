@@ -12,12 +12,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import floorplan3d, raster
 from oldcad.errors import FormatError
-from oldcad.floorplan3d import document as raw
-from oldcad.floorplan3d.document import Document
-from oldcad.shapes import Dimension, Line, Lines, Text
-from oldcad.solids import Mesh
+from oldcad.formats import floorplan3d
+from oldcad.formats.floorplan3d import document as raw
+from oldcad.formats.floorplan3d.document import Document
+from oldcad.model.shapes import Dimension, Line, Lines, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "floorplan-3d"
 FILES = sorted(OURS.rglob("*.bmf"))

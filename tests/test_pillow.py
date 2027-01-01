@@ -198,7 +198,7 @@ def test_a_picture_in_bands_is_the_same(monkeypatch):
     with Image.open(DATA / "dimensions.xdr") as image:
         image.load()
         whole = image.tobytes()
-        monkeypatch.setattr(oldcad.raster, "BAND_PIXELS", 1 << 18)
+        monkeypatch.setattr(oldcad.shared.raster, "BAND_PIXELS", 1 << 18)
         image.load(dpi=72)
         assert image.tobytes() == whole
 
@@ -317,7 +317,7 @@ def test_text_without_a_size(style):
 
 
 def test_areas_that_leave_the_sheet_before_the_next_band(monkeypatch):
-    monkeypatch.setattr(oldcad.raster, "BAND_PIXELS", 1000 * 4 * 200 * 4)
+    monkeypatch.setattr(oldcad.shared.raster, "BAND_PIXELS", 1000 * 4 * 200 * 4)
     slope, font = points(150, 95, 300, 95, 300, 5, sub=2), (4, 4, pack("BxBB", 1, 0x28, 0) + build.name("", 12))
     image = draw(entity(1025, POLYGON, slope, font))
     assert (at(image, 199, 90)[0], at(image, 199, 60)) == (pytest.approx(128, abs=1), WHITE)

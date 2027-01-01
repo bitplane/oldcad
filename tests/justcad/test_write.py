@@ -8,11 +8,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import justcad
 from oldcad.errors import FormatError
-from oldcad.justcad import tables
-from oldcad.justcad.document import (
+from oldcad.formats import justcad
+from oldcad.formats.justcad import tables
+from oldcad.formats.justcad.document import (
     ANGULAR,
     ARC,
     CIRCLE,
@@ -28,7 +27,8 @@ from oldcad.justcad.document import (
     USED,
     Document,
 )
-from oldcad.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Place, Text
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Place, Text
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "justcad"

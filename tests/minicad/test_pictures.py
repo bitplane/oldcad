@@ -6,11 +6,11 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.drawing import Object
-from oldcad.minicad import tables
-from oldcad.minicad.document import Document
-from oldcad.shapes import Line, Pen
+from oldcad.formats.minicad import tables
+from oldcad.formats.minicad.document import Document
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Line, Pen
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"

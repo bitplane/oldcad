@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 from oldcad.errors import FormatError
-from oldcad.xcad import document as model
-from oldcad.xcad.document import Document
+from oldcad.formats.xcad import document as model
+from oldcad.formats.xcad.document import Document
 from tests.xcad import build
 from tests.xcad.build import pack
 

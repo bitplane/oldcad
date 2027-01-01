@@ -6,17 +6,17 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import microcad
 from oldcad.errors import FormatError
-from oldcad.microcad import document as raw
-from oldcad.microcad import tables
-from oldcad.microcad.convert import turning
-from oldcad.microcad.document import Document
-from oldcad.microcad.write import _angles
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.simplify import NO_UNIT
-from oldcad.solids import Mesh
+from oldcad.formats import microcad
+from oldcad.formats.microcad import document as raw
+from oldcad.formats.microcad import tables
+from oldcad.formats.microcad.convert import turning
+from oldcad.formats.microcad.document import Document
+from oldcad.formats.microcad.write import _angles
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "micro-cad"

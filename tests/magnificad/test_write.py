@@ -8,23 +8,11 @@ from dataclasses import replace
 
 import pytest
 
-from oldcad import curves, geometry, magnificad
-from oldcad.drawing import Attribute, Drawing, Layer, Object
-from oldcad.magnificad import document as raw
-from oldcad.shapes import (
-    Arc,
-    Area,
-    BSpline,
-    Colour,
-    Ellipse,
-    Fill,
-    Line,
-    Marker,
-    Pen,
-    Place,
-    Reference,
-    Text,
-)
+from oldcad.formats import magnificad
+from oldcad.formats.magnificad import document as raw
+from oldcad.model.drawing import Attribute, Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Area, BSpline, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.shared import curves, geometry
 from tests.magnificad.test_convert import FILES, FINE, fine
 
 near = pytest.approx

@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing, turbodraw
-from oldcad.drawing import Layer, Object, Sheet, View
-from oldcad.shapes import BY_LAYER, Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Text
-from oldcad.turbodraw import document as raw
-from oldcad.turbodraw.document import Document
+from oldcad.formats import turbodraw
+from oldcad.formats.turbodraw import document as raw
+from oldcad.formats.turbodraw.document import Document
+from oldcad.model import drawing
+from oldcad.model.drawing import Layer, Object, Sheet, View
+from oldcad.model.shapes import BY_LAYER, Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Text
 
 DATA = Path(__file__).parents[1] / "data" / "turbodraw"
 FILES = sorted(DATA.rglob("*.DRW"))

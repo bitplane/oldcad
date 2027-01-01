@@ -6,10 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import dxf, gltf, lettering, raster, svg
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.dxf.text import paragraphs
-from oldcad.shapes import Colour, Line, Pen, Text
+from oldcad.formats import dxf, gltf, svg
+from oldcad.formats.dxf.text import paragraphs
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Colour, Line, Pen, Text
+from oldcad.shared import lettering, raster
 
 DATA = Path(__file__).parent / "data"
 LOST = "A bold text became an ordinary one"

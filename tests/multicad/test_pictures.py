@@ -6,9 +6,9 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
-from oldcad.multicad.convert import convert
-from oldcad.multicad.document import LINE, RECTANGLE, Document, Header, Item
+from oldcad.formats.multicad.convert import convert
+from oldcad.formats.multicad.document import LINE, RECTANGLE, Document, Header, Item
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "multicad-atari"
 CORNER = 210.5, 398.5  # where the bottom left of the sheet is on the screen

@@ -10,8 +10,10 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import drawing, raster, versacadmac
-from oldcad.shapes import Arc, Colour, Place, Reference
+from oldcad.formats import versacadmac
+from oldcad.model import drawing
+from oldcad.model.shapes import Arc, Colour, Place, Reference
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 HERE = DATA / "versacad-mac"

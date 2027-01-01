@@ -8,11 +8,12 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import gigacad, raster
-from oldcad.drawing import Object
 from oldcad.errors import FormatError
-from oldcad.gigacad.document import CUT, DAMAGED, Document
-from oldcad.shapes import Line, Pen
+from oldcad.formats import gigacad
+from oldcad.formats.gigacad.document import CUT, DAMAGED, Document
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Line, Pen
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 MINE = Path(__file__).parents[1] / "data" / "giga-cad"

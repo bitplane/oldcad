@@ -11,12 +11,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import floorplanplus, raster
 from oldcad.errors import FormatError
-from oldcad.floorplanplus import document as raw
-from oldcad.floorplanplus.document import Document
-from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import floorplanplus
+from oldcad.formats.floorplanplus import document as raw
+from oldcad.formats.floorplanplus.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "floorplan-plus" / "fine"
 WRITTEN = FINE.parent / "written"

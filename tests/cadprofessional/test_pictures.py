@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
-from oldcad.cadprofessional.convert import DOT
+from oldcad.formats.cadprofessional.convert import DOT
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "cad-professional-atari"
 SCREEN = 640, 400

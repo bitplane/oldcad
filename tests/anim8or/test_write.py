@@ -7,10 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import anim8or, drawing, raster
-from oldcad.anim8or.document import Document
-from oldcad.shapes import Area, Bezier, Colour, Fill, Line, Pen, Place, Text
-from oldcad.solids import Mesh, turned
+from oldcad.formats import anim8or
+from oldcad.formats.anim8or.document import Document
+from oldcad.model import drawing
+from oldcad.model.shapes import Area, Bezier, Colour, Fill, Line, Pen, Place, Text
+from oldcad.model.solids import Mesh, turned
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OWN = DATA / "anim8or"

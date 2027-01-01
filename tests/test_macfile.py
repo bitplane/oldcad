@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from oldcad.macfile import MacFile, pack_resources, read_resources
+from oldcad.shared.macfile import MacFile, pack_resources, read_resources
 
 DATA = Path(__file__).parent / "data"
 KINDS = b"CAD2", b"CST2"

@@ -2,10 +2,10 @@
 
 import pytest
 
-from oldcad import drawing as model
-from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.errors import FormatError
-from oldcad.shapes import BY_SYMBOL, Colour, Line, Pen, Place, Reference
+from oldcad.model import drawing as model
+from oldcad.model.drawing import Drawing, Layer, Object, View
+from oldcad.model.shapes import BY_SYMBOL, Colour, Line, Pen, Place, Reference
 
 RED, BLUE = Colour(4, (255, 0, 0)), Colour(1, (0, 0, 255))
 

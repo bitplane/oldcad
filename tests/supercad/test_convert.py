@@ -6,12 +6,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import supercad
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
-from oldcad.supercad import document as raw
-from oldcad.supercad import tables
-from oldcad.supercad.document import Document, Layer, Library, Record, Symbol
+from oldcad.formats import supercad
+from oldcad.formats.supercad import document as raw
+from oldcad.formats.supercad import tables
+from oldcad.formats.supercad.document import Document, Layer, Library, Record, Symbol
+from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "supercad"

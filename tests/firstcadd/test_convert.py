@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import firstcadd, raster
-from oldcad.firstcadd import document as raw
-from oldcad.firstcadd import places
-from oldcad.firstcadd.document import Document, Record
-from oldcad.shapes import Arc, Ellipse, Line, Marker, Reference, Text
+from oldcad.formats import firstcadd
+from oldcad.formats.firstcadd import document as raw
+from oldcad.formats.firstcadd import places
+from oldcad.formats.firstcadd.document import Document, Record
+from oldcad.model.shapes import Arc, Ellipse, Line, Marker, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "first-cadd-atari"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix in (".DWG", ".CMP", ".FNT"))

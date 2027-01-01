@@ -6,10 +6,11 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import drafix, raster
-from oldcad import drawing as model
-from oldcad.drafix import tables
-from oldcad.shapes import Area, Colour, Fill, Text
+from oldcad.formats import drafix
+from oldcad.formats.drafix import tables
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Area, Colour, Fill, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "drafix-atari"
 CORNER = 109, 354.5  # where the bottom left of the sheet is on the screen

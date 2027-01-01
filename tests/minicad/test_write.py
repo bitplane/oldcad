@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import minicad
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.minicad import document as raw
-from oldcad.minicad.document import Document
-from oldcad.shapes import Arc, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
-from oldcad.solids import Mesh
+from oldcad.formats import minicad
+from oldcad.formats.minicad import document as raw
+from oldcad.formats.minicad.document import Document
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"
 FINE = DATA / "fine"
@@ -190,7 +190,7 @@ def test_new_patterns():
     fill = Fill(BLACK, cover=0.25, back=Colour(rgb=(255, 255, 255)), dots=(1, 2, 4, 8, 1, 2, 4, 255))
     fill = replace(fill, cover=sum(row.bit_count() for row in fill.dots) / 64)
     corners = [(0, 0), (30, 0), (30, 20), (0, 20)]
-    drawing, notes = again(draw(oldcad.shapes.Area([corners], fill, PEN)))
+    drawing, notes = again(draw(oldcad.model.shapes.Area([corners], fill, PEN)))
     assert not notes
     assert drawing.objects[0].shapes[0].fill.dots == fill.dots
 

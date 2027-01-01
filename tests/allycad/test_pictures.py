@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "allycad" / "fine"

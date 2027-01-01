@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import gem
-from oldcad.gem import tables
-from oldcad.gem.document import EFFECTS, LINE_TYPE, NO_LINE, Document
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
+from oldcad.formats import gem
+from oldcad.formats.gem import tables
+from oldcad.formats.gem.document import EFFECTS, LINE_TYPE, NO_LINE, Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "easy-draw-atari"

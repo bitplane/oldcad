@@ -9,12 +9,13 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import cadgem, raster
-from oldcad.cadgem.convert import CYAN
-from oldcad.cadgem.document import Document, Point
-from oldcad.drawing import Object
 from oldcad.errors import FormatError
-from oldcad.shapes import Line, Pen
+from oldcad.formats import cadgem
+from oldcad.formats.cadgem.convert import CYAN
+from oldcad.formats.cadgem.document import Document, Point
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Line, Pen
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "cad-gem-c64"
 FILES = sorted(MINE.rglob("*.seq"))

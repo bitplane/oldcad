@@ -10,10 +10,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, dxf
-from oldcad.drawing import UNITS
-from oldcad.dxf.dimensions import ANGULAR, THREE_POINT, measure_of
-from oldcad.shapes import Dimension, Place, Reference, Text
+from oldcad.formats import dxf
+from oldcad.formats.dxf.dimensions import ANGULAR, THREE_POINT, measure_of
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Dimension, Place, Reference, Text
+from oldcad.shared import curves
 
 DATA = Path(__file__).parent / "data"
 FOLDERS = sorted(folder.name for folder in DATA.iterdir() if folder.is_dir())

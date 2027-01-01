@@ -75,7 +75,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CAD GEM, Commodore 64 | `.seq` | yes, in 3D | yes, with everything as lines in one colour, and it opens in the program if its name on the disk starts with byte 1 |
 | Giga-CAD 1.0, Commodore 64 | `.seq`, for `ob.` objects and `ma.` macros, but not those of GIGA-CAD Plus | yes, in 3D | objects, with everything as surfaces in one colour, and changes to a macro. It opens in the program |
 | Anim8or 0.9, Windows | `.an8` | yes, the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does | yes, with solids and areas as meshes, and lines and texts all in black |
-| QuikGrid 3.1 and 5.4, Windows, for contour maps | `.qg`, `.grd` | yes, with the contours that it opens with, but not the numbers on them. `oldcad.quikgrid.read` also opens the points in an `.xyz`, which could be from anything | `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat |
+| QuikGrid 3.1 and 5.4, Windows, for contour maps | `.qg`, `.grd` | yes, with the contours that it opens with, but not the numbers on them. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything | `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |
@@ -90,9 +90,9 @@ for item in drawing.objects:
 ```
 
 Curves stay as curves, text stays as text, and everything has its real coordinates,
-in the units that it was drawn in. The shapes are described in `oldcad.shapes`, and the
-ones with some depth in `oldcad.solids`. The tree of objects that they're in is described
-in `oldcad.drawing`, and `drawing.walk()` follows it and gives every shape that there is
+in the units that it was drawn in. The shapes are described in `oldcad.model.shapes`, and the
+ones with some depth in `oldcad.model.solids`. The tree of objects that they're in is described
+in `oldcad.model.drawing`, and `drawing.walk()` follows it and gives every shape that there is
 to see, with the copies of symbols where they belong. `item.source` has the program's own
 version of an object, for anything that they leave out.
 

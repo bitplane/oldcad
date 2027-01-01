@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "st-cad-kidron"
 # How many dots of the program's have none of ours near by. Some have a bit of the mouse's pointer.

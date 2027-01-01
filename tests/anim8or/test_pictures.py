@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "anim8or"
 BLUE = 15  # how much more of it than of red there is in the paper and its grid, at least

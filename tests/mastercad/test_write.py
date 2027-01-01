@@ -6,13 +6,14 @@ from dataclasses import replace
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import mastercad, raster
 from oldcad.errors import FormatError
-from oldcad.mastercad import document as raw
-from oldcad.mastercad.document import Document, PrintFile
-from oldcad.shapes import Arc, Area, Fill, Line, Pen, Place, Text
-from oldcad.solids import Extrusion, Mesh
+from oldcad.formats import mastercad
+from oldcad.formats.mastercad import document as raw
+from oldcad.formats.mastercad.document import Document, PrintFile
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Fill, Line, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Mesh
+from oldcad.shared import raster
 from tests.mastercad.samples import BLACK, DATA, GREY, INK, RED, SAVED, WHITE, box, changed_print, made
 
 near = pytest.approx

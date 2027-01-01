@@ -12,11 +12,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import lettering, raster, risccad
-from oldcad.risccad import labels
-from oldcad.risccad.document import DEEPEST, OLD, START, Document, Record
-from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.formats import risccad
+from oldcad.formats.risccad import labels
+from oldcad.formats.risccad.document import DEEPEST, OLD, START, Document, Record
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.shared import lettering, raster
 
 DATA = Path(__file__).parents[1] / "data"
 RISCCAD = DATA / "risccad-8"

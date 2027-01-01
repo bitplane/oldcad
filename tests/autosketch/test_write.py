@@ -7,24 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import autosketch
-from oldcad import drawing as model
-from oldcad.autosketch import document as raw
-from oldcad.autosketch import tables
-from oldcad.shapes import (
-    BY_SYMBOL,
-    Arc,
-    Area,
-    Colour,
-    Ellipse,
-    Fill,
-    Line,
-    Outline,
-    Pen,
-    Place,
-    Reference,
-    Text,
-)
+from oldcad.formats import autosketch
+from oldcad.formats.autosketch import document as raw
+from oldcad.formats.autosketch import tables
+from oldcad.model import drawing as model
+from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Place, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "autosketch" / "fine"

@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "desi-iii"
 ZOOM = 3  # pixels to a millimetre

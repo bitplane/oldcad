@@ -11,10 +11,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import macdraft, raster
-from oldcad.macdraft import tables
-from oldcad.macdraft.document import DEEPEST, GROUP, START, Document
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Outline, Text
+from oldcad.formats import macdraft
+from oldcad.formats.macdraft import tables
+from oldcad.formats.macdraft.document import DEEPEST, GROUP, START, Document
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Outline, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "macdraft-1"

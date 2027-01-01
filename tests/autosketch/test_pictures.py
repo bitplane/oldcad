@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "autosketch" / "fine"
 INCH = 45.2  # pixels

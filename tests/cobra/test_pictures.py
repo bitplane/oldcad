@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.solids import Mesh
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 from tests.cobra.samples import DATA
 
 SCREEN = 64, 70, 704, 470

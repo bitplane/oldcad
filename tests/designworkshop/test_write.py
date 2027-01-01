@@ -11,11 +11,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import designworkshop, raster
-from oldcad.designworkshop.document import Group as Grouped
-from oldcad.drawing import Drawing, Group, Layer, Object
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
-from oldcad.solids import Extrusion, Mesh
+from oldcad.formats import designworkshop
+from oldcad.formats.designworkshop.document import Group as Grouped
+from oldcad.model.drawing import Drawing, Group, Layer, Object
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MODELS = sorted((DATA / "designworkshop").rglob("*.dw"))

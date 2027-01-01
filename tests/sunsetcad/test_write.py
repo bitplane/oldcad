@@ -7,13 +7,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, sunsetcad
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.sunsetcad import document as raw
-from oldcad.sunsetcad import tables
-from oldcad.sunsetcad.document import Document
+from oldcad.formats import sunsetcad
+from oldcad.formats.sunsetcad import document as raw
+from oldcad.formats.sunsetcad import tables
+from oldcad.formats.sunsetcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "sunsetcad"
 BLACK, WHITE, RED, GREEN = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 128, 0)))

@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "cadintosh-classic" / "fine"
 ORIGIN = 391.5, 283.5  # where 0,0 is in all of the pictures

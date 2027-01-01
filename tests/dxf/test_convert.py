@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, raster
-from oldcad.dxf import Document
-from oldcad.shapes import Arc, Area, Line, Text
-from oldcad.solids import SOLIDS, mesh
+from oldcad.formats.dxf import Document
+from oldcad.model.shapes import Arc, Area, Line, Text
+from oldcad.model.solids import SOLIDS, mesh
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parent.parent / "data"
 FELIX = DATA / "felixcad-31b" / "fine"

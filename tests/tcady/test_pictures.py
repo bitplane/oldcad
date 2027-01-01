@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "t-cad-y-atari"
 SHEETS = [path for path in sorted((DATA / "fine").glob("*.TEX")) if (DATA / f"fine/pictures/{path.stem}.png").exists()]

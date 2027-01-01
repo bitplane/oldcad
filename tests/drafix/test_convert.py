@@ -10,11 +10,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drafix, raster
-from oldcad.drafix import tables
-from oldcad.drafix.document import HEADER, MARK, POLY, Document
-from oldcad.drawing import UNITS
-from oldcad.shapes import Arc, Area, Line, Reference, Text
+from oldcad.formats import drafix
+from oldcad.formats.drafix import tables
+from oldcad.formats.drafix.document import HEADER, MARK, POLY, Document
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Arc, Area, Line, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "drafix-atari"

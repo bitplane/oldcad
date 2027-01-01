@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "designworkshop"
 LINE = (127, 0, 0)  # on the screen, for something red

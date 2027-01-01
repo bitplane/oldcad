@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, epanet, raster
-from oldcad import drawing as model
-from oldcad.epanet.document import Document
-from oldcad.extent import points_of
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
+from oldcad.formats import epanet
+from oldcad.formats.epanet.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
+from oldcad.shared import curves, raster
+from oldcad.shared.extent import points_of
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "epanet-2"

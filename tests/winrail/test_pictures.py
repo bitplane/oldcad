@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 PICTURES = Path(__file__).parents[1] / "data" / "winrail" / "fine" / "pictures"
 ZOOM = 96 / 25.4  # pixels to a millimetre on the screen, where the plans are ten times smaller

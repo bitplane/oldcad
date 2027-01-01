@@ -7,13 +7,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, technobox
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.technobox import document as raw
-from oldcad.technobox import tables
-from oldcad.technobox.document import Document
+from oldcad.formats import technobox
+from oldcad.formats.technobox import document as raw
+from oldcad.formats.technobox import tables
+from oldcad.formats.technobox.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 OURS = Path(__file__).parents[1] / "data" / "technobox-cad4-win"

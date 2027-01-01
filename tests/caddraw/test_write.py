@@ -6,14 +6,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import caddraw, raster
-from oldcad import drawing as model
-from oldcad.caddraw import document as raw
-from oldcad.caddraw import tables
-from oldcad.caddraw.document import Document
 from oldcad.errors import FormatError
-from oldcad.malzkassner.convert import spline
-from oldcad.shapes import (
+from oldcad.formats import caddraw
+from oldcad.formats.caddraw import document as raw
+from oldcad.formats.caddraw import tables
+from oldcad.formats.caddraw.document import Document
+from oldcad.formats.malzkassner.convert import spline
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -30,7 +30,8 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.solids import Mesh
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"

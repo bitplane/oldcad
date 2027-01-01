@@ -5,13 +5,13 @@ import struct
 import pytest
 
 import oldcad
-from oldcad import mastercad
 from oldcad.errors import FormatError
-from oldcad.mastercad import document as raw
-from oldcad.mastercad import tables
-from oldcad.mastercad.document import Document, Element, PrintFile
-from oldcad.shapes import Lines
-from oldcad.solids import Mesh
+from oldcad.formats import mastercad
+from oldcad.formats.mastercad import document as raw
+from oldcad.formats.mastercad import tables
+from oldcad.formats.mastercad.document import Document, Element, PrintFile
+from oldcad.model.shapes import Lines
+from oldcad.model.solids import Mesh
 from tests.mastercad.samples import DATA
 
 MODELS = sorted(DATA.rglob("*.OBJ"))

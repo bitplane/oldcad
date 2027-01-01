@@ -9,12 +9,13 @@ import pytest
 from PIL import Image
 
 import oldcad.pillow
-from oldcad import homebuilders, raster
 from oldcad.errors import FormatError
-from oldcad.homebuilders import document as raw
-from oldcad.homebuilders import tables
-from oldcad.homebuilders.document import Document
-from oldcad.shapes import Area, Dimension, Line, Reference, Text
+from oldcad.formats import homebuilders
+from oldcad.formats.homebuilders import document as raw
+from oldcad.formats.homebuilders import tables
+from oldcad.formats.homebuilders.document import Document
+from oldcad.model.shapes import Area, Dimension, Line, Reference, Text
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "home-builders-cad"
 FINE = OURS / "fine"

@@ -9,8 +9,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, magnificad
-from oldcad.shapes import Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
+from oldcad.formats import magnificad
+from oldcad.model.shapes import Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "magnificad"

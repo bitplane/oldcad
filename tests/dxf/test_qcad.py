@@ -9,10 +9,10 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import curves, raster
-from oldcad.dxf import Document
-from oldcad.shapes import Arc, Hatch, Line, Lines, Text
-from oldcad.solids import Extrusion
+from oldcad.formats.dxf import Document
+from oldcad.model.shapes import Arc, Hatch, Line, Lines, Text
+from oldcad.model.solids import Extrusion
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parent.parent / "data"
 QCAD = DATA / "qcad-1"

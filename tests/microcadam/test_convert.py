@@ -8,12 +8,25 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import microcadam
-from oldcad.curves import flatten
-from oldcad.microcadam import document as raw
-from oldcad.microcadam.build import Builder
-from oldcad.microcadam.document import Document
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Conic, Dimension, Ellipse, Line, Lines, Marker, Reference, Text
+from oldcad.formats import microcadam
+from oldcad.formats.microcadam import document as raw
+from oldcad.formats.microcadam.build import Builder
+from oldcad.formats.microcadam.document import Document
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    BSpline,
+    Conic,
+    Dimension,
+    Ellipse,
+    Line,
+    Lines,
+    Marker,
+    Reference,
+    Text,
+)
+from oldcad.shared.curves import flatten
 from tests.microcadam.dxf import entities
 from tests.microcadam.files import DATA, FILES, FINE, NAMES, fine, label
 

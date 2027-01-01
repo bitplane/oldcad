@@ -7,10 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import allycad, curves, raster, shapes
-from oldcad.allycad import document as raw
-from oldcad.allycad import labels, patterns, tables
-from oldcad.allycad.convert import unit_of
+from oldcad.formats import allycad
+from oldcad.formats.allycad import document as raw
+from oldcad.formats.allycad import labels, patterns, tables
+from oldcad.formats.allycad.convert import unit_of
+from oldcad.model import shapes
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data" / "allycad"
 FINE = DATA / "fine"

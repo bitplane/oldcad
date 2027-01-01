@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import anim8or
-from oldcad.anim8or import document
 from oldcad.errors import FormatError
-from oldcad.hiding import normal_of
-from oldcad.shapes import Bezier, Line, Text
-from oldcad.solids import Mesh
+from oldcad.formats import anim8or
+from oldcad.formats.anim8or import document
+from oldcad.model.shapes import Bezier, Line, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared.hiding import normal_of
 
 DATA = Path(__file__).parents[1] / "data" / "anim8or"
 MODELS = sorted(DATA.rglob("*.an8"))
@@ -35,7 +35,7 @@ def extent(name):
 
 @pytest.mark.parametrize("path", MODELS, ids=lambda path: path.stem)
 def test_reads_everything(path):
-    assert [reader.__name__ for reader in oldcad.identify(path.read_bytes())] == ["oldcad.anim8or"]
+    assert [reader.__name__ for reader in oldcad.identify(path.read_bytes())] == ["oldcad.formats.anim8or"]
     drawing = oldcad.read(path)
     assert not drawing.problem
     assert drawing.up == "y"

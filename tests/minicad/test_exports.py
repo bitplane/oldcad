@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves
-from oldcad.minicad import document as raw
-from oldcad.minicad import tables
-from oldcad.shapes import Arc, Area, Bezier, Ellipse, Line, Marker, Outline, Table, Text
-from oldcad.solids import Extrusion, Mesh, Turned, mesh
+from oldcad.formats.minicad import document as raw
+from oldcad.formats.minicad import tables
+from oldcad.model.shapes import Arc, Area, Bezier, Ellipse, Line, Marker, Outline, Table, Text
+from oldcad.model.solids import Extrusion, Mesh, Turned, mesh
+from oldcad.shared import curves
 from tests.minicad.exports import steps
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1" / "fine"

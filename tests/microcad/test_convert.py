@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import microcad
 from oldcad.errors import FormatError
-from oldcad.microcad import document as raw
-from oldcad.microcad import sizes, tables
-from oldcad.microcad.document import Document
-from oldcad.shapes import Arc, Area, Dimension, Ellipse, Line, Text
-from oldcad.solids import Mesh
+from oldcad.formats import microcad
+from oldcad.formats.microcad import document as raw
+from oldcad.formats.microcad import sizes, tables
+from oldcad.formats.microcad.document import Document
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Text
+from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "micro-cad"
 FINE = DATA / "fine"

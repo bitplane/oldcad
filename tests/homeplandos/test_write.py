@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import homeplandos
 from oldcad.errors import FormatError
-from oldcad.homeplandos import document as raw
-from oldcad.homeplandos.document import Document
-from oldcad.homeplandos.write import MOST
-from oldcad.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.formats import homeplandos
+from oldcad.formats.homeplandos import document as raw
+from oldcad.formats.homeplandos.document import Document
+from oldcad.formats.homeplandos.write import MOST
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "home-plan-dos"

@@ -7,8 +7,8 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw
 
 import oldcad
-from oldcad import raster
-from oldcad.keycad import letters
+from oldcad.formats.keycad import letters
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "keycad"

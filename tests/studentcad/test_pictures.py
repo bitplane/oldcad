@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
-from oldcad import raster
-from oldcad.studentcad.convert import DOT, UNITS, convert
-from oldcad.studentcad.document import Document, Record
+from oldcad.formats.studentcad.convert import DOT, UNITS, convert
+from oldcad.formats.studentcad.document import Document, Record
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "student-cad2"
 SCREEN = 640, 400

@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import epanet
-from oldcad.epanet import network, text
-from oldcad.epanet.document import Document, real, real_bytes, to_net
-from oldcad.shapes import Area, Line, Text
+from oldcad.formats import epanet
+from oldcad.formats.epanet import network, text
+from oldcad.formats.epanet.document import Document, real, real_bytes, to_net
+from oldcad.model.shapes import Area, Line, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "epanet-2"

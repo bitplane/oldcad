@@ -5,8 +5,9 @@ import math
 
 import pytest
 
-from oldcad import curves, shapes
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Conic, Ellipse, Fill, Line, Outline, Pen, Place, Text
+from oldcad.model import shapes
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Conic, Ellipse, Fill, Line, Outline, Pen, Place, Text
+from oldcad.shared import curves
 
 PEN = Pen()
 FINE = 1e-4

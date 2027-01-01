@@ -11,10 +11,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import malzkassner, raster
 from oldcad.errors import FormatError
-from oldcad.malzkassner.document import Document, letters, number, quoted, written
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Lines, Marker, Outline, Reference, Text
+from oldcad.formats import malzkassner
+from oldcad.formats.malzkassner.document import Document, letters, number, quoted, written
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Lines, Marker, Outline, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "malz-kassner-cad-45"

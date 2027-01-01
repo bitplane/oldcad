@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "justcad" / "fine"
 WINDOW = 12, 106, 618, 552  # is what's drawn on

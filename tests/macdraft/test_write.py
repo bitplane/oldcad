@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import macdraft
-from oldcad.macdraft import document as raw
-from oldcad.macdraft.document import Document
-from oldcad.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Pen, Text
+from oldcad.formats import macdraft
+from oldcad.formats.macdraft import document as raw
+from oldcad.formats.macdraft.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Pen, Text
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "macdraft-1"

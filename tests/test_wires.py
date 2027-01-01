@@ -8,11 +8,12 @@ import tracemalloc
 import pytest
 
 import oldcad
-from oldcad import cadgem, cadm, gigacad, raster, wires
-from oldcad.drawing import Drawing, Layer, Object, View
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
-from oldcad.solids import Extrusion, Mesh
+from oldcad.formats import cadgem, cadm, gigacad
+from oldcad.model.drawing import Drawing, Layer, Object, View
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Mesh
+from oldcad.shared import raster, wires
 
 FORMATS = pytest.mark.parametrize("format", [cadm, cadgem, gigacad], ids=lambda format: format.PILLOW_NAME)
 BLACK, WHITE, RED = (0, 0, 0), (255, 255, 255), (255, 0, 0)

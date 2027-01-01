@@ -7,10 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import designcad, raster
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Bezier, Dimension, Ellipse, Hatch, Line, Reference, Text
-from oldcad.solids import Mesh
+from oldcad.formats import designcad
+from oldcad.model.shapes import Arc, Bezier, Dimension, Ellipse, Hatch, Line, Reference, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "designcad"
 FINE = DATA / "fine"

@@ -7,12 +7,13 @@ from collections import Counter
 import pytest
 
 import oldcad
-from oldcad import buildings, raster
-from oldcad.buildings import Opening, Roof, Room, Storey, Wall
-from oldcad.drawing import Drawing, View
-from oldcad.facing import three_quarter
-from oldcad.shapes import Colour, Fill, Text
-from oldcad.solids import Mesh
+from oldcad.model import buildings
+from oldcad.model.buildings import Opening, Roof, Room, Storey, Wall
+from oldcad.model.drawing import Drawing, View
+from oldcad.model.shapes import Colour, Fill, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
+from oldcad.shared.facing import three_quarter
 
 DOOR = Opening("door", 500, 900, 2100)
 WINDOW = Opening("window", 2000, 1200, 1000, 900)

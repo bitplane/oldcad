@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import easymodel, raster
-from oldcad.easymodel.document import FACE, Document
-from oldcad.easymodel.write import _volume
 from oldcad.errors import FormatError
-from oldcad.solids import SMOOTH
+from oldcad.formats import easymodel
+from oldcad.formats.easymodel.document import FACE, Document
+from oldcad.formats.easymodel.write import _volume
+from oldcad.model.solids import SMOOTH
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"
 FINE = DATA / "fine"

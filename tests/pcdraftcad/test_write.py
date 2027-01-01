@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import pcdraftcad, raster
-from oldcad.pcdraftcad import document as raw
-from oldcad.pcdraftcad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Conic, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import pcdraftcad
+from oldcad.formats.pcdraftcad import document as raw
+from oldcad.formats.pcdraftcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Conic, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "pc-draft-cad"

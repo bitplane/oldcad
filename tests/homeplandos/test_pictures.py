@@ -7,9 +7,9 @@ import pytest
 from PIL import Image, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.homeplandos.convert import PAPER
-from oldcad.shapes import Line, Lines
+from oldcad.formats.homeplandos.convert import PAPER
+from oldcad.model.shapes import Line, Lines
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-dos"

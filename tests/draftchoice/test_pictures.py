@@ -7,8 +7,8 @@ import pytest
 from PIL import Image, ImageDraw
 
 import oldcad
-from oldcad import raster
-from oldcad.shapes import Line
+from oldcad.model.shapes import Line
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "draftchoice"

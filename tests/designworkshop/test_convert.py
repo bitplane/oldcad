@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import designworkshop
-from oldcad.designworkshop.document import Document, text_of
-from oldcad.drawing import UNITS
-from oldcad.shapes import Line
-from oldcad.solids import Mesh
+from oldcad.formats import designworkshop
+from oldcad.formats.designworkshop.document import Document, text_of
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Line
+from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "designworkshop"
 MODELS = sorted(DATA.rglob("*.dw"))

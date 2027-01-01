@@ -7,8 +7,9 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import easymodel, raster
-from oldcad.easymodel.document import Document
+from oldcad.formats import easymodel
+from oldcad.formats.easymodel.document import Document
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"

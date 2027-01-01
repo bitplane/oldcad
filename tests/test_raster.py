@@ -6,9 +6,10 @@ from dataclasses import replace
 import pytest
 from PIL import ImageOps
 
-from oldcad import accents, curves, facing, geometry, parts, raster, solids
-from oldcad.drawing import Drawing, Layer, Object, View
-from oldcad.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
+from oldcad.model import solids
+from oldcad.model.drawing import Drawing, Layer, Object, View
+from oldcad.model.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
+from oldcad.shared import accents, curves, facing, geometry, parts, raster
 
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 PEN = Pen()

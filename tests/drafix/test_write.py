@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drafix
-from oldcad import drawing as model
-from oldcad.drafix import tables
-from oldcad.drafix.document import ARC, INSERT, LINE, NOTE, POLY, Document
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import drafix
+from oldcad.formats.drafix import tables
+from oldcad.formats.drafix.document import ARC, INSERT, LINE, NOTE, POLY, Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "drafix-atari" / "fine"

@@ -8,8 +8,8 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import raster
 from oldcad.__main__ import main
+from oldcad.shared import raster
 
 DATA = Path(__file__).parent / "data"
 SAMPLE = DATA / "xcad" / "symbols.xdr"
@@ -72,7 +72,7 @@ def test_an_extension_that_several_programs_use(tmp_path, monkeypatch, capsys, e
         format.EXTENSIONS, format.accepts = (extension,), lambda data: False
         format.write = lambda drawing, name=name: (name.encode(), [])
         formats.append(format)
-    monkeypatch.setattr(oldcad, "FORMATS", (oldcad.xcad, *formats))
+    monkeypatch.setattr(oldcad, "FORMATS", (oldcad.formats.xcad, *formats))
     drawing, out = oldcad.read(SAMPLE), tmp_path / f"out{extensions[0]}"
     with pytest.raises(oldcad.FormatError, match=message):
         oldcad.write(drawing, out)

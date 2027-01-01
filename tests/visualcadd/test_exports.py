@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves
-from oldcad.shapes import Area, Lines, Text
+from oldcad.model.shapes import Area, Lines, Text
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data" / "visual-cadd"
 PAIRS = {path.stem: path for path in sorted((DATA / "fine").glob("*.dxf"))}

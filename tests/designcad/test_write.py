@@ -10,11 +10,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import designcad
-from oldcad.designcad.document import Document
-from oldcad.drawing import Drawing, Group, Layer, Object
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Pen, Text
-from oldcad.solids import Mesh
+from oldcad.formats import designcad
+from oldcad.formats.designcad.document import Document
+from oldcad.model.drawing import Drawing, Group, Layer, Object
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "designcad"
 TEXTS = sorted(path for path in DATA.rglob("*") if path.suffix in (".dc2", ".dc3"))

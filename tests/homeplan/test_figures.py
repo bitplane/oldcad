@@ -9,10 +9,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import homeplan
-from oldcad.homeplan import document as raw
-from oldcad.homeplan import figures
-from oldcad.shapes import BY_SYMBOL, Line, Pen, Place
+from oldcad.formats import homeplan
+from oldcad.formats.homeplan import document as raw
+from oldcad.formats.homeplan import figures
+from oldcad.model.shapes import BY_SYMBOL, Line, Pen, Place
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 DRAWING = OURS / "figures.pln"

@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import turbodraw
-from oldcad.shapes import Arc, Area, Bezier, Line, Text
-from oldcad.turbodraw.document import Document
+from oldcad.formats import turbodraw
+from oldcad.formats.turbodraw.document import Document
+from oldcad.model.shapes import Arc, Area, Bezier, Line, Text
 
 DATA = Path(__file__).parents[1] / "data" / "turbodraw"
 FILES = sorted(DATA.rglob("*.DRW"))

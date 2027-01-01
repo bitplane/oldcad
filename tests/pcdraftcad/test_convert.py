@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import pcdraftcad
 from oldcad.errors import FormatError
-from oldcad.pcdraftcad import document as raw
-from oldcad.pcdraftcad.curves import smooth
-from oldcad.pcdraftcad.dimensions import figure
-from oldcad.shapes import Arc, Area, Bezier, Conic, Dimension, Ellipse, Line, Lines, Text
+from oldcad.formats import pcdraftcad
+from oldcad.formats.pcdraftcad import document as raw
+from oldcad.formats.pcdraftcad.curves import smooth
+from oldcad.formats.pcdraftcad.dimensions import figure
+from oldcad.model.shapes import Arc, Area, Bezier, Conic, Dimension, Ellipse, Line, Lines, Text
 
 DATA = Path(__file__).parents[1] / "data" / "pc-draft-cad"
 FILES = [path for path in sorted(DATA.rglob("*")) if path.suffix in (".dwg", ".lib", ".cav")]

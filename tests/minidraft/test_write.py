@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import minidraft, raster
-from oldcad.minidraft import document as raw
-from oldcad.minidraft.document import Document, Header, Record
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.formats import minidraft
+from oldcad.formats.minidraft import document as raw
+from oldcad.formats.minidraft.document import Document, Header, Record
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "minidraft-atari"

@@ -6,8 +6,8 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad import curves, raster
-from oldcad.shapes import Arc, Dimension, Line
+from oldcad.model.shapes import Arc, Dimension, Line
+from oldcad.shared import curves, raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "tigercad" / "fine"

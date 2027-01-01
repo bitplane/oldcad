@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import cadprofessional, parts
-from oldcad.cadprofessional import document as raw
-from oldcad.cadprofessional import patterns
-from oldcad.cadprofessional.convert import convert
-from oldcad.cadprofessional.document import Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Line, Text
+from oldcad.formats import cadprofessional
+from oldcad.formats.cadprofessional import document as raw
+from oldcad.formats.cadprofessional import patterns
+from oldcad.formats.cadprofessional.convert import convert
+from oldcad.formats.cadprofessional.document import Document
+from oldcad.model.shapes import Arc, Area, Line, Text
+from oldcad.shared import parts
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "cad-professional-atari"

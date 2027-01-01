@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import landscape
 from oldcad.errors import FormatError
-from oldcad.landscape.document import MOST_ITEMS, Document, plain
-from oldcad.shapes import Arc, Ellipse, Line, Lines, Outline, Text
+from oldcad.formats import landscape
+from oldcad.formats.landscape.document import MOST_ITEMS, Document, plain
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Ellipse, Line, Lines, Outline, Text
 
 OURS = Path(__file__).parents[1] / "data" / "landscape-3d-btw"
 FILES = sorted(path for path in OURS.rglob("*.lnd") if path.parent.name != "written")

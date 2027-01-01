@@ -8,12 +8,26 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import visualcadd
-from oldcad.shapes import BY_SYMBOL, Arc, Area, Bezier, Colour, Fill, Hatch, Line, Lines, Pen, Place, Reference, Text
-from oldcad.visualcadd import document as raw
-from oldcad.visualcadd import tables
-from oldcad.visualcadd.document import Document
+from oldcad.formats import visualcadd
+from oldcad.formats.visualcadd import document as raw
+from oldcad.formats.visualcadd import tables
+from oldcad.formats.visualcadd.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (
+    BY_SYMBOL,
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Fill,
+    Hatch,
+    Line,
+    Lines,
+    Pen,
+    Place,
+    Reference,
+    Text,
+)
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "visual-cadd" / "fine"

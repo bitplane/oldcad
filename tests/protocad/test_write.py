@@ -10,12 +10,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import protocad, raster
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.protocad import document as raw
-from oldcad.protocad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
-from oldcad.solids import Mesh
+from oldcad.formats import protocad
+from oldcad.formats.protocad import document as raw
+from oldcad.formats.protocad.document import Document
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "protocad-3d"
 ALL = sorted(DATA.rglob("*.pcf"))

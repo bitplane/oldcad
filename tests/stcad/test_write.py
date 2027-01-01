@@ -6,10 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, stcad
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
-from oldcad.stcad.document import Document, Record
+from oldcad.formats import stcad
+from oldcad.formats.stcad.document import Document, Record
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "st-cad-kidron"

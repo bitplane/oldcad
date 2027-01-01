@@ -10,12 +10,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import arcon, raster
-from oldcad.arcon.document import Document
-from oldcad.buildings import Room, Wall
 from oldcad.errors import FormatError
-from oldcad.shapes import Dimension, Line, Lines, Reference, Text
-from oldcad.solids import Mesh
+from oldcad.formats import arcon
+from oldcad.formats.arcon.document import Document
+from oldcad.model.buildings import Room, Wall
+from oldcad.model.shapes import Dimension, Line, Lines, Reference, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "arcon"
 FILES = sorted(DATA.rglob("*.acp"))

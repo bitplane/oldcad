@@ -7,12 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import keycad, raster
 from oldcad.errors import FormatError
-from oldcad.keycad import letters, tables
-from oldcad.keycad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import keycad
+from oldcad.formats.keycad import letters, tables
+from oldcad.formats.keycad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "keycad"

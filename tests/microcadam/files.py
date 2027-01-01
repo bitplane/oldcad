@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import oldcad
-from oldcad.microcadam.document import Document
+from oldcad.formats.microcadam.document import Document
 
 DATA = Path(__file__).parents[1] / "data" / "micro-cadam"
 FINE = DATA / "fine"

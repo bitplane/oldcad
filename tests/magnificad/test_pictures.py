@@ -6,10 +6,10 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
-from oldcad.drawing import Drawing, Object
-from oldcad.magnificad import tables
-from oldcad.shapes import Area, Text
+from oldcad.formats.magnificad import tables
+from oldcad.model.drawing import Drawing, Object
+from oldcad.model.shapes import Area, Text
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 FINE = Path(__file__).parents[1] / "data" / "magnificad" / "fine"
@@ -102,7 +102,7 @@ def test_matches_the_screen(name):
 @pytest.mark.parametrize("number", TILES)
 def test_patterns_are_like_the_ones_on_the_screen(number, monkeypatch):
     monkeypatch.setattr(raster, "SUPERSAMPLE", 1)
-    fill = tables.fill(oldcad.magnificad.document.Element(2, colour=tables.BLACK, fill=number))
+    fill = tables.fill(oldcad.formats.magnificad.document.Element(2, colour=tables.BLACK, fill=number))
     size = 4 * tables.TILE
     area = Area([[(-size, -size), (2 * size, -size), (2 * size, 2 * size), (-size, 2 * size)]], fill)
     frame = raster.Frame((0, 0, size, size), paper=1 / tables.PIXEL)

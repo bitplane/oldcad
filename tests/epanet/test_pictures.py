@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import raster
-from oldcad.epanet.convert import dot_of
-from oldcad.shapes import Arc, Area, Line, Text
+from oldcad.formats.epanet.convert import dot_of
+from oldcad.model.shapes import Arc, Area, Line, Text
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "epanet-2"
 MOVE, LINE_TO, ELLIPSE, CLIP, TEXT, POLYGON = 27, 54, 42, 75, 84, 86
@@ -72,7 +72,7 @@ def ours(path):
 def test_the_program_draws_the_same(name, monkeypatch):
     its = metafile(MINE / f"written/{name}.emf")
     # Its window was a little lower than usual.
-    monkeypatch.setattr("oldcad.epanet.tables.WINDOW", its[CLIP][0])
+    monkeypatch.setattr("oldcad.formats.epanet.tables.WINDOW", its[CLIP][0])
     mine = ours(MINE / f"written/{name}.net")
     (left, top), (x, y) = mine[LINE_TO][0][0], its[LINE_TO][0][0]
     across, down = x - left, y - top

@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import arcade, supercad
-from oldcad.arcade import document as raw
-from oldcad.arcade import tables
-from oldcad.arcade.document import Document, Layer, Record
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Ellipse, Line, Text
+from oldcad.formats import arcade, supercad
+from oldcad.formats.arcade import document as raw
+from oldcad.formats.arcade import tables
+from oldcad.formats.arcade.document import Document, Layer, Record
+from oldcad.model.shapes import Arc, Area, Ellipse, Line, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "arcade-atari"

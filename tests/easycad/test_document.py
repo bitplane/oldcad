@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import easycad
-from oldcad.easycad import document as raw
 from oldcad.errors import FormatError
+from oldcad.formats import easycad
+from oldcad.formats.easycad import document as raw
 
 DATA = Path(__file__).parents[1] / "data"
 FILES = sorted((DATA / "easycad").rglob("*.ECW"))

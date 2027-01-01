@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import cadvantage, raster
-from oldcad.cadvantage import document as raw
-from oldcad.cadvantage import tables
-from oldcad.cadvantage.convert import convert
-from oldcad.cadvantage.document import Document, Element, Font, Header
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Line, Lines, Text
+from oldcad.formats import cadvantage
+from oldcad.formats.cadvantage import document as raw
+from oldcad.formats.cadvantage import tables
+from oldcad.formats.cadvantage.convert import convert
+from oldcad.formats.cadvantage.document import Document, Element, Font, Header
+from oldcad.model.shapes import Arc, Line, Lines, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "cad-vantage"

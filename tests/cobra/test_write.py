@@ -5,13 +5,14 @@ import math
 import pytest
 
 import oldcad
-from oldcad import cobra, raster
-from oldcad import drawing as model
-from oldcad.cobra.document import Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Lines, Pen, Place, Text
-from oldcad.simplify import NO_UNIT
-from oldcad.solids import Mesh
+from oldcad.formats import cobra
+from oldcad.formats.cobra.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Lines, Pen, Place, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
+from oldcad.shared.simplify import NO_UNIT
 from tests.cobra.samples import BLACK, DATA, INK, SAVED, WHITE, box, made, plate
 
 OBLIQUE = oldcad.read(DATA / "CUBE.OBJ").views[1].turn

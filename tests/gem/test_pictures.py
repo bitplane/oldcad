@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "easy-draw-atari" / "fine"
 WINDOW = 66, 43, 615, 365  # the part of the screen with the page

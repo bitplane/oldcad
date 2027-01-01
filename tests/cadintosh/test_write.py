@@ -11,14 +11,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import cadintosh, macfile
-from oldcad import drawing as model
-from oldcad.cadintosh import document as raw
-from oldcad.cadintosh import tables
-from oldcad.cadintosh.document import ARC, COPY, CURVE, DIMENSION, HATCH, LINE, SYMBOL, TEXT, Document
-from oldcad.cadintosh.write import MOST_POINTS
 from oldcad.errors import FormatError
-from oldcad.shapes import (
+from oldcad.formats import cadintosh
+from oldcad.formats.cadintosh import document as raw
+from oldcad.formats.cadintosh import tables
+from oldcad.formats.cadintosh.document import ARC, COPY, CURVE, DIMENSION, HATCH, LINE, SYMBOL, TEXT, Document
+from oldcad.formats.cadintosh.write import MOST_POINTS
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (  # fmt: skip
     Arc,
     Area,
     Bezier,
@@ -33,7 +33,8 @@ from oldcad.shapes import (
     Place,
     Reference,
     Text,
-)  # fmt: skip
+)
+from oldcad.shared import macfile
 
 OURS = Path(__file__).parents[1] / "data" / "cadintosh-classic"
 FINE = OURS / "fine"

@@ -10,13 +10,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import homeplan
 from oldcad.errors import FormatError
-from oldcad.homeplan import document as raw
-from oldcad.homeplan.convert import zoom_of
-from oldcad.homeplan.document import Document
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import homeplan
+from oldcad.formats.homeplan import document as raw
+from oldcad.formats.homeplan.convert import zoom_of
+from oldcad.formats.homeplan.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 PEN = Pen()

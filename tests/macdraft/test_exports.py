@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves
-from oldcad.drawing import UNITS
-from oldcad.macdraft import document as raw
-from oldcad.shapes import Text
+from oldcad.formats.macdraft import document as raw
+from oldcad.model.drawing import UNITS
+from oldcad.model.shapes import Text
+from oldcad.shared import curves
 from tests.macdraft import pict
 
 FINE = Path(__file__).parents[1] / "data" / "macdraft-1" / "fine"

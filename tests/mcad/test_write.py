@@ -7,13 +7,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import lettering, mcad
 from oldcad.errors import FormatError
-from oldcad.mcad import tables
-from oldcad.mcad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
-from oldcad.simplify import NO_UNIT
+from oldcad.formats import mcad
+from oldcad.formats.mcad import tables
+from oldcad.formats.mcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.shared import lettering
+from oldcad.shared.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "mcad-amiga"

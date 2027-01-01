@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from oldcad import compound
-from oldcad.compound import Folder
 from oldcad.errors import FormatError
+from oldcad.shared import compound
+from oldcad.shared.compound import Folder
 
 DATA = Path(__file__).parent / "data"
 LINE = DATA / "turbocad-4" / "line.tcw"

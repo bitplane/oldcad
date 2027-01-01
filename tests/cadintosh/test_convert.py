@@ -10,11 +10,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import cadintosh, raster
-from oldcad.cadintosh import document as raw
-from oldcad.cadintosh import tables
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Hatch, Line, Marker, Outline, Reference, Text
+from oldcad.formats import cadintosh
+from oldcad.formats.cadintosh import document as raw
+from oldcad.formats.cadintosh import tables
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Hatch, Line, Marker, Outline, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "cadintosh-classic"

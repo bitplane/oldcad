@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import multicad
-from oldcad.multicad import document as raw
-from oldcad.multicad import tables
-from oldcad.multicad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.formats import multicad
+from oldcad.formats.multicad import document as raw
+from oldcad.formats.multicad import tables
+from oldcad.formats.multicad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "multicad-atari"

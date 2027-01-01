@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import northcad
-from oldcad.northcad import document as raw
-from oldcad.northcad.document import Document
+from oldcad.formats import northcad
+from oldcad.formats.northcad import document as raw
+from oldcad.formats.northcad.document import Document
 
 DATA = Path(__file__).parents[1] / "data" / "northcad-3d"
 FILES = sorted(DATA.rglob("*.n3d"))
@@ -165,7 +165,7 @@ def test_damaged_numbers():
                 northcad.read(damaged)
             except oldcad.FormatError:
                 pass
-            oldcad.northcad.write(northcad.read(damaged, tolerant=True))
+            oldcad.formats.northcad.write(northcad.read(damaged, tolerant=True))
 
 
 def test_a_file_that_says_it_is_empty():

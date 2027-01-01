@@ -10,10 +10,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import autosketch2, curves, raster
-from oldcad.autosketch2 import document as raw
-from oldcad.autosketch2.document import Document
-from oldcad.shapes import Arc, Area, BSpline, Line, Marker, Text
+from oldcad.formats import autosketch2
+from oldcad.formats.autosketch2 import document as raw
+from oldcad.formats.autosketch2.document import Document
+from oldcad.model.shapes import Arc, Area, BSpline, Line, Marker, Text
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "autosketch-acorn"

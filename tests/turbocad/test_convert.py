@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import compound, curves, turbocad
-from oldcad.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
-from oldcad.turbocad import document as raw
-from oldcad.turbocad import hatching, tables
-from oldcad.turbocad.convert import _Converter
+from oldcad.formats import turbocad
+from oldcad.formats.turbocad import document as raw
+from oldcad.formats.turbocad import hatching, tables
+from oldcad.formats.turbocad.convert import _Converter
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
+from oldcad.shared import compound, curves
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "turbocad-4"

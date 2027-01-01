@@ -10,12 +10,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, mtcad, raster
 from oldcad.errors import FormatError
-from oldcad.mtcad import document as raw
-from oldcad.mtcad import links, tables
-from oldcad.mtcad.document import Document, Item
-from oldcad.shapes import Arc, Area, Colour, Line, Marker, Reference, Text
+from oldcad.formats import mtcad
+from oldcad.formats.mtcad import document as raw
+from oldcad.formats.mtcad import links, tables
+from oldcad.formats.mtcad.document import Document, Item
+from oldcad.model.shapes import Arc, Area, Colour, Line, Marker, Reference, Text
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "mtcad"

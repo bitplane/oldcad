@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "home-builders-cad" / "fine"
 FOOT = 304.8

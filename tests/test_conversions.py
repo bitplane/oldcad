@@ -6,9 +6,23 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.shapes import Arc, Area, Cell, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference, Table, Text
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Cell,
+    Colour,
+    Dimension,
+    Fill,
+    Line,
+    Marker,
+    Pen,
+    Place,
+    Reference,
+    Table,
+    Text,
+)
+from oldcad.shared import raster
 
 SIZE = 300  # pixels, for both pictures
 REACH = 9  # pixels round each one that count as the same place

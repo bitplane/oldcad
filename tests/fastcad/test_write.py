@@ -7,9 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing, fastcad, raster
-from oldcad.fastcad import document as raw
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Colour, Fill, Hatch, Line, Pen, Text
+from oldcad.formats import fastcad
+from oldcad.formats.fastcad import document as raw
+from oldcad.model import drawing
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Colour, Fill, Hatch, Line, Pen, Text
+from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"

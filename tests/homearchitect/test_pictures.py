@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "3d-home-architect" / "fine"
 SCREENS = sorted((FINE / "pictures").glob("*.png"))

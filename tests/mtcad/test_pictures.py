@@ -7,10 +7,10 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster
-from oldcad.mtcad import document as raw
-from oldcad.shapes import Text
+from oldcad.formats.mtcad import document as raw
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "mtcad"
 WINDOW = 1100, 800  # the whole of the program's

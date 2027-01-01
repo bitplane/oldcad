@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Line, Text
-from oldcad.xtrkcad import document as raw
+from oldcad.formats.xtrkcad import document as raw
+from oldcad.model.shapes import Arc, Line, Text
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data" / "xtrkcad"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in (".xtc", ".xti"))
@@ -36,7 +36,7 @@ def test_every_plan():
 @pytest.mark.parametrize("suffix", [".xtp", ".xtr", ".bmp", ".md"])
 def test_others(suffix):
     for path in DATA.rglob(f"*{suffix}"):
-        assert not oldcad.xtrkcad.accepts(path.read_bytes())
+        assert not oldcad.formats.xtrkcad.accepts(path.read_bytes())
 
 
 @pytest.mark.parametrize(
@@ -178,8 +178,8 @@ def test_damaged():
         cut = PLAN[:end]
         with pytest.raises(FormatError):
             raw.Document.parse(cut)
-        if oldcad.xtrkcad.accepts(cut):
-            assert oldcad.xtrkcad.read(cut, tolerant=True).problem
+        if oldcad.formats.xtrkcad.accepts(cut):
+            assert oldcad.formats.xtrkcad.read(cut, tolerant=True).problem
     for old, new in (
         (b"10.000000", b"nan"),
         (b"10.000000", b"1e999"),
@@ -207,9 +207,9 @@ def test_what_is_unknown():
     drawing = oldcad.read(data)
     assert [note.text for note in drawing.notes] == ["Something of a kind that oldcad doesn't know was left out"]
     assert len(drawing.objects) == len(oldcad.read(PLAN).objects) + 1
-    assert oldcad.xtrkcad.write(drawing) == (data, [])
+    assert oldcad.formats.xtrkcad.write(drawing) == (data, [])
     drawing.objects.pop()
-    assert b"\r\nHELIX 90 0 1.0\r\n\tX 5\r\n\tEND\r\n" in oldcad.xtrkcad.write(drawing)[0]
+    assert b"\r\nHELIX 90 0 1.0\r\n\tX 5\r\n\tEND\r\n" in oldcad.formats.xtrkcad.write(drawing)[0]
 
 
 def test_table_edge():

@@ -6,13 +6,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import homearchitect, raster
-from oldcad.buildings import Opening, Wall
 from oldcad.errors import FormatError
-from oldcad.homearchitect import document as raw
-from oldcad.homearchitect.document import Document
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.formats import homearchitect
+from oldcad.formats.homearchitect import document as raw
+from oldcad.formats.homearchitect.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.buildings import Opening, Wall
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "3d-home-architect" / "fine"

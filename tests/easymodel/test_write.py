@@ -8,14 +8,15 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import easymodel, raster
-from oldcad.easymodel.convert import PAPER
-from oldcad.easymodel.document import NO_LIGHT, NORMAL, Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
-from oldcad.simplify import NO_UNIT
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.formats import easymodel
+from oldcad.formats.easymodel.convert import PAPER
+from oldcad.formats.easymodel.document import NO_LIGHT, NORMAL, Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.model.solids import Extrusion, Mesh, Turned
+from oldcad.shared import raster
+from oldcad.shared.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"
 MODELS = sorted(path for path in DATA.rglob("*") if path.suffix in (".emd", ".obq"))
@@ -192,7 +193,7 @@ def test_faces_with_many_corners():
 
 
 def test_too_much(monkeypatch):
-    monkeypatch.setattr(sys.modules["oldcad.easymodel.write"], "MOST_FACES", 3)
+    monkeypatch.setattr(sys.modules["oldcad.formats.easymodel.write"], "MOST_FACES", 3)
     areas = [Area([square(number * 50, 0, 20)], Fill(RED)) for number in range(2)]
     with pytest.raises(FormatError, match="tried with 3 triangles"):
         easymodel.write(made(*areas))

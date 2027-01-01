@@ -7,9 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import FormatError, lettering, zpcad
-from oldcad.shapes import Arc, Ellipse, Line, Lines, Marker, Text
-from oldcad.zpcad import document as raw
+from oldcad import FormatError
+from oldcad.formats import zpcad
+from oldcad.formats.zpcad import document as raw
+from oldcad.model.shapes import Arc, Ellipse, Line, Lines, Marker, Text
+from oldcad.shared import lettering
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "zpcad-atari"

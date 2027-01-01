@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import quikgrid
-from oldcad.drawing import Drawing, Object
 from oldcad.errors import FormatError
-from oldcad.quikgrid.document import Document
-from oldcad.shapes import Area, Fill, Line, Pen, Place
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.formats import quikgrid
+from oldcad.formats.quikgrid.document import Document
+from oldcad.model.drawing import Drawing, Object
+from oldcad.model.shapes import Area, Fill, Line, Pen, Place
+from oldcad.model.solids import Extrusion, Mesh, Turned
 
 DATA = Path(__file__).parents[1] / "data" / "quikgrid"
 NATIVE = sorted(path for path in DATA.rglob("*") if path.suffix.lower() == ".qg")

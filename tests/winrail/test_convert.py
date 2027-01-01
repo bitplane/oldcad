@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, winrail
-from oldcad.shapes import Arc, Area, Dimension, Line, Text
-from oldcad.solids import Mesh
-from oldcad.winrail import document as raw
-from oldcad.winrail.document import Document
+from oldcad.formats import winrail
+from oldcad.formats.winrail import document as raw
+from oldcad.formats.winrail.document import Document
+from oldcad.model.shapes import Arc, Area, Dimension, Line, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data" / "winrail"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() == ".ral")

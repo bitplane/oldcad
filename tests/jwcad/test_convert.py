@@ -11,11 +11,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import jwcad, raster
-from oldcad.jwcad import document as raw
-from oldcad.jwcad import tables
-from oldcad.jwcad.document import Document
-from oldcad.shapes import Arc, Ellipse, Line, Marker, Text
+from oldcad.formats import jwcad
+from oldcad.formats.jwcad import document as raw
+from oldcad.formats.jwcad import tables
+from oldcad.formats.jwcad.document import Document
+from oldcad.model.shapes import Arc, Ellipse, Line, Marker, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "jw-cad"

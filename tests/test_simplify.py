@@ -6,11 +6,10 @@ from dataclasses import replace
 
 import pytest
 
-from oldcad import curves, solids
-from oldcad.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.errors import FormatError
-from oldcad.extent import around
-from oldcad.shapes import (
+from oldcad.model import solids
+from oldcad.model.drawing import Drawing, Group, Layer, Object, Sheet, View
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -27,7 +26,9 @@ from oldcad.shapes import (
     Table,
     Text,
 )
-from oldcad.simplify import Limits, at_real_size, simplify, with_a_view
+from oldcad.shared import curves
+from oldcad.shared.extent import around
+from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 
 PEN = Pen()
 RED, BLUE = (200, 0, 0), (0, 0, 200)

@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import visualcadd
-from oldcad.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Marker, Reference, Text
-from oldcad.visualcadd.document import Document
+from oldcad.formats import visualcadd
+from oldcad.formats.visualcadd.document import Document
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Marker, Reference, Text
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "visual-cadd"

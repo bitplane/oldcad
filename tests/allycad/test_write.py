@@ -8,12 +8,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import allycad, curves, raster
-from oldcad.allycad import document as raw
-from oldcad.allycad import patterns, tables
-from oldcad.allycad.write import SOLID, _line_type, pattern_of
-from oldcad.drawing import Drawing, Layer, Object, Sheet
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Outline, Pen, Text
+from oldcad.formats import allycad
+from oldcad.formats.allycad import document as raw
+from oldcad.formats.allycad import patterns, tables
+from oldcad.formats.allycad.write import SOLID, _line_type, pattern_of
+from oldcad.model.drawing import Drawing, Layer, Object, Sheet
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Outline, Pen, Text
+from oldcad.shared import curves, raster
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"

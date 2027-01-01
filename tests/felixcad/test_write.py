@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import felixcad
-from oldcad.drawing import Drawing, Group, Layer, Object
-from oldcad.felixcad import tables
-from oldcad.felixcad.document import Document
-from oldcad.felixcad.write import faces
-from oldcad.shapes import (
+from oldcad.formats import felixcad
+from oldcad.formats.felixcad import tables
+from oldcad.formats.felixcad.document import Document
+from oldcad.formats.felixcad.write import faces
+from oldcad.model.drawing import Drawing, Group, Layer, Object
+from oldcad.model.shapes import (
     BY_SYMBOL,
     Arc,
     Area,
@@ -27,7 +27,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.model.solids import Extrusion, Mesh, Turned
 
 DATA = Path(__file__).parents[1] / "data"
 FELIX = DATA / "felixcad-31b"

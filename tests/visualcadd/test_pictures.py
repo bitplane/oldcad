@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.shapes import Text
+from oldcad.model.shapes import Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "visual-cadd" / "fine"
 WINDOW = 1230, 784  # of the picture, without the scroll bars

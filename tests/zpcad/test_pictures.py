@@ -7,8 +7,8 @@ import pytest
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
-from oldcad.zpcad import document as raw
+from oldcad.formats.zpcad import document as raw
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "zpcad-atari"
 

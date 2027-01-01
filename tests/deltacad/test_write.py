@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import deltacad, svg
-from oldcad import drawing as model
-from oldcad.deltacad import document as raw
-from oldcad.deltacad import tables
-from oldcad.shapes import (
+from oldcad.formats import deltacad, svg
+from oldcad.formats.deltacad import document as raw
+from oldcad.formats.deltacad import tables
+from oldcad.model import drawing as model
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,

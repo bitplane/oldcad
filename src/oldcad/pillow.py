@@ -5,8 +5,8 @@ import math
 from PIL import Image, ImageFile
 
 import oldcad
-from oldcad import raster
 from oldcad.errors import FormatError
+from oldcad.shared import raster
 
 
 class DrawingImageFile(ImageFile.ImageFile):

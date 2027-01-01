@@ -11,13 +11,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import floorplan3d, raster
 from oldcad.errors import FormatError
-from oldcad.floorplan3d import document as raw
-from oldcad.floorplan3d.document import Document
-from oldcad.shapes import Area, Colour, Fill, Line, Lines, Pen, Text
-from oldcad.solids import Mesh
+from oldcad.formats import floorplan3d
+from oldcad.formats.floorplan3d import document as raw
+from oldcad.formats.floorplan3d.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Area, Colour, Fill, Line, Lines, Pen, Text
+from oldcad.model.solids import Mesh
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "floorplan-3d"
 WRITTEN = OURS / "written"
@@ -265,7 +266,7 @@ def test_a_wall_that_moved_makes_it_all_lines():
 
 
 def test_too_much_for_one_layer(monkeypatch):
-    monkeypatch.setattr(sys.modules["oldcad.floorplan3d.write"], "MOST_COMMANDS", 10)
+    monkeypatch.setattr(sys.modules["oldcad.formats.floorplan3d.write"], "MOST_COMMANDS", 10)
     with pytest.raises(FormatError, match="too much"):
         floorplan3d.write(made(Line([(x, x * x) for x in range(20)], Pen())))
 

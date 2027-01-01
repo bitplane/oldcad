@@ -9,10 +9,11 @@ from xml.etree import ElementTree
 import pytest
 
 import oldcad
-from oldcad import solids, svg
 from oldcad.__main__ import main
-from oldcad.drawing import Drawing, Layer, Object, Sheet
-from oldcad.shapes import BY_SYMBOL, Arc, Area, Colour, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import svg
+from oldcad.model import solids
+from oldcad.model.drawing import Drawing, Layer, Object, Sheet
+from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Fill, Line, Pen, Place, Reference, Text
 
 DATA = Path(__file__).parent / "data"
 SVG = "{http://www.w3.org/2000/svg}"

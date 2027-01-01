@@ -6,8 +6,8 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
-from oldcad.shapes import Place
+from oldcad.model.shapes import Place
+from oldcad.shared import raster
 from tests.mastercad.samples import DATA
 from tests.pictures import wrong_pixels
 

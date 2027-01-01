@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves, homearchitect, raster
-from oldcad.buildings import Wall
 from oldcad.errors import FormatError
-from oldcad.homearchitect import document as raw
-from oldcad.shapes import Arc, Dimension, Line, Lines, Text
+from oldcad.formats import homearchitect
+from oldcad.formats.homearchitect import document as raw
+from oldcad.model.buildings import Wall
+from oldcad.model.shapes import Arc, Dimension, Line, Lines, Text
+from oldcad.shared import curves, raster
 
 DATA = Path(__file__).parents[1] / "data" / "3d-home-architect"
 PLANS = sorted(path for path in DATA.rglob("*.PL?") if path.suffix != ".PLT")

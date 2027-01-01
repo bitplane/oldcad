@@ -5,12 +5,12 @@ import random
 import pytest
 
 import oldcad
-from oldcad import microcadam
 from oldcad.errors import FormatError
-from oldcad.microcadam import document as raw
-from oldcad.microcadam import group
-from oldcad.microcadam.build import Builder
-from oldcad.microcadam.document import Document
+from oldcad.formats import microcadam
+from oldcad.formats.microcadam import document as raw
+from oldcad.formats.microcadam import group
+from oldcad.formats.microcadam.build import Builder
+from oldcad.formats.microcadam.document import Document
 from tests.microcadam.files import DATA, FILES, FINE, NAMES, label
 
 

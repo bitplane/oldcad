@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import powercadd, raster
-from oldcad.powercadd import splines
-from oldcad.powercadd.document import Document
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Reference, Text
+from oldcad.formats import powercadd
+from oldcad.formats.powercadd import splines
+from oldcad.formats.powercadd.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "power-cadd"
 DRAWINGS = sorted([*DATA.glob("**/*.DWG"), *DATA.glob("**/*.PRT")])
@@ -84,7 +85,7 @@ def test_round_things():
     assert ellipse.radii == near((2.6458, 1.3229), abs=1e-4)
     assert math.degrees(ellipse.angle) == near(30)
     part = only("ERARC.DWG")
-    ends = [oldcad.curves.flatten(part, 0.01)[place] for place in (0, -1)]
+    ends = [oldcad.shared.curves.flatten(part, 0.01)[place] for place in (0, -1)]
     assert (part.centre, part.radii) == (near((1, 1)), near((1.3229, 0.6614), abs=1e-4))
     assert ends == [near((2, 1), abs=1e-3), near((1, 1.7338), abs=1e-3)]
 
@@ -120,7 +121,7 @@ def plotted(name):
 
 def test_a_spline_goes_where_the_program_plots_it():
     curve = only("SPL7.DWG")
-    ours = oldcad.curves.flatten(curve, 1e-5)
+    ours = oldcad.shared.curves.flatten(curve, 1e-5)
     for x, y in plotted("SPL7.PLT"):
         assert min(math.dist((x - 3, y), point) for point in ours) < 0.005
 
@@ -128,7 +129,7 @@ def test_a_spline_goes_where_the_program_plots_it():
 @pytest.mark.parametrize("name", ["GSPL.DWG", "SPL0.DWG", "SPL7.DWG", "SPLSL.DWG"])
 def test_a_spline_is_as_big_as_the_program_says(name):
     drawing = sample(name)
-    ys = [y for _, y in oldcad.curves.flatten(drawing.objects[0].shapes[0], 1e-6)]
+    ys = [y for _, y in oldcad.shared.curves.flatten(drawing.objects[0].shapes[0], 1e-6)]
     _, low, _, high = struct.unpack("<4f", drawing.source.entities[0].head[6:])
     assert (min(ys), max(ys)) == near((low, high), abs=1e-3)
 
@@ -253,7 +254,7 @@ def test_turned_ellipses_have_the_right_box():
     ellipse = Ellipse((1, 2), (3, 1), 0.5, 0, math.tau, Pen())
     entity = Document.parse(powercadd.write(made(ellipse))[0]).entities[0]
     box = struct.unpack("<4f", entity.head[6:])
-    points = oldcad.curves.flatten(ellipse, 1e-7)
+    points = oldcad.shared.curves.flatten(ellipse, 1e-7)
     assert box == near(tuple(pick(values) for pick in (min, max) for values in zip(*points, strict=True)), abs=1e-5)
 
 

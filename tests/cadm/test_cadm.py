@@ -8,11 +8,12 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import c64, cadm, raster
-from oldcad.cadm.document import CUT, Document, Polygon
-from oldcad.drawing import Object
 from oldcad.errors import FormatError
-from oldcad.shapes import Colour, Line, Pen
+from oldcad.formats import cadm
+from oldcad.formats.cadm.document import CUT, Document, Polygon
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Colour, Line, Pen
+from oldcad.shared import c64, raster
 from tests.pictures import wrong_pixels
 
 MINE = Path(__file__).parents[1] / "data" / "cad-m-c64"

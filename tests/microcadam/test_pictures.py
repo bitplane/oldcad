@@ -3,8 +3,8 @@
 import pytest
 from PIL import Image, ImageDraw
 
-from oldcad import raster
-from oldcad.shapes import Marker
+from oldcad.model.shapes import Marker
+from oldcad.shared import raster
 from tests.microcadam.files import FINE, NAMES, fine
 from tests.pictures import wrong_pixels
 

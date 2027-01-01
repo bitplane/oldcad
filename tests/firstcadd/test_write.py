@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing, firstcadd
-from oldcad.drawing import Object
-from oldcad.firstcadd import document as raw
-from oldcad.firstcadd.document import Document
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import firstcadd
+from oldcad.formats.firstcadd import document as raw
+from oldcad.formats.firstcadd.document import Document
+from oldcad.model import drawing
+from oldcad.model.drawing import Object
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
 
 DATA = Path(__file__).parents[1] / "data" / "first-cadd-atari"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix in (".DWG", ".CMP", ".FNT"))

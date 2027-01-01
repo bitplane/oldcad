@@ -5,10 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from oldcad import drawing as model
-from oldcad import shapes, xcad
 from oldcad.errors import FormatError
-from oldcad.shapes import Colour, Pen
+from oldcad.formats import xcad
+from oldcad.model import drawing as model
+from oldcad.model import shapes
+from oldcad.model.shapes import Colour, Pen
 from tests.xcad import build
 from tests.xcad.build import entity, pack, points
 

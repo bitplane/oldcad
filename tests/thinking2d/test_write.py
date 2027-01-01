@@ -8,12 +8,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, thinking2d
-from oldcad.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.thinking2d import document as raw
-from oldcad.thinking2d import tables
-from oldcad.thinking2d.document import Document
+from oldcad.formats import thinking2d
+from oldcad.formats.thinking2d import document as raw
+from oldcad.formats.thinking2d import tables
+from oldcad.formats.thinking2d.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "thinking2d"

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import clariscad, draftchoice, minicad
+from oldcad.formats import clariscad, draftchoice, minicad
 
 DATA = Path(__file__).parent / "data"
 SAMPLE = DATA / "xcad" / "small.xdr"

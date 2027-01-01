@@ -7,11 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import buildings, gltf, triangles
 from oldcad.__main__ import main
-from oldcad.drawing import Drawing, Layer, Object, Sheet, View
-from oldcad.shapes import BY_SYMBOL, Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
-from oldcad.solids import Extrusion, Mesh, Turned
+from oldcad.formats import gltf
+from oldcad.model import buildings
+from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
+from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.model.solids import Extrusion, Mesh, Turned
+from oldcad.shared import triangles
 from tests.gltf_files import LINES, POINTS, TRIANGLES, cross, dot, load, parts
 
 DATA = Path(__file__).parent / "data"

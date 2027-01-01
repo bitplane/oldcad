@@ -6,10 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, zpcad
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Pen, Place, Reference, Text
-from oldcad.zpcad.document import Document
+from oldcad.formats import zpcad
+from oldcad.formats.zpcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "zpcad-atari"

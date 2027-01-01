@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 WINDOW = 90, 112, 1006, 690  # is what's drawn on

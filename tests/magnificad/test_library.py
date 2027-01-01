@@ -7,9 +7,9 @@ from PIL import Image
 
 import oldcad
 import oldcad.pillow
-from oldcad import magnificad
-from oldcad.magnificad import library
-from oldcad.shapes import Line, Reference
+from oldcad.formats import magnificad
+from oldcad.formats.magnificad import library
+from oldcad.model.shapes import Line, Reference
 from tests.magnificad.test_convert import FINE, OURS
 
 FLAG = [(0, 0), (60, 0), (60, 20), (0, 20)], [(0, 20), (20, 20), (20, 40), (0, 40)]

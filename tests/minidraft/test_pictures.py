@@ -6,11 +6,11 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster
-from oldcad.minidraft import document as raw
-from oldcad.minidraft.convert import convert
-from oldcad.minidraft.document import Document, Header, Record
+from oldcad.formats.minidraft import document as raw
+from oldcad.formats.minidraft.convert import convert
+from oldcad.formats.minidraft.document import Document, Header, Record
+from oldcad.model import drawing as model
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "minidraft-atari"
 FINE = MINE / "fine"

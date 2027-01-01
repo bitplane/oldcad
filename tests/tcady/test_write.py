@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, tcady
-from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
-from oldcad.tcady.convert import BLACK, EDGE, TALL, WHITE, point_of
-from oldcad.tcady.document import SHEET, Polygon, parse
+from oldcad.formats import tcady
+from oldcad.formats.tcady.convert import BLACK, EDGE, TALL, WHITE, point_of
+from oldcad.formats.tcady.document import SHEET, Polygon, parse
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "t-cad-y-atari"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix in (".TEX", ".PEX", ".POL", ".MAT"))

@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "supercad"
 DOTS = 80 / 25.4  # to a millimetre

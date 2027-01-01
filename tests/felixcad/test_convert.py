@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad.felixcad.document import Document
-from oldcad.shapes import Arc, BSpline, Dimension, Line, Marker, Reference, Text
-from oldcad.solids import Extrusion, Mesh
+from oldcad.formats.felixcad.document import Document
+from oldcad.model.shapes import Arc, BSpline, Dimension, Line, Marker, Reference, Text
+from oldcad.model.solids import Extrusion, Mesh
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "felixcad-31b" / "fine"
@@ -105,7 +105,7 @@ def test_every_file_reads_and_stays_the_same(path):
     assert document.to_bytes() == data
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem) == ("FelixCAD", "")
-    assert oldcad.felixcad.write(drawing) == (data, [])
+    assert oldcad.formats.felixcad.write(drawing) == (data, [])
     list(drawing.walk())
 
 

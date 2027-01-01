@@ -7,12 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import raster, supercad
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
-from oldcad.supercad import document as raw
-from oldcad.supercad import tables
-from oldcad.supercad.document import Document
+from oldcad.formats import supercad
+from oldcad.formats.supercad import document as raw
+from oldcad.formats.supercad import tables
+from oldcad.formats.supercad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "supercad"

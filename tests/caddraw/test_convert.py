@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import caddraw, curves
-from oldcad.caddraw import document as raw
-from oldcad.caddraw.document import Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Lines, Marker, Outline, Reference
+from oldcad.formats import caddraw
+from oldcad.formats.caddraw import document as raw
+from oldcad.formats.caddraw.document import Document
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Lines, Marker, Outline, Reference
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "cad-draw"

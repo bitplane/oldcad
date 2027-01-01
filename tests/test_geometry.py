@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from oldcad import geometry
+from oldcad.shared import geometry
 
 SQUARE = [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]
 

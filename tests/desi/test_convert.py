@@ -7,11 +7,13 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import desi, drawing, lettering
-from oldcad.desi.document import MAGIC, Document
 from oldcad.errors import FormatError
-from oldcad.extent import points_of
-from oldcad.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Outline, Reference, Text
+from oldcad.formats import desi
+from oldcad.formats.desi.document import MAGIC, Document
+from oldcad.model import drawing
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Outline, Reference, Text
+from oldcad.shared import lettering
+from oldcad.shared.extent import points_of
 
 DATA = Path(__file__).parents[1] / "data" / "desi-iii"
 FILES = sorted(DATA.rglob("*.DIN"))

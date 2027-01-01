@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "landscape-3d-btw"
 ZOOM = 5.37  # dots to a foot, on a plot of 100 by 80 feet

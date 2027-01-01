@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import drawing as model
-from oldcad import jwcad
-from oldcad.jwcad import tables
-from oldcad.jwcad.document import Document
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.formats import jwcad
+from oldcad.formats.jwcad import tables
+from oldcad.formats.jwcad.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "jw-cad"

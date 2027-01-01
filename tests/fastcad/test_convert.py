@@ -7,8 +7,21 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import curves
-from oldcad.shapes import Arc, Area, Bezier, BSpline, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    BSpline,
+    Dimension,
+    Ellipse,
+    Hatch,
+    Line,
+    Lines,
+    Marker,
+    Reference,
+    Text,
+)
+from oldcad.shared import curves
 
 DATA = Path(__file__).parents[1] / "data" / "fastcad-32"
 FIVE = [(1, 1), (3, 2), (2.5, 4), (6, 3.5), (8, 5)]

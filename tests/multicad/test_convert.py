@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import multicad
-from oldcad.multicad import letters
-from oldcad.multicad.document import HEADER, LAYERS, LINE, MAGIC, TEXT, Document, Item
-from oldcad.shapes import Arc, Area, Ellipse, Line, Text
+from oldcad.formats import multicad
+from oldcad.formats.multicad import letters
+from oldcad.formats.multicad.document import HEADER, LAYERS, LINE, MAGIC, TEXT, Document, Item
+from oldcad.model.shapes import Arc, Area, Ellipse, Line, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "multicad-atari"

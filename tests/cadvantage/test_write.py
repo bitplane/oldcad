@@ -7,13 +7,14 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import cadvantage, dxf, raster
-from oldcad import drawing as model
-from oldcad.cadvantage import document as raw
-from oldcad.cadvantage import tables
-from oldcad.cadvantage.document import Document
 from oldcad.errors import FormatError
-from oldcad.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
+from oldcad.formats import cadvantage, dxf
+from oldcad.formats.cadvantage import document as raw
+from oldcad.formats.cadvantage import tables
+from oldcad.formats.cadvantage.document import Document
+from oldcad.model import drawing as model
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
+from oldcad.shared import raster
 
 MINE = Path(__file__).parents[1] / "data" / "cad-vantage"
 BLACK, WHITE, RED, BLUE = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 0, 255)))

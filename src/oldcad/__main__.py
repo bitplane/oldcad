@@ -87,7 +87,7 @@ def about(drawing):
 
 def save(drawing, path, size=None):
     """Save a picture, and give a list of what's missing from it."""
-    from oldcad import raster
+    from oldcad.shared import raster
 
     image, missing = raster.draw(drawing, size)
     try:

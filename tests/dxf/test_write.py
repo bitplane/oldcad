@@ -7,11 +7,12 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import dxf, solids
 from oldcad.__main__ import main
-from oldcad.drawing import Drawing, Layer, Object
-from oldcad.dxf import Document, triangles
-from oldcad.shapes import Arc, Area, BSpline, Colour, Fill, Line, Pen, Place, Reference, Text
+from oldcad.formats import dxf
+from oldcad.formats.dxf import Document, triangles
+from oldcad.model import solids
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Area, BSpline, Colour, Fill, Line, Pen, Place, Reference, Text
 from tests.dxf.test_convert import corners
 
 DATA = Path(__file__).parent.parent / "data"

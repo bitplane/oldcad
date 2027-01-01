@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import FormatError, stcad
-from oldcad.shapes import Arc, Ellipse, Line, Marker, Text
+from oldcad import FormatError
+from oldcad.formats import stcad
+from oldcad.model.shapes import Arc, Ellipse, Line, Marker, Text
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "st-cad-kidron"

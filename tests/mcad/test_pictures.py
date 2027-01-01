@@ -7,8 +7,8 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad import raster
-from oldcad.mcad import tables
+from oldcad.formats.mcad import tables
+from oldcad.shared import raster
 
 OURS = Path(__file__).parents[1] / "data" / "mcad-amiga"
 SHOWN = sorted(path for path in (OURS / "fine").glob("*.cad") if path.with_suffix(".png").exists())
