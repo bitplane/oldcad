@@ -149,7 +149,7 @@ def test_scales():
     sheet = model.Sheet("", (420, 297), "mm")
     line = Line([(0, 0), (100, 0)], PEN)
     for scale, kept in ((100, 100), (12.5, 13), (2.5, 2.5), (1.234, 1), (0.5, 0.5), (90000, 30000)):
-        drawing = made(line, sheet=sheet, views={1: model.View(scale=scale, ratio=scale)})
+        drawing = made(line, sheets=[sheet], views={1: model.View(scale=scale, ratio=scale)})
         drawing.objects[0].view = 1
         after, notes = written(drawing)
         assert after.scales[0] == near(kept)
@@ -161,7 +161,7 @@ def test_scales():
 
 def test_several_scales():
     sheet = model.Sheet("", (420, 297), "mm")
-    drawing = made(Line([(0, 0), (1000, 0)], PEN), Line([(0, 0), (100, 0)], PEN), sheet=sheet)
+    drawing = made(Line([(0, 0), (1000, 0)], PEN), Line([(0, 0), (100, 0)], PEN), sheets=[sheet])
     drawing.views = {1: model.View(scale=10, ratio=10), 2: model.View(scale=1, ratio=1)}
     for view, item in enumerate(drawing.objects, 1):
         item.view = view
@@ -214,8 +214,8 @@ def test_drawings_of_other_programs(name):
     data, _ = jwcad.write(drawing)
     after = jwcad.read(data)
     assert after.objects
-    assert after.sheet
-    width, height = after.sheet.size
+    assert after.front
+    width, height = after.front.size
     dot = width / after.source.dots
     for line in after.source.lines:
         assert -1 < line.start[0] * dot < width + 1

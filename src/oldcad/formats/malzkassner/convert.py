@@ -116,7 +116,7 @@ class _Converter:
         """The sheet, and the origin, scale and unit of the coordinate system that the program shows."""
         page = next(iter(self.document.rows("PAGE")), ())
         size = tuple(raw.number(field) for field in page[2:4]) if len(page) > 3 else (210, 297)
-        self.new.sheet = drawing.Sheet("", size, "mm")
+        self.new.sheets = [drawing.Sheet("", size, "mm")]
         corner = tuple(-length / 2 for length in size)
         windows = self.document.rows("WINDOW")
         # The second is the one that the program opens a drawing in.

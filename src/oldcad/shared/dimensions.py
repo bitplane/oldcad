@@ -307,7 +307,7 @@ def has_another_size(original, item):
     """Whether something has another size on the sheet than it really has, for programs that only write what's on that.
     So they can't work out its measurement. Use this in `make`, as that gets to know which view something is in.
     """
-    view = original.views.get(item.view) if original.sheet else None
+    view = original.views.get(item.view) if original.front else None
     return bool(view) and (abs((view.scale or 1) - 1) > 1e-6 or view.unit not in ("", original.unit))
 
 

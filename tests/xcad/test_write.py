@@ -228,12 +228,12 @@ def test_a_sheet_that_everything_fits_on(unit, size):
             0 <= value + origin <= most for value, origin, most in zip(point, view.origin, view.size, strict=True)
         )
     wide = view.size[0] * model.UNITS[unit] / view.scale
-    assert wide == near(found.sheet.size[0], rel=1e-3)
+    assert wide == near(found.front.size[0], rel=1e-3)
 
 
 def test_what_fits_on_paper_has_no_view():
     found = xcad.read(written(made(Line([(10, 10), (280, 200)])))[0].to_bytes())
-    assert (list(found.views), found.sheet.size) == ([0], (297, 210))
+    assert (list(found.views), found.front.size) == ([0], (297, 210))
 
 
 def symbol(*entities, handle=(10, 20)):
@@ -266,7 +266,7 @@ def test_a_symbol_from_its_file():
 def test_a_change_to_a_symbol():
     path = DATA / "x-cad-designer" / "fine" / "mark.sym"
     drawing = oldcad.read(path)
-    assert (drawing.unit, drawing.sheet) == ("", None)
+    assert (drawing.unit, drawing.front) == ("", None)
     count = len(drawing.objects)
     drawing.objects.append(model.Object(1, "", 0, shapes=[Line([(0, 0), (5, 5)])]))
     data, _ = xcad.write(drawing)
@@ -288,7 +288,7 @@ def test_nothing_goes_over_the_edge():
         for point in entity.one(3) or ():
             x, y = point[0] + port.x_origin, point[1] + port.y_origin
             assert 0 <= x * port.scale <= port.x_max and 0 <= y * port.scale <= port.y_max
-    assert found.sheet.size != drawing.sheet.size
+    assert found.front.size != drawing.front.size
 
 
 def test_dimensions_without_strokes():

@@ -102,7 +102,7 @@ class _Converter:
 
     def sheet(self, settings):
         """The sheet, with its middle where the places in the file are from."""
-        self.new.sheet = drawing.Sheet("", settings.sheet, "mm")
+        self.new.sheets = [drawing.Sheet("", settings.sheet, "mm")]
         corner = (half / 2 + place for half, place in zip(settings.sheet, self.document.origin, strict=True))
         origin = tuple(place * self.size for place in corner)
         self.new.views[1] = drawing.View(scale=self.scale, ratio=self.scale, origin=origin)

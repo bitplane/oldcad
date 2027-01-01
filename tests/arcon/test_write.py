@@ -14,6 +14,7 @@ import pytest
 import oldcad
 from oldcad.formats import arcon
 from oldcad.formats.arcon import document as raw
+from oldcad.formats.arcon.inside import inside_on_right
 from oldcad.formats.arcon.sections import Sections
 from oldcad.model import buildings
 from oldcad.model.buildings import Opening, Roof, Room, Storey, Wall
@@ -202,6 +203,126 @@ def test_a_house():
         assert beside[0]
 
 
+def opens(drawing, digits=1):
+    """Where each door is, and its two settings: whether it opens outwards, and has its hinge at the other side."""
+    return [
+        (*(round(value, digits) + 0.0 for value in hole.position), *hole.swing)
+        for building in drawing.source.buildings
+        for hole in building.found[raw.OPENINGS]
+        if hole.kind == "door"
+    ]
+
+
+def with_door(number, start, end, right, far, along=1, wide=0.9):
+    """A wall with a door that's drawn open to one of its sides."""
+    wall = Wall(start, end, 0.2, 2.5, [Opening("door", along, wide, 2)])
+    way = [(b - a) / wall.length for a, b in zip(start, end, strict=True)]
+    side = -1 if right else 1
+
+    def at(place, up):
+        return start[0] + way[0] * place - way[1] * up * side, start[1] + way[1] * place + way[0] * up * side
+
+    hinge, shut = (along + wide, along) if far else (along, along + wide)
+    from_, to = at(hinge, 0.1), at(hinge, 0.1 + wide)
+    first = math.atan2(at(shut, 0)[1] - at(hinge, 0)[1], at(shut, 0)[0] - at(hinge, 0)[0])
+    turn = math.remainder(math.atan2(to[1] - from_[1], to[0] - from_[0]) - first, math.tau)
+    leaf = [Line([from_, to], Pen()), Arc(from_, wide, first, first + turn, Pen())]
+    return [buildings.wall(number, wall), Object(number + 50, "door", shapes=leaf)]
+
+
+def settings_of(*items):
+    found, notes = again(Drawing(unit="m", objects=[part for item in items for part in item]))
+    # It's moved onto the page, but the doors stay in order.
+    return [tuple(door[2:]) for door in opens(found)], notes
+
+
+WAYS = [(False, False), (False, True), (True, False), (True, True)]
+
+
+@pytest.mark.parametrize(("right", "far"), WAYS)
+def test_a_door_in_a_wall_without_rooms_goes_by_its_direction(right, far):
+    for end in (5, 0), (-5, 0), (0, 5), (3, -4):
+        found, notes = settings_of(with_door(1, (0, 0), end, right, far))
+        assert found == [(right, right != far)]
+        assert notes[-1] == "Doors are all of one plain kind from the program's library, with a single leaf"
+
+
+@pytest.mark.parametrize(("right", "far"), WAYS)
+def test_a_door_in_an_outer_wall_opens_inwards_or_outwards(right, far):
+    corners = [(0, 0), (4, 0), (4, 4), (0, 4)]
+    for turned in False, True:  # the walls go round the room either way
+        ring = corners[::-1] if turned else corners
+        ends = zip(ring, [*ring[1:], ring[0]], strict=True)
+        found, _ = settings_of(*(with_door(n, *pair, right, far) for n, pair in enumerate(ends, 1)))
+        assert found == [(right != turned, right != far)] * 4
+
+
+def test_doors_are_read_with_their_hinge_and_side():
+    """The same doors made again from only the drawing open the same way."""
+    drawing = oldcad.read(DATA / "written/doors.acp")
+    was = [door[2:] for door in opens(drawing)]
+    assert set(was) == set(WAYS)
+    storeys = [replace(item, source=None) for item in drawing.objects]
+    found, notes = again(Drawing(unit="cm", objects=storeys, layers=drawing.layers))
+    assert [door[2:] for door in opens(found)] == was
+    assert "Doors that aren't drawn with one open leaf have the program's usual hinge" not in notes
+
+
+def test_the_inside_of_walls():
+    room = [((0, 0), (0, 4)), ((0, 4), (4, 4)), ((4, 4), (4, 0))]
+    inner = [((2, 0), (2, 4)), ((2, 2), (0, 2))]
+    past = [((9, 0), (0, 0))]  # which goes on after the room
+    found = inside_on_right([*room, *inner, *past])
+    assert sorted(found) == [
+        *((0, 0.0, 2.0), (0, 2.0, 4.0), (1, 0.0, 2.0), (1, 2.0, 4.0), (2, 0.0, 4.0)),
+        *((5, 5.0, 7.0), (5, 7.0, 9.0)),
+    ]
+    own = [((1, 2.5), (1, 3)), ((1, 3), (1.5, 3)), ((1.5, 3), (1, 2.5))]
+    assert [index for index, _, _ in inside_on_right([*room, *past, *own])].count(4) == 1, "a building in a room"
+    assert not inside_on_right([((0, 0), (5, 0)), ((2, -1), (2, 1))])
+
+
+def test_doorways_and_doors_without_a_leaf():
+    wall = Wall((0, 0), (9, 0), 0.2, 2.5, [Opening("door", 1 + 2 * n, wide, 2) for n, wide in enumerate((1, 1, 0.1))])
+    frame = Object(5, "door", name="doorway", shapes=[Line([(1, -0.1), (1, 0.1)], Pen())])
+    found, notes = again(Drawing(unit="m", objects=[buildings.wall(1, wall), frame]))
+    assert sorted(hole.kind for hole in every(found, "wall")[0].trade.openings) == ["cutout", "cutout", "door"]
+    assert [door[2:] for door in opens(found)] == [(False, False)]
+    assert "Doors and windows that are too small for the program are only holes" in notes
+    assert "Doors that aren't drawn with one open leaf have the program's usual hinge" in notes
+
+
+def test_a_turned_wall_keeps_its_door():
+    drawing = oldcad.read(DATA / "bakery.acp")
+    item = next(item for item in every(drawing, "wall") if [hole.kind for hole in item.trade.openings] == ["door"])
+    name = item.children[0].source.library
+    (x, y), long = item.trade.start, item.trade.length
+    change(item, replace(item.trade, end=(x + long * 0.6, y + long * 0.8)))
+    found, notes = again(drawing)
+    assert not any("Doors" in note for note in notes)
+    wall = next(wall for wall in every(found, "wall") if wall.trade.end == near((x + long * 0.6, y + long * 0.8)))
+    assert [child.source.library for child in wall.children] == [name]
+
+
+IN, IN_TURNED, OUT_TURNED = (False, False), (False, True), (True, True)
+DOORS = {
+    "3d-home-architect/DOORS.PL1": [
+        *((-2.3, 1.1, *IN), (-1.5, -2.2, *IN_TURNED), (-0.8, 1.1, *IN)),
+        *((0.8, 1.1, *IN_TURNED), (2.3, -2.2, *IN_TURNED), (3.6, -0.6, *IN_TURNED)),
+    ],
+    "floorplan-3d/walls.bmf": [(1.3, 0.0, *OUT_TURNED), (3.0, 1.6, *OUT_TURNED), (6.1, 6.0, *OUT_TURNED)],
+}
+
+
+@pytest.mark.parametrize("name", DOORS)
+def test_doors_of_other_programs(name):
+    """What the program showed for these was what's in the drawings."""
+    folder, file = name.split("/")
+    [path] = (DATA.parent / folder).rglob(file)
+    found, _ = again(oldcad.read(path))
+    assert sorted(opens(found)) == DOORS[name]
+
+
 @pytest.mark.parametrize("kind", ["lean-to", "gable", "hip"])
 def test_roofs(kind):
     roof = Roof(kind, (1, 1), 6, 5, math.radians(25), 0.3, 2.6)
@@ -300,10 +421,13 @@ def test_an_empty_drawing():
     assert [item.word for item in every(found)][:2] == ["building", "storey"]
 
 
-@pytest.mark.parametrize("name", ["house", "cottage-changed"])
+@pytest.mark.parametrize("name", ["house", "doors", "cottage-changed"])
 def test_the_program_saves_the_same(name):
-    ours, its = (signature(oldcad.read(WRITTEN / f"{name}{more}.acp")) for more in ("", "-again"))
+    found = [oldcad.read(WRITTEN / f"{name}{more}.acp") for more in ("", "-again")]
+    ours, its = map(signature, found)
     assert ours == its
+    ours_opens, its_opens = (sorted(opens(drawing, 2)) for drawing in found)
+    assert ours_opens == its_opens
     assert sum(ours.values()) > 20
 
 

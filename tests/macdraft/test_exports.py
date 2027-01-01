@@ -32,7 +32,7 @@ class Ours:
         self.items = [item for item in self.drawing.everything() if item.shapes]
 
     def at(self, point):
-        return self.drawing.sheet.size[1] * 72 - point[1] / self.dot, point[0] / self.dot + LEFT
+        return self.drawing.front.size[1] * 72 - point[1] / self.dot, point[0] / self.dot + LEFT
 
     def points(self, shape):
         return [self.at(point) for line in curves.strokes(shape, self.dot / 50) for point in line]

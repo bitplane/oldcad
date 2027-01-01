@@ -1,0 +1,116 @@
+== bellows.xdr: version 100 count 38 size 13612 (file 13628)
+  layers not default (0x80 = shown, colour 0): {1: '83', 2: '86'}
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 24 x 16 units in
+  no 1 symbol layer 1
+     @596 03.00[16] points (8,11.5)
+     @622 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @658 0c.00[14] string 'symbols:tack'
+  no 2 symbol layer 1
+     @900 03.00[16] points (10.5,12)
+     @926 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @962 0c.00[14] string 'symbols:tack'
+  no 3 line layer 0
+     @1204 03.00[32] points (11.75,12.1458) (19.3889,8.92128)
+  no 4 circle/arc layer 0
+     @1310 03.00[16] points (10,8)
+     @1336 05.00[24] radius 4.5 start 67.1 end 169.8 deg
+  no 5 circle/arc layer 0
+     @1504 03.00[16] points (19,8)
+     @1530 05.00[24] radius 1 start 0 end 67.1 deg
+  no 6 line layer 0
+     @1652 03.00[32] points (5.57,8.8) (1.8,8.8)
+  no 7 circle/arc layer 0
+     @1758 03.00[16] points (1.8,8)
+     @1784 05.00[24] radius 0.8 start 90 end 180 deg
+  no 8 string layer 0
+     @1920 03.00[48] points (19.87,8.5) (22.5,8.2) (22.5,8)
+  no 9 symbol layer 1
+     @2046 03.00[16] points (6.5,10)
+     @2072 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @2108 0c.00[14] string 'symbols:tack'
+  no 10 symbol layer 1
+     @2350 03.00[16] points (14,10.5)
+     @2376 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @2412 0c.00[14] string 'symbols:tack'
+  no 11 symbol layer 1
+     @2654 03.00[16] points (16.5,9.5)
+     @2680 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @2716 0c.00[14] string 'symbols:tack'
+  no 12 symbol layer 1
+     @2958 03.00[16] points (8,4.5)
+     @2984 10.00[26] placed scale 1 1 turned 0 deg flags 0041
+     @3020 0c.00[14] string 'symbols:tack'
+  no 13 symbol layer 1
+     @3262 03.00[16] points (10.5,4)
+     @3288 10.00[26] placed scale 1 1 turned 0 deg flags 0041
+     @3324 0c.00[14] string 'symbols:tack'
+  no 14 line layer 0
+     @3566 03.00[32] points (11.75,3.85422) (19.3889,7.07872)
+  no 15 circle/arc layer 0
+     @3672 03.00[16] points (10,8)
+     @3698 05.00[24] radius 4.5 start 190.2 end 292.9 deg
+  no 16 circle/arc layer 0
+     @3866 03.00[16] points (19,8)
+     @3892 05.00[24] radius 1 start 292.9 end 360 deg
+  no 17 line layer 0
+     @4014 03.00[32] points (5.57,7.2) (1.8,7.2)
+  no 18 circle/arc layer 0
+     @4120 03.00[16] points (1.8,8)
+     @4146 05.00[24] radius 0.8 start 180 end 270 deg
+  no 19 string layer 0
+     @4282 03.00[48] points (19.87,7.5) (22.5,7.8) (22.5,8)
+  no 20 symbol layer 1
+     @4408 03.00[16] points (6.5,6)
+     @4434 10.00[26] placed scale 1 1 turned 0 deg flags 0041
+     @4470 0c.00[14] string 'symbols:tack'
+  no 21 symbol layer 1
+     @4712 03.00[16] points (14,5.5)
+     @4738 10.00[26] placed scale 1 1 turned 0 deg flags 0041
+     @4774 0c.00[14] string 'symbols:tack'
+  no 22 symbol layer 1
+     @5016 03.00[16] points (16.5,6.5)
+     @5042 10.00[26] placed scale 1 1 turned 0 deg flags 0041
+     @5078 0c.00[14] string 'symbols:tack'
+  no 23 circle/arc layer 0
+     @5320 03.00[16] points (11,8)
+     @5346 05.00[24] radius 1.5 start 0 end 360 deg
+  no 24 line layer 0
+     @5622 03.00[32] points (8.5,6) (8.5,10)
+  no 25 line layer 0
+     @5728 03.00[32] points (8.5,10) (13.5,10)
+  no 26 line layer 0
+     @5834 03.00[32] points (13.5,10) (13.5,6)
+  no 27 line layer 0
+     @5940 03.00[32] points (13.5,6) (8.5,6)
+  no 28 hatch layer 0
+     @6046 03.02[816] closed ring (8.5,10) (8.5,6) (13.5,6) (13.5,10) (8.5,10) (12.5,8) (12.4847,7.78653) (12.4392,7.5774) (12.3644,7.37688) (12.2619,7.18904) (12.1336,7.01771) (11.9823,6.86638) (11.811,6.73812) (11.6231,6.63555) (11.4226,6.56076) (11.2135,6.51527) (11,6.5) (10.7865,6.51527) (10.5774,6.56076) (10.3769,6.63555) (10.189,6.73812) (10.0177,6.86637) (9.86638,7.01771) (9.73812,7.18904) (9.63555,7.37687) (9.56076,7.5774) (9.51527,7.78652) (9.5,8) (9.51527,8.21347) (9.56076,8.4226) (9.63555,8.62312) (9.73812,8.81096) (9.86637,8.98229) (10.0177,9.13362) (10.189,9.26188) (10.3769,9.36445) (10.5774,9.43924) (10.7865,9.48473) (11,9.5) (11.2135,9.48474) (11.4226,9.43924) (11.6231,9.36445) (11.811,9.26189) (11.9823,9.13363) (12.1336,8.9823) (12.2619,8.81097) (12.3644,8.62313) (12.4392,8.42261) (12.4847,8.21348) (12.5,8.00001) (8.5,10)
+     @6872 08.00[16] hatch spacing 0.3 angle 45 deg
+  no 29 dimension layer 0
+     @8194 11.00[40] dimension settings fractions 0 flags 8044 gap 0.1 ext 0.2 arrow length 0.4 ratio 2.5 scale 1 denominator 0 precision 3
+     @8244 13.00[92] dimension kind 0 doubles 1 8 20 8 10 2 0 0 0 0 1.39154e-309
+     @8346 0b.00[36] textstyle STANDARD height 0.5 width 0.333333 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 30 dimension layer 0
+     @8886 11.00[40] dimension settings fractions 0 flags 8044 gap 0.1 ext 0.2 arrow length 0.4 ratio 2.5 scale 1 denominator 0 precision 3
+     @8936 13.00[92] dimension kind 1 doubles 10 12.5 10 3.5 23 8 0 0 0 0 1.39154e-309
+     @9038 0b.00[36] textstyle STANDARD height 0.5 width 0.333333 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 31 dimension layer 0
+     @9494 11.00[40] dimension settings fractions 0 flags 8044 gap 0.1 ext 0.2 arrow length 0.4 ratio 2.5 scale 1 denominator 0 precision 3
+     @9544 13.00[92] dimension kind 5 doubles 15 13.5 0 0 11 8 0 0 1.5 0 1.5
+     @9646 0b.00[36] textstyle STANDARD height 0.5 width 0.333333 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 32 text layer 0
+     @10158 03.00[16] points (5,14.5)
+     @10184 0c.00[22] string 'BELLOWS, BOTTOM BOARD'
+     @10216 0b.00[36] textstyle STANDARD height 0.8 width 0.533333 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 33 polygon layer 0
+     @11662 03.02[64] closed ring (12.2154,6.15356) (12,6.5) (12.0655,6.09738) (12.2154,6.15356)
+  no 34 string layer 0
+     @11814 03.00[48] points (12,6.5) (13.5,2.5) (14,2.5)
+  no 35 text layer 0
+     @11940 03.00[16] points (14.2,2.2)
+     @11966 0c.00[14] string 'LEATHER FLAP'
+     @11990 0b.00[36] textstyle STANDARD height 0.6 width 0.4 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 36 text layer 0
+     @12808 03.00[16] points (1,0.5)
+     @12834 0c.00[16] string '1/2 IN. POPLAR'
+     @12860 0b.00[36] textstyle STANDARD height 0.8 width 0.533333 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5

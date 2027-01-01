@@ -103,7 +103,7 @@ def write(original):
         if before == original:
             return source.to_bytes(), []
         # Another scale or sheet needs a new file.
-        settings = [(one.unit, one.sheet, [layer.scale for layer in one.layers.values()]) for one in (before, original)]
+        settings = [(one.unit, one.front, [layer.scale for layer in one.layers.values()]) for one in (before, original)]
         if settings[0] != settings[1] or source.problem:
             source = None
     else:
@@ -154,9 +154,9 @@ class _Paper:
             self.size = source.number(raw.WIDTH), source.number(raw.HEIGHT)
             return
         known = {layer.scale for layer in original.layers.values() if layer.scale}
-        known |= {view.scale for view in original.views.values()} if original.sheet else set()
+        known |= {view.scale for view in original.views.values()} if original.front else set()
         # What's in a view gets the size that it is on the sheet.
-        self.wanted = 1 if original.sheet and original.views else known.pop() if len(known) == 1 else None
+        self.wanted = 1 if original.front and original.views else known.pop() if len(known) == 1 else None
         if self.wanted:
             self.use(self.nearest(self.wanted))
 

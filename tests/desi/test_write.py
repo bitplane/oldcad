@@ -82,7 +82,7 @@ def one_of_each():
         Area([box(270, 160)], red),
         Line([(x, 230 + 20 * math.sin(x / 9)) for x in range(20, 360)], pen),
         paper=(0, 0, 0),
-        sheet=model.Sheet("A3", (420, 297), "mm"),
+        sheets=[model.Sheet("A3", (420, 297), "mm")],
     )
 
 
@@ -102,7 +102,7 @@ def test_from_the_shapes_alone(path):
     drawing = replace(oldcad.read(path), source=None)
     document, _ = written(drawing)
     again = desi.read(document.to_bytes())
-    assert (again.unit, again.sheet) == (drawing.unit, drawing.sheet)
+    assert (again.unit, again.front) == (drawing.unit, drawing.front)
     assert ink(again) == near(ink(drawing), abs=0.003)
 
 

@@ -13,7 +13,7 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.turbocad import dimensions, tables
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad.convert import MAIN, convert
+from oldcad.formats.turbocad.convert import FRAMES, MAIN, convert
 from oldcad.formats.turbocad.document import Document, Item, Section
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
@@ -177,8 +177,8 @@ def write(original):
         source = None
     same = _unchanged(before, original) if source else set()
     unit = real.unit if real.unit in tables.UNITS.values() else ""
-    if real.sheet and real.views:
-        unit = real.sheet.unit
+    if real.front and real.views:
+        unit = real.front.unit
     unit = unit if unit in tables.UNITS.values() else "mm"
     scale = _scale(real, unit)
     weights = {pen.weight for pen in _pens(real) if pen.weight > 0} or {1}
@@ -201,7 +201,7 @@ def write(original):
     windings = (shape for item in real.everything() if item.id not in same for shape in item.shapes)
     if any(isinstance(shape, Area) and shape.rule == "windings" for shape in windings):
         new.note("fill-info: An area with overlaps may have holes where they are")
-    sheet = original.sheet and original.millimetres
+    sheet = original.front and original.millimetres
     return _Writer(new, same, source, scale, sheet, before).run(), new.notes
 
 
@@ -211,8 +211,8 @@ def _dashed(item):
 
 def _without_windows(original, before):
     """A drawing at its real size. The windows on it are only objects in a file."""
-    if original.views != before.views or original.sheet != before.sheet:
-        if original.sheet:
+    if original.views != before.views or original.front != before.front:
+        if original.front:
             return original, []
         notes = ["object-lost: Changes to the views were left out"]
     else:
@@ -221,9 +221,9 @@ def _without_windows(original, before):
     if not main:
         return original, notes
     layers = {number: replace(layer, scale=main.scale) for number, layer in original.layers.items()}
-    left = {number for number, view in original.views.items() if number != MAIN}
+    left = {number for number, view in original.views.items() if number not in (MAIN, FRAMES)}
     objects = [replace(item, view=None, scale=None) for item in original.objects if item.view not in left]
-    return replace(original, sheet=None, views={}, layers=layers, objects=objects), notes
+    return replace(original, sheets=[], views={}, layers=layers, objects=objects), notes
 
 
 def _unchanged(before, original):
@@ -247,7 +247,7 @@ def _targets(item):
 def _scale(real, unit):
     """How many times smaller it is on paper."""
     scales = Counter(layer.scale for layer in real.layers.values() if layer.scale)
-    if real.sheet and real.views:
+    if real.front and real.views:
         return 1
     if scales:
         return scales.most_common(1)[0][0]

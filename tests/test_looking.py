@@ -84,14 +84,14 @@ def test_what_isnt_there(plain):
 @pytest.fixture
 def paper():
     """A sheet with two views, at 1:10 and 1:1, and something outside it."""
-    drawing = Drawing(unit="mm", sheet=Sheet("A4", (297, 210), "mm"))
+    drawing = Drawing(unit="mm", sheets=[Sheet("A4", (297, 210), "mm")])
     drawing.views = {
         1: View("Small", (1000, 1000), "mm", 10, (0, 0), (10, 10)),
         2: View("Big", (100, 100), "mm", 1, (50, 50), (150, 10)),
     }
     drawing.add(square(0, 0, RED, 1000), view=1)
     drawing.add(square(-50, -50, BLUE, 100), view=2)
-    drawing.add(Line([(400, 100), (410, 100)], Pen()))
+    drawing.add(Line([(400, 100), (410, 100)], Pen()), sheet=0)
     return drawing
 
 

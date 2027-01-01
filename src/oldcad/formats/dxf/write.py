@@ -33,11 +33,11 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, geometry, pixels, triangles
+from oldcad.shared import curves, dimensions, geometry, pixels, triangles, windows
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
-from oldcad.shared.facing import from_direction
 from oldcad.shared.hiding import normal_of
+from oldcad.shared.sheets import one
 from oldcad.shared.simplify import DOT, FAINT, Limits, at_real_size, simplify
 
 VERSIONS = {"r12": "AC1009", "2007": "AC1021"}
@@ -114,17 +114,33 @@ def write(original, version=None):
     version = str(version or DEFAULT).lower()
     if version not in VERSIONS:
         raise FormatError(f"There's no DXF version {version} to write. There's {' or '.join(VERSIONS)}")
+    papers, lost = [], []
+    if one(original) is not original:
+        original, papers, lost = windows.apart(original, "DXF R12" if version == "r12" else "")
     if original.unit in drawing.UNITS:
         original = at_real_size(original)
     unit = original.unit if original.unit in drawing.UNITS else ""
-    if original.sheet and original.views:
-        unit = unit or original.sheet.unit
+    if original.front and original.views:
+        unit = unit or original.front.unit
     if version == "r12" and unit:
         # The file can't say, and most programs take the numbers to be one of these.
         unit = "mm" if unit in ("mm", "cm", "m", "km") else "in"
     measured = dimensions.with_symbols(original, TEXT_HEIGHT)
     new = simplify(measured, _limits(version, unit))
-    return _Writer(new, original, version).run(), new.notes
+    for note in lost:
+        new.note(note)
+    writer = _Writer(new, original, version, [_on_paper(paper, new, version) for paper in papers])
+    return writer.run(), new.notes
+
+
+def _on_paper(paper, new, version):
+    """Make a sheet's objects as simple as the version needs, and put its symbols and layers among the others."""
+    unit = paper.sheet.unit if paper.sheet.unit in ("mm", "in") else "mm"
+    if version == "r12":
+        unit = new.unit or unit  # as there's no way to say that it has another
+    made = simplify(dimensions.with_symbols(paper.drawing, TEXT_HEIGHT), _limits(version, unit))
+    paper.join(new, made, unit)
+    return paper
 
 
 def _number(value):
@@ -136,7 +152,7 @@ def _number(value):
 
 
 class _Writer:
-    def __init__(self, new, original, version):
+    def __init__(self, new, original, version, papers=()):
         self.new = new
         self.old = version == "r12"
         self.version = version
@@ -146,7 +162,7 @@ class _Writer:
         # How many of the new units there are in one of the old, for what hasn't been scaled already.
         unit_size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS.get(new.unit, 1) if new.unit else 1
         self.millimetre = millimetre(original) * unit_size
-        self.unit_size = unit_size
+        self.unit_size = self.original_unit = unit_size
         self.handle = 0
         self.lines = {}  # the names of styles, by their dashes
         self.fonts = {}
@@ -157,11 +173,18 @@ class _Writer:
         self.owner = "0"
         self.pictures = {}  # the numbers of their files, by name and size, and who uses each
         self.sizes = {}  # the names of the styles of dimensions, by how tall their letters are
+        self.papers = papers
+        self.on_paper = False
+        self.hidden = None  # the layer for windows without an edge
         used = {item.layer for item in new.everything()} | {next(iter(new.layers), None)}
+        used |= {item.layer for paper in papers for thing in paper.objects for item in windows.tree(thing)}
+        used |= {window.layer for paper in papers for window in paper.windows}
         new.layers = {number: layer for number, layer in new.layers.items() if layer.name or number in used}
         self.layers = self.names({number: layer.name or f"LAYER{number}" for number, layer in new.layers.items()})
         plain = {symbol.id: symbol.name.lstrip("*") or "SYMBOL" for symbol in new.symbols if symbol.word != "dimension"}
         self.names_of = self.names(plain)
+        if any(window.frame is None for paper in papers for window in paper.windows):
+            self.hidden = self.names({0: "WINDOWS"}, ("0", *self.layers.values()))[0]
 
     def run(self):
         self.table_handles = {name: self.next() for name in ("VPORT", "LTYPE", "LAYER", "STYLE", "VIEW", "UCS",
@@ -172,6 +195,13 @@ class _Writer:
             self.block(name, lambda symbol=symbol: self.objects(symbol.children, inside=True))
         self.owner = self.records[MODEL]
         entities = self.objects(self.new.objects)
+        names = (f"{PAPER}{number}" for number in itertools.count())
+        for paper in self.papers:
+            paper.block = PAPER if paper.active else next(names)
+            paper.record = self.records.setdefault(paper.block, None) or self.next()
+            self.records[paper.block] = paper.record
+            paper.entities = self.sheet(paper)
+            entities += paper.entities if paper.active else []
         if self.old and self.new.unit:
             self.new.note(f"unit-info: DXF R12 can't say what unit it's in, and the numbers are in {self.new.unit}")
         self.sizes = self.sizes or {TEXT_HEIGHT * self.millimetre: "STANDARD"}
@@ -289,6 +319,7 @@ class _Writer:
         found = [(0, kind)]
         if not self.old:
             found += [(5, self.next()), (330, self.owner), (100, "AcDbEntity")]
+        found += [(67, 1)] if self.on_paper else []
         found.append((8, name))
         if pen and any(pen.dashes):
             found.append((6, self.style(tuple(pen.dashes))))
@@ -324,6 +355,56 @@ class _Writer:
                     self.new.note(
                         f"object-lost: A {type(shape).__name__.lower()} without a sensible place or size was left out"
                     )
+        return found
+
+    def sheet(self, paper):
+        """What's on a sheet: the window for the paper itself, the others and then the rest."""
+        before = self.owner, self.unit_size, self.millimetre
+        self.owner, self.on_paper = paper.record, True
+        per = drawing.UNITS[paper.sheet.unit] / drawing.UNITS[paper.unit]
+        self.unit_size, self.millimetre = per, 1 / drawing.UNITS[paper.unit]
+        paper.size = tuple(float(length * per) for length in paper.sheet.size)
+        wide, high = paper.size
+        itself = windows.Window((wide / 2, high / 2), (wide, high), high, (0, 0, wide, high), None)
+        found = self.viewport(itself, 1, 1.0, None)
+        for number, window in enumerate(paper.windows, 2):
+            found += self.viewport(window, number, per, window.layer if window.frame else self.hidden)
+        found += self.objects(paper.objects)
+        self.owner, self.unit_size, self.millimetre = before
+        self.on_paper = False
+        return found
+
+    def viewport(self, window, number, per, layer):
+        """A window. `per` is how many of the file's units there are in one of the sheet's."""
+        unit = self.original_unit if number > 1 else 1
+        box = tuple(value * unit for value in window.box)
+        middle, high, _, way, twist = windows.look(box, _grown(window.turn, unit))
+        (x, y), (wide, tall) = (tuple(float(value * per) for value in pair) for pair in (window.centre, window.size))
+        place = [*self.point(10, (x, y)), (40, wide), (41, tall)]
+        if self.old:
+            lens = [(1040, 50.0), (1040, 0.0), (1040, 0.0)]
+            modes = [(1070, value) for value in (0, 100, 1, 0, 0, 0, 0, 0)]
+            grid = [(1040, value) for value in (0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0)]
+            tags = [
+                *place, (68, number), (69, number), (1001, "ACAD"), (1000, "MVIEW"), (1002, "{"), (1070, 16),
+                (1010, 0.0), (1020, 0.0), (1030, 0.0), (1010, way[0]), (1020, way[1]), (1030, way[2]),
+                (1040, math.radians(twist)), (1040, float(high)), (1040, middle[0]), (1040, middle[1]), *lens, *modes, *grid,
+                (1070, 0), (1002, "{"), (1002, "}"), (1002, "}"),
+            ]  # fmt: skip
+        else:
+            tags = [
+                *place, (68, number), (69, number), (12, middle[0]), (22, middle[1]), (13, 0.0), (23, 0.0),
+                (14, 1.0), (24, 1.0), (15, 1.0), (25, 1.0), (16, way[0]), (26, way[1]), (36, way[2]),
+                (17, 0.0), (27, 0.0), (37, 0.0), (42, 50.0), (43, 0.0), (44, 0.0), (45, float(high)), (50, 0.0),
+                (51, twist), (72, 1000), (90, 32768), (1, ""), (281, 0), (71, 1), (74, 0),
+                (110, 0.0), (120, 0.0), (130, 0.0), (111, 1.0), (121, 0.0), (131, 0.0), (112, 0.0), (122, 1.0),
+                (132, 0.0), (79, 0), (146, 0.0),
+            ]  # fmt: skip
+        pen = window.frame.shapes[0].pen if window.frame else None
+        name = layer if isinstance(layer, str) else None
+        found = self.entity("VIEWPORT", None if name else layer, pen, tags=tags, sub="AcDbViewport")
+        if name:
+            found[next(at for at, tag in enumerate(found) if tag[0] == 8)] = (8, name)
         return found
 
     def shape(self, shape, layer):
@@ -661,7 +742,8 @@ class _Writer:
 
     def block(self, name, make, grow=False):
         record = self.next()
-        owner, box = self.owner, self.box
+        owner, box, paper = self.owner, self.box, self.on_paper
+        self.on_paper = False
         if grow:
             # Its size is wanted, so it's measured as if it was in the drawing.
             self.box = None
@@ -672,7 +754,7 @@ class _Writer:
             self.records[MODEL] = before
         else:
             self.box = box
-        self.owner = owner
+        self.owner, self.on_paper = owner, paper
         self.blocks.append((name, record, entities))
 
     def edge_tags(self, edge, points):
@@ -893,6 +975,7 @@ class _Writer:
             ("$DIMEXE", (40, self.letters / 2)),
             ("$DIMTAD", (70, 1)),
         ]
+        settings += self.paper_settings()
         for name, *values in settings:
             found.append((9, name))
             found += [(code, float(value) if isinstance(value, float) else value) for code, value in values]
@@ -900,11 +983,26 @@ class _Writer:
                 self.seed = len(found) - 1
         return [*found, (0, "ENDSEC")]
 
+    def paper_settings(self):
+        """Whether the paper shows, and where its edges are."""
+        for paper in self.papers:
+            if paper.active:
+                wide, high = paper.size
+                corner, far = [(10, 0.0), (20, 0.0)], [(10, wide), (20, high)]
+                return [
+                    ("$TILEMODE", (70, int(not paper.open))),
+                    ("$PLIMMIN", *corner),
+                    ("$PLIMMAX", *far),
+                    ("$PEXTMIN", *corner, (30, 0.0)),
+                    ("$PEXTMAX", *far, (30, 0.0)),
+                ]
+        return []
+
     def saved_views(self):
         """A row for each, whose names can't have spaces in the older versions."""
         rows, used = [], set()
         for number, saved in enumerate(self.new.saved_views, 1):
-            (x, y, _), high, ratio, way, twist = _look(saved)
+            (x, y, _), high, ratio, way, twist = windows.look(saved.box, saved.turn)
             name = re.sub(r"[^\w$-]+", "_", saved.name.upper(), flags=re.ASCII).strip("_")[:31] or f"VIEW{number}"
             while name in used:
                 name = f"{name[:25]}_{number}"
@@ -940,7 +1038,7 @@ class _Writer:
         middle, size, ratio, twist = (*middle, 0.0), size * 1.1, 1.4, 0.0
         way = 0.0, 0.0, 1.0
         if self.new.last_view:
-            middle, size, ratio, way, twist = _look(self.new.last_view)
+            middle, size, ratio, way, twist = windows.look(self.new.last_view.box, self.new.last_view.turn)
         view = [
             (2, "*ACTIVE"), (70, 0), (10, 0.0), (20, 0.0), (11, 1.0), (21, 1.0), (12, middle[0]), (22, middle[1]),
             (13, 0.0), (23, 0.0), (14, 1.0), (24, 1.0), (15, 0.0), (25, 0.0), (16, way[0]), (26, way[1]), (36, way[2]),
@@ -957,6 +1055,8 @@ class _Writer:
             colours.append((self.layers[number], tags))
         if not any(name == "0" for name, _ in colours):
             colours.insert(0, ("0", [(62, tables.WHITE)]))
+        if self.hidden:
+            colours.append((self.hidden, [(62, -tables.WHITE)]))
         solid = self.style(())
         for name, tags in colours:
             tags = [(2, name), (70, 0), *tags, (6, solid)]
@@ -1010,7 +1110,11 @@ class _Writer:
         if not self.old:
             records = [(name, handle) for name, handle in self.records.items()]
             records += [(name, handle) for name, handle, _ in self.blocks]
-            rows = [("AcDbBlockTableRecord", handle, [(2, name), (340, "0")]) for name, handle in records]
+            self.layouts = {handle: self.next() for handle in self.records.values()} if self.papers else {}
+            rows = [
+                ("AcDbBlockTableRecord", handle, [(2, name), (340, self.layouts.get(handle, "0"))])
+                for name, handle in records
+            ]
             found += self.table("BLOCK_RECORD", rows)
         return [*found, (0, "ENDSEC")]
 
@@ -1018,13 +1122,14 @@ class _Writer:
         found = [(0, "SECTION"), (2, "BLOCKS")]
         blocks = self.blocks
         if not self.old:
-            blocks = [*((name, handle, []) for name, handle in self.records.items()), *blocks]
+            inside = {paper.block: paper.entities for paper in self.papers if not paper.active}
+            blocks = [*((name, handle, inside.get(name, [])) for name, handle in self.records.items()), *blocks]
         for name, record, entities in blocks:
             start, end = [(0, "BLOCK")], [(0, "ENDBLK")]
             for tags, sub in ((start, "AcDbBlockBegin"), (end, "AcDbBlockEnd")):
                 if not self.old:
                     tags += [(5, self.next()), (330, record), (100, "AcDbEntity")]
-                    tags += [(67, 1)] if name == PAPER else []
+                    tags += [(67, 1)] if name.startswith(PAPER) else []
                 tags.append((8, "0"))
                 tags += [] if self.old else [(100, sub)]
             anonymous = name.startswith("*") and name not in self.records
@@ -1040,11 +1145,14 @@ class _Writer:
         found += [(3, "ACAD_GROUP"), (350, group)]
         files = self.next() if self.pictures else None
         found += [(3, "ACAD_IMAGE_DICT"), (350, files)] if files else []
+        sheets = self.next() if self.papers else None
+        found += [(3, "ACAD_LAYOUT"), (350, sheets)] if sheets else []
         found += [(0, "DICTIONARY"), (5, group), (330, root), (100, "AcDbDictionary"), (281, 1)]
         if files:
             found += [(0, "DICTIONARY"), (5, files), (330, root), (100, "AcDbDictionary"), (281, 1)]
             for place, (known, _) in enumerate(self.pictures.values(), 1):
                 found += [(3, f"PICTURE{place}"), (350, known)]
+        found += self.layout_objects(root, sheets) if sheets else []
         for (name, wide, high), (known, users) in self.pictures.items():
             found += [(0, "IMAGEDEF"), (5, known), (102, "{ACAD_REACTORS"), (330, files)]
             found += [(330, user) for user, _ in users]
@@ -1054,6 +1162,38 @@ class _Writer:
                 found += [(0, "IMAGEDEF_REACTOR"), (5, user), (330, image)]
                 found += [(100, "AcDbRasterImageDefReactor"), (90, 2), (330, image)]
         return [*found, (0, "ENDSEC")]
+
+    def layout_objects(self, root, sheets):
+        """The list of the sheets, and how big each is. The drawing itself is in it too."""
+        rows = [("Model", MODEL, None)]
+        names = self.names(
+            {at: paper.sheet.name or f"Layout{at}" for at, paper in enumerate(self.papers, 1)}, ("Model",)
+        )
+        rows += [(names[at], paper.block, paper) for at, paper in enumerate(self.papers, 1)]
+        found = [(0, "DICTIONARY"), (5, sheets), (330, root), (100, "AcDbDictionary"), (281, 1)]
+        for name, block, _ in rows:
+            found += [(3, name), (350, self.layouts[self.records[block]])]
+        for order, (name, block, paper) in enumerate(rows):
+            record = self.records[block]
+            inches = paper.unit == "in" if paper else self.new.unit in ("in", "ft", "yd", "mi")
+            wide, high = paper.size if paper else (0.0, 0.0)
+            per = drawing.UNITS["in"] if inches else 1
+            found += [(0, "LAYOUT"), (5, self.layouts[record]), (330, sheets), (100, "AcDbPlotSettings"), (1, "")]
+            found += [(2, "none_device"), (4, ""), (6, ""), (40, 0.0), (41, 0.0), (42, 0.0), (43, 0.0)]
+            found += [(44, wide * per), (45, high * per), (46, 0.0), (47, 0.0), (48, 0.0), (49, 0.0), (140, 0.0)]
+            found += [(141, 0.0), (142, 1.0), (143, 1.0), (70, 688 if paper else 1712), (72, int(not inches)), (73, 0)]
+            found += [(74, 5 if paper else 3), (7, ""), (75, 16), (147, 1.0), (148, 0.0), (149, 0.0)]
+            found += [(100, "AcDbLayout"), (1, name), (70, 1), (71, order)]
+            found += [(10, 0.0), (20, 0.0), (11, wide or 12.0), (21, high or 9.0), (12, 0.0), (22, 0.0), (32, 0.0)]
+            found += [(14, 0.0), (24, 0.0), (34, 0.0), (15, wide), (25, high), (35, 0.0), (146, 0.0)]
+            found += [(13, 0.0), (23, 0.0), (33, 0.0), (16, 1.0), (26, 0.0), (36, 0.0), (17, 0.0), (27, 1.0), (37, 0.0)]
+            found += [(76, 0), (330, record)]
+        return found
+
+
+def _grown(turn, size):
+    """The same way to look at something that's in another unit."""
+    return turn and replace(turn, origin=tuple(value * size for value in turn.origin))
 
 
 def _is_convex(points):
@@ -1086,17 +1226,3 @@ def _clamped(points, weights, knots, degree):
         lifted, knots = lifted[::-1], tuple(-knot for knot in reversed(knots))
     points = [tuple(value / w for value in values) for *values, w in lifted]
     return points, tuple(w for *_, w in lifted) if weights else (), tuple(knot - knots[0] for knot in knots)
-
-
-def _look(view):
-    """The middle of a view, its height, how much wider it is, the way to its eye and its twist in degrees."""
-    left, low, right, high = view.box
-    turn = view.turn or Place()
-    way = turn.x[2], turn.y[2], turn.z[2]
-    usual = from_direction(way)
-    across, up = ([axis[place] for axis in (turn.x, turn.y, turn.z)] for place in (0, 1))
-    twist = math.atan2(
-        *(sum(a * b[0] for a, b in zip(row, (usual.x, usual.y, usual.z), strict=True)) for row in (up, across))
-    )
-    middle = (left + right) / 2 - turn.origin[0], (low + high) / 2 - turn.origin[1], 0.0
-    return middle, high - low, (right - left) / (high - low), way, math.degrees(twist) % 360

@@ -5,8 +5,8 @@ import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.fastcad import assembly, labels, strokes, tables
 from oldcad.formats.fastcad import document as raw
-from oldcad.formats.fastcad import labels, strokes, tables
 from oldcad.model import drawing
 from oldcad.model.shapes import (
     BY_SYMBOL,
@@ -133,7 +133,32 @@ class Converter:
         self.layers()
         for name, box, last in document.views:
             looking.add(self.new, name, box, last)
+        self.sheets()
         return self.new
+
+    def sheets(self):
+        """The sheets for printing, which are never open beside the drawing."""
+        files = {}
+
+        def read(name):
+            if name not in files:
+                data = linked(self.document.beside, name)
+                try:
+                    files[name] = data and convert(raw.Document.parse(data))
+                except FormatError:
+                    files[name] = None
+            return files[name]
+
+        for entity in self.document.entities:
+            if entity.kind == raw.ASSEMBLY:
+                try:
+                    assembly.add(self.new, entity, self.numbers, read)
+                except FormatError as error:
+                    self.new.note("sheet-lost: A sheet for printing with something wrong in it was left out")
+                    if not self.tolerant:
+                        raise FormatError(f"{error}, at {entity.place}") from None
+        if self.new.sheets:
+            self.new.in_front = None
 
     def layers(self):
         ink = 0 if sum(self.new.paper) > 382 else 15
@@ -192,7 +217,6 @@ class Converter:
             return
         if kind == raw.ASSEMBLY:
             item.name = raw.string(entity.body[2:34])
-            self.new.note("object-lost: A layout for printing isn't shown")
             return
         if kind == raw.ACTION:
             self.action(item, entity)

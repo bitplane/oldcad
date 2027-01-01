@@ -116,7 +116,7 @@ class _Converter:
         size = across / self.unit, up / self.unit
         if not all(1 / LARGEST < length < LARGEST for length in (*size, scale)):
             return
-        self.new.sheet = drawing.Sheet("", size, "in")
+        self.new.sheets = [drawing.Sheet("", size, "in")]
         origin = (left * scale - x) * self.size, (bottom * scale - y) * self.size
         self.new.views[SHEET] = drawing.View(scale=scale, ratio=scale, origin=origin)
 

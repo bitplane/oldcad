@@ -159,14 +159,14 @@ def write(original):
     plain = remade(original, same, _with_dimension)
     real = at_real_size(plain)
     # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
-    on_sheet = bool(original.sheet and original.views) and real is plain
+    on_sheet = bool(original.front and original.views) and real is plain
     limits = LIMITS if not on_sheet and original.unit in tables.NAMES.values() else replace(LIMITS, unit="mm")
     new = simplify(real, replace(limits, first_layer=min((1, *original.layers))), same=same)
     return _Writer(original, new, source, before, same, on_sheet).run(), new.notes
 
 
 def _same_sheet(before, original):
-    if before.problem or (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
+    if before.problem or (before.unit, before.front, before.views) != (original.unit, original.front, original.views):
         return False
     scales = {layer.scale for drawing in (before, original) for layer in drawing.layers.values()}
     return len(scales) < 2
@@ -456,13 +456,13 @@ class _Writer:
         """The size of the sheet in millimetres, how many times smaller things are on it, and where 0, 0 is from its middle."""
         original = self.original
         scales = [layer.scale for layer in self.new.layers.values() if layer.scale]
-        if original.sheet:
+        if original.front:
             size = original.millimetres
             view = next(iter(original.views.values()), None) if not on_sheet else None
             scale = view.scale if view else 1 if on_sheet or not scales else scales[0]
             corner = [-length / 2 for length in size]
             if view:
-                paper = UNITS[original.sheet.unit]
+                paper = UNITS[original.front.unit]
                 shift = [a * self.paper / scale + b * paper for a, b in zip(view.origin, view.corner, strict=True)]
                 corner = [a + b for a, b in zip(corner, shift, strict=True)]
             return size, scale, tuple(corner)

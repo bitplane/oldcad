@@ -201,10 +201,10 @@ def _lines(item):
 
 
 def test_the_sheet():
-    assert sample("fine/SHA3").sheet.size == (297, 420)
+    assert sample("fine/SHA3").front.size == (297, 420)
     half = sample("fine/SC12")
-    assert (half.sheet.size, half.layers[0].scale) == (near((297, 210)), 2)
-    assert sample("bell-crank/BELLCRNK").sheet.size == near((279.4, 215.9))
+    assert (half.front.size, half.layers[0].scale) == (near((297, 210)), 2)
+    assert sample("bell-crank/BELLCRNK").front.size == near((279.4, 215.9))
 
 
 def test_a_sheet_that_was_moved():

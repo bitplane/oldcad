@@ -45,7 +45,7 @@ def picture(path, monkeypatch, dots=2):
     monkeypatch.setattr(raster, "SUPERSAMPLE", 1)
     drawing = oldcad.read(path)
     view = raster.frame(drawing)
-    high = drawing.sheet.size[1]
+    high = drawing.front.size[1]
     view.box = -LEFT / dots, high - SIZE[1] / dots, SIZE[0] / dots, high + TOP / dots
     found = raster.render(drawing, (LEFT + SIZE[0], TOP + SIZE[1]), (dots, dots), 1 / dots, view)
     return black(found.crop((LEFT, TOP, LEFT + SIZE[0], TOP + SIZE[1])))

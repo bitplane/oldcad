@@ -42,7 +42,7 @@ class _Converter:
 
     def run(self):
         new, sheet = self.new, self.sheet
-        new.sheet = drawing.Sheet(sheet.name, sheet.size, "in")
+        new.sheets = [drawing.Sheet(sheet.name, sheet.size, "in")]
         new.views[MAIN] = drawing.View(corner=sheet.margins)
         groups = []
         for element in self.document.elements:

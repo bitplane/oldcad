@@ -82,8 +82,8 @@ def write(original):
 
 def _plot_scale(plain, new):
     """How many drawing units there are to an inch of paper."""
-    if plain.sheet and plain.views:
-        size = tables.INCH / drawing.UNITS[plain.sheet.unit]
+    if plain.front and plain.views:
+        size = tables.INCH / drawing.UNITS[plain.front.unit]
     else:
         size = millimetre(plain) * tables.INCH
     if not CLOSE < size < 1 / CLOSE:

@@ -19,7 +19,7 @@ SAMPLE = DATA / "xcad" / "small.xdr"
 @pytest.mark.parametrize("source", [SAMPLE, str(SAMPLE), SAMPLE.read_bytes(), io.BytesIO(SAMPLE.read_bytes())])
 def test_read(source):
     drawing = oldcad.read(source)
-    assert (drawing.program, drawing.sheet.size, drawing.sheet.unit) == ("X-CAD", (2, 1), "km")
+    assert (drawing.program, drawing.front.size, drawing.front.unit) == ("X-CAD", (2, 1), "km")
 
 
 def test_refuses_other_files():
@@ -101,7 +101,7 @@ def test_other_files_can_come_from_anywhere():
     drawing = oldcad.read(data, beside=beside)
     assert asked == ["*.mpi"]
     with path.with_suffix(".mpg").open("rb") as file:
-        assert drawing.sheet == oldcad.read(file).sheet != oldcad.read(data).sheet
+        assert drawing.front == oldcad.read(file).front != oldcad.read(data).front
 
 
 def test_formats_are_only_loaded_when_they_are_needed():

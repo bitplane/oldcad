@@ -45,3 +45,15 @@ is not a one-change pair.
 | `options` | draw options: closed string and rectangle string; ellipse 60 x 30 0-180 deg and one turned 30 deg; closed spline; arc r15 0-180 and a concentric arc r20; open arrowhead (length 10, ratio 2) and a filled one with extension 20; line x = 240 with texts justified centre and right on it; text "BOXED" fitted to a rectangle (20,20)-(80,40); two lines with a fillet r10, not trimmed |
 
 `fine/` (1 January 2027): 115 small drawings, one thing each, with pictures, HPGL plots and listings.
+
+## The film's drawing
+
+`bellows.xdr` (custom sheet 24 x 16 inches), made on camera and reopened after a restart (`screen/bellows.png`): the bottom
+board of a kitchen bellows. Arcs r4.5 at (10,8) and r1 at (19,8), tangent lines, handle to x=1, spout string to x=22.5,
+hole r1.5 at (11,8), leather flap (four lines, 8.5,6 to 13.5,10) hatched 0.3 in at 45 deg round the hole, ten `tack`
+symbols on layer 1 (blue), the upper half mirrored to make the lower; dimensions 1'-7", 9" and diameter 3" (numbers set
+level, no trailing zeros, filled arrows 0.4), title (height 0.8), label "LEATHER FLAP" (0.6), note "1/2 IN. POPLAR".
+Layer 2 (pink) held two working circles, deleted. The same drawing plotted: `plots/bellows.hpgl` (24 x 16 in, full size),
+`plots/bellows.epson` (high density, scale 0.5), `plots/bellows.iff` (a picture of the screen). `tack.sym` is the symbol
+(circle r0.2 and a point). `bellows.txt` is the reader's listing. The hatching leaves a few zero-length strokes inside the
+hole (in the HPGL too); they are the program's.

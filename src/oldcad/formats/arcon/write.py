@@ -15,6 +15,7 @@ from oldcad.formats.arcon import document as raw
 from oldcad.formats.arcon import records, template
 from oldcad.formats.arcon.convert import CAPITAL, EM, PROGRAM, RISE, SCALE, convert
 from oldcad.formats.arcon.document import Document
+from oldcad.formats.arcon.inside import inside_on_right
 from oldcad.formats.arcon.planes import is_inside
 from oldcad.formats.arcon.sections import Sections
 from oldcad.model.buildings import Roof, Room, Storey, Wall
@@ -56,7 +57,9 @@ NUMBERS = 56 << 16  # the section with the last number that something has
 LINES = "object-changed: Lines are blocks without any width, as the program has nothing that's only a line"
 FLAT = "fill-changed: Filled areas are blocks without any height, which have lines across them on the plan"
 SLOPING = "solid-lost: Solids that don't go straight up are only the lines of their edges"
-DOORS = "building-changed: Doors are only holes in their walls, as the program's own doors are in its library"
+DOORS = "building-changed: Doors are all of one plain kind from the program's library, with a single leaf"
+HINGES = "building-changed: Doors that aren't drawn with one open leaf have the program's usual hinge"
+SMALL = "building-changed: Doors and windows that are too small for the program are only holes"
 WINDOWS = "building-changed: Windows are all of one plain kind, in the right sizes"
 TALL = "building-changed: Every wall is as high as its storey"
 BLACK = "colour-lost: Lines and texts are black"
@@ -124,6 +127,7 @@ class _Floor:
     items: list = field(default_factory=list)
     walls: list = field(default_factory=list)  # new ones, and those that were changed
     rooms: list = field(default_factory=list)  # the number and outline of each new one
+    doors: list = field(default_factory=list)  # new ones, with their walls and how they're drawn open
 
 
 @dataclass
@@ -198,7 +202,7 @@ def _counter(kind, data, start):
 
 def _changes(source, before, original):
     """The project with its storeys, without what's gone and with what's new, if the rest of it can stay."""
-    if source.problem or source.missing & ADDED or original.sheet or original.unit != before.unit:
+    if source.problem or source.missing & ADDED or original.front or original.unit != before.unit:
         return None
     layers = {number: layer for number, layer in original.layers.items() if number in before.layers}
     rest = {"objects": [], "layers": {}, "notes": [], "source": None}
@@ -589,9 +593,11 @@ class _Writer:
             self.notes.note(TALL)
         length, angle = math.dist(start, end), math.atan2(end[1] - start[1], end[0] - start[0])
         old = []
-        if was and len(was.openings) == len(fittings) and math.cos(_way(was.start, was.end) - angle) > STRAIGHT:
-            old = [(hole, fitting) for hole, fitting in zip(was.openings, fittings, strict=True)]
-        for hole in wall.openings:
+        if was and len(was.openings) == len(fittings):
+            # The record of a window has its direction in it. Others go by their wall.
+            straight = math.cos(_way(was.start, was.end) - angle) > STRAIGHT
+            old = [pair for pair in zip(was.openings, fittings, strict=True) if straight or pair[0].kind != "window"]
+        for place, hole in enumerate(wall.openings):
             along, width, sill, high = (value / 1000 for value in (hole.along, hole.width, hole.sill, hole.height))
             sill += planned.level / 1000 - floor.level
             part = (along + width / 2) / length
@@ -606,12 +612,32 @@ class _Writer:
                 self.notes.note(WINDOWS)
                 sizes = width, sill, high, wall.thickness / 1000, floor.height
                 project.add(raw.OPENINGS, floor, records.window(project.number(), floor.number, middle, angle, *sizes))
+            elif hole.kind == "door" and high > 0.2 and width > 0.2 and place not in planned.doorways:
+                self.notes.note(DOORS)
+                swing = planned.swings.get(place)
+                if not swing or len(swing.hinges) != 1:
+                    self.notes.note(HINGES)
+                floor.doors.append((floor.walls[-1], along + width / 2, middle, angle, (width, sill, high), swing))
             else:
-                if hole.kind == "door":
-                    self.notes.note(DOORS)
+                if hole.kind in ("door", "window") and place not in planned.doorways:
+                    self.notes.note(SMALL)
                 project.add(
                     raw.WALL_CUTOUTS, floor, records.cutout(project.number(), floor.number, middle, width, sill, high)
                 )
+
+    def doors(self, floor, walls):
+        """The new doors of a storey, which need all of its walls."""
+        turned_round = {}
+        for index, first, last in inside_on_right([(wall.start, wall.end) for wall in walls]):
+            turned_round.setdefault(id(walls[index]), []).append((first, last))
+        for wall, along, middle, angle, sizes, swing in floor.doors:
+            # The program sees an outer wall from the end that has the inside on its left.
+            other = any(first <= along <= last for first, last in turned_round.get(id(wall), ()))
+            right, far = (swing.right, swing.hinges == (True,)) if swing else (other, other)
+            number = self.project.number()
+            ways = right != other, far != right
+            record = records.door(number, floor.number, middle, angle, *sizes, *ways)
+            self.project.add(raw.OPENINGS, floor, record)
 
     def is_same(self, was, hole):
         sizes = [(was.width, hole.width), (was.sill, hole.sill), (was.height, hole.height)]
@@ -635,6 +661,8 @@ class _Writer:
 
     def walls(self, floor, walls):
         """The records of all the walls of a storey."""
+        if floor.doors:
+            self.doors(floor, walls)
         found = {
             number: Wall([v * 1000 for v in wall.start], [v * 1000 for v in wall.end], wall.thickness * 1000, 1)
             for number, wall in enumerate(walls)

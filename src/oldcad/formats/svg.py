@@ -170,7 +170,7 @@ class _Writer:
         else:
             self.new = simplify(original, LIMITS, facing=self.facing)
             self.millimetre = millimetre(original) * UNITS.get(original.unit, 1)
-            if original.sheet and original.views:
+            if original.front and original.views:
                 self.millimetre = 1
 
     def run(self):
@@ -196,7 +196,7 @@ class _Writer:
             on_paper = looking.on_paper if self.solid and old.views else looking.at_size
             left, low, right, up = on_paper(old, self.aim.view)
             top, wide, high = -up, right - left, up - low
-        elif old.sheet and (self.aim.sheet if self.aim else not self.solid and (old.views or not scaled)):
+        elif old.front and (self.aim.sheet if self.aim else not self.solid and (old.views or not scaled)):
             wide, high = old.millimetres
             left, top = 0, -high
         else:
@@ -515,7 +515,7 @@ class _Writer:
         turn = self.turn(found) or kinds.Place()
         scale, origin, corner = self.scale, (0, 0), (0, 0)
         if view:
-            sheet = UNITS[self.original.sheet.unit] if self.original.sheet else 1
+            sheet = UNITS[self.original.front.unit] if self.original.front else 1
             layer = self.original.layers.get(found.layer)
             scale = UNITS.get(view.unit or self.original.unit, 1)
             scale /= found.scale or layer and layer.scale or view.scale or 1

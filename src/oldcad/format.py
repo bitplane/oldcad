@@ -5,6 +5,7 @@ from importlib import import_module
 
 from oldcad.errors import CannotWrite, DamagedFile, FormatError, UnknownFormat
 from oldcad.shared.beside import nothing
+from oldcad.shared.one_sheet import for_one
 
 FIRST = ("",)  # only the first of the format's extensions
 
@@ -22,6 +23,7 @@ class Format:
     reads: bool = True
     uses_others: bool = False  # some of a drawing can be in other files beside it
     shows: bool = False  # it can be given which part of a drawing to show
+    sheets: bool = False  # a file can have several
     pillow: str = ""  # what Pillow calls it, if that's not the short name in capitals
 
     def __post_init__(self):
@@ -88,8 +90,10 @@ class Format:
         if show is not None and not self.shows:
             raise CannotWrite(f"Only pictures can show a part of a drawing, and {self} files have all of it")
         more = {"show": show} if show is not None else {}
+        drawing, lost = (drawing, []) if self.sheets or self.shows else for_one(drawing, self.title)
         try:
-            return write(drawing, version.lower(), **more) if version else write(drawing, **more)
+            made, notes = write(drawing, version.lower(), **more) if version else write(drawing, **more)
+            return made, [*lost, *notes]
         except CannotWrite:
             raise
         except FormatError as error:

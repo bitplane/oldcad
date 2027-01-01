@@ -91,7 +91,7 @@ def write(original):
 
 def _changes(source, before, original):
     """The numbers of the records that are gone from a plan, and its new objects, if the rest can stay."""
-    if not source.packed or source.problem or source.free is None or original.sheet:
+    if not source.packed or source.problem or source.free is None or original.front:
         return None
     if replace(original, objects=[], notes=[], source=None) != replace(before, objects=[], notes=[], source=None):
         return None

@@ -86,7 +86,7 @@ def write_files(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_files(), _missing(source)
-    if source and (original.unit != before.unit or original.sheet or original.views):
+    if source and (original.unit != before.unit or original.front or original.views):
         source = before = None
     kept = _kept(before, original) if before else {}
     same = {*kept, *(symbol.id for symbol in (before.symbols if before else ()) if symbol in original.symbols)}

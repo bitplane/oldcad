@@ -156,7 +156,7 @@ def write(original):
             return source.to_bytes(), []
         same = _unchanged(before, original)
     original = at_real_size(original)
-    unit = original.sheet.unit if original.sheet else original.unit
+    unit = original.front.unit if original.front else original.unit
     limits = replace(LIMITS, unit=unit if unit in drawing.UNITS else "mm")
     millimetre = drawing.UNITS.get(original.unit, 1)
     if same:
@@ -168,7 +168,7 @@ def write(original):
     with_own, sizes = dimensions.remade(original, [], extent.millimetre(original))
     new = simplify(with_own, limits)
     scales = {layer.scale for layer in original.layers.values() if layer.scale}
-    scale = 1 if original.sheet else scales.pop() if len(scales) == 1 else 0
+    scale = 1 if original.front else scales.pop() if len(scales) == 1 else 0
     return _Writer(new, sizes_of_dimensions=sizes.times(millimetre / drawing.UNITS[new.unit])).run(scale), new.notes
 
 

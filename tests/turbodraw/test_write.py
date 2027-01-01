@@ -130,7 +130,7 @@ def test_colours_by_layer():
 
 def test_widths():
     lines = [Line([(1, 1), (3, 1)], replace(BLACK, width=width, on_paper=True)) for width in (0.1, 0.34, 0.5, 0.6)]
-    found, _ = elements(new(*lines, sheet=Sheet("", (11, 8.5), "in"), views={}))
+    found, _ = elements(new(*lines, sheets=[Sheet("", (11, 8.5), "in")], views={}))
     assert [element.look for element in found] == [0, 1, 2, 2]
     found, _ = elements(new(Line([(1, 1), (3, 1)], replace(BLACK, width=0.1))))
     ys = [y for element in found for _, y in element.points]
@@ -203,8 +203,8 @@ def test_sheets_and_scales(shape, unit, sheet, scale):
     again = turbodraw.read(data)
     (line,) = again.objects[0].shapes
     size = math.dist(*shape.points) * (1 if unit == "in" else 1 / 25.4)
-    assert again.sheet.name == sheet and math.dist(*line.points) * scale == pytest.approx(size, rel=0.002)
-    assert all(0 <= x <= again.sheet.size[0] and 0 <= y <= again.sheet.size[1] for x, y in line.points)
+    assert again.front.name == sheet and math.dist(*line.points) * scale == pytest.approx(size, rel=0.002)
+    assert all(0 <= x <= again.front.size[0] and 0 <= y <= again.front.size[1] for x, y in line.points)
     assert any("on the sheet" in note.text for note in notes) == (scale != 1)
 
 
@@ -218,17 +218,17 @@ def test_the_scale_of_a_layer():
 
 def test_a_sheet_that_the_program_has_stays():
     line = Line([(1, 1), (5, 5)], BLACK)
-    original = new(line, sheet=Sheet("", (17, 11), "in"), views={1: View()})
+    original = new(line, sheets=[Sheet("", (17, 11), "in")], views={1: View()})
     original.objects[0].view = 1
     again = turbodraw.read(turbodraw.write(original)[0])
-    assert again.sheet.name == "B" and again.objects[0].shapes[0].points == [(0.5, 0.75), (4.5, 4.75)]
+    assert again.front.name == "B" and again.objects[0].shapes[0].points == [(0.5, 0.75), (4.5, 4.75)]
 
 
 def test_the_scale_of_a_sheet():
     """It doesn't matter whether the layers have it, or a view."""
     layers = {0: Layer(0, Colour(rgb=(0, 0, 0)), scale=10)}
     sheet = Sheet("", (11, 8.5), "in")
-    (line,) = elements(new(Line([(10, 10), (60, 40)], BLACK), sheet=sheet, layers=layers))[0]
+    (line,) = elements(new(Line([(10, 10), (60, 40)], BLACK), sheets=[sheet], layers=layers))[0]
     assert line.points == [(300, 2900), (2300, 1700)]
 
 

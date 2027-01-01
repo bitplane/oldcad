@@ -70,7 +70,7 @@ class _Converter:
             objects=objects,
             unit=self.unit,
             paper=tables.COLOURS[document.head[raw.PAPER_COLOUR] & 15 if document.is_whole else 0],
-            sheet=drawing.Sheet("", tuple(length / 1000 for length in paper), "mm") if paper else None,
+            sheets=[drawing.Sheet("", tuple(length / 1000 for length in paper), "mm")] if paper else [],
             layers=layers,
             views={1: view},
             palette=tables.COLOURS,

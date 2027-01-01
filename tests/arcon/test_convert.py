@@ -130,6 +130,16 @@ def test_openings():
     assert found[("door", 90, 200)] == found[("door", 120, 210)] == found[("window", 100, 120)] == 1
 
 
+def test_an_open_door():
+    """The program's plan shows the cottage's inner door from its lower end into Room 2, which is on the left."""
+    doors = {item.name: item for item in every(read("16-cottage"), "door")}
+    hinge, end = doors["aztr02.aco"].drawn[-1].points
+    assert math.dist(hinge, end) == near(88.4, abs=0.1)
+    assert end[0] < hinge[0] and end[1] > hinge[1]
+    assert math.degrees(math.atan2(end[1] - hinge[1], hinge[0] - end[0])) == near(30, abs=0.1)
+    assert len(doors["Fahrstt.aco"].drawn) == 1, "the door of a lift is only a frame"
+
+
 def test_rooms():
     rooms = {item.name: item for item in every(read("09-rooms"), "room")}
     assert set(rooms) == {"Kitchen", "Study", "Store"}

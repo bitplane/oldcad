@@ -18,7 +18,7 @@ FORMATS = {
         Format("macdraft", "MacDraft", "MacDraft 1.2 drawing", (".mdft",)),
         Format("allycad", "AllyCAD", "AllyCAD drawing", (".drg",), uses_others=True),
         Format("autosketch", "AutoSketch 5", "AutoSketch 5 drawing or template", (".skf", ".skt")),
-        Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",)),
+        Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",), sheets=True),
         Format("tigercad", "TigerCad", "TigerCad drawing", (".tgc",)),
         Format("technobox", "Technobox CAD4", "Technobox CAD4 drawing", (".tcd", ".tcb")),
         Format("turbocad", "TurboCAD 4", "TurboCAD 4 drawing or template", (".tcw", ".tct")),
@@ -70,6 +70,7 @@ FORMATS = {
             "FastCAD 32 drawing or symbol catalogue",
             (".fcw", ".fsc", ".fct"),
             uses_others=True,
+            sheets=True,
         ),
         Format("easycad", "EasyCAD", "EasyCAD for Windows drawing", (".ecw",)),
         Format("designcad", "DesignCAD", "DesignCAD drawing", (".dc3", ".dc2", ".dcd", ".dc"), versions=("dc3", "dc2")),
@@ -87,6 +88,7 @@ FORMATS = {
         Format("arcade", "ARCADE 1.2", "ARCADE layer, drawing or symbols", (".bid", ".zng", ".smd"), uses_others=True),
         Format("supercad", "SuperCAD", "SuperCAD drawing, layer or symbols", (".zng", ".bid", ".smd")),
         Format("mastercad", "Master CAD 1.00", "Master CAD 1.00 model", (".obj", ".prf")),
+        Format("tsquare", "T-Square 2.3", "T-Square drawing or symbol", (".drw", ".seg"), uses_others=True),
         Format("sunsetcad", "SunsetCAD 1.00", "SunsetCAD 1.00 drawing", (".ssd",)),
         Format("arcon", "ArCon+ 5", "ArCon+ 5 project", (".acp",)),
         Format("zpcad", "ZPCAD 1.00", "ZPCAD drawing", (".zng",)),
@@ -127,7 +129,9 @@ FORMATS = {
         Format(
             "homebuilders", "Home Builders CAD 2.0", "Home Builders CAD project", (".coordinates",), uses_others=True
         ),
-        Format("dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007"), uses_others=True),
+        Format(
+            "dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007"), uses_others=True, sheets=True
+        ),
         Format("svg", "SVG", "SVG picture", (".svg",), reads=False, shows=True),
         Format(
             "gltf",
@@ -137,6 +141,7 @@ FORMATS = {
             writes=(".glb", ".gltf"),
             versions=("glb", "gltf"),
             reads=False,
+            sheets=True,
         ),
     )
 }

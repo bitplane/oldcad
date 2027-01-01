@@ -54,7 +54,7 @@ def test_pictures_are_like_the_programs(name, monkeypatch):
     with Image.open(FINE / "pictures" / "RNOLINE.png") as screen:
         grid = dark(screen)
     frame = raster.frame(drawing)
-    left, top = -PAGE[0] / SCALE, drawing.sheet.size[1] + PAGE[1] / SCALE
+    left, top = -PAGE[0] / SCALE, drawing.front.size[1] + PAGE[1] / SCALE
     frame.box = left, top - 400 / SCALE, left + 640 / SCALE, top
     ours = dark(raster.render(drawing, (640, 400), (SCALE, SCALE), 1 / SCALE, frame))
 

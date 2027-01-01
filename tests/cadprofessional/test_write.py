@@ -206,7 +206,7 @@ def test_scale():
 
 def test_its_own_sheet():
     sheet = model.Sheet("A3", (297, 420), "mm")
-    header = written(made(Line([(20, 20), (90, 90)], INK), sheet=sheet))[0].header
+    header = written(made(Line([(20, 20), (90, 90)], INK), sheets=[sheet]))[0].header
     assert (header.sheet, header.upright, header.scale) == (3, True, 1)
 
 

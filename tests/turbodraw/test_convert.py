@@ -57,13 +57,13 @@ def test_other_programs_files_are_left_alone():
     ],
 )
 def test_sheets(name, size):
-    assert oldcad.read(DATA / f"{name}.DRW").sheet.size == size
+    assert oldcad.read(DATA / f"{name}.DRW").front.size == size
 
 
 def test_the_height_of_each_sheet_is_what_the_file_says():
     for path in FILES:
         drawing = oldcad.read(path)
-        height = drawing.sheet.size[1] - 2 * drawing.views[1].corner[1]
+        height = drawing.front.size[1] - 2 * drawing.views[1].corner[1]
         assert height * 100 - drawing.source.header.height in (0, 1, 2), path
 
 

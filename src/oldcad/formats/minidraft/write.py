@@ -89,7 +89,7 @@ def write(original):
     if before and before == original:
         return source.to_bytes(), []
     same = set()
-    if before and (before.unit, before.sheet, before.views) == (original.unit, original.sheet, original.views):
+    if before and (before.unit, before.front, before.views) == (original.unit, original.front, original.views):
         were = {item.id: item for item in before.objects}
         same = {item.id for item in original.objects if were.get(item.id) == item}
     else:

@@ -46,7 +46,7 @@ def remade(original, same, millimetre, micrometres):
     def make(item):
         view = original.views.get(item.view)
         paper = millimetre
-        if original.sheet and view:
+        if original.front and view:
             paper = (view.scale or 1) / UNITS.get(view.unit or original.unit, 1)
         return _ours(item, paper, micrometres / 1000 / UNITS.get(original.unit, 1), micrometres)
 

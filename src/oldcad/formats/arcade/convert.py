@@ -52,7 +52,7 @@ class Converter:
         settings = document.settings
         name, size = self.sheet(settings) if settings else tables.SHEETS[tables.USUAL]
         self.high = size[1]
-        self.new.sheet = drawing.Sheet(name, tuple(length * UNIT for length in size), "mm")
+        self.new.sheets = [drawing.Sheet(name, tuple(length * UNIT for length in size), "mm")]
         self.new.views[1] = drawing.View()
         if document.kind == raw.LAYER:
             self.new.layers[1] = drawing.Layer(1, INK)

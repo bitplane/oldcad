@@ -15,7 +15,7 @@ UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "yd":
 MOST_SEEN = 500000  # shapes in a drawing, when every copy of a symbol is counted
 LEVELS = ("info", "changed", "lost")  # of notes
 ABOUT = ("building", "colour", "curve", "dash", "dimension", "file", "fill", "font", "group", "layer", "line", "marker",
-         "name", "object", "order", "picture", "place", "scale", "solid", "symbol", "text", "unit", "view", "width")  # fmt: skip
+         "name", "object", "order", "picture", "place", "scale", "sheet", "solid", "symbol", "text", "unit", "view", "width")  # fmt: skip
 DEEPEST = 100  # symbols inside symbols
 
 
@@ -110,7 +110,7 @@ class Layer:
 
 @dataclass
 class Sheet:
-    """The paper."""
+    """A piece of paper. What's on it is in the views that have its place in `Drawing.sheets`."""
 
     name: str
     size: tuple
@@ -131,6 +131,8 @@ class View:
     open: bool = True
     turn: Place | None = None  # how the model is turned to face you, and where you are if that matters
     same_as: int | None = None  # another view, if this is one more window on what's in that
+    sheet: int = 0  # the place of its sheet in `Drawing.sheets`
+    of_drawing: bool = False  # it's a window on the drawing itself, which is the objects that aren't in any view
 
 
 @dataclass
@@ -141,7 +143,7 @@ class SavedView:
     box: tuple | None = None  # the left, bottom, right and top of what shows, after it's turned. None is everything
     turn: Place | None = None  # which way to look, if it isn't the way that its `View` does or the plan
     view: int | None = None  # the number of the `View` whose places the box is in, or None for the drawing's own
-    on_sheet: bool = False  # the box is in the sheet's unit, from its bottom left corner
+    sheet: int | None = None  # the place of a sheet, if the box is in its unit, from its bottom left corner
 
 
 @dataclass
@@ -194,6 +196,11 @@ class Seen:
     path: tuple = ()  # the objects and references that it's in, from the outside to its own object
 
 
+def _is_bare(item):
+    """Whether there's something in an object that isn't in any view."""
+    return item.view is None and (bool(item.picture) or any(map(_is_bare, item.children)))
+
+
 @dataclass
 class Drawing:
     program: str = ""
@@ -201,7 +208,8 @@ class Drawing:
     unit: str = ""  # of every place and size that isn't on paper. It's empty if nobody knows
     paper: tuple = (255, 255, 255)  # its colour
     up: str = "z"  # which way is up in a model: "y" if the program starts with it seen from the front
-    sheet: Sheet | None = None
+    sheets: list = field(default_factory=list)
+    in_front: int | None = 0  # the place in them of the one that shows, or None for the drawing itself
     layers: dict = field(default_factory=dict)
     layer_lists: dict = field(default_factory=dict)  # names for choices of layers, with their numbers
     views: dict = field(default_factory=dict)
@@ -219,11 +227,49 @@ class Drawing:
     _last: tuple = field(default=(), init=False, repr=False, compare=False)
 
     @property
-    def millimetres(self):
-        """The size of the sheet in millimetres, if there is one."""
-        if self.sheet is None:
+    def front(self):
+        """The sheet that shows, which is the first unless the file says another, or None for the drawing itself.
+
+        It can be set to one of `sheets`, its name or its place in them, or to None.
+        """
+        known = self.in_front is not None and 0 <= self.in_front < len(self.sheets)
+        return self.sheets[self.in_front] if known else None
+
+    @front.setter
+    def front(self, sheet):
+        self.in_front = self.sheet_number(sheet)
+
+    def sheet_number(self, sheet):
+        """The place of a sheet in `sheets`, from the sheet itself, its name or its place. It's None for None."""
+        if sheet is None:
             return None
-        return tuple(length * UNITS[self.sheet.unit] for length in self.sheet.size)
+        for number, other in enumerate(self.sheets):
+            if other is sheet or number == sheet or isinstance(sheet, str) and other.name == sheet:
+                return number
+        for number, other in enumerate(self.sheets):
+            if other == sheet:
+                return number  # as it can be from another copy of the drawing
+        raise ValueError(f"The drawing has no sheet {getattr(sheet, 'name', sheet)}")
+
+    def on(self, sheet):
+        """The same drawing with another sheet in front, or the drawing itself for None."""
+        return replace(self, in_front=self.sheet_number(sheet))
+
+    @property
+    def millimetres(self):
+        """The size of the sheet in front in millimetres, if there is one."""
+        if self.front is None:
+            return None
+        return tuple(length * UNITS[self.front.unit] for length in self.front.size)
+
+    @property
+    def has_model(self):
+        """Whether there's something in the drawing itself, which is the objects that aren't in any view.
+
+        If a drawing has one sheet and no views, they're on that sheet.
+        """
+        apart = len(self.sheets) > 1 or self.in_front is None or self.views
+        return bool(self.sheets and apart) and any(map(_is_bare, self.objects))
 
     def _number(self):
         """A number that no object has. They're only all looked at again if something else put objects in."""
@@ -243,13 +289,56 @@ class Drawing:
         self.layers[number] = Layer(number, colour, name or str(number), **more)
         return self.layers[number]
 
-    def add(self, *shapes, layer=None, inside=None, **more):
+    def add_sheet(self, name, size, unit="mm"):
+        """A new sheet of paper, to give to `add_view` and `add`."""
+        self._keep_on_paper()
+        self.sheets.append(Sheet(name, tuple(size), unit))
+        self._paper(self.sheets[-1])  # so that the drawing itself isn't on it
+        return self.sheets[-1]
+
+    def _keep_on_paper(self):
+        """Give the only sheet a window on what's on it, before there are other things there."""
+        if len(self.sheets) == 1 and not self.views and self.in_front == 0 and any(map(_is_bare, self.objects)):
+            scale = next((layer.scale for layer in self.layers.values() if layer.scale), 1)
+            self.add_view(0, scale)
+
+    def add_view(self, sheet, scale=1, corner=(0, 0), size=None, of_drawing=True, **more):
+        """A window on the drawing itself, with its bottom left corner at a place on a sheet.
+
+        It can be `of_drawing=False`, for only what's put in it by `add`. Anything else that a `View` has can be
+        given too, such as its `origin`.
+        """
+        of_drawing = of_drawing and more.get("same_as") is None
+        place = self.sheet_number(sheet)
+        new = View(size=size, scale=scale, corner=corner, sheet=place, of_drawing=of_drawing, **more)
+        self.views[max(self.views, default=0) + 1] = new
+        return new
+
+    def _paper(self, sheet):
+        """The number of the view with what's on the paper itself, which is as big as the sheet."""
+        place = self.sheet_number(sheet)
+        new = View(unit=self.sheets[place].unit, sheet=place)
+        for number, view in self.views.items():
+            if replace(view, name="") == new:
+                return number
+        number = max(self.views, default=0) + 1
+        self.views[number] = new
+        return number
+
+    def add(self, *shapes, layer=None, inside=None, view=None, sheet=None, **more):
         """Put an object with some shapes in the drawing, or `inside` another one, and return it.
 
-        Without any shapes it's a group to put others in. Anything else that an `Object` has can be given too.
+        Without any shapes it's a group to put others in. `view` is one of the drawing's or its number, and puts it
+        in there. `sheet` puts it on the paper itself, in the sheet's own unit. Anything else that an `Object` has
+        can be given too.
         """
         number = layer.number if isinstance(layer, Layer) else layer
-        item = Object(self._number(), layer=number, shapes=list(shapes), **more)
+        if isinstance(view, View):
+            view = next(key for key, other in self.views.items() if other is view)
+        if sheet is not None:
+            self._keep_on_paper()
+            view = self._paper(sheet)
+        item = Object(self._number(), layer=number, shapes=list(shapes), view=view, **more)
         return self._put(item, self.objects if inside is None else inside.children)
 
     def symbol(self, name, *shapes, **more):
@@ -263,6 +352,9 @@ class Drawing:
 
     def find(self, *wanted, layer=None, hidden=False):
         """The shapes that there are to see, each where it's seen and with its layer's number.
+
+        With several sheets it's only what's on the one in front, as in a picture. `on` puts another one there, and
+        `everything` has all the objects.
 
         `wanted` is classes, such as `Text`, and `layer` is the name or number of one, or a `Layer`.
         """
@@ -278,7 +370,10 @@ class Drawing:
         yield from extent.settled(self, some)
 
     def extent(self):
-        """The lowest and the highest corner of what there is to see, or None if there isn't anything."""
+        """The lowest and the highest corner of what there is to see, or None if there isn't anything.
+
+        With several sheets it's only of the one in front.
+        """
         from oldcad.shared import extent
 
         return extent.corners(self)
@@ -297,7 +392,7 @@ class Drawing:
         self.notes.append(new)
 
     def everything(self):
-        """Every object once, including the ones in symbols and in other objects."""
+        """Every object once, on any sheet, including the ones in symbols and in other objects."""
         left = [*reversed(self.objects), *reversed(self.symbols)]
         while left:
             item = left.pop()
@@ -315,7 +410,10 @@ class Drawing:
         return colour.rgb
 
     def walk(self, hidden=False):
-        """Every shape that there is to see, in the order to draw them. Or that there could be, with the hidden ones."""
+        """Every shape that there is to see, in the order to draw them. Or that there could be, with the hidden ones.
+
+        With several sheets it's only what's on the one in front.
+        """
         seen = self._walks(hidden)
         if self.layer_order or self.colour_order:
             layers = {number: place for place, number in enumerate(self.layer_order)}
@@ -333,14 +431,29 @@ class Drawing:
         return seen
 
     def _walks(self, hidden):
-        """Each view in turn, as some show the same objects as another."""
-        yield from self._walk(hidden)
-        for number, view in self.views.items():
-            if view.same_as is not None:
-                yield from self._walk(hidden, number)
+        """The windows on what's somewhere else, and then everything else, such as what's on the paper itself."""
+        here = self.views_in_front()
+        itself = self.front is None or not self.has_model
 
-    def _walk(self, hidden, window=None):
-        """Every shape, or only the ones that a window shows because another view has them."""
+        def wanted(view):
+            return itself if view is None else view in here or view not in self.views
+
+        for number in here:
+            view = self.views[number]
+            if view.same_as is not None:
+                yield from self._walk(hidden, {view.same_as, number}.__contains__, number)
+            elif view.of_drawing and self.front:
+                yield from self._walk(hidden, lambda found: found is None, number)
+        yield from self._walk(hidden, wanted)
+
+    def views_in_front(self):
+        """The views that are on the sheet in front, by their numbers, or all of them if there's no paper."""
+        if not self.sheets:
+            return self.views
+        return {number: view for number, view in self.views.items() if self.front and view.sheet == self.in_front}
+
+    def _walk(self, hidden, wanted, window=None):
+        """Every shape in some views, or what a window shows of those."""
         known = {item.id: item for item in self.everything()}
         left = [(item, None, None, None, None, BY_LAYER, 0, ()) for item in reversed(self.objects)]
         count = 0
@@ -349,22 +462,26 @@ class Drawing:
             path = (*path, item)
             layer = layer if item.layer is None else item.layer
             view = view if item.view is None else item.view
-            if window is not None:
-                if view != self.views[window].same_as and view != window:
+            scale = scale if item.scale is None else item.scale
+            if window is not None and item.view == window:
+                continue  # as it has been already
+            if window is None or view != window:
+                if not wanted(view):
                     left += [
                         (child, outer, layer, view, scale, colour, deep, path)
-                        for child in item.children
+                        for child in reversed(item.children)
                         if view is None
                     ]
                     continue
-                view = window
+                view = view if window is None else window
+            if window is not None and self.views[window].of_drawing:
+                scale = self.views[window].scale
             shown = view is None or view in self.views and self.views[view].open
             if not hidden and not (item.visible and shown):
                 continue
             place = outer
             if item.place:
                 place = item.place.inside(outer) if outer else item.place
-            scale = scale if item.scale is None else item.scale
             inside = []
             for shape in item.picture:
                 number = layer if shape.layer is None else shape.layer

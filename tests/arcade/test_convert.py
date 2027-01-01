@@ -210,16 +210,16 @@ def test_a_layer_has_to_be_as_long_as_the_drawing_says(tmp_path):
 def test_sheets(number, size):
     """Each of these was opened in the program, which shows where the sheet ends."""
     data = bytearray((MINE / "fine/PAGE.ZNG").read_bytes())
-    assert arcade.read(bytes(data)).sheet.size == near((16 * 25.4, 11 * 25.4))
+    assert arcade.read(bytes(data)).front.size == near((16 * 25.4, 11 * 25.4))
     data[742:744] = struct.pack(">H", number)
-    assert arcade.read(bytes(data)).sheet.size == near([inches * 25.4 for inches in size])
+    assert arcade.read(bytes(data)).front.size == near([inches * 25.4 for inches in size])
 
 
 def test_the_users_own_sheet():
     data = bytearray((MINE / "fine/PAGE.ZNG").read_bytes())
     for number, size in ((6, (200, 290)), (7, (290, 200))):
         data[742:744] = struct.pack(">H", number)
-        assert arcade.read(bytes(data)).sheet.size == near(size)
+        assert arcade.read(bytes(data)).front.size == near(size)
 
 
 def test_symbols():

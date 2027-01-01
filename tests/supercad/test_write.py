@@ -32,7 +32,7 @@ def made(*shapes, sheet=True, unit="mm", **more):
     objects = [model.Object(number, "", 1, shapes=[shape]) for number, shape in enumerate(shapes, 1)]
     drawing = model.Drawing("test", objects, unit, layers={1: model.Layer(1, BLACK)}, **more)
     if sheet:
-        drawing.sheet, drawing.views = model.Sheet("", SHEET, "mm"), {1: model.View()}
+        drawing.sheets, drawing.views = [model.Sheet("", SHEET, "mm")], {1: model.View()}
         for item in objects:
             item.view = 1
     return drawing

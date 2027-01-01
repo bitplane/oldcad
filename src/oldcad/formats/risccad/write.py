@@ -77,13 +77,13 @@ def write(original):
         before = convert(source, tolerant=True)
         if before == original:
             return source.to_bytes(), []
-        settings = ("unit", "sheet", "views")
+        settings = ("unit", "sheets", "views")
         as_it_was = source.is_whole and all(getattr(before, name) == getattr(original, name) for name in settings)
         if as_it_was and set(original.layers) <= set(range(tables.LAYERS)):
             were = {item.id: item for item in before.everything()}
             same = [item.id for item in original.everything() if were.get(item.id) == item]
     original = original if before else with_a_view(original)
-    placed = original if original.sheet else _on_a_sheet(original)
+    placed = original if original.front else _on_a_sheet(original)
     view = _only_view(placed)
     unit = source.unit if before and before.unit == original.unit else tables.MICROMETRES[_unit_of(original, view)]
     placed = dimensions.remade(placed, same, millimetre(placed), unit)
@@ -121,7 +121,7 @@ def _on_a_sheet(original):
     number = max(views, default=0) + 1
     views[number] = drawing.View(scale=scale, corner=corner)
     objects = [replace(item, view=number, scale=None) if item.view is None else item for item in original.objects]
-    return replace(plain, objects=objects, views=views, sheet=drawing.Sheet("", paper, "mm"))
+    return replace(plain, objects=objects, views=views, sheets=[drawing.Sheet("", paper, "mm")])
 
 
 def _round_scale(least):
@@ -172,7 +172,7 @@ class _Writer:
 
     def header(self):
         head = bytearray(self.source.head if self.source else _empty_head())
-        sheet = self.original.sheet
+        sheet = self.original.front
         size = [round(length * drawing.UNITS[sheet.unit] * 1000) for length in sheet.size]
         if not all(0 < length < 2**31 for length in size):
             raise FormatError("The sheet is too big for RiscCAD")

@@ -100,7 +100,7 @@ class _Converter:
             new.unit = frame.unit
             size = tuple(map(short, header.sheet))
             if all(1 <= length <= DEEPEST_NUMBER for length in size):
-                new.sheet = drawing.Sheet(tables.sheet_name(*size), size, "mm")
+                new.sheets = [drawing.Sheet(tables.sheet_name(*size), size, "mm")]
         self.frame, self.first_layer, self.view = frame, number * raw.LAYERS, number + 1
         origin = tuple(value / frame.size for value in frame.origin)
         unit = "" if frame.unit == new.unit else frame.unit
