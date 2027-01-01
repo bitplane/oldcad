@@ -379,8 +379,7 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
 
 
 @pytest.mark.parametrize(
-    "name",
-    ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "tsquare", "turbocad", "visualcadd"],
+    "name", ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "turbocad", "visualcadd"]
 )
 def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     drawing = oldcad.read(DATA / SCALED)
@@ -391,7 +390,7 @@ def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     assert {"1000.00", "500.00", "721.11"} <= said
 
 
-@pytest.mark.parametrize("name", ["designcad", "draftchoice", "easycad"])
+@pytest.mark.parametrize("name", ["designcad", "draftchoice", "easycad", "tsquare"])
 def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(name):
     data, notes = oldcad.FORMATS[name].write(oldcad.read(DATA / SCALED))
     assert "A dimension became lines and text" in [note.text for note in notes]

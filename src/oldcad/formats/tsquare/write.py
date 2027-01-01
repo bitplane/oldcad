@@ -144,7 +144,7 @@ class _Writer:
 
     def run(self):
         usual = LETTERS * millimetre(self.original)
-        plain = dimensions.remade(self.original, self.same, lambda item: _dimension(item, usual))
+        plain = dimensions.remade(self.original, self.same, lambda item: _dimension(self.original, item, usual))
         self.new = simplify(at_real_size(plain), self.limits, ROUGH * self.scale, same=self.same)
         for note in self.notes:
             self.new.note(note)
@@ -515,9 +515,11 @@ class _Writer:
 MEASURED = "dimension "
 
 
-def _dimension(item, usual):
+def _dimension(original, item, usual):
     """The line, the text and what's measured of a dimension, and then what else is drawn of it. None for one that isn't
-    straight, as the program only has those."""
+    straight, as the program only has those, or that has another size on the sheet than it says."""
+    if at_real_size(original) is original and dimensions.has_another_size(original, item):
+        return None
     look = dimensions.look_of(item, usual)
     if not look or look.measure.type not in (dimensions.ROTATED, dimensions.ALIGNED):
         return None
