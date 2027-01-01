@@ -22,6 +22,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | First CADD 1.0, Atari ST | `.dwg`, `.cmp`, `.fnt` | yes, and what its converter makes for the PC | `.dwg`, and changes to the others |
 | AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
 | AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
+| MiniDraft 1.10, Atari ST | `.dbd`, `.blk` | yes, but shapes that are mixed with what is behind them are drawn plain | `.dbd`, and changes to a `.blk` |
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |

@@ -126,6 +126,10 @@ class _Converter:
             return [shape] if shape else []
         if any(ends):
             shape, made.drawn = with_ends(shape, ends, 1)
+        elif isinstance(shape, Line) and pen.weight > 1 and len(set(shape.points)) == 1:
+            # A line that goes nowhere is a round dot.
+            dot = Arc(shape.points[0], pen.weight / 2, 0, math.tau, Pen(colour=pen.colour))
+            made.drawn = [Area([dot], Fill(pen.colour))]
         if pen.dashes and self.mode(mode) == REPLACE:
             # The gaps cover what's behind them.
             made.drawn = [replace(shape, pen=replace(pen, dashes=(), colour=tables.PAPER)), *(made.drawn or [shape])]

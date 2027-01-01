@@ -3,16 +3,28 @@
 import math
 import struct
 from dataclasses import replace
+from unicodedata import normalize
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
 from oldcad.gem.ends import ARROW, arrow_size
-from oldcad.gem.ink import GREYS, INK, in_black_and_white
+from oldcad.gem.ink import INK, PAPER, in_black_and_white
 from oldcad.gem.tables import DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
 from oldcad.lettering import KNOWN
 from oldcad.minidraft import document as raw
 from oldcad.minidraft import letters
-from oldcad.minidraft.convert import BIGGEST, FONTS, GUIDES, OVER, PLAIN, REPLACE, SEE_THROUGH, WIDEST, convert
+from oldcad.minidraft.convert import (
+    BIGGEST,
+    FONTS,
+    GUIDES,
+    OVER,
+    PLAIN,
+    PROGRAM,
+    REPLACE,
+    SEE_THROUGH,
+    WIDEST,
+    convert,
+)
 from oldcad.minidraft.document import Document, Header, Record
 from oldcad.multicad import letters as later
 from oldcad.multicad import tables
@@ -24,13 +36,21 @@ from oldcad.studentcad import letters as system
 MOST_POINTS = 128  # in one line or area. The program crashed when a file had more
 MOST = 119000  # bytes that there's room for
 FURTHEST = 32767
-SMALL = 16  # dots that a drawing without a unit has across or up, if it stays the size it is
+WIDE = 3  # dots, for lines that have a width in another program's drawing. Any wider ones are areas, which are as wide at every zoom
 MARGIN = 0.95  # how much of the sheet a drawing takes up, at most
 LONGER = 1.02  # how much longer a text can be than it was
 ROUGH = 0.75  # dots that the end of an arc can be from its place, as its angles are in tenths of a degree
 USUAL = 0x20  # a mark that every text in the program's own letters has
 BLACK = 8  # the pattern that's all dots
-_STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
+
+
+def _once(dashes):
+    """Dashes and gaps without the second half, if that's the same as the first."""
+    half = len(dashes) // 2
+    return dashes[:half] if half % 2 == 0 and dashes[:half] == dashes[half:] else dashes
+
+
+_STYLES = {_once(dots): number for number, dots in reversed(tables.DASHES.items())}
 _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
 _SYSTEM = {font.name: (font, made) for made, font in FONTS.items()}
 
@@ -52,6 +72,7 @@ LIMITS = replace(
     slants=(0, system.LEAN),
     underlines=True,
     furthest=math.inf,
+    keeps=lambda thing: isinstance(thing, Arc) or isinstance(thing, Ellipse) and not parts.untilted(thing).angle,
 )
 
 
@@ -101,7 +122,10 @@ def _with_guides(original):
     def inside(item, outer=None):
         layer = outer if item.layer is None else item.layer
         shapes, drawn = (
-            some and [shape if shape.layer is None else replace(shape, layer=on(shape.layer)) for shape in some]
+            some
+            and [
+                _dark(shape) if shape.layer is None else replace(_dark(shape), layer=on(shape.layer)) for shape in some
+            ]
             for some in (item.shapes, item.drawn)
         )
         children = [inside(child, layer) for child in item.children]
@@ -115,6 +139,15 @@ def _with_guides(original):
     if GUIDES in used:
         layers[GUIDES] = drawing.Layer(GUIDES, INK, visible=False, scale=scale)
     return replace(original, objects=objects, symbols=symbols, layers=layers), GUIDES in used
+
+
+def _dark(shape):
+    """An area with white dots on black the other way round, with black ones on white, as the program only has those."""
+    fill = getattr(shape, "fill", None)
+    if not fill or fill.back != INK or fill.colour != PAPER or fill.lines or fill.marks:
+        return shape
+    dots = bytes(255 - row for row in fill.dots)
+    return replace(shape, fill=Fill(INK, cover=1 - fill.cover, back=PAPER, dots=dots))
 
 
 class _Paper:
@@ -133,7 +166,7 @@ class _Paper:
         if high > wide:
             self.header = replace(self.header, columns=247, landscape=0)
         room = [side / self.header.dot for side in self.header.sheet]
-        if new.unit or not SMALL <= max(wide, high) or not self.fits(wide, high, room):
+        if new.program != PROGRAM or not self.fits(wide, high, room):
             self.scale = self.best(wide, high, room)
         if new.unit:
             new.note(f"MiniDraft doesn't have units, and one of its dots is {1 / self.scale:g} mm here")
@@ -146,7 +179,7 @@ class _Paper:
             _whole(corner + side / 2 - place * self.scale)
             for corner, side, place in zip(self.header.corner, room, middle, strict=True)
         )
-        if all(0 <= place <= FURTHEST for place in self.away):
+        if all(abs(place) <= FURTHEST for place in self.away):
             self.header.origin = self.away
 
     def fits(self, wide, high, room):
@@ -178,7 +211,7 @@ class _TooFar(Exception):
 
 
 def _whole(value):
-    return math.floor(value + 0.5) if abs(value) < 1e9 else 10**9
+    return math.floor(value + 0.5) if abs(value) < 1e15 else 10**15
 
 
 def _near(value):
@@ -238,7 +271,7 @@ class _Records:
     def look(self, pen):
         """The width and style of a line. One that's too wide for the program has no style."""
         width = pen.width * self.paper.scale if pen.width else pen.weight
-        if width > WIDEST + 1:
+        if width > WIDEST + 1 or pen.width and width > WIDE and self.new.program != PROGRAM:
             return width, None
         width = 2 * _whole((width - 1) / 2) + 1 if width > 1 else 1
         dashes = pen.dots
@@ -250,6 +283,7 @@ class _Records:
         if width > 1:
             self.new.note("A wide line lost its dashes")
             return width, 1
+        dashes = _once(dashes)
         near = nearest_style(dashes, _STYLES, sized=True)
         if near != dashes:
             self.new.note("A line has the nearest style there is")
@@ -323,8 +357,8 @@ class _Records:
         angles = shape.start, shape.end
         if turn < 0:
             angles, look = angles[::-1], [*look[:3], look[4], look[3], look[5]]
-        angles = (0, 3600) if whole else map(_tenths, angles)
-        self.add(kind, [*self.paper.at(shape.centre), *map(self.long, radii), *angles], look)
+        start, end = (0, 0) if whole else map(_tenths, angles)
+        self.add(kind, [*self.paper.at(shape.centre), *map(self.long, radii), start, end or 3600], look)
 
     # Areas.
 
@@ -339,12 +373,7 @@ class _Records:
 
     def area(self, shape):
         fill, pen = shape.fill, shape.pen
-        colour, back = _ink(fill.colour), fill.back and _ink(fill.back)
-        if fill.dots and not colour and back:
-            # The program can't have white dots on black.
-            self.new.note("An area has the nearest fill there is")
-            fill = min(GREYS, key=lambda grey: abs(grey.cover + fill.cover - 1))
-            colour = 1
+        colour = _ink(fill.colour)
         (interior, style), mode = _FILLS.get(fill.dots, (PATTERN, BLACK)), REPLACE
         if fill.dots:
             mode = REPLACE if fill.back else SEE_THROUGH
@@ -395,6 +424,8 @@ class _Records:
             name = letters.FILLED
         if set(shape.text) - {" "} - set(KNOWN[name].letters):
             self.new.note("MiniDraft doesn't have some of the letters")
+            shape = replace(shape, text="".join(_plain(letter, KNOWN[name].letters) for letter in shape.text))
+            said = bytes(encode(shape.text))
         grid = shape.height / KNOWN[name].height
         usual = later.length(shape.text, name) * grid
         if shape.length and usual > shape.length * LONGER:
@@ -438,6 +469,11 @@ def _ink(colour):
 def _hollow(colour):
     """The look of an area that's only a line round what's behind it."""
     return HOLLOW, colour, 1, 1, SEE_THROUGH, 0
+
+
+def _plain(letter, known):
+    """A letter without its accent, if the one with it isn't there."""
+    return letter if letter in known else "ss" if letter == "ß" else normalize("NFD", letter)[0]
 
 
 def _tenths(angle):
