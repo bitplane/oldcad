@@ -147,7 +147,7 @@ Each folder has its own README, with what is in every file:
 - `3d-zeichnen-atari`: 3D line drawings (`.crd`) and viewing positions from 3D-Zeichnen
 - `athena-ii`: drawings (`.AII`), a part and a printout from Athena II
 - `cadja-atari`: hand-written `.ASC` drawings, each loaded in CADja
-- `cad-professional-atari`: drawings (`.CAD`) from CAD project 1.3
+- `cad-professional-atari`: drawings (`.CAD`) from CAD project 1.3, and some that oldcad wrote and the program saved again
 - `perspektive-pd-atari`: 3D models (`.PER`, `.CAD`, `.AOB`) for Perspektive
 - `macdraft-1`: 33 drawings from MacDraft 1.2b for the Macintosh, among them a parade wagon to scale: lines, arcs,
   polygons, text, dimensions, fills, scales. `.bin` is MacBinary; one PICT export each of a box and the
