@@ -61,6 +61,16 @@ def test_plots(name, box):
     assert strays(ours, theirs) == strays(theirs, ours) == 0
 
 
+@pytest.mark.parametrize("box", [(0, 140, 420, 297), (0, 0, 170, 70)], ids=["solid", "hatched"])
+def test_plot_of_what_we_wrote(box):
+    """Without the slanted hatching, whose lines begin somewhere else."""
+    found = (
+        picture(oldcad.read(DATA / "written/ALL.DIN"), box, ZOOM).convert("L").point(lambda value: 255 * (value > 40))
+    )
+    theirs = plotted("../written/ALL", box)
+    assert strays(found, theirs) == strays(theirs, found) == 0
+
+
 @pytest.mark.parametrize("name", ["PLACED", "TEXTS", "WINDOW"])
 def test_screens(name):
     """Every colour is where it is on the screen, give or take two pixels."""

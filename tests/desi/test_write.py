@@ -45,6 +45,45 @@ def elements(*shapes, **more):
     return written(made(*shapes, **more))[0].sheets[0].elements
 
 
+def one_of_each():
+    """Areas of every kind, and a long line."""
+    pen, red = Pen(colour=WHITE), Fill(RED)
+
+    def box(x, y):
+        return [(x, y), (x + 60, y), (x + 60, y + 40), (x, y + 40)]
+
+    def ring(x, y, count=50):
+        turns = [number / count * math.tau for number in range(count)]
+        return [(x + 25 * math.cos(turn), y + 25 * math.sin(turn)) for turn in turns]
+
+    def hatch(*angles, apart=4):
+        return Fill(RED, lines=tuple((math.radians(angle), apart) for angle in angles))
+
+    def circle(x, y):
+        return Arc((x, y), 25, 0, math.tau, pen)
+
+    def ellipse(x, y):
+        return Ellipse((x, y), (30, 15), 0.4, 0, math.tau, pen)
+
+    return made(
+        Area([box(20, 20)], hatch(0), pen),
+        Area([box(100, 20)], hatch(90), pen),
+        Area([box(180, 20)], hatch(45, 135), pen),
+        Area([box(260, 20)], hatch(30, apart=6)),
+        Area([circle(50, 110)], hatch(45), pen),
+        Area([ellipse(120, 110)], hatch(45), pen),
+        Area([ring(210, 110)], hatch(45), pen),
+        Area([ring(290, 110)], red),
+        Area([circle(50, 180)], red, pen),
+        Area([ellipse(120, 180)], red, pen),
+        Area([ring(210, 180, 12)], red, pen),
+        Area([box(270, 160)], red),
+        Line([(x, 230 + 20 * math.sin(x / 9)) for x in range(20, 360)], pen),
+        paper=(0, 0, 0),
+        sheet=model.Sheet("A3", (420, 297), "mm"),
+    )
+
+
 def ink(drawing):
     found = raster.draw(drawing, (200, 150))[0].convert("L").histogram()
     return 1 - max(found) / sum(found)
@@ -63,6 +102,17 @@ def test_from_the_shapes_alone(path):
     again = desi.read(document.to_bytes())
     assert (again.unit, again.sheet) == (drawing.unit, drawing.sheet)
     assert ink(again) == near(ink(drawing), abs=0.003)
+
+
+def test_the_program_keeps_all_of_it():
+    """It imported what we wrote and saved it again."""
+    (ours,), (theirs,) = (
+        written(one_of_each())[0].sheets,
+        Document.parse((MINE / "written/ALL.DIN").read_bytes()).sheets,
+    )
+    assert [element.data[12:] for element in ours.elements] == [element.data[12:] for element in theirs.elements]
+    assert {element.data[:4] for element in theirs.elements} == {bytes([2, 0, 0, 0])}  # the second in its database
+    assert (ours.header.name, ours.header.sheet) == (theirs.header.name, theirs.header.sheet)
 
 
 def test_changed():
