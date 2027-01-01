@@ -66,7 +66,7 @@ def holes():
 
 def full():
     """As many lines as there's room for."""
-    return made(Lines([[(x, 0), (x, 5 + x % 7)] for x in range(47)] + [[(x, 0), (x + 1, 0)] for x in range(46)], INK))
+    return made(Lines([[(x, 0), (x, 5 + x % 7)] for x in range(42)] + [[(x, 0), (x + 1, 0)] for x in range(41)], INK))
 
 
 SAVED = {"PLATE": plate, "SOLIDS": solids, "HOUSE2": changed_house, "HOLES": holes, "FULL": full}

@@ -14,7 +14,7 @@ from oldcad.solids import Mesh
 from tests.cobra.samples import BLACK, DATA, INK, SAVED, WHITE, box, made, plate
 
 OBLIQUE = oldcad.read(DATA / "CUBE.OBJ").views[1].turn
-ROOM = 5600
+ROOM = 5000
 
 
 def written(drawing):
@@ -34,7 +34,7 @@ def used(found):
 
 @pytest.mark.parametrize("make", SAVED.values(), ids=SAVED)
 def test_everything_fits(make):
-    """The program doesn't let anybody ask for more than this."""
+    """The program can open a little more than this, but not draw it."""
     found, _ = written(make())
     assert min(found.maxima) >= 4  # or the program stops with an error
     assert max(found.maxima[:3]) <= 99 and used(found) <= ROOM and found.edges
@@ -106,19 +106,19 @@ def test_hidden_sides():
 def test_curves_get_rougher_until_they_fit():
     rings = [Arc((5 * number, 0), 2, 0, math.tau, INK) for number in range(6)]
     found, notes = written(made(*rings))
-    assert 36 <= len(found.edges) <= 99 and any("curve" in note for note in notes)
+    assert 36 <= len(found.edges) <= 90 and any("curve" in note for note in notes)
 
 
 def test_faces_go_if_only_the_edges_fit():
-    squares = [[y * 11 + x, y * 11 + x + 1, y * 11 + x + 12, y * 11 + x + 11] for y in range(4) for x in range(10)]
-    strip = Mesh([(x, y, x % 2) for y in range(5) for x in range(11)], squares, INK)
+    squares = [[y * 8 + x, y * 8 + x + 1, y * 8 + x + 9, y * 8 + x + 8] for y in range(5) for x in range(7)]
+    strip = Mesh([(x, y, x % 2) for y in range(6) for x in range(8)], squares, INK)
     found, notes = written(made(strip))
-    assert len(found.edges) == 94 and not found.faces and any("faces were left out" in note for note in notes)
+    assert len(found.edges) == 82 and not found.faces and any("faces were left out" in note for note in notes)
 
 
 def test_too_much_has_a_note():
     found, notes = written(made(Lines([[(x, 0), (x, 1)] for x in range(300)], INK)))
-    assert len(found.edges) == 300 and any("only has room for 99" in note for note in notes)
+    assert len(found.edges) == 300 and any("only has room for about 80" in note for note in notes)
 
 
 def test_white_lines_on_black_paper():

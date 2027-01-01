@@ -1,6 +1,6 @@
 """Turns a general drawing into a 3D Studio object.
 
-The program only has room for small ones: 99 points and 99 edges at most, and fewer if there are many faces. Curves
+The program only has room for small ones: about 80 points and edges, and fewer if there are many faces. Curves
 get rougher until they fit. If that isn't enough the faces go, as the edges alone give the same picture.
 """
 
@@ -23,7 +23,8 @@ from oldcad.solids import Mesh
 MOST = 99  # points, edges or faces
 MOST_CORNERS = 28  # of a face
 LEAST = 9, 9, 9, 4  # that it makes room for. It stops with an error if that's 0
-WEIGHTS, ROOM = (18, 38, 24), 5600  # what points, edges and faces take up, apart from the corners, and what there is
+WEIGHTS = 18, 38, 24  # what points, edges and faces take up, apart from the corners
+ROOM = 5000  # for all of it. The program lets you ask for 5600, and then has too little memory left to draw that
 ROUGH = 300, 100, 30, 15  # times smaller than a drawing that the errors of its curves can be
 SPECK = 1e-12  # times the size of a drawing, for what's only left over from sums
 NO_FILLS = "Fills were left out, as faces only hide what's behind them"
@@ -87,7 +88,7 @@ def write(original):
         new.note(f"The faces were left out, as {PROGRAM} only has room for the edges")
     if not _fits(found):
         points, edges, *_ = found.counts
-        new.note(f"{PROGRAM} only has room for {MOST} points and {MOST} edges, and this has {points} and {edges}")
+        new.note(f"{PROGRAM} only has room for about 80 points and edges, and this has {points} and {edges}")
     found.maxima = _maxima(found, source.maxima if isinstance(source, raw.Document) else raw.MAXIMA)
     if isinstance(source, raw.Animation):
         new.note("An animation that has changed is written as an object, with the pictures that show")
