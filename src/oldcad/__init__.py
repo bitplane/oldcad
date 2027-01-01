@@ -30,6 +30,7 @@ from oldcad import (
     microcadam,
     minicad,
     multicad,
+    pcdraftcad,
     powercadd,
     risccad,
     stcad,
@@ -84,6 +85,7 @@ FORMATS = (
     designcad,
     firstcadd,
     caddraw,
+    pcdraftcad,
     supercad,
     dxf,
 )
