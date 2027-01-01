@@ -1,0 +1,12 @@
+@3(IMGTRA
+
+ 0 face
+  
+
+ 1 arete
+ab  
+
+ 2 points
+a( 1 , 0 , 0 )                         b( 1 , 2 , 3 )
+
+

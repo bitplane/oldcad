@@ -1,0 +1,12 @@
+@3(IMGHOM
+
+ 0 face
+  
+
+ 1 arete
+ab  
+
+ 3 points
+o( 0 , 0 , 0 )                         a( 1 , 2 , 3 )
+b( 2.5 , 5 , 7.5 )
+
