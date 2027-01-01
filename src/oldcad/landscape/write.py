@@ -54,6 +54,7 @@ LIMITS = Limits(
     letters="cp1252",
     aligns=("left",),
     length_of=lambda text: width(text, True) / 0.5,
+    bold=True,
     turned_text=False,
     wide_lines=True,
     points=MOST_POINTS,
@@ -313,7 +314,7 @@ class _Writer:
         words = text.text.replace("\t", " ").strip()
         if not words or not text.height:
             return []
-        self.new.note("Texts are notes, which are black and have one size on the screen")
+        self.new.note("Texts are notes, which are black and bold and have one size on the screen")
         tall = NOTE * self.size
         x, y = self.at(text.position)
         top = y + BASELINE * tall

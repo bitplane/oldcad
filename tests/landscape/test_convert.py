@@ -160,7 +160,7 @@ def test_doors(name, place):
 
 def test_writing():
     (text,) = only(read("fine/note1")).shapes
-    assert (type(text), text.text) == (Text, "Test note one")
+    assert (type(text), text.text, text.font, text.bold) == (Text, "Test note one", "Arial", True)
     assert only(read("fine/note-acc")).shapes[0].text == "Café 20°"
     (line,) = only(read("fine/arrow1")).shapes
     assert line.points == [near((20, 30), abs=0.2), near((50, 50), abs=0.2)]

@@ -27,7 +27,7 @@ MOST_PLANTS = 2000  # in a hedge
 FURTHEST = 1e6  # feet
 CLOSE = 0.01  # feet, that the middle of a side can be off it
 CAPITAL, LETTER, BASELINE = 0.7, 0.62, 0.8  # of a note, in heights of its line
-FONT = "Arial Bold"
+FONT = "Arial"
 DOT = 1 / tables.ZOOM
 SIZES = {"HEIGHT": "height", "HEIGHTOFFGROUND": "height above ground", "TOP": "top", "BOTTOM": "bottom"}
 
@@ -345,7 +345,9 @@ class _Converter:
         if not words.strip() or not tall:
             return []
         place = left, high - tall * BASELINE
-        return [Text(place, words, FONT, CAPITAL * tall, LETTER * tall, length=right - left, pen=tables.LINE)]
+        return [
+            Text(place, words, FONT, CAPITAL * tall, LETTER * tall, length=right - left, bold=True, pen=tables.LINE)
+        ]
 
     def ends(self, item):
         start, stop = item.numbers("START", 2), item.numbers("STOP", 2)
@@ -383,7 +385,9 @@ class _Converter:
         ]
         tall = 9 * DOT
         white, grey = tables.solid(tables.WHITE), tables.solid(tables.GREY)
-        letter = Text((x, y - tall / 2), "N", FONT, tall, tall, align="centre", length=8 * DOT, pen=tables.LINE)
+        letter = Text(
+            (x, y - tall / 2), "N", FONT, tall, tall, align="centre", length=8 * DOT, bold=True, pen=tables.LINE
+        )
         return [
             Area([circle(x, y, ring, ring)], grey, tables.LINE),
             Area([circle(x, y, inner, inner)], white, tables.LINE),
