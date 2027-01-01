@@ -1,0 +1,27 @@
+Header
+  Name=Lib2
+  Currency=$
+  Version=1
+EndHeader
+
+Haus "ROUND02" "Round solids"
+  Rechteck 0 0 400 400
+  3DSphere 50 14 15 1 2
+    Center 101 102 53 RGB 1 2 3
+    Rotation 10 20 30
+  End3D
+  3DEllipsoid 51 41 31 12 13 1 2
+    Center 301 102 54 RGB 4 5 6
+    Rotation 11 21 31
+  End3D
+  3DCylinder 52 32 72 11 3 1 2
+    Center 101 302 5 RGB 7 8 9
+    Rotation 12 22 32
+  End3D
+  3DEllipticCylinder 53 33 43 73 9 4 1 2
+    Center 301 302 7 RGB 9 8 7
+    Rotation 13 23 33
+  End3D
+  BezeichnungsPos 7 8
+  ArtNoPos 9 10
+EndHaus

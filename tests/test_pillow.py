@@ -106,6 +106,7 @@ SAMPLES = {
     "turbodraw": "turbodraw",
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
+    "winrail": "winrail",
     "xcad": "xcad",
 }
 
