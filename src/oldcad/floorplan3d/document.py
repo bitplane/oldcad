@@ -62,8 +62,9 @@ SHAPES = struct.pack("<I28x", 9)  # what the sizes of a type start with if it ha
 LIBRARIES = 9, 11, 12, 13, 15, 21, 23  # furniture, kitchens, bathrooms, lamps and so on
 LIBRARY = 160  # where the shapes of those start
 CORNERS = {6: 3, 8: 4}
-SHOWN = 7  # the bits of a face for all of its sides
 COLOUR, WORDS = 0x20, 0x40  # what each part of some imported lines does
+SHOWN_SIZE = 22 + 2 * FILTERS  # bytes that say what to show of each storey
+MODEL = struct.pack("<6I", 5, 3, 1, 5, 0x10001, FILTERS)  # how the window starts, after the next free number
 START, LINE, LETTERS = (0x80, 0x81), (0x81, 0x82), (0x82, 0x84)  # which changed between 7.0.286 and 7.0.289
 
 
@@ -134,6 +135,8 @@ class Record:
     pieces: list = field(default_factory=list)  # of a wall
     name: str = ""  # or the words of a text
     font: str = ""
+    style: int = 0  # 1 is slanted, 2 is bold, and 3 is both
+    colour: tuple = (0, 0, 0)  # of a text
     hidden: bool = False
     height: float = 0
     parent: int = 0  # the room that this one is in
@@ -328,7 +331,6 @@ class Document:
     storeys_start: int = 0
     storeys_end: int = 0  # where the last settings start
     current: int = 0  # the number of the storey that the program shows
-    shown: list = field(default_factory=list)  # and of others that it shows with it
     problem: str = ""
     original: bytes = b""
 
@@ -375,7 +377,6 @@ class Document:
             self.read_storey(reader, number)
         self.storeys_end = reader.place - 4
         self.current = reader.whole() if reader.place < len(self.body) else 0
-        self.shown = self.shown_with(self.current)
 
     def find_types(self, reader):
         """Where the types start, which is after settings and views that have no fixed length."""
@@ -436,20 +437,45 @@ class Document:
             return not after.at_mark()
         return after.kind() in (STOREY, SITE, IMPORTED, *[ROOM] * (kind == SITE))
 
-    def shown_with(self, number):
-        """The other storeys that the plan of one shows too."""
-        place = self.body.find(struct.pack("<IHHII", number, *STOREY, 4, 5), 0, self.settings)
-        if place < 0:
-            return []
-        found = []
+    @property
+    def newer(self):
+        """Whether it's from a version that has other numbers for what imported lines do."""
+        return b'mod: "7.0.286"' not in self.head[:80]
+
+    @property
+    def free_at(self):
+        """Where the first number is that nothing has, or -1."""
+        place = self.body.find(MODEL, 8, self.settings)
+        return place - 8 if place >= 0 else -1
+
+    @property
+    def free(self):
+        return struct.unpack_from("<I", self.body, self.free_at)[0] if self.free_at >= 0 else None
+
+    def with_body(self, body):
+        """The bytes of a file with the same start as this one."""
+        return self.head + (zlib.compress(body, 9) if self.packed else body)
+
+    @property
+    def seen_at(self):
+        """Where the window says which storeys and layers it shows, or -1."""
+        return self.free_at + 8 + len(MODEL) + 2 * FILTERS + 1 if self.free_at >= 0 else -1
+
+    @property
+    def seen(self):
+        """Whether the window shows each storey and layer. The ones that it doesn't know are shown."""
+        found = {}
+        if self.seen_at < 0:
+            return found
+        reader = Reader(self.body[: self.settings], place=self.seen_at)
         try:
-            reader = Reader(self.body, place=place + 24 + 2 * FILTERS + 1)
-            for _ in range(reader.size(reader.whole(), 22 + 2 * FILTERS)):
-                reader.raw(6)
-                found.append(reader.whole())
-                reader.raw(12 + 2 * FILTERS)
+            for _ in range(reader.size(reader.whole(), SHOWN_SIZE)):
+                reader.raw(4)
+                shown, number = reader.take("HI")
+                reader.raw(SHOWN_SIZE - 10)
+                found[number] = bool(shown)
         except FormatError:
-            return []
+            return {}
         return found
 
     def shows_dimensions(self, number):
@@ -704,11 +730,11 @@ def read_node(reader, record, _):
 
 def read_text(reader, record, _):
     reader.whole()
-    record.hidden = bool(reader.whole()) and record.kind == LABEL
-    reader.raw(5)
-    *place, record.angle = reader.take("4d")
+    record.hidden = bool(reader.take("B")) and record.kind == LABEL
+    record.angle, *place = reader.take("4d")
     record.place = tuple(place)
-    record.height = reader.whole()
+    red, green, blue, _, record.style, record.height = reader.take("4B2I")
+    record.colour = red, green, blue
     reader.raw(4)
     record.font = letters(reader.raw(32))
     reader.raw(33)

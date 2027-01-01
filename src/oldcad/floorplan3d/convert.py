@@ -11,7 +11,7 @@ from itertools import pairwise
 
 from oldcad import buildings, drawing
 from oldcad.deltacad.tables import width as width_of  # of the letters of Arial
-from oldcad.dxf.tables import COLOURS
+from oldcad.dxf.tables import FIRST
 from oldcad.errors import FormatError
 from oldcad.floorplan3d import document as raw
 from oldcad.floorplan3d import openings, walls
@@ -25,6 +25,7 @@ BLACK, RED, GREY = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 0, 0), (180, 18
 PEN, FAINT = Pen(colour=BLACK), Pen(0.5, colour=BLACK)
 DASHED = Pen(dots=(4, 3), colour=BLACK)
 CAPITAL, BASE = 0.716, 0.7  # of the height of a text, and how far its letters are under the top of its line
+SLANT = 0.2126  # radians, of an italic letter
 NOSING = 20  # millimetres that a step goes over the one under it
 ARROW = 200, 70  # how long the one on some stairs is, and half its width
 TREAD = 50  # how thick one is
@@ -38,7 +39,7 @@ SIZES = {(1, 9): 4, (1, 11): 8, (3, 11): 8, (4, 11): 8, (6, 11): 4}  # where the
 
 LIBRARY = "Some things only have their places marked, as oldcad doesn't know the shapes of their types"
 BOXES = "Cookers, fridges and other machines are only boxes"
-OTHERS = "Only one storey shows when the program opens a plan, so the others are hidden layers"
+OTHERS = "The program shows other storeys in grey, and here they're on hidden layers"
 UNKNOWN = "Some things that oldcad doesn't know were left out"
 IMPOSSIBLE = "Something with an impossible size or place isn't shown"
 BAYS = "Bay and bow windows are shown flat"
@@ -74,9 +75,14 @@ class _Converter:
         main = next((storey.number for storey in document.storeys if storey.number == document.current), None)
         main = main or next((storey.number for storey in document.storeys if storey.kind == raw.STOREY), None)
         hidden = False
+        seen = document.seen
         for index, storey in enumerate(document.storeys, 1):
-            shown = storey.number == main or storey.kind == raw.SITE or storey.number in document.shown
-            hidden |= not shown and any(record.kind != raw.GRAPH or record.parts for record in storey.records)
+            shown = storey.number == main or storey.kind != raw.STOREY and seen.get(storey.number, True)
+            hidden |= (
+                not shown
+                and seen.get(storey.number, True)
+                and any(record.kind != raw.GRAPH or record.parts for record in storey.records)
+            )
             self.drawing.layers[index] = drawing.Layer(index, BLACK, storey.name, shown, shown)
             trade = None
             if storey.kind == raw.STOREY:
@@ -238,8 +244,10 @@ class _Converter:
                 continue
             place = builder.at(-longest / 2, (len(lines) / 2 - index - BASE) * high)
             turn = math.radians(record.angle)
-            pen, long = Pen(colour=BLACK), width_of(line) * high
-            found.append(Text(place, line, record.font, CAPITAL * high, high / 2, turn, pen=pen, length=long))
+            pen, long = Pen(colour=Colour(rgb=record.colour)), width_of(line) * high
+            lean, bold = SLANT * (record.style & 1), record.style > 1
+            size = CAPITAL * high, high / 2
+            found.append(Text(place, line, record.font, *size, turn, lean, pen=pen, bold=bold, length=long))
         return found
 
     def imported(self, floor, record):
@@ -253,8 +261,8 @@ class _Converter:
         ]
 
         def colour(number):
-            # 7 is white there, which is black on paper that's pale.
-            return Colour(rgb=COLOURS[number]) if 0 < number < len(COLOURS) and number != 7 else BLACK
+            # It only has the first ones, again and again, and 7 is white there, which is black on paper that's pale.
+            return Colour(rgb=FIRST[number % 8]) if number % 8 != 7 else BLACK
 
         for number, line in path.lines:
             if len(line) > 1:
@@ -434,13 +442,12 @@ class _Converter:
                     edges = {}
                     for index in mine:
                         face = solid.faces[index]
-                        shown = solid.shown[index] if solid.shown else raw.SHOWN
-                        for side, (a, b) in enumerate(zip(face, [*face[1:], face[0]], strict=True)):
-                            # The first bit is the last side, as in a 3DS file.
-                            if a != b and (len(face) != 3 or shown & (4 >> side)):
+                        for a, b in zip(face, [*face[1:], face[0]], strict=True):
+                            if a != b:
                                 edges[min(a, b), max(a, b)] = [points[a][:2], points[b][:2]]
                     drawn.append(Lines(list(edges.values()), Pen(colour=colour)))
                 if not solid.flat:
+                    # The first bit is the last side, as in a 3DS file. The program shows all of them on the plan.
                     hidden = (
                         [[not shown & (4 >> side) for side in range(3)] for shown in (solid.shown[i] for i in mine)]
                         if solid.shown
