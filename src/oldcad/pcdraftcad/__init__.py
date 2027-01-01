@@ -5,7 +5,7 @@ from oldcad.pcdraftcad.convert import convert
 from oldcad.pcdraftcad.document import Document
 from oldcad.pcdraftcad.write import LIMITS, write
 
-NAME = "PC-Draft-CAD 3"
+NAME = "PC-Draft-CAD 3.06g"
 EXTENSIONS = (".dwg", ".lib", ".cav")
 DESCRIPTION = "PC-Draft-CAD drawing or library"
 PILLOW_NAME = "PCDRAFTCAD"

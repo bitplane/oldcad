@@ -23,6 +23,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
 | AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
+| PC-Draft-CAD 3.06g, DOS | `.dwg`, `.lib`, `.cav` | yes, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines | `.dwg` |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |

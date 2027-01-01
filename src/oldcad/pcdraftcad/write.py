@@ -18,10 +18,12 @@ from oldcad.simplify import DOT, Limits, at_real_size, simplify
 BIGGEST = 15000  # units that a new drawing is across or up, so that there's room around it
 MIDDLE = 16000  # where the middle of a new drawing goes
 LEAST_SCALE = 1e-8  # as a smaller one doesn't look like a scale
+WIDEST = 3000  # units for a line. Far wider ones keep the program busy for ever
 LARGEST_TEXT = 65.535
 LONGER = 1.02  # how much longer a text can be than it was
 WHOLE = 1e-4  # how far from a whole number of degrees something can be, as there's nothing smaller
 SCREEN = 4 / 3  # how much wider than high a view is
+SMALLEST = 48  # units that a view is high
 SEEN = 0.8  # how much of a view a new drawing takes up, as the program's panel covers some of the rest
 _STYLES = {dots: number for number, dots in tables.DASHES.items() if number}
 
@@ -165,10 +167,12 @@ class _Writer:
         left, bottom, right, top = self.box
         self.middle = (left + right) / 2, (bottom + top) / 2
         size = max(right - left, top - bottom)
-        scale = _nice_scale(size, self.new.unit) if size > 0 else raw.USUAL_SCALE
+        if not size > 0:
+            return raw.new_header()
+        scale = _nice_scale(size, self.new.unit)
         across, up = ((b - a) / scale / 2 for a, b in ((left, right), (bottom, top)))
         extents = MIDDLE - across, MIDDLE - up, MIDDLE + across, MIDDLE + up
-        high = max(40, 2 * up / SEEN, 2 * across / SEEN / SCREEN)
+        high = max(SMALLEST, 2 * up / SEEN, 2 * across / SEEN / SCREEN)
         wide = high * SCREEN
         # The panel is on the right.
         left, top = min(MIDDLE - across - wide * 0.05, raw.FURTHEST - wide), MIDDLE - high / 2
@@ -206,7 +210,11 @@ class _Writer:
             if elements:
                 self.loose(layers[number], elements)
         objects = [self.objects[number] for number in sorted(self.objects)]
-        return Document(self.header, list(layers.values()), objects)
+        # The program fills a layer that has nothing on it with things that aren't in the drawing.
+        filled = [layer for layer in layers.values() if layer.placements]
+        if any(layer.name.strip(b"\0") for layer in layers.values() if not layer.placements):
+            new.note("Layers with nothing on them were left out")
+        return Document(self.header, filled, objects)
 
     def kept(self, symbols, copies):
         """The objects that are as they were, and the ones that their patterns need."""
@@ -295,7 +303,11 @@ class _Writer:
         pen = shape.pen
         if pen.colour == PAPER:
             return []
-        style = _STYLES.get(pen.dots, 1), max(1, _whole(pen.width / self.header.scale))
+        width = max(1, round(min(WIDEST + 1, pen.width / self.header.scale)))
+        if width > WIDEST:
+            self.new.note("A line is narrower, as it was too wide for PC-Draft-CAD")
+            width = WIDEST
+        style = _STYLES.get(pen.dots, 1), width
         if isinstance(shape, Lines):
             return [part for points in shape.lines for part in self.line(Line(points, pen), grid, style)]
         if isinstance(shape, Line):
@@ -314,6 +326,13 @@ class _Writer:
             numbers = tuple(map(_whole, (x, y))), max(1, _whole(radius))
             (x, y), radius = numbers
             return [Element(raw.CIRCLE, (x, y, _whole(x + radius), y), style=style[0], width=style[1])]
+        least = 0 if grid is self.grid else -raw.FURTHEST
+        if not all(least <= value <= raw.FURTHEST for value in (x, y, x - radius, x + radius, y - radius, y + radius)):
+            # It's a small part of a circle that's too big.
+            self.new.note("A shallow arc became short lines")
+            points = curves.flatten(shape, grid.scale / 2)
+            pieces = [points[at : at + raw.MOST_POINTS] for at in range(0, len(points) - 1, raw.MOST_POINTS - 1)]
+            return [part for piece in pieces for part in self.line(Line(piece, pen), grid, style)]
         return self.arc(shape, (x, y), radius, style)
 
     def arc(self, shape, centre, radius, style):
@@ -329,7 +348,7 @@ class _Writer:
         points = [grid.at(point) for point in curves.flatten(shape, 0)]
         points = points[:1] + [b for a, b in itertools.pairwise(points) if a != b]
         if len(points) == 1:
-            points *= 2  # as it's still a dot
+            points.append((points[0][0] + 1, points[0][1]))  # as the program doesn't show a line without a length
         if len(points) == 2:
             return [Element(raw.LINE, (*points[0], *points[1]), style=style[0], width=style[1])]
         if len(points) == 5 and points[0] == points[-1] and _is_box(points):
@@ -389,7 +408,12 @@ def _nice_scale(size, unit):
 
 def _points(shape):
     if isinstance(shape, Text):
-        return [shape.position[:2]]
+        (x, y), angle = shape.position[:2], shape.angle
+        along = shape.length or letters.length_of(shape.text) * shape.height / letters.HEIGHT
+        ends = [(x, y), (x + along * math.cos(angle), y + along * math.sin(angle))]
+        return ends + [(a - shape.height * math.sin(angle), b + shape.height * math.cos(angle)) for a, b in ends]
+    if isinstance(shape, Arc) and not _full(shape):
+        return [point[:2] for point in curves.flatten(shape, shape.radius / 1000)]
     if isinstance(shape, (Arc, Ellipse)):
         (x, y), reach = shape.centre[:2], shape.radius if isinstance(shape, Arc) else max(shape.radii)
         return [(x - reach, y - reach), (x + reach, y + reach)]

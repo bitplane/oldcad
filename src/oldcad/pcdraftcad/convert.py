@@ -93,12 +93,12 @@ class _Converter:
 
     def beside(self):
         """Show the objects of a library in rows."""
-        symbols = [symbol for symbol in self.new.symbols if symbol.children]
+        symbols, scale = [symbol for symbol in self.new.symbols if symbol.children], self.scale
         corners = [raw.box_of(symbol.source.elements) for symbol in symbols]
         size = GAP * max((max(right - left, low - top) for left, top, right, low in corners), default=0) or 1
         across = math.ceil(math.sqrt(len(symbols)))
         for count, (symbol, (left, _, _, low)) in enumerate(zip(symbols, corners, strict=True)):
-            place = Place.at((count % across * size - left, low - count // across * size))
+            place = Place.at(((count % across * size - left) * scale, (low - count // across * size) * scale))
             shape = Reference(symbol.name, place, symbol.id, INK)
             self.new.objects.append(
                 drawing.Object(next(self.numbers), "object", shapes=[shape], name=symbol.name, worked_out=True)
