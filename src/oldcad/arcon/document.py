@@ -41,6 +41,9 @@ class Damaged(FormatError):
     pass
 
 
+LARGE, LARGEST = 4096, 1 << 17  # bytes, more than any stairs or dormer has, and any roof
+
+
 class Bytes:
     """Numbers at places in some bytes. Anything that isn't there, or that can't be a size, raises Damaged."""
 
@@ -84,6 +87,10 @@ class Bytes:
 
     def setting(self, place):
         return self._sizes("<d", place)[0]
+
+    def about(self, start, most):
+        """What starts at a place, when its size isn't known but can't be more than this."""
+        return self.part(start, min(most, max(0, len(self.data) - start)))
 
     def part(self, start, size=None):
         end = len(self.data) if size is None else start + size
@@ -319,7 +326,7 @@ def _records(section, extra=lambda record: 0):
         size = section.number(place)
         if size < 8:
             raise Damaged("A record is too short")
-        size += extra(section.part(place))
+        size += extra(section.about(place, LARGE))
         yield section.part(place, size)
         place += size
 
@@ -345,7 +352,7 @@ def _openings(section):
 
     mark = re.compile(rb"\x0c\0{7}[\2\3]\0\0\0", re.DOTALL)
     places = [found.start() for found in mark.finditer(data, place) if starts(found.start())]
-    for start, end in zip(places, [*places[1:], len(data)], strict=True):
+    for start, end in zip(places, [*places[1:], len(data)], strict=False):
         count += 1
         part = section.part(start, end - start)
         yield _door(part.part(12)) if part.byte(8) == DOOR else _window(part.part(40))
@@ -414,7 +421,7 @@ def _stairs(section):
     for place in _found(section, struct.pack("<I", 161)):
         if place + 28 > len(section):
             break
-        record = section.part(place)
+        record = section.about(place, LARGE)
         count = record.number(12)
         if not 3 <= count <= MOST_POINTS or record.number(16) != 12 + 4 * count or record.number(24) > 99:
             continue
@@ -437,16 +444,16 @@ def _roof(section, mark):
                 section.number(start + 8),
                 section.number(start + 44),
                 section.points(mark - 8 * count, count),
-                (section.part(mark)),
+                section.about(mark, LARGEST),
             )
-    return 0, -1, [], section.part(mark)
+    return 0, -1, [], section.about(mark, LARGEST)
 
 
 def _dormers(section):
     for place in _found(section, DORMER):
         if place < 160:
             continue
-        yield section.part(place - 160)
+        yield section.about(place - 160, LARGE)
 
 
 def _found(section, mark):

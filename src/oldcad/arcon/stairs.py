@@ -18,12 +18,21 @@ KINDS = {
     RAMP: "ramp",
 }
 MOST_STEPS = 500
-TREAD = 4  # how thick a step is
 # Where each setting is, from the end of the outline.
 PLACES = {
-    WOOD: {"start": 181, "height": 325, "width": 165, "steps": 381, "tread": 389},
-    L_LANDING: {"height": 325, "first": 333, "second": 341, "width": 165, "steps": 397, "more": 405, "tread": 413},
+    WOOD: {"start": 181, "thick": 397, "height": 325, "width": 165, "steps": 381, "tread": 389},
+    L_LANDING: {
+        "thick": 421,
+        "height": 325,
+        "first": 333,
+        "second": 341,
+        "width": 165,
+        "steps": 397,
+        "more": 405,
+        "tread": 413,
+    },
     U_LANDING: {
+        "thick": 421,
         "height": 325,
         "first": 333,
         "second": 341,
@@ -33,9 +42,9 @@ PLACES = {
         "tread": 413,
         "landing": 453,
     },
-    L_WINDING: {"height": 333, "first": 341, "second": 349, "width": 165, "steps": 405, "tread": 413},
-    CURVED: {"height": 333, "width": 165, "steps": 389, "tread": 397, "radius": 413, "angle": 421},
-    SPIRAL: {"height": 333, "angle": 341, "begin": 349, "width": 165, "steps": 413, "tread": 421},
+    L_WINDING: {"thick": 421, "height": 333, "first": 341, "second": 349, "width": 165, "steps": 405, "tread": 413},
+    CURVED: {"thick": 405, "height": 333, "width": 165, "steps": 389, "tread": 397, "radius": 413, "angle": 421},
+    SPIRAL: {"thick": 373, "height": 333, "angle": 341, "begin": 349, "width": 165, "steps": 413, "tread": 421},
     RAMP: {"thickness": 341, "covering": 349, "length": 357, "width": 165, "height": 437},
 }
 PLACES[CONCRETE] = {**PLACES[WOOD]}
@@ -82,7 +91,7 @@ def stairs(record):
     treads = []
     for index, outline in enumerate(outlines):
         top = start + rise * (index + 1)
-        low = top - TREAD if kind != CONCRETE else max(0, top - 2 * rise)
+        low = top - setting["thick"] if kind != CONCRETE else max(0, top - 2 * rise)
         treads.append((outline, level(low), level(top)))
     return Stairs(KINDS[kind], number, rise, setting["tread"], setting["height"], treads)
 

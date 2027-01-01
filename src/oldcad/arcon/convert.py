@@ -67,6 +67,7 @@ class _Floor:
     joints: dict = field(default_factory=dict)  # how many walls end at each place
     rooms: list = field(default_factory=list)  # the closed lines round them
     roofs: list = field(default_factory=list)
+    dormers: list = field(default_factory=list)  # the line along the front of each, and how thick its walls are
 
     @property
     def level(self):
@@ -324,7 +325,9 @@ class _Converter:
             trade = buildings.Room(name, outline[::-1])
             shapes = [Line([(*point, floor.level) for point in trade.outline], PEN, True)]
             if record.number(92) & WITH_AREA:
-                lines.append(f"{trade.area / 10000:.2f} m²")
+                # The program takes the corners to the nearest centimetre first.
+                whole = [tuple(math.floor(value + 0.5) for value in point) for point in outline]
+                lines.append(f"{abs(area(whole)) / 10000:.2f} m²")
         drawn = self.letters(label, lines)
         item = self.add(floor, "room", shapes or drawn, drawn if shapes else None, name=name, trade=trade)
         note = record.words(180 + record.number(12), record.number(16))
@@ -339,6 +342,7 @@ class _Converter:
             self.drawing.note("Some stairs are only a line, as their kind isn't known")
             self.add(floor, "stairs", [Line(outline_of(record), THIN)])
             return
+        self.drawing.note("Stairs have only their steps, as their rails and sides are worked out by the program")
         solid = Solid()
         up = (0, 0, floor.level)
         for outline, low, top in found.treads:
@@ -460,7 +464,8 @@ class _Converter:
             if is_inside(start, found.edge):
                 main = found
         found = roofs.dormer(record, main, floor.level)
-        front = Line(found.corners, PEN)
+        floor.dormers.append((found.corners, found.wall))
+        front = Line(found.plan or found.corners, PEN, len(found.plan) > 2)
         if not found.faces:
             self.drawing.note("Some dormers are only a line along their front, as their shape isn't known")
             self.add(floor, "dormer", [front], name=found.kind)
@@ -509,7 +514,13 @@ class _Converter:
         ends = [(place[0] + x * half * side, place[1] + y * half * side) for side in (-1, 1)]
         low = floor.level + hole.sill * 100
         frame = [(*point, z) for z, points in ((low, ends), (low + hole.height * 100, ends[::-1])) for point in points]
-        drawn = [Line(ends, PEN)]
+        wall = next((size for line, size in floor.dormers if _off(line, place) < size / 2 + ON_WALL), 0)
+        box = [
+            (a - y * wall * part, b + x * wall * part)
+            for part, points in ((-0.5, ends), (0.5, ends[::-1]))
+            for a, b in points
+        ]
+        drawn = [Line(box, PEN, True)] if wall else [Line(ends, PEN)]
         if hole.label:
             drawn += self.letters(hole.label, [f"SH {hole.sill * 100:.2f}"])
         self.add(floor, hole.kind, [Line(frame, PEN, True)], drawn, name=hole.library, source=hole)
@@ -694,6 +705,15 @@ def _scaled(wall):
         return None
     sides = [tuple(tuple(value * 100 for value in point) for point in pair) for pair in wall.sides]
     return raw.Wall(start, end, abs(wall.thickness) * 100, sides, wall.virtual)
+
+
+def _off(line, point):
+    """How far a place is from a line between two others."""
+    (a, b), (c, d) = line
+    long = math.dist(*line) or 1
+    across, up = (c - a) / long, (d - b) / long
+    along = min(long, max(0, (point[0] - a) * across + (point[1] - b) * up))
+    return math.dist(point, (a + across * along, b + up * along))
 
 
 def _ends(gap):

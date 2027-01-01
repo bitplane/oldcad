@@ -194,6 +194,7 @@ class Dormer:
     faces: list = field(default_factory=list)
     body: list = field(default_factory=list)  # the same without the overhang, for the walls
     under: tuple = ()  # the slope of the roof that it stands on
+    plan: list = field(default_factory=list)  # round its walls
 
 
 def dormer(record, main, level):
@@ -220,7 +221,34 @@ def dormer(record, main, level):
     for name, out, left, right in (("faces", front, *sides), ("body", 0, 0, 0)):
         box = _strip(start, along, way, width, out, left, right, main.edge)
         setattr(found, name, [part for part in _over(box, slopes, under) if part[0]])
+    if kind in (FLAT, PITCHED, HIPPED, BARREL):
+        found.plan = _round_walls(start, along, way, width, found.wall, slopes, under)
+    else:
+        found.plan = [start, end]
     return found
+
+
+def _round_walls(start, along, way, width, wall, slopes, under):
+    """The front and the two sides of a dormer, each of them going back to where the roofs meet."""
+
+    def at(across, deep):
+        return tuple(a + b * across + c * deep for a, b, c in zip(start, along, way, strict=True))
+
+    def back(across):
+        place, far = at(across, 0), []
+        for slope in slopes:
+            rise = (
+                height(under, at(across, 1))
+                - height(under, place)
+                - height(slope, at(across, 1))
+                + height(slope, place)
+            )
+            if rise > 1e-6:
+                far.append((height(slope, place) - height(under, place)) / rise)
+        return at(across, max(wall, min(far, default=wall)))
+
+    inner = width - wall
+    return [at(0, 0), at(width, 0), back(width), back(inner), at(inner, wall), at(wall, wall), back(wall), back(0)]
 
 
 def _over(outline, slopes, under):
