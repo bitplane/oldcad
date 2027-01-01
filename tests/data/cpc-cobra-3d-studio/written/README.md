@@ -11,3 +11,4 @@ then, and are 0 now. `tests/cobra/samples.py` has the drawings that they were ma
 | SOLIDS.OBJ | a box, a post with six sides and a cone with eight, with 30 faces in all |
 | HOUSE2.OBJ | `../fine/everything-house.OBJ` 1.25 higher up, with a path of two edges |
 | HOLES.OBJ | a washer as two rings of edges, and a five-sided face |
+| FULL.OBJ | 84 points and 83 edges, which is about as much as the program has the memory to draw. It opens 94 and 93 as well, and then stops with "Memory full" when it draws them |
