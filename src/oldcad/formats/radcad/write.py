@@ -5,11 +5,9 @@ bytes. A drawing from elsewhere is made as big as the screen.
 """
 
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.mcad.tables import FONT
 from oldcad.formats.radcad import document as raw
 from oldcad.formats.radcad.convert import BLACK, OTHER, PROGRAM, WHITE, convert, faces
 from oldcad.formats.radcad.document import Document, Record
@@ -19,6 +17,8 @@ from oldcad.model.solids import Mesh
 from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
+from oldcad.shared.fonts.mcad import FONT
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 SCREEN = 10, 27, 629, 445  # the left, top, right and bottom of where a new drawing goes, inside the program's frame
@@ -427,10 +427,4 @@ def _letters(shape):
 
 def _plain(text):
     letters = lettering.KNOWN[FONT].letters
-    return "".join(_nearest(letter, letters) for letter in text)
-
-
-def _nearest(letter, letters):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in letters or one.isspace()), "?")
+    return "".join(nearest(letter, letters) for letter in text)

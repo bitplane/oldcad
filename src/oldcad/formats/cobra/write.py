@@ -6,18 +6,18 @@ get rougher until they fit. If that isn't enough the faces go, as the edges alon
 
 import itertools
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.cobra import document as raw
 from oldcad.formats.cobra.convert import BLACK, PAPER, PROGRAM, convert
-from oldcad.formats.risccad.tables import FONT
 from oldcad.model.shapes import Area, Line, Lines, Marker, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, lettering
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import is_deep
+from oldcad.shared.fonts.risccad import FONT
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST = 99  # points, edges or faces
@@ -247,7 +247,7 @@ class _Writer:
 
     def letters(self, shape):
         known = lettering.KNOWN[FONT].letters
-        plain = "".join(_nearest(letter, known) for letter in shape.text)
+        plain = "".join(nearest(letter, known) for letter in shape.text)
         if not plain.strip() or not shape.height:
             return []
         self.new.note(f"A text became lines, as {PROGRAM} has no others")
@@ -259,9 +259,3 @@ class _Writer:
 def _rounded(place):
     """A point with the digits that BASIC keeps."""
     return tuple(float(raw.number_of(value)) for value in place)
-
-
-def _nearest(letter, known):
-    """The same letter if there's one, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in known or one.isspace()), "?")

@@ -12,10 +12,9 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.anim8or.convert import CAPITAL, DEFAULT, KINDS, PAPER, PROGRAM, SMOOTH, convert, fill_of, length_of
 from oldcad.formats.anim8or.document import Chunk, Document
-from oldcad.formats.deltacad import tables as arial
 from oldcad.model.shapes import Area, Bezier, Fill, Line, Lines, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, lettering, triangles
+from oldcad.shared import arial, curves, lettering, triangles
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 ROOM = 190, 130, 190  # of the program's units that there are in its front view when it opens a file, and as deep

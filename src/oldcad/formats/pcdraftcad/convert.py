@@ -3,7 +3,6 @@
 import itertools
 import math
 
-from oldcad.formats.gem.ink import INK, PALETTE
 from oldcad.formats.pcdraftcad import document as raw
 from oldcad.formats.pcdraftcad import letters, tables
 from oldcad.formats.pcdraftcad.curves import ROUND, double_line, smooth
@@ -11,6 +10,7 @@ from oldcad.formats.pcdraftcad.dimensions import dimension
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Conic, Ellipse, Fill, Line, Lines, Marker, Pen, Place, Reference
 from oldcad.shared import curves, geometry
+from oldcad.shared.black_and_white import INK, PALETTE
 
 PROGRAM = "PC-Draft-CAD"
 KINDS = {

@@ -1,5 +1,7 @@
 """AllyCAD's colours, line types and letters."""
 
+from oldcad.shared.typefaces import is_serif
+
 # The colours of its pens, from the program. The first is only there to count from, as pen 0 is the layer's.
 _PENS = (
     "ff0000ff0000808000ffff0000ff0000800000808000ffff0000ff000080800080ff00ffffffff808080000000c0c0c0"
@@ -69,41 +71,14 @@ LINE_TYPES = (
     (39, "ISO15", 39, 78, (31, 38, 69, 77, 78, 85, 86, 92, 93, 100)),
 )
 
-# The widths of the letters from space to ~ in Arial and Times, in thousandths of their size.
-_SANS = (
-    "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 "
-    "556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 "
-    "722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 "
-    "500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 "
-)
-_SERIF = (
-    "250 333 408 500 500 833 778 180 333 333 500 564 250 333 250 278 500 500 500 500 500 500 500 500 500 "
-    "500 278 278 564 564 564 444 921 722 667 667 722 611 556 722 722 333 389 722 611 889 722 722 556 722 "
-    "667 556 611 722 722 944 722 722 611 333 278 333 469 500 333 444 500 444 500 444 333 500 500 278 278 "
-    "500 278 778 500 500 500 500 333 389 278 500 500 722 500 500 444 480 200 480 541 "
-)
-SANS, SERIF = (tuple(map(int, widths.split())) for widths in (_SANS, _SERIF))
-SERIFS = "times", "roman", "georgia", "garamond", "palatino"  # in the names of fonts that are like Times
 EM = 1  # the size that a font is drawn at, for each unit of its height in the file
 CAPITALS = 0.688, 0.655  # how high they are, in Arial and in Times
 AVERAGE = 0.585  # the width of the letters that a width in the file is for
 
 
-def is_serif(font):
-    return any(name in font.lower() for name in SERIFS)
-
-
 def capital(font):
     """How high a capital is, for each unit of the height in the file."""
     return EM * CAPITALS[is_serif(font)]
-
-
-def length_of(text, font="Arial"):
-    """How long a text is, for each unit of its font's size."""
-    if "courier" in font.lower():
-        return 0.6 * len(text)
-    widths = SERIF if is_serif(font) else SANS
-    return sum(widths[ord(letter) - 32] if " " <= letter <= "~" else 556 for letter in text) / 1000
 
 
 def dashes_of(length, places):

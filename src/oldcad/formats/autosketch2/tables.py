@@ -1,10 +1,6 @@
 """What the numbers in an AutoSketch 2.0 file stand for, and what its letters look like."""
 
-import itertools
 import re
-
-from oldcad.formats.autosketch2 import letters
-from oldcad.shared import lettering
 
 LAYERS = 10
 BLACK = 7
@@ -87,35 +83,3 @@ def coded(text, underlined=False):
     text = re.sub("%%+", lambda match: "%%%" * len(match[0]), text)
     text = "".join(CODES.get(letter, letter if " " <= letter <= "~" else "?") for letter in text)
     return ("%%u" * underlined + text).encode("ascii")
-
-
-def _lettering(height, width, *codes):
-    """A font from the lines about its letters, where a later one can change some."""
-    shapes, steps = {}, {}
-    for line in itertools.chain(*(code.strip("\n").split("\n") for code in codes)):
-        step, _, code = line[1:].partition(" ")
-        shapes[line[0]], steps[line[0]] = lettering.strokes(code), int(step)
-    return lettering.Lettering(shapes, height, width, height, height / 5, height / 6, steps)
-
-
-STANDARD = "AutoSketch txt"
-# What the fonts are called here, by their names in a file. The last ones are signs for maps, sums and music.
-FONTS = {
-    "txt": STANDARD,
-    "monotxt": "AutoSketch monotxt",
-    "romans": "AutoSketch romans",
-    "romanc": "AutoSketch romanc",
-    "italicc": "AutoSketch italicc",
-    "scriptc": "AutoSketch scriptc",
-    "symap": "symap",
-    "symath": "symath",
-    "symusic": "symusic",
-}
-lettering.KNOWN[STANDARD] = _lettering(6, 4, letters.TXT)
-lettering.KNOWN[FONTS["monotxt"]] = _lettering(
-    6, 4, letters.TXT, "\n".join(f"{line[0]}6{line[2:]}" for line in letters.TXT.strip().split("\n")), letters.MONOTXT
-)
-lettering.KNOWN[FONTS["romans"]] = _lettering(21, 14, letters.ROMANS)
-lettering.KNOWN[FONTS["romanc"]] = _lettering(21, 16, letters.ROMANC)
-lettering.KNOWN[FONTS["italicc"]] = _lettering(21, 16, letters.ITALICC)
-lettering.KNOWN[FONTS["scriptc"]] = _lettering(21, 16, letters.SCRIPTC)

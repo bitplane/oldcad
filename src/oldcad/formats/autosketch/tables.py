@@ -3,10 +3,10 @@
 import math
 import re
 
-from oldcad.formats.allycad.tables import SERIFS, length_of
 from oldcad.formats.drafix.tables import MARKERS, UNITS
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Fill, Line, Mark, Pen, Place
+from oldcad.shared.typefaces import SERIFS, length_of
 
 INCH = drawing.UNITS["in"]
 WHITE = (255, 255, 255)

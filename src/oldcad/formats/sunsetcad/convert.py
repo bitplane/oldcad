@@ -4,11 +4,11 @@ import math
 from dataclasses import dataclass, replace
 from itertools import pairwise
 
-from oldcad.formats.cadvantage.tables import GREEK
 from oldcad.formats.sunsetcad import document as raw
 from oldcad.formats.sunsetcad import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Lines, Pen, Text
+from oldcad.shared.typefaces import GREEK
 
 PROGRAM = "SunsetCAD"
 KINDS = {raw.LINE: "line", raw.CIRCLE: "circle", raw.ARC: "arc", raw.TEXT: "text", raw.POINT: "point"}

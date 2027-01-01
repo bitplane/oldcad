@@ -3,12 +3,12 @@
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.ink import INK, PAPER
-from oldcad.formats.gem.tables import decode
 from oldcad.formats.zpcad import document as raw
 from oldcad.formats.zpcad.letters import FONTS
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Colour, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.shared.atari import decode
+from oldcad.shared.black_and_white import INK, PAPER
 
 PROGRAM = "ZPCAD"
 UNIT = "mm"  # that one is on paper, unless the drawing has another scale

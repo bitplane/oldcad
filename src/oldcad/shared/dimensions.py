@@ -3,7 +3,6 @@
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.formats.dxf import tables
 from oldcad.model.shapes import Arc, Fill, Line, Text
 from oldcad.shared import parts
 
@@ -29,6 +28,15 @@ USUAL = {
     ("angle", 4): ("corner", "first", "second", "line"),
     ("angle", 5): tuple(SIDES.values()),
 }
+# How far it is from the start of a letter to the start of the next, in heights of a capital,
+# for the font that a program without the right one is likely to use.
+NARROW, WIDE = "il!|.:;,'`ijI", "mwMW@%"
+LETTER = 0.8  # how wide a letter is, in heights
+
+
+def length_of(text):
+    """How long a text is, in heights of its capitals."""
+    return sum(0.5 if letter in NARROW else 1.2 if letter in WIDE else 1 for letter in text)
 
 
 @dataclass
@@ -248,6 +256,6 @@ def picture(measure, text, height, pen, middle=None):
     else:
         up = height / 2
     place = place[0] - up * math.sin(angle), place[1] + up * math.cos(angle)
-    length = tables.length_of(text) * height
-    found.append(Text(place, text, "", height, tables.LETTER * height, angle, align="centre", pen=pen, length=length))
+    length = length_of(text) * height
+    found.append(Text(place, text, "", height, LETTER * height, angle, align="centre", pen=pen, length=length))
     return found

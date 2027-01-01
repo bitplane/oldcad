@@ -7,12 +7,10 @@ screen, and is seen from above if it's flat.
 
 import itertools
 import math
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.autosketch2.tables import FONTS
 from oldcad.formats.northcad import document as raw
 from oldcad.formats.northcad import tables
 from oldcad.formats.northcad.convert import PROGRAM, convert, facing
@@ -20,7 +18,10 @@ from oldcad.formats.northcad.document import Document, Settings
 from oldcad.model.shapes import BY_LAYER, Area, Fill, Line, Marker, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, geometry, lettering
+from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, way_to_face
+from oldcad.shared.fonts.autosketch import FONTS
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_LINES = 3000
@@ -161,7 +162,7 @@ class _Writer:
         near = rgb and tables.nearest(rgb)
         if near and (near != self.new.paper or rgb == near):
             return near
-        return max(tables.COLOURS, key=lambda other: tables.apart(other, self.new.paper))
+        return max(tables.COLOURS, key=lambda other: distance(other, self.new.paper))
 
     def lines(self, shape):
         """The points along each line of a shape, and its colour."""
@@ -214,7 +215,7 @@ class _Writer:
         return [(edge, look.colour) for edge in edges] if look else []
 
     def text(self, shape):
-        plain = "".join(map(_nearest, shape.text.translate(ALIKE)))
+        plain = "".join(nearest(letter, _FONT.letters) for letter in shape.text.translate(ALIKE))
         if not plain.strip() or not shape.height:
             return []
         if plain != shape.text:
@@ -330,7 +331,7 @@ class _Writer:
             if free is None:
                 # Nothing that could be seen gets the colour of the paper.
                 others = [number for number in range(raw.COLOURS) if rgb == paper or palette[number] != paper]
-                free = min(others, key=lambda number: tables.apart(palette[number], rgb))
+                free = min(others, key=lambda number: distance(palette[number], rgb))
                 self.new.note(f"There are only {raw.COLOURS} colours, so some became the nearest of those")
             else:
                 palette[free] = rgb
@@ -390,9 +391,3 @@ def _angles(turn):
         up = (0, 0, level)
     rotation = math.degrees(math.atan2(right[1], right[0]))
     return round(rotation) % 360, round(math.degrees(math.atan2(towards[2], up[2]))) % 360
-
-
-def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")

@@ -3,11 +3,10 @@
 import itertools
 import math
 
-from oldcad.formats.deltacad import tables as arial
 from oldcad.model import drawing
 from oldcad.model.shapes import Bezier, Colour, Fill, Line, Lines, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves
+from oldcad.shared import arial, curves
 
 PROGRAM = "Anim8or"
 PAPER = (102, 102, 153)

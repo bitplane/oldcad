@@ -13,10 +13,11 @@ from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
 from oldcad.shared import curves, geometry, parts
+from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, is_deep, way_to_face
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
-FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `_apart`
+FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `distance`
 PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 MOST_BACKGROUNDS = 1000  # areas to look behind, so that a big drawing doesn't take for ever
 NO_UNIT = "The file doesn't say what unit its numbers are in"
@@ -329,7 +330,7 @@ class _Simplifier:
             return kinds.Colour(0, self.limits.palette[0])
         if rgb not in self.nearest:
             places = range(len(self.limits.palette))
-            self.nearest[rgb] = min(places, key=lambda place: _apart(self.limits.palette[place], rgb))
+            self.nearest[rgb] = min(places, key=lambda place: distance(self.limits.palette[place], rgb))
         number = self.nearest[rgb]
         if colour.number in range(len(self.limits.palette)) and self.limits.palette[colour.number] == rgb:
             number = colour.number
@@ -339,7 +340,7 @@ class _Simplifier:
             if rgb != self.old.paper:
                 return self.clearest()
             # Not every palette has the paper's own colour.
-            number = min(range(len(self.limits.palette)), key=lambda place: _apart(self.limits.palette[place], paper))
+            number = min(range(len(self.limits.palette)), key=lambda place: distance(self.limits.palette[place], paper))
             return kinds.Colour(number, self.limits.palette[number])
         if self.limits.palette[number] != rgb:
             self.note("A colour became the nearest one there is")
@@ -349,8 +350,8 @@ class _Simplifier:
         """The nearest colour that there is, unless that hides a line that could be seen."""
         near, rgb = self.colour(colour), self.old.rgb(colour)
         paper = self.limits.paper or self.old.paper
-        hidden = self.limits.palette and near.rgb and _apart(near.rgb, paper) <= FAINT
-        if hidden and rgb and _apart(rgb, self.old.paper) > FAINT:
+        hidden = self.limits.palette and near.rgb and distance(near.rgb, paper) <= FAINT
+        if hidden and rgb and distance(rgb, self.old.paper) > FAINT:
             return self.clearest()
         return near
 
@@ -358,7 +359,7 @@ class _Simplifier:
         """The colour that shows up best on the paper."""
         palette = self.limits.palette or ((0, 0, 0), (255, 255, 255))
         paper = self.limits.paper or self.old.paper
-        number = max(range(len(palette)), key=lambda place: _apart(palette[place], paper))
+        number = max(range(len(palette)), key=lambda place: distance(palette[place], paper))
         return kinds.Colour(number, palette[number])
 
     def layer_for(self, layer, colour):
@@ -1099,11 +1100,6 @@ def _ring(edge, tolerance, is_open):
 def _came_apart(item, picture):
     """Whether these shapes are in place of a dimension."""
     return picture is not item.shapes and any(isinstance(shape, kinds.Dimension) for shape in item.shapes)
-
-
-def _apart(one, other):
-    """How different two colours look, roughly."""
-    return sum(share * (a - b) ** 2 for share, a, b in zip((3, 6, 1), one, other, strict=True))
 
 
 def _with_gaps(line):

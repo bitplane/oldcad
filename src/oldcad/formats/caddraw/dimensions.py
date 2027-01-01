@@ -7,8 +7,9 @@ import math
 from dataclasses import replace
 
 from oldcad.formats.caddraw import document as raw
-from oldcad.formats.caddraw import letters, tables
+from oldcad.formats.caddraw import tables
 from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Pen, Text
+from oldcad.shared.fonts import caddraw as letters
 
 RADIUS_SIGN, DIAMETER_SIGN = "R", "Ø"  # that the program puts before the number
 

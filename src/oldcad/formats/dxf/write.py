@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from oldcad.errors import FormatError
-from oldcad.formats.dxf import dimensions, tables, triangles
+from oldcad.formats.dxf import tables
 from oldcad.formats.dxf import text as lettering
 from oldcad.formats.dxf.convert import convert
 from oldcad.formats.dxf.document import Document
@@ -32,7 +32,8 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, dimensions, geometry, triangles
+from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.hiding import normal_of
 from oldcad.shared.simplify import DOT, FAINT, Limits, simplify
@@ -48,7 +49,7 @@ MODEL, PAPER = "*Model_Space", "*Paper_Space"
 
 
 def _length(text):
-    return tables.length_of(text) / tables.LETTER
+    return dimensions.length_of(text) / dimensions.LETTER
 
 
 def _bends(shape):
@@ -326,7 +327,7 @@ class _Writer:
         rgb = tuple(rgb)
         if self.new.palette is colours and number is not None and 0 < number < 256:
             return number
-        black, white = _apart(self.paper, (0, 0, 0)), _apart(self.paper, (255, 255, 255))
+        black, white = distance(self.paper, (0, 0, 0)), distance(self.paper, (255, 255, 255))
         if rgb in ((0, 0, 0), (255, 255, 255)):
             if (rgb == (0, 0, 0)) == (black > white):
                 return tables.WHITE
@@ -334,7 +335,7 @@ class _Writer:
             if min(black, white) > FAINT and not self.uses((255 - rgb[0],) * 3):
                 return tables.WHITE
             return 250 if rgb == (0, 0, 0) else 255
-        return min((n for n in range(1, 256) if n != tables.WHITE), key=lambda n: _apart(colours[n], rgb))
+        return min((n for n in range(1, 256) if n != tables.WHITE), key=lambda n: distance(colours[n], rgb))
 
     def style(self, dashes):
         """The name of the style with some dashes."""
@@ -583,11 +584,11 @@ class _Writer:
         if not text.strip() or shape.height <= 0:
             return []
         across = {"left": 0, "centre": 1, "right": 2}[shape.align]
-        length = tables.length_of(shape.text) * shape.width / tables.LETTER
+        length = dimensions.length_of(shape.text) * shape.width / dimensions.LETTER
         away = -length * across / 2
         x, y = shape.position[:2]
         start = x + away * math.cos(shape.angle), y + away * math.sin(shape.angle), *shape.position[2:]
-        wide = shape.width / tables.LETTER / shape.height
+        wide = shape.width / dimensions.LETTER / shape.height
         slant = math.degrees(shape.slant)
         self.point(10, (start[0] + length * math.cos(shape.angle), start[1] + length * math.sin(shape.angle)))
         tags = [
@@ -1068,10 +1069,6 @@ class _Writer:
         found += [(3, "ACAD_GROUP"), (350, group)]
         found += [(0, "DICTIONARY"), (5, group), (330, root), (100, "AcDbDictionary"), (281, 1)]
         return [*found, (0, "ENDSEC")]
-
-
-def _apart(one, other):
-    return sum(share * (a - b) ** 2 for share, a, b in zip((3, 6, 1), one, other, strict=True))
 
 
 def _is_convex(points):

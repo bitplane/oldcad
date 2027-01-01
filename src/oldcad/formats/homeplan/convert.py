@@ -4,7 +4,6 @@ import itertools
 import math
 from dataclasses import dataclass, field, replace
 
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.homeplan import document as raw
 from oldcad.formats.homeplan import figures, labels, tables
 from oldcad.model import drawing
@@ -26,6 +25,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.curves import moved
 
 PROGRAM = "Home Plan Pro"

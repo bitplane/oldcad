@@ -9,7 +9,6 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.deltacad.tables import width as width_of  # of the letters of Arial
 from oldcad.formats.dxf.tables import FIRST
 from oldcad.formats.floorplan3d import document as raw
 from oldcad.formats.floorplan3d import template
@@ -18,6 +17,7 @@ from oldcad.formats.floorplan3d.document import Document, Reader
 from oldcad.model.shapes import Area, Fill, Line, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import triangles
+from oldcad.shared.arial import width as width_of  # of the letters of Arial
 from oldcad.shared.facing import has_depth
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 

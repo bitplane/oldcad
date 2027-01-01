@@ -15,6 +15,7 @@ from oldcad.formats.autosketch2.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Fill, Line, Marker, Pen, Text
 from oldcad.shared import lettering
+from oldcad.shared.fonts import autosketch
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "autosketch-acorn"
@@ -335,7 +336,7 @@ def test_the_letters_are_the_programs():
             if record.kind != raw.TEXT or record.floats(66, 1)[0]:
                 continue
             text, _ = tables.plain(record.data[raw.LETTERS : -raw.CHECK].decode("latin-1"))
-            font = lettering.KNOWN[tables.FONTS[record.string(86, 13).lower()]]
+            font = lettering.KNOWN[autosketch.FONTS[record.string(86, 13).lower()]]
             if not text.isascii():
                 continue
             height, _, factor = record.floats(54, 3)

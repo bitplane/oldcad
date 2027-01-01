@@ -12,12 +12,13 @@ from oldcad.formats.gem import tables
 from oldcad.formats.gem.document import EFFECTS, LINE_TYPE, NO_LINE, Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
+from oldcad.shared import atari
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "easy-draw-atari"
 FINE = OURS / "fine"
 EVERY = sorted(OURS.rglob("*.GEM"))
-BLACK, WHITE = Colour(1, tables.BLACK), Colour(0, tables.WHITE)
+BLACK, WHITE = Colour(1, atari.BLACK), Colour(0, atari.WHITE)
 near = pytest.approx
 # These write the same figures in another way: no round ends on thin lines, or no settings that change nothing,
 # or an open line of two points, or one with all its points in the same place.
@@ -105,8 +106,8 @@ def test_what_easy_draw_saved_again():
     drawing = oldcad.read(FINE / "SHAPES.GEM")
     first = drawing.objects[0].shapes[0]
     assert min(first.boundaries[0]) == near((0.3, 9.2), abs=2e-3)
-    assert first.fill.dots == tables.DOTS[2, 3]
-    assert drawing.objects[2].shapes[0].fill.colour.rgb == tables.BLACK
+    assert first.fill.dots == atari.DOTS[2, 3]
+    assert drawing.objects[2].shapes[0].fill.colour.rgb == atari.BLACK
     groups = [item for item in drawing.objects if item.children]
     assert [len(item.children) for item in groups] == [3, 2]
 
@@ -120,7 +121,7 @@ def test_texts():
     document, notes = written(drawing)
     assert any("letters" in note for note in notes)
     assert [record.values[0] for record in document.records if record.call == 107] == [12, 24, 7]
-    assert next(r.values for r in document.records[20:] if r.call == EFFECTS) == (tables.UNDERLINED,)
+    assert next(r.values for r in document.records[20:] if r.call == EFFECTS) == (atari.UNDERLINED,)
 
 
 def test_pages():

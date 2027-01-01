@@ -8,16 +8,16 @@ import itertools
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.formats.gem.ink import PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.formats.gem.tables import encode
 from oldcad.formats.stcad import document as raw
 from oldcad.formats.stcad.convert import BASE, convert
 from oldcad.formats.stcad.document import Document, Record
-from oldcad.formats.studentcad.letters import TALL
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Marker, Text
 from oldcad.shared import curves, geometry, parts
+from oldcad.shared.atari import encode
+from oldcad.shared.black_and_white import PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.extent import around, millimetre
+from oldcad.shared.fonts.atari import TALL
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 SCREEN = 0, 16, 639, 399  # the left, top, right and bottom dot that a drawing can have, under the line for commands

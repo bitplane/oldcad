@@ -4,16 +4,16 @@ They're all seen from the front, with y going up.
 """
 
 import math
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.autosketch2.tables import FONTS
 from oldcad.model.shapes import Area, Fill, Line, Marker, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.facing import has_depth, way_to_face
+from oldcad.shared.fonts.autosketch import FONTS
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 UPRIGHT = Place(y=(0, 0, -1), z=(0, 1, 0))  # for a model that has z going up
@@ -204,7 +204,7 @@ class _Maker:
         return [(edge, look.colour, False) for edge in edges]
 
     def text(self, shape):
-        plain = "".join(map(_nearest, shape.text.translate(ALIKE)))
+        plain = "".join(nearest(letter, _FONT.letters) for letter in shape.text.translate(ALIKE))
         if not plain.strip() or not shape.height:
             return []
         if self.without_text:
@@ -321,9 +321,3 @@ def _size(points):
     """The longest way across some points."""
     points = [point for point in points if all(map(math.isfinite, point))]
     return max((max(values) - min(values) for values in zip(*points, strict=True)), default=0)
-
-
-def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")

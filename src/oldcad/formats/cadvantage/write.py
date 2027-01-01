@@ -15,6 +15,7 @@ from oldcad.formats.cadvantage.convert import KINDS, PROGRAM, along, convert, sc
 from oldcad.formats.cadvantage.document import Document, Element, Font, Header
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Line, Lines, Marker, Text
+from oldcad.shared import typefaces
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
@@ -54,8 +55,8 @@ LIMITS = Limits(
     hides_layers=False,
     text=LETTERS,
     letters="cp1252",
-    length_of=lambda text: tables.ARIAL.width(text) / tables.ARIAL.letter,
-    slants=(0, tables.SLANT),
+    length_of=lambda text: typefaces.ARIAL.width(text) / typefaces.ARIAL.letter,
+    slants=(0, typefaces.SLANT),
     underlines=True,
     bold=True,
     wide_pens=True,
@@ -235,7 +236,7 @@ class _Writer:
         if not shape.text.strip() or not shape.height:
             return []
         font = self.font(shape)
-        face, bold = tables.face_of(font.face, font.looks[-1]), font.weight >= tables.BOLD
+        face, bold = typefaces.face_of(font.face, font.looks[-1]), font.weight >= tables.BOLD
         size = shape.height / face.capital
         usual = face.width(shape.text, bold) * size
         if shape.length and usual > shape.length * WIDER:

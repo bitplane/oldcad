@@ -5,14 +5,14 @@ from dataclasses import replace
 
 from oldcad.formats.cadprofessional import document as raw
 from oldcad.formats.cadprofessional import patterns
-from oldcad.formats.gem.ends import ARROW, FLAT, ROUND, with_ends
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER
-from oldcad.formats.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED, decode
-from oldcad.formats.multicad.letters import edges
-from oldcad.formats.studentcad import letters
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Text
 from oldcad.shared import parts
+from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED, decode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER
+from oldcad.shared.ends import ARROW, FLAT, ROUND, with_ends
+from oldcad.shared.fonts import atari as letters
+from oldcad.shared.lettering import edges
 
 PROGRAM = "CAD project"
 SHEET = 1  # the number of the one view

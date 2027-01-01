@@ -27,15 +27,15 @@ from oldcad.formats.cadprofessional.convert import (
     sheet_size,
 )
 from oldcad.formats.cadprofessional.document import Document, Header, Record, checksum
-from oldcad.formats.gem.ends import arrow_size
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.formats.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, encode
-from oldcad.formats.studentcad import letters
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
 from oldcad.shared import curves, geometry, parts
+from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, encode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.copies import copies_as_groups
+from oldcad.shared.ends import arrow_size
 from oldcad.shared.extent import around
+from oldcad.shared.fonts import atari as letters
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_POINTS = 250  # in a new line or area. The program breaks down somewhere between 300 and 600

@@ -4,13 +4,13 @@ import itertools
 import math
 import struct
 
-from oldcad.formats.gem.ends import with_ends
-from oldcad.formats.gem.tables import decode
 from oldcad.formats.multicad import document as raw
 from oldcad.formats.multicad import letters, tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Ellipse, Line, Pen
 from oldcad.shared import parts
+from oldcad.shared.atari import decode, weight_of
+from oldcad.shared.ends import with_ends
 from oldcad.shared.extent import millimetre
 
 PROGRAM = "MultiCAD"
@@ -43,11 +43,6 @@ def unit_of(header):
         if math.isclose(size, drawing.UNITS[unit], rel_tol=1e-3):
             return unit, 1
     return "in", header.inches
-
-
-def weight_of(width):
-    """How many dots across a line is. The Atari only has odd ones."""
-    return max(1, width - 1 + width % 2)
 
 
 class _Converter:

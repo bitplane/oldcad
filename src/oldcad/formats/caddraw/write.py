@@ -12,10 +12,9 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.caddraw import document as raw
-from oldcad.formats.caddraw import letters, tables
+from oldcad.formats.caddraw import tables
 from oldcad.formats.caddraw.convert import KINDS, PROGRAM, convert
 from oldcad.formats.caddraw.document import Document, Record, Symbol
-from oldcad.formats.dxf import dimensions as measures
 from oldcad.formats.malzkassner.convert import spline
 from oldcad.model import drawing
 from oldcad.model.shapes import (
@@ -36,6 +35,8 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves, geometry, lettering, parts
+from oldcad.shared import dimensions as measures
+from oldcad.shared.fonts import caddraw as letters
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e6  # millimetres on the paper

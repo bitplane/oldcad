@@ -2,12 +2,12 @@
 
 import math
 
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER
-from oldcad.formats.multicad.letters import edges
 from oldcad.formats.stcad import document as raw
-from oldcad.formats.studentcad.letters import TALL
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER
+from oldcad.shared.fonts.atari import TALL
+from oldcad.shared.lettering import edges
 
 PROGRAM = "ST CAD"
 BASE = 3  # dots from the place of a text up to the row that its letters stand on

@@ -46,7 +46,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, parts
+from oldcad.shared import arial, curves, parts
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -104,11 +104,11 @@ LIMITS = Limits(
     layer_name=15,
     text=MOST_LETTERS,
     letters="cp1252",
-    length_of=lambda text: tables.width(text) / tables.LETTER,
+    length_of=lambda text: arial.width(text) / arial.LETTER,
     line_spacing=True,
     points=MOST_CORNERS,
     degree=3,
-    slants=(0, tables.SLANT),
+    slants=(0, arial.SLANT),
     bold=True,
     wide_pens=True,
     even=True,
@@ -658,9 +658,9 @@ class _Writer:
             return []
         bold = shape.bold
         number, known = self.font(shape.font, shape.slant, bold)
-        size = shape.height / tables.CAPITAL
-        usual, longest = max((tables.width(line, bold) * size, len(line)) for line in lines)
-        gap = shape.letter_spacing * size * tables.LETTER if known else 0
+        size = shape.height / arial.CAPITAL
+        usual, longest = max((arial.width(line, bold) * size, len(line)) for line in lines)
+        gap = shape.letter_spacing * size * arial.LETTER if known else 0
         wide = usual + gap * max(0, longest - 1)
         if shape.length and (known or longest < 2):
             wide = shape.length
@@ -681,7 +681,7 @@ class _Writer:
                         shape.position[0] + down * math.sin(shape.angle),
                         shape.position[1] - down * math.cos(shape.angle),
                     )
-                    long = tables.width(line, bold) * size + gap * max(0, len(line) - 1)
+                    long = arial.width(line, bold) * size + gap * max(0, len(line) - 1)
                     made += self.text(replace(shape, text=line, position=(x, y), length=long), layer)
                 return made
         step = measures(self.fonts[number])[2] * size
@@ -730,7 +730,7 @@ class _Writer:
         number, _ = self.font(style.font, style.font.endswith("Italic"), style.bold)
         text, wide = style.text, style.width
         if shape.text != labels.plain(text):
-            text, wide = shape.text, tables.width(shape.text, style.bold) * style.size
+            text, wide = shape.text, arial.width(shape.text, style.bold) * style.size
         letters = text.encode("cp1252", "replace") + b"\0"
         places = [value for place in self.places(points) for value in place]
         points = max(1, round(style.size / self.inch * tables.POINT * 1000))

@@ -4,12 +4,12 @@ import itertools
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.floorplanplus import document as raw
 from oldcad.formats.floorplanplus import labels, tables
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.curves import moved
 
 PROGRAM = "FloorPlan Plus"

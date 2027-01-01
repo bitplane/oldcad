@@ -7,6 +7,7 @@ from oldcad.formats.cadvantage import document as raw
 from oldcad.formats.cadvantage import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Colour, Line, Lines, Pen, Text
+from oldcad.shared import typefaces
 
 PROGRAM = "CAD Vantage"
 KINDS = {raw.LINE: "line", raw.ARC: "arc", raw.CIRCLE: "circle", raw.POINT: "point", raw.TEXT: "text"}
@@ -109,7 +110,7 @@ class _Converter:
             self.new.note("A text has a font that isn't in the file")
         name = font.face if font else tables.SYSTEM
         bold = bool(font) and font.weight >= tables.BOLD
-        face = tables.face_of(name, font.looks[-1] if font else 0)
+        face = typefaces.face_of(name, font.looks[-1] if font else 0)
         size = height * self.scale
         if name.lower() in tables.IN_DOTS:
             # Windows can't turn them, and some have only one size.
@@ -126,7 +127,7 @@ class _Converter:
             face.capital * size,
             face.letter * size,
             angle,
-            tables.SLANT if font and font.italic else 0,
+            typefaces.SLANT if font and font.italic else 0,
             ALIGNS.get(align & raw.CENTRE, "left"),
             proportional=not face.fixed,
             underlined=bool(font and font.underlined),
@@ -137,12 +138,12 @@ class _Converter:
         item.shapes = [shape]
         if font and font.struck:
             start = {"left": 0, "centre": -0.5, "right": -1}[shape.align] * shape.length
-            up = tables.STRUCK * shape.height
+            up = typefaces.STRUCK * shape.height
             ends = [along(shape.position, angle, across, up) for across in (start, start + shape.length)]
             item.shapes.append(Line(ends, shape.pen))
         if name.lower() == "symbol":
             item.drawn, item.worked_out = (
-                [replace(shape, text="".join(tables.GREEK.get(one, one) for one in text))],
+                [replace(shape, text="".join(typefaces.GREEK.get(one, one) for one in text))],
                 True,
             )
         elif name.lower() in tables.IN_LINES and (quarters := round_up((angle + turned) / (math.pi / 2)) % 4):

@@ -7,7 +7,6 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
-from oldcad.formats.turbocad.hatching import Family, strokes
 from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object
 from oldcad.model.shapes import (
     Arc,
@@ -27,6 +26,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.model.solids import Mesh
 from oldcad.shared import geometry
+from oldcad.shared.hatching import Family, strokes
 from oldcad.shared.parts import LETTER
 
 CLOSE = 1e-6  # of the file's units, which are eight to one of the drawing's or so

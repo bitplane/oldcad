@@ -4,6 +4,8 @@ They come from a plot of all of them. The program draws each in one go, which le
 `!`, `"`, `:`, `;` and `=` are in two parts, and those that it doesn't have at all are made to match.
 """
 
+from oldcad.shared.lettering import KNOWN, Lettering, strokes
+
 LETTERS = r"""
 ! 2,8 2,2/2,1 2,0
 " 1.5,8 1.5,6/2.5,8 2.5,6
@@ -106,3 +108,15 @@ z 0,4 4,4 0,0 4,0
 Ø 1,8 0,7 0,1 1,0 3,0 4,1 4,7 3,8 1,8/0,0 4,8
 ø 1,4 0,3 0,1 1,0 3,0 4,1 4,3 3,4 1,4/0,0 4,4
 """
+
+FONT = "mCAD"
+HEIGHT, WIDTH, STEP = 8, 4, 6.25  # of a capital, and from one letter to the next
+UNDER = 2  # that a line under a text is below it
+
+
+def _letters():
+    rows = (row.split(" ", 1) for row in LETTERS.split("\n") if row)
+    return {letter: strokes(code) for letter, code in rows}
+
+
+KNOWN[FONT] = Lettering(_letters(), HEIGHT, WIDTH, STEP, UNDER, 0)

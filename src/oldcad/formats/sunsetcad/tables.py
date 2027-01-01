@@ -1,6 +1,7 @@
 """What's the same in every SunsetCAD drawing, and isn't in the file: colours, line styles, papers and letters."""
 
-from oldcad.formats.cadvantage.tables import DASHES, SLANT, STRUCK, Face, face_of
+from oldcad.formats.cadvantage.tables import DASHES
+from oldcad.shared.typefaces import SLANT, STRUCK, Face, face_of
 
 __all__ = ["DASHES", "PALETTE", "PAPERS", "SLANT", "STRUCK", "Face", "face_of", "letters_of"]
 

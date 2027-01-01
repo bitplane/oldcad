@@ -5,8 +5,9 @@ import struct
 
 from oldcad.errors import FormatError
 from oldcad.formats.autosketch2 import tables
-from oldcad.formats.dxf.dimensions import ANGULAR, Measure
 from oldcad.shared import lettering
+from oldcad.shared.dimensions import ANGULAR, Measure
+from oldcad.shared.fonts import autosketch
 
 # All in heights of the text.
 ARROW, HALF_ARROW = 0.8, 2 / 15  # how long an arrow is, and half of how wide
@@ -21,7 +22,7 @@ SIZE = 354 - 4  # of the record without its check value
 
 def length_of(text, font, height):
     """How long a text is from the first line in it to the last."""
-    known = lettering.KNOWN.get(tables.FONTS.get(font.lower(), font))
+    known = lettering.KNOWN.get(autosketch.FONTS.get(font.lower(), font))
     if not known:
         return len(text) * tables.LETTER * height
     reach = known.reach(text) or [0]

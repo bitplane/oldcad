@@ -8,7 +8,7 @@ import functools
 import math
 from dataclasses import dataclass
 
-from oldcad.formats.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED
+from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED
 
 _SMALL = """
 000000000000 303030300030 d8d890000000 50f850f85000 78a07028f020 c8d020589800 60d060e8d068 303060000000

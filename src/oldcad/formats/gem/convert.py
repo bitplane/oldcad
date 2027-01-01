@@ -13,7 +13,7 @@ from oldcad.formats.gem import document as raw
 from oldcad.formats.gem import tables
 from oldcad.model.drawing import DEEPEST, UNITS, Drawing, Object, Sheet, View
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Outline, Pen, Place, Reference, Text
-from oldcad.shared import curves, parts
+from oldcad.shared import atari, curves, parts
 
 PAGE = 1  # the number of the one view
 REPLACE, SEE_THROUGH = 1, 2  # writing modes
@@ -55,7 +55,7 @@ class _Converter:
         self.numbers = itertools.count(1)
         self.settings = {}  # the last record that set each thing
         self.sized = raw.POINTS  # which of the two ways to say how big letters are came last
-        self.palette = list(tables.PENS)
+        self.palette = list(atari.PENS)
         self.shapes = []  # of the figure that's being put together
         self.ends = {}  # what's on the ends of its lines, by the numbers of the shapes
         self.last = None  # the edge that was filled or drawn last
@@ -67,7 +67,7 @@ class _Converter:
         extras = {record.extra for record in document.records}
         self.ours = bool(extras & {raw.KIND, raw.PAGE})
         program = "Easy-Draw" if self.ours else "GEM metafile"
-        self.new = Drawing(program, [], paper=tables.WHITE, problem=document.problem, source=document)
+        self.new = Drawing(program, [], paper=atari.WHITE, problem=document.problem, source=document)
         self.page("in" if raw.INCHES in extras else "mm")
         self.objects = self.new.objects
         self.depth = {}  # how many groups are inside each group
@@ -97,7 +97,7 @@ class _Converter:
             return
         self.start, self.size = (0, 0), (1, 1 if header[3] == raw.AWAY_FROM_BOTTOM else -1)
         # Nobody knows how big it is, so a pixel is one of its units.
-        self.millimetre = 1 / tables.PIXEL
+        self.millimetre = 1 / atari.PIXEL
 
     def read(self, records):
         """Go through the calls. What's outside of a figure becomes an object of its own."""
@@ -182,13 +182,13 @@ class _Converter:
         number, *levels = record.values[:4]
         if not 0 <= number < 256:
             return
-        self.palette += [tables.BLACK] * (number + 1 - len(self.palette))
+        self.palette += [atari.BLACK] * (number + 1 - len(self.palette))
         red, green, blue = (round(min(max(level, 0), 1000) * 255 / 1000) for level in levels)
         self.palette[number] = red, green, blue
 
     def colour(self, number):
         """Any number that there isn't a colour for is black."""
-        return Colour(number, self.palette[number] if 0 <= number < len(self.palette) else tables.BLACK)
+        return Colour(number, self.palette[number] if 0 <= number < len(self.palette) else atari.BLACK)
 
     def width(self):
         """How wide lines are in the drawing, or 0 if they're as thin as they can be."""
@@ -199,23 +199,23 @@ class _Converter:
     def pen(self):
         width, colour = self.width(), self.colour(self.value(raw.LINE_COLOUR))
         kind = self.value(raw.LINE_TYPE)
-        mask = self.value(raw.USER_LINE, -1) if kind == tables.OWN_LINE else tables.LINES.get(kind, 0xFFFF)
+        mask = self.value(raw.USER_LINE, -1) if kind == atari.OWN_LINE else atari.LINES.get(kind, 0xFFFF)
         # Wide lines never have gaps.
-        dashes = () if width > tables.PIXEL * self.millimetre else tables.dashes(mask)
+        dashes = () if width > atari.PIXEL * self.millimetre else atari.dashes(mask)
         dashes = tuple(length * self.millimetre for length in dashes)
         return Pen(width=width, dashes=dashes, colour=colour)
 
     def fill(self):
         """What areas are filled with, or None if it's nothing."""
-        mode, interior = self.value(raw.MODE), self.value(raw.INTERIOR, tables.HOLLOW)
+        mode, interior = self.value(raw.MODE), self.value(raw.INTERIOR, atari.HOLLOW)
         if mode not in (REPLACE, SEE_THROUGH):
             self.new.note("Something is drawn as if it only covers what's behind it, and the program mixed them")
         back = self.colour(0) if mode == REPLACE else None
-        if interior == tables.HOLLOW:
+        if interior == atari.HOLLOW:
             return back and Fill(back)
         own = self.settings.get(raw.USER_PATTERN)
         own = own.values[:16] if own else None
-        return tables.fill(interior, self.value(raw.STYLE), self.colour(self.value(raw.AREA_COLOUR)), back, own)
+        return atari.fill(interior, self.value(raw.STYLE), self.colour(self.value(raw.AREA_COLOUR)), back, own)
 
     # Places.
 
@@ -242,7 +242,7 @@ class _Converter:
         joined = self.last == key and isinstance(self.shapes[-1], Area) and not self.shapes[-1].pen
         self.last = key
         closed = not isinstance(stroke, (Line, Arc, Ellipse, Outline)) or _is_closed(stroke)
-        wide = self.width() > tables.PIXEL * self.millimetre
+        wide = self.width() > atari.PIXEL * self.millimetre
         special = not closed and (ARROW in ends or wide and ROUND in ends)
         if joined and not special:
             area = self.shapes[-1]
@@ -355,7 +355,7 @@ class _Converter:
         kind = self.value(raw.MARKER_TYPE)
         height = self.settings.get(raw.MARKER_HEIGHT)
         height = height.points[0][1] * abs(self.size[1]) if height and height.points else 0
-        half = max(height, 2 * LEAST_ARROW * tables.PIXEL * self.millimetre) / 2
+        half = max(height, 2 * LEAST_ARROW * atari.PIXEL * self.millimetre) / 2
         pen = Pen(colour=self.colour(self.value(raw.MARKER_COLOUR)))
         self.kind = "marker"
         for point in record.points:
@@ -364,11 +364,11 @@ class _Converter:
             self.shapes.append(Lines(lines, pen))
 
     def text(self, record):
-        self.letters(record.points[0], tables.decode(record.values), 0)
+        self.letters(record.points[0], atari.decode(record.values), 0)
 
     def spaced(self, record):
         """Text that's made as long as it says, with room between the letters."""
-        self.letters(record.points[0], tables.decode(record.values[2:]), abs(record.points[1][0] * self.size[0]))
+        self.letters(record.points[0], atari.decode(record.values[2:]), abs(record.points[1][0] * self.size[0]))
 
     def letters(self, point, text, length):
         self.kind = "text"
@@ -400,12 +400,12 @@ class _Converter:
                 capital,
                 width,
                 angle,
-                tables.SLANT if look & tables.ITALIC else 0,
+                tables.SLANT if look & atari.ITALIC else 0,
                 {1: "centre", 2: "right"}.get(across, "left"),
                 letter_spacing=gap / width,
                 line_spacing=tables.STEP / tables.CAPITALS,
-                underlined=bool(look & tables.UNDERLINED),
-                bold=bool(look & tables.BOLD),
+                underlined=bool(look & atari.UNDERLINED),
+                bold=bool(look & atari.BOLD),
                 pen=Pen(colour=self.colour(self.value(raw.TEXT_COLOUR))),
                 length=length or usual,
             )
@@ -414,7 +414,7 @@ class _Converter:
     def picture(self, record):
         """A picture in another file, whose name is all there is."""
         self.kind = "image"
-        name = tables.decode(record.values[5 if record.sub == raw.IMAGE else 8 :][:LONGEST_NAME])
+        name = atari.decode(record.values[5 if record.sub == raw.IMAGE else 8 :][:LONGEST_NAME])
         left, high, right, low = _box(record.points[:2])
         corners = self.at((left, high)), self.at((right, low))
         (x, y), (right, top) = (tuple(map(way, zip(*corners, strict=True))) for way in (min, max))
@@ -427,7 +427,7 @@ class _Converter:
 
     def arrow(self):
         """The length and half the width of an arrowhead."""
-        pixel = tables.PIXEL * self.millimetre
+        pixel = atari.PIXEL * self.millimetre
         wide = max(self.width(), LEAST_ARROW * pixel)
         return ARROW_LENGTH * wide + pixel, ARROW_HALF * wide + pixel
 
@@ -440,8 +440,8 @@ class _Converter:
         if not flat or len(flat[0]) < 2:
             return [shape]
         points, extra = flat[0], []
-        wide = max(pen.width, LEAST_ARROW * tables.PIXEL * self.millimetre)
-        length, half = (size * wide + tables.PIXEL * self.millimetre for size in (ARROW_LENGTH, ARROW_HALF))
+        wide = max(pen.width, LEAST_ARROW * atari.PIXEL * self.millimetre)
+        length, half = (size * wide + atari.PIXEL * self.millimetre for size in (ARROW_LENGTH, ARROW_HALF))
         plain = Pen(colour=pen.colour)
         for end in ends:
             tip = points[0]

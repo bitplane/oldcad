@@ -1,7 +1,7 @@
 """The letters of ARCADE's texts, which are made of lines, from pictures of its screen."""
 
 from oldcad.formats.arcade.tables import DOT
-from oldcad.formats.gem.tables import decode
+from oldcad.shared.atari import decode
 from oldcad.shared.lettering import KNOWN, Lettering, strokes
 
 FONT = "ARCADE"

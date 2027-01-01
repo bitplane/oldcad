@@ -12,6 +12,7 @@ from oldcad.formats import multicad
 from oldcad.formats.multicad import letters
 from oldcad.formats.multicad.document import HEADER, LAYERS, LINE, MAGIC, TEXT, Document, Item
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Text
+from oldcad.shared import lettering
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "multicad-atari"
@@ -217,8 +218,8 @@ def test_blocks_have_to_look_right():
 def test_letters():
     assert set(letters.KNOWN[letters.LINE].letters) >= {chr(code) for code in range(33, 127)}
     square = {(x, y) for x in range(3) for y in range(3)} - {(1, 1)}
-    outside, inside = sorted(letters.edges(square), key=len, reverse=True), None
+    outside, inside = sorted(lettering.edges(square), key=len, reverse=True), None
     assert [len(edge) for edge in outside] == [5, 5] and inside is None
     # Two that only touch at a corner.
-    assert sorted(map(len, letters.edges({(0, 0), (1, 1)}))) in ([5, 5], [9])
+    assert sorted(map(len, lettering.edges({(0, 0), (1, 1)}))) in ([5, 5], [9])
     assert all(isinstance(shape, Text) for item in read("TEXTB").objects for shape in item.shapes)

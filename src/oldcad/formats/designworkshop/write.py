@@ -10,7 +10,6 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.caddraw import letters
 from oldcad.formats.designworkshop import document as raw
 from oldcad.formats.designworkshop.convert import (
     BLACK,
@@ -32,6 +31,7 @@ from oldcad.model import drawing
 from oldcad.model.shapes import Area, Fill, Line, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import geometry, lettering
+from oldcad.shared.fonts import caddraw as letters
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 FURTHEST = 1e9

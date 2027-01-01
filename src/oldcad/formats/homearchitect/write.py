@@ -11,7 +11,6 @@ import struct
 from collections import Counter
 from dataclasses import replace
 
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect import tables
 from oldcad.formats.homearchitect.convert import PROGRAM, SHOWN, SIXTEENTHS, convert, is_shown
@@ -19,6 +18,7 @@ from oldcad.formats.homearchitect.document import Document, Record
 from oldcad.model.buildings import Wall
 from oldcad.model.shapes import BY_LAYER, Arc, Line, Lines, Place, Text
 from oldcad.shared import curves
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.extent import points_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 

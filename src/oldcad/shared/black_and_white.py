@@ -2,12 +2,12 @@
 
 from dataclasses import replace
 
-from oldcad.formats.gem import tables
 from oldcad.model.shapes import Colour, Reference
+from oldcad.shared import atari
 
-PALETTE = tables.WHITE, tables.BLACK
+PALETTE = atari.WHITE, atari.BLACK
 PAPER, INK = (Colour(number, rgb) for number, rgb in enumerate(PALETTE))
-GREYS = [tables.fill(tables.PATTERN, style, INK, PAPER) for style in range(1, 9)]  # the ones that are only even dots
+GREYS = [atari.fill(atari.PATTERN, style, INK, PAPER) for style in range(1, 9)]  # the ones that are only even dots
 
 
 def is_plain(fill):
@@ -24,13 +24,13 @@ def in_black_and_white(original, same=()):
         rgb = original.rgb(colour, layer)
         if rgb is not None and tuple(rgb) == tuple(original.paper):
             return PAPER
-        coloured |= rgb is not None and tuple(rgb) != tables.BLACK and tuple(original.paper) == tables.WHITE
+        coloured |= rgb is not None and tuple(rgb) != atari.BLACK and tuple(original.paper) == atari.WHITE
         return INK
 
     def filled(fill, layer):
         colour, back = ink(fill.colour, layer), fill.back and ink(fill.back, layer)
         rgb = original.rgb(fill.colour, layer)
-        if colour == INK and is_plain(fill) and rgb and any(rgb) and tuple(original.paper) == tables.WHITE:
+        if colour == INK and is_plain(fill) and rgb and any(rgb) and tuple(original.paper) == atari.WHITE:
             # A light colour is a light pattern.
             red, green, blue = rgb
             dark = 1 - (0.3 * red + 0.59 * green + 0.11 * blue) / 255
@@ -62,4 +62,4 @@ def in_black_and_white(original, same=()):
     symbols = [inside(item) for item in original.symbols]
     layers = {number: replace(layer, colour=INK) for number, layer in original.layers.items()}
     plain = replace(original, objects=objects, symbols=symbols, layers=layers)
-    return replace(plain, paper=tables.WHITE, palette=PALETTE), coloured
+    return replace(plain, paper=atari.WHITE, palette=PALETTE), coloured

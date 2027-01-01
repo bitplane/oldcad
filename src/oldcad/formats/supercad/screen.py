@@ -6,7 +6,7 @@ black dots white, so both depend on everything that was drawn before them.
 
 import math
 
-from oldcad.formats.gem.tables import LINES
+from oldcad.shared.atari import LINES
 
 DOT = 4  # units in a dot
 MOST_WORK = 3000000  # rows of dots to change, for a drawing that can't be more than an odd one

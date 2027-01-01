@@ -4,9 +4,6 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.ends import with_ends
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER
-from oldcad.formats.gem.tables import BOLD, ITALIC, UNDERLINED, WHITE, decode
 from oldcad.formats.supercad import document as raw
 from oldcad.formats.supercad import letters, tables
 from oldcad.formats.supercad.document import Record
@@ -14,7 +11,10 @@ from oldcad.formats.supercad.screen import FURTHEST, Screen, TooMuch, fewer, mas
 from oldcad.formats.supercad.tables import DOT, UNIT
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Pen, Place, Reference, Text
-from oldcad.shared import curves, parts
+from oldcad.shared import atari, curves, parts
+from oldcad.shared.atari import BOLD, ITALIC, UNDERLINED, WHITE, decode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER
+from oldcad.shared.ends import with_ends
 
 PROGRAM = "SuperCAD"
 UPSIDE_DOWN, LEFT_TO_RIGHT = 1, 2  # bits for how a copy of a symbol is mirrored
@@ -205,16 +205,16 @@ class Converter:
         if kind in (raw.FILLED_BOX, raw.SLICE, raw.ELLIPSE_SLICE):
             pen = Pen(colour=INK)
             number = values[-1]
-            if not 0 <= number < tables.PATTERNS:
+            if not 0 <= number < atari.COUNT:
                 self.new.note("A pattern has a number that oldcad doesn't know")
-                number = tables.EMPTY
+                number = atari.NO_DOTS
             fill = tables.fill(number)
         else:
             style, weight = values[-2:]
-            if style not in tables.DASHES:
+            if style not in atari.DASHES:
                 self.new.note("A type of line has a number that oldcad doesn't know")
             weight = max(1, weight)
-            pen = Pen(weight, tables.DASHES.get(style, ()) if weight == 1 else (), colour=INK)
+            pen = Pen(weight, atari.DASHES.get(style, ()) if weight == 1 else (), colour=INK)
         if kind == raw.LINE:
             edge = Line([self.at(values[:2]), self.at(values[2:4])], pen)
         elif kind in (raw.BOX, raw.FILLED_BOX):
@@ -261,10 +261,10 @@ class Converter:
             style, weight = 1, 1
             if record.kind in (raw.FILLED_BOX, raw.SLICE, raw.ELLIPSE_SLICE):
                 number = record.values[-1]
-                if number == tables.SOLID:
+                if number == atari.ALL_DOTS:
                     screen.area([points])
-                elif 0 <= number < tables.PATTERNS:
-                    screen.area([points], tables.dots_of(number) or bytes(8))
+                elif 0 <= number < atari.COUNT:
+                    screen.area([points], atari.dots_of(number) or bytes(8))
             else:
                 style, weight = record.values[-2:]
             mask = mask_of(style, weight)
@@ -282,15 +282,15 @@ class Converter:
         """A flood fill, whose place is all that the file has."""
         x, y, number = values
         rows = {}
-        if not 0 <= number < tables.PATTERNS:
+        if not 0 <= number < atari.COUNT:
             self.new.note("A pattern has a number that oldcad doesn't know")
         elif screen:
-            pattern = tables.dots_of(number) or bytes((255 if number == tables.SOLID else 0,) * 8)
+            pattern = atari.dots_of(number) or bytes((255 if number == atari.ALL_DOTS else 0,) * 8)
             try:
                 rows = screen.flood(math.floor(x / DOT), math.floor(y / DOT), pattern)
             except TooMuch:
                 self.too_much()
-        if not rows or number == tables.EMPTY:
+        if not rows or number == atari.NO_DOTS:
             return []
         self.new.note("A flood fill is as it is in the normal view, as the file only has the point where it starts")
         # The edge is on the lines around it, which are just outside.
@@ -345,7 +345,7 @@ class Converter:
                 [self.at(((x + left + a) * DOT, (y + 1 - b) * DOT)) for a, b in edge] for edge in letters.outlines(rows)
             ]
             if edges:
-                drawn.append(Area(edges, tables.fill(tables.SOLID if colour == INK else tables.EMPTY)))
+                drawn.append(Area(edges, tables.fill(atari.ALL_DOTS if colour == INK else atari.NO_DOTS)))
         return [shape], drawn
 
 

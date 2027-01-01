@@ -9,13 +9,13 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.floorplanplus import document as raw
 from oldcad.formats.floorplanplus import tables
 from oldcad.formats.floorplanplus.convert import PROGRAM, Look, convert
 from oldcad.formats.floorplanplus.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import BY_LAYER, Area, Colour, Dimension, Line, Place, Reference, Text
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 FONTS = "Arial", "Courier New", "Times New Roman"

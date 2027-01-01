@@ -9,8 +9,8 @@ from dataclasses import replace
 from oldcad.formats.cadm import document as raw
 from oldcad.formats.cadm.convert import PROGRAM, convert
 from oldcad.formats.cadm.document import Document, Polygon
-from oldcad.formats.northcad.tables import apart
 from oldcad.shared import c64, wires
+from oldcad.shared.colours import distance
 
 ROOM = 8000, 8000  # from the middle to the edges of the program's world, a little way inside them
 DOTS = 150  # that a new drawing is across
@@ -70,7 +70,7 @@ def _needs(found):
 
 
 def _nearest(rgb, colours):
-    return min(colours, key=lambda other: apart(other, rgb))
+    return min(colours, key=lambda other: distance(other, rgb))
 
 
 def _header(before, numbers):

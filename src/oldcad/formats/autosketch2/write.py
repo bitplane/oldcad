@@ -10,11 +10,11 @@ from oldcad.formats.autosketch2 import dimensions, tables
 from oldcad.formats.autosketch2 import document as raw
 from oldcad.formats.autosketch2.convert import DEGREE, Style, convert, open_knots
 from oldcad.formats.autosketch2.document import Document, Record, sealed
-from oldcad.formats.dxf import triangles
-from oldcad.formats.dxf.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, written
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, triangles
+from oldcad.shared.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, written
+from oldcad.shared.fonts import autosketch
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
 LONGEST_TEXT = 255  # letters
@@ -50,7 +50,7 @@ def _keeps(thing):
 
 def _length(text):
     """How long a text is in the standard font, in widths."""
-    font = lettering.KNOWN[tables.STANDARD]
+    font = lettering.KNOWN[autosketch.STANDARD]
     return font.starts(text)[1] / font.width if text else 0
 
 
@@ -380,8 +380,8 @@ class _Writer:
     def text(self, shape, layer):
         if not shape.text.strip() or not shape.height:
             return []
-        known = shape.font in tables.FONTS.values()
-        name = shape.font if known else tables.STANDARD
+        known = shape.font in autosketch.FONTS.values()
+        name = shape.font if known else autosketch.STANDARD
         font = lettering.KNOWN.get(name)
         letters = tables.coded(shape.text, shape.underlined)
         if letters.count(b"?") > shape.text.count("?"):
@@ -402,7 +402,7 @@ class _Writer:
         end = x + right * cos, y + right * sin
         data = bytearray(raw.LETTERS - raw.SORT)
         struct.pack_into("<8f", data, 2, x, y, *end, height, shape.angle, factor, shape.slant)
-        code = next(code for code, long in tables.FONTS.items() if long == name).encode()
+        code = next(code for code, long in autosketch.FONTS.items() if long == name).encode()
         data[50 : 50 + len(code)] = code
         struct.pack_into("<I", data, raw.TEXT_LENGTH - raw.SORT, len(letters))
         box = _around([(*corner, *corner) for corner in corners])

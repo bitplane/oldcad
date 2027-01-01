@@ -6,11 +6,11 @@ import math
 from oldcad.formats.arcade import document as raw
 from oldcad.formats.arcade import letters, tables
 from oldcad.formats.arcade.tables import DOT, UNIT
-from oldcad.formats.gem.ink import INK, PALETTE
-from oldcad.formats.gem.tables import WHITE, decode
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Pen, Place, Reference, Text
 from oldcad.shared import parts
+from oldcad.shared.atari import WHITE, decode
+from oldcad.shared.black_and_white import INK, PALETTE
 
 PROGRAM = "ARCADE"
 FILLED, OUTLINED = 1, 2  # bits for what of a shape is drawn

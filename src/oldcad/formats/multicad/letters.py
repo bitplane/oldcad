@@ -7,10 +7,10 @@ have two of these: all the lines round their parts, and the edges of what's fill
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.tables import decode
 from oldcad.formats.multicad import tables
 from oldcad.model.shapes import Area, Line, Text
-from oldcad.shared.lettering import KNOWN, Lettering, lines, strokes
+from oldcad.shared.atari import decode
+from oldcad.shared.lettering import KNOWN, Lettering, edges, lines, strokes
 
 # The plain letters.
 _LINE = r"""
@@ -566,31 +566,6 @@ def _table(codes, read=strokes):
 
 def _closed(code):
     return [[*edge, edge[0]] for edge in strokes(code)]
-
-
-def edges(dots):
-    """The lines round some dots, and round the holes in them."""
-    sides = {}
-    for x, y in dots:
-        corners = [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
-        beside = [(x, y - 1), (x + 1, y), (x, y + 1), (x - 1, y)]
-        for start, end, other in zip(corners, corners[1:] + corners[:1], beside, strict=True):
-            if other not in dots:
-                sides.setdefault(start, []).append(end)
-    found = []
-    while sides:
-        start = place = min(sides)
-        edge, before = [], None
-        while not edge or place != start:
-            end = sides[place].pop()
-            if not sides[place]:
-                del sides[place]
-            way = end[0] - place[0], end[1] - place[1]
-            if way != before:
-                edge.append(place)
-            place, before = end, way
-        found.append([*edge, start])
-    return found
 
 
 def _edges_of_rows(code):

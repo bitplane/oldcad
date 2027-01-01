@@ -9,7 +9,6 @@ import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.homeplan import document as raw
 from oldcad.formats.homeplan import labels, tables
 from oldcad.formats.homeplan.convert import PROGRAM, Look, convert, extent, symbol_of, zoom_of
@@ -17,6 +16,7 @@ from oldcad.formats.homeplan.document import Document, Record
 from oldcad.formats.homeplan.figures import Figure, numbers_of
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import curves
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 LAYER_NAME = "Base Layer"  # the program's own first one

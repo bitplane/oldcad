@@ -38,16 +38,6 @@ CODE_PAGES = {
 }
 MULTIBYTE = {"1": "cp932", "2": "big5", "3": "cp949", "4": "johab", "5": "gb18030"}  # for \M+ in a text
 
-# How far it is from the start of a letter to the start of the next, in heights of a capital,
-# for the font that a program without the right one is likely to use.
-NARROW, WIDE = "il!|.:;,'`ijI", "mwMW@%"
-LETTER = 0.8  # how wide a letter is, in heights
-
-
-def length_of(text):
-    """How long a text is, in heights of its capitals."""
-    return sum(0.5 if letter in NARROW else 1.2 if letter in WIDE else 1 for letter in text)
-
 
 def codec(page):
     """Python's name for a code page, or None if it doesn't have it."""

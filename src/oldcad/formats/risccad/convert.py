@@ -9,6 +9,7 @@ from oldcad.formats.risccad import labels, tables
 from oldcad.model import drawing
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference
 from oldcad.shared import lettering
+from oldcad.shared.fonts import risccad
 
 KINDS = {
     raw.POINT: "point",
@@ -38,7 +39,7 @@ class _Converter:
         self.styles = not whole or document.head[raw.STYLES_SHOWN]
         self.weights = not whole or document.head[raw.WEIGHTS_SHOWN]
         crossed = not whole or document.head[raw.CROSSED_ZERO]
-        self.font = tables.FONT if crossed else tables.PLAIN_ZERO
+        self.font = risccad.FONT if crossed else risccad.PLAIN_ZERO
         self.units = {size: name for name, size in tables.MICROMETRES.items()}
         self.unit = self.units.get(document.unit, "mm")
         paper, real = document.scale
@@ -160,7 +161,7 @@ class _Converter:
 
     def symbol(self, record, pen):
         x, y, angle, size, number = record.numbers(5)
-        x, y, size = x / 1000, y / 1000, size / TENTHS / tables.GRID
+        x, y, size = x / 1000, y / 1000, size / TENTHS / risccad.GRID
         if number not in tables.SYMBOLS:
             return [Marker("symbol", self.points(record, 1))], None
         cos, sin = math.cos(math.radians(angle)) * size, math.sin(math.radians(angle)) * size
@@ -225,7 +226,7 @@ def text_of(record, pen, font):
     if not letters or size <= 0:
         return []
     # The program leaves a gap after the last letter too, when it puts a text to the left of its place.
-    whole = len(letters) * tables.STEP * size / tables.GRID
+    whole = len(letters) * risccad.STEP * size / risccad.GRID
     back = whole if record.flags & raw.RIGHT else whole / 2 if record.flags & raw.CENTRED else 0
     turn = math.radians(angle)
     start = corner[0] - back * math.cos(turn), corner[1] - back * math.sin(turn)

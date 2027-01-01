@@ -24,6 +24,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared import arial
 from oldcad.shared.curves import flatten, moved
 
 KINDS = {
@@ -408,7 +409,7 @@ class _Converter:
         longest = wide
         if bits & SEVERAL:
             # The file has the width that the lines are cut at.
-            longest = max(tables.width(line, bold) * size + space * max(0, len(line) - 1) for line in lines)
+            longest = max(arial.width(line, bold) * size + space * max(0, len(line) - 1) for line in lines)
         return labels.text_shape(
             (x + across * cos - up * sin, y + across * sin + up * cos),
             words,
@@ -417,8 +418,8 @@ class _Converter:
             Pen(colour=self.colour(record)),
             angle,
             align=align,
-            letter_spacing=space / (size * tables.LETTER),
-            line_spacing=step / (size * tables.CAPITAL),
+            letter_spacing=space / (size * arial.LETTER),
+            line_spacing=step / (size * arial.CAPITAL),
             length=longest,
             bold=bold,
         )

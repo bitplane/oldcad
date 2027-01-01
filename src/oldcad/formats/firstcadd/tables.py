@@ -1,7 +1,7 @@
 """What isn't in the file: colours, line types and the size of letters."""
 
-from oldcad.formats.gem.tables import PENS
 from oldcad.model.shapes import Colour, Pen
+from oldcad.shared.atari import PENS
 
 PAPER, BLACK = 0, 1
 COLOURS = PENS

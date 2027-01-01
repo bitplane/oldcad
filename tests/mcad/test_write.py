@@ -9,11 +9,11 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import mcad
-from oldcad.formats.mcad import tables
 from oldcad.formats.mcad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
 from oldcad.shared import lettering
+from oldcad.shared.fonts import mcad as font
 from oldcad.shared.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data"
@@ -156,14 +156,14 @@ def test_a_text_is_a_group_of_letters():
     records, notes = written(made(Text((10, 20), "Aé\nT", "Arial", 8, 4), SLOPE))
     assert [record.joined for record in records[:-1]] == [True, True, False]
     assert records[0].points == [(10, 20), (12, 28), (14, 20), (13.5, 22), (10.5, 22)]
-    assert min(x for x, _ in records[1].points) == 10 + tables.STEP
+    assert min(x for x, _ in records[1].points) == 10 + font.STEP
     assert "Some of the letters became the nearest ones that there are" in notes
     assert "A text became lines, as mCAD has no others" in notes
 
 
 def test_the_letters_are_the_programs():
     """All but the few that it draws with a line too many, and the ones that it doesn't have."""
-    letters = lettering.KNOWN[tables.FONT].letters
+    letters = lettering.KNOWN[font.FONT].letters
     saved = [item.shapes[0] for item in oldcad.read(FINE / "FONT.cad").objects]
     for letter, line in zip("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", saved, strict=False):
         points = [*line.points, line.points[0]] if line.closed else line.points

@@ -14,6 +14,7 @@ from oldcad.formats.arcade import document as raw
 from oldcad.formats.arcade import tables
 from oldcad.formats.arcade.document import Document, Layer, Record
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Text
+from oldcad.shared import atari
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "arcade-atari"
@@ -109,13 +110,13 @@ def test_round_shapes(name, centre, radii, angles):
 
 def test_looks():
     plain = fine("RBASE")
-    assert plain.fill == tables.fill(tables.EMPTY) and plain.pen.weight == 1 and plain.pen.dots == ()
+    assert plain.fill == tables.fill(atari.NO_DOTS) and plain.pen.weight == 1 and plain.pen.dots == ()
     assert [fine(name).fill for name in ("RPAT02", "RPAT09", "RPAT36")] == [tables.fill(n) for n in (9, 8, 35)]
     assert [fine(name).pen.weight for name in ("RWIDTH2", "RWIDTH5")] == [3, 9]
     assert [fine(name).pen.dots for name in ("RLINE3", "RLINE6")] == [tables.STYLES[3], tables.STYLES[6]]
     assert isinstance(fine("RNOFILL"), Line) and isinstance(fine("RTRANS"), Line) and isinstance(fine("RBRNOFIL"), Line)
     assert fine("RBRNOOUT").pen is None
-    assert fine("RREVERS").fill == tables.fill(tables.SOLID)
+    assert fine("RREVERS").fill == tables.fill(atari.ALL_DOTS)
 
 
 def test_a_pattern_turns_with_its_object():

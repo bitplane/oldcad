@@ -5,18 +5,18 @@ Whatever came from one and hasn't changed keeps its bytes. All that the program 
 
 import itertools
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.mastercad import document as raw
 from oldcad.formats.mastercad import tables
 from oldcad.formats.mastercad.convert import PAGE, PROGRAM, SOLID, convert
-from oldcad.formats.risccad.tables import FONT
 from oldcad.model.shapes import Area, Line, Lines, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.extent import points_of
+from oldcad.shared.fonts.risccad import FONT
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import FINENESS, Limits, at_real_size, simplify
 
 MOST_CORNERS = 1000  # of a face, which is the most that the program was seen to fill
@@ -174,19 +174,13 @@ def _lines(shape):
 def _letters(shape, new):
     """The lines of a text, which is all that the program makes of one too."""
     known = lettering.KNOWN[FONT].letters
-    plain = "".join(_nearest(letter, known) for letter in shape.text)
+    plain = "".join(nearest(letter, known) for letter in shape.text)
     if not plain.strip() or not shape.height:
         return []
     new.note("A text became lines, as Master CAD has no others")
     if plain != shape.text:
         new.note("Some of the letters became the nearest ones that there are lines for")
     return lettering.lines(replace(shape, text=plain, font=FONT)).lines
-
-
-def _nearest(letter, known):
-    """The same letter if there's one, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in known or one.isspace()), "?")
 
 
 class _Writer:

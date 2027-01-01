@@ -3,18 +3,16 @@
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem import tables as gem
-from oldcad.formats.gem.ends import ARROW, ROUND, with_ends
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER
-from oldcad.formats.gem.tables import BOLD, ITALIC, UNDERLINED
-from oldcad.formats.multicad.convert import weight_of
-from oldcad.formats.multicad.letters import edges
 from oldcad.formats.multicad.tables import dashes
 from oldcad.formats.studentcad import document as raw
-from oldcad.formats.studentcad import letters
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Text
-from oldcad.shared import parts
+from oldcad.shared import atari, parts
+from oldcad.shared.atari import BOLD, ITALIC, UNDERLINED, weight_of
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER
+from oldcad.shared.ends import ARROW, ROUND, with_ends
+from oldcad.shared.fonts import atari as letters
+from oldcad.shared.lettering import edges
 
 PROGRAM = "STudent-CAD2"
 UNITS = 100  # in what the program calls a millimetre when it opens a drawing
@@ -167,8 +165,8 @@ class _Converter:
             return Fill(paper)
         if look.filling == raw.SOLID:
             return Fill(ink)
-        known = (look.filling, look.pattern) in gem.DOTS
-        return gem.fill(look.filling, look.pattern if known else 1, ink, paper)
+        known = (look.filling, look.pattern) in atari.DOTS
+        return atari.fill(look.filling, look.pattern if known else 1, ink, paper)
 
     def edge(self, record, pen):
         """The corners of an object, or a curve."""

@@ -12,7 +12,7 @@ from oldcad.formats.allycad.convert import HATCH, convert
 from oldcad.formats.allycad.document import Document, Item, Record, Style, record
 from oldcad.model import drawing
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Bezier, Ellipse, Fill, Line, Marker, Outline, Pen, Reference, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, typefaces
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 250
@@ -114,7 +114,7 @@ LIMITS = Limits(
     layers=LAYERS,
     layer_name=NAME,
     letters="cp1252",
-    length_of=lambda text: tables.length_of(text) / tables.AVERAGE,
+    length_of=lambda text: typefaces.length_of(text) / tables.AVERAGE,
     points=1000,
     degree=3,
     wide_pens=True,
@@ -484,10 +484,10 @@ class _Writer:
         if not shape.text.strip():
             return []
         font = shape.font.lower()
-        name = "Times New Roman" if tables.is_serif(font) else "Courier New" if "courier" in font else "Arial"
+        name = "Times New Roman" if typefaces.is_serif(font) else "Courier New" if "courier" in font else "Arial"
         origin, off = BASELINE[shape.align]
-        height = self.on_paper(shape.height) / tables.CAPITALS[tables.is_serif(name)]
-        natural = tables.length_of(shape.text, name)
+        height = self.on_paper(shape.height) / tables.CAPITALS[typefaces.is_serif(name)]
+        natural = typefaces.length_of(shape.text, name)
         length = LIMITS.length_of(shape.text) * shape.width
         size = self.on_paper(length) / (natural or 1)
         width = 0 if math.isclose(size, height * tables.EM, rel_tol=0.01) else size * tables.AVERAGE

@@ -14,10 +14,10 @@ from oldcad.formats.arcon.document import Damaged
 from oldcad.formats.arcon.planes import Solid, area, height, is_inside, level, rising, unit
 from oldcad.formats.arcon.stairs import outline_of
 from oldcad.formats.arcon.stairs import stairs as steps_of
-from oldcad.formats.deltacad.tables import width as width_of  # of the letters of Arial
 from oldcad.model import buildings, drawing
 from oldcad.model.shapes import Area, Colour, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
 from oldcad.model.solids import SEAM, Mesh
+from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
 PROGRAM = "ArCon+"
 SCALE = 100  # which the program starts at, and its letters are for

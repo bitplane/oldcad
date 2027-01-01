@@ -3,9 +3,8 @@
 import math
 from dataclasses import dataclass
 
-from oldcad.formats.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED, decode, encode
-from oldcad.formats.multicad.letters import edges
-from oldcad.shared.lettering import KNOWN, Lettering
+from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, UNDERLINED, decode, encode
+from oldcad.shared.lettering import KNOWN, Lettering, edges
 
 # The rows of each letter from the space on, from the top, with the leftmost dot in the highest bit.
 _TALL = """

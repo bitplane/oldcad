@@ -10,6 +10,7 @@ from oldcad.formats.autosketch2 import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, BSpline, Colour, Dimension, Fill, Line, Marker, Pen, Text
 from oldcad.shared import lettering
+from oldcad.shared.fonts import autosketch
 
 KINDS = {
     raw.POINT: "point",
@@ -214,7 +215,7 @@ def colour_of(number):
 
 def lettered(place, letters, font, height, colour, angle=0, factor=1, slant=0, length=0):
     """A text in one of the program's fonts, where the factor makes it wider."""
-    name = tables.FONTS.get(font.lower(), font)
+    name = autosketch.FONTS.get(font.lower(), font)
     known = lettering.KNOWN.get(name)
     if known:
         length = known.starts(letters)[1] / known.height * height * factor

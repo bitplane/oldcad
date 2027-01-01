@@ -13,7 +13,7 @@ from oldcad.formats.gem.convert import ARROW, PAGE, ROUND, SQUARE, Figure, conve
 from oldcad.formats.gem.document import Document, Record
 from oldcad.model.drawing import UNITS, Sheet, View
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Reference, Text
-from oldcad.shared import curves, parts
+from oldcad.shared import atari, curves, parts
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, simplify, with_a_view
 
@@ -59,8 +59,8 @@ ORDER = {
     "": (),
 }
 _LINES_AROUND = raw.ARC, raw.ELLIPSE_ARC, raw.ROUNDED
-_STYLES = {dots: number for number, dots in reversed(tables.DOTS.items())}
-_LINES = {tables.dashes(mask): number for number, mask in tables.LINES.items()}
+_STYLES = {dots: number for number, dots in reversed(atari.DOTS.items())}
+_LINES = {atari.dashes(mask): number for number, mask in atari.LINES.items()}
 
 
 def keeps(thing):
@@ -77,8 +77,8 @@ def keeps(thing):
 
 def _fills():
     """Every pattern, on white and with nothing behind it."""
-    for back in (Colour(0, tables.WHITE), None):
-        yield from (tables.fill(*style, Colour(1, tables.BLACK), back) for style in tables.DOTS)
+    for back in (Colour(0, atari.WHITE), None):
+        yield from (atari.fill(*style, Colour(1, atari.BLACK), back) for style in atari.DOTS)
 
 
 LIMITS = Limits(
@@ -88,8 +88,8 @@ LIMITS = Limits(
     styles=((), *(style for style in _LINES if style)),
     weights=tuple(range(1, 10)),
     fills=tuple(_fills()),
-    palette=tables.PENS,
-    paper=tables.WHITE,
+    palette=atari.PENS,
+    paper=atari.WHITE,
     layers=1,
     layer_name=0,
     hides_layers=False,
@@ -407,7 +407,7 @@ class _Builder:
         place = shape.place
         corners = [self.paper.at(place.point(corner)) for corner in ((0, 0), (1, 1))]
         xs, ys = zip(*corners, strict=True)
-        return _Shape("image", ((min(xs), min(ys)), (max(xs), max(ys))), (1, 0, 0, 0, 0, *tables.encode(shape.name)))
+        return _Shape("image", ((min(xs), min(ys)), (max(xs), max(ys))), (1, 0, 0, 0, 0, *atari.encode(shape.name)))
 
     def made(self, shape):
         """The figure for a shape, or None if there's nothing to see."""
@@ -489,7 +489,7 @@ class _Builder:
         if figure.shadow:
             self.extra(raw.SHADOW)
             self.set(raw.MODE, 1)
-            self.set(raw.INTERIOR, tables.FULL)
+            self.set(raw.INTERIOR, atari.FULL)
             self.set(raw.STYLE, 1)
             self.set(raw.AREA_COLOUR, self.number(figure.shadow.colour))
             self.inside(replace(figure, points=self.shifted(figure)))
@@ -505,7 +505,7 @@ class _Builder:
             self.inside(figure)
         elif figure.kind not in ("line", "arc"):
             self.extra(raw.CLEAR_FILL, 0)
-            self.set(raw.INTERIOR, tables.HOLLOW)
+            self.set(raw.INTERIOR, atari.HOLLOW)
         else:
             self.set(raw.MODE, 1)
         if figure.pen:
@@ -527,7 +527,7 @@ class _Builder:
         """The number of a colour, which is one of the palette's by now."""
         if colour.by:
             colour = next(iter(self.new.layers.values())).colour if self.new.layers else colour
-        return colour.number if colour.number in range(len(tables.PENS)) else 1
+        return colour.number if colour.number in range(len(atari.PENS)) else 1
 
     def colour_area(self, fill):
         """Set what the next area is filled with."""
@@ -535,7 +535,7 @@ class _Builder:
         if not fill.dots:
             self.set(raw.MODE, 1)
             # The program has its white as a solid area, and the other colours as a pattern that's all dots.
-            style = (tables.PATTERN, tables.BLACK_STYLE) if number else (tables.FULL, 1)
+            style = (atari.PATTERN, atari.BLACK_STYLE) if number else (atari.FULL, 1)
             self.set(raw.INTERIOR, style[0])
             self.set(raw.STYLE, style[1])
             self.set(raw.AREA_COLOUR, number)
@@ -545,12 +545,12 @@ class _Builder:
         elif self.number(fill.back):
             self.new.note("A pattern is on white, and not on its own colour")
         self.set(raw.MODE, 1 if fill.back else 2)
-        interior, style = _STYLES.get(bytes(fill.dots), (tables.OWN_PATTERN, None))
+        interior, style = _STYLES.get(bytes(fill.dots), (atari.OWN_PATTERN, None))
         self.set(raw.INTERIOR, interior)
         if style:
             self.set(raw.STYLE, style)
         else:
-            self.set(raw.USER_PATTERN, *tables.rows_of(fill.dots))
+            self.set(raw.USER_PATTERN, *atari.rows_of(fill.dots))
         self.set(raw.AREA_COLOUR, number)
 
     def inside(self, figure):
@@ -591,13 +591,13 @@ class _Builder:
         """The number of the line type with these dashes, however long they are."""
         total = sum(pen.dashes)
         if not total:
-            return tables.SOLID
+            return atari.SOLID
         for style, number in _LINES.items():
             same = len(style) == len(pen.dashes)
             shares = zip(style, pen.dashes, strict=False)
             if same and all(math.isclose(a / sum(style), b / total, abs_tol=1e-3) for a, b in shares):
                 return number
-        return tables.SOLID
+        return atari.SOLID
 
     # Texts.
 
@@ -606,7 +606,7 @@ class _Builder:
         if not shape.text.strip() or not shape.height:
             return
         font, look = self.font(shape)
-        text = tables.decode(tables.encode(shape.text))
+        text = atari.decode(atari.encode(shape.text))
         if text != shape.text:
             self.new.note("Easy-Draw doesn't have some of the letters")
         size = self.size(shape, text, font)
@@ -631,8 +631,8 @@ class _Builder:
         name, _, looks = shape.font.partition(",")
         font = next((number for number, known in tables.FONTS.items() if known == name and number > 1), tables.SWISS)
         look = sum(bit for bit, word in tables.NAMED.items() if word in looks.split())
-        look |= tables.BOLD * shape.bold
-        return font, look | tables.ITALIC * (shape.slant > 0) | tables.UNDERLINED * shape.underlined
+        look |= atari.BOLD * shape.bold
+        return font, look | atari.ITALIC * (shape.slant > 0) | atari.UNDERLINED * shape.underlined
 
     def size(self, shape, text, font):
         """The nearest size that there's a font for, whose letters aren't longer than they were."""
@@ -671,7 +671,7 @@ class _Builder:
         for number, (point, text, length, *_) in enumerate(block):
             if number:
                 self.extra(raw.NEW_LINE, -32768)
-            self.add(raw.SHAPE, (point, (length, 0)), (0, 1, *tables.encode(text)), raw.SPACED)
+            self.add(raw.SHAPE, (point, (length, 0)), (0, 1, *atari.encode(text)), raw.SPACED)
         self.extra(raw.BLOCK_END, 0)
         return 1
 

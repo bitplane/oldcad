@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from oldcad.formats.risccad import tables
 from oldcad.model.shapes import Arc, Line, Text
+from oldcad.shared.fonts import risccad
 
 # What each code stands for, and how it's drawn: with the arrows inside, outside, or only at one end.
 INSIDE, OUTSIDE, FIRST, LAST = range(4)
@@ -55,7 +56,7 @@ class Style:
 
 def length_of(text, size):
     """How long a text is, without the gap after its last letter."""
-    return max(0, len(text) * tables.STEP - tables.STEP + tables.LETTER) * size / tables.GRID
+    return max(0, len(text) * risccad.STEP - risccad.STEP + risccad.LETTER) * size / risccad.GRID
 
 
 def written(value, decimals):
@@ -118,9 +119,9 @@ def text(position, letters, size, degrees, pen, font, **more):
         letters,
         font,
         size,
-        size * tables.LETTER / tables.GRID,
+        size * risccad.LETTER / risccad.GRID,
         math.radians(degrees),
-        letter_spacing=tables.STEP / tables.LETTER - 1,
+        letter_spacing=risccad.STEP / risccad.LETTER - 1,
         proportional=False,
         pen=pen,
         length=length_of(letters, size),
@@ -131,7 +132,7 @@ def text(position, letters, size, degrees, pen, font, **more):
 def box(start, letters, size, degrees, pen):
     """The box round a text that starts at a point."""
     low = HANGING if tables.HANGING & set(letters) else MARGIN
-    right = len(letters) * tables.STEP / tables.GRID
+    right = len(letters) * risccad.STEP / risccad.GRID
     corners = [(-MARGIN, -low), (right, -low), (right, ABOVE), (-MARGIN, ABOVE)]
     angle = math.radians(degrees)
     return Line([_along(_along(start, angle, x * size), angle + math.pi / 2, y * size) for x, y in corners], pen, True)

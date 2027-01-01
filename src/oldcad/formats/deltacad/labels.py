@@ -8,8 +8,8 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad.formats.deltacad import tables
 from oldcad.model.shapes import Arc, Area, Fill, Line, Text
+from oldcad.shared import arial
 
 HORIZONTAL, VERTICAL, SLOPING, OBLIQUE, POINTER, DIAMETER, RADIUS, ANGLE = range(8)
 KINDS = "horizontal", "vertical", "linear", "oblique", "pointer", "diameter", "radius", "angle"
@@ -81,8 +81,8 @@ def corner_of(points, start, end):
 
 def text_shape(position, text, font, size, pen, angle=0, **more):
     """A text, given the size of its font in the units of the drawing."""
-    slant = tables.SLANT if font.endswith("Italic") else 0
-    return Text(position, text, font, size * tables.CAPITAL, size * tables.LETTER, angle, slant, pen=pen, **more)
+    slant = arial.SLANT if font.endswith("Italic") else 0
+    return Text(position, text, font, size * arial.CAPITAL, size * arial.LETTER, angle, slant, pen=pen, **more)
 
 
 def _along(point, angle, length):

@@ -3,6 +3,7 @@
 from functools import lru_cache
 
 from oldcad.formats.northcad.document import PALETTE
+from oldcad.shared.colours import distance
 
 BLACK = 0, 0, 0
 _LEVELS = bytes.fromhex("""
@@ -23,12 +24,7 @@ def shown(numbers):
     return (BLACK, *(COLOURS[number % PALETTE] for number in numbers))
 
 
-def apart(one, other):
-    """How different two colours look, roughly."""
-    return sum(share * (a - b) ** 2 for share, a, b in zip((3, 6, 1), one, other, strict=True))
-
-
 @lru_cache(maxsize=4096)
 def nearest(rgb):
     """The colour of the program's that's most like another one."""
-    return min(COLOURS, key=lambda other: apart(other, rgb))
+    return min(COLOURS, key=lambda other: distance(other, rgb))

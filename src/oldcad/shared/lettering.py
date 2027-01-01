@@ -2,6 +2,7 @@
 
 import itertools
 import math
+import unicodedata
 from dataclasses import dataclass, field, replace
 
 from oldcad.model.shapes import Lines, Text
@@ -111,3 +112,34 @@ def strokes_of_dots(rows, across):
             joined.add(end)
             found.append([(x, y), end])
     return found + [[dot, dot] for dot in sorted(dots - joined)]
+
+
+def edges(dots):
+    """The lines round some dots, and round the holes in them."""
+    sides = {}
+    for x, y in dots:
+        corners = [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+        beside = [(x, y - 1), (x + 1, y), (x, y + 1), (x - 1, y)]
+        for start, end, other in zip(corners, corners[1:] + corners[:1], beside, strict=True):
+            if other not in dots:
+                sides.setdefault(start, []).append(end)
+    found = []
+    while sides:
+        start = place = min(sides)
+        edge, before = [], None
+        while not edge or place != start:
+            end = sides[place].pop()
+            if not sides[place]:
+                del sides[place]
+            way = end[0] - place[0], end[1] - place[1]
+            if way != before:
+                edge.append(place)
+            place, before = end, way
+        found.append([*edge, start])
+    return found
+
+
+def nearest(letter, known):
+    """The same letter if there are lines for it, or else without its accent, or a question mark."""
+    plain = unicodedata.normalize("NFKD", letter)[0]
+    return next((one for one in (letter, plain) if one in known or one.isspace()), "?")

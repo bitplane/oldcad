@@ -8,14 +8,14 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.ink import is_plain
-from oldcad.formats.gem.tables import encode
 from oldcad.formats.zpcad import document as raw
 from oldcad.formats.zpcad.convert import DETAIL, FRAME, GROUP, PENS, PROGRAM, STYLES, convert
 from oldcad.formats.zpcad.document import Detail, Document, Record, pack
 from oldcad.formats.zpcad.letters import FONTS, NUMBERS
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Line, Lines, Marker, Pen, Text
 from oldcad.shared import curves, geometry
+from oldcad.shared.atari import encode
+from oldcad.shared.black_and_white import is_plain
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 

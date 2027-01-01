@@ -1,6 +1,6 @@
 """What the numbers in a FastCAD drawing stand for."""
 
-from oldcad.formats.deltacad.tables import width as width_of  # of the letters of Arial
+from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
 # The program's own colours, read from its screen.
 COLOURS = """

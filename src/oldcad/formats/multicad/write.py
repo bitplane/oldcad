@@ -4,16 +4,16 @@ import math
 from dataclasses import replace
 from fractions import Fraction
 
-from oldcad.formats.gem.ends import ARROW
-from oldcad.formats.gem.ink import in_black_and_white, is_plain
-from oldcad.formats.gem.tables import DOTS, encode
 from oldcad.formats.multicad import document as raw
 from oldcad.formats.multicad import letters, tables
 from oldcad.formats.multicad.convert import DOT, SEE_THROUGH, convert
 from oldcad.formats.multicad.document import Document, Header, Item
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared.atari import DOTS, encode
+from oldcad.shared.black_and_white import in_black_and_white, is_plain
+from oldcad.shared.ends import ARROW
 from oldcad.shared.extent import around
 from oldcad.shared.lettering import KNOWN
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -32,7 +32,7 @@ ROUND = 1e-3  # how far short lines can be from a curve, in radii
 SHEETS = (210, 297), (297, 420), (420, 594), (594, 841), (841, 1189), (1189, 1682)
 _UNITS = {unit: number for number, unit in tables.UNITS.items()}
 _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
-_STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
+_STYLES = {dots: number for number, dots in reversed(atari.DASHES.items())}
 
 
 def _fills():
@@ -47,7 +47,7 @@ LIMITS = Limits(
     program="MultiCAD",
     unit="mm",
     shapes=(Line, Arc, Ellipse, Area, Text),
-    styles=((), *(dots for dots in tables.DASHES.values() if dots)),
+    styles=((), *(dots for dots in atari.DASHES.values() if dots)),
     in_dots=True,
     weights=tuple(range(1, WIDEST + 1, 2)),
     fills=tuple(_fills()),

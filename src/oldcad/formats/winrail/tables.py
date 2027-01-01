@@ -1,6 +1,6 @@
 """How WinRail draws what's in a plan, measured from its screen."""
 
-from oldcad.formats.deltacad import tables as arial
+from oldcad.shared import arial
 
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 ZOOM = 10  # how many times smaller things are on the screen, which is how the program opens most plans

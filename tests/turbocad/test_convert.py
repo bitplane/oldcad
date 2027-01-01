@@ -11,10 +11,10 @@ import pytest
 import oldcad
 from oldcad.formats import turbocad
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad import hatching, tables
+from oldcad.formats.turbocad import tables
 from oldcad.formats.turbocad.convert import _Converter
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
-from oldcad.shared import compound, curves
+from oldcad.shared import compound, curves, hatching
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "turbocad-4"

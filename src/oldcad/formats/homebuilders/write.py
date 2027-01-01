@@ -10,7 +10,6 @@ import math
 from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.dxf.dimensions import ALIGNED, ROTATED, measure_of
 from oldcad.formats.homebuilders import document as raw
 from oldcad.formats.homebuilders import letters, tables
 from oldcad.formats.homebuilders.convert import DOT_HIGH, DOT_WIDE, LETTER_HEIGHT, LETTER_WIDTH, PROGRAM, convert
@@ -19,6 +18,7 @@ from oldcad.model import drawing
 from oldcad.model.buildings import Wall
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Pen, Place, Text
 from oldcad.shared import curves, geometry
+from oldcad.shared.dimensions import ALIGNED, ROTATED, measure_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST = 450  # records. The program writes over its own memory if there are more

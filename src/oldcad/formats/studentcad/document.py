@@ -10,7 +10,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError
-from oldcad.formats.gem.tables import decode
+from oldcad.shared.atari import decode
 
 SIZE = 110
 HEAD = struct.Struct(">hhIIIIH13sBHI")  # what every record starts with

@@ -4,18 +4,18 @@ import math
 import struct
 from dataclasses import replace
 
-from oldcad.formats.gem.ends import with_ends
-from oldcad.formats.gem.tables import BOLD, DOTS, HOLLOW, ITALIC, UNDERLINED, decode
 from oldcad.formats.minidraft import document as raw
 from oldcad.formats.minidraft import letters
 from oldcad.formats.multicad import tables
-from oldcad.formats.multicad.convert import WHOLE, weight_of
-from oldcad.formats.multicad.letters import edges
-from oldcad.formats.studentcad import letters as system
+from oldcad.formats.multicad.convert import WHOLE
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Lines, Pen, Text
 from oldcad.shared import parts
+from oldcad.shared.atari import BOLD, DOTS, HOLLOW, ITALIC, UNDERLINED, decode, weight_of
+from oldcad.shared.ends import with_ends
 from oldcad.shared.extent import points_of
+from oldcad.shared.fonts import atari as system
+from oldcad.shared.lettering import edges
 
 PROGRAM = "MiniDraft"
 SHEET = 1  # the number of the one view

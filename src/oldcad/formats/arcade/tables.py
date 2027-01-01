@@ -2,10 +2,9 @@
 
 import functools
 
-from oldcad.formats.gem import tables as gem
-from oldcad.formats.gem.ink import INK, PAPER
-from oldcad.formats.supercad.tables import DASHES, EMPTY, PATTERNS, SOLID, dots_of
 from oldcad.model.shapes import Fill
+from oldcad.shared import atari
+from oldcad.shared.black_and_white import INK, PAPER
 
 UNIT = 1 / 50  # millimetres
 DOT = 25  # units in a dot of the screen, in the normal view
@@ -23,9 +22,11 @@ OWN = 6, 7  # the user's own sheet, upright and sideways
 USUAL = 3  # which a layer by itself is shown on
 TURN = 40  # what a quarter turn adds to the number of a pattern
 NORMAL, SEE_THROUGH, FLIPPED, REVERSED = range(1, 5)  # how something goes over what's behind it
-STYLES = {style: dots for style, dots in DASHES.items() if style <= 6}
+STYLES = {style: dots for style, dots in atari.DASHES.items() if style <= 6}
 # What a type of line has where the usual ones have gaps, for when it's reversed.
-GAPS = {style: tuple(round(n / gem.PIXEL) for n in gem.dashes(~mask & 0xFFFF)) for style, mask in gem.LINES.items()}
+GAPS = {
+    style: tuple(round(n / atari.PIXEL) for n in atari.dashes(~mask & 0xFFFF)) for style, mask in atari.LINES.items()
+}
 
 
 def turned(dots, quarters):
@@ -42,13 +43,13 @@ def turned(dots, quarters):
 def fill(number, mode=NORMAL):
     """What a pattern looks like, or None if it's nothing. One that's turned over what's behind it is only see-through."""
     number, quarters = number % TURN, number // TURN
-    if mode == REVERSED and number in (EMPTY, SOLID):
-        number = SOLID - number
-    if number == SOLID:
+    if mode == REVERSED and number in (atari.NO_DOTS, atari.ALL_DOTS):
+        number = atari.ALL_DOTS - number
+    if number == atari.ALL_DOTS:
         return Fill(INK)
-    if number == EMPTY:
+    if number == atari.NO_DOTS:
         return Fill(PAPER) if mode == NORMAL else None
-    dots = turned(dots_of(number), quarters)
+    dots = turned(atari.dots_of(number), quarters)
     if mode == REVERSED:
         dots = bytes(255 - row for row in dots)
     cover = sum(row.bit_count() for row in dots) / (8 * len(dots))
@@ -56,4 +57,4 @@ def fill(number, mode=NORMAL):
 
 
 def is_pattern(number):
-    return 0 <= number < 4 * TURN and number % TURN < PATTERNS
+    return 0 <= number < 4 * TURN and number % TURN < atari.COUNT

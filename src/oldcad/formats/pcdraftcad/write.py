@@ -5,7 +5,6 @@ import math
 import struct
 from dataclasses import replace
 
-from oldcad.formats.gem.ink import PALETTE, PAPER, in_black_and_white
 from oldcad.formats.pcdraftcad import document as raw
 from oldcad.formats.pcdraftcad import letters, tables
 from oldcad.formats.pcdraftcad.convert import convert
@@ -13,6 +12,7 @@ from oldcad.formats.pcdraftcad.curves import ROUND
 from oldcad.formats.pcdraftcad.document import Document, Element, Layer, Object, Placement
 from oldcad.model.shapes import Arc, Area, Conic, Ellipse, Line, Lines, Reference, Text
 from oldcad.shared import curves
+from oldcad.shared.black_and_white import PALETTE, PAPER, in_black_and_white
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 BIGGEST = 15000  # units that a new drawing is across or up, so that there's room around it

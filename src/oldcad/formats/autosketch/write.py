@@ -7,7 +7,6 @@ import struct
 import zlib
 from dataclasses import replace
 
-from oldcad.formats.allycad.tables import is_serif
 from oldcad.formats.autosketch import document as raw
 from oldcad.formats.autosketch import tables
 from oldcad.formats.autosketch.convert import CLOSED, FIRST, HIDDEN, LARGEST, MAIN, WIDE, convert, curve_points
@@ -16,6 +15,7 @@ from oldcad.model import drawing
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Bezier, BSpline, Fill, Line, Outline, Pen, Reference, Text
 from oldcad.shared import extent
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
+from oldcad.shared.typefaces import is_serif
 
 LETTERS = 1000  # in a text
 CORNERS = 10000  # of a poly

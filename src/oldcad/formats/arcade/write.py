@@ -14,11 +14,11 @@ from oldcad.formats.arcade import letters, tables
 from oldcad.formats.arcade.convert import FILLED, OUTLINED, PROGRAM, convert
 from oldcad.formats.arcade.document import Document, Layer, Record, Symbol
 from oldcad.formats.arcade.tables import DOT, UNIT
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.formats.gem.tables import WHITE, encode
-from oldcad.formats.supercad.paper import Paper
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Pen, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared.atari import WHITE, encode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
+from oldcad.shared.paper import Paper
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_LETTERS = 100  # in a text
@@ -39,9 +39,7 @@ CORNER = 10, 26  # dots, of the first one on a page
 ACROSS, DOWN = 5, 8  # how many there are on one
 SPELLED = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss", "Ø": "O", "ø": "o", "µ": "u"}
 _STYLES = {dots: number for number, dots in reversed(tables.STYLES.items())}
-_NUMBERS = [
-    turn * tables.TURN + number for turn in range(4) for number in range(tables.PATTERNS) if tables.dots_of(number)
-]
+_NUMBERS = [turn * tables.TURN + number for turn in range(4) for number in range(atari.COUNT) if atari.dots_of(number)]
 # The number of each pattern and how it goes over what's behind it, by its dots and by whether it has a back.
 _PATTERNS = {}
 for _mode, _number in itertools.product((tables.NORMAL, tables.SEE_THROUGH, tables.REVERSED), _NUMBERS):
@@ -66,7 +64,7 @@ LIMITS = Limits(
     weights=range(1, THICK + 1),  # for texts, as lines only have some of them
     fills=tuple(
         tables.fill(number, mode)
-        for number in range(tables.PATTERNS)
+        for number in range(atari.COUNT)
         for mode in (tables.NORMAL, tables.SEE_THROUGH)
         if tables.fill(number, mode)
     ),
@@ -292,7 +290,7 @@ class _Pencil:
         """A line as an area, for one that's wider than the program's are, or white."""
         if any(shape.pen.dots):
             self.new.note("A wide line lost its dashes")
-        number = tables.EMPTY if shape.pen.colour == PAPER else tables.SOLID
+        number = atari.NO_DOTS if shape.pen.colour == PAPER else atari.ALL_DOTS
         for points in curves.strokes(replace(shape, pen=Pen(colour=INK)), DOT / 4 / self.long(1)):
             if edge := geometry.widen([self.place(point) for point in points], across):
                 self.polygon(edge[:-1], pattern=number, paint=FILLED)
@@ -338,15 +336,15 @@ class _Pencil:
     def fills(self, fill):
         """The pattern and the way it's drawn, for each time that an area has to be filled."""
         if is_plain(fill):
-            return [(tables.EMPTY if fill.colour == PAPER else tables.SOLID, tables.NORMAL)]
+            return [(atari.NO_DOTS if fill.colour == PAPER else atari.ALL_DOTS, tables.NORMAL)]
         if fill.colour == PAPER and fill.back != INK:
-            return [(tables.EMPTY, tables.NORMAL)] if fill.back else []
+            return [(atari.NO_DOTS, tables.NORMAL)] if fill.back else []
         number, mode = _PATTERNS[fill.dots, bool(fill.back)]
         if fill.colour != PAPER:
             return [(number, mode)]
         # White dots on black are black ones in all the other places, over white.
         number, _ = _PATTERNS[fill.dots, False]
-        return [(tables.EMPTY, tables.NORMAL), (number, tables.REVERSED)]
+        return [(atari.NO_DOTS, tables.NORMAL), (number, tables.REVERSED)]
 
     def filled(self, shape, look):
         edges = shape.boundaries

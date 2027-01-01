@@ -14,7 +14,7 @@ from oldcad.formats.cadvantage import tables
 from oldcad.formats.cadvantage.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
-from oldcad.shared import raster
+from oldcad.shared import raster, typefaces
 
 MINE = Path(__file__).parents[1] / "data" / "cad-vantage"
 BLACK, WHITE, RED, BLUE = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 0, 255)))
@@ -57,7 +57,7 @@ def one_of_each():
     yield Line([(110, 80), (110, 80)], Pen(width=5, colour=BLACK))
     yield Marker("point", [(120, 80)])
     for row, font in enumerate(fonts):
-        place, slant = (10 if row < 6 else 100, 70 - 11 * (row % 6)), tables.SLANT if row == 3 else 0
+        place, slant = (10 if row < 6 else 100, 70 - 11 * (row % 6)), typefaces.SLANT if row == 3 else 0
         looks = {"bold": font.endswith(" Bold"), "underlined": not row, "pen": INK}
         yield Text(place, f"Text {font} é", font.removesuffix(" Bold"), 5, 4, 0, slant, **looks)
     for angle in (30, 90, 200):

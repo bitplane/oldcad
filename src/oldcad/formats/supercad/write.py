@@ -8,20 +8,20 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.ends import ARROW, ROUND, arrow_size
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.formats.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, WHITE, encode
 from oldcad.formats.supercad import document as raw
 from oldcad.formats.supercad import letters, tables
 from oldcad.formats.supercad.convert import ENDED, PROGRAM, Converter, convert, place_of, reach_of
 from oldcad.formats.supercad.document import Document, Layer, Library, Record, Symbol
-from oldcad.formats.supercad.paper import Paper
 from oldcad.formats.supercad.screen import Screen, TooMuch
 from oldcad.formats.supercad.tables import DOT, UNIT
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Pen, Place, Reference, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, WHITE, encode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
+from oldcad.shared.ends import ARROW, ROUND, arrow_size
 from oldcad.shared.extent import points_of
+from oldcad.shared.paper import Paper
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST = 32767  # bytes in a file. The program said that it couldn't load a bigger one
@@ -39,9 +39,9 @@ NAME = raw.NAME - 1  # letters
 PAGE = 640, 356  # dots that a page of symbols has, for their cells
 CELL = 104  # dots, which is the narrowest one, as the name goes in it
 PAGES = 11  # that a file of symbols has been seen with
-_STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
+_STYLES = {dots: number for number, dots in reversed(atari.DASHES.items())}
 _PATTERNS = {
-    tables.dots_of(number): number for number in reversed(range(tables.PATTERNS)) if tables.dots_of(number) is not None
+    atari.dots_of(number): number for number in reversed(range(atari.COUNT)) if atari.dots_of(number) is not None
 }
 HIDES = "Some areas don't hide what's behind them"
 EFFECTS = LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
@@ -59,10 +59,10 @@ LIMITS = Limits(
     program=PROGRAM,
     unit="mm",
     shapes=(Line, Arc, Ellipse, Area, Text, Reference),
-    styles=((), *(dots for dots in tables.DASHES.values() if dots)),
+    styles=((), *(dots for dots in atari.DASHES.values() if dots)),
     in_dots=True,
     weights=WIDTHS,
-    fills=tuple(tables.fill(number, back) for number in range(tables.PATTERNS) for back in (True, False)),
+    fills=tuple(tables.fill(number, back) for number in range(atari.COUNT) for back in (True, False)),
     palette=PALETTE,
     paper=WHITE,
     layers=raw.LAYERS,
@@ -331,7 +331,7 @@ class _Pencil:
             self.new.note("Lines that go far beyond the sheet were cut off")
             ends = 0, 0
         for run in runs:
-            dashes = [DOT * length for length in tables.DASHES.get(look[0], ())]
+            dashes = [DOT * length for length in atari.DASHES.get(look[0], ())]
             if dashes and len(run) > 2 and min(itertools.starmap(math.dist, itertools.pairwise(run))) < sum(dashes):
                 # Each line starts its dashes again, so short ones wouldn't have any gaps.
                 for dash in geometry.split_dashes([run], dashes, geometry.MOST_CORNERS):
@@ -369,7 +369,7 @@ class _Pencil:
             self.new.note("A wide line lost its dashes")
         for points in curves.strokes(replace(shape, pen=Pen(colour=pen.colour)), self.writer.paper.scale * UNIT):
             if edge := geometry.widen(points, pen.width):
-                self.area(Area([edge[:-1]], tables.fill(tables.SOLID), Pen(colour=INK)))
+                self.area(Area([edge[:-1]], tables.fill(atari.ALL_DOTS), Pen(colour=INK)))
 
     def arc(self, shape, ends, look):
         """Write an arc if the file can have it."""
@@ -406,7 +406,7 @@ class _Pencil:
     def area(self, shape):
         number, pen = _pattern(shape.fill), shape.pen
         pen = None if pen and pen.colour == PAPER else pen
-        if number == tables.EMPTY and not (pen and len(shape.boundaries) == 1 and self.shaped(shape.boundaries[0], 0)):
+        if number == atari.NO_DOTS and not (pen and len(shape.boundaries) == 1 and self.shaped(shape.boundaries[0], 0)):
             if self.is_over_something(shape):
                 self.new.note(HIDES)
             self.edges(shape, pen)
@@ -416,7 +416,7 @@ class _Pencil:
         if record and not (see_through and self.is_over_something(shape)):
             self.add(record)
             plain = pen and pen.weight == 1 and not pen.width and not any(pen.dots)
-            if not pen and number != tables.SOLID:
+            if not pen and number != atari.ALL_DOTS:
                 self.new.note("An area has a thin line round it, as it can't be without one")
             elif pen and not plain:
                 if any(pen.dots):
@@ -485,7 +485,7 @@ class _Pencil:
             closed = not pen and area and self.is_closed(area)
             if not closed:
                 thin = Pen(colour=INK)
-                if not pen and number != tables.SOLID:
+                if not pen and number != atari.ALL_DOTS:
                     self.new.note("An area has a thin line round it, as it can't be without one")
                 for edge, points in zip(shape.boundaries, edges, strict=False):
                     # Lines that meet leave no gap for the fill to get out, and an arc might.
@@ -553,8 +553,8 @@ class _Pencil:
         screen = self.sight.screen
         white = self.white(area)
         records, kept = [], list(screen.rows)
-        dots = tables.dots_of(number) or bytes([255] * 8)
-        most = FEW_FLOODS if number == tables.SOLID else MOST_FLOODS
+        dots = atari.dots_of(number) or bytes([255] * 8)
+        most = FEW_FLOODS if number == atari.ALL_DOTS else MOST_FLOODS
         while white and len(records) < most:
             start = self.widest(white)
             if not start:
@@ -572,7 +572,7 @@ class _Pencil:
         if not white:
             self.records += records
             return
-        if number != tables.SOLID:
+        if number != atari.ALL_DOTS:
             self.records += records
             if SMALL * sum(map(int.bit_count, white.values())) > sum(map(int.bit_count, area.rows)):
                 self.new.note("A pattern is missing in some small parts of an area, as there are too many of them")
@@ -737,13 +737,13 @@ TOP = 20  # dots from the top of the screen to the first cell
 def _pattern(fill):
     """The number of a fill."""
     if is_plain(fill):
-        return tables.EMPTY if fill.colour == PAPER else tables.SOLID
+        return atari.NO_DOTS if fill.colour == PAPER else atari.ALL_DOTS
     number = _PATTERNS[fill.dots]
     if fill.colour != PAPER:
         return number
     # White dots are on black, or on nothing that anybody can see.
     if fill.back != INK:
-        return tables.EMPTY
+        return atari.NO_DOTS
     return min(range(1, 8), key=lambda other: abs(tables.fill(other).cover - (1 - tables.fill(number).cover)))
 
 

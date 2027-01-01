@@ -3,6 +3,10 @@
 A line has a letter, how far it is to the start of the next one, and the lines in it.
 """
 
+import itertools
+
+from oldcad.shared.lettering import KNOWN, Lettering, strokes
+
 TXT = r"""
 !2 0,0 0,1/0,2 0,6
 "4 0,4 1,6/2,6 1,4
@@ -536,3 +540,35 @@ l6 2,6 2,1 3,0
 }6 1,0 2,1 2,2 3,3 2,4 2,5 1,6
 °6 1,5 2,6 3,5 2,4 1,5
 """
+
+
+def _lettering(height, width, *codes):
+    """A font from the lines about its letters, where a later one can change some."""
+    shapes, steps = {}, {}
+    for line in itertools.chain(*(code.strip("\n").split("\n") for code in codes)):
+        step, _, code = line[1:].partition(" ")
+        shapes[line[0]], steps[line[0]] = strokes(code), int(step)
+    return Lettering(shapes, height, width, height, height / 5, height / 6, steps)
+
+
+STANDARD = "AutoSketch txt"
+# What the fonts are called here, by their names in a file. The last ones are signs for maps, sums and music.
+FONTS = {
+    "txt": STANDARD,
+    "monotxt": "AutoSketch monotxt",
+    "romans": "AutoSketch romans",
+    "romanc": "AutoSketch romanc",
+    "italicc": "AutoSketch italicc",
+    "scriptc": "AutoSketch scriptc",
+    "symap": "symap",
+    "symath": "symath",
+    "symusic": "symusic",
+}
+KNOWN[STANDARD] = _lettering(6, 4, TXT)
+KNOWN[FONTS["monotxt"]] = _lettering(
+    6, 4, TXT, "\n".join(f"{line[0]}6{line[2:]}" for line in TXT.strip().split("\n")), MONOTXT
+)
+KNOWN[FONTS["romans"]] = _lettering(21, 14, ROMANS)
+KNOWN[FONTS["romanc"]] = _lettering(21, 16, ROMANC)
+KNOWN[FONTS["italicc"]] = _lettering(21, 16, ITALICC)
+KNOWN[FONTS["scriptc"]] = _lettering(21, 16, SCRIPTC)

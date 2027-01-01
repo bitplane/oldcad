@@ -10,7 +10,6 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 
 from oldcad.errors import FormatError
-from oldcad.formats.deltacad.tables import width as width_of  # of the letters of Arial
 from oldcad.formats.dxf.tables import FIRST
 from oldcad.formats.floorplan3d import document as raw
 from oldcad.formats.floorplan3d import openings, walls
@@ -18,6 +17,7 @@ from oldcad.formats.floorplan3d.solid import Builder
 from oldcad.model import buildings, drawing
 from oldcad.model.shapes import Colour, Dimension, Fill, Line, Lines, Pen, Text
 from oldcad.model.solids import Mesh
+from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
 PROGRAM = "FloorPlan 3D"
 PAPER = 220, 220, 220

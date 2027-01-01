@@ -3,7 +3,6 @@
 All that the program has is lines, in groups. Whatever came from there and hasn't changed keeps its rows.
 """
 
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
@@ -13,6 +12,8 @@ from oldcad.formats.mcad.convert import PROGRAM, convert
 from oldcad.formats.mcad.document import Document, Record
 from oldcad.model.shapes import Line, Marker, Text
 from oldcad.shared import curves, geometry, lettering
+from oldcad.shared.fonts import mcad
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_POINTS = 255  # in one object. The program cuts up a longer one, with a gap, and the first part loses its colour
@@ -25,7 +26,7 @@ LEAN = 1e-3  # of its height, for a drawing that has no width
 
 def _length(text):
     """How long a text is, in widths of a letter."""
-    return max(0, (len(text) - 1) * tables.STEP + tables.WIDTH) / tables.WIDTH
+    return max(0, (len(text) - 1) * mcad.STEP + mcad.WIDTH) / mcad.WIDTH
 
 
 LIMITS = Limits(
@@ -158,14 +159,14 @@ class _Writer:
 
     def text(self, shape, layer):
         """A text as the lines of its letters, which is all that the program makes of one too."""
-        letters = lettering.KNOWN[tables.FONT].letters
-        plain = "".join(_nearest(letter, letters) for letter in shape.text)
+        letters = lettering.KNOWN[mcad.FONT].letters
+        plain = "".join(nearest(letter, letters) for letter in shape.text)
         if not plain.strip() or not shape.height:
             return []
         if plain != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are")
         self.new.note("A text became lines, as mCAD has no others")
-        lines = lettering.lines(replace(shape, text=plain, font=tables.FONT)).lines
+        lines = lettering.lines(replace(shape, text=plain, font=mcad.FONT)).lines
         return [self.line(Line(points, replace(shape.pen, dots=())), layer) for points in lines]
 
     def check(self, records):
@@ -197,9 +198,3 @@ def _ended(rows):
 
 def _places(shape):
     return [shape.position] if isinstance(shape, Text) else shape.points
-
-
-def _nearest(letter, letters):
-    """The same letter if there's one, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in letters or one.isspace()), "?")

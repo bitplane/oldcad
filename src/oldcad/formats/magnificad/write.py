@@ -1,16 +1,16 @@
 """Turns a general drawing into a MagnifiCAD 1.2 file."""
 
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.formats.magnificad import document as raw
 from oldcad.formats.magnificad import tables
 from oldcad.formats.magnificad.convert import FILLED_CORNERS, convert
 from oldcad.formats.magnificad.document import Document, Element, Layer
-from oldcad.formats.risccad.tables import FONT
 from oldcad.model.shapes import BY_LAYER, Arc, Area, BSpline, Ellipse, Line, Marker, Reference, Text
 from oldcad.shared import curves, geometry, lettering
+from oldcad.shared.fonts.risccad import FONT
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 10000  # that there's room for on the screen
@@ -254,7 +254,7 @@ class _Writer:
             return []
         self.new.note("A text became lines, as MagnifiCAD 1.2 can't open a drawing with a text in it")
         letters = lettering.KNOWN[FONT].letters
-        text = "".join(_nearest(letter, letters) for letter in shape.text)
+        text = "".join(nearest(letter, letters) for letter in shape.text)
         if text != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are lines for")
         lines = lettering.lines(replace(shape, text=text, font=FONT)).lines
@@ -283,12 +283,6 @@ class _Writer:
     def number(self, fill):
         plain = [replace(one, colour=fill.colour) for one in tables.FILLS]
         return plain.index(replace(fill, back=None)) + 1
-
-
-def _nearest(letter, letters):
-    """The same letter if there's one, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in letters or one.isspace()), "?")
 
 
 def _group(members):

@@ -9,10 +9,11 @@ import pytest
 import oldcad
 from oldcad.__main__ import main
 from oldcad.formats import dxf
-from oldcad.formats.dxf import Document, triangles
+from oldcad.formats.dxf import Document
 from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Area, BSpline, Colour, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import triangles
 from tests.dxf.test_convert import corners
 
 DATA = Path(__file__).parent.parent / "data"

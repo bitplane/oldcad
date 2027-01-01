@@ -13,7 +13,7 @@ from oldcad.formats import gem
 from oldcad.formats.gem import tables
 from oldcad.formats.gem.document import Document
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
-from oldcad.shared import raster
+from oldcad.shared import atari, raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "easy-draw-atari"
@@ -46,7 +46,7 @@ def test_a_rectangle():
     assert (drawing.program, drawing.unit, drawing.sheet.size) == ("Easy-Draw", "in", (203.2, 254))
     (item,) = drawing.objects
     (area,) = item.shapes
-    assert isinstance(area, Area) and area.fill.colour.rgb == tables.WHITE and area.pen.colour.rgb == tables.BLACK
+    assert isinstance(area, Area) and area.fill.colour.rgb == atari.WHITE and area.pen.colour.rgb == atari.BLACK
     corners = area.boundaries[0]
     assert {tuple(round(value, 6) for value in point) for point in corners} == {(1, 8.5), (2, 8.5), (2, 9), (1, 9)}
 
@@ -91,17 +91,17 @@ def test_round_things():
 )
 def test_patterns(name, style):
     fill = shapes(name)[0].shapes[0].fill
-    assert fill.dots == tables.DOTS[style] and fill.back.rgb == tables.WHITE
+    assert fill.dots == atari.DOTS[style] and fill.back.rgb == atari.WHITE
 
 
 def test_fills():
-    assert shapes("RFSOLID")[0].shapes[0].fill.colour.rgb == tables.BLACK
+    assert shapes("RFSOLID")[0].shapes[0].fill.colour.rgb == atari.BLACK
     assert shapes("RFCOL2")[0].shapes[0].fill.colour.number == 2
     assert shapes("TBRICK")[0].shapes[0].fill.back is None
     assert all(isinstance(shape, Line) for shape in shapes("RTRANSP")[0].shapes)
     assert shapes("RNOLINE")[0].shapes[0].pen is None
     shadow, box = shapes("RSHADOW")[0].shapes
-    assert shadow.fill.colour.rgb == tables.BLACK and box.fill.colour.rgb == tables.WHITE
+    assert shadow.fill.colour.rgb == atari.BLACK and box.fill.colour.rgb == atari.WHITE
 
 
 def test_the_users_own_pattern():

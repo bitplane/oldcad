@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad import hatching, tables
+from oldcad.formats.turbocad import tables
 from oldcad.model import drawing
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, hatching
 
 DRAW = 1  # a bit of a point: there's a line to it from the one before
 HANDLE = 0x800  # and another: it's only there to be picked up

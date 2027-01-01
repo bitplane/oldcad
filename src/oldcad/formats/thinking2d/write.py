@@ -6,11 +6,9 @@ which is where the program looks, and made smaller if it wouldn't fit there.
 
 import itertools
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.autosketch2.tables import FONTS
 from oldcad.formats.thinking2d import document as raw
 from oldcad.formats.thinking2d import labels, tables
 from oldcad.formats.thinking2d.convert import CENTRE, chord_of, convert, corner_of
@@ -31,6 +29,8 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import curves, geometry, lettering, parts
 from oldcad.shared.extent import around
+from oldcad.shared.fonts.autosketch import FONTS
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 ROOM = 260, 180  # millimetres of the sheet that show at once in a window that's 1120 by 840
@@ -458,10 +458,9 @@ def _plain(text):
 
 
 def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
+    """The nearest letter that there are lines for."""
     letter = ALIKE.get(letter, letter)
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")
+    return nearest(letter, _FONT.letters)
 
 
 def _curves(shape):

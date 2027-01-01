@@ -12,6 +12,7 @@ from oldcad.formats.supercad import document as raw
 from oldcad.formats.supercad import tables
 from oldcad.formats.supercad.document import Document, Layer, Library, Record, Symbol
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Reference, Text
+from oldcad.shared import atari
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "supercad"
@@ -60,7 +61,7 @@ def test_lines():
     assert len(lines) == 22
     for number, line in enumerate(lines[:6]):
         assert places(line.points) == [(120, 128 + 80 * number), (720, 148 + 80 * number)]
-        assert line.pen.dots == tables.DASHES[number + 1]
+        assert line.pen.dots == atari.DASHES[number + 1]
     assert [line.pen.weight for line in lines[6:10]] == [1, 3, 5, 7]
     assert [line.ends for line in lines[10:19]] == [
         (first, last) for first in ("", "arrow", "") for last in ("", "arrow", "")
@@ -127,7 +128,7 @@ def test_layers():
         first, *_, text = shapes("ebenen.zng", number)
         across, down = 360 * (number - 1), 80 * (number - 1)
         assert places(first.points) == [(160 + across, 168 + down), (400 + across, 168 + down)]
-        assert first.pen.dots == tables.DASHES[number] and text.text == f"E{number}"
+        assert first.pen.dots == atari.DASHES[number] and text.text == f"E{number}"
     assert sorted(oldcad.read(MINE / "bidtest.zng").layers) == [1, 5]
 
 

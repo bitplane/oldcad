@@ -2,7 +2,7 @@
 
 import math
 
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
+from oldcad.shared.arial import width  # of the letters of Arial
 
 PARTS = 16  # of an inch, that it goes down to
 

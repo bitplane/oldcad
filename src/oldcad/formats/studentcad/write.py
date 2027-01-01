@@ -4,19 +4,19 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.gem.ends import ARROW, FLAT, arrow_size
-from oldcad.formats.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.formats.gem.tables import BOLD, DOTS, ITALIC, UNDERLINED, encode
 from oldcad.formats.multicad import tables
 from oldcad.formats.studentcad import document as raw
-from oldcad.formats.studentcad import letters
 from oldcad.formats.studentcad.convert import CORNER, DOT, OWN_PICTURE, UNITS, convert, factor_for, usual_factor
 from oldcad.formats.studentcad.document import Document, Look, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared.atari import BOLD, DOTS, ITALIC, UNDERLINED, encode
+from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.copies import copies_as_groups
+from oldcad.shared.ends import ARROW, FLAT, arrow_size
 from oldcad.shared.extent import around
+from oldcad.shared.fonts import atari as letters
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 ROOM = 24000, 12400  # units that can all be seen at once
@@ -29,7 +29,7 @@ BLACK = 8  # the pattern that's all dots
 OWN_PATTERN = 39
 WIDEST = 9  # dots
 NEAR = 1.25  # how many times bigger or smaller a text can be without a note
-_STYLES = {dots: number for number, dots in reversed(tables.DASHES.items())}
+_STYLES = {dots: number for number, dots in reversed(atari.DASHES.items())}
 _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
 
 
@@ -44,7 +44,7 @@ LIMITS = Limits(
     unit="mm",
     says_unit=False,
     shapes=(Line, Arc, Ellipse, Area, Text),
-    styles=((), *(dots for dots in tables.DASHES.values() if dots)),
+    styles=((), *(dots for dots in atari.DASHES.values() if dots)),
     in_dots=True,
     weights=tuple(range(1, WIDEST + 1, 2)),
     fills=(Fill(INK), Fill(PAPER), *(tables.fill(*style) for style in DOTS)),

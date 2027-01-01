@@ -4,7 +4,7 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.dxf import dimensions, hatches, qcad, tables
+from oldcad.formats.dxf import hatches, qcad, tables
 from oldcad.formats.dxf import text as lettering
 from oldcad.formats.dxf.document import real, whole
 from oldcad.model.drawing import Attribute, Drawing, Layer, Object
@@ -29,7 +29,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, dimensions, geometry
 
 PAPER = 0, 0, 0
 MOST_COPIES = 10000  # of a symbol in one array
@@ -483,7 +483,7 @@ class _Converter:
         if not text.strip():
             return None
         start, end = entity.point(10), entity.point(11, entity.point(10))
-        length = tables.length_of(text) * height * size
+        length = dimensions.length_of(text) * height * size
         position, align = start, "left"
         if across in (3, 5):
             if span := math.dist(start[:2], end[:2]):
@@ -507,7 +507,7 @@ class _Converter:
             text,
             self.font(style),
             height,
-            tables.LETTER * height * size,
+            dimensions.LETTER * height * size,
             angle,
             slant if abs(slant) < 1.5 else 0,
             align,
@@ -573,14 +573,14 @@ class _Converter:
                 x, y, z = (sum(a * b for a, b in zip((x, y, z), axis, strict=True))
                            for axis in (item.place.x, item.place.y, item.place.z))  # fmt: skip
         position = x + down * math.sin(angle), y - down * math.cos(angle), z
-        length = max(map(tables.length_of, lines)) * height * size
+        length = max(map(dimensions.length_of, lines)) * height * size
         return [
             Text(
                 _flat([position])[0],
                 "\n".join(lines),
                 found.font or self.font(style),
                 height,
-                tables.LETTER * height * size,
+                dimensions.LETTER * height * size,
                 angle,
                 align=("left", "centre", "right")[place % 3],
                 line_spacing=step,
@@ -808,13 +808,13 @@ def _wrapped(text, width):
     """Lines that are broken where they'd be too long."""
     found = []
     for line in text.split("\n"):
-        if width <= 0 or tables.length_of(line) <= 1.3 * width:
+        if width <= 0 or dimensions.length_of(line) <= 1.3 * width:
             found.append(line)
             continue
         current = ""
         for word in line.split(" "):
             longer = f"{current} {word}" if current else word
-            if current and tables.length_of(longer) > width:
+            if current and dimensions.length_of(longer) > width:
                 found.append(current)
                 longer = word
             current = longer

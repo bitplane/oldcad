@@ -2,9 +2,9 @@
 
 import functools
 
-from oldcad.formats.gem import tables as gem
-from oldcad.formats.gem.tables import HOLLOW, LINES
 from oldcad.model.shapes import Colour, Fill
+from oldcad.shared import atari
+from oldcad.shared.atari import HOLLOW, LINES
 
 PALETTE = WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 PAPER, INK = (Colour(number, rgb) for number, rgb in enumerate(PALETTE))
@@ -14,18 +14,11 @@ UNITS = {5: "mm", 6: "cm", 7: "m", 8: "km", 9: "in", 10: "ft", 11: "yd"}
 NAMES = {number: f"Level {number}" for number in range(1, 17)} | {4: "Text", 16: "Guides"}
 
 
-def _dots(mask):
-    return tuple(round(length / gem.PIXEL) for length in gem.dashes(mask))
-
-
-DASHES = {number: _dots(mask) for number, mask in LINES.items()}
-
-
 def dashes(style, opposite=False):
     """The dots and gaps of a line style, or where it hasn't any if it's drawn the other way round. None is nothing at all."""
     mask = LINES.get(style, 0xFFFF)
     mask = ~mask & 0xFFFF if opposite else mask
-    return _dots(mask) if mask else None
+    return atari.in_dots(mask) if mask else None
 
 
 @functools.lru_cache
@@ -33,7 +26,7 @@ def fill(interior, style, colour=1, back=True, opposite=False):
     """What an area is filled with, or None if it's nothing. It has the paper's colour behind it, or nothing."""
     ink, paper = Colour(colour, PALETTE[min(colour, 1)]), PAPER if back else None
     # The one that's a program's own is never set, and the usual one there has diagonal lines.
-    found = gem.fill(interior, style, ink, paper) if interior != HOLLOW else paper and Fill(paper)
+    found = atari.fill(interior, style, ink, paper) if interior != HOLLOW else paper and Fill(paper)
     if not opposite:
         return found
     if interior == HOLLOW:

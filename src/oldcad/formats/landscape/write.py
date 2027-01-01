@@ -9,7 +9,6 @@ import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.landscape import document as raw
 from oldcad.formats.landscape import tables
 from oldcad.formats.landscape.convert import BASELINE, DOT, GRID, PLOT, PROGRAM, convert, plot_of
@@ -17,6 +16,7 @@ from oldcad.formats.landscape.document import Block, Document, plain, point_text
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_POINTS = 200  # in an item of ours, which the program is known to open

@@ -7,19 +7,18 @@ views that the program starts with, as it can only show a small part of space.
 
 import itertools
 import math
-import unicodedata
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.dxf import triangles
 from oldcad.formats.easymodel import document as raw
 from oldcad.formats.easymodel.convert import PAPER, PROGRAM, SHINES, convert, looks
 from oldcad.formats.easymodel.document import Document, Face, Record
-from oldcad.formats.mcad import tables
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, triangles
+from oldcad.shared.fonts import mcad
 from oldcad.shared.hiding import normal_of
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MIDDLE = 450, -370, 370  # of the program's views
@@ -31,7 +30,7 @@ CELL = 4  # units across each square that's looked at, to know what covers what
 MOST_DASHES = 20000
 MOST_FACES = 100000  # which is about what the program was tried with
 FURTHEST = 1e6
-_FONT = lettering.KNOWN[tables.FONT]
+_FONT = lettering.KNOWN[mcad.FONT]
 
 LIMITS = Limits(
     program=PROGRAM,
@@ -46,7 +45,7 @@ LIMITS = Limits(
     layer_name=0,
     hides_layers=False,
     letters="latin-1",
-    length_of=lambda text: max(0, (len(text) - 1) * tables.STEP + tables.WIDTH) / tables.WIDTH,
+    length_of=lambda text: max(0, (len(text) - 1) * mcad.STEP + mcad.WIDTH) / mcad.WIDTH,
     slants=True,
     mirrored_text=True,
     wide_lines=True,
@@ -140,14 +139,14 @@ class _Writer:
         return found + [part for child in item.children for part in self.parts(child, layer)]
 
     def text(self, shape):
-        plain = "".join(map(_nearest, shape.text))
+        plain = "".join(nearest(letter, _FONT.letters) for letter in shape.text)
         if not plain.strip() or not shape.height:
             return None
         if plain != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are lines for")
         self.new.note("A text became thin strips in the shape of its letters")
         width = shape.width or shape.height * _FONT.width / _FONT.height
-        return lettering.lines(replace(shape, text=plain, font=tables.FONT, width=width))
+        return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width))
 
     def mesh(self, shape):
         if shape.fill:
@@ -397,9 +396,3 @@ def _rod(a, b, width):
         corners = rings[0][side], rings[0][after], rings[1][after], rings[1][side]
         found += [[corners[0], corners[1], corners[2]], [corners[0], corners[2], corners[3]]]
     return found
-
-
-def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")

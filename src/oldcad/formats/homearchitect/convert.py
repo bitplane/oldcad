@@ -5,13 +5,13 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.deltacad.tables import width  # of the letters of Arial
 from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect import labels, tables
 from oldcad.formats.homearchitect.joints import LEFT, RIGHT, Run, go_round, join
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text
+from oldcad.shared.arial import width  # of the letters of Arial
 
 PROGRAM = "3D Home Architect"
 SIXTEENTHS = 16

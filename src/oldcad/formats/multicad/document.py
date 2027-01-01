@@ -10,7 +10,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError
-from oldcad.formats.gem.tables import decode
+from oldcad.shared.atari import decode
 
 MAGIC = b"MULTICAD c1994 JHTaylor\0"
 VERSION = b"120\0"

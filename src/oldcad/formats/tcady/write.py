@@ -5,16 +5,16 @@ one of the program's grids, if it fits in one of them and isn't tiny on it, so t
 """
 
 import math
-import unicodedata
 from dataclasses import replace
 
-from oldcad.formats.mcad import tables
 from oldcad.formats.tcady.canvas import Canvas, dotted, grey, is_thin
 from oldcad.formats.tcady.convert import BLACK, EDGE, ORIGIN, PALETTE, PROGRAM, TALL, WHITE, convert, point_of
 from oldcad.formats.tcady.document import MOST_POINTS, SHEET, Picture, Polygon, blank
 from oldcad.model import drawing
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
 from oldcad.shared import curves, geometry, lettering
+from oldcad.shared.fonts import mcad
+from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSIONS = {"sheet": "sheet", "part": "part"}
@@ -37,7 +37,7 @@ CLOSEST = 3  # pixels from one of those to the next
 PALEST = 0.2  # how dark something is at least, if it's not white
 MOST_DASHES = 20000
 FURTHEST = 1e5  # pixels from the sheet
-_FONT = lettering.KNOWN[tables.FONT]
+_FONT = lettering.KNOWN[mcad.FONT]
 
 LIMITS = Limits(
     program=PROGRAM,
@@ -51,7 +51,7 @@ LIMITS = Limits(
     layer_name=0,
     hides_layers=False,
     letters="latin-1",
-    length_of=lambda text: max(0, (len(text) - 1) * tables.STEP + tables.WIDTH) / tables.WIDTH,
+    length_of=lambda text: max(0, (len(text) - 1) * mcad.STEP + mcad.WIDTH) / mcad.WIDTH,
     slants=True,
     mirrored_text=True,
     underlines=True,
@@ -164,7 +164,7 @@ class _Writer:
         if plain != shape.text:
             self.new.note("Some of the letters became the nearest ones that there are lines for")
         width = shape.width or shape.height * _FONT.width / _FONT.height
-        return lettering.lines(replace(shape, text=plain, font=tables.FONT, width=width))
+        return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width))
 
     def place(self, points):
         """Work out where everything goes, and give the size of the picture in pixels."""
@@ -303,7 +303,6 @@ def _points(shape):
 
 
 def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark. A pound is an L."""
+    """The nearest letter that there are lines for. A pound is an L."""
     letter = "L" if letter == "£" else letter
-    plain = unicodedata.normalize("NFKD", letter)[0]
-    return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")
+    return nearest(letter, _FONT.letters)

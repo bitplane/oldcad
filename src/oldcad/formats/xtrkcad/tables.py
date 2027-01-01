@@ -1,6 +1,6 @@
 """How XTrkCad draws what's in a plan, measured from its pictures."""
 
-from oldcad.formats.deltacad import tables as arial
+from oldcad.shared import arial
 
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 CAPITAL = arial.CAPITAL  # how high one is, in sizes of the font

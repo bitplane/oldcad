@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError
-from oldcad.formats.gem.tables import decode, encode
+from oldcad.shared.atari import decode, encode
 
 LINE, ON, FRAME, CIRCLE, OVAL, ARC, POINT, TEXT, EMPTY = "L", "K", "F", "C", "O", "A", "P", "X", "\0"
 MOST = 800  # records that the program can open

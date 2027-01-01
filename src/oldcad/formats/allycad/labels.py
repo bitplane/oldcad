@@ -11,6 +11,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.allycad import document as raw
 from oldcad.formats.allycad import tables
 from oldcad.model.shapes import Arc, Area, Fill, Line, Outline, Text
+from oldcad.shared import typefaces
 
 LINE = 1.1  # from one line of text to the next, in heights
 MARGIN = 0.047  # beside a text that's put by its left side
@@ -46,7 +47,7 @@ class Sizes:
 def length_of(text, style):
     """How long a line of text is on paper, in millimetres."""
     size = style.width / tables.AVERAGE if style.width > 0 else style.height * tables.EM
-    return tables.length_of(text, style.font) * size / 10
+    return typefaces.length_of(text, style.font) * size / 10
 
 
 def written(position, text, style, mm, pen):

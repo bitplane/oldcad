@@ -10,13 +10,13 @@ from array import array
 from collections import Counter
 from dataclasses import dataclass, field, replace
 
-from oldcad.formats.caddraw.letters import FONT as STAND_IN
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
 from oldcad.shared import curves, geometry, lettering, parts, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth
+from oldcad.shared.fonts.caddraw import FONT as STAND_IN
 from oldcad.shared.simplify import DOT, PAGE
 
 NAME = "glTF"

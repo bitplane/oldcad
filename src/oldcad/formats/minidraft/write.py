@@ -5,9 +5,6 @@ import struct
 from dataclasses import replace
 from unicodedata import normalize
 
-from oldcad.formats.gem.ends import ARROW, arrow_size
-from oldcad.formats.gem.ink import INK, PAPER, in_black_and_white
-from oldcad.formats.gem.tables import BOLD, DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
 from oldcad.formats.minidraft import document as raw
 from oldcad.formats.minidraft import letters
 from oldcad.formats.minidraft.convert import (
@@ -26,11 +23,14 @@ from oldcad.formats.minidraft.document import Document, Header, Record
 from oldcad.formats.multicad import letters as later
 from oldcad.formats.multicad import tables
 from oldcad.formats.multicad.write import LIMITS as LATER
-from oldcad.formats.studentcad import letters as system
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared.atari import BOLD, DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
+from oldcad.shared.black_and_white import INK, PAPER, in_black_and_white
+from oldcad.shared.ends import ARROW, arrow_size
 from oldcad.shared.extent import around
+from oldcad.shared.fonts import atari as system
 from oldcad.shared.lettering import KNOWN
 from oldcad.shared.simplify import at_real_size, nearest_style, simplify
 
@@ -51,7 +51,7 @@ def _once(dashes):
     return dashes[:half] if half % 2 == 0 and dashes[:half] == dashes[half:] else dashes
 
 
-_STYLES = {_once(dots): number for number, dots in reversed(tables.DASHES.items())}
+_STYLES = {_once(dots): number for number, dots in reversed(atari.DASHES.items())}
 _FILLS = {dots: style for style, dots in reversed(DOTS.items())}
 _SYSTEM = {font.name: (font, made) for made, font in FONTS.items()}
 

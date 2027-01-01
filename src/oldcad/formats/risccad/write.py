@@ -15,6 +15,7 @@ from oldcad.formats.risccad.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
 from oldcad.shared.extent import around
+from oldcad.shared.fonts import risccad
 from oldcad.shared.simplify import Limits, nearest_style, simplify, with_a_view
 
 FURTHEST = 2.1e6  # millimetres, where the numbers in the file end
@@ -53,7 +54,7 @@ LIMITS = Limits(
     layer_name=tables.LAYER_NAME,
     text=LONGEST_TEXT,
     letters="latin-1",
-    length_of=lambda text: labels.length_of(text, tables.GRID) / tables.LETTER,
+    length_of=lambda text: labels.length_of(text, risccad.GRID) / risccad.LETTER,
     slants=(0, tables.SLANT),
     underlines=True,
     several=True,
@@ -387,15 +388,15 @@ class _Writer:
 
     def text(self, shape, layer, boxed):
         letters = shape.text
-        if shape.font not in (tables.FONT, tables.PLAIN_ZERO):
+        if shape.font not in (risccad.FONT, risccad.PLAIN_ZERO):
             letters = "".join(max(letter, " ") for letter in letters).replace("`", "'")
         if not letters.strip():
             return []
-        if any(letter not in tables.LETTERS for letter in letters if letter != " "):
+        if any(letter not in risccad.LETTERS for letter in letters if letter != " "):
             self.new.note("RiscCAD leaves a gap for some of the letters")
         size = shape.height
         # The letters are always half as wide as they're tall, so a narrower text has to be smaller to fit.
-        wide = tables.LETTER / tables.GRID
+        wide = risccad.LETTER / risccad.GRID
         if shape.width and shape.width < size * wide * (1 - 1e-3):
             size = shape.width / wide
             self.new.note("A text is smaller, as the letters are wider")
@@ -415,7 +416,7 @@ class _Writer:
 
     def symbol(self, shape, layer):
         place, number = shape.place, NUMBERS[shape.name]
-        tenths = place.scale[0] * tables.GRID * 10
+        tenths = place.scale[0] * risccad.GRID * 10
         exact = abs(tenths - round(tenths)) < 1e-6 and round(tenths) > 0
         degrees = math.degrees(place.angle)
         exact = exact and abs(degrees - round(degrees)) < 0.01
@@ -446,7 +447,7 @@ class _Writer:
                 data = data.ljust(12, b"\0")
             data = struct.pack(f"<{len(values)}i", *values) + data
             record = Record(style.code, layer, 0, (0, 0, 0, 0), data)
-            shapes = labels.pointer(*pointer_of(record), None, tables.FONT)
+            shapes = labels.pointer(*pointer_of(record), None, risccad.FONT)
         else:
             look = bytes((style.typed is not None, style.decimals, style.align, style.boxed))
             data = struct.pack("<6i", *values) + look
@@ -458,7 +459,7 @@ class _Writer:
             letters = labels.worded(points, style, self.scale, struct.unpack_from("<I", self.head, raw.UNIT)[0])
             if letters != shape.text:
                 self.new.note("A dimension shows another length, as it's measured again")
-            shapes = labels.dimension(points, style, letters, None, tables.FONT)
+            shapes = labels.dimension(points, style, letters, None, risccad.FONT)
         record.box = _around([*map(_shape_box, shapes), *((*point, *point) for point in ends)])
         return record
 
@@ -544,7 +545,7 @@ def _shape_box(shape):
 
 def _text_box(x, y, letters, size, degrees, flags):
     """The box round a text, where a few letters and most styles make it bigger."""
-    left, right = 0, len(letters) * tables.STEP / tables.GRID
+    left, right = 0, len(letters) * risccad.STEP / risccad.GRID
     low, high = -0.5 if tables.HANGING & set(letters) else 0, 1.125
     if flags & raw.ITALIC:
         right += 0.4375

@@ -1,8 +1,8 @@
 """The program's fill patterns and line styles. The dots of the patterns are from pictures of its screen."""
 
-from oldcad.formats.gem.ink import INK, PAPER
-from oldcad.formats.multicad import tables
 from oldcad.model.shapes import Fill
+from oldcad.shared import atari
+from oldcad.shared.black_and_white import INK, PAPER
 
 NONE, BLACK, WHITE, PATTERN = 0, 1, 2, 4  # fillings. The first of them that's there counts
 SOLID = 1  # the number of the pattern that's all black, and of the line style without gaps
@@ -50,7 +50,7 @@ ffff0100010001000100010001000100ffff0001000100010001000100010001
 030000c00030000c0003c00030000c00030000c00030000c0003c00030000c00
 """
 DOTS = dict(enumerate(map(bytes.fromhex, _ROWS.split()), SOLID))
-DASHES = tables.DASHES | {7: (1, 1)}  # the last is the user's own, which isn't in the file, and this is its usual one
+DASHES = atari.DASHES | {7: (1, 1)}  # the last is the user's own, which isn't in the file, and this is its usual one
 
 
 def fill(filling, number, see_through=False):

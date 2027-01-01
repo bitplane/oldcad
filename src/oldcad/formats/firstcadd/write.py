@@ -8,9 +8,9 @@ from oldcad.formats.firstcadd import document as raw
 from oldcad.formats.firstcadd import places, tables
 from oldcad.formats.firstcadd.convert import SHOWN, convert
 from oldcad.formats.firstcadd.document import Document, Record
-from oldcad.formats.risccad.tables import FONT
 from oldcad.model.shapes import Arc, Bezier, BSpline, Conic, Ellipse, Line, Marker, Reference, Spline, Text
 from oldcad.shared import curves, geometry, lettering
+from oldcad.shared.fonts.risccad import FONT
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 CURVES = Spline, Bezier, BSpline, Conic, Ellipse

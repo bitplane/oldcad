@@ -1,6 +1,6 @@
 """How EPANET 2 draws a map, measured from its screen and its metafiles."""
 
-from oldcad.formats.deltacad import tables as arial
+from oldcad.shared import arial
 
 BLACK, GREY, WHITE = (0, 0, 0), (192, 192, 192), (255, 255, 255)
 WINDOW = 893, 642  # the dots that a whole map is fitted in, in the usual window. Signs and letters are in dots too

@@ -11,7 +11,6 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.allycad.tables import length_of
 from oldcad.formats.turbocad import document as raw
 from oldcad.formats.turbocad import tables
 from oldcad.formats.turbocad.convert import MAIN, convert
@@ -37,6 +36,7 @@ from oldcad.model.shapes import (
 from oldcad.shared import compound, curves
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import DOT, Limits, simplify
+from oldcad.shared.typefaces import length_of
 
 CLOSE = 1e-6  # of the size of something, for numbers that are the same
 SMOOTH = 2000  # how many times smaller than a curve the errors of its short lines are

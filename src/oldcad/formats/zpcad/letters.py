@@ -8,7 +8,7 @@ lines, with a full stop between two lines. Every sign stands for a number, and t
 import string
 from dataclasses import dataclass
 
-from oldcad.formats.gem.tables import decode
+from oldcad.shared.atari import decode
 from oldcad.shared.lettering import KNOWN, Lettering
 
 _SIGNS = {

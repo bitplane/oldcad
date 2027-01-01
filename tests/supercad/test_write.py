@@ -13,7 +13,7 @@ from oldcad.formats.supercad import tables
 from oldcad.formats.supercad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
-from oldcad.shared import raster
+from oldcad.shared import atari, raster
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "supercad"
@@ -144,7 +144,7 @@ def test_lines():
     ]
     (box,) = records(Line([(10, 270), (30, 270), (30, 250), (10, 250)], INK, True))
     assert (box.kind, box.values) == (raw.BOX, (126, 222, 378, 474, 1, 1))
-    (dashed,) = records(Line(points[:2], replace(INK, dots=tables.DASHES[4])))
+    (dashed,) = records(Line(points[:2], replace(INK, dots=atari.DASHES[4])))
     assert dashed.values[-2:] == (4, 1)
 
 

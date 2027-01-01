@@ -4,10 +4,9 @@ import math
 import re
 from dataclasses import replace
 
-from oldcad.formats.dxf import dimensions, tables
 from oldcad.formats.dxf.document import real
 from oldcad.model.shapes import BY_LAYER, Arc, Colour, Hatch, Line, Lines, Mark, Pen
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, parts
 from oldcad.shared.parts import LETTER
 
 PAPER = 255, 255, 255
@@ -111,7 +110,7 @@ def with_tolerances(text, upper, lower):
         return [text]
     height = text.height * SMALL
     gap = height / 2
-    longest = max(map(tables.length_of, (upper, lower))) * height
+    longest = max(map(dimensions.length_of, (upper, lower))) * height
     cos, sin = math.cos(text.angle), math.sin(text.angle)
 
     def at(along, up):
@@ -122,7 +121,7 @@ def with_tolerances(text, upper, lower):
     found = [replace(text, position=at(-(gap + longest) / 2, 0))]
     for words, up in ((upper, 0.6 * text.height), (lower, -0.1 * text.height)):
         if words:
-            length = tables.length_of(words) * height
+            length = dimensions.length_of(words) * height
             found.append(
                 replace(text, position=at(start, up), text=words, height=height, width=text.width * SMALL,
                         align="left", length=length)
@@ -144,7 +143,7 @@ def styled(text, value):
     font, bend, fixed, (radius, letter, word) = style(value)
     words = text.text.split(" ")
     glyph = GLYPH * text.height
-    length = sum(tables.length_of(part) * glyph + max(0, len(part) - 1) * letter for part in words)
+    length = sum(dimensions.length_of(part) * glyph + max(0, len(part) - 1) * letter for part in words)
     length = max(length + (len(words) - 1) * word, glyph)
     text = replace(text, font=font, width=length / len(text.text), length=length, proportional=not fixed)
     if not bend or radius < text.height / 100:

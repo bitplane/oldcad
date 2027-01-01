@@ -9,7 +9,6 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad.formats.dxf.dimensions import ALIGNED, ANGULAR, DIAMETER, RADIUS, ROTATED, THREE_POINT, measure_of, written
 from oldcad.formats.malzkassner import dimensions, tables
 from oldcad.formats.malzkassner import document as raw
 from oldcad.formats.malzkassner.convert import GUIDES, PROGRAM, convert, spline
@@ -34,6 +33,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves, geometry, parts
+from oldcad.shared.dimensions import ALIGNED, ANGULAR, DIAMETER, RADIUS, ROTATED, THREE_POINT, measure_of, written
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
