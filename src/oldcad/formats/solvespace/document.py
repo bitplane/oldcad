@@ -13,6 +13,8 @@ from oldcad.errors import FormatError, UnknownFormat
 MAGIC = b"\xb1\xb2\xb3SolveSpaceREVa"
 KINDS = "Group", "Param", "Request", "Entity", "Constraint", "Style"
 MOST_DEGREE = 3
+TEXTS = "name", "str", "font", "comment", "impFile", "impFileRel"
+IN_HEX = "color", "fillColor", "style", "disp.style", "textOrigin"
 
 
 @dataclass
@@ -111,7 +113,8 @@ class Document:
                         else:
                             raise FormatError("A list has no end")
                     else:
-                        record.values[name.replace(".v.", ".v")] = value
+                        name = name.replace(".v.", ".v")
+                        record.values[name] = _checked(name, value)
                 elif line.startswith("Add") and line[3:] in KINDS:
                     if record is None or record.kind != line[3:]:
                         raise FormatError("There's nothing to add")
@@ -165,6 +168,13 @@ class Document:
 
 def accepts(data):
     return bytes(data[: len(MAGIC)]) == MAGIC
+
+
+def _checked(name, value):
+    """A value, if it's one that what it's called can have."""
+    if value and name not in TEXTS:
+        (_handle if name.endswith(".v") or name in IN_HEX else _number)(value)
+    return value
 
 
 def _number(text):

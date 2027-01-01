@@ -115,7 +115,7 @@ class _Converter:
         if kind == LINE:
             return Line(flat([self.point(entity), self.point(entity, 1)]), pen)
         if kind in (CUBIC, LOOP):
-            count = 4 + int(entity.number("extraPoints")) - (kind == LOOP)
+            count = sum(name.startswith("point[") for name in entity.values)
             points = [self.point(entity, number) for number in range(count)]
             return Bezier(flat(through(points, kind == LOOP)), pen)
         centre = self.point(entity)

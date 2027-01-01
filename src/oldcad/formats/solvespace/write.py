@@ -237,7 +237,7 @@ class _Writer:
             for line in shape.lines:
                 yield from self.segments(line)
         else:
-            points = shape.points if isinstance(shape, Line) else list(shape)
+            points = shape.points if isinstance(shape, Line) else curves.flatten(shape, ROUGH)
             closed = closed or isinstance(shape, Line) and shape.closed
             yield from self.segments([*points, points[0]] if closed and points else points)
 

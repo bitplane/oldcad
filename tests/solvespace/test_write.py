@@ -9,7 +9,7 @@ import oldcad
 from oldcad.formats import solvespace
 from oldcad.formats.solvespace.document import Document
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Fill, Line, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.model.solids import Mesh
 
 OURS = Path(__file__).parents[1] / "data" / "solvespace-2"
@@ -101,6 +101,12 @@ def test_areas_that_touch_are_still_apart():
     found = shapes(new, Area)
     assert sorted(len(area.boundaries) for area in found) == [1, 2] and not notes
     assert {area.fill.colour for area in found} == {BLUE}
+
+
+def test_an_area_with_part_of_an_ellipse():
+    edge = Outline([Ellipse((0, 0), (20, 10), 0, 0, math.pi), Line([(-20, 0), (20, 0)])])
+    (found,) = shapes(again(made(Area([edge], Fill(BLUE))))[0], Area)
+    assert len(found.boundaries) == 1 and len(found.boundaries[0]) > 10
 
 
 @pytest.mark.parametrize("align", ["left", "centre", "right"])

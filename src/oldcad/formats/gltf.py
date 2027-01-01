@@ -521,12 +521,9 @@ class _Shape:
             heights = [point[2] for point in shape.points if len(point) == 3]
             if any(heights):
                 middle = sum(heights) / len(shape.points)
-                found = [
-                    replace(one, points=list(shape.points))
-                    if isinstance(one, kinds.Line)
-                    else replace(one, position=(*one.position[:2], middle))
-                    for one in found
-                ]
+                texts = [one for one in found if isinstance(one, kinds.Text)]
+                found = [kinds.Line(list(shape.points), shape.pen or kinds.Pen())]
+                found += [replace(one, position=(*one.position[:2], middle)) for one in texts]
             return found
         if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends):
             return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, self.real)]
