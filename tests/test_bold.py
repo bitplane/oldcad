@@ -46,7 +46,7 @@ BOLD = [
     "turbocad",
     "winrail",
 ]
-ALWAYS = ["landscape"]  # only has bold texts, which its own tests check
+ALWAYS = ["landdesigner", "landscape"]  # they only have bold texts, which their own tests check
 
 
 def drawing(text):

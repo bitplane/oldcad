@@ -28,7 +28,7 @@ SIZE = 300  # pixels, for both pictures
 REACH = 9  # pixels round each one that count as the same place
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # These only have some of what's in a drawing, or add a border or letters of one size.
-DIFFERENT = {"homebuilders", "keycad", "landscape", "quikgrid", "tcady"}
+DIFFERENT = {"homebuilders", "keycad", "landdesigner", "landscape", "quikgrid", "tcady"}
 GREY = {"draftchoice"}  # its paper isn't black or white, so a panel of either shows, as it should
 WRITERS = [format for format in oldcad.FORMATS.values() if format.reads and format.writes]
 
