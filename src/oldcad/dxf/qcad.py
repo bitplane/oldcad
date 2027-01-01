@@ -4,16 +4,42 @@ import math
 import re
 from dataclasses import replace
 
-from oldcad import curves, geometry
+from oldcad import curves, geometry, parts
 from oldcad.dxf import dimensions, tables
 from oldcad.dxf.document import real
 from oldcad.parts import LETTER
-from oldcad.shapes import Arc, Hatch, Lines, Mark, Pen
+from oldcad.shapes import BY_LAYER, Arc, Colour, Hatch, Line, Lines, Mark, Pen
 
+PAPER = 255, 255, 255
+# Its own list, which isn't AutoCAD's. It saves the last one, white, as 0.
+COLOURS = (
+    (0, 0, 0), (0, 0, 128), (0, 128, 0), (0, 128, 128), (128, 0, 0), (128, 0, 128), (128, 128, 0), (192, 192, 192),
+    (128, 128, 128), (0, 0, 255), (0, 255, 0), (0, 255, 255), (255, 0, 0), (255, 0, 255), (255, 255, 0),
+)  # fmt: skip
+# The dashes and gaps of its styles on the screen, in dots for a thin line and in widths for a wide one.
+# They aren't in the file, and are the same size however near the drawing is.
+THIN = {"DASH": (18, 6), "DOT": (3, 3), "DASHDOT": (9, 6, 3, 6), "DASHDOTDOT": (9, 3, 3, 3, 3, 3)}
+WIDE = {"DASH": (3, 1), "DOT": (1, 1), "DASHDOT": (3, 1, 1, 1), "DASHDOTDOT": (3, 1, 1, 1, 1, 1)}
+MOST_WIDE = 8  # dots
 GLYPH = 0.45  # how wide most letters are without the gap after them, in heights
 LINES = {"0": (0, 2), "45": (45, math.sqrt(2)), "90": (90, 2), "135": (135, math.sqrt(2))}  # angles and spacings
 HEXAGON = 4.83  # the side of one in a honeycomb
+SIZES = {"$DIMTXT": 5, "$DIMASZ": 3, "$DIMEXE": 2, "$DIMEXO": 2}  # of the parts of a dimension, in millimetres
+BARB = math.tan(math.radians(15))  # how far each side of an arrow is from the middle, for its length
 SMALL = 0.5  # how tall a tolerance is, in heights of the number before it
+
+
+def colour(number):
+    return Colour(number, COLOURS[number]) if 0 <= number < len(COLOURS) else BY_LAYER
+
+
+def pen(entity):
+    """How something is drawn. Its width is in dots, where any other program has how far it stands up."""
+    weight = min(max(1, entity.whole(39)), MOST_WIDE)
+    style, dots = entity.text(6).upper(), ()
+    if entity.kind in ("LINE", "ARC", "CIRCLE"):
+        dots = THIN.get(style, ()) if weight == 1 else tuple(weight * part for part in WIDE.get(style, ()))
+    return Pen(weight, dots, colour=colour(entity.whole(62, -1)))
 
 
 def wording(value, measure, rounding, angle_places):
@@ -35,6 +61,48 @@ def measured(entity, measure):
         return measure
     on = tuple(a + (b - a) * radius / away for a, b in zip(centre, on, strict=True))
     return replace(measure, points=dict(zip(measure.points, (centre, on), strict=True)))
+
+
+def picture(measure, label, sizes, pen, end=None):
+    """The lines and then the text of a dimension, with arrows that are only lines.
+
+    The sizes are those of the text and the arrows, how far the lines from what's measured go past the dimension
+    line, and the gap before them. A radius also has the end of its line, which the text is beside.
+    """
+    height, arrow, over, gap = sizes
+    *lines, text = dimensions.picture(measure, label, height, pen) or [None]
+    if not text:
+        return []
+    tips = []
+    if measure.type in (dimensions.ROTATED, dimensions.ALIGNED):
+        a, b = dimensions.line_of(measure)
+        lines = [Line([a, b], pen)]
+        for start, to in ((measure.points[13][:2], a), (measure.points[14][:2], b)):
+            length = math.dist(start, to)
+            if length > gap:
+                ends = [tuple(p + (q - p) * far / length for p, q in zip(start, to, strict=True))
+                        for far in (gap, length + over)]  # fmt: skip
+                lines.append(Line(ends, pen))
+        angle = math.atan2(b[1] - a[1], b[0] - a[0])
+        tips = [(a, angle), (b, angle + math.pi)]
+    elif measure.type == dimensions.RADIUS:
+        centre, edge = (point[:2] for point in measure.points.values())
+        end = end or edge
+        lines = [Line([centre, max(edge, end, key=lambda point: math.dist(centre, point))], pen)]
+        tips = [(edge, math.atan2(centre[1] - edge[1], centre[0] - edge[0]))]
+        place = tuple(at + (b - a) / 2 for at, a, b in zip(text.position, centre, end, strict=True))
+        text = replace(text, position=place)
+    elif measure.type == dimensions.ANGULAR:
+        lines = [line for line in lines if isinstance(line, Arc)]
+        for arc in lines:
+            for at, way in ((arc.start, 1), (arc.end, -1)):
+                tip = tuple(a + arc.radius * b for a, b in zip(arc.centre, (math.cos(at), math.sin(at)), strict=True))
+                # Its tail is on the arc too, or nearly.
+                lean = min(arrow / arc.radius, math.pi) / 2
+                tips.append((tip, at + way * (math.pi / 2 + lean)))
+    else:
+        return [*lines, text]
+    return [*lines, *(parts.arrow(tip, angle, arrow, arrow * BARB, "wire", pen) for tip, angle in tips), text]
 
 
 def with_tolerances(text, upper, lower):
