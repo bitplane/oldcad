@@ -10,7 +10,7 @@ from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect import labels, tables
 from oldcad.formats.homearchitect.joints import LEFT, RIGHT, Run, go_round, join
 from oldcad.model import drawing
-from oldcad.model.buildings import Opening, Wall
+from oldcad.model.buildings import Opening, Swing, Wall
 from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text
 from oldcad.shared import looking
 from oldcad.shared.arial import width  # of the letters of Arial
@@ -53,6 +53,12 @@ HEARTH_EDGE = 12  # how much wider what a fireplace stands on is, on each side
 GAP = 6  # how far apart two cabinets in a row can be and still have one front
 COUNTER = 36  # a cabinet that starts above this is drawn with dashes
 BESIDE = 0.1  # how far apart the sides of two cabinets can be and still touch
+WAYS = {
+    **dict.fromkeys((raw.HINGED, raw.DOUBLE), "hinged"),
+    **dict.fromkeys((raw.SLIDING, raw.POCKET), "sliding"),
+    raw.BIFOLD: "folding",
+    raw.GARAGE: "garage",
+}
 DOUBLE, MANY_FOLDS = 48, 38  # a pocket door that's as wide as the first is two, and a folding one from the second
 DOT = 0.2  # the radius of a circle that only says where the letters of a sign go
 STAIR_LETTERS, RISER = 5, 12  # no step is as high as the second
@@ -102,6 +108,18 @@ def run_of(record, place=raw.PLACE, way=raw.WAY, long=raw.LONG, thickness=raw.W_
     if size < 0 or abs(math.hypot(*step) - 1) > 1e-3:
         raise _Impossible
     return Run(start, step, size, record.whole(thickness) / SIXTEENTHS / 2)
+
+
+def ways_of(record, wide):
+    """What sort of door one is, and which way it opens."""
+    kind = record.whole(raw.D_KIND)
+    both = kind == raw.DOUBLE or kind == raw.BIFOLD and wide >= MANY_FOLDS
+    far = record.whole(raw.D_FAR) != 0
+    opens = WAYS.get(kind, "")
+    if opens in ("", "sliding"):
+        return opens, None
+    hinges = () if kind == raw.GARAGE else (False, True) if both else (far,)
+    return opens, Swing(record.whole(raw.D_RIGHT) != 0, hinges)
 
 
 def _corners(record, whole=True):
@@ -292,7 +310,10 @@ class _Converter:
                 sizes = record.whole(raw.D_HEIGHT), 0
                 if record.kind == raw.WINDOW:
                     sizes = sizes[0] - record.whole(raw.I_SILL), record.whole(raw.I_SILL)
-                self.holes[number].append(Opening(KINDS[record.kind], middle - wide / 2, wide, *sizes))
+                hole = Opening(KINDS[record.kind], middle - wide / 2, wide, *sizes)
+                if record.kind == raw.DOOR:
+                    hole.opens, hole.swing = ways_of(record, wide)
+                self.holes[number].append(hole)
         nodes = [record for record in self.document.records if record.kind == raw.CORNER]
         self.find_footings()
         for runs in (self.runs, self.footings):

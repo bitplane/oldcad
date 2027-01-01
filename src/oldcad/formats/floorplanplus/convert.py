@@ -11,6 +11,7 @@ from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.curves import moved
+from oldcad.shared.walls import as_drawn
 
 PROGRAM = "FloorPlan Plus"
 KINDS = {
@@ -123,7 +124,8 @@ class _Converter:
                     lost += 1
                     continue
                 found.append(item)
-            for wall, item, holes in walls.values():
+            for wall, item, found_in in walls.values():
+                holes = [as_drawn(item.trade, hole, fitting.shapes, 0.5) for hole, fitting in found_in]
                 item.shapes = self.wall(wall, holes)
                 item.trade.openings = holes
             objects += sorted(found, key=lambda item: FIRST.get(item.source.kind, OTHERS))
@@ -167,7 +169,7 @@ class _Converter:
                 self.checked([place.origin[:2], place.x[:2], place.y[:2]])
                 item.shapes = [moved(shape, place, 0) for part in record.parts for shape in self.part(part)]
                 sizes = (record.real(at) for at in (raw.ALONG, raw.O_WIDTH, raw.O_HEIGHT, raw.O_SILL))
-                holes.append(Opening(item.word, *sizes))
+                holes.append((Opening(item.word, *sizes), item))
             case raw.SYMBOL:
                 item.shapes = self.symbol(record)
             case raw.STAIRS:

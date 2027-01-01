@@ -4,15 +4,18 @@ import math
 import struct
 
 from oldcad.formats.floorplan3d import document as raw
-from oldcad.formats.floorplan3d import template
+from oldcad.formats.floorplan3d import openings, template
 from oldcad.shared.walls import pieces_of
 
 DOUBLE = 1300  # millimetres of a door that has two leaves
-OPENED = 15  # percent, which is how far the program has a new door
+OPENED = 15  # percent of a quarter turn, which is how far the program has a new door
+ALL = math.pi / 2  # and all of one
 PLASTER, BRICK, WHITE, WOOD, GLASS = (227, 207, 172), (190, 149, 103), (164, 128, 66), (194, 173, 146), (255, 255, 255)
 PARTS = "Interior", "Exterior", "Baseboard", "Trim", "Wainscot", "Chair rail"
 
 PLAIN = "building-changed: Doors and windows are all of one plain kind, in the right sizes"
+STYLES = {"folding": openings.FOLDING, "sliding": openings.GLAZED, "garage": openings.ROLLED}
+NAMES = {"folding": "Folding door", "sliding": "Sliding door", "garage": "Garage door"}
 
 
 # Their records
@@ -66,15 +69,21 @@ class Builder:
         return self.type(raw.WALL_TYPE, f"Wall {thickness:.0f}", template.WALL_HEAD, parts, data)
 
     def door_type(self, hole):
-        """A door, or only its hole."""
+        """A door, or only its hole. Its leaves go to the right of where it starts."""
         frame = min(template.FRAME, hole.width / 8, hole.height / 8) if hole.kind == "door" else 0
         wide, high, leaves = hole.width - 2 * frame, hole.height - frame, int(hole.kind == "door")
-        both = leaves and wide > DOUBLE
+        hinges = hole.swing.hinges if hole.swing else ()
+        both = leaves and hole.opens not in ("sliding", "garage") and (len(hinges) > 1 if hinges else wide > DOUBLE)
+        # One that opens to the left is turned round, so it starts at its far end.
+        last = bool(hinges) and hinges[0] == hole.swing.right
+        hand = openings.BOTH if both else openings.RIGHT if last else openings.LEFT
         data = bytearray(template.DOOR)
-        struct.pack_into("<3I", data, 8, 1, leaves, 2 if both else 0)
+        struct.pack_into("<3I", data, 8, STYLES.get(hole.opens, openings.HINGED), leaves, hand)
         struct.pack_into("<2d", data, 40, wide, high)
         struct.pack_into("<2d", data, 64, frame, wide / 2)
-        name = f"{'Double door' if both else 'Door' if leaves else 'Opening'} {hole.width:.0f} x {hole.height:.0f}"
+        name = NAMES.get(hole.opens, "Double door" if both else "Door") if leaves else "Opening"
+        name = f"{name}{' double' if both and hole.opens == 'folding' else ''} {hole.width:.0f} x {hole.height:.0f}"
+        name += " right" if leaves and hand == openings.RIGHT else ""
         parts = ("Door", WOOD), ("Frame", WOOD), ("Glass", GLASS)
         return self.type(template.HINGED, name, template.FITTING_HEAD, parts, bytes(data)), parts
 
@@ -140,8 +149,13 @@ class Builder:
 
     def opening(self, body, own, number, wall, bottom, hole, kind, type_number, parts):
         across = 0 if kind == template.SASHED else -wall.thickness / 2
-        body.add(_kind(own, raw.OPENING), struct.pack("<IHIH", 6, 0, OPENED, 1), _kind(type_number, kind))
-        body.add(struct.pack("<4d", hole.along, across, bottom + hole.sill, 0), _kind(number, raw.WALL), bytes(12))
+        along, angle, opened, swing = hole.along, 0, OPENED, hole.swing
+        if swing and not swing.right:
+            along, across, angle = hole.along + hole.width, -across, 180
+        if swing and swing.opened is not None:
+            opened = round(100 * min(max(swing.opened / ALL, 0), 1))
+        body.add(_kind(own, raw.OPENING), struct.pack("<IHIH", 6, 0, opened, 1), _kind(type_number, kind))
+        body.add(struct.pack("<4d", along, across, bottom + hole.sill, angle), _kind(number, raw.WALL), bytes(12))
         body.add(_materials(parts))
         body.mark()
 

@@ -122,6 +122,11 @@ class Part:
     name: str
     shapes: tuple
 
+    @property
+    def opens(self):
+        """How a door that isn't hinged does."""
+        return "" if self.kind != "door" else "garage" if "garage" in self.name else "sliding"
+
 
 def _box(left, top, right, bottom):
     """A box, with places counted down from the top as they are in the file."""

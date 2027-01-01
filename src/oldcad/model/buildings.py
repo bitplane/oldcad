@@ -8,11 +8,25 @@ angles in radians.
 
 import itertools
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from oldcad.model.drawing import Object
 from oldcad.model.shapes import Fill, Line, Pen, Place, Text
 from oldcad.model.solids import SEAM, Mesh
+
+
+@dataclass(frozen=True)
+class Swing:
+    """Which way the leaves of a door go. Left, right and the ends are those of its wall, seen from the wall's start."""
+
+    right: bool  # the side of the wall that it opens to
+    hinges: tuple = ()  # for each leaf, whether it's at the far end of the doorway. Empty if it has none, or nobody knows
+    opened: float | None = None  # how far it's open, in radians, if that's known
+
+    @property
+    def reversed(self):
+        """The same one, for a wall that goes the other way."""
+        return replace(self, right=not self.right, hinges=tuple(sorted(not far for far in self.hinges)))
 
 
 @dataclass
@@ -24,6 +38,8 @@ class Opening:
     width: float
     height: float
     sill: float = 0  # how far it is above the bottom of the wall
+    opens: str = ""  # "hinged", "sliding", "folding" or "garage" for a door, if it's known
+    swing: Swing | None = None  # of a door that comes out of its wall, if it's known. A garage's has no hinges
 
 
 @dataclass
@@ -39,6 +55,32 @@ class Wall:
     @property
     def length(self):
         return math.dist(self.start, self.end)
+
+    @property
+    def reversed(self):
+        """The same wall from its other end. Everything in it stays where it is."""
+        holes = [
+            replace(hole, along=self.length - hole.along - hole.width, swing=hole.swing and hole.swing.reversed)
+            for hole in self.openings
+        ]
+        return replace(self, start=self.end, end=self.start, openings=holes)
+
+    def moved(self, place):
+        """The wall where a place puts it, which can be turned, mirrored or another size, but has to be level."""
+        if not place.level or not place.even or place.eye or place.z[0] or place.z[1] or place.z[2] <= 0:
+            raise ValueError("a wall stays upright, and as thick for its length as it was")
+        size, high = place.scale[0], place.z[2]
+        holes = []
+        for hole in self.openings:
+            swing = hole.swing
+            if swing and place.mirrored:
+                swing = replace(swing, right=not swing.right)
+            sizes = {"along": hole.along * size, "width": hole.width * size}
+            holes.append(replace(hole, **sizes, height=hole.height * high, sill=hole.sill * high, swing=swing))
+        start, end = place.point(self.start), place.point(self.end)
+        return replace(
+            self, start=start, end=end, thickness=self.thickness * size, height=self.height * high, openings=holes
+        )
 
 
 @dataclass

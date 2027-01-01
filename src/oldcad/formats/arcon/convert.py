@@ -274,7 +274,11 @@ class _Converter:
         for gap in mine:
             heights = [height(slope, self.at(scaled, place)) for slope in gap.slopes for place in _ends(gap)]
             low, top = min(heights), max(heights)
-            openings.append(buildings.Opening(gap.hole.kind, gap.along, gap.width, top - low, low - floor.low))
+            hole = buildings.Opening(gap.hole.kind, gap.along, gap.width, top - low, low - floor.low)
+            if gap.hole.opened is not None:
+                right, far = self.ways_of(floor, gap, wall)
+                hole.opens, hole.swing = "hinged", buildings.Swing(right, (far,), gap.hole.opened)
+            openings.append(hole)
         high = floor.high - floor.low
         trade = buildings.Wall(scaled.start, scaled.end, scaled.thickness, high, openings)
         drawn = [Area([part], HATCH) for part, holes in parts if not holes]
@@ -323,12 +327,16 @@ class _Converter:
             )
         )
 
-    def leaf(self, floor, wall, gap, source):
-        """Both ends of an open door, from its hinge."""
+    def ways_of(self, floor, gap, source):
+        """Whether a door opens to the right of its wall, and whether its hinge is at the far end."""
         along, (outwards, turned) = gap.along + gap.width / 2, gap.hole.swing
         other = any(first <= along / 100 <= last for first, last in self.turned_round(floor).get(id(source), ()))
         right = outwards != other
-        far = turned != right
+        return right, turned != right
+
+    def leaf(self, floor, wall, gap, source):
+        """Both ends of an open door, from its hinge."""
+        right, far = self.ways_of(floor, gap, source)
         hinge, way = (gap.along + gap.width, -1) if far else (gap.along, 1)
         side = -1 if right else 1
         off = side * wall.thickness / 2
