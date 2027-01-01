@@ -392,7 +392,7 @@ class _New(_Writer):
             self.dots |= original.source.patterns
         self.patterns()
         seen = list(original.walk())
-        self.deep = any(map(has_depth, seen)) and not (original.sheet and original.views)
+        self.deep = any(map(has_depth, seen)) and not (original.front and original.views)
         self.turn = Place()
         if self.deep:
             turns = [view.turn for view in original.views.values() if view.turn]
@@ -493,7 +493,7 @@ class _New(_Writer):
         original, size = self.original, drawing.UNITS[unit] / tables.POINT
         across, up = ((box[side + 2] - box[side]) * size for side in (0, 1)) if box else (0, 0)
         known = {layer.scale for number, layer in original.layers.items() if layer.scale}
-        scale = 1 if original.sheet and original.views else known.pop() if len(known) == 1 else None
+        scale = 1 if original.front and original.views else known.pop() if len(known) == 1 else None
         if scale:
             pages = [
                 max(1, math.ceil(length / scale / page - 1e-6))

@@ -193,7 +193,7 @@ def test_a_sheet_that_everything_is_on(unit, size):
     line = Line([(1000 * size, 0), (1090 * size, 50 * size)], PEN)
     after = drafix.read(drafix.write(made(line, unit=unit))[0])
     (view,) = after.views.values()
-    assert (after.unit, after.sheet.size, view.scale) == (unit, (17, 11), near(10))
+    assert (after.unit, after.front.size, view.scale) == (unit, (17, 11), near(10))
     assert after.objects[0].shapes[0].points[0] == near((1000 * size, 0), abs=1e-4 * size)
     left = 1000 + view.origin[0] / size, view.origin[1] / size
     assert left == (near(85 - 45, abs=0.01), near(55 - 25, abs=0.01))

@@ -142,7 +142,7 @@ class _Writer:
 
     def limits(self):
         # Its arrows are all the same size, so they only do for a drawing that's at its real size.
-        scales = [layer.scale for layer in self.original.layers.values()] if not self.original.sheet else [2]
+        scales = [layer.scale for layer in self.original.layers.values()] if not self.original.front else [2]
         return replace(LIMITS, unit=self.unit, ends=not any(scale and scale != 1 for scale in scales))
 
     def run(self):

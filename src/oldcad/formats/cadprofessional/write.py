@@ -109,7 +109,7 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    if before and (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
+    if before and (before.unit, before.front, before.views) != (original.unit, original.front, original.views):
         before = None
     were = {item.id: item for item in before.everything()} if before else {}
     same = {item.id for item in original.everything() if item.id in were and were[item.id] == item}
@@ -142,14 +142,14 @@ class _Sheet:
             return
         scales = {layer.scale for layer in original.layers.values() if layer.scale}
         known = scales.pop() if len(scales) == 1 else None
-        if original.sheet and self.same_sheet(original, known):
+        if original.front and self.same_sheet(original, known):
             return
         left, bottom, right, top = around(at_real_size(original))
         self.header = _best_sheet(original, right - left, top - bottom, known)
         size = [length * self.header.scale for length in sheet_size(self.header)]
         # A line on the very edge of the sheet can't be seen.
         edge = self.dot
-        if left < edge or bottom < edge or right > size[0] - edge or top > size[1] - edge or original.sheet:
+        if left < edge or bottom < edge or right > size[0] - edge or top > size[1] - edge or original.front:
             self.offset = tuple(
                 (length - low - high) / 2 for length, low, high in zip(size, (left, bottom), (right, top), strict=True)
             )
@@ -165,7 +165,7 @@ class _Sheet:
         if at_real_size(original) is not original:
             ((_, view),) = original.views.items()
             unit = drawing.UNITS.get(view.unit or original.unit, 1)
-            inch, scale = drawing.UNITS[original.sheet.unit] * view.scale, view.scale
+            inch, scale = drawing.UNITS[original.front.unit] * view.scale, view.scale
             self.offset = tuple(
                 start * unit + place * inch for start, place in zip(view.origin, view.corner, strict=True)
             )
@@ -219,7 +219,7 @@ def _best_sheet(original, wide, high, scale):
     for found in original.walk():
         if isinstance(found.shape, Text) and not found.shape.on_paper and found.shape.height > 0:
             texts.append(found.shape.height * unit * (min(found.place.scale) if found.place else 1))
-    if texts and not original.sheet:
+    if texts and not original.front:
         middle = statistics.median_low(texts)
         for size, font in FONTS.items():
             least = middle / (font.height * DOT) / NEAR

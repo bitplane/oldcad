@@ -115,7 +115,7 @@ class _Writer:
         if before and source.kind == raw.LIBRARY and before.objects == original.objects:
             # The page isn't in the file, so it doesn't matter how big that is.
             self.only_symbols, self.paper = True, _paper(replace(original, objects=[]))
-        if not before or (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
+        if not before or (before.unit, before.front, before.views) != (original.unit, original.front, original.views):
             return
         if self.paper.scale != 1 or not all(1 <= number <= raw.LAYERS for number in original.layers):
             return

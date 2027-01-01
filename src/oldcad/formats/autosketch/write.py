@@ -284,7 +284,7 @@ class _Writer:
         size, scale, corner = self.paper()
         self.spacing = self.setting(document, raw.SPACING)
         self.paper_scale = scale
-        if not self.source or self.before.sheet != self.original.sheet or self.before.views != self.original.views:
+        if not self.source or self.before.front != self.original.front or self.before.views != self.original.views:
             self.settings(document, size, scale, corner)
             self.spacing = self.setting(document, raw.SPACING)
         document.layers = self.layers()
@@ -347,9 +347,9 @@ class _Writer:
     def paper(self):
         """The size of the sheet in inches, how many times smaller things are on it, and where its corner is."""
         original = self.original
-        if original.sheet:
-            inch = drawing.UNITS[original.sheet.unit] / drawing.UNITS["in"]
-            size = tuple(length * inch for length in original.sheet.size)
+        if original.front:
+            inch = drawing.UNITS[original.front.unit] / drawing.UNITS["in"]
+            size = tuple(length * inch for length in original.front.size)
             if at_real_size(original) is original:
                 return size, 1, (0, 0)
             (view,) = original.views.values()

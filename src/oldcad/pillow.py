@@ -23,25 +23,51 @@ class DrawingImageFile(ImageFile.ImageFile):
             self.drawing = self.reader.read(
                 data, ImageFile.LOAD_TRUNCATED_IMAGES, beside(self.filename) if self.filename else None
             )
-            self._shown = self.drawing
-            self._frame = raster.frame(self.drawing)
-            missing = raster.missing_parts(self.drawing, self._frame)
+            front, sheets = self.drawing.front, self.drawing.sheets
+            # What's in front is the first, as that's what shows when it's opened.
+            self._frames = [front, *(sheet for sheet in sheets if sheet is not front)] if len(sheets) > 1 else [front]
+            self._mode = "RGB"
+            self._look()
         except FormatError as error:
             raise SyntaxError(str(error)) from error
-        self._mode = "RGB"
-        self._drawn = False
+        if self.drawing.problem:
+            self.info["problem"] = self.drawing.problem
+        if self.drawing.notes:
+            self.info["notes"] = [str(note) for note in self.drawing.notes]
+
+    def _look(self, frame=0):
+        """Get one of the frames ready to draw."""
+        self._shown, _ = looking.at(self.drawing.on(self._frames[frame]) if frame else self.drawing, None)
+        self._frame = raster.frame(self._shown)
+        missing = raster.missing_parts(self._shown, self._frame)
+        self._at, self._drawn = frame, False
         dpi = raster.usual_dpi(self._frame.millimetres)
         self._dpi = (dpi, dpi)
         # A dot is a pixel at the size that the drawing opens at, and grows with it.
         self._dot = 25.4 / dpi
         self._size = raster.size_at(self._frame.millimetres, self._dpi)
         self.info["dpi"] = self._dpi
-        if self.drawing.problem:
-            self.info["problem"] = self.drawing.problem
-        if self.drawing.notes:
-            self.info["notes"] = [str(note) for note in self.drawing.notes]
+        self.info.pop("missing", None)
         if missing:
             self.info["missing"] = missing
+
+    @property
+    def n_frames(self):
+        return len(self._frames)
+
+    @property
+    def is_animated(self):
+        return self.n_frames > 1
+
+    def tell(self):
+        return self._at
+
+    def seek(self, frame):
+        """Show another sheet. The first is the one in front, and the others are in their usual order."""
+        if not 0 <= frame < self.n_frames:
+            raise EOFError("The drawing has no more sheets")
+        if frame != self._at:
+            self._look(frame)
 
     def load(self, *, size=None, dpi=None, show=None):
         """Draw it, given a size in pixels or a DPI for the size that the paper is.

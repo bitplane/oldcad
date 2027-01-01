@@ -124,7 +124,7 @@ def test_the_same_from_nothing(name):
     """Without the file that it came from, it's still the same drawing."""
     drawing = read(name)
     again = sunsetcad.read(sunsetcad.write(replace(drawing, source=None))[0])
-    assert (again.unit, again.sheet, again.views) == (drawing.unit, drawing.sheet, drawing.views)
+    assert (again.unit, again.front, again.views) == (drawing.unit, drawing.front, drawing.views)
     ours, theirs = (raster.draw(one, (400, 400))[0].convert("L") for one in (drawing, again))
     assert sum(abs(a - b) > 90 for a, b in zip(ours.tobytes(), theirs.tobytes(), strict=True)) < 5
 

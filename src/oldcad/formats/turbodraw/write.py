@@ -80,13 +80,13 @@ def write(original):
         before = convert(source)
         if before == original and not source.problem:
             return source.to_bytes(), []
-        looks = [(one.unit, one.paper, one.sheet, one.views, one.palette) for one in (before, original)]
+        looks = [(one.unit, one.paper, one.front, one.views, one.palette) for one in (before, original)]
         if source.problem or looks[0] != looks[1]:
             source = None
         else:
             were = {item.id: item for item in before.objects}
             same = {item.id: item.source for item in original.objects if were.get(item.id) == item}
-    plain = at_real_size(original) if source or not original.sheet else with_a_view(original)
+    plain = at_real_size(original) if source or not original.front else with_a_view(original)
     new = simplify(plain, LIMITS, same=same)
     objects = [item for item in new.objects if item.id not in same]
     boxes = [box for item in objects for shape in _shapes(item) if (box := _reach(shape))]
@@ -155,7 +155,7 @@ def _header(number):
 
 def _fitted(original, new, boxes):
     """The page for a new drawing."""
-    if original.sheet:
+    if original.front:
         wanted = [length / 25.4 for length in original.millimetres]
         for number, sheet in enumerate(tables.SHEETS):
             if all(abs(a - b) < 0.05 for a, b in zip(sheet.size, wanted, strict=True)):
@@ -164,7 +164,7 @@ def _fitted(original, new, boxes):
         return _Page(_header(0))
     left, bottom, right, top = geometry.without_strays(boxes)[0]
     scale = 1
-    if not original.sheet:
+    if not original.front:
         known = {thing.scale for thing in (*original.layers.values(), *original.everything()) if thing.scale}
         scale = known.pop() if len(known) == 1 else 1
         whole = max(right - left, top - bottom)
@@ -175,7 +175,7 @@ def _fitted(original, new, boxes):
     if number is None:
         # It's something big at its real size, so a small sheet will do, unless it says what scale it has.
         number = 0 if wide >= high else 6
-        if original.sheet or scale != 1:
+        if original.front or scale != 1:
             number = 4 if wide >= high else 10
         room = tables.SHEETS[number].room
         scale = _round_size(max(wide / room[0], high / room[1]))

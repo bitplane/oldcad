@@ -64,7 +64,7 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.data, []
-    kept = _kept(original, before) if before and not original.sheet else {}
+    kept = _kept(original, before) if before and not original.front else {}
     rest = [item for item in original.objects if item.id not in kept]
     new = simplify(at_real_size(replace(original, objects=rest)), LIMITS)
     return _Writer(original, new, source if kept else None, kept).run(), new.notes

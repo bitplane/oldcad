@@ -57,12 +57,12 @@ def test_every_format(name):
 
 
 def test_its_size_is_real():
-    root = tree(drawing(Line([(0, 0), (2, 0)], Pen()), unit="m", sheet=None))
+    root = tree(drawing(Line([(0, 0), (2, 0)], Pen()), unit="m", sheets=[]))
     left, _, wide, _ = map(float, root.get("viewBox").split())
     assert root.get("width") == f"{wide:g}mm"
     assert left < 0
     assert left + wide > 2000
-    root = tree(drawing(Line([(0, 0), (2, 0)], Pen()), sheet=Sheet("A4", (297, 210), "mm")))
+    root = tree(drawing(Line([(0, 0), (2, 0)], Pen()), sheets=[Sheet("A4", (297, 210), "mm")]))
     assert (root.get("width"), root.get("height"), root.get("viewBox")) == ("297mm", "210mm", "0 -210 297 210")
 
 

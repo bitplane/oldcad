@@ -69,7 +69,7 @@ def convert(document, beside=nothing):
         layers=_layers(document, palette),
         layer_lists={choice.name: choice.layers for choice in lists},
         unit=next(iter(views.values())).unit,
-        sheet=_sheet(document.sheet),
+        sheets=[_sheet(document.sheet)],
         views=views,
         objects=objects,
         symbols=symbols.found,
@@ -81,10 +81,10 @@ def convert(document, beside=nothing):
         if (block.kind, block.sub) == (2, 5):
             zoom = block.value
             box = zoom.x_min, zoom.y_min, zoom.x_max, zoom.y_max
-            looking.add(new, zoom.name, _on_sheet(document.sheet, box), on_sheet=True)
+            looking.add(new, zoom.name, _on_sheet(document.sheet, box), sheet=0)
     sheet = document.sheet
     shown = sheet.clip_x_min, sheet.clip_y_min, sheet.clip_x_max, sheet.clip_y_max
-    looking.add(new, "", _on_sheet(sheet, shown), last=True, on_sheet=True)
+    looking.add(new, "", _on_sheet(sheet, shown), last=True, sheet=0)
     return new
 
 

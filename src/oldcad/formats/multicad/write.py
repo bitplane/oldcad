@@ -82,11 +82,11 @@ def write(original):
     if before and before == original:
         return source.to_bytes(), []
     same = set()
-    if before and (before.unit, before.sheet, before.views) == (original.unit, original.sheet, original.views):
+    if before and (before.unit, before.front, before.views) == (original.unit, original.front, original.views):
         were = {item.id: item for item in before.objects}
         same = {item.id for item in original.objects if were.get(item.id) == item}
     else:
-        source = source if source and not source.header and not original.sheet else None
+        source = source if source and not source.header and not original.front else None
     paper = _Paper(original, source)
     plain, coloured = in_black_and_white(at_real_size(original), same)
     if source and not source.header:
@@ -135,12 +135,12 @@ class _Paper:
         self.stretch = 1
         scales = {layer.scale for layer in original.layers.values() if layer.scale}
         millimetre = 1 / drawing.UNITS[self.unit]
-        if original.sheet:
+        if original.front:
             self.use(original.millimetres)
             if at_real_size(original) is not original:
                 ((_, view),) = original.views.items()
                 size = drawing.UNITS.get(view.unit or original.unit, 1) * millimetre
-                inch = drawing.UNITS[original.sheet.unit] * view.scale * millimetre
+                inch = drawing.UNITS[original.front.unit] * view.scale * millimetre
                 self.scale = view.scale
                 self.offset = tuple(
                     start * size + place * inch for start, place in zip(view.origin, view.corner, strict=True)

@@ -43,8 +43,8 @@ def ours(name):
     drawing = oldcad.read(DATA / f"{name}.flx")
     frame = raster.frame(drawing)
     size = 1022, 738
-    unit = 25.4 if drawing.sheet or drawing.unit == "in" else 1
-    scale = (ON_LAYOUT if drawing.sheet else SCALE) / unit
+    unit = 25.4 if drawing.front or drawing.unit == "in" else 1
+    scale = (ON_LAYOUT if drawing.front else SCALE) / unit
     frame.box = -LEFT / scale, -(size[1] - BASE) / scale, (size[0] - LEFT) / scale, BASE / scale
     return raster.render(drawing, size, (scale, scale), 1 / scale, frame).convert("L").crop(BOX)
 

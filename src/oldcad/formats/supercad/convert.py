@@ -69,7 +69,7 @@ class Converter:
             if len({*sheets}) > 1 or not known:
                 self.new.note("layer-changed: Its layers don't agree on a sheet")
             name, size = max(known or tables.SHEETS.values(), key=lambda sheet: math.prod(sheet[1]))
-            self.new.sheet = drawing.Sheet(name, tuple(length * UNIT for length in size), "mm")
+            self.new.sheets = [drawing.Sheet(name, tuple(length * UNIT for length in size), "mm")]
             self.new.views[1] = drawing.View()
         for slot, library in sorted(document.libraries.items()):
             for symbol in library.symbols:

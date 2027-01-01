@@ -120,8 +120,8 @@ def write(original):
         if before == original:
             return source.to_bytes(), []
         # Anything but Easy-Draw's own files has to be made afresh for it, and so does another page.
-        ours = before.program == original.program == "Easy-Draw" and before.sheet and not source.problem
-        if ours and (before.unit, before.sheet, before.views) == (original.unit, original.sheet, original.views):
+        ours = before.program == original.program == "Easy-Draw" and before.front and not source.problem
+        if ours and (before.unit, before.front, before.views) == (original.unit, original.front, original.views):
             were = {item.id: item for item in before.objects}
             same = {item.id for item in original.objects if were.get(item.id) == item}
         else:
@@ -147,7 +147,7 @@ class _Paper:
 
     def choose(self, original):
         """Find a page for a drawing. If the drawing doesn't have a sheet, it's put on one."""
-        if original.sheet:
+        if original.front:
             self.for_sheet(original)
             return original
         box = around(original)
@@ -183,7 +183,7 @@ class _Paper:
         objects = [replace(item, view=PAGE, scale=None) for item in original.objects]
         turn = next((view.turn for view in original.views.values() if view.turn), None)
         view = View(scale=scale, origin=origin, unit=original.unit if original.unit in UNITS else "mm", turn=turn)
-        return replace(original, sheet=sheet, views={PAGE: view}, objects=objects)
+        return replace(original, sheets=[sheet], views={PAGE: view}, objects=objects)
 
     def least(self, needed):
         """The number of the smallest page with room for something, and whether there is one."""

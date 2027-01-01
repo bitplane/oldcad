@@ -32,7 +32,7 @@ def main(arguments=None):
         "--show",
         metavar="WHAT",
         type=_part,
-        help="for a picture: sheet, all, last, the name of a view, or a part such as 0,0,100,50",
+        help="for a picture: sheet, all, last, model, the name or number of a sheet, the name of a view, or a part such as 0,0,100,50",
     )
     parser.add_argument("--strict", action="store_true", help="don't save it if anything would be lost")
     parser.add_argument("--version", action="version", version=f"oldcad {_version()}")
@@ -110,8 +110,10 @@ def about(drawing):
         kind = item.kind or "empty"
         kinds[kind] = kinds.get(kind, 0) + 1
     lines = [f"Program: {drawing.program}", f"Unit: {drawing.unit or 'unknown'}"]
-    if drawing.sheet:
-        lines.append(f"Sheet: {drawing.sheet.size[0]:g} x {drawing.sheet.size[1]:g} {drawing.sheet.unit}")
+    for sheet in drawing.sheets:
+        name = f"{sheet.name}, " if sheet.name and len(drawing.sheets) > 1 else ""
+        front = ", in front" if sheet is drawing.front and len(drawing.sheets) > 1 else ""
+        lines.append(f"Sheet: {name}{sheet.size[0]:g} x {sheet.size[1]:g} {sheet.unit}{front}")
     if views := looking.names(drawing):
         lines.append(f"Views: {', '.join(views)}")
     lines.append(f"Objects: {len(everything)}")

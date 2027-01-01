@@ -27,7 +27,7 @@ def made(*shapes, unit="in", **more):
 
 
 def on_a_sheet(*shapes, scale=1, **more):
-    drawing = made(*shapes, sheet=model.Sheet("", (210, 297), "mm"), **more)
+    drawing = made(*shapes, sheets=[model.Sheet("", (210, 297), "mm")], **more)
     drawing.views[1] = model.View(scale=scale, ratio=scale)
     for item in drawing.objects:
         item.view = 1

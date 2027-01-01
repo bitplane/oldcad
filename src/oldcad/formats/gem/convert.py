@@ -89,7 +89,7 @@ class _Converter:
             bottom, top = top, bottom
         if wide > 0 and high > 0 and left != right and bottom != top:
             self.new.unit = unit
-            self.new.sheet = Sheet("", (wide, high), "mm")
+            self.new.sheets = [Sheet("", (wide, high), "mm")]
             self.new.views[PAGE] = View()
             self.millimetre = 1 / UNITS[unit]
             across, up = wide / (right - left) * self.millimetre, high / (top - bottom) * self.millimetre
@@ -151,7 +151,7 @@ class _Converter:
         self.shapes, self.ends, self.last, self.kind, self.slice = [], {}, None, "", False
         if start is None or not shapes:
             return
-        item = Object(next(self.numbers), kind, view=PAGE if self.new.sheet else None, shapes=shapes)
+        item = Object(next(self.numbers), kind, view=PAGE if self.new.front else None, shapes=shapes)
         item.source = Figure(records[start:end], before or {})
         if ends:
             item.worked_out = True
@@ -167,7 +167,7 @@ class _Converter:
         if not members or depth >= DEEPEST / 2:
             return
         del self.objects[-count:]
-        view = PAGE if self.new.sheet else None
+        view = PAGE if self.new.front else None
         item = Object(next(self.numbers), "group", view=view, children=members)
         self.depth[item.id] = depth
         self.objects.append(item)

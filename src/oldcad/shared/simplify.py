@@ -103,7 +103,7 @@ def with_a_view(original):
     That's the same drawing, for programs that have one scale for the whole sheet.
     """
     scales = {layer.scale or 1 for layer in original.layers.values()}
-    if not original.sheet or original.views or len(scales) != 1 or scales == {1}:
+    if not original.front or original.views or len(scales) != 1 or scales == {1}:
         return original
     if any(item.layer is None for item in original.objects):
         return original
@@ -115,14 +115,14 @@ def with_a_view(original):
 
 def at_real_size(original):
     """A drawing whose sheet only has one flat view, of all there is, without that sheet. Its layers have the scale."""
-    if not original.sheet or len(original.views) != 1:
+    if not original.front or len(original.views) != 1:
         return original
     ((number, view),) = original.views.items()
     if view.size or view.turn or not view.open or view.unit not in ("", original.unit):
         return original
     layers = {key: replace(layer, scale=layer.scale or view.scale) for key, layer in original.layers.items()}
     objects = [_without_view(item, number) for item in original.objects]
-    return replace(original, sheet=None, views={}, layers=layers, objects=objects)
+    return replace(original, sheets=[], views={}, layers=layers, objects=objects)
 
 
 def _without_view(item, number):
@@ -146,12 +146,12 @@ class _Simplifier:
         self.old = original
         self.limits = limits
         self.new = replace(
-            original, objects=[], symbols=[], layers={}, views={}, groups=[], notes=[], sheet=None, source=None
+            original, objects=[], symbols=[], layers={}, views={}, groups=[], notes=[], sheets=[], source=None
         )
         self.seen = list(original.walk())
         self.depth = any(map(has_depth, self.seen))
         # What's on a sheet is flat, however it was before.
-        self.heights = limits.heights and self.depth and not (original.sheet and original.views)
+        self.heights = limits.heights and self.depth and not (original.front and original.views)
         self.turn = way_to_face(original, self.seen) if self.depth and not self.heights else None
         self.size = self.unit_size()
         self.tolerance = tolerance
@@ -187,9 +187,6 @@ class _Simplifier:
                 found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.word, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
-        for item in self.old.objects:
-            if not shown.get(item.view) or self.old.views[item.view].open:
-                self.new.objects += self.inside(item, None, None)
         for number, view in self.old.views.items():
             if view.same_as is None or not view.open:
                 continue
@@ -197,6 +194,9 @@ class _Simplifier:
             for item in self.old.objects:
                 if item.view == view.same_as:
                     self.new.objects += self.inside(replace(item, id=self.number(), view=number), None, None)
+        for item in self.old.objects:
+            if not shown.get(item.view) or self.old.views[item.view].open:
+                self.new.objects += self.inside(item, None, None)
         self.leftovers()
         self.look_at()
         if self.limits.palette:
@@ -283,9 +283,9 @@ class _Simplifier:
     def zoom(self, view):
         """How long something in a view that's 1 long gets."""
         view = self.old.views.get(view)
-        if not view or not self.old.sheet or self.facing or self.heights:
+        if not view or not self.old.front or self.facing or self.heights:
             return self.size
-        to = drawing.UNITS[self.limits.unit] if self.limits.unit else drawing.UNITS[self.old.sheet.unit]
+        to = drawing.UNITS[self.limits.unit] if self.limits.unit else drawing.UNITS[self.old.front.unit]
         return drawing.UNITS.get(view.unit or self.old.unit, 1) / view.scale / to
 
     def layers(self):
@@ -426,8 +426,8 @@ class _Simplifier:
         else:
             place = kinds.Place()
         size = self.size
-        if found and self.old.sheet:
-            sheet = drawing.UNITS[self.old.sheet.unit]
+        if found and self.old.front:
+            sheet = drawing.UNITS[self.old.front.unit]
             zoom = drawing.UNITS.get(found.unit or self.old.unit, 1) / found.scale / sheet
             to = sheet / drawing.UNITS[self.limits.unit] if self.limits.unit else 1
             origin = tuple(

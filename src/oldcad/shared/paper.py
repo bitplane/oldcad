@@ -29,7 +29,7 @@ class Paper:
         self.notes = []
         self.scale, self.offset = 1, (0, 0)  # millimetres in the drawing for each on the sheet, and then on that
         scales = {layer.scale for layer in original.layers.values() if layer.scale}
-        if original.sheet and (original.views or len(scales) == 1):
+        if original.front and (original.views or len(scales) == 1):
             self.scale = 1 if original.views else scales.pop()
             self.for_sheet(original)
         else:
@@ -40,7 +40,7 @@ class Paper:
         """The sheet that's most like one that the drawing has."""
         if at_real_size(original) is not original:
             ((_, view),) = original.views.items()
-            size, inch = drawing.UNITS.get(original.unit, 1) / view.scale, drawing.UNITS[original.sheet.unit]
+            size, inch = drawing.UNITS.get(original.unit, 1) / view.scale, drawing.UNITS[original.front.unit]
             self.scale = view.scale
             self.offset = tuple(
                 start * size + place * inch for start, place in zip(view.origin, view.corner, strict=True)
@@ -112,7 +112,7 @@ class Paper:
     def scaled(self, original):
         """The drawing with the scale on its layers, for what has a size on paper."""
         layers = {number: replace(layer, scale=layer.scale or self.scale) for number, layer in original.layers.items()}
-        return original if original.sheet else replace(original, layers=layers)
+        return original if original.front else replace(original, layers=layers)
 
     def at(self, point):
         """A place on the sheet in units, from one in the drawing in millimetres."""

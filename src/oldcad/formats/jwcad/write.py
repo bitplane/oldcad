@@ -82,7 +82,7 @@ class _Writer:
         self.ours = source or original.palette == tables.PENS
         self.notes = drawing.Drawing("", [])
         # What was read can only stay as it is if the paper has too.
-        kept = before and (before.unit, before.sheet, before.views) == (original.unit, original.sheet, original.views)
+        kept = before and (before.unit, before.front, before.views) == (original.unit, original.front, original.views)
         self.kept = bool(kept)
         self.head = bytearray(source.head if source else _new_head())
         self.scales = list(source.scales) if self.kept and not self.figure else None
@@ -132,7 +132,7 @@ class _Writer:
         self.group_names()
         if self.kept:
             return [(item, 1, (0, 0)) for item in new.objects]
-        if original.sheet and original.views:
+        if original.front and original.views:
             scale = apart[0][0] if apart else self.usual_scale(original)
             self.scales = [self.possible(scale)] * GROUPS
             self.choose_sheet(*original.millimetres)
@@ -159,7 +159,7 @@ class _Writer:
 
     def by_scale(self, original):
         """The drawing once for each scale that it has on the sheet, with only what's at that scale."""
-        if not original.sheet or not original.views:
+        if not original.front or not original.views:
             return []
         if any(view.same_as is not None for view in original.views.values()):
             return []

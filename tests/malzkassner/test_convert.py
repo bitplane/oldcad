@@ -175,7 +175,7 @@ def test_blocks():
 
 def test_the_sheet():
     drawing = sample("rocking7")
-    assert (drawing.sheet.size, drawing.unit, drawing.sheet.unit) == ((297, 210), "mm", "mm")
+    assert (drawing.front.size, drawing.unit, drawing.front.unit) == ((297, 210), "mm", "mm")
 
 
 def test_older_files():

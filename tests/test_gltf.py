@@ -92,7 +92,7 @@ def test_metres_and_up():
 
 
 def test_a_flat_drawing_stands_up_on_its_paper():
-    original = drawing(Line([(0, 0), (100, 50)], Pen()), sheet=Sheet("A4", (297, 210), "mm"), paper=(0, 0, 0))
+    original = drawing(Line([(0, 0), (100, 50)], Pen()), sheets=[Sheet("A4", (297, 210), "mm")], paper=(0, 0, 0))
     paper, line = parts(gltf.write(original)[0])
     assert box_of([line])[:2] == near(0, 0)
     assert box_of([line])[3:5] == near(0.1, 0.05)
@@ -208,7 +208,7 @@ def test_names_and_what_is_hidden():
 def test_views_at_their_scale():
     """The main one is as big as it really is, and a detail as much bigger as on the sheet."""
     line = Line([(0, 0), (1000, 0)], Pen())
-    original = drawing(line, line, line, sheet=Sheet("A3", (420, 297), "mm"))
+    original = drawing(line, line, line, sheets=[Sheet("A3", (420, 297), "mm")])
     original.views = {1: View(scale=100, corner=(10, 20)), 2: View(scale=10, corner=(200, 20), size=(500, 100))}
     for item, view in zip(original.objects, (1, 1, 2), strict=True):
         item.view = view

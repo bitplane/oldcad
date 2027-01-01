@@ -57,11 +57,11 @@ def test_places_are_what_was_typed():
 def test_the_settings_beside_a_drawing(name, unit, sheet, typed):
     path = OURS / "fine" / f"{name}.mpg"
     drawing = oldcad.read(path)
-    assert (drawing.unit, drawing.sheet.size) == (unit, sheet)
+    assert (drawing.unit, drawing.front.size) == (unit, sheet)
     assert [value for point in drawing.objects[0].shapes[0].points for value in point] == flat(*typed)
     # Without that file there's no saying what the unit is, and lengths in the file are always in millimetres.
     alone = oldcad.read(path.read_bytes())
-    assert (alone.unit, alone.sheet) == ("mm", None)
+    assert (alone.unit, alone.front) == ("mm", None)
 
 
 def test_where_a_drawing_is_on_its_sheet():

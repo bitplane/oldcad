@@ -135,7 +135,7 @@ def test_styles_of_texts():
 def test_scales(name, scale):
     drawing = read(name)
     assert [view.scale for view in drawing.views.values()] == [near(scale)]
-    assert drawing.sheet.size == (297, 210)
+    assert drawing.front.size == (297, 210)
 
 
 def test_a_film_at_its_real_size():
@@ -146,7 +146,7 @@ def test_a_film_at_its_real_size():
 
 
 def test_sheets():
-    sizes = {name: read(name).sheet.size for name in ("PORTRAIT", "fine/SHA0", "fine/SHA3", "fine/SHA5")}
+    sizes = {name: read(name).front.size for name in ("PORTRAIT", "fine/SHA0", "fine/SHA3", "fine/SHA5")}
     assert sizes == {
         "PORTRAIT": (210, 297),
         "fine/SHA0": (1189, 841),

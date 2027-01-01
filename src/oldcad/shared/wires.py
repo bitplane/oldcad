@@ -92,7 +92,7 @@ def wires(original, limits, same, needs, most, seen_across):
 
 def _way(original):
     """How to turn a drawing so that it's upright when it's seen from the front."""
-    if original.sheet and original.views:
+    if original.front and original.views:
         return None  # as what's written is the sheet
     seen = list(original.walk())
     if original.up == "y" or not any(map(has_depth, seen)):

@@ -199,7 +199,7 @@ def test_points_and_guides():
 
 def test_a_window_shows_its_view_at_the_right_size():
     drawing = oldcad.read(found("tree-bench"))
-    assert drawing.sheet and any(view.scale == near(12 / 1.996, rel=1e-3) for view in drawing.views.values())
+    assert drawing.front and any(view.scale == near(12 / 1.996, rel=1e-3) for view in drawing.views.values())
 
 
 def _dxf_points(shape):

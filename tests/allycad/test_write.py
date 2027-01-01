@@ -236,7 +236,7 @@ def test_scales():
     for size, scale in ((200, 1), (1000, 5), (30000, 100)):
         drawing, _ = written(Line([(0, 0), (size, 0)], PEN), scale=None)
         assert drawing.source.scale == scale
-    drawing, _ = written(Line([(0, 0), (1, 0)], PEN), unit="m", sheet=Sheet(1, 1, "in"))
+    drawing, _ = written(Line([(0, 0), (1, 0)], PEN), unit="m", sheets=[Sheet(1, 1, "in")])
     assert drawing.unit == "in"
 
 

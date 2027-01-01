@@ -86,7 +86,7 @@ def write(original):
             return source.to_bytes(), []
         # Something else for the whole paper needs a new file.
         settings = [
-            (one.unit, one.sheet, one.palette, {layer.scale for layer in one.layers.values()})
+            (one.unit, one.front, one.palette, {layer.scale for layer in one.layers.values()})
             for one in (before, original)
         ]
         if settings[0] != settings[1] or source.problem:
@@ -143,7 +143,7 @@ def write(original):
 
 def _scales(original):
     """Gives how many times smaller an object is on the paper, or None if the drawing doesn't say."""
-    if original.sheet and any(item.view in original.views for item in original.objects):
+    if original.front and any(item.view in original.views for item in original.objects):
         return lambda item: 1  # the views already say where things are on the sheet
     known = {layer.scale for layer in original.layers.values() if layer.scale}
     usual = known.pop() if len(known) == 1 else None
@@ -188,7 +188,7 @@ class _Builder:
             new.note("group-lost: The groups were left out")
         if source:
             self.scale = next(iter(before.layers.values())).scale
-            self.width, self.height = (length * 72 for length in before.sheet.size)
+            self.width, self.height = (length * 72 for length in before.front.size)
             self.header = source.header
             self.tables = {part: source.rows(part, size) for part, size in tables.ROWS.items()}
             self.offset = 0, 0

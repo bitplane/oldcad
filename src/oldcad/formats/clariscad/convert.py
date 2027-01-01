@@ -78,7 +78,7 @@ class Maker:
             "Claris CAD",
             [],
             self.ruler_used.unit,
-            sheet=Sheet("", (self.width / 72, self.height / 72), "in"),
+            sheets=[Sheet("", (self.width / 72, self.height / 72), "in")],
             palette=self.colours,
             problem=document.problem,
             source=document,

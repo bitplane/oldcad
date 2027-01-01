@@ -122,7 +122,7 @@ class _Writer:
         """Every line, with curves that are only as smooth as there's room for."""
         plain = at_real_size(self.original)
         # Without a sheet, everything stays where it really is, and only the view is turned.
-        way = None if plain.sheet else Place()
+        way = None if plain.front else Place()
         limits = replace(LIMITS, paper=tables.nearest(plain.paper))
         self.new = simplify(plain, limits, same=self.same, facing=way)
         strokes = self.strokes()
@@ -232,9 +232,9 @@ class _Writer:
         if self.before and self.before.views == views:
             return settings
         turn = next((view.turn for view in views.values() if view.turn and view.open), None)
-        if self.original.sheet:
+        if self.original.front:
             turn = None  # as what's written is the sheet
-        turn = turn or (None if self.flat or self.original.sheet else way_to_face(self.original, self.seen)) or Place()
+        turn = turn or (None if self.flat or self.original.front else way_to_face(self.original, self.seen)) or Place()
         if turn.eye:
             self.new.note("solid-changed: The program doesn't have perspective")
         rotation, tip = _angles(turn)

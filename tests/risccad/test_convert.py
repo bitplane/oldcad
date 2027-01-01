@@ -294,14 +294,14 @@ def test_a_new_file_has_the_same_in_it(path):
     drawing = replace(oldcad.read(path), source=None)
     data, _ = risccad.write(drawing)
     name = path.name.removesuffix(",020")
-    if name in SAID_ANOTHER_WAY or drawing.sheet is None:
+    if name in SAID_ANOTHER_WAY or drawing.front is None:
         return
     before, after = stored(path.read_bytes()), stored(data)
     assert [found[0] for found in after] == [found[0] for found in before]
     plain = [pair for pair in zip(before, after, strict=True) if pair[0][0] < 0x46]
     assert all(one == other for one, other in plain)
     new = risccad.read(data)
-    assert (new.unit, new.sheet) == (drawing.unit, drawing.sheet)
+    assert (new.unit, new.front) == (drawing.unit, drawing.front)
     looks = [
         [(one.rgb(BY, found.layer), found.shape.pen) for found in one.walk() if hasattr(found.shape, "pen")]
         for one in (drawing, new)
@@ -414,7 +414,7 @@ def test_texts_from_other_programs():
         Text((0, 30), "caf\u00e9 \u4e00`", "Arial", 5.04, 2.6),
     ]
     objects = [model.Object(number, "text", shapes=[text]) for number, text in enumerate(texts)]
-    new, notes = rewritten(model.Drawing("", objects, "mm", sheet=model.Sheet("", (420, 297), "mm")))
+    new, notes = rewritten(model.Drawing("", objects, "mm", sheets=[model.Sheet("", (420, 297), "mm")]))
     found = [found.shape for found in new.walk()]
     assert found[0].position == near((-found[0].length, 0), abs=1e-3)
     assert found[1].height == 2
@@ -436,7 +436,7 @@ def test_solid_areas_have_no_gaps():
 def test_what_is_too_far_away():
     line = model.Object(1, "line", shapes=[Line([(0, 0), (1e9, 0)], Pen())])
     with pytest.raises(oldcad.FormatError, match="too far away"):
-        risccad.write(model.Drawing("", [line], "mm", sheet=model.Sheet("", (420, 297), "mm")))
+        risccad.write(model.Drawing("", [line], "mm", sheets=[model.Sheet("", (420, 297), "mm")]))
 
 
 def test_the_end_of_a_risc_os_name_picks_the_format(tmp_path):

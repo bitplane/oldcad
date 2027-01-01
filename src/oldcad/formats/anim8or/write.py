@@ -82,7 +82,7 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    if before and original.sheet:
+    if before and original.front:
         source = before = None
     same, changed = _unchanged(before, original) if before else (set(), {})
     if before:

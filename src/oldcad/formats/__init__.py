@@ -137,6 +137,7 @@ FORMATS = {
             writes=(".glb", ".gltf"),
             versions=("glb", "gltf"),
             reads=False,
+            sheets=True,
         ),
     )
 }

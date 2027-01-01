@@ -45,7 +45,7 @@ def drawn(*lists, kind=LINE, blocks=(), **fields):
 def test_drawing():
     drawing = sample("lines")
     assert (drawing.program, drawing.problem) == ("X-CAD", "")
-    assert (drawing.sheet.name, drawing.sheet.size, drawing.sheet.unit) == ("SHEET", (297, 210), "mm")
+    assert (drawing.front.name, drawing.front.size, drawing.front.unit) == ("SHEET", (297, 210), "mm")
     assert drawing.millimetres == (297, 210)
     assert drawing.paper == (255, 255, 255)
     assert len(drawing.objects) == 36

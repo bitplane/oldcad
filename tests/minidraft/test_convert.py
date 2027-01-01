@@ -138,14 +138,14 @@ def test_symbols_are_loose_shapes():
 def test_sheet(name, size, dots):
     """The program works out how many dots fit across the paper, and has that in the file too."""
     drawing = read(name)
-    assert drawing.sheet.size == size
+    assert drawing.front.size == size
     if dots:
         assert min(size) * drawing.views[1].scale == near(dots, abs=4)
 
 
 def test_something_off_the_sheet_is_still_shown():
     drawing = read("circle-r2000")
-    assert drawing.sheet is None
+    assert drawing.front is None
     assert [note.text for note in drawing.notes] == ["The sheet was left out, as some of the drawing isn't on it"]
 
 
@@ -155,7 +155,7 @@ def test_old_headers():
     data[:36] = b"MINIDRAF v0.30 Nov 1990 Jim Taylor\r\n"
     data[54:64] = b"." * 10
     drawing = oldcad.read(bytes(data))
-    assert drawing.sheet is None and not drawing.notes
+    assert drawing.front is None and not drawing.notes
     assert drawing.objects[0].shapes[0].points == shape("line-base").points
     assert minidraft.write(drawing) == (bytes(data), [])
 

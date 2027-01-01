@@ -93,9 +93,9 @@ def test_curves():
 
 def test_paper_scale_and_origin():
     drawing = read("METRIC")
-    assert (drawing.unit, drawing.sheet.name, drawing.sheet.size) == ("mm", "A4", (297, 210))
+    assert (drawing.unit, drawing.front.name, drawing.front.size) == ("mm", "A4", (297, 210))
     assert drawing.objects[0].shapes[0].points == [near((25.4, 50.8)), near((101.6, 50.8))]
-    wide, high = read("MOUSELN").sheet.size
+    wide, high = read("MOUSELN").front.size
     assert (wide, high) == near((210 / 25.4, 297 / 25.4))
     drawing = read("PGENTRY")
     view = drawing.views[1]

@@ -212,13 +212,13 @@ def test_symbols():
     found = {tuple(map(round, place.origin[:2])): (place.scale[0], math.degrees(place.angle)) for place in places}
     assert found == {at: near(how) for at, how in typed.items()}
     loose = oldcad.read(OURS / "fine" / "ELLF.SYM")
-    assert (loose.sheet, loose.symbols, len(loose.objects)) == (None, [], 2)
+    assert (loose.front, loose.symbols, len(loose.objects)) == (None, [], 2)
 
 
 def test_units_and_scale():
     drawing = sample("fine/SMM")
     assert (drawing.unit, only("fine/SMM").points[0]) == ("mm", near((-3 * 25.4, 2 * 25.4)))
-    assert (drawing.sheet.size, drawing.sheet.unit, drawing.views[1].scale) == ((17, 11), "in", 1)
+    assert (drawing.front.size, drawing.front.unit, drawing.views[1].scale) == ((17, 11), "in", 1)
     small = sample("fine/SSCALE")
     assert (small.unit, small.views[1].scale) == ("mm", 4)
     # The sheet is still around the middle of the drawing.
