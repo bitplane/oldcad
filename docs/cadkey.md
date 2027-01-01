@@ -164,6 +164,9 @@ short lines, and hatching, dimensions and labels into blocks.
   their next question.
 - After "Entity not found", press Return. Until then it ignores what you type.
 - 5 1 2 can't start a new part. Save an empty one and open that.
+- Don't write DXF or DWG from a part that has a tolerance on an angle dimension. The program stops
+  with "Caught signal: page fault", every time we tried. The same part without the tolerance is fine.
+  Save the part first.
 - For a line that touches a circle, type the other end at the circle's own depth, or nothing comes.
   It may also take the wrong side. Then draw the other side and mirror it.
 - Four views aren't kept with the part.
