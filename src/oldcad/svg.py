@@ -65,6 +65,7 @@ LIMITS = Limits(
     slants=True,
     mirrored_text=True,
     underlines=True,
+    bold=True,
     wide_lines=True,
     holes=True,
     keeps=_keeps,
@@ -416,6 +417,7 @@ class _Writer:
             transform=f"matrix({' '.join(map(_number, matrix))})",
             font_family=f"'{font}', Arial, Helvetica, sans-serif" if font else "Arial, Helvetica, sans-serif",
             font_size=size,
+            font_weight="bold" if shape.bold else None,
             text_anchor={"left": None, "centre": "middle", "right": "end"}[shape.align],
             # The letters of whichever font there is are squeezed to be as long as they were.
             textLength=natural,
