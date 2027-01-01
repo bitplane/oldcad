@@ -16,6 +16,7 @@ from oldcad import (
     draftchoice,
     dxf,
     easycad,
+    easymodel,
     fastcad,
     felixcad,
     firstcadd,
@@ -107,6 +108,7 @@ FORMATS = (
     cadvantage,
     pcdraftcad,
     supercad,
+    easymodel,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

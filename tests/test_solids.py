@@ -5,9 +5,10 @@ import math
 
 import pytest
 
-from oldcad import solids
+from oldcad import raster, solids, svg
+from oldcad.drawing import Drawing, Object, View
 from oldcad.hiding import Piece, back_to_front
-from oldcad.shapes import Arc, Line, Pen
+from oldcad.shapes import Arc, Colour, Fill, Line, Pen, Place
 
 PEN = Pen()
 SQUARE = Line([(1, 0), (2, 0), (2, 1), (1, 1)], PEN, True)
@@ -69,3 +70,21 @@ def test_sides_that_are_left_out():
     assert {frozenset((-x + 0.0, y) for x, y, _ in edge) for edge in other.edges} == {
         frozenset((x, y) for x, y, _ in edge) for edge in mesh.edges
     }
+
+
+def test_a_shine():
+    """A face is paler when it looks at you, and darker when that's its inside. Without any light it's all one colour."""
+    sheet = [(0, 0, 0), (9, 0, 0), (9, 9, 0), (0, 9, 0)]
+    found = {}
+    for shine in (None, 0, 0.5):
+        fill = Fill(Colour(rgb=(200, 0, 0)), shine=shine)
+        for name, face in (("front", [0, 1, 2, 3]), ("back", [3, 2, 1, 0])):
+            thing = Object(1, "", shapes=[solids.Mesh(sheet, [face], None, fill)], view=1)
+            drawing = Drawing("", [thing], views={1: View(turn=Place())})
+            found[shine, name] = raster.draw(drawing, size=(50, 50))[0].getpixel((25, 25))
+            level = "#{:02x}{:02x}{:02x}".format(*found[shine, name])
+            assert level in svg.write(drawing)[0].decode()
+    assert found[None, "front"] == found[None, "back"] == (186, 0, 0)
+    assert found[0, "front"] == found[0, "back"] == (200, 0, 0)
+    assert found[0.5, "front"] == (228, 128, 128)
+    assert found[0.5, "back"] == (114, 0, 0)

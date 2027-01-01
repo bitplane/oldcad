@@ -60,6 +60,8 @@ class Fill:
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
     marks: tuple = ()  # to draw on it, and not fill it
     dots: tuple = ()  # 8 rows of 8 bits from the top left, or 16 rows of two bytes, in dots of the screen
+    shine: float | None = None  # how much paler the face of a solid is where it looks at you, up to 1. Its inside
+    # is darker. With 0 it's the same colour all over, and without any it's darker where it's turned from the light
 
     @property
     def spacing(self):
