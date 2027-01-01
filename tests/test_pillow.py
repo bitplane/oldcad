@@ -85,6 +85,7 @@ SAMPLES = {
     "minicad": "minicad-mac-1",
     "multicad": "multicad-atari",
     "powercadd": "power-cadd",
+    "protocad": "protocad-3d",
     "risccad": "risccad-8",
     "studentcad": "student-cad2",
     "technobox": "technobox-cad4-win",
