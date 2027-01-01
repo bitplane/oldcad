@@ -74,6 +74,7 @@ SAMPLES = {
     "easycad": "easycad",
     "felixcad": "felixcad",
     "firstcadd": "first-cadd-atari",
+    "floorplanplus": "floorplan-plus",
     "gem": "easy-draw-atari",
     "homeplan": "home-plan-pro",
     "justcad": "justcad",
