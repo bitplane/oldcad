@@ -91,6 +91,10 @@ def dimensions(drawing):
                     if isinstance(part, Reference) and part.target in symbols:
                         drawn += [found for child in walk(symbols[part.target].children) for found in child.picture]
                 texts = [part.text for part in drawn if isinstance(part, Text)]
+                chain = [other for other in item.shapes if isinstance(other, Dimension)]
+                if len(chain) == len(texts):
+                    # Each one of a row of them has its own.
+                    texts = [text for other, text in zip(chain, texts, strict=True) if other is shape]
                 yield shape, " ".join(texts) or shape.text
 
 
@@ -119,6 +123,10 @@ def shown(text, unit):
     for before, after in itertools.pairwise(found):
         # Feet and then inches, or metres and then centimetres.
         between = before.string[before.end() : after.start()]
+        if before[2] == "'" and not after[2] and not between:
+            more, off = (part * SIZES["in"] for part in number(after[1]))  # as in 5'3
+            size += more
+            break
         if between.strip(" -") or not after[2] or SIZES[after[2].lower()] >= SIZES[before[2].lower()]:
             break
         more, off = (part * SIZES[after[2].lower()] for part in number(after[1]))
