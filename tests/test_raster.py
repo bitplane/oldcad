@@ -9,7 +9,7 @@ from PIL import ImageOps
 from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Layer, Object, View
 from oldcad.model.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
-from oldcad.shared import accents, curves, facing, geometry, parts, raster
+from oldcad.shared import accents, curves, facing, geometry, hiding, parts, raster
 
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 PEN = Pen()
@@ -363,3 +363,16 @@ def test_a_wide_line_can_have_round_ends():
         assert corner == ((255, 255, 255) if round_ends else (0, 0, 0))
     (square, high), (rounded, same) = found
     assert abs(rounded - square * 1.2) < 4 and abs(high - same) < 3
+
+
+def test_a_cut_through_a_corner_is_not_an_edge():
+    """A face that's cut in two right through one of its corners only keeps the lines that it had."""
+    square = hiding.Piece([(0, 0, 0), (2, 0, 2), (2, 2, 2), (0, 2, 0)], [True] * 4, None)
+    triangle = hiding.Piece([(0, 0, 0), (2, 0, 2), (1, 2, 0)], [True] * 3, None)
+    for piece, normal, away in ((square, (1, -1, 0), 0), (triangle, (0, 1, -1), 0)):
+        for half in hiding._split(piece, normal, away):
+            for a, b, side in zip(half.points, [*half.points[1:], half.points[0]], half.sides, strict=True):
+                along = all(
+                    abs(sum(p * q for p, q in zip(normal, point, strict=True)) - away) < 1e-9 for point in (a, b)
+                )
+                assert side != along

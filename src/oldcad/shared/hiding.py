@@ -67,7 +67,8 @@ def _split(piece, normal, away):
             a, b = piece.points[place], piece.points[after]
             if here >= 0:
                 points.append(a)
-                sides.append(piece.sides[place])
+                # The next one is along the cut if this corner is right on it.
+                sides.append(piece.sides[place] and not (here == 0 and there < 0 and closed))
             if (here > 0 and there < 0) or (here < 0 and there > 0):
                 part = here / (here - there)
                 points.append(tuple(p + (q - p) * part for p, q in zip(a, b, strict=True)))
