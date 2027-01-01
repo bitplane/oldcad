@@ -8,14 +8,18 @@ from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad import labels, letters, tables
 from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Text
 
-NO_HEAD, FILLED, HOLLOW, SLASH, OPEN, CIRCLE, BAR = range(7)
+NO_HEAD, FILLED, HOLLOW, SLASH, OPEN, CIRCLE, BAR, BASE = range(8)
 PAST = 2 / 3.5  # how far a line to what's measured goes past the dimension, in lengths of its arrow
 SMALL = 0.7  # how big the letters of a tolerance are, compared with the number
 RAISED = 0.8  # how far the upper one's place is above that of the number, in heights of a capital
 SIDES, BELOW, OVER = 0.35, 0.2, 1.65  # how far from the letters a line stops, in heights, from the place of the text
+MIDDLE = letters.UNDER + 0.5  # of a letter, in heights from the place of the text
 CLOSE = 1e-4  # millimetres
 IN_LINE, INSIDE, TYPED = 0x80, 0x80, 0x40  # bits of the second switch, and two of the fourth
-FRAME = "\xff"
+# What's drawn of a dimension, in the last three bits of the fourth switch. Anything after these is like all of it, but
+# without the line if the arrows are inside.
+PARTS, ALL, FIRST, SECOND, ONLY_FEET, NO_FEET = 7, 0, 1, 2, 3, 4
+FRAMED, EDGE = 1, b"\xff"  # a bit of the fifth switch, and the letter that's a line between two parts of a frame
 
 
 class Figure:
@@ -23,7 +27,7 @@ class Figure:
 
     def __init__(self, item, size, pen, rounds):
         self.item, self.size, self.pen, self.rounds = item, size, pen, rounds
-        self.points = raw.pairs(item.numbers(8))
+        self.points = item.measured
         self.arrow, self.broad, self.slash, self.round, self.pointer, self.value = item.sizes
         self.words = item.words
         self.texts = item.texts
@@ -83,7 +87,7 @@ class Figure:
             or any((x, y, r) in self.rounds for x, y, r in _places(*middle, long / 2))
             and not any(place in self.rounds for place in _places(*first, long))
         )
-        if abs(long - self.value * (1 if self.size else 0)) < 0 or text.endswith("°"):
+        if text.endswith("°"):
             return None  # it's of a cut corner
         if whole:
             return Dimension("diameter", [a, b], text=text, pen=self.pen, roles=("far", "edge"))
@@ -102,30 +106,35 @@ class Figure:
         kind, first, second = self.item.kind, self.switches[2] & 7, self.switches[2] >> 3 & 7
         found = []
         if kind == raw.LABEL:
-            lines = [(a, b), (b, c), (c, d)]
-            lines = self.lines(lines) + [Lines(self.frame(), self.plain)]
-            return [*(line for line in lines if line.lines), *texts]
+            way = next((_way(a, point) for point in (b, c, d) if math.dist(a, point) > CLOSE), 0)
+            bends = [point for point in (b, c, d) if math.dist(a, point) > CLOSE]
+            start = self.short(a, way, first)
+            lines = self.lines(list(itertools.pairwise([start, *bends])))
+            return [*lines, *self.head(first, a, way), *self.frame(), *texts]
         if kind == raw.RADIUS:
             found += self.pointer_lines(a, b, c, d, first or second)
         elif kind == raw.ANGLE:
             found += self.arc(a, b, c, d, first, second)
         else:
             way = _way(c, d)
-            if self.switches[3] & INSIDE or c == d:
-                found += self.head(first, c, way) + self.head(second, d, way + math.pi)
-                ends = self.short(c, way, first), self.short(d, way + math.pi, second)
-                found += self.lines([ends], cut=True) if c != d else []
-            else:
-                # The arrows are on the outside, each with a line of its own. Between them is only one with the text in it.
-                found += self.head(first, c, way + math.pi) + self.head(second, d, way)
-                found += self.lines([(c, d)], cut=True) if self.switches[1] & IN_LINE else []
-                found += self.lines(
-                    [
-                        (self.short(c, way + math.pi, first), _off(c, way + math.pi, self.pointer)),
-                        (self.short(d, way, second), _off(d, way, self.pointer)),
-                    ]
-                )
-            found += self.lines([self.past(a, c), self.past(b, d)])
+            outside = math.pi if not self.switches[3] & INSIDE and c != d else 0
+            part = self.switches[3] & PARTS
+            ends = [(a, c, way, first), (b, d, way + math.pi, second)]
+            if part in (FIRST, SECOND):
+                ends = ends[part - 1 : part]
+            for foot, tip, ahead, kind in ends:
+                if part != ONLY_FEET:
+                    found += self.head(kind, tip, ahead + outside)
+                if part != NO_FEET:
+                    found += self.lines([self.past(foot, tip)])
+                if part != ONLY_FEET and outside:
+                    back = ahead + outside
+                    found += self.lines([(self.short(tip, back, kind), _off(tip, back, self.pointer))])
+            if outside and part != ONLY_FEET:
+                found += self.lines([(c, d)], cut=True)
+            elif part in (ALL, NO_FEET) and c != d:
+                line = self.short(c, way, first), self.short(d, way + math.pi, second)
+                found += self.lines([line], cut=True)
         return [*found, *texts]
 
     def lines(self, lines, cut=False):
@@ -145,7 +154,7 @@ class Figure:
 
     def short(self, tip, way, kind):
         """Where the line of a dimension ends, which is at the back of a hollow arrow."""
-        return _off(tip, way, self.arrow) if kind == HOLLOW else tip
+        return _off(tip, way, self.arrow if kind == HOLLOW else self.broad) if kind in (HOLLOW, BASE) else tip
 
     def head(self, kind, tip, way):
         """What's at an end of a dimension. The way is that from there to the other end."""
@@ -154,6 +163,15 @@ class Figure:
             sides = [_off(back, way + turn, self.broad / 2) for turn in (math.pi / 2, -math.pi / 2)]
             points = [self.at(point) for point in (sides[0], tip, sides[1])]
             return [Line(points, self.plain, closed=kind != OPEN)]
+        if kind == BASE:
+            sides = [_off(tip, way + turn, self.arrow / 2) for turn in (math.pi / 2, -math.pi / 2)]
+            return [
+                Line(
+                    [self.at(point) for point in (sides[0], _off(tip, way, self.broad), sides[1])],
+                    self.plain,
+                    closed=True,
+                )
+            ]
         if kind == SLASH:
             turn = (way % math.pi) + math.pi / 4
             return [Line([self.at(_off(tip, turn, side * self.slash)) for side in (-1, 1)], self.plain)]
@@ -196,7 +214,7 @@ class Figure:
         """The number, and the tolerances, which are smaller and after it."""
         if self.item.kind == raw.LABEL:
             return self.cells()
-        texts = [letters.said(text).rstrip() for text in self.texts]
+        texts = [letters.measured(text).rstrip() for text in self.texts]
         found, angle = [], self.words.numbers[1]
         wide, high, gap = self.words.numbers[2:5]
         x, y = self.words.numbers[6:8]
@@ -239,11 +257,30 @@ class Figure:
         cuts = [tuple(p + (q - p) * at for p, q in zip(start, end, strict=True)) for at in (low, far)]
         return [(start, cuts[0]), (cuts[1], end)]
 
+    def along(self, letters, up=0):
+        """A place so many letters after the start of a framed text, and so many heights up."""
+        angle, wide, high, gap = self.words.numbers[1:5]
+        x, y = self.words.numbers[6:8]
+        return _off(_off((x, y), angle, letters * (wide + gap)), angle + math.pi / 2, up * high)
+
     def cells(self):
-        return []
+        """The text in each part of a frame. The place that the file has is the middle of the first letter."""
+        found, at = [], -0.5
+        for part in self.texts[0].split(EDGE) if self.texts else []:
+            text = letters.said(part).rstrip()
+            if text.strip():
+                found.append(self.label(text, *self.along(at)))
+            at += len(part) + 1
+        return found
 
     def frame(self):
-        return []
+        if not self.texts or not self.switches[4] & FRAMED:
+            return []
+        text = self.texts[0].rstrip(b"\0")
+        low, high = MIDDLE - 1, MIDDLE + 1
+        lines = [(self.along(0, up), self.along(len(text) - 1, up)) for up in (low, high)]
+        lines += [(self.along(at, low), self.along(at, high)) for at, byte in enumerate(text) if byte == EDGE[0]]
+        return self.lines(lines)
 
 
 def _way(a, b):

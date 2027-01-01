@@ -182,7 +182,13 @@ z 2,14 14,14 2,0 14,0
 """
 
 SHAPES = {line[0]: strokes(line[2:]) for line in _SHAPES.strip("\n").splitlines()}
-KNOWN[FONT] = Lettering(SHAPES, CAPITAL, ACROSS, ACROSS + GAP, UNDER * CAPITAL, 0)
+# The Polish program leaves these out of most of its fonts, but older files are often German.
+for _letter, _base in zip("äöüÄÖÜ", "aouAOU", strict=True):
+    _top = max(point[1] for line in SHAPES[_base] for point in line) + 3
+    SHAPES[_letter] = [*SHAPES[_base], [(5, _top), (5, _top + 1)], [(10, _top), (10, _top + 1)]]
+LETTERS = Lettering(SHAPES, CAPITAL, ACROSS, ACROSS + GAP, UNDER * CAPITAL, 0)
+# The other files with letters that the program has are close to this one. 3 and 4 have double lines, and 7 has serifs.
+KNOWN.update({f"tfont{number}.vft": LETTERS for number in range(1, 11)})
 
 
 def _codes():
@@ -211,6 +217,9 @@ def _codes():
 
 
 CODES = _codes()
+OLD = 0xD6  # a raised 0, in the dimensions of older versions
+RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+_RAISED = str.maketrans("0123456789", RAISED)
 _BYTES = {letter: code for code, letter in reversed(CODES.items())}
 _BYTES |= {letter: code for code, letter in CODES.items() if bytes([code]).decode("cp852") == letter}
 
@@ -218,6 +227,16 @@ _BYTES |= {letter: code for code, letter in CODES.items() if bytes([code]).decod
 def said(data):
     """What some bytes say."""
     return "".join(CODES[code] for code in data)
+
+
+def measured(data):
+    """What the text of a dimension says. Digits can be raised, for the half centimetres of builders."""
+    found = ""
+    for number, part in enumerate(data.split(b"\xff")):
+        # Before version 11 each digit has a code of its own for that.
+        letters = "".join(RAISED[code - OLD] if 0 <= code - OLD < 10 else CODES[code] for code in part)
+        found += letters.translate(_RAISED) if number % 2 else letters
+    return found
 
 
 def has(letter):

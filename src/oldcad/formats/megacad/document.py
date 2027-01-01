@@ -18,14 +18,27 @@ NEWEST = 11  # of the versions that it can be written in
 LONG = 12  # the version whose numbers have eight bytes
 # What older files start with, and the number that they have here. Those that start with "struktur" have one byte for
 # the kind of a record and not two.
-OLDER = {b"struktur2": 2, b"Struktur2": 2, b"struktur3": 3, b"Struktur3": 3, b"Vers 2.10": 5, b"Vers 3.10": 5}
+OLDER = {
+    b"Struktur1": 1,
+    b"struktur2": 2,
+    b"Struktur2": 2,
+    b"struktur3": 3,
+    b"Struktur3": 3,
+    b"Vers 2.10": 5,
+    b"Vers 3.10": 5,
+}
 NAMED = 8  # the first version that has the names of layers and groups
 FONTS_NAMED = 11  # and the first that has the names of fonts
 SETTINGS = 432  # how long they are, from 12 on
 NAMES = 444
 BOX, UNIT, DECIMALS, OWN_SCALE, LAYERS_SHOWN, GROUPS_SHOWN = 144, 274, 276, 278, 380, 412
 MOST = 256  # layers, and groups
+MILLIMETRES = 1  # of the units
+ALL_SHOWN = b"\xff" * 32
 FURTHEST = 1e12  # millimetres
+# Version 1 has the same size for everything that's plain, and only a few kinds. Its colours have other numbers.
+FIRST_NAMES, FIRST_SIZE, FIRST_TEXT = 36, 26, 30
+FIRST_COLOURS = {1: 4, 4: 6, 6: 3}
 PLACED = 32  # is added to the kind of what's in a symbol
 
 SYMBOL_HEAD, TEXT, POINT, LINE, CIRCLE, ARC = range(6)
@@ -53,6 +66,8 @@ class Item:
 
     @property
     def kind(self):
+        if self.version == 1 and self.code in (ACROSS, FIRST_TEXT):
+            return TEXT if self.code == FIRST_TEXT else UP if self.data[1] & 1 else ACROSS
         return self.code & 31
 
     @property
@@ -64,7 +79,11 @@ class Item:
     def look(self):
         """Its style of line, pen, width and colour, which all start from 1, and then its layer and its group."""
         style, colour, layer, group = self.data[1:5] if self.version < 5 else self.data[2:6]
-        return style & 15, (style >> 4) + 1, (colour >> 4) or 1, colour & 15, layer, group
+        ink = colour & 15
+        if self.version == 1:
+            # The style of a dimension is something else.
+            style, ink = 1 if self.kind in MEASURED else style, FIRST_COLOURS.get(ink, ink)
+        return style & 15, (style >> 4) + 1, (colour >> 4) or 1, ink, layer, group
 
     @property
     def layer(self):
@@ -100,6 +119,14 @@ class Item:
         return pairs(self.numbers(count * 2, 8))
 
     @property
+    def measured(self):
+        """The four points of a dimension. Version 1 only has two, and where the line is."""
+        if self.version > 1:
+            return pairs(self.numbers(8))
+        a, b, c, d, line = self.numbers(5)
+        return [(a, b), (c, d), *([(line, b), (line, d)] if self.kind == UP else [(a, line), (c, line)])]
+
+    @property
     def edges(self):
         """The edges of a hatching or an outline. Each is a list of how high the arc to a point is, and the point."""
         place, found = 6 if self.kind == OUTLINE else 46, []
@@ -116,6 +143,8 @@ class Item:
     def rows(self):
         """The lines of the older kind of hatching."""
         found, place = [], 18
+        if self.version < 5:
+            return found
         for _ in range(self.u16(16)):
             count = self.u16(place + 2)
             found += pairs(pairs(self.numbers(count * 4, place + 4)))
@@ -130,6 +159,12 @@ class Item:
     @property
     def sizes(self):
         """The sizes of the arrows of a dimension, its pointer and what it measured."""
+        if self.version == 1:
+            high = self.words.numbers[3]
+            return high, high * 0.4, high * 0.6, high * 0.3, high * 5, 0
+        if self.version < 5:
+            arrow, half, long, value = *self.numbers(3, self.start + 8 * self.wide), *self.numbers(1, 108)
+            return arrow, 2 * half, half, half, long, value
         arrow, *sizes, long, value = self.numbers(4 if self.version < FONTS_NAMED else 6, self.start + 8 * self.wide)
         if len(sizes) == 1:
             sizes = [2 * sizes[0], sizes[0], sizes[0]]
@@ -139,7 +174,12 @@ class Item:
     def switches(self):
         """How a dimension is drawn, as the bytes that newer files have for that."""
         if self.version < FONTS_NAMED:
-            return _new_switches(self.data[3 if self.version >= 5 else 2], *self.data[103:106])
+            if self.version == 1:
+                ink = self.data[28]
+                return _new_switches(ink & 0xF0 | FIRST_COLOURS.get(ink & 15, ink & 15), 0, 1, 0x19)
+            if self.version < 5:
+                return _new_switches(self.data[2], *self.data[99:102])
+            return _new_switches(self.data[3], *self.data[103:106])
         place = len(self.data) - 2 - self.u16(DIMENSION_TEXT[self.version >= LONG] - 2) - 6
         return self.data[place : place + 6]
 
@@ -151,7 +191,7 @@ class Item:
         elif self.kind == SYMBOL:
             place = 194 if self.version == LONG else 104
         elif self.version < FONTS_NAMED:
-            place = 108
+            place = {1: 76, 2: 112, 3: 112}.get(self.version, 108)
         else:
             place = DIMENSION_TEXT[self.version >= LONG]
         return self.data[place:].split(b"\0")[:-1]
@@ -159,7 +199,7 @@ class Item:
     @property
     def sound(self):
         """Whether its numbers could be right."""
-        count = 8 if self.kind in MEASURED else PLAIN.get(self.kind, 0)
+        count = (8 if self.version > 1 else 5) if self.kind in MEASURED else PLAIN.get(self.kind, 0)
         if self.kind == SYMBOL and self.version >= 5:
             count = 4
         values = self.numbers(count)
@@ -176,12 +216,12 @@ class Item:
 def _new_switches(colour, side, place, heads):
     """How an older file says how a dimension is drawn, as the six bytes of newer ones."""
     both = heads >> 4 & 7
-    ends = CIRCLED if heads & 4 else both | both << 3
-    more = 0x30 | (heads & 8) << 4 | (heads & 2) << 5 | (place & 0x40) >> 4 | (place & 0x20) >> 4
-    return bytes((colour, (place & 15) << 4 | side >> 4 & 1, ends, more, heads >> 7, 0))
+    ends = both | both << 3 | (heads & 4) << 4
+    more = 0x10 | (heads & 1) << 5 | (heads & 8) << 4 | (heads & 2) << 5 | (side & 1) << 3 | place >> 4 & 7
+    return bytes((colour, (place & 15) << 4 | side >> 4 & 3, ends, more, heads >> 7, 0))
 
 
-CIRCLED = 5  # the ends of a dimension with a circle at the first one
+DIMENSION_FONT = 102  # in the versions before 11
 DIMENSION_TEXT = 154, 260  # where the texts start, in version 11 and in 12
 
 
@@ -202,14 +242,16 @@ class Words:
     def parse(cls, item):
         measured, version, data = item.kind in MEASURED, item.version, item.data
         place = item.start + (14 * item.wide if measured else 0)
+        if version == 1:
+            return cls._first(data[32 if measured else 6 :], measured)
         if version < FONTS_NAMED:
-            place = item.start + (12 * item.wide if measured else 0)
+            place = item.start + ((12 if version >= 5 else 11) * item.wide if measured else 0)
             x, y, *ways, lean, angle, wide, high, gap, _ = item.numbers(12, place)
             # The place is on the line that the letters stand on, and how far apart the lines are isn't said by itself.
             x, y = x + 0.3 * high * math.sin(angle), y - 0.3 * high * math.cos(angle)
             between = math.hypot(*ways[2:]) / high / 1.6 if high and item.kind == BLOCK else 1
             said = b"" if measured else data[58:]
-            font = 0 if measured else item.u16(54)
+            font = data[DIMENSION_FONT if version >= 5 else DIMENSION_FONT - 4] if measured else item.u16(54)
             return cls((lean, angle, wide, high, gap, between, x, y, *ways), said, f"tfont{font + 1}.vft")
         # The name of the font comes first in version 11, and last in 12.
         name = place + 96 if version == LONG else place
@@ -217,6 +259,18 @@ class Words:
         said = b"" if measured else data[name + (42 if version == LONG else 90) :]
         font = data[name : name + 32].split(b"\0")[0].decode("cp852")
         return cls(numbers, said, font, item.u16(name + 34))
+
+    @classmethod
+    def _first(cls, data, measured):
+        """The same for version 1, which has where the line under a text starts and ends."""
+        x, y, along, up, *_, size = struct.unpack_from("<8f", data)
+        said = data[44:]
+        count, high = max(len(said) - 1, 1), 10 * size
+        ways = along - x, up - y
+        wide = 0.75 * high
+        gap = (math.hypot(*ways) - (count + 1) * wide) / max(count - 1, 1)
+        numbers = math.pi / 2, math.atan2(ways[1], ways[0]), wide, high, gap, 1, x, y, *ways, 0, 0
+        return cls(numbers, b"" if measured else said)
 
     @property
     def lines(self):
@@ -252,7 +306,7 @@ class Document:
     @property
     def unit(self):
         """The number of the unit that it's typed in."""
-        return self.head[UNIT]
+        return self.head[UNIT] if self.version > 1 else MILLIMETRES
 
     @property
     def own_scale(self):
@@ -260,11 +314,11 @@ class Document:
 
     @property
     def layers_shown(self):
-        return _bits(self.head[LAYERS_SHOWN:][:32])
+        return _bits(self.head[LAYERS_SHOWN:][:32] or ALL_SHOWN)
 
     @property
     def groups_shown(self):
-        return _bits(self.head[GROUPS_SHOWN:][:32])
+        return _bits(self.head[GROUPS_SHOWN:][:32] or ALL_SHOWN)
 
     @property
     def names(self):
@@ -305,7 +359,7 @@ def _version(data):
 
 def _start(data, version):
     """Where the records start, or None if it isn't that long."""
-    place = NAMES
+    place = NAMES if version > 1 else FIRST_NAMES
     if version >= NAMED:
         for _ in range(3 if version == LONG else 2):
             if place + 2 > len(data):
@@ -322,7 +376,7 @@ def _items(data, place, version):
         code = data[place] if version < 5 else int.from_bytes(data[place : place + 2], "little")
         try:
             size = None if code & ~0xFF else _size(data, place, code & 31, version)
-        except struct.error:
+        except (struct.error, ValueError):
             return found, place, "The file is cut short"
         if size is None:
             return found, place, f"There's something in it that nobody knows, with the number {code}"
@@ -342,18 +396,31 @@ def _size(data, place, kind, version):
     def u16(at):
         return struct.unpack_from("<H", data, place + at)[0]
 
+    if version == 1:
+        # The text of a dimension is a record of its own after it.
+        text = 76 if kind in MEASURED else 50 if kind == FIRST_TEXT else 0
+        return data.index(b"\0", place + text) + 1 - place if text else FIRST_SIZE if kind in PLAIN else None
     if kind in PLAIN:
         return 8 + 8 * PLAIN[kind] if version == LONG else 6 + 4 * PLAIN[kind]
     if version == LONG:
         return _long_size(u16, kind)
     if kind == SYMBOL_HEAD:
         return 14 if version < NAMED else 16 + u16(14)
+    if kind == BLOCK and version < 3:
+        end = place + 58
+        for _ in range(u16(56)):
+            end = data.index(b"\0", end) + 1
+        return end - place
     if kind in WORDS:
         return 96 + u16(94) if version >= FONTS_NAMED else 58 + u16(56)
     if kind in MEASURED:
+        if version < 5:
+            return 112 + u16(102) + u16(104) + u16(106)
         return 154 + u16(152) if version >= FONTS_NAMED else 108 + u16(106)
     if kind == SYMBOL:
         return 6 if version < 5 else 104 + u16(102)
+    if kind == ROWS and version < 5:
+        return 20  # its lines come after it, as plain ones
     if kind == ROWS:
         size = 18
         for _ in range(u16(16)):
