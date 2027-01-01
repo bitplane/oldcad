@@ -40,6 +40,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
+| Home Plan 3.1, DOS | `.pln` | yes | yes, with areas as lines, letters in one size and everything at the nearest inch or more. 999 elements at most |
 | ArCon+ 5.0, Windows | `.acp` | yes, with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions | no, as too little of a project is known to make one |
 | FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
 | 3D Landscape 1.0, Windows 3.1 | `.lnd` | yes, with plants as circles, as their pictures come with the program, and without the shape of the ground | yes, with lines as edging, areas as the ground with the nearest colour, and texts as notes |
@@ -65,7 +66,11 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | EPANET 2.00.12, Windows, for water pipes | `.net`, `.inp`, `.map` | yes, with what's written about each pipe, pump and tank, but not the picture behind a map | `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges |
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
+| CAD-M, Commodore 64 | `.seq`, as all three of these are when they're copied from a disk | yes, in 3D | yes, with everything as polygons in 3 colours, 252 at most, and it opens in the program |
+| CAD GEM, Commodore 64 | `.seq` | yes, in 3D | yes, with everything as lines in one colour, and it opens in the program if its name on the disk starts with byte 1 |
+| Giga-CAD 1.0, Commodore 64 | `.seq`, for `ob.` objects and `ma.` macros, but not those of GIGA-CAD Plus | yes, in 3D | objects, with everything as surfaces in one colour, and changes to a macro. It opens in the program |
 | Anim8or 0.9, Windows | `.an8` | yes, the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does | yes, with solids and areas as meshes, and lines and texts all in black |
+| QuikGrid 3.1 and 5.4, Windows, for contour maps | `.qg`, `.grd` | yes, with the contours that it opens with, but not the numbers on them. `oldcad.quikgrid.read` also opens the points in an `.xyz`, which could be from anything | `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |

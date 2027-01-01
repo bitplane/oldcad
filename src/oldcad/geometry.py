@@ -303,6 +303,7 @@ def offset(points, distance):
 
 def widen(points, width):
     """The boundary of a wide line, with square ends. They aren't joined if they meet, as X-CAD's aren't."""
+    points = [tuple(point[:2]) for point in points]  # as the width is on the paper, whatever the height
     points = [p for p, q in zip(points, [None, *points]) if p != q]
     if len(points) < 2:
         return []
