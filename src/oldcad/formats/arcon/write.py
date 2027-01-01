@@ -35,10 +35,9 @@ NEXT = 0.6  # of a storey's height that walls have to start above it to be on th
 FIGURES = 8  # points
 NAMES = 12  # the same for the names of rooms
 SAME = 0.006  # metres between two sizes that are the same
-ABOUT = (
-    0.05  # metres between the height of a wall and of its storey, as floors are a little lower than where people walk
-)
+ABOUT = 0.05  # metres between the height of a wall and its storey, as floors are lower than where people walk
 ALONG = 0.9  # the cosine of the angle between two sides that go the same way
+STRAIGHT = 1 - 1e-6  # the same for a wall that wasn't turned
 BESIDE = 0.05  # metres from a wall that its room is looked for
 DARK = 60  # how far from black a line can be before there's a note
 MOST_FLOORS = 250
@@ -63,8 +62,8 @@ METRES = "dimension-changed: Dimensions show their length in metres"
 HIDDEN = "layer-lost: What's on hidden layers was left out"
 MOVED = "place-changed: Everything was moved by {} m along and {} m up, onto the program's page"
 REDRAWN = (
-    "object-changed: What was changed is more than the things on a storey, so the project was made again without "
-    "the program's own stairs, dormers and furniture"
+    "object-changed: The project was made again without the program's own stairs, dormers and furniture, as what was "
+    "changed can't go into it as it is"
 )
 
 LIMITS = Limits(
@@ -101,7 +100,10 @@ def write(original):
         if before:
             notes.note(REDRAWN)
         project, floors = _new(original, notes)
-    _Writer(original, project, floors, notes).run()
+    writer = _Writer(original, project, floors, notes)
+    if not changes:
+        writer.find_page()
+    writer.run()
     return project.sections.to_bytes(), notes.notes
 
 
@@ -365,10 +367,10 @@ def _new(original, notes):
     """A project with the storeys that a drawing has, or as many as its walls need."""
     project, size = _Project(template.EMPTY), UNITS.get(original.unit, 1) / UNITS["m"]
     buildings = []
-    loose = _storeys(original.objects, None, buildings, size)
+    loose = _storeys(original.objects, buildings, size)
     buildings = [(name, sorted(floors, key=lambda floor: floor.level)) for name, floors in buildings if floors]
     if not buildings:
-        buildings = [("", _floors(original, notes))]
+        buildings = [("", _floors(original))]
     numbered = [floor for _, floors in buildings for floor in floors]
     if len(numbered) > MOST_FLOORS:
         raise FormatError(f"{PROGRAM} can't have that many storeys")
@@ -407,7 +409,7 @@ def _new(original, notes):
     return project, numbered
 
 
-def _storeys(items, place, buildings, size, own=None):
+def _storeys(items, buildings, size, own=None):
     """Put the storeys among some objects in a list of buildings. The rest of the objects are given back."""
     loose = []
     for item in items:
@@ -434,7 +436,7 @@ def _storeys(items, place, buildings, size, own=None):
         elif item.place in (None, Place()) and any(isinstance(part.trade, Storey) for part in _all(item.children)):
             found = []
             buildings.append((item.name, found))
-            loose += _storeys(item.children, place, buildings, size, found)
+            loose += _storeys(item.children, buildings, size, found)
             if item.shapes:
                 loose.append(replace(item, children=[]))
         else:
@@ -458,7 +460,7 @@ def _moved(items, move=(0, 0, 0)):
         yield from _moved(item.children, here)
 
 
-def _floors(original, notes):
+def _floors(original):
     """The storeys that the walls of a drawing are on, if it doesn't say."""
     walls, _ = find(original, lambda note: None)
     floors = []
@@ -507,8 +509,6 @@ class _Writer:
         self.own = {item.layer for item in _all(original.objects) if isinstance(item.trade, Storey)}
 
     def run(self):
-        if not isinstance(self.original.source, Document) or self.project.last < 100:
-            self.find_page()
         for floor in self.floors:
             if floor.items:
                 self.floor(floor)
@@ -585,7 +585,7 @@ class _Writer:
             self.notes.note(TALL)
         length, angle = math.dist(start, end), math.atan2(end[1] - start[1], end[0] - start[0])
         old = []
-        if was and len(was.openings) == len(fittings):
+        if was and len(was.openings) == len(fittings) and math.cos(_way(was.start, was.end) - angle) > STRAIGHT:
             old = [(hole, fitting) for hole, fitting in zip(was.openings, fittings, strict=True)]
         for hole in wall.openings:
             along, width, sill, high = (value / 1000 for value in (hole.along, hole.width, hole.sill, hole.height))

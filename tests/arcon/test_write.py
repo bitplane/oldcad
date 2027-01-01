@@ -119,6 +119,26 @@ def test_a_moved_wall_takes_its_windows_along():
     assert Counter(item.word for item in every(found)) == kinds
 
 
+def test_a_turned_wall_gets_new_windows():
+    drawing = oldcad.read(DATA / "16-cottage.acp")
+    item = next(item for item in every(drawing, "wall") if [hole.kind for hole in item.trade.openings] == ["window"])
+    (x, y), long = item.trade.start, item.trade.length
+    change(item, replace(item.trade, end=(x + long, y)))
+    found, notes = again(drawing)
+    assert notes == ["Windows are all of one plain kind, in the right sizes"]
+    wall = next(wall.trade for wall in every(found, "wall") if wall.trade.end == near((x + long, y)))
+    assert len(wall.openings) == 1
+
+
+def test_only_new_projects_are_moved_to_the_page():
+    far = again(made(Text((0, 0), "Old", "", 0.3, 0.2)))[0]
+    far.add(Text((900000, 0), "Far", "", 30, 20))
+    found, notes = again(far)
+    assert not any("moved" in note for note in notes)
+    places = [item.shapes[0].position[0] for item in every(found, "text")]
+    assert max(places) > 890000
+
+
 def test_walls_that_changed_stay_in_order():
     """The program didn't show walls whose sides named the wrong ones."""
     drawing = oldcad.read(DATA / "16-cottage.acp")
