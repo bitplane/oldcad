@@ -68,6 +68,7 @@ SAMPLES = {
     "cadprofessional": "cad-professional-atari",
     "cadvantage": "cad-vantage",
     "clariscad": "claris-cad",
+    "cobra": "cpc-cobra-3d-studio",
     "deltacad": "deltacad",
     "designcad": "designcad",
     "designworkshop": "designworkshop",

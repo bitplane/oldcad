@@ -13,6 +13,7 @@ from oldcad import (
     cadprofessional,
     cadvantage,
     clariscad,
+    cobra,
     deltacad,
     designcad,
     designworkshop,
@@ -124,6 +125,7 @@ FORMATS = (
     arcon,
     zpcad,
     easymodel,
+    cobra,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
