@@ -190,3 +190,9 @@ def test_something_far_too_big():
         raw.packed(1e39)
     with pytest.raises(FormatError):
         tsquare.write(made(Line([(0, 0), (1e12, 0)])))
+
+
+def test_a_line_that_goes_nowhere_is_a_dot():
+    """T-Square throws one away when it saves."""
+    (line,) = again(made(Line([(50, 50), (50, 50)])))
+    assert 0 < math.dist(*line.points) < 0.11

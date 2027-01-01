@@ -29,6 +29,7 @@ ROUGH = 0.03  # millimetres on paper that short lines can be from a curve
 COARSEST = 0.3  # the same, for the edge of an area that has too many corners
 SOLID = 0.5  # millimetres between the lines that fill an area, which the program draws with no gaps
 WIDE, WIDEST = 0.4, 25.5  # millimetres, for lines that are drawn with their width
+NOWHERE, DOTTED = 1e-3, 0.1  # millimetres that are too short for a line, and for one that's only a dot
 LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 FURTHEST = 1e5  # millimetres on paper, for the point that places are measured from
 NUMBERED = {"arrow": 1, "filled": 7, "open": 5}  # the program's arrows that go the usual way. The next ones are turned
@@ -292,10 +293,13 @@ class _Writer:
         if wide and look // raw.PENS > 1:
             self.new.note("dash-lost: A wide line has no dashes")
             look = raw.PENS + (look - 1) % raw.PENS + 1
-        pairs = list(itertools.pairwise(points))
-        pairs = [pair for pair in pairs if pair[0] != pair[1]] or pairs[:1]
+        pairs = list(itertools.pairwise(map(self.at, points)))
+        # The program throws away what goes nowhere.
+        pairs = [pair for pair in pairs if math.dist(*pair) > NOWHERE] or [
+            (a, (a[0] + DOTTED, a[1])) for a, _ in pairs[:1]
+        ]
         for start, end in pairs:
-            self.add(raw.THICK if wide else raw.LINE, layer, look, wide, [(*self.at(start), *self.at(end))])
+            self.add(raw.THICK if wide else raw.LINE, layer, look, wide, [(*start, *end)])
 
     def arc(self, shape, layer):
         if self.width(shape.pen):
@@ -423,8 +427,9 @@ class _Writer:
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, ROUGH * self.scale)]
             self.new.note("fill-changed: A pattern became lines")
             for points in geometry.repeated_marks(edges, fill.marks, self.scale, geometry.MOST_CORNERS):
-                for start, end in itertools.pairwise(points):
-                    self.add(raw.LINE, layer, look, 0, [(*self.at(start), *self.at(end))])
+                for start, end in itertools.pairwise(map(self.at, points)):
+                    if math.dist(start, end) > NOWHERE:
+                        self.add(raw.LINE, layer, look, 0, [(*start, *end)])
             return
         cover = fill.cover * (0.5 if fill.shade else 1)
         if not fill.lines:
