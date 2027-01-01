@@ -57,6 +57,7 @@ LIMITS = Limits(
     heights=True,
     ends=True,
     holes=True,
+    areas_on_top=True,
     keeps=lambda thing: isinstance(thing, Outline) and _slice_of(thing) is not None,
 )
 

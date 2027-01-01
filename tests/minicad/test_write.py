@@ -149,7 +149,7 @@ def test_text_only_turns_a_quarter_at_a_time():
 def test_points_in_a_symbol():
     """FelixCAD keeps a dimension as one, with the points that it was measured between."""
     drawing, notes = again(oldcad.read(DATA.parent / "felixcad" / "annotated.flx"))
-    assert "A mark for the screen was left out" in notes
+    assert "A dimension became lines and text" in notes
     assert not any(isinstance(shape, Marker) for item in drawing.everything() for shape in item.shapes)
 
 

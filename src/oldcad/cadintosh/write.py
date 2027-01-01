@@ -112,6 +112,7 @@ LIMITS = Limits(
     wide_pens=True,
     nested=False,
     holes=True,
+    areas_on_top=True,
     furthest=FURTHEST,
     keeps=keeps,
     keeps_fill=lambda fill: bool(fill.lines) and not fill.marks and all(space > 0 for _, space in fill.lines),

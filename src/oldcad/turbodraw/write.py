@@ -69,6 +69,7 @@ LIMITS = Limits(
     groups=True,
     keeps=lambda thing: isinstance(thing, (Line, Arc, Ellipse)) or isinstance(thing, Bezier) and thing.degree == 3,
     holes=True,
+    own_fills=True,
 )
 
 

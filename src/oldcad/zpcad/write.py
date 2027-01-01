@@ -54,6 +54,7 @@ LIMITS = Limits(
     mirrored_text=True,
     groups=True,
     holes=True,
+    own_fills=True,
     keeps_fill=lambda fill: True,
 )
 

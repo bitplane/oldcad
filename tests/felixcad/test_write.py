@@ -27,7 +27,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.solids import Extrusion, Turned
+from oldcad.solids import Extrusion, Mesh, Turned
 
 DATA = Path(__file__).parents[1] / "data"
 FELIX = DATA / "felixcad-31b"
@@ -153,7 +153,9 @@ def test_felixcad_opened_it_and_saved_the_same(name, drawing):
 
 def test_what_is_lost_is_said():
     _, notes = felixcad.write(deep())
-    assert [str(note) for note in notes] == [
+    found = [str(note) for note in notes]
+    assert found.pop(0).startswith("Something has another colour, because the paper does")
+    assert found == [
         "A solid became a mesh (3 times)",
         "The file doesn't say what unit its numbers are in",
     ]
@@ -213,3 +215,10 @@ def test_drawings_from_other_programs(path):
     again = oldcad.read(felixcad.write(drawing)[0])
     assert len(list(again.walk())) >= 1
     assert not again.problem
+
+
+def test_a_solid_without_lines_still_shows():
+    box = Mesh([(0, 0, 0), (9, 0, 0), (9, 9, 0), (0, 0, 9)], [[0, 1, 2], [0, 1, 3], [1, 2, 3], [0, 2, 3]], None, Fill())
+    data, _ = felixcad.write(Drawing("New", [Object(1, "solid", shapes=[box])], "mm"))
+    (found,) = felixcad.read(data).objects
+    assert len(found.shapes[0].edges) == 6

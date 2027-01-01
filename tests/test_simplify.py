@@ -266,6 +266,9 @@ def test_a_background_goes_if_it_would_hide_what_is_on_it():
     assert [type(shape) for shape in cut(limits, white, line)[0]] == [Line]
     # Here there's something that it's meant to hide.
     assert [type(shape) for shape in cut(limits, line, white)[0]] == [Line, Area]
+    # A frame round it isn't behind it.
+    frame = Line([(-9, -9), (20, -9), (20, 20), (-9, 20)], Pen(), True)
+    assert [type(shape) for shape in cut(limits, frame, white, line)[0]] == [Line, Line]
     # Its outline stays.
     framed = replace(white, pen=Pen())
     assert [type(shape) for shape in cut(limits, framed, line)[0]] == [Line, Line]

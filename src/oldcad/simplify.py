@@ -65,6 +65,7 @@ class Limits:
     several: bool = False  # an object can have more than one shape
     groups: bool = False  # an object can have others in it
     furthest: float = math.inf  # that a number can be from 0
+    own_fills: bool = False  # its writer finds the colours of fills by itself
     keeps: object = None  # a function that says if a shape can stay as it is, for a format with some odd ones
     keeps_fill: object = None  # the same for a fill
     keeps_copy: object = None  # the same for a copy of a symbol, from what's in that and the place it goes
@@ -189,17 +190,20 @@ class _Simplifier:
 
     def backgrounds(self):
         """The areas that can't be seen, as they're the colour of the paper and there's nothing behind them."""
-        blank, needed, boxes = set(), set(), []
+        blank, needed, before = set(), set(), []
         for found in self.seen:
-            shape, box = found.shape, _box(_placed_corners(found))
+            shape = found.shape
             if isinstance(shape, kinds.Area) and len(blank) + len(needed) < MOST_BACKGROUNDS:
                 fill = shape.fill
                 rgb = self.old.rgb(fill.colour, found.layer, found.colour)
                 plain = not (fill.lines or fill.marks or fill.dots or fill.back or fill.pattern)
-                behind = any(view == found.view and _overlap(box, other) for view, other in boxes if other)
+                box = _box(_placed_corners(found))
+                behind = any(other.view == found.view and _crosses(other, box) for other in before)
                 empty = plain and rgb == self.old.paper and not behind
                 (blank if empty else needed).add(id(shape))
-            boxes.append((found.view, box))
+                if empty:
+                    continue
+            before.append(found)
         return blank - needed
 
     def of_dimensions(self):
@@ -324,7 +328,7 @@ class _Simplifier:
         number = self.nearest[rgb]
         if colour.number in range(len(self.limits.palette)) and self.limits.palette[colour.number] == rgb:
             number = colour.number
-        if paper and paper != self.old.paper and (rgb == self.old.paper or self.limits.palette[number] == paper):
+        if paper and paper != self.old.paper and (rgb == self.old.paper or paper in (rgb, self.limits.palette[number])):
             # What didn't show still doesn't, and what did isn't lost.
             self.note("Something has another colour, because the paper does")
             if rgb != self.old.paper:
@@ -940,9 +944,9 @@ class _Simplifier:
 
     def fill(self, fill):
         """The nearest fill that there is."""
-        if not self.limits.fills:
+        if not self.limits.fills and (self.limits.own_fills or not self.limits.own_colours):
             return fill
-        if self.limits.keeps_fill and self.limits.keeps_fill(fill):
+        if not self.limits.fills or self.limits.keeps_fill and self.limits.keeps_fill(fill):
             colour, back = (look if not look or look.by else self.colour(look) for look in (fill.colour, fill.back))
             return replace(fill, colour=colour, back=back)
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
@@ -1058,6 +1062,28 @@ def _box(points):
 def _overlap(one, other):
     """Whether two boxes have any of the paper in common, and not only an edge."""
     return bool(one) and one[0] < other[2] and other[0] < one[2] and one[1] < other[3] and other[1] < one[3]
+
+
+def _crosses(found, box):
+    """Whether any of a shape is in a box, and not only along its edge."""
+    shape = found.shape
+    if isinstance(shape, kinds.Marker) or not box:
+        return False
+    if not _overlap(_box(_placed_corners(found)), box):
+        return False
+    if isinstance(shape, kinds.Lines):
+        lines = shape.lines
+    elif isinstance(
+        shape, (kinds.Line, kinds.Arc, kinds.Ellipse, kinds.Outline, kinds.Spline, kinds.Bezier, kinds.BSpline)
+    ):
+        lines = [list(curves.flatten(shape, max(box[2] - box[0], box[3] - box[1]) / 100))]
+    else:
+        return True
+    if found.place:
+        lines = [[found.place.point(point) for point in line] for line in lines]
+    edge = min(box[2] - box[0], box[3] - box[1]) / 1000
+    inner = box[0] + edge, box[1] + edge, box[2] - edge, box[3] - edge
+    return any(geometry.clip_line([point[:2] for point in line], inner) for line in lines)
 
 
 def _ring(edge, tolerance, is_open):

@@ -37,6 +37,7 @@ LIMITS = Limits(
     fills=(Fill(),),
     # The first number means the colour of the part that something is in, so nothing may be nearest to it.
     palette=(tables.COLOURS[tables.WHITE], *tables.COLOURS[1:]),
+    paper=tables.PAPER,
     layers=32000,
     layer_name=31,
     text=255,
@@ -75,19 +76,10 @@ class _Writer:
         self.layers = {}  # by the number in the general drawing
         self.names = {}  # of the parts, by the symbol's number
         self.scale = 1
-        self.palette = LIMITS.palette
-        self.paper = tables.PAPER
-        if sum(original.paper) > 382:
-            # White lines come out black on paper, so black ones have to be white here.
-            black = tables.COLOURS[0]
-            self.paper = None
-            self.palette = (black, *(black if n == tables.WHITE else c for n, c in enumerate(self.palette) if n))
 
     def limits(self):
         return replace(
             LIMITS,
-            palette=self.palette,
-            paper=self.paper,
             unit=self.original.unit and ("in" if self.feet else self.unit),
         )
 
@@ -349,7 +341,8 @@ class _Writer:
         found = []
         cut = []
         for face, sides in zip(shape.faces, shape.sides(), strict=True):
-            cut += _in_fours(face, [side and shape.pen is not None for side in sides], shape.points)
+            # Without lines or a colour that it can have, nothing of it would show.
+            cut += _in_fours(face, [side or shape.pen is None for side in sides], shape.points)
         if len(shape.points) > MOST_CORNERS or len(cut) > MOST_CORNERS:
             for face, sides in cut:
                 face, sides = [*face, face[-1]][:4], [*sides, True][:4]
