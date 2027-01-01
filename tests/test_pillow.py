@@ -106,6 +106,7 @@ SAMPLES = {
     "malzkassner": "malz-kassner-cad-45",
     "mastercad": "master-cad",
     "mcad": "mcad-amiga",
+    "megacad": "megacad",
     "metasequoia": "metasequoia-le",
     "microcad": "micro-cad",
     "microcadam": "micro-cadam",

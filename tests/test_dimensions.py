@@ -387,6 +387,7 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
         "fastcad",
         "justcad",
         "malzkassner",
+        "megacad",
         "risccad",
         "technobox",
         "turbocad",

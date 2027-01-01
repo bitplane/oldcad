@@ -44,6 +44,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Home Plan Pro 5](home-plan-pro.md) | `homeplan` | `.pln`, `.clp` | yes | `.pln` |
 | [JustCad 4.00](justcad.md) | `justcad` | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd` |
 | [Malz++Kassner CAD 4.5](malz-kassner-cad-45.md) | `malzkassner` | `.t4g`, `.t4l` | yes | `.t4g` |
+| [MegaCAD Lt 1.5](megacad.md) | `megacad` | `.prt`, `.mac` | yes | `.prt` |
 | [Metasequoia LE 2.1](metasequoia-le.md) | `metasequoia` | `.mqo`, `.mqm` | yes | `.mqo` |
 | [MTcad 2.22](mtcad.md) | `mtcad` | `.dra`, `.par` | yes | `.dra` |
 | [QuikGrid 3.1 and 5.4, for contour maps](quikgrid.md) | `quikgrid` | `.qg`, `.grd` | yes | `.qg` |
@@ -81,6 +82,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
 - **JustCad 4.00.** Writes `.jcd`, and changes to the others. New dimensions become its own, but it has none for a diameter, and it doesn't leave a gap for a text in its line.
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`. New dimensions become its own.
+- **MegaCAD Lt 1.5.** Reads it, and what older versions saved. Writes `.prt` for 1.5, and changes to a `.mac`. New dimensions become its own. It has 15 colours, 8 widths and a few kinds of dashes, so everything gets the nearest. Filled areas are close lines, long texts are cut up, and a pattern that isn't parallel lines becomes loose lines.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Reads the pictures on things, but not the ones that say how see-through or bumpy something is. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.

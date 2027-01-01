@@ -22,6 +22,7 @@ MOST_LETTERS = 78  # in a line of text, as the program doesn't draw any more
 # More in one record spoils the program's letters, and then it crashes. 2000 lines or 2700 points are too many.
 MOST_LINES = MOST_POINTS = 1000
 MOST_RULES = 20000  # lines in one piece of hatching
+MOST_WORK = 30_000_000  # of those, times the corners that each is compared with
 ACROSS = 500  # how many lines fill an area that's as big as the whole drawing. They're wider than they're apart
 SOLID = 3  # dots across those lines
 ROUGH = 0.02  # millimetres on paper that short lines can be from a curve
@@ -130,6 +131,14 @@ class _Writer:
         plain = dimensions.remade(original, self.same, lambda item: _dimension(original, item, usual), placed=False)
         real = at_real_size(plain)
         self.new = new = simplify(real, LIMITS, ROUGH * millimetre(real), same=self.same)
+        wide = {
+            item.id
+            for item in original.objects
+            for shape in item.shapes
+            if isinstance(shape, Dimension) and shape.pen.width
+        }
+        if any(item.id in wide for item in new.objects for shape in item.shapes if isinstance(shape, Dimension)):
+            new.note("width-lost: The lines of a dimension became thin")
         self.find_groups()
         # Only a symbol can have things written about it.
         self.written_about = {item.id: item.attributes for item in original.everything() if item.attributes}
@@ -359,8 +368,10 @@ class _Writer:
         scale = spacing * self.size / apart
         name = tables.ONE.encode().ljust(8, b"\0")
         numbers = packed(*box, 0, 0, scale, (math.degrees(angle) - turn) % 360)
-        pairs = [pair for pair in geometry.hatch_lines(corners, spacing, angle, MOST_RULES + 1) if math.dist(*pair) > 0]
+        pairs = [pair for pair in geometry.hatch_lines(corners, spacing, angle, MOST_WORK) if math.dist(*pair) > 0]
         if not pairs:
+            if across > spacing:
+                self.new.note("fill-lost: An area with too many corners is empty")
             return
         pen = replace(pen, dots=())
         if count > MOST_POINTS:
@@ -502,7 +513,9 @@ def _dimension(original, item, usual):
     cos, sin = math.cos(look.angle), math.sin(look.angle)
     x, y = look.middle[:2]
     x, y = x - look.length / 2 * cos + high / 2 * sin, y - look.length / 2 * sin - high / 2 * cos
-    ink = replace(shape.pen, colour=look.colour)
+    # A line that's wide becomes an area, and the ones of a dimension can't.
+    thin = replace(shape.pen, width=0)
+    ink = replace(thin, colour=look.colour)
     text = Text((x, y), look.text, look.font, high, wide, look.angle, length=look.length, pen=ink)
     pointer, arrow_line, value = 0, 5 * high, measure.value
     if measure.type in (dimensions.RADIUS, dimensions.DIAMETER):
@@ -518,7 +531,7 @@ def _dimension(original, item, usual):
         centre, start, end = measure.arc
         value = math.degrees(end - start)
         points, kind = [*_sides(measure, centre, first, second), first, centre], raw.ANGLE
-    on_line = _from_line(measure, look, points) < high * 0.6
+    on_line = bool(pointer) or _from_line(measure, look, points) < high * 0.6
     drawn = figures.INSIDE | BOTH_FEET
     if look.straight and not any(look.extensions):
         drawn |= figures.NO_FEET
@@ -530,7 +543,7 @@ def _dimension(original, item, usual):
     past = look.past if look.straight else figures.PAST * high
     sizes = arrow, arrow * look.thin, slash, across / 2, arrow_line
     style = Ours(kind, heads, sizes, (IN_GAP if on_line else ABOVE, drawn, pointer), past, value, text)
-    made = Dimension(shape.kind, points, text=look.text, pen=shape.pen, style=style, layer=shape.layer)
+    made = Dimension(shape.kind, points, text=look.text, pen=thin, style=style, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None, worked_out=False)
 
 
@@ -546,11 +559,13 @@ def _across(measure, look):
         if measure.type == dimensions.DIAMETER:
             return raw.DIAMETER, [far, edge, far, edge], 0, 5 * look.height
         return raw.RADIUS, [far, edge, far, edge], 0, long
-    # A line from the edge to the nearer end of the text.
+    # A line from the edge to the nearer end of the text, which is in line with its last part.
     side = -1 if x > 0 else 1
     turn = math.cos(look.angle), math.sin(look.angle)
-    bend = look.middle[0] + side * half * turn[0], look.middle[1] + side * half * turn[1]
-    return raw.RADIUS, [far, edge, bend, bend], TO_TEXT, 5 * look.height
+    near, end = (
+        (look.middle[0] + way * half * turn[0], look.middle[1] + way * half * turn[1]) for way in (side, -side)
+    )
+    return raw.RADIUS, [far, edge, near, end], TO_TEXT, 5 * look.height
 
 
 def _sides(measure, centre, *tips):

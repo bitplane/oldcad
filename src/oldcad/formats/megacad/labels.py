@@ -53,6 +53,9 @@ def made(words, lines, size, pen):
         slant += LEAN * bool(words.bits & raw.ITALIC)
         long = 0 if words.bits & raw.DOWN else math.hypot(*words.numbers[8:10]) * size
     spacing = gap - wide * letters.GAP / letters.ACROSS if own else gap
+    spacing = 0 if not wide or abs(spacing) < 1e-5 * wide else plain(spacing / wide)
+    if spacing and len(lines) > 1:
+        long = 0  # or the gaps of each line would fill it
     return Text(
         (plain(x), plain(y)),
         text,
@@ -61,7 +64,7 @@ def made(words, lines, size, pen):
         plain(wide),
         plain(angle),
         0 if abs(slant) < 1e-6 else plain(slant),
-        letter_spacing=0 if not wide or abs(spacing) < 1e-5 * wide else plain(spacing / wide),
+        letter_spacing=spacing,
         line_spacing=plain(BETWEEN * (between or 1)),
         proportional=not own,
         underlined=bool(words.bits & raw.UNDERLINED),
