@@ -83,6 +83,11 @@ def test_curves():
     assert spline.points == [(100, 100), (100, 100), (150, 200), (200, 100), (250, 200), (250, 200)]
 
 
+def test_closed_curve_has_no_corner():
+    (spline,) = shapes(read("fine/splclose"))
+    assert spline.points == [(100, 100), (200, 100), (200, 200), (100, 200), (100, 100), (200, 100)]
+
+
 def test_texts():
     texts = {text.text: text for text in shapes(read("text"), Text)}
     tall, small = texts["Tall 40"], texts["Small 10 by 8"]

@@ -34,10 +34,18 @@ COLOURS = (*_BRIGHT, *_DARK, (64, 0, 0), (64, 64, 0)) * 2  # of the layers in a 
 
 
 def _is_plain(curve):
-    """Whether a curve is the kind that the program has: quadratic, with even steps and both ends used twice."""
+    """Whether a curve is the kind that the program has: quadratic, with even steps.
+
+    Both ends are used twice, or it goes all the way around. The program rounds off any other that closes.
+    """
     points = curve.points
-    even = curve.degree == 2 and not curve.knots and not curve.weights and len(points) > 3
-    return even and points[0] == points[1] and points[-1] == points[-2]
+    if curve.degree != 2 or curve.knots or curve.weights or len(points) < 4:
+        return False
+    return _goes_around(points) or (points[0] == points[1] != points[-1] == points[-2])
+
+
+def _goes_around(points):
+    return len(points) > 4 and points[0] == points[-2] and points[1] == points[-1] != points[0]
 
 
 LIMITS = Limits(
@@ -183,7 +191,8 @@ class _Records:
     def curve(self, shape, layer):
         if isinstance(shape, Bezier):
             return [self.points(raw.BEZIER, layer, shape.points)]
-        return [self.points(raw.SPLINE, layer, shape.points[1:-1])]
+        points = shape.points[:-1] if _goes_around(shape.points) else shape.points[1:-1]
+        return [self.points(raw.SPLINE, layer, points)]
 
     def area(self, shape, layer):
         """Faces, whose edges are all that there is to see until the program shades them."""
