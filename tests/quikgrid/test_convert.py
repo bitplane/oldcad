@@ -197,6 +197,29 @@ def test_it_opens_with_the_same_contours(name, every, bold):
     assert [level for level, thick in contours.levels(min(found), max(found)) if thick] == near(bold)
 
 
+@pytest.mark.parametrize(
+    ("steps", "every"),
+    # What 5.4 exported as a DXF, for sloping grids with these differences from the lowest to the highest.
+    [
+        ((10,), 0.8),
+        ((11, 12, 12.2), 1),
+        ((13, 14), 1.2),
+        ((15, 16), 1.4),
+        ((17, 18), 1.6),
+        ((19, 20, 20.5, 21), 1.8),
+        ((21.5, 22, 25, 30, 32.5), 2),
+        ((33.5, 40, 55), 4),
+        ((56, 70, 77.5), 6),
+        ((78, 99, 100), 8),
+        ((105, 110, 121), 10),
+    ],
+)
+def test_how_far_apart_contours_are(steps, every):
+    for size in steps:
+        assert contours.step(0, size) == near(every)
+        assert contours.step(-size * 1000, 0) == near(every * 1000)
+
+
 def test_contours_are_marked_as_ours():
     surface, *lines = read("base.qg").objects
     assert not surface.worked_out

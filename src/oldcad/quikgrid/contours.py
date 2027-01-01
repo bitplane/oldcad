@@ -6,26 +6,19 @@ across a triangle.
 
 import math
 
-STEPS = (
-    1,
-    1.2,
-    2,
-    4,
-    6,
-    8,
-    10,
-)  # times a power of ten, for how far apart contours are. Others could be between 1.2 and 2
-MOST = 10  # of those steps, from the lowest height to the highest
+STEPS = 1, 1.2, 1.4, 1.6, 1.8, 2, 4, 6, 8, 10  # times a power of ten, for how far apart contours are
+PART = 0.09  # of the way from the lowest height to the highest, which is about how far apart it wants them
 BOLD = 5  # every fifth one is bold
 
 
 def step(lowest, highest):
     """How far apart the program puts contours on a grid that it has just opened, or 0 if it's level."""
-    size = (highest - lowest) / MOST
+    size = (highest - lowest) * PART
     if not size > 0 or not math.isfinite(size):
         return 0
     power = 10.0 ** math.floor(math.log10(size))
-    return max(part for part in STEPS if part == 1 or part * power <= size * (1 + 1e-9)) * power
+    # The nearest one, or the lower if it's halfway.
+    return min(STEPS, key=lambda part: (round(abs(part - size / power), 9), part)) * power
 
 
 def levels(lowest, highest):

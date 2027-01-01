@@ -7,6 +7,7 @@
 - An `.xyz` has a point in each line, which can have a comment after it.
 """
 
+import itertools
 import math
 import re
 from dataclasses import dataclass, field
@@ -147,7 +148,7 @@ def _numbers(data, start, most):
 
 
 def _rises(places):
-    return all(a < b for a, b in zip(places, places[1:], strict=False))
+    return all(a < b for a, b in itertools.pairwise(places))
 
 
 class _Problem:

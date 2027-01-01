@@ -3,13 +3,14 @@
 from oldcad import drawing
 from oldcad.quikgrid import contours
 from oldcad.quikgrid.document import POINTS
-from oldcad.shapes import Colour, Lines, Marker, Pen
+from oldcad.shapes import Colour, Lines, Marker, Pen, Place
 from oldcad.solids import Mesh
 
 PROGRAM = "QuikGrid"
 BLUE = Colour(rgb=(0, 0, 255))  # of its grid
 BLACK = Colour(rgb=(0, 0, 0))
 THICK = 2  # dots across a bold contour
+ABOVE = 1  # the view that it opens with
 SURFACE, CONTOUR, POINT = "surface", "contour", "point"
 
 
@@ -23,7 +24,8 @@ def convert(document):
             new.objects.append(drawing.Object(number, POINT, shapes=[Marker("point", [place])], name=comment))
         return new
     surface = mesh(document)
-    new.objects.append(drawing.Object(1, SURFACE, shapes=[surface]))
+    new.views[ABOVE] = drawing.View("From above", turn=Place())
+    new.objects.append(drawing.Object(1, SURFACE, view=ABOVE, shapes=[surface]))
     found = cells(document)
     if not found:
         new.note("None of its grid is drawn, as no four heights next to each other are all there")
@@ -34,7 +36,9 @@ def convert(document):
         if lines:
             shape = Lines(lines, Pen(THICK if bold else 1, colour=BLACK))
             # The file doesn't have them. The program makes them whenever it opens one.
-            item = drawing.Object(len(new.objects) + 1, CONTOUR, drawn=[shape], worked_out=True, name=f"{level:g}")
+            item = drawing.Object(
+                len(new.objects) + 1, CONTOUR, view=ABOVE, drawn=[shape], worked_out=True, name=f"{level:g}"
+            )
             new.objects.append(item)
     return new
 
