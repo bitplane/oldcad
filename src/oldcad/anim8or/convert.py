@@ -247,7 +247,7 @@ class _Converter:
             kind = before[2] if len(before) > 2 and isinstance(before[2], int) else 0
             before = []
             if good:
-                found.append((corners, kind))
+                found.append((corners[::-1], kind))  # as the program has them clockwise, seen from outside
             else:
                 lost += 1
         if lost:

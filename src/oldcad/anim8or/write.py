@@ -19,7 +19,7 @@ from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
 MOST_ACROSS = 2000  # of the program's units, which its views still show. They start with 200 or so
-LEAST_ACROSS = 1
+LEAST_ACROSS = 20  # or its texts would be too small, as their sizes are whole numbers
 USUAL_ACROSS = 100  # for what has to be made bigger
 LIFT = 1e-4  # how far something flat is above what's before it, in sizes of the drawing
 MOST_LIFT = 0.02  # and all of them together
@@ -318,9 +318,8 @@ class _Writer:
         if look in self.looks:
             return self.looks[look]
         start = "colour {} {} {}".format(*rgb) + (f" {look[1]}" if look[1] < 255 else "")
-        title = next(
-            name for name in (start, *(f"{start} ({n})" for n in itertools.count(2))) if name not in self.titles
-        )
+        others = (f"{start} ({number})" for number in itertools.count(2))
+        title = next(name for name in itertools.chain([start], others) if name not in self.titles)
         self.titles.add(title)
         self.looks[look] = title
 
@@ -433,7 +432,7 @@ class _Writer:
                 continue
             for three in triangles.face(corners, facing):
                 faces.append([more.setdefault(corner, len(more)) for corner in three])
-        return self.mesh(points, more, faces, shape.fill, layer, math.degrees(shape.smooth))
+        return self.mesh(points, more, faces, shape.fill, layer, max(1, round(math.degrees(shape.smooth))))
 
     def area(self, shape, layer):
         edges = [edge for edge in curves.boundaries(shape, 0) if len(edge) > 2]
@@ -449,7 +448,7 @@ class _Writer:
             else:
                 more = {}
                 faces = [[more.setdefault(plane.up(point), len(more)) for point in three] for three in cut]
-                found += self.mesh([], more, faces, shape.fill, layer, 0)
+                found += self.mesh([], more, faces, shape.fill, layer, SMOOTH)
         if shape.pen:
             lines = curves.strokes(shape, 0)
             lines = [line if shape.open else [*line, line[0]] for line in lines if line]
@@ -469,14 +468,14 @@ class _Writer:
         if not faces:
             return []
         name = self.material(fill, layer)
-        sides = [[len(face), 1, 0, -1, [[corner] for corner in face]] for face in faces]
+        sides = [[len(face), 1, 0, -1, [[corner] for corner in reversed(face)]] for face in faces]
         return [
             Chunk(
                 "mesh",
                 [
                     self.name("mesh"),
                     Chunk("material", [name]),
-                    Chunk("smoothangle", [smooth or SMOOTH]),
+                    Chunk("smoothangle", [smooth]),
                     Chunk("materiallist", [Chunk("materialname", [name])]),
                     Chunk("points", [list(point) for point in points]),
                     Chunk("faces", [value for side in sides for value in side]),
