@@ -132,9 +132,9 @@ def test_too_much_has_a_note():
 
 
 def test_many_corners():
-    ring = [(9 * math.cos(turn / 50), 9 * math.sin(turn / 50), 1) for turn in range(314)]
+    ring = [(9 * math.cos(turn / 200), 9 * math.sin(turn / 200), 1) for turn in range(1256)]
     new, notes = written(made(Mesh(ring, [list(range(len(ring)))], INK)))
-    assert len(new.elements) > 1 and max(len(element.points) for element in new.elements) <= 120
+    assert len(new.elements) > 1 and max(len(element.points) for element in new.elements) <= 1000
     assert any("cut up" in note for note in notes)
 
 

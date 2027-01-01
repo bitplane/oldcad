@@ -19,7 +19,7 @@ from oldcad.shapes import Area, Line, Lines, Text
 from oldcad.simplify import FINENESS, Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
-MOST_CORNERS = 120
+MOST_CORNERS = 1000  # of a face, which is the most that the program was seen to fill
 MOST_ELEMENTS = 2900  # the program stops reading a little after this many, without a word, on a computer with 4 MB
 MOST_POINTS = 9900  # and after this many points
 FURTHEST = 1500  # metres from 0, as the program can stop at things that are much further off its screen
