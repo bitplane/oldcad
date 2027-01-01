@@ -46,9 +46,9 @@ def test_an_unchanged_project_is_the_same(path):
     assert not notes
 
 
-def test_there_are_82():
+def test_there_are_83():
     """And one more that has nothing in it."""
-    assert len(PROJECTS) == 82
+    assert len(PROJECTS) == 83
 
 
 @pytest.mark.parametrize(

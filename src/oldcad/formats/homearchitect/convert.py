@@ -438,8 +438,9 @@ class _Converter:
                 if kind == raw.DOUBLE:
                     shapes += self.leaf(put, half, half - wide, thick, shift, leaf, angle, True)
             case raw.SLIDING:
+                # Both are an inch thick, and as far from the middle in any wall.
                 for end, up in ((-half, -1), (-half / 2, 1)):
-                    shapes.append(self.box(put, end, up * thick / 4, end + half, up * thick * 3 / 4))
+                    shapes.append(self.box(put, end, up * 0.5, end + half, up * 1.5))
             case raw.POCKET | raw.BIFOLD:
                 both = 2 * half >= (DOUBLE if kind == raw.POCKET else MANY_FOLDS)
                 wide, lines = half if both else 2 * half, [] if kind == raw.POCKET else lines
@@ -463,9 +464,9 @@ class _Converter:
                         self.pen(True),
                     )
                 ]
-                lines += [[put(-half, up), put(half, up)] for up in (-thick, thick)]
+                lines.append([put(-half, thick), put(half, thick)])
         outside = {0: thick, 1: -thick}.get(record.data[raw.D_OUTSIDE])
-        if kind != raw.GARAGE and outside:
+        if outside and not (kind == raw.GARAGE and outside == side * thick):
             lines.append([at(-half, outside), at(half, outside)])
         item.shapes = [Lines(lines, pen), *shapes, *self.size_of(record, run, at)]
 
