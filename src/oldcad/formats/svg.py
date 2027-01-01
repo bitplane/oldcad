@@ -8,7 +8,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Seen
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, parts
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
@@ -617,7 +617,7 @@ def _simpler(shape, real, fine):
     if isinstance(shape, kinds.Text) and shape.along:
         return parts.text_along(shape, fine)
     if isinstance(shape, kinds.Dimension):
-        return parts.dimension(shape, 2.5 * real)
+        return dimensions.in_parts(shape, 2.5 * real)
     if isinstance(shape, kinds.Marker):
         return []
     if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends):

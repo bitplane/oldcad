@@ -261,7 +261,8 @@ def test_a_dimension_that_was_turned_is_lines():
 
 def test_a_dimension_from_another_program():
     after, _ = written(made(Dimension("linear", [(0, 0), (1, 0)], text="1")))
-    assert [record.kind for record in after.records] == [LINE, TEXT]
+    kinds = [record.kind for record in after.records]
+    assert set(kinds) == {LINE, TEXT} and kinds.count(TEXT) == 1
 
 
 def test_an_associate_stays_one():

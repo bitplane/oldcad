@@ -281,7 +281,11 @@ def test_a_text_that_is_too_narrow_or_long():
 def test_dimensions_of_other_programs_become_lines():
     points = [(0, 0), (9, 0)]
     document, _ = written(Dimension("linear", points, pen=Pen()))
-    assert [element.kind for element in document.elements] == [0]
+    kinds = [element.kind for element in document.elements]
+    (usual,) = written(Dimension("angle", [(0, 0), (6, 8), (5, 0), (0, 5)], 5, style=dimensions.Style(2, "TYP")))[
+        0
+    ].elements
+    assert kinds[0] == 0 and len(kinds) > 3 and usual.kind not in kinds
     style = dimensions.Style(2, "TYP")
     ours = Dimension("angle", [(0, 0), (6, 8), (5, 0), (0, 5)], 5, style=style)
     (element,) = written(ours)[0].elements

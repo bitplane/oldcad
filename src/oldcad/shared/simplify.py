@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, parts
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, is_deep, way_to_face
 
@@ -598,7 +598,7 @@ class _Simplifier:
             self.note("line-changed: A table became lines and text")
             return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Dimension) and not (self.limits.keeps and self.limits.keeps(shape)):
-            return [part for piece in parts.dimension(shape, 2.5 * real) for part in self.simple(piece, real)]
+            return [part for piece in dimensions.in_parts(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
         if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:

@@ -14,6 +14,7 @@ from oldcad.formats.minicad.document import Document
 from oldcad.model.drawing import Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
 from oldcad.model.solids import Mesh
+from oldcad.shared import dimensions
 
 DATA = Path(__file__).parents[1] / "data" / "minicad-mac-1"
 FINE = DATA / "fine"
@@ -196,8 +197,10 @@ def test_new_patterns():
 
 
 @pytest.mark.parametrize("name", ["everything", "windpump"])
-def test_what_the_program_saved_again(name):
+def test_what_the_program_saved_again(name, monkeypatch):
     """The program opened these conversions of ours and saved them. They still have the same things in them."""
+    # It was saved when dimensions like these were only plain lines.
+    monkeypatch.setattr(dimensions, "measure_of", lambda shape: None)
     sources = {"everything": "allycad/fine/everything.drg", "windpump": "xcad/plain/windpump.xdr"}
     ours = Document.parse(minicad.write(oldcad.read(DATA.parent / sources[name]))[0])
     theirs = Document.parse((DATA / "written" / f"{name}.bin").read_bytes())

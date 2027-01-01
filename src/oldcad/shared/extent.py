@@ -23,6 +23,8 @@ def points_of(shape):
         return [(x - reach, y - reach), (x + reach, y + reach)]
     if isinstance(shape, Reference):
         return [shape.place.origin[:2]]
+    if isinstance(shape, Text) and shape.on_paper:
+        return [shape.position[:2]]  # as it has no size until the scale is known
     if isinstance(shape, Text):
         length = max(map(len, shape.text.splitlines()), default=0) * shape.width
         away = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]
@@ -41,12 +43,34 @@ def points_of(shape):
     return curves.flatten(shape, math.inf)
 
 
-def settled(found):
-    """The shape of something that's seen, where it's seen and on the layer that it's really on."""
-    shape = found.shape
-    if found.place:
-        shape = curves.moved(shape, found.place, _size(shape) * max(found.place.scale) * FINE or FINE)
-    return replace(shape, layer=found.layer)
+def settled(original, seen):
+    """The shapes of things that are seen, where they're seen and on the layers that they're really on."""
+    real = _real_sizes(original)
+    for found in seen:
+        shape = found.shape
+        if found.place:
+            shape = curves.moved(shape, found.place, _size(shape) * max(found.place.scale) * FINE or FINE)
+        yield replace(real(shape, found), layer=found.layer)
+
+
+def _real_sizes(original):
+    """A function that gives a shape its size in the drawing, if it's a text with a size on paper."""
+    usual = None
+
+    def real(shape, found):
+        nonlocal usual
+        if not isinstance(shape, Text) or not shape.on_paper:
+            return shape
+        view, layer = original.views.get(found.view), original.layers.get(found.layer)
+        scale = found.scale or layer and layer.scale or view and view.scale
+        if scale:
+            size = scale / drawing.UNITS.get((view and view.unit) or original.unit, 1)
+        else:
+            size = usual = usual or millimetre(original)
+        sizes = {name: getattr(shape, name) * size for name in ("height", "width", "length")}
+        return replace(shape, **sizes, on_paper=False)
+
+    return real
 
 
 def _size(shape):
@@ -116,11 +140,16 @@ def around(original):
 
     It's only rough, and a few things that are very far from the rest aren't in it.
     """
-    seen, boxes = list(original.walk()), []
+    seen, boxes, real = list(original.walk()), [], _real_sizes(original)
     turn = way_to_face(original, seen) if any(map(has_depth, seen)) else None
     for found in seen:
-        points, view = points_of(found.shape), original.views.get(found.view)
-        points = [found.place.point(point) for point in points] if found.place else points
+        shape, view = found.shape, original.views.get(found.view)
+        if isinstance(shape, Text) and shape.on_paper:
+            shape = real(curves.moved(shape, found.place, FINE) if found.place else shape, found)
+            points = points_of(shape)
+        else:
+            points = points_of(shape)
+            points = [found.place.point(point) for point in points] if found.place else points
         turned = (view and view.turn) or turn
         points = [turned.point(point) for point in points] if turned else points
         points = [point[:2] for point in points if all(map(math.isfinite, point))]

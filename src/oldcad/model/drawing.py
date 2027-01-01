@@ -255,12 +255,14 @@ class Drawing:
         """
         from oldcad.shared import extent
 
+        some = []
         for found in self.walk(hidden):
             on = self.layers.get(found.layer)
             if layer is not None and layer not in (found.layer, on, on and on.name):
                 continue
             if not wanted or isinstance(found.shape, wanted):
-                yield extent.settled(found)
+                some.append(found)
+        yield from extent.settled(self, some)
 
     def extent(self):
         """The lowest and the highest corner of what there is to see, or None if there isn't anything."""

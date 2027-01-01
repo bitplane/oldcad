@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, geometry, lettering, parts
+from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -172,7 +172,7 @@ def _whole(found, lens):
             return [lettering.lines(shape)]
         return [shape, *parts.underlines(shape)]
     if isinstance(shape, kinds.Dimension):
-        return parts.dimension(shape, 2.5 * lens.millimetre(found))
+        return dimensions.in_parts(shape, 2.5 * lens.millimetre(found))
     if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends):
         return [shape, *parts.line_ends(shape, lens.millimetre(found))]
     return [shape]

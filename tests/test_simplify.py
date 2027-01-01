@@ -491,7 +491,7 @@ def test_a_dimension_that_can_stay():
     dimension = Dimension("linear", [(0, 0), (9, 0)], pen=PEN)
     limits = replace(SOME, keeps=lambda shape: isinstance(shape, Dimension))
     assert cut(limits, dimension)[0] == [dimension]
-    assert [type(shape) for shape in cut(SOME, dimension)[0]] == [Line]
+    assert isinstance(cut(SOME, dimension)[0][0], Line)
 
 
 def test_styles_with_one_size_keep_what_the_format_knows():

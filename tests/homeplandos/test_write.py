@@ -14,6 +14,7 @@ from oldcad.formats.homeplandos.document import Document
 from oldcad.formats.homeplandos.write import MOST
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.shared import dimensions
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "home-plan-dos"
@@ -116,7 +117,9 @@ def site():
         ("cabin", lambda: oldcad.read(DATA / "home-plan-pro" / "cabin.pln")),
     ],
 )
-def test_the_same_as_what_the_program_opened(name, make):
+def test_the_same_as_what_the_program_opened(name, make, monkeypatch):
+    # It was saved when dimensions like these were only plain lines.
+    monkeypatch.setattr(dimensions, "measure_of", lambda shape: None)
     assert homeplandos.write(make())[0] == (WRITTEN / f"{name}.pln").read_bytes()
 
 

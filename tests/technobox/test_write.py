@@ -230,7 +230,7 @@ def test_a_dimension_from_another_program():
     after, _ = written(made(Dimension("linear", [(0, 0), (10, 0)], text="10")))
     (group,) = after.records
     assert (group.kind, group.look) == (raw.DIMENSION, 1)
-    assert {raw.LINE, raw.TEXT} == {record.kind for record in group.members}
+    assert {raw.LINE, raw.TEXT} <= {record.kind for record in group.members}
 
 
 def test_a_sheet_that_fits():

@@ -7,7 +7,7 @@ import pytest
 
 import oldcad
 from oldcad.model.buildings import Wall
-from oldcad.model.drawing import UNITS, Drawing, Object
+from oldcad.model.drawing import UNITS, Drawing, Layer, Object
 from oldcad.model.kinds import KINDS
 from oldcad.model.shapes import (
     Arc,
@@ -148,3 +148,24 @@ def test_kinds_are_the_same_for_every_program():
     for name in ("draftchoice/arcs.dch", "xcad/lines.xdr"):
         for item in oldcad.read(DATA / name).everything():
             assert item.kind in KINDS and item.word
+
+
+def test_a_text_with_a_size_on_paper():
+    drawing = Drawing(unit="m", layers={1: Layer(1, Colour(), scale=100)})
+    drawing.add(Text((0, 0), "ABC", height=2, width=3, on_paper=True), layer=1)
+    [text] = drawing.find(Text)
+    assert (text.height, text.width, text.on_paper) == (near(0.2), near(0.3), False)
+    assert drawing.extent() == ((0, 0), (near(0.9), near(0.2)))
+    drawing.layers[1].scale = None  # so it's taken to be as big as a page, with the line
+    drawing.add(Line([(0, 0), (270, 0)]), layer=1)
+    assert next(drawing.find(Text)).height == near(2)
+
+
+def test_a_dimension_by_hand_looks_like_one():
+    drawing = Drawing(unit="mm")
+    drawing.add(Dimension("horizontal", [(0, 0), (500, 30), (250, 100)]))
+    data, _ = oldcad.FORMATS["cadintosh"].write(drawing)
+    again = oldcad.FORMATS["cadintosh"].read(data)
+    assert [text.text for text in again.find(Text)] == ["500"]
+    (left, bottom), (right, top) = again.extent()
+    assert right - left == pytest.approx(500, rel=0.02) and top - bottom > 100

@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.model.shapes import Arc, Fill, Line, Text
+from oldcad.model.shapes import Arc, Fill, Line, Pen, Text
 from oldcad.shared import parts
 
 ROTATED, ALIGNED, ANGULAR, DIAMETER, RADIUS, THREE_POINT, ORDINATE = range(7)
@@ -201,6 +201,14 @@ def line_of(measure):
         return point[0] - away * sin, point[1] + away * cos
 
     return put(a), put(b)
+
+
+def in_parts(shape, height):
+    """The lines and text of any dimension, given how tall its letters are. They're plain if it's an odd one."""
+    measure = measure_of(shape)
+    if not measure:
+        return parts.dimension(shape, height)
+    return [replace(part, layer=shape.layer) for part in picture(measure, shape.text, height, shape.pen or Pen())]
 
 
 def picture(measure, text, height, pen, middle=None):

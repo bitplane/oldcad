@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
-from oldcad.shared import curves, geometry, lettering, parts, triangles
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
@@ -517,7 +517,7 @@ class _Shape:
             return parts.text_along(shape, self.fine)
         if isinstance(shape, kinds.Dimension):
             self.note("dimension-changed: A dimension became a line between what it measures")
-            found = parts.dimension(shape, 2.5 * self.real)
+            found = dimensions.in_parts(shape, 2.5 * self.real)
             heights = [point[2] for point in shape.points if len(point) == 3]
             if any(heights):
                 middle = sum(heights) / len(shape.points)
