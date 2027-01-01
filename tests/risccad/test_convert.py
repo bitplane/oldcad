@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 import random
+import re
 import struct
 from collections import Counter
 from dataclasses import replace
@@ -17,7 +18,8 @@ from oldcad.formats.risccad import labels
 from oldcad.formats.risccad.document import DEEPEST, OLD, START, Document, Record
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference, Text
-from oldcad.shared import lettering, raster
+from oldcad.shared import dimensions, lettering, raster
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 RISCCAD = DATA / "risccad-8"
@@ -52,13 +54,13 @@ def end_points(values):
 def pieces(shapes):
     """The straight lines and the circles in some shapes, in millimetres."""
     lines, circles = [], []
-    for found in shapes:
-        if isinstance(found, Text):
-            lines += [pair for points in lettering.lines(found).lines for pair in itertools.pairwise(points)]
-        elif isinstance(found, Line):
-            lines += itertools.pairwise([*found.points, found.points[0]] if found.closed else found.points)
-        elif isinstance(found, Arc):
-            circles.append((*found.centre, found.radius))
+    for shape in shapes:
+        if isinstance(shape, Text):
+            lines += [pair for points in lettering.lines(shape).lines for pair in itertools.pairwise(points)]
+        elif isinstance(shape, Line):
+            lines += itertools.pairwise([*shape.points, shape.points[0]] if shape.closed else shape.points)
+        elif isinstance(shape, Arc):
+            circles.append((*shape.centre, shape.radius))
     return [line for line in lines if math.dist(*line) > 0.012], circles
 
 
@@ -514,8 +516,55 @@ def test_references_and_dimensions_from_elsewhere():
     """Only what's from RiscCAD can stay a symbol or a dimension."""
     items = [
         model.Object(1, "symbol", shapes=[Reference("Tree")], drawn=[Line([(0, 0), (1, 1)], Pen())]),
-        model.Object(2, "dimension", shapes=[Dimension("linear", [(0, 0), (9, 0), (5, 3)], text="9")]),
+        model.Object(2, "dimension", shapes=[Dimension("length", [(0, 0), (9, 0), (5, 3)], text="9")]),
     ]
     new, _ = rewritten(model.Drawing("", items, "mm"))
     assert "dimension" not in {item.word for item in new.everything()}
     assert "9" in {found.shape.text for found in new.walk() if isinstance(found.shape, Text)}
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = risccad.write(sheet(drawn=drawn))
+    texts = [text for _, text in found(risccad.read(data))]
+    assert texts == ["100", "80", "100", "R50", "Ø100", "about 100"]
+    assert "A dimension became lines and text" in [note.text for note in notes]  # as it has none for an angle
+
+
+STRAIGHT = sorted(
+    path for path in RISCCAD.glob("fine/dim-*,020") if not re.search("pointer|external-(left|right)", path.name)
+)
+
+
+@pytest.mark.parametrize("path", STRAIGHT, ids=lambda path: path.stem)
+def test_dimensions_are_made_again_as_they_were(path):
+    original, before = oldcad.read(path), oldcad.read(path)
+    original.source = None
+    for item in original.everything():
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                shape.style = None
+    data, _ = risccad.write(original)
+    were, now = (
+        [item for item in drawing.everything() if any(isinstance(shape, Dimension) for shape in item.shapes)]
+        for drawing in (before, risccad.read(data))
+    )
+    assert len(now) == len(were) > 0
+    for new, old in zip(now, were, strict=True):
+        assert (new.shapes[0].kind, new.shapes[0].text) == (old.shapes[0].kind, old.shapes[0].text)
+        one, other = (next(shape for shape in item.drawn if isinstance(shape, Text)) for item in (new, old))
+        assert one.height == near(other.height, rel=0.05)
+        assert math.dist(dimensions.middle_of(one), dimensions.middle_of(other)) < other.height / 2
+
+
+def test_a_dimension_in_a_scaled_view_says_its_real_size():
+    data, _ = risccad.write(oldcad.read(DATA / "turbocad-4" / "workshop.tcw"))
+    after = risccad.read(data)
+    assert [text for _, text in found(after)] == ["3700.00", "2900.00", "1600.00"] * 2
+
+
+def test_a_new_bubble_keeps_its_text():
+    original = only("dim-pointer-3-bubble")
+    drawing = model.Drawing(unit="mm", objects=[original])
+    (item,) = risccad.read(risccad.write(drawing)[0]).objects
+    assert item.shapes[0].text == "B1"

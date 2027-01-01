@@ -26,7 +26,7 @@ from oldcad.shared.dimensions import (
     remade,
     wording,
 )
-from tests.dimension_sheet import SHEET, STRAIGHT, sheet
+from tests.dimension_sheet import SHEET, STRAIGHT, found, sheet
 
 DATA = Path(__file__).parent / "data"
 FOLDERS = sorted(folder.name for folder in DATA.iterdir() if folder.is_dir())
@@ -379,7 +379,19 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
 
 
 @pytest.mark.parametrize(
-    "name", ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "turbocad", "visualcadd"]
+    "name",
+    [
+        "allycad",
+        "autosketch",
+        "deltacad",
+        "fastcad",
+        "justcad",
+        "malzkassner",
+        "risccad",
+        "technobox",
+        "turbocad",
+        "visualcadd",
+    ],
 )
 def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     drawing = oldcad.read(DATA / SCALED)
@@ -397,3 +409,16 @@ def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(n
     assert not any(
         isinstance(shape, Dimension) for item in oldcad.FORMATS[name].read(data).everything() for shape in item.shapes
     )
+
+
+@pytest.mark.parametrize("name", ["designcad", "risccad"])
+def test_one_in_a_turned_symbol_stays_lines_if_the_program_cant_turn_it(name):
+    drawing = sheet("level")
+    inner = drawing.symbol("inner")
+    inner.children, drawing.objects = drawing.objects, []
+    outer = drawing.symbol("outer")
+    drawing.copy(inner, (0, 0), inside=outer)
+    drawing.copy(outer, (0, 0), 1, math.radians(40))
+    data, notes = oldcad.FORMATS[name].write(drawing)
+    assert not found(oldcad.FORMATS[name].read(data))
+    assert "A dimension became lines and text" in [note.text for note in notes]

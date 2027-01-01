@@ -329,12 +329,31 @@ class _Remade:
     def run(self):
         objects = [new for item in self.original.objects for new in self.change(item)]
         new = replace(self.original, objects=objects, notes=list(self.original.notes))
+        alone = {*self.same, *(() if self.placed else self.turned())}
         new.symbols = [
-            item if item.id in self.same else replace(item, children=self.children(item)) for item in new.symbols
+            item if item.id in alone else replace(item, children=self.children(item)) for item in new.symbols
         ]
         used = {shape.target for item in new.everything() for shape in item.picture if isinstance(shape, Reference)}
         new.symbols = [item for item in new.symbols if item.id not in self.inside - used]
         return new
+
+    def turned(self):
+        """The symbols that are used turned or mirrored somewhere, and the ones in those."""
+        symbols, found = {symbol.id: symbol for symbol in self.original.symbols}, set()
+
+        def turns(place):
+            return place and (abs(place.angle) > 1e-9 or place.mirrored)
+
+        left = [(item, False) for item in (*self.original.objects, *self.original.symbols)]
+        while left:
+            item, turned = left.pop()
+            turned = turned or turns(item.place)
+            left += [(child, turned) for child in item.children]
+            for shape in item.picture:
+                if isinstance(shape, Reference) and (turned or turns(shape.place)) and shape.target not in found:
+                    found.add(shape.target)
+                    left += [(symbols[shape.target], True)] if shape.target in symbols else []
+        return found
 
     def children(self, item, *where):
         return [new for child in item.children for new in self.change(child, *where)]
@@ -856,3 +875,30 @@ def extension(shapes, point, tip, near):
     if not ends or max(ends) < long - near:
         return None
     return max(0, min(ends)), max(0, max(ends) - long)
+
+
+def goes_on(drawn, *ends):
+    """Whether a line goes on past both ends, for arrows that point in from there. Each end is a point and the way out
+    from that, and how long the arrows are comes last."""
+    *ends, long = ends
+    for tip, way in ends:
+        out = towards(tip, way, 1)
+        for pair in segments(drawn or ()):
+            (low, one), (high, other) = sorted(beside(point, tip, out) for point in pair)
+            if low < long * 1.05 < high and max(abs(one), abs(other)) < long / 10:
+                break
+        else:
+            return False
+    return True
+
+
+def crosses(drawn, a, b, near):
+    """Whether there's a line from one point to another, or past that."""
+    if not drawn:
+        return True
+    far = math.dist(a, b)
+    for pair in segments(drawn):
+        (low, one), (high, other) = sorted(beside(point, a, b) for point in pair)
+        if max(abs(one), abs(other)) < near and low < near and high > far / 3:
+            return True
+    return False
