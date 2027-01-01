@@ -13,8 +13,8 @@ def measure(metres, unit, decimals, padded=True):
     if unit == 5:
         return _feet(metres)
     _, mark, size = unit if isinstance(unit, tuple) else tables.UNITS.get(unit, ("", " ", 1))
-    number = f"{metres / size:.{decimals}f}"
-    return f"{number:>6} {mark}" if padded else f"{number} {mark}"
+    number = f"{metres / size:.{decimals}f}" if size else "<>"
+    return f"{number:>6}{' ' if mark else ''}{mark}" if padded else f"{number} {mark}"
 
 
 def _feet(metres):
@@ -113,8 +113,8 @@ def radius(start, step, width, height, look, unit, pen):
     return [*found, written(middle, text, height, width, angle, pen, "centre")]
 
 
-def angle(arc: Arc, size, decimals, pen):
-    """An angle has an arc with an arrow along it at each end."""
+def angle(arc: Arc, size, decimals, pen, left=1e-9):
+    """An angle has an arc with an arrow along it at each end. Its number is to the left if its middle is that far."""
     wide, high = size  # which the program swaps
     turn = arc.end - arc.start
     text = f"{abs(math.degrees(turn)):.{decimals}f}"
@@ -127,7 +127,7 @@ def angle(arc: Arc, size, decimals, pen):
     middle = (arc.start + arc.end) / 2
     away = 1.05 * (arc.radius + wide)
     x, y = arc.centre[0] + away * math.cos(middle), arc.centre[1] + away * math.sin(middle)
-    if math.cos(middle) <= 1e-9:
+    if math.cos(middle) <= left:
         x -= high * (1.29 + tables.length_of(text))
     return [*found, written((x, y), text, high, wide, 0, pen)]
 

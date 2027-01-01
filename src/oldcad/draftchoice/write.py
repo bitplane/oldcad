@@ -86,18 +86,19 @@ def write(original):
             same = [item.id for item in original.everything() if were.get(item.id) == item]
     new = simplify(original, LIMITS, same=same)
     document = Document(source.version, banner=source.banner) if same else Document(VERSION, banner=True)
-    left, bottom, right, top = _around(new)
+    left, bottom, right, top = around(new)
     usual = max(right - left, top - bottom) / PAGE or 1
     steps = {number: (layer.scale or usual) * tables.STEP / 1000 for number, layer in new.layers.items()}
     document.records = _settings(new, source if same else None, min(steps.values()))
     numbers = {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}
+    shapes = Shapes(same, numbers, steps)
     for symbol in new.symbols:
-        records = [record for item in symbol.children for record in _records(item, same, numbers, steps)]
+        records = [record for item in symbol.children for record in shapes.records(item)]
         name = symbol.name.encode("cp437", "replace")[:SYMBOL_NAME]
         document.records.append(Record(raw.SYMBOL, struct.pack("<HB", len(records), len(name)) + name))
         document.records += records
     for item in new.objects:
-        document.records += _records(item, same, numbers, steps)
+        document.records += shapes.records(item)
     return document.to_bytes(), new.notes
 
 
@@ -116,7 +117,7 @@ def _settings(new, source, step):
         first = next((place for place, record in enumerate(records) if record.kind == raw.LAYER), len(records))
         others = [record for record in records if record.kind != raw.LAYER]
         return [*others[:first], *layers, *others[first:]]
-    left, bottom, right, top = _around(new)
+    left, bottom, right, top = around(new)
     scale = min(SCREEN[0] / (right - left or 1), SCREEN[1] / (top - bottom or 1))
     grid = 10 ** round(math.log10(max(right - left, top - bottom, 1e-9) / 20))
     margin = 4 / scale
@@ -142,7 +143,7 @@ def _settings(new, source, step):
     ]
 
 
-def _around(new):
+def around(new):
     """The left, bottom, right and top of everything, near enough for a window."""
     points = []
     for found in new.walk():
@@ -164,84 +165,99 @@ def _around(new):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def _records(item, same, numbers, steps):
-    if item.id in same and isinstance(item.source, Record):
-        return [item.source]
-    layer = item.layer if item.layer is not None else 1
-    return [
-        record
-        for shape in item.shapes
-        for record in _shape(shape, layer, numbers, steps.get(layer, min(steps.values())))
-    ]
+class Shapes:
+    """Makes the records for shapes that have been cut down to the ones that there are.
 
+    `numbers` has the number of each symbol, and `steps` how long the size that dashes and hatches
+    start as is on each layer.
+    """
 
-def _look(layer, step, pen=None, fill=None):
-    """`step` is how long the size that dashes and hatches start as is in the drawing."""
-    look = Look(layer=layer, spacing=step)
-    if pen:
-        look.width = tables.WEIGHTS.index(pen.weight) if pen.weight in tables.WEIGHTS else 2
-        named = {name: number for number, name in tables.STYLE_NAMES.items()}
-        look.style = named.get(pen.name, 0)
-        if any(pen.dashes):
-            look.style, look.spacing = _style(pen.dashes)
-    if fill:
-        plain = fill.spaced(1)
-        known, look.fill = next(pair for pair in FILLS if pair[0].spaced(1) == replace(plain, colour=pair[0].colour))
-        if fill.spacing and not (pen and any(pen.dashes)):
-            look.spacing = step * fill.spacing / known.spacing
-    return look
+    fills = FILLS
+    tables = tables
 
+    def __init__(self, same, numbers, steps):
+        self.same, self.numbers, self.steps = same, numbers, steps
 
-def _style(dashes):
-    for number, pattern in enumerate(tables.STYLES):
-        if len(pattern) == len(dashes):
-            size = sum(dashes) / sum(pattern)
-            if all(math.isclose(a * size, b, abs_tol=1e-6 * size) for a, b in zip(pattern, dashes, strict=True)):
-                return number, size
-    raise FormatError("DraftChoice has no line style like that")
+    def records(self, item):
+        if item.id in self.same and isinstance(item.source, Record):
+            return [item.source]
+        layer = item.layer if item.layer is not None else 1
+        step = self.steps.get(layer, min(self.steps.values()))
+        return [record for shape in item.shapes for record in self.shape(shape, layer, step)]
 
+    def look(self, layer, step, pen=None, fill=None):
+        look = Look(layer=layer, spacing=step)
+        if pen:
+            weights = self.tables.WEIGHTS
+            look.width = weights.index(pen.weight) if pen.weight in weights else 2
+            named = {name: number for number, name in self.tables.STYLE_NAMES.items()}
+            look.style = named.get(pen.name, 0)
+            if any(pen.dashes):
+                look.style, look.spacing = self.style(pen.dashes)
+        if fill:
+            plain = fill.spaced(1)
+            known, look.fill = next(
+                pair for pair in self.fills if pair[0].spaced(1) == replace(plain, colour=pair[0].colour)
+            )
+            if fill.spacing and not (pen and any(pen.dashes)):
+                look.spacing = self.spacing(fill, known, step)
+        return look
 
-def _shape(shape, layer, numbers, step):
-    """The records for a shape that's been cut down to the ones that there are."""
-    pen, fill = getattr(shape, "pen", None), None
-    outline, closed = shape, True
-    if isinstance(shape, Area):
-        fill, closed = shape.fill, not shape.open
-        outline = shape.boundaries[0]
-        if isinstance(outline, list):
-            outline = Line(outline, pen, closed)
-    look = _look(layer, step, pen, fill)
+    def spacing(self, fill, known, step):
+        return step * fill.spacing / known.spacing
 
-    def record(kind, *values, after=b""):
+    def style(self, dashes):
+        for number, pattern in enumerate(self.tables.STYLES):
+            if len(pattern) == len(dashes):
+                size = sum(dashes) / sum(pattern)
+                if all(math.isclose(a * size, b, abs_tol=1e-6 * size) for a, b in zip(pattern, dashes, strict=True)):
+                    return number, size
+        raise FormatError("There's no line style like that")
+
+    def record(self, kind, look, *values, after=b""):
         head = struct.pack("<HBBBBH", look.style, look.width, look.font, look.fill, 0, look.layer)
-        return [Record(kind, head + pack_real(look.spacing) + _reals(*values) + after)]
+        return Record(kind, head + pack_real(look.spacing) + _reals(*values) + after)
 
-    if isinstance(outline, Text):
-        return record(raw.TEXT, *_text(outline, look), after=_letters(outline.text)) if outline.text.strip() else []
-    if isinstance(outline, Reference):
-        place = outline.place
-        across, up = place.scale
-        values = *place.origin[:2], across, -up if place.mirrored else up, place.angle, 0
-        return record(raw.USE, *values, after=struct.pack("<H", numbers[outline.target]))
-    if isinstance(outline, Marker):
-        return [found for point in outline.points for found in record(raw.MARK, *point)]
-    if isinstance(outline, (Arc, Ellipse)):
-        return _round(outline, record)
-    if isinstance(outline, Bezier):
-        start, control, end = outline.points
-        return record(raw.BEZIER, *start, *_step(start, end), *_step(start, control))
-    if is_spline(outline):
-        points = outline.points[:-1] if isinstance(outline, BSpline) else outline.parts[1].points
-        return record(raw.SPLINE, *points[0], after=_steps(points))
-    points = outline.points
-    if len(points) == 2 and not outline.closed and not fill:
-        return record(raw.LINE, *points[0], *_step(*points))
-    points = [*points, points[0]] if outline.closed else points
-    if pen and pen.inside:
-        look.font = tables.BOX
-        if pen.weight == tables.WIDEST:
-            look.width = look.font = tables.NO_LINE
-    return record(raw.POLYLINE, *points[0], after=_steps(points))
+    def shape(self, shape, layer, step):
+        """The records for a shape that's been cut down to the ones that there are."""
+        pen, fill = getattr(shape, "pen", None), None
+        outline, closed = shape, True
+        if isinstance(shape, Area):
+            fill, closed = shape.fill, not shape.open
+            outline = shape.boundaries[0]
+            if isinstance(outline, list):
+                outline = Line(outline, pen, closed)
+        look = self.look(layer, step, pen, fill)
+
+        def record(kind, *values, after=b""):
+            return [self.record(kind, look, *values, after=after)]
+
+        if isinstance(outline, Text):
+            return record(raw.TEXT, *_text(outline, look), after=_letters(outline.text)) if outline.text.strip() else []
+        if isinstance(outline, Reference):
+            place = outline.place
+            across, up = place.scale
+            values = *place.origin[:2], across, -up if place.mirrored else up, place.angle, 0
+            return record(raw.USE, *values, after=struct.pack("<H", self.numbers[outline.target]))
+        if isinstance(outline, Marker):
+            return [found for point in outline.points for found in record(raw.MARK, *point)]
+        if isinstance(outline, (Arc, Ellipse)):
+            return _round(outline, record)
+        if isinstance(outline, Bezier):
+            start, control, end = outline.points
+            return record(raw.BEZIER, *start, *_step(start, end), *_step(start, control))
+        if is_spline(outline):
+            points = outline.points[:-1] if isinstance(outline, BSpline) else outline.parts[1].points
+            return record(raw.SPLINE, *points[0], after=_steps(points))
+        points = outline.points
+        if len(points) == 2 and not outline.closed and not fill:
+            return record(raw.LINE, *points[0], *_step(*points))
+        points = [*points, points[0]] if outline.closed else points
+        if pen and pen.inside:
+            look.font = tables.BOX
+            if pen.weight == tables.WIDEST:
+                look.width = look.font = tables.NO_LINE
+        return record(raw.POLYLINE, *points[0], after=_steps(points))
 
 
 def _step(a, b):

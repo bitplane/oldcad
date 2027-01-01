@@ -3,28 +3,30 @@
 import math
 
 from oldcad.draftchoice import tables
+from oldcad.shapes import Fill
 
 COLOURS = tables.COLOURS
 PAPER = (170, 170, 170)  # the grey that the program draws on, which isn't in a drawing
 GREEN = 10  # the colour of the first layer
 WEIGHTS = (1, 3, 5)  # dots across a line that's slim, thick or fat
 
-# Lengths of dashes and gaps, before they're multiplied by the spacing. A dash of 0 is a dot.
+# The sizes of dashes and hatches are counted in these, of a metre, so small ones come to nothing.
+SIXTEENTH = 1 / 16
+# Lengths of dashes and gaps, before they're multiplied by the size. A dash of 0 is a dot.
 DASHED, HIDDEN, DOTTED = (0.5, 0.25), (0.25, 0.125), (0, 0.25)
 PHANTOM, DASH_DOT, FENCE_2 = (1.25, 0.25, 0.25, 0.25, 0.25, 0.25), (0.5, 0.25, 0, 0.25), (1, 0.25, 0.5, 0.25)
 STYLES = ((), DASHED, HIDDEN, PHANTOM, DOTTED, DASH_DOT, (), (), (), (), FENCE_2)
 STYLE_NAMES = {6: "cross", 7: "double slash", 8: "slash", 9: "fence", 10: "fence 2"}  # with marks along them
 _SIDE = math.sqrt(0.5)
-# Where the first marks on those are and how far it is to the next ones, and the lines in each, along and to the left.
 _CROSS, _LONG, _SHORT = 0.125 * _SIDE, 0.25 * _SIDE, 0.15625 * _SIDE
+# Where the marks on those are and how far it is to the next ones, and the lines in each, along the line and up.
 TICKS = {
-    6: ((0.25,), 0.5, [((-_CROSS, _CROSS), (_CROSS, -_CROSS)), ((-_CROSS, -_CROSS), (_CROSS, _CROSS))]),
-    7: ((0.375, 0.5), 0.625, [((-_SHORT, _SHORT), (_SHORT, -_SHORT))]),
-    8: ((0.25,), 1, [((-_LONG, _LONG), (_LONG, -_LONG))]),
-    9: ((0.25,), 1, [((0, -_LONG), (0, _LONG))]),
-    10: ((0.75,), 2, [((0, -2 * _LONG), (0, 2 * _LONG))]),
+    6: ((0,), 0.5, [((-_CROSS, _CROSS), (_CROSS, -_CROSS)), ((-_CROSS, -_CROSS), (_CROSS, _CROSS))]),
+    7: ((0.5, 0), 0.625, [((-_SHORT, _SHORT), (_SHORT, -_SHORT))]),
+    8: ((0,), 1, [((-_LONG, _LONG), (_LONG, -_LONG))]),
+    9: ((0,), 1, [((0, -_LONG), (0, _LONG))]),
+    10: ((1.5,), 2, [((0, -2 * _LONG), (0, 2 * _LONG))]),
 }
-DASH = 0.25 / 0.3048  # how much of the spacing that's in the file dashes get
 
 BLANK, SOLID, HATCH_SOLID, SEE_THROUGH = 1, 2, 66, 128
 # The rows of the patterns from the third on, from the top, with the leftmost dot in the highest bit.
@@ -38,10 +40,21 @@ cc55cc55cc55cc55 bbeebbeebbeebbee dffd7ff7dffd7ff7 f0f0f0f00f0f0f0f f0f00f0ff0f0
 404404f50444405e 1010284483442810
 """
 DOTS = {number: tuple(bytes.fromhex(rows)) for number, rows in enumerate(_DOTS.split(), 3)}
-# The lines of each hatch, and any short ones, by their numbers in DraftChoice.
-HATCHES = {
-    number: tables.HATCHES[other][1:] for number, other in enumerate((77, 69, 79, 67, 72, 74, 76, 70, 71, 68), 67)
-}
+
+
+def _hatches():
+    """The lines of each hatch for a size of 1, and any short ones, going by DraftChoice's."""
+    found = {}
+    for number, other in enumerate((77, 69, 79, 67, 72, 74, 76, 70, 71, 68), 67):
+        _, lines, marks = tables.HATCHES[other]
+        fill = Fill(lines=lines, marks=marks)
+        # The ones that fall and the parquet are twice as close as the others, which the program doesn't say.
+        found[number] = fill.spaced(fill.spacing / tables.SPACING / (4 if other in (70, 72) else 2))
+    return found
+
+
+HATCHES = _hatches()
+CLOSEST = 0.75  # millimetres on paper between the lines of a hatch whose size comes to nothing
 
 INCH, FOOT = 1 / 39.3696, 1 / 3.28084  # which aren't quite the right sizes
 UNITS = {
@@ -55,3 +68,4 @@ UNITS = {
     8: ("mi", "MI", 5280 * FOOT),
     9: ("m", "", 1),
 }
+NO_UNIT = "", "", 0  # shows <> and no number

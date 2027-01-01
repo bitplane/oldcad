@@ -11,7 +11,6 @@ unit is, and y goes up. Angles of circles go clockwise, and other angles go anti
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.draftchoice import tables as sizes
 from oldcad.draftchoice.document import Look, pack_real, real
 from oldcad.errors import FormatError
 
@@ -40,8 +39,11 @@ NUMBERS = {
     ANGLE: 6,
     LEADER: 6,
 }
+# It opens some that it doesn't make itself, but DraftChoice does.
+NUMBERS |= {18: 5, 21: 5, 29: 5, 31: 2}  # an arrow, a box, a picture and a mark
 OBJECTS = {*NUMBERS, PATH, SPLINE, TAPE}
 POINTS = {PATH: 28, SPLINE: 28, TAPE: 34}  # where the number of steps is, for the ones with any number of points
+PAPER = 134  # where the defaults have the height of the paper that can be drawn on, in inches
 NAME = 12  # letters, for a layer
 HIDDEN = 6  # bytes at the end of a tape that its size leaves out
 NOTHING = 0xFFFF  # the thickness of a line that isn't drawn
@@ -230,10 +232,10 @@ class Document:
 
     @property
     def scale(self):
-        """How many times smaller it is on paper, going by the size that new dashes get. None if it doesn't say."""
-        defaults = self.first(DEFAULTS)
-        size = defaults.real(54) * 1000 / sizes.STEP if defaults else 0
-        return round(size, 4) if 1e-6 < size < 1e9 else None
+        """How many times smaller it is on paper, going by how high the sheet is in both. None if it doesn't say."""
+        defaults, frame = self.first(DEFAULTS), self.frame
+        inches = defaults.real(PAPER) if defaults else 0
+        return float(f"{frame.steps[1][1] / (inches * 0.0254):.4g}") if frame and inches > 0 else None
 
     real_version = 201  # for what's the same in DraftChoice, which grew out of this
     look_size = LOOKS.size
