@@ -200,16 +200,28 @@ class _Converter:
             underlined=bool(style & raw.UNDERLINED),
             length=max(wide),
         )
-        item.shapes = [shape]
+        texts = [shape]
+        if style & raw.REVERSED:
+            # Each line is upside down, over where it was, and its first letter's width further back.
+            texts = []
+            for row, (line, length) in enumerate(zip(lines, wide, strict=True)):
+                back = tables.length_of(line[:1], width, name, family, bold) * self.scale
+                place = along(shape.position, angle, -back, (2 * face.rise - row) * size)
+                texts.append(replace(shape, text=line, position=place, angle=angle + math.pi, length=length))
+        item.shapes = list(texts)
         if style & raw.STRUCK:
-            start = {"left": 0, "centre": -0.5, "right": -1}[shape.align]
-            for down, length in enumerate(wide):
-                over = tables.STRUCK * shape.height - down * size
-                ends = [along(shape.position, angle, (start + end) * length, over) for end in (0, 1)]
-                item.shapes.append(Line(ends, Pen()))
+            for text in texts:
+                item.shapes += self.struck(text, size, [wide[lines.index(line)] for line in text.text.split("\n")])
         if name.lower() == "symbol":
-            greek = replace(shape, text="".join(GREEK.get(one, one) for one in shape.text))
-            item.drawn, item.worked_out = [greek, *item.shapes[1:]], True
+            greek = [replace(text, text="".join(GREEK.get(one, one) for one in text.text)) for text in texts]
+            item.drawn, item.worked_out = [*greek, *item.shapes[len(texts) :]], True
+
+    def struck(self, text, size, lengths):
+        """The lines through a text, whose own lines are this long."""
+        start = {"left": 0, "centre": -0.5, "right": -1}[text.align]
+        for down, length in enumerate(lengths):
+            over = tables.STRUCK * text.height - down * size
+            yield Line([along(text.position, text.angle, (start + end) * length, over) for end in (0, 1)], Pen())
 
 
 def along(point, angle, across, up=0):

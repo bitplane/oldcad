@@ -116,6 +116,15 @@ def test_text():
     assert sorted(lines) == [0, 0, 1]
 
 
+def test_upside_down_text():
+    """What the program drew for a text with this bit, at its size on the screen in the picture."""
+    drawing = read("written/REVERSED")
+    texts = [[shape.text for shape in item.shapes] for item in drawing.objects if item.kind == "text"]
+    assert texts == [["LEFT"], ["TURN"], ["CENTRE"], ["RIGHT"], ["TWO", "LINES"], ["MID", "DLE"]]
+    turned = [round(math.degrees(item.shapes[0].angle)) for item in drawing.objects[:3]]
+    assert turned == [180, 210, 180]
+
+
 def test_grouped_lines_that_do_not_meet():
     document = Document.parse((MINE / "EXACTLB.SSD").read_bytes())
     records = document.blocks[0].items

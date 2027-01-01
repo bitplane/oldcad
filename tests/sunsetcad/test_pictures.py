@@ -46,6 +46,7 @@ SHOWN = {
     "written/EDITED": 4.5,
     "written/FEET": 0.7,
     "written/HOUSE": 0.7,
+    "written/REVERSED": 3,
 }
 
 

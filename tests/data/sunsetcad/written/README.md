@@ -8,3 +8,4 @@ oldcad made these. SunsetCAD 1.00 opened them under Wine and saved them again, a
 | `HOUSE` | a 9 by 6 metre room with a door, on A4 at 1:50 |
 | `FEET` | a 30 by 20 foot box on letter paper |
 | `EDITED` | `DRAINBRD.SSD` with a bigger hole and a red dashed line added |
+| `REVERSED` | 6 texts with bit 0x10 of their style set by hand, which turns their lines upside down. A dot is at the place of each, and the last is aligned to the middle |
