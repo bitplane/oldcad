@@ -6,7 +6,7 @@ and places are in millimetres on the paper, from the bottom left corner of the s
 """
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from oldcad.errors import FormatError
 
@@ -34,7 +34,13 @@ IN_FIRST, IN_MORE = 8, 9  # points of a curve in each of its two records
 MOST_POINTS = IN_FIRST + IN_MORE
 ENCODING = "cp437"
 POLISH = str.maketrans("╡╢╖╕├╞╟╨╤╥╙╘╒╓╫┘┌", "ĆćŁłÓŹźŚśĄąĘęŻżŃń")  # which has some of its lines' places
+PATTERNS = 10  # that a drawing has itself
 CUT = "The file is cut short"
+
+
+def marker(version=NEWEST):
+    """The record in front of a drawing, and twice at the end of a file."""
+    return (MAGIC + version).ljust(SIZES[version], b"\0")
 
 
 def decode(data):
@@ -46,7 +52,7 @@ def encode(text):
     if any(letter in text for letter in map(chr, POLISH)):
         return None
     try:
-        return text.translate({ord(new): old for old, new in POLISH.items()}).encode(ENCODING)
+        return text.translate({new: old for old, new in POLISH.items()}).encode(ENCODING)
     except UnicodeEncodeError:
         return None
 
@@ -60,6 +66,7 @@ def _at(form, place):
         found = packed.unpack_from(self.data, place)
         return found[0] if single else found
 
+    get.form, get.place = form, place
     return property(get)
 
 
@@ -126,6 +133,27 @@ class Element:
         return Element(self.data[:4] + struct.pack("<2i", number - 1, 0 if last else number + 1) + self.data[12:])
 
 
+PLACES = {
+    name: (value.fget.form, value.fget.place)
+    for name, value in vars(Element).items()
+    if hasattr(getattr(value, "fget", None), "form")
+}
+
+
+def element(kind, layer, pen, **values):
+    """A new object. The rest of its values are the names of the ones above."""
+    data = bytearray(SIZES[NEWEST])
+    data[42:106] = b" " * 64
+    struct.pack_into("<3iI3h", data, 0, 1, 0, 0, 1 << layer - 1, kind, pen, 1)
+    for name, value in values.items():
+        if isinstance(value, bytes):
+            data[42 : 42 + len(value)] = value
+        else:
+            form, place = PLACES[name]
+            struct.pack_into("<" + form, data, place, *(value if isinstance(value, tuple) else (value,)))
+    return Element(bytes(data))
+
+
 @dataclass(frozen=True)
 class Header:
     """The settings of a drawing. The oldest version has most of them in other places."""
@@ -168,6 +196,18 @@ class Header:
         return [decode(self.data[place : place + LAYER_NAME]).strip() for place in ends]
 
 
+def header(name, project, size, scale, unit, origin):
+    """The settings of a new drawing, whose objects and layers are still to come."""
+    data = bytearray(HEADERS * SIZES[NEWEST])
+    data[0] = 1
+    data[10:30] = name.ljust(NAME)
+    struct.pack_into("<8f", data, 46, *origin, scale, unit, 1, 1, *size)
+    data[188:1662] = struct.pack("<h", PATTERNS).ljust(1474)
+    data[2132] = 1
+    data[2138:2154] = project.ljust(16)
+    return Header(bytes(data))
+
+
 @dataclass
 class Sheet:
     """A drawing, and the record in front of it."""
@@ -175,6 +215,15 @@ class Sheet:
     marker: bytes
     header: Header
     elements: list = field(default_factory=list)
+
+    @classmethod
+    def new(cls, header, elements, version=NEWEST):
+        """A drawing whose objects are numbered from 1."""
+        last = len(elements)
+        elements = [found.linked(number, number == last) for number, found in enumerate(elements, 1)]
+        data = bytearray(header.data)
+        struct.pack_into("<3i", data, 34, min(last, 1), last, last)
+        return cls(marker(version), replace(header, data=bytes(data)), elements)
 
     def to_bytes(self):
         return self.marker + self.header.data + b"".join(element.data for element in self.elements)

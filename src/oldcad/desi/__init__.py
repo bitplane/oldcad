@@ -2,6 +2,7 @@
 
 from oldcad.desi.convert import convert
 from oldcad.desi.document import Document, accepts
+from oldcad.desi.write import LIMITS, write
 
 
 NAME = "DESI-III 6.03"
@@ -9,7 +10,7 @@ EXTENSIONS = (".din", ".bin")
 DESCRIPTION = "DESI-III drawing"
 PILLOW_NAME = "DESI3"
 
-__all__ = ["DESCRIPTION", "EXTENSIONS", "NAME", "PILLOW_NAME", "Document", "accepts", "read"]
+__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):
