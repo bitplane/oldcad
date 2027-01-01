@@ -378,13 +378,14 @@ class _Writer:
     def point(self, point):
         return point[0] * self.size, point[1] * self.size
 
-    def colour(self, colour, layer):
+    def colour(self, colour, layer, line=False):
         colour = self.new.layers[layer].colour if colour.by else colour
         rgb = self.new.rgb(colour)
         if rgb is None:
             dark = sum(self.original.paper) <= 382
             rgb = (255, 255, 255) if dark else (0, 0, 0)
-        if sum(self.original.paper) <= 382 and tuple(rgb) == (255, 255, 255):
+        seen = tuple(self.original.paper) != (255, 255, 255) if line else sum(self.original.paper) <= 382
+        if seen and tuple(rgb) == (255, 255, 255):
             # The paper is always white.
             self.new.note("colour-changed: What was white is black now, as the paper is white")
             rgb = 0, 0, 0
@@ -395,7 +396,7 @@ class _Writer:
         width = round(pen.width * 100) if pen.width and pen.on_paper else WIDTHS.get(pen.weight, WIDTHS[1])
         width = min(max(width, 1), MOST_WIDTH)
         number = tables.PENS.index(width) + 1 if width in tables.PENS else 1
-        found = {"layer": layer, "pen": number, "width": width, "colour": self.colour(pen.colour, layer)}
+        found = {"layer": layer, "pen": number, "width": width, "colour": self.colour(pen.colour, layer, line=True)}
         if dashed:
             styles = {dots: style for style, dots in tables.DASHES.items() if style != tables.BREAK}
             broken = pen.name == tables.BREAK_NAME

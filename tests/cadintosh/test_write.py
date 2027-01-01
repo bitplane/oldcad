@@ -302,3 +302,15 @@ def test_the_original_is_left_alone():
     drawing = oldcad.read(FINE / "everything.cad")
     written(replace(drawing, objects=drawing.objects[1:]))
     assert drawing == oldcad.read(FINE / "everything.cad")
+
+
+def test_white_lines_on_grey_still_show():
+    line = Line([(0, 0), (100, 50)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    drawing = model.Drawing("test", [model.Object(1, "line", 0, shapes=[line])], "mm", paper=(220, 220, 220))
+    drawing.layers[0] = model.Layer(0, Colour(rgb=(0, 0, 0)))
+    data, notes = oldcad.FORMATS["cadintosh"].write(drawing)
+    found = oldcad.read(data)
+    (seen,) = found.walk()
+    assert found.paper == (255, 255, 255)
+    assert found.rgb(seen.shape.pen.colour, seen.layer) == (0, 0, 0)
+    assert notes

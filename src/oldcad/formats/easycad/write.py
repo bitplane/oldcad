@@ -74,6 +74,10 @@ LIMITS = replace(
 )
 
 
+def _paper(original):
+    return min(tables.PALETTE, key=lambda colour: math.dist(colour, original.paper))
+
+
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold.
 
@@ -94,7 +98,11 @@ def write(original):
         symbols=[_marked(item, same, sources) for item in original.symbols],
         groups=[],
     )
-    new = simplify(at_real_size(_coloured(marked, same)), LIMITS, same=same)
+    # If it can't have the same paper, what's drawn still has to show on the nearest one.
+    paper = None if tuple(original.paper) in tables.PALETTE else _paper(original)
+    new = simplify(at_real_size(_coloured(marked, same)), replace(LIMITS, paper=paper), same=same)
+    if paper:
+        new.note("colour-changed: The paper has the nearest colour there is")
     left = {item.id for item in new.objects}
     groups = [[number for number in group.members if number in left] for group in original.groups]
     old = [[number for number in group.members if number in left] for group in before.groups] if before else []
@@ -351,7 +359,7 @@ class _Writer(Writer):
         return found
 
     def paper(self):
-        return min(tables.PALETTE, key=lambda colour: math.dist(colour, self.new.paper))
+        return _paper(self.new)
 
     def pen(self, pen, fill=None, flags=0, was=None):
         """How an object looks. All of it but the colour is a style."""
@@ -441,8 +449,6 @@ class _Writer(Writer):
     def finish(self, box):
         """The tables, with what's new in them."""
         paper = tables.PALETTE.index(self.paper())
-        if self.paper() != tuple(self.new.paper):
-            self.new.note("colour-changed: The paper has the nearest colour there is")
         settings = bytearray(self.tables.get(raw.SETTINGS) or _settings())
         settings[20] = paper
         left, bottom, right, top = box or (0, 0, 10, 7.5)
