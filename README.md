@@ -47,6 +47,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
+| Home Builders CAD 2.0, Amiga | `.COORDINATES`, and the `.TEXT`, `.CUSTOM` and `.TYPES` beside it | yes, with plain shapes in place of its own fixtures and windows, which aren't in the file | yes, all four files, with 450 parts at most, curves as lines and black areas as dots |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |

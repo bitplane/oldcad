@@ -34,6 +34,7 @@ from oldcad import (
     gem,
     gigacad,
     gltf,
+    homebuilders,
     homeplan,
     homeplandos,
     justcad,
@@ -148,6 +149,7 @@ FORMATS = (
     xtrkcad,
     tcady,
     quikgrid,
+    homebuilders,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
