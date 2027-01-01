@@ -331,7 +331,7 @@ class _Converter:
             (record.get("across") * scale, record.get("up") * scale),
             math.radians(record.get("angle")),
         )
-        item.kind = "symbol copy"
+        item.word = "symbol copy"
         item.shapes = [Reference(self.names.get(number, ""), place, self.targets.get(number))]
 
     def curve(self, record, item):
@@ -342,17 +342,17 @@ class _Converter:
             return
         if kind == POLYLINE:
             closed = len(points) > 3 and points[0] == points[-1]
-            item.kind = "polyline"
+            item.word = "polyline"
             item.shapes = [Line(points[:-1] if closed else points, pen, closed)]
         elif kind == CURVED and len(points) > 2:
             item.shapes = [BSpline(points, pen, 2, even_knots(len(points)))]
         elif kind == SPLINE and len(points) > 3:
-            item.kind = "spline"
+            item.word = "spline"
             item.shapes = [Bezier(spline(points), pen)]
         elif kind in (CURVED, SPLINE):
             item.shapes = [Line(points, pen)]
         elif kind == MARKERS:
-            item.kind = "markers"
+            item.word = "markers"
             item.shapes = [Marker("point", points)]
         elif kind in (ELLIPSE, ROUNDED) and len(points) == 4:
             self.boxed_curve(kind, points, sizes, pen, item)
@@ -368,13 +368,13 @@ class _Converter:
         level, radii = labels.way(low, right), (math.dist(low, right) / 2, math.dist(low, left) / 2)
         angle, centre = math.atan2(level[1], level[0]), tuple((a + b) / 2 for a, b in zip(low, points[2], strict=True))
         if kind == ELLIPSE:
-            item.kind = "ellipse"
+            item.word = "ellipse"
             start, end = (math.radians(value) for value in sizes[:2])
             whole = abs(end - start) >= math.tau - 1e-9
             start, end = (0, math.tau) if whole else (start % math.tau, end % math.tau)
             item.shapes = [Ellipse(centre, radii, angle, start, end if end > start else end + math.tau, pen)]
             return
-        item.kind = "rounded rectangle"
+        item.word = "rounded rectangle"
         radius = abs(sizes[0]) * self.ratio
         if angle or not radius:
             item.shapes = [Line(points, pen, True)]

@@ -48,7 +48,7 @@ def test_everything_is_known(path):
 
 def test_a_drawing():
     drawing = read("fine/LAYOFF")
-    assert (drawing.program, drawing.unit, drawing.objects[0].kind) == ("Key CAD Complete", "m", "sheet")
+    assert (drawing.program, drawing.unit, drawing.objects[0].word) == ("Key CAD Complete", "m", "sheet")
     assert [(layer.name, layer.colour.number, layer.visible) for layer in list(drawing.layers.values())[:3]] == [
         ("1-Layer", 10, True),
         ("2-Layer", 9, False),

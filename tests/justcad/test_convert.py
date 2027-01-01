@@ -136,7 +136,7 @@ def test_curves():
     assert (arc.centre, arc.radius, *degrees(arc.start, arc.end)) == ((200, -200), 60, 0, 270)
     assert degrees(only("arc-3point").start, only("arc-3point").end) == [0, 180]
     # Past 0, from the west round to the north.
-    arc = next(item.shapes[0] for item in sample("probe-arc-angle.jcd").objects if item.kind == "arc")
+    arc = next(item.shapes[0] for item in sample("probe-arc-angle.jcd").objects if item.word == "arc")
     assert (degrees(arc.start, arc.end), arc.end > arc.start) == ([180, 90], True)
     flat, tilted = only("ellipse"), only("ellipse-tilted")
     assert (flat.centre, flat.radii, flat.angle) == ((200, -200), near((100, 50)), 0)
@@ -208,7 +208,7 @@ def test_an_associate():
     drawing = sample("fine/flag.jca")
     assert [item.shapes[0].points for item in drawing.objects] == [[(0, 0), (100, 0)], [(0, 0), (0, 60)]]
     kinds = ["line", "line", "circle", "arc", "ellipse", "text", "point", "text"]
-    assert [item.kind for item in sample("mixedshape.jca").objects] == kinds
+    assert [item.word for item in sample("mixedshape.jca").objects] == kinds
 
 
 def test_a_hatch():

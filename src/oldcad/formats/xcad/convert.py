@@ -143,7 +143,7 @@ class _Maker:
             drawn = [self.drawn(entity, strokes, viewport) for strokes in entity.strokes if strokes.lists and viewport]
         return drawing.Object(
             id=entity.index,
-            kind=xcad.KINDS.get(entity.kind, f"unknown {entity.kind}"),
+            word=xcad.KINDS.get(entity.kind, f"unknown {entity.kind}"),
             layer=entity.layer,
             view=entity.viewport,
             shapes=shapes,

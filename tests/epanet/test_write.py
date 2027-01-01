@@ -38,12 +38,12 @@ def written(drawing, version=None):
 def kinds(drawing):
     found = {}
     for item in drawing.objects:
-        found[item.kind] = found.get(item.kind, 0) + 1
+        found[item.word] = found.get(item.word, 0) + 1
     return found
 
 
 def named(drawing, kind, name):
-    (found,) = (item for item in drawing.objects if (item.kind, item.name) == (kind, name))
+    (found,) = (item for item in drawing.objects if (item.word, item.name) == (kind, name))
     return found
 
 
@@ -91,7 +91,7 @@ def test_lines_and_texts():
 @pytest.mark.parametrize("unit", ["mm", "in", ""])
 def test_sizes_are_real(unit, version):
     drawing, _ = written(made(Line([(0, 0), (1234.5, 0)], INK), Line([(0, 0), (0, 0.25)], INK), unit=unit), version)
-    (_, size), *_ = [item.shapes[0].points for item in drawing.objects if item.kind == "pipe"]
+    (_, size), *_ = [item.shapes[0].points for item in drawing.objects if item.word == "pipe"]
     assert size[0] * model.UNITS.get(drawing.unit, 1) == near(1234.5 * model.UNITS.get(unit, 1), rel=1e-4)
     assert drawing.unit == {"mm": "m", "in": "ft", "": ""}[unit]
 
@@ -200,7 +200,7 @@ def test_new_bends_and_new_lines():
     again, _ = written(drawing)
     assert named(again, "pipe", "3").shapes[0].points[1] == (4200, 5700)
     assert named(again, "pipe", "3").source.start == "2"
-    (new,) = (item for item in again.objects if item.kind == "pipe" and item.source.start == "1" and item.name != "1")
+    (new,) = (item for item in again.objects if item.word == "pipe" and item.source.start == "1" and item.name != "1")
     assert (new.name, new.source.end) == ("8", "8")
 
 
@@ -253,7 +253,7 @@ def test_the_program_kept_it(name):
     )
     assert len(ours.objects) == len(theirs.objects)
     for one, other in zip(ours.objects, theirs.objects, strict=True):
-        assert (one.kind, one.name, one.attributes) == (other.kind, other.name, other.attributes)
+        assert (one.word, one.name, one.attributes) == (other.word, other.name, other.attributes)
         for shape, same in zip(one.shapes, other.shapes, strict=True):
             for point, place in zip(points_of(shape), points_of(same), strict=True):
                 assert point == near(place, abs=0.02)

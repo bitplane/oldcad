@@ -100,7 +100,7 @@ def test_new_symbols_are_like_the_programs(name):
 def test_only_what_changed_is_written_again():
     drawing = oldcad.read(MINE / "kasten.zng")
     before = Document.parse((MINE / "kasten.zng").read_bytes())
-    line = next(item for item in drawing.objects if item.kind == "line")
+    line = next(item for item in drawing.objects if item.word == "line")
     line.shapes = [replace(line.shapes[0], points=[(10, 10), (20, 10)])]
     after, notes = written(drawing)
     assert notes == [] and after.order == before.order and after.libraries == before.libraries

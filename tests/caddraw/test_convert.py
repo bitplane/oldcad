@@ -101,7 +101,7 @@ def test_hidden_and_coloured_layers(tmp_path):
 
 def test_groups():
     drawing = oldcad.read(OURS / "fine" / "grp2.mpg")
-    assert [[drawing.objects[number - 1].kind for number in group.members] for group in drawing.groups] == [
+    assert [[drawing.objects[number - 1].word for number in group.members] for group in drawing.groups] == [
         ["triangle", "line"],
         ["circle", "circle"],
     ]

@@ -360,7 +360,7 @@ class _Builder:
             self.count += 1 if is_open is None else 1 + math.ceil((points - (is_open == (0,))) / 2)
         else:
             self.count += 1
-            self.texts += item.kind == "text"
+            self.texts += item.word == "text"
         wanted = dict(source.settings)
         for record in records:
             if record.call in raw.SETTINGS:

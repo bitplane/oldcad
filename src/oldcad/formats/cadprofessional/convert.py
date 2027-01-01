@@ -197,19 +197,19 @@ class _Converter:
         if len(points) < 2:
             return
         if record.is_point:
-            item.kind = "point"
+            item.word = "point"
         elif len(points) == 2:
-            item.kind = "line"
+            item.word = "line"
         elif fill := self.fill(record):
             closed = points[0] == points[-1]
             edge = points[:-1] if closed else points
-            item.kind = "rectangle" if closed and parts.is_box(edge) else "polygon"
+            item.word = "rectangle" if closed and parts.is_box(edge) else "polygon"
             if closed and not (pen and self.has_arrows(record, pen)) or not pen:
                 item.shapes = [Area([edge], fill, pen)]
                 return
             item.shapes = [Area([edge], fill)]
         elif points[0] == points[-1] and len(points) > 3:
-            item.kind = "rectangle" if parts.is_box(points[:-1]) else "polygon"
+            item.word = "rectangle" if parts.is_box(points[:-1]) else "polygon"
             if pen and not self.has_arrows(record, pen):
                 item.shapes = [Line(points[:-1], pen, True)]
                 return
@@ -240,7 +240,7 @@ class _Converter:
         if record.line & RAYS and not whole:
             if arrows:
                 self.new.note("The arrows on part of a circle with lines to its middle were left out")
-            item.kind = "sector"
+            item.word = "sector"
             item.shapes = parts.closed(part, fill, pen)
             return
         # Without those lines it still fills the same part.

@@ -91,7 +91,7 @@ def write(original):
     original = at_real_size(original)
     new = simplify(original, LIMITS, same=same)
     left, bottom, right, top = around(new)
-    framed = bool(new.objects) and new.objects[0].kind == FRAME
+    framed = bool(new.objects) and new.objects[0].word == FRAME
     scales = [layer.scale for layer in new.layers.values() if layer.scale]
     edge = right, top
     if framed and new.objects[0].shapes:

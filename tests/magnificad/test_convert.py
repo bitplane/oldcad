@@ -130,7 +130,7 @@ def test_units():
 def test_groups_and_symbols():
     (outer,) = fine("grouped-nested").objects
     inner = next(item for item in outer.children if item.children)
-    assert [item.kind for item in inner.children] == ["line", "circle"]
+    assert [item.word for item in inner.children] == ["line", "circle"]
     (first, second) = shapes("symbol-twice")
     assert isinstance(first, Reference)
     assert first.name == "Standard/flag.symbol"

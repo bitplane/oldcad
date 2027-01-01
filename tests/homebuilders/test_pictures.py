@@ -52,7 +52,7 @@ def test_a_picture_is_like_the_program(path):
     print(path.stem, lost)
     if not drawing.symbols:
         # A label that was saved and opened again has a box after it, from the end of its line in the file.
-        labels = sum(item.kind == "text" for item in drawing.objects)
+        labels = sum(item.word == "text" for item in drawing.objects)
         assert lost[0] <= 15 + 116 * labels and lost[1] <= 20, lost
 
 

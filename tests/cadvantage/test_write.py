@@ -69,7 +69,7 @@ def one_of_each():
 def changed_compass():
     drawing = read("compass")
     for item in drawing.objects:
-        if item.kind == "text":
+        if item.word == "text":
             item.shapes = [replace(item.shapes[0], pen=Pen(colour=RED))]
     drawing.objects[3].shapes = [Line([(5, 5), (30, 5)], Pen(width=2, colour=BLUE, round=True))]
     drawing.objects.append(model.Object(999, "point", 1, shapes=[Arc((10, 20), 3, 0, math.tau, INK)]))

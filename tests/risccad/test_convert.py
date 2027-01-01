@@ -315,7 +315,7 @@ BY = Colour(by="layer")
 def test_a_change_leaves_the_rest_alone():
     path = find("one-of-everything")
     drawing = oldcad.read(path)
-    (circle,) = [item for item in drawing.everything() if item.kind == "circle"]
+    (circle,) = [item for item in drawing.everything() if item.word == "circle"]
     circle.shapes[0].radius *= 2
     drawing.layers[9].name = "Renamed"
     data, notes = risccad.write(drawing)
@@ -326,19 +326,19 @@ def test_a_change_leaves_the_rest_alone():
     assert sum(changed) == 0  # as where a circle starts isn't compared
     new = risccad.read(data)
     assert new.layers[9].name == "Renamed"
-    assert [item.shapes[0].radius for item in new.everything() if item.kind == "circle"] == [circle.shapes[0].radius]
+    assert [item.shapes[0].radius for item in new.everything() if item.word == "circle"] == [circle.shapes[0].radius]
 
 
 def test_moved_symbols_and_dimensions_stay_what_they_are():
     drawing = sample("objects")
     for item in drawing.objects:
-        if item.kind in ("symbol", "dimension"):
+        if item.word in ("symbol", "dimension"):
             item.place = Place.at((10, 5))
     new, notes = rewritten(drawing)
     assert not notes
-    assert [item.kind for item in new.objects] == [item.kind for item in drawing.objects]
+    assert [item.word for item in new.objects] == [item.word for item in drawing.objects]
     for old, item in zip(drawing.objects, new.objects, strict=True):
-        if item.kind == "symbol":
+        if item.word == "symbol":
             assert item.shapes[0].place.origin == near([a + b for a, b in zip(old.shapes[0].place.origin, (10, 5, 0))])
 
 
@@ -517,5 +517,5 @@ def test_references_and_dimensions_from_elsewhere():
         model.Object(2, "dimension", shapes=[Dimension("linear", [(0, 0), (9, 0), (5, 3)], text="9")]),
     ]
     new, _ = rewritten(model.Drawing("", items, "mm"))
-    assert "dimension" not in {item.kind for item in new.everything()}
+    assert "dimension" not in {item.word for item in new.everything()}
     assert "9" in {found.shape.text for found in new.walk() if isinstance(found.shape, Text)}

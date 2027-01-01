@@ -142,7 +142,7 @@ def test_hidden_layers():
     drawing.objects.append(model.Object(4, "line", 1, shapes=[Line([(0, 0, 0), (0, 0, 10)], Pen())]))
     found, notes = again(drawing)
     assert any("second floor" in note for note in notes)
-    (box,) = [item for item in found.everything() if item.kind == "furniture"]
+    (box,) = [item for item in found.everything() if item.word == "furniture"]
     upstairs = next(item for item in found.objects if box in item.children)
     assert not found.layers[upstairs.layer].visible
     assert sorted(z for *_, z in box.shapes[0].points) == near(sorted(z for *_, z in BOX))
@@ -152,7 +152,7 @@ def test_solids():
     drawing = made(Mesh(BOX, SIDES, Pen(), Fill(RED)))
     drawing.objects[0].name = "Big box"
     found, notes = again(drawing)
-    (box,) = [item for item in found.everything() if item.kind == "furniture"]
+    (box,) = [item for item in found.everything() if item.word == "furniture"]
     assert box.name == "Big box"
     (mesh,) = box.shapes
     assert sorted(mesh.points) == sorted(BOX)
@@ -211,7 +211,7 @@ def test_a_wall_stays_one_when_something_is_added():
     box = model.Object(901, "box", shapes=[Mesh(BOX, SIDES, Pen(), Fill(BLUE))])
     storey(drawing).children += [line, box]
     found, _ = again(drawing)
-    kinds = [item.kind for item in found.everything()]
+    kinds = [item.word for item in found.everything()]
     assert kinds.count("wall") == len([record for record in before.storeys[0].records if record.kind == raw.WALL])
     assert kinds.count("furniture") == 2
     assert kinds.count("line") == 1
@@ -226,24 +226,24 @@ def test_a_wall_stays_one_when_something_is_added():
 def test_something_taken_away():
     drawing = oldcad.read(OURS / "92-bathroom-checked.bmf")
     floor = storey(drawing)
-    floor.children = [item for item in floor.children if item.kind != "furniture"]
+    floor.children = [item for item in floor.children if item.word != "furniture"]
     found, notes = again(drawing)
     left = [item for item in found.everything() if item.shapes]
     assert notes == []
-    assert "furniture" not in {item.kind for item in left}
-    assert sum(item.kind == "wall" for item in left) == sum(item.kind == "wall" for item in floor.children)
+    assert "furniture" not in {item.word for item in left}
+    assert sum(item.word == "wall" for item in left) == sum(item.word == "wall" for item in floor.children)
 
 
 def test_another_text():
     drawing = oldcad.read(OURS / "13-text.bmf")
     floor = storey(drawing)
-    (old,) = [item for item in floor.children if item.kind == "text"]
+    (old,) = [item for item in floor.children if item.word == "text"]
     new = replace(old, shapes=[replace(old.shapes[0], text="Back door", angle=1)])
     floor.children = [new if item is old else item for item in floor.children]
     found, _ = again(drawing)
     (text,) = everything(found, Text)
     assert (text.text, text.angle) == ("Back door", near(1))
-    assert [item.kind for item in found.everything()].count("wall") == 1
+    assert [item.word for item in found.everything()].count("wall") == 1
 
 
 def test_lines_of_a_traced_drawing():

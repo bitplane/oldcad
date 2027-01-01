@@ -165,7 +165,7 @@ class _Converter:
                 self.checked([place.origin[:2], place.x[:2], place.y[:2]])
                 item.shapes = [moved(shape, place, 0) for part in record.parts for shape in self.part(part)]
                 sizes = (record.real(at) for at in (raw.ALONG, raw.O_WIDTH, raw.O_HEIGHT, raw.O_SILL))
-                holes.append(Opening(item.kind, *sizes))
+                holes.append(Opening(item.word, *sizes))
             case raw.SYMBOL:
                 item.shapes = self.symbol(record)
             case raw.STAIRS:

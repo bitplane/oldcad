@@ -111,7 +111,7 @@ def test_the_same_as_its_dxf(path):
     mine, theirs = list(seen(drawing, plain)), list(seen(other, other.objects))
     ours = [line for shape in mine for line in lines_of(shape)]
     others = [tuple((x * size, y * size) for x, y, *_ in line) for shape in theirs for line in lines_of(shape)]
-    holes = any(item.kind in ("door", "window") for item in plain)
+    holes = any(item.word in ("door", "window") for item in plain)
     words = [shape for shape in mine if isinstance(shape, Text)], [shape for shape in theirs if isinstance(shape, Text)]
     # The program exports texts in another order than it draws them, and puts two spaces round lengths.
     words = [sorted(some, key=lambda text: (text.text.strip(), round(text.angle % math.tau, 2))) for some in words]
@@ -123,7 +123,7 @@ def test_the_same_as_its_dxf(path):
         assert not ours and not others
         return
     (left, _, _, top), (x, _, _, y) = (box([point for line in lines for point in line]) for lines in (ours, others))
-    inside = [item for item in plain if item.kind != "wall"]  # as walls have ends where their holes are
+    inside = [item for item in plain if item.word != "wall"]  # as walls have ends where their holes are
     ours, rest = (
         [tuple((a + x - left, b + y - top) for a, b in line) for line in lines]
         for lines in (ours, [line for shape in seen(drawing, inside) for line in lines_of(shape)])
@@ -208,20 +208,20 @@ def test_lengths_as_the_program_writes_them(inches, words):
 
 def test_walls():
     (wall,) = read("wall").objects
-    assert (wall.kind, wall.name) == ("wall", 'Exterior, 6" thick, 16" centers')
+    assert (wall.word, wall.name) == ("wall", 'Exterior, 6" thick, 16" centers')
     assert wall.trade == Wall((-120, 3), (120, 3), 6, 96, [])
     (below,) = read("wall-flipped").objects
     assert (below.trade.start, below.trade.end) == ((-120, -3), (120, -3))
     wall, door = read("wall-door").objects
-    assert door.kind == "door" and wall.trade.openings == [Opening("door", 104, 32, 84, 0)]
+    assert door.word == "door" and wall.trade.openings == [Opening("door", 104, 32, 84, 0)]
     wall, window = read("wall-window").objects
-    assert window.kind == "window" and wall.trade.openings == [Opening("window", 90, 60, 48, 36)]
+    assert window.word == "window" and wall.trade.openings == [Opening("window", 90, 60, 48, 36)]
     wall = read("wall-door-window").objects[0]
     assert [hole.along for hole in wall.trade.openings] == [44, 150]
     # There's nothing of the wall where they are.
     pieces = [box(shape.boundaries[0]) for shape in wall.shapes]
     assert [(left, right) for left, _, right, _ in pieces] == [(-120, -76), (-44, 30), (90, 120)]
-    room = [item for item in read("wall-room").objects if item.kind == "wall"]
+    room = [item for item in read("wall-room").objects if item.word == "wall"]
     assert [item.trade.length for item in room] == near([240, 144, 240, 144], abs=0.001)
 
 
@@ -237,8 +237,8 @@ def test_doors_stand_in_their_wall():
 
 def test_other_parts_of_a_house():
     (floor,), (area,) = read("floor").objects, read("area").objects
-    assert (floor.kind, floor.name, box(floor.shapes[0].boundaries[0])) == ("floor", "Cement slab", (0, 0, 120, 96))
-    assert (area.kind, area.name, area.shapes[0].boundaries) == ("area", "Carpeting", [[(0, 0), (120, 0), (60, 72)]])
+    assert (floor.word, floor.name, box(floor.shapes[0].boundaries[0])) == ("floor", "Cement slab", (0, 0, 120, 96))
+    assert (area.word, area.name, area.shapes[0].boundaries) == ("area", "Carpeting", [[(0, 0), (120, 0), (60, 72)]])
     (wire,), (railing,) = read("wire").objects, read("railing").objects
     assert (wire.name.strip(), railing.name) == ("PVC Pipe", "Standard Railing")
     assert wire.shapes[0].points == railing.shapes[0].points == [(0, 0), (120, 0)]

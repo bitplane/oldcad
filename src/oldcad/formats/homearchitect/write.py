@@ -167,7 +167,7 @@ def _fittings(original, walls):
     """The doors and windows that are the ones in those walls: the wall and its opening, and how a door opens."""
     found, taken = {}, set()
     for item in original.objects:
-        if item.kind not in ("door", "window") or item.place not in (None, Place()) or item.trade:
+        if item.word not in ("door", "window") or item.place not in (None, Place()) or item.trade:
             continue
         points = [point[:2] for shape in item.shapes for point in _points(shape)]
         for name, wall in walls.items():
@@ -175,13 +175,13 @@ def _fittings(original, walls):
             at = [((u - x) * way[0] + (v - y) * way[1], (v - y) * way[0] - (u - x) * way[1]) for u, v in points]
             for place, hole in enumerate(wall.openings):
                 first, last, room = hole.along, hole.along + hole.width, wall.thickness
-                if item.kind != hole.kind or (name, place) in taken or not at:
+                if item.word != hole.kind or (name, place) in taken or not at:
                     continue
                 if not all(first - room < along < last + room for along, _ in at):
                     continue
                 side, out = max(((up > 0, abs(up)) for _, up in at), key=lambda end: end[1])
                 door = None
-                if item.kind == "door" and out > wall.thickness:
+                if item.word == "door" and out > wall.thickness:
                     tips = [along - first > hole.width / 2 for along, up in at if abs(up) > out * 0.98]
                     far = all(tips)
                     door = raw.HINGED if far or not any(tips) else raw.DOUBLE, not side, far
@@ -325,7 +325,7 @@ class _Writer:
         for item in self.new.objects:
             layer = tables.WALLS
             if item.id in self.fittings:
-                layer = tables.DOORS if item.kind == "door" else tables.WINDOWS
+                layer = tables.DOORS if item.word == "door" else tables.WINDOWS
             elif item.id not in self.walls:
                 continue
             pens = [pen for shape in item.shapes if (pen := getattr(shape, "pen", None))]

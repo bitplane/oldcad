@@ -146,8 +146,8 @@ class Maker:
             [max(box[side] for box in solids) for side in (2, 3)],
         )
         for item in items:
-            if item.kind == "group" and item.source.box == (*lows, *highs):
-                item.kind, item.visible = "rendering", False
+            if item.word == "group" and item.source.box == (*lows, *highs):
+                item.word, item.visible = "rendering", False
                 self.drawing.note("The program's own rendering isn't shown, as the solids that it's of are")
 
     def objects(self, records, layer=None):
@@ -192,7 +192,7 @@ class Maker:
         elif record.kind in KINDS:
             item.shapes = self.flat(record)
         else:
-            self.drawing.note(f"Nobody knows what a {item.kind} is, so it isn't shown")
+            self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
         return item
 
     def is_solid(self, record, deep=0):

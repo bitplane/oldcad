@@ -128,7 +128,7 @@ class _Maker:
                 getattr(self, "_" + {"double line": "wall"}.get(kind, kind))(item, first)
         except (IndexError, ZeroDivisionError):
             item.shapes, item.drawn = [], None
-            self.new.note(f"One {item.kind} has too few points, so it isn't drawn")
+            self.new.note(f"One {item.word} has too few points, so it isn't drawn")
         if not kind:
             self.new.note(f"Nobody knows what an object of kind {first.kind} is, so it isn't drawn")
         elif kind == "window":
@@ -194,7 +194,7 @@ class _Maker:
         if record.kind == 16:
             item.shapes.append(self.circle(points, pen))
             if points[1] == points[2]:
-                item.kind = "circle"
+                item.word = "circle"
             return
         centre, start, end = points[:3]
         if len(points) == 7:
@@ -429,7 +429,7 @@ class _Maker:
     def solid(self, item, records):
         """All the faces that share a number, with their corners put together. Each colour is a mesh."""
         if len(records) > 1:
-            item.kind = "solid"
+            item.word = "solid"
         colours = {}
         for record in records:
             colours.setdefault(self.colour(record), []).append(record)

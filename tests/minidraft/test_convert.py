@@ -201,7 +201,7 @@ def test_strange_numbers():
 
 
 def test_every_kind_has_shapes():
-    kinds = {item.kind: {type(found) for found in item.shapes} for item in read("mixed-house").objects}
+    kinds = {item.word: {type(found) for found in item.shapes} for item in read("mixed-house").objects}
     assert kinds == {
         "polygon": {Area},
         "rectangle": {Area},

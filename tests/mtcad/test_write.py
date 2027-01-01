@@ -115,7 +115,7 @@ def test_layers():
 
 def test_an_overlay_taken_away():
     drawing = oldcad.read(MINE / "fine" / "ovtwo.dra")
-    drawing.objects.remove(next(item for item in drawing.objects if item.kind == "overlay"))
+    drawing.objects.remove(next(item for item in drawing.objects if item.word == "overlay"))
     assert [overlay.name for overlay in written(drawing)[0].overlays] == ["s50"]
 
 

@@ -34,7 +34,7 @@ def every(drawing, kind=None):
         for child in item.children:
             yield from walk(child)
 
-    return [found for item in drawing.objects for found in walk(item) if kind in (None, found.kind)]
+    return [found for item in drawing.objects for found in walk(item) if kind in (None, found.word)]
 
 
 def storeys(name):
@@ -42,7 +42,7 @@ def storeys(name):
 
 
 def under(item, kind):
-    return [child for child in item.children if child.kind == kind]
+    return [child for child in item.children if child.word == kind]
 
 
 def words(item):
@@ -265,7 +265,7 @@ def test_parts():
     assert len(every(drawing, "support")) == 2
     assert len(every(drawing, "chimney")) == 2
     assert len(every(drawing, "ceiling cutout")) == 1
-    beams = {item.kind: item.shapes[0].points for item in every(drawing) if item.kind.endswith("beam")}
+    beams = {item.word: item.shapes[0].points for item in every(drawing) if item.word.endswith("beam")}
     assert set(beams) == {"upper beam", "lower beam"}
     for points in beams.values():
         assert max(z for *_, z in points) - min(z for *_, z in points) == near(30)

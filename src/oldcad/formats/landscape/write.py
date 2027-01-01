@@ -101,7 +101,7 @@ def _with_walls(item, kept):
     pen = next((shape.pen for shape in item.shapes if getattr(shape, "pen", None)), None) or Pen()
     pen = Pen(width=wall.thickness, colour=pen.colour)
     shapes = [Line([at(a), at(b)], pen) for a, b in lines if b - a > CLOSE]
-    return replace(item, kind=f"{WALL}{item.id}", shapes=shapes, drawn=None, children=children)
+    return replace(item, word=f"{WALL}{item.id}", shapes=shapes, drawn=None, children=children)
 
 
 def _kept(before, original):
@@ -170,7 +170,7 @@ class _Writer:
 
     def run(self):
         objects = [item for item in self.new.objects if self.kept.get(item.id, True) is not None]
-        objects = [item for item in objects if self.original.program != PROGRAM or item.kind not in (PLOT, GRID)]
+        objects = [item for item in objects if self.original.program != PROGRAM or item.word not in (PLOT, GRID)]
         if self.source:
             settings = self.source.settings
             self.box = plot_of(self.source)
@@ -188,7 +188,7 @@ class _Writer:
                 self.layer = max(self.layer, int(items[-1].number_of("LAYER")))
                 continue
             for shape in item.shapes:
-                items += self.shape(shape, item.kind)
+                items += self.shape(shape, item.word)
         if len(items) > raw.MOST_ITEMS:
             raise FormatError(f"That's too many items for {PROGRAM}: {len(items)}")
         count = 0
@@ -203,7 +203,7 @@ class _Writer:
     def old_plot(self):
         """The plot that a drawing from the program has, if nothing else is left of its file."""
         for item in self.original.objects:
-            if item.kind == PLOT and item.shapes and isinstance(item.shapes[0], Line):
+            if item.word == PLOT and item.shapes and isinstance(item.shapes[0], Line):
                 xs, ys = zip(*item.shapes[0].points, strict=True)
                 return [min(xs), min(ys), max(xs), max(ys)]
         return None

@@ -162,7 +162,7 @@ class Maker:
         if record.flags & raw.HAS_ID and record.number:
             item.attributes["ID"] = Attribute(record.number)
         if record.kind not in KINDS:
-            self.drawing.note(f"Nobody knows what a {item.kind} is, so it isn't shown")
+            self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
 
     def group(self, item, end, children):
         """A group, whose last number says if the program made it from something else."""
@@ -171,8 +171,8 @@ class Maker:
         for child in children:
             records += child.source if isinstance(child.source, list) else [child.source]
         item.source = [*records, end] if end else records
-        item.kind = tables.GROUPS.get(start.number, "group" if not start.number else "dimension")
-        if item.kind not in tables.DIMENSIONS and item.kind != "dimension":
+        item.word = tables.GROUPS.get(start.number, "group" if not start.number else "dimension")
+        if item.word not in tables.DIMENSIONS and item.word != "dimension":
             return
         # A dimension is one thing, and its lines and text are only how it was drawn.
         shapes = [shape for child in children for shape in child.picture]
@@ -180,10 +180,10 @@ class Maker:
         item.scale = scales.pop() if len(scales) == 1 else None
         lines = [shape for child in children for shape in child.shapes if isinstance(shape, Line)]
         texts = [shape.text for shape in shapes if isinstance(shape, Text)]
-        points, roles = _measured(lines) if item.kind in ("linear dimension", "dimension") else ([], ())
+        points, roles = _measured(lines) if item.word in ("linear dimension", "dimension") else ([], ())
         points = points or [point for line in lines[:1] for point in line.points]
         pen = lines[0].pen if lines else Pen()
-        item.shapes = [Dimension(item.kind, points, text=" ".join(texts), pen=pen, roles=roles)]
+        item.shapes = [Dimension(item.word, points, text=" ".join(texts), pen=pen, roles=roles)]
         item.drawn = shapes
         item.children = []
 

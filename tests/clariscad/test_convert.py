@@ -163,7 +163,7 @@ def test_a_turned_rectangle():
 
 def test_everything_turned_together():
     flat, turned = fine("mix").objects, fine("mix-turned").objects
-    assert [item.kind for item in turned] == [item.kind for item in flat]
+    assert [item.word for item in turned] == [item.word for item in flat]
     (a, b), (c, d) = flat[0].shapes[0].points, turned[0].shapes[0].points
     angle = math.atan2(d[1] - c[1], d[0] - c[0]) - math.atan2(b[1] - a[1], b[0] - a[0])
     assert math.degrees(angle) == pytest.approx(-14, abs=0.1)
@@ -225,11 +225,11 @@ def test_text():
 
 def test_dimensions_say_what_the_program_does():
     dimension = fine("dim-lin").objects[1]
-    assert dimension.kind == "linear dimension"
+    assert dimension.word == "linear dimension"
     assert dimension.shapes[0].text == "3.000"
     assert math.dist(*dimension.shapes[0].points[:2]) == pytest.approx(3, abs=1e-3)
-    assert fine("dim-radius").objects[1].kind == "radius"
-    assert fine("dim-diam").objects[1].kind == "diameter"
+    assert fine("dim-radius").objects[1].word == "radius"
+    assert fine("dim-diam").objects[1].word == "diameter"
 
 
 def test_colours_and_patterns():
@@ -340,14 +340,14 @@ def test_half_a_file_gives_its_first_objects():
 
 def test_changing_one_thing_keeps_the_rest():
     drawing = fine("mix")
-    before = [(item.kind, item.shapes, item.drawn) for item in drawing.objects]
+    before = [(item.word, item.shapes, item.drawn) for item in drawing.objects]
     records = [item.source for item in drawing.objects]
     drawing.objects[0].shapes[0].points[1] = (4, 10)
     drawing.objects.append(Object(900, "line", 1, shapes=[Line([(1, 1), (2, 1)], PEN)]))
     data, notes = clariscad.write(drawing)
     assert not notes
     found = clariscad.read(data)
-    assert [(item.kind, item.shapes, item.drawn) for item in found.objects[1:-1]] == before[1:]
+    assert [(item.word, item.shapes, item.drawn) for item in found.objects[1:-1]] == before[1:]
     kept = [item.source for item in found.objects[1:-1]]
     for old, new in zip(records[1:], kept, strict=True):
         pairs = zip(old, new, strict=True) if isinstance(old, list) else [(old, new)]

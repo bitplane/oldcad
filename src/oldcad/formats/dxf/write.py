@@ -153,7 +153,7 @@ def _with_measures(original):
         target = own.get(drawn[0].target) if len(drawn) == 1 and isinstance(drawn[0], Reference) else None
         if target and drawn[0].place == Place():
             # It has a symbol already.
-            pictures[target.id] = replace(target, kind="dimension")
+            pictures[target.id] = replace(target, word="dimension")
             symbol = target.id
         else:
             number += 1
@@ -236,7 +236,7 @@ class _Writer:
         used = {item.layer for item in new.everything()} | {next(iter(new.layers), None)}
         new.layers = {number: layer for number, layer in new.layers.items() if layer.name or number in used}
         self.layers = self.names({number: layer.name or f"LAYER{number}" for number, layer in new.layers.items()})
-        plain = {symbol.id: symbol.name.lstrip("*") or "SYMBOL" for symbol in new.symbols if symbol.kind != "dimension"}
+        plain = {symbol.id: symbol.name.lstrip("*") or "SYMBOL" for symbol in new.symbols if symbol.word != "dimension"}
         self.names_of = self.names(plain)
 
     def run(self):

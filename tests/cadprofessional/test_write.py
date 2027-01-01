@@ -92,7 +92,7 @@ def test_a_new_file_is_what_the_program_saved(name):
 def test_one_change_leaves_the_rest_alone():
     drawing = oldcad.read(MINE / "FERRY.CAD")
     before = drawing.source
-    place = next(n for n, item in enumerate(drawing.objects) if item.kind == "line")
+    place = next(n for n, item in enumerate(drawing.objects) if item.word == "line")
     old = drawing.objects[place]
     points = [(x + 1, y) for x, y in old.shapes[0].points]
     drawing.objects[place] = replace(old, shapes=[replace(old.shapes[0], points=points)], drawn=None)

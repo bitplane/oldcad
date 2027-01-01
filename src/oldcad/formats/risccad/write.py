@@ -339,7 +339,7 @@ class _Writer:
         shapes = _without_boxes(item.shapes)
         found = [record for shape, boxed in shapes for record in self.shape(shape, self.layer_for(shape, item), boxed)]
         found += [record for child in item.children for record in self.records(child, deep + 1)]
-        if len(found) < 2 and item.kind != "group" or not found or deep > DEEPEST:
+        if len(found) < 2 and item.word != "group" or not found or deep > DEEPEST:
             return found
         return [Record(raw.GROUP, found[0].layer, 0, _around(record.box for record in found), members=found)]
 

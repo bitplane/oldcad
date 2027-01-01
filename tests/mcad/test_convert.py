@@ -132,8 +132,8 @@ def test_pens_and_styles():
 
 def test_groups():
     (group,) = objects("GRPSTYLE")
-    assert (group.kind, [child.shapes[0].pen.dots for child in group.children]) == ("group", [(4, 4)] * 2)
-    assert [item.kind for item in objects("UNGROUP")] == ["line", "line"]
+    assert (group.word, [child.shapes[0].pen.dots for child in group.children]) == ("group", [(4, 4)] * 2)
+    assert [item.word for item in objects("UNGROUP")] == ["line", "line"]
     group, alone = objects("GRP13")
     assert [child.shapes[0].points[0] for child in group.children] == close([(200, 200), (200, 600)])
     assert alone.shapes[0].points[0] == near((600, 400), abs=0.001)
@@ -241,7 +241,7 @@ def test_what_the_program_does_with_odd_numbers():
     first, point, last = drawing.objects
     assert (first.shapes[0].pen.colour.number, first.shapes[0].pen.dots) == (4, ())
     assert point.shapes == [Marker("point", [(5, 5)])]  # which it doesn't show
-    assert last.kind == "line"
+    assert last.word == "line"
     assert [note.text for note in drawing.notes] == ["A line has a style that mCAD doesn't have"]
 
 

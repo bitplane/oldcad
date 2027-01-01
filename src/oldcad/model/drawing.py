@@ -55,7 +55,7 @@ class Object:
     """
 
     id: int
-    kind: str
+    word: str = ""  # what the program calls it, such as "filled pie" or "ditto"
     layer: int | None = None  # None is the layer of whatever it's in
     view: int | None = None
     shapes: list = field(default_factory=list)
@@ -73,6 +73,13 @@ class Object:
     relations: list = field(default_factory=list)
     trade: object = None  # what it is in a trade, such as `oldcad.model.buildings.Wall`
     source: object = field(default=None, repr=False)  # what the program's own reader gave
+
+    @property
+    def kind(self):
+        """What it is, in one of the words in `oldcad.model.kinds.KINDS`. It's empty if there's nothing in it."""
+        from oldcad.model import kinds
+
+        return kinds.of_object(self)
 
     @property
     def picture(self):
@@ -152,8 +159,8 @@ class Seen:
 
 @dataclass
 class Drawing:
-    program: str
-    objects: list  # in the order to draw them
+    program: str = ""
+    objects: list = field(default_factory=list)  # in the order to draw them
     unit: str = ""  # of every place and size that isn't on paper. It's empty if nobody knows
     paper: tuple = (255, 255, 255)  # its colour
     up: str = "z"  # which way is up in a model: "y" if the program starts with it seen from the front
@@ -167,11 +174,10 @@ class Drawing:
     layer_order: list = field(default_factory=list)  # the lowest first, if it wins over the order of the objects
     colour_order: list = field(default_factory=list)  # the same for the numbers of colours
     notes: list = field(default_factory=list)
-    format: str = field(
-        default="", compare=False
-    )  # the short name of the one that it was read from, such as "draftchoice"
+    format: str = field(default="", compare=False)  # the name of the one it was read from, such as "draftchoice"
     problem: str = ""  # why some of it is missing, if the file was damaged
     source: object = field(default=None, repr=False)
+    _last: tuple = field(default=(), init=False, repr=False, compare=False)
 
     @property
     def millimetres(self):
@@ -179,6 +185,62 @@ class Drawing:
         if self.sheet is None:
             return None
         return tuple(length * UNITS[self.sheet.unit] for length in self.sheet.size)
+
+    def _number(self):
+        """A number that no object has. They're only all looked at again if something else put objects in."""
+        there = len(self.objects), len(self.symbols)
+        last = self._last[1] if self._last[:1] == (there,) else max((item.id for item in self.everything()), default=0)
+        return last + 1
+
+    def _put(self, item, where):
+        where.append(item)
+        self._last = (len(self.objects), len(self.symbols)), item.id
+        return item
+
+    def layer(self, name="", colour=None, **more):
+        """A new layer, to give to `add`. The colour is its red, green and blue, or a `Colour`."""
+        colour = colour if isinstance(colour, Colour) else Colour(rgb=colour and tuple(colour))
+        number = max(self.layers, default=0) + 1
+        self.layers[number] = Layer(number, colour, name or str(number), **more)
+        return self.layers[number]
+
+    def add(self, *shapes, layer=None, inside=None, **more):
+        """Put an object with some shapes in the drawing, or `inside` another one, and return it.
+
+        Without any shapes it's a group to put others in. Anything else that an `Object` has can be given too.
+        """
+        number = layer.number if isinstance(layer, Layer) else layer
+        item = Object(self._number(), layer=number, shapes=list(shapes), **more)
+        return self._put(item, self.objects if inside is None else inside.children)
+
+    def symbol(self, name, *shapes, **more):
+        """A new symbol, which is only seen where a `copy` of it is."""
+        return self._put(Object(self._number(), name=name, shapes=list(shapes), **more), self.symbols)
+
+    def copy(self, symbol, position, scale=1, angle=0, **more):
+        """Put a copy of a symbol, or of any object, somewhere."""
+        scale = scale if isinstance(scale, tuple) else (scale, scale)
+        return self.add(Reference(symbol.name, Place.at(position, scale, angle), symbol.id), **more)
+
+    def find(self, *wanted, layer=None, hidden=False):
+        """The shapes that there are to see, each where it's seen and with its layer's number.
+
+        `wanted` is classes, such as `Text`, and `layer` is the name or number of one, or a `Layer`.
+        """
+        from oldcad.shared import extent
+
+        for found in self.walk(hidden):
+            on = self.layers.get(found.layer)
+            if layer is not None and layer not in (found.layer, on, on and on.name):
+                continue
+            if not wanted or isinstance(found.shape, wanted):
+                yield extent.settled(found)
+
+    def extent(self):
+        """The lowest and the highest corner of what there is to see, or None if there isn't anything."""
+        from oldcad.shared import extent
+
+        return extent.corners(self)
 
     def note(self, text, error=0, count=1):
         """Write down something that's not as it was. The same thing again is only counted."""

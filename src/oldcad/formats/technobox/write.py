@@ -89,7 +89,7 @@ def _plain(item):
                 drawn += [Line(edge, pen, closed=True, layer=shape.layer) for edge in edges]
                 continue
         drawn.append(shape)
-    return replace(item, shapes=drawn, drawn=None, children=children, kind="dimension " + _measure(item))
+    return replace(item, shapes=drawn, drawn=None, children=children, word="dimension " + _measure(item))
 
 
 def _measure(item):
@@ -348,7 +348,7 @@ class _Writer:
         """The group that the program would have made for an object, or None if its parts are loose."""
         original = self.known.get(item.id)
         shapes = original.shapes if original else []
-        if original and original.kind == "dimension" or any(isinstance(shape, Dimension) for shape in shapes):
+        if original and original.word == "dimension" or any(isinstance(shape, Dimension) for shape in shapes):
             measured = next((shape.kind for shape in shapes if isinstance(shape, Dimension)), "")
             if original.source and isinstance(original.source, Record) and original.source.kind == raw.DIMENSION:
                 return _Group(raw.DIMENSION, original.source.look)
@@ -356,11 +356,11 @@ class _Writer:
         copies = [shape for shape in shapes if isinstance(shape, Reference)]
         if copies:
             return _Group(raw.SYMBOL, name=self.name(copies[0].name))
-        if original and (original.kind == CURVE or len(shapes) == 1 and isinstance(shapes[0], curves.CURVES)):
+        if original and (original.word == CURVE or len(shapes) == 1 and isinstance(shapes[0], curves.CURVES)):
             one = len(item.shapes) == 1 and isinstance(item.shapes[0], Line)
             return _Group(raw.SYMBOL, name=tables.CURVE, info=tables.SPLINE) if one else None
         filled = shapes and all(isinstance(shape, (Area, Hatch, Lines)) for shape in shapes)
-        if filled or original and original.kind == "hatching":
+        if filled or original and original.word == "hatching":
             return _Group(raw.HATCH)
         name = item.name or original.name if original else item.name
         if item.children or name or len(item.shapes) > 1:

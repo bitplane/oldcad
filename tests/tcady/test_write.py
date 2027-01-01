@@ -56,7 +56,7 @@ def test_what_has_not_changed_is_the_same(path):
 def test_drawing_it_again_gives_the_same_pixels(name):
     drawing = oldcad.read(DATA / name)
     for item in drawing.objects:
-        item.kind = "changed"
+        item.word = "changed"
     assert tcady.write(drawing) == ((DATA / name).read_bytes(), [])
 
 

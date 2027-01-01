@@ -238,7 +238,7 @@ class _Writer:
             for piece in self.cut_up(corners):
                 wall = _wall(piece)
                 if wall:
-                    kind = raw.FLAT if item.id in self.taken and item.kind == SOLID else raw.WALL
+                    kind = raw.FLAT if item.id in self.taken and item.word == SOLID else raw.WALL
                     found.append(raw.Element(wall, kind, shade, number))
                 else:
                     found.append(raw.Element(piece if len(piece) < 5 else _closed(piece), raw.FLAT, shade, number))

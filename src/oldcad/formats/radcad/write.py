@@ -99,7 +99,7 @@ def _with_others(original):
     objects, pairs = [], {}
     for item in original.objects:
         last = objects[-1] if objects else None
-        if item.kind == OTHER and not item.visible and last and last.visible and last.id not in pairs.values():
+        if item.word == OTHER and not item.visible and last and last.visible and last.id not in pairs.values():
             pairs[last.id] = item.id
             item = replace(item, visible=True)
         objects.append(item)

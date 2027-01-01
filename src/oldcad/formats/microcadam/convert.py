@@ -368,7 +368,7 @@ class _Converter:
         kind = DIMENSIONS.get(element.sort, "")
         texts = [shape for item in items for shape in item.shapes if isinstance(shape, Text)]
         arcs = [shape for item in items for shape in item.shapes if isinstance(shape, Arc)]
-        lines = {item.source.sort: item.source for item in items if item.kind == "line"}
+        lines = {item.source.sort: item.source for item in items if item.word == "line"}
         # The lines that go out to it start at the points that it measures.
         points = [line_ends(lines[sort])[0] for sort in (2, 3) if sort in lines]
         if len(points) < 2:

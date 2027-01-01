@@ -89,7 +89,7 @@ def same_numbers(item, kind, numbers, look, near):
     if not item.shapes and look.get("PenPat") == "0" and look.get("FillPat", "0") == "0" or not numbers:
         return
     shape = item.shapes[-1] if item.shapes else None
-    if isinstance(shape, Mesh) and item.kind not in ("mesh", "multiple extrusion"):
+    if isinstance(shape, Mesh) and item.word not in ("mesh", "multiple extrusion"):
         return  # which is something turned that also rises
     if kind == "Line":
         points = edge(shape)
@@ -186,7 +186,7 @@ def same_look(item, look, drawing):
         assert drawing.rgb(pen.colour) == colours["PenBack" if pattern == 1 else "PenFore"]
         assert pen.dots == (tables.STYLES[-pattern] if pattern < 0 else ())
         assert pen.width == (0 if weight <= 14 else pytest.approx(weight * 0.0254))
-    if item.kind == "line" or "FillPat" not in look or isinstance(shape, (Mesh, Table)):
+    if item.word == "line" or "FillPat" not in look or isinstance(shape, (Mesh, Table)):
         return
     fill, number = getattr(item.shapes[0], "fill", None), int(look["FillPat"])
     assert (fill is None) == (number == 0 or not_filled(item, drawing.source))
@@ -199,11 +199,11 @@ def same_look(item, look, drawing):
 @pytest.mark.parametrize("name", NAMES)
 def test_reads_what_the_program_exports(name):
     drawing = oldcad.read(DATA / f"{name}.bin")
-    found = [item for item in objects([*drawing.symbols, *drawing.objects]) if item.kind != "picture"]
+    found = [item for item in objects([*drawing.symbols, *drawing.objects]) if item.word != "picture"]
     left = [step for step in steps(DATA / f"{name}-export.txt") if step[0] != "BeginFolder"]
     for item in found:
         kind, numbers, look = left.pop(0)
-        assert item.kind == KINDS.get(kind, item.kind if kind == "Arc" else None)
+        assert item.word == KINDS.get(kind, item.word if kind == "Arc" else None)
         near = 2 * drawing.source.per_inch / 1024 if drawing.unit != "in" else 1 / 1000
         same_numbers(item, kind, numbers, look, near)
         if item.shapes and kind in INSIDE:

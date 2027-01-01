@@ -58,7 +58,7 @@ def test_a_text_has_the_same_network(path):
     one, other = (epanet.read(path.with_suffix(ending).read_bytes()) for ending in (".net", ".inp"))
     assert not other.problem
     assert other.unit == one.unit
-    assert [(item.kind, item.name) for item in one.objects] == [(item.kind, item.name) for item in other.objects]
+    assert [(item.word, item.name) for item in one.objects] == [(item.word, item.name) for item in other.objects]
     one, other = one.source.network, other.source.network
     for mine, its in zip(one.nodes, other.nodes, strict=True):
         assert (its.x, its.y) == near((mine.x, mine.y), abs=0.00501)
@@ -83,7 +83,7 @@ def test_a_map_has_the_same_places(path):
     assert found.keys() == places.keys()
     for name, place in found.items():
         assert place == near(places[name], abs=0.00501)
-    assert {item.kind for item in other.objects} <= {"node", "link", "label"}
+    assert {item.word for item in other.objects} <= {"node", "link", "label"}
 
 
 def vertices(drawing, layer):
@@ -98,20 +98,20 @@ def test_the_programs_dxf(path):
     mine, its = epanet.read(path.read_bytes()), oldcad.read(path.with_suffix(".dxf"))
     size = max(map(abs, mine.source.network.size))
     close = {"rel": 1e-6, "abs": size * 1e-6}
-    lines = [item.shapes[0] for item in mine.objects if item.kind in network.LINKS and item.shapes]
+    lines = [item.shapes[0] for item in mine.objects if item.word in network.LINKS and item.shapes]
     theirs = vertices(its, "links")
     assert len(lines) == len(theirs)
     for line, other in zip(lines, theirs, strict=True):
         points = other.points if isinstance(other, Line) else other.lines[0]
         for point, place in zip(line.points, points, strict=True):
             assert place[:2] == near(point, **close)
-    nodes = [item.shapes[0].boundaries[0] for item in mine.objects if item.kind == "junction" and item.shapes]
+    nodes = [item.shapes[0].boundaries[0] for item in mine.objects if item.word == "junction" and item.shapes]
     circles = vertices(its, "junctions")
     assert len(nodes) == len(circles)
     for edge, circle in zip(nodes, circles, strict=True):
         circle = circle.boundaries[0] if isinstance(circle, Area) else circle
         assert (*circle.centre[:2], circle.radius) == near((*edge.centre, edge.radius), **close)
-    labels = [item.shapes[0] for item in mine.objects if item.kind == "label"]
+    labels = [item.shapes[0] for item in mine.objects if item.word == "label"]
     for label, other in zip(labels, vertices(its, "labels"), strict=True):
         assert other.text[:20].encode("cp1252", "replace")[:5] == label.text[:20].encode("cp1252", "replace")[:5]
         assert other.position[:2] == near(label.position, abs=label.height / 8)
@@ -122,7 +122,7 @@ def test_the_signs_of_a_tank_and_a_reservoir():
     mine, its = read("demo.net", MINE), read("demo-junctions-open.dxf", MINE)
     found = [point[:2] for shape in vertices(its, "tanks") for point in corners(shape)]
     for kind in ("reservoir", "tank"):
-        (item,) = (item for item in mine.objects if item.kind == kind)
+        (item,) = (item for item in mine.objects if item.word == kind)
         for point in (point for shape in item.shapes for point in corners(shape)):
             assert min(math.dist(point, other) for other in found) < 0.01
 
@@ -133,9 +133,9 @@ def corners(shape):
 
 def test_demo():
     drawing = read("demo.net", MINE)
-    kinds = [item.kind for item in drawing.objects]
+    kinds = [item.word for item in drawing.objects]
     assert kinds == ["pipe"] * 5 + ["pump", "valve"] + ["junction"] * 5 + ["reservoir", "tank", "label"]
-    (valve,) = (item for item in drawing.objects if item.kind == "valve")
+    (valve,) = (item for item in drawing.objects if item.word == "valve")
     assert values(valve) == {
         "diameter": 12,
         "type": "PRV",
@@ -145,7 +145,7 @@ def test_demo():
         "from": "3",
         "to": "5",
     }
-    (tank,) = (item for item in drawing.objects if item.kind == "tank")
+    (tank,) = (item for item in drawing.objects if item.word == "tank")
     assert values(tank) | {"elevation": 830, "initial level": 10, "maximum level": 20, "diameter": 50} == values(tank)
     (label,) = drawing.objects[-1].shapes
     assert (label.text, label.position[0]) == ("Demo network", near(272.59, abs=0.01))
@@ -221,7 +221,7 @@ def test_units():
 
 def test_what_is_not_on_the_map():
     drawing = read("coords-none.net")
-    assert [bool(item.shapes) for item in drawing.objects if item.kind == "junction"] == [True, False]
+    assert [bool(item.shapes) for item in drawing.objects if item.word == "junction"] == [True, False]
     assert len(drawing.notes) == 2
 
 

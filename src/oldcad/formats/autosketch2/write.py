@@ -283,7 +283,7 @@ class _Writer:
         # The lines round an area go over it. The program saves them in this order too.
         found.sort(key=lambda record: record.kind != raw.FILL)
         found += [record for child in item.children for record in self.object(child, True)]
-        if len(found) < 2 and not (item.kind == "group" and found):
+        if len(found) < 2 and not (item.word == "group" and found):
             return [_marked(record, inside) for record in found]
         groups = [found[start : start + MOST_IN_GROUP] for start in range(0, len(found), MOST_IN_GROUP)]
         return [_group(group, inside) for group in groups]

@@ -268,7 +268,7 @@ def test_something_that_moves():
     """An object that's followed by its other position. The program went to and fro between them."""
     flag = Line([(60, 30), (100, 100), (78, 20)], INK, True)
     drawing = made(FRAME, Line([(90, 20), (100, 100), (110, 20)], INK, True), flag)
-    drawing.objects[2] = replace(drawing.objects[2], kind="other position", visible=False)
+    drawing.objects[2] = replace(drawing.objects[2], word="other position", visible=False)
     data, notes = radcad.write(drawing)
     _, record = Document.parse(data).records
     assert places(record.other)[:3] == [near(point) for point in flag.points]

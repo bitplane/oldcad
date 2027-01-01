@@ -302,7 +302,7 @@ class _Writer:
             return []
         number = self.class_of(about) if about else 0
         records = [_in_class(record, number) for record in records] + inner
-        name = about.name if about and about.kind != "symbol" else ""
+        name = about.name if about and about.word != "symbol" else ""
         if len(records) > 1:
             records = [_in_class(maker.group(records), number)]
         return [_named(records[0], self.name_of(name)) if name or not inner else records[0]]

@@ -64,7 +64,7 @@ def test_a_wheel_is_what_the_program_exports():
     drawing = sample("millwheel")
     wheel, rendering = drawing.objects
     assert drawing.layers[1].scale == 24
-    assert (rendering.kind, rendering.visible) == ("rendering", False)
+    assert (rendering.word, rendering.visible) == ("rendering", False)
     assert wheel.recipe[0].values == {"depth": 24}
     theirs = exported("millwheel")
     assert len(wheel.children) == len(theirs)

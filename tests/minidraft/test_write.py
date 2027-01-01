@@ -90,7 +90,7 @@ def test_a_new_file_has_the_same_records(name):
 def test_one_change_leaves_the_rest_alone():
     drawing = oldcad.read(MINE / "smokehouse.dbd")
     before = drawing.source
-    place = next(n for n, item in enumerate(drawing.objects) if item.kind == "polyline")
+    place = next(n for n, item in enumerate(drawing.objects) if item.word == "polyline")
     old = drawing.objects[place]
     points = [(x + 10, y) for x, y in old.shapes[0].points]
     drawing.objects[place] = replace(old, shapes=[replace(old.shapes[0], points=points)], drawn=None)

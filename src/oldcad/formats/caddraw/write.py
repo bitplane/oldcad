@@ -274,7 +274,7 @@ class _Writer:
                 self.notes["A dimension became lines and text"] = True
                 shapes = item.picture if drawn else [part for shape in shapes for part in self.lines_of(shape, item)]
             drawn = None
-        elif drawn and self.original.program == PROGRAM and item.kind == KINDS[raw.ZIGZAG]:
+        elif drawn and self.original.program == PROGRAM and item.word == KINDS[raw.ZIGZAG]:
             shapes, drawn = drawn, None
         elif drawn is not None and any(isinstance(shape, (Line, Arc)) and any(shape.ends) for shape in shapes):
             shapes, drawn = drawn, None  # which has the arrows as the program drew them

@@ -80,7 +80,7 @@ def test_the_same_as_its_listing(path):
             assert shape.points[0] == near((x, y))
             assert corners == near([abs(wide), abs(high), abs(wide)])
         elif kind == "EL" and int(facts["PG"]):
-            assert item.kind == "polygon" and len(shape.points) == int(facts["SD"])
+            assert item.word == "polygon" and len(shape.points) == int(facts["SD"])
             assert math.dist(shape.points[0], (x, y)) == near(numbers(facts["AX"])[0])
         elif kind == "EL":
             assert shape.centre == near((x, y))

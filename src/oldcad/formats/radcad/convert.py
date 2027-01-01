@@ -32,7 +32,7 @@ def convert(document):
             item = drawing.Object(len(new.objects) + 1, KINDS[state.kind], LAYER, source=state)
             item.shapes, item.drawn = shapes(state, document.down)
             if state is not record:
-                item.kind, item.visible = OTHER, False
+                item.word, item.visible = OTHER, False
             new.objects.append(item)
     if any(point[2] for item in new.objects for point in item.source.points):
         # It's always seen from the front. Which way is the near one can't be told, as nothing is ever hidden.

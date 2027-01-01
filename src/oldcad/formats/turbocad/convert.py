@@ -288,7 +288,7 @@ class _Converter:
         try:
             children = item.children
             if kind in (raw.GROUP, raw.BLOCK) or (kind == raw.PATH and self.is_group(item, children)):
-                new.kind, new.name = "group", note
+                new.word, new.name = "group", note
                 new.children = self.objects(children, True)
                 return new
             makers = {
@@ -302,7 +302,7 @@ class _Converter:
                 self.new.note("Some objects are left out, as they're of kinds that oldcad doesn't know")
                 return None
             makers[kind](item, new)
-            if kind != raw.LETTERS and new.kind not in tables.DIMENSIONS.values() and note:
+            if kind != raw.LETTERS and new.word not in tables.DIMENSIONS.values() and note:
                 new.attributes["note"] = drawing.Attribute(note)
         except (FormatError, OverflowError) as error:
             if not self.tolerant:
@@ -321,15 +321,15 @@ class _Converter:
         data = next((child.own(raw.DATA) for child in item.children if child.kind == raw.TOOL_DATA), None)
         values = raw.tool_values(data) if isinstance(data, bytes) else {}
         if tool in tables.DIMENSIONS:
-            new.kind = tables.DIMENSIONS[tool]
-            points, roles = measured(new.kind, item.points)
+            new.word = tables.DIMENSIONS[tool]
+            points, roles = measured(new.word, item.points)
             text = words(item.get(raw.TEXT, b""))
             pen = self.pen(item) or Pen()
-            new.shapes = [Dimension(new.kind, points, text=text, pen=pen, style=values, roles=roles)]
+            new.shapes = [Dimension(new.word, points, text=text, pen=pen, style=values, roles=roles)]
             new.drawn = self.finished(finished)
             return
         if tool == tables.CURVE:
-            new.kind = "curve"
+            new.word = "curve"
             new.shapes = self.curve(item, values)
             if new.shapes:
                 new.drawn = self.finished(finished) if finished else None
@@ -339,24 +339,24 @@ class _Converter:
         elif tool == tables.SPOT:
             kind = values.get(tables.SPOT_KIND, 0)
             name = tables.SPOTS[kind] if 0 <= kind < len(tables.SPOTS) else tables.SPOTS[0]
-            new.kind = "point"
+            new.word = "point"
             new.shapes = [Marker(name, [flat(place) for _, place in item.points[:1]])]
             new.drawn = self.finished(finished)
             return
         elif tool == tables.DOUBLE and finished:
-            new.kind = "double line"
+            new.word = "double line"
             new.shapes = self.finished(finished) or self.double(item, values.get(tables.DISTANCE, 0))
             return
         points = item.points
-        new.kind = "line" if len(points) == 2 else "polygon" if item.get(raw.CLOSED, 0) & SHUT else "polyline"
+        new.word = "line" if len(points) == 2 else "polygon" if item.get(raw.CLOSED, 0) & SHUT else "polyline"
         if self.layer_name(item) == tables.GUIDES and len(points) == 2:
-            new.kind = "guide line"
+            new.word = "guide line"
             new.shapes = [Marker("guide line", [flat(place) for _, place in points])]
             new.drawn, new.worked_out = self.guide([flat(place) for _, place in points], self.pen(item)), True
             return
         if not points and finished:
             # Something that a tool of a later version made.
-            new.kind, new.shapes = "other", self.finished(finished)
+            new.word, new.shapes = "other", self.finished(finished)
             return
         edges = self.runs(item)
         if finished and not item.get(raw.TOOL):
@@ -563,9 +563,9 @@ class _Converter:
 
     def circle_object(self, item, new):
         edge = self.conic(item)
-        new.kind = "circle" if isinstance(edge, Arc) else "ellipse"
+        new.word = "circle" if isinstance(edge, Arc) else "ellipse"
         if isinstance(edge, (Arc, Ellipse)) and abs(edge.end - edge.start) < math.tau - SMALL:
-            new.kind = "arc" if isinstance(edge, Arc) else "elliptical arc"
+            new.word = "arc" if isinstance(edge, Arc) else "elliptical arc"
         self.fill(item, new, [edge], [])
         self.invisible(item, new)
 
@@ -637,7 +637,7 @@ class _Converter:
     # Texts, blocks and windows
 
     def text_object(self, item, new):
-        new.kind = "text"
+        new.word = "text"
         text = item.get(raw.LONG_TEXT) or item.get(raw.TEXT, b"")
         text = words(text).replace("\r\n", "\n").replace("\r", "\n")
         points = [flat(place) for _, place in item.points]
@@ -700,7 +700,7 @@ class _Converter:
                 new.drawn = self.finished(letters)
 
     def insert_object(self, item, new):
-        new.kind = "block"
+        new.word = "block"
         name = item.own(raw.DATA)
         name = name[0] if isinstance(name, tuple) else name
         points = [(*flat(place), 0)[:3] for _, place in item.points]
@@ -720,7 +720,7 @@ class _Converter:
         new.shapes = [Reference(words(name), place, target, self.colour(item))]
 
     def window_object(self, item, new):
-        new.kind = "window"
+        new.word = "view window"
         points = [flat(place)[:2] for _, place in item.points]
         if len(points) < 4:
             raise FormatError("A window has too few points")

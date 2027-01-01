@@ -35,7 +35,7 @@ def look(item):
 
 # The ones without markers, which would become loose lines and arcs.
 PLAIN = [
-    path for path in sorted(FINE.parent.rglob("*.DWG")) if all(i.kind != "marker" for i in oldcad.read(path).objects)
+    path for path in sorted(FINE.parent.rglob("*.DWG")) if all(i.word != "marker" for i in oldcad.read(path).objects)
 ]
 
 

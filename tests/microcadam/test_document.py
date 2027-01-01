@@ -82,7 +82,7 @@ def test_most_of_a_cut_off_file_can_be_read():
     with pytest.raises(FormatError):
         microcadam.read(data[: len(data) * 3 // 4])
     drawing = microcadam.read(data[: len(data) * 3 // 4], tolerant=True)
-    assert len([item for item in drawing.objects if item.kind == "line"]) > 50
+    assert len([item for item in drawing.objects if item.word == "line"]) > 50
     assert drawing.source.problem
     drawing.objects.pop()
     with pytest.raises(FormatError, match="damaged"):
@@ -101,7 +101,7 @@ def test_group_lists_what_is_added(tmp_path):
     # Another one of the same name goes in its place.
     assert group.add(tmp_path, line, "wheel,2") == second
     assert len(group.names(tmp_path)) == 3
-    assert oldcad.read(second).objects[-1].kind == "line"
+    assert oldcad.read(second).objects[-1].word == "line"
 
 
 def test_group_that_the_program_made_can_have_more(tmp_path):

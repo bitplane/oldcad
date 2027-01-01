@@ -79,22 +79,22 @@ def test_window():
     """It's in inches from its middle."""
     found = oldcad.read(DATA / "WINDOW.DIN")
     assert found.unit == "in" and found.views[1].scale == 5
-    circles = [item.shapes[0] for item in found.objects if item.kind == "arc"]
+    circles = [item.shapes[0] for item in found.objects if item.word == "arc"]
     rings = [shape for shape in circles if isinstance(shape, Arc)]
     assert sorted(ring.radius for ring in rings) == near([8.3, 36]) and len(circles) == 11
-    curves = [item for item in found.objects if item.kind == "curve"]
+    curves = [item for item in found.objects if item.word == "curve"]
     assert len(curves) == 41
     corners = curves[0].shapes[0].boundaries[0].points[::3]
     wanted = [(0, 19), (4.4, 17), (7, 21.5), (4.6, 27), (0, 30), (-4.6, 27), (-7, 21.5), (-4.4, 17), (0, 19)]
     assert corners == [near(point, abs=2e-3) for point in wanted]
     assert found.layers[2].name == "SIZES"
-    assert sorted(item.shapes[0].text for item in found.objects if item.kind == "dimension") == ["13", "14", "72"]
+    assert sorted(item.shapes[0].text for item in found.objects if item.word == "dimension") == ["13", "14", "72"]
 
 
 def test_symbols():
     found = oldcad.read(DATA / "PLACED.DIN")
     (part,) = found.symbols
-    assert [child.kind for child in part.children] == ["line"] * 4 + ["arc"]
+    assert [child.word for child in part.children] == ["line"] * 4 + ["arc"]
     copies = [item.shapes[0] for item in found.objects]
     assert all(isinstance(copy, Reference) and copy.target == part.id for copy in copies)
     places = {copy.place.origin[:2]: copy.place for copy in copies}
@@ -114,7 +114,7 @@ def test_hatching():
 
 
 def test_chains():
-    chains = [item for item in objects("CHAIN") if item.kind == "chain"]
+    chains = [item for item in objects("CHAIN") if item.word == "chain"]
     assert chains and all(isinstance(item.shapes[0], Outline) for item in chains)
     assert any(item.shapes[0].closed for item in chains) and not all(item.shapes[0].closed for item in chains)
 
@@ -130,7 +130,7 @@ def test_boxes(name):
     """The program keeps a box for each text and dimension, which only has part of a few of them."""
     for item in objects(name):
         element = item.source[0]
-        if item.kind not in ("dimension", "text") or element.kind == 15 or element.text in ("45°", "Under_"):
+        if item.word not in ("dimension", "text") or element.kind == 15 or element.text in ("45°", "Under_"):
             continue
         points = []
         for shape in item.picture:

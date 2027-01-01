@@ -60,7 +60,7 @@ def test_the_program_kept_it(name):
 def test_changed_plan():
     """Tracks that haven't changed stay tracks, and know what they're joined to by its new number."""
     drawing = read("OVERPASS.RAL")
-    tracks = [item for item in drawing.objects if item.kind == "track"]
+    tracks = [item for item in drawing.objects if item.word == "track"]
     before = [[connector.element for connector in track.source.connectors] for track in tracks]
     gone = tracks[3]
     drawing.objects.remove(gone)
@@ -69,7 +69,7 @@ def test_changed_plan():
     data, notes = winrail.write(drawing)
     assert not notes
     again = winrail.read(data)
-    after = [item for item in again.objects if item.kind == "track"]
+    after = [item for item in again.objects if item.word == "track"]
     assert len(after) == len(before) - 1
     assert after[0].layer == 1 and after[1].layer == 0
     joints = [[connector.element for connector in track.source.connectors] for track in after]
@@ -146,7 +146,7 @@ def test_dimensions():
     drawing.objects.append(model.Object(9, "line", 0, shapes=[Line([(0, 0), (9, 0)], INK)]))
     drawing.objects[0].shapes[0].pen = Pen(colour=RED)
     data, _ = winrail.write(drawing)
-    [item] = [item for item in winrail.read(data).objects if item.kind == "dimension"]
+    [item] = [item for item in winrail.read(data).objects if item.word == "dimension"]
     assert isinstance(item.shapes[0], Dimension) and item.drawn[1].text == "401.0 mm"
 
 

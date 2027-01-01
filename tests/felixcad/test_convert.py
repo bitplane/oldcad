@@ -62,7 +62,7 @@ def test_agrees_with_the_listing(name):
     entities = listing(name)
     assert len(drawing.objects) == len(entities)
     for item, codes in zip(drawing.objects, entities, strict=True):
-        assert item.kind in ("hatch", KINDS.get(codes[0], codes[0].lower()))
+        assert item.word in ("hatch", KINDS.get(codes[0], codes[0].lower()))
         assert drawing.layers[item.layer].name == codes[8]
         colour = getattr(item.shapes[0], "pen", None) or getattr(item.shapes[0], "colour", None)
         colour = getattr(colour, "colour", colour)
@@ -170,7 +170,7 @@ def test_dimensions_hatches_and_groups():
     assert isinstance(dimension.shapes[0], Dimension)
     assert dimension.shapes[0].points[:2] == [(2, 3), (7, 3)]
     drawing = sample("hatch-hole")
-    hatch = next(item for item in drawing.objects if item.kind == "hatch")
+    hatch = next(item for item in drawing.objects if item.word == "hatch")
     assert hatch.recipe[0].values["pattern"] == "ANSI31"
     assert {item.id for item in drawing.objects} > set(hatch.recipe[0].objects)
     (group,) = sample("group").groups

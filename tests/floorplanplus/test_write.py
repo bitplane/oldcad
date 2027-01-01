@@ -111,10 +111,10 @@ def test_layers_go_on_the_level_that_shows():
 def test_changes_keep_the_other_records():
     drawing, before = read("everything"), original("everything").levels[0]
     wall = next(item for item in drawing.objects if item.trade and item.trade.openings)
-    hung = [item for item in drawing.objects if item.kind in ("door", "window")]
+    hung = [item for item in drawing.objects if item.word in ("door", "window")]
     for item in (wall, *hung):
         item.place = Place((12, -6, 0))
-    line = next(item for item in drawing.objects if item.kind == "shape")
+    line = next(item for item in drawing.objects if item.word == "shape")
     drawing.objects.remove(line)
     after, _ = written(drawing)
     assert after.settings == original("everything").settings
@@ -132,12 +132,12 @@ def test_changes_keep_the_other_records():
 
 
 def convert_kinds(document):
-    return [item.kind for item in oldcad.read(document.to_bytes()).objects]
+    return [item.word for item in oldcad.read(document.to_bytes()).objects]
 
 
 def test_a_door_without_its_wall_is_only_shapes():
     drawing = read("wall-door")
-    drawing.objects = [item for item in drawing.objects if item.kind == "door"]
+    drawing.objects = [item for item in drawing.objects if item.word == "door"]
     after = records(drawing)
     assert after and all(record.kind == raw.SHAPE for record in after)
     drawing = read("wall-door")
@@ -246,9 +246,9 @@ def test_the_same_changes_make_the_same_file():
     """This is how the file was made that the program opened."""
     drawing = read("everything")
     for item in drawing.objects:
-        if item.kind in ("wall", "door", "window"):
+        if item.word in ("wall", "door", "window"):
             item.place = Place((24, 12, 0))
-    drawing.objects = [item for item in drawing.objects if item.kind != "text"]
+    drawing.objects = [item for item in drawing.objects if item.word != "text"]
     drawing.objects += [
         model.Object(500, "", 1, shapes=[Line([(-60, -60), (400, -60)], Pen(colour=RED))]),
         model.Object(501, "", 1, shapes=[Text((0, -50), "CHANGED", "Arial", 12, 10)]),

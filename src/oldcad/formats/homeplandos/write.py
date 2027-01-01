@@ -170,7 +170,7 @@ def _moved(record, across, down):
 
 def _is_figure(symbol, metric):
     """Whether a symbol is still one that the program has."""
-    known = isinstance(symbol.source, int) and symbol.kind == "figure" and 0 <= symbol.source < len(figures.NAMES)
+    known = isinstance(symbol.source, int) and symbol.word == "figure" and 0 <= symbol.source < len(figures.NAMES)
     return known and symbol == symbol_of(symbol.source, symbol.id, metric)
 
 

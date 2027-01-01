@@ -169,9 +169,9 @@ def test_a_filled_area_is_its_edge():
 
 def test_changes_keep_the_other_records():
     drawing, before = read("ALL"), Document.parse((FINE / "ALL.PL1").read_bytes())
-    sofa = next(item for item in drawing.objects if item.kind == "furniture")
+    sofa = next(item for item in drawing.objects if item.word == "furniture")
     sofa.place = Place((12, -6, 0))
-    light = next(item for item in drawing.objects if item.kind == "text" and item.layer == 14)
+    light = next(item for item in drawing.objects if item.word == "text" and item.layer == 14)
     drawing.objects.remove(light)
     after, notes = written(drawing)
     assert notes == []
@@ -257,9 +257,9 @@ def test_what_the_program_saved_from_ours(name):
     """It keeps everything, in an order of its own, and only adds the rooms that it finds."""
     ours, theirs = (oldcad.read(WRITTEN / f"{name}{more}.PL1") for more in ("", "-saved"))
     found = [
-        [item for item in drawing.objects if item.kind != "room" and item.layer != 13] for drawing in (ours, theirs)
+        [item for item in drawing.objects if item.word != "room" and item.layer != 13] for drawing in (ours, theirs)
     ]
-    assert sorted(item.kind for item in found[0]) == sorted(item.kind for item in found[1])
+    assert sorted(item.word for item in found[0]) == sorted(item.word for item in found[1])
     assert colours(ours) <= colours(theirs)
     places = [[item.trade.start + item.trade.end for item in kinds if item.trade] for kinds in found]
     assert places[0] == places[1]

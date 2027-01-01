@@ -57,7 +57,7 @@ def test_every_file(path):
     assert (drawing.program, drawing.problem, drawing.notes) == ("Home Plan", "", [])
     assert homeplandos.write(drawing) == (data, [])
     assert oldcad.identify(data) == [oldcad.FORMATS["homeplandos"]]
-    assert not any(item.kind == "unknown" for item in drawing.objects)
+    assert not any(item.word == "unknown" for item in drawing.objects)
 
 
 def test_the_two_programs_refuse_each_other():
@@ -167,7 +167,7 @@ def test_dimensions():
     numbers = {"dim": "8'", "dimrev": "8'", "dimodd": "7' 5\"", "dimvert": "6'", "metrdim": "1600"}
     for name, number in numbers.items():
         assert (type(only(name)), words(read(name))) == (Dimension, [number])
-    scow = [text for item in read("scow").objects if item.kind == "dimension" for text in item.drawn[1:]]
+    scow = [text for item in read("scow").objects if item.word == "dimension" for text in item.drawn[1:]]
     assert [text.text for text in scow] == ["39'", "27'", "2'", '6"', "2'", '6"']
 
 

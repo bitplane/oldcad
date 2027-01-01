@@ -34,7 +34,7 @@ def convert(document):
         symbols.append(drawing.Object(next(numbers), "symbol", name=symbol.name, children=parts, source=symbol))
     objects = [maker.object(next(numbers), record) for record in document.objects]
     if document.frame:
-        objects[0].kind = FRAME
+        objects[0].word = FRAME
     for item in maker.uses:
         use = item.shapes[0]
         target = symbols[use.target - 1] if 1 <= use.target <= len(symbols) else None
@@ -56,7 +56,7 @@ def convert(document):
         source=document,
     )
     for item in new.everything():
-        if item.kind == UNKNOWN:
+        if item.word == UNKNOWN:
             new.note("There's an object of a kind that oldcad doesn't know")
     return new
 

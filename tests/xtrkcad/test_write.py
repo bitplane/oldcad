@@ -93,7 +93,7 @@ def test_the_program_kept_it(name):
     assert ours.source.mask == theirs.source.mask
     assert len(ours.objects) == len(theirs.objects)
     for one, other in zip(ours.objects, theirs.objects, strict=True):
-        assert (one.kind, one.layer, one.name) == (other.kind, other.layer, other.name)
+        assert (one.word, one.layer, one.name) == (other.word, other.layer, other.name)
         for shape, kept in zip(one.picture, other.picture, strict=True):
             if name == "overpass" and not isinstance(shape, Text):
                 # It changes a colour to the nearest one that it has.
@@ -145,7 +145,7 @@ def test_changed_plan():
     data, notes = xtrkcad.write(drawing)
     assert not notes
     found = {item.id: item for item in xtrkcad.read(data).objects}
-    assert gone.id not in {item for item in found if found[item].kind != "line"}
+    assert gone.id not in {item for item in found if found[item].word != "line"}
     assert found[1].layer == 1 and found[1].source.parts == before[1].parts
     assert found[6].source.lines == before[6].lines
     ends = [part.kind for part in found[3].source.parts[:3]]
@@ -158,7 +158,7 @@ def test_changed_track_is_lines():
     drawing.objects[0].shapes[0].points[0] = (1, 1)
     data, notes = xtrkcad.write(drawing)
     assert "A track that was changed is only lines now" in [note.text for note in notes]
-    (track,) = (item for item in xtrkcad.read(data).objects if item.kind == "track")
+    (track,) = (item for item in xtrkcad.read(data).objects if item.word == "track")
     assert track.source.of(raw.JOINED) == []
 
 

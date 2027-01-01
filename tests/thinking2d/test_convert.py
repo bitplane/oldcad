@@ -167,7 +167,7 @@ def test_a_cross_in_the_middle():
 
 def test_the_joint():
     drawing = read("knuckle-joint")
-    kinds = [item.kind for item in drawing.objects]
+    kinds = [item.word for item in drawing.objects]
     assert [kinds.count(kind) for kind in ("line", "arc", "rectangle", "ellipse")] == [32, 21, 1, 2]
 
 

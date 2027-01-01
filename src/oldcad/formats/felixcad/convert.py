@@ -193,7 +193,7 @@ class _Maker:
             hatch = _hatch_of(item.source)
             if not hatch:
                 continue
-            item.kind = "hatch"
+            item.word = "hatch"
             outlines = [self.handles[handle] for handle in hatch.pop("outlines") if handle in self.handles]
             item.recipe = [drawing.Step("hatch", outlines, hatch)]
 
@@ -258,7 +258,7 @@ class _Maker:
         index = entity.get("layer", 0)
         item = drawing.Object(
             id=self.number(),
-            kind=raw.KINDS[entity.kind],
+            word=raw.KINDS[entity.kind],
             # What's on the first layer of a part goes on whichever layer the part is on.
             layer=None if in_part and not index else index + 1,
             source=entity,

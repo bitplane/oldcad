@@ -140,7 +140,7 @@ def test_hidden_things():
         drawing = fine(name)
         hidden = [item for item in drawing.objects if not item.visible]
         assert hidden, name
-        assert len(hidden) == len([item for item in drawing.objects if item.kind == hidden[0].kind]), name
+        assert len(hidden) == len([item for item in drawing.objects if item.word == hidden[0].word]), name
 
 
 @pytest.mark.parametrize(
@@ -246,7 +246,7 @@ def test_sets_and_attributes():
     drawing = fine("group-set")
     (group,) = drawing.groups
     assert group.name == "PARTS"
-    known = {item.id: item.kind for item in drawing.objects}
+    known = {item.id: item.word for item in drawing.objects}
     assert [known[number] for number in group.members] == ["line", "line"]
     values = [value.value for item in fine("group-attribute").objects for value in item.attributes.values()]
     assert values == ["STEEL"]
@@ -272,13 +272,13 @@ def test_things_outside_the_window_are_not_hidden():
     """The bit for being on the screen isn't the one for being hidden. The ends of this were too far away to see."""
     drawing = fine("line-huge")
     assert all(item.visible for item in drawing.objects)
-    ends = [item for item in drawing.objects if item.kind == "point" and not item.source.flags & raw.ON_SCREEN]
+    ends = [item for item in drawing.objects if item.word == "point" and not item.source.flags & raw.ON_SCREEN]
     assert len(ends) == 2
 
 
 def test_lines_that_a_dimension_goes_without():
     for name, lines in (("dim-hz", 2), ("dim-hz-one-ext", 1)):
-        (item,) = [item for item in fine(name).objects if item.kind == "dimension"]
+        (item,) = [item for item in fine(name).objects if item.word == "dimension"]
         upright = [
             s for s in item.picture if isinstance(s, Line) and s.points[0][0] == s.points[-1][0] and len(s.points) == 2
         ]
@@ -306,7 +306,7 @@ def test_areas_are_over_lines():
     builder.add(raw.LINE, struct.pack("<5f", 0, 1, 0.5, -1, 2))
     builder.finish()
     drawing = microcadam.read(builder.document.to_bytes())
-    assert [item.kind for item in drawing.objects] == ["line", "symbol"]
+    assert [item.word for item in drawing.objects] == ["line", "symbol"]
 
 
 def test_hatching_is_as_far_apart_as_on_the_screen():
@@ -320,7 +320,7 @@ def test_views():
     drawing = fine("view-aux")
     assert len(drawing.views) == 2
     (circle,) = [item for item in drawing.objects if any(isinstance(shape, Arc) for shape in item.shapes)]
-    assert circle.view != next(item.view for item in drawing.objects if item.kind == "line")
+    assert circle.view != next(item.view for item in drawing.objects if item.word == "line")
 
 
 def test_points():

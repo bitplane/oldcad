@@ -108,7 +108,7 @@ def test_what_is_in_one_entity():
     assert [[type(shape) for shape in item.shapes] for item in drawing.objects] == [[Line, Marker, Marker]]
     ported = sample("BATTR.DWG").objects[0]
     assert (ported.layer, [shape.layer for shape in ported.shapes]) == (1, [None, 2])
-    assert [item.kind for item in sample("FILLET.DWG").objects] == ["line", "line", "arc"]
+    assert [item.word for item in sample("FILLET.DWG").objects] == ["line", "line", "arc"]
 
 
 def plotted(name):

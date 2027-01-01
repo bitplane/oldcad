@@ -104,7 +104,7 @@ class _Converter:
                 item.shapes = [Lines(lines, pen)]
                 return item
             if record.name == tables.CURVE and (points := _chain(lines)):
-                item.kind, item.name = CURVE, ""
+                item.word, item.name = CURVE, ""
                 item.shapes = [Line(points, pen)]
                 return item
         item.children = [self.object(member) for member in record.members]

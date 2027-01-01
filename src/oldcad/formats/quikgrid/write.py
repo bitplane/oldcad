@@ -70,7 +70,7 @@ def _faces(original):
             loose += [seen.place.point(point) if seen.place else point for point in shape.points]
         elif isinstance(shape, (Area, *solids.SOLIDS)):
             found.append((shape, seen.place))
-        elif not (original.program == PROGRAM and seen.object.kind == CONTOUR):
+        elif not (original.program == PROGRAM and seen.object.word == CONTOUR):
             others += 1  # the program makes the contours again by itself
     size = max((_size(shape) for shape, _ in found), default=0)
     faces = []

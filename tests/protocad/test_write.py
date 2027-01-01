@@ -103,7 +103,7 @@ def test_shapes():
     (text,) = text.shapes
     assert text.position == pytest.approx((10, 20), abs=2e-3)
     assert (text.height, text.width, math.degrees(text.angle)) == pytest.approx((15, 10, 30), abs=2e-3)
-    assert (area.kind, len(area.children)) == ("face with holes", 2)
+    assert (area.word, len(area.children)) == ("face with holes", 2)
     assert "ProtoCAD 3D only fills an area when it shades the drawing" in notes
 
 

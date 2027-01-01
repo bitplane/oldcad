@@ -74,7 +74,7 @@ def test_circles_and_arcs():
     assert (circle.centre, circle.radius, circle.end) == (near((60, 50)), 20, near(math.tau))
     assert (arc.centre, arc.radius, arc.start, arc.end) == (near((60, 50)), 20, 0, near(math.pi / 2))
     whole = [shape for shape in shapes("04-circles-arcs") if shape.end - shape.start == near(math.tau)]
-    kinds = [item.kind for item in read("04-circles-arcs").objects]
+    kinds = [item.word for item in read("04-circles-arcs").objects]
     assert len(whole) == kinds.count("circle") + 1  # as one arc has the same angle twice
 
 

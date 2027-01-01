@@ -85,7 +85,7 @@ def test_against_the_export(path):
     if not ellipses:
         matched(ours[0], theirs[0])
     matched(ours[1], theirs[1])
-    helpers = sum(item.kind == "helper point" for item in drawing.objects)
+    helpers = sum(item.word == "helper point" for item in drawing.objects)
     shown = ours[3][: len(ours[3]) - helpers]
     assert all(min(math.dist(point, other) for other in theirs[3]) < 0.01 for point in shown)
     for (x, y), text in theirs[2]:
@@ -117,7 +117,7 @@ def test_arcs():
 
 
 def test_a_curve_is_one_line():
-    curves = [item for item in sample("curves").objects if item.kind == "curve"]
+    curves = [item for item in sample("curves").objects if item.word == "curve"]
     sine = next(points for curve in curves if (points := curve.shapes[0].points)[0] == near((20, 60), abs=1e-2))
     assert (*sine[0], *sine[-1]) == near((20, 60, 200, 60), abs=1e-2)
     assert max(y for _, y in sine) == near(80, abs=0.1)
@@ -159,7 +159,7 @@ def test_hidden_layers():
 
 
 def test_marks():
-    kinds = Counter(item.kind for item in sample("marks").objects)
+    kinds = Counter(item.word for item in sample("marks").objects)
     assert {kind: kinds[kind] for kind in ("hatch", "figure", "dimension", "door or window")} == {
         "hatch": 3,
         "figure": 4,

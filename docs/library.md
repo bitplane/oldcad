@@ -55,6 +55,49 @@ They're all `oldcad.FormatError`, and `read` and `write` raise one of these:
 - `DamagedFile`: there's something wrong in the file
 - `CannotWrite`: the format can't hold the drawing
 
+## Looking inside
+
+A drawing is a tree of objects with shapes in them. `find` goes through all of it and gives the shapes
+that there are to see, each where it's seen:
+
+```python
+from oldcad.model.shapes import Line, Text
+
+for text in drawing.find(Text):
+    print(text.position, text.text)
+
+walls = list(drawing.find(Line, layer="Walls"))
+(left, bottom), (right, top) = drawing.extent()
+```
+
+The corners from `extent` have a height too if anything in the drawing does. For the objects
+themselves, `drawing.everything()` has each of them once:
+
+```python
+doors = [item for item in drawing.everything() if item.kind == "door"]
+```
+
+`kind` is one of the words in `oldcad.model.kinds.KINDS`, which are the same for every program. What the
+program itself calls it is in `word`. `source` is the record from the program's own file. It's there if
+you need it, but it isn't the same from one version of oldcad to the next.
+
+## Making a drawing
+
+```python
+from oldcad.model.drawing import Drawing
+from oldcad.model.shapes import Arc, Line, Text
+
+drawing = Drawing(unit="mm")
+walls = drawing.layer("Walls", (255, 0, 0))
+drawing.add(Line([(0, 0), (100, 0), (100, 50)]), layer=walls)
+
+shed = drawing.add(name="Shed")
+drawing.add(Arc((20, 20), 5), Text((20, 30), "Tap", height=3), inside=shed)
+
+bolt = drawing.symbol("Bolt", Arc((0, 0), 1))
+drawing.copy(bolt, (10, 10), scale=2)
+```
+
 ## Saving
 
 ```python

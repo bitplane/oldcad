@@ -161,15 +161,15 @@ class _Converter:
         item = drawing.Object(self.places[id(record)] + 1, "part", layer, source=group)
         code = record.code
         if code in BARS:
-            item.kind, item.name, fill = BARS[code]
+            item.word, item.name, fill = BARS[code]
             item.shapes = [Area([self.edge(corners_of(record))], fill)]
             if self.is_wall(record):
                 item.trade = self.wall(record)
         elif code in tables.AREAS:
-            item.kind, item.name, fill = tables.AREAS[code]
+            item.word, item.name, fill = tables.AREAS[code]
             item.shapes = self.area(record, fill)
         elif code in tables.LINES:
-            item.kind, colour = tables.LINES[code]
+            item.word, colour = tables.LINES[code]
             item.shapes = [Line([place_of(*record.start), place_of(*record.end)], Pen(colour=colour))]
             if len(group) > 1:
                 self.dimension(item, *group)
@@ -178,18 +178,18 @@ class _Converter:
         elif code == tables.ROOF:
             self.roof(item, record)
         elif code in tables.COUNTERS:
-            item.kind, item.name = "counter", tables.COUNTERS[code]
+            item.word, item.name = "counter", tables.COUNTERS[code]
             item.shapes = [Line(self.edge(corners_of(record)), Pen(dots=tables.DASHES, colour=tables.INK), True)]
         elif code in tables.COVERINGS:
-            item.kind, item.name = "covering", tables.COVERINGS[code]
+            item.word, item.name = "covering", tables.COVERINGS[code]
             if code in tables.SHOWN:
                 item.shapes = [self.dashed(record, tables.SHOWN[code])]
         elif code == tables.SURVEY:
-            item.kind, item.shapes = "survey", [self.dashed(record, tables.PALE)]
+            item.word, item.shapes = "survey", [self.dashed(record, tables.PALE)]
         elif code == tables.LABEL:
             self.label(item, record)
         elif code == tables.DIMENSION:
-            item.kind, item.shapes = "dimension", [self.size(record)]
+            item.word, item.shapes = "dimension", [self.size(record)]
         elif code in tables.PARTS or code in tables.HINGED:
             self.part(item, record)
         else:
@@ -201,7 +201,7 @@ class _Converter:
 
     def heights(self, item, record):
         """How far up it is, which a plan doesn't show."""
-        if item.kind in ("text", "line", "dimension", "wiring") or record.low == record.high == 0:
+        if item.word in ("text", "line", "dimension", "wiring") or record.low == record.high == 0:
             return
         for name, value in (("bottom", record.low), ("top", record.high)):
             item.attributes[name] = drawing.Attribute(value / INCH, "length", "in")
@@ -237,7 +237,7 @@ class _Converter:
 
     def roof(self, item, record):
         """One slope, with the ridge along its first side. The size is how far it reaches on either side of that."""
-        item.kind, item.name = "roof", "one slope of a roof"
+        item.word, item.name = "roof", "one slope of a roof"
         pen = Pen(dots=tables.DASHES, colour=tables.PALE)
         item.shapes = [Line(self.edge(corners_of(record)), pen, True)]
         long = math.dist(record.start, record.end) / INCH
@@ -259,22 +259,22 @@ class _Converter:
     def opening(self, item, group):
         """A hole in a wall, and what's in it. The program clears the hole first, along with any floor there."""
         cut, *parts = group
-        item.kind, item.name = "opening", "opening"
+        item.word, item.name = "opening", "opening"
         item.shapes = [Area([self.edge(corners_of(cut))], Fill(tables.PAPER))]
         for record in parts:
             part = drawing.Object(0, "")
             self.part(part, record)
-            item.kind, item.name = part.kind, part.name
+            item.word, item.name = part.word, part.name
             item.shapes += part.shapes
 
     def part(self, item, record):
         """A door that's open, or something from the library."""
         if record.code in tables.HINGED:
-            item.kind, item.name = "door", tables.HINGED[record.code]
+            item.word, item.name = "door", tables.HINGED[record.code]
             item.shapes = [Area([self.edge(corners_of(record))], tables.SOLID)]
             return
         part = tables.PARTS[record.code]
-        item.kind, item.name = part.kind, part.name
+        item.word, item.name = part.kind, part.name
         target = self.parts.setdefault(record.code, len(self.document.records) + 1 + len(self.parts))
         place = Place.at(place_of(*record.start), angle=math.radians(record.turn))
         item.shapes = [Reference(part.name, place, target)]
@@ -321,7 +321,7 @@ class _Converter:
         return Text(at, words, letters.FONT, LETTER_HEIGHT, LETTER_WIDTH, proportional=False, length=long, pen=pen)
 
     def label(self, item, record):
-        item.kind = "text"
+        item.word = "text"
         label = self.labels.get(record.number)
         if label is None:
             missing = "in the .TEXT file, which isn't beside it" if self.document.labels is None else "in its file"
@@ -395,7 +395,7 @@ def _order(item):
     code = item.source[0].code
     if code in tables.AREAS:
         return 0
-    if code in tables.PARTS or code in tables.COUNTERS or item.kind in ("text", "dimension"):
+    if code in tables.PARTS or code in tables.COUNTERS or item.word in ("text", "dimension"):
         return 3
     return 2 if code == tables.CUT or item.children else 1
 

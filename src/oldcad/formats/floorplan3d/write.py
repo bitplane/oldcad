@@ -105,7 +105,7 @@ def _changes(source, before, original):
                 del left[old.id]
                 continue
             record = old.source
-            if old.children or record is None or old.kind != "furniture" and record.kind not in LEAVES:
+            if old.children or record is None or old.word != "furniture" and record.kind not in LEAVES:
                 return None
             gone.add(record.number)
         objects += [replace(child, layer=item.layer) for child in left.values()]
@@ -331,7 +331,7 @@ class _Writer:
         sizes = [(min(values), max(values)) for values in zip(*corners, strict=True)]
         middle = *(sum(ends) / 2 for ends in sizes[:2]), sizes[2][0]
         kind, number = self.number(), self.number()
-        name = self.names.get(item.id) or item.kind.capitalize()
+        name = self.names.get(item.id) or item.word.capitalize()
         self.types.append((kind, name, faces, middle))
         place = middle[0], middle[1], middle[2] - floor.level
 

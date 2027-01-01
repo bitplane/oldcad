@@ -76,13 +76,13 @@ def ours_of(item, drawing):
         assert shape.height == abs(numbers[2]) and shape.angle == numbers[4]
     else:
         numbers = [value for point in reversed(shape.points) for value in point]
-    return item.kind, layer, *look, tuple(round(number, 3) + 0.0 for number in numbers)
+    return item.word, layer, *look, tuple(round(number, 3) + 0.0 for number in numbers)
 
 
 @pytest.mark.parametrize("path", LISTED, ids=lambda path: path.stem)
 def test_same_as_the_listing(path):
     drawing = oldcad.read(path)
-    ours = [ours_of(item, drawing) for item in drawing.everything() if item.shapes and item.kind != "point"]
+    ours = [ours_of(item, drawing) for item in drawing.everything() if item.shapes and item.word != "point"]
     theirs = listing(path.with_suffix(".TXT"))
     assert sorted(ours) == sorted(map(theirs_of, theirs))
     said = [shape.text for item in drawing.everything() for shape in item.shapes if isinstance(shape, Text)]
@@ -138,7 +138,7 @@ def test_texts():
     ],
 )
 def test_groups_and_order(name, kinds):
-    found = [[child.kind for child in item.children] or item.kind for item in read(name).objects]
+    found = [[child.word for child in item.children] or item.word for item in read(name).objects]
     assert found == kinds
 
 
@@ -146,9 +146,9 @@ def test_details():
     (outer,) = read("fine/DETNEST").objects
     (inner,) = outer.children
     assert outer.shapes[0].points == [(-300, -200), (300, -200), (300, 200)]
-    assert inner.kind == "detail" and inner.shapes[0].points[0] == (-200, -100)
-    (detail,) = [item for item in read("DETAIL").objects if item.kind == "detail"]
-    assert [(child.kind, child.shapes[0].radius) for child in detail.children] == [("arc", 100)]
+    assert inner.word == "detail" and inner.shapes[0].points[0] == (-200, -100)
+    (detail,) = [item for item in read("DETAIL").objects if item.word == "detail"]
+    assert [(child.word, child.shapes[0].radius) for child in detail.children] == [("arc", 100)]
 
 
 def test_layers():
@@ -164,7 +164,7 @@ def test_a_line_type_is_only_for_the_plotter():
 
 def test_attributes_that_were_never_set():
     """The program leaves whatever was in its memory there."""
-    lines = [item for item in read("TRIM").objects if item.kind == "line" and item.source.look > 0x1000]
+    lines = [item for item in read("TRIM").objects if item.word == "line" and item.source.look > 0x1000]
     assert len(lines) == 5 and all(0 <= item.shapes[0].pen.colour.number < 8 for item in lines)
 
 

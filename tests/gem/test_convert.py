@@ -83,7 +83,7 @@ def test_round_things():
     (sector,) = shapes("PIE")[0].shapes
     wedge = sector.boundaries[0]
     assert isinstance(wedge, Outline) and wedge.parts[0].points[0] == inches(-910, -2730)
-    assert shapes("PIE")[0].kind == shapes("EPIE")[0].kind == "sector"
+    assert shapes("PIE")[0].word == shapes("EPIE")[0].word == "sector"
 
 
 @pytest.mark.parametrize(
@@ -121,7 +121,7 @@ def test_line_styles():
 def test_texts():
     (item,) = shapes("TEXT1")
     (text,) = item.shapes
-    assert (item.kind, text.text, text.font) == ("text", "ABC 123", "Swiss")
+    assert (item.word, text.text, text.font) == ("text", "ABC 123", "Swiss")
     assert text.height == near(7 / 72 * tables.CAPITALS, rel=0.02)
     assert shapes("TSIZE24")[0].shapes[0].height == near(24 / 72 * tables.CAPITALS, rel=0.02)
     assert shapes("TITALIC")[0].shapes[0].slant and shapes("TUNDER")[0].shapes[0].underlined
@@ -133,16 +133,16 @@ def test_texts():
 def test_groups():
     (outer,) = shapes("NEST")
     inner, alone = outer.children
-    assert (outer.kind, inner.kind, len(inner.children)) == ("group", "group", 2)
-    assert alone.kind == "rectangle"
-    assert [item.kind for item in shapes("NESTEXPL")] == ["group", "rectangle"]
+    assert (outer.word, inner.word, len(inner.children)) == ("group", "group", 2)
+    assert alone.word == "rectangle"
+    assert [item.word for item in shapes("NESTEXPL")] == ["group", "rectangle"]
     assert len(shapes("GROUPED")[0].children) == 3
 
 
 def test_how_many():
     assert len(shapes("MANY")) == 128
     assert not shapes("EMPTY") and not shapes("PIXEL")[1:]
-    assert [item.kind for item in shapes("MIX")] == ["rectangle", "line", "ellipse", "sector", "text"]
+    assert [item.word for item in shapes("MIX")] == ["rectangle", "line", "ellipse", "sector", "text"]
 
 
 def test_a_placed_picture():

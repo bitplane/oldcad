@@ -53,7 +53,7 @@ def test_details():
     assert text.text == "Gauge" and text.position == near([(4, 2)])[0] and text.angle == pytest.approx(math.pi / 6)
     assert text.pen.colour.rgb == RED
     notes = {number for number, layer in drawing.layers.items() if layer.name == "Notes"}
-    assert {item.layer for item in drawing.objects if item.kind in ("text", "point")} == notes
+    assert {item.layer for item in drawing.objects if item.word in ("text", "point")} == notes
 
 
 def test_holes():

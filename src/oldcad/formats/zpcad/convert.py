@@ -75,7 +75,7 @@ class _Converter:
             if not record.linked:
                 group = None
         for item in found:
-            if item.kind == GROUP:
+            if item.word == GROUP:
                 item.children.reverse()
         return found[::-1]
 

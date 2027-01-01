@@ -194,7 +194,7 @@ class Maker:
         fill = self.fill(item)
         if fill:
             edges = [part for part in parts if part.source.kind in (raw.LINE, raw.ARC)]
-            boundaries = self.outlines([part.shapes[0] for part in edges if part.kind != "point"])
+            boundaries = self.outlines([part.shapes[0] for part in edges if part.word != "point"])
             if boundaries:
                 area = drawing.Object(self.number(), "area", shapes=[Area(boundaries, fill)], source=item)
                 parts = [area, *(part for part in parts if part not in edges)]

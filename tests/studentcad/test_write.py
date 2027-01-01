@@ -72,7 +72,7 @@ def test_a_new_file_has_the_same_records(name):
 def test_one_change_leaves_the_rest_alone():
     drawing = oldcad.read(MINE / "garten.zei")
     before = drawing.source.records
-    place = next(n for n, item in enumerate(drawing.objects) if item.kind == "line")
+    place = next(n for n, item in enumerate(drawing.objects) if item.word == "line")
     old = drawing.objects[place]
     points = [(x + 1, y) for x, y in old.shapes[0].points]
     drawing.objects[place] = replace(old, shapes=[replace(old.shapes[0], points=points)], drawn=None)

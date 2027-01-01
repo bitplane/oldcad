@@ -72,7 +72,7 @@ class _Converter:
             if record.type == raw.FACE and len(points) > 2 and not closed:
                 points, closed = [*points, points[0]], True
             if record.type in (raw.BOX, raw.OUTLINE):
-                made.kind = "face" if closed else "outline"
+                made.word = "face" if closed else "outline"
             if len(points) > 1:
                 made.shapes = [Line(points[:-1] if closed else points, pen, closed)]
         elif record.type == raw.BEZIER:

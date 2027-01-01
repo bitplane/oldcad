@@ -172,7 +172,7 @@ def test_materials_and_names():
 
 def test_groups():
     outer, loose = read("09-groups").objects
-    assert (outer.name, outer.kind, loose.name) == ("Outer", "group", "Loose")
+    assert (outer.name, outer.word, loose.name) == ("Outer", "group", "Loose")
     pair, block_ = outer.children
     assert (pair.name, len(pair.children)) == ("Pair", 2)
     assert box(pair.children[1]) == block(-4, 0, 0, 4, 4, 4)

@@ -45,7 +45,7 @@ def sides(drawing):
             continue
         for points in lists:
             for one, other in itertools.pairwise(points):
-                yield one[:2], other[:2], found.object.kind
+                yield one[:2], other[:2], found.object.word
 
 
 def away(point, one, other):
@@ -96,7 +96,7 @@ def test_has_the_same_lines_as_the_export(path):
 def test_measurements():
     """What a dimension says is how far apart the things are."""
     for name, size, words in (("WALLDIM", 40, "3'4"), ("XDIM", 248, "20'8"), ("XDIM", 126, "10'6")):
-        found = [item for item in read(f"fine/{name}.PL1").objects if item.kind == "dimension"]
+        found = [item for item in read(f"fine/{name}.PL1").objects if item.word == "dimension"]
         shapes = [shape for item in found for shape in item.shapes if isinstance(shape, Dimension)]
         assert any(math.dist(*shape.points[:2]) == near(size) or shape_length(shape) == near(size) for shape in shapes)
         assert words in [shape.text for item in found for shape in item.drawn if isinstance(shape, Text)]
@@ -125,10 +125,10 @@ def test_thickness(name, thick):
 
 
 def test_rooms():
-    (inside, outside) = (item for item in read("fine/ROOMNAME.PL1").objects if item.kind == "room")
+    (inside, outside) = (item for item in read("fine/ROOMNAME.PL1").objects if item.word == "room")
     assert inside.attributes["area"].value == near(244 * 122)
     assert outside.attributes["area"].value == near(244 * 122)
-    (room, *_) = (item for item in read("fine/ROOMCEIL.PL1").objects if item.kind == "room")
+    (room, *_) = (item for item in read("fine/ROOMCEIL.PL1").objects if item.word == "room")
     assert room.attributes["ceiling height"].value == 103.5
 
 

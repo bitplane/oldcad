@@ -113,7 +113,7 @@ def test_group_that_changed():
     original.objects[0].children[0].children[0].shapes[0].fill = Fill(RED)
     new, _ = again(original)
     assert_same_places(new, oldcad.read(OWN / "fine" / "group-ungrouped.an8"))
-    assert [item.kind for item in new.objects[0].children] == ["group"]
+    assert [item.word for item in new.objects[0].children] == ["group"]
 
 
 def test_bent_things_stay_bent():
@@ -148,7 +148,7 @@ def test_new_shapes():
     assert text.text == 'Café "1"'
     assert text.height == near(9.2)
     assert text.bold
-    (item,) = [item for item in new.everything() if item.kind == "text"]
+    (item,) = [item for item in new.everything() if item.word == "text"]
     assert item.place.angle == near(math.pi / 2)
     assert any("black" in note for note in notes)
 

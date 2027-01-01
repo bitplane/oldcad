@@ -61,7 +61,7 @@ def test_what_is_in_them():
         wanted = {names[kind]: int(count) for count, kind in re.findall(r"(\d+) ([a-z ]+)", cells[4])}
         found = {}
         for item in read(f"fine/{cells[1]}").objects:
-            found[item.kind] = found.get(item.kind, 0) + 1
+            found[item.word] = found.get(item.word, 0) + 1
         assert found == wanted, cells[1]
         checked += 1
     assert checked > 100
@@ -94,7 +94,7 @@ def test_round_things():
     assert isinstance(part, Ellipse) and part.radii == (2, 1)
     assert (part.start, part.end) == (near(math.pi / 2), near(1.5 * math.pi))
     # One that was imported goes to 359.9, and is meant to be whole.
-    circle = next(item for item in read("IMPDXF").objects if item.kind == "arc").shapes[0]
+    circle = next(item for item in read("IMPDXF").objects if item.word == "arc").shapes[0]
     assert (circle.centre, circle.radius, circle.end - circle.start) == ((60, 60), 20, near(math.tau))
 
 
@@ -160,7 +160,7 @@ def test_a_block():
     block = oldcad.read(FINE / "MIXED.BLK")
     drawing = read("fine/MIXED")
     assert block.sheet is None
-    assert [item.kind for item in block.objects] == [item.kind for item in drawing.objects]
+    assert [item.word for item in block.objects] == [item.word for item in drawing.objects]
 
 
 def test_damage():

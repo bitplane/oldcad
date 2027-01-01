@@ -72,7 +72,7 @@ def test_a_new_file_has_the_same_items(path):
 def test_only_what_changed_is_different():
     drawing = oldcad.read(OURS / "plan.jwc")
     before = Document.parse((OURS / "plan.jwc").read_bytes())
-    text = next(item for item in drawing.objects if item.kind == "text")
+    text = next(item for item in drawing.objects if item.word == "text")
     text.shapes[0] = replace(text.shapes[0], text="面積 12㎡ ﾄﾞｱ", length=0)
     drawing.objects.append(model.Object(999, "line", 0, 1, [Line([(1000, 1000), (2000, 1000)], Pen(colour=Colour(5)))]))
     after, notes = written(drawing)
@@ -133,7 +133,7 @@ def test_a_curve_stays_together():
     points = [(place, 20 * math.sin(place / 20)) for place in range(100)]
     after = jwcad.read(jwcad.write(made(Line(points, PEN)))[0])
     (item,) = after.objects
-    assert item.kind == "curve"
+    assert item.word == "curve"
     assert len(item.shapes[0].points) == 100
 
 

@@ -56,7 +56,7 @@ def test_nothing_else_is_taken_for_one():
 
 def test_lines():
     first = only(1)
-    assert (first.kind, first.shapes[0].points) == ("line", [placed(200, 200), placed(400, 300)])
+    assert (first.word, first.shapes[0].points) == ("line", [placed(200, 200), placed(400, 300)])
     assert first.shapes[0].pen.colour.rgb == GREEN
     assert only(17).shapes[0].pen.colour.rgb == RED
     styles = [only(number).shapes[0].pen.dashes for number in range(2, 10)]
@@ -69,7 +69,7 @@ def test_lines():
 
 def test_round_things():
     circle = only(19)
-    assert (circle.kind, circle.shapes[0].centre, circle.shapes[0].radius) == ("circle", placed(349, 240), 101)
+    assert (circle.word, circle.shapes[0].centre, circle.shapes[0].radius) == ("circle", placed(349, 240), 101)
     # The top half, the bottom, the right and the left, and then quarters from the upper right one, clockwise.
     ways = {20: 90, 21: 270, 22: 0, 23: 180, 24: 45, 25: 315, 26: 225, 27: 135}
     for number, way in ways.items():

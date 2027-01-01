@@ -91,7 +91,7 @@ class Maker:
                 self.objects(record.members, item.children, None, inside)
                 continue
             if record.kind not in KINDS:
-                self.drawing.note(f"Nobody knows what a {item.kind} is, so it isn't shown")
+                self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
                 continue
             self.attempt(lambda item, record: Shapes(self, record, place).put_in(item), item, record)
             last = item if record.flags & raw.MEASURED else None
@@ -149,7 +149,7 @@ class Maker:
         )
         top, left, bottom, right = (length / tables.PAGE_UNITS * self.inch for length in record.page_box)
         shape = item.shapes[0]
-        item.kind = "dimension"
+        item.word = "dimension"
         item.shapes = [Dimension("linear", shape.points, text=text, pen=shape.pen, style=places)]
         corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
         item.drawn.append(Area([[(x, self.height - y) for x, y in corners]], Fill(tables.WHITE)))
@@ -193,7 +193,7 @@ class Shapes:
         if kind in raw.WITH_POINTS:
             points = [self.at(*point) for point in self.record.points]
             if len(points) == 2:
-                item.kind = "line"
+                item.word = "line"
             if len(points) == 2 or (kind != raw.SMOOTHED and not self.is_closed()):
                 self.line(item, points)
                 return

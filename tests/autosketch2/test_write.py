@@ -141,7 +141,7 @@ def test_into_and_out_of_a_group():
     """There's a mark on whatever is in a group. Without it, the program saves a group that's in another one twice."""
     drawing = oldcad.read(FINE / "g_nested,de9")
     (outer,) = drawing.objects
-    inner = next(child for child in outer.children if child.kind == "group")
+    inner = next(child for child in outer.children if child.word == "group")
     outer.children.remove(inner)
     drawing.objects.append(inner)
     after, _ = written(drawing)

@@ -172,7 +172,7 @@ class _Records:
         inside = [record for child in item.children for record in self.object(child, layer)]
         if not item.children:
             return found
-        if item.kind == "face with holes" and inside and all(map(_is_face, inside)):
+        if item.word == "face with holes" and inside and all(map(_is_face, inside)):
             return [_group(inside, raw.HOLES)]
         return [*found, *_grouped(inside)]
 

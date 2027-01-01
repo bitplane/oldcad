@@ -161,14 +161,14 @@ class _Converter:
     def shape(self, item, made):
         data = raw.Bytes(item.geometry)
         if item.kind.startswith(raw.DIMENSION):
-            made.kind = "dimension"
+            made.word = "dimension"
             self.dimension(item, data, made)
         elif item.kind in KINDS:
-            made.shapes = getattr(self, made.kind)(item, data)
+            made.shapes = getattr(self, made.word)(item, data)
         elif item.kind == raw.GRID:
-            made.kind = "grid"
+            made.word = "grid"
         else:
-            made.kind = item.kind
+            made.word = item.kind
             self.new.note("Something from another program, or of a kind that oldcad doesn't know, was left out")
 
     def numbered(self, number):

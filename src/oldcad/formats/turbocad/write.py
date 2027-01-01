@@ -190,7 +190,7 @@ def write(original):
     if before and any(
         item.drawn and any(isinstance(shape, Text) for shape in item.shapes)
         for item in real.objects
-        if item.kind == "text" and item.id not in same
+        if item.word == "text" and item.id not in same
     ):
         new.note("Letters that were drawn as outlines are filled")
     windings = (shape for item in real.everything() if item.id not in same for shape in item.shapes)

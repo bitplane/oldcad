@@ -82,14 +82,14 @@ class _Converter:
 
     def attributes(self, item):
         source = item.source
-        if item.kind == LABEL:
+        if item.word == LABEL:
             given = {"anchor": source.anchor, "meter": source.meter_id}
             item.attributes = {name: drawing.Attribute(value) for name, value in given.items() if value}
             return
         metric = self.network.metric
         units = {"long": "m" if metric else "ft", "wide": "mm" if metric else "in"}
         units["flow"] = self.network.options[network.FLOW].strip()
-        for place, (name, measure) in network.PROPERTIES[item.kind].items():
+        for place, (name, measure) in network.PROPERTIES[item.word].items():
             value = source.values[place].strip() if place < len(source.values) else ""
             if not value or name == "source type" and value == network.UNUSED:
                 continue

@@ -84,18 +84,18 @@ def _unchanged(before, original):
     same, changed = set(), {}
     for item in original.objects:
         old = were.get(item.id)
-        if old == item and item.kind == "object":
+        if old == item and item.word == "object":
             same.add(item.id)
             continue
-        if not old or item.place or old.kind != "object" or not item.visible:
+        if not old or item.place or old.word != "object" or not item.visible:
             continue
         for child in item.children:
             old = were.get(child.id)
-            if not old or old.kind == "object" or not child.visible or child.source is not None and not _own(child):
+            if not old or old.word == "object" or not child.visible or child.source is not None and not _own(child):
                 continue
             if old != replace(child, place=old.place, name=old.name):
                 continue
-            if child.place != old.place and (old.kind == "modifier" or not _is_rigid(child.place)):
+            if child.place != old.place and (old.word == "modifier" or not _is_rigid(child.place)):
                 continue
             same.add(child.id)
             if child.place != old.place or child.name != old.name:
@@ -170,7 +170,7 @@ class _Writer:
     def again(self, text):
         """The text of the file with its changed objects in it."""
         left = {item.id: item for item in self.new.objects}
-        whole = {id(item.source): item.id for item in self.original.objects if item.kind == "object" and _own(item)}
+        whole = {id(item.source): item.id for item in self.original.objects if item.word == "object" and _own(item)}
         extra = [item for item in self.new.objects if item.id not in whole.values()]
         chunks = [chunk for chunk in self.source.chunks if chunk.name == "object"]
         pieces, at, last = [], 0, None
@@ -273,7 +273,7 @@ class _Writer:
         layer = layer if item.layer is None else item.layer
         found = self.shapes(item, layer)
         found += [part for child in item.children for part in self.parts(child, layer)]
-        if top and not (self.source and item.kind == "group") or len(found) < 2 or not item.children:
+        if top and not (self.source and item.word == "group") or len(found) < 2 or not item.children:
             return found
         return [Chunk("group", [self.name("group"), *found])]
 

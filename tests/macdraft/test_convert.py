@@ -170,7 +170,7 @@ def test_scales():
 
 def test_groups():
     [group] = sample("group-nested").objects
-    assert [child.kind for child in group.children] == ["group", "rectangle"]
+    assert [child.word for child in group.children] == ["group", "rectangle"]
     assert [box(edge(child)) for child in group.children[0].children] == [(1, 1, 2, 2), (3, 1, 4, 2)]
     # A group that was moved keeps the places in it, and has its own.
     [group] = sample("group-moved").objects

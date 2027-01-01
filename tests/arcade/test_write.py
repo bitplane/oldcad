@@ -103,7 +103,7 @@ def test_a_new_file_has_the_same_records(path):
 def test_only_what_changed_is_written_again():
     drawing = oldcad.read(MINE / "WIRES.BID")
     before = Document.parse((MINE / "WIRES.BID").read_bytes()).layers[1]
-    place = next(place for place, item in enumerate(drawing.objects) if item.kind == "line")
+    place = next(place for place, item in enumerate(drawing.objects) if item.word == "line")
     drawing.objects[place].shapes = [replace(drawing.objects[place].shapes[0], points=[(10, 10), (20, 10)])]
     after, notes = written(drawing)
     assert notes == [] and (after.layers[1].check, after.layers[1].spare) == (before.check, before.spare)

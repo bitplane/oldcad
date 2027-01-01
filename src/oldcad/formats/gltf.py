@@ -268,7 +268,7 @@ class _Writer:
         for step in path:
             last = step is path[-1] and isinstance(shape, SOLIDS)
             if isinstance(step, Object) and (step.name.strip() or step.trade or last):
-                name = step.name.strip() or step.kind or "Object"
+                name = step.name.strip() or step.word or "Object"
                 node = node.inside.setdefault(("object", id(step)), _Node(name))
         return node
 

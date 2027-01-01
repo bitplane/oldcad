@@ -92,7 +92,7 @@ def test_circle():
 )
 def test_easements(name):
     """They go from one end that the program worked out to the other, and run on from the tracks there."""
-    found = [item for item in read(name).objects if item.kind == "easement"]
+    found = [item for item in read(name).objects if item.word == "easement"]
     assert found
     for item in found:
         points = curves.flatten(item.shapes[0], 0.0001)
@@ -109,7 +109,7 @@ def test_turnouts(name):
     """Where the program says the ends are, which it keeps apart from the tracks between them."""
     path = next(path for path in FILES if path.stem == Path(name).name and path.suffix.lower() == ".xtc")
     for item in oldcad.read(path).objects:
-        if item.kind == "turnout":
+        if item.word == "turnout":
             tips = [point for shape in item.shapes for point in curves.flatten(shape, 0.001)]
             for end in item.source.ends:
                 assert min(math.dist(end, tip) for tip in tips) < 0.02
@@ -215,7 +215,7 @@ def test_what_is_unknown():
 def test_table_edge():
     """Only the registered program draws them, but some of its samples have them."""
     data = PLAN.replace(b"\r\nTURNOUT", b"\r\nTABLEEDGE 90 3 0 0 0 1.0 2.0 3.0 4.0\r\nTURNOUT", 1)
-    (edge,) = (item for item in oldcad.read(data).objects if item.kind == "table edge")
+    (edge,) = (item for item in oldcad.read(data).objects if item.word == "table edge")
     assert (edge.id, edge.layer, edge.shapes[0].points) == (90, 3, [(1, 2), (3, 4)])
 
 

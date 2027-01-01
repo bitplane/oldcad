@@ -77,7 +77,7 @@ def test_lines(name, points):
 
 def test_a_curve_is_one_line():
     points = only("CURVE").points
-    assert sample("CURVE").objects[0].kind == "curve"
+    assert sample("CURVE").objects[0].word == "curve"
     # The points that were typed only pull at it, but it starts and ends on them.
     assert (len(points), points[0], points[-1]) == (25, near((20, 50)), near((180, 50)))
 

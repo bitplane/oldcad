@@ -52,7 +52,7 @@ def write(original):
     if before and replace(before, notes=original.notes) == original:
         return source.to_bytes(), []
     same = _unchanged(before, original) if before and before.unit == original.unit else set()
-    shown = {item.id for item in original.objects if item.kind == SHOWN and item.id in same}
+    shown = {item.id for item in original.objects if item.word == SHOWN and item.id in same}
     only_shown = bool(shown) and len(shown) == len(original.objects)
     if not only_shown:
         same -= shown
@@ -109,7 +109,7 @@ class _Copies:
             while left:
                 item = left.pop()
                 left += item.children
-                rounds = rounds or item.kind in ("polygon", "curve") or bool(item.place and not item.place.even)
+                rounds = rounds or item.word in ("polygon", "curve") or bool(item.place and not item.place.even)
                 turned = turned or bool(item.place and math.sin(item.place.angle))
                 for shape in item.shapes:
                     if isinstance(shape, Reference):
@@ -273,7 +273,7 @@ class _Writer:
             return [Record(raw.RECTANGLE, points=points, **look)]
         if shape.closed and not self.in_symbol and (record := _polygon(points, look)):
             return [record]
-        if item.kind == "curve" and (found := self.old_curve(points, item)):
+        if item.word == "curve" and (found := self.old_curve(points, item)):
             return [Record(raw.CURVE, points=found, **look)]
         if shape.closed and len(points) > 2:
             points.append(points[0])

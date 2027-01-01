@@ -300,7 +300,7 @@ class _Writer:
         if isinstance(shape, Line):
             points = [self.place(point, size, move) for point in shape.points]
             points += points[:1] if shape.closed else []
-            self.polyline(points, style, pen, layer, item.kind == "curve")
+            self.polyline(points, style, pen, layer, item.word == "curve")
             return
         radii = shape.radii if isinstance(shape, Ellipse) else (shape.radius, shape.radius)
         start, end = sorted((shape.start, shape.end))
@@ -341,7 +341,7 @@ class _Writer:
             return
         for point in shape.points:
             place = self.place(point, size, move)
-            if item.kind == HELPER and not self.figure and len(self.helpers) < raw.MOST_HELPERS:
+            if item.word == HELPER and not self.figure and len(self.helpers) < raw.MOST_HELPERS:
                 self.helpers.append(raw.Helper(place, layer))
             else:
                 self.points.append(raw.Point(place, layer, self.point_pen(item, layer)))

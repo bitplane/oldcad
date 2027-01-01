@@ -89,7 +89,7 @@ class _Converter:
             record = raw.Record(raw.PLACED_LETTER, detail=name[-1] if name else 0, name=name)
             record.points = [origin, (1, 1), (0, 0)]
             item = self.text([record], None)
-            item.kind, item.source = SHOWN, None
+            item.word, item.source = SHOWN, None
             found.append(item)
         return found
 

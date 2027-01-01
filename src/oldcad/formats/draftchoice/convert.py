@@ -119,7 +119,7 @@ class Maker:
         shape, drawn = self.shape(record, look, self.pen(look, record), self.fill(look))
         item = drawing.Object(
             id=number,
-            kind=raw.OBJECTS[record.kind],
+            word=raw.OBJECTS[record.kind],
             layer=None if in_symbol else look.layer,
             shapes=shape if isinstance(shape, list) else [shape] if shape else [],
             drawn=drawn,

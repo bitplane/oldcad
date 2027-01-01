@@ -25,7 +25,7 @@ def read(name):
 def only(drawing):
     """The one item on a plot."""
     plot, item = drawing.objects
-    assert plot.kind == "plot"
+    assert plot.word == "plot"
     return item
 
 
@@ -72,7 +72,7 @@ def test_areas(name):
     item = only(read(f"fine/{name}"))
     points = [point for shape in item.shapes for point in shape.boundaries[0]]
     assert extent(points) == near(boxes.get(name, (30, 30, 50, 50)), abs=0.2)
-    assert len(item.shapes) == 1 or item.kind == "Shed"
+    assert len(item.shapes) == 1 or item.word == "Shed"
 
 
 def test_a_split_side_has_one_more_corner():
@@ -153,7 +153,7 @@ def test_roof():
 def test_doors(name, place):
     (door,) = only(read(f"fine/{name}")).children
     left, low, right, high = extent(door.shapes[0].boundaries[0])
-    assert door.kind == "Door"
+    assert door.word == "Door"
     assert ((left + right) / 2, (low + high) / 2) == near(place, abs=1.6)
     assert {round(right - left, 1), round(high - low, 1)} == {3, 0.5}
 
@@ -188,10 +188,10 @@ def test_plot():
 def test_what_the_view_menu_hides():
     data = (OURS / "utility.lnd").read_bytes()
     drawing = oldcad.read(data.replace(b"PAINTMASK:\t65471", b"PAINTMASK:\t65463"))
-    hidden = {item.kind for item in drawing.objects if not item.visible}
+    hidden = {item.word for item in drawing.objects if not item.visible}
     assert hidden == {"Overhead Utility", "Underground Utility", "Drain", "WaterMeter"}
     drawing = oldcad.read(data.replace(b"PAINTMASK:\t65471", b"PAINTMASK:\t65343"))
-    (head,) = (item for item in drawing.objects if item.kind == "Sprinkler Head")
+    (head,) = (item for item in drawing.objects if item.word == "Sprinkler Head")
     assert len(head.shapes) == 1
 
 

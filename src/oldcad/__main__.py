@@ -73,7 +73,8 @@ def about(drawing):
     everything = list(drawing.everything())
     kinds = {}
     for item in everything:
-        kinds[item.kind] = kinds.get(item.kind, 0) + 1
+        kind = item.kind or "empty"
+        kinds[kind] = kinds.get(kind, 0) + 1
     lines = [f"Program: {drawing.program}", f"Unit: {drawing.unit or 'unknown'}"]
     if drawing.sheet:
         lines.append(f"Sheet: {drawing.sheet.size[0]:g} x {drawing.sheet.size[1]:g} {drawing.sheet.unit}")

@@ -212,7 +212,7 @@ class _Records:
         """The records for an object, with the oldest first."""
         if isinstance(item.source, Record):
             return [item.source]
-        if item.kind == GROUP or self.new.program != PROGRAM or item.kind != DETAIL:
+        if item.word == GROUP or self.new.program != PROGRAM or item.word != DETAIL:
             found = [record for shape in item.shapes for record in self.shape(shape, item.layer)]
             return found + [record for child in item.children for record in self.item(child)]
         return self.detail(item)

@@ -10,6 +10,8 @@ x axis.
 import math
 from dataclasses import dataclass, field, replace
 
+USUAL_WIDTH = 0.8  # of a letter, for each of its height
+
 
 @dataclass(frozen=True)
 class Colour:
@@ -183,7 +185,7 @@ class Shape:
 @dataclass
 class Line(Shape):
     points: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     closed: bool = False
     hidden: list = field(default_factory=list)  # pairs of points on it, with a gap between each two
     ends: tuple = ("", "")  # what's on each end: "arrow" or "bullet"
@@ -195,18 +197,18 @@ class Lines(Shape):
     """Several lines with the same pen."""
 
     lines: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
 
 
 @dataclass
 class Arc(Shape):
-    """Part of a circle. It's clockwise if the end is less than the start."""
+    """Part of a circle. It's clockwise if the end is less than the start, and a whole circle if neither is given."""
 
     centre: tuple
     radius: float
-    start: float
-    end: float
-    pen: Pen
+    start: float = 0
+    end: float = math.tau
+    pen: Pen = field(default_factory=Pen)
     ends: tuple = ("", "")  # the same as for a line
     end_sizes: tuple = (0, 0)
 
@@ -215,10 +217,10 @@ class Arc(Shape):
 class Ellipse(Shape):
     centre: tuple
     radii: tuple
-    angle: float
-    start: float
-    end: float
-    pen: Pen
+    angle: float = 0
+    start: float = 0
+    end: float = math.tau
+    pen: Pen = field(default_factory=Pen)
 
 
 @dataclass
@@ -226,7 +228,7 @@ class Spline(Shape):
     """A curve through every point, mixed from the circles through each three of them."""
 
     points: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     closed: bool = False
 
 
@@ -235,7 +237,7 @@ class Bezier(Shape):
     """Bézier curves that follow on from each other, each starting at the last point of the one before."""
 
     points: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     degree: int = 3
 
 
@@ -244,7 +246,7 @@ class BSpline(Shape):
     """A curve that's pulled towards its points."""
 
     points: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     degree: int = 3
     knots: tuple = ()  # one more than the points and the degree together. Without any, they're evenly spaced
     weights: tuple = ()  # one for each point, if some pull harder
@@ -258,7 +260,7 @@ class Conic(Shape):
     corner: tuple
     end: tuple
     weight: float  # less than 1 is an ellipse, 1 a parabola and more a hyperbola
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
 
 
 @dataclass
@@ -266,7 +268,7 @@ class Outline(Shape):
     """Lines and curves joined end to end. Their own pens don't count."""
 
     parts: list
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     closed: bool = False
 
 
@@ -275,7 +277,7 @@ class Area(Shape):
     """A filled area. Each boundary is a list of points, or one of the shapes above."""
 
     boundaries: list
-    fill: Fill
+    fill: Fill = field(default_factory=Fill)
     pen: Pen | None = None  # for its outline
     rule: str = "overlaps"  # are holes. Or "windings", or "first" if all the others are holes in the first
     open: bool = False  # the pen leaves out the line that closes each boundary
@@ -287,17 +289,17 @@ class Hatch(Shape):
 
     boundaries: list
     spacing: float
-    angle: float
-    pen: Pen
+    angle: float = 0
+    pen: Pen = field(default_factory=Pen)
 
 
 @dataclass
 class Text(Shape):
     position: tuple  # of the left, middle or right of the first line, at the bottom of its capitals
     text: str
-    font: str
-    height: float  # of a capital
-    width: float  # of a letter
+    font: str = ""
+    height: float | None = None  # of a capital, which has to be given
+    width: float | None = None  # of a letter, or the usual one for its height
     angle: float = 0
     slant: float = 0
     align: str = "left"
@@ -311,6 +313,12 @@ class Text(Shape):
     on_paper: bool = False  # the height and width are in millimetres on the paper
     length: float = 0  # of its longest line, if the program says. The letters are made to fit it
     along: Shape | None = None  # a curve for it to follow, from its start, and not a straight line
+
+    def __post_init__(self):
+        if self.height is None:
+            raise TypeError("A text needs a height")
+        if self.width is None:
+            self.width = self.height * USUAL_WIDTH
 
 
 @dataclass
@@ -328,7 +336,7 @@ class Table(Shape):
     widths: list  # of its columns
     heights: list  # of its rows
     cells: dict  # by row and column, from 0
-    pen: Pen
+    pen: Pen = field(default_factory=Pen)
     text_height: float = 0
 
 

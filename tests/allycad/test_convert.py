@@ -104,23 +104,23 @@ def test_has_what_the_program_lists(name):
     lines, arcs, arrows, spans, inserts = [], [], [], [], []
     for item in items:
         boundaries = [edge for shape in item.shapes if isinstance(shape, shapes.Area) for edge in shape.boundaries]
-        if item.kind == "area":
+        if item.word == "area":
             for edge in boundaries:
                 if isinstance(edge, list):
                     lines += zip(edge, [*edge[1:], edge[0]], strict=True)
                 else:
                     arcs += edge.parts if isinstance(edge, shapes.Outline) else [edge]
-        elif item.kind == "line":
+        elif item.word == "line":
             lines.append(item.shapes[0].points)
-        elif item.kind == "point":
+        elif item.word == "point":
             lines.append(item.shapes[0].points * 2)
-        elif item.kind == "arc":
+        elif item.word == "arc":
             arcs += item.shapes
-        elif item.kind == "arrow":
+        elif item.word == "arrow":
             arrows.append(item)
-        elif item.kind == "dimension":
+        elif item.word == "dimension":
             spans.append(item.shapes[0])
-        elif item.kind == "insert":
+        elif item.word == "insert":
             inserts.append(item.shapes[0])
     listed = facts.listed("line", 4)
     if not drawing.source.negated:
@@ -284,7 +284,7 @@ def test_data():
 
 def test_the_parts_of_a_dimension():
     """They're in the program's DXF file."""
-    item = next(item for item in everything(sample("dim-horizontal").objects) if item.kind == "dimension")
+    item = next(item for item in everything(sample("dim-horizontal").objects) if item.word == "dimension")
     lines = [shape.points for shape in item.drawn if isinstance(shape, shapes.Line)]
     corners = [corner for shape in item.drawn if isinstance(shape, shapes.Area) for corner in shape.boundaries[0]]
     text = (FINE / "dxf" / "dim-horizontal.dxf").read_text("cp1252")

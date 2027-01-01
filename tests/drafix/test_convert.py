@@ -71,7 +71,7 @@ def read_by_us(item, inch):
     shape = item.shapes[0]
     pen = shape.colour if isinstance(shape, Reference) else shape.pen.colour
     look = [item.layer, pen.number]
-    if item.kind == "marker":
+    if item.word == "marker":
         return "ptmark", look, ""
     if isinstance(shape, Text):
         cos, sin = math.cos(shape.angle), math.sin(shape.angle)
@@ -88,12 +88,12 @@ def read_by_us(item, inch):
         ends = shape.start, shape.end - shape.start
         return "arc", [*look, *(at / inch for at in shape.centre), shape.radius / inch, *ends], ""
     points = shape.boundaries[0] if isinstance(shape, Area) else shape.points
-    if item.kind == "poly":
+    if item.word == "poly":
         closed = not shape.open if isinstance(shape, Area) else shape.closed
         look += [isinstance(shape, Area), closed]
     else:
         points = points[::-1]
-    return item.kind, [*look, *(value / inch for point in points for value in point)], ""
+    return item.word, [*look, *(value / inch for point in points for value in point)], ""
 
 
 def same(ours, theirs):
@@ -195,7 +195,7 @@ def test_the_group():
 
 def test_markers():
     items = sample("fine/MKALL").objects
-    assert [item.kind for item in items] == ["marker"] * 23
+    assert [item.word for item in items] == ["marker"] * 23
     assert sum(isinstance(shape, Text) for item in items for shape in item.shapes) == 0
     (cross,) = sample("fine/MKSIZE").objects
     points = [point for shape in cross.shapes for point in shape.points]

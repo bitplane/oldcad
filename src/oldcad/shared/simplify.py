@@ -176,7 +176,7 @@ class _Simplifier:
             self.measured = False
             if len(found) == 1 and found[0].id == symbol.id and found[0].children:
                 found = found[0].children  # as the symbol isn't a group in itself too
-            self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
+            self.new.symbols.append(drawing.Object(symbol.id, symbol.word, name=symbol.name, children=found))
         shown = {view.same_as: view.open for view in self.old.views.values() if view.same_as is not None}
         for item in self.old.objects:
             if not shown.get(item.view) or self.old.views[item.view].open:
@@ -449,18 +449,18 @@ class _Simplifier:
                     together.append(replace(part, layer=on))
                     continue
                 known = not found and len(item.picture) == 1
-                found.append(drawing.Object(item.id if known else self.number(), item.kind, on, shapes=[part]))
+                found.append(drawing.Object(item.id if known else self.number(), item.word, on, shapes=[part]))
         self.measured = measured
         if together:
             on = together[0].layer
             together = [replace(part, layer=None if part.layer == on else part.layer) for part in together]
-            found.append(drawing.Object(item.id, item.kind, on, shapes=together))
+            found.append(drawing.Object(item.id, item.word, on, shapes=together))
         inner = [part for child in item.children for part in self.inside(child, place, layer, in_symbol, view, scale)]
         if self.limits.groups and inner:
             for part in found:
                 part.id = self.number()
             on = self.numbers.get((layer, None))
-            return [drawing.Object(item.id, item.kind, on, name=item.name, children=found + inner)]
+            return [drawing.Object(item.id, item.word, on, name=item.name, children=found + inner)]
         found += inner
         if item.children and not in_symbol and not copied:
             self.note("A group or part came apart")

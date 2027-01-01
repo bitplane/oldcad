@@ -30,7 +30,7 @@ def read(name):
 
 
 def things(name, *kinds):
-    return [item for item in read(name).everything() if item.kind in kinds]
+    return [item for item in read(name).everything() if item.word in kinds]
 
 
 def only(name, kind):
@@ -116,7 +116,7 @@ def test_storeys():
 def test_rooms():
     room = only("10-room", "room")
     assert [high - low for low, high in box(room.trade.outline)] == near([4796.8, 2796.8])
-    words = [text.text for item in room.children if item.kind == "text" for text in item.shapes]
+    words = [text.text for item in room.children if item.word == "text" for text in item.shapes]
     assert words == ["Room(0)", "13415690.24 sq.mm"]
     assert 4796.8 * 2796.8 == near(13415690.24)
     assert only("11-room-named", "room").trade.name == "Den"
@@ -305,14 +305,14 @@ def test_a_driveway_with_a_bend():
 def test_imported_lines():
     """They're where the DXF has them, except for how the program put them in the middle."""
     drawing = read("93-dxf-colours")
-    lines = [item.shapes[0] for item in drawing.everything() if item.kind == "line"]
+    lines = [item.shapes[0] for item in drawing.everything() if item.word == "line"]
     colours = [line.pen.colour.rgb for line in lines]
     assert {(0, 255, 0), (255, 0, 0), (0, 0, 255)} == set(colours)
     first, red, blue = lines[:3]
     assert [math.dist(line.points[0][:2], line.points[1][:2]) for line in (first, red, blue)] == near(
         [4000, 2000, 2000]
     )
-    texts = {item.shapes[0].text: item.shapes[0] for item in drawing.everything() if item.kind == "text"}
+    texts = {item.shapes[0].text: item.shapes[0] for item in drawing.everything() if item.word == "text"}
     assert set(texts) == {"Hello world", "Up"}
     assert texts["Up"].height / texts["Hello world"].height == near(1.5)
     assert texts["Up"].pen.colour.rgb == (255, 0, 0)
@@ -322,7 +322,7 @@ def test_imported_lines():
 def test_a_drawing_that_was_traced():
     other = oldcad.read(OURS / "18-dxf-source.dxf")
     assert other.objects
-    ring = [item for item in read("18-dxf-traced").everything() if item.kind == "line"]
+    ring = [item for item in read("18-dxf-traced").everything() if item.word == "line"]
     sizes = [[high - low for low, high in box([point[:2] for point in item.shapes[0].points])] for item in ring]
     assert any(found == near([1200, 1200], rel=0.01) for found in sizes)
 

@@ -98,7 +98,7 @@ def test_the_places_of_blocks_stay():
 def test_only_what_changed_is_new():
     drawing = oldcad.read(MINE / "CHECKERS.MDF")
     before = drawing.source.items
-    moved = next(item for item in drawing.objects if item.kind == "text")
+    moved = next(item for item in drawing.objects if item.word == "text")
     (text,) = moved.shapes
     moved.shapes, moved.drawn = [replace(text, position=(text.position[0] + 1, text.position[1]))], None
     after, notes = written(drawing)

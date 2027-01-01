@@ -49,7 +49,7 @@ def seen(drawing):
     """Everything in a drawing as it's drawn, without what it was made from."""
     for item in drawing.everything():
         item.source = None
-    return [(item.layer, item.shapes) for item in drawing.everything() if item.kind != "sheet"]
+    return [(item.layer, item.shapes) for item in drawing.everything() if item.word != "sheet"]
 
 
 def picture(drawing):
@@ -75,7 +75,7 @@ def test_written_from_the_shapes_alone(path):
 
 def edges(drawing):
     """The edges of everything that's in a drawing but its sheet."""
-    drawing.objects = [item for item in drawing.objects if item.kind != "sheet"]
+    drawing.objects = [item for item in drawing.objects if item.word != "sheet"]
     if not any(item.shapes for item in drawing.objects):
         return []
     return raster.frame(drawing).box
@@ -84,7 +84,7 @@ def edges(drawing):
 def test_a_change_leaves_the_rest_alone():
     path = OURS / "fine" / "EVERY.KCF"
     before, drawing = Document.parse(path.read_bytes()), oldcad.read(path)
-    place, item = next((place, item) for place, item in enumerate(drawing.objects) if item.kind == "arc")
+    place, item = next((place, item) for place, item in enumerate(drawing.objects) if item.word == "arc")
     item.shapes = [replace(item.shapes[0], radius=item.shapes[0].radius * 2)]
     data, notes = keycad.write(drawing)
     after = Document.parse(data)
@@ -117,7 +117,7 @@ def test_shapes():
             Text((1, 2), "Café 12°", "x", 0.5, 0.4, 0.2, align="left"),
         )
     )
-    shapes = [item.shapes[0] for item in after.objects if item.kind != "sheet"]
+    shapes = [item.shapes[0] for item in after.objects if item.word != "sheet"]
     assert [type(shape) for shape in shapes][:2] == [Arc, Ellipse]
     assert shapes[0].radius == pytest.approx(0.3048)
     assert shapes[1].pen.weight == 3

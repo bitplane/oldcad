@@ -118,11 +118,11 @@ def _numbered(drawing):
 
 
 def _unsized(item, sized):
-    sizes = [child for child in item.children if child.kind == "dimension"]
-    if item.kind not in SIZED or item.place or not sizes:
+    sizes = [child for child in item.children if child.word == "dimension"]
+    if item.word not in SIZED or item.place or not sizes:
         return item
     sized.add(item.id)
-    return replace(item, children=[child for child in item.children if child.kind != "dimension"])
+    return replace(item, children=[child for child in item.children if child.word != "dimension"])
 
 
 def _slice_of(shape):

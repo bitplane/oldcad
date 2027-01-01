@@ -46,7 +46,7 @@ def geometry(item):
 PLAIN = [
     path
     for path in sorted(FINE.glob("*.skf"))
-    if all(item.kind not in ("dimension", "marker") and item.shapes for item in oldcad.read(path).everything())
+    if all(item.word not in ("dimension", "marker") and item.shapes for item in oldcad.read(path).everything())
     and not path.stem.startswith(("field", "layer-background", "hatch-spacing05", "text-center"))
 ]
 

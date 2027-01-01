@@ -256,7 +256,7 @@ def test_nothing_else_changes():
 
 def test_dimension_goes_with_its_parts():
     before = fine("dim-hz")
-    rest = [item for item in before.objects if item.kind != "dimension"]
+    rest = [item for item in before.objects if item.word != "dimension"]
     data, notes = microcadam.write(replace(before, objects=rest))
     assert notes == []
     after = Document.parse(data)
@@ -282,7 +282,7 @@ def test_symbol_can_change_and_go():
     assert notes == []
     assert written.symbols[0].id == part.id
     assert len(written.symbols[0].children) == len(part.children)
-    rest = [item for item in before.objects if item.kind != "ditto"]
+    rest = [item for item in before.objects if item.word != "ditto"]
     written, notes = again(replace(before, symbols=[], objects=rest))
     assert (written.symbols, notes) == ([], [])
 

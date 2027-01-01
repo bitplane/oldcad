@@ -80,7 +80,7 @@ def _kept(before, original):
     symbols = {symbol.id for symbol in original.symbols if symbol in before.symbols}
     for item in original.objects:
         old, move = were.get(item.id), (0, 0)
-        if old is None or item.kind in ("door", "window"):
+        if old is None or item.word in ("door", "window"):
             continue
         if item.place is not None:
             if replace(item.place, origin=(0, 0, 0)) != Place() or item.place.origin[2]:
@@ -90,12 +90,12 @@ def _kept(before, original):
             continue
         if replace(item, place=None, layer=old.layer) == old:
             found[item.id] = old.source.moved(*move) if any(move) else old.source
-            if item.kind == "wall":
+            if item.word == "wall":
                 walls[old.layer, old.source.number] = item.layer, item.place
     for item in original.objects:
         # A door is a place along its wall, so it goes where that does.
         old = were.get(item.id)
-        if old is None or item.kind not in ("door", "window"):
+        if old is None or item.word not in ("door", "window"):
             continue
         place = walls.get((old.layer, old.source.whole(raw.IN_WALL)))
         if place == (item.layer, item.place) and replace(item, place=None, layer=old.layer) == old:

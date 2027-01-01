@@ -124,7 +124,7 @@ def test_a_storey_lifts_what_is_in_it():
     heights = [
         found.place.point(point)[2]
         for found in shed().walk()
-        if isinstance(found.shape, Mesh) and found.object.kind == "wall"
+        if isinstance(found.shape, Mesh) and found.object.word == "wall"
         for point in found.shape.points
     ]
     assert (min(heights), max(heights)) == (150, 2550)
@@ -154,7 +154,7 @@ def test_nothing_else_needs_to_know(tmp_path):
 def test_a_roof_hides_the_walls():
     drawing = shed()
     [floor] = drawing.objects
-    floor.children = [item for item in floor.children if item.kind != "room"]
+    floor.children = [item for item in floor.children if item.word != "room"]
     both, _ = raster.draw(drawing, (400, 400))
-    floor.children = [item for item in floor.children if item.kind == "roof"]
+    floor.children = [item for item in floor.children if item.word == "roof"]
     assert both.tobytes() == raster.draw(drawing, (400, 400))[0].tobytes()

@@ -86,7 +86,7 @@ def test_shapes_are_what_was_typed():
 def test_symbols():
     drawing = sample("symbols")
     assert [(symbol.name, len(symbol.children)) for symbol in drawing.symbols] == [("PANE", 3), ("RING", 1)]
-    uses = [item.shapes[0] for item in drawing.objects if item.kind == "symbol"]
+    uses = [item.shapes[0] for item in drawing.objects if item.word == "symbol"]
     assert [use.name for use in uses] == ["PANE"] * 3
     assert uses[2].place.origin[:2] == near(130, 110)
     assert (uses[2].place.scale[0], uses[2].place.angle) == (pytest.approx(1.2), pytest.approx(math.radians(30)))
@@ -96,7 +96,7 @@ def test_labels():
     drawing = sample("feet")
     texts = [part.text for item in drawing.objects for part in item.drawn or [] if isinstance(part, shapes.Text)]
     assert texts == ["11'-0\"", "4'-6\""]
-    dimensions = [item for item in drawing.objects if item.kind == "dimension"]
+    dimensions = [item for item in drawing.objects if item.word == "dimension"]
     assert all(item.worked_out for item in dimensions)
     assert dimensions[0].shapes[0].style["unit"] == "ft"
     texts = [part.text for item in sample("measures").objects for part in item.drawn or [] if hasattr(part, "text")]

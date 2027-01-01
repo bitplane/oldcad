@@ -150,12 +150,12 @@ def test_texts(name, said, place, height, angle, slant):
 
 def test_groups():
     (group,) = oldcad.read(MINE / "fine/GROUP.BID").objects
-    assert group.kind == "group" and [child.kind for child in group.children] == ["rectangle"] * 2
+    assert group.word == "group" and [child.word for child in group.children] == ["rectangle"] * 2
     assert places(group.children[1].shapes[0].boundaries[0])[0] == (13, 4)
     assert len(oldcad.read(MINE / "fine/UNGROUP.BID").objects) == 2
     # Symbols are groups as well.
     plan = oldcad.read(MINE / "WIRES.BID")
-    assert sum(item.kind == "group" for item in plan.objects) == 10
+    assert sum(item.word == "group" for item in plan.objects) == 10
     assert sum(len(item.children) for item in plan.objects) == 26
 
 
@@ -172,7 +172,7 @@ def test_groups_in_groups():
 def test_drawings_have_their_layers_in_other_files(tmp_path):
     drawing = oldcad.read(MINE / "fine/LAY6.ZNG")
     assert {number: layer.name for number, layer in drawing.layers.items()} == {1: "L61.BID", 6: "L66.BID"}
-    assert [(item.layer, item.kind) for item in drawing.objects] == [(1, "rectangle"), (6, "arc")]
+    assert [(item.layer, item.word) for item in drawing.objects] == [(1, "rectangle"), (6, "arc")]
     hidden = oldcad.read(MINE / "fine/LAYHID.ZNG")
     assert [layer.visible for layer in hidden.layers.values()] == [True, False]
     shutil.copy(MINE / "fine/LAY2.ZNG", tmp_path)

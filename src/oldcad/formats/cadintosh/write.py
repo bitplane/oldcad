@@ -332,7 +332,7 @@ class _Writer:
         """Whether there's still nothing in a library but a copy of each symbol, to look at."""
         known = {item.id for item in self.original.symbols}
         return all(
-            item.kind == "symbol copy" and len(item.shapes) == 1 and isinstance(item.shapes[0], Reference)
+            item.word == "symbol copy" and len(item.shapes) == 1 and isinstance(item.shapes[0], Reference)
             and item.shapes[0].target in known and not item.children
             for item in self.original.objects
         )  # fmt: skip

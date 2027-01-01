@@ -134,13 +134,13 @@ class _Writer:
         nodes, links, labels, redrawn = {}, {}, {}, {}
         for item in original.objects:
             old = self.before.get(item.id)
-            if old is None or item.kind != old.kind or not item.visible or item.children or item.place:
+            if old is None or item.word != old.word or not item.visible or item.children or item.place:
                 continue
             kept = self.kept(item, old)
             if kept is not None:
-                store = links if item.kind in (*LINKS, LINK) else labels if item.kind == LABEL else nodes
+                store = links if item.word in (*LINKS, LINK) else labels if item.word == LABEL else nodes
                 store[item.id] = kept
-            elif item.kind in LINKS and item.shapes and isinstance(item.shapes[0], Line):
+            elif item.word in LINKS and item.shapes and isinstance(item.shapes[0], Line):
                 redrawn[item.id] = item
         mine = {*nodes, *links, *labels, *redrawn}
         unit = original.unit if self.source or not original.unit else "ft" if original.unit in IMPERIAL else "m"

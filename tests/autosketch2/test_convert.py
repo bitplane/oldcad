@@ -176,7 +176,7 @@ def test_layers_and_groups():
     assert [drawing.layers[number].visible for number in (1, 2, 3)] == [True, False, True]
     assert len(list(drawing.walk())) == 1
     (group,) = sample("g_nested").objects
-    assert sorted(item.kind for item in group.children) == ["group", "polygon"]
+    assert sorted(item.word for item in group.children) == ["group", "polygon"]
     assert sample("s_units").unit == "mm"
 
 

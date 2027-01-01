@@ -41,7 +41,7 @@ def test_a_packed_file():
     packed = bytes(int(bits[at : at + 8].ljust(8, "0")[::-1], 2) for at in range(0, len(bits), 8))
     packed = data[: raw.PACKED] + b"\1" + data[raw.PACKED + 1 : raw.START] + b"\0\6" + packed
     drawing = oldcad.read(packed)
-    assert [item.kind for item in drawing.objects] == [item.kind for item in oldcad.read(data).objects]
+    assert [item.word for item in drawing.objects] == [item.word for item in oldcad.read(data).objects]
     assert fastcad.write(drawing) == (packed, [])
 
 
@@ -67,7 +67,7 @@ def test_the_last_version(name):
     before.blocks = [block for block in before.blocks if not isinstance(block, raw.Table) or block.kind != raw.FONTS]
     later = data[: raw.VERSION] + b"\x18" + data[raw.VERSION + 1 : raw.START] + _later(before.blocks)
     drawing, wanted = oldcad.read(later), oldcad.read(data)
-    kinds = [[(item.kind, item.name) for item in one.everything()] for one in (drawing, wanted)]
+    kinds = [[(item.word, item.name) for item in one.everything()] for one in (drawing, wanted)]
     assert kinds[0] == kinds[1]
     assert fastcad.write(drawing) == (later, [])
     drawing.objects.pop()

@@ -171,7 +171,7 @@ def _ours(item, walls, size, off):
     wall = walls.get(item.id)
     if wall:
         line = Line([wall.start[:2], wall.end[:2]], Pen(width=wall.thickness, colour=tables.INK))
-        return replace(item, kind=f"{WALL}{item.id}", shapes=[line], drawn=None, children=children)
+        return replace(item, word=f"{WALL}{item.id}", shapes=[line], drawn=None, children=children)
     shapes = [replace(shape, style=OURS) if _is_ours(shape, size, off) else shape for shape in item.shapes]
     return replace(item, shapes=shapes, children=children)
 
@@ -321,7 +321,7 @@ class _Writer:
         points += points[:1] if line.closed else []
         points = [point for point, _ in itertools.groupby(points)]
         rgb, width = self.rgb(line.pen.colour), line.pen.width
-        kind = self.item.kind
+        kind = self.item.word
         wall = self.walls.get(int(kind.removeprefix(WALL))) if kind.startswith(WALL) else None
         if wall and len(points) > 1:
             return self.wall(wall, *points)

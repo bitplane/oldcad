@@ -54,7 +54,7 @@ def test_a_line_is_a_wall():
     drawing = read("KEYLINE")
     (item,) = drawing.objects
     (wall,) = item.shapes
-    assert (drawing.unit, item.kind) == ("m", "walls")
+    assert (drawing.unit, item.word) == ("m", "walls")
     assert len(wall.faces) == 1
     assert [wall.points[place] for place in wall.faces[0]] == [(2, 3, 3), (7, 5, 3), (7, 5, 0), (2, 3, 0)]
 
@@ -97,14 +97,14 @@ def test_faces(name, faces):
 def test_a_lid_is_a_face_with_four_corners():
     (item,) = read("HICON").objects
     (mesh,) = item.shapes
-    assert item.kind == "walls and faces" and sorted(map(len, mesh.faces)) == [4] * 5
+    assert item.word == "walls and faces" and sorted(map(len, mesh.faces)) == [4] * 5
     assert len(mesh.points) == 8 and len(mesh.edges) == 12
 
 
 def test_the_top_of_a_cone_is_one_point():
     (item,) = read("fine/SPINCONE").objects
     (mesh,) = item.shapes
-    assert item.kind == "solid" and {len(face) for face in mesh.faces} == {3}
+    assert item.word == "solid" and {len(face) for face in mesh.faces} == {3}
     assert len(mesh.points) == 19
 
 
@@ -118,7 +118,7 @@ def test_objects():
 
 def test_lines_without_a_height():
     drawing = read("fine/DIM2")
-    assert [item.kind for item in drawing.objects] == ["solid", "lines"]
+    assert [item.word for item in drawing.objects] == ["solid", "lines"]
     lines, arrows = drawing.objects[0].shapes
     assert lines.lines == [[(0, 0, 0), (4, 0, 0)]] and len(arrows.faces) == 2
 

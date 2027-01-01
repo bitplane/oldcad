@@ -1,94 +1,150 @@
-"""How a drawing is put together."""
+"""Making a drawing by hand, and looking inside one."""
+
+import math
+from pathlib import Path
 
 import pytest
 
-from oldcad.errors import FormatError
-from oldcad.model import drawing as model
-from oldcad.model.drawing import Drawing, Layer, Object, View
-from oldcad.model.shapes import BY_SYMBOL, Colour, Line, Pen, Place, Reference
+import oldcad
+from oldcad.model.buildings import Wall
+from oldcad.model.drawing import UNITS, Drawing, Object
+from oldcad.model.kinds import KINDS
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Ellipse,
+    Line,
+    Marker,
+    Outline,
+    Place,
+    Reference,
+    Spline,
+    Table,
+    Text,
+)
+from oldcad.model.solids import Mesh
 
-RED, BLUE = Colour(4, (255, 0, 0)), Colour(1, (0, 0, 255))
-
-
-def line(number, colour=None, **fields):
-    pen = Pen(colour=colour) if colour else Pen()
-    return Object(number, "line", shapes=[Line([(0, 0), (1, 0)], pen)], **fields)
-
-
-def use(number, target, *place, **fields):
-    return Object(number, "symbol", shapes=[Reference("", Place.at(*place), target, **fields)])
-
-
-def ends(drawing):
-    return [found.place.point((1, 0)) if found.place else (1, 0) for found in drawing.walk()]
-
-
-def test_symbols_in_symbols_and_parts_in_parts():
-    inner = Object(1, "symbol", children=[line(2)])
-    outer = Object(3, "symbol", children=[use(4, 1, (1, 0)), line(5)])
-    part = Object(6, "part", children=[use(7, 3, (0, 0), (2, 2))], place=Place.at((10, 10)))
-    drawing = Drawing("", [part, use(8, 3, (0, 5))], symbols=[inner, outer])
-    assert ends(drawing) == [(14, 10), (12, 10), (2, 5), (1, 5)]
-    assert [item.id for item in drawing.everything()] == [3, 4, 5, 1, 2, 6, 7, 8] or len(
-        list(drawing.everything())
-    ) == 8
+DATA = Path(__file__).parent / "data"
+SQUARE = [(0, 0), (1, 0), (1, 1), (0, 1)]
 
 
-def test_the_same_part_twice():
-    part = Object(1, "part", children=[line(2)], place=Place.at((10, 0)))
-    assert ends(Drawing("", [part, use(3, 1, (0, 5))])) == [(11, 0), (1, 5)]
+def near(value):
+    return pytest.approx(value, abs=1e-9)
 
 
-def test_what_a_symbol_takes_from_where_it_is():
-    symbol = Object(1, "symbol", children=[line(2, BY_SYMBOL), line(3), line(4, layer=2), line(5, BLUE)])
-    layers = {1: Layer(1, RED), 2: Layer(2, BLUE)}
-    placed = use(6, 1, (0, 0), colour=Colour(rgb=(1, 2, 3)))
-    placed.layer = 1
-    drawing = Drawing("", [placed], symbols=[symbol], layers=layers)
-    colours = [drawing.rgb(found.shape.pen.colour, found.layer, found.colour) for found in drawing.walk()]
-    assert colours == [(1, 2, 3), RED.rgb, BLUE.rgb, BLUE.rgb]
-    placed.shapes[0].colour = model.BY_LAYER
-    assert drawing.rgb(BY_SYMBOL, 1, next(iter(drawing.walk())).colour) == RED.rgb
+def test_making_one():
+    drawing = Drawing(unit="mm")
+    walls, other = drawing.layer("Walls", (255, 0, 0)), drawing.layer()
+    line = drawing.add(Line([(0, 0), (100, 0)]), layer=walls)
+    group = drawing.add(name="Shed", place=Place.at((5, 5)))
+    inner = drawing.add(Arc((0, 0), 10), Text((0, 0), "Door", height=5), inside=group, layer=other.number)
+    box = drawing.symbol("Box", Line(SQUARE, closed=True))
+    copies = drawing.copy(box, (50, 50), 2), drawing.copy(box, (60, 50), (2, 1), math.pi / 2, layer=walls)
+    assert (walls.number, other.number, other.name, walls.colour) == (1, 2, "2", Colour(rgb=(255, 0, 0)))
+    assert [item.id for item in (line, group, inner, box, *copies)] == [1, 2, 3, 4, 5, 6]
+    assert drawing.objects == [line, group, *copies] and group.children == [inner] and drawing.symbols == [box]
+    for name in ("draftchoice", "dxf", "felixcad"):
+        again = oldcad.FORMATS[name].read(oldcad.FORMATS[name].write(drawing)[0])
+        size = [value * UNITS.get(again.unit, 1) for value in again.extent()[1]]
+        assert size == pytest.approx((100, 52), rel=1e-3), name
 
 
-def test_what_is_hidden():
-    layers = {1: Layer(1, RED, visible=False)}
-    items = [line(1, layer=1), line(2, visible=False), line(3)]
-    drawing = Drawing("", items, layers=layers)
-    assert [found.object.id for found in drawing.walk()] == [3]
-    assert [found.object.id for found in drawing.walk(hidden=True)] == [1, 2, 3]
+def test_numbers_are_never_used_twice():
+    drawing = Drawing(objects=[Object(7, children=[Object(40)])], symbols=[Object(12)])
+    assert [drawing.add().id, drawing.add().id] == [41, 42]
+    drawing.objects.append(Object(90))
+    assert drawing.add().id == 91
+    drawing.symbols.append(Object(95))
+    assert drawing.add(inside=drawing.objects[0]).id == 96
+    assert drawing.add().id == 97
 
 
-def test_the_order_to_draw_in():
-    layers = {1: Layer(1, RED), 2: Layer(2, BLUE)}
-    drawing = Drawing("", [line(1, layer=2), line(2, layer=1), line(3, BLUE, layer=1)], layers=layers)
-    assert [found.object.id for found in drawing.walk()] == [1, 2, 3]
-    drawing.layer_order = [1, 2]
-    assert [found.object.id for found in drawing.walk()] == [2, 3, 1]
-    drawing.layer_order, drawing.colour_order = [], [4, 1]
-    assert [found.object.id for found in drawing.walk()] == [2, 1, 3]
+def test_what_is_usual():
+    assert Arc((0, 0), 1).end == math.tau and Ellipse((0, 0), (1, 2)).pen == Line([]).pen
+    assert Line([]).pen is not Line([]).pen
+    assert Text((0, 0), "A", height=10).width == 8
+    with pytest.raises(TypeError, match="height"):
+        Text((0, 0), "A")
 
 
-def test_a_symbol_in_itself(monkeypatch):
-    monkeypatch.setattr(model, "MOST_SEEN", 2000)
-    once = Object(1, "symbol", children=[use(2, 1, (1, 0)), line(3)])
-    assert len(list(Drawing("", [use(4, 1, (0, 0))], symbols=[once]).walk())) == model.DEEPEST + 1
-    twice = Object(1, "symbol", children=[use(2, 1, (1, 0)), use(3, 1, (0, 1))])
-    with pytest.raises(FormatError, match="too many"):
-        list(Drawing("", [use(4, 1, (0, 0))], symbols=[twice]).walk())
+def test_finding_shapes_where_they_are():
+    drawing = Drawing(unit="mm")
+    walls = drawing.layer("Walls")
+    box = drawing.symbol("Box", Line(SQUARE, closed=True), Text((0, 0), "Hi", height=1))
+    drawing.copy(box, (50, 50), 2, layer=walls)
+    drawing.add(Line([(0, 0), (9, 9)]))
+    drawing.add(Text((0, 0), "Nobody sees it", height=1), visible=False)
+    [line] = drawing.find(Line, layer="Walls")
+    assert (line.points, line.layer) == ([(50, 50), (52, 50), (52, 52), (50, 52)], 1)
+    assert box.shapes[0].points == SQUARE and box.shapes[0].layer is None
+    assert [text.height for text in drawing.find(Text)] == [2]
+    assert len(list(drawing.find(Text, hidden=True))) == 2
+    assert len(list(drawing.find(Line, Text))) == len(list(drawing.find())) == 3
+    for layer in (1, walls):
+        assert len(list(drawing.find(layer=layer))) == 2
+    assert not list(drawing.find(layer="Doors"))
 
 
-def test_notes_are_counted():
-    drawing = Drawing("", [])
-    for error in (0.1, 0.25, 0.2):
-        drawing.note("A curve became lines", error)
-    assert [str(note) for note in drawing.notes] == ["A curve became lines (3 times), up to 0.25 away"]
+@pytest.mark.parametrize(
+    ("shape", "corners"),
+    [
+        (Line([(1, 2), (-3, 4)]), ((-3, 2), (1, 4))),
+        (Line([(1, 2, 3), (4, 5, -6)]), ((1, 2, -6), (4, 5, 3))),
+        (Arc((10, 10), 5), ((5, 5), (15, 15))),
+        (Arc((0, 0), 5, 0, math.pi / 2), ((0, 0), (5, 5))),
+        (
+            Arc((0, 0), 5, math.pi / 4, -math.pi / 4),
+            ((5 * math.sqrt(0.5), -5 * math.sqrt(0.5)), (5, 5 * math.sqrt(0.5))),
+        ),
+        (Ellipse((0, 0), (5, 2), math.pi / 2), ((-2, -5), (2, 5))),
+        (Ellipse((0, 0), (5, 3), math.pi / 4), ((-math.sqrt(17), -math.sqrt(17)), (math.sqrt(17), math.sqrt(17)))),
+        (Text((1, 1), "ABC\nD", height=2, width=1), ((1, -1), (4, 3))),
+        (Text((0, 0), "ABC", height=2, width=1, angle=math.pi / 2, align="centre"), ((-2, -1.5), (0, 1.5))),
+        (Table((0, 10), [3, 4], [1, 2], {}), ((0, 7), (7, 10))),
+        (Area([SQUARE]), ((0, 0), (1, 1))),
+    ],
+)
+def test_how_far_it_goes(shape, corners):
+    drawing = Drawing()
+    drawing.add(shape)
+    low, high = drawing.extent()
+    assert (low, high) == (near(corners[0]), near(corners[1]))
 
 
-def test_two_windows_on_the_same_objects():
-    views = {1: View("model", open=False), 2: View("sheet"), 3: View("a", same_as=1), 4: View("b", same_as=1)}
-    part = Object(1, "part", children=[line(2)], view=1)
-    drawing = Drawing("", [part, line(3, view=2)], views=views)
-    assert [(found.object.id, found.view) for found in drawing.walk()] == [(3, 2), (2, 3), (2, 4)]
-    views[4].open = False
-    assert [(found.object.id, found.view) for found in drawing.walk()] == [(3, 2), (2, 3)]
+def test_nothing_goes_nowhere():
+    drawing = Drawing()
+    assert drawing.extent() is None
+    drawing.add(Line([(math.nan, 1)]))
+    assert drawing.extent() is None
+
+
+@pytest.mark.parametrize(
+    ("item", "kind"),
+    [
+        (Object(1, shapes=[Line(SQUARE)]), "line"),
+        (Object(1, "box", shapes=[Outline([SQUARE])]), "line"),
+        (Object(1, shapes=[Outline([SQUARE, Arc((0, 0), 1)])]), "curve"),
+        (Object(1, shapes=[Spline(SQUARE)]), "curve"),
+        (Object(1, "filled pie", shapes=[Area([SQUARE])]), "area"),
+        (Object(1, shapes=[Mesh([], [])]), "solid"),
+        (Object(1, shapes=[Marker("grid", [(0, 0)])]), "point"),
+        (Object(1, "ditto", shapes=[Reference("Box")]), "symbol"),
+        (Object(1, drawn=[Text((0, 0), "A", height=1)]), "text"),
+        (Object(1, shapes=[Line(SQUARE), Dimension("linear", [])]), "dimension"),
+        (Object(1, shapes=[Line(SQUARE), Area([SQUARE])]), "group"),
+        (Object(1, children=[Object(2)]), "group"),
+        (Object(1, "Garage Door", shapes=[Line(SQUARE)]), "door"),
+        (Object(1, "line", trade=Wall((0, 0), (1, 0), 1, 1)), "wall"),
+        (Object(1, "anything"), ""),
+    ],
+)
+def test_kinds(item, kind):
+    assert item.kind == kind and (not kind or kind in KINDS)
+
+
+def test_kinds_are_the_same_for_every_program():
+    for name in ("draftchoice/arcs.dch", "xcad/lines.xdr"):
+        for item in oldcad.read(DATA / name).everything():
+            assert item.kind in KINDS and item.word

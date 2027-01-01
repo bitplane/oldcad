@@ -148,7 +148,7 @@ def test_what_is_in_a_symbol_is_on_the_layer_it_was_put_on():
 
 def test_everything():
     assert [type(shape) for shape in shapes("everything")].count(Area) == 2
-    assert [item.kind for item in read("everything").objects].count("dimension") == 1
+    assert [item.word for item in read("everything").objects].count("dimension") == 1
     assert all(isinstance(shape, Line) for shape in shapes("many-200-lines"))
     assert len(shapes("many-200-lines")) == 200
 

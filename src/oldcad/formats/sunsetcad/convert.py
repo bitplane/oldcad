@@ -133,12 +133,12 @@ class _Converter:
             return
         lines, pen = [(self.at(*numbers[:2]), self.at(*numbers[2:])) for numbers in ends], self.pen(item.layer)
         if any(one[2:] != other[:2] for one, other in pairwise(ends)):
-            item.kind = "lines"
+            item.word = "lines"
             item.shapes = [Lines([list(line) for line in lines], pen)]
             return
         points = [lines[0][0], *(line[1] for line in lines)]
         closed = len(points) > 3 and ends[0][:2] == ends[-1][2:]
-        item.kind = "polyline" if len(lines) > 1 else "line"
+        item.word = "polyline" if len(lines) > 1 else "line"
         item.shapes = [Line(points[:-1] if closed else points, pen, closed)]
         if pen.dots and len(lines) > 1:
             # The dashes start again at each corner.

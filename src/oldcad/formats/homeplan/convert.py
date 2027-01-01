@@ -151,7 +151,7 @@ class _Converter:
         new = drawing.Drawing(PROGRAM, objects, self.unit, layers=layers, source=self.document)
         new.symbols = [symbol for symbol in self.symbols.values() if symbol]
         new.problem = self.document.problem
-        if any(item.kind == "unknown" for item in objects):
+        if any(item.word == "unknown" for item in objects):
             new.note("Something of a kind that oldcad doesn't know isn't shown")
         if lost := {page for (page, _), symbol in self.symbols.items() if not symbol}:
             names = ", ".join(figures.file_of(page) for page in sorted(lost))
@@ -163,11 +163,11 @@ class _Converter:
     def openings(self, objects):
         """Puts the doors and windows in the walls that they're on."""
         walls = [item.trade for item in objects if item.trade]
-        holes = [item for item in objects if item.kind in ("door", "window")]
+        holes = [item for item in objects if item.word in ("door", "window")]
         if len(walls) * len(holes) > MOST_TESTS:
             return
         for item in holes:
-            ends = item.source.points[:2] if item.kind == "door" else item.source.ends
+            ends = item.source.points[:2] if item.word == "door" else item.source.ends
             if len(ends) < 2:
                 continue
             ends = self.points(ends)
@@ -178,7 +178,7 @@ class _Converter:
                 along = sorted(x * across[0] + y * across[1] for x, y in away)
                 aside = max(abs(y * across[0] - x * across[1]) for x, y in away)
                 if aside <= wall.thickness * 0.51 and -0.01 * long <= along[0] < along[1] <= 1.01 * long:
-                    wall.openings.append(Opening(item.kind, along[0], along[1] - along[0], 0))
+                    wall.openings.append(Opening(item.word, along[0], along[1] - along[0], 0))
                     break
 
     # Places and looks.

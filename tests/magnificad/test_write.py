@@ -83,7 +83,7 @@ def test_round_things():
     ellipse = Ellipse((5, 5), (10, 4), math.pi / 2, 0, math.tau, PEN)
     turned = Ellipse((5, 5), (10, 4), 1, 0, math.tau, PEN)
     drawing, notes = written(Arc((1, 2), 3, 0, math.tau, PEN), arc, ellipse, turned)
-    kinds = [item.kind for item in drawing.objects]
+    kinds = [item.word for item in drawing.objects]
     assert kinds == ["circle", "arc", "ellipse", "polyline"]
     assert notes == ["A curve became short lines"]
     circle, arc, ellipse, _ = (item.shapes[0] for item in drawing.objects)
@@ -97,7 +97,7 @@ def test_only_its_own_kind_of_curve_stays_one():
     ours = BSpline([(-10, -10), (0, 0), (10, 10), (20, 0), (30, -10)], PEN)
     other = BSpline([(0, 0), (10, 30), (20, 0), (30, -10)], PEN)
     drawing, _ = written(ours, other)
-    assert [item.kind for item in drawing.objects] == ["curve", "polyline"]
+    assert [item.word for item in drawing.objects] == ["curve", "polyline"]
     assert drawing.objects[0].shapes[0].points == ours.points
     line = drawing.objects[1].shapes[0].points
     assert line[0] == near(curves.flatten(other, 0.1)[0], abs=1e-5)
@@ -114,7 +114,7 @@ def test_areas():
     )
     plain, edged, holed, ruled = drawing.objects
     assert plain.shapes[0].pen
-    assert [child.kind for child in edged.children] == ["polyline", "polyline"]
+    assert [child.word for child in edged.children] == ["polyline", "polyline"]
     assert edged.children[0].shapes[0].pen is None
     assert edged.children[1].shapes[0].pen.weight == 3
     assert holed.shapes[0].pen is None
@@ -133,7 +133,7 @@ def test_nothing_has_too_many_corners_to_be_filled():
     for found in areas:
         assert all(len(shape.boundaries[0]) <= 79 for shape in found)
         assert sum(map(_size, found)) == near(math.pi * 50**2, rel=0.01)
-    assert drawing.objects[0].children[1].kind == "circle"
+    assert drawing.objects[0].children[1].word == "circle"
     assert any("cut up" in note for note in notes)
 
 
@@ -149,7 +149,7 @@ def _size(area):
 def test_a_text_becomes_lines_in_a_group():
     drawing, notes = written(Text((10, 20), "Tén\nup", "Times", 7, 5, pen=PEN))
     (item,) = drawing.objects
-    assert item.kind == "group"
+    assert item.word == "group"
     assert raw.TEXT not in {found.source.kind for found in drawing.everything()}
     points = [point for shape in _shapes(item) for point in shape.points]
     assert min(x for x, _ in points) == near(10, abs=0.1)

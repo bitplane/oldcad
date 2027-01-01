@@ -99,9 +99,9 @@ def test_texts():
 
 def test_faces_with_holes_and_groups():
     bound, group, joined, *lines = read("holes").objects
-    assert (bound.kind, len(bound.children)) == ("face with holes", 3)
+    assert (bound.word, len(bound.children)) == ("face with holes", 3)
     assert spots(bound.children[0].shapes[0].points) == {(20, 20, 0), (120, 20, 0), (120, 100, 0), (20, 100, 0)}
-    assert [child.kind for child in group.children] == ["group", "face"]
+    assert [child.word for child in group.children] == ["group", "face"]
     assert joined.shapes[0].closed and len(lines) == 6
 
 

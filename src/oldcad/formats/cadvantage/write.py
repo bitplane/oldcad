@@ -182,7 +182,7 @@ class _Writer:
         if isinstance(shape, Text):
             return self.text(shape, colour)
         style, width = self.look(shape.pen)
-        if item.kind == KINDS[raw.POINT] and not style and not width and (mark := _mark(shape)):
+        if item.word == KINDS[raw.POINT] and not style and not width and (mark := _mark(shape)):
             return [Element(raw.POINT, *mark[1], (mark[0], mark[2]), colour)]
         if isinstance(shape, Arc):
             return [self.arc(shape, style, width, colour)]

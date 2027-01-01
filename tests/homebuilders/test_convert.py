@@ -34,7 +34,7 @@ def near(*places):
 
 
 def kinds(drawing):
-    return [item.kind for item in drawing.objects]
+    return [item.word for item in drawing.objects]
 
 
 @pytest.mark.parametrize("path", PROJECTS, ids=lambda path: path.stem)
@@ -72,7 +72,7 @@ def test_there_are_82():
 def test_walls(name, ends, thick):
     (item, *_) = read(name).objects
     wall = item.trade
-    assert (item.kind, wall.thickness) == ("wall", thick)
+    assert (item.word, wall.thickness) == ("wall", thick)
     assert [wall.start, wall.end] == near(*ends)
     (area,) = item.shapes
     (edge,) = area.boundaries
@@ -124,7 +124,7 @@ def test_openings(name, kind, along, size, sill):
     assert max(x for x, _ in left) == pytest.approx(120 + along, abs=0.1)
     assert min(x for x, _ in right) == pytest.approx(120 + along + size[0], abs=0.1)
     (child,) = item.children
-    assert child.kind == kind
+    assert child.word == kind
 
 
 def test_a_door_opens_the_right_way():
@@ -138,13 +138,13 @@ def test_a_door_opens_the_right_way():
 def test_the_farm_stand():
     """Its README has the sizes, from the program's own rulers and elevations."""
     drawing = oldcad.read(OURS / "farm-stand" / "FarmFinal.COORDINATES")
-    walls = [item.trade for item in sorted(drawing.objects, key=lambda item: item.id) if item.kind == "wall"]
+    walls = [item.trade for item in sorted(drawing.objects, key=lambda item: item.id) if item.word == "wall"]
     assert [round(wall.length / FOOT) for wall in walls] == [12, 8, 12, 8]
     assert [(hole.kind, hole.width, hole.height) for wall in walls for hole in wall.openings] == [
         ("door", 36, 80),
         ("window", 40, 40),
     ]
-    roofs = [item.trade for item in drawing.objects if item.kind == "roof"]
+    roofs = [item.trade for item in drawing.objects if item.word == "roof"]
     for roof in roofs:
         assert (roof.length, roof.level, roof.level + roof.rise) == pytest.approx((13 * FOOT, 98, 124.4))
         assert math.tan(roof.pitch) == pytest.approx(6 / 12)
@@ -240,7 +240,7 @@ def test_everything():
     drawing = read("everything")
     drawing.objects.sort(key=lambda item: item.id)
     assert kinds(drawing) == ["wall"] * 4 + ["fixture"] * 2 + ["tree", "text", "dimension", "line"]
-    assert [item.children[0].kind for item in drawing.objects if item.children] == ["door", "window"]
+    assert [item.children[0].word for item in drawing.objects if item.children] == ["door", "window"]
     (dimension,) = drawing.objects[-2].shapes
     assert isinstance(dimension, Dimension) and math.dist(*dimension.points) == 240
     lines, text = drawing.objects[-2].drawn
@@ -261,7 +261,7 @@ def test_a_dimension_whose_line_is_lost_keeps_its_number():
 
 def test_coverings():
     _, brick = read("wall-brick").objects
-    assert (brick.kind, brick.name) == ("covering", "brick") and brick.source[0].host == 0
+    assert (brick.word, brick.name) == ("covering", "brick") and brick.source[0].host == 0
     floor, carpet = read("floorcarpet").objects
     assert floor.shapes[0].boundaries == carpet.shapes[0].boundaries
 

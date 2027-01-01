@@ -125,7 +125,7 @@ def test_a_hidden_macro_shows_nothing():
 
 def test_the_place_of_a_macro_in_the_file_does_not_matter():
     """The program draws things in the order of their own records."""
-    names = [item.kind if not item.children else item.name for item in read("written/ORDR.ZEI").objects]
+    names = [item.word if not item.children else item.name for item in read("written/ORDR.ZEI").objects]
     assert names.index("LATE") == 1 and names.index("EARLY") == 2
 
 

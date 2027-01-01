@@ -182,13 +182,13 @@ def test_text():
     ],
 )
 def test_dimensions(name, words):
-    item = next(item for item in read(name).objects if item.kind == "dimension")
+    item = next(item for item in read(name).objects if item.word == "dimension")
     assert isinstance(item.shapes[0], Dimension)
     assert [shape.text for shape in item.drawn if isinstance(shape, Text)] == [words]
 
 
 def test_ordinates():
-    item = next(item for item in read("dimo").objects if item.kind == "dimension")
+    item = next(item for item in read("dimo").objects if item.word == "dimension")
     assert sorted(shape.text for shape in item.drawn if isinstance(shape, Text)) == ["0.000", "1.750", "2.750"]
 
 
@@ -204,9 +204,9 @@ def test_depth():
 
 
 def test_what_is_not_drawn():
-    action = next(item for item in read("action").objects if item.kind == "action")
+    action = next(item for item in read("action").objects if item.word == "action")
     assert isinstance(action.shapes[0], Marker) and action.attributes["command"].value == "ZEXT;"
-    note = next(item for item in read("note").objects if item.kind == "note")
+    note = next(item for item in read("note").objects if item.word == "note")
     assert note.name == "Bolts" and "\n" in note.attributes["note"].value
     assert any("picture" in note.text for note in read("fpictile").notes)
 

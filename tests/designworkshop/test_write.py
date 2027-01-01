@@ -172,7 +172,7 @@ def test_an_area_with_a_hole_and_something_in_it():
     assert sum(len(mesh.edges) for mesh in meshes) == 16
     assert all(mesh.fill.colour == RED for mesh in meshes)
     assert notes == []
-    assert new.objects[0].kind == "group"
+    assert new.objects[0].word == "group"
 
 
 def test_text_is_lines():

@@ -111,7 +111,7 @@ def near(*points):
 def test_everything():
     drawing = oldcad.read(DATA / "fine/ALLKINDS.DWG")
     kinds = "point line rectangle polygon circle arc ellipse curve component text"
-    assert [item.kind for item in drawing.objects] == kinds.split()
+    assert [item.word for item in drawing.objects] == kinds.split()
     assert (drawing.unit, drawing.program, drawing.notes) == ("in", "First CADD", [])
     point, line, rectangle, polygon, circle, arc, ellipse, curve, component, text = (
         item.shapes[0] for item in drawing.objects
@@ -181,8 +181,8 @@ def test_a_curve_bends_like_the_program_s():
 def test_copies():
     drawing = oldcad.read(DATA / "COMP.DWG")
     (symbol,) = drawing.symbols
-    assert symbol.name == "PAD" and [child.kind for child in symbol.children] == ["rectangle", "circle"]
-    first, second = (item.shapes[0] for item in drawing.objects if item.kind == "component")
+    assert symbol.name == "PAD" and [child.word for child in symbol.children] == ["rectangle", "circle"]
+    first, second = (item.shapes[0] for item in drawing.objects if item.word == "component")
     assert first.place.origin[:2] == pytest.approx((14, 4)) and first.place.scale == (1, 1)
     assert second.place.origin[:2] == pytest.approx((22, 4)) and second.place.scale == pytest.approx((2, 2))
     assert math.degrees(second.place.angle) == pytest.approx(45)
@@ -248,7 +248,7 @@ def test_the_pc_s_kind_of_file_has_the_same_in_it(name):
     here = oldcad.read(DATA / {"ELLIPS": "ELLIPSE.DWG"}.get(name, f"{name}.DWG"))
     there = oldcad.read(DATA / f"{name}PC.DWG")
     assert there.source.for_pc and not here.source.for_pc
-    assert [(item.kind, item.shapes) for item in there.objects] == [(item.kind, item.shapes) for item in here.objects]
+    assert [(item.word, item.shapes) for item in there.objects] == [(item.word, item.shapes) for item in here.objects]
     assert [symbol.children for symbol in there.symbols] == [symbol.children for symbol in here.symbols]
 
 

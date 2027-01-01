@@ -134,7 +134,7 @@ def test_other_curves():
     curve = Bezier([(0, 0), (0, 10), (10, 10), (10, 0)], RED)
     data, notes = firstcadd.write(new(curve))
     (item,) = firstcadd.read(data).objects
-    assert item.kind == "curve" and len(item.source.points) < 60 and notes
+    assert item.word == "curve" and len(item.source.points) < 60 and notes
     top = max(y for _, y in item.shapes[0].points)
     assert top == pytest.approx(7.5, abs=0.01)
     assert min(math.dist(point, (5, 7.5)) for point in item.shapes[0].points) < 0.3

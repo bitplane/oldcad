@@ -146,7 +146,7 @@ def test_what_was_not_changed_keeps_its_rows():
 def test_moving():
     drawing = read("everything")
     before = [record.numbers for record in drawing.source.records]
-    tree = next(item for item in drawing.objects if item.kind == "tree")
+    tree = next(item for item in drawing.objects if item.word == "tree")
     tree.place = Place((24, -12, 0))
     changed = [(one, two) for one, two in zip(before, rows(drawing), strict=True) if one != two]
     ((one, two),) = changed
@@ -163,7 +163,7 @@ def test_moving_a_wall_takes_its_door_along():
 
 def test_taking_something_away():
     drawing = read("everything")
-    drawing.objects = [item for item in drawing.objects if item.kind != "text"]
+    drawing.objects = [item for item in drawing.objects if item.word != "text"]
     document, _ = written(drawing)
     assert len(document.records) == len(read("everything").source.records) - 1
     assert document.labels == []

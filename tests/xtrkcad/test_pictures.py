@@ -70,7 +70,7 @@ def test_creamery():
     data = (MINE / "CREAMERY.BMP").read_bytes().replace(b"\r\n", b"\n")
     theirs = dark(Image.open(io.BytesIO(data)))
     one = ours(oldcad.read(MINE / "CREAMERY.XTC"), theirs.size, 20, 2.5)
-    texts = [item.source for item in oldcad.read(MINE / "CREAMERY.XTC").objects if item.kind == "text"]
+    texts = [item.source for item in oldcad.read(MINE / "CREAMERY.XTC").objects if item.word == "text"]
     for picture in (one, theirs):
         # The letters are from another font, and its long words end somewhere else.
         for text in texts:

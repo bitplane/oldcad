@@ -51,7 +51,7 @@ def test_drawing():
     assert len(drawing.objects) == 36
     assert drawing.source.revision == 100
     item = drawing.objects[0]
-    assert (item.id, item.kind, item.layer, item.view, item.depth) == (1025, "line", 0, 0, 3)
+    assert (item.id, item.word, item.layer, item.view, item.depth) == (1025, "line", 0, 0, 3)
     assert item.shapes == [shapes.Line([(15, 200), (135, 200)], Pen())]
     assert item.source.index == 1025
 
@@ -71,7 +71,7 @@ def test_drawing():
     ],
 )
 def test_plain_shapes_are_the_same_as_their_strokes(name, kinds):
-    assert {item.kind for item in sample(name).objects if not item.exact} == set(kinds)
+    assert {item.word for item in sample(name).objects if not item.exact} == set(kinds)
 
 
 def test_palettes():
@@ -195,7 +195,7 @@ def test_symbols_and_marks():
 
 def test_dimensions():
     found = sample("dimensions")
-    kinds = {item.shapes[0].kind for item in found.objects if item.kind == "dimension"}
+    kinds = {item.shapes[0].kind for item in found.objects if item.word == "dimension"}
     assert kinds == {"horizontal", "vertical", "linear", "diametric", "radial"}
     details = 19, 0, pack("BB11dBB", 77, 1, *range(10), 4, 0, 3)
     dimension = shape(DIMENSION, details, build.text("About a mile"), build.text_style())

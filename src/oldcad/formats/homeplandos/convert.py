@@ -92,7 +92,7 @@ class _Converter:
         new = drawing.Drawing(PROGRAM, objects, self.unit, PAPER, layers=layers, source=self.document)
         new.symbols = list(self.symbols.values())
         new.problem = self.document.problem
-        if any(item.kind == "unknown" for item in objects):
+        if any(item.word == "unknown" for item in objects):
             new.note("Something of a kind that oldcad doesn't know isn't shown")
         if self.left < 0:
             new.note("Some framing has too many lines to show")
@@ -101,7 +101,7 @@ class _Converter:
     def openings(self, objects):
         """Puts the doors in the walls that they're on."""
         walls = [item.trade for item in objects if item.trade]
-        doors = [item for item in objects if item.kind == "door" and item.shapes]
+        doors = [item for item in objects if item.word == "door" and item.shapes]
         if len(walls) * len(doors) > MOST_TESTS:
             return
         for item in doors:

@@ -51,7 +51,7 @@ def one_of_each():
 def changed_ferry():
     """A step has gone, a figure has moved, the roof is higher and there's a new bench."""
     drawing = oldcad.read(DATA / "FERRY.OBJ")
-    solids = [item for item in drawing.objects if item.kind == "solid"]
+    solids = [item for item in drawing.objects if item.word == "solid"]
     roof = max(
         solids, key=lambda item: max(point[2] for mesh in item.shapes for point in getattr(mesh, "points", [(0, 0, 0)]))
     )

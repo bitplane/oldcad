@@ -94,7 +94,7 @@ def test_points():
 def test_other_positions():
     """What was moved has how it was before after it, and that's hidden."""
     now, before = read("fine/mov").objects
-    assert (now.visible, before.visible, before.kind) == (True, False, "other position")
+    assert (now.visible, before.visible, before.word) == (True, False, "other position")
     drawing = read("fine/mov")
     assert places(before.shapes[0], drawing) == THE_L
     assert middle(places(now.shapes[0], drawing)) == [350, 160]

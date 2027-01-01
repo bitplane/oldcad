@@ -137,7 +137,7 @@ def area_of(edge):
 
 
 def test_a_flood_fill_goes_to_the_lines_around_it():
-    fill = next(item for item in oldcad.read(MINE / "fuell.zng").objects if item.kind == "flood fill")
+    fill = next(item for item in oldcad.read(MINE / "fuell.zng").objects if item.word == "flood fill")
     (area,) = fill.shapes
     ((edge),) = area.boundaries
     outline = [(1040, 928), (1440, 888), (1600, 1128), (1160, 1248)]
@@ -151,10 +151,10 @@ def test_a_flood_fill_gets_out_through_a_gap():
     assert sum(map(area_of, area.boundaries)) > 0.95 * math.prod(drawing.sheet.size)
     assert any("flood fill" in note.text for note in drawing.notes)
     # A dashed line doesn't hold it, and a gap has to have a whole dot in it.
-    fills = [item.shapes[0] for item in oldcad.read(MINE / "strich.zng").objects if item.kind == "flood fill"]
+    fills = [item.shapes[0] for item in oldcad.read(MINE / "strich.zng").objects if item.word == "flood fill"]
     held, *others = (area_of(fill.boundaries[0]) / UNIT**2 for fill in fills)
     assert held == near(200 * 152, rel=0.05) and all(size > 90000 for size in others)
-    fills = [item.shapes[0] for item in oldcad.read(MINE / "spalt.zng").objects if item.kind == "flood fill"]
+    fills = [item.shapes[0] for item in oldcad.read(MINE / "spalt.zng").objects if item.word == "flood fill"]
     sizes = [area_of(fill.boundaries[0]) / UNIT**2 for fill in fills]
     assert max(sizes[:5]) < 0.7 * sizes[5]
 
@@ -186,7 +186,7 @@ def test_symbols():
 
 def test_links_that_lead_nowhere():
     drawing = oldcad.read(MINE / "hive.zng")
-    lost = [item for item in drawing.objects if item.kind == "symbol" and item.shapes[0].target is None]
+    lost = [item for item in drawing.objects if item.word == "symbol" and item.shapes[0].target is None]
     assert len(lost) == 9 and all(item.drawn == [] for item in lost)
     assert [note.count for note in drawing.notes if "isn't in the file" in note.text] == [9]
 

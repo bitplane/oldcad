@@ -48,7 +48,7 @@ def test_every_kind():
 )
 def test_what_is_in_the_drawing(name, kinds, notes):
     drawing = oldcad.read(MINE / f"{name}.cad")
-    assert [item.kind for item in drawing.objects] == kinds
+    assert [item.word for item in drawing.objects] == kinds
     assert len(drawing.notes) == notes
 
 

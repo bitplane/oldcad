@@ -140,7 +140,7 @@ def test_scales(name, scale):
 
 def test_a_film_at_its_real_size():
     """The piers of the ferry landing are 16 by 40 inches."""
-    boxes = [item.shapes[0] for item in read("FERRY").objects if item.kind == "rectangle"]
+    boxes = [item.shapes[0] for item in read("FERRY").objects if item.word == "rectangle"]
     xs, ys = zip(*boxes[0].boundaries[0], strict=True)
     assert (max(xs) - min(xs), max(ys) - min(ys)) == (near(16 * 25.4, rel=1e-3), near(40 * 25.4, rel=1e-3))
 

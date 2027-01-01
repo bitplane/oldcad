@@ -53,11 +53,11 @@ def test_every_file(path):
     data = path.read_bytes()
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem) == ("Home Plan Pro", "")
-    figures = any(item.kind == "figure" for item in drawing.objects)
+    figures = any(item.word == "figure" for item in drawing.objects)
     assert [note.text.startswith(FIGURES) for note in drawing.notes] == [True] * figures
     assert homeplan.write(drawing) == (data, [])
     assert oldcad.identify(data) == [oldcad.FORMATS["homeplan"]]
-    assert not any(item.kind == "unknown" for item in drawing.objects)
+    assert not any(item.word == "unknown" for item in drawing.objects)
 
 
 # Against the DXFs that the program made, which are in dots.
@@ -264,14 +264,14 @@ def test_texts():
 
 
 def test_walls_with_openings():
-    walls = [item for item in read("walls").objects if item.kind == "wall"]
+    walls = [item for item in read("walls").objects if item.word == "wall"]
     assert len(walls) == 14 and all(isinstance(item.trade, Wall) for item in walls)
     first = walls[0].trade
     # It was drawn along one side.
     assert (first.thickness, first.length, first.start) == (6, 200, at(50, 53))
     assert walls[10].trade.thickness == walls[11].trade.thickness == 12.5
     cabin = read("cabin")
-    doors, windows = (sum(item.kind == kind for item in cabin.objects) for kind in ("door", "window"))
+    doors, windows = (sum(item.word == kind for item in cabin.objects) for kind in ("door", "window"))
     holes = [hole for item in cabin.objects if item.trade for hole in item.trade.openings]
     assert (doors, windows) == (3, 6)
     assert sorted(hole.width for hole in holes if hole.kind == "door") == near([30, 30, 36])

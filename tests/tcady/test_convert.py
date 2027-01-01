@@ -53,14 +53,14 @@ def test_every_file(path):
 )
 def test_one_thing_is_one_object(name, place):
     drawing = read(f"fine/{name}.TEX")
-    assert [item.kind for item in drawing.objects] == ["edge", "pixels"]
+    assert [item.word for item in drawing.objects] == ["edge", "pixels"]
     assert box(drawing.objects[1]) == place
 
 
 def test_an_empty_sheet_only_has_its_edge():
     drawing = read("fine/EMPTY.TEX")
     (edge,) = drawing.objects
-    assert edge.kind == "edge"
+    assert edge.word == "edge"
     assert box(edge) == (0, 0, 549, 174)
     assert drawing.sheet.size == (550, near(175 * 2.236))
     assert drawing.unit == ""
@@ -95,7 +95,7 @@ def test_parts(name, size):
     assert [row[: size[0]] for row in part.rows] == [
         row[left : left + size[0]] for row in whole.rows[top : top + size[1]]
     ]
-    assert not [item for item in read(f"fine/{name}.PEX").objects if item.kind == "edge"]
+    assert not [item for item in read(f"fine/{name}.PEX").objects if item.word == "edge"]
 
 
 def test_polygon():

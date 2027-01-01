@@ -235,7 +235,7 @@ class _Converter:
             source=self.document,
         )
         new.symbols = list(self.symbols.values())
-        if self.document.settings[raw.SHOWN_TOO] & raw.ROOM_SIZES and any(item.kind == "room" for item in new.objects):
+        if self.document.settings[raw.SHOWN_TOO] & raw.ROOM_SIZES and any(item.word == "room" for item in new.objects):
             new.note("The sizes that the program writes in rooms aren't shown")
         if self.lost:
             new.note("Something with an impossible size or place isn't shown", count=self.lost)
@@ -633,11 +633,11 @@ class _Converter:
         following = self.document.records[number : number + 1]
         if raw.has_symbol(record) and following:
             (symbol,) = following
-            item.kind, item.name = (
+            item.word, item.name = (
                 GROUPS.get(symbol.data[raw.S_GROUP], "symbol"),
                 symbol.words(raw.S_TITLE, raw.S_TITLED).replace("@", " "),
             )
-            item.layer = tables.FURNITURE if item.kind == "furniture" else tables.FIXTURES
+            item.layer = tables.FURNITURE if item.word == "furniture" else tables.FIXTURES
             back = deep - symbol.floats(raw.S_SIZE)[0]
             kind = symbol.data[raw.S_KIND]
             if kind == raw.SPA:
@@ -646,7 +646,7 @@ class _Converter:
                 back -= min(back / 2, EDGE) if _is_built_in(symbol) else back / 2
             place = Place.at((x + a * back, y + b * back), angle=math.atan2(a, -b))
             item.shapes = [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))]
-            if item.kind == "furniture" or not _is_built_in(symbol):
+            if item.word == "furniture" or not _is_built_in(symbol):
                 return
         item.shapes += self.cabinet(record, item.layer != tables.CABINETS)
 

@@ -75,9 +75,9 @@ def test_changes_keep_the_other_records():
     path = OURS / "cabin.pln"
     drawing = oldcad.read(path)
     before = Document.parse(path.read_bytes())
-    wall = next(item for item in drawing.objects if item.kind == "wall")
+    wall = next(item for item in drawing.objects if item.word == "wall")
     wall.place = Place((12, -6, 0))
-    door = next(place for place, item in enumerate(drawing.objects) if item.kind == "door")
+    door = next(place for place, item in enumerate(drawing.objects) if item.word == "door")
     del drawing.objects[door]
     after, _ = written(drawing)
     old, number = [record for place, record in enumerate(before.records) if place != door], drawing.objects.index(wall)

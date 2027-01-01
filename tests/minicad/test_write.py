@@ -224,7 +224,7 @@ def test_a_group_on_several_layers():
     assert notes == {"A group or part came apart"}
     lines[1].layer = None
     (group,) = again(drawing)[0].objects
-    assert (group.kind, len(group.children)) == ("group", 2)
+    assert (group.word, len(group.children)) == ("group", 2)
 
 
 @pytest.mark.parametrize(("pen", "fill"), [(Pen(), None), (None, Fill(Colour(rgb=(0, 0, 0)))), (Pen(), Fill())])

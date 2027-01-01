@@ -40,7 +40,7 @@ def read(name):
 
 
 def kinds(drawing):
-    return [item.kind for item in drawing.objects]
+    return [item.word for item in drawing.objects]
 
 
 def strokes(drawing):
@@ -132,7 +132,7 @@ def test_layers():
 
 def test_tracks():
     [item] = read("TRACK.RAL").objects
-    assert item.kind == "track" and item.attributes["article"].value == "Fl-6101"
+    assert item.word == "track" and item.attributes["article"].value == "Fl-6101"
     sides, ends = item.shapes[:2], item.shapes[2:4]
     assert [points(line.points) for line in sides] == [[(400, -285), (600, -285)], [(400, -315), (600, -315)]]
     assert sorted(line.points[0][0] for line in ends) == near([400, 600])
@@ -166,7 +166,7 @@ def test_joined_tracks():
     assert len(first) == len(second) == 3 and first[2][1] + second[2][1] == near(-600)
     slopes = [item.attributes["heights"].value for item in read("SLOPED.RAL").objects]
     assert points(slopes) == [(0, 10), (10, 20)]
-    bridge = [item for item in read("OVERPASS.RAL").objects if item.kind == "track"]
+    bridge = [item for item in read("OVERPASS.RAL").objects if item.word == "track"]
     heights = [item.attributes["heights"].value for item in bridge]
     assert points(heights) == [*((7 * step, 7 * step + 7) for step in range(8)), (56, 56), (56, 56)]
 
@@ -188,7 +188,7 @@ def test_filled_tracks():
     [("dim", 401), ("dim-reversed", 402), ("dim-vertical", 404), ("dim-diagonal", 503.8), ("mixed", 1599)],
 )
 def test_dimensions(name, length):
-    [item] = [item for item in read(f"fine/{name}.ral").objects if item.kind == "dimension"]
+    [item] = [item for item in read(f"fine/{name}.ral").objects if item.word == "dimension"]
     [shape] = item.shapes
     assert isinstance(shape, Dimension) and math.dist(*shape.points) == near(length, abs=0.05)
     assert item.drawn[1].text == f"{length:.1f} mm"
@@ -197,7 +197,7 @@ def test_dimensions(name, length):
 def test_structures():
     drawing = read("SHED.RAL")
     [shed] = drawing.objects
-    assert shed.kind == "structure" and shed.name == "Shed" and shed.attributes["in a pack"].value == 2
+    assert shed.word == "structure" and shed.name == "Shed" and shed.attributes["in a pack"].value == 2
     assert shed.attributes["price"].value == near(12.5)
     assert read("PRICE.RAL").objects[0].attributes["price"].value == near(14.5)
     [box] = [shape for shape in shed.shapes if isinstance(shape, Mesh)]
@@ -208,12 +208,12 @@ def test_structures():
 
 
 def test_ground():
-    grounds = [item for item in read("TERR2.RAL").objects if item.kind == "ground"]
+    grounds = [item for item in read("TERR2.RAL").objects if item.word == "ground"]
     [ground] = grounds
     corners = {point for shape in ground.shapes for point in shape.points}
     assert {(680, -550, 120), (1200, -550, 60)} <= corners
     assert len([point for point in corners if point[2]]) == 2
-    assert not any(item.kind == "ground" for item in read("TRACK.RAL").objects)
+    assert not any(item.word == "ground" for item in read("TRACK.RAL").objects)
 
 
 def test_flat_parts():

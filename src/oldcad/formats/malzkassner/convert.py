@@ -198,7 +198,7 @@ class _Converter:
         return item
 
     def copy(self, item, record):
-        item.kind = COPY
+        item.word = COPY
         look, *others = record.rows
         item.layer = raw.whole(look[10])
         library, name = raw.letters(look[11]), raw.letters(look[12])
@@ -222,7 +222,7 @@ class _Converter:
         item.layer = parts.layer
         make = getattr(self, "make_" + record.kind.lower(), None)
         if record.kind in dimensions.KINDS:
-            item.kind = DIMENSION
+            item.word = DIMENSION
             made = self.dimension(parts, record.kind)
         elif make and len(parts.points) < LEAST.get(record.kind, 0):
             raise FormatError("An object doesn't have all of its points")

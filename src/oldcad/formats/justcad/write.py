@@ -298,7 +298,7 @@ class _Writer:
 
 def _still_definition(original, kind):
     """Whether it's still one hatch or one set of multiple lines."""
-    if len(original.objects) != 1 or original.objects[0].kind != kind or original.symbols or original.unit != "in":
+    if len(original.objects) != 1 or original.objects[0].word != kind or original.symbols or original.unit != "in":
         return False
     (item,) = original.objects
     if item.place or item.shapes or not item.children or not item.name:

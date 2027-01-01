@@ -185,7 +185,7 @@ def test_many_points():
     assert item.shapes[0].points == [near(point, abs=1e-5) for point in points[:17]]
     ring = [(math.cos(turn / 50 * math.tau), math.sin(turn / 50 * math.tau)) for turn in range(50)]
     (area,) = desi.read(desi.write(made(Area([ring], Fill(RED))))[0]).objects
-    assert area.kind == "area" and ink(desi.read(desi.write(made(Area([ring], Fill(RED))))[0])) > 0.2
+    assert area.word == "area" and ink(desi.read(desi.write(made(Area([ring], Fill(RED))))[0])) > 0.2
 
 
 def test_symbols():

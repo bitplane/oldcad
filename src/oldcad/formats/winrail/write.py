@@ -123,7 +123,7 @@ class _Writer:
                     elif lost.solids:
                         self.new.note("Something that was changed is flat now")
                 self.add(item)
-            elif item.kind == GROUND:
+            elif item.word == GROUND:
                 ground = item.source
             else:
                 moved[item.id - 1] = len(self.elements)

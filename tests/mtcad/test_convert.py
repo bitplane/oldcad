@@ -189,7 +189,7 @@ def test_places_of_texts():
 
 def test_groups_and_copies():
     drawing = read("copies")
-    assert [item.kind for item in drawing.objects][:2] == ["group", "group"]
+    assert [item.word for item in drawing.objects][:2] == ["group", "group"]
     triangle = drawing.objects[1]
     copies = [shape for item in drawing.everything() for shape in item.shapes if isinstance(shape, Reference)]
     assert len(copies) == 8 and {copy.target for copy in copies} == {triangle.id}
@@ -252,7 +252,7 @@ def test_only_files_beside_it_are_read(tmp_path):
 
 def test_drawings_shown_over_it():
     for name, count in (("fine/ovsame", 1), ("fine/ovtwo", 2), ("fine/ovoff", 1)):
-        assert [item.kind for item in read(name).objects].count("overlay") == count
+        assert [item.word for item in read(name).objects].count("overlay") == count
 
 
 # Damaged files

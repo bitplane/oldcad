@@ -237,14 +237,14 @@ class _Converter:
         whole = record.slice == 0
         if math.isclose(wide, high):
             shape = Arc(centre, wide, start, end, pen)
-            item.kind = "circle" if whole else "arc"
+            item.word = "circle" if whole else "arc"
         else:
             shape = Ellipse(centre, (wide, high), 0, start, end, pen)
-            item.kind = "ellipse"
+            item.word = "ellipse"
         item.shapes = [shape]
         if not wide or not high:
             item.drawn, item.worked_out = [], True
-        elif item.kind != "ellipse" and self.fill(record, pen.colour):
+        elif item.word != "ellipse" and self.fill(record, pen.colour):
             edge = shape
             if not whole:
                 ends = [(centre[0] + wide * math.cos(way), centre[1] + wide * math.sin(way)) for way in (end, start)]

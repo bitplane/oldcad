@@ -82,7 +82,7 @@ def feet():
 
 def changed_board():
     drawing = read("DRAINBRD")
-    circle = next(item for item in drawing.objects if item.kind == "circle")
+    circle = next(item for item in drawing.objects if item.word == "circle")
     circle.shapes = [replace(circle.shapes[0], radius=circle.shapes[0].radius * 1.6)]
     line = Line([(2, 2), (9, 6.5)], Pen(colour=RED, dots=(3, 3)))
     drawing.objects.append(model.Object(900, "line", 0, 1, shapes=[line]))
@@ -109,7 +109,7 @@ def test_the_program_saved_the_same(name, make):
 def test_only_what_changed_is_written_again():
     drawing = read("DRAINBRD")
     old = list(drawing.source.records)
-    text = next(item for item in drawing.objects if item.kind == "text")
+    text = next(item for item in drawing.objects if item.word == "text")
     text.shapes = [replace(text.shapes[0], text="Other words")]
     new, notes = written(drawing)
     assert not notes and new.header == drawing.source.header and new.page == drawing.source.page

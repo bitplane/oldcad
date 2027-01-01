@@ -28,7 +28,7 @@ def read(name):
 
 def only(name, kind=None):
     """The last thing in a drawing, or the last of its kind."""
-    return [item for item in read(name).objects if kind in (None, item.kind)][-1]
+    return [item for item in read(name).objects if kind in (None, item.word)][-1]
 
 
 def corners(line):
@@ -57,7 +57,7 @@ def test_lines_and_boxes():
     assert box.shapes[0].closed and len(box.shapes[0].points) == 4 and (8, 2, 10, 3) == corners(box.shapes[0])
     assert len(read("BASE").objects) == 5 and len(read("EXPLODE").objects) == 8
     for name, box in {"MIRROR": (5, 2, 6.5, 3), "ROTATE": (6.5, 2, 7.5, 3.5), "COPY": (7.5, 4.5, 9, 5.5)}.items():
-        assert box in [corners(item.shapes[0]) for item in read(name).objects if item.kind == "polyline"]
+        assert box in [corners(item.shapes[0]) for item in read(name).objects if item.word == "polyline"]
 
 
 def test_layers():
@@ -120,7 +120,7 @@ def test_text():
 def test_upside_down_text():
     """What the program drew for a text with this bit, at its size on the screen in the picture."""
     drawing = read("written/REVERSED")
-    texts = [[shape.text for shape in item.shapes] for item in drawing.objects if item.kind == "text"]
+    texts = [[shape.text for shape in item.shapes] for item in drawing.objects if item.word == "text"]
     assert texts == [["LEFT"], ["TURN"], ["CENTRE"], ["RIGHT"], ["TWO", "LINES"], ["MID", "DLE"]]
     turned = [round(math.degrees(item.shapes[0].angle)) for item in drawing.objects[:3]]
     assert turned == [180, 210, 180]
@@ -130,7 +130,7 @@ def test_grouped_lines_that_do_not_meet():
     document = Document.parse((MINE / "EXACTLB.SSD").read_bytes())
     records = document.blocks[0].items
     records[2], records[3] = records[3], records[2]
-    (item,) = [item for item in convert(document).objects if item.kind == "lines"]
+    (item,) = [item for item in convert(document).objects if item.word == "lines"]
     assert isinstance(item.shapes[0], Lines) and len(item.shapes[0].lines) == 4
 
 
