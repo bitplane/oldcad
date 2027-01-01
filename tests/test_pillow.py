@@ -59,6 +59,7 @@ def test_unusual_sheets_open_at_a_sensible_size(size, units, pixels):
 
 SAMPLES = {
     "allycad": "allycad",
+    "anim8or": "anim8or",
     "arcon": "arcon",
     "arcade": "arcade-atari",
     "autosketch": "autosketch",

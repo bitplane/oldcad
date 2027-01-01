@@ -4,6 +4,7 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    anim8or,
     arcade,
     arcon,
     autosketch,
@@ -99,6 +100,7 @@ FORMATS = (
     studentcad,
     cadprofessional,
     stcad,
+    anim8or,
     thinking2d,
     northcad,
     mcad,
