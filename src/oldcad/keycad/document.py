@@ -42,6 +42,7 @@ NUMBERS = {
 # It opens some that it doesn't make itself, but DraftChoice does.
 NUMBERS |= {18: 5, 21: 5, 29: 5, 31: 2}  # an arrow, a box, a picture and a mark
 OBJECTS = {*NUMBERS, PATH, SPLINE, TAPE}
+LABELS = {COORDINATE, ANGLE, DIMENSION, LEADER}
 POINTS = {PATH: 28, SPLINE: 28, TAPE: 34}  # where the number of steps is, for the ones with any number of points
 PAPER = 134  # where the defaults have the height of the paper that can be drawn on, in inches
 NAME = 12  # letters, for a layer
@@ -189,6 +190,10 @@ class Document:
             else:
                 self.objects.append(record)
 
+    def records(self):
+        """Everything that's drawn, and what's in the symbols."""
+        return [*(part for symbol in self.symbols for part in symbol.parts), *self.objects]
+
     def first(self, kind):
         """The first record of a kind that's in the settings, or None in a library."""
         return next((record for record in self.settings if record.kind == kind), None)
@@ -240,7 +245,8 @@ class Document:
     real_version = 201  # for what's the same in DraftChoice, which grew out of this
     look_size = LOOKS.size
 
-    def look(self, record):
+    @staticmethod
+    def look(record):
         """What an object looks like."""
         style, width, font, fill, _, layer, spacing = struct.unpack_from("<HBBBBH6s", record.data)
         return Look(style, width, font, fill, layer, real(spacing))

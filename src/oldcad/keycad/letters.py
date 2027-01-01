@@ -7,6 +7,7 @@ from oldcad.draftchoice import tables
 from oldcad.lettering import KNOWN, Lettering, strokes
 
 FONT = "Key CAD Complete"
+SECOND = "Key CAD Complete 2"  # the font that a text can have, which shows nothing until someone loads one
 HEIGHT = 100  # of a capital, in steps of the grid
 EM = HEIGHT / tables.CAPITALS  # of a text that's as wide as it's high
 
@@ -129,3 +130,8 @@ def dressed(text):
     place = x - back * math.cos(text.angle), y - back * math.sin(text.angle)
     length = KNOWN[FONT].starts(text.text)[1] / EM * width
     return replace(text, position=place, font=FONT, align="left", length=length)
+
+
+def length_of(text):
+    """How long a text is, in the widths of its letters."""
+    return KNOWN[FONT].starts(text)[1] / KNOWN[FONT].width

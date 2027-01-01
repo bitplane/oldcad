@@ -112,13 +112,19 @@ def size_of(look):
 class Maker(DraftChoiceMaker):
     """Makes an object from a record."""
 
+    def __init__(self, document):
+        super().__init__(document)
+        self.colours = {number: layer.colour for number, layer in enumerate(document.layers, 1)}
+
     def object(self, number, record, in_symbol=False):
         known = record.kind in others.OBJECTS and record.kind in raw.OBJECTS
         if not known or record.kind == raw.DIMENSION and record.word(2) >> 4 & 3 == 3:
             return drawing.Object(number, UNKNOWN, source=record)
         item = super().object(number, record, in_symbol)
         look = self.document.look(record)
-        if look.font == 0 or record.kind != raw.TEXT:
+        if look.font and record.kind == raw.TEXT:
+            item.shapes[0].font = letters.SECOND
+        else:
             item.shapes = [_dressed(shape) for shape in item.shapes]
             item.drawn = item.drawn and [_dressed(shape) for shape in item.drawn]
         if not item.shapes:
@@ -136,6 +142,8 @@ class Maker(DraftChoiceMaker):
 
     def fill(self, look):
         fill = fill_of(look.fill)
+        if fill and fill.dots and not fill.back and self.colours.get(look.layer) == 0:
+            return None  # a pattern that's black and see-through doesn't show
         if fill and fill.spacing:
             # The size is for the drawing, and a hatch here is for the paper.
             apart = size_of(look) * 1000 / (self.document.scale or 1)
@@ -164,7 +172,9 @@ class Maker(DraftChoiceMaker):
         if record.kind == raw.DIMENSION:
             look = replace(look, font=0)  # which would be another bit for the arrows in DraftChoice
         elif record.kind == raw.ANGLE:
-            shape, (arc, *_) = super().label(record, look, pen, reals)
+            numbers = reals(6)
+            numbers[3] = 1  # how much wider than high it is, which an angle can't be
+            shape, (arc, *_) = super().label(record, look, pen, lambda count: numbers)
             return shape, labels.angle(arc, self.document.text_size, self.decimals, pen, left=-1e-9)
         elif record.kind == raw.COORDINATE:
             shape, (text,) = super().label(record, look, pen, reals)

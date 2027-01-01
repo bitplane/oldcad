@@ -172,6 +172,7 @@ class Shapes:
     start as is on each layer.
     """
 
+    record_class = Record
     fills = FILLS
     tables = tables
 
@@ -179,7 +180,7 @@ class Shapes:
         self.same, self.numbers, self.steps = same, numbers, steps
 
     def records(self, item):
-        if item.id in self.same and isinstance(item.source, Record):
+        if item.id in self.same and isinstance(item.source, self.record_class):
             return [item.source]
         layer = item.layer if item.layer is not None else 1
         step = self.steps.get(layer, min(self.steps.values()))
@@ -216,7 +217,7 @@ class Shapes:
 
     def record(self, kind, look, *values, after=b""):
         head = struct.pack("<HBBBBH", look.style, look.width, look.font, look.fill, 0, look.layer)
-        return Record(kind, head + pack_real(look.spacing) + _reals(*values) + after)
+        return self.record_class(kind, head + pack_real(look.spacing) + _reals(*values) + after)
 
     def shape(self, shape, layer, step):
         """The records for a shape that's been cut down to the ones that there are."""
