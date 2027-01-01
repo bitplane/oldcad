@@ -155,6 +155,13 @@ def test_patterns_that_it_shows_white_become_hatches():
     assert "A pattern became a hatch, as they can only have black behind them" in notes
 
 
+def test_a_hatch_needs_a_line_around_it():
+    """In the program an area with a hatch and no line was empty."""
+    after, notes = written(made(Area([SQUARE], tables.HATCHES[69])))
+    assert after.objects[-1].shapes[0].fill.lines and after.objects[-1].shapes[0].pen
+    assert "A hatched area got a line around it, because the hatch is drawn with the same pen" in notes
+
+
 def test_too_far_away():
     with pytest.raises(FormatError):
         keycad.write(made(Line([(0, 0), (1e30, 0)], Pen())))
@@ -170,7 +177,7 @@ def test_other_programs_drawings(name):
     assert len(colours) > 3
 
 
-@pytest.mark.parametrize(("name", "origin"), [("SHED", "draftchoice/shed.dch")])
+@pytest.mark.parametrize(("name", "origin"), [("SHED", "draftchoice/shed.dch"), ("HALL", "student-cad2/hall.zei")])
 def test_what_the_program_saved_again(name, origin):
     """It wrote the same shapes back that it had read from our file."""
     ours, _ = written(oldcad.read(DATA / origin))

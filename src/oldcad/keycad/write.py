@@ -205,7 +205,9 @@ class Shapes(DraftChoiceShapes):
             fill = fill_of(number)
             self.note("A pattern became a hatch, as they can only have black behind them")
         look = super().look(layer, step, pen, fill)
-        if fill and not pen:
+        if fill and not pen and fill.spacing:
+            self.note("A hatched area got a line around it, because the hatch is drawn with the same pen")
+        elif fill and not pen:
             look.width = look.font = raw.NOTHING
         return look
 

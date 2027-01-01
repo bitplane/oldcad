@@ -145,6 +145,8 @@ class Maker(DraftChoiceMaker):
         fill = fill_of(look.fill)
         if fill and fill.dots and not fill.back and self.colours.get(look.layer, 0) < tables.LIGHT:
             return None
+        if fill and fill.spacing and look.width == raw.NOTHING:
+            return None  # as its lines are drawn with the pen of the outline
         if fill and fill.spacing:
             # The size is for the drawing, and a hatch here is for the paper.
             apart = size_of(look) * 1000 / (self.document.scale or 1)

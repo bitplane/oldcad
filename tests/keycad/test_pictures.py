@@ -99,10 +99,7 @@ def test_matches_what_it_plots(name):
     for item in drawing.objects:
         # These aren't on the plot, as the program only has a second font when somebody loads one.
         item.shapes = [shape for shape in item.shapes if getattr(shape, "font", "") != letters.SECOND]
-    (across, _), (_, up) = drawing.source.frame.steps[:2]
-    paper = drawing.source.scale / 3.28084 / 12  # as its feet are
-    sheet = across / paper * 100, up / paper * 100
-    mine = ours(drawing, (0, size[1] - 1), sheet, size)
+    mine = ours(drawing, (0, size[1] - 1), (1000, 750), size)  # as the sheet is 10 by 7.5 inches
     share = wrong_pixels(ink(mine), plot(DATA / f"{name}.PLT", 100, size))
     print(f"{name}: {share:.2f} wrong in a thousand")
     assert share <= 0.3
