@@ -58,14 +58,14 @@ def _is_periodic(shape):
     )
 
 
-def _keeps(shape):
+def keeps(shape):
     """Whether a shape can stay as it is."""
     if isinstance(shape, Pen):
         return shape.name == HOLLOW
     if isinstance(shape, Line):
         return len(shape.points) < MOST_POINTS
     if isinstance(shape, Outline):
-        return all(map(_keeps, shape.parts))
+        return all(map(keeps, shape.parts))
     if isinstance(shape, Bezier):
         return shape.degree == 3 and len(shape.points) % 3 == 1 and len(shape.points) > 3
     if isinstance(shape, BSpline):
@@ -103,7 +103,7 @@ LIMITS = Limits(
     dashes=16,
     real_dashes=True,
     holes=True,
-    keeps=_keeps,
+    keeps=keeps,
     keeps_fill=_keeps_fill,
     furthest=MOST_FAR,
 )
@@ -127,7 +127,7 @@ def write(original):
         source = before = None
     if source and not (len(source.table(raw.SETTINGS)) >= 112 and source.styles and source.fills):
         source = before = None  # as its tables are damaged
-    same = _unchanged(before, original) if source else set()
+    same = unchanged(before, original) if source else set()
     # A line in 3D in a file of its own stays one, and doesn't turn the drawing.
     limits = replace(LIMITS, heights=bool(source))
     marked = replace(
@@ -140,12 +140,12 @@ def write(original):
         new.note("It's a file of an older version now, with only what that has")
     sources = {item.id: item.source for item in original.everything()} if source else {}
     try:
-        return _Writer(new, source, same, sources).run(), new.notes
+        return Writer(new, source, same, sources).run(), new.notes
     except (OverflowError, struct.error) as error:
         raise FormatError("There's a number that's too big for the file") from error
 
 
-def _unchanged(before, original):
+def unchanged(before, original):
     """The numbers of the objects and symbols that are as they were in the file."""
     were = {item.id: item for item in (*before.objects, *before.symbols)}
     known = {item.id: item.name for item in original.symbols}
@@ -156,7 +156,7 @@ def _unchanged(before, original):
         if were.get(item.id) == item
         and all(
             shape.target is None or known.get(shape.target) == wanted.get(shape.target)
-            for part in _tree([item])
+            for part in tree_of([item])
             for shape in part.shapes
             if isinstance(shape, Reference)
         )
@@ -186,7 +186,11 @@ def _marked(item, same, source=None):
     return replace(item, shapes=shapes, children=[_marked(child, same, source) for child in item.children])
 
 
-class _Writer:
+class Writer:
+    """Other programs by the same makers only change some of this."""
+
+    kept = Entity  # what an object that was in such a file came from
+
     def __init__(self, new, source, same, sources):
         self.new = new
         self.source = source
@@ -277,7 +281,7 @@ class _Writer:
             elif symbol.id not in done:
                 done.add(symbol.id)
                 left.append((symbol, True))
-                shapes = (shape for item in _tree(symbol.children) for shape in item.shapes)
+                shapes = (shape for item in tree_of(symbol.children) for shape in item.shapes)
                 inside = {shape.target for shape in shapes if isinstance(shape, Reference)}
                 left += [(known[number], False) for number in sorted(inside & set(known))]
         return order
@@ -305,12 +309,12 @@ class _Writer:
         if item.id in self.same:
             return [self.untouched(item)]
         was = self.sources.get(item.id)
-        was = was if isinstance(was, Entity) else None
+        was = was if isinstance(was, self.kept) else None
         found, left = [], list(item.shapes)
         self.layer = item.layer if item.layer is not None else self.layer
         layer = self.layer
         hatches = [shape for shape in left if isinstance(shape, Hatch)]
-        if was and was.fill and hatches:
+        if hatches and was and was.fill:
             # The lines around it are part of the same object.
             around = [shape for shape in left if not isinstance(shape, Hatch)]
             pens = {(self.colour(shape.pen.colour, True), shape.pen.dashes) for shape in around}
@@ -335,7 +339,7 @@ class _Writer:
             found += self.entities(child, inside=True)
             self.layer = layer
         if len(found) > 1 and (not inside or item.children):
-            return [self.group(found)]
+            return self.group(found)
         return found
 
     def untouched(self, item):
@@ -351,7 +355,7 @@ class _Writer:
         return entity
 
     def group(self, items):
-        return self.entity(raw.GROUP, b"", self.look(Colour(1), keep=True), items=items)
+        return [self.entity(raw.GROUP, b"", self.look(Colour(1), keep=True), items=items)]
 
     def shape(self, shape, was=None):
         if isinstance(shape, Text):
@@ -366,7 +370,11 @@ class _Writer:
             return [self.entity(raw.POINT, self.pack(point[:2]), self.pen(pen)) for point in shape.points]
         if isinstance(shape, Area):
             return self.area(shape)
-        parts = _parts(shape)
+        return self.strokes(shape, was)
+
+    def strokes(self, shape, was=None):
+        """The entities for a line or a curve."""
+        parts = parts_of(shape)
         flags, fill = 0, None
         if was and len(parts) == 1:
             # Its arrows, and what's in it if that's nothing that other programs have.
@@ -440,14 +448,14 @@ class _Writer:
             for edge in shape.boundaries:
                 edge = Line(edge, pen, not shape.open) if isinstance(edge, list) else edge
                 look = self.pen(pen)
-                found += [self.entity(*self.stroke(part), look) for part in _parts(edge)]
+                found += [self.entity(*self.stroke(part), look) for part in parts_of(edge)]
         return found
 
     def filled(self, boundaries, look):
         """An object with something in it. One with several edges, or with corners in curved ones, is made of parts."""
         parts = []
         for edge in boundaries:
-            parts += _parts(Line(edge, Pen(), True) if isinstance(edge, list) else edge, whole=True)
+            parts += parts_of(Line(edge, Pen(), True) if isinstance(edge, list) else edge, whole=True)
         made = [self.stroke(part) for part in parts]
         if len(parts) == 1 and strokes.is_closed(parts[0]):
             return self.entity(*made[0], look)
@@ -496,7 +504,7 @@ class _Writer:
     def text(self, shape, was=None):
         rows = shape.text.split("\n")
         name = shape.font
-        style = raw.letters(was.body).style & raw.STRUCK if was and was.kind == raw.TEXT else 0
+        style = self.is_struck(was) * raw.STRUCK if was and was.kind == raw.TEXT else 0
         for word, bit in ((" Bold", raw.BOLD), (" Italic", raw.ITALIC), (" Bold", raw.BOLD)):
             if name.endswith(word) and name != word:
                 name, style = name[: -len(word)], style | bit
@@ -524,9 +532,16 @@ class _Writer:
         y = shape.position[1] - down * math.cos(shape.angle)
         spacing = 100 * (shape.line_spacing * shape.height / height if len(rows) > 1 else tables.LINE)
         place = ("left", "centre", "right").index(shape.align)
-        body = struct.pack("<H6fIBx", font, x, y, height, stretch, shape.angle, spacing, style, place)
-        body += "\r\n".join(rows).encode("cp1252", "replace") + b"\0"
-        return [self.entity(raw.TEXT, body, self.look(shape.pen.colour))]
+        found = raw.Letters(font, (x, y), height, stretch, shape.angle, spacing, style, place, "\r\n".join(rows))
+        return [self.entity(raw.TEXT, self.letters(found), self.look(shape.pen.colour))]
+
+    def is_struck(self, was):
+        return bool(raw.letters(was.body).style & raw.STRUCK)
+
+    def letters(self, text):
+        """The body of a text."""
+        values = text.font, *text.position, text.height, text.stretch, text.angle, text.spacing, text.style, text.place
+        return struct.pack("<H6fIBx", *values) + text.text.encode("cp1252", "replace") + b"\0"
 
     def entity(self, kind, body, look, items=None):
         flags, colour, layer, style, fill, width = look
@@ -742,18 +757,18 @@ def _inner(entity):
     return replace(entity, head=bytes([entity.head[0] | raw.INSIDE]) + entity.head[1:])
 
 
-def _parts(shape, whole=False):
+def parts_of(shape, whole=False):
     """The lines and curves that a shape is made of, each of which can be an object. A whole one has to be closed."""
     if isinstance(shape, Outline):
-        found = [part for inner in shape.parts for part in _parts(inner)]
+        found = [part for inner in shape.parts for part in parts_of(inner)]
         if shape.closed or whole:
             first, last = curves.flatten(found[0], math.inf)[0], curves.flatten(found[-1], math.inf)[-1]
             if math.dist(first, last) > CLOSE * strokes.size_of(found):
                 found.append(Line([last, first], shape.pen))
         return found
-    if isinstance(shape, Bezier) and _keeps(shape):
+    if isinstance(shape, Bezier) and keeps(shape):
         return [replace(shape, points=shape.points[at : at + 4]) for at in range(0, len(shape.points) - 3, 3)]
-    if isinstance(shape, Line) or _keeps(shape):
+    if isinstance(shape, Line) or keeps(shape):
         return [shape]
     return [Line(curves.flatten(shape, _coarse(shape) / 50), shape.pen, whole)]
 
@@ -769,7 +784,7 @@ def _colour(shape):
 
 def _in_its_colour(item):
     """Whether something in a symbol has the colour of the copy, and isn't a copy itself."""
-    shapes = [shape for part in _tree([item]) for shape in part.shapes]
+    shapes = [shape for part in tree_of([item]) for shape in part.shapes]
     colours = [_colour(shape) for shape in shapes if not isinstance(shape, Reference)]
     return any(colour and colour.by == "symbol" for colour in colours)
 
@@ -782,7 +797,7 @@ def _entities(blocks):
         left += [item for item in reversed(entity.items) if isinstance(item, Entity)]
 
 
-def _tree(objects):
+def tree_of(objects):
     left = list(objects)
     while left:
         item = left.pop()
