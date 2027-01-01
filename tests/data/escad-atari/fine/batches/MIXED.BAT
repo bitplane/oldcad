@@ -1,0 +1,21 @@
+escad-batch
+SETA-STY-01
+SETA-LINECO-01
+SETA-LEN 12
+SETA-SIZE 2.5
+SETA-SCR 900
+TEXT HOR
+_xy,0,0
+_xy,40,0
+LINE
+_xy,40,0
+_xy,40,30
+LINE
+_xy,20,15
+CIRC 10
+_xy,5,25
+POIN
+SETA-SIZE 2.5
+_xy,5,35
+TEXT
+~
