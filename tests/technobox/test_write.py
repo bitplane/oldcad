@@ -15,6 +15,8 @@ from oldcad.formats.technobox.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.shared import raster
+from oldcad.shared.dimensions import measure_of, picture
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 OURS = Path(__file__).parents[1] / "data" / "technobox-cad4-win"
@@ -266,3 +268,28 @@ def test_the_original_is_left_alone():
     before.objects.pop()
     written(drawing)
     assert drawing == before
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """They have the order that the program gives their parts, which is how they can be told apart."""
+    after = oldcad.FORMATS["technobox"].write(sheet(drawn=drawn))[0]
+    sizes = [size for size, _ in found(oldcad.FORMATS["technobox"].read(after))]
+    assert sizes == ["100", "80", "100", "85.29", "R50", "Ø100", "60.26°", "100", "100"]
+
+
+def test_open_arrows_become_its_own():
+    """The program only has one arrow, so heads of two lines become that."""
+    drawing = sheet("level", drawn=False)
+    measure = measure_of(drawing.objects[1].shapes[0])
+    parts = picture(measure, "100", 6, PEN)
+    heads = [part for part in parts if isinstance(part, Area)]
+    assert len(heads) == 2
+    lines = []
+    for head in heads:
+        tip = min(measure.tips, key=lambda end: min(math.dist(end, point[:2]) for point in head.boundaries[0]))
+        sides = [point for point in head.boundaries[0] if math.dist(point[:2], tip) > 0.1]
+        lines.append(Line([sides[0], tip, sides[1]], PEN))
+    drawing.objects[1].drawn = [part for part in parts if part not in heads] + lines
+    again = technobox.read(technobox.write(drawing)[0])
+    assert found(again) == [("100", "100")]

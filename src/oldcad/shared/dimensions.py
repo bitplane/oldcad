@@ -365,17 +365,27 @@ class _Remade:
             drawn = _without_symbols(self.original, item)
         if any(isinstance(shape, Text) and shape.on_paper for shape in drawn or ()):
             drawn = [self.real_text(shape, *where) for shape in drawn]
-        return drawn
+        return [part for shape in drawn for part in self.with_ends(shape, *where)] if drawn else drawn
+
+    def with_ends(self, shape, *where):
+        """A line, and the arrows that are only named as its ends."""
+        if not any(getattr(shape, "ends", ())):
+            return [shape]
+        return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, self.real(*where))]
+
+    def real(self, layer, view, scale):
+        """How long a millimetre on paper is for something."""
+        layer, view = self.original.layers.get(layer), self.original.views.get(view)
+        scale = scale or layer and layer.scale or view and view.scale
+        if scale:
+            return scale / UNITS.get(view and view.unit or self.original.unit, 1)
+        self.usual = self.usual or _millimetre(self.original)
+        return self.usual
 
     def real_text(self, shape, layer, view, scale):
         if not isinstance(shape, Text) or not shape.on_paper:
             return shape
-        layer, view = self.original.layers.get(layer), self.original.views.get(view)
-        scale = scale or layer and layer.scale or view and view.scale
-        if scale:
-            real = scale / UNITS.get(view and view.unit or self.original.unit, 1)
-        else:
-            self.usual = real = self.usual or _millimetre(self.original)
+        real = self.real(layer, view, scale)
         sizes = {name: getattr(shape, name) * real for name in ("height", "width", "length")}
         return replace(shape, on_paper=False, **sizes)
 
@@ -384,6 +394,53 @@ def _millimetre(original):
     from oldcad.shared import extent
 
     return extent.millimetre(original)
+
+
+def along_itself(item):
+    """An object with a level, upright or turned dimension, for a program whose own only go along what they measure.
+
+    The point that's further from the dimension line is moved up to be beside the other one. What was drawn from there
+    to where it is now is left over, and comes second.
+    """
+    shape, measure = item.shapes[0], measure_of(item.shapes[0])
+    if measure.type != ROTATED:
+        return item, []
+    points, tips = [measure.points[code][:2] for code in (13, 14)], measure.tips
+    if abs(math.sin(_way(*points) - measure.angle)) < STRAIGHTEST:
+        return item, []
+    up = -math.sin(measure.angle), math.cos(measure.angle)
+    far = [(tip[0] - x) * up[0] + (tip[1] - y) * up[1] for (x, y), tip in zip(points, tips, strict=True)]
+    least = min(far, key=abs) if far[0] * far[1] > 0 else 0
+    moved = [(x - least * up[0], y - least * up[1]) for x, y in tips]
+    near, kept, left = math.dist(*tips) * 1e-4, [], []
+    drawn = item.drawn or [Line(pair, shape.pen) for pair in zip(points, tips, strict=True) if math.dist(*pair) > near]
+    for part in drawn:
+        for one in (
+            [Line(line, part.pen, layer=part.layer) for line in part.lines] if isinstance(part, Lines) else [part]
+        ):
+            pieces = [one], []
+            if isinstance(one, Line) and len(one.points) == 2:
+                for point, place, tip, long in zip(points, moved, tips, far, strict=True):
+                    if abs(long - least) > near and _is_on_way(one, point, tip, near):
+                        pieces = _cut(one, place, tip, point, near) if least else ([], [one])
+            kept += pieces[0]
+            left += pieces[1]
+    made = replace(shape, kind="aligned", points=[*moved, tips[0]], roles=("first", "second", "line"))
+    return replace(item, shapes=[made], drawn=kept if item.drawn else None), left
+
+
+def _is_on_way(line, point, tip, near):
+    """Whether a line goes from about what's measured to an end of a dimension line."""
+    cos, sin = math.cos(_way(point, tip)), math.sin(_way(point, tip))
+    return all(abs((y - point[1]) * cos - (x - point[0]) * sin) < near for x, y in (end[:2] for end in line.points))
+
+
+def _cut(line, place, tip, point, near):
+    """A line from what's measured, as what goes on from a place and what's before that."""
+    first, last = sorted((end[:2] for end in line.points), key=lambda end: math.dist(end, point))
+    if math.dist(last, tip) > math.dist(first, tip) or math.dist(first, tip) <= math.dist(place, tip) + near:
+        return [line], []
+    return [replace(line, points=[place, last])], [replace(line, points=[first, place])]
 
 
 def _shared(shapes, drawn):
@@ -516,25 +573,28 @@ def head_at(shapes, tip, measure, near):
                     return "arrow", max(far)
                 if max(far) - min(far) < near and max(far) < most:
                     return "dot", 2 * max(far)
-    if measure.type in (ROTATED, ALIGNED, DIAMETER, RADIUS):
-        turns = [_way(*measure.tips)]
-    else:
-        turns = [_way(measure.arc[0], tip) + math.pi / 2]
-    if measure.type in (ROTATED, ALIGNED):
-        turns += [_way(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
-        turns.append(turns[0] + math.pi / 2)
-    else:
-        turns.append(turns[0] + math.pi / 2)
     slash = opened = 0
     for a, b in _segments(shapes):
         long = math.dist(a, b)
-        if long > most * 1.5 or any(abs(math.sin(_way(a, b) - turn)) < 0.02 for turn in turns):
+        if long > most * 1.5 or is_along(measure, tip, a, b):
             continue
         if long < most and math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), tip) < near:
             slash = max(slash, long / 2)
         elif min(math.dist(a, tip), math.dist(b, tip)) < near:
             opened = max(opened, long)
     return ("slash", slash) if slash else ("open", opened) if opened else ("", 0)
+
+
+def is_along(measure, tip, a, b):
+    """Whether a line goes the way of a dimension line where that ends, or of the ones that go up to it."""
+    if measure.type in (ROTATED, ALIGNED, DIAMETER, RADIUS):
+        turns = [_way(*measure.tips)]
+    else:
+        turns = [_way(measure.arc[0], tip) + math.pi / 2]
+    turns.append(turns[0] + math.pi / 2)
+    if measure.type in (ROTATED, ALIGNED):
+        turns += [_way(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
+    return any(abs(math.sin(_way(a, b) - turn)) < 0.02 for turn in turns)
 
 
 def extension(shapes, point, tip, near):

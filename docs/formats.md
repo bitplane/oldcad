@@ -58,7 +58,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 
 - **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, doors, windows and texts. Lines and arcs are furniture, in two colours, with areas as their edges.
 - **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
-- **CYCAS 2.08, Linux.** Reads plans and models, but not the textures of its materials, which are only names in the file. Walls keep their doors and windows when they're written, and roofs become solids. There are eight pens and eight types of line, so other lines get the nearest, and materials do too.
+- **CYCAS 2.08, Linux.** Reads plans and models, but not the textures of its materials, which are only names in the file. Walls keep their doors and windows when they're written, and roofs become solids. There are eight pens and eight types of line, so other lines get the nearest, and materials do too. A dimension with other words stays lines and text, as its own can only have another number with a star.
 - **Sierra LandDesigner 3D 7.0, Windows 95.** Reads the Top view, with plants and accessories as plain shapes, as their pictures come with the program, and without the slope of the ground. Writes it with lines as marker lines, walls as stone walls, areas as the paving or pool with the nearest colour, and texts as notes. Circles become lines with many sides.
 - **SolveSpace 2.0, Windows.** Reads sketches, comments, lengths, diameters and angles, and the finished solid, whose curves have as many corners as the program gave them. Other constraints, such as parallel lines, are only in `source`. Things added to a file go into a new group, and the rest stays as it was. If anything else changes, what held it together is gone. Solids become the lines along their edges, dimensions become lines and text, and texts are in Arial, Times New Roman or Courier New.
 - **AllyCAD 3.** Reads it, with its pictures if they're in the same folder, but not from AllyCAD for DOS. Changes keep the pictures that were there, and new ones are frames.
@@ -78,13 +78,13 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
 - **JustCad 4.00.** Writes `.jcd`, and changes to the others.
-- **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`.
+- **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`. New dimensions become its own.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Textures are only names. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
 - **SunsetCAD 1.00, Windows 3.1.** Writes it with areas as lines side by side, other than round dots.
-- **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`.
+- **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`. New dimensions become its own if they have arrows, and not slashes or dots.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
@@ -189,7 +189,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [AutoSketch 2.0](autosketch-acorn.md) | `autosketch2` | `,de9` | yes | yes |
 | [RiscCAD 8.01](risccad-8.md) | `risccad` | `,020` | yes | yes |
 
-- **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS.
+- **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS. New dimensions become its own, but it has none for a radius or diameter.
 - **RiscCAD 8.01.** Reads it, and files from before version 8.
 
 ## Commodore 64

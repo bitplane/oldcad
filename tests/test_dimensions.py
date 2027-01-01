@@ -12,12 +12,13 @@ import pytest
 import oldcad
 from oldcad.formats import dxf
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line, Place, Reference, Text
+from oldcad.model.shapes import Area, Dimension, Line, Place, Reference, Text
 from oldcad.shared import curves
 from oldcad.shared.dimensions import (
     ANGULAR,
     THREE_POINT,
     Reading,
+    along_itself,
     extension,
     head_at,
     measure_of,
@@ -329,3 +330,34 @@ def test_an_object_with_two_dimensions_becomes_two():
 def test_one_that_cannot_be_made_stays():
     drawing = sheet("level")
     assert remade(drawing, set(), lambda item: None).objects == drawing.objects
+
+
+def test_one_that_only_goes_along_what_it_measures():
+    """What's further from the line is moved up beside the other, and the line up to there is left over."""
+    item = sheet("level", drawn=False).objects[1]
+    made, left = along_itself(item)
+    assert made.shapes[0].kind == "aligned"
+    assert made.shapes[0].points[:2] == [pytest.approx((0, 20)), pytest.approx((100, 20))]
+    assert [line.points for line in left] == [[pytest.approx((0, 0)), pytest.approx((0, 20))]]
+    assert measure_of(made.shapes[0]).value == pytest.approx(100)
+
+
+def test_one_that_goes_along_already_stays():
+    item = sheet("aligned").objects[1]
+    assert along_itself(item) == (item, [])
+
+
+def test_ends_that_a_line_only_names_are_arrows():
+    """TigerCad says that a line has arrows, which are drawn for a program that has none."""
+    drawing = sheet("level")
+    item = drawing.objects[1]
+    measure = measure_of(item.shapes[0])
+    kept = [part for part in item.drawn if not isinstance(part, Area) and not _is_along(part, measure)]
+    item.drawn = [*kept, Line(list(measure.tips), item.shapes[0].pen, ends=("arrow", "arrow"))]
+    seen = []
+    remade(drawing, [], lambda one: seen.append(one))
+    assert sum(isinstance(part, Area) for part in seen[0].drawn) == 2
+
+
+def _is_along(part, measure):
+    return isinstance(part, Line) and all(abs(y - measure.tips[0][1]) < 1e-6 for _, y in (p[:2] for p in part.points))

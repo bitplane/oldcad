@@ -16,6 +16,7 @@ from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Fill, Line, Marker, Pen, Text
 from oldcad.shared import lettering
 from oldcad.shared.fonts import autosketch
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "autosketch-acorn"
@@ -345,3 +346,11 @@ def test_the_letters_are_the_programs():
             )
             checked += 1
     assert checked > 20
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """It has none for radius and diameter."""
+    after = oldcad.FORMATS["autosketch2"].write(sheet(drawn=drawn))[0]
+    sizes = [size for size, _ in found(oldcad.FORMATS["autosketch2"].read(after))]
+    assert sizes == ["100", "80", "100", "85.29", "60.26°", "100", "100"]

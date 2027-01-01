@@ -16,7 +16,8 @@ from oldcad.formats.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, 
 from oldcad.formats.technobox.document import Document, Record, Row
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, dimensions, extent
+from oldcad.shared.dimensions import remade
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e9  # millimetres
@@ -29,6 +30,8 @@ WIDER = 1.2  # times longer than it should be that a text can get before its let
 LEAN = math.radians(tables.UPRIGHT - tables.ITALIC)
 SHEETS = (297, 210), (420, 297), (594, 420), (841, 594), (1189, 841)
 SCALES = 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000  # times smaller that things usually are on paper
+WHITE = 255, 255, 255
+LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 USED = 0.9  # how much of a sheet a drawing can take up
 # What the program calls each kind of dimension that other drawings have.
 MEASURES = {"angle": 7, "angular": 7, "radius": 11, "diameter": 13, "leader": 16}
@@ -63,8 +66,14 @@ def write(original):
         return source.to_bytes(), []
     were = {item.id: item for item in before.objects} if before else {}
     same = {item.id for item in original.objects if were.get(item.id) == item} if original.unit == "mm" else set()
-    plain = replace(original, objects=[_plain(item) for item in original.objects])
-    plain.symbols = [_plain(item) for item in original.symbols]
+    usual = LETTERS * extent.millimetre(original)
+    ours = original.program == PROGRAM  # so its dimensions have everything in the right order
+    plain = original if ours else remade(original, same, lambda item: _dimension(item, usual, original.paper or WHITE))
+    plain = replace(
+        plain,
+        objects=[_plain(item) for item in plain.objects],
+        symbols=[_plain(item) for item in plain.symbols],
+    )
     real = at_real_size(plain)
     new = simplify(real, LIMITS, same=same)
     for note in new.notes:
@@ -73,6 +82,109 @@ def write(original):
     # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
     on_sheet = bool(original.sheet and original.views) and real is plain
     return _Writer(original, new, source, same, on_sheet).run(), new.notes
+
+
+def _dimension(item, usual, paper):
+    """The lines, arrows and text of a dimension, in the order that the program has them, as that's all that says what
+    they're for. None for one without a measurement."""
+    shape = item.shapes[0]
+    measure = dimensions.measure_of(shape)
+    if not measure or measure.type == dimensions.ORDINATE:
+        return None
+    drawn = item.drawn or dimensions.picture(measure, shape.text, usual, shape.pen or tables.THIN)
+    texts = [part for part in drawn if isinstance(part, Text)]
+    near = (texts[0].height if texts else usual) / 5
+    # Some programs clear the paper behind the text.
+    shown = [part for part in drawn if not (isinstance(part, Area) and part.fill and part.fill.colour.rgb == paper)]
+    others = [part for shape in shown if not isinstance(shape, Text) for part in _taken_apart(shape)]
+    tips = measure.tips
+    ends = [(tips[0], measure.points.get(13)), (tips[1], measure.points.get(14))]
+    if measure.type == dimensions.RADIUS:
+        ends = ends[1:]
+    arrows, lines = [], []
+    for tip, start in ends:
+        found = _head(others, tip, measure, near)
+        if not found:
+            return None
+        others = [part for part in others if not any(part is one for one in found[1])]
+        arrows.append(found[0])
+        if start and measure.type in (dimensions.ROTATED, dimensions.ALIGNED):
+            # The ones that go up from what's measured are before the one with the arrows.
+            one = next((part for part in others if _goes_up(part, start[:2], tip, near)), None)
+            if one:
+                others = [part for part in others if part is not one]
+                lines.append(replace(one, points=sorted(one.points, key=lambda point: math.dist(point[:2], start[:2]))))
+    if "angle" in dimensions.KINDS[measure.type]:
+        arrows.reverse()
+    word = f"dimension {dimensions.KINDS[measure.type][0]}"
+    return replace(item, shapes=[*texts, *arrows, *lines, *others], drawn=None, word=word)
+
+
+def _taken_apart(shape):
+    """Lines as single ones, and the edges of an area as lines."""
+    if isinstance(shape, Lines):
+        return [Line(points, shape.pen, layer=shape.layer) for points in shape.lines]
+    if isinstance(shape, Area) and all(isinstance(edge, list) for edge in shape.boundaries):
+        pen = shape.pen or replace(tables.THIN, colour=shape.fill.colour)
+        return [Line(edge, pen, closed=True, layer=shape.layer) for edge in shape.boundaries]
+    return [shape]
+
+
+def _head(shapes, tip, measure, near):
+    """A hollow arrow for the one that's at the end of a dimension line, and what was drawn of it. None if it's not
+    an arrow."""
+    kind, size = dimensions.head_at(shapes, tip, measure, near)
+    if kind not in ("arrow", "open"):
+        return None
+    drawn, far = [], []
+    for shape in shapes:
+        points = [point[:2] for point in shape.points] if isinstance(shape, Line) else []
+        away = [math.dist(point, tip) for point in points]
+        if not points or min(away) > near or max(away) > size * 1.01 + near:
+            continue
+        ends = [point for point, long in zip(points, away, strict=True) if long > size / 2]
+        if len(points) > 2 or not dimensions.is_along(measure, tip, *points):
+            drawn.append(shape)
+            far += ends
+    if not far:
+        return None
+    if len(far) == 1:
+        far.append(_across(measure, tip, far[0]))  # some programs only draw one side
+    middle = [sum(values) / len(far) for values in zip(*far, strict=True)]
+    long = math.dist(tip, middle)
+    if long < size / 4:
+        return None  # it goes both ways
+    cos, sin = (middle[0] - tip[0]) / long, (middle[1] - tip[1]) / long
+    # Its tip has to be the sharpest corner, or there's no telling which one it is.
+    half = min(0.9 * long, max(abs((y - tip[1]) * cos - (x - tip[0]) * sin) for x, y in far))
+    back = [(tip[0] + long * cos - side * sin, tip[1] + long * sin + side * cos) for side in (half, -half)]
+    pen = replace(drawn[0].pen, dashes=(), dots=())
+    return Line([tip, *back], pen, closed=True, layer=drawn[0].layer), drawn
+
+
+def _across(measure, tip, point):
+    """Where the other side of an arrow would be, given one."""
+    (ax, ay), (bx, by) = measure.tips
+    way = math.atan2(by - ay, bx - ax)
+    if "angle" in dimensions.KINDS[measure.type]:
+        centre = measure.arc[0]
+        way = math.atan2(tip[1] - centre[1], tip[0] - centre[0]) + math.pi / 2
+    cos, sin = math.cos(2 * way), math.sin(2 * way)
+    x, y = point[0] - tip[0], point[1] - tip[1]
+    return tip[0] + x * cos + y * sin, tip[1] + x * sin - y * cos
+
+
+def _goes_up(shape, start, tip, near):
+    """Whether a line goes from about what's measured to the end of a dimension line."""
+    if not isinstance(shape, Line) or len(shape.points) != 2:
+        return False
+    first, last = (point[:2] for point in shape.points)
+    long, way = math.dist(start, tip), math.dist(first, last)
+    if long < near or way < near:
+        return False
+    across = abs((last[0] - first[0]) * (tip[1] - start[1]) - (last[1] - first[1]) * (tip[0] - start[0])) / long / way
+    off = abs((last[0] - first[0]) * (tip[1] - first[1]) - (last[1] - first[1]) * (tip[0] - first[0])) / way
+    return across < 0.01 and off < near / 4 and max(math.dist(end, start) for end in (first, last)) > long - near
 
 
 def _plain(item):

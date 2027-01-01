@@ -204,7 +204,8 @@ class _Converter:
         if record.look in tables.LENGTHS and len(tips) == 2:
             kind, roles = "linear", ("first", "second", "line", "line end")
             # The lines that go up from what's measured come before the one with the arrows.
-            points = [*([line[0] for line in lines[:2]] if len(lines) == 3 else points), *points]
+            up = len(lines) == 3 and all(_is_on(tip, *line) for tip, line in zip(points, lines[:2], strict=True))
+            points = [*([line[0] for line in lines[:2]] if up else points), *points]
         elif record.look in tables.ANGLES and len(tips) == 2 and arcs:
             kind, roles = "angle", ("corner", "start", "end")
             points = [arcs[0][:2], points[1], points[0]]
@@ -247,6 +248,13 @@ def _chain(lines):
         if all(math.dist(a[1], b[0]) < CLOSE for a, b in itertools.pairwise(ends)):
             return [ends[0][0], *(line[1] for line in ends)]
     return None
+
+
+def _is_on(point, first, second):
+    """Whether a line goes through a point, or would if it were longer."""
+    across, up = second[0] - first[0], second[1] - first[1]
+    off = across * (point[1] - first[1]) - up * (point[0] - first[0])
+    return abs(off) <= 1e-4 * (across**2 + up**2)
 
 
 def _ends(record):

@@ -29,6 +29,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -375,3 +376,11 @@ def test_the_original_is_left_alone():
         one.objects.pop()
     written(drawing)
     assert drawing == before
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """Its own only go along what they measure, so the rest of a line up to a level one is left over."""
+    after = oldcad.FORMATS["malzkassner"].write(sheet(drawn=drawn))[0]
+    sizes = [size for size, _ in found(oldcad.FORMATS["malzkassner"].read(after))]
+    assert sizes == ["100", "80", "100", "85.29", "R50", "Ø100", "60.26°", "100", "100"]
