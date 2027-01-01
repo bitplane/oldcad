@@ -140,12 +140,6 @@ class _Raw(str):
     __slots__ = ()
 
 
-class _Plain(str):
-    """A word without quotes."""
-
-    __slots__ = ()
-
-
 class _Wide(str):
     """A text that can have any letters."""
 
@@ -570,7 +564,7 @@ def _number(value):
 
 
 def _word(item):
-    if isinstance(item, (_Raw, _Plain)):
+    if isinstance(item, _Raw):
         return str(item)
     if isinstance(item, str):
         letters = (f"\\{ord(a):03o}" if not " " <= a <= "~" else "\\" + a if a in '"\\' else a for a in item)

@@ -31,6 +31,7 @@ EDITORS = "figure", "sequence", "scene"
 MOST_FACES = 300000  # in a file
 MOST_ROUND = 6  # times that a shape is cut finer
 CLOSE = 1e-6
+ROUNDED = 2e-5  # of a number, which the program writes with five digits
 
 
 def convert(document):
@@ -389,7 +390,8 @@ def _along(a, point, b):
         return not any(off)
     along = sum(p * q for p, q in zip(way, off, strict=True)) / size
     beside = math.hypot(*(q - p * along / size for p, q in zip(way, off, strict=True)))
-    return beside <= 1e-3 * size and -1e-3 * size <= along <= 1.001 * size
+    close = 1e-3 * size + ROUNDED * max(map(abs, (*a, *b)))
+    return beside <= close and -close <= along <= size + close
 
 
 def _rounder(points, faces):

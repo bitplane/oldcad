@@ -193,3 +193,23 @@ def test_numbers_are_ones_that_it_reads():
     data, _ = anim8or.write(made(Line([(0, 0), (1e-7, 100 / 3)], Pen())))
     for number in re.findall(rb"[-\d.]+e[-+]\d+", data):
         assert abs(float(number)) < 1e-3
+
+
+@pytest.mark.parametrize("name", ["changed", "plate"])
+def test_what_the_program_saved_of_ours(name):
+    ours, theirs = (oldcad.read(OWN / "written" / f"{name}{end}.an8") for end in ("", "-saved"))
+    ours, theirs = ([found.shape for found in drawing.walk()] for drawing in (ours, theirs))
+    assert [type(shape) for shape in ours] == [type(shape) for shape in theirs]
+    for one, other in zip(ours, theirs, strict=True):
+        if isinstance(one, Text):
+            assert one == other
+            continue
+        assert all(math.dist(a, b) < 0.001 for a, b in zip(one.points, other.points, strict=True))
+        if isinstance(one, Mesh):
+            assert (one.faces, one.fill) == (other.faces, other.fill)
+
+
+def test_it_saved_what_is_written_now():
+    """The program's file is of this one, so it has to be tried again if it changes."""
+    data, _ = anim8or.write(oldcad.read(DATA / "deltacad" / "PLATE.DC"))
+    assert data == (OWN / "written" / "plate.an8").read_bytes()
