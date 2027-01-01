@@ -124,6 +124,46 @@ def test_a_changed_file_keeps_its_decimals():
     assert values(drawing)[0][0] == 1000  # as the file has no decimals
 
 
+# The program opened these, showed them right and saved them again, with the same records.
+
+
+def records(name):
+    return Document.parse((MINE / "written" / f"{name}.dra").read_bytes()).items
+
+
+def test_changed_copies_in_the_program():
+    drawing = oldcad.read(MINE / "copies.dra")
+    drawing.objects[1].children.append(
+        model.Object(900, "line", 1, shapes=[Line([(4000, 2000), (4000, 4000)], Pen(colour=Colour(6)))])
+    )
+    line = Line([(1000, 20000), (9000, 20000)], Pen(colour=Colour(5)))
+    drawing.objects.insert(1, model.Object(901, "line", 1, shapes=[line]))
+    assert written(drawing)[0].items == records("copies-edited")
+
+
+def test_changed_layers_in_the_program():
+    drawing = oldcad.read(MINE / "layers.dra")
+    drawing.layers[5] = replace(drawing.layers[5], visible=True, name="Now shown 壁")
+    drawing.layers[3] = replace(drawing.layers[3], visible=False)
+    drawing.objects.pop()
+    drawing.layer_lists = {"New list": [3, 5], **drawing.layer_lists}
+    new, saved = written(drawing)[0], Document.parse((MINE / "written" / "layers-edited.dra").read_bytes())
+    assert (new.items, new.names, new.bits(raw.SHOWN)) == (saved.items, saved.names, saved.bits(raw.SHOWN))
+
+
+def test_a_changed_text_in_the_program():
+    drawing = oldcad.read(MINE / "plan.dra")
+    text = next(shape for item in drawing.objects for shape in item.shapes if isinstance(shape, Text))
+    text.text = "Changed 変更"
+    text.length = text.width * 2 * len(text.text)
+    assert written(drawing)[0].items == records("plan-edited")
+
+
+def test_a_drawing_from_another_program_in_this_one():
+    drawing = oldcad.read(DATA / "jw-cad" / "plan.jwc")
+    assert written(drawing)[0].items == records("jw-plan")
+
+
 # New drawings
 
 
@@ -201,7 +241,7 @@ def test_filled_areas_and_black_lines():
     square = [(0, 0), (100, 0), (100, 100), (0, 100)]
     new, notes = written(made(Area([square], Fill(Colour(4)))))
     assert new.items and "A filled area became lines" in notes
-    drawing = made(Line([(0, 0), (1, 1)], Pen(colour=Colour(None, (0, 0, 0)))), palette=None)
+    drawing = made(Line([(0, 0), (1, 1)], Pen(colour=Colour(None, (0, 0, 0)))), palette=())
     drawing.paper = (255, 255, 255)
     new, notes = written(drawing)
     assert [item.colour for item in new.items] == [7] and len(notes) == 1

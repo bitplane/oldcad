@@ -17,7 +17,7 @@ WINDOW = 1100, 800  # the whole of the program's
 TOP, SIZE = 115, (1100, 659)  # where the drawing is in it
 
 SCREENS = [
-    f"{'fine/' if 'fine' in path.parts else ''}{path.stem}"
+    path.relative_to(DATA).with_suffix("").as_posix()
     for path in sorted(DATA.rglob("*.dra"))
     if (path.parent / "screen" / f"{path.stem}.png").exists()
 ]
@@ -88,4 +88,5 @@ def test_letters_take_the_places_that_the_file_gives_them():
     zoom = size[0] / (box[2] - box[0])
     image = raster.render(drawing, size, (zoom, zoom), 1 / zoom, frame).convert("L")
     left, _, right, _ = image.point(lambda level: 255 * (level > 90)).getbbox()
-    assert left / zoom < 0.7 and right / zoom == pytest.approx(7, abs=0.3)
+    # In its plots each stands in the middle of its place, which is 2 wide.
+    assert (left / zoom, right / zoom) == pytest.approx((0.5, 7.5), abs=0.1)

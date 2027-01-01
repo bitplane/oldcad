@@ -49,3 +49,15 @@ Each has a cyan line 1000,500 to 3000,1500, a circle 2000,3000 radius 500, and "
 | p0001 | Precision 0.0001, so they're 10000 times as large |
 | cm | Unit cm with the same numbers typed, so the shapes are 10 times as large |
 | metre | Unit m with precision 0.001. 1, 0.5 to 3, 1.5 and so on were typed, so the shapes have the same size and the file the same numbers |
+
+## Opened and saved again: `written/`
+
+oldcad wrote these, and MTcad 2.22 opened them, showed them as in `written/screen/`, exported the DXF and saved the `.dra` under another name. The records are the same ones that oldcad wrote. Only the part of the drawing on the screen differs.
+
+| File | What is in it |
+|---|---|
+| made | A new drawing at 1:100. Five lines in the five line types and colours 1 to 5, from 1000,1000, 8000 long and 500 apart. White box 1000,5000 to 5000,8000 on layer 2 壁と柱. Red circle 12000,3000 radius 1500. Yellow arc 16000,3000 radius 1500, 300 to 60 degrees. Green arc 20000,3000 radius 1500, -45 to 90. Points at 24000,3000 and at 12000,7000 12000,8500 12000,10000, with yellow texts held there at their left, centre and right. 平面図 A-1 at 20000,7000, turned 30 degrees. Upright 平面図 at 25000,12000. "Two lines" and "of text". A hatched triangle, as lines. A text of 255 figures. A line on layer 9, hidden. Layer groups "House" and "Notes" |
+| copies-edited | `copies` with a yellow line 4000,2000 to 4000,4000 added to the group, which all eight copies show too, and a magenta line in front of it in the file |
+| layers-edited | `layers` with 5 renamed and shown, 3 hidden, the last line deleted, and another layer group before the two |
+| plan-edited | `plan` with its first text changed to "Changed 変更" |
+| jw-plan | `jw-cad/plan.jwc`, from Jw_cad |
