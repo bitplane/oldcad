@@ -185,6 +185,19 @@ def test_changes_keep_the_other_records():
     assert after.electrical == before.electrical
 
 
+def test_what_is_shown():
+    drawing = read("ALL")
+    by_name = {layer.name: layer for layer in drawing.layers.values()}
+    by_name["Furniture"].visible = by_name["Text"].visible = False
+    new = again(drawing)
+    hidden = {layer.name for layer in new.layers.values() if not layer.visible}
+    assert hidden == {layer.name for layer in drawing.layers.values() if not layer.visible} >= {"Furniture", "Text"}
+    new.objects.append(model.Object(9999, "", 1, shapes=[Text((0, 0), "X", "Arial", 5, 4)]))
+    data, notes = homearchitect.write(new)
+    assert {layer.name for layer in oldcad.read(data).layers.values() if not layer.visible} == hidden - {"Text"}
+    assert any("Something hidden shows now" in note.text for note in notes)
+
+
 def test_a_wall_goes_with_what_is_in_it():
     drawing = read("ALL")
     wall = next(item for item in drawing.objects if item.trade and item.trade.openings)

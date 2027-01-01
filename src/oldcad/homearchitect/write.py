@@ -17,7 +17,7 @@ from oldcad.deltacad.tables import width  # of the letters of Arial
 from oldcad.extent import points_of
 from oldcad.homearchitect import document as raw
 from oldcad.homearchitect import tables
-from oldcad.homearchitect.convert import PROGRAM, SIXTEENTHS, convert
+from oldcad.homearchitect.convert import PROGRAM, SHOWN, SIXTEENTHS, convert, is_shown
 from oldcad.homearchitect.document import Document, Record
 from oldcad.shapes import BY_LAYER, Arc, Line, Lines, Place, Text
 from oldcad.simplify import Limits, at_real_size, simplify
@@ -66,10 +66,11 @@ def write(original):
     real = at_real_size(original)
     walls = {} if source else _walls(real)
     fittings = _fittings(real, walls)
+    seen = {number: layer.visible for number, layer in real.layers.items()}
     # The layers that it has by itself don't lose anything.
     real = replace(real, layers={number: _plain(layer) for number, layer in real.layers.items()})
     new = simplify(real, LIMITS, same=[*kept, *walls, *fittings])
-    return _Writer(new, source, before, kept, walls, fittings).run(), new.notes
+    return _Writer(new, source, before, kept, walls, fittings, seen).run(), new.notes
 
 
 def _plain(layer):
@@ -187,7 +188,8 @@ def _fittings(original, walls):
 
 
 class _Writer:
-    def __init__(self, new, source, before, kept, walls, fittings):
+    def __init__(self, new, source, before, kept, walls, fittings, visible):
+        self.visible = visible  # for each layer that was read
         self.new, self.source, self.before, self.kept, self.walls = new, source, before, kept, walls
         self.fittings = fittings
         self.settings = bytearray(source.settings if source else new_settings(new))
@@ -210,10 +212,24 @@ class _Writer:
         self.add(loose)
         document.records = self.records
         self.count_up()
-        if any(record.kind == raw.TEXT for record in self.records):
-            self.settings[raw.SHOWN] |= raw.TEXTS
         document.settings = bytes(self.settings)
         return document.to_bytes()
+
+    def show(self, layer, visible=True):
+        """Show or hide everything of one kind."""
+        if is_shown(self.settings, layer) == visible:
+            return
+        if layer not in SHOWN:
+            self.new.note(f"{PROGRAM} can't hide {tables.LAYERS[layer].lower()}")
+            return
+        place, bit = SHOWN[layer]
+        self.settings[place] ^= bit
+
+    def show_with(self, layer):
+        """Show one kind of thing, as there's a new one of it."""
+        if self.source and not is_shown(self.settings, layer) and any(i.layer == layer for i in self.before.objects):
+            self.new.note("Something hidden shows now, as something new is of the same kind")
+        self.show(layer)
 
     def count_up(self):
         """What the settings say about the numbers of things, which the program makes its tables from."""
@@ -273,6 +289,8 @@ class _Writer:
             follows = True
         for number, layer in self.new.layers.items():
             old = self.before.layers.get(number)
+            if old and self.visible.get(number, old.visible) != old.visible:
+                self.show(number, self.visible[number])
             if old and layer.colour != old.colour and number in tables.COLOUR_PLACES:
                 self.settings[raw.COLOURS + tables.COLOUR_PLACES[number]] = self.number(layer.colour, number)
 
@@ -430,6 +448,7 @@ class _Writer:
 
     def add_symbol(self, group, parts, name):
         """A piece of furniture, whose back is the top of what's in it, with its own symbol."""
+        self.show_with(tables.FIXTURES if group == raw.FIXTURE else tables.FURNITURE)
         boxes = [_box(kind, numbers) for kind, numbers in parts]
         low, high = [min(box[i] for box in boxes) for i in (0, 1)], [max(box[i] for box in boxes) for i in (2, 3)]
         for axis in (0, 1):
@@ -474,6 +493,7 @@ class _Writer:
         words = text.text.encode("cp1252", "replace")
         if not words.strip() or not text.height:
             return []
+        self.show_with(tables.TEXTS)
         height = text.height / tables.CAPITAL
         long = width(text.text) * height * tables.EM
         x, y = text.position[:2]

@@ -58,6 +58,27 @@ LOOSE = 1.03
 NEAR_LIGHT = 8  # where a wire stops
 
 
+# Which bit in the settings shows each layer. The others always do.
+SHOWN = {
+    tables.MANUAL: (raw.SHOWN, raw.MANUAL_SIZES),
+    tables.AUTOMATIC: (raw.SHOWN, raw.AUTOMATIC_SIZES),
+    tables.ROOMS: (raw.SHOWN, raw.ROOM_NAMES),
+    tables.TEXTS: (raw.SHOWN, raw.TEXTS),
+    tables.DOORS: (raw.SHOWN, raw.DOORS),
+    tables.CABINETS: (raw.SHOWN, raw.CABINETS),
+    tables.FIXTURES: (raw.SHOWN, raw.FIXTURES),
+    tables.FURNITURE: (raw.SHOWN_TOO, raw.SOME_FURNITURE),
+    tables.ELECTRICAL: (raw.SHOWN_TOO, raw.SOME_ELECTRICAL),
+    tables.HIDDEN: (raw.SHOWN_TOO, raw.HIDDEN_WALLS),
+    tables.BEAMS: (raw.SHOWN_TOO, raw.BEAMS),
+}
+
+
+def is_shown(settings, layer):
+    place, bit = SHOWN.get(layer, (0, 0))
+    return not bit or bool(settings[place] & bit)
+
+
 class _Impossible(ValueError):
     """Something has a number that can't be a place or a size."""
 
@@ -172,19 +193,8 @@ class _Converter:
 
     def layers(self):
         settings = self.document.settings
-        shown, too = settings[raw.SHOWN], settings[raw.SHOWN_TOO]
-        hidden = {
-            tables.MANUAL: not shown & raw.MANUAL_SIZES,
-            tables.AUTOMATIC: not shown & raw.AUTOMATIC_SIZES,
-            tables.ROOMS: not shown & raw.ROOM_NAMES,
-            tables.TEXTS: not shown & raw.TEXTS,
-            tables.HIDDEN: not too & raw.HIDDEN_WALLS,
-            tables.BEAMS: not too & raw.BEAMS,
-            tables.FURNITURE: not too & raw.SOME_FURNITURE,
-            tables.ELECTRICAL: not too & raw.SOME_ELECTRICAL,
-        }
         return {
-            number: drawing.Layer(number, self.colour(number), name, visible=not hidden.get(number))
+            number: drawing.Layer(number, self.colour(number), name, visible=is_shown(settings, number))
             for number, name in tables.LAYERS.items()
         }
 

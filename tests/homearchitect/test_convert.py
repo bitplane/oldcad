@@ -146,6 +146,9 @@ def test_what_is_hidden():
     for place, bit, name in (
         (raw.SHOWN, raw.AUTOMATIC_SIZES, "Automatic dimensions"),
         (raw.SHOWN, raw.TEXTS, "Text"),
+        (raw.SHOWN, raw.DOORS, "Doors"),
+        (raw.SHOWN, raw.CABINETS, "Cabinets"),
+        (raw.SHOWN, raw.FIXTURES, "Fixtures"),
         (raw.SHOWN_TOO, raw.SOME_FURNITURE, "Furniture"),
         (raw.SHOWN_TOO, raw.SOME_ELECTRICAL, "Electrical"),
     ):
