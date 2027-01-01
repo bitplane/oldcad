@@ -8,6 +8,7 @@ from oldcad import (
     autosketch2,
     caddraw,
     cadintosh,
+    cadm,
     cadprofessional,
     cadvantage,
     clariscad,
@@ -114,6 +115,7 @@ FORMATS = (
     pcdraftcad,
     supercad,
     easymodel,
+    cadm,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
