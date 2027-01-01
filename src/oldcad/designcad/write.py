@@ -23,6 +23,7 @@ FILLED = 1000  # lines across a drawing to fill something in with
 SLANT = 12  # degrees that the program's italics lean, more or less
 LETTER = 0.75  # how wide a letter is next to its height
 PLAIN = "4000001034"  # how an ordinary font looks
+HEAVY = "700"  # what a bold one starts with
 UNSEEN = (76, 77, 80, 81)  # dimensions that DesignCAD 3D MAX 12 doesn't draw all of when it opens them from a text file
 SETTINGS = {
     3: """42 20 0 0 0 0
@@ -66,6 +67,7 @@ LIMITS = Limits(
     length_of=lambda text: tables.length_of(text) / LETTER,
     degree=3,
     slants=(0, math.radians(SLANT)),
+    bold=True,
     wide_lines=True,
     heights=True,
     holes=True,
@@ -269,7 +271,7 @@ class _Writer:
         length = shape.length or tables.length_of(shape.text) * shape.width / LETTER
         x, y, *z = shape.position
         corners = (0, 0), (length, 0), (0, shape.height), (length, shape.height)
-        look = f"400{int(shape.slant != 0)}{PLAIN[4:]}"
+        look = f"{HEAVY if shape.bold else PLAIN[:3]}{int(shape.slant != 0)}{PLAIN[4:]}"
         record = Record(raw.TEXT, self.at(*((x + a, y + b, *z) for a, b in corners)))
         record.rgb = self.new.rgb(shape.pen.colour, self.layer) or (0, 0, 0)
         record.scale, record.width = math.degrees(shape.angle) % 360, 1

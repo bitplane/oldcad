@@ -83,6 +83,7 @@ class _Ours:
     lines: tuple = (1, 1)  # whether there's one from each end of what's measured
     gap: float = 0  # before those start
     long: float = 0  # how big the arrowheads were
+    bold: bool = False
 
 
 def _keeps(thing):
@@ -230,7 +231,10 @@ def _as_ours(shape, drawn):
             return None
     if found:
         text = texts[0]
-        said, style = text.text, _Ours(kind, text.font, text.pen.colour, found.head, found.lines, found.gap, found.long)
+        said, style = (
+            text.text,
+            _Ours(kind, text.font, text.pen.colour, found.head, found.lines, found.gap, found.long, text.bold),
+        )
         places += [found.place, (0, 0), (text.height / tables.CAPITAL, 0)]
     else:
         said, style = shape.text or written(measure, 2), _Ours(kind, STROKED, shape.pen.colour)
@@ -899,10 +903,8 @@ class _Writer:
 
     # Texts.
 
-    def font(self, name, underlined=False):
-        """The rows for a font, and whether it's a bold one."""
-        bold = name.endswith(dimensions.BOLD)
-        name = name.removesuffix(dimensions.BOLD)
+    def font(self, name, underlined=False, bold=False):
+        """The rows for a font."""
         if self.original.program != PROGRAM and name.lower() not in tables.FONTS:
             self.new.note("The letters are in another font, as Windows doesn't have theirs")
             name = STROKED
@@ -946,7 +948,7 @@ class _Writer:
             look = self.look(tables.FILLED, colour, Pen(colour=colour), layer)
             text = [
                 f",{tables.TEXT},8,{MOST_LETTERS},{words};",
-                f",{tables.FONT},,,{self.font(shape.font, shape.underlined)}",
+                f",{tables.FONT},,,{self.font(shape.font, shape.underlined, shape.bold)}",
                 f"{look},{tables.SOLID},{number(layer or 0)},",
                 *(f"{number(a)},{number(b)}," for a, b in (across, upright, place)),
                 f"{number(spacing)},4,{number(between)},{number(ALIGNS[shape.align])};",
@@ -990,7 +992,7 @@ class _Writer:
         for part, text in enumerate((*words, "", "")):
             rows.append(f",{tables.TEXT},8,{-250 if part == 1 else 250},{quoted(text[:250])};")
         rows += [
-            f",{tables.NUMBER_FONT},,,{self.font(style.font)}",
+            f",{tables.NUMBER_FONT},,,{self.font(style.font, bold=style.bold)}",
             f"{own},{tables.SOLID},{number(layer or 0)},{number(size)},{number(size * tables.SMALLER)},",
             ",4,1,",
             ",".join(number(value) for value in settings) + ";",

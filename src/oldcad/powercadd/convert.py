@@ -118,7 +118,7 @@ def text_of(element, pen):
     align = tables.ALIGNS[align] if align < len(tables.ALIGNS) else "left"
     along = {"left": 0, "centre": 0.5, "right": 1}[align] * length_of(text) * height
     pen.dots = ()
-    pen.weight = 2 if style == tables.BOLD else 1
+    pen.weight = 1
     return Text(
         (x + math.cos(angle) * along, y + math.sin(angle) * along),
         text,
@@ -132,6 +132,7 @@ def text_of(element, pen):
         pen=pen,
         length=length_of(text) * height,
         underlined=style == tables.UNDERLINED,
+        bold=style == tables.BOLD,
     )
 
 

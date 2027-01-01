@@ -77,6 +77,7 @@ LIMITS = Limits(
     degree=3,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     furthest=2**24 / labels.STEPS,  # the program throws away a line that is much further
     keeps=keeps,
     keeps_fill=keeps_fill,
@@ -368,7 +369,7 @@ class _Writer:
             return []
         dot = self.dot / self.steps  # in the drawing's unit
         height = text.height / tables.CAPITAL / dot
-        long, usual = (text.length or 0) / dot, width(text.text) * height
+        long, usual = (text.length or 0) / dot, width(text.text, text.bold) * height
         if long and usual > long * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
             self.lose("A text is smaller, as the letters are wider")
@@ -377,7 +378,7 @@ class _Writer:
         size = round(points * 96 / 72)
         if not math.isclose(size, height, rel_tol=0.02):
             self.lose("The letters of a text are the nearest size there is")
-        long = width(text.text) * size
+        long = width(text.text, text.bold) * size
         share = {"left": 0, "centre": 0.5, "right": 1}[text.align]
         cos, sin = math.cos(text.angle), math.sin(text.angle)
         back, up = share * long * dot, tables.ABOVE * size * dot
@@ -390,7 +391,7 @@ class _Writer:
             font = FONTS[0]
         name = font.encode("cp1252", "replace")[: raw.MOST_FONT]
         colour, turn = self.rgb(text.pen.colour) + b"\0", round(math.degrees(text.angle) * 10) % 3600
-        looks = bytes((0, int(text.slant > 0), int(text.underlined), 0))
+        looks = bytes((int(text.bold), int(text.slant > 0), int(text.underlined), 0))
         changes = [
             (raw.FILL, -size),
             (raw.PATTERN, raw.IN_RGB),

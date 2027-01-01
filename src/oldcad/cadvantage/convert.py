@@ -122,7 +122,7 @@ class _Converter:
         shape = Text(
             along((element.x, element.y), angle, 0, up * size),
             text,
-            name + tables.BOLD_NAME * (bold and font is not None),
+            name,
             face.capital * size,
             face.letter * size,
             angle,
@@ -130,6 +130,7 @@ class _Converter:
             ALIGNS.get(align & raw.CENTRE, "left"),
             proportional=not face.fixed,
             underlined=bool(font and font.underlined),
+            bold=bold and font is not None,
             pen=Pen(colour=Colour(rgb=tables.rgb(element.colour))),
             length=face.width(text, bold) * size,
         )

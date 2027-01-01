@@ -53,7 +53,7 @@ _PATTERNS = {
     tables.dots_of(number): number for number in reversed(range(tables.PATTERNS)) if tables.dots_of(number) is not None
 }
 HIDES = "Some areas don't hide what's behind them"
-EFFECTS = BOLD | LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
+EFFECTS = LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
 
 
 def _is_kept(thing):
@@ -85,6 +85,7 @@ LIMITS = Limits(
     turned_text=(0, 90, 180, 270),
     slants=(0, letters.LEAN),
     underlines=True,
+    bold=True,
     wide_lines=True,
     even=True,
     nested=False,
@@ -703,6 +704,7 @@ class _Pencil:
         said = bytes(encode(shape.text))
         style = self.was.values[2] & EFFECTS if self.was and self.was.kind == raw.TEXT else 0
         style |= (ITALIC if shape.slant else 0) | (UNDERLINED if shape.underlined else 0)
+        style |= BOLD if shape.bold else 0
         if "?" in said.decode("latin-1") and said.count(b"?") > shape.text.count("?"):
             self.new.note("SuperCAD doesn't have some of the letters")
         dots, room = self.long(shape.height) / DOT, self.long(shape.length) / DOT * LONGER if shape.length else math.inf

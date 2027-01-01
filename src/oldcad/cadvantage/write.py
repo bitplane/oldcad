@@ -56,6 +56,7 @@ LIMITS = Limits(
     length_of=lambda text: tables.ARIAL.width(text) / tables.ARIAL.letter,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     wide_pens=True,
     wide_lines=True,
     furthest=FURTHEST,
@@ -251,12 +252,8 @@ class _Writer:
 
     def font(self, shape):
         """The entry for a font, which is a new one if there isn't one like it."""
-        name, bold, italic = shape.font, False, bool(shape.slant)
-        for word in (" Italic", tables.BOLD_NAME, " Italic"):
-            if name.endswith(word) and name != word:
-                name = name[: -len(word)]
-                bold, italic = bold or word == tables.BOLD_NAME, italic or word == " Italic"
-        weight = tables.BOLD_WEIGHT if bold else tables.PLAIN_WEIGHT
+        name, italic = shape.font, bool(shape.slant)
+        weight = tables.BOLD_WEIGHT if shape.bold else tables.PLAIN_WEIGHT
         known = {font.face.lower(): font for font in reversed(self.fonts)}
         known = {name: font for name, font in known.items() if name not in tables.IN_DOTS}
         new = next((one for one in FONTS if one.lower() == name.lower()), None)

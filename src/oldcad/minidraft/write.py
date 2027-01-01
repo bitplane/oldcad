@@ -9,7 +9,7 @@ from oldcad import curves, drawing, geometry, parts
 from oldcad.extent import around
 from oldcad.gem.ends import ARROW, arrow_size
 from oldcad.gem.ink import INK, PAPER, in_black_and_white
-from oldcad.gem.tables import DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
+from oldcad.gem.tables import BOLD, DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
 from oldcad.lettering import KNOWN
 from oldcad.minidraft import document as raw
 from oldcad.minidraft import letters
@@ -71,6 +71,7 @@ LIMITS = replace(
     points=MOST_POINTS,
     slants=(0, system.LEAN),
     underlines=True,
+    bold=True,
     furthest=math.inf,
     keeps=lambda thing: isinstance(thing, Arc) or isinstance(thing, Ellipse) and not parts.untilted(thing).angle,
 )
@@ -417,6 +418,8 @@ class _Records:
                 self.stroke(line)
         if shape.slant:
             self.new.note("A text lost its slant")
+        if shape.bold:
+            self.new.note("A bold text became an ordinary one")
         was = self.was if self.was and self.was.kind == raw.TEXT else None
         # The letters that are only lines have the brackets the wrong way round.
         name = shape.font if shape.font in (letters.FILLED, letters.LINE) else letters.LINE
@@ -452,9 +455,9 @@ class _Records:
             return False
         if next((least for least in FONTS if best >= least), min(FONTS)) != made:
             return False
-        style = ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
+        style = BOLD * shape.bold | ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
         if self.was and self.was.kind == raw.LABEL:
-            style |= self.was.look[3] & ~(ITALIC | UNDERLINED)
+            style |= self.was.look[3] & ~(BOLD | ITALIC | UNDERLINED)
         up = font.under * min(best / made, BIGGEST) / self.paper.scale
         x, y = shape.position[0] + up * math.sin(shape.angle), shape.position[1] - up * math.cos(shape.angle)
         look = struct.pack(">H4B", round(quarters) % 4 * 900, best, style, colour, REPLACE)
