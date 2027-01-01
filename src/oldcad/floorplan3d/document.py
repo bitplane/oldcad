@@ -39,7 +39,7 @@ WALLS, COLUMNS, ROOFS, STAIRS, CABINETS, BALUSTRADES, WINDOWS, DOORS, ROOMS, DRI
     32,
 )
 WALL, NODE, ROOM, ROOF, ROOF_FACE, FLIGHT, SPIRAL = (2, 1), (4, 1), (1, 20), (2, 6), (3, 6), (1, 8), (3, 8)
-WALL_TYPE, SLAB_TYPE, BALCONY_TYPE, DECK_TYPE = (1, 1), (5, 1), (6, 1), (7, 1)
+WALL_TYPE, SLAB_TYPE, BALCONY_TYPE, DECK_TYPE, COLUMN_TYPE = (1, 1), (5, 1), (6, 1), (7, 1), (1, 4)
 OPEN_TYPES = SLAB_TYPE, BALCONY_TYPE, DECK_TYPE  # whose walls are only the edges of something
 SURFACES = {(2, 20): 0, (4, 20): 1, (6, 20): 2, (10, 20): 3}  # of rooms, with how many more sorts each says it is
 STOREY, GRAPH, OPENING, TEXT, IMPORTED, IMPORT, LABEL, SITE = (
@@ -56,6 +56,13 @@ MATERIAL = 107  # bytes for each
 NAME = 63  # bytes that there's room for in the name of a type
 FILTERS = 36  # what each storey can show or hide, and which of them is the dimensions
 DIMENSIONS = 24
+SHAPES = struct.pack("<I28x", 9)  # what the sizes of a type start with if it has its own shapes
+LIBRARIES = 9, 11, 12, 13, 15, 21, 23  # furniture, kitchens, bathrooms, lamps and so on
+LIBRARY = 160  # where the shapes of those start
+CORNERS = {6: 3, 8: 4}
+SHOWN = 7  # the bits of a face for all of its sides
+COLOUR, WORDS = 0x20, 0x40  # what each part of some imported lines does
+START, LINE, LETTERS = (0x80, 0x81), (0x81, 0x82), (0x82, 0x84)  # which changed between 7.0.286 and 7.0.289
 
 
 @dataclass
@@ -76,17 +83,32 @@ class Type:
     name: str = ""
     materials: list = field(default_factory=list)
     data: bytes = b""  # the sizes, which are after the materials
-    meshes: list = field(default_factory=list)
+    solids: list = field(default_factory=list)
     start: int = 0
     end: int = 0
 
 
 @dataclass
 class Solid:
-    """Triangles from a 3DS file."""
+    """Faces that go with one of the materials, or each with its own."""
 
     points: list
-    faces: list  # three places in the points, and which of its sides to draw
+    faces: list  # the places in the points
+    shown: list = field(default_factory=list)  # for each, bits for the sides of a triangle that show
+    materials: list = field(default_factory=list)  # for each, the place in the list of them
+    flat: bool = False  # it's the sign on the plan
+
+
+@dataclass
+class Path:
+    """Lines and texts from a DXF file, in its own units."""
+
+    scale: float  # from those to millimetres, after they're moved
+    move: tuple
+    colour: int  # of its layer, as AutoCAD counts them
+    points: list
+    lines: list  # a colour, and the places in the points
+    texts: list  # a colour, where its bottom left and its top left are, and its words
 
 
 @dataclass
@@ -115,7 +137,7 @@ class Record:
     children: list = field(default_factory=list)  # and the numbers of the ones in it
     area: float = 0
     corners: list = field(default_factory=list)
-    shapes: list = field(default_factory=list)  # imported lines
+    path: Path | None = None
     wall: int = 0  # which one it's in, or that it goes with
     opened: int = 0  # percent
 
@@ -265,6 +287,11 @@ class Reader:
 
     def points(self, count):
         return [self.take("3d") for _ in range(self.size(count, 24))]
+
+    def triples(self, count):
+        """Points in less detail."""
+        found = self.raw(12 * self.size(count, 12))
+        return list(struct.iter_unpack("<3f", found))
 
     def counted(self):
         """Another record, as there's only room for so many."""
@@ -460,13 +487,74 @@ def read_type(reader, number):
         found.name = letters(inner.raw(NAME))
         if sort not in OPEN_TYPES:
             inner.raw(38)
-            inner.words()
-            inner.raw(12)
+            for _ in range(2):
+                inner.words()  # what the library says about it
+            inner.raw(8 if sort in (WALL_TYPE, COLUMN_TYPE) else 12)
             found.materials = materials(inner)
         found.data = reader.data[inner.place : stop]
+        if found.data[:32] == SHAPES:
+            found.solids = read_solids(Reader(found.data, place=len(SHAPES)))
+        elif sort[1] in LIBRARIES and len(found.data) > LIBRARY:
+            found.solids = read_library(Reader(found.data))
     except FormatError:
         # Something of a kind that isn't known can be in another way.
         found.materials = []
+    return found
+
+
+def read_solids(reader):
+    """The shapes of a type, in millimetres."""
+    reader.raw(20)
+    _, *scale = reader.take("4f")
+    reader.words()  # the file that it was
+    for _ in range(reader.size(reader.whole(), 31)):
+        reader.words()
+        reader.raw(23)
+        if reader.words():
+            reader.raw(20)  # how its picture goes on
+    found = []
+    for _ in range(reader.size(reader.whole(), 74)):
+        reader.whole()
+        reader.words()
+        points = reader.whole()
+        faces = reader.take("H")
+        points = reader.triples(points)
+        places, corners = reader.take("2I")
+        reader.raw(2 * (places + corners))  # of the picture
+        faces = list(struct.iter_unpack("<5H", reader.raw(10 * faces)))
+        reader.raw(48)  # the axes that it had, which its points aren't along
+        points = [tuple(size * value for size, value in zip(scale, point, strict=True)) for point in points]
+        if any(place >= len(points) for face in faces for place in face[:3]):
+            raise FormatError("There's a shape with corners that aren't there")
+        each = [face[:3] for face in faces], [face[3] for face in faces], [face[4] for face in faces]
+        found.append(Solid(points, *each))
+    return found
+
+
+def read_library(reader):
+    """The shapes of a type that the program has of its own."""
+    reader.raw(100)
+    up = reader.real() / 2  # as their middles are at 0
+    reader.raw(LIBRARY - reader.place)
+    reader.raw(8)
+    reader.words()
+    found, places = [], {True: 0, False: 0}
+    for _ in range(reader.size(reader.whole(), 13)):
+        reader.whole()
+        flat = bool(reader.take("B"))
+        reader.words()
+        solid, numbers = Solid([], [], flat=flat), {}
+        for _ in range(reader.size(reader.whole(), 148)):
+            corners = CORNERS.get(reader.whole())
+            if not corners:
+                raise FormatError("There's a face of a kind that oldcad doesn't know")
+            corners = [reader.take("6d")[3:] for _ in range(corners)]
+            solid.faces.append([numbers.setdefault(corner, len(numbers)) for corner in corners])
+        solid.points = [(x, y, z + up) for x, y, z in numbers]
+        # There's one for each material, in the same order.
+        solid.materials = [places[flat]] * len(solid.faces)
+        places[flat] += 1
+        found.append(solid)
     return found
 
 
@@ -587,7 +675,7 @@ def read_node(reader, record, _):
     """Where walls meet, with the parts of them that do."""
     reader.whole()
     for _ in range(reader.whole()):
-        reader.reference()
+        record.children.append(reader.reference())
         reader.raw(1)
 
 
@@ -657,9 +745,42 @@ def read_import(reader, record, end):
     """Lines from a DXF file."""
     reader.whole()
     record.name = reader.words()
-    record.height = reader.real()
-    record.place = reader.take("3d")
+    scale, *move = reader.take("4d")
+    start = reader.place
     record.data = reader.skip(end)
+    inner = Reader(reader.data[start : reader.place])
+    inner.raw(24)
+    colour = inner.whole()
+    inner.raw(24)
+    points = inner.triples(inner.whole())
+    inner.whole()
+    record.path = path = Path(scale, tuple(move), colour, points, [], [])
+    commands = [inner.whole() for _ in range(inner.size(inner.whole(), 4))]
+    newer, now, index = None, colour, 0
+    while index < len(commands):
+        act, value = commands[index] >> 24, commands[index] & 0xFFFFFF
+        index += 1
+        if act in (0xFF, COLOUR):
+            now = value
+            continue
+        if newer is None:
+            newer = act != START[0] and act != LETTERS[0]
+        if value >= len(points):
+            raise FormatError("There's a line that can't be right")
+        if act == START[newer]:
+            path.lines.append((now, [value]))
+        elif act == LINE[newer] and path.lines:
+            path.lines[-1][1].append(value)
+        elif act == LETTERS[newer] and index + 2 <= len(commands) and commands[index + 1] >> 24 == WORDS:
+            top, size = (commands[index + place] & 0xFFFFFF for place in (0, 1))
+            index += 2
+            words = b"".join(struct.pack("<I", part) for part in commands[index : index + size])
+            index += size
+            if top >= len(points):
+                raise FormatError("There's a line that can't be right")
+            path.texts.append((now, value, top, letters(words)))
+        else:
+            raise FormatError("There's a line that can't be right")
 
 
 def read_placed(reader, record, end):
