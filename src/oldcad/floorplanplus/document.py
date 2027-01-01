@@ -5,7 +5,6 @@ Then come the objects of each of the 20 levels of a building, with a zero betwee
 have their low byte first. Places and lengths are in inches, with y going up, and angles are in radians.
 """
 
-import math
 import struct
 from dataclasses import dataclass, field
 
@@ -41,8 +40,19 @@ NAMES = {
 NAMED = 42  # letters that there's room for in a name, and then in a part number and a category
 
 NUMBER = 1
-W_COLOUR, W_LINE, W_FILL, W_THICKNESS, W_HEIGHT, W_ENDS, W_FACE, W_LENGTH = 5, 6, 8, 9, 14, 0x9C, 0xBC, 0xCC
+W_COLOUR, W_LINE, W_FILL, W_THICKNESS, W_HEIGHT, W_ENDS, W_FACE, W_LENGTH, W_ANGLE = (
+    5,
+    6,
+    8,
+    9,
+    14,
+    0x9C,
+    0xBC,
+    0xCC,
+    0xD1,
+)
 ALONG, IN_WALL, O_COLOUR, O_LINE, O_FILL, O_WIDTH, O_HEIGHT, O_SILL, O_BOX = 5, 9, 56, 58, 59, 60, 64, 68, 292
+O_FITS, O_TURN, O_ANGLE = 72, 74, 75  # whether it's as thick as the wall, and which way round it is
 BOX, P_COLOUR, P_LINE, P_FILL, P_WIDTH = 7, 31, 33, 34, 35  # of a symbol
 T_WORDS, T_FONT, T_COLOUR, T_LOOKS, T_HEIGHT, T_FAMILY, T_PLACE, T_ANGLE = (
     5,
@@ -56,9 +66,31 @@ T_WORDS, T_FONT, T_COLOUR, T_LOOKS, T_HEIGHT, T_FAMILY, T_PLACE, T_ANGLE = (
 )
 MOST_WORDS, MOST_FONT = 255, 32
 R_WIDTH, R_STEPS, R_COLOUR, R_LINE, R_PLACE, R_ANGLE = 0x80, 0x8C, 0x92, 0x93, 0x12D, 0x135  # of straight stairs
-C_POLE, C_SIZE, C_ANGLES, C_PLACE = 0x84, 0x8C, 0x9C, 0x13F  # of spiral stairs
+C_POLE, C_SIZE, C_ANGLES, C_COLOUR, C_LINE, C_CLOCKWISE, C_PLACE = (
+    0x84,
+    0x8C,
+    0x9C,
+    0xA4,
+    0xA6,
+    0xA7,
+    0x13F,
+)  # of spiral stairs
 M_POINTS, M_COLOUR, M_HEIGHT = 2, 18, 25  # of a dimension
-LEVEL_HEIGHTS, LEVEL_SIZE = 0x35, 37  # in the settings
+VERSION, LEVEL_HEIGHTS, LEVEL_NAMES, GRID, LARGEST = 0x32, 0x35, 0x39, 0x7787, 0x778B  # in the settings
+LEVEL_SIZE, MOST_LEVEL = 37, 30
+# That a shape or a symbol can have. The program stops if there are many more, though the format has room for them.
+MOST_POINTS, MOST_PARTS = 400, 1000
+# Where the points of each are, and how many.
+PLACES = {
+    WALL: ((W_ENDS, 6),),
+    DOOR: (),
+    WINDOW: (),
+    SYMBOL: ((BOX, 3),),
+    STAIRS: ((R_PLACE, 1),),
+    SPIRAL: ((C_PLACE, 1),),
+    TEXT: ((T_PLACE, 1),),
+    DIMENSION: ((M_POINTS, 2),),
+}
 
 
 @dataclass(frozen=True)
@@ -110,6 +142,31 @@ class Record:
             data[place : place + len(value)] = value
         return Record(bytes(data), self.parts)
 
+    def places(self):
+        """The points that say where it is."""
+        if self.kind == SHAPE or self.kind in SHAPED and not self.parts:
+            return self.corners
+        if self.kind in SHAPED:
+            return self.shape.corners
+        return [point for place, count in PLACES[self.kind] for point in self.points(place, count)]
+
+    def moved(self, across, up):
+        """A copy somewhere else. Doors and windows don't move by themselves, but with their wall."""
+        if self.kind == SHAPE or self.kind in SHAPED and not self.parts:
+            spots = ((S_POINTS, len(self.corners)),)
+        else:
+            spots = PLACES.get(self.kind, ())
+        changes = []
+        for place, count in spots:
+            values = [value for x, y in self.points(place, count) for value in (x + across, y + up)]
+            changes.append((place, struct.pack(f"<{2 * count}f", *values)))
+        parts = self.parts if self.kind in (DOOR, WINDOW) else tuple(part.moved(across, up) for part in self.parts)
+        return Record(self.changed(*changes).data, parts)
+
+    def numbered(self, number):
+        small = self.kind in (STAIRS, SPIRAL, DIMENSION)
+        return self.changed((NUMBER, bytes((number % 256,)) if small else struct.pack("<I", number)))
+
     def to_bytes(self):
         return self.data + b"".join(part.to_bytes() for part in self.parts)
 
@@ -152,6 +209,11 @@ class Document:
             self.levels[level].append(record)
             count += 1
         return "The file is cut short"
+
+    def level_name(self, level):
+        """What's written about a level. The program loses the first letter of it when it saves."""
+        place = LEVEL_NAMES + LEVEL_SIZE * level
+        return self.settings[place : place + MOST_LEVEL + 1].lstrip(b"\0").split(b"\0")[0].decode("cp1252", "replace")
 
     def height_of(self, level):
         return struct.unpack_from("<f", self.settings, LEVEL_HEIGHTS + LEVEL_SIZE * level)[0]
@@ -203,7 +265,3 @@ def _shape_of(data, place, kind):
 def accepts(data):
     """Whether it's a drawing, from the start of it."""
     return data.startswith(MAGIC)
-
-
-def is_finite(value):
-    return math.isfinite(value) and abs(value) < 1e9

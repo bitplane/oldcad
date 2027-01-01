@@ -17,6 +17,7 @@ from oldcad import (
     fastcad,
     felixcad,
     firstcadd,
+    floorplanplus,
     gem,
     homeplan,
     justcad,
@@ -77,6 +78,7 @@ FORMATS = (
     designcad,
     firstcadd,
     caddraw,
+    floorplanplus,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
