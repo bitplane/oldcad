@@ -4,6 +4,7 @@ import math
 from dataclasses import replace
 
 import pytest
+from PIL import ImageOps
 
 from oldcad import accents, curves, facing, geometry, parts, raster, solids
 from oldcad.drawing import Drawing, Layer, Object, View
@@ -333,3 +334,20 @@ def test_a_wide_line_keeps_its_dashes():
 
     solid, dashed = (drawn(Pen(width=2, on_paper=True, dots=dots)) for dots in ((), (10, 10)))
     assert solid * 0.4 < dashed < solid * 0.6
+
+
+def test_a_wide_line_can_have_round_ends():
+    """They go half its width further, but not into the corners."""
+    line = [(0, 0), (100, 0)]
+    frame = Line([(-30, -30), (130, 30)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    found = []
+    for round_ends in (False, True):
+        pen = Pen(width=20, round=round_ends, colour=Colour(rgb=(0, 0, 0)))
+        objects = [Object(1, "", shapes=[frame]), Object(2, "", shapes=[Line(line, pen)])]
+        picture, _ = raster.draw(Drawing("test", objects, "mm"), size=(1000, 1000))
+        box = ImageOps.invert(picture.convert("L")).getbbox()
+        found.append((box[2] - box[0], box[3] - box[1]))
+        corner = picture.getpixel((box[0] + 2, box[1] + 2))
+        assert corner == ((255, 255, 255) if round_ends else (0, 0, 0))
+    (square, high), (rounded, same) = found
+    assert abs(rounded - square * 1.2) < 4 and abs(high - same) < 3
