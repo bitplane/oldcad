@@ -1,12 +1,15 @@
 """Our pictures against the screen of Home Plan with the same plans."""
 
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageFilter
 
 import oldcad
 from oldcad import raster
+from oldcad.homeplandos.convert import PAPER
+from oldcad.shapes import Line, Lines
 from tests.pictures import wrong_pixels
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-dos"
@@ -53,3 +56,26 @@ def test_matches_the_screen(name):
     share = wrong_pixels(mine, theirs)
     print(f"{name}: {share:.2f} wrong in a thousand")
     assert share <= MOST
+
+
+def test_matches_the_print():
+    """The printer's picture is of the same plan at 1/8 inch to the foot. Only the letters have another size there."""
+    with Image.open(OURS / "fine" / "pictures" / "all-print.png") as picture:
+        theirs = picture.convert("L").point(lambda value: 255 * (value < 128))
+    scale = (688 - 124) / 360  # from the left of the room to its right
+    near = theirs.filter(ImageFilter.MaxFilter(5))
+    seen = total = 0
+    for found in oldcad.read(OURS / "fine" / "all.pln").walk():
+        if not isinstance(found.shape, (Line, Lines)) or found.shape.pen.colour.rgb == PAPER:
+            continue
+        at = found.place.point if found.place else tuple
+        lines = found.shape.lines if isinstance(found.shape, Lines) else [found.shape.points]
+        for (x, y), (right, top) in (ends for line in lines for ends in pairwise([at(point)[:2] for point in line])):
+            for step in range(21):
+                across, up = x + (right - x) * step / 20, y + (top - y) * step / 20
+                place = round(124 + (across - 79) * scale), round(104 + (-up - 66) * scale)
+                seen += near.getpixel(place) > 0
+                total += 1
+    print(seen, total)
+    assert total > 400
+    assert seen / total > 0.97
