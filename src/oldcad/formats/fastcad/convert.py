@@ -24,8 +24,11 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    Texture,
 )
 from oldcad.shared import curves
+from oldcad.shared.beside import linked
+from oldcad.shared.textures import WHITE
 
 INCH = 25.4  # in millimetres
 KINDS = {
@@ -370,7 +373,12 @@ class Converter:
             pattern = self.pattern(fill, corners, pen.colour)
             return [*pattern, *shapes], [*pattern, *border] if dashes else None
         if fill.type == raw.PICTURE:
-            self.new.note("picture-lost: A picture that fills an area is in another file, and isn't shown")
+            name = raw.string(fill.data[2:])
+            texture = Texture(linked(self.document.beside, name) or b"", name)
+            if texture.data:
+                area = Area(edges, Fill(WHITE, texture=texture), around)
+                return [area], [replace(area, pen=None), *border] if dashes else None
+            self.new.note("picture-lost: A picture that fills an area isn't shown, as its file isn't here")
         else:
             self.new.note("fill-lost: There's a kind of fill that oldcad doesn't know")
         return shapes, border if border != shapes else None

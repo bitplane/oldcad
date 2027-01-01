@@ -15,7 +15,7 @@ from oldcad.formats.easymodel.convert import PAPER, PROGRAM, SHINES, convert, lo
 from oldcad.formats.easymodel.document import Document, Face, Record
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, lettering, triangles
+from oldcad.shared import curves, geometry, lettering, pixels, textures, triangles
 from oldcad.shared.fonts import mcad
 from oldcad.shared.hiding import normal_of
 from oldcad.shared.lettering import nearest
@@ -56,6 +56,7 @@ LIMITS = Limits(
     holes=True,
     furthest=FURTHEST,
     keeps_fill=lambda fill: fill.shine is not None,
+    textures=lambda shape: textures.is_linked(shape) and bool(pixels.size_of(shape.fill.texture.data)),
 )
 
 
@@ -80,6 +81,7 @@ class _Writer:
         self.sources = {item.id: item.source for item in original.objects} if source else {}
         self.size, self.move = 1, (0, 0, 0)
         self.deep = False
+        self.pictures = list(source.pictures) if source else []  # the names of their files
         self.tops = {}  # how near the nearest flat thing in each square is, and its colour
 
     def run(self):
@@ -104,7 +106,7 @@ class _Writer:
         if not faces:
             self.new.note("object-info: There's nothing in it that can be seen")
         alone = bool(self.source and self.source.alone)
-        return Document(faces, [] if alone else records, self.source.pictures if self.source else [], alone)
+        return Document(faces, [] if alone else records, self.pictures, alone)
 
     def record(self, group, first, number):
         """An object, which is as it was if its faces are."""
@@ -199,9 +201,13 @@ class _Writer:
         for places, shape in zip(groups, item.shapes, strict=True):
             colour = tuple(self.rgb(shape, item.layer if shape.layer is None else shape.layer))
             light = _light(shape.fill)
+            # A picture hides the colour that's in the file, so nobody can have changed that.
+            hidden = bool(shape.fill.texture and shape.fill.texture.data and colour == textures.WHITE.rgb)
             for place, face in zip(places, shape.faces, strict=True):
                 corners = [_down((*shape.points[number], 0)[:3]) for number in reversed(face)]
-                found[place] = replace(faces[place], corners=corners, colour=colour, light=light)
+                found[place] = replace(
+                    faces[place], corners=corners, colour=faces[place].colour if hidden else colour, light=light
+                )
         return found
 
     def faces(self, parts):
@@ -209,16 +215,25 @@ class _Writer:
         for shape, layer in parts:
             colour = tuple(self.rgb(shape, layer))
             if isinstance(shape, Mesh):
-                if shape.fill.pattern:
-                    self.new.note("picture-lost: The pictures on some faces were left out")
-                corners, smooth, light = self.solid(shape), bool(shape.smooth), _light(shape.fill)
+                smooth, light = bool(shape.smooth), _light(shape.fill)
+                picture = self.picture(shape.fill.texture) if shape.fill.texture else 0
+                corners, spots = self.solid(shape)
+                if picture and colour != textures.WHITE.rgb:
+                    self.new.note("colour-changed: A picture that had a colour over it has only its own")
+                colour = textures.tinted(shape.fill, colour)
             else:
+                picture, spots = 0, None
                 corners = self.area(shape) if isinstance(shape, Area) else self.lines(shape)
                 corners = corners if self.deep else self.over(corners, colour)
                 smooth, light = False, raw.NO_LIGHT
-            for three in corners:
+            size = pixels.size_of(shape.fill.texture.data) if picture else None
+            for number, three in enumerate(corners):
                 if normal_of(three):
-                    found.append(Face([_down(point) for point in reversed(three)], colour, 0, smooth, light=light))
+                    face = Face([_down(point) for point in reversed(three)], colour, 0, smooth, light=light)
+                    if picture and spots[number]:
+                        face.picture = picture
+                        face.places = [(x * size[0], (1 - y) * size[1]) for x, y in reversed(spots[number])]
+                    found.append(face)
                 if len(found) > MOST_FACES:
                     return found
         return found
@@ -238,11 +253,30 @@ class _Writer:
             self.tops[square] = up, colour
         return [[(x, y, z + up) for x, y, z in three] for three in faces]
 
+    def picture(self, texture):
+        """The number of a picture, which is 0 if it can't have one."""
+        name = texture.name if texture.name in self.pictures else textures.file_name(texture)
+        if name not in self.pictures:
+            if not name or len(name.encode("latin-1", "replace")) >= raw.NAME:
+                self.new.note(textures.LOST)
+                return 0
+            self.new.note(textures.LINKED)
+            self.pictures.append(name)
+        return self.pictures.index(name) + 1
+
     def solid(self, shape):
         points = [self.put(point) for point in shape.points]
-        found = [three for face in shape.faces for three in _three_each([points[place] for place in face])]
+        found, spots = [], []
+        for number, face in enumerate(shape.faces):
+            corners = [points[place] for place in face]
+            own = shape.on_texture[number] if number < len(shape.on_texture) else []
+            spot = textures.spot_finder(corners, own) if own else None
+            threes = _three_each(corners)
+            found += threes
+            spots += [list(map(spot, three)) if spot else [] for three in threes]
         # It's dark if its faces look inwards.
-        return [three[::-1] for three in found] if _volume(found) < 0 else found
+        way = -1 if _volume(found) < 0 else 1
+        return [three[::way] for three in found], [own[::way] for own in spots]
 
     def area(self, shape):
         edges = [edge for edge in curves.boundaries(shape, 0) if len(edge) > 2]

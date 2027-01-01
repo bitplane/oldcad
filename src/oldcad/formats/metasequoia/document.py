@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
+from oldcad.shared.beside import nothing
 
 MAGIC = b"Metasequoia Document"
 VERSION = "Format Text Ver 1.0"
@@ -55,6 +56,7 @@ class Face:
     corners: list
     material: int | None = None
     row: str = ""  # its line in the file
+    spots: list = field(default_factory=list)  # where its corners are on a picture, from the bottom left of that
 
 
 @dataclass
@@ -75,6 +77,7 @@ class Document:
     encoding: str = ENCODINGS[0]
     data: bytes = b""
     problem: str = ""
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @classmethod
     def parse(cls, data, tolerant=False):
@@ -191,8 +194,16 @@ def _solid(block):
         corners = [_whole(word) for word in parts.get("V", "").split()]
         if any(not 0 <= corner < len(places) for corner in corners):
             raise FormatError(f"A face has a corner that isn't one of the {len(places)} there are")
-        found.append(Face(corners, _whole(parts["M"]) if "M" in parts else None, row))
+        found.append(Face(corners, _whole(parts["M"]) if "M" in parts else None, row, _spots(parts, corners)))
     return Solid(unquoted(block.words[0]) if block.words else "", places, found, block)
+
+
+def _spots(parts, corners):
+    """The file has them from the top left."""
+    values = [_number(word) for word in parts.get("UV", "").split()]
+    return (
+        [(u, 1 - v) for u, v in zip(values[::2], values[1::2], strict=True)] if len(values) == 2 * len(corners) else []
+    )
 
 
 def _whole(word):

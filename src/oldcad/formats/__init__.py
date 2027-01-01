@@ -48,8 +48,10 @@ FORMATS = {
         Format("studentcad", "STudent-CAD2 3.5", "STudent-CAD2 drawing", (".zei",)),
         Format("cadprofessional", "CAD project 1.3", "CAD project drawing", (".cad",)),
         Format("stcad", "ST CAD 1.2 (Kidron)", "ST CAD drawing by Yaron Kidron's program", (".cad",)),
-        Format("anim8or", "Anim8or 0.9", "Anim8or 0.9 model", (".an8",)),
-        Format("metasequoia", "Metasequoia LE 2.1", "Metasequoia model or materials", (".mqo", ".mqm")),
+        Format("anim8or", "Anim8or 0.9", "Anim8or 0.9 model", (".an8",), uses_others=True),
+        Format(
+            "metasequoia", "Metasequoia LE 2.1", "Metasequoia model or materials", (".mqo", ".mqm"), uses_others=True
+        ),
         Format("bcad", "bCAD 1.00", "bCAD drawing", (".bdf", ".mcr")),
         Format("cycas", "CYCAS 2", "CYCAS drawing", ("",)),
         Format("cycasamiga", "CYCAS 1.78", "CYCAS 1.78 drawing, symbol or part", (".cyc", ".sym", ".part")),
@@ -62,7 +64,13 @@ FORMATS = {
         Format("visualcadd", "Visual CADD", "Visual CADD drawing or symbol", (".vcd", ".vcs")),
         Format("winrail", "WinRail 5.0", "WinRail 5.0 track plan", (".ral",)),
         Format("cadintosh", "CADintosh", "CADintosh drawing", (".cad", ".bib")),
-        Format("fastcad", "FastCAD 32", "FastCAD 32 drawing or symbol catalogue", (".fcw", ".fsc", ".fct")),
+        Format(
+            "fastcad",
+            "FastCAD 32",
+            "FastCAD 32 drawing or symbol catalogue",
+            (".fcw", ".fsc", ".fct"),
+            uses_others=True,
+        ),
         Format("easycad", "EasyCAD", "EasyCAD for Windows drawing", (".ecw",)),
         Format("designcad", "DesignCAD", "DesignCAD drawing", (".dc3", ".dc2", ".dcd", ".dc"), versions=("dc3", "dc2")),
         Format("designworkshop", "DesignWorkshop 1.8", "DesignWorkshop model", (".dw",)),
@@ -82,7 +90,7 @@ FORMATS = {
         Format("sunsetcad", "SunsetCAD 1.00", "SunsetCAD 1.00 drawing", (".ssd",)),
         Format("arcon", "ArCon+ 5", "ArCon+ 5 project", (".acp",), writes=()),
         Format("zpcad", "ZPCAD 1.00", "ZPCAD drawing", (".zng",)),
-        Format("easymodel", "Easymodel 2.1", "Easymodel 2.1 model", (".emd", ".obq")),
+        Format("easymodel", "Easymodel 2.1", "Easymodel 2.1 model", (".emd", ".obq"), uses_others=True),
         Format(
             "cobra",
             "3D Studio (Cobra Soft)",

@@ -78,12 +78,39 @@ def opened(data):
         return None
 
 
+@lru_cache(64)
+def average(data):
+    """The red, green and blue that a picture looks like from far away, or None if it can't be read."""
+    image = opened(data)
+    if not image:
+        return None
+    from PIL import ImageStat
+
+    # What can't be seen doesn't count.
+    seen = image.getchannel("A").point(lambda level: 255 * (level > 127)).convert("1")
+    found = ImageStat.Stat(image.convert("RGB"), seen)
+    return tuple(map(round, found.mean)) if found.count[0] else None
+
+
 def has_gaps(data):
     """Whether what's behind a picture shows through any of it."""
     image = opened(data)
     return bool(image) and image.getextrema()[3][0] < 255
 
 
+@lru_cache(16)
+def in_colour(data, rgb):
+    """A picture that's been tinted, as a PNG. In white it's the same one."""
+    image = opened(data)
+    if not image or tuple(rgb) == (255, 255, 255):
+        return data
+    levels = [round(level * own / 255) for own in rgb for level in range(256)]
+    file = io.BytesIO()
+    image.point([*levels, *range(256)]).save(file, "PNG")
+    return file.getvalue()
+
+
+@lru_cache(16)
 def as_one_of(data, kinds):
     """The same picture as a kind of file that something can read, and which kind, or None if it can't be one.
 

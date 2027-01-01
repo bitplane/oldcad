@@ -70,9 +70,11 @@ texture showing; DXF gives it inside out. The other types can't be opened by LE,
 
 - `written/flat.mqo` is a sheet with a box, a circle, two areas and a text.
 - `written/lawn.mqo` is `owl.mqo` with a green square and a line.
+- `written/textures.mqo` is four boxes: `QUARTERS.BMP` on all sides, the same two times across and three times up, the same tinted red, and
+  a box that can be seen through. It was opened and looked at in the GL view, and not saved. We made the picture.
 - `written/moved.mqo` is `box_spline2.mqo` in another place with another name.
 - `written/cages.mqo` has curved patches where three to six faces meet, lathes round each axis, and joined mirrors with
   and without a limit. `cages.dxf` is what Metasequoia exported from it, with a layer for each object.
 
-Metasequoia LE opened all four. The `-kept` copies are what it saved again with **File > SaveAs**, which are the same
+Metasequoia LE opened all five. The `-kept` copies are what it saved again with **File > SaveAs**, which are the same
 but for `ortho`, as it was in perspective.

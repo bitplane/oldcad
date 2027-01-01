@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, triangles
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, textures, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
@@ -37,7 +37,7 @@ FLOAT, WHOLE = 5126, 5125
 VERTICES, INDICES = 34962, 34963
 UNLIT = "KHR_materials_unlit"
 NOWHERE = kinds.Place()
-NEAREST, EDGE = 9728, 33071  # how pictures are shown: with sharp pixels, and only once
+NEAREST, EDGE, REPEAT = 9728, 33071, 10497  # how pictures are shown: with sharp pixels, and only once or over and over
 
 
 def write(original, version="glb"):
@@ -52,6 +52,7 @@ class _Paint:
     cover: float = 1
     lit: bool = False
     picture: tuple = ()  # a whole file and what kind it is
+    again: bool = False  # the picture goes on over and over
 
 
 @dataclass
@@ -471,10 +472,11 @@ class _Writer:
         if self.meshes:
             vectors, numbers = _little(self.vectors), _little(self.numbers)
             data = vectors + numbers
-            pictures = list(dict.fromkeys(paint.picture for paint in self.materials if paint.picture))
+            used = list(dict.fromkeys((paint.picture, paint.again) for paint in self.materials if paint.picture))
+            pictures = list(dict.fromkeys(picture for picture, _ in used))
             found |= {
                 "meshes": self.meshes,
-                "materials": [_material(paint, pictures) for paint in self.materials],
+                "materials": [_material(paint, used) for paint in self.materials],
                 "accessors": self.accessors,
                 "bufferViews": [
                     {"buffer": 0, "byteLength": len(vectors), "byteStride": 12, "target": VERTICES},
@@ -489,8 +491,12 @@ class _Writer:
                 found["images"] = [
                     {"bufferView": 2 + place, "mimeType": f"image/{pictures[place][1]}"} for place in places
                 ]
-                found["samplers"] = [{"magFilter": NEAREST, "wrapS": EDGE, "wrapT": EDGE}]
-                found["textures"] = [{"source": place, "sampler": 0} for place in places]
+                ways = sorted({paint.again for paint in self.materials if paint.picture})
+                wraps = [REPEAT if again else EDGE for again in ways]
+                found["samplers"] = [{"magFilter": NEAREST, "wrapS": wrap, "wrapT": wrap} for wrap in wraps]
+                found["textures"] = [
+                    {"source": pictures.index(picture), "sampler": ways.index(again)} for picture, again in used
+                ]
             found["buffers"] = [{"byteLength": len(data)}]
             if not all(paint.lit for paint in self.materials):
                 found["extensionsUsed"] = [UNLIT]
@@ -580,7 +586,7 @@ class _Shape:
             return
         points = self.put(shape.points)
         if fill or not self.writer.wires:
-            yield self.faces(shape, points)
+            yield from self.faces(shape, points)
         if pen:
             sides = {}
             for face, shown in zip(shape.faces, shape.sides(), strict=True):
@@ -591,18 +597,41 @@ class _Shape:
             yield _Piece(LINES, _Paint(self.rgb(pen.colour)), corners)
 
     def faces(self, shape, points):
-        fill, pen, cover = shape.fill, shape.pen, 1
+        fill, pen, cover, picture = shape.fill, shape.pen, 1, None
         if not fill:
             self.note("fill-changed: A solid without a fill has a pale one")
             rgb = self.pale(pen)
         else:
             rgb, cover = self.rgb(fill.colour), self.cover(fill)
             rgb = self.pale(pen) if self.hides(rgb, pen) else rgb
-        corners, normals = [], []
-        for triangle, looks in triangles.solid(points, shape.faces, shape.smooth if shape.smooth > SEAM else 0):
-            corners += triangle
-            normals += looks
-        return _Piece(TRIANGLES, _Paint(rgb, cover, True), corners, normals)
+            picture = self.texture(fill)
+        pieces = {}
+        places = shape.on_texture if picture else []
+        finders = {}
+        for triangle, looks, number in triangles.solid(points, shape.faces, shape.smooth if shape.smooth > SEAM else 0):
+            own = number < len(places) and places[number]
+            if own and number not in finders:
+                corners = [points[corner] for corner in shape.faces[number]]
+                finders[number] = textures.spot_finder(corners, own)
+            if own:
+                paint = _Paint(rgb, cover, True, picture, True)
+            else:
+                paint = _Paint(textures.tinted(fill, rgb) if fill else rgb, cover, True)
+            piece = pieces.setdefault(paint, _Piece(TRIANGLES, paint, [], [], spots=[]))
+            piece.corners += triangle
+            piece.normals += looks
+            if own:
+                piece.spots += [(across, 1 - up) for across, up in map(finders[number], triangle)]
+        yield from pieces.values()
+
+    def texture(self, fill):
+        """The picture of a fill and what kind of file it is, or None if it can't be there."""
+        if not fill.texture:
+            return None
+        found = pixels.as_one_of(fill.texture.data, ("png", "jpeg"))
+        if not found:
+            self.note(textures.NOT_HERE)
+        return found
 
     def pale(self, pen):
         return _mixed(self.rgb(pen.colour), PALE, 0.25)
@@ -631,7 +660,19 @@ class _Shape:
             if fill.marks:
                 lines += geometry.repeated_marks(flat, fill.marks, self.real, geometry.MOST_CORNERS)
             if paint := self.paint(fill, shape.pen):
-                yield from self.filled(edges, flat, plane, facing, paint)
+                picture = None if fill.lines or fill.marks or fill.dots else self.texture(fill)
+                spot = None
+                if picture:
+                    paint = replace(paint, picture=picture, again=True)
+                    sides = [count * DOT * self.real for count in pixels.size_of(picture[0])]
+                    xs, ys = zip(*(point for points in flat for point in points), strict=True)
+                    left, top = min(xs), max(ys)
+
+                    def spot(point):
+                        x, y = plane.down(point)
+                        return (x - left) / sides[0], (top - y) / sides[1]
+
+                yield from self.filled(edges, flat, plane, facing, paint, spot)
             if lines:
                 corners = [plane.up(point) for line in lines for point in line]
                 yield _Piece(LINES, _Paint(self.rgb(fill.colour)), self.put(corners))
@@ -654,8 +695,8 @@ class _Shape:
             return _Paint(_mixed(rgb, back, cover), 1, lit)
         return _Paint(rgb, cover, lit) if cover else None
 
-    def filled(self, edges, flat, plane, facing, paint):
-        """The triangles of an area. One that isn't quite flat keeps its own corners."""
+    def filled(self, edges, flat, plane, facing, paint, spot=None):
+        """The triangles of an area. One that isn't quite flat keeps its own corners. `spot` is for its texture."""
         if len(edges) == 1 and plane.off(edges[0]) > self.fine / 100:
             found = triangles.face(edges[0], facing)
         else:
@@ -664,22 +705,24 @@ class _Shape:
                 self.note("fill-lost: An area with too many corners lost its fill")
                 return
             found = [[plane.up(point) for point in triangle] for triangle in found]
-        corners = self.put([point for triangle in found for point in triangle])
-        yield from self.level(corners, paint)
+        corners = [point for triangle in found for point in triangle]
+        yield from self.level(self.put(corners), paint, list(map(spot, corners)) if spot else ())
 
-    def level(self, corners, paint):
+    def level(self, corners, paint, spots=()):
         """A piece of triangles, whose normals are their own. On the flat they all look at you."""
-        kept, normals = [], []
-        for triangle in zip(*[iter(corners)] * 3, strict=True):
+        kept, normals, places = [], [], []
+        for number, triangle in enumerate(zip(*[iter(corners)] * 3, strict=True)):
+            own = spots[number * 3 : number * 3 + 3]
             way = triangles.normal(triangle)
             if way is None:
                 continue
             if way[2] < 0 and (self.writer.flat or way[2] < -0.999999):
-                triangle, way = triangle[::-1], tuple(-length for length in way)
+                triangle, own, way = triangle[::-1], own[::-1], tuple(-length for length in way)
             kept += triangle
+            places += own
             normals += [way] * 3
         if kept:
-            yield _Piece(TRIANGLES, paint, kept, normals)
+            yield _Piece(TRIANGLES, paint, kept, normals, spots=places)
 
     def lines(self, lines, pen):
         """What a pen draws: lines without a width, or the area that they cover if they have one."""
@@ -842,14 +885,14 @@ def _linear(level):
     return round(level / 12.92 if level <= 0.04045 else ((level + 0.055) / 1.055) ** 2.4, 6)
 
 
-def _material(paint, pictures):
+def _material(paint, used):
     look = {"baseColorFactor": [*map(_linear, paint.rgb), paint.cover], "metallicFactor": 0}
     look["roughnessFactor"] = 0.9
     found = {"name": "#" + "".join(f"{level:02x}" for level in paint.rgb), "pbrMetallicRoughness": look}
     found["doubleSided"] = True
     if paint.picture:
         found["name"] = "Picture"
-        look["baseColorTexture"] = {"index": pictures.index(paint.picture)}
+        look["baseColorTexture"] = {"index": used.index((paint.picture, paint.again))}
         if paint.picture[1] == "png":
             found["alphaMode"] = "MASK"  # as it can have see-through pixels
     if paint.cover < 1:

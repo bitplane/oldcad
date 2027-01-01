@@ -1,10 +1,10 @@
 """Turns what's in an Easymodel file into the general model."""
 
-import ntpath
-
 from oldcad.model import drawing
-from oldcad.model.shapes import Colour, Fill, Place
+from oldcad.model.shapes import Colour, Fill, Place, Texture
 from oldcad.model.solids import SMOOTH, Mesh
+from oldcad.shared import pixels, textures
+from oldcad.shared.beside import linked
 
 PROGRAM = "Easymodel"
 PAPER = (212, 212, 212)  # behind everything, until somebody changes the settings of the program
@@ -19,11 +19,9 @@ def convert(document):
     for number, faces in objects(document).items():
         shapes = [_mesh(document, [faces[place] for place in places]) for places in looks(faces)]
         new.objects.append(drawing.Object(number + 1, "object", view=FRONT, shapes=shapes, source=faces))
-    missing = {face.picture for face in document.faces if face.picture}
-    if missing and not document.alone:
-        new.note(
-            "picture-lost: The pictures on the faces aren't in the file, so they have plain colours", count=len(missing)
-        )
+    used = {shape.fill.texture for item in new.objects for shape in item.shapes if shape.fill.texture}
+    if missing := [texture for texture in used if not texture.data]:
+        new.note(textures.NOT_HERE, count=len(missing))
     return new
 
 
@@ -50,9 +48,14 @@ def _mesh(document, faces):
         [points.setdefault((x, 0 - y, z), len(points)) for x, y, z in reversed(face.corners)]  # so that there's no -0
         for face in faces
     ]
-    name = ""
+    texture, spots = None, []
     if 0 < first.picture <= len(document.pictures):
-        name = ntpath.basename(document.pictures[first.picture - 1])
+        name = document.pictures[first.picture - 1]
+        texture = Texture(linked(document.beside, name) or b"", name)
+        if size := pixels.size_of(texture.data):
+            spots = [[(x / size[0], 1 - y / size[1]) for x, y in reversed(face.places)] for face in faces]
     shine = SHINES[first.light] if 0 <= first.light < len(SHINES) else None
-    fill = Fill(Colour(rgb=first.colour), pattern=name, shine=shine)
-    return Mesh(list(points), corners, None, fill, SMOOTH if first.smooth else 0)
+    # The colour of a face only shows if its picture doesn't.
+    colour = textures.WHITE if spots else Colour(rgb=first.colour)
+    fill = Fill(colour, shine=shine, texture=texture)
+    return Mesh(list(points), corners, None, fill, SMOOTH if first.smooth else 0, on_texture=spots)
