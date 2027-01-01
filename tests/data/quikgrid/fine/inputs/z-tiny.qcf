@@ -1,0 +1,12 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template 0 10 40 0 10 30
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\z-tiny.xyz
+Edit Contour Lines 0.0001 1 5
+View with Hidden Coloured Grid
+File Save Grid QuikGrid file D:\out\z-tiny.qg
+File Save Grid GRD file D:\out\z-tiny.grd
+File Export DXF file D:\out\z-tiny.dxf
+File Export DXF 3D Face file D:\out\z-tiny.3df
+File Export VRML file D:\out\z-tiny.wrl
