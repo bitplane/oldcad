@@ -257,6 +257,17 @@ def test_a_door_in_an_outer_wall_opens_inwards_or_outwards(right, far):
         assert found == [(right != turned, right != far)] * 4
 
 
+def test_doors_are_read_with_their_hinge_and_side():
+    """The same doors made again from only the drawing open the same way."""
+    drawing = oldcad.read(DATA / "written/doors.acp")
+    was = [door[2:] for door in opens(drawing)]
+    assert set(was) == set(WAYS)
+    storeys = [replace(item, source=None) for item in drawing.objects]
+    found, notes = again(Drawing(unit="cm", objects=storeys, layers=drawing.layers))
+    assert [door[2:] for door in opens(found)] == was
+    assert "Doors that aren't drawn with one open leaf have the program's usual hinge" not in notes
+
+
 def test_the_inside_of_walls():
     room = [((0, 0), (0, 4)), ((0, 4), (4, 4)), ((4, 4), (4, 0))]
     inner = [((2, 0), (2, 4)), ((2, 2), (0, 2))]

@@ -6,6 +6,7 @@ in metres, and the settings of roofs, stairs and dormers are in centimetres and 
 that people walk on, apart from those of the storeys themselves.
 """
 
+import math
 import re
 import struct
 from dataclasses import dataclass, field
@@ -175,6 +176,7 @@ class Hole:
     height: float = 0
     right: tuple | None = None  # the sill and height of its other end, if they aren't the same
     swing: tuple = (False, False)  # if a door opens outwards, and if its hinge is at the other side from usual
+    opened: float | None = None  # how far its leaf is open, in radians, if it has one
     label: Font | None = None
     library: str = ""  # the first of the program's own shapes that it's made with
     at: int = 0  # where its record is in the file
@@ -397,6 +399,9 @@ def _door(record):
         hole.width, hole.height = record.lengths(72, 2)
         hole.sill = record.length(142)
         hole.swing = record.byte(80) != 0, record.byte(81) != 0
+        [opened] = record.lengths(64, 1)
+        if record.number(410) and 0 <= opened <= math.pi:
+            hole.opened = opened
     return hole
 
 
