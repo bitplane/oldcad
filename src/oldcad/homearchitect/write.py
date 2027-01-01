@@ -101,6 +101,14 @@ def _kept(before, original):
     for item in before.objects:
         if isinstance(item.source, tuple) and item.id in found and item.id - item.source[1] not in found:
             del found[item.id]
+    # The program can't open a plan where a dimension is for something that isn't there.
+    walls = {record.whole(raw.W_NUMBER) + 1 for record in found.values() if record.kind == raw.WALL}
+    holes = all(item.id in found for item in before.objects if isinstance(item.source, tuple))
+    for number, record in list(found.items()):
+        if record.kind == raw.DIMENSION:
+            places = (raw.M_MARKS + raw.MARK * count + raw.M_TO for count in range(record.whole(raw.M_COUNT)))
+            if not all(holes if to > raw.FIRST_HOLE else to in walls or not to for to in map(record.whole, places)):
+                del found[number]
     return found
 
 

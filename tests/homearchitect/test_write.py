@@ -202,9 +202,16 @@ def test_a_wall_goes_with_what_is_in_it():
     drawing = read("ALL")
     wall = next(item for item in drawing.objects if item.trade and item.trade.openings)
     drawing.objects.remove(wall)
-    kinds = [record.kind for record in written(drawing)[0].records]
+    after, _ = written(drawing)
+    kinds = [record.kind for record in after.records]
     assert kinds.count(raw.WALL) == 3
-    oldcad.read(homearchitect.write(drawing)[0])
+    # The program stops if a dimension is for a wall that isn't there.
+    walls = {record.whole(raw.W_NUMBER) + 1 for record in after.records if record.kind == raw.WALL}
+    for record in after.records:
+        if record.kind == raw.DIMENSION:
+            assert {record.whole(raw.M_MARKS + raw.M_TO), record.whole(raw.M_MARKS + raw.MARK + raw.M_TO)} <= walls
+    shown = {shape.text for item in again(drawing).objects for shape in item.shapes if isinstance(shape, Text)}
+    assert "4'10" in shown  # as the dimension is still there, in lines
 
 
 def test_something_new_in_a_plan():

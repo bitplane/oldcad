@@ -98,6 +98,7 @@ PART_SIZES = {LINE: 21, ARC: 33, BOX: 29, CIRCLE: 17}
 R_AREA, R_CEILING, USUAL_CEILING = 17, 59, 0x7FFE  # of a room
 R_NUMBER = 49
 M_MANUAL, M_COUNT, M_MARKS, MARK = 50, 58, 68, 14  # of a dimension
+M_TO, FIRST_HOLE = 10, 10000  # the number of the wall that a mark is for, or from there on, of something in a wall
 T_COUNT, T_HEIGHT, T_WIDTH, T_TALL, T_LOOKS, T_TIP, T_WORDS = 26, 28, 32, 36, 40, 46, 46
 U_WIDE, U_TOP, U_BOTTOM, U_TREADS, U_DOWN = 54, 64, 66, 104, 106  # of stairs
 E_KIND, E_SIDE, E_PLACE, E_HEIGHT, E_WALL, E_FIRST = 6, 10, 12, 20, 22, 26  # of something electrical
