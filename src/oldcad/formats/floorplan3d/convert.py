@@ -195,9 +195,9 @@ class _Converter:
         high = max((piece.top for piece in record.pieces), default=0) - bottom
         holes = [
             buildings.Opening(
-                _opening(part), gap.start - start, gap.end - gap.start, gap.high - gap.low, gap.low - bottom
+                _opening(part, shape), gap.start - start, gap.end - gap.start, gap.high - gap.low, gap.low - bottom
             )
-            for (part, _), gap in zip([pair for pair in found if pair[1]], gaps, strict=True)
+            for (part, shape), gap in zip([pair for pair in found if pair[1]], gaps, strict=True)
         ]
         middle = (sides[0] - sides[1]) / 2
         trade = buildings.Wall(line.at(start, middle), line.at(end, middle), sum(sides), high, holes)
@@ -225,7 +225,7 @@ class _Converter:
             if kind.kind[0] in openings.BAYS:
                 self.drawing.note(BAYS)
             drawn, solids = openings.window(shape, builder, materials)
-        self.add(floor, _opening(part), solids, drawn, parent=item, name=name, source=part)
+        self.add(floor, _opening(part, shape), solids, drawn, parent=item, name=name, source=part)
 
     # What's written
 
@@ -731,7 +731,9 @@ class _Converter:
         self.add(floor, "dimension", [shape], [Lines(lines, PEN), text])
 
 
-def _opening(record):
+def _opening(record, shape=None):
+    if record.kind[1] == raw.DOORS and shape and not shape.leaf and not shape.solids:
+        return "opening"
     return "window" if record.kind[1] in (raw.WINDOWS, raw.OWN_WINDOWS) else "door"
 
 

@@ -21,6 +21,7 @@ from oldcad.shared import curves
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.extent import points_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.walls import joined
 
 COLOURS = tables.PALETTE[3:]  # the ones that the program lets something have
 MOST_PARTS = 1000  # bytes in one symbol, which is about as many as there are in the ones that come with the program
@@ -129,34 +130,7 @@ def _walls(original):
         angle = math.atan2(wall.end[1] - wall.start[1], wall.end[0] - wall.start[0])
         if wall.length > 1 and abs(math.remainder(angle, STEP)) < 1e-4 and 0 < wall.thickness * SIXTEENTHS < 0x8000:
             found[item.id] = wall
-    return _joined(found)
-
-
-def _joined(walls):
-    """The same walls, where the ones that touch end on the middles of each other, as the program's do."""
-    found = {}
-    for name, wall in walls.items():
-        ends = []
-        for end, other_end in ((wall.start, wall.end), (wall.end, wall.start)):
-            way = [(a - b) / wall.length for a, b in zip(end[:2], other_end[:2], strict=True)]
-            places = []
-            for other in walls.values():
-                across = [(b - a) / other.length for a, b in zip(other.start[:2], other.end[:2], strict=True)]
-                turn = way[0] * across[1] - way[1] * across[0]
-                if other is wall or abs(turn) < 0.1:
-                    continue
-                gap = [a - b for a, b in zip(other.start[:2], end[:2], strict=True)]
-                out = (gap[0] * across[1] - gap[1] * across[0]) / turn
-                along = (gap[0] * way[1] - gap[1] * way[0]) / turn
-                room = wall.thickness / 2 / abs(turn) + CLOSE
-                if abs(out) <= other.thickness / 2 / abs(turn) + CLOSE and -room <= along <= other.length + room:
-                    places.append((abs(out), (end[0] + way[0] * out, end[1] + way[1] * out)))
-            ends.append(min(places)[1] if places else end[:2])
-        before = (ends[0][0] - wall.start[0]) * (wall.end[0] - wall.start[0])
-        before += (ends[0][1] - wall.start[1]) * (wall.end[1] - wall.start[1])
-        holes = [replace(hole, along=hole.along - before / wall.length) for hole in wall.openings]
-        found[name] = replace(wall, start=ends[0], end=ends[1], openings=holes)
-    return found
+    return joined(found, CLOSE)
 
 
 def _points(shape):

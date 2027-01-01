@@ -115,3 +115,4 @@ The plans in `written` came from oldcad, and the ones that end in `-saved` are w
 | `lines-and-texts` | a frame of 4000 x 3000, black, with a red diagonal. On another layer a blue circle of radius 1000, "Straight words" and "Turned words" at 37 degrees. The layer "Hidden", with one line, is hidden. The filled triangle became lines |
 | `solids` | "Big box", 2000 x 1500 x 1000, red, the edges of a blue one like it that hangs at 1000, and a green triangle that stands up |
 | `wall-text-changed` | `13-text`, with "Back door" turned by 0.5 radians in place of its text, a red line, and a blue box of 900 x 600 x 700, "Crate" |
+| `walls` | a house of 8000 x 6000 with two walls inside that cross, three doors, one of them double, a bare opening and two windows. Beside it are two walls that meet at a sharp corner, one of them 300 and the other 200 thick, three that meet like a Y, and a blue one that hangs at 1500 |

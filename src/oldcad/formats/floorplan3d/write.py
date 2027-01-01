@@ -1,17 +1,18 @@
 """Turns a general drawing into a FloorPlan 3D plan.
 
-Lines go in as the program has them after it has read a DXF file, on a layer of their own, and a solid as a piece of
-furniture that has its own shapes. What hasn't changed in one of the program's own plans stays what it was.
+Walls are walls, with their doors and windows. Lines go in as the program has them after it has read a DXF file, on a
+layer of their own, and a solid as a piece of furniture that has its own shapes. What hasn't changed in one of the program's own plans stays what it was.
 """
 
 import math
 import struct
 from dataclasses import replace
+from functools import partial
 
 from oldcad.errors import FormatError
 from oldcad.formats.dxf.tables import FIRST
+from oldcad.formats.floorplan3d import building, template
 from oldcad.formats.floorplan3d import document as raw
-from oldcad.formats.floorplan3d import template
 from oldcad.formats.floorplan3d.convert import BASE, CAPITAL, PAPER, PROGRAM, SLANT, convert
 from oldcad.formats.floorplan3d.document import Document, Reader
 from oldcad.model.shapes import Area, Fill, Line, Text
@@ -35,7 +36,7 @@ ACROSS = "building-changed: The plan has lines across the faces of solids, as th
 ROUNDED = "text-changed: The height of a turned text was rounded to whole millimetres"
 SHRUNK = "text-changed: The letters of a text got smaller, so that it isn't much longer"
 HIDDEN = "layer-changed: Solids and turned texts on hidden layers went to the second floor, which is hidden"
-REDRAWN = "object-changed: What was changed is more than texts, lines or furniture, so all of the plan became lines"
+REDRAWN = "object-changed: What was changed is more than texts, lines or furniture, so its walls were made again, and the rest became lines and furniture"
 
 LIMITS = Limits(
     program=PROGRAM,
@@ -71,13 +72,18 @@ def write(original):
         added = replace(original, objects=objects, notes=[])
     else:
         source, gone, added = template.empty(), set(), original
+    lost = []
+    walls, fittings = building.find(added, lost.append)
+    added = replace(added, objects=building.without(added.objects, {*walls, *fittings}))
     limits = DEEP if any(map(has_depth, added.walk())) else LIMITS
     new = simplify(at_real_size(added), limits)
+    for note in dict.fromkeys(lost):
+        new.note(note)
     if before and not changes:
         new.note(REDRAWN)
     own = {key: source.storeys[key - 1] for key in new.layers} if changes else {}
     names = {item.id: item.name for item in added.everything() if item.name}
-    return _Writer(new, source, gone, own, names).run(), new.notes
+    return _Writer(new, source, gone, own, names, walls).run(), new.notes
 
 
 def _changes(source, before, original):
@@ -148,16 +154,19 @@ def _kind(number, kind):
 
 
 class _Writer:
-    def __init__(self, new, source, gone, own, names):
+    def __init__(self, new, source, gone, own, names, walls):
         self.new, self.source, self.gone = new, source, gone
         self.names = names  # of the objects, as simpler ones have none
         self.own = own  # the storeys of the layers, if they're already in the file
         self.free = source.free
-        self.types = []  # its number, its name and its triangles by colour
+        self.walls = walls
+        self.types = []  # functions that write them
         self.placed = {}  # what goes on each storey, as functions that write it
+        self.corners = {}  # what goes after that, which is where its walls meet
         self.layers = []  # the number of each, its name, whether it's shown, its lines and its texts
         self.hidden = []  # the numbers of storeys
         self.nearest = {}
+        self.builder = building.Builder(self.number, self.types)
 
     def number(self):
         self.free += 1
@@ -168,7 +177,7 @@ class _Writer:
         for key, layer in self.new.layers.items():
             items = [item for item in self.new.objects if (item.layer or min(self.new.layers)) == key]
             own = self.own.get(key)
-            if own and not items:
+            if own and not items and not any(wall.layer == key for wall in self.walls.values()):
                 continue
             if own and own.kind == raw.STOREY:
                 floor, shown = own, own.number == self.source.current
@@ -177,6 +186,7 @@ class _Writer:
                 floor = floors[1] if hidden else next((f for f in floors if f.number == self.source.current), floors[0])
                 shown = layer.visible
             lines, texts, before = [], [], len(self.placed.get(floor.number, []))
+            self.build(key, floor)
             for item in items:
                 self.object(item, floor, lines, texts)
             if not own and not layer.visible and len(self.placed.get(floor.number, [])) > before:
@@ -192,8 +202,8 @@ class _Writer:
         source, body = self.source, _Body(self.source.base)
         self.settings(body)
         body.copy(source, source.settings, source.storeys_start - 4)
-        for kind in self.types:
-            self.type(body, *kind)
+        for write in self.types:
+            write(body)
         body.words(0)
         self.storeys(body)
         for layer in self.layers:
@@ -224,7 +234,7 @@ class _Writer:
 
     def storeys(self, body):
         source, place = self.source, self.source.storeys_start
-        gone = []
+        gone, added = [], {}
 
         def find(records):
             for record in records:
@@ -239,16 +249,36 @@ class _Writer:
                 continue
             find(storey.records)
             if storey.number in self.placed:
-                at = storey.records[0].start
-                gone.append((at, at, storey.number))
+                first = storey.records[0].start
+                graph = next(record.end for record in storey.records if record.kind == raw.GRAPH)
+                gone += [(first, first, storey.number), (graph, graph, -storey.number)]
+                added |= {
+                    storey.number: self.placed[storey.number],
+                    -storey.number: self.corners.get(storey.number, []),
+                }
         for start, end, number in sorted(gone, key=lambda part: part[:2]):
             body.copy(source, place, start)
             place = end
-            for write in self.placed.get(number, []):
+            for write in added.get(number, []):
                 write(body)
         body.copy(source, place, source.storeys_end)
 
     # What's in the drawing
+
+    def build(self, key, floor):
+        """The walls that are on a layer, which are only joined to each other."""
+        first = min(self.new.layers)
+        walls = {
+            name: wall
+            for name, wall in self.walls.items()
+            if (wall.layer if wall.layer in self.new.layers else first) == key
+        }
+        if not walls:
+            return
+        graph = next(record.number for record in floor.records if record.kind == raw.GRAPH)
+        written, corners = self.builder.add(walls, floor, graph)
+        self.placed.setdefault(floor.number, []).extend(written)
+        self.corners.setdefault(floor.number, []).extend(corners)
 
     def object(self, item, floor, lines, texts):
         faces = {}
@@ -332,7 +362,7 @@ class _Writer:
         middle = *(sum(ends) / 2 for ends in sizes[:2]), sizes[2][0]
         kind, number = self.number(), self.number()
         name = self.names.get(item.id) or item.word.capitalize()
-        self.types.append((kind, name, faces, middle))
+        self.types.append(partial(self.type, number=kind, name=name, faces=faces, middle=middle))
         place = middle[0], middle[1], middle[2] - floor.level
 
         def write(body):
