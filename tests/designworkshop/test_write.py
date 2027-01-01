@@ -184,6 +184,22 @@ def test_solids():
     assert (solid.kind, len(solid.points), len(solid.edges), len(solid.faces)) == ("Extrusion", 6, 9, 5)
 
 
+def test_faces_look_outwards():
+    """The program doesn't show a face that looks away from you, unless there's another one on the back of it."""
+    outline, fill = Line(square(0, 0, 2), Pen(), True), Fill(RED)
+    for push in (5, -5):
+        (solid,) = again(drawing(Extrusion(outline, (0, 0, push), Pen(), fill)))[0].source.items
+        # The one at the bottom is clockwise from above, where y goes down the page.
+        bottom = min(solid.faces, key=lambda face: sum(solid.points[place][2] for place in face))
+        (ax, ay, _), (bx, by, _), (cx, cy, _) = (solid.points[place] for place in bottom[:3])
+        assert (bx - ax) * (cy - by) - (by - ay) * (cx - bx) > 0
+    sheet = again(drawing(Area([square(0, 0, 2)], fill)))[0].source.items[0]
+    assert [sorted(face) for face in sheet.faces] == [[0, 1, 2, 3]] * 2
+    assert sheet.faces[0] == sheet.faces[1][::-1]
+    wall = Line([(0, 0), (2, 0), (2, 2)], Pen())
+    assert len(again(drawing(Extrusion(wall, (0, 0, 5), Pen(), fill)))[0].source.items[0].faces) == 4
+
+
 def test_a_solid_without_a_colour_is_white():
     outline = Line(square(0, 0, 2), Pen(), True)
     new, notes = again(drawing(Extrusion(outline, (0, 0, 5), Pen(colour=BLACK))))
@@ -216,7 +232,7 @@ def test_units(unit, known, size):
 
 
 def test_the_floor_is_as_big_as_the_model():
-    for reach, floor in ((0.3, "1"), (1000, "2000"), (20, "50")):
+    for reach, floor in ((0.3, "0.6"), (1000, "2000"), (20, "50")):
         new = again(drawing(Line([(0, 0), (reach, 0)], Pen(colour=BLACK)), unit="ft"))[0]
         assert new.source.settings["BackgroundGridSizeAndSpacing"].split(",")[0] == floor
 

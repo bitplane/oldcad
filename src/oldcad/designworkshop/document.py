@@ -14,7 +14,6 @@ KINDS = "Cube", "Extrusion", "Polyhedron", "Polyline"
 OPENINGS = "Opening", "PolyOpening"
 GROUP, VIEW, PHASES, PHASE, MATERIAL, CURRENT = "Group", "View", "numPhases", "Phase", "Material", "CurrPhase"
 COUNT = "//\tNumber of Objects:"
-VERSIONS = 2, 4
 START = re.compile(rb"\d{1,2}(\r\n|\r|\n)//\t[^\r\n]*(\r\n|\r|\n)//\tNumber of Objects:")
 LONGEST_PATH = 2000
 HALF, SLASH = "\N{VULGAR FRACTION ONE HALF}", "\N{FRACTION SLASH}"  # the one letter seen that isn't as on a Macintosh
@@ -153,8 +152,6 @@ class _Parser:
         count = 0
         start = None
         try:
-            if made.version not in VERSIONS:
-                raise FormatError(f"DesignWorkshop files of version {made.version} aren't known")
             count = self.whole(self.lines[2].removeprefix(COUNT))
             self.place = 3
             self.head()

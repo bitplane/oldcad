@@ -6,6 +6,7 @@ phases. All that a model has is solids and lines, so a text is lines too.
 
 import itertools
 import math
+from collections import Counter
 from dataclasses import replace
 
 from oldcad import drawing, geometry, lettering
@@ -41,7 +42,7 @@ DECIMALS = {"ft": ".3", "in": ".2", "mi": ".3", "km": ".3", "m": ".3", "cm": ".1
 LENGTHS = {
     UNITS[name]: name for name in ("Feet", "Inches", "Miles", "Kilometers", "Meters", "Centimeters", "Millimeters")
 }
-ROUND = 1, 2, 2.4, 5, 10  # the sizes that a floor can have, times a power of ten
+ROUND = 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10  # the sizes that a floor can have, times a power of ten
 WAYS = {  # the saved views that don't need an eye, by which way they look
     (0, 0, 1): "Plan",
     (0, 1, 0): "NorthElevation",
@@ -409,6 +410,8 @@ class _Writer:
             for a, b, side in zip(face, [*face[1:], *face[:1]], sides, strict=True):
                 if side and a != b and len(face) > 2:
                     edges.setdefault((min(a, b), max(a, b)))
+        # The corners are as they are here and y has been turned round, so the faces still go the same way.
+        faces = _seen(shape.points, faces)
         half = len(points) // 2
         kind = "Polyhedron"
         if len(points) == 8 and len(faces) == 6 and all(len(face) == 4 for face in faces):
@@ -452,6 +455,22 @@ def _points(shape):
     if isinstance(shape, Area):
         return [point for edge in shape.boundaries for point in edge]
     return [shape.position] if isinstance(shape, Text) else shape.points
+
+
+def _seen(points, faces):
+    """The faces, so that the program shows them. It leaves out any that look away from you."""
+    sides = Counter(side for face in faces for side in zip(face, [*face[1:], *face[:1]], strict=True))
+    closed = all(count == sides[b, a] for (a, b), count in sides.items())
+    if not closed or len(faces) < 4:
+        # It can be seen from both sides, so each face is there twice.
+        return [*faces, *(face[::-1] for face in faces)]
+    first, size = _deep(points[0]), 0
+    for face in faces:
+        a, *rest = ([x - y for x, y in zip(_deep(points[place]), first, strict=True)] for place in face)
+        for b, c in itertools.pairwise(rest):
+            size += a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2])
+            size += a[2] * (b[0] * c[1] - b[1] * c[0])
+    return [face[::-1] for face in faces] if size < 0 else faces
 
 
 def _nested(edges):
