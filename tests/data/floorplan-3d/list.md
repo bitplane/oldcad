@@ -85,6 +85,7 @@ The door types are our own, made with Add New: a flat leaf, 2050 high, in a fram
 | `56-slab-upstairs` | the slab of 56 on the second floor. It lies on the floor's level, 2743.2, and its top is at 3048 |
 | `59-fence` | "Private fence" from 1000,500 to 4000,500 |
 | `60-driveway`, `61-balustrade` | the same line |
+| `60-driveway-bent` | a driveway 1000 wide through 0,0, 4000,0 and 6000,3000. The plan shows its outline in orange. Zoom Extents doesn't count driveways, so it goes to an empty place when there's nothing else |
 | `64-cabinet-run` | the wall of 02 and base cabinets "4 drawers-24"w" from 2000,1000 to 3000,1000 |
 | `65-lot` | a square lot of 15,240, corner at 1000,500 |
 | `92-bathroom-checked` | the room of 3500 x 2350 with its closet, a door, a turning circle and a floor sheet. See below |

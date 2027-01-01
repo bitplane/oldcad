@@ -22,6 +22,7 @@ from oldcad.solids import Mesh
 PROGRAM = "FloorPlan 3D"
 PAPER = 220, 220, 220
 BLACK, RED, GREY = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 0, 0), (180, 180, 180)))
+ORANGE = Colour(rgb=(255, 160, 64))  # of a driveway on the plan
 PEN, FAINT = Pen(colour=BLACK), Pen(0.5, colour=BLACK)
 DASHED = Pen(dots=(4, 3), colour=BLACK)
 CAPITAL, BASE = 0.716, 0.7  # of the height of a text, and how far its letters are under the top of its line
@@ -38,7 +39,6 @@ MOST_CORNERS = 2000000  # of everything that's put down, as many things can be o
 SIZES = {(1, 9): 4, (1, 11): 8, (3, 11): 8, (4, 11): 8, (6, 11): 4}  # where the height, width and depth of boxes are
 RAIL = 50.8  # millimetres across one of a balcony
 DECK_POST = 70  # bytes before the end that the size of its posts is
-DRIVEWAY = "The program doesn't show driveways on the plan, so they're only in 3D"
 LIBRARY = "Some things only have their places marked, as oldcad doesn't know the shapes of their types"
 BOXES = "Cookers, fridges and other machines are only boxes"
 OTHERS = "The program shows other storeys in grey, and here they're on hidden layers"
@@ -524,19 +524,40 @@ class _Converter:
         return self.railing(ends, wide, post, high, builder.level, Pen(colour=self.colours(record)[0]))
 
     def driveway(self, record, kind, builder):
-        """The program doesn't show one on the plan."""
-        wide = struct.unpack_from("<d", kind.data, 4)[0]
-        ends = struct.unpack_from("<6d", record.data, 8)
-        start, end = ends[:2], ends[3:5]
-        long = math.dist(start, end)
-        if not walls.is_sane([wide, long]) or not long or wide <= 0:
+        """A strip through two or more places, with sharp bends. It's in one colour on the plan, whatever its own is."""
+        count = struct.unpack_from("<I", record.data, 4)[0]
+        if not 1 < count <= len(record.data) // 24:
             raise FormatError
-        self.drawing.note(DRIVEWAY)
-        x, y = (b - a for a, b in zip(start, end, strict=True))
-        sides = [(a[0] - y / long * s * wide / 2, a[1] + x / long * s * wide / 2) for a, s in
-                 ((start, 1), (start, -1), (end, -1), (end, 1))]  # fmt: skip
-        builder.face(*((*point, 0) for point in sides))
-        return [], [builder.mesh(self.colours(record)[0])]
+        places = [struct.unpack_from("<3d", record.data, 8 + 24 * index) for index in range(count)]
+        # After a number for each place there's one for each part between them, and how wide that is.
+        sizes = [struct.unpack_from("<d", record.data, 20 + 28 * count + 12 * index)[0] for index in range(count - 1)]
+        if not walls.is_sane(value for place in places for value in place):
+            raise FormatError
+        if not all(0 < size < openings.MOST for size in sizes):
+            raise FormatError
+        ways = []
+        for (x, y, _), (right, top, _) in pairwise(places):
+            long = math.dist((x, y), (right, top))
+            if long < 1e-3:
+                raise FormatError
+            ways.append(((right - x) / long, (top - y) / long))
+        left, right = [], []
+        parts = list(zip(ways, sizes, strict=True))
+        for (x, y, z), (a, one), (b, two) in zip(places, [parts[0], *parts], [*parts, parts[-1]], strict=True):
+            turn, along = a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]
+            if abs(turn) > 0.05:
+                # Where the two sides meet.
+                out = [(one * q - two * p) / 2 / turn for p, q in zip(a, b, strict=True)]
+            elif along > 0:
+                out = -(a[1] + b[1]) * (one + two) / 8, (a[0] + b[0]) * (one + two) / 8
+            else:
+                raise FormatError  # it turns right back
+            left.append((x + out[0], y + out[1], z))
+            right.append((x - out[0], y - out[1], z))
+        for (a, b), (c, d) in zip(pairwise(right), pairwise(left), strict=True):
+            builder.face(a, b, d, c)
+        outline = [builder.at(x, y) for x, y, _ in [*left, *reversed(right)]]
+        return [Line(outline, Pen(colour=ORANGE), True)], [builder.mesh(self.colours(record)[0])]
 
     def flight(self, floor, record):
         """Straight stairs, and the landing before them if there's one."""

@@ -276,6 +276,28 @@ def test_a_lot():
     assert front == near(500, abs=5)
 
 
+def test_a_driveway():
+    """The program draws its outline in orange on the plan."""
+    drive = only("60-driveway", "driveway")
+    (outline,) = drive.drawn
+    assert outline.pen.colour.rgb == (255, 160, 64)
+    (left, right), (front, back) = box(list(plan(drive)))
+    assert (left, right, front, back) == near((1000, 4000, 0, 1000), abs=20)
+    assert box(corners(drive))[:2] == [near((left, right)), near((front, back))]
+    picture, _ = raster.draw(read("60-driveway"), (200, 200))
+    assert len(picture.getcolors()) > 1
+
+
+def test_a_driveway_with_a_bend():
+    """The corners are where the program's own plan has them, to a dot of 25 mm."""
+    drive = only("60-driveway-bent", "driveway")
+    places = [(0, 500), (3747, 500), (5594, 3270), (6426, 2715), (4283, -500), (0, -500)]
+    assert list(plan(drive)) == [near(place, abs=1) for place in places]
+    (shape,) = drive.shapes
+    assert len(shape.faces) == 2
+    assert {point[2] for point in shape.points} == {0}
+
+
 # Lines from a DXF
 
 
