@@ -69,8 +69,35 @@ def test_anything_can_be_written():
     area = Area([[(20, 0), (30, 0), (30, 10)]], Fill(RED))
     found, notes = written(dashed, area, Ellipse((40, 30), (10, 5), 0.3, 0, math.tau, INK), Marker("note", [(3, 4)]))
     assert sorted(notes) == ["A curve became short lines", "A filled area is only its edges"]
-    assert len(found.objects) > 20
+    assert len(found.objects) == 4
+    assert len(found.objects[2].shapes) > 20
     assert found.objects[-1].shapes == [Marker("note", [(3, 4)])]
+
+
+def test_long_line():
+    """It's in several objects, as nobody knows how much the program has room for in one."""
+    points = [(number / 20, 5 + number % 2) for number in range(1500)]
+    found, notes = written(Line(points, INK))
+    assert not notes
+    assert [len(item.shapes) for item in found.objects] == [600, 600, 299]
+    ends = [shape.points for item in found.objects for shape in item.shapes]
+    assert [ends[0][0], *(end for _, end in ends)] == points
+
+
+@pytest.mark.parametrize("name", ["shapes", "bridge", "overpass"])
+def test_the_program_kept_it(name):
+    """It opened one of our files and saved it again. `bridge` is the creamery with a track less and a line more."""
+    ours, theirs = (oldcad.read(MINE / "written" / f"{stem}.xtc") for stem in (name, f"{name}-saved"))
+    assert ours.source.room == theirs.source.room
+    assert ours.source.mask == theirs.source.mask
+    assert len(ours.objects) == len(theirs.objects)
+    for one, other in zip(ours.objects, theirs.objects, strict=True):
+        assert (one.kind, one.layer, one.name) == (other.kind, other.layer, other.name)
+        for shape, kept in zip(one.picture, other.picture, strict=True):
+            if name == "overpass" and not isinstance(shape, Text):
+                # It changes a colour to the nearest one that it has.
+                shape.pen.colour = kept.pen.colour
+            assert shape == kept
 
 
 @pytest.mark.parametrize(("unit", "size"), [("mm", 5), ("mm", 3000), ("m", 900), ("in", 1e6)])

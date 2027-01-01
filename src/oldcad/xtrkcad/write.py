@@ -1,7 +1,8 @@
 """Turns a general drawing into an XTrkCad plan.
 
 Whatever came from one and hasn't changed keeps its lines, so tracks stay tracks. Everything else becomes the lines,
-arcs and texts that the program draws scenery with, each in an object of its own as it does that itself.
+arcs and texts that the program draws scenery with. It makes an object for each line itself, but one with many of them
+opens and is saved as it was, and the unregistered program can't draw any more once there are 50 objects.
 """
 
 import itertools
@@ -24,6 +25,7 @@ MARGIN = 2  # from its corner to a drawing that has to be moved
 LARGEST = 1200  # inches that a new drawing can go
 LEAST_TEXT = 6  # points. A drawing with smaller texts is made bigger, as their sizes are whole numbers
 FINE = 0.002  # inches that short lines can be from a curve
+MOST_STROKES = 600  # in one object, which is as many as the program was given to open
 MOST = 32000  # objects, as Windows 3.1 counts up to 32767
 MOST_DASHES = 2000  # in one line
 WIDEST = 32000
@@ -181,10 +183,14 @@ class _Writer:
     # What goes in it.
 
     def add(self, item):
+        """The objects for one of the drawing's. All its lines are in one if they're on the same layer."""
+        self.strokes = []
         for shape in item.shapes:
-            self.layer = item.layer if shape.layer is None else shape.layer
-            if self.layer is None:
-                self.layer = min(self.new.layers, default=0)
+            layer = item.layer if shape.layer is None else shape.layer
+            layer = min(self.new.layers, default=0) if layer is None else layer
+            if self.strokes and layer != self.layer or isinstance(shape, (Text, Marker)):
+                self.finish()
+            self.layer = layer
             if isinstance(shape, Text):
                 self.text(shape)
             elif isinstance(shape, Area):
@@ -193,6 +199,15 @@ class _Writer:
                 self.marker(item, shape)
             else:
                 self.line(shape)
+        self.finish()
+
+    def finish(self):
+        """Make an object of the lines there are so far."""
+        if self.strokes:
+            first = _line(raw.DRAW, next(self.numbers), self.layer, 0, 0, 0, 0.0, 0.0, 0.0)
+            self.lines += [first, *self.strokes, b"\tEND\r\n"]
+            self.count += 1
+        self.strokes = []
 
     def rgb(self, colour):
         return tables.stored(self.new.rgb(colour, self.layer) or tables.BLACK)
@@ -206,14 +221,9 @@ class _Writer:
         return min(WIDEST, math.floor(found + 0.5))
 
     def drawn(self, *values):
-        if self.count > MOST:
-            return
-        self.lines += [
-            _line(raw.DRAW, next(self.numbers), self.layer, 0, 0, 0, 0.0, 0.0, 0.0),
-            b"\t" + _line(*values),
-            b"\tEND\r\n",
-        ]
-        self.count += 1
+        self.strokes.append(b"\t" + _line(*values))
+        if len(self.strokes) >= MOST_STROKES:
+            self.finish()
 
     def line(self, shape):
         look = self.rgb(shape.pen.colour), self.width(shape.pen)
