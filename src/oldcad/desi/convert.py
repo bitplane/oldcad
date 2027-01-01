@@ -210,7 +210,8 @@ class _Converter:
             item.shapes = [edge]
             return
         if distance <= tables.width(element.hatch_width):
-            item.shapes = [Area([edge], Fill(colour), pen)]
+            # This covers the line round it, which only shows when it's printed.
+            item.shapes = [Area([edge], Fill(colour), pen and Pen(colour=colour))]
             return
         (kept, every), angle = tables.RUNS[mode // 2], math.radians(element.hatch % 1000)
         angles = (angle, angle + math.pi / 2)[: 1 + mode % 2]

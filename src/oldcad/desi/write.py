@@ -17,8 +17,9 @@ from oldcad.extent import around
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Reference, Text
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 
-# A drawing belongs to a project, whose code is in front of the drawing's name.
-CODE, PROJECT = "new", b"New"
+# A drawing belongs to a project, whose code is in front of the drawing's name. The program only brings in those of
+# projects that it has, and a new database has one with this code and no name.
+CODE, PROJECT = "mpt", b""
 NAMELESS = "Drawing"
 MOST_NAME = raw.NAME - len(CODE) - 1
 MARGIN = 10  # millimetres of paper around a drawing that isn't on a sheet
@@ -26,7 +27,7 @@ FURTHEST = 1e6
 STEPS = 1, 2, 5  # of scales, for a drawing that doesn't have one
 WIDER = 1.1  # times longer than it should be that a text can get before its letters have to be smaller
 REPLACED = str.maketrans({"\\": "/", "_": "-", "^": "'", ">": "»"})
-OWN_UNITS = "mm", "cm", "m", "in", "ft"
+OWN_UNITS = {"mm": 1, "cm": 2, "in": 5, "ft": 6}  # and their numbers in the program
 ANCHORS = {"left": 3, "centre": 6, "right": 9}
 ROUND_ENDS = 1e-6
 RIGHT = math.pi / 2
@@ -125,13 +126,17 @@ def _limits(unit):
     return replace(LIMITS, unit=unit if unit in OWN_UNITS else "mm")
 
 
+def _unit(new):
+    return OWN_UNITS[new.unit], drawing.UNITS[new.unit]
+
+
 def _new(original):
     plain = at_real_size(original)
     new = simplify(plain, _limits(original.unit))
     size, scale, origin = _paper(original, plain, new)
     names = [view.name for view in original.views.values() if view.open and view.name]
     name = f"{CODE}={_short(names[0] if names else NAMELESS, MOST_NAME)}"
-    header = raw.header(raw.encode(name), PROJECT, size, scale, drawing.UNITS[new.unit], origin)
+    header = raw.header(raw.encode(name), PROJECT, size, scale, _unit(new), origin)
     writer = _Writer(new, Frame(header), raw.NEWEST, {})
     writer.taken.add(name)
     writer.name_symbols()
@@ -209,7 +214,7 @@ class _Writer:
     def symbol(self, symbol, header=None):
         if header is None:
             name, size = raw.encode(self.names[symbol.id]), tables.SHEETS["A3"]
-            header = raw.header(name, PROJECT, size, self.frame.scale, drawing.UNITS[self.new.unit], (0, 0))
+            header = raw.header(name, PROJECT, size, self.frame.scale, _unit(self.new), (0, 0))
             header = replace(header, version=self.version)
         frame, self.frame = self.frame, Frame(header, self.frame.size)
         found = self.sheet(header, symbol.children)

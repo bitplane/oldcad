@@ -197,13 +197,13 @@ class Header:
 
 
 def header(name, project, size, scale, unit, origin):
-    """The settings of a new drawing, whose objects and layers are still to come."""
+    """The settings of a new drawing, whose objects and layers are still to come. A unit is its number and length."""
     data = bytearray(HEADERS * SIZES[NEWEST])
     data[0] = 1
     data[10:30] = name.ljust(NAME)
-    struct.pack_into("<8f", data, 46, *origin, scale, unit, 1, 1, *size)
+    struct.pack_into("<8f", data, 46, *origin, scale, unit[1], 1, 1, *size)
     data[188:1662] = struct.pack("<h", PATTERNS).ljust(1474)
-    data[2132] = 1
+    data[2132] = unit[0]
     data[2138:2154] = project.ljust(16)
     return Header(bytes(data))
 
