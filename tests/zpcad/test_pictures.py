@@ -34,7 +34,7 @@ def dark(picture):
 
 def ours_and_theirs(path, screen):
     drawing = oldcad.read(path)
-    left, bottom, height = drawing.source.setting(raw.AREA, 3)
+    left, bottom, height = (number * drawing.source.scale for number in drawing.source.setting(raw.AREA, 3))
     dot = height * 1.568306 / WIDE
     frame = raster.frame(drawing)
     frame.box = left, bottom + height - (SCREEN[1] - TOP) * dot, left + WIDE * dot, bottom + height + TOP * dot
@@ -64,6 +64,10 @@ SCREENS = [
     for screen in (path.with_suffix(".png"), path.parent / "pictures" / f"{path.stem}.png")
     if screen.exists() and path.stem not in OTHERWISE
 ]
+
+
+# What oldcad wrote, without the texts that the screen shows as signs
+OTHERWISE |= {"KINDS", "SHEET", "BUSH", "CHANGED"}
 
 
 @pytest.mark.parametrize(("path", "screen"), SCREENS, ids=lambda path: path.stem)

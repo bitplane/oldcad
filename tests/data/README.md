@@ -135,7 +135,8 @@ Each folder has its own README, with what is in every file:
 - `zx-vu-3d`: models on tape images (`.TZX`) from VU-3D
 - `geocad-atari`: map settings (`.MAP`) and an `.IMG` picture from GeoCAD 1.0
 - `zx-spectrum-cad`: wire-frame drawings on tape images (`.TZX`) from Spectrum C.A.D.
-- `zpcad-atari`: drawings (`.ZNG`), text exports and plots from ZPCAD 1.00
+- `zpcad-atari`: drawings (`.ZNG`), text exports and plots from ZPCAD 1.00. `written` has files from oldcad that the
+  program opened and saved
 - `cyber-sculpt-atari`: 3D models (`.3D2`), outlines, a path and cross-sections from Cyber Sculpt 1.0
 - `arkey-atari`: line exports (`.LIN` and `.PLN`), a picture and a part list from the ARKEY CAD 1.30 demo
 - `dynacadd-atari`: parts and drawing sheets from DynaCADD 2.04 for the Atari ST

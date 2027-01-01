@@ -8,7 +8,7 @@ import pytest
 import oldcad
 from oldcad import drawing as model
 from oldcad import raster, zpcad
-from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Lines, Pen, Place, Reference, Text
 from oldcad.zpcad.document import Document
 
 DATA = Path(__file__).parents[1] / "data"
@@ -120,6 +120,18 @@ def test_an_area_is_a_hatching():
     lengths = [end - start for start, end in zip(numbers[::4], numbers[2::4], strict=True)]
     assert sum(lengths) * 0.35 == pytest.approx(60 * 60 - 40 * 40, rel=0.02)
     assert hatching.pen == 1 and len(detail.records) == 9 and "A filled area became lines" in notes
+
+
+def test_a_hatching_has_at_most_1023_lines():
+    """The program opened one with 1023, and gave up on the whole file with 1024."""
+    lines = Lines([[(0, y / 4), (300, y / 4)] for y in range(2500)], INK)
+    detail, notes = written(made(lines))
+    assert [(record.kind, len(record.numbers) // 4) for record in detail.records] == [
+        ("S", 454),
+        ("S", 1023),
+        ("S", 1023),
+    ]
+    assert [record.linked for record in detail.records] == [True, True, False] and not notes
 
 
 def test_texts():
