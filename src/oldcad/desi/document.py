@@ -32,6 +32,7 @@ IN_DIMENSION = 40
 NAME, OLD_NAME = 20, 16  # letters for a drawing in the newest version and the others
 IN_FIRST, IN_MORE = 8, 9  # points of a curve in each of its two records
 MOST_POINTS = IN_FIRST + IN_MORE
+MOST_DRAWINGS = 0xFFFF
 ENCODING = "cp437"
 POLISH = str.maketrans("╡╢╖╕├╞╟╨╤╥╙╘╒╓╫┘┌", "ĆćŁłÓŹźŚśĄąĘęŻżŃń")  # which has some of its lines' places
 PATTERNS = 10  # that a drawing has itself
@@ -129,8 +130,8 @@ class Element:
         return self.kind in FILLED and self.hatch_width > 0
 
     def linked(self, number, last):
-        """The same with the numbers of the records before and after it, which count from 1."""
-        return Element(self.data[:4] + struct.pack("<2i", number - 1, 0 if last else number + 1) + self.data[12:])
+        """The same in drawing 1, with the numbers of the records before and after it, which count from 1."""
+        return Element(struct.pack("<3i", 1, number - 1, 0 if last else number + 1) + self.data[12:])
 
 
 PLACES = {
@@ -266,7 +267,7 @@ class Document:
                     break
                 sheet = Sheet(record, Header(data[place + size : after], self.version))
                 self.sheets.append(sheet)
-            elif record[:4] == b"\x01\0\0\0":
+            elif 0 < struct.unpack_from("<i", record)[0] <= MOST_DRAWINGS:  # its drawing's number in the database
                 sheet.elements.append(Element(record))
             else:
                 self.problem = "There's something that isn't an object"

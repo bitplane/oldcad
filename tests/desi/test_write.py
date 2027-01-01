@@ -99,7 +99,8 @@ def test_new_shapes():
         Area([square], Fill(RED, lines=((math.radians(30), 2),))),
         Text((0, 1), "Hello", "", 0.5, 0.3, math.pi / 2, pen=Pen()),
     )
-    kinds = [raw.LINE, raw.CURVE, raw.MORE, raw.ARC, raw.ARC, raw.ELLIPSE, raw.CURVE, raw.MORE]
+    kinds = [raw.LINE, raw.CURVE, raw.MORE, raw.ARC, raw.ARC, raw.ELLIPSE]
+    kinds += [raw.AREA, *[raw.LINE] * 4, raw.AREA_END, raw.CURVE, raw.MORE]
     kinds += [raw.AREA, *[raw.LINE] * 4, raw.AREA_END, raw.TEXT]
     assert [element.kind for element in found] == kinds
     assert found[0].width == 2 and found[1].width == 10
@@ -107,7 +108,7 @@ def test_new_shapes():
     assert (found[4].start, found[4].sweep) == near((0, math.pi / 2))
     assert found[5].ratio == 0.5 and found[5].turn == near(math.pi / 2)
     assert (found[6].hatch_width, found[6].distance) == (2, near(0.2))  # a solid one is 0.05 less than the width
-    assert (found[8].hatch, found[8].hatch_width, found[8].distance) == (30, 2, 2)
+    assert (found[14].hatch, found[14].hatch_width, found[14].distance) == (30, 2, 2)
 
 
 def test_hatching_with_lines():
@@ -125,6 +126,10 @@ def test_many_points():
     points = [(x, x % 2) for x in range(40)]
     found = elements(Line(points, Pen()))
     assert [element.count for element in found[::2]] == [17, 17, 8]
+    for one, other in zip(found[:4:2], found[1:4:2], strict=True):
+        ninth = struct.unpack_from("<2f", one.data, 106)  # which the program has in both records
+        assert ninth == struct.unpack_from("<2f", other.data, 106)
+        assert ninth != (0, 0)
     (item,) = desi.read(desi.write(made(Line(points[:17], Pen())))[0]).objects
     assert item.shapes[0].points == [near(point, abs=1e-5) for point in points[:17]]
     ring = [(math.cos(turn / 50 * math.tau), math.sin(turn / 50 * math.tau)) for turn in range(50)]

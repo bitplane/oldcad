@@ -296,21 +296,18 @@ class _Writer:
     def pieces(self, points, closed, layer, number, looks):
         """A line with few enough points for one object."""
         box = _box(points)
-        if len(points) == 2 and not looks.get("hatch_width"):
+        if len(points) == 2:
             return [element(raw.LINE, layer, number, second=points[0], third=points[1], box=box, **looks)]
         # A curve without steps between its points is straight lines.
+        counts = {"closed": int(closed), "count": len(points), "steps": 0}
+        first, rest = points[: raw.IN_FIRST], points[raw.IN_FIRST :]
         found = []
-        for kind, some in ((raw.CURVE, points[: raw.IN_FIRST]), (raw.MORE, points[raw.IN_FIRST :])):
-            ahead = some[:1] if kind == raw.MORE and some else [(0, 0)]
-            some = some[1:] if kind == raw.MORE else some
+        for kind, some in ((raw.CURVE, first), (raw.MORE, rest[1:])):
             packed = b"".join(struct.pack("<2f", *point) for point in some).ljust(64, b"\0")
-            counts = {"closed": int(closed), "count": len(points), "steps": 0}
-            one = element(kind, layer, number, points=packed, box=box, **counts, **looks)
-            found.append(
-                Element(one.data[:106] + struct.pack("<2f", *ahead[0]) + bytes(12) + one.data[126:])
-                if kind == raw.MORE
-                else one
-            )
+            data = element(kind, layer, number, points=packed, box=box, **counts, **looks).data
+            if rest:  # both of them have the ninth point
+                data = data[:106] + struct.pack("<2f", *rest[0]) + bytes(12) + data[126:]
+            found.append(Element(data))
         return found
 
     def round(self, shape, layer, number, looks):
@@ -354,12 +351,11 @@ class _Writer:
         looks = {"hatch": hatch, "hatch_width": number, "distance": distance, "shift": 0.0}
         found = []
         for boundary in shape.boundaries:
-            # The program doesn't plot the lines of hatching in a curve.
-            few = not fill.lines and (not isinstance(boundary, list) or len(boundary) <= raw.MOST_POINTS)
-            if few or isinstance(boundary, (Arc, Ellipse)):
+            if isinstance(boundary, (Arc, Ellipse)):
                 found += self.edge(boundary, layer, edge or number, **looks)
                 continue
-            # The lines between these two are only its edge, and aren't drawn.
+            # A curve could be filled too, but the program doesn't plot that. The lines between these two are only an
+            # area's edge, and aren't drawn.
             sides = self.sides(boundary, layer, edge or number)
             if not sides:
                 continue
@@ -369,7 +365,7 @@ class _Writer:
         return found
 
     def sides(self, boundary, layer, number):
-        """The edge of an area in single lines. With curves for them, the program has too many points and goes astray."""
+        """The edge of an area in single lines, as the program has it."""
         points = [self.at(point) for point in (boundary.points if isinstance(boundary, Line) else boundary)]
         return [
             found
