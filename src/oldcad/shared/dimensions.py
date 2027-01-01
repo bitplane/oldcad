@@ -715,10 +715,8 @@ def arms(drawn, measure, near):
     radius, found = math.dist(centre, measure.on), []
     for way in ways:
         reach = None
-        for shape in drawn:
-            if not isinstance(shape, Line) or len(shape.points) != 2 or shape.closed:
-                continue
-            sides = [beside(point, centre, towards(centre, way, 1)) for point in shape.points]
+        for pair in segments(drawn):
+            sides = [beside(point, centre, towards(centre, way, 1)) for point in pair]
             low, high = sorted(along for along, _ in sides)
             if max(abs(across) for _, across in sides) < near and -near < low < radius + near and high > radius - near:
                 reach = low, high

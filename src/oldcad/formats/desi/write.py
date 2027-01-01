@@ -8,12 +8,12 @@ import math
 import struct
 from dataclasses import replace
 
+from oldcad.formats.desi import dimensions, letters, own, tables
 from oldcad.formats.desi import document as raw
-from oldcad.formats.desi import letters, tables
 from oldcad.formats.desi.convert import PROGRAM, Frame, convert
 from oldcad.formats.desi.document import Document, Element, Sheet, element
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Reference, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Reference, Text
 from oldcad.shared import curves
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
@@ -26,6 +26,7 @@ MOST_NAME = raw.NAME - len(CODE) - 1
 MARGIN = 10  # millimetres of paper around a drawing that isn't on a sheet
 FURTHEST = 1e6
 STEPS = 1, 2, 5  # of scales, for a drawing that doesn't have one
+MOST_LETTERS = 4.5  # millimetres that the letters of dimensions can be on the paper
 WIDER = 1.1  # times longer than it should be that a text can get before its letters have to be smaller
 REPLACED = str.maketrans({"\\": "/", "_": "-", "^": "'", ">": "»"})
 OWN_UNITS = {"mm": 1, "cm": 2, "in": 5, "ft": 6}  # and their numbers in the program
@@ -71,6 +72,7 @@ LIMITS = Limits(
     spacing=True,
     furthest=FURTHEST * 1000,
     keeps_fill=_keeps_fill,
+    keeps=lambda shape: isinstance(shape, Dimension) and isinstance(shape.style, own.Ours),
 )
 
 
@@ -108,10 +110,12 @@ def _changed(source, before, original):
     layers = {number: layer for number, layer in original.layers.items() if number <= raw.LAYERS}
     views = {1: original.views[1]}
     plain = at_real_size(replace(original, objects=first, layers=layers, views=views))
-    new = simplify(plain, _limits(original.unit), same=same)
     name = before.views[1].name
     main = next(sheet for sheet in source.sheets if sheet.header.name == name)
     frame = Frame(main.header)
+    if source.version not in raw.OLD:  # which have other kinds
+        plain = own.remade(plain, same, lambda view: frame.size)
+    new = simplify(plain, _limits(original.unit), same=same)
     writer = _Writer(new, frame, source.version, {item.id: item.name for item in before.symbols})
     known = {item.id: item.source for item in before.symbols}
     made = {name: writer.sheet(main.header, new.objects)}
@@ -135,8 +139,17 @@ def _new(original):
     plain = at_real_size(original)
     # The program only imports the first drawing of a file, so that has to do without the symbols.
     limits = _limits(original.unit)
-    new = simplify(plain, replace(limits, shapes=tuple(kind for kind in limits.shapes if kind is not Reference)))
+    limits = replace(limits, shapes=tuple(kind for kind in limits.shapes if kind is not Reference))
+    new = simplify(plain, limits)
     size, scale, origin = _paper(original, plain, new)
+    if any(isinstance(shape, Dimension) for item in plain.everything() for shape in item.shapes):
+        # What can be a dimension depends on how big it is on the paper.
+        def on_paper(view):
+            inside = view if plain.sheet else None
+            unit = drawing.UNITS.get(inside and inside.unit or plain.unit, 1)
+            return unit / (inside.scale or 1) if inside else unit * scale
+
+        new = simplify(own.remade(plain, (), on_paper), limits)
     names = [view.name for view in original.views.values() if view.open and view.name]
     name = f"{CODE}={_short(names[0] if names else NAMELESS, MOST_NAME)}"
     header = raw.header(raw.encode(name), PROJECT, size, scale, _unit(new), origin)
@@ -159,7 +172,16 @@ def _paper(original, plain, new):
     wide, high = right - left, top - bottom
     scales = [layer.scale for layer in plain.layers.values() if layer.scale]
     most = [length - 2 * MARGIN for length in tables.SHEETS["A3"]]
-    scale = 1 / scales[0] if scales else _nice(min(most[0] / (wide or 1), most[1] / (high or 1)))
+    fits = min(most[0] / (wide or 1), most[1] / (high or 1))
+    scale = 1 / scales[0] if scales else _nice(fits)
+    tall = 0 if scales else own.letters_of(plain) * drawing.UNITS.get(plain.unit, 1)
+    if tall and not MOST_LETTERS / 2.5 <= tall * scale <= MOST_LETTERS:
+        # The program's dimensions have letters of a few millimetres, so the paper's made to suit those if it can.
+        other = _nice(MOST_LETTERS / tall)
+        largest = max(tables.SHEETS.values(), key=max)
+        room = [length - 2 * MARGIN for length in sorted(largest, reverse=True)]
+        if wide * other <= room[0] and high * other <= room[1]:
+            scale = other
     needed = wide * scale + 2 * MARGIN, high * scale + 2 * MARGIN
     fits = (size for size in tables.SHEETS.values() if size[0] >= needed[0] - 1e-6 and size[1] >= needed[1] - 1e-6)
     size = next(fits, tuple(map(math.ceil, needed)))
@@ -276,8 +298,18 @@ class _Writer:
             return []
         if isinstance(shape, Text):
             return self.text(shape, layer, number)
+        if isinstance(shape, Dimension):
+            return [self.dimension(shape, layer, number)]
         dashes = nearest_style(shape.pen.dashes, tables.DASHES) if any(shape.pen.dashes) else ()
         return self.edge(shape, layer, number, pattern=tables.DASHES.index(dashes) + 1)
+
+    def dimension(self, shape, layer, number):
+        found = shape.style.element([self.at(point) for point in shape.points], shape.text, layer, number)
+        drawn = dimensions.drawn(found)
+        points = [*drawn.ends, *(point for line in drawn.lines for point in line), *(text[0] for text in drawn.texts)]
+        data = bytearray(found.data)
+        struct.pack_into("<4f", data, 154, *_box(points))
+        return Element(bytes(data))
 
     def edge(self, shape, layer, number, **looks):
         if isinstance(shape, list):

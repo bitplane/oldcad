@@ -93,6 +93,22 @@ def test_screens(name):
         assert strays(there, _near(ours, colour, 200)) <= 0.002 * there.histogram()[255]
 
 
+@pytest.mark.parametrize("name", ["ANGLES", "WAYS"])
+def test_angles_on_the_screen(name):
+    """Which way round they go, which side their arrows are on, and where the number is."""
+    left, top, step = 13.4, 740.7, 3.0615
+    corners = 16, 60, 915, 735
+    with Image.open(DATA / "screen" / f"{name}.png") as image:
+        screen = image.convert("RGB").crop(corners)
+    box = (corners[0] - left) / step, (top - corners[3]) / step, (corners[2] - left) / step, (top - corners[1]) / step
+    found = picture(oldcad.read(DATA / "written" / f"{name}.DIN"), box, step)
+    ours, theirs = (
+        image.convert("HSV").getchannel("S").point(lambda value: 255 * (value > 50)) for image in (found, screen)
+    )
+    assert theirs.histogram()[255] > 1000  # without the grey cross of the pointer
+    assert strays(ours, theirs) == strays(theirs, ours) == 0
+
+
 def _near(image, colour, reach):
     parts = [
         part.point(lambda value, wanted=wanted: 255 * (abs(value - wanted) <= reach))

@@ -13,8 +13,9 @@ from oldcad.formats.desi import document as raw
 from oldcad.formats.desi.document import Document
 from oldcad.formats.desi.letters import SLANT
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
-from oldcad.shared import raster
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import dimensions, raster
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "desi-iii"
@@ -32,12 +33,12 @@ def written(drawing):
     data, notes = desi.write(drawing)
     document = Document.parse(data)
     assert document.to_bytes() == data and len(document.end) == 360
-    for sheet in document.sheets:
-        last = len(sheet.elements)
-        if sheet.header.first > 1:
+    for page in document.sheets:
+        last = len(page.elements)
+        if page.header.first > 1:
             continue  # as it's one that the program numbered
-        assert (sheet.header.first, sheet.header.last, sheet.header.count) == (min(last, 1), last, last)
-        links = [struct.unpack_from("<2i", element.data, 4) for element in sheet.elements]
+        assert (page.header.first, page.header.last, page.header.count) == (min(last, 1), last, last)
+        links = [struct.unpack_from("<2i", element.data, 4) for element in page.elements]
         assert links == [(number - 1, (number + 1) % (last + 1)) for number in range(1, last + 1)]
     return document, [note.text for note in notes]
 
@@ -281,3 +282,40 @@ def test_other_programs(path):
     drawing = oldcad.read(path)
     document, _ = written(drawing)
     assert ink(drawing) > 0 and ink(desi.read(document.to_bytes())) > 0
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = desi.write(sheet(drawn=drawn))
+    texts = [text for _, text in found(desi.read(data))]
+    assert texts == ["100", "80", "100", "R50", "φ100", "60.2551°", "about 100", "see note"]
+    assert "A dimension became lines and text" in [note.text for note in notes]  # the one at an angle of its own
+
+
+@pytest.mark.parametrize("name", ["DIMS2", "written/ANGLES", "written/WAYS"])
+def test_dimensions_are_made_again_as_they_were(name):
+    original, before = (oldcad.read(MINE / f"{name}.DIN") for _ in range(2))
+    original.source = None
+    for item in original.everything():
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                shape.style = None
+    data, _ = desi.write(original)
+    were, now = (
+        [item for item in drawing.everything() if any(isinstance(shape, Dimension) for shape in item.shapes)]
+        for drawing in (before, desi.read(data))
+    )
+    assert len(were) > 4
+    were = [item for item in were if item.shapes[0].text != "φ60"]  # whose line is away from its circle, so it stays
+    for new, old in zip(now, were, strict=True):
+        assert new.shapes[0].text == old.shapes[0].text
+        one, other = (next(shape for shape in item.drawn if isinstance(shape, Text)) for item in (new, old))
+        assert math.dist(dimensions.middle_of(one), dimensions.middle_of(other)) < other.height
+        assert sum(isinstance(shape, Area) for shape in new.drawn) == sum(
+            isinstance(shape, Area) for shape in old.drawn
+        )
+
+
+def test_a_dimension_in_a_scaled_view_says_its_real_size():
+    data, _ = desi.write(oldcad.read(DATA / "turbocad-4" / "workshop.tcw"))
+    assert [text for _, text in found(desi.read(data))] == ["3700.00", "2900.00", "1600.00"] * 2
