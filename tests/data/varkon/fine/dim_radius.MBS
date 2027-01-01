@@ -1,0 +1,6 @@
+LOCAL DRAWING MODULE dim_radius();
+BEGINMODULE
+  arc_1pos(#1,vec(50,30),20,0,90);
+  rdim(#2,#1,vec(70,52),vec(82,52));
+  lin_free(#3,vec(30,65),vec(95,65));
+ENDMODULE

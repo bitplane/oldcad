@@ -1,0 +1,6 @@
+LOCAL DRAWING MODULE ellipse();
+BEGINMODULE
+  cur_conic(#1,"PROJ",vec(90,50),vec(90,70),0.41421356237,vec(50,70),vec(10,70),
+    0.41421356237,vec(10,50),vec(10,30),0.41421356237,vec(50,30),vec(90,30),
+    0.41421356237,vec(90,50),vec(90,70));
+ENDMODULE

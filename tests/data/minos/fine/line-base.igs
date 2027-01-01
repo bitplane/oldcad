@@ -1,0 +1,9 @@
+MINOS IGES Interface facility. (C) R. LE BOITE 1993-1998                S      1
+1H,,1H;,9HMINOS 2.2,13HLINE-BASE.IGS,3H2.2,8HIGES 1.0,32,38,6,38,15,    G      1
+4HNone,1.,2,2HMM,8,1.50000,13H990601.090032,0.00100000,1.00000E+010,    G      2
+7HUnknown,7HUnknown,6,2;                                                G      3
+     110       1       0       0       0       0       0       001000001D      1
+     110       0       0       1       0                               0D      2
+110,-20.,-30.,0.,10.,30.,0.;                                           1P      1
+S      1G      3D      2P      1                                        T      1
+

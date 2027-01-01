@@ -82,11 +82,13 @@ There's no sheet and no scale until you print.
 
 - Typing always means from the zero point, not from the last point.
 - A length can be typed where one is asked for, such as a radius.
+- Lines can't go very far out. 10000 is taken, 16383 and more aren't, and nothing says so.
 - Typing also picks: `100 140` marks the line that runs through there.
 - **The answer that's already in the box stays.** Type 97 behind 100, and you get 10097. Use
   Backspace first.
 
-On the monitor's menu, "units" switches to inches. The file holds millimetres either way.
+On the monitor's menu, "units" switches to inches, and angles to radians. The file holds millimetres
+either way, and angle dimensions stay in degrees.
 
 ## Drawing
 
@@ -99,14 +101,16 @@ On the monitor's menu, "units" switches to inches. The file holds millimetres ei
 | box, hexagon | |
 | text | height, font, angle, slant |
 | hatching | angle, spacing, and patterns for metal, plastic, stone, concrete, glass, liquid, earth and solid |
-| cut | pick a line, then the points to cut it at |
+| cut | pick a line, then the points to cut it at. It does nothing to a circle |
 
 - **Lines aren't a chain.** Each one needs two points. For a chain, use the polyline.
 - **Hatching a box, a circle or a closed polyline takes one click** anywhere on its outline, then
   Esc, and then `Y` to fill it. For any other shape, click its corners one by one, and Esc closes it.
   The corners don't become lines. A hole can't be left out, so divide the part first.
-- **Text:** click for the place, type, Return, and the next row goes below. The size is
-  width and height, such as `4 6`. "Italic" 15 leans to the left.
+- **Text:** click for the place, which is the top left corner of the letters, type, Return, and the
+  next row goes below. The size is width and height, such as `4 6`. "Italic" 15 leans to the left,
+  345 to the right.
+- Russian letters work. The drawing file keeps them as KOI8-R, not as DOS code page 866.
 - There's no rounding of corners and no trimming. Cut the lines and draw an arc.
 - A **smooth curve** is a polyline that was changed with the hammer's polyline editor.
 
@@ -165,10 +169,12 @@ and arrows.
 **To give a name:** the list of files has an empty line at the bottom. Pick it, and `new name:`
 comes up. `C:\W\GATE` works too. Typing a name straight into the list does nothing.
 
-**Printing** works for an HP LaserJet, a DeskJet and 9-pin printers, or to a file for one of them. We only
-tried a file for the LaserJet. The first icon makes the drawing fit the page. The second prints it at
-full size, or at a scale that you type *(not tried)*, on as many pages as it needs. The other two print a part of
-the drawing *(not tried)*.
+**Printing.** The printer icon of the main menu sets up the printer: `HPLaserJet` (also for a
+DeskJet) or `EPSON` (9-pin), to a port or to a file, with the resolution and the paper size. There's
+also `SCREEN`. In a drawing, the first print icon makes the drawing fit the page. The second prints
+it at full size, or at a scale that you type *(another scale not tried)*, on as many pages as it
+needs. Both may ask for a file name, and then for each page: at `Insert page`, press `P` to print
+it. The other two print a part of the drawing *(not tried)*.
 
 ### What gets lost in DXF
 

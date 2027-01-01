@@ -1,0 +1,11 @@
+LOCAL DRAWING MODULE many();
+INT i;
+INT j;
+BEGINMODULE
+  for i:=0 to 19 do
+    for j:=0 to 9 do
+      lin_free(#1,vec(10*i,10*j),vec(10*i+6,10*j+3):PEN=1+j);
+      arc_1pos(#2,vec(10*i+3,10*j+6),2);
+    endfor;
+  endfor;
+ENDMODULE

@@ -22,7 +22,7 @@ It's a 32-bit program from the days of libc5, so a Linux of today needs the C an
 xvarkon PROJECT JOB -i$VARKON_INI/linux
 ```
 
-If the job is new, add `-GEOMETRY` for a job in space or `-DRAWING` for a flat sheet, and `-LOCAL`. A project is a folder with `job`, `lib`, `mbs` and a few more in it. **Shading needs a display with 256 colours.** With millions of them, Shade does nothing.
+If the job is new, add `-GEOMETRY` for a job in space or `-DRAWING` for a flat sheet, and `-LOCAL`. A job's name can have 10 characters at most. Longer ones give `Invalid jobname`. A project is a folder with `job`, `lib`, `mbs` and a few more in it. **Shading needs a display with 256 colours.** With millions of them, Shade does nothing.
 
 Varkon opens a small menu and a drawing window with buttons down its left side.
 
@@ -67,7 +67,7 @@ Use the last ones as much as you can. They're what makes a drawing follow.
 ## What it can draw
 
 - Points, lines, arcs, roundings, tangents, splines, conics, offset and joined curves.
-- Text in slanting or upright letters, hatches with holes, and dimensions: length, diameter, radius, angle.
+- Text in slanting or upright letters, hatches with holes, and dimensions: length, diameter, radius, angle. The letters have Å, Ä and Ö, but no é or ü: those are left blank.
 - Surfaces: ruled, cylinder, turned, swept, conic, through points, offset. A surface can be cut along its u and v, but not by a curve.
 - Coordinate systems. Make one active, and positions count from there.
 - Flat faces, which Hide and Shade need as well as surfaces.
@@ -108,8 +108,16 @@ Save with `:wq`. Varkon compiles it and runs it at once. At 330 there are 8 hole
 - In space, use `vec(x,y,z)`.
 - Attributes come last, after a colon: `lin_free(#1,vec(0,0),vec(90,0):PEN=2,LFONT=1)`.
 - If something can't be drawn, the run stops there. A window named Listing says which shape it was and why. What came before stays.
+- An ellipse is a conic curve of four pieces. This one has its centre at 50, 50 and half axes of 40 and 20. Each position is followed by a point on the tangent there: `cur_conic(#1,"PROJ",vec(90,50),vec(90,70),0.41421356,vec(50,70),vec(10,70),0.41421356,vec(10,50),vec(10,30),0.41421356,vec(50,30),vec(90,30),0.41421356,vec(90,50),vec(90,70));`
 
 **Comments are lost** as soon as Varkon has the text. Keep a copy of a program that you've explained.
+
+Other things to know when writing:
+
+- The attributes for a dimension's text height and arrow length are `DTSIZ` and `DASIZ`. The number of decimals is `DNDIG`.
+- An arc goes counterclockwise from its first angle to its second: `arc_1pos(#1,vec(50,50),20,120,30)` is three quarters of a circle.
+- `arc_3pos` only uses the x and y of its three positions. For a tilted arc, make a coordinate system and draw in it, between `mode_local(#1);` and `mode_basic();`.
+- `tform_move`, `tform_rotl` and `tform_mirr` make a movement, and `tcopy(#5,#1,#4);` makes a copy of shape #1 moved by #4. `tform_rotl` is only allowed in a job in space.
 
 ## Parts
 
@@ -137,9 +145,22 @@ In the menus it's create, part, add, which should ask for the same things by the
 
 Keep the first three together.
 
+A plot file is under create, part, plotfile, write. It asks what part of the drawing, where its zero shall be and for a name.
+
 DXF is under create, part, dxf. The 2D export keeps lines, circles, arcs and text. Dimensions and hatches become strokes. The 3D export writes flat faces and nothing else, and doesn't tell you. An imported DXF is a part that's read again on each run, so leave the file where it is.
 
-Start with `-r` for **drafting mode**. It has no program, but it can move, mirror, rotate and copy. It keeps its own drawing, in `.RIT`, so a job can have both, and neither sees the other. Of these, only drawing and saving were tried.
+Start with `-r` for **drafting mode**. It has no program. It keeps its own drawing, in `.RIT`, so a job can have both, and neither sees the other. Its menu has create, edit, delete and so on, and shapes are drawn as in a normal job.
+
+Under edit are move, mirror, rotate and copy. Each first asks for the shapes: click them, then right click.
+
+| Command | Then asks for |
+|---|---|
+| move | a base position and a new one |
+| rotate | the centre, and an angle |
+| copy | a base position, a new one, the number of copies, and "Maintain original levels ? (y/n)" |
+| mirror | two positions on the mirror line, and the same question about levels |
+
+Mirror keeps the original. What copy and mirror make is put in a part, named COPY or MIRROR. To delete, press the Delete button in the drawing window, pick, right click and say y. Edit, trim and drag are *(not tried)*.
 
 ## Traps
 
@@ -153,6 +174,7 @@ Start with `-r` for **drafting mode**. It has no program, but it can move, mirro
 - A missing coordinate system only shows when you press Run, not when the program is compiled.
 - Close the Listing windows. The buttons under them don't work until you do.
 - Curves are shown in a few straight steps. The shapes themselves are exact.
+- Auto doesn't always take in all of a dimension or a slanted text, which can end up partly outside the window.
 
 ## What it's good at
 

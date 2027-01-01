@@ -1,0 +1,4 @@
+LOCAL DRAWING MODULE circle();
+BEGINMODULE
+  arc_1pos(#1,vec(50,50),20);
+ENDMODULE
