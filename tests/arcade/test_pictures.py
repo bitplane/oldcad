@@ -78,6 +78,18 @@ def test_the_picture_is_like_the_screen(path, monkeypatch):
     assert max(alone(ours, theirs), alone(theirs, ours)) <= ODD.get(path.stem, 0)
 
 
+@pytest.mark.parametrize(
+    "name, odd",
+    [("WINDPUMP", 1), ("EGGS", 29), ("WAGON", 8), ("HIVE", 9), ("SHOP1", 0)],
+)
+def test_what_oldcad_wrote_looks_the_same_in_the_program(name, odd, monkeypatch):
+    path = DATA / "written" / f"{name}.BID"
+    ours = picture(path, monkeypatch)
+    with Image.open(path.with_suffix(".png")) as screen:
+        theirs = black(screen.crop((LEFT, TOP, LEFT + SIZE[0], TOP + SIZE[1])))
+    assert max(alone(ours, theirs), alone(theirs, ours)) <= odd
+
+
 def test_a_file_of_symbols_has_a_picture():
     image, missing = raster.draw(oldcad.read(DATA / "fine/MINE.SMD"), dpi=80)
     assert missing == [] and image.convert("L").getextrema()[0] == 0

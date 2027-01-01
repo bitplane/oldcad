@@ -97,7 +97,8 @@ Each folder has its own README, with what is in every file:
 - `multicad-atari`: drawings (`.MDF`) with their settings files from MultiCAD 1.30
 - `t-cad-y-atari`: pictures (`.TEX`), shapes and material lists from T-CAD-Y
 - `first-cadd-atari`: drawings (`.DWG`), components and ASCII exports from First CADD 1.0
-- `arcade-atari`: layers (`.BID`) and a drawing (`.ZNG`) from ARCADE 1.2
+- `arcade-atari`: layers (`.BID`), drawings (`.ZNG`) and a symbol file (`.SMD`) from ARCADE 1.2. `written` has files
+  from oldcad that it opened
 - `master-cad`: drawings (`.OBJ`), a print file and an HP-GL plot from Master CAD 1.00
 - `cpc-3d-dreh`: figures as BASIC `DATA` lines for 3D-Dreh
 - `cpc-3d-mini-painter`: solids (`.3D`) and a screen picture from 3D Mini-Painter
