@@ -379,7 +379,8 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
 
 
 @pytest.mark.parametrize(
-    "name", ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "turbocad", "visualcadd"]
+    "name",
+    ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "tsquare", "turbocad", "visualcadd"],
 )
 def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     drawing = oldcad.read(DATA / SCALED)
