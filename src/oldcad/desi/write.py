@@ -188,7 +188,8 @@ def _plain(text):
 
 
 def _short(name, most):
-    return _plain(name).replace("=", "-")[:most].strip() or NAMELESS
+    """A name without its project's code, which the new one gets again."""
+    return _plain(name.removeprefix(f"{CODE}=")).replace("=", "-")[:most].strip() or NAMELESS
 
 
 class _Writer:

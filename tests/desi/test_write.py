@@ -65,6 +65,12 @@ def test_from_the_shapes_alone(path):
     assert ink(again) == near(ink(drawing), abs=0.003)
 
 
+def test_names_stay():
+    drawing = replace(oldcad.read(MINE / "PLACED.DIN"), source=None)
+    document, _ = written(drawing)
+    assert [sheet.header.name for sheet in document.sheets] == ["mpt=Placed", "mpt=Part"]
+
+
 def test_changed():
     """Only what's changed gets new records."""
     path = MINE / "DIMS2.DIN"
