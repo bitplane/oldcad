@@ -4,6 +4,7 @@ It's Akima's method of 1970. The way that a curve goes at a point depends on the
 each piece leaves and arrives as fast as its chord is long.
 """
 
+import itertools
 import math
 
 
@@ -11,7 +12,7 @@ def _chords(points, closed):
     """The chord after each point, with two more on both sides."""
     if closed:
         points = [*points, points[0]]
-    found = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, points[1:], strict=False)]
+    found = [(b[0] - a[0], b[1] - a[1]) for a, b in itertools.pairwise(points)]
     if closed:
         return [found[-2 % len(found)], found[-1], *found, found[0], found[1 % len(found)]]
     if len(found) == 1:
@@ -41,7 +42,7 @@ def bezier(points, closed):
     ways = [_way(*chords[place : place + 4]) for place in range(len(chords) - 3)]
     ends = [*points, points[0]] if closed else points
     found = [ends[0]]
-    for place, (a, b) in enumerate(zip(ends, ends[1:], strict=False)):
+    for place, (a, b) in enumerate(itertools.pairwise(ends)):
         third = math.dist(a, b) / 3
         (ax, ay), (bx, by) = ways[place], ways[place + 1]
         found += [(a[0] + ax * third, a[1] + ay * third), (b[0] - bx * third, b[1] - by * third), b]
