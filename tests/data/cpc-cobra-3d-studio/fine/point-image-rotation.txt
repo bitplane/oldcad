@@ -1,0 +1,12 @@
+@3(IMGROT
+
+ 0 face
+  
+
+ 1 arete
+ab  
+
+ 2 points
+a( 1 , 0 , 0 )                         b( 0.87 , 0.5 , 0 )
+
+

@@ -1,0 +1,12 @@
+@3(NEGATIVE
+
+ 0 face
+  
+
+ 2 aretes
+ab  bc  
+
+ 3 points
+a(-1 ,-2 ,-3 )                         b( 1 , 2 , 3 )
+c(-10 , 0.5 ,-0.25 )
+

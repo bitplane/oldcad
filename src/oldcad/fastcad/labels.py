@@ -157,7 +157,7 @@ def outside(points, corners):
         cuts = sorted({0, 1, *(place for part in geometry._inside(a, b, edges) for place in _places(a, b, part))})
         for start, end in itertools.pairwise(cuts):
             middle = tuple(p + (q - p) * (start + end) / 2 for p, q in zip(a, b, strict=True))
-            if geometry._within(middle, edges):
+            if geometry.within(middle, edges):
                 continue
             ends = [tuple(p + (q - p) * place for p, q in zip(a, b, strict=True)) for place in (start, end)]
             if found and found[-1][-1] == ends[0]:
