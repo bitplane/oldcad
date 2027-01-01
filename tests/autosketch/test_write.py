@@ -305,3 +305,7 @@ def test_an_angle_in_gons():
     shape = item.shapes[0]
     parts = drawing_of.drawn(drawing_of.ANGULAR, shape.points, [], replace(shape.style, unit=5), shape.pen)
     assert dimensions.wording(parts) == "66.9501 g"
+
+
+def test_a_wide_arc_that_goes_nowhere():
+    autosketch.write(oldcad.read(DATA / "cycas" / "73-dims-round"))

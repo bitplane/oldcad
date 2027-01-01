@@ -4,6 +4,7 @@ Each has all of how it looks, a text with <> where the program puts what it meas
 """
 
 import math
+import re
 import struct
 from dataclasses import dataclass, replace
 
@@ -104,18 +105,10 @@ def _wording(look, unit):
         for digits in range(DIGITS):
             for sign in (drawn.SIGN, 0):
                 number = tables.measure(inches, shown, digits, bool(sign))
-                place = said.find(number)
-                before, after = said[:place], said[place + len(number) :]
-                whole = (
-                    place >= 0
-                    and not before[-1:].isdigit()
-                    and before[-1:] not in tuple(".,/")
-                    and before.strip() != "-"
-                )
-                if whole and not (
-                    after[:1].isdigit() or after[:1] in tuple(".,/") or after[:1] == " " and after[1:2].isdigit()
-                ):
-                    left = before + NUMBER + after
+                # It mustn't only be a part of another number, like the 2 in 2-3/8.
+                found = re.search(rf"(?<![\d.,/-]){re.escape(number)}(?![\d/]|[ .,-]\d)", said)
+                if found:
+                    left = said[: found.start()] + NUMBER + said[found.end() :]
                     if best[3] == said or len(left) < len(best[3]):
                         best = shown, digits, sign, left
         if best[3] != said:

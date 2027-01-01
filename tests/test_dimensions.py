@@ -367,7 +367,7 @@ def _is_along(part, measure):
 def test_each_dimension_of_a_chain_gets_its_own_picture(name):
     drawing = oldcad.read(DATA / "cycas" / "80-dim-styles")
     chains = [item for item in drawing.objects if len(item.shapes) > 1 and isinstance(item.shapes[0], Dimension)]
-    again = oldcad.oldcad.FORMATS[name].read(oldcad.oldcad.FORMATS[name].write(drawing)[0])
+    again = oldcad.FORMATS[name].read(oldcad.FORMATS[name].write(drawing)[0])
     made = [item for item in again.everything() if item.shapes and isinstance(item.shapes[0], Dimension)]
     assert chains and len(made) >= sum(len(item.shapes) for item in chains)
     assert all(len(item.shapes) == 1 and item.drawn for item in made)
@@ -382,7 +382,9 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
 def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     drawing = oldcad.read(DATA / SCALED)
     after = oldcad.FORMATS[name].read(oldcad.FORMATS[name].write(drawing)[0])
-    said = {dimensions.wording(item.drawn) for item in after.everything() if item.word == "dimension"}
+    said = {
+        wording(item.drawn) for item in after.everything() if any(isinstance(shape, Dimension) for shape in item.shapes)
+    }
     assert {"1000.00", "500.00", "721.11"} <= said
 
 

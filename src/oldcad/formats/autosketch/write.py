@@ -109,7 +109,7 @@ def write(original):
         if isinstance(shape, Outline):
             return _bulges(shape) is not None
         if isinstance(shape, Arc):
-            return bool(shape.pen and shape.pen.width)
+            return bool(shape.pen and shape.pen.width) and shape.start != shape.end
         if isinstance(shape, Dimension):
             return isinstance(shape.style, own.Ours)
         return isinstance(shape, (BSpline, Bezier)) and curve_points(shape) is not None
