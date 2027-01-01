@@ -83,6 +83,11 @@ def test_wide_lines():
     assert geometry.widen([(3, 3), (3, 3)], 2) == []
 
 
+def test_wide_line_above_the_paper():
+    assert geometry.widen([(0, 0, 5), (10, 0, 7)], 2) == geometry.widen([(0, 0), (10, 0)], 2)
+    assert geometry.widen([(3, 3, 0), (3, 3, 9)], 2) == []
+
+
 def test_clipping():
     box = 2, 2, 8, 8
     assert geometry.clip_line([(0, 5), (10, 5), (10, 9), (5, 9), (5, 0)], box) == [[(2, 5), (8, 5)], [(5, 8), (5, 2)]]
