@@ -33,10 +33,11 @@ class Ours:
     decimals: int = 0
 
 
-def remade(original, same, millimetre, angles=None):
+def remade(original, same, millimetre, angles=None, units=tables.UNITS, rounds=True):
     """A drawing with this program's dimensions, and the decimals and height of the text of its angles.
 
     All the angles of a drawing have the same. `angles` has those if they're in the file already.
+    Key CAD Complete has other `units`, and no `rounds`, which are the ones for a radius and a diameter.
     """
     usual = LETTERS * millimetre
     unit = original.unit if original.unit in UNITS else "mm"
@@ -45,20 +46,20 @@ def remade(original, same, millimetre, angles=None):
 
         def see(item):
             look = dimensions.look_of(item, usual)
-            if look and "angle" in dimensions.KINDS[look.measure.type] and (number := _number(look, unit)):
-                looks.append((float(f"{look.height:.2g}"), number.decimals))
+            if look and "angle" in dimensions.KINDS[look.measure.type] and (number := _number(look, unit, units)):
+                looks.append((float(f"{look.height:.4g}"), number.decimals))
 
         dimensions.remade(original, same, see)
         height, decimals = Counter(looks).most_common(1)[0][0] if looks else (0, 0)
         angles = decimals, height
 
     def make(item):
-        return None if dimensions.has_another_size(original, item) else _ours(item, usual, unit, angles)
+        return None if dimensions.has_another_size(original, item) else _ours(item, usual, unit, angles, units, rounds)
 
     return dimensions.remade(original, same, make), angles
 
 
-def _number(look, unit):
+def _number(look, unit, units):
     """The unit and the decimals that the program needs to write the same number, or None if it can't."""
     measure, text = look.measure, look.text.strip()
     if "angle" in dimensions.KINDS[measure.type]:
@@ -74,15 +75,17 @@ def _number(look, unit):
     if not found or "/" in found.number or found.before.strip() not in ("", sign):
         return None
     after = found.after.strip().lower()
-    known = {name: number for number, (name, mark, _) in tables.UNITS.items() if mark}
+    known = {name: number for number, (name, mark, _) in units.items() if mark}
     if unit not in known or after not in ("", unit, *['"'] * (unit == "in")):
         return None
     return Ours(unit=known[unit], decimals=dimensions.places_of(found.number))
 
 
-def _ours(item, usual, unit, angles):
+def _ours(item, usual, unit, angles, units, rounds):
     look = dimensions.look_of(item, usual)
-    number = look and look.head and _number(look, unit)
+    number = look and look.head and _number(look, unit, units)
+    if look and look.measure.type in (RADIUS, DIAMETER) and not rounds:
+        return None
     if not number or not 0 <= number.decimals <= MOST_DECIMALS:
         return None
     shape, measure, left = item.shapes[0], look.measure, []
