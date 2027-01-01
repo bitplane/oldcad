@@ -38,7 +38,6 @@ WALLS, COLUMNS, ROOFS, STAIRS, CABINETS, BALUSTRADES, WINDOWS, DOORS, ROOMS, DRI
     27,
     32,
 )
-HOLE = 12, 0  # in a floor or ceiling, for stairs
 WALL, NODE, ROOM, ROOF, ROOF_FACE, FLIGHT, SPIRAL = (2, 1), (4, 1), (1, 20), (2, 6), (3, 6), (1, 8), (3, 8)
 WALL_TYPE, SLAB_TYPE, BALCONY_TYPE, DECK_TYPE = (1, 1), (5, 1), (6, 1), (7, 1)
 OPEN_TYPES = SLAB_TYPE, BALCONY_TYPE, DECK_TYPE  # whose walls are only the edges of something

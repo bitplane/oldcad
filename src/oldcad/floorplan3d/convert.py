@@ -136,7 +136,9 @@ class _Converter:
             raw.SPIRAL: self.spiral,
             raw.LOT: self.lot,
             raw.NODE: None,
-            raw.HOLE: None,  # the stairs that made it say the same
+            raw.OPENING: None,  # the stairs that made it say the same
+            raw.LABEL: None,  # of a room that's gone, as a room has its own
+            **dict.fromkeys(raw.SURFACES),  # the same
         }.get(record.kind, self.placed)
         if not record.known:
             self.drawing.note(UNKNOWN)
