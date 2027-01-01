@@ -1,0 +1,4 @@
+LOCAL DRAWING MODULE line_pen2();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(90,40):PEN=2);
+ENDMODULE

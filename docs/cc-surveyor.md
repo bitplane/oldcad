@@ -166,7 +166,16 @@ The DXF has points, lines, arcs and text, on layers such as `BOUNDARY-LINE` and 
   goes. It's then drawn and measured the short way, on the wrong side. Split it in two. Do the same
   with a half circle.
 - A height of 0 counts as no height.
-- Spaces in a description are left out.
+- Spaces and commas in a description are left out.
+- A description holds 12 characters and a layer name 9. Type more and the last place is
+  overwritten, without a warning. Coordinates are cut the same way.
+- Very large numbers, such as a northing of 9999999 feet, are saved right in the `.CCC` but spoiled
+  in the exported `.CCX` (`C%` in place of the first two figures) and in DXF labels.
+- Don't draw too many lines. With 99 points, 178 lines all showed on the screen, but the saved file
+  had scrambled lines and spoiled descriptions, and opened with no lines at all. 90 lines were
+  saved right. The limit isn't known.
+- With 99 points and 90 lines, CC-PLOT showed and exported only 86 of the points and 79 of the
+  lines. CC-COGO had them all. Check a large plot against the point list.
 - The box for the area to cut off holds only seven characters. 18631.59 becomes 18631.9 without a
   warning. Round it yourself.
 - area/Rotate and the street commands draw no lines, only curves. Add them with Draw lines, or

@@ -100,6 +100,9 @@ What a position is measured from depends on the command:
 - **Boxes** round something to copy, move or make into a symbol: the second corner from the
   first.
 
+A point typed outside the sheet is put on its edge, without a word. A level line from `X=-20, Y=50`
+with a length of 60 goes from 0 to 60.
+
 By hand, a number or a text is typed as it is: `10`, or `COVER PLATE`. The forms `N=10` and
 `T=/COVER PLATE/` are only for parametric files. By hand, the first is a syntax error, and
 the second comes out in the drawing with its `T=/`.
@@ -118,6 +121,11 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 | `LN4`, `LN5` | arc, clockwise and anticlockwise: centre, start, end |
 | `LN6` | arc through three points |
 | `LN8`, `LN12` | line parallel to another or touching a circle, and the same at a distance *(not tried)* |
+| `LN9` | a line at a right angle to another: start, point on the other line, then roughly where it ends |
+| `LN10` | the same at an angle, which it asks for first |
+| `LN11` | a common tangent: a point on each of two circles, near where it should touch |
+| `LN14` | parallels: a point on the line, the distance, then how many. An arrow shows which side is positive |
+| `LN28`, `LN27` | a circle of a given radius through two points: radius, the two points, and a point near the arc that you want. After `LN27` you get the whole circle, not the arc |
 | `LN17` | round a corner: a point near each of its two lines. `LN22` sets the radius |
 | `LN36` | cut a corner. `LN35` sets the two sizes, as `X6,Y9` |
 
@@ -141,6 +149,7 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 | `TE13`, `TE14` | ordinary text, and properties for a parts list |
 | `TE17`, `TE18` | one line, several lines. Place first, then the text |
 | `TE21` | angle |
+| `TE23` | change the height of a text: pick the height first, then `TE23` and a point on the text. `AC` in place of the point asks for a size number and changes every text of that size |
 | `TE28` | change a text |
 | `TE29`, `TE30`, `TE31` | held at the left, middle, right |
 
@@ -152,10 +161,12 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 | `DI2`, `DI3`, `DI4` | length between two points: the two points, then the place of the dimension. The arrows are whole, broken for the text, or outside. They lie along the slope from point to point |
 | `DI5`, `DI6` | diameter, radius: a point on the circle, then the place of the text |
 | `DI8` | angle |
+| `DI11` | direction of the arrows, in degrees. With 0, a slanted line gets its width |
 | `DI13` | decimals |
 | `DI14` | tolerance, put behind the number with a plus-minus sign. In any text, `*` is that sign |
 | `DI15`, `DI16` | several from the same edge, a chain |
 | `DI26` | your own text instead of the number |
+| `DI34` | don't work out the number again when a dimension is copied. It normally does: a copy at half size says half. A line moved or changed under a dimension still leaves the old number |
 
 ### HA, hatching
 
@@ -164,6 +175,7 @@ These are the ones that we used, and a few more. End most of them with `AC`.
 | `HA1` to `HA10` | patterns. Then a letter such as `A` for the automatic way, and a point near each outline, holes too |
 | `HA11` | solid shading, made of close lines |
 | `HA12` | distance between the lines |
+| `HA16` | lines at your own angle: the angle, then `A` and a point near the outline |
 
 ### SY, symbols
 
@@ -184,13 +196,15 @@ loose lines, and a **symbol** stays together.
 | `VS9`, `VS12` | zoom to a box, whole page |
 | `VS1` | the views to show. The first is the one to draw in |
 | `VS28` | scale, as `1/2` |
-| `DE1`, `DE2`, `DE4`, `DE6` | delete what's in a box (`AC` in place of a box takes the whole view), a line, a text *(not tried)*, a symbol or hatching *(not tried)* |
+| `DE1`, `DE2`, `DE4`, `DE6` | delete what's in a box (`AC` in place of a box takes the whole view), a line, a text *(not tried)*, a symbol or hatching (then a point on it) |
 | `CP1`, `CP3` | copy, turned and enlarged if you like; copy as a mirror image |
 | `DR1` | move what's in a box |
+| `DR3`, `DR4` | mirror what's in a box in a line, or turn it round a point |
+| `CP4`, `CP5` | copy turned round a point; how many copies the next copy makes, each turned once more |
 | `CP8` | read a DXF file |
 | `CN1`, `CN11` | construction point, a grid to snap to |
 | `ME6`, `ME13`, `ME19` | length, area, calculator *(all not tried)* |
-| `FA1`, `FA3`, `FA17` | redraw, undo the last one, make a plot file |
+| `FA1`, `FA3`, `FA17` | redraw, undo the last one, make a plot file of **what is on the screen** (`VS12` first for the whole sheet) |
 | `FA12` to `FA16` | mm, cm, m, inches, feet |
 | `FA2` | move the origin, so that positions are measured from another point. `AC` puts it back |
 | `FA40` | stop. **It saves, without asking,** and goes back to the main menu |
@@ -220,8 +234,11 @@ upright lines, each longer than the last.
 - `PROMPT HOLES, GAP` shows a text, and `STORE/N H, G` then waits for two numbers. So the
   same file can draw every size. Our rack for drill bits asks for the number of holes, the
   smallest one and the gap, and draws the block and its length.
-- For a circle, `LN5` with `A=360` as its end is the safe way. Giving the start again
+- For a circle, `LN5` with `A=360` as its end draws one of any size. Giving the start again
   works for large circles, but it stopped at one of 3 mm.
+- **A circle that is to be hatched needs the start given again, not `A=360`.** With `A=360` the
+  circle comes out at 360.000032 degrees, and automatic hatching with that circle as a hole draws
+  nothing, without a message. With the same point for start and end it works.
 - A `/` inside a text is written `//`.
 - If a line is wrong, the program names its number and stops. What was drawn so far stays.
 - There's `SIN`, `COS`, `ARCCOS`, `SQRT` and more, with angles in degrees. An `A=` above 360 is
@@ -265,6 +282,10 @@ Houston one *(not tried)*.
 DXF works for lines, arcs, circles and text. The file has to be in the program's folder.
 Line types that belong to a layer come in solid. Our file with a placed block made the
 program stop with an error, and the drawing was left empty.
+
+**A plot is of the window, not of the drawing.** Zoomed in, `FA17` writes only what is in the
+window, with the window's lower left corner as 0,0. Lines, arcs and texts are cut at its edges,
+and a dimension that reaches over an edge is left out altogether.
 
 ## Traps
 
