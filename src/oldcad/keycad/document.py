@@ -47,7 +47,7 @@ POINTS = {PATH: 28, SPLINE: 28, TAPE: 34}  # where the number of steps is, for t
 PAPER = 134  # where the defaults have the height of the paper that can be drawn on, in inches
 NAME = 12  # letters, for a layer
 HIDDEN = 6  # bytes at the end of a tape that its size leaves out
-NOTHING = 0xFFFF  # the thickness of a line that isn't drawn
+NOTHING = 0xFF  # the thickness of a line that isn't drawn
 FEET_AND_INCHES, FEET = 5, 6  # units, where the program starts with the second
 LETTERS = "cp437"
 

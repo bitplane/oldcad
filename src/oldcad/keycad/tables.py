@@ -7,7 +7,7 @@ from oldcad.shapes import Fill
 
 COLOURS = tables.COLOURS
 PAPER = (170, 170, 170)  # the grey that the program draws on, which isn't in a drawing
-GREEN = 10  # the colour of the first layer
+LIGHT, WHITE = 8, 15  # the first of the light colours, and the last
 WEIGHTS = (1, 3, 5)  # dots across a line that's slim, thick or fat
 
 # The sizes of dashes and hatches are counted in these, of a metre, so small ones come to nothing.

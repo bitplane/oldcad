@@ -16,7 +16,6 @@ from oldcad.simplify import Limits, at_real_size, simplify
 
 LAYERS = 16  # which there always are, and there can be more
 MOST_LAYERS = 250
-BLACK, GREY = 0, 8
 COLOURS = 10, 9, 11, 12, 13, 14, 15  # of the first layers, and then from 8 again
 VIEWS = 8
 SCREEN = 519, 440  # dots
@@ -26,18 +25,27 @@ INCH = 0.0254
 # The kinds of paper: their number, and what can be drawn on of them, in inches.
 PAPERS = (3, 10, 7.5), (5, 16, 10)
 STEPS = 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10  # that a scale goes up in
+# The hatches for other see-through patterns, by how much of the area those cover at most.
+INSTEAD = (0.15, 76), (0.35, 75), (0.6, 74), (1, 69)
 # What the program starts with. Some are changed below.
 CHOICES = (2, 0, 1, 7, 6, 3, 6, 1, 0, 3, 1, 1, 1, 10, 1, 1, 1, 0, 0, 0, 0, 0, 1, 255, 0, 2, 2, 1, 1, 3, 2, 0, 0)
 DECIMALS, UNIT, PAPER = 5, 6, 9  # where those are in it
 SWITCHES = bytes.fromhex("0001010101000001010100000001010100000000010001")
-DOTTED = [number | see_through for number in tables.DOTS for see_through in (0, tables.SEE_THROUGH)]
-FILLS = [(fill_of(number), number) for number in (tables.BLANK, tables.SOLID, *DOTTED, *tables.HATCHES)]
+FILLS = [(fill_of(number), number) for number in (tables.BLANK, tables.SOLID, *tables.DOTS, *tables.HATCHES)]
+# These are only used for what came from a file like this, as they're white whatever colour their layer has.
+CLEAR = [(fill_of(number | tables.SEE_THROUGH), number | tables.SEE_THROUGH) for number in tables.DOTS]
 
 
 def _keeps(thing):
     if isinstance(thing, Pen):
         return thing.name in tables.STYLE_NAMES.values()
     return is_spline(thing)
+
+
+def _is_clear(fill):
+    """Whether it's a pattern with something else behind it than black, which is all that this has."""
+    black = fill.back and fill.back.rgb == tables.COLOURS[0]
+    return 0 < fill.cover < 1 and not (black or fill.spacing or fill.pattern)
 
 
 LIMITS = Limits(
@@ -63,6 +71,7 @@ LIMITS = Limits(
     turned_arcs=False,
     furthest=raw.FURTHEST,
     keeps=_keeps,
+    keeps_fill=_is_clear,
 )
 
 
@@ -81,7 +90,6 @@ def write(original):
             same = [item.id for item in original.everything() if were.get(item.id) == item]
     original = at_real_size(original)
     new = simplify(original, LIMITS, same=same)
-    _show_patterns(new, same)
     left, bottom, right, top = around(new)
     framed = bool(new.objects) and new.objects[0].kind == FRAME
     scales = [layer.scale for layer in new.layers.values() if layer.scale]
@@ -89,7 +97,7 @@ def write(original):
     if framed and same:
         paper, scale = None, scales[0] if scales else scale
     steps = {number: (layer.scale or scale) * STEP / 1000 for number, layer in new.layers.items()}
-    shapes = Shapes(same, {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}, steps)
+    shapes = Shapes(same, {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}, steps, note=new.note)
     document = Document(source.settings if same else [], version=source.version if same else raw.VERSION)
     for symbol in new.symbols:
         parts = [record for item in symbol.children for record in shapes.records(item)]
@@ -116,21 +124,6 @@ def _too_small(record):
     look = Document.look(record) if record.kind in raw.OBJECTS else None
     hatched = look and look.fill & ~tables.SEE_THROUGH in tables.HATCHES
     return bool(look and (look.style or hatched) and not size_of(look) and look.spacing)
-
-
-def _show_patterns(new, same):
-    """Put what has a pattern in black that's see-through on a grey layer, as the program doesn't show it."""
-    grey = max(LAYERS, *new.layers) + 1
-    for item in new.objects:
-        layer, fills = (
-            new.layers.get(1 if item.layer is None else item.layer),
-            [shape.fill for shape in item.shapes if isinstance(shape, Area)],
-        )
-        hidden = any(fill and fill.dots and not fill.back for fill in fills)
-        if hidden and layer and layer.colour.number == BLACK and item.id not in same and grey <= MOST_LAYERS + 1:
-            new.layers[grey] = drawing.Layer(grey, Colour(GREY, tables.COLOURS[GREY]), "Grey", scale=layer.scale)
-            item.layer = grey
-            new.note("A black pattern became grey, as the program doesn't show one that's see-through")
 
 
 def _sheet(right, top, scale):
@@ -183,9 +176,15 @@ def _settings(new, paper, scale, edges):
 
 
 class Shapes(DraftChoiceShapes):
+    """The same as DraftChoice's, but for what's in the tables. `note` is for what gets lost."""
+
     record_class = Record
-    fills = FILLS
+    fills = FILLS + CLEAR
     tables = tables
+
+    def __init__(self, *others, note):
+        super().__init__(*others)
+        self.note = note
 
     def shape(self, shape, layer, step):
         self.font = int(isinstance(shape, Text) and shape.font == letters.SECOND)
@@ -193,17 +192,23 @@ class Shapes(DraftChoiceShapes):
 
     def spacing(self, fill, known, step):
         """What a hatch's size is, from the distance on paper between its lines."""
+        if fill.spacing == known.spacing:
+            return step  # it was something else, so it can have the usual one
         return fill.spacing / known.spacing * step / STEP
 
     def look(self, layer, step, pen=None, fill=None):
+        if fill and _is_clear(fill) and fill not in [known for known, _ in CLEAR]:
+            number = next(number for most, number in INSTEAD if fill.cover <= most)
+            fill = fill_of(number)
+            self.note("A pattern became a hatch, as they can only have black behind them")
         look = super().look(layer, step, pen, fill)
         if fill and not pen:
-            look.width = look.font = 255
+            look.width = look.font = raw.NOTHING
         return look
 
     def record(self, kind, look, *values, after=b""):
-        if kind in raw.POINTS and look.details != raw.NOTHING:
-            look.font = struct.unpack_from("<H", after, 2)[0] & 255  # it has the number of lines there too
+        if kind in raw.POINTS or kind == raw.COPY:
+            look.font = struct.unpack("<H", after[2:4] or after)[0] & 255  # the number of lines or the symbol
         elif kind == raw.TEXT:
             look.font = self.font
         return super().record(kind, look, *values, after=after)

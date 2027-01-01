@@ -24,8 +24,7 @@ def ours(path, corner, sheet, size):
     """Our picture of a drawing, with its sheet this big in pixels and its corner at the given one."""
     drawing = oldcad.read(path)
     frame = raster.frame(drawing)
-    _, (across, up) = drawing.source.frame.steps[:2][0], drawing.source.frame.steps[1]
-    across = drawing.source.frame.steps[0][0]
+    (across, _), (_, up) = drawing.source.frame.steps[:2]
     paper = drawing.source.scale / 1000
     scale = sheet[0] / (across / paper), sheet[1] / (up / paper)
     left, base = corner

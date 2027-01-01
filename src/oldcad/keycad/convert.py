@@ -14,7 +14,7 @@ from oldcad.draftchoice.convert import Maker as DraftChoiceMaker
 from oldcad.draftchoice.tables import BASELINE, CAPITALS
 from oldcad.keycad import document as raw
 from oldcad.keycad import letters, tables
-from oldcad.shapes import Area, Colour, Dimension, Ellipse, Fill, Lines, Pen, Text
+from oldcad.shapes import BY_LAYER, Area, Colour, Dimension, Ellipse, Fill, Lines, Pen, Text
 
 PROGRAM = "Key CAD Complete"
 ELBOW = 1  # the only shape of leader, out of the ones that DraftChoice has
@@ -95,13 +95,14 @@ def fill_of(number):
         return Fill()
     if number in tables.HATCHES:
         return tables.HATCHES[number]
-    back = None if clear else colour_of(0)
+    # See-through ones are mixed with the grey of the paper, so light ones are white and the others don't show.
+    back, colour = (None, colour_of(tables.WHITE)) if clear else (colour_of(0), BY_LAYER)
     if number == tables.BLANK:
         return Fill(cover=0, back=back) if back else None
     if number not in tables.DOTS:
         return None
     dots = tables.DOTS[number]
-    return Fill(cover=sum(row.bit_count() for row in dots) / 64, back=back, dots=dots)
+    return Fill(cover=sum(row.bit_count() for row in dots) / 64, colour=colour, back=back, dots=dots)
 
 
 def size_of(look):
@@ -142,8 +143,8 @@ class Maker(DraftChoiceMaker):
 
     def fill(self, look):
         fill = fill_of(look.fill)
-        if fill and fill.dots and not fill.back and self.colours.get(look.layer) == 0:
-            return None  # a pattern that's black and see-through doesn't show
+        if fill and fill.dots and not fill.back and self.colours.get(look.layer, 0) < tables.LIGHT:
+            return None
         if fill and fill.spacing:
             # The size is for the drawing, and a hatch here is for the paper.
             apart = size_of(look) * 1000 / (self.document.scale or 1)
@@ -151,7 +152,7 @@ class Maker(DraftChoiceMaker):
         return fill
 
     def pen(self, look, record):
-        if look.details == raw.NOTHING:
+        if look.width == raw.NOTHING:
             return None
         size = size_of(look)
         pattern = tables.STYLES[look.style] if look.style < len(tables.STYLES) else ()
