@@ -155,12 +155,17 @@ class Document:
         new = cls(*blocks)
         if len(data) < place:
             new.problem = "The file is cut short"
+        more = []
         for start in range(place, len(data) - SIZE + 1, SIZE):
             record = bytes(data[start : start + SIZE])
             if record[0] == MORE and new.items and new.items[-1].kind == TEXT:
-                new.items[-1].more += (record,)
-            else:
-                new.items.append(Item.parse(record))
+                more.append(record)
+                continue
+            if more:
+                new.items[-1].more, more = tuple(more), []
+            new.items.append(Item.parse(record))
+        if more:
+            new.items[-1].more = tuple(more)
         if left := max(0, len(data) - place) % SIZE:
             new.rest = bytes(data[-left:])
             new.problem = "The file is cut short"
@@ -243,7 +248,7 @@ def accepts(data):
     if len(data) < HEAD or data[0] != VERSION or data[1] > (NAMED | PICTURED):
         return False
     left, low, right, high = WINDOW.unpack_from(data, SEEN)
-    if data[UNIT] > max(tables.UNITS) or data[DECIMALS] > tables.FINEST or left > right or low > high:
+    if data[UNIT] > max(tables.UNITS) or data[DECIMALS] > tables.FINEST or left >= right or low >= high:
         return False
     if max(data[SHEET] & 0x0F, data[SHEET] >> 4 & 7) >= len(tables.SHEETS):
         return False
@@ -254,4 +259,6 @@ def accepts(data):
     kinds = [data[place] for place in records]
     if kinds and kinds[0] == MORE or any(kind > MORE for kind in kinds):
         return False
-    return all(data[place + 21] < tables.COLOURS for place, kind in zip(records, kinds, strict=True) if kind != MORE)
+    return all(
+        0 < data[place + 21] < tables.COLOURS for place, kind in zip(records, kinds, strict=True) if kind != MORE
+    )

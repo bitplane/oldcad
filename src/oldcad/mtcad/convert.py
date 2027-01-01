@@ -28,7 +28,7 @@ ALIGNS = "left", "centre", "right"
 WHOLE = 360 * DEGREE
 DEEPEST = 2  # drawings in drawings, as the program ignores any more
 OVERLAID = DEEPEST + 1  # how deep the drawings are that are shown with this one, which have no copies or links
-MOST_LINKED = 200000  # objects in all the drawings that are linked, with one for each size that they're used at
+MOST_LINKED = 200000  # objects in linked drawings, for each size that they're used at, and lines of linked texts
 MOST_LINES = 5000  # of a linked text
 RED = 4  # the colour of the box where something's missing
 KINDS = {COPY: "copy", DRAWING: "linked drawing", FILE: "linked text", BITMAP: "linked picture"}
@@ -64,7 +64,7 @@ class _Drawing:
         self.document, self.folder = document, document.folder
         self.numbers = itertools.count(1)
         self.linked = {}  # the numbers of symbols, by the name and the size
-        self.files = {}
+        self.files, self.others = {}, {}
         self.left = MOST_LINKED
         self.new = drawing.Drawing(
             "MTcad",
@@ -109,18 +109,27 @@ class _Drawing:
 
     def other(self, name):
         """Another drawing, or None if it isn't there or can't be read."""
-        try:
-            data = self.file(f"{name}.dra")
-            return data and Document.parse(data)
-        except FormatError:
-            return None
+        if name.lower() not in self.others:
+            try:
+                data = self.file(f"{name}.dra")
+                self.others[name.lower()] = data and Document.parse(data)
+            except FormatError:
+                self.others[name.lower()] = None
+        return self.others[name.lower()]
+
+    def room(self, more):
+        """Whether there's room for more from other files."""
+        if more > self.left:
+            self.new.note("There's too much in the linked files, so some of them aren't shown")
+            return False
+        self.left -= more
+        return True
 
     def symbol(self, name, document, size, deep):
         """The number of a symbol with what's in another drawing, at one size, or None if there's too much."""
         key = name.lower(), size, deep
         if key not in self.linked:
-            self.left -= len(document.items)
-            if self.left < 0:
+            if not self.room(len(document.items) + 1):
                 return None
             symbol = drawing.Object(next(self.numbers), "drawing", name=name)
             symbol.children = _Objects(self, document, size, deep).run()
@@ -287,7 +296,8 @@ class _Objects:
             size = self.size[0] * across * fit, self.size[1] * up * fit
             target = self.outer.symbol(name, document, size, self.deep + 1)
         if target is None:
-            self.note(f"The linked drawing {name} isn't there")
+            if not document:
+                self.note(f"The linked drawing {name} isn't there")
             return [Reference(name)], self.box(item, pen_of(RED))
         (x, y), angle, *_ = self.corner(item)
         left, low = self.at(*item.values[2:4])
@@ -301,6 +311,8 @@ class _Objects:
             return [Reference(name)], self.box(item, pen_of(RED))
         gap, letters, tab = item.lines
         rows = _rows(data.decode(SHIFT_JIS, "replace"), letters, tab, min(item.about[7], MOST_LINES))
+        if not self.outer.room(len(rows)):
+            return [Reference(name)], self.box(item, pen_of(RED))
         corner, angle, _, high = self.corner(item)
         step = (item.values[2] if item.about[2] & DOWNWARDS else item.values[3]) + gap
         found = []
@@ -367,7 +379,7 @@ class _Objects:
         for overlay in self.document.overlays:
             document = self.outer.other(overlay.name)
             target = document and self.outer.symbol(overlay.name, document, self.size, OVERLAID)
-            if target is None:
+            if not document:
                 self.note(f"The overlay {overlay.name} isn't there")
             reference = Reference(overlay.name, Place.at(self.at(*overlay.place)), target)
             made = drawing.Object(next(self.outer.numbers), "overlay", shapes=[reference], source=overlay)
