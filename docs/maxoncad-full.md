@@ -1,6 +1,10 @@
 # Using MaxonCAD 2.5, full version (Amiga, 1994)
 
+[![A bunkroom for five apple pickers](pictures/maxoncad-full.png)](https://youtu.be/e0qn69Ep28U)
+
 MaxonCAD is a German-language 2D drafting program by Frank Müller, published by MAXON Computer GmbH. The **Info** box in the full release identifies version 2.5 and gives the date 30 April 1994. It handles mechanical and architectural drawings, with layers, reusable symbols, dimensioning and scaled page output.
+
+There's a [film of drawing a bunkroom for five apple pickers](https://youtu.be/e0qn69Ep28U) in it.
 
 The demo, which can't save, has [its own guide](maxoncad.md).
 

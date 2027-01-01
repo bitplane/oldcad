@@ -199,7 +199,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [IntroCAD](introcad.md) | 1988 |  | [The plan of a small bedroom](https://youtu.be/hyQY8JpF2dQ) |
 | [LandScape 1.0](landscape-amiga.md) | 1991 |  | [A front yard](https://youtu.be/BclGhEaOj0w) |
 | [MagnifiCAD 1.2](magnificad.md) | 1996 |  | [A board for two washhouse thermometers](https://youtu.be/823IKB-b2Ns) |
-| [MaxonCAD 2.5, full version](maxoncad-full.md) | 1994 | in German |  |
+| [MaxonCAD 2.5, full version](maxoncad-full.md) | 1994 | in German | [A bunkroom for five apple pickers](https://youtu.be/e0qn69Ep28U) |
 | [MaxonCAD demo](maxoncad.md) | 1994 | in German | [An adapter ring for a motor](https://youtu.be/L9OHVemWsTE) |
 | [mCAD](mcad-amiga.md) | 1987 |  | [A tail vane for a windmill](https://youtu.be/1WO-fRiTEkY) |
 | [PageRender3D 1.0](pagerender-3d.md) | 1989 |  | [A concrete flower urn](https://youtu.be/upxJvNvE5YE) |
