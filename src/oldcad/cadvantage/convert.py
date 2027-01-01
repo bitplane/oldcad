@@ -31,6 +31,11 @@ def along(point, angle, across, up=0):
     return point[0] + across * cos - up * sin, point[1] + across * sin + up * cos
 
 
+def round_up(value):
+    """The nearest whole number, where a half goes up."""
+    return math.floor(value + 0.5)
+
+
 class _Converter:
     def __init__(self, document):
         self.document = document
@@ -59,26 +64,24 @@ class _Converter:
             self.text(element, item)
         elif element.kind == raw.POINT:
             item.shapes = self.point(element)
-        else:
+        elif element.values[0] != tables.INVISIBLE and (element.kind == raw.LINE or element.values[-1]):
             item.shapes = [self.shape(element)]
         return item
 
     def shape(self, element):
         place, (style, width, *numbers) = (element.x, element.y), element.values
-        if not 0 <= style < len(tables.DASHES):
-            self.new.note(f"There's a line type that oldcad doesn't know, {style}")
-            style = 0
         colour = Colour(rgb=tables.rgb(element.colour))
-        # Only a solid line can be wide.
-        pen = Pen(dots=tables.DASHES[style], colour=colour)
-        if style == 0 and width > 0:
-            pen = Pen(width=width, colour=colour, round=True)
+        # Only a solid line can be wide, and any type that there isn't is solid.
+        pen = Pen(dots=tables.DASHES[style] if 0 <= style < len(tables.DASHES) else (), colour=colour)
+        if not pen.dots and width:
+            pen = Pen(width=abs(width), colour=colour, round=True)
         if element.kind == raw.LINE:
             return Line([place, tuple(numbers)], pen)
         if element.kind == raw.CIRCLE:
             return Arc(place, abs(numbers[0]), 0, math.tau, pen)
         start, end, radius = numbers
-        start, end = start % math.tau, end % math.tau
+        turn = math.pi if radius < 0 else 0  # as it goes the other way from the centre
+        start, end = (start + turn) % math.tau, (end + turn) % math.tau
         # The same angle twice is a whole circle.
         return Arc(place, abs(radius), start, end if end > start else end + math.tau, pen)
 
@@ -86,8 +89,6 @@ class _Converter:
         """The mark that shows where a point is. It's printed, and it's as big as the file says."""
         kind, size = element.values
         x, y, arm, pen = element.x, element.y, abs(size) / 2, Pen(colour=Colour(rgb=tables.rgb(element.colour)))
-        if kind == raw.PLUS:
-            return [Lines([[(x - arm, y), (x + arm, y)], [(x, y - arm), (x, y + arm)]], pen)]
         if kind == raw.CROSS:
             return [Lines([[(x - arm, y - arm), (x + arm, y + arm)], [(x - arm, y + arm), (x + arm, y - arm)]], pen)]
         if kind == raw.ROUND:
@@ -95,13 +96,13 @@ class _Converter:
         if kind == raw.BOX:
             corners = [(x - arm, y - arm), (x + arm, y - arm), (x + arm, y + arm), (x - arm, y + arm)]
             return [Line(corners, pen, True)]
-        self.new.note(f"There's a kind of point that oldcad doesn't know, {kind}")
-        return []
+        # The program shows any other kind as a plus, and some files have a 0 for one.
+        return [Lines([[(x - arm, y), (x + arm, y)], [(x, y - arm), (x, y + arm)]], pen)]
 
     def text(self, element, item):
         number, height, angle, turned, align, _ = element.values
         text = element.text.partition(b"\0")[0].decode("cp1252", "replace")
-        if not text.strip():
+        if not text.strip() or height <= 0:
             return
         font = self.fonts.get(number)
         if font is None and number != raw.NO_FONT:
@@ -109,10 +110,15 @@ class _Converter:
         name = font.face if font else tables.SYSTEM
         bold = bool(font) and font.weight >= tables.BOLD
         face = tables.face_of(name, font.looks[-1] if font else 0)
-        size = abs(height) * self.scale
-        if font is None or name.lower() in tables.IN_DOTS:
-            size, angle, bold = self.dots() or size, 0, bold or name == tables.SYSTEM
+        size = height * self.scale
+        if name.lower() in tables.IN_DOTS:
+            # Windows can't turn them, and some have only one size.
+            angle = 0
+            if font is None or name.lower() in tables.ONE_SIZE:
+                size, bold = self.dots() or size, bold or name == tables.SYSTEM
         up = {raw.TOP: -face.rise, raw.BOTTOM: 1 - face.rise}.get(align & raw.BASELINE, 0)
+        if name.lower() in tables.IN_LINES and align & raw.BASELINE == raw.BASELINE:
+            up = tables.LIFT * math.sin(angle) ** 2
         shape = Text(
             along((element.x, element.y), angle, 0, up * size),
             text,
@@ -138,8 +144,8 @@ class _Converter:
                 [replace(shape, text="".join(tables.GREEK.get(one, one) for one in text))],
                 True,
             )
-        elif name.lower() in tables.IN_LINES and turned and angle:
-            item.drawn, item.worked_out = self.letters(shape, turned), True
+        elif name.lower() in tables.IN_LINES and (quarters := round_up((angle + turned) / (math.pi / 2)) % 4):
+            item.drawn, item.worked_out = self.letters(shape, quarters, face, size), True
 
     def dots(self):
         """How high the letters of a font that's made of dots are, as they have one size on the screen."""
@@ -148,5 +154,20 @@ class _Converter:
         high = abs(top - bottom)
         return high * tables.SYSTEM_DOTS / tables.WINDOW_DOTS if high <= FURTHEST else 0
 
-    def letters(self, shape, turned):
-        return [shape]
+    def letters(self, shape, quarters, face, size):
+        """Each letter on its own, turned back by some quarters of a circle from the line that they're on.
+
+        Windows 3.1 does that to its fonts that are made of lines, with the nearest quarter to the angle and the
+        orientation together. A letter turns around the top left corner of its place, and one that's on its side
+        takes up as much of the line as it's high.
+        """
+        turn = shape.angle - quarters * math.pi / 2
+        at = {"left": 0, "centre": -0.5, "right": -1}[shape.align] * shape.length
+        found = []
+        for letter in shape.text:
+            wide = face.width(letter) * size
+            corner = along(shape.position, shape.angle, at, face.rise * size)
+            place = along(corner, turn, 0, -face.rise * size)
+            found.append(replace(shape, text=letter, position=place, angle=turn, align="left", length=wide))
+            at += size if quarters % 2 else wide
+        return [one for one in found if one.text.strip()]

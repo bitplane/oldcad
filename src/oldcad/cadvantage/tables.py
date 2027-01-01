@@ -8,6 +8,7 @@ from oldcad.deltacad.tables import width as arial
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # The dashes and gaps of each line type, in dots of the screen.
 DASHES = (), (18, 6), (3, 3), (9, 6, 3, 6), (9, 3, 3, 3, 3, 3)
+INVISIBLE = 5  # a line type that Windows has, though the program never offers it
 BOLD = 600  # how heavy the letters of a bold font are, at least
 PLAIN_WEIGHT, BOLD_WEIGHT = 400, 700
 BOLD_NAME = " Bold"  # after the name of a font
@@ -49,6 +50,13 @@ def _courier(text, bold):
     return 0.6 * len(text)
 
 
+def _with_wide_small_letters(widths):
+    def found(text, bold):
+        return sum(widths(letter, bold) * (1.3 if letter.islower() else 1) for letter in text)
+
+    return found
+
+
 @dataclass(frozen=True)
 class Face:
     """The sizes of a font, in what Windows calls its height, which has room for accents and tails."""
@@ -73,6 +81,7 @@ def _face(ascent, descent, capital, widths, fixed=False):
     return Face(ascent / whole, capital / whole, 1 / whole, widths, fixed)
 
 
+# On a screen the letters can be a tenth smaller than this, as Windows rounds them down to whole dots.
 ARIAL = _face(0.905, 0.212, 0.716, arial)
 TIMES = _face(0.891, 0.216, 0.662, _times)
 COURIER = _face(0.833, 0.3, 0.571, _courier, True)
@@ -80,13 +89,17 @@ FACES = {
     "arial": ARIAL,
     "times new roman": TIMES,
     "courier new": COURIER,
-    # Windows 3.1 has these three as lines. Their sizes are from its screen.
-    "roman": Face(0.81, 0.69, 0.61, _times),
-    "modern": Face(0.81, 0.69, 0.57, arial),
-    "script": Face(0.81, 0.58, 0.53, arial),
+    # Windows 3.1 has these three as lines. Their sizes are from its screen, by the widths of a font like each.
+    "roman": Face(0.78, 0.67, 0.61, _with_wide_small_letters(_times)),
+    "modern": Face(0.78, 0.67, 0.57, _with_wide_small_letters(arial)),
+    "script": Face(0.78, 0.58, 0.53, _with_wide_small_letters(arial)),
 }
 IN_LINES = "modern", "roman", "script"
+LIFT = (
+    0.37  # of its height, that Windows lifts a text like that off its line if it goes straight up and is on a baseline
+)
 IN_DOTS = "courier", "fixedsys", "ms sans serif", "ms serif", "small fonts", "system", "terminal"
+ONE_SIZE = "fixedsys", "system", "terminal"
 FAMILIES = {1: TIMES, 3: COURIER}  # by the high half of the last of a font's looks
 # What Windows' Symbol font has in the place of each letter.
 GREEK = dict(

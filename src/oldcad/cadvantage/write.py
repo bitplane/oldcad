@@ -19,8 +19,8 @@ from oldcad.shapes import Arc, Line, Lines, Marker, Text
 from oldcad.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e9
-LETTERS = 255  # in a text
-MOST_ELEMENTS = 50000
+LETTERS = 127  # in a text. A much longer one ends the program
+MOST_ELEMENTS = 50000  # which is what the program was tried with
 WIDEST = 20  # dots across a line
 WIDER = 1.2  # times longer than it should be that a text can get before its letters have to be smaller
 MARK = 2  # millimetres on paper, for a point that has no size
@@ -112,9 +112,8 @@ def _changed_text(old, item, original):
     same = replace(now, position=was.position, text=was.text, length=was.length, pen=was.pen)
     if replace(item, shapes=old.shapes, drawn=old.drawn) != old or same != was:
         return None
-    moved = now.position != was.position or now.text != was.text
     words = _encoded(now.text)
-    if item.drawn is not None and moved or not now.text.strip() or len(words) > LETTERS or "\n" in now.text:
+    if not now.text.strip() or len(words) > LETTERS or "\n" in now.text:
         return None
     if words.decode("cp1252") != now.text or not all(abs(value) <= FURTHEST for value in now.position):
         return None
@@ -241,9 +240,14 @@ class _Writer:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
             self.new.note("A text is smaller, as the letters are wider")
             size *= shape.length / usual
-        align = ALIGNS[shape.align] | raw.BASELINE
-        values = font.number, size / self.scale, shape.angle % math.tau, 0.0, align, len(words) + 1
-        return [Element(raw.TEXT, *map(float, shape.position[:2]), values, colour, words + b"\0")]
+        align, angle, turned = ALIGNS[shape.align] | raw.BASELINE, shape.angle % math.tau, 0.0
+        place = tuple(map(float, shape.position[:2]))
+        if font.face.lower() in tables.IN_LINES:
+            # The letters of these are turned from their line, unless the two angles cancel out, and lifted off a baseline.
+            align, turned = ALIGNS[shape.align] | raw.TOP, -angle % math.tau
+            place = along(place, angle, 0, face.rise * size)
+        values = font.number, size / self.scale, angle, turned, align, len(words) + 1
+        return [Element(raw.TEXT, *place, values, colour, words + b"\0")]
 
     def font(self, shape):
         """The entry for a font, which is a new one if there isn't one like it."""
