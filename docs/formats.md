@@ -88,7 +88,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
-- **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04.
+- **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04. Dimensions become its own, with other words where they have them. The text of a straight one is always in the middle of its line, so one with its text elsewhere is lines and text.
 - **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones.
 - **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, and the pieces in an `.xtp` library, which are put one above the other. Writes plans with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the plan, and there are no new ones.
 
