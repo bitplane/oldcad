@@ -300,10 +300,12 @@ class _Writer:
         """A copy of a symbol, which has all its parts where they are in the drawing."""
         symbol = self.symbols[shape.target]
         place, layer, colour = shape.place, self.layer, self.number(shape.colour)
-        item = replace(symbol, id=1, place=place, layer=layer)
-        loose = drawing.Drawing(
-            PROGRAM, [item], "in", layers=self.new.layers, palette=tables.PALETTE, paper=tables.WHITE
-        )
+        items = [
+            replace(part, layer=part.layer or layer, place=(part.place or Place()).inside(place))
+            for part in symbol.children
+        ]
+        looks = {"layers": self.new.layers, "palette": tables.PALETTE, "paper": tables.WHITE}
+        loose = drawing.Drawing(PROGRAM, items, "in", **looks)
         flat = simplify(loose, LIMITS)
         for note in flat.notes:
             self.new.note(note.text, note.error, note.count)

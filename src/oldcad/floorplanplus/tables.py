@@ -47,7 +47,7 @@ def fill(number, ink):
     return Fill(ink) if number == SOLID else None
 
 
-SPACE = 0.8  # heights, that the gap in a dimension is wider than its text
+SPACE = 0.8  # heights, for the two spaces that the program puts on each side of a length
 # How much room the program gives each letter of a length, and what it adds for each of slanted ones, in heights.
 ROOM = {"1": 0.3, "7": 0.4, "'": 0.2, '"': 0.4, " ": 0.2, "/": 0.2}
 DIGIT, SLANTED = 0.5, 0.4 / 3

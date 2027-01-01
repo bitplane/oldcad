@@ -78,8 +78,8 @@ C_POLE, C_SIZE, C_ANGLES, C_COLOUR, C_LINE, C_CLOCKWISE, C_PLACE = (
 M_POINTS, M_COLOUR, M_HEIGHT = 2, 18, 25  # of a dimension
 VERSION, LEVEL_HEIGHTS, LEVEL_NAMES, GRID, LARGEST = 0x32, 0x35, 0x39, 0x7787, 0x778B  # in the settings
 LEVEL_SIZE, MOST_LEVEL = 37, 30
-# That a shape or a symbol can have. The program stops if there are many more, though the format has room for them.
-MOST_POINTS, MOST_PARTS = 400, 1000
+# That a shape or a symbol can have. The program crashes when it opens a shape with 100 points.
+MOST_POINTS, MOST_PARTS = 64, 250
 # Where the points of each are, and how many.
 PLACES = {
     WALL: ((W_ENDS, 6),),
