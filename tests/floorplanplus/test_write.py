@@ -19,6 +19,7 @@ from oldcad.floorplanplus.document import Document
 from oldcad.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text
 
 FINE = Path(__file__).parents[1] / "data" / "floorplan-plus" / "fine"
+WRITTEN = FINE.parent / "written"
 PEN = Pen()
 RED = Colour(rgb=(255, 0, 0))
 near = pytest.approx
@@ -222,3 +223,33 @@ def test_a_narrow_text_gets_smaller():
 def test_an_empty_drawing():
     after, _ = written(made())
     assert not any(after.levels) and len(after.levels) == raw.LEVELS
+
+
+@pytest.mark.parametrize("name", ["made", "changed"])
+def test_the_program_saved_our_file_again(name):
+    """It only gave things other numbers, and worked the corners of the walls out again."""
+    ours, theirs = (Document.parse((WRITTEN / f"{name}{more}.fp2").read_bytes()) for more in ("", "-saved"))
+    assert ours.settings == theirs.settings
+    for one, other in zip(ours.levels[0], theirs.levels[0], strict=True):
+        assert (one.kind, one.name, len(one.parts)) == (other.kind, other.name, len(other.parts))
+        for mine, its in zip((one, *one.parts), (other, *other.parts), strict=True):
+            for point, place in zip(mine.places(), its.places(), strict=True):
+                assert point == near(place, abs=0.001)
+            if mine.kind == raw.SHAPE:
+                assert mine.data[raw.S_COLOUR : raw.S_COUNT + 2] == its.data[raw.S_COLOUR : raw.S_COUNT + 2]
+            elif mine.kind in (raw.SYMBOL, raw.TEXT):
+                assert mine.data[raw.T_WORDS :] == its.data[raw.T_WORDS :]
+
+
+def test_the_same_changes_make_the_same_file():
+    """This is how the file was made that the program opened."""
+    drawing = read("everything")
+    for item in drawing.objects:
+        if item.kind in ("wall", "door", "window"):
+            item.place = Place((24, 12, 0))
+    drawing.objects = [item for item in drawing.objects if item.kind != "text"]
+    drawing.objects += [
+        model.Object(500, "", 1, shapes=[Line([(-60, -60), (400, -60)], Pen(colour=RED))]),
+        model.Object(501, "", 1, shapes=[Text((0, -50), "CHANGED", "Arial", 12, 10)]),
+    ]
+    assert floorplanplus.write(drawing) == ((WRITTEN / "changed.fp2").read_bytes(), [])

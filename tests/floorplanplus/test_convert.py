@@ -93,7 +93,11 @@ def furthest(ours, theirs):
     return max((min(from_line(place, line) for line in theirs) for place in places), default=0)
 
 
-@pytest.mark.parametrize("path", [path for path in FILES if path.stem != "many-lines"], ids=lambda path: path.stem)
+@pytest.mark.parametrize(
+    "path",
+    [path for path in FILES if path.stem != "many-lines" and not path.stem.endswith("-saved")],
+    ids=lambda path: path.stem,
+)
 def test_the_same_as_its_dxf(path):
     drawing = oldcad.read(path)
     other = oldcad.read(
@@ -109,10 +113,10 @@ def test_the_same_as_its_dxf(path):
     others = [tuple((x * size, y * size) for x, y, *_ in line) for shape in theirs for line in lines_of(shape)]
     holes = any(item.kind in ("door", "window") for item in plain)
     words = [shape for shape in mine if isinstance(shape, Text)], [shape for shape in theirs if isinstance(shape, Text)]
+    # The program exports texts in another order than it draws them, and puts two spaces round lengths.
+    words = [sorted(some, key=lambda text: (text.text.strip(), round(text.angle % math.tau, 2))) for some in words]
     if size == 1:
-        assert [text.text for text in words[0]] == [
-            text.text.strip() for text in words[1]
-        ]  # with two spaces round lengths
+        assert [text.text for text in words[0]] == [text.text.strip() for text in words[1]]
     for one, two in zip(*words, strict=True):
         assert math.remainder(one.angle - two.angle, math.tau) == near(0, abs=1e-4)
     if not ours or not others:

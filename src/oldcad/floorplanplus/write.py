@@ -280,7 +280,7 @@ class _Writer:
                 (raw.T_FONT, name),
                 (raw.T_COLOUR, looks),
                 (raw.T_HEIGHT, float(height)),
-                (raw.T_FAMILY, b"\3"),
+                (raw.T_FAMILY, b"\5" if font.startswith("Times") else b"\3"),
                 (raw.T_PLACE, struct.pack("<3f", *corner, text.angle)),
             )
         ]
@@ -322,18 +322,29 @@ class _Writer:
         xs, ys = zip(*points, strict=True)
         corners = (min(xs), max(ys)), (max(xs), max(ys)), (min(xs), min(ys))
         box = [place.point(corner)[:2] for corner in corners]
-        sizes = math.dist(box[0], box[1]), math.dist(box[0], box[2])
+        # How big it is goes by the sides of the sheet, whichever way it's turned.
+        xs, ys = zip(*(place.point((x, y))[:2] for x in (min(xs), max(xs)) for y in (min(ys), max(ys))), strict=True)
+        sizes = max(xs) - min(xs), max(ys) - min(ys)
         name = (symbol.name or shape.name).encode("cp1252", "replace")[: raw.NAMED - 1]
         record = Record(bytes((raw.SYMBOL,)).ljust(raw.SIZES[raw.SYMBOL], b"\0"), tuple(parts))
         return [
             record.changed(
                 (raw.COUNTS[raw.SYMBOL], struct.pack("<H", len(parts))),
                 (raw.BOX, struct.pack("<6f", *(value for point in box for value in point))),
-                (raw.P_COLOUR, bytes((colour, tables.OWN, 0, tables.HOLLOW))),
+                (raw.P_COLOUR, _looks_of(parts)),
                 (raw.P_WIDTH, struct.pack("<2f", *sizes)),
                 (raw.NAMES[raw.SYMBOL], name),
             )
         ]
+
+
+def _looks_of(parts):
+    """The colour, line style and fill of a symbol, which are only its parts' own if they aren't all the same."""
+    found = []
+    for place in (raw.S_COLOUR, raw.S_LINE, raw.S_FILL):
+        values = {part.data[place] for part in parts if part.kind == raw.SHAPE}
+        found.append(values.pop() if len(values) == 1 else tables.OWN)
+    return bytes((found[0], tables.OWN, *found[1:]))
 
 
 def _back(place, point):

@@ -288,11 +288,9 @@ class _Converter:
         circles = [
             Line([at(number * math.tau / AROUND, away) for number in range(AROUND)], pen, True) for away in (size, pole)
         ]
-        # Its points between the ends are at whole steps from angle 0.
-        step = math.tau / AROUND
-        reached = math.floor(start * way / step + 1 + CLOSE)
-        between = [way * step * (reached + count) for count in range(AROUND + 1)]
-        angles = [start, *(angle for angle in between if (angle - start) * way < turn - CLOSE), end]
+        # It's in steps that start from the end that's first if you go round anticlockwise.
+        step, first = math.tau / AROUND, start if way > 0 else end
+        angles = [first + step * count for count in range(math.ceil(turn / step - CLOSE))] + [first + turn]
         tip = at(end, size / 2)
         arrow = [
             (

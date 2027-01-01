@@ -53,3 +53,24 @@ From the second round:
 - `LEVELS.PS`: LEVELS printed from level 1 to a file with the Windows PostScript driver (all layers, map to black, fit
   to page). The level 2 line is not on it.
 - `reopened/LEVELS.png` is level 1, `reopened/LEVELS-L2.png` level 2 (walls of level 1 in grey).
+
+## Files that other software wrote
+
+The ones in `written/` were put together record by record from the drawings above, to see what the program does with them.
+FloorPlan Plus 2.0 opened them all, on a screen of 640 by 480: the `.png` is its window and the `.dxf` its export.
+Sizes are in inches.
+
+| Name | What is in it |
+|---|---|
+| made | One of each thing that a writer can say, with settings that are empty but for the levels, the grid (12) and the greatest size (3900): lines, curves as short lines, four hatches, areas with a red, with no and with a grey filled outline, three dashed lines, a wave of 301 points in pieces of at most 64, texts, and three copies of a symbol, as it is, turned 90 degrees, and mirrored and 1.5 times as big |
+| made-saved, changed-saved | `made` and `changed` after FloorPlan Plus saved them |
+| changed | `everything` without its text. The walls, door and window were moved by 24,12. New are a red line (-60,-60)-(400,-60) and the text `CHANGED` |
+| white | A line (0,0)-(100,50) and the text `WHITE ON BLACK`. Both were white on black paper |
+| doors-right, doors-up, doors-left | Four walls each, 240 long and 6 thick, that go that way. Each has the 32" door at 100 from the start of its wall, the four ways round that there are. The walls to the left have their thickness on the right and also a window, 60 wide at 20 |
+| doors-thick | Walls 12 and 4 thick, with doors and windows that are and aren't squeezed into the wall |
+| stairs, spirals | Eight straight and eleven spiral stairs. Each has one byte that isn't as usual: colour, line style, direction, railing, number of steps. The last two spirals go from 1 to 5 and from 5 to 1 radians |
+| dimension-looks | Ten dimensions 120 long. From below: as usual, red, dashed, hollow arrows, open arrows, slanted, bold, underlined, 24 high, and one with another last byte |
+| lengths, lengths-short | Dimensions of 6, 3.5, 14.0625, 30, 11.99, 49.25, 100.3, 120.96875, 0.5, 150.03, 71.98 and 1, and short ones in all directions, with the text outside |
+| dimension-angles | Seven dimensions 100 long, at 0.5, 1.57, 2.2, 3.14, 4, 4.71 and 5.5 radians |
+
+A shape with 80 points or more crashes the program when it opens the file. So does a fill or a colour that isn't in its lists.
