@@ -43,6 +43,7 @@ Positions are x,y in mm, y up. Everything is on the layer `default`, in the usua
 | TEXTANG | TEXT at 30 degrees |
 | TEXTSLAN | TEXT slanted to the left, by typing 15 |
 | TEXTRED | TEXT in red |
+| LETTERS | Six texts from 20,320 down, with every letter on the keyboard, 10 wide and 10 high. It has no picture of the screen |
 | TEXTLINE | TEXT and "shut at 7 pm" below it, two texts |
 | HATCH | Lines at 45 degrees and 4 apart in the outline 100,100 200,110 210,160 110,170. The outline isn't drawn |
 | HATCHANG | HATCH at 60 degrees |
@@ -131,3 +132,11 @@ macro store words and their display strokes. DXF stores the strokes.
 The label anchors in the BDF are SIDE (80.46793, 204.88734), PLATE
 (297.46619, 204.88734), and RAIL (126.08318, 107.14038). Those positions came
 from mouse picks.
+
+## Written by oldcad
+
+The drawings in `written/` are from oldcad. bCAD opened each one and saved it again, as `-kept`, which turns it around as always.
+
+- `KINDS`: SolveSpace's `everything-flat.slvs`.
+- `SIGN`: the sign for harness repairs from AutoSketch, with thick lines and letters.
+- `ADDED`: PLATE with a text with both signs, a filled area with a notch, and a dashed line.

@@ -64,6 +64,7 @@ SAMPLES = {
     "arcade": "arcade-atari",
     "autosketch": "autosketch",
     "autosketch2": "autosketch-acorn",
+    "bcad": "bcad",
     "caddraw": "cad-draw",
     "cadgem": "cad-gem-c64",
     "cadintosh": "cadintosh-classic",

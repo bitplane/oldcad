@@ -276,7 +276,7 @@ class _Writer:
             if not facing:
                 continue
             plane = triangles.Plane(corners, facing)
-            if len(corners) == 3 or len(corners) == 4 and triangles._is_convex([plane.down(c) for c in corners]):
+            if len(corners) == 3 or len(corners) == 4 and triangles.is_convex([plane.down(c) for c in corners]):
                 found.append((corners[::-1], look))
             else:
                 found += [(list(three)[::-1], look) for three in triangles.face(corners, facing)]

@@ -19,7 +19,7 @@ WORKPLANE = 10000
 LENGTH, FROM_LINE, ALONG, DIAMETER, ANGLE, COMMENT = 30, 32, 34, 90, 120, 1000
 # The looks that everything has without a style of its own.
 WHITE, BROWN, GREEN, PINK = (255, 255, 255), (128, 76, 0), (26, 179, 26), (255, 26, 255)
-EDGES = Pen(colour=Colour(rgb=(204, 204, 204)), width=1 / DOTS, on_paper=True)
+EDGES = Pen(colour=Colour(rgb=(204, 204, 204)))
 WIDTH, LETTERS = 1.5, 11.5  # in dots
 ACROSS = 0.75  # how far it is from a letter to the next one, for each unit of its height
 DERIVED = 0x80000000  # in the handle of what a group makes
@@ -82,13 +82,13 @@ class _Converter:
         if not style:
             building = entity.flag("construction")
             colour = GREEN if building else WHITE if group == self.last else BROWN
-            return Pen(colour=Colour(rgb=colour), width=WIDTH / DOTS, on_paper=True)
+            return Pen(WIDTH, colour=Colour(rgb=colour))
         return self.styled(style)
 
     def styled(self, style):
         width, real = style.number("width"), style.flag("widthAs")
         colour = surface.colour_of(int(style.values.get("color") or "0", 16))
-        return Pen(colour=colour, width=width if real else width / DOTS, on_paper=not real)
+        return Pen(colour=colour, width=width) if real else Pen(width, colour=colour)
 
     def shown(self, entity):
         style = self.document.styles.get(int(entity.values.get("style") or "0", 16))
@@ -177,7 +177,7 @@ class _Converter:
         kind, entities = constraint.type, self.document.entities
         offset = constraint.vector("disp.offset")
         style = self.document.styles.get(int(constraint.values.get("disp.style") or "0", 16))
-        pen = self.styled(style) if style else Pen(colour=Colour(rgb=PINK), width=1 / DOTS, on_paper=True)
+        pen = self.styled(style) if style else Pen(colour=Colour(rgb=PINK))
         item = Object(constraint.handle, "comment", constraint.link("group"), source=constraint)
         item.visible = not style or style.flag("visible")
         if kind == COMMENT:

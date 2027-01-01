@@ -47,6 +47,7 @@ LIMITS = Limits(
     shapes=(Arc, Area, Bezier, Line, Lines, Marker, Mesh, Outline, Text),
     paper=PAPER,
     fills=(Fill(),),
+    weights=(1, WIDTH, 2, 3, 4, 5, 6, 8, 10),
     layers=MOST_GROUPS,
     first_layer=1,
     layer_name=MOST_LETTERS,
@@ -281,10 +282,9 @@ class _Writer:
     def style(self, pen, layer, fill=None, parts=()):
         """The number of a style that looks like a pen, and fills what it closes if there's a fill."""
         rgb = _whole(self.new.rgb(pen.colour, layer) or WHITE)
-        if pen.width and not pen.on_paper:
-            width, real = pen.width, True
-        else:
-            width, real = pen.width * DOTS or WIDTH, False
+        real = bool(pen.width) and not pen.on_paper
+        usual = WIDTH if pen.weight == 1 else pen.weight
+        width = pen.width if real else pen.width * DOTS or usual
         if not fill:
             if (rgb, real) == (WHITE, False) and math.isclose(width, WIDTH):
                 return 0

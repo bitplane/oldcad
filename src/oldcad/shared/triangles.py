@@ -65,7 +65,7 @@ class Plane:
 def area(boundaries):
     """Triangles for a flat area with holes, or None if it needs too many. They go round anticlockwise."""
     boundaries = [points for points in boundaries if len(points) > 2]
-    if len(boundaries) == 1 and _is_convex(boundaries[0]):
+    if len(boundaries) == 1 and is_convex(boundaries[0]):
         found = [boundaries[0]]
     else:
         found = pieces(boundaries)
@@ -80,7 +80,7 @@ def _size(a, b, c):
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
-def _is_convex(points):
+def is_convex(points):
     """Whether it always bends the same way, and only goes round once."""
     ways = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, [*points[1:], points[0]], strict=True) if a != b]
     turns = [

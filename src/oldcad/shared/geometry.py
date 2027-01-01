@@ -33,7 +33,7 @@ def disc(centre, radius, tolerance):
     return flatten_ellipse(centre, (radius, radius), 0, 0, math.tau, tolerance)
 
 
-def _circle(a, b, c):
+def circle_through(a, b, c):
     """The middle of the circle through three points, or None if they're in a line."""
     bx, by, cx, cy = b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]
     cross = 2 * (bx * cy - by * cx)
@@ -48,7 +48,7 @@ class _Way:
 
     def __init__(self, a, b, third):
         self.a, self.b = a, b
-        self.centre = _circle(a, b, third) if third else None
+        self.centre = circle_through(a, b, third) if third else None
         self.turn, self.length = 0, math.dist(a, b)
         if self.centre:
             self.radius = math.dist(self.centre, a)

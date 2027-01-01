@@ -426,7 +426,7 @@ class _Writer:
             facing = triangles.normal(corners) if len(corners) > 2 else None
             if not facing:
                 continue
-            if len(face) == 3 or triangles._is_convex([triangles.Plane(corners, facing).down(c) for c in corners]):
+            if len(face) == 3 or triangles.is_convex([triangles.Plane(corners, facing).down(c) for c in corners]):
                 faces.append(list(face))
                 continue
             for three in triangles.face(corners, facing):

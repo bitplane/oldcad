@@ -11,6 +11,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | glTF | `gltf` | `.glb`, `.gltf` | no | yes |
 | SVG | `svg` | `.svg` | no | yes |
 
+- **bCAD 1.00, DOS.** Reads drawings and macros, but not the files from version 2 and later, which have the same extension. Dimensions are groups of lines and texts, as that's all there is in the file. Colours become the nearest of its 14, widths are thin or thick, other curves become short lines, and it has no letters with accents.
 - **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more.
 
 ## Windows
@@ -19,6 +20,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 |---|---|---|---|---|
 | [3D Home Architect 1.1, Windows 3.1](3d-home-architect.md) | `homearchitect` | `.pl1`, and `.pl0` to `.pl4` for the other floors | yes | yes |
 | [3D Landscape 1.0, Windows 3.1](landscape-3d-btw.md) | `landscape` | `.lnd` | yes | yes |
+| [bCAD 1.00, DOS](bcad.md) | `bcad` | `.bdf`, `.mcr` | yes | yes |
 | [Sierra LandDesigner 3D 7.0, Windows 95](sierra-landdesigner.md) | `landdesigner` | `.3dl` | yes | yes |
 | [SolveSpace 2.0, Windows](solvespace-2.md) | `solvespace` | `.slvs` | yes | yes |
 | [AllyCAD 3](allycad.md) | `allycad` | `.drg` | yes | `.drg` |

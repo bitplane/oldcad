@@ -85,7 +85,7 @@ def test_shapes():
     assert circle.centre[:2] == (5, 6) and circle.radius == 7 and circle.end - circle.start == near(math.tau)
     assert arc.radius == 10 and (arc.start, arc.end) == (near(0), near(math.pi))
     assert shapes(new, Bezier)[0].points == curve.points and shapes(new, Marker)[0].points == [(3, 4)]
-    assert circle.pen.colour == RED and circle.pen.width == near(0.5) and circle.pen.on_paper
+    assert circle.pen.colour == RED and circle.pen.weight == near(2.5)
     assert not notes
 
 

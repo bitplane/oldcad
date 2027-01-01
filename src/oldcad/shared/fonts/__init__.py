@@ -23,6 +23,7 @@ PLACES = {
             "RiscCAD",
             "RiscCAD with a plain zero",
         ),
+        "oldcad.formats.bcad.letters": ("bCAD",),
         "oldcad.formats.desi.letters": ("DESI-III",),
         "oldcad.shared.fonts.mcad": ("mCAD",),
         "oldcad.formats.homebuilders.letters": ("Topaz 8",),
