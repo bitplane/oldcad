@@ -50,6 +50,11 @@ PLACES = {
         ),
         "oldcad.formats.pcdraftcad.letters": ("PC-Draft-CAD SIMPLEX",),
         "oldcad.formats.protocad.letters": ("ProtoCAD 3D",),
+        "oldcad.formats.tsquare.letters": (
+            "T-Square 1",
+            "T-Square 2",
+            "T-Square 3",
+        ),
         "oldcad.formats.turbodraw.letters": (
             "TurboDraw regular",
             "TurboDraw small",

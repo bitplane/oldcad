@@ -110,6 +110,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Professional Power CADD 6.5](power-cadd.md) | `powercadd` | `.dwg`, `.prt`, `.sym` | yes | `.dwg` |
 | [ProtoCAD 3D 2.0](protocad-3d.md) | `protocad` | `.pcf` | yes | yes |
 | [Rad CAD 1.01](rad-cad.md) | `radcad` | `.cad` | yes | yes |
+| [T-Square 2.3](t-square.md) | `tsquare` | `.drw`, `.seg` | yes | `.drw` |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
 
 - **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
@@ -122,6 +123,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Professional Power CADD 6.5.** Reads it, but not AutoCAD's `.dwg`. Writes `.dwg`, and changes to a `.sym`.
 - **ProtoCAD 3D 2.0.** Reads it, but not the surface of a patch that doesn't have four edges. Writes it with areas as outlines and no letters beyond ASCII.
 - **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with the edges of areas.
+- **T-Square 2.3.** Reads it with its symbols if their files are beside it, or in `SEGMENTS` next to its folder. Writes `.drw`, and changes to a `.seg`. The program only opens drawings with a number for a name that are in its list, so save an empty one there and put the file in its place. Straight dimensions become its own, with its own sizes of arrow. It has 8 colours and no letters beyond ASCII, filled areas are close lines, and symbols from other programs become loose shapes.
 - **TurboDraw (EZCAD 2.0).** Writes it. Choose the size of the sheet before you load one that isn't on A.
 
 ## Atari ST

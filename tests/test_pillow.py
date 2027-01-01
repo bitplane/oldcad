@@ -130,6 +130,7 @@ SAMPLES = {
     "technobox": "technobox-cad4-win",
     "thinking2d": "thinking2d",
     "tigercad": "tigercad",
+    "tsquare": "t-square",
     "turbocad": "turbocad-4",
     "turbodraw": "turbodraw",
     "versacadmac": "versacad-mac",

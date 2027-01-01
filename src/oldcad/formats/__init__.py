@@ -88,6 +88,7 @@ FORMATS = {
         Format("arcade", "ARCADE 1.2", "ARCADE layer, drawing or symbols", (".bid", ".zng", ".smd"), uses_others=True),
         Format("supercad", "SuperCAD", "SuperCAD drawing, layer or symbols", (".zng", ".bid", ".smd")),
         Format("mastercad", "Master CAD 1.00", "Master CAD 1.00 model", (".obj", ".prf")),
+        Format("tsquare", "T-Square 2.3", "T-Square drawing or symbol", (".drw", ".seg"), uses_others=True),
         Format("sunsetcad", "SunsetCAD 1.00", "SunsetCAD 1.00 drawing", (".ssd",)),
         Format("arcon", "ArCon+ 5", "ArCon+ 5 project", (".acp",)),
         Format("zpcad", "ZPCAD 1.00", "ZPCAD drawing", (".zng",)),
