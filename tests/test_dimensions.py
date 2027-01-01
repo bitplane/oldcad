@@ -361,3 +361,13 @@ def test_ends_that_a_line_only_names_are_arrows():
 
 def _is_along(part, measure):
     return isinstance(part, Line) and all(abs(y - measure.tips[0][1]) < 1e-6 for _, y in (p[:2] for p in part.points))
+
+
+@pytest.mark.parametrize("name", ["dxf", "felixcad"])
+def test_each_dimension_of_a_chain_gets_its_own_picture(name):
+    drawing = oldcad.read(DATA / "cycas" / "80-dim-styles")
+    chains = [item for item in drawing.objects if len(item.shapes) > 1 and isinstance(item.shapes[0], Dimension)]
+    again = oldcad.FORMATS[name].read(oldcad.FORMATS[name].write(drawing)[0])
+    made = [item for item in again.everything() if item.shapes and isinstance(item.shapes[0], Dimension)]
+    assert chains and len(made) >= sum(len(item.shapes) for item in chains)
+    assert all(len(item.shapes) == 1 and item.drawn for item in made)

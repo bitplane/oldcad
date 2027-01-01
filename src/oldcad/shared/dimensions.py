@@ -5,7 +5,7 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad.model.drawing import UNITS
+from oldcad.model.drawing import UNITS, Object, Place
 from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Lines, Pen, Reference, Text
 from oldcad.shared import curves, facing, parts
 
@@ -386,6 +386,92 @@ class _Remade:
         real = self.real(layer, view, scale)
         sizes = {name: getattr(shape, name) * real for name in ("height", "width", "length")}
         return replace(shape, on_paper=False, **sizes)
+
+
+@dataclass
+class Measured(Reference):
+    """A dimension, and the symbol that's its picture."""
+
+    dimension: Dimension | None = None
+
+
+def with_symbols(original, height, same=()):
+    """The same drawing, with the picture of each dimension as a symbol, for programs that save both.
+
+    `height` is how tall the text is on paper if a dimension doesn't say. What's in `same` stays as it is.
+    """
+    several = {item.id for item in original.everything() if _is_chain(item)}
+    if several:
+        rest = {item.id for item in original.everything() if not several & {one.id for one in _tree(item)}}
+        original = remade(original, rest | set(same), lambda item: item if measure_of(item.shapes[0]) else None)
+    number = max((item.id for item in original.everything()), default=0)
+    pictures = {}
+    size = height * _millimetre(original)
+    own = {symbol.id: symbol for symbol in original.symbols if symbol.name.upper().startswith("*D")}
+
+    def change(item, on=None, scale=None):
+        nonlocal number
+        on = on if item.layer is None else item.layer
+        scale = scale or item.scale
+        children = [change(child, on, scale) for child in item.children]
+        if any(new is not old for new, old in zip(children, item.children, strict=True)):
+            item = replace(item, children=children)
+        if len(item.shapes) != 1 or not isinstance(shape := item.shapes[0], Dimension):
+            return item
+        measure = measure_of(shape)
+        if measure is None or item.drawn is not None and not item.drawn:
+            return item
+        text = shape.text
+        if item.drawn and not text:
+            text = _wording(_inside(item.drawn, own), measure)
+        drawn = item.drawn or picture(measure, text, size, shape.pen)
+        target = own.get(drawn[0].target) if len(drawn) == 1 and isinstance(drawn[0], Reference) else None
+        if target and drawn[0].place == Place():
+            # It has a symbol already.
+            pictures[target.id] = replace(target, word="dimension")
+            symbol = target.id
+        else:
+            number += 1
+            layer = original.layers.get(on if shape.layer is None else shape.layer)
+            scale = scale or layer and layer.scale
+            pictures[number] = Object(number, "dimension", shapes=drawn, scale=scale)
+            symbol = number
+        shape = replace(
+            shape,
+            text=text,
+            style={"measure": measure, "height": getattr(shape.text_style, "height", 0)},
+            points=[*measure.points.values()],
+        )
+        found = Measured("*D", Place(), symbol, shape.pen.colour, layer=shape.layer, dimension=shape)
+        return replace(item, shapes=[found], drawn=None)
+
+    objects = [item if item.id in same else change(item) for item in original.objects]
+    symbols = [item if item.id in same else change(item) for item in original.symbols]
+    symbols = [item for item in symbols if item.id not in pictures]
+    return replace(original, objects=objects, symbols=[*symbols, *pictures.values()], notes=list(original.notes))
+
+
+def _is_chain(item):
+    """Whether an object is several dimensions, which each need a picture of their own."""
+    return len(item.shapes) > 1 and all(isinstance(shape, Dimension) for shape in item.shapes)
+
+
+def _tree(item):
+    """An object and everything in it."""
+    return [item, *(found for child in item.children for found in _tree(child))]
+
+
+def _inside(shapes, symbols):
+    """The shapes of a dimension's picture, which can be in a symbol."""
+    if shapes and len(shapes) == 1 and isinstance(shapes[0], Reference) and shapes[0].target in symbols:
+        return [shape for item in symbols[shapes[0].target].children for shape in item.shapes]
+    return shapes
+
+
+def _wording(shapes, measure):
+    """What the picture of a dimension says, if it isn't only what it measures."""
+    text = wording(shapes)
+    return "" if text == written(measure) else text
 
 
 def _millimetre(original):

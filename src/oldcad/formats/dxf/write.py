@@ -3,7 +3,7 @@
 import itertools
 import math
 import re
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from decimal import Decimal
 
 from oldcad.errors import FormatError
@@ -20,7 +20,6 @@ from oldcad.model.shapes import (
     BSpline,
     Colour,
     Conic,
-    Dimension,
     Ellipse,
     Fill,
     Hatch,
@@ -121,78 +120,9 @@ def write(original, version=None):
     if version == "r12" and unit:
         # The file can't say, and most programs take the numbers to be one of these.
         unit = "mm" if unit in ("mm", "cm", "m", "km") else "in"
-    measured = _with_measures(original)
+    measured = dimensions.with_symbols(original, TEXT_HEIGHT)
     new = simplify(measured, _limits(version, unit))
     return _Writer(new, original, version).run(), new.notes
-
-
-@dataclass
-class Measured(Reference):
-    """A dimension, and the symbol that's its picture."""
-
-    dimension: Dimension | None = None
-
-
-def _with_measures(original):
-    """The same drawing, with the picture of each dimension that DXF also has as a symbol."""
-    number = max((item.id for item in original.everything()), default=0)
-    pictures = {}
-    size = TEXT_HEIGHT * millimetre(original)
-    own = {symbol.id: symbol for symbol in original.symbols if symbol.name.upper().startswith("*D")}
-
-    def change(item, on=None, scale=None):
-        nonlocal number
-        on = on if item.layer is None else item.layer
-        scale = scale or item.scale
-        children = [change(child, on, scale) for child in item.children]
-        if any(new is not old for new, old in zip(children, item.children, strict=True)):
-            item = replace(item, children=children)
-        if len(item.shapes) != 1 or not isinstance(shape := item.shapes[0], Dimension):
-            return item
-        measure = dimensions.measure_of(shape)
-        if measure is None or item.drawn is not None and not item.drawn:
-            return item
-        text = shape.text
-        if item.drawn and not text:
-            text = _wording(_inside(item.drawn, own), measure)
-        drawn = item.drawn or dimensions.picture(measure, text, size, shape.pen)
-        target = own.get(drawn[0].target) if len(drawn) == 1 and isinstance(drawn[0], Reference) else None
-        if target and drawn[0].place == Place():
-            # It has a symbol already.
-            pictures[target.id] = replace(target, word="dimension")
-            symbol = target.id
-        else:
-            number += 1
-            layer = original.layers.get(on if shape.layer is None else shape.layer)
-            scale = scale or layer and layer.scale
-            pictures[number] = drawing.Object(number, "dimension", shapes=drawn, scale=scale)
-            symbol = number
-        shape = replace(
-            shape,
-            text=text,
-            style={"measure": measure, "height": getattr(shape.text_style, "height", 0)},
-            points=[*measure.points.values()],
-        )
-        found = Measured("*D", Place(), symbol, shape.pen.colour, layer=shape.layer, dimension=shape)
-        return replace(item, shapes=[found], drawn=None)
-
-    objects = [change(item) for item in original.objects]
-    symbols = [change(item) for item in original.symbols]
-    symbols = [item for item in symbols if item.id not in pictures]
-    return replace(original, objects=objects, symbols=[*symbols, *pictures.values()], notes=list(original.notes))
-
-
-def _inside(shapes, symbols):
-    """The shapes of a dimension's picture, which can be in a symbol."""
-    if shapes and len(shapes) == 1 and isinstance(shapes[0], Reference) and shapes[0].target in symbols:
-        return [shape for item in symbols[shapes[0].target].children for shape in item.shapes]
-    return shapes
-
-
-def _wording(shapes, measure):
-    """What the picture of a dimension says, if it isn't only what it measures."""
-    text = dimensions.wording(shapes)
-    return "" if text == dimensions.written(measure) else text
 
 
 def _number(value):
@@ -405,7 +335,7 @@ class _Writer:
             Hatch: self.hatch,
             Line: self.line,
             Marker: self.marker,
-            Measured: self.dimension,
+            dimensions.Measured: self.dimension,
             Mesh: self.mesh,
             Outline: self.outline,
             Picture: self.picture,
