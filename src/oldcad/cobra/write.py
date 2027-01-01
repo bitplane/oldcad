@@ -22,6 +22,7 @@ from oldcad.solids import Mesh
 
 MOST = 99  # points, edges or faces
 MOST_CORNERS = 28  # of a face
+LEAST = 9, 9, 9, 4  # that it makes room for. It stops with an error if that's 0
 WEIGHTS, ROOM = (18, 38, 24), 5600  # what points, edges and faces take up, apart from the corners, and what there is
 ROUGH = 300, 100, 30, 15  # times smaller than a drawing that the errors of its curves can be
 SPECK = 1e-12  # times the size of a drawing, for what's only left over from sums
@@ -100,12 +101,13 @@ def _room(counts):
 
 
 def _fits(found):
-    return max(found.counts[:3]) <= MOST and found.counts[3] <= MOST_CORNERS and _room(found.counts) <= ROOM
+    most = _maxima(found, LEAST)
+    return max(most[:3]) <= MOST and most[3] <= MOST_CORNERS and _room(most) <= ROOM
 
 
 def _maxima(found, usual):
     """The most of each that there can be, which is what there is if the usual ones don't all fit."""
-    counts = found.counts
+    counts = tuple(map(max, found.counts, LEAST))
     both = tuple(map(max, counts, usual))
     return both if _room(both) <= ROOM else counts
 

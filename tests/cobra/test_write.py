@@ -36,6 +36,7 @@ def used(found):
 def test_everything_fits(make):
     """The program doesn't let anybody ask for more than this."""
     found, _ = written(make())
+    assert min(found.maxima) >= 4  # or the program stops with an error
     assert max(found.maxima[:3]) <= 99 and used(found) <= ROOM and found.edges
     assert len({point.name for point in found.points}) == len(found.points)
     picture, _ = raster.draw(cobra.read(found.to_bytes()), (200, 200))
