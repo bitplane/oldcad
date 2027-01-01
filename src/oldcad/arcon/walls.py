@@ -7,7 +7,7 @@ import math
 from collections import Counter
 from itertools import pairwise
 
-from oldcad.arcon.planes import Solid, area, cut, height, is_inside, less, level, side, unit
+from oldcad.arcon.planes import Solid, area, cut, height, less, level, side, unit
 
 MOST_SIDES = 100000  # of all the walls on a storey, to look for rooms
 NEAR = 1  # centimetre between two corners that are the same one
@@ -91,7 +91,6 @@ def body(wall, parts, low, high, roofs):
     for roof in roofs:
         cut_blocks = []
         for outline, bottom, top in blocks:
-            middle = tuple(sum(values) / len(outline) for values in zip(*outline, strict=True))
             found = False
             for face, slope in roof:
                 part = _shared(outline, face)
@@ -106,7 +105,7 @@ def body(wall, parts, low, high, roofs):
                 whole = cut(part, less(slope, top))
                 if whole:
                     cut_blocks.append((whole, bottom, top))
-            if not found or not any(is_inside(middle, face) for face, _ in roof) and not found:
+            if not found:
                 cut_blocks.append((outline, bottom, top))
         blocks = cut_blocks
     solid = Solid()

@@ -207,10 +207,9 @@ class _Converter:
         return found
 
     def gaps(self, building):
-        """The holes in each wall, with the walls by their own numbers in memory."""
+        """The holes in each wall, by the id of the wall."""
         found, every = {}, [*building.found[raw.OPENINGS], *building.found[raw.WALL_CUTOUTS]]
-        scale = [(floor, [(wall, _scaled(wall)) for wall in floor.storey.walls]) for floor in self.mine.values()]
-        lengths = {id(floor): pairs for floor, pairs in scale}
+        lengths = {id(floor): [(wall, _scaled(wall)) for wall in floor.storey.walls] for floor in self.mine.values()}
         for hole in every:
             floor = self.floor(hole.storey)
             x, y = (value * 100 for value in hole.position)
@@ -586,7 +585,7 @@ class _Converter:
         floor = self.floor(record.byte(27))
         start, end = (tuple(value * 100 for value in point) for point in record.points(5, 2))
         x, y = unit(start, end)
-        points = [point for wall in floor.storey.walls for pair in (wall.start, wall.end) for point in [pair]]
+        points = [point for wall in floor.storey.walls for point in (wall.start, wall.end)]
         reach = [(a * 100 - start[0]) * x + (b * 100 - start[1]) * y for a, b in points]
         places = [0, math.dist(start, end), *reach]
         ends = [tuple(a + b * place for a, b in zip(start, (x, y), strict=True)) for place in _past(places)]
