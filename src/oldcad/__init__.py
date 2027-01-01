@@ -21,6 +21,7 @@ from oldcad import (
     dxf,
     easycad,
     easymodel,
+    epanet,
     fastcad,
     felixcad,
     firstcadd,
@@ -127,6 +128,7 @@ FORMATS = (
     arcon,
     zpcad,
     easymodel,
+    epanet,
     tcady,
     dxf,
 )
