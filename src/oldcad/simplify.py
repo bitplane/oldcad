@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad import shapes as kinds
-from oldcad.facing import has_depth, way_to_face
+from oldcad.facing import has_depth, is_deep, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
@@ -413,6 +413,9 @@ class _Simplifier:
 
     def best(self, item):
         """What an object is if the format has that, or what the program drew for it."""
+        if item.worked_out and item.drawn and not self.depth and any(map(is_deep, item.shapes)):
+            self.note("Only the plan was kept of things that have a height")
+            return item.drawn
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
         for shape in item.shapes:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known and not self.built_in(shape)

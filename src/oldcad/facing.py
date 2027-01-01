@@ -19,11 +19,12 @@ def three_quarter():
 
 def has_depth(found):
     """Whether something that's seen isn't flat on the paper."""
-    if isinstance(found.shape, SOLIDS):
-        return True
-    if found.place and not found.place.flat:
-        return True
-    return any(len(point) == 3 and point[2] for point in _corners(found.shape))
+    return is_deep(found.shape) or bool(found.place and not found.place.flat)
+
+
+def is_deep(shape):
+    """Whether a shape is solid, or has a point that's off the paper."""
+    return isinstance(shape, SOLIDS) or any(len(point) == 3 and point[2] for point in _corners(shape))
 
 
 def _corners(shape):
