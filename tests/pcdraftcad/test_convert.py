@@ -194,7 +194,7 @@ def test_text_form_without_its_points():
 
 def test_libraries_are_laid_out():
     drawing = oldcad.read(DATA / "smithy.lib")
-    names = "forge bellows anvil barrel bench bars hammer shoe floor".split()
+    names = ["forge", "bellows", "anvil", "barrel", "bench", "bars", "hammer", "shoe", "floor"]
     assert [item.name for item in drawing.objects] == names
     corners = [item.shapes[0].place.origin[:2] for item in drawing.objects]
     assert all(math.dist(a, b) > 20 for a, b in itertools.combinations(corners, 2))

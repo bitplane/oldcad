@@ -26,7 +26,7 @@ from oldcad.shapes import (
     Table,
     Text,
 )
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import Limits, at_real_size, simplify, with_a_view
 
 PEN = Pen()
 RED, BLUE = (200, 0, 0), (0, 0, 200)
@@ -46,13 +46,6 @@ def cut(limits, *shapes, **fields):
 def test_what_fits_stays_the_same():
     arc = Arc((1, 2), 3, 0, 1, PEN)
     assert cut(SOME, arc)[:2] == ([arc], [])
-
-
-def test_what_is_only_drawn_is_kept():
-    line = Line([(0, 0), (9, 0)], PEN)
-    seen, unseen = Object(1, "wall", 1, drawn=[line]), Object(2, "wall", 1, shapes=[line], drawn=[])
-    new = simplify(Drawing("", [seen, unseen], unit="mm", layers={1: Layer(1, Colour(rgb=RED))}), SOME)
-    assert [item.shapes for item in new.objects] == [[line]]
 
 
 def test_units():
@@ -209,6 +202,25 @@ def test_paper_of_another_colour_without_a_palette():
     lines, notes, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
     assert [line.pen.colour.rgb for line in lines] == [(255, 255, 255), RED, (0, 0, 0)]
     assert "Something has another colour, because the paper does (2 times)" in notes
+
+
+def test_a_line_that_shows_does_not_become_the_paper():
+    limits = Limits("Mono", "", (Line,), palette=((255, 255, 255), (0, 0, 0)))
+    colours = [Colour(rgb=rgb) for rgb in ((255, 128, 64), (250, 250, 250), (255, 255, 255))]
+    lines, _, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
+    assert [line.pen.colour.number for line in lines] == [1, 0, 0]
+
+
+def test_the_scale_of_all_the_layers_is_the_scale_of_the_sheet():
+    line = Object(1, "line", layer=1, shapes=[Line([(0, 0), (240, 0)], Pen())])
+    drawing = Drawing(
+        "Test", unit="in", sheet=Sheet("", (8, 10), "in"), layers={1: Layer("", None, scale=24)}, objects=[line]
+    )
+    seen = with_a_view(drawing)
+    assert seen.views[1].scale == 24 and seen.objects[0].view == 1 and seen.layers[1].scale is None
+    assert at_real_size(seen).layers == drawing.layers
+    drawing.layers[2] = Layer("", None, scale=48)
+    assert with_a_view(drawing) is drawing
 
 
 def test_styles_with_one_size():

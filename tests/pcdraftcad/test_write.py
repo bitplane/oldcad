@@ -1,5 +1,6 @@
 """Drawings saved for PC-Draft-CAD. The program opened files like these, showed them right and saved them again."""
 
+import itertools
 import math
 import struct
 from pathlib import Path
@@ -140,7 +141,7 @@ def test_long_lines_are_cut_up():
     points = [(number, number % 2) for number in range(200)]
     found = elements(Line(points, Pen()))
     assert max(len(part.path) for part in found) == raw.MOST_POINTS
-    assert all(a.path[-1] == (b.path or b.points)[0] for a, b in zip(found, found[1:], strict=False))
+    assert all(a.path[-1] == (b.path or b.points)[0] for a, b in itertools.pairwise(found))
 
 
 def test_a_shallow_arc_becomes_lines():

@@ -15,6 +15,7 @@ from oldcad.facing import has_depth, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
+FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `_apart`
 PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
@@ -77,6 +78,22 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     a place that turns it to be looked at, if that isn't the usual way.
     """
     return _Simplifier(original, limits, tolerance, set(same), facing).run()
+
+
+def with_a_view(original):
+    """A drawing on a sheet whose layers have the scale, with a view of that scale in the place of it.
+
+    That's the same drawing, for programs that have one scale for the whole sheet.
+    """
+    scales = {layer.scale or 1 for layer in original.layers.values()}
+    if not original.sheet or original.views or len(scales) != 1 or scales == {1}:
+        return original
+    if any(item.layer is None for item in original.objects):
+        return original
+    (scale,) = scales
+    layers = {key: replace(layer, scale=None) for key, layer in original.layers.items()}
+    objects = [replace(item, view=1) for item in original.objects]
+    return replace(original, views={1: drawing.View(scale=scale)}, layers=layers, objects=objects)
 
 
 def at_real_size(original):
@@ -276,6 +293,14 @@ class _Simplifier:
             self.note("A colour became the nearest one there is")
         return kinds.Colour(number, self.limits.palette[number])
 
+    def line_colour(self, colour):
+        """The nearest colour that there is, unless that hides a line that could be seen."""
+        near, rgb = self.colour(colour), self.old.rgb(colour)
+        paper = self.limits.paper or self.old.paper
+        if self.limits.palette and near.rgb == paper and rgb and _apart(rgb, self.old.paper) > FAINT:
+            return self.clearest()
+        return near
+
     def clearest(self):
         """The colour that shows up best on the paper."""
         palette = self.limits.palette or ((0, 0, 0), (255, 255, 255))
@@ -398,7 +423,7 @@ class _Simplifier:
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
                 self.note("Hatching became lines")
                 return item.drawn
-        return item.shapes if item.shapes and item.picture else item.picture
+        return item.shapes or item.picture if item.picture else []
 
     def only_named(self, fill):
         """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""
@@ -788,7 +813,7 @@ class _Simplifier:
         width = pen.width if limits.wide_pens and pen.on_paper else 0
         if limits.in_dots:
             dots = self.dots(pen, dashes) if any(dashes) else ()
-            colour = pen.colour if pen.colour.by else self.colour(pen.colour)
+            colour = pen.colour if pen.colour.by else self.line_colour(pen.colour)
             kept = pen.name if limits.keeps and limits.keeps(pen) else ""
             if pen.name and not kept:
                 self.note(f"The line style {pen.name} isn't in the file")
@@ -797,7 +822,7 @@ class _Simplifier:
             )
         if pen.dots and not pen.dashes and pen.dots in limits.dotted:
             colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
-            colour = self.colour(colour) if limits.own_colours and not colour.by else colour
+            colour = self.line_colour(colour) if limits.own_colours and not colour.by else colour
             return kinds.Pen(near, pen.dots, width, on_paper=bool(width), inside=pen.inside, colour=colour)
         free = any(dashes) and len(dashes) <= limits.dashes
         real = free and limits.real_dashes and pen.dashes and not pen.on_paper
@@ -819,7 +844,7 @@ class _Simplifier:
             self.note(f"The line style {pen.name} isn't in the file")
         colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
         if limits.own_colours and not colour.by:
-            colour = self.colour(colour)
+            colour = self.line_colour(colour)
         return kinds.Pen(
             near,
             inside=pen.inside,

@@ -13,7 +13,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
 | FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
-| FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
+| EasyCAD 4.50, Windows | `.ecw` | yes, and files of version 4.07 | yes, and it opens in 4.50 |
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
@@ -25,6 +25,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
 | PC-Draft-CAD 3.06g, DOS | `.dwg`, `.lib`, `.cav` | yes, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines | `.dwg` |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
+| SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
@@ -40,6 +41,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
+| Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 
