@@ -117,14 +117,11 @@ def written(original, writer, convert):
         )
     standing = original.up == "y" and not laid_out and any(map(has_depth, flat.walk()))
     new = simplify(flat, writer.limits, same=kept, facing=STANDING if standing else None)
-    if any(hole.opens in OTHERS for trade, *_ in trades.values() for hole in _holes(trade)):
+    walls = [found[0] for found in trades.values() if isinstance(found, tuple)]
+    if any(hole.opens in OTHERS for wall in walls for hole in wall.openings):
         new.note("building-changed: Sliding, folding and garage doors are hinged ones")
     groups = {number: group.name for group in original.groups for number in group.members}
     return writer(new, source if kept else None, kept, scale, trades, groups).run(), new.notes
-
-
-def _holes(trade):
-    return trade.openings if isinstance(trade, Wall) else ()
 
 
 def _from_nothing(original):
