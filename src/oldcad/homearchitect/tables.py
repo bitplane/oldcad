@@ -51,6 +51,7 @@ LETTER = 0.556 * EM
 LINE = 1.5018  # from one line of a text to the next, in heights
 BASELINE = 1.2  # from the top of a text to the line that its letters stand on, in heights
 TALL = 2.2866  # a text with one line, in heights
+AREA_LINE, AREA_HEIGHT = 1.63, 0.757  # of how big a house is, below its label, in heights
 FONT = "Arial"
 
 LETTERS_ON_SIGNS = {1: "GFI", 2: "WP", 40: "SD", 46: "3", 47: "4", 48: "5", 56: "TV", 58: "T"}

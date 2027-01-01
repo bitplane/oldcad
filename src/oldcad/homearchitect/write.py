@@ -317,9 +317,9 @@ class _Writer:
 
     def opening(self, hole, angle, door):
         places = struct.pack("<2d", hole.along + hole.width / 2, hole.width)
-        top = struct.pack("<H", _whole((hole.sill + (hole.height or USUAL_DOOR)) * SIXTEENTHS))
+        top = struct.pack("<H", _whole(hole.sill + (hole.height or USUAL_DOOR)))
         if hole.kind == "window":
-            sill = struct.pack("<H", _whole(hole.sill * SIXTEENTHS))
+            sill = struct.pack("<H", _whole(hole.sill))
             more = (raw.I_SILL, sill), (raw.D_OUTSIDE, bytes.fromhex("040000ff00ff0000ffffff0000ff"))
             return _record(raw.WINDOW, (raw.ALONG, places), (raw.D_HEIGHT, top), *more)
         kind, right, far = door or (raw.DOORWAY, False, False)

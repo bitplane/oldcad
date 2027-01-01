@@ -103,6 +103,17 @@ def _corners(record, whole=True):
     return [(x - b * along + a * out, y + a * along + b * out) for along, out in first + last]
 
 
+def _readable(way):
+    """A direction or the opposite one, whichever words on it would go."""
+    turned = way[0] < -1e-4 or abs(way[0]) <= 1e-4 and way[1] < 0
+    return (-way[0], -way[1]) if turned else way
+
+
+def _beside(height):
+    """How far the middle of a number is from its line, when it isn't on it."""
+    return height / 2 + 2.5
+
+
 def _meet(one, way, other, across):
     """Where the lines through two places meet, that are at a right angle to two ways."""
     size = way[0] * across[1] - way[1] * across[0]
@@ -169,6 +180,8 @@ class _Converter:
             tables.TEXTS: not shown & raw.TEXTS,
             tables.HIDDEN: not too & raw.HIDDEN_WALLS,
             tables.BEAMS: not too & raw.BEAMS,
+            tables.FURNITURE: not too & raw.SOME_FURNITURE,
+            tables.ELECTRICAL: not too & raw.SOME_ELECTRICAL,
         }
         return {
             number: drawing.Layer(number, self.colour(number), name, visible=not hidden.get(number))
@@ -212,6 +225,8 @@ class _Converter:
             source=self.document,
         )
         new.symbols = list(self.symbols.values())
+        if self.document.settings[raw.SHOWN_TOO] & raw.ROOM_SIZES and any(item.kind == "room" for item in new.objects):
+            new.note("The sizes that the program writes in rooms aren't shown")
         if self.lost:
             new.note("Something with an impossible size or place isn't shown", count=self.lost)
         return new
@@ -408,7 +423,7 @@ class _Converter:
         outside = {0: thick, 1: -thick}.get(record.data[raw.D_OUTSIDE])
         if kind != raw.GARAGE and outside:
             lines.append([at(-half, outside), at(half, outside)])
-        item.shapes = [Lines(lines, pen), *shapes]
+        item.shapes = [Lines(lines, pen), *shapes, *self.size_of(record, run, at)]
 
     def folds(self, put, half, wide, leaf):
         """Both parts of a door that folds."""
@@ -450,7 +465,7 @@ class _Converter:
     def window(self, item, record, wall, *_):
         item.layer = tables.WINDOWS
         run, half, at = self.frame(record, wall)
-        item.shapes = self.glass(at, half, run.half)
+        item.shapes = self.glass(at, half, run.half) + self.size_of(record, run, at)
 
     def glass(self, at, half, thick):
         panes = [[at(-half, up * thick / 5), at(half, up * thick / 5)] for up in (1, -1)]
@@ -528,7 +543,13 @@ class _Converter:
         item.layer = tables.WALLS
         run, half, at = self.frame(record, wall)
         (shift,), side = _sane(*record.reals(raw.F_SHIFT, 1)), -1 if record.whole(raw.F_RIGHT) else 1
-        item.shapes = self.hearth_lines(record, half, lambda along, out: at(along, side * (out - run.half - shift)))
+
+        def put(along, out):
+            return at(along, side * (out - run.half - shift))
+
+        item.shapes = self.hearth_lines(record, half, put)
+        if self.looks[tables.AUTOMATIC].visible and not self.foundation:
+            item.shapes += self.hearth_sizes(record, half, put, run.way)
         if self.foundation:
             # What it stands on is wider, and goes from one face of the wall round to the other.
             points = item.shapes[0].points
@@ -545,6 +566,20 @@ class _Converter:
                         [run.at(ends[0], near), run.at(ends[0], far), run.at(ends[1], far), run.at(ends[1], near)]
                     )
             item.shapes = [Lines(lines, self.pen(True))]
+
+    def hearth_sizes(self, record, half, put, way):
+        """How wide a fireplace and its opening are, which the program shows with the dimensions that it makes."""
+        height, pen = self.document.number(raw.NUMBER_HEIGHT), self.pen()
+        pen, way, found = replace(pen, colour=self.looks[tables.AUTOMATIC].colour), _readable(way), []
+        beside = _beside(height) if self.document.settings[raw.DRAWN] & raw.BESIDE_LINE else 0
+        box, deep, back = (record.whole(raw.F_BOX + 2 * count) for count in range(3))
+        for side, out, tick in ((half, 10, 0), (box / 2, deep + back + 8, 3)):
+            x, y = put(0, out)
+            line = Run((x + beside * way[1], y - beside * way[0]), way, 0, 0)
+            lines, number = self.measured(line, -side, side, height, pen)
+            lines += [[line.at(end, -tick), line.at(end, tick)] for end in (-side, side) if tick]
+            found += [Lines(lines, pen), number]
+        return found
 
     def hearth(self, item, record, *_):
         """A fireplace that isn't in a wall."""
@@ -753,6 +788,11 @@ class _Converter:
             down = y - (tables.BASELINE + count * tables.LINE) * height
             if line.strip():
                 item.shapes.append(self.words(line, (x - wide / 2, down), height))
+        if room and (area := self.document.records[number - 2].real(raw.R_AREA)) < 0:
+            # The label of everything inside the walls says how much there is.
+            place = x, down - tables.AREA_LINE * height
+            words = f"{-_sane(area, most=1e12)[0] / 144:.0f} sq ft"
+            item.shapes.append(self.words(words, place, height * tables.AREA_HEIGHT, "centre"))
 
     def arrow_text(self, item, record, *more):
         self.text(item, record, *more)
@@ -787,24 +827,47 @@ class _Converter:
             item.shapes.append(
                 Dimension("linear", points, pen=pen, roles=("first", "second", "line", "line end"), style=height)
             )
-            words = labels.length_text(other - one)
-            middle, long = (one + other) / 2, width(words) * height * tables.EM
-            gap = long / 2 + 2
-            if other - one > 2 * gap:
-                lines += [[line.at(one), line.at(middle - gap)], [line.at(middle + gap), line.at(other)]]
-            else:
-                lines.append([line.at(one), line.at(other)])
-            angle = math.remainder(math.atan2(line.way[1], line.way[0]), math.pi)
-            angle += math.pi if angle <= -math.pi / 2 + 1e-4 else 0
-            (x, y), down = line.at(middle), height * tables.CAPITAL / 2
-            place = x + down * math.sin(angle), y - down * math.cos(angle)
-            item.drawn.append(self.words(words, place, height, "centre", angle))
-            lines += [[line.at(end - turn * 3, turn * 1.5), line.at(end)] for end, turn in ((one, -1), (other, 1))]
+            more, number = self.measured(line, one, other, height, pen)
+            lines += more
+            item.drawn.append(number)
         for along, out in marks:
             way = math.copysign(1, out)
             lines.append([line.at(along, out - 5 * way if abs(out) > 8 else 3 * way), line.at(along, -3 * way)])
         if lines:
             item.drawn.insert(0, Lines(lines, pen))
+
+    def measured(self, line, one, other, height, pen):
+        """The lines between two places along a line, with arrowheads, and how far apart they are."""
+        words = labels.length_text(other - one)
+        middle, gap = (one + other) / 2, width(words) * height * tables.EM / 2 + 2
+        beside = self.document.settings[raw.DRAWN] & raw.BESIDE_LINE
+        if other - one > 2 * gap and not beside:
+            lines = [[line.at(one), line.at(middle - gap)], [line.at(middle + gap), line.at(other)]]
+        else:
+            lines = [[line.at(one), line.at(other)]]
+        lines += [[line.at(end - turn * 3, turn * 1.5), line.at(end)] for end, turn in ((one, -1), (other, 1))]
+        up = _beside(height) if beside else 0
+        return lines, self.along_line(words, line.at(middle), line.way, height, up, pen)
+
+    def along_line(self, words, middle, way, height, up, pen):
+        """Words whose middle is somewhere above a place on a line, that go the way it goes."""
+        a, b = _readable(way)
+        up -= height * tables.CAPITAL / 2
+        place = middle[0] - up * b, middle[1] + up * a
+        return replace(self.words(words, place, height, "centre", math.atan2(b, a)), pen=pen)
+
+    def size_of(self, record, run, at):
+        """The width and height that the program can write beside a door or a window, such as 3068."""
+        if not self.document.settings[raw.DRAWN] & raw.OPENING_SIZES:
+            return []
+        height = self.document.number(raw.NUMBER_HEIGHT)
+        sizes = record.real(raw.WIDE), record.whole(raw.D_HEIGHT)
+        if record.kind == raw.WINDOW:
+            sizes = sizes[0], sizes[1] - record.whole(raw.I_SILL)
+        words = "".join(f"{int(size) // 12}{int(size) % 12}" for size in sizes)
+        side = -1 if record.data[raw.D_OUTSIDE] == 1 else 1
+        pen = replace(self.pen(), colour=self.looks[tables.AUTOMATIC].colour)
+        return [self.along_line(words, at(0, side * (run.half + height / 2 + 4)), run.way, height, 0, pen)]
 
     # Stairs.
 
@@ -827,6 +890,8 @@ class _Converter:
         place = line.at(centre)
         ends = (line.long - 19, 10) if down else (19, line.long - 10)
         item.shapes.append(Line([line.at(end) for end in ends], arrow))
+        tip, base = (2.5, 10) if down else (line.long - 2.5, line.long - 10)
+        item.shapes.append(Line([line.at(base, 2.25), line.at(tip), line.at(base, -2.25)], arrow, True))
         item.shapes.append(
             replace(
                 self.words(words, (place[0], place[1] - STAIR_LETTERS * tables.CAPITAL / 2), STAIR_LETTERS, "centre"),
