@@ -38,6 +38,7 @@ BOLD = [
     "malzkassner",
     "minicad",
     "minidraft",
+    "ocad",
     "powercadd",
     "studentcad",
     "sunsetcad",

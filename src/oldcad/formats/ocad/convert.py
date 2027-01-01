@@ -29,6 +29,7 @@ from oldcad.model.shapes import (
 from oldcad.shared import arial, curves, geometry
 
 NO_SYMBOL = Colour(rgb=(128, 128, 128))  # for what has none, which the program shows in grey and doesn't print
+STRAY_TEXT = 419  # the size of a text without a symbol, in hundredths of a millimetre
 ROUND = 0.5522847498  # how far the handles of a quarter of a circle are, in radii
 ALIGNS = {raw.MIDDLE: "centre", raw.RIGHT: "right"}
 NUMBER_SIZE = 2 / 3  # of the numbers in a grid, in heights of a cell, and where they are
@@ -179,8 +180,10 @@ class Maker:
             cross = [[(x - arm, y), (x + arm, y)], [(x, y - arm), (x, y + arm)]]
             return word, [Lines([[self.point(end) for end in line] for line in cross], pen)], None
         if item.text:
-            found = [Text(self.point(points[0]), item.text, "Arial", 300 * self.size, 232 * self.size, pen=pen)]
-            return "text", found, None
+            # It's as big on the screen whatever the zoom is, so this size is only a guess.
+            size = self.size * STRAY_TEXT
+            high, wide = arial.CAPITAL * size, arial.LETTER * size
+            return "text", [Text(self.point(points[0]), item.text, "Arial", high, wide, pen=pen)], None
         if item.kind in (raw.TEXT, raw.RECTANGLE):
             points = points[-4:]
         runs = [points] if item.kind == raw.LINE else _rings(points)

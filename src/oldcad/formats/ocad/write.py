@@ -121,7 +121,8 @@ def write(original):
         kept = _kept(source, before, original)
     original = at_real_size(original)
     size = _paper_size(original, source if kept else None)
-    limits = replace(LIMITS, keeps_copy=lambda target, place: _can_copy(target, place, size))
+    unit = drawing.UNITS.get(original.unit, 1) * 100
+    limits = replace(LIMITS, keeps_copy=lambda target, place: _can_copy(target, place, unit / size))
     same = [*kept, *(symbol.id for symbol in original.symbols)] if kept else []
     new = simplify(original, limits, same=same)
     data = _Writer(new, size, kept, source if kept else None, original).run()
@@ -164,11 +165,11 @@ def _round_scale(size):
     return next(step * ten for step in (1, 2, 5, 10) if step * ten >= size * (1 - 1e-9))
 
 
-def _can_copy(target, place, scale):
+def _can_copy(target, place, size):
     """Whether a copy of a symbol can be one of OCAD's, which have no texts, patterns or dashes."""
     if not place.even or not any(place.x):
         return False
-    size = math.hypot(*place.x[:2]) * 100000 / scale
+    size *= math.hypot(*place.x[:2])
     count, reach = 0, 0
     for item in _all(target):
         for shape in item.picture:
