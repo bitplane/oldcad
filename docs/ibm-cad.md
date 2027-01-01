@@ -2,7 +2,7 @@
 
 [![A boot jack](pictures/ibm-cad.png)](https://youtu.be/QldLBY7S82o)
 
-IBM CAD/3SX is a drafting program from JMI. Its April 1993 online help credits ALTIUM Corp. The DOS release identifies itself as 3.0.1 in `README.1ST` and **VER. 3 R1** in the editor. Its native drawing files have an **IBM CAD VER. 3.0** header and normally use the extension `.DWG`. The DOS shareware edition opens, edits, saves and plots small drawings. Its shape limit applies to drawings opened from disk as well as to new work.
+IBM CAD/3SX is a drafting program from JMI. Its April 1993 online help credits ALTIUM Corp. The DOS release identifies itself as 3.0.1 in `README.1ST` and **VER. 3 R1** in the editor. Its native drawing files have an **IBM CAD VER. 3.0** header and normally use the extension `.DWG`. The DOS shareware edition opens, edits, saves and plots small drawings. Its shape limit applies to drawings opened from disk as well as to new work. The unregistered 3.0.1 stops at 126 shapes with **ATTENTION -- MAXIMUM NUMBER OF SHAPES REACHED**.
 
 This guide describes the DOS editor. The menu names come from the running program. Drawing and reopening native files, saving both kinds of DWG, plotting HP-GL, measuring out a plate, adding a linear dimension and a leader, making and inserting symbols, transferring ASCII text, and saving and placing a TIFF were checked in the editor. The descriptions of other options come from the supplied `MANUAL.DOC`, the F1 help and the demonstration macros.
 
@@ -66,6 +66,8 @@ The default startup macro assigns Alt+I to **Int**, Alt+A to **Attach**, Alt+M t
 3. Choose **Arcs**. At *Locate center point of full circle*, type `1.375,1.125`. At *Locate radius*, type `0.25,0`. Give a second center of `3.875,2.375` and radius point of `0.375,0`. Press Enter after each pair. For hand placement, click the center and then a point on the circle.
 4. Choose **Line**. Place the first point at `2.375,2.875` and give a displacement of `1.75,0`. The tool waits for another vertex. Choose **Zoomall** to fit the drawing.
 5. Return to **Files → Compress+Save**. Type `PLATE.DWG`, including the extension, and press Enter. For a check, open it again with **Files → Get Drawing**. Approve clearing the working drawing if prompted. Use **Zoomall** if the saved viewport needs refitting.
+
+!
 
 ### Exact input and point aids
 
@@ -136,7 +138,9 @@ The menu combines display controls, construction, editing and inspection. The ro
 
 For a closed polyline, return to the first point with **Attach**, or use **Box** for a rectangle. Shapes made as separate lines may need **Group → Sequenced Link** before applying Xhatch or Analyz. **Analyz** accumulates selected shapes, with **Subtract** for a hole, **Individual** for separate results, **Results** to display the calculations and **Origin** to change the reference for the calculation.
 
-**Arc Options** lists **Three Point Arc**, **Radius Arc**, **Diameter Arc**, **Two Point Arc**, **End Point Arc**, **Diameter Circle**, **Two Point Circle**, **Three Point Circle**, **Tangent to Lines/Arcs**, **Double Arc** and **Center-Axis** in the DOS editor. For **Radius Arc**, enter the beginning and ending angles in degrees separated by a comma, then place the center and locate the radius point. For a quarter arc, enter `0,90`, `2.5,2.5` and `0.75,0` at the three prompts. The three-point construction takes points along the intended arc in order. Where the radius and ends admit two solutions, follow the side or greater/less than 180-degree prompt. A double arc connects two curved ends with common tangents. **Center-Axis** marks an existing arc, circle or ellipse. **Customize → Cross Length**, **Cross Spacing** and **Cross Percent** set its appearance.
+To hatch around a hole, draw the outline and the hole as two closed paths (two boxes, for example), join them with **Group → Sequenced Link**, then apply **Xhatch → Cross Hatch** to the result: the inside of the hole stays empty. A circle as the hole was refused with **WRONG SHAPE TYPE**. In a macro, hatching immediately after linking gave **STACK-ERROR**; saving and reopening the drawing first worked.
+
+**Arc Options** lists **Three Point Arc**, **Radius Arc**, **Diameter Arc**, **Two Point Arc**, **End Point Arc**, **Diameter Circle**, **Two Point Circle**, **Three Point Circle**, **Tangent to Lines/Arcs**, **Double Arc** and **Center-Axis** in the DOS editor. For **Radius Arc**, enter the beginning and ending angles in degrees separated by a comma, then place the center and locate the radius point. For a quarter arc, enter `0,90`, `2.5,2.5` and `0.75,0` at the three prompts. The three-point construction takes points along the intended arc in order. Where the radius and ends admit two solutions, follow the side or greater/less than 180-degree prompt. A double arc connects two curved ends with common tangents. With typed input, the second and third points of **Three Point Arc** are read as DX,DY from the point before, but those of **Three Point Circle** are read as X,Y positions. **Diameter Circle** takes the center and then the diameter as a number. **Center-Axis** marks an existing arc, circle or ellipse. **Customize → Cross Length**, **Cross Spacing** and **Cross Percent** set its appearance.
 
 ### Views, patterns and layers
 
@@ -149,7 +153,7 @@ A view has its own point of reference for drawing coordinates. A pattern collect
 
 ### Text and reusable symbols
 
-For text, set **Text Menu** first. Use **Draw → Text** and locate the justification point. Type a line and press Enter. For a new position, select Text again. **Fit Text** places a string between two points. **Edit Text** changes the characters. **Modify Text** changes text attributes, including width, height, slant, rotation, font, line spacing and justification. It also offers relative spacing and a prototype choice. Dimension strings have their own editor.
+For text, set **Text Menu** first. Use **Draw → Text** and locate the justification point. Type a line and press Enter. For a new position, select Text again. **Fit Text** places a string between two points. Each entered line becomes a separate shape, and **Files → Text File → Export Text** writes only the picked one unless you use **Region**. **Edit Text** changes the characters. **Modify Text** changes text attributes, including width, height, slant, rotation, font, line spacing and justification. It also offers relative spacing and a prototype choice. Dimension strings have their own editor.
 
 For a reusable symbol, use **Files → Symbol File**, type a library name such as `PARTS.SYM`, confirm creation and enter a description of up to 30 characters. Draw the source geometry and choose **Shape**, **Pattrn** or **View** according to what belongs in the symbol. In **Draw → Symbol → Save Symbol**, select the entity, place the insertion reference and give it a name of up to 16 characters. To insert it, choose **Draw → Symbol → Get Symbol**, pick or type the name, locate the position for its reference point, then enter rotation and X,Y scale. Type `0` and `1,1` for the original angle and size. **Rename Symbol** and **Delete Symbol** operate on the library. **Replace Symbol**, **Edit Symbol** and **Convert Symbol** operate on placed symbols. The help specifies that typed symbol names are case-sensitive.
 
@@ -160,7 +164,7 @@ Set the style before placing dimensions. To add a horizontal size to a box, choo
 | Button | Procedure |
 | --- | --- |
 | **Dimen Lines** | Set dimension and extension line width, extension offset from the object, overshoot and related spacing. |
-| **Dimen Text** | Set width, height, font, position, centering and rotation, prefixes and suffixes, rounding, limits and tolerances. These control dimension text independently of **Text Menu**. |
+| **Dimen Text** | Set width, height, font, position, centering and rotation, prefixes and suffixes, rounding, limits and tolerances. These control dimension text independently of **Text Menu**. Switches such as Tolerance, Limits and Boxed Text then ask **ON** or **OFF** on the message line. |
 | **Dimen Scale** | Scale the geometry of the dimension set. Set the scale before creating dimensions. |
 | **Terminator**, **Term Size** | Pick arrow, filled arrow, dot, slash or another terminator and set its size. Term Size also affects the zigzag of Break-Line. |
 | **Alt Units**, **Alt Ang Units** | Add a secondary linear or angular measurement in brackets. **None** disables it. |

@@ -10,7 +10,7 @@ There's a [film of drawing a farm road with a blind hilltop cut off](https://you
 
 - **Most work is typed.** In the plan and longitudinal modules you build named objects with short commands such as `POI P1 0 0` (point) or `DRO D1 P1 P2` (line). Menus and the right-hand buttons only help to write the command.
 - **A project is several files.** Copy, move or send all files with the same base name together. A `.PIS` opened without its `.APL` stops the program with a Fortran run-time error, `severe (36): attempt to access non-existent record`, and leaves an empty `.APL` behind. Restore the real one before trying again.
-- **There is no Save command** for the plan (`.dap`) and longitudinal profile (`.dpl`): they are written as you work. Closing asks nothing. Copy the files first if you want to be able to go back.
+- **There is no Save command** for the plan (`.dap`) and longitudinal profile (`.dpl`): they are written as you work. Closing asks nothing. Copy the files first if you want to be able to go back. A new file closed before any command is typed is not kept at all. Merely opening and closing a design also empties its command history (`.Hap`, `.Hpl`).
 - **Re-creating the tabulation erases the project.** `TAB A1 PIS` (and *Importer > Tabulations*) re-initialise the `.pis`, including its terrain.
 - **Printing can crash it.** *Imprimer* in the typical-section editor, and *Aperçu* and *Exporter* for the cross-section tables (*Sorties > Edition*), ended the program with a page fault under Wine with no printer installed. Close your files, or be ready to reopen them, before you print.
 - **Ground from a terrain model can crash it.** *Calcul > Terrain > Outils > Interpoler > Semis TPL* ended the program when it came to show its report. Use a point file instead: *Fichier > Importer > Semis de points*, then *Calcul > Terrain > Outils > Interpoler > Semis Piste*.
@@ -45,7 +45,7 @@ The examples here use *Gisement* and *Grade*. The same box, later at *Outils > O
 | Extension | What it holds | Kind |
 |---|---|---|
 | `.dap` / `.dpl` | plan / long-profile design data | binary |
-| `.Hap` / `.Hpl` | history: every successful command as typed, with date | text |
+| `.Hap` / `.Hpl` | history: the successful commands, with date. **Only those of the last session: opening the file again starts the history afresh**, so copy it first if you need it | text |
 | `.Eap` / `.Epl` | chain of commands used for automatic recalculation | 60-byte fixed records |
 | `.PIS` | the project: cross-sections (position, terrain, project lines, superelevation) | binary |
 | `.APL`, `.PEL` | plan axis and long-profile elements of the project | binary, same base name as the `.PIS` |
@@ -58,6 +58,7 @@ The examples here use *Gisement* and *Grade*. The same box, later at *Outils > O
 | `.BTN` | backup of terrain by sections | |
 | `.SEG` | terrain model of the TPL module, also used as a background plan | |
 | `.TRF` | transfer file of project results | text |
+
  Files of version 4.10 open directly; older `.DAP`, `.DPL`, `.PIS` and `.TYP` files are converted after you confirm and can then no longer be used by the old version.
 
 ## The screen
@@ -222,7 +223,7 @@ Type `OPERATOR name operands`. Names have 1 to 6 characters; an element name mus
 | `REM` | comment in the history | |
 | `MAN`, `FIN`, `?` | manual recalculation; leave the module; file information | |
 
-Adding `PRN` or `FIC` after `IMP`, `DEP`, `DPA`, `TAB`, `LIS` or `SOM` sends the result to a result window. A wrong name gives messages such as *E004: Un des labels objets n'existe pas ou nom invalide*.
+Adding `PRN` or `FIC` after `IMP`, `DEP`, `DPA`, `TAB`, `LIS` or `SOM` sends the result to a result window. A wrong name gives messages such as *E004 : Un des labels objets n'existe pas ou nom invalide*.
 
 ### Menus
 
@@ -267,11 +268,12 @@ Positions are station (*S*) and level (*Z*). Slopes are percentages, positive go
 The `TAB` entry in the menu puts `TAB` on the command line and offers buttons *<RC> Compléter*, *Création PIS* and *Locale*.
 
 Menus: *Affichage* (*Barres d'outils*, *Graduer*, *Plan comparaison* = datum level, *Panoramique*, *Zoom*, *Calques*, *RAZ Console*); *Eléments* (*Point*, *Distance*, *Pente %*, *Droite*, *Parabole*, *Axe*); *Modification* (*Effacer*, *Inverser*, *Renommer*, *Modifier origine*); *Interrogation* (the same elements, *Profil Terrain*, *Dist. 2 Points*); *Calcul* (*Recalcul Auto*, *Profils*, *Tabulation*: *Locale*, *Avec création de profils*, *Avec mise à jour*; *Déport d'axe*, *Param. cubique*, *Volumes*, *Abscisses à une cote donnée*); *Outils* as in the plan module.
+
  *Calcul > Volumes* gives a quick estimate of cut, fill and topsoil while you design the profile: first describe a schematic section (*Profil type*: structure depth, left and right width, fill and cut slopes, stripping depth), then *Calcul*. If superelevation is already in the project, stretches where the real slope of the carriageway is under 5 ‰ are marked red along the bottom of the graphics.
 
 ## Terrain (*Calcul > Terrain* in the cross-section module)
 
-*Edition des profils terrain* shows one section as a table: offset (*ST*, negative to the left), level (*ZT*) and *C* (existing carriageway), with a command line. Buttons *Valider*, *Annuler*, *Fermer*. A section has at most 40 points. Type `st zt` or `st zt C` to add or change a point; double-click enters a value, Ctrl+Del erases a point, Ctrl+Space marks existing carriageway.
+*Edition des profils terrain* shows one section as a table: offset (*ST*, negative to the left), level (*ZT*) and *C* (existing carriageway), with a command line. Buttons *Valider*, *Annuler*, *Fermer*. A section has at most 40 points. The editor can open on the last section, not the one on screen, so check *Profil N°* before typing. A single typed point (`-10 100`) is saved as three, extended at the same level to -50 and +50. Type `st zt` or `st zt C` to add or change a point; double-click enters a value, Ctrl+Del erases a point, Ctrl+Space marks existing carriageway.
 
 | Menu | Items |
 |---|---|
@@ -280,6 +282,7 @@ Menus: *Affichage* (*Barres d'outils*, *Graduer*, *Plan comparaison* = datum lev
 | *Modification* | *Point*, *Segment*, *Supprimer le point*, *RAZ du profil* (clear the section), *Dupliquer*, *Chaussée existante* |
 | *Interrogation* | *Point*, *Distance*, *Surface* |
 | *Outils* | *Interpoler* (*Semis Piste*, *Entre profils*, *Semis TPL*), *Prolonger* (extend), *Terre végétale* (topsoil), *Digitaliser*, configurations, *Options* |
+
  Because the terrain lives in the `.pis`, a new tabulation loses it. After hand editing, back it up with *Sauver*: *en XYZ* (a `.SEM` point file) or *par profils* (`.BTN`, which also keeps existing-carriageway segments). *Restaurer* rebuilds sections from either, or from a TPL file.
 
 **Terrain import formats.**

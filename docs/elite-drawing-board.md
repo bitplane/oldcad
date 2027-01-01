@@ -249,6 +249,10 @@ A drawing names the catalog files it uses, with their full paths. Keep the catal
 5. After typing in Object Properties, the keyboard stays in that box. Click the drawing before typing anything else.
 6. Alt+F4 in Print Preview closes the program.
 7. The Export box keeps the last file type.
+8. **Negative numbers can't be typed** in Object Properties: `-10'` and `-10` were taken as 10 inches (in feet-and-inches and in feet). Dragging stops at the page edge too.
+9. **A hatch is drawn in the Fill Color**, so with the usual white fill a Fill Style such as Cross shows nothing: pick a colour. "Upward diagonal" draws lines that run down to the right.
+10. **A shadow needs an offset:** set Shadow X and Shadow Y, or Shadow Light or Solid shows nothing.
+11. In Wine, **a Font > Name typed by hand isn't saved** (it stays Arial), and turned text (Rotation, Rotate Right) is saved but drawn level.
 
 ## Running it today
 
@@ -257,14 +261,14 @@ Under **Wine 11** on Linux:
 - The setup program crashes partway, after copying a few hundred files; the program still runs, but its help file `Drawbrd2.chm` is missing (read `Ductw.chm` instead).
 - Add a printer to Wine first (a PostScript printer is enough).
 - **Dragging an object from the catalog places nothing.** The drag begins, but no object appears, with a quick or a slow drag, and with Wine's pointer grab switched off (`GrabPointer`=`N`). Double-clicking the icon or pressing Enter on it does not place it either.
-- **Place catalog objects with right-click > Copy, then Paste.** Right-click the object's icon in the Catalog Browser, wait for the menu to finish sliding open, take **Copy** (near the bottom), then press the toolbar's **Paste** button. The object arrives in the middle of the drawing window. This works with **Furniture** (Twin Bed, 4' Round Table & Chairs) and **Heating** (Boiler), and with **Appliances**. In the **Rhvac** and **Ductsize** catalogs **Copy** is greyed, so rooms, windows, doors and ducts with engineering data cannot be placed this way.
+- **Place catalog objects with right-click > Copy, then Paste.** Right-click the object's icon in the Catalog Browser, wait for the menu to finish sliding open, take **Copy** (near the bottom), then press the toolbar's **Paste** button. The object arrives in the middle of the drawing window. This was done with **Furniture** (Twin Bed, 4' Round Table & Chairs) and **Heating** (Boiler); an earlier session also reported it working in **Appliances**. The other plain catalogs were not each tried. In the **Rhvac** and **Ductsize** catalogs **Copy** is greyed, so rooms, windows, doors and ducts with engineering data cannot be placed this way.
 - A pasted object can arrive out of shape (the Twin Bed about 1'-8" wide, the round table about twice as wide as deep). Set it right on the **Standard** tab: click **Width**, type the size, press Enter, then click **Height** before typing the next one.
 - What does work: all the Draw tools, saving and reopening, import and export, layers, sheets, grouping, rotating, colours and line styles, print preview, and Ductsize 6 with its sample projects and the plans in them.
 - **To get Rhvac or Ductsize objects into a drawing,** take them from an existing one: in Ductsize open `Sample DB.dsw`, **Project > Drawing Board**, then **File > Save Copy of Drawing As Template...**. Open that `.dtp` in Drawing Board, drag a box round what you want, **Copy**, and **Paste** into your own drawing. Before counting on a pasted room's data, look at it in Object Properties: its coloured background may report itself as a plain Polygon.
 - **Help > Getting Started**, **Overview** and **Frequently Asked Questions** show nothing without the help file, and **Read Me** gives a "Shell Error" unless something can open `.doc` files.
 - Ductsize starts its **Update Manager**, which reports "Invalid handle" with no network; close both windows.
 
-It does **not** run on **Windows 98** (tried in QEMU, Windows 98 SE):
+It does **not** run on **Windows 98**:
 
 - The 2011 setup stops with "A fatal exception 06 has occurred" on an emulated Pentium II. On an emulated Pentium III the machine freezes after you press **Setup**.
 - Copying the program folder over from another installation and registering its `MDraw32p.ocx` and two DLLs does not help: the program ends as it starts, with no window and no message.

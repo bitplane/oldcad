@@ -1,0 +1,1 @@
+.N;19:.I;;17:IN;PA;SP1;LTPU;PU  800,  801;PD 3222, 1640;PU;SP;.N;19:.I;;17:IN;PA;PU;SP;

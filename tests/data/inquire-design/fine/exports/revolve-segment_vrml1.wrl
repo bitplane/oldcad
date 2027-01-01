@@ -1,0 +1,32 @@
+#VRML V1.0 ascii
+              
+  DEF InqExportSeparator Separator {
+
+	 DEF unnamed0 Separator {
+
+	  Material {
+		 ambientColor 0.5 0.5 0.5
+		 diffuseColor 0.371099 0.371099 0.371099
+		 specularColor 0.4 0.4 0.4
+		 emissiveColor 0 0 0
+		 shininess 0.5
+		 transparency 0
+	  }
+	  Coordinate3 {
+		 point [ 0.497261 -0.396896 0,
+		    0.497261 0.40602 0,
+		    0.53553 -0.396896 0.19239,
+		    0.53553 0.40602 0.19239,
+		    0.64451 -0.396896 0.35549,
+		    0.64451 0.40602 0.35549,
+		    0.80761 -0.396896 0.46447,
+		    0.80761 0.40602 0.46447,
+		    1 -0.396896 0.502739,
+		    1 0.40602 0.502739 ]
+	  }
+	  DEF unnamed0 IndexedFaceSet {
+		 coordIndex [ 2, 1, 0, -1, 2, 3, 1, -1,
+		    4, 3, 2, -1, 4, 5, 3, -1,
+		    6, 5, 4, -1, 6, 7, 5, -1,
+		    8, 7, 6, -1, 8, 9, 7, -1 ]
+	  }	 }  }       

@@ -8,6 +8,7 @@ and then touch up any view with drawing tools. The About-style strings in the pr
 and **Rob Turner**; the publisher is Abracadata, Ltd. The files on the disk are dated March 1990.
 
 There's a [film of drawing a yard with a new oak](https://youtu.be/lsYIj6H7OmM) in it.
+
 ## Starting it
 
 - The program disk (volume `/DYOH.LAND`, one 800K 3.5in disk) holds no operating system to boot. Start GS/OS

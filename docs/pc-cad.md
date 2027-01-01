@@ -2,7 +2,7 @@
 
 [![A mask for darkroom test strips](pictures/pc-cad.png)](https://youtu.be/aUi49-Jnvls)
 
-PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC PC-98 DOS. It saves native `.CAD` libraries and exchanges GDSII streams as `.STR` files. A drawing is a library of named **cells**. Each cell can hold shapes and text on 64 numbered layers, as well as placements of other cells. The editor suits exact coordinates, repeated patterns and GDSII exchange. All curves are approximated by straight segments.
+PC-CAD is M. Shirata’s (白田正明) keyboard-driven 2D layout editor for NEC PC-98 DOS. A drawing is a library of named **cells**. Each cell can hold shapes and text on 64 numbered layers, as well as placements of other cells. The editor suits exact coordinates, repeated patterns and GDSII exchange. All curves are approximated by straight segments.
 
 This manual uses the stock command names from the 1998 Japanese shareware archive. The exercises, prompts and compatibility findings come from tests in DOSBox-X. The command tables also explain modes from the bundled `PC-CAD.CMD` and `PC-CAD.DOC`. Treat modes explicitly marked as documented-only as instructions to try on a copy. [Archived release listing](https://discmaster.textfiles.com/browse/28642)
 
@@ -12,7 +12,7 @@ There's a [film of drawing a mask for darkroom test strips](https://youtu.be/aUi
 
 Keep `PC-CAD.EXE`, `PC-CAD.CMD`, `PC-CAD.INI`, `MOUSE.COM` and `MOJIDATA.DAT` together in a writable DOS directory. Start `MOUSE`, then `PC-CAD`. The original manual reports testing on an Epson PC-486GR + ODP (PC-9800 compatible), MS-DOS 6.2, with 640 KB conventional memory, 9 MB additional memory and a 640 × 400 screen. In DOSBox-X, use PC-98 mode, code page 932 and 8 MB of memory. Mount the program directory on a writable guest drive and run the two commands from that directory. Keep the optional `AUTO.MAC` elsewhere for a clean start. PC-CAD runs it as soon as it launches, and the supplied one starts the New Year demo and eventually exits.
 
-The archive’s `PC-CAD.DOC` describes a per-run time limit in the sample build, with full operation during that time. Save and close the library at regular intervals. The documentation identifies the historical registration route as Nifty-Serve `JCD02572` and SWREG 7415. These procedures cover the archived shareware build.
+The archive’s `PC-CAD.DOC` describes a per-run time limit in the sample build, with full operation during that time. Save and close the library at regular intervals. The documentation identifies the historical registration route as Nifty-Serve `JCD02572` and SWREG 7415. The shareware archive is the copy located for this work. A separately registered build or a current registration route has yet to be located.
 
 - The **left pane** has a green `?` command prompt and scrollback. Type a command and press Enter. Use Up and Down for previous input. The program accepts upper or lower case and an unambiguous prefix. Use full names in macros so edits to the command file are less likely to create ambiguity. `CLS` clears the pane.
 - The **right pane** is the canvas. The top line shows the file, cell, input layer and cursor coordinates. A black canvas can mean an empty cell, a filter, or a view pointing far from the drawing. Check the file and cell first, then use `VLAYER`, `KIND 1023`, `DISALL` and `REDISPLAY`. For child geometry also check `SMOLD`, `AMOLD` and `NEST`.
@@ -78,7 +78,7 @@ To check the save, use `OPENFILE`, enter `PLATE`, use `OCELL`, and enter `TOP`. 
 | `LISTCELLS` | Lists library cells. Accept a name to open the cell. |
 | `TREE`, `OLDTREE` | `TREE` shows the current cell’s reference tree and writes a numbered `TREE000.TXT`-style file. `OLDTREE` is documented to view a previous tree. It returned to the prompt in this setup. |
 | `XFER` | Documented as copying cells between libraries. It returned to the prompt in the DOS test. |
-| `OPTIMIZE [n]` | Documented file cleanup. `0` retains traces of deleted cells, `1` drops them and `2` (execution-speed optimization) is marked unavailable in the CMD. On a scratch copy of `EDIT`, mode 0 followed by saving tightened the cell bounds and retained the inactive path record. |
+| `OPTIMIZE [n]` | Documented file cleanup. `0` retains traces of deleted cells, `1` drops them and `2` (execution-speed optimization) is marked unavailable in the CMD. On a scratch copy of `EDIT`, mode 0 followed by saving tightened the cell bounds and retained the inactive path record. Mode 1 did not remove a deleted object's record either; the command file speaks of deleted cells only. |
 
 ### View controls
 
@@ -121,7 +121,7 @@ State carries forward. Set `ELEMENT`, `LAYER` and the relevant options explicitl
 | `4` | Area. Enter a boundary, repeating the first point at the end. For a triangle use `TEMPORARY -2 2 11 2 7 12 -2 2`. |
 | `5` | Path. Enter a sequence of two or more points. `WIDTH 0` draws only the centerline. Set positive width for a band. |
 
-`LAYER n` selects the input layer (0–63). Codes 64–70 are reserved by the program. `WIDTH n` sets the next path’s width. On a finite-width path, `LTYPE 0` keeps the ends at the supplied vertices, and `LTYPE 1` extends them. `ACUTEMOLD 0` allows acute outline corners to continue to a point. `ACUTEMOLD 1` clips acute tips according to the CMD. `OUTLINES 0` shows both centerline and outline, `1` hides the outline, and `2` hides the centerline. These last commands affect thick path appearance.
+`LAYER n` selects the input layer (0–63). Codes 64–70 are reserved by the program. `WIDTH n` sets the next path’s width. On a finite-width path, `LTYPE 0` keeps the ends at the supplied vertices, and `LTYPE 1` extends them. `ACUTEMOLD 0` allows acute outline corners to continue to a point. `ACUTEMOLD 1` clips acute tips according to the CMD. `OUTLINES 0` shows both centerline and outline, `1` hides the outline, and `2` hides the centerline. These last commands affect thick path appearance. `ACUTEMOLD` is 1 (clip) at the start.
 
 ### Arcs and ellipses
 
@@ -143,21 +143,21 @@ The three points are start, center and end. This gives a 90° arc with three str
 
 ### Text and geometric lettering
 
-- **Editable text.** Use `ELEMENT 2`, `TEXTSTRING`, and type the text at `Strings:`. Set `MAGNIFY` for the multiplier and `ANGLE` in degrees. To reproduce `TEXT.CAD`, use `LAYER 3`, string `TAG`, `MAGNIFY 3`, `ANGLE 30`, `TEMPORARY 3 4`, `PUT`. `HIGHTEXT` sets the editor’s base text height. `TBMOLD 0` hides text anchors. Values 1–12 show them through the selected depth, with 1 for the current cell.
+- **Editable text.** Use `ELEMENT 2`, `TEXTSTRING`, and type the text at `Strings:`. Set `MAGNIFY` for the multiplier and `ANGLE` in degrees. For example, use `LAYER 3`, string `TAG`, `MAGNIFY 3`, `ANGLE 30`, `TEMPORARY 3 4`, `PUT`. `HIGHTEXT` sets the editor’s base text height. `TBMOLD 0` hides text anchors. Values 1–12 show them through the selected depth, with 1 for the current cell. `REFLECTION 1` mirrors the text's position about its baseline (it then hangs below the anchor; the letters stay readable). In a macro, a text keeps at most 68 characters, an empty reply stores nothing, and only what follows an apostrophe is kept (`AB'CD` gives `CD`).
 - **Polygon lettering.** Use `LAYER 3` and `MOJI 8 10 P`, then enter `A` at `Strings:` and `4 17` at `Position:`. The number pair is letter height and advance pitch. `P` makes a positive glyph and `N` makes a negative glyph. The default is 180, 180, P. Omitted settings reuse the preceding values. `MOJI` writes areas directly, with no `PUT`. The saved letters are editable as geometry. The original CMD describes alphanumeric glyphs and a romanized input mode after `{` in a string. Romanized input was outside the lettering test. The bundled `MOJIDATA.DAT` supplies the geometry.
 
 The drawing has a coordinate query and a text tool. To add a dimension manually, draw extension and measurement lines, use `CKP` or the arithmetic prompt for the distance, then place the numeric label with text. The command table has no associative dimension entity.
 
 ## Layer and display control
 
-Layer visibility, permission to pick geometry, and hatch display are independent. A layer style applies to all objects on that layer. `LAYER` changes where the next ordinary shape goes, and `SLAYER` controls which stored objects you can pick. Use `REDISPLAY` after changing styles. Colours and hatches are native display attributes. GDSII keeps numeric layers and geometry.
+Layer visibility, permission to pick geometry, and hatch display are independent. A layer style applies to all objects on that layer. `LAYER` changes where the next ordinary shape goes, and `SLAYER` controls which stored objects you can pick. Use `REDISPLAY` after changing styles. Colours and hatches are native display attributes. GDSII keeps numeric layers and geometry. Display settings (colours, line styles, hatching, layer sets, `STEP`, `FMOLD`, `GSCALE`, `GRID`, dots, `HIGHTEXT`, `SMOLD`, `BMOLD`, `ACUTEMOLD`) are **not reset by `NEWFILE`**: they carry over from the last file in the session and are saved with the next one. Restart PC-CAD for a clean start. `OUTLINES`, `KIND` and `WIDTH` are not saved in the file.
 
 | Command | Operation |
 | --- | --- |
 | `VLAYER [list]`, `SLAYER [list]`, `FLAYER [list]` | Set visible, selectable and filled layer sets. A space-separated list selects individual layers. Omitting the list sets all layers in that category. |
 | `AVLAYER [list]`, `ASLAYER [list]`, `AFLAYER [list]` | Add those layer numbers to the visible, selectable or filled set. A negative value removes the layer. Only `AVLAYER` also accepts `64` for array frames and `65` for single-reference frames. |
 | `UPLAYER [n]` | Repaints over the current image. Give a layer number to overlay that layer. The supplied demo also uses it without a number. |
-| `LFILL [list]`, `RFILL [list]` | Assign left or right diagonal hatching to the layers. Omitting the layer list addresses all layers. Use `AFLAYER -n` to turn a layer’s fill off. |
+| `LFILL [list]`, `RFILL [list]` | Assign left or right diagonal hatching to the layers. Omitting the layer list addresses all layers. Use `AFLAYER -n` to turn a layer’s fill off. Every layer starts with hatching on in the `RFILL` direction (lines like `/`), so a new closed shape is hatched. `LFILL` gives lines like `\`. |
 | `STEP n`, `FMOLD 0/1` | Change hatch spacing and turn the fill display master switch off or on. `FMOLD 1` restores each layer’s fill settings. |
 | `WSTEP`, `WFLAYERSET` | Documented per-layer hatch spacing and fill dialogs. During the probe they showed a message listing layers in the current cell (今セルに存在している層は) and returned to the prompt. |
 | `WVLAYERSET`, `WCOLORSET` | Documented layer visibility/selection and layer colour dialogs. They returned to the prompt in this build. Use the typed layer set and colour commands. |
@@ -207,7 +207,7 @@ AMOLD 2
 DISALL
 ```
 
-Use `ELEMENT 1` for one placement with the same target and transform commands. `BASENAME name` takes a contiguous cell name, at most 32 bytes per the CMD (Japanese double-byte characters count twice). `REFLECTION 1` mirrors in the local X axis (Y changes sign), before rotation. `ANGLE` supplies degrees and `MAGNIFY` the scale multiplier. `APARAM nX nY pX pY` takes column count, row count, X pitch and Y pitch. With angle 0 the origins above are at x = 1, 10, 19 and y = 2, 13. Reopen the source cell with `OCELL` to edit shared geometry. Edit a parent to change a particular placement.
+Use `ELEMENT 1` for one placement with the same target and transform commands. `BASENAME name` takes a contiguous cell name, at most 32 bytes per the CMD (Japanese double-byte characters count twice). `REFLECTION 1` mirrors in the local X axis (Y changes sign), before rotation. `ANGLE` supplies degrees and `MAGNIFY` the scale multiplier. `APARAM nX nY pX pY` takes column count, row count, X pitch and Y pitch. With angle 0 the origins above are at x = 1, 10, 19 and y = 2, 13. Reopen the source cell with `OCELL` to edit shared geometry. Edit a parent to change a particular placement. A negative `MAGNIFY` or negative pitch is taken as positive. A name that matches no cell is accepted and saved; only the anchor mark is drawn. An array's pitches turn and mirror with its `ANGLE` and `REFLECTION` but are not multiplied by `MAGNIFY`.
 
 | Command | Operation |
 | --- | --- |
@@ -267,11 +267,15 @@ Use `CLOSEFILE` to write, then `OPENFILE` and `OCELL` to read. This guide covers
 
 `STRIN name n`, `STROUT name n` and `DXFIN name n` have an optional sort position per the CMD (0–99, negative for descending). The optional sorting was outside the exchange tests. The GDSII round trips kept numeric layers, text, paths, boundaries, and cell placements. Rectangles become boundaries. Layer names, colours, dash styles and hatch settings belong to the native file.
 
+**Check arrays after `STROUT`.** With `MAGNIFY` other than 1 the exported array pitches are multiplied by the scale, and with `REFLECTION 1` the row spacing comes out wrong. The screen and the `.CAD` file are right. For such a design, use single placements.
+
 ### DXF input
 
 Close the current drawing and put a DOS-named ASCII DXF in the working directory. Use `DXFIN R12` for `R12.DXF`, then use `LISTCELLS`. In the R12/AC1009 import test, PC-CAD created a cell called `ENTITIES`. `OCELL`, `ENTITIES`, `DISALL` shows the imported drawing. `CLOSEFILE` saves the converted CAD file. The `.LIS` report is a separate text output.
 
 The original example uses LINE, CIRCLE, ARC and TEXT. Import made a straight path, a 32-segment closed area, an eight-segment open arc path, and an editable string. Named layer tags in that input, which has no DXF layer table, all mapped to layer 0. The 15° DXF text rotation came in as 0°. Check received drawings against the source before relying on those attributes. The command file lists only DXF input. Other DXF versions, binary DXF, entity types beyond those four, blocks and layer-mapping options have yet to be verified. The CMD also mentions an external `V3TO.EXE` for CANDY4 vectors and possible future format support. The converter is absent from the archive.
+
+A second test with other entities showed these traps. A `BLOCK` does not become a cell: its lines land in `ENTITIES`, and each `INSERT` becomes a placement of a cell that is not there. A closed `POLYLINE` loses its closing side. `SOLID` becomes an area. `POINT` and `TRACE` are dropped. Layers from a layer table are numbered from 1 in table order, and their names get a stray carriage return. A `TEXT` with no angle took the angle of the `INSERT` before it.
 
 ### Reports and hard copy
 

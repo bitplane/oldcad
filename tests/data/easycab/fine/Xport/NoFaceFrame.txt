@@ -1,0 +1,6 @@
+1,1,35.25,31.5,Back,Oak ply-1/4
+2,1,31.625,24.125,Top,Oak ply-3/4
+3,1,30.5,23.75,Bottom,Oak ply-3/4
+5,2,34.5,23.75,Side(s),Oak ply-3/4
+6,1,31.5,4,Toekick,Oak ply-3/4
+8,2,30.5,2,Nailer(s),Oak ply-3/4

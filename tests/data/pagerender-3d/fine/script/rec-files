@@ -1,0 +1,6 @@
+script   Results:rec-files
+
+erase all
+load Results:h_cube
+echo saved next
+save work as Results:rec-files-out

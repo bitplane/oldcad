@@ -1,0 +1,6 @@
+script   Results:rec-append
+
+move x 1
+
+^  The following is new entry to script "Results:rec-append"
+move y 2

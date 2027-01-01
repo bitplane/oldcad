@@ -1,0 +1,5 @@
+facet   cart   Results:tri-rot-x90
+center  0.000  0.000  0.000 
+axis  theta 90.000   phi 270.000
+
+f00   0 0 0   0 0 10   10 0 0

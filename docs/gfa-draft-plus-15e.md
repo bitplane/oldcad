@@ -4,9 +4,10 @@
 
 GFA-DRAFT plus is a 2D drafting program for the Atari ST: lines, circles, arcs, text, symbols, hatching, dimensions, ten drawing levels, and output to plotters and printers. The version box reads **Copyright © 1987: Kress & Nagengast, Version 1.5E**, "Worldwide distribution: GFA-Systemtechnik", "U.K. distribution: Glentop Press Ltd.", "compiled by ST-PASCAL plus". The disk's `VERSION` file calls it 1.5, dated 26/2/88.
 
-This guide describes 1.5E. The disk holds a short `README.DOC` but no full manual.
 
 There's a [film of drawing a wheelbarrow](https://youtu.be/p_Rjgxcd7NA) in it.
+
+This guide describes 1.5E. The disk holds a short `README.DOC` but no full manual.
 
 ## Start the program
 
@@ -70,7 +71,7 @@ Because typing in `EDIT` mode writes text into the drawing, don't type commands 
 
 1. Start the program and name a new file `NEW.000` in the selector.
 2. Choose **Options > Commands**. The mode shows `COMMAND`. Move the pointer onto the drawing.
-3. Type `M`, wait for the box `COMMAND: M` to appear, then type the rest and press Return:
+3. Type `M`, wait for the box `COMMAND : M` to appear, then type the rest and press Return:
 
    ```text
    MA 20,20;DA 80,20;DA 80,50;DA 20,50;DA 20,20
@@ -106,6 +107,10 @@ For the circle, ellipse, ellipse segment, rectangle and window, hold the left bu
 
 The program's help list also gives **Undo** to edit a command, **Ctrl-S** to save the command as a macro (`.MAC` file), **Ctrl-L** to load and run a macro, and variables `?0` to `?9`.
 
+Negative coordinates are refused: `MA -20,-10` gives the box `Object would leave drawing area`. Negative relative steps such as `DR -40,-20` work. A circle reaching below or left of zero (`CI 0,0,20`) showed a quarter circle while it was typed, but the saved file held it far off the sheet, so it was gone after reopening (one try). Points beyond about 658 mm, as in `DA 1000,700`, are written wrapped round in the file, although the plot still ran toward them.
+
+Units follow **Preset > Image**. At input scale 1:10 the bottom line shows `m` and typed values are metres (`MA 0.2,0.2` is 200 mm, 20 mm on paper). In inch mode it shows `Inch/10`, and a typed `10` came out as 20 mm on the plot.
+
 Error boxes: `Write error` means a number in the command couldn't be read (check for a lost letter or a missing value). `Number of parameters passed` means a command got too few or too many values, for example `CI 20`.
 
 ## Drawing tools (Options menu)
@@ -121,9 +126,9 @@ Error boxes: `Write error` means a number in the command couldn't be read (check
 | **Round corners** | 1. Choose the item: box `Radius of rounding` (0.1 to 99.0 mm, starts at 5.0); `OK`. 2. Click one line of the corner, then the other (mode `SOFTLINE`). The lines are shortened and an arc of short straight pieces joins them. |
 | **Perpendicular** | A line at right angles to another. **Hold the left button on the reference line**, move to where the new line should end, release, then **left-click to fix it**; hold right to leave (mode `ANGLE`). The new line runs from the reference line to the pointer. Plain clicks draw nothing, and without the fixing click the line vanishes when you leave. |
 | **Angle to a line** | A line at a set angle to another: box `Angle to line` (-90 to 90 degrees, starts at 90); type the value (Esc clears the old one), `OK`, then exactly as for Perpendicular. With `30` on a level line the new line rises at about 30° to the pointer. The value is kept for next time. |
-| **Hatch** | Set the style first in **Preset > Hatching**. 1. Left-click **on a line** of the outline. 2. The program finds the closed shape, shows it dotted and asks **Polygon** `OK` / `cont`; choose `OK` (`cont` looks for another). 3. Left-click **on a line of the outline again**: the hatch is drawn. A box `Polygon formation not possible` may follow; press `OK`. Hold the right button to leave. Any key stops a long search. |
+| **Hatch** | Set the style first in **Preset > Hatching**. 1. Left-click **on a line** of the outline. 2. The program finds the closed shape, shows it dotted and asks **Polygon** `OK` / `cont`; choose `OK` (`cont` looks for another). 3. Left-click **on a line of the outline again**: the hatch is drawn. A box `Polygon formation not possible` may follow; press `OK`. A shape inside the outline is not left blank: the hatch runs straight across it. Hold the right button to leave. Any key stops a long search. |
 | **Construction lines** | Thin reference strokes off a line: the same gesture (**hold on the line**, move, release, left-click; mode `DIM-HELP`). On a level line, the stroke runs straight down to a pointer below it. It is saved with the drawing, with width zero. Plain clicks draw nothing. |
-| **Dimension** | Measures between **two lines** (mode `DIMENSI.`). 1. Left-click the first line; it turns dotted. 2. Left-click the second line: a dimension line with arrows is drawn between the two, through the spot you clicked. 3. Left-click where the figure should go. For a 60 mm wide rectangle, click the left side, the right side, then below: the figure reads 60. Picking the same line twice gives `0`. Set ends and decimals first in **Preset > Dimensions**. |
+| **Dimension** | Measures between **two lines** (mode `DIMENSI.`). 1. Left-click the first line; it turns dotted. 2. Left-click the second line: a dimension line with arrows is drawn between the two, through the spot you clicked. 3. Left-click where the figure should go. For a 60 mm wide rectangle, click the left side, the right side, then below: the figure reads 60. Picking the same line twice gives `0`. Set ends and decimals first in **Preset > Dimensions**. With **Manual entry** on, no figure appeared in one try. |
 | **Commands** | Command mode, above. |
 | **Entries** | Places labels, and can number them. Box `ENTRY`: two lines of text (Arrow Down moves between fields), a choice of **increment** or **constant**, and an `invisible:` field. `OK`, then each left click puts the text at the pointer (mode `ENTRY`); hold right to leave. With **increment**, `P1` gives `P1`, `P2`, `P3`; opening the box again then shows `P` without the number. With **constant** every click gives the same text. Text in `invisible:` does not show on the screen, and in one check it was not in the saved file either. |
 | **Status** | Click a line (mode `STATUS`): a box gives `LINE: -1-`, its angle, its length x width, and its start point, for example `0.00°`, `40.00x0.3 mm²`, `20.00, 15.00`. Press `OK`, then hold the right button to leave. |
@@ -139,7 +144,9 @@ In `EDIT` mode, move the cross-hair to where the text starts and type. Or use `C
 - **Rotate character set**: 0, 90, 180, 270
 - **Character set** 1, 2 or 3, and the **Path 3.Character set** (normally `\USRCHR.ASC\`)
 
-Set 3 is loaded from a folder with one `.SYM` file per character, so you can draw your own letters. Punctuation has fixed file names such as `EXCLAMAT`, `QUOTAT`, `PERIOD`, `COMMA`, `PLUS`, `MINUS`, `SLANT`, `COLON`, `OPENPARA`, `CLOSEPAR`, `QUESTION` and `MONKEY` (for `@`) (`README.DOC` has the full list). Folder names for your own sets must not contain an underscore.
+Set 3 is loaded from a folder with one `.SYM` file per character, so you can draw your own letters. Punctuation has fixed file names such as `EXCLAMAT`, `QUOTAT`, `PERIOD`, `COMMA`, `PLUS`, `MINUS`, `SLANT`, `COLON`, `OPENPARA`, `CLOSEPAR`, `QUESTION` and `MONKEY` (for `@`). Folder names for your own sets must not contain an underscore.
+
+In `EDIT` mode, Return does not start a new line: it puts a character (code 236) into the drawing.
 
 ## Preset menu
 
@@ -167,7 +174,7 @@ These work on lines already drawn. Choose the item, then click near the line or 
 | **Guide lines y** | The same for the other direction. |
 | **Break lines** | Click one line, then a line that crosses it. **Both** lines are split in two where they cross. |
 | **Trim lines** | For two crossing lines: click the first on the part you want to **lose**, then the second on the part you want to lose. Both are cut back to the crossing, leaving a clean corner. |
-| **Join lines** | **Avoid it, or save first.** In every try here (ends that stop short of a corner, two pieces in one straight line, two crossing lines) it removed both lines instead of joining them (seen in Hatari with EmuTOS). |
+| **Join lines** | **Avoid it, or save first.** In every try here (ends that stop short of a corner, two pieces in one straight line, two crossing lines) it removed both lines instead of joining them (seen in Hatari with EmuTOS). In a saved file, joining two pieces in one straight line had left one line with meaningless coordinates far off the sheet. |
 | **Lengthen** | Click the line near the end you want to move, then click where that end should go. The line keeps its direction. If you pick it nearer the other end, that end moves instead. |
 | **Parallel** | Click a line, then click where the copy should run. The original stays. |
 | **Tangent** | Click a circle, then click a point outside it: a line is drawn from that point to touch the circle. |
@@ -204,7 +211,8 @@ The lower part of the menu holds settings, shown by check marks:
 A symbol is a piece of drawing kept in its own `.SYM` file.
 
 - **Store symbol:** select a window around the objects first, then choose the item and give a name such as `BOX.SYM`. Without a window nothing happens. The points are stored relative to the window's lower left corner.
-- **Load symbol:** choose a `.SYM` file. The symbol appears inside a dotted box (mode `WINDOW`) and moves with the pointer; left-click to place it.
+- **Load symbol:** choose a `.SYM` file. The symbol appears inside a dotted box (mode `WINDOW`) and moves with the pointer; left-click to place it. Its stored lower left corner lands at the pointer. If a plain click leaves it in the bottom left corner of the sheet, hold the left button inside the box, drag it to the place, release and left-click.
+- A placed symbol keeps its group through window Rotate, Reflect and Zoom contents. Stretch on one gave `Object would leave drawing area` (two tries). A symbol stored from a window that holds another symbol keeps it as a group inside its own.
 - **Delete symbol:** pick a `.SYM` file, then confirm the box `Delete file`.
 - **Rename symbol:** pick a file, then type the new name in the box `New file name`.
 - **Function keys:** box "Symbols assigned to function keys", F1 to F10, to give them symbol files.
@@ -308,6 +316,12 @@ If you find instructions for GFA-DRAFT plus 3.13, note that they don't fully app
 
 ## The drawing file format
 
-A `.000` file is a list of 6-byte records, three big-endian 16-bit words, padded to a multiple of 512 bytes. The first record is `0040`, then the number of records twice. A point record is a code, X and Y. Codes ending in 1 move and codes ending in 3 draw (5 and 7 for dashed lines). Coordinates are 48 units per millimetre with zero at 33856 (`8440` hex) at the normal scale. The `0010` digit gives the pen width in steps of 0.3 mm. A circle is a group opened by a `0004` record and closed by `0000`, holding a centre mark (code `0038`) and straight segments. Text is one record per character, with twice the character code in the low byte and the size (0 = 1.25 up to 7 = 14.00) in the top three bits; a record ending in `28` follows text entered with `CP`.
+A `.000` file is a list of 6-byte records, three big-endian 16-bit words, padded to a multiple of 512 bytes. The first record is `0040`, then the number of records in use (header included), then usually the same number again. Bytes after the last record in use are leftovers.
 
-A `.SYM` file starts with `0004` and has points measured from the window's corner, in the same 48 units per millimetre; its name is split between the `0004` and `0000` records. A symbol loaded into a drawing is stored there as the same kind of named group. Construction lines are move and draw records with width digit 0 (`0001`, `0003`). Ellipses and ellipse segments are a centre mark and straight segments. Each label placed with Entries is a group of its own.
+**Points.** The first word is odd: bit 1 is move (0) or draw (1); bits 2-3 the line style (solid, short dashes, long dashes, dash-dot); bits 4-7 the width in steps of 0.3 mm (0 for construction and dimension lines); bits 12-14 the Linecode less one; bit 15 marks a guide line. The next two words are X and Y, 48 units per millimetre with zero at `8440` hex, on paper (the input scale is only in the `.INF` file).
+
+**Text.** One record per character, first word even: bits 0-8 twice the character code, bit 12 reflected, bits 9-11 character set and rotation (0 set 1; 1 set 2; 2 set 3 or turned 270; 4 turned 180; 6 turned 90), bits 13-15 the size (0 = 1.25 up to 7 = 14.00 mm). Text entered with `CP` is followed by a record with code 20.
+
+**Groups** open with `0004` and four bytes and close with `0000` and four bytes, and can be inside each other. The first byte is 2 for a circle (the second is its number of sides), 4 for a dimension figure, 5 for an Entries label; for a symbol the eight bytes are its file name.
+
+Circles hold a centre mark (`0038`) and straight sides. Arcs, ellipses, rounded corners and hatching are only straight lines. A `.SYM` file starts with `0004`, has no `0040` header, and its points are measured from the stored window's corner, without the `8440` offset.

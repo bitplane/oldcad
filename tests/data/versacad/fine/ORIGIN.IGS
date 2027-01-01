@@ -1,0 +1,8 @@
+IGES file generated from a VersaCAD drawing                             S      1
+,,10HORIGIN..2D,6Horigin,40HVersacad 5.3 to IGES 3.0 File Translator,3H5G      1
+.3,16,11,53,11,53,11HORIGIN..IGS,1.0,1,4HINCH,30,0.46875,13H270101.03504G      2
+6,,,5HR & D,8HVersacad,4,0;                                             G      3
+     110       1       1       1       1                        00000000D      1
+     110       0       1       1                             NEW        D      2
+110,11.0,6.0,.0,15.0,8.0,.0;                                           1P      1
+S      1G      3D      2P      1                                        T      1

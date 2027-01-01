@@ -25,7 +25,7 @@ OTHERS = {
     "dynacadd-atari/plot-gem/PLT.GEM",
     "gfa-draft/RECT.GEM",
     "gfa-draft/nest-box-front/FRONT.GEM",
-}
+} | {path.relative_to(DATA).as_posix() for path in DATA.glob("free-dee-atari/fine/*.GEM")}
 near = pytest.approx
 
 
@@ -178,7 +178,9 @@ def test_pages(name, size):
 @pytest.mark.parametrize("name", sorted(OTHERS))
 def test_other_programs(name):
     drawing = oldcad.read(DATA / name)
-    assert drawing.program == "GEM metafile" and drawing.objects and not drawing.problem
+    empty = Path(name).stem in {"empty", "point", "point-origin"}  # no lines, or one with a single point
+    assert drawing.program == "GEM metafile" and not drawing.problem
+    assert bool(drawing.objects) != empty
 
 
 def test_an_upside_down_page():

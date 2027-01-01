@@ -1,0 +1,6 @@
+REM Fichier historique crée le  1/ 1/2027
+POI P1 0 102
+POI P2 100 103
+DRO D1 P1 P2
+AXE P1 D1 P2 FIN
+FIN01/01/2027 07:36

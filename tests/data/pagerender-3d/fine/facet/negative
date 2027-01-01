@@ -1,0 +1,5 @@
+facet   cart   Results:negative
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+f00   -30 -30 -10   -30 -20 -10   -20 -30 -10

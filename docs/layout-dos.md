@@ -4,9 +4,9 @@
 
 LayOut draws plans of any space whose measurements you know (rooms, floor plans, plots of land, quilts, printed pages, circuit boards) and keeps an inventory of what is in them. Everything is a rectangle: the area with its walls, doors and windows, and up to 26 named **content blocks** on each sheet. It was written by Martin L. Waldman of San Antonio, Texas, and distributed as shareware by Software Co-op of Indianapolis. Its copyright line reads 1991, 1992, 1993.
 
-This guide covers version 4.0 and says at the end how [3.0 differs](#version-30).
-
 There's a [film of drawing a farm shop plan and inventory](https://youtu.be/qeUZEzKBDf8) in it.
+
+This guide covers version 4.0 and says at the end how [3.0 differs](#version-30).
 
 ## Contents
 
@@ -73,6 +73,8 @@ A **file** is one plan, with a title. It holds 1 to 26 **sheets**, each a separa
 
 **There is no Save command.** Changes are written when you leave the program (Esc, Y) or choose another file. Leave properly, without just closing the emulator.
 
+**A deletion on its own is not saved.** Clearing a block, a door or a window does not mark the plan as changed. If you clear something and then leave without changing anything else, it is back the next time. Make one more change before leaving, for example type a size or the index interval again with the same value.
+
 **Layout File selection** (at the start, or `L`) lists the titles of the plans in the folder.
 
 - A number and Return opens that plan.
@@ -129,9 +131,13 @@ This screen holds the area itself. The prompt is **To make a change press U, R, 
 | Half | 480 × 384 | 528 × 456 |
 | Quarter | 960 × 768 | 1056 × 912 |
 
-The ratio changes only the drawing, never the numbers you entered. **Choose the ratio (and video mode) before typing sizes**, because it sets the maximum the prompts accept.
+The ratio changes only the drawing, never the numbers you entered. **Choose the ratio (and video mode) before typing sizes**, because it sets the maximum the prompts accept. Changing the ratio afterwards is not checked: a 200 × 150 area can be switched to Double, and the drawing then runs off the screen.
 
 **Doors and windows.** Press `D` or `W`, then the number 1–6, then the wall: `T` top, `B` bottom, `L` left, `R` right, or `C` to clear that entry. Then give the position (distance right of the top left corner for top and bottom walls, distance down for left and right walls) and the size. A door is drawn as a gap in the wall with its ends framed. A window is a gap with a dashed line. They are drawn only when the border is **Walls**; with Edges or none they stay in the file but don't show.
+
+**Clearing a door or window damages the sheet name** in 4.0: its first letter disappears (*Base* shows as *ase*). Put it right with `T`, `S`, typing the whole name again.
+
+A position or size that runs past the corner is accepted as typed.
 
 To take out a whole wall, put a door the full length of it. Don't overlap a door and a window: the door's frame shows inside the window.
 
@@ -153,6 +159,8 @@ The list shows blocks A to M and N to Z with **Name**, **Size** (Len, Wid), **Po
 
 Return closes the window, and Return again leaves the list.
 
+**Minus signs are dropped** from sizes and positions: a position typed as -10, -5 becomes 10, 5. A position beyond the area is accepted, and the block is drawn outside it.
+
 What a block produces depends on what you fill in:
 
 - **Size and position**: a box, with its letter on the screen and its name near the middle on paper.
@@ -164,7 +172,7 @@ Inner walls, fixtures and furniture are all blocks; there are no lines, circles 
 
 A **[C]** item is edited in place. A **[N]** item asks **Enter the Inventory Item numeric value**: digits, an optional sign and decimal point. Numbers are shown right-aligned.
 
-Blocks whose name starts with `*`, blocks with no size, and empty blocks are left out of the inventory print and the .CSV file.
+Blocks whose name starts with `*`, blocks with no size, and empty blocks are left out of the inventory print and the .CSV file. A block with a size but no position is left out of the .CSV file too.
 
 ## Drawing the sheet (D)
 
@@ -205,7 +213,7 @@ To draw a new block: `M`, an unused letter, move to its top left corner, Ins, mo
 | Key | Does |
 |---|---|
 | T | Title of Plan, up to 30 characters: the name in the file list |
-| S | Sheet Name of the current sheet, up to 20 characters (not P, as the manual on the disk has it) |
+| S | Sheet Name of the current sheet, up to 20 characters (the manual says P; the program uses S) |
 | P | Printer Type: 1 Dot Matrix (Epson FX / IBM graphics), 2 Laser (HP LaserJet) |
 | V | Video mode: 1 640 × 200, 2 640 × 480 (only shown where both are available; see below) |
 | 1–6 | Inventory column |
@@ -225,7 +233,7 @@ The program prints to the DOS `PRN` device.
 
 **Print this Sheet (P)**, from the Function Menu or the drawing, shows the sheet without block letters and says **Set the Dot Matrix Printer on line. Press (P)rint or (Esc)**. Press `P` again. One page holds the plan title and date, sheet number and name, size and index interval, the drawing with block names, the door and window table and the table of all 26 blocks.
 
-**Inventory Print (I)** asks **Set Dot Matrix printer on line - press Print or Esc**: press `P`. It covers every sheet of the file: a heading line per sheet, then a line per block with sheet number, letter, name and the six items, separated by `|`.
+**Inventory Print (I)** asks **Set Dot Matrix printer on line - press Print or Esc**: press `P` (the manual says any key). It covers every sheet of the file: a heading line per sheet, then a line per block with sheet number, letter, name and the six items, separated by `|`.
 
 **Printing to a file in DOSBox-X**: add to the configuration
 
@@ -250,6 +258,9 @@ Text is quoted and padded with spaces, numbers are not quoted, and a blank line 
 ## Traps
 
 - **No Save command.** Leave with Esc, Y.
+- **A clear by itself is not saved.** Change something else too.
+- **Clearing a door or window** (4.0), or adding one (3.0), removes the first letter of the sheet name. Type the name again.
+- **Minus signs are dropped** from sizes and positions.
 - **Typing overwrites** and does not clear the rest of the field.
 - **Return at the Function Menu asks to exit.**
 - **Sizes are limited** by ratio and video mode. Set those first.
@@ -271,6 +282,8 @@ Version 3.0 (1991) has the same plans, menus and keys in most respects. Its diff
 - On **Set Titles/Printer Type** the keys are `P` Plan Title, `S` Sheet Name, `T` Printer Type, `1`–`6` columns.
 - There is no choice of video mode. The drawing is in colour (blue on yellow as DOSBox-X shows it).
 - Menus say *Return (no change)* where 4.0 says Esc.
+- **Make a .CSV file** (`M`) writes the file at once, without asking you to press Return. An extra Return brings up the Exit question.
+- **Adding a door or window removes the first letter of the sheet name.** Enter the doors and windows first, then the name (`T`, `S`).
 - It beeps for input unless started with `layout /q`; 4.0 is quiet unless started with `/b`.
 - According to its manual, `.LY2` files from version 2 need a converter, `LY2CONV.COM`, which was sent to registered users.
 

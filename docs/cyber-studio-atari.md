@@ -145,19 +145,20 @@ self-intersects or is drawn counter-clockwise.`
 
 ## Changing and arranging
 
-- **Move:** drag in the Top, Right or Front window. Hold the button a moment before moving. The drag direction
+- **Move:** drag in the Top, Right or Front window. Hold the button still until the pointer becomes a hand and the window's title shows the object's name, then move.
+  This can take a few seconds. The drag direction
   icon limits it: a drag across the allowed direction does nothing.
 - **Copy:** hold **Shift** and drag, with the two-squares icon on "one object". Let go, type a name for the copy in the `Object name:` box, OK. In group dragging the program says
   `You cannot copy objects when they are dragged as a group!`
-- **Size:** Object Group Size (C): slider in percent, OK.
+- **Size:** Object Group Size (C): slider in percent, 50 to 200, OK. For more, do it again.
 - **Turn:** first make active the window that looks along the axis you want to turn about (in Top, the turn is
-  about the upright axis). Object Group Rotation: dial or slider in degrees, OK.
+  about the upright axis). Object Group Rotation: dial or slider in degrees, OK. The slider opens at the angle used last time.
 - **Turn or scale round your own point:** set the centre icon to `?`. It needs four-window mode with a side view
   on.
 - **Which objects:** **Objects > Select** lists the names in the current group. Click names, or All or None, then
   OK. Groups A to D let you keep sets apart; size, turning and group dragging act on the group.
 - **Delete:** **Objects > Delete**. The warning says a deleted object is gone forever; click OK.
-- **Shade:** **Colors > Recolor** shows the shade rows and the object's name. Pick a row; **Next** goes to the next
+- **Shade:** **Colors > Recolor** shows the shade rows and the object's name (in monochrome the box is `Reshade Object`). Pick a row; **Next** goes to the next
   object, **Done** ends. Reshading an object with several shades makes it one shade, after a warning.
 - There is no undo for joins and deletes. Save first.
 
@@ -189,7 +190,8 @@ The lights box (G) has **SOURCE A, B, C** and **AMBIENT**.
 - Click a source's **name** to choose it. The strength row **0 to 7** and the light bulbs then belong to it.
 - Drag the bulb in the **TOP**, **FRONT** and **RIGHT SIDE** boxes to place it.
 
-A new scene has only A on, at 7. The lights are saved in the drawing.
+At the start only A is on, at 7. The lights are saved in the drawing. File > New does not reset them: a new scene keeps
+the lights you last used, and loading a drawing brings its own.
 
 ## Colours
 
@@ -262,7 +264,7 @@ two choices are grey. Stereo CyberMate file names may have 6 characters at most.
 | Save all | saves every object |
 | Save group | saves the current group |
 | Merge... | adds a file's objects to the scene |
-| Object list | every point and face as text, to Printer or Disk |
+| Object list | every point and face of the current group as text, to Printer or Disk |
 | Set drive | choose drive A to P |
 | Delete file | deletes a file from disk |
 | Save config | keeps your settings in `CAD3D2.CNF` |
@@ -273,6 +275,10 @@ two choices are grey. Stereo CyberMate file names may have 6 characters at most.
 | Quit | leaves, after a reminder to save |
 
 - Type **`.3D2`** yourself. The program asks for that extension.
+- Save all, Save group, Merge and Object list are grey while there are no objects, so an empty scene can't be saved.
+- Load with objects in memory first warns `A NEW operation will be performed!`; OK erases them.
+- If a merged object has the name of one already there, `Object Name Conflict!` asks for a new name.
+- The scale from Establish scale is not saved in the drawing: set it again after loading.
 - Version 1 `.3D` files load too. CAD-3D 1 can't be expected to read `.3D2`.
 - A `.3D2` holds the objects with names and shades, the lights and the colour palette.
 - Object list > Disk is the way to get exact coordinates out. There is no export to other 3D formats in the

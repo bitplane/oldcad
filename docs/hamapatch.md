@@ -5,7 +5,7 @@
 hamaPatch is a freeware 3D modeller from Japan. You draw smooth spline curves
 through control points; where curves enclose an area they form a patch
 surface. You can give objects materials, add lights, and export the scene to
-a renderer or to other modellers. The About box (Help > Version) reads
+a renderer or to other modellers. The About box reads
 "hamaPatch 2.9, Copyright (C) 2000 / 2001 / 2002". Neither it nor the program
 file names an author. The download has no manual or help file.
 
@@ -19,7 +19,7 @@ There's a [film of drawing a gold mortar and pestle sign](https://youtu.be/pF1C4
   that DLL beside `hamaPatch.exe`.
 - At the first start "Select Resource Type" asks Japanese or English. If the
   program closes right after you choose, start it again.
-- It runs in Wine 11 with OpenGL (tried in a Wine virtual desktop). If it dies
+- It runs in Wine 11 with OpenGL. If it dies
   with an `X_ShmPutImage` error, turn off the X server's MIT-SHM extension. If
   views stay black, set the string `UseEGL`=`N` under
   `HKCU\Software\Wine\X11 Driver`. In Wine, black rectangles may be left where
@@ -119,7 +119,8 @@ base, then up, and stop at the rim.
 
 - Tools: **Select** (drag a rectangle), **Select with Rope** (free outline),
   **Select Curve**. Selected points are green, others red. Enter unselects
-  everything.
+  everything. A rectangle drawn over points that are already selected (as a
+  newly inserted shape is) unselects them, so press Enter first.
 - **Select** menu: All, None, Inverse, Invisible, Connected (the points joined
   to the selected ones), Spline, Select Curve, Hide Selection, Show All.
 - **Translate, Scale, Rotate** tools change the selection when you drag in a
@@ -127,10 +128,15 @@ base, then up, and stop at the rim.
   hides the arrows of the manipulator. **X, Y, Z on/off** (also keys X, Y, Z)
   lock the axes.
 - Exact values: Model > Translate, Rotate, Scale open boxes for X, Y, Z
-  (Translate starts at 0, Scale at 1).
+  (Translate starts at 0, Scale at 1). The Translate boxes stop at 10000 and
+  -10000: 100000 typed becomes 10000.
 - **Model** menu also: Flip X, Flip Y, Flip Z, Toggle Invisibility, Shift
   Position, Align Points, Extrude(select curve), Peak and Round (Around Select
   Curve).
+- **Shift Position** shows the selection's bounding box (Max, Min, Size for X,
+  Y, Z, a handy way to read coordinates) and moves it so that the centre, the
+  minimum or the maximum is at 0, on the ticked axes. On some flat shapes OK
+  answered "Please enter a number"; Align Points did the same.
 
 ## The Edit menu
 
@@ -343,3 +349,8 @@ Beside the program:
 - Surfaces are not shown until you switch them on (Show > Surface, per view).
 - Ctrl+Z does not undo.
 - With nothing drawn, Save writes a valid empty model.
+- Hidden points and the views' Surface setting are not saved.
+- A single closed curve (the Circle or Square shape by itself) has no surface:
+  exported, `.obj` has only points and `.dxf` has faces without corners.
+- Ticking **disable edit** on an object greys Extrude, Clone, Delete, Peak and
+  Round until it is unticked.

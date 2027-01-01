@@ -61,7 +61,7 @@ A new session starts with the key cursor and the rotation centre at X 180, Y 112
 ## Placing the key cursor
 
 - **Arrow keys** move it one *cursor jump* (4 units at the start). The **Cursor** menu has Cursor Up, Down, Left and Right.
-- **Cursor Position... (G)** shows and edits it. **Set** applies your numbers. **Continue** (the default, so **Return**) closes the box without applying them. Each field takes up to four digits before the decimal point and eight after. Each has **+** and **-** boxes for the sign. **The sign box keeps the sign of the old value**: if the cursor was at X -20 and you type 180, you get -180 unless you click **+**.
+- **Cursor Position... (G)** shows and edits it. **Set** applies your numbers. **Continue** (the default, so **Return**) closes the box without applying them. Each field takes up to four digits before the decimal point and eight after. **For a number with a fraction type all four places before the point** (`0050.5`, not `50.5`): typing `50.5` gave 5000.5. Whole numbers can be typed as they are. Each has **+** and **-** boxes for the sign. **The sign box keeps the sign of the old value**: if the cursor was at X -20 and you type 180, you get -180 unless you click **+**.
 - **Find Nearest Point (f1)** jumps to the nearest point of the model ("Point found").
 - **Centre Cursor (f9)** jumps to the rotation centre.
 
@@ -76,7 +76,7 @@ The model is one list of points in the order you made them. Each point is either
 | Full circle | O | draws a circle round the key cursor, starting at the last point |
 | One arc sector | A | draws one straight piece of such a circle |
 
-**Circles and arcs.** Put a point where the circle should start (Clr Home), move the key cursor to the centre, and press **O**. The radius is the distance between them. The circle lies in the plane of the current view, so keep the start point in that plane. It is made of straight lines, each spanning the *arc sector angle*: 4° gives 90 lines, 30° gives a twelve-sided figure. Press **A** repeatedly for part of a circle. A positive angle runs clockwise as you look at the view.
+**Circles and arcs.** Put a point where the circle should start (Clr Home), move the key cursor to the centre, and press **O**. The radius is the distance between them. The circle lies in the plane of the current view, so keep the start point in that plane. It is made of straight lines, each spanning the *arc sector angle*: 4° gives 90 lines, 30° gives a twelve-sided figure. If the angle does not divide 360 the number of lines is rounded up and the circle runs past its start (7° gives 52 lines, ending at 364°; 100° gives 4, ending at 400°). If the start point is not in the key cursor's plane, the new points are in the cursor's plane all the same, and the first line slopes from the start to them. Press **A** repeatedly for part of a circle. A positive angle runs clockwise as you look at the view.
 
 ## Drawing with the mouse
 
@@ -150,7 +150,9 @@ A block is an unbroken run of the point list. Its lines are drawn dotted. The ot
 
 The menu prints Shift+f4 beside both of the last two reflections; the left-right one is **Shift+f3**.
 
-When a block is turned, reflected, expanded or moved, **it comes away from the rest**: the lines that joined it to its neighbours are dropped. A copied block is added at the end of the point list.
+When a block is turned, reflected, expanded or moved, **it comes away from the rest**: the block gets points of its own, and the lines outside the block stay where they were, ending on copies of its old end points (a block in the middle of the model adds two points). No line joins the two any more.
+
+**The block reflections are the other way round from the model's:** Shift+f5 turns the block upside down, and Shift+f4 swaps its front and back. A copied block is added at the end of the point list.
 
 ## Variables, paper and the Varia menu
 
@@ -168,9 +170,9 @@ Click **OK** to keep your values. The keys below change a value by one at a time
 | Key | Effect | Menu label beside that key |
 |---|---|---|
 | ' | cursor jump +1 | Bigger Cursor jump |
-|; | cursor jump -1 | Lesser Cursor jump |
-|. | rotation angle +1 | Increase Arc |
-|, | rotation angle -1 | Decrease Arc |
+| ; | cursor jump -1 | Lesser Cursor jump |
+| . | rotation angle +1 | Increase Arc |
+| , | rotation angle -1 | Decrease Arc |
 | ] | arc sector angle +1 | Increase Rotation |
 | [ | arc sector angle -1 | Decrease Rotation |
 
@@ -210,7 +212,7 @@ One point per line, four numbers separated by spaces, lines ending CR LF:
 
     X  Z  Y  flag
 
-**The second number is the depth Z and the third is the height Y**, not the order of the Cursor position box. Flag 0 starts a new point without a line; 1 draws a line from the previous point. You can write models in a text editor. The supplied `eg.asc` describes a cube and explains the format in words after the numbers. A front face 80 wide and 80 high:
+**The second number is the depth Z and the third is the height Y**, not the order of the Cursor position box. Flag 0 starts a new point without a line; 1 (or any other number but 0, which is kept when you save again) draws a line from the previous point. Numbers such as `1.5e2` are read, but **do not write a `+` in front of a number**: reading stops there and the rest of the file is lost. You can write models in a text editor. The supplied `eg.asc` describes a cube and explains the format in words after the numbers. A front face 80 wide and 80 high:
 
     120 40 60 0
     200 40 60 1
@@ -220,11 +222,11 @@ One point per line, four numbers separated by spaces, lines ending CR LF:
 
 ### .DEE (binary)
 
-No header. Each point is 26 bytes: three 8-byte IEEE floating-point numbers, high byte first, in the same order as above (X, depth, height), then a 2-byte flag (0 or 1). The help calls this form more accurate and quicker to load.
+No header. Each point is 26 bytes: three 8-byte IEEE floating-point numbers, high byte first, in the same order as above (X, depth, height), then a 2-byte signed flag (0 or 1 as the program writes it). The help calls this form more accurate and quicker to load.
 
 ### .CML (command list)
 
-Binary 2-byte words: first the repeat count, then one GEM key code per keystroke (scan code in the high byte, character in the low byte), up to the closing I.
+Binary 2-byte words: first the repeat count, then one GEM key code per keystroke (scan code in the high byte, character in the low byte), up to the closing I, and then one spare word of no meaning.
 
 ## Printing and GEM metafiles (from the program's texts)
 
@@ -237,6 +239,8 @@ Print and Metafile are greyed unless **GDOS** is loaded when the computer starts
 - At least 70K is left free for drivers. If a driver will not load, mark it resident (`21r`) in `ASSIGN.SYS` and restart.
 
 The supplied `bed.gem` is an example of the output, and `bed.asc` a larger example model.
+
+Metafile works when `GDOS1_1.PRG` is in `C:\AUTO`, `ASSIGN.SYS` in the root of C: has a `path =` line naming the folder of the drivers and a line `31 meta.sys`, and `META.SYS` is in that folder. Press **D**, type a name ending in `.GEM`, then choose **Large** or **Small**. The file holds the window as flat lines in the current view (a perspective view too): Large has a separate object for each line, Small joins connected lines. The driver also leaves a small `GEMFILE.GEM` behind. The copy of `META.SYS` supplied with BeckerCAD ST wrote nothing until the stray `/0` after the text `GEMFILE.GEM` inside it (two bytes, at 0x14C9 in that copy) was replaced by zero bytes.
 
 ## Help
 
@@ -251,3 +255,5 @@ The **Help** menu has General, File, View, Move, Draw, Command list, Def Block, 
 - The rotation and arc keys do not match their menu labels.
 - A transformed block is detached from its neighbours.
 - There is no undo. Save before block or whole-model changes.
+- Saving onto an existing name replaces the file without asking.
+- An empty model saves as a file of no bytes. **Loading an empty `.DEE` file crashes the program** (an empty `.ASC` file loads as an empty drawing).

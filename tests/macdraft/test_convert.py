@@ -247,6 +247,7 @@ def test_files_of_other_programs():
     for path in OURS.glob("*.pict"):
         assert not macdraft.accepts(path.read_bytes())
     assert not macdraft.accepts(bytes(START))
+    assert not macdraft.accepts(bytes.fromhex("0002f3a00ca0000006400000") + bytes(2))  # a whole file, of 14 bytes
 
 
 def test_every_scale():
