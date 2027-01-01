@@ -100,6 +100,7 @@ SAMPLES = {
     "thinking2d": "thinking2d",
     "tigercad": "tigercad",
     "turbocad": "turbocad-4",
+    "turbodraw": "turbodraw",
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
     "xcad": "xcad",
