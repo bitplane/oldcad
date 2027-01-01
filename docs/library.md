@@ -208,7 +208,7 @@ turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is,
 
 - Pillow's `Image.save()` can't write these, as they hold shapes and not pixels.
 - X-CAD can save drawings without the lines that it drew. Those have their text in
-  Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
+  Pillow's font, plainer dimensions, and only the symbols whose files are there. Patterned areas are plain in any
   drawing. Whatever's affected is listed in `image.info["missing"]`.
 - Damaged drawings raise `oldcad.DamagedFile`. To see what can be read of one that's
   cut short, use `oldcad.read(path, tolerant=True)`, or set Pillow's

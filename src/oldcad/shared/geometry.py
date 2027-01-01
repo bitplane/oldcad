@@ -518,3 +518,9 @@ def join_lines(lines, near=0, most=math.inf):
             joined += more[1:]
         found.append(joined)
     return found
+
+
+def upright(angle):
+    """The angle for a text along a line, so that it isn't upside down."""
+    angle = math.remainder(angle, math.pi)
+    return angle + math.pi if angle <= -math.pi / 2 + 1e-9 else angle

@@ -1,7 +1,9 @@
 """Turns what X-CAD keeps into a general drawing."""
 
 import math
+from dataclasses import replace
 
+from oldcad.errors import FormatError
 from oldcad.formats.xcad import document as xcad
 from oldcad.model import drawing
 from oldcad.model.shapes import (
@@ -22,7 +24,8 @@ from oldcad.model.shapes import (
     Spline,
     Text,
 )
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, dimensions, geometry
+from oldcad.shared.beside import linked, nothing
 
 UNITS = ("mm", "cm", "m", "km", "in", "ft", "mi")
 UNITS_IN_MM = tuple(drawing.UNITS[unit] for unit in UNITS)
@@ -35,21 +38,31 @@ STYLES += (0xEAEA, 0xFCCC, 0xFFF0, 0x8888, 0xC0C0, 0xFF08, 0xF000, 0xAA00)
 ALIGN = {-1: "left", 0: "centre"}  # anything else is right
 MARKS = {0: "plus", 1: "triangle", 2: "diamond"}
 DIMENSIONS = ("horizontal", "vertical", "linear", "point", "angular", "diametric", "radial")
+STRAIGHT = ("first", "second", "line")
+ROLES = {xcad.HORIZONTAL: STRAIGHT, xcad.VERTICAL: STRAIGHT, xcad.LINEAR: STRAIGHT}
+ROLES[xcad.ANGULAR] = ("corner", "first", "second", "line")
+ROUND = ("towards", "centre")  # of a radius or a diameter, whose line goes out to the first one
+SYMBOLS = 1 << 16  # the first number for a symbol from another file, which no object can have
 RELATIONS = {13: "children", 14: "equals", 15: "parents"}
 LIGHT_PAPER = 100  # the first revision from programs that draw on colour 1 and not colour 0
 SMALLEST = 1e-9  # size that a viewport could be
 CLOSE = 2.5  # display units that rounding can move a point by
 
 
-def convert(document):
+def convert(document, beside=nothing):
+    """What's in a drawing. The symbols in it are kept in other files, so `beside` looks for those."""
     palette = document.setting(3) or document.setting(6) or ()
     palette = tuple(palette[:8]) + PALETTE[len(palette) :]
     views = {
         number: _view(entity, viewport, document.sheet) for number, (entity, viewport) in document.viewports.items()
     }
     names = {entity.index: entity.one(12) for entity in document.entities if entity.kind == xcad.ATTRIBUTE}
-    maker = _Maker(document, palette, names)
+    symbols = _Symbols(palette, beside)
+    maker = _Maker(document, palette, names, symbols)
     lists = [block.value for block in document.settings if (block.kind, block.sub) == (2, 2)]
+    objects = [
+        maker.object(entity) for entity in document.entities if entity.index >= 34 and entity.kind > xcad.ATTRIBUTE
+    ]
     return drawing.Drawing(
         program="X-CAD",
         paper=palette[1 if document.revision >= LIGHT_PAPER else 0],
@@ -58,13 +71,75 @@ def convert(document):
         unit=next(iter(views.values())).unit,
         sheet=_sheet(document.sheet),
         views=views,
-        objects=[
-            maker.object(entity) for entity in document.entities if entity.index >= 34 and entity.kind > xcad.ATTRIBUTE
-        ],
+        objects=objects,
+        symbols=symbols.found,
         palette=palette,
         problem=document.problem,
         source=document,
     )
+
+
+def _dimension(shape):
+    """What a dimension looks like, more or less, or None if it doesn't say enough."""
+    measure, look = dimensions.measure_of(shape), shape.style
+    if not measure or not look or not shape.text_style:
+        return None
+    places = max(0, min(look.precision, 15))
+    value = measure.value * (look.scale or 1)
+    sign = {"diametric": "Ø", "radial": "R"}.get(shape.kind, "")
+    text = shape.text or f"{sign}{math.degrees(value) if shape.kind == 'angular' else value:.{places}f}"
+    return dimensions.picture(measure, text, shape.text_style.height, shape.pen)
+
+
+def convert_symbol(symbol, beside=nothing):
+    """What's in the file of a symbol, with the point that it's held by at 0. The file doesn't say what unit it's in."""
+    symbols = _Symbols(PALETTE, beside)
+    layers = {entity.layer for entity in symbol.entities} | {0}
+    return drawing.Drawing(
+        program="X-CAD",
+        paper=PALETTE[1],
+        layers={number: drawing.Layer(number, _colour(PALETTE, 0)) for number in sorted(layers)},
+        unit="",
+        objects=symbols.inside(symbol),
+        symbols=symbols.found,
+        palette=PALETTE,
+        source=symbol,
+    )
+
+
+class _Symbols:
+    """The symbols that a drawing has copies of, from the files that they're in."""
+
+    def __init__(self, palette, beside):
+        self.palette, self.beside = palette, beside
+        self.numbers, self.found = {}, []
+
+    def number(self, name):
+        """The number of a symbol, or None if its file isn't there. Its name can have a folder or a disk in front."""
+        plain = name.replace(":", "/").strip("/")
+        if plain.lower() in self.numbers:
+            return self.numbers[plain.lower()]
+        self.numbers[plain.lower()] = None  # until it's all there, as it can't be in itself
+        data = linked(self.beside, f"{plain}.sym") if plain else None
+        if not data or data[:4] != xcad.SYMBOL_MAGIC or len(self.found) >= drawing.DEEPEST * 100:
+            return None
+        try:
+            children = self.inside(xcad.Symbol.parse(data))
+        except FormatError:
+            return None
+        number = SYMBOLS + len(self.found)
+        self.found.append(drawing.Object(number, "symbol", name=plain.split("/")[-1], children=children))
+        self.numbers[plain.lower()] = number
+        return number
+
+    def inside(self, symbol):
+        maker = _Maker(None, self.palette, {}, self)
+        x, y = symbol.handle
+        place = Place((-x, -y, 0))
+        return [
+            replace(item, shapes=[curves.moved(shape, place, CLOSE) for shape in item.shapes])
+            for item in map(maker.object, symbol.entities)
+        ]
 
 
 def _colour(palette, number):
@@ -103,7 +178,7 @@ def _view(entity, viewport, sheet):
     )
 
 
-def _dots(style):
+def dots_of(style):
     """The lengths of the dashes and gaps in a line style."""
     bits = f"{STYLES[style & 15]:016b}"
     if "0" not in bits:
@@ -119,7 +194,7 @@ def _dots(style):
 
 
 def _hard_pen(weight, style):
-    return Pen(weight=max(1, weight), dots=_dots(style))
+    return Pen(weight=max(1, weight), dots=dots_of(style))
 
 
 def _parameter(angle, major, minor):
@@ -129,28 +204,36 @@ def _parameter(angle, major, minor):
 
 
 class _Maker:
-    def __init__(self, document, palette, names):
+    def __init__(self, document, palette, names, symbols):
         self.palette = palette
-        self.viewports = document.viewports
-        self.has_strokes = document.has_strokes
+        self.viewports = document.viewports if document else {}
+        self.has_strokes = bool(document and document.has_strokes)
         self.names = names
+        self.symbols = symbols
 
     def object(self, entity):
         shapes = _shapes(entity, self.pen(entity), *self.fill(entity))
+        shapes = [
+            replace(shape, target=self.symbols.number(shape.name)) if isinstance(shape, Reference) else shape
+            for shape in shapes
+        ]
         viewport = self.viewports.get(entity.viewport, (None, None))[1]
         drawn = None
         if self.has_strokes:
             drawn = [self.drawn(entity, strokes, viewport) for strokes in entity.strokes if strokes.lists and viewport]
         elif entity.kind == xcad.LINE and shapes and shapes[0].pen.width and len(set(shapes[0].points)) == 1:
             drawn = []  # as a wide line that goes nowhere doesn't show
+        elif entity.kind == xcad.DIMENSION and shapes:
+            drawn = _dimension(shapes[0])
         return drawing.Object(
             id=entity.index,
             word=xcad.KINDS.get(entity.kind, f"unknown {entity.kind}"),
             layer=entity.layer,
-            view=entity.viewport,
+            view=entity.viewport if self.viewports else None,
             shapes=shapes,
             drawn=drawn,
-            exact=bool(drawn) and _same(shapes, drawn, CLOSE / viewport.scale),
+            exact=self.has_strokes and bool(drawn) and _same(shapes, drawn, CLOSE / viewport.scale),
+            worked_out=bool(drawn) and not self.has_strokes,
             visible=entity.visible,
             depth=entity.depth,
             attributes={
@@ -229,14 +312,18 @@ def _shapes(entity, pen, fill, outline):
         if details is None:
             return []
         name = DIMENSIONS[details.type] if details.type < len(DIMENSIONS) else "unknown"
+        points, roles = details.points, ROLES.get(details.type, ())
+        if details.type in (xcad.DIAMETRIC, xcad.RADIAL):
+            points, roles = [*points[:1], details.centre], ROUND
         return [
             Dimension(
                 name,
-                details.points,
+                points,
                 details.radius,
                 entity.one(12) or "",
                 style=entity.one(17),
                 text_style=entity.one(11),
+                roles=roles if len(roles) == len(points) else ("",) * len(points),
             )
         ]
     if not boundaries:

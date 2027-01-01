@@ -8,7 +8,7 @@ from oldcad.format import Format
 FORMATS = {
     format.name: format
     for format in (
-        Format("xcad", "X-CAD", "X-CAD 2D drawing", (".xdr",), writes=()),
+        Format("xcad", "X-CAD", "X-CAD 2D drawing or symbol", (".xdr", ".sym"), uses_others=True),
         Format("draftchoice", "DraftChoice", "DraftChoice drawing", (".dch", ".dcw", ".sym")),
         Format("minicad", "MiniCAD+", "MiniCAD+ 1.0 drawing", (".mcd",)),
         Format("clariscad", "Claris CAD", "Claris CAD 2 drawing", (".cad", ".cst")),

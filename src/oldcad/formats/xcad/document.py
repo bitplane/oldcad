@@ -1,21 +1,26 @@
-"""Reads X-CAD's drawings (.xdr) into the objects that X-CAD keeps, with nothing left out.
+"""Reads X-CAD's drawings (.xdr) and symbols (.sym) into the objects that X-CAD keeps, with nothing left out.
 
 Every block of data is kept as it was, in `Block.data`. The ones that are understood
 have their fields in `Block.value` too.
 """
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 
 from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"ACDR"
+SYMBOL_MAGIC = b"ACSY"
 HEADER = 16
+SYMBOL_HEADER = 128
+HANDLE = 48  # where a symbol's header has the point that it's held by
+FIRST = 1025  # the number of the first object that somebody drew
 NO_STROKES = 1  # the only one of the header's flags that X-CAD looks at
 FLOATS = 1  # the last revision to have 4-byte numbers where later ones have 8
 LARGEST = 1e12  # further than any drawing goes: only a damaged file has more
 
 # The kinds of object
+SHEET = 2  # the number of its object. The other viewports come next
 SETTINGS, VIEWPORT, ATTRIBUTE, STRING, ARC, ELLIPSE, POINT, POLYGON, LINE, SPLINE = range(10)
 HATCH, TEXT, TEXT_NODE, DIMENSION, SYMBOL, TERMINAL, NETLINE = range(10, 17)
 KINDS = {
@@ -35,6 +40,9 @@ KINDS = {
     NETLINE: "netline",
 }
 
+# The kinds of dimension
+HORIZONTAL, VERTICAL, LINEAR, POINT_DIMENSION, ANGULAR, DIAMETRIC, RADIAL = range(7)
+
 # The kinds of stroke list
 VECTORS, FILLED, FILLED_LINE, MARK = 1, 2, 3, 4
 
@@ -50,6 +58,11 @@ class Record:
         layout = ">" + (cls.LAYOUT if precise else cls.LAYOUT.replace("d", "f"))
         values = struct.unpack_from(layout, data.ljust(struct.calcsize(layout), b"\0"))
         return cls(*(_text(value) if isinstance(value, bytes) else _number(value) for value in values))
+
+    def to_bytes(self):
+        """The same with 8-byte numbers, as the later programs have them."""
+        values = (getattr(self, each.name) for each in fields(self))
+        return struct.pack(f">{self.LAYOUT}", *(_bytes(value) if isinstance(value, str) else value for value in values))
 
 
 @dataclass
@@ -224,6 +237,7 @@ class DimensionDetails:
     points: list
     radius: float
     viewport: int
+    centre: tuple = (0, 0)  # of what was measured, if it's round
 
 
 @dataclass
@@ -266,6 +280,7 @@ class Entity:
     words: tuple  # one of flags, and three to be used for anything
     blocks: list = field(default_factory=list)
     strokes: list = field(default_factory=list)
+    data: bytes = field(default=b"", repr=False, compare=False)  # all of it, as it was in the file
 
     @property
     def kind(self):
@@ -299,6 +314,10 @@ class Entity:
 
 def _text(data):
     return data.split(b"\0")[0].decode("latin-1")
+
+
+def _bytes(text):
+    return text.encode("latin-1", "replace")
 
 
 def _number(value):
@@ -340,9 +359,9 @@ def _soft_font(data, precise):
 def _dimension_details(data, precise):
     layout = ">BB11dBB" if precise else ">BB11fBB"
     kind, flags, *numbers, viewport, count = struct.unpack_from(layout, data.ljust(struct.calcsize(layout), b"\0"))
-    points = _pairs([_number(value) for value in numbers[:10]])[:count]
+    points = _pairs([_number(value) for value in numbers[:10]])
     # The radius holds whatever was in memory unless it's used, so it isn't checked.
-    return DimensionDetails(kind, flags, points, numbers[10], viewport)
+    return DimensionDetails(kind, flags, points[:count], numbers[10], viewport, points[2])
 
 
 def _attribute(sub):
@@ -412,9 +431,9 @@ READERS = {
 
 
 class _Reader:
-    def __init__(self, data):
+    def __init__(self, data, at=HEADER):
         self.data = data
-        self.at = HEADER
+        self.at = at
 
     def take(self, size):
         if size > len(self.data) - self.at:
@@ -465,14 +484,12 @@ def _run(words, at, count):
 
 
 def _entity(reader, revision, has_strokes):
-    precise = revision > FLOATS
+    precise, start = revision > FLOATS, reader.at
     index, _, flags1, flags2, more_strokes, more, *words = reader.fields(">HIHHIIHHHH")
     entity = Entity(index, flags1, flags2, tuple(words))
     while more:
         more, kind, sub, size = reader.fields(">IBBI")
-        data = reader.take(size)
-        read = READERS.get((kind, sub)) or READERS.get((kind, None))
-        entity.blocks.append(Block(kind, sub, data, read(data, precise) if read else None))
+        entity.blocks.append(_block(kind, sub, reader.take(size), precise))
     while has_strokes and more_strokes:
         more_strokes, layer, depth, more = reader.fields(">IBBI")
         while more:
@@ -480,7 +497,13 @@ def _entity(reader, revision, has_strokes):
             strokes = _strokes(kind, reader.take(size))
             strokes.layer_offset, strokes.depth_offset = layer, depth
             entity.strokes.append(strokes)
+    entity.data = reader.data[start : reader.at]
     return entity
+
+
+def _block(kind, sub, data, precise):
+    read = READERS.get((kind, sub)) or READERS.get((kind, None))
+    return Block(kind, sub, data, read(data, precise) if read else None)
 
 
 @dataclass
@@ -490,11 +513,12 @@ class Document:
     entities: list
     has_strokes: bool
     problem: str = ""  # why the rest is missing, if it's damaged
+    tail: bytes = field(default=b"", repr=False)  # which X-CAD doesn't look at
 
     @classmethod
     def parse(cls, data, tolerant=False):
         """Read a drawing. A tolerant one gives whatever can be read before the damage."""
-        if not accepts(data):
+        if data[:4] != MAGIC:
             raise UnknownFormat("Not an X-CAD drawing")
         if len(data) < HEADER:
             raise FormatError("The X-CAD drawing is cut short")
@@ -514,7 +538,14 @@ class Document:
             document.problem = str(error)
         if document.sheet is None:
             raise FormatError(document.problem or "The X-CAD drawing has no sheet")
+        document.tail = data[reader.at :]
         return document
+
+    def to_bytes(self):
+        """The file, from the bytes of its objects."""
+        data = b"".join(entity.data for entity in self.entities)
+        flags = self.flags if self.has_strokes else self.flags | NO_STROKES
+        return struct.pack(">4sHIIH", MAGIC, self.revision, len(self.entities), len(data), flags) + data + self.tail
 
     @property
     def viewports(self):
@@ -543,5 +574,54 @@ class Document:
         return next((block.value for block in self.settings if (block.kind, block.sub) == (2, sub)), None)
 
 
+@dataclass
+class Symbol:
+    """A file with one symbol in it. Its objects are where they were when it was made."""
+
+    header: bytes
+    entities: list
+
+    @classmethod
+    def parse(cls, data, tolerant=False):
+        if len(data) < SYMBOL_HEADER:
+            raise FormatError("The X-CAD symbol is cut short")
+        found = cls(data[:SYMBOL_HEADER], [])
+        reader = _Reader(data, SYMBOL_HEADER)
+        (count,) = struct.unpack_from(">I", data, 10)
+        try:
+            for _ in range(count):
+                found.entities.append(_entity_of_symbol(reader))
+        except FormatError:
+            if not tolerant:
+                raise
+        return found
+
+    @property
+    def handle(self):
+        """The point that it's held by, which goes where a copy is put."""
+        return tuple(map(_number, struct.unpack_from(">2d", self.header, HANDLE)))
+
+    def to_bytes(self):
+        data = b"".join(entity.data for entity in self.entities)
+        return self.header[:6] + struct.pack(">2I", len(data), len(self.entities)) + self.header[14:] + data
+
+
+def _entity_of_symbol(reader):
+    start = reader.at
+    _, size = reader.fields(">HI")
+    end = reader.at + size
+    index, flags1, flags2, count, _ = reader.fields(">HHHHI")
+    entity = Entity(index, flags1, flags2, (0, 0, 0, 0))
+    for place in range(count):
+        kind, sub, size = reader.fields(">BBI")
+        entity.blocks.append(_block(kind, sub, reader.take(size), True))
+        if place + 1 < count:
+            reader.take(4)
+    if reader.at != end:
+        raise FormatError("An object in the X-CAD symbol isn't the size that it says")
+    entity.data = reader.data[start:end]
+    return entity
+
+
 def accepts(prefix):
-    return prefix[:4] == MAGIC
+    return prefix[:4] in (MAGIC, SYMBOL_MAGIC)

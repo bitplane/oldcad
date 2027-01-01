@@ -82,7 +82,7 @@ def test_what_is_wrong_with_a_file():
     drawing = oldcad.read(SAMPLE, format="xcad")
     assert drawing.format == "xcad"
     with pytest.raises(oldcad.CannotWrite):
-        oldcad.FORMATS["xcad"].write(drawing)
+        oldcad.FORMATS["arcon"].write(drawing)
 
 
 def test_other_files_can_come_from_anywhere():

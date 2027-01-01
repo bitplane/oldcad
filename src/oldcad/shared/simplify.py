@@ -59,6 +59,7 @@ class Limits:
     bold: bool = False  # a text can be bold
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
+    hollow_lines: bool = False  # and can be only the outline of that
     heights: bool = False  # every point can have a height, and solids can be meshes
     models: bool = False  # it's for solids, so they're better than the plan that a building has of them
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
@@ -700,12 +701,15 @@ class _Simplifier:
             and not on_paper
             and pen
             and pen.width
-            and pen.filled
+            and (pen.filled or limits.hollow_lines)
             and not isinstance(shape, kinds.Text)
         ):
             across = pen.width * (real * size if pen.on_paper else 1)
             shape = replace(
-                shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across, round=pen.round)
+                shape,
+                pen=replace(
+                    self.pen(replace(pen, width=0), real * size), width=across, round=pen.round, filled=pen.filled
+                ),
             )
             if limits.keeps and limits.keeps(shape):
                 yield shape

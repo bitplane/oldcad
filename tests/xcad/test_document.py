@@ -99,7 +99,7 @@ def test_reads_sizes_and_styles():
         model.DimensionStyle(1 << 23, 1, 2, 3, 0.5, 10, 16, 3, -1, 0, 0),
         100,
         1,
-        model.DimensionDetails(5, 2, [(1, 2), (3, 4)], 15, 1),
+        model.DimensionDetails(5, 2, [(1, 2), (3, 4)], 15, 1, (5, 6)),
         -1,
     ]
 
