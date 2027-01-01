@@ -1,5 +1,6 @@
 """Writing TurboDraw's drawings. The program itself has opened files like these, and saved them with the same records."""
 
+import itertools
 import math
 from dataclasses import replace
 from pathlib import Path
@@ -140,7 +141,7 @@ def test_areas():
     wall = [(1, 1), (5, 1), (5, 1.08), (1, 1.08)]
     found, notes = elements(new(Area([wall], Fill(Colour(rgb=(0, 0, 0))))))
     rows = sorted({element.points[0][1] for element in found if element.look == 2})
-    assert all(b - a <= 8 for a, b in zip(rows, rows[1:], strict=False)) and len(rows) == 3
+    assert all(b - a <= 8 for a, b in itertools.pairwise(rows)) and len(rows) == 3
     assert "A filled area became lines" in notes
     hole = [(1.5, 1.5), (2.5, 1.5), (2.5, 2.5), (1.5, 2.5)]
     found, _ = elements(new(Area([SQUARE, hole], Fill(Colour(rgb=(255, 0, 0))))))
@@ -174,7 +175,7 @@ def test_texts():
 
 def test_texts_that_become_lines():
     turned = Text((4, 4), "Up", "x", 0.15, 0.1, math.pi / 2, pen=BLACK)
-    edge, *found = elements(new(Line([(1, 1), (9, 1)], BLACK), turned))[0]
+    _, *found = elements(new(Line([(1, 1), (9, 1)], BLACK), turned))[0]
     assert {element.type for element in found} == {raw.LINE}
     xs, ys = zip(*(point for element in found for point in element.points), strict=True)
     assert max(ys) - min(ys) > max(xs) - min(xs) - 30 and 1530 < min(xs) and max(xs) < 1625
@@ -220,6 +221,14 @@ def test_a_sheet_that_the_program_has_stays():
     original.objects[0].view = 1
     again = turbodraw.read(turbodraw.write(original)[0])
     assert again.sheet.name == "B" and again.objects[0].shapes[0].points == [(0.5, 0.75), (4.5, 4.75)]
+
+
+def test_the_scale_of_a_sheet():
+    """It doesn't matter whether the layers have it, or a view."""
+    layers = {0: Layer(0, Colour(rgb=(0, 0, 0)), scale=10)}
+    sheet = Sheet("", (11, 8.5), "in")
+    (line,) = elements(new(Line([(10, 10), (60, 40)], BLACK), sheet=sheet, layers=layers))[0]
+    assert line.points == [(300, 2900), (2300, 1700)]
 
 
 def test_too_much():

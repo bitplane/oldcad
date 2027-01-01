@@ -13,7 +13,7 @@ from oldcad import curves, geometry, lettering
 from oldcad.errors import FormatError
 from oldcad.extent import points_of
 from oldcad.shapes import Arc, Area, Bezier, Ellipse, Fill, Line, Pen, Text
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import Limits, at_real_size, simplify, with_a_view
 from oldcad.turbodraw import document as raw
 from oldcad.turbodraw import tables
 from oldcad.turbodraw.convert import PROGRAM, convert
@@ -85,7 +85,7 @@ def write(original):
         else:
             were = {item.id: item for item in before.objects}
             same = {item.id: item.source for item in original.objects if were.get(item.id) == item}
-    plain = at_real_size(original) if source or not original.sheet else original
+    plain = at_real_size(original) if source or not original.sheet else with_a_view(original)
     new = simplify(plain, LIMITS, same=same)
     objects = [item for item in new.objects if item.id not in same]
     boxes = [box for item in objects for shape in _shapes(item) if (box := _reach(shape))]
