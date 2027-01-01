@@ -4,6 +4,9 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    anim8or,
+    arcade,
+    arcon,
     autosketch,
     autosketch2,
     caddraw,
@@ -20,6 +23,7 @@ from oldcad import (
     dxf,
     easycad,
     easymodel,
+    epanet,
     fastcad,
     felixcad,
     firstcadd,
@@ -30,9 +34,11 @@ from oldcad import (
     justcad,
     jwcad,
     keycad,
+    landscape,
     macdraft,
     magnificad,
     malzkassner,
+    mastercad,
     mcad,
     microcad,
     microcadam,
@@ -48,8 +54,10 @@ from oldcad import (
     risccad,
     stcad,
     studentcad,
+    sunsetcad,
     supercad,
     svg,
+    tcady,
     technobox,
     thinking2d,
     tigercad,
@@ -59,6 +67,7 @@ from oldcad import (
     visualcadd,
     winrail,
     xcad,
+    zpcad,
 )
 from oldcad.errors import FormatError
 
@@ -95,6 +104,7 @@ FORMATS = (
     studentcad,
     cadprofessional,
     stcad,
+    anim8or,
     thinking2d,
     northcad,
     mcad,
@@ -111,15 +121,23 @@ FORMATS = (
     firstcadd,
     caddraw,
     floorplanplus,
+    landscape,
     cadvantage,
     pcdraftcad,
     desi,
+    arcade,
     supercad,
+    mastercad,
+    sunsetcad,
+    arcon,
+    zpcad,
     easymodel,
+    epanet,
+    tcady,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
-SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".pln")
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".obj", ".pln")
 
 __all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 

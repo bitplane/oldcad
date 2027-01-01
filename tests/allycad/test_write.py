@@ -199,9 +199,9 @@ def test_hatches():
 
 @pytest.mark.parametrize("align", ["left", "centre", "right"])
 def test_text_stays_where_it_is(align):
-    text = Text((10, 20), "Abc", "Times New Roman Bold", 4, 3, 0.5, 0.2, align, pen=PEN)
+    text = Text((10, 20), "Abc", "Times New Roman", 4, 3, 0.5, 0.2, align, bold=True, pen=PEN)
     (found,) = only(text)
-    assert (found.text, found.font, found.pen.colour) == ("Abc", "Times New Roman Bold", BLUE)
+    assert (found.text, found.font, found.bold, found.pen.colour) == ("Abc", "Times New Roman", True, BLUE)
     assert found.height == pytest.approx(4)
     assert found.angle == pytest.approx(0.5, abs=0.001)
     assert found.slant > 0

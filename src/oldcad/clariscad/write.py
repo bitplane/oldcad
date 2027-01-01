@@ -69,6 +69,7 @@ LIMITS = Limits(
     ends=True,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     dashes=MOST_DASHES,
     points=8000,
     keeps=keeps,
@@ -434,7 +435,7 @@ class _Builder:
         words = shape.font.split()
         font = next((number for number, name in tables.FONTS.items() if shape.font.startswith(name)), tables.GENEVA)
         face = sum(bit for bit, word in tables.FACES.items() if word in words)
-        face |= 2 * bool(shape.slant) | 4 * shape.underlined
+        face |= shape.bold | 2 * bool(shape.slant) | 4 * shape.underlined
         high, ascent = round(size * 4 / 3), size
         ink = self.layer_colour if shape.pen.colour.by else shape.pen.colour
         colour = [level * 257 for level in ink.rgb or (0, 0, 0)]

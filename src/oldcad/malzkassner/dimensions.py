@@ -8,7 +8,6 @@ from oldcad.malzkassner import tables
 from oldcad.shapes import Arc, Area, Fill, Line, Pen, Text
 
 DISTANCE, RADIUS, DIAMETER, ANGLE, ARC = "DimDist", "DimRad", "DimDia", "DimAngle", "DimArc"
-BOLD = " Bold"  # after the name of a font
 KINDS = DISTANCE, RADIUS, DIAMETER, ANGLE, ARC
 SETTINGS = 18  # numbers after the sizes of the text
 BEYOND = 1  # how much further than the dimension line the lines from the ends go
@@ -67,7 +66,8 @@ class Lettering:
     def __init__(self, font, colour, across, up):
         _, flags, weight, name = (*font, *[""] * 4)[:4]
         flags = raw.whole(flags)
-        self.name = raw.letters(name) + (BOLD if raw.number(weight) >= tables.BOLD else "")
+        self.name = raw.letters(name)
+        self.bold = raw.number(weight) >= tables.BOLD
         self.underlined = bool(flags & tables.UNDERLINED)
         self.italic = bool(flags & tables.ITALIC)
         self.pen = Pen(colour=colour)
@@ -93,6 +93,7 @@ class Lettering:
             line_spacing=between / tables.CAPITAL,
             mirrored=size < 0,
             underlined=self.underlined and tables.even(self.across, self.up),
+            bold=self.bold,
             pen=self.pen,
             length=max(0, longest * wide),
         )

@@ -133,7 +133,8 @@ def test_texts():
     assert degrees(only("fine/TXW30").angle) == [30]
     assert [only(f"fine/{name}").align for name in ("TXMID", "TXRE")] == ["centre", "right"]
     assert degrees(only("fine/TXKUR").slant) == [15]
-    assert [only(f"fine/{name}").font for name in ("TXFETT", "TXFONT")] == ["Arial Bold", "AvantGarde"]
+    assert [only(f"fine/{name}").font for name in ("TXFETT", "TXFONT")] == ["Arial", "AvantGarde"]
+    assert only("fine/TXFETT").bold and not plain.bold
     assert only("fine/TXUNT").underlined
     assert [only(f"fine/{name}").text for name in ("TX2Z", "TXUML")] == ["ABC\nDEF", "ÄÖÜäöüßé°±"]
 

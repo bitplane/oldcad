@@ -86,6 +86,7 @@ def _limits(version, unit):
         length_of=_length,
         slants=True,
         mirrored_text=True,
+        bold=True,
         wide_lines=True,
         heights=True,
         furthest=FURTHEST,
@@ -334,11 +335,14 @@ class _Writer:
         key = tuple(float(f"{length:.6g}") for length in dashes)
         return self.lines.setdefault(key, f"DASHES{len(self.lines) + 1}")
 
-    def font(self, name):
-        if name not in self.fonts:
+    def font(self, name, bold=False):
+        """The name of the style for a font."""
+        if (name, bold) not in self.fonts:
             standard = name.upper() in ("", "STANDARD")
-            self.fonts[name] = "STANDARD" if standard else self.names({0: name}, {"standard", *self.fonts.values()})[0]
-        return self.fonts[name]
+            wanted = (tables.BOLD_FONT if standard else name) + " Bold" if bold else name
+            known = {"standard", *self.fonts.values()}
+            self.fonts[name, bold] = "STANDARD" if standard and not bold else self.names({0: wanted}, known)[0]
+        return self.fonts[name, bold]
 
     def entity(self, kind, layer, pen=None, colour=None, tags=(), sub=""):
         """The pairs that every entity starts with, and then its own."""
@@ -580,7 +584,7 @@ class _Writer:
             (50, math.degrees(shape.angle) % 360),
             (41, min(100.0, max(0.01, wide))),
             *([(51, max(-85.0, min(85.0, slant)) % 360)] if slant else []),
-            (7, self.font(shape.font)),
+            (7, self.font(shape.font, shape.bold)),
             *([(71, 4)] if shape.mirrored else []),
             *([(72, across), *self.point(11, shape.position)] if across else []),
             (100, "AcDbText"),
@@ -986,6 +990,11 @@ class _Writer:
         found += self.table("LTYPE", rows)
         found += self.table("LAYER", layers)
         styles = []
+        bold = {
+            style: font if font.upper() not in ("", "STANDARD") else tables.BOLD_FONT
+            for (font, heavy), style in self.fonts.items()
+            if heavy
+        }
         for name in dict.fromkeys(["STANDARD", *self.fonts.values()]):
             tags = [
                 (2, name),
@@ -998,6 +1007,8 @@ class _Writer:
                 (3, "txt"),
                 (4, ""),
             ]
+            if name in bold:
+                tags += [(1001, tables.AUTOCAD), (1000, bold[name]), (1071, tables.BOLD | tables.SWISS)]
             styles.append(("AcDbTextStyleTableRecord", None, tags))
         found += self.table("STYLE", styles)
         found += [*self.table("VIEW", []), *self.table("UCS", [])]

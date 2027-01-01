@@ -32,12 +32,17 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CAD project 1.3, Atari ST | `.cad` | yes | yes, in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
+| T-CAD-Y, Atari ST | `.tex`, `.pex`, `.pol`, `.mat` | yes, as the shapes of what's black, since its drawings are pictures without lines, texts or a scale. TeX's `.tex` is something else | `.tex`, in black and white, `.pex` as its version "part", and changes to a `.pol` |
+| ARCADE 1.2, Atari ST | `.zng`, `.bid`, `.smd` | yes, with the layers of a `.zng` from the files beside it or the folder that it names. What's drawn in XOR mode is only see-through | `.bid`, as all the shapes are in those, and changes to a `.smd` |
+| ZPCAD 1.00, Atari ST | `.zng` | yes, with what's in its details, as its plots have | yes, with filled areas as hatching |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
+| ArCon+ 5.0, Windows | `.acp` | yes, with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions | no, as too little of a project is known to make one |
 | FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
+| 3D Landscape 1.0, Windows 3.1 | `.lnd` | yes, with plants as circles, as their pictures come with the program, and without the shape of the ground | yes, with lines as edging, areas as the ground with the nearest colour, and texts as notes |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
@@ -49,14 +54,18 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Easymodel 2.1, Windows | `.emd`, `.obq` | yes, with plain colours in place of the pictures on its faces, which aren't in the file | `.emd`, with lines and texts as thin strips, and changes to an `.obq` |
 | DesignWorkshop Lite 1.8, Windows and Macintosh | `.dw` | yes, in 3D, with its saved views. Its materials are only names | yes, with texts as lines |
 | CAD Vantage 1.00, Windows 3.1 | `.dwg` | yes, but not AutoCAD's `.dwg` | yes, with areas as lines side by side |
+| SunsetCAD 1.00, Windows 3.1 | `.ssd` | yes | yes, with areas as lines side by side, other than round dots |
 | Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
 | ProtoCAD 3D 2.0, DOS | `.pcf` | yes, but not the surface of a patch that doesn't have four edges | yes, with areas as outlines and no letters beyond ASCII |
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
+| Master CAD 1.00, Atari ST | `.obj`, `.prf` | yes, but not Wavefront's `.obj`. Its texts and dimensions are only lines | `.obj`, with texts and curves as lines, and changes to a `.prf` |
+| EPANET 2.00.12, Windows, for water pipes | `.net`, `.inp`, `.map` | yes, with what's written about each pipe, pump and tank, but not the picture behind a map | `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges |
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
+| Anim8or 0.9, Windows | `.an8` | yes, the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does | yes, with solids and areas as meshes, and lines and texts all in black |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |

@@ -49,6 +49,7 @@ LIMITS = Limits(
     points=raw.MOST_POINTS,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     nested=False,
     furthest=SIZES[-1] / 2,
     keeps=keeps,
@@ -256,12 +257,12 @@ class _Writer:
         words = text.text.encode("cp1252", "replace")[: raw.MOST_WORDS - 1]
         if not words.strip() or not text.height:
             return []
-        bold, font = text.font.endswith(tables.BOLD), text.font.removesuffix(tables.BOLD)
+        font = text.font
         height = text.height / tables.CAPITAL
         if self.original.program != PROGRAM and font not in FONTS:
             self.new.note("The letters are in another font, as Windows doesn't have theirs")
             font = FONTS[0]
-        across = width(text.text, bold) * tables.EM * tables.NARROWER.get(font, 1)
+        across = width(text.text, text.bold) * tables.EM * tables.NARROWER.get(font, 1)
         if text.length and across * height > text.length * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
             self.new.note("A text is smaller, as the letters are wider")
@@ -272,7 +273,7 @@ class _Writer:
         x, y = text.position[:2]
         corner = x - back * cos + down * sin, y - back * sin - down * cos
         name = font.encode("cp1252", "replace")[: raw.MOST_FONT - 1]
-        looks = bytes((self.number(text.pen.colour), text.slant > 0, bold, text.underlined))
+        looks = bytes((self.number(text.pen.colour), text.slant > 0, text.bold, text.underlined))
         record = Record(bytes((raw.TEXT,)).ljust(raw.SIZES[raw.TEXT], b"\0"))
         return [
             record.changed(
