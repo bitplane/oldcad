@@ -26,7 +26,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [SolveSpace 2.0, Windows](solvespace-2.md) | `solvespace` | `.slvs` | yes | yes |
 | [AllyCAD 3](allycad.md) | `allycad` | `.drg` | yes | `.drg` |
 | [Anim8or 0.9](anim8or.md) | `anim8or` | `.an8` | yes | yes |
-| [ArCon+ 5.0](arcon.md) | `arcon` | `.acp` | yes | no |
+| [ArCon+ 5.0](arcon.md) | `arcon` | `.acp` | yes | yes |
 | [AutoSketch 5](autosketch.md) | `autosketch` | `.skf`, `.skt` | yes | `.skf` |
 | [CAD Vantage 1.00, Windows 3.1](cad-vantage.md) | `cadvantage` | `.dwg` | yes | yes |
 | [CAD/DRAW 1.11](cad-draw.md) | `caddraw` | `.mpg`, `.tvl` | yes | `.mpg` |
@@ -63,7 +63,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **SolveSpace 2.0, Windows.** Reads sketches, comments, lengths, diameters and angles, and the finished solid, whose curves have as many corners as the program gave them. Other constraints, such as parallel lines, are only in `source`. Things added to a file go into a new group, and the rest stays as it was. If anything else changes, what held it together is gone. Solids become the lines along their edges, dimensions become lines and text, and texts are in Arial, Times New Roman or Courier New.
 - **AllyCAD 3.** Reads it, with its pictures if they're in the same folder, but not from AllyCAD for DOS. Changes keep the pictures that were there, and new ones are frames. New dimensions become its own if they have arrows and letters as tall as most of the others, as a drawing has one size for all.
 - **Anim8or 0.9.** Reads the objects in it with the pictures on them, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
-- **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.
+- **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Writes it with storeys, walls, windows, rooms, simple roofs and dimensions as its own. Windows are all of one plain kind, and doors are only holes, as its doors are in its library. It has nothing that's only a line, so lines are blocks without any width, which look like black lines on the plan, and solids that don't go straight up are only their edges. Texts are level.
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it with areas as lines side by side.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl`.
 - **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.

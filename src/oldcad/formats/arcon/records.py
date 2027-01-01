@@ -6,7 +6,7 @@ import struct
 from oldcad.formats.arcon import document as raw
 from oldcad.formats.arcon import template
 
-WALL_SURFACE, WALL_NUMBER, SIDE_NUMBER = 36, 143, 205
+WALL_SURFACE, WALL_JOINTS, WALL_PLACE, WALL_NUMBER, SIDE_NUMBER = 36, 91, 139, 143, 205
 BLOCK_HEAD, BLOCK_EDGE, OUTLINE, CORNERS = 399, 29, 82, 104  # the last two are in the outline of a block
 BLOCK_SURFACES = 60, 107, 154, 201, 248
 CLEAR = 0.2  # metres of a storey's height that the window says isn't open, for its floor and ceiling
@@ -42,24 +42,20 @@ class Record:
         return bytes(self.data)
 
 
-def wall(number, start, end, thickness, sides, colour, like=None):
-    """A wall with its sides, which are numbered after it, and the numbers of the rooms by them. `like` has its looks."""
-    size = struct.unpack_from("<I", like)[0] if like else 0
-    usable = like and size == len(template.WALL) and struct.unpack_from("<I", like, size)[0] == raw.SIDE
-    first, face = (like[:size], like[size : size + raw.SIDE]) if usable else (template.WALL, template.SIDE)
-    record = Record(first).put(8, "4f", *start, *end).put(32, "f", thickness).put(WALL_NUMBER, "I", number)
-    if colour and not usable:
+def wall(number, start, end, thickness, sides, colour, like=b""):
+    """A wall with its sides, each of which has its ends, its own number, that of the room by it, and its old record.
+
+    The sides have to go all the way round. They don't say which walls they meet, and the program finds that by itself.
+    """
+    record = Record(like or template.WALL).put(8, "4f", *start, *end).put(24, "2I", 0, 0).put(32, "f", thickness)
+    record.put(WALL_JOINTS, "3I", 1, 1, 1).put(WALL_PLACE, "2I", 0, number)
+    if colour:
         record.paint(WALL_SURFACE, colour)
     found = [bytes(record)]
-    for index, (one, other, beside) in enumerate(sides, 1):
-        side = (
-            Record(face)
-            .put(8, "I", beside)
-            .put(12, "2f", *one)
-            .put(28, "2f", *other)
-            .put(SIDE_NUMBER, "I", number + index)
-        )
-        for place in raw.FACES if colour and not usable else ():
+    for one, other, own, beside, face in sides:
+        side = Record(face or template.SIDE).put(8, "I", beside).put(SIDE_NUMBER, "I", own)
+        side.put(12, "2f2I2f2I", *one, 0, 0, *other, 0, 0)
+        for place in raw.FACES if colour else ():
             side.paint(place, colour)
         found.append(bytes(side))
     return b"".join(found)

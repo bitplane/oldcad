@@ -17,8 +17,8 @@ from oldcad.formats.arcon.convert import CAPITAL, EM, PROGRAM, RISE, SCALE, conv
 from oldcad.formats.arcon.document import Document
 from oldcad.formats.arcon.planes import is_inside
 from oldcad.formats.arcon.sections import Sections
-from oldcad.model.buildings import Roof, Room, Storey
-from oldcad.model.drawing import UNITS, Object
+from oldcad.model.buildings import Roof, Room, Storey, Wall
+from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import dimensions, facing
@@ -38,6 +38,7 @@ SAME = 0.006  # metres between two sizes that are the same
 ABOUT = (
     0.05  # metres between the height of a wall and of its storey, as floors are a little lower than where people walk
 )
+ALONG = 0.9  # the cosine of the angle between two sides that go the same way
 BESIDE = 0.05  # metres from a wall that its room is looked for
 DARK = 60  # how far from black a line can be before there's a note
 MOST_FLOORS = 250
@@ -114,7 +115,18 @@ class _Floor:
     low: float = 0  # the bottom of its walls
     name: str = ""
     items: list = field(default_factory=list)
-    walls: list = field(default_factory=list)  # the records of new ones
+    walls: list = field(default_factory=list)  # new ones, and those that were changed
+    rooms: list = field(default_factory=list)  # the number and outline of each new one
+
+
+@dataclass
+class _Wall:
+    start: tuple  # in metres
+    end: tuple
+    thickness: float
+    colour: tuple | None = None
+    like: bytes = b""  # what it was before, with its sides
+    at: int = -1  # where that was
 
 
 class _Project:
@@ -222,6 +234,9 @@ def _changes(source, before, original):
                 elif not records_of.drop(child, now.get(child.id)):
                     return None
             floor.items = list(now.values())
+            walls = [*floor.items, *(child for child in old.children if child not in new.children)]
+            if records_of.is_old(storey) and any(isinstance(item.trade, Wall) for item in _all(walls)):
+                return None
             if any(child.word == "roof" and child not in new.children for child in old.children) and any(
                 child.word in ON_ROOFS and child in new.children for child in old.children
             ):
@@ -287,7 +302,8 @@ class _Records:
                 return False
             listed, index = self.walls[item.source.at]
             self.project.gone_walls.setdefault((listed, index), set()).add(item.source.at)
-            looks = self.wall_record(item.source, listed, index)
+            if new is not None and item.source.virtual:
+                return False
             fittings = []
             for child in item.children:
                 place = self.ends.get(child.source.at) if child.source else None
@@ -297,7 +313,7 @@ class _Records:
                 fittings.append((child.source, number >> 16, self.project.sections[number][start:end]))
                 self.project.gone.setdefault(number, []).append((start, end))
             if new is not None:
-                self.project.like[item.id] = looks, item.trade, fittings
+                self.project.like[item.id] = self.wall_record(item.source), item.source, item.trade, fittings
             return True
         place = self.ends.get(getattr(item.source, "at", None))
         if place is None or item.children:
@@ -306,9 +322,18 @@ class _Records:
         self.project.gone.setdefault(number, []).append((start, end))
         return True
 
-    def wall_record(self, wall, listed, index):
-        start = struct.unpack_from("<I", self.source.data, wall.at)[0]
-        return self.source.data[wall.at : wall.at + start + raw.SIDE]
+    def wall_record(self, wall):
+        """A wall with its sides."""
+        data = self.source.data
+        end = wall.at + struct.unpack_from("<I", data, wall.at)[0]
+        while end + raw.SIDE <= len(data) and struct.unpack_from("<I", data, end)[0] == raw.SIDE:
+            end += raw.SIDE
+        return data[wall.at : end]
+
+    def is_old(self, storey):
+        """Whether the walls of a storey are like those of older versions, so they can't be changed."""
+        sizes = {struct.unpack_from("<I", self.source.data, wall.at)[0] for wall in storey.walls if not wall.virtual}
+        return bool(sizes - {len(template.WALL)})
 
 
 def _places(data):
@@ -381,8 +406,11 @@ def _storeys(items, place, buildings, size, own=None):
             if item.shapes:
                 inside = [replace(item, children=[], trade=None, place=None), *inside]
             if item.place:
-                inside = [Object(item.id, layer=item.layer, children=inside, place=item.place)]
-            elif item.layer is not None:
+                inside = [
+                    replace(child, place=child.place.inside(item.place) if child.place else item.place)
+                    for child in inside
+                ]
+            if item.layer is not None:
                 inside = [child if child.layer is not None else replace(child, layer=item.layer) for child in inside]
             storey = item.trade
             own.append(
@@ -471,8 +499,8 @@ class _Writer:
         for floor in self.floors:
             if floor.items:
                 self.floor(floor)
-        self.project.finish()
         self.finish_walls()
+        self.project.finish()
 
     def find_page(self):
         """Move everything to the middle of the page, if it isn't on it."""
@@ -501,13 +529,11 @@ class _Writer:
         walls, fittings = find(part, lost.append)
         shown = {item.id for item in _all(part.objects) if id(item) in seen}
         walls = {name: planned for name, planned in walls.items() if name in shown}
-        self.rooms = []
         for item, move in _moved(part.objects):
             if item.id in shown and isinstance(item.trade, Room):
                 self.room(floor, item, move)
-        outlines = outlines_of({name: planned.wall for name, planned in walls.items()})
         for name, planned in walls.items():
-            self.wall(floor, name, planned, outlines[name])
+            self.wall(floor, name, planned)
         for note in dict.fromkeys(lost):
             self.notes.note(note)
         part = replace(part, objects=without(part.objects, {*walls, *fittings}))
@@ -533,16 +559,15 @@ class _Writer:
 
     # Walls
 
-    def wall(self, floor, name, planned, outline):
+    def wall(self, floor, name, planned):
         wall, project = planned.wall, self.project
-        start, end, *outline = [
+        start, end = (
             tuple(value / 1000 + more for value, more in zip(point, self.move, strict=True))
-            for point in (wall.start, wall.end, *outline)
-        ]
-        sides = [(a, b, self.room_by(a, b)) for a, b in pairwise([*outline, outline[0]])]
-        like, was, fittings = project.like.get(name, (None, None, []))
-        number = project.number(1 + len(sides))
-        floor.walls.append(records.wall(number, start, end, wall.thickness / 1000, sides, planned.colour, like))
+            for point in (wall.start, wall.end)
+        )
+        like, before, was, fittings = project.like.get(name, (b"", None, None, []))
+        colour = None if before and planned.colour == before.colour else planned.colour
+        floor.walls.append(_Wall(start, end, wall.thickness / 1000, colour, like, before.at if before else -1))
         if abs(wall.height / 1000 - floor.height) > ABOUT or abs(planned.level / 1000 - floor.low) > ABOUT:
             self.notes.note(TALL)
         length, angle = math.dist(start, end), math.atan2(end[1] - start[1], end[0] - start[0])
@@ -571,36 +596,50 @@ class _Writer:
                     raw.WALL_CUTOUTS, floor, records.cutout(project.number(), floor.number, middle, width, sill, high)
                 )
 
-    def room_by(self, start, end):
-        """The number of the first room that's on the right of a side of a wall, or 0."""
-        long = math.dist(start, end) or 1
-        x, y = ((b - a) / long for a, b in zip(start, end, strict=True))
-        for part in range(1, 20):
-            place = [a + (b - a) * part / 20 + off * BESIDE for a, b, off in zip(start, end, (y, -x), strict=True)]
-            for number, outline in self.rooms:
-                if is_inside(place, outline):
-                    return number
-        return 0
-
     def is_same(self, was, hole):
         sizes = [(was.width, hole.width), (was.sill, hole.sill), (was.height, hole.height)]
         return was.kind == hole.kind and all(abs(a * self.size - b / 1000) < SAME for a, b in sizes)
 
     def finish_walls(self):
-        """Take the walls that are gone out of the storeys, and put the new ones in."""
-        gone = self.project.gone_walls
-        sections, numbers = self.project.sections, [floor.number for floor in self.floors if floor.walls]
-        new = {floor.number: floor.walls for floor in self.floors}
+        """Put the walls of every storey where any of them changed in again, as they have to fit each other."""
+        sections, gone = self.project.sections, self.project.gone_walls
+        new = {floor.number: floor for floor in self.floors}
         for building in {floor.building for floor in self.floors}:
             listed = (raw.STOREYS << 16) + building
             storeys = list(sections[listed])
             for index, storey in enumerate(storeys):
-                number = storey[9]
-                if number in numbers or (listed, index) in gone:
+                floor, left = new.get(storey[9]), gone.get((listed, index), set())
+                if floor and (floor.walls or left):
                     start = self.start_of(listed, index)
-                    left = {place - start for place in gone.get((listed, index), ())}
-                    storeys[index] = _rebuilt(storey, left, new.get(number, []))
+                    storeys[index] = _rebuilt(
+                        storey, start, left, floor.walls, lambda walls, f=floor: self.walls(f, walls)
+                    )
             sections[listed] = storeys
+
+    def walls(self, floor, walls):
+        """The records of all the walls of a storey."""
+        found = {
+            number: Wall([v * 1000 for v in wall.start], [v * 1000 for v in wall.end], wall.thickness * 1000, 1)
+            for number, wall in enumerate(walls)
+        }
+        outlines, made = outlines_of(found), []
+        for number, wall in enumerate(walls):
+            size, olds = len(template.WALL), []
+            for place in range(size, len(wall.like), raw.SIDE):
+                side = raw.Bytes(wall.like[place : place + raw.SIDE])
+                one, other = side.points(12, 1)[0], side.points(28, 1)[0]
+                olds.append((_way(one, other), side.number(8), side.data))
+            sides = []
+            outline = [tuple(value / 1000 for value in point) for point in outlines[number]]
+            for a, b in pairwise([*outline, outline[0]]):
+                same = [old for old in olds if math.cos(old[0] - _way(a, b)) > ALONG]
+                beside = _room_by(floor.rooms, a, b) or next((room for _, room, _ in same if room), 0)
+                face = next((data for _, _, data in [*same, *olds]), b"")
+                sides.append((a, b, self.project.number(), beside, face))
+            like = wall.like[:size]
+            own = struct.unpack_from("<I", like, records.WALL_NUMBER)[0] if like else self.project.number()
+            made.append(records.wall(own, wall.start, wall.end, wall.thickness, sides, wall.colour, like))
+        return made
 
     def start_of(self, listed, index):
         """Where a storey was in the file that's changed."""
@@ -637,7 +676,7 @@ class _Writer:
             x, y = _middle(outline)
             place = x - width_of(item.trade.name) * NAMES * POINT / 2, y + NAMES * POINT / 2
         number = self.project.number()
-        self.rooms.append((number, outline))
+        floor.rooms.append((number, outline))
         self.project.add(raw.ROOMS, floor, records.room(number, floor.number, item.trade.name, place))
 
     def roof(self, floor, trade, move):
@@ -858,35 +897,51 @@ def _middle(outline):
     return min(inside, key=lambda place: math.dist(place, middle), default=middle)
 
 
-def _rebuilt(storey, gone, new):
-    """A storey without the walls at some places, and with new ones after the rest."""
-    data = raw.Bytes(storey)
+def _way(start, end):
+    return math.atan2(end[1] - start[1], end[0] - start[0])
+
+
+def _room_by(rooms, start, end):
+    """The number of the first room that's on the right of a side of a wall, or 0."""
+    long = math.dist(start, end) or 1
+    x, y = ((b - a) / long for a, b in zip(start, end, strict=True))
+    for part in range(1, 20):
+        place = [a + (b - a) * part / 20 + off * BESIDE for a, b, off in zip(start, end, (y, -x), strict=True)]
+        for number, outline in rooms:
+            if is_inside(place, outline):
+                return number
+    return 0
+
+
+def _rebuilt(storey, start, gone, new, make):
+    """A storey with other walls. The places of those that are gone, or changed, are from the start of the file."""
+    data, changed = raw.Bytes(storey), {wall.at: wall for wall in new if wall.at >= 0}
     size = data.number(0)
-    head = data.number(size)
-    if head < 20:
-        raise FormatError("The storeys of this version's projects can't be changed")
-    first = size + head
+    first = size + data.number(size)
     end, more = first + data.number(size + 12), data.number(size + 16)
-    kept, count, place, keep = [], 0, first, True
+    walls, place = [], first
     while place < end:
-        length = data.number(place)
-        if length in raw.WALL_SIZES:
-            keep = place not in gone
-            count += keep
-        if keep:
-            kept.append(storey[place : place + length])
-        place += length
+        stop = place + data.number(place)
+        while stop < end and data.number(stop) == raw.SIDE:
+            stop += raw.SIDE
+        at = place + start
+        if at in changed:
+            walls.append(changed[at])
+        elif at not in gone:
+            one, other = data.points(place + 8, 2)
+            walls.append(_Wall(one, other, data.length(place + 32), None, storey[place:stop], at))
+        place = stop
+    walls += [wall for wall in new if wall.at < 0]
     virtual = []
     if more:
         place = end + 12
         for _ in range(data.number(end + 8)):
             length = data.number(place + 4)
-            if place not in gone:
+            if place + start not in gone:
                 virtual.append(storey[place : place + length])
             place += length
-    walls, others = b"".join([*kept, *new]), b"".join(virtual)
+    made, others = b"".join(make(walls)), b"".join(virtual)
     if others:
         others = struct.pack("<3I", 12, 12 + len(others), len(virtual)) + others
-    counts = struct.pack("<3I", count + len(new), len(walls), len(others))
-    tail = storey[end + more :]
-    return storey[: size + 8] + counts + storey[size + 20 : first] + walls + others + tail
+    counts = struct.pack("<3I", len(walls), len(made), len(others))
+    return storey[: size + 8] + counts + storey[size + 20 : first] + made + others + storey[end + more :]
