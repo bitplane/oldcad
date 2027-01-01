@@ -16,7 +16,10 @@ class DrawingImageFile(ImageFile.ImageFile):
 
     def _open(self):
         try:
-            self.drawing = oldcad.read_as(self.reader, self.fp.read(), ImageFile.LOAD_TRUNCATED_IMAGES, self.filename)
+            data = self.fp.read()
+            if not self.reader.accepts(data):
+                raise FormatError(f"It isn't a {self.reader.DESCRIPTION}")
+            self.drawing = oldcad.read_as(self.reader, data, ImageFile.LOAD_TRUNCATED_IMAGES, self.filename)
             self._frame = raster.frame(self.drawing)
             missing = raster.missing_parts(self.drawing, self._frame)
         except FormatError as error:

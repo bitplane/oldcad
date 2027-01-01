@@ -66,6 +66,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | Anim8or 0.9, Windows | `.an8` | yes, the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does | yes, with solids and areas as meshes, and lines and texts all in black |
+| QuikGrid 3.1 and 5.4, Windows, for contour maps | `.qg`, `.grd` | yes, with the contours that it opens with, but not the numbers on them. `oldcad.quikgrid.read` also opens the points in an `.xyz`, which could be from anything | `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |
