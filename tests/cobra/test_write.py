@@ -42,6 +42,16 @@ def test_everything_fits(make):
     assert picture.convert("L").getextrema()[0] < 60
 
 
+@pytest.mark.parametrize("path", sorted((DATA / "written").glob("*.OBJ")), ids=lambda path: path.stem)
+def test_the_program_saved_the_same(path):
+    """Sums can come out a little different on another computer."""
+    found, _ = written(SAVED[path.stem]())
+    theirs = Document.parse(path.read_bytes())
+    assert (found.edges, found.faces, found.maxima) == (theirs.edges, theirs.faces, theirs.maxima)
+    for one, other in zip(found.points, theirs.points, strict=True):
+        assert one.name == other.name and one.place == pytest.approx(other.place, abs=1e-7)
+
+
 def test_a_box_is_like_the_programs_own():
     found, notes = written(made(box(2, 3, 4)))
     assert found.counts == (8, 12, 6, 4) and not notes
@@ -59,6 +69,11 @@ def test_the_same_square():
 def test_something_flat_stands_up():
     found, notes = written(made(Line([(0, 0), (5, 0), (5, 3)], INK)))
     assert places(found) == [(0, 0, 0), (0, 5, 0), (0, 5, 3)] and any("stands up" in note for note in notes)
+
+
+def test_what_sums_leave_over_is_0():
+    found, _ = written(made(Line([(0, 10 * math.cos(math.pi / 2)), (5, 10 * math.sin(math.pi))], INK)))
+    assert places(found) == [(0, 0, 0), (0, 5, 0)]
 
 
 def test_y_can_be_up():

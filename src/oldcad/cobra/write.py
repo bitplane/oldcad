@@ -24,6 +24,7 @@ MOST = 99  # points, edges or faces
 MOST_CORNERS = 28  # of a face
 WEIGHTS, ROOM = (18, 38, 24), 5600  # what points, edges and faces take up, apart from the corners, and what there is
 ROUGH = 300, 100, 30, 15  # times smaller than a drawing that the errors of its curves can be
+SPECK = 1e-12  # times the size of a drawing, for what's only left over from sums
 NO_FILLS = "Fills were left out, as faces only hide what's behind them"
 FURTHEST = 1e37  # that BASIC can have
 NAMES = [letter for letter in map(chr, range(33, 127)) if letter not in '",']  # which are between things in a file
@@ -139,6 +140,7 @@ class _Writer:
         # Something flat would lie on the ground, where the program only shows it from the side.
         self.flat = not own and not kept and not any(map(is_deep, shapes))
         self.standing = self.flat or new.up == "y"
+        self.speck = _size(new) * SPECK
 
     def run(self):
         for source in self.kept.values():
@@ -185,7 +187,7 @@ class _Writer:
         if self.standing:
             x, y, z = place
             place = z, x, y
-        place = _rounded(place)
+        place = _rounded(0 if abs(value) < self.speck else value for value in place)
         if place not in self.places:
             self.found.points.append(raw.Point(self.name(), place))
             self.places[place] = len(self.found.points)
