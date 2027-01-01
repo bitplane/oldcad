@@ -12,7 +12,7 @@ There's a [film of drawing a privy with a crescent moon](https://youtu.be/EcF6-k
 
 - **Use a C128 with the first-issue ROMs**, or an emulator given those ROM files.
 - **In the disk copy this guide was written from, nothing can be deleted from a drawing**, and OFFSET, TRIM, DIVIDE, DISPLAY, CHANGE LAYER and the circle by radius do nothing either. See [Commands that do nothing](#commands-that-do-nothing) before you start drawing.
-- **A newly drawn picture can be saved once.** Then type `NEW` and `LOA` it, and you can save again (see Saving and loading).
+- **After starting the program, load a drawing once** (`NEW`, then `LOA` any saved file). Until you have, a newly drawn picture can be saved only once (see Saving and loading).
 
 ## Starting it
 
@@ -155,9 +155,9 @@ If nothing is near enough it says `NO ENTITY FOUND`. Coordinates are in feet fro
 There are five layers.
 
 - `SEL LAY 2` makes layer 2 the active one; new things go on it.
-- `EXC 2` (EXCLUDE) hides layer 2 and `INC 2` (INCLUDE) shows it again. Follow with `REP`: the supplement says these two no longer redraw by themselves.
+- `EXC 2` (EXCLUDE) hides layer 2 and `INC 2` (INCLUDE) shows it again. Follow with `REP`, as these two don't redraw by themselves.
 - The active layer can't be hidden: `CANNOT EXCLUDE ACTIVE LAYER`.
-- `NEW` with the `LAY` modifier empties a layer.
+- `NEW LAY 2` empties layer 2: its lines and shapes are gone from the drawing and from the next file saved. This is the way to delete.
 
 ## Changing a drawing
 
@@ -202,7 +202,7 @@ These are in the menu, but in the disk copy this guide was written from they cha
 
 `INS LIB name` (LIBRARY) places a part kept on the library storage device. **Save before you use it.**
 
-There is no command for typing text straight into a drawing. Text comes in as a library part, made from a text file by the utility `TMERG` on the program disk (from TMERG's own listing; the last step is not certain to work, as inserting `XFER` once returned to `#` showing nothing):
+There is no command for typing text straight into a drawing. Text comes in as a library part, made from a text file by the utility `TMERG` on the program disk. The last step is not certain to work, as inserting `XFER` once returned to `#` showing nothing.
 
 1. Write the text with a word processor and save it as a sequential (SEQ) file on the disk in drive 8, at most 100 lines.
 2. Get to BASIC (choice 1 on the main menu) and type `RUN"TMERG"`. At `FILENAME?` give the file's name.
@@ -218,7 +218,7 @@ There is no command for typing text straight into a drawing. Text comes in as a 
 - `LOA name` loads it. Type `NEW` first. The drawing appears by itself.
 - After either, wait for the drive light to go out and press RETURN once on the empty line.
 - A drawing is a sequential file, one disk block for a small drawing.
-- **Saving a second time.** After a drawing has been loaded with `LOA`, you can save it again, and again after that, under new names. A drawing you have just made from `NEW` can be saved only once: a second `FIL` answers `??` to everything after it, or blanks the screen, and leaves no usable file. So after the first save of a new drawing, type `NEW`, then `LOA` the same name, and carry on; no restart is needed.
+- **Saving a second time.** After a drawing has been loaded with `LOA`, you can save it again, and again after that, under new names. In a session where nothing has been loaded, a drawing made from `NEW` can be saved only once: a second `FIL` answers `??` to everything after it, or blanks the screen, and leaves no usable file. So after the first save, type `NEW`, then `LOA` the same name. After that one load you can type `NEW`, draw and `FIL` as many drawings as you like (dozens of saves in one session), each under a new name; a save still failed now and then.
 - **Load once after starting the program if you can.** A later `NEW` and `LOA` can work, but after a few of them the program shows a drawing and answers `??` to every command, `NEW`, `REP` and `STA` included. Restart it and load only the drawing you want.
 - A file marked `*SEQ` with 0 blocks in the directory was never closed. Don't load or `SCRATCH` it; remove it with `COLLECT` (from BASIC, `COLLECT U9` for a disk in drive 9).
 - Every `FIL` needs a new name.
@@ -234,7 +234,7 @@ The printer program asks `FILENAME (? FOR DIR)?`, then shows `THE PRINTER SETTIN
 
 The plotter program asks for the file name, shows the settings (a pen for each layer 1 to 5, the scale, the active layers) and asks whether you wish to change anything.
 
-From the supplement:
+Also:
 
 - The printer program lets you give each layer a line thickness in decimal inches (`.25`, not 1/4). 0 means a single line. Other values are rounded to what the printer's pin spacing allows. Text is not thickened. This is handy for circuit boards; for best results use 180 circle sides.
 - The Commodore 1526 driver (also for the MPS-802) has no high-resolution graphics and prints only 7-7/16" wide, so keep the top 1-1/8" of the drawing empty.
@@ -255,7 +255,7 @@ From the supplement:
 | `READ.ME`, `SUPPLEMENT.DATA` | the supplement |
 | `UNICOPY V1.1` | a public-domain copying program, for backups |
 
-UNICOPY copies the files. To make the copy start by itself, the supplement says to add a boot sector with the Boot Sector Maker from the 1571 disk.
+UNICOPY copies the files. To make the copy start by itself, add a boot sector with the Boot Sector Maker from the 1571 disk.
 
 ## Traps
 
@@ -267,4 +267,7 @@ UNICOPY copies the files. To make the copy start by itself, the supplement says 
 - A box counts as a circle in `STA` and `VERIFY`.
 - New boxes and arcs are invisible until `REP`.
 - Press RETURN to finish a drawing command before typing the next one, or the next command's letters are lost in it.
-- Save a new drawing only once; `NEW` and `LOA` it before saving again.
+- Until you have loaded a file once, save a new drawing only once; `NEW` and `LOA` it before saving again.
+- File names can have at most 16 characters.
+- The screen goes blank while the program loads or redraws. Wait for it.
+- The sheet is 22 ft by 16 ft. A longer line is cut off at the edge; a move that would take a line wholly off the sheet does nothing.
