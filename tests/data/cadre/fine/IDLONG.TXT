@@ -1,0 +1,47 @@
+1/1/2027      7:17:02 PM
+
+Node numbers with five digits
+
+Basic Data:
+
+Structrual Nodes,,            2 
+Reference Nodes,,             1 
+Number of elements,,          1 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 12345 ,      0000.0000,     0000.0000,     0000.0000,
+ 67890 ,      1000.0000,     0000.0000,     0000.0000,
+
+ 99999 ,      0000.0000,     1000.0000,     0000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+12345.678,    S,              12345 ,        67890 ,        99999 ,       Bar A,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+12345.678,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 12345 ,      Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+ 67890 ,      0.000E+00,     -1.000E+02,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+

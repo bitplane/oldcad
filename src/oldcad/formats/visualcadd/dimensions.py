@@ -20,7 +20,6 @@ HEADS = {
     "circle": labels.CIRCLE,
     "dot": labels.DOT,
 }
-SHARP = 0.1651  # half the angle of an arrow, which is a third as wide as it's long
 ORDER = {
     raw.LINEAR: (labels.PARTS, labels.TEXT, labels.ARROW, labels.WAY, labels.SIDES, labels.UNITS),
     raw.ANGULAR: (labels.PARTS, labels.TEXT, labels.ARROW, labels.SIDES, labels.UNITS),
@@ -49,6 +48,7 @@ class Ours:
 
     head: int = labels.DELTA
     long: float = 0  # of an arrow, which is 0 if there isn't any
+    thin: float = 1 / 3  # how wide that is, compared with how long
     sides: tuple = (False, False)  # whether there's a line from each thing that's measured
     gap: float = 0
     past: float = 0
@@ -98,12 +98,12 @@ def _ours(item, usual, unit, original):
     points = {code: point[:2] for code, point in measure.points.items()}
     a, b = measure.tips
     (kind, long), *_ = look.heads[::-1]
-    made = Ours(HEADS.get(kind, labels.DELTA), long / size, gap=look.gap / size, past=look.past / size)
+    made = Ours(HEADS.get(kind, labels.DELTA), long / size, look.thin, gap=look.gap / size, past=look.past / size)
     made.level = abs(math.sin(look.angle)) < 1e-6
     if look.colour != shape.pen.colour:
         made.colour = original.rgb(look.colour, item.layer)
     if look.straight:
-        along, high = _beside(look.middle, a, b)
+        along, high = dimensions.beside(look.middle, a, b)
         if not 0 < along < math.dist(a, b) or abs(high) > 2 * size:
             return None  # as its text is always in the middle
         name, roles = "linear", ("first", "second", "line", "way")
@@ -132,20 +132,12 @@ def _ours(item, usual, unit, original):
         places = [centre, a, b, on]
         made.sides = (False, False)
         made.level = True
-    made.units = _written(text, measure, unit)
+    made.units = None if dimensions.has_another_size(original, item) else _written(text, measure, unit)
     if not made.units:
         made.typed, made.units = text, _units()
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     made = Dimension(name, places, size, look.text, pen, made, roles=roles, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
-
-
-def _beside(point, a, b):
-    """How far along a line something is, and how far from it."""
-    long = math.dist(a, b) or 1
-    cos, sin = (b[0] - a[0]) / long, (b[1] - a[1]) / long
-    x, y = point[0] - a[0], point[1] - a[1]
-    return x * cos + y * sin, y * cos - x * sin
 
 
 def _elbow(look, centre):
@@ -179,7 +171,7 @@ def entity(shape, size, colour):
     struct.pack_into("<H", text, 64, bool(style.typed))
     words = [word.encode("cp1252", "replace") for word in ("Prefix", "Suffix", style.typed or shape.text)]
     strings = struct.pack("<H", len(words)) + b"".join(struct.pack("<H", len(word)) + word for word in words)
-    half = math.pi / 4 if style.head == labels.SLASH else SHARP
+    half = math.pi / 4 if style.head == labels.SLASH else math.atan(style.thin / 2)
     head = struct.pack("<B2d2dB", style.head, half, style.long * height, 2.5, 2.5, 0)
     sides = struct.pack("<2B3dB", 0, 1, style.gap * height, 0, style.past * height, 0)
     found = {

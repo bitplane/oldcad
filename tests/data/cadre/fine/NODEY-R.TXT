@@ -1,0 +1,26 @@
+1/1/2027      6:58:24 PM
+
+Results: Base with node 2 raised by 250
+
+Nodal Displacements:
+
+Node          X              Y              Z              Rx             Ry             Rz
+
+001.000        0.000E+00      0.000E+00      0.000E+00      0.000E+00      0.000E+00      0.000E+00
+002.000        2.861E-01     -1.145E+00      0.000E+00      0.000E+00      0.000E+00     -1.718E-03
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element       X              Y              Z              Mx             My             Mz
+
+0001.0002   Global Origin  -3.846E-12    1.000E+02     0.000E+00     0.000E+00     0.000E+00     1.000E+05 
+            Global Axis    3.846E-12     -1.000E+02    0.000E+00     0.000E+00     0.000E+00     -3.539E-12 
+            Local  Origin  2.425E+01     9.701E+01     0.000E+00     0.000E+00     0.000E+00     1.000E+05 
+            Local  Axis    -2.425E+01    -9.701E+01    0.000E+00     0.000E+00     0.000E+00     -3.539E-12
+
+Reaction Loads
+
+Node          Fx             Fy             Fz             Mx             My             Mz
+
+
+ 1            -3.846E-12     1.000E+02      0.000E+00      0.000E+00      0.000E+00      1.000E+05

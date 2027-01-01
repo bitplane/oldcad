@@ -2,6 +2,8 @@
 
 We drew all of these for this purpose, in DANCAD3D 2.5G for DOS (its start screen says "for release February 1991"). There are no names in them. The binary files have some leftovers of the program's memory in their first 128 bytes, such as parts of their own file name.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 | Ending | What it is |
 |---|---|
 | `.3d` | 3D-Quick, the program's usual format |

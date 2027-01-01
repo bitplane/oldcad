@@ -1,0 +1,105 @@
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : noz1     ----------------------------------------- Page  1      
+    Input Echo                        STEP:  1   6:59p   Jan 1,**              
+                                                                               
+                                                                               
+    PV Elite Vessel Analysis Program: Input Data                               
+                                                                               
+                                                                               
+    Design Internal Pressure                              0.0000  psig         
+    Design Internal Temperature                           0.0000  F            
+    Type of Hydrotest                                     UG99-b               
+    Hydrotest Position                                Horizontal               
+    Projection of Nozzle from Vessel Top                  0.0000  in.          
+    Projection of Nozzle from Vessel Bottom               0.0000  in.          
+    Minimum Design Metal Temperature                    -20.0000  F            
+    Type of Construction                                  Welded               
+    Special Service                                         None               
+    Degree of Radiography                                   RT 1               
+    Miscellaneous Weight Percent                               0               
+    Use Higher Longitudinal Stresses (Flag)                    Y               
+    Select t for Internal Pressure (Flag)                      N               
+    Select t for External Pressure (Flag)                      N               
+    Select t for Axial Stress (Flag)                           N               
+    Select Location for Stiff. Rings (Flag)                    N               
+                                                                               
+    Load Case 1                                         NP+EW+WI               
+    Load Case 2                                         NP+EW+EQ               
+    Load Case 3                                         NP+OW+WI               
+    Load Case 4                                         NP+OW+EQ               
+    Load Case 5                                         NP+HW+HI               
+    Load Case 6                                         NP+HW+HE               
+    Load Case 7                                         IP+OW+WI               
+    Load Case 8                                         IP+OW+EQ               
+    Load Case 9                                         EP+OW+WI               
+    Load Case 10                                        EP+OW+EQ               
+    Load Case 11                                        HP+HW+HI               
+    Load Case 12                                        HP+HW+HE               
+                                                                               
+    Wind Design Code                                   ASCE-7 93               
+    ASCE Design Wind Speed                                70.000  mile/hr      
+    ASCE Exposure Constant                                     3               
+    ASCE Importance Factor                                     1               
+    ASCE Roughness Factor                                      1               
+    ASCE Base Elevation                                   0.0000  ft.          
+    ASCE Percent Wind for Hydrotest                           33               
+    Use Wind Profile (Y/N)                                     N               
+                                                                               
+    Seismic Design Code                                   UBC 91               
+    UBC Seismic Zone                                           0               
+    UBC Importance Factor                                      1               
+    UBC Soil Type                                             S1               
+    UBC Horizontal Force Factor                                2               
+    UBC Percent Seismic for Hydrotest                          0               
+                                                                               
+                                                                               
+    COMPLETE LISTING OF VESSEL ELEMENTS AND DETAILS:                           
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : noz1     ----------------------------------------- Page  2      
+    Input Echo                        STEP:  1   6:59p   Jan 1,**              
+                                                                               
+                                                                               
+    Element From Node                                         10               
+    Element To Node                                           20               
+    Element Type                                        Cylinder               
+    Orientation                                             Down               
+    Distance "FROM" to "TO"                               6.0000  ft.          
+    Inside Diameter                                       36.000  in.          
+    Element Thickness                                     0.5375  in.          
+    Corrosion Allowance                                  0.06250  in.          
+    Design Internal Pressure                              22.500  psig         
+    Design Temperature Internal Pressure                  0.0000  F            
+    Design External Pressure                              12.250  psig         
+    Design Temperature External Pressure                  0.0000  F            
+    Effective Diameter Multiplier                            1.2               
+    Material Name                                       SA516-70               
+        Allowable Stress, Ambient                         17500.  psi          
+        Allowable Stress, Operating                       17500.  psi          
+        Allowable Stress, Hydrotest                       26250.  psi          
+        Density of Material                               0.2830  lb./cu.in.   
+        P Number Thickness                                1.2500  in.          
+        Yield Stress, Operating                           0.0000  psi          
+        UCS-66 Chart Number                                    B               
+        External Pressure Chart Name                        CS-2               
+    Efficiency, Longitudinal Seam                              1               
+    Efficiency, Circumferential Seam                           1               
+                                                                               
+        Element From Node                                     10               
+        Detail Type                                       Nozzle               
+        Detail ID                                             N1               
+        Distance from "FROM" Node                         2.0000  ft.          
+        Nominal Nozzle Diameter                           4.0000  in.          
+        Nozzle Schedule                                   SCH 10               
+        Nozzle Class                                         150               
+        Layout Angle                                           0               
+        Blind Flange (Y/N)                                     N               
+        Weight of Nozzle ( Used if > 0 )                  0.0000  lb.          
+        Grade of Attached Flange                          GR 1.1               
+                                                                               
+    The PV Elite Program, Copyright 1995 by COADE Engineering Software         
+  
+ 
+    PV Elite 1.0  Licensee: PV Elite Demonstration Copy                        
+    FileName : noz1     ----------------------------------------- Page  3   

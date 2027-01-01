@@ -1,0 +1,26 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$EXTMIN
+ 10
+-20.00
+ 20
+4.77
+  9
+$EXTMAX
+ 10
+20.00
+ 20
+10.00
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+ENDSEC
+  0
+EOF

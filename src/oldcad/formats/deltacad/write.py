@@ -9,8 +9,8 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.deltacad import dimensions, labels, tables
 from oldcad.formats.deltacad import document as raw
-from oldcad.formats.deltacad import labels, tables
 from oldcad.formats.deltacad.convert import (
     BASELINE,
     CENTRED,
@@ -220,9 +220,15 @@ def _document(original, before, source, settings=None):
     if settings or not scales:
         paper = scale * UNITS[unit] / INCH
         real = replace(real, layers={number: replace(layer, scale=paper) for number, layer in real.layers.items()})
+    inch = scale * UNITS[unit] / UNITS.get(original.unit, 1)  # on paper, in the original's unit
+    fixed = dimensions.lengths_in(own, inch) if own else None
+    real, lengths = dimensions.remade(real, same, inch / INCH, fixed)
     weights = {pen.weight for pen in _pens(original) if pen.weight > 0} or {1}
     new = simplify(real, replace(LIMITS, unit=unit, weights=tuple(sorted(weights))), same=same)
-    return _Writer(new, same, source, replace(own or Settings(), scale=scale), not own).run(), new.notes
+    settings = replace(own or Settings(), scale=scale)
+    if lengths and not own:
+        settings = lengths.put(settings, scale / _shrunk(new))
+    return _Writer(new, same, source, settings, not own, bool(lengths)).run(), new.notes
 
 
 def _unit(original, before):
@@ -266,9 +272,10 @@ def _box(boxes):
 
 
 class _Writer:
-    def __init__(self, new, same, source, settings, free):
+    def __init__(self, new, same, source, settings, free, measures):
         self.new, self.same, self.source, self.settings = new, same, source, settings
         self.free = free  # to choose the settings
+        self.measures = measures  # whether the arrows are those of dimensions
         self.inch = settings.scale  # on paper, in units
         self.used = set()  # numbers of groups
         self.by = None  # the colours that the copies of a symbol have
@@ -366,7 +373,7 @@ class _Writer:
             for end, size in zip(getattr(shape, "ends", ()), getattr(shape, "end_sizes", ()), strict=True)
             if end == "arrow"
         ]
-        if sizes:
+        if sizes and not self.measures:
             millimetre = self.inch / INCH
             size = Counter(sizes).most_common(1)[0][0] or parts.ARROW[0] * millimetre / self.inch
             settings = replace(settings, arrow=size, ratio=parts.ARROW[0] / parts.ARROW[1] / 2)
@@ -717,7 +724,7 @@ class _Writer:
         box = _around(self.places(corners))
         return [self.record(raw.TEXT, layer, colour, box, numbers, (), letters, way, tables.THIN)]
 
-    # Dimensions, which only come from the program itself.
+    # Dimensions, which are from the program itself or made from another's.
 
     def dimension(self, shape, layer):
         style, points = shape.style, [point[:2] for point in shape.points[:3]]
@@ -741,6 +748,17 @@ class _Writer:
         return [
             self.record(raw.DIMENSION, layer, colour, box, numbers, (), letters, style.kind, style.flags, style.subtype)
         ]
+
+
+def _shrunk(new):
+    """How many times smaller most of the new dimensions got, as they're in a view with a scale or have another unit."""
+    shapes = (shape for item in new.everything() for shape in item.shapes if isinstance(shape, Dimension))
+    sizes = Counter(
+        float(f"{abs(turn):.5g}")
+        for shape in shapes
+        if (turn := _moved(shape.style.points, [point[:2] for point in shape.points[:3]])[0])
+    )
+    return sizes.most_common(1)[0][0] if sizes else 1
 
 
 def _moved(old, new):

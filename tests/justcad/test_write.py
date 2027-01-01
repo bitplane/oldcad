@@ -29,6 +29,8 @@ from oldcad.formats.justcad.document import (
 )
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Place, Text
+from oldcad.shared import dimensions
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "justcad"
@@ -260,7 +262,7 @@ def test_a_dimension_that_was_turned_is_lines():
 
 
 def test_a_dimension_from_another_program():
-    after, _ = written(made(Dimension("linear", [(0, 0), (1, 0)], text="1")))
+    after, _ = written(made(Dimension("length", [(0, 0), (1, 0)], text="1")))
     kinds = [record.kind for record in after.records]
     assert set(kinds) == {LINE, TEXT} and kinds.count(TEXT) == 1
 
@@ -328,3 +330,49 @@ def test_the_original_is_left_alone():
     changed = replace(drawing, objects=drawing.objects[1:])
     written(changed)
     assert drawing == oldcad.read(FINE / "everything.jcd")
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = justcad.write(sheet(drawn=drawn))
+    texts = ["100", "80", "100", "85.2925", "R50", "60.2551°", "about 100", "see note"]
+    assert [text for _, text in found(justcad.read(data))] == texts
+    assert "A dimension became lines and text" in [note.text for note in notes]  # as it has none for a diameter
+
+
+DIMENSIONS = sorted(path for path in FINE.glob("dim-*.jcd") if path.stem != "dim-base")
+
+
+@pytest.mark.parametrize("path", DIMENSIONS, ids=lambda path: path.stem)
+def test_dimensions_are_made_again_as_they_were(path):
+    original = oldcad.read(path)
+    original.source = None
+    styles = []
+    for item in original.objects:
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                styles.append((shape.style, shape.points, shape.text))
+                shape.style = None
+    new = [
+        (shape.style, shape.points, shape.text)
+        for item in justcad.read(justcad.write(original)[0]).objects
+        for shape in item.shapes
+        if isinstance(shape, Dimension)
+    ]
+    assert len(new) == len(styles) > 0
+    for (style, points, text), (before, places, said) in zip(new, styles, strict=True):
+        assert (style.arrow, text) == (before.arrow, said)
+        assert (style.size, style.height, style.angle) == near((before.size, before.height, before.angle), rel=1e-3)
+        assert points[-1] == near(places[-1], abs=0.05)
+        assert points[0] == near(places[0], abs=0.01)
+
+
+def test_a_text_in_its_line_goes_beside_it():
+    drawing = oldcad.read(DATA / "felixcad" / "TROUGHCOVER.flx")
+    after = justcad.read(justcad.write(drawing)[0])
+    for item in after.objects:
+        if item.word == "dimension" and item.shapes[0].kind == "linear":
+            _, _, a, b, _ = item.shapes[0].points
+            (text,) = (shape for shape in item.drawn if isinstance(shape, Text))
+            _, across = dimensions.beside(dimensions.middle_of(text), a, b)
+            assert abs(across) > text.height / 2

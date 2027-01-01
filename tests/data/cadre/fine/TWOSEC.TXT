@@ -1,0 +1,50 @@
+1/1/2027      7:07:30 PM
+
+Two beams of two sections
+
+Basic Data:
+
+Structrual Nodes,,            3 
+Reference Nodes,,             1 
+Number of elements,,          2 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 1 ,          0000.0000,     0000.0000,     0000.0000,
+ 2 ,          1000.0000,     0000.0000,     0000.0000,
+ 3 ,          1000.0000,     0800.0000,     0000.0000,
+
+ 99 ,         0000.0000,     0000.0000,     1000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0001.0002,    S,              1 ,            2 ,            99 ,          Bar A,
+0002.0003,    S,              2 ,            3 ,            99 ,          Bar B,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0001.0002,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+0002.0003,  S, 1.500E+08,     2.500E+10,     3.500E+10,     4.500E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 1 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+ 3 ,          5.000E+01,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+

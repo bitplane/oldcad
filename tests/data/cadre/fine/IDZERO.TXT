@@ -1,0 +1,47 @@
+1/1/2027      7:17:44 PM
+
+Node numbers 0 and negative
+
+Basic Data:
+
+Structrual Nodes,,            2 
+Reference Nodes,,             1 
+Number of elements,,          1 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+-5 ,          1000.0000,     0000.0000,     0000.0000,
+ 0 ,          0000.0000,     0000.0000,     0000.0000,
+
+ .125 ,       0000.0000,     1000.0000,     0000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0000.-000,    S,              0 ,           -5 ,            .125 ,        Bar A,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0000.-000,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 0 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+-5 ,          0.000E+00,     -1.000E+02,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+

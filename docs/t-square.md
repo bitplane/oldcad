@@ -59,7 +59,7 @@ The top line shows where the cross is (Xd, Yd), and how far from the last point 
 |---|---|
 | Any place | click |
 | A place on the sheet | X, the number, Return, Y, the number, Return, then D to set the point |
-| A distance from the last point | the same with a + or - before the number |
+| A distance from the last point | the same with a + or - before the number. So a minus number never means a place left of or below the origin |
 | Length and angle | L and the length, A and the angle, then D. 0 is right and 90 is up |
 | The place where the cross is | D, or a click |
 | One step | an arrow key |
@@ -75,7 +75,7 @@ and level without leaving the command.
 | Separate or joined-up lines | LINES > 2 points. Right click starts another line |
 | Rectangle | LINES > Rectangle: two corners |
 | Line that touches circles | LINES > Tan to 1 Arc, Tan to 2 Arc: click each circle near the place |
-| Parallel line | LINES > Parallel: the line, then the side. The gap is in Options |
+| Parallel lines | LINES > Parallel: click the line. A copy appears on each side. F8 keeps them, F9 deletes them, F7 changes the gap *(not tried)*. Then click the next line, or press F10 to leave. The gap is in Options |
 | Curve | LINES > CURVE: points, then right click |
 | Circle | CIRCLES > Circle: centre, a point on it |
 | Part of a circle | CIRCLES > Part Circ: centre, start, end. Anticlockwise |
@@ -88,6 +88,8 @@ and level without leaving the command.
 | Many from one line | DIMS > Datum Dims: the line, then an end and a height for each |
 | Many in a row | DIMS > Chain Dims: the points, and one height |
 | Hatching | AREAS > Hatch Area: click a line of the outline, or press F8 first and click a circle. F9 and a click for each hole in it, then F8 |
+
+Text > Import keeps accented letters in the drawing, but the screen shows only a small block for them.
 
 There are 8 pens, 8 line types and 3 fonts. Dimensions have 9 kinds of arrow, and 0 draws none.
 
@@ -127,7 +129,7 @@ its own level in its Options.
 
 | To | Do |
 |---|---|
-| Switch levels on or off | LEVELS > Set Levels, click ON or OFF |
+| Switch levels on or off | LEVELS > Set Levels, click ON or OFF. The drawing's file doesn't keep this |
 | Erase everything on a level | LEVELS > Clear Any |
 | Zoom to a place | DISPLAY > Window 1:N, click two corners |
 | See everything drawn | DISPLAY > Window All |

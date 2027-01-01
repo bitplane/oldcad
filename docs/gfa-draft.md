@@ -10,7 +10,7 @@ There's a [film of drawing a new front for a nest box](https://youtu.be/ACHqOUPJ
 
 ## Start and open a drawing
 
-Use Hatari 2.6.1, EmuTOS 1.4, an Atari ST with 4 MB and the monochrome monitor. The demo README also advertises low-resolution colour. The tests below use the 640×400 monochrome display. The German EmuTOS ROM produces English application menus and German GEM file pickers. In the picker **Verzeichnis** is the directory and filter, **Auswahl** is the selected filename, and **Abbruch** cancels.
+Use Hatari 2.6.1, EmuTOS 1.4, an Atari ST with 4 MB and the monochrome monitor. The demo README also advertises low-resolution colour. This page describes the 640×400 monochrome display. The German EmuTOS ROM produces English application menus and German GEM file pickers. In the picker **Verzeichnis** is the directory and filter, **Auswahl** is the selected filename, and **Abbruch** cancels.
 
 1. Unpack the ZIP from the full disk download linked above. Mount the 800 KiB ST image read-only as drive A. Start **GFADRAFT.PRG** from the **GFADRAFT** folder. Keep the whole folder together. The executable loads its menu, resource, settings and auxiliary files by name.
 2. The first selector is **Read image**. On the stock disk the suggested file is **FLOORPLN.000** in the **DRAWINGS** folder. Press Return to open it. **SPACE.000** is another complete single-layer example; **DIGGER** has levels **.001**, **.002** and **.003**.
@@ -34,13 +34,14 @@ With no floppy attached, change the working copy of **GFADRAFT.INF** so that the
 The status row is the first place to look. It shows modes such as **EDIT**, **LINE** and **COMMAND**, the current pen width, and the cursor coordinates. The crosshair is the drawing location. Move away from the geometry, onto the status row or toolbar, to see the drawing without the crosshair.
 
 - In **EDIT**, click the start of a line and then its end. The mode becomes **LINE**. Further left clicks extend the chain. Use the right button until **EDIT** returns to finish the chain. Backspace deletes the last element. Delete removes a nearby element within the capture radius. Undo can restore the last deletion, as described in the contemporary review.
+- The right button in **EDIT** also goes back to the function used last, such as the rounding radius box or the selection window.
 - A drag in **EDIT** has a different meaning from two clicks. Hold the left button at one corner, move to the opposite corner until a dotted rectangle encloses the objects, then release. This activates the selection window and swaps the right toolbar to window tools. Some operations give a movable preview. Place it with the left button and cancel the operation with the right.
 - The demo README maps Atari **Insert** to a left click, **Shift+Insert** to a left drag, and **Clr/Home** to a right click. Hatari's **Print Screen** maps to Atari **Help**, and **Scroll Lock** maps to **Undo**. Cursor-key step size can differ from mouse step size. [Hatari keyboard documentation](https://hatari.frama.io/manual.html)
 - **Tab** toggles the icon bars. Scroll bars pan the view. The demo README identifies **Ctrl+Z** as the move-to-zero command. The view and draw units are separate from the pixels on screen.
 
 ### Toolbar in its normal state
 
-The labels below follow the demo README, top to bottom. The left strip controls paper/view and line behaviour. The right strip controls lettering, layers and aids. The right strip changes when a window is active.
+The labels below follow the demo README, top to bottom. The left strip controls paper/view and line behaviour. The right strip controls lettering, layers and aids. The right strip changes when a window is active. After a fresh start the second character set is selected (the second **ABC** icon is black).
 
 | Row | Left | Right |
 | --- | --- | --- |
@@ -83,7 +84,7 @@ For text, return to **EDIT**, choose one of the ABC icons, place the crosshair a
 | --- | --- |
 | Image | Input scale, capture radius, image display, grid spacing and units. The dialog includes metric and inch modes, tenths of an inch and feet. Check the status row after changing units and scale. |
 | Cursor | Mouse step, cursor-key step and crosshair style. Fine steps help while locating an endpoint. |
-| Dimensions | End marks (arrow, cross, none), decimal places, gridline spacing and manual entry. Set before dimensioning. |
+| Dimensions | End marks (arrow, cross, none), decimal places, gridline spacing and manual entry. Set before dimensioning. With manual entry it drew the dimension line and arrows, but no figure. |
 | Hatching | First and second angle and spacing, and single or double hatch. |
 | Sides to circle | Number of straight sides for the curve approximation. The tested default circle has 36 chords. |
 | Lines | Thickness in millimetres and line code. The left style icons and the line-width icon offer quicker access. |
@@ -96,11 +97,16 @@ For text, return to **EDIT**, choose one of the ABC icons, place the crosshair a
 - **Guide lines X / Guide lines Y** select a fixed horizontal or vertical reference. The combined toolbar icon toggles X/Y guides. The grid is a separate aid.
 - **Break lines** divides a line. **Trim lines** removes an unwanted part at a boundary. **Join lines** makes lines meet at a corner. **Lengthen** extends a line.
 - **Parallel** makes an offset line or parallel companion. **Tangent** constructs a tangent to a curve. **Select** targets existing linework.
+- For **Lengthen**, **Parallel** and **Tangent**, hold the left button on the line or circle, drag to the new place, release and click.
 - For editing an existing line, first put the crosshair near its endpoint or segment. The capture radius determines how close selection must be. Test trim, join and lengthen on a copy before doing them on crowded drawing work.
 
 ### Window
 
 Start in **EDIT** and drag the selection rectangle around whole objects. Keep it active until the menu command starts. The selection rectangle and the view are independent.
+
+While the window is active, a click on a menu title ends it. Just move the pointer onto the title to drop the menu. The window's own tools are the right-hand icons: wipe the contents, zoom, rotate 90 degrees, rotate by an angle, stretch, skew, reflect (two), move/copy and scissors.
+
+After a window tool, or **Load symbol**, the result floats. Drag it to its place, click the left button once to fix a copy there, then click the right button to drop the floating one. **Copy** or **Move** stays set until you change it. With **Copy** the original remains.
 
 | Command | Operation |
 | --- | --- |
@@ -117,7 +123,7 @@ The period review describes a left-button drag to reposition a live object and a
 
 ### Symbols
 
-**Store symbol** writes the contents of an active selection window as **.SYM**. Start in **EDIT**, drag a box that visibly contains the entire object, then choose the command while that box is active. Choose a name in a writable directory. Without a qualifying selection the file may contain only its start and end records.
+**Store symbol** writes the contents of an active selection window as **.SYM**. Start in **EDIT**, drag a box that visibly contains the entire object, then choose the command while that box is active. Choose a name in a writable directory. Without a qualifying selection the file may contain only its start and end records. While a window is active, reach the command by moving onto **Window** in the menu bar and sliding along to **Symbols**. A rotate applied to a window that held only a loaded symbol moved it without turning it.
 
 **Load symbol** opens a **.SYM** file for placement in the drawing. Move the preview to the intended position and fix it with the left button. Use **Delete symbol** or **Rename symbol** to manage library files. **Funct. key settings** shows symbols assigned to F1–F10. These assignments and level-switching modifiers are separate uses of the function keys. Stock symbol directories cover architecture, drawing frames, electrical and electronic diagrams, flowcharts and chip pinouts. **CHARSET.ASC** is a library of glyphs using the symbol format.
 
@@ -129,9 +135,9 @@ The period review describes a left-button drag to reposition a live object and a
 | Draw ellipse / Draw rectangle | Size an ellipse or an axis-aligned rectangle with the cursor. |
 | Draw circle segment / Draw ellipse segment | Construct a portion of the parent circle or ellipse. |
 | Arc 3 points | Define an arc through three points. |
-| Round corners | Round the junction of existing lines. |
+| Round corners | Round the junction of existing lines. It asks for the radius first, then click the two lines. |
 | Perpendicular / Angle to a line | Construct a line relative to an existing baseline, using a right angle or a supplied angle. |
-| Hatch | Apply the current hatch preset within a boundary. The demo README describes open and closed polygon hatching. |
+| Hatch | Apply the current hatch preset within a boundary. The demo README describes open and closed polygon hatching. A rectangle drawn inside the outline was not left out when the click was between the two. |
 | Construction lines | Work with reference lines. |
 | Dimension | Add measurements with the current dimension preset. Use the toolbar to update dimensions after editing. |
 | Commands | Switch to text-command input, also available through **COM**. |
@@ -170,6 +176,8 @@ Choose **Options → Commands** or **COM**, then use Atari **Help** for the buil
 | CI | Circle, for example **CI 25** at the current position |
 | CP | Text entry |
 
+`CI` takes a radius only and draws at the current position, so move there first with `MA 60,50;CI 20`. `CI 50,40,20` draws a circle of radius 50. A negative absolute position draws nothing. `CP` with some text can raise a **Write error** box; typing the text in **EDIT** works.
+
 ## Levels, printing and exchange
 
 Up to ten level slots can be visible at once. To combine two files, open the base level and choose **Preset → Select levels**. Click the empty filename button in the second slot. In the selector, single-click a folder to enter it, then choose the numbered file for the slot. Confirm the level dialog and click **Show all levels** on the toolbar. A regular **Save image** writes the assignments to the base drawing's **.INF**. This procedure was tested with **STACK.000** and **STACK.001**. If you move the files to a different Atari directory, check the other level slots and reassign them if the stored paths no longer resolve. The demo README also describes Ctrl+Shift with the function keys for level shortcuts. The original disk's **DIGGER** sample illustrates an image starting at **.001**.
@@ -181,6 +189,6 @@ The DXF and GEM converters are separate utilities on ST Format cover disk 35A. W
 - **DXFDRAFT.PRG** imports DXF. Choose the source DXF in the selector. The utility writes numbered output beside it, then offers another selection. A one-line source from (40,40) to (100,60) mm produced a **.000** byte-for-byte identical to the native `LINE.000` example.
 - **DRAFTDXF.PRG** is the exporter. The magazine says to choose input files in **Select levels** and set zoom and line widths before starting. It uses the supplied **DR3DXF.BAS** template. The archived executable exited with a privilege violation at startup, and two host unpackers failed on its ICE stream. The sampled alternative disk dumps carried the same executable.
 - **META.PRG** writes a GEM metafile. Install Atari GDOS and a resident **META.SYS** as device 31 in the boot drive's **ASSIGN.SYS**. The tested setup used Atari GDOS 1.0 in the boot drive's **AUTO** folder, the driver in **C:\GEMS**, a corresponding `PATH = C:\GEMS\` entry, the four standard resident screen devices and `31r META.SYS`. Boot C:, run META, confirm the drawing in **Select levels**, then choose **Start**. **RECT.GEM** was written beside **RECT.000**. [Atari GDOS Distribution Disk](https://www.atarimania.com/games/atari-st-utilities-gdos-distribution-disk-25889) · [ASSIGN.SYS device syntax](https://www.atarimagazines.com/st-log/issue30/35_1_STEP_1_UNDERSTANDING_ATARI_GDOS_PART_1.php)
-- **SPLIT.PRG** is described by the magazine as a way to split a converted image that exceeds the 64 KiB level limit into smaller parts. Its splitting behaviour was not exercised on the small specimens here.
+- **SPLIT.PRG** is described by the magazine as a way to split a converted image that exceeds the 64 KiB level limit into smaller parts.
 
-The format notes and reader in this directory cover the native numbered files and symbols. If a drawing runs off-screen, check the view, drawing scale and units before deciding that its geometry failed to load. Some primitives, including circles, are stored as linework with group records. Keep an original copy alongside any conversion.
+If a drawing runs off-screen, check the view, drawing scale and units before deciding that its geometry failed to load. Some primitives, including circles, are stored as linework with group records. Keep an original copy alongside any conversion.

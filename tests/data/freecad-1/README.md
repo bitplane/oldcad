@@ -2,6 +2,8 @@
 
 We made all of these for this purpose, in freeCAD 1 of September 2000, for Windows. It isn't today's FreeCAD. They have only the names that the program proposes, such as `Assembly1Part1`, and no paths, dates or names of people or computers.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 `.asm` is the only format that the program writes. `MOTOR.txt`, `GARAGE1.txt` and `GARAGE2.txt` are tables that its plot window exports.
 
 `screen/` has the program's own picture of each, taken after the file was opened again in a new session. They show X to the right and Y up, and a metre is 80 dots. The assembly's origin is at 302, 204, counted from the top left. Those of the garage are larger, see there. The long thin lines from it are 1 m, the short ones in red, green and blue are markers. An unfinished sketch isn't shown until it's selected, so `RECTSK` looks empty.

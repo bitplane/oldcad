@@ -1,0 +1,47 @@
+1/1/2027      7:00:19 PM
+
+Negative and fractional positions
+
+Basic Data:
+
+Structrual Nodes;;            2 
+Reference Nodes;;             1 
+Number of elements;;          1 
+Properties per Element;;      4 
+Number of bounds;;            1 
+Number of Loaded Nodes;;      1 
+
+Nodal Coordinates:
+
+Ident;        X;             Y;             Z
+
+ 1 ;          -1500.5000;    -0250.2500;    -0075.1250;
+ 2 ;          -0500.5000;    -0250.2500;    -0075.1250;
+
+ 99 ;         -1500.5000;    -1250.7500;    -0075.1250;
+
+Element Definition Data: (Connections)
+
+Ident;        Type;          Origin;        Axis;          Ref. Node;     Library
+
+0001.0002;    S;              1 ;            2 ;            99 ;          Bar A;
+
+Element Definition Data: (Properties)
+
+Ident; Type;  AE;            EIy;           EIz;           JG
+
+
+0001.0002;  S; 1.000E+08;     2.000E+10;     3.000E+10;     4.000E+10;
+
+Boundary Conditions:
+
+Node;         X;             Y;             Z;             Rx;            Ry;            Rz
+
+ 1 ;          Fixed;         Fixed;         Fixed;         Fixed;         Fixed;         Fixed;
+
+External Nodal Loads:
+
+Node;         Fx;            Fy;            Fz;            Mx;            My;            Mz
+
+ 2 ;          0.000E+00;     -1.000E+02;    0.000E+00;     0.000E+00;     0.000E+00;     0.000E+00;
+

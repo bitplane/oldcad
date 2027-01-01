@@ -14,7 +14,7 @@ KINDS = {raw.LINEAR: "linear", raw.RADIAL: "radius", raw.LEADER: "leader", raw.A
 ROLES = {
     raw.LINEAR: ("first", "second", "line", "line end", ""),
     raw.RADIAL: ("centre", "", "", "edge", ""),
-    raw.ANGULAR: ("corner", "first", "second", "line"),
+    raw.ANGULAR: ("corner", "first", "second", "line", ""),
 }
 GAP = 0.666  # from what's measured to the line that goes up from it, in sizes of an arrow
 HALF = 0.25  # half the width of an arrow
@@ -60,6 +60,12 @@ def sweep(points, radius, style):
     room = math.atan2(style.size, radius) if style.arrow == raw.CLOSED else 0
     end = start + ((end - start) % math.tau or math.tau)
     return start + room, end - room
+
+
+def on_arc(points, radius):
+    """A point in the middle of the arc for an angle."""
+    start, end = (way(points[0], point) for point in points[1:3])
+    return along(points[0], start + ((end - start) % math.tau or math.tau) / 2, radius)
 
 
 class Drawer:
@@ -127,7 +133,7 @@ class Drawer:
         self.line(elbow, end)
         self.head(tip, back, slash=False)  # as it's an open arrow instead
 
-    def angular(self, corner, first, last, _):
+    def angular(self, corner, first, last, *_):
         radius = self.shape.radius
         for point, turn in ((first, 1), (last, -1)):
             out = way(corner, point)

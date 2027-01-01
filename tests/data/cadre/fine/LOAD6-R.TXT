@@ -1,0 +1,26 @@
+1/1/2027,     7:11:31 PM
+
+Results: ,Base with all six kinds of load
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+002.000,       1.100E-04,    -2.455E-01,     5.486E-01,    -1.100E-06,    -8.223E-04,    -3.689E-04,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, -1.100E+01,   2.200E+01,    -3.300E+01,   4.400E+01,    3.295E+04,    2.207E+04, 
+            ,Global Axis,  1.100E+01,    -2.200E+01,   3.300E+01,    -4.400E+01,   5.500E+01,    -6.600E+01, 
+            ,Local  Origin,-1.100E+01,   2.200E+01,    -3.300E+01,   4.400E+01,    3.295E+04,    2.207E+04, 
+            ,Local  Axis,  1.100E+01,    -2.200E+01,   3.300E+01,    -4.400E+01,   5.500E+01,    -6.600E+01,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          -1.100E+01,    2.200E+01,     -3.300E+01,    4.400E+01,     3.295E+04,     2.207E+04,

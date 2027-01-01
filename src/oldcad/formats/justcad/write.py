@@ -10,11 +10,12 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.justcad import dimensions, labels, tables
 from oldcad.formats.justcad import document as raw
-from oldcad.formats.justcad import labels, tables
 from oldcad.formats.justcad.convert import ALIGNS, OFFSET, PROGRAM, TALL, WIDE, convert
 from oldcad.formats.justcad.document import Document, Record, Settings, Strand, Tile
 from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
+from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 LETTERS = 900  # in a text. The program stops at 99 when one is typed, but this many can be loaded and saved
@@ -26,7 +27,7 @@ HEIGHT = 4.0  # inches, of a text or an arrow, unless something says otherwise
 LAYERS_IN_LIST = 256
 METRIC = b"br"
 FONTS = "Arial", "Courier New", "MS Sans Serif", "MS Serif", "Palatino Linotype", "Tahoma", "Times New Roman", "Verdana"
-POINTS = {raw.LINEAR: 5, raw.RADIAL: 5, raw.LEADER: 4, raw.ANGULAR: 4}
+POINTS = {raw.LINEAR: 5, raw.RADIAL: 5, raw.LEADER: 4, raw.ANGULAR: 5}
 
 
 def keeps(thing):
@@ -77,7 +78,8 @@ def write(original):
     same = _unchanged(before.objects, original.objects) if before and original.unit == before.unit else set()
     plain = replace(original, objects=[_loose(item, original.unit != "in") for item in original.objects])
     plain.symbols = [_loose(item, True) for item in original.symbols]
-    new = simplify(at_real_size(plain), LIMITS, same=same)
+    real = at_real_size(plain)
+    new = simplify(dimensions.remade(real, same, millimetre(real), FONTS), LIMITS, same=same)
     return _Writer(original, new, source, same).run(), new.notes
 
 
@@ -273,6 +275,8 @@ class _Writer:
 
     def dimension(self, shape, layer, colour):
         look, places = shape.style, [point[:2] for point in shape.points]
+        if isinstance(look, dimensions.Ours):
+            look = look.moved(places)
         size, height, line, angle = look.size * raw.STEPS, look.height * raw.STEPS, look.line, 0.0
         if look.kind in (raw.LINEAR, raw.ANGULAR):
             angle = math.degrees(look.angle) % 360
@@ -280,7 +284,7 @@ class _Writer:
         if look.kind == raw.ANGULAR:
             start, end = labels.sweep(places, shape.radius, look)
             middle = labels.along(places[0], start, shape.radius)
-            numbers = [*_steps(*places[:3], middle, places[3]), height, size, shape.radius * raw.STEPS]
+            numbers = [*_steps(*places[:3], middle, places[4]), height, size, shape.radius * raw.STEPS]
             at = {52: ("<d", start % math.tau), 60: ("<d", end % math.tau), 68: ("<d", angle)}
             line = look.arrow
         else:

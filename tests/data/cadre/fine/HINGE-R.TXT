@@ -1,0 +1,27 @@
+1/1/2027,     7:09:21 PM
+
+Results: ,Base with a hinge and a second support
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,    -2.778E-05,
+002.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     5.556E-05,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, 0.000E+00,    5.000E+00,    0.000E+00,    0.000E+00,    0.000E+00,    1.019E-13, 
+            ,Global Axis,  0.000E+00,    -5.000E+00,   0.000E+00,    0.000E+00,    0.000E+00,    5.000E+03, 
+            ,Local  Origin,0.000E+00,    5.000E+00,    0.000E+00,    0.000E+00,    0.000E+00,    1.019E-13, 
+            ,Local  Axis,  0.000E+00,    -5.000E+00,   0.000E+00,    0.000E+00,    0.000E+00,    5.000E+03,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          0.000E+00,     5.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+ 2 ,          0.000E+00,     -5.000E+00,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,

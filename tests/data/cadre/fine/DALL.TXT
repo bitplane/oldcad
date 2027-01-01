@@ -1,0 +1,48 @@
+1/1/2027      7:19:44 PM
+
+One mass that moves all six ways
+
+Basic Data:
+
+Structrual Nodes,,            2 
+Reference Nodes,,             1 
+Number of elements,,          1 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Mass Nodes,,        1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 1 ,          0000.0000,     0000.0000,     0000.0000,
+ 2 ,          1000.0000,     0000.0000,     0000.0000,
+
+ 99 ,         0000.0000,     1000.0000,     0000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0001.0002,    S,              1 ,            2 ,            99 ,          Bar A,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0001.0002,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 1 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+Mass Properties:
+
+Node,         Mass,          Ix,            Iy,            Iz,            Xcg,           Ycg,           Zcg,           DOF
+
+ 2 ,          5.000E-02,     3.000E+02,     5.000E+02,     9.000E+02,     1.000E+03,     0.000E+00,     0.000E+00,     111111,
+
+
