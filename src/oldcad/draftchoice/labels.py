@@ -9,10 +9,10 @@ from oldcad.shapes import Arc, Area, Bezier, Line, Text
 
 
 def measure(metres, unit, decimals, padded=True):
-    """A length as the program writes it."""
+    """A length as the program writes it. The unit is a number from `tables.UNITS`, or something like what it has there."""
     if unit == 5:
         return _feet(metres)
-    _, mark, size = tables.UNITS.get(unit, ("", " ", 1))
+    _, mark, size = unit if isinstance(unit, tuple) else tables.UNITS.get(unit, ("", " ", 1))
     number = f"{metres / size:.{decimals}f}"
     return f"{number:>6} {mark}" if padded else f"{number} {mark}"
 
