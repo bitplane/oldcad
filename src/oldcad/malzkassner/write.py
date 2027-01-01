@@ -123,6 +123,7 @@ LIMITS = Limits(
     line_spacing=True,
     points=MOST_POINTS,
     slants=True,
+    bold=True,
     mirrored_text=True,
     underlines=True,
     wide_pens=True,

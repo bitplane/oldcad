@@ -57,7 +57,8 @@ def one_of_each():
     yield Marker("point", [(120, 80)])
     for row, font in enumerate(fonts):
         place, slant = (10 if row < 6 else 100, 70 - 11 * (row % 6)), tables.SLANT if row == 3 else 0
-        yield Text(place, f"Text {font} é", font, 5, 4, 0, slant, underlined=not row, pen=INK)
+        looks = {"bold": font.endswith(" Bold"), "underlined": not row, "pen": INK}
+        yield Text(place, f"Text {font} é", font.removesuffix(" Bold"), 5, 4, 0, slant, **looks)
     for angle in (30, 90, 200):
         yield Text((220, 40), f"{angle} deg", "Arial", 4, 3, math.radians(angle), pen=INK)
     for row, align in enumerate(("left", "centre", "right")):
@@ -199,10 +200,10 @@ def test_letters_of_lines_follow_their_line():
 
 
 def test_a_size_comes_back():
-    text = Text((3, 4), "Hello", "Times New Roman Bold", 5, 4, 1, align="right", pen=INK)
+    text = Text((3, 4), "Hello", "Times New Roman", 5, 4, 1, align="right", bold=True, pen=INK)
     data, _ = cadvantage.write(made(text))
     (again,) = cadvantage.read(data).objects[0].shapes
-    assert (again.font, again.align, again.text) == (text.font, text.align, text.text)
+    assert (again.font, again.bold, again.align, again.text) == (text.font, True, text.align, text.text)
     assert (again.position, again.height, again.angle) == (near((3, 4)), near(5), near(1))
 
 

@@ -31,7 +31,7 @@ MOST_LETTERS = 1000  # in a line of text
 INSET = 0.37  # how much of a shape a line that's all inside it can take up
 FURTHEST = 1e30  # that anything can be from the middle
 STAND_IN_SIZE = 100
-BOLDER = 3  # pixels of that to add round bold letters
+BOLDER = 2  # pixels of that to add round bold letters
 STAND_IN_WIDTH = 1.7  # how much Pillow's letters are stretched to be as wide as X-CAD's usually are
 # Fonts with Chinese, Japanese and Korean letters, which Pillow's own doesn't have. The first that's installed is used.
 WIDE_FONTS = (

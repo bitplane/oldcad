@@ -1,6 +1,7 @@
 """Turns what's in a Professional Power CADD file into a general drawing."""
 
 import math
+from dataclasses import replace
 
 from oldcad import drawing
 from oldcad.errors import FormatError
@@ -46,7 +47,12 @@ def convert(document, tolerant=False):
                 shape.layer = None
         kind = "symbol" if document.is_set else kinds.pop() if len(entity.elements) == len(kinds) == 1 else "group"
         name = entity.name if document.is_set else ""
-        objects.append(drawing.Object(number, kind, layer, shapes=shapes, name=name, source=entity))
+        item = drawing.Object(number, kind, layer, shapes=shapes, name=name, source=entity)
+        if any(isinstance(shape, Text) and shape.bold for shape in shapes):
+            # The program's own letters look the same on the screen when they're bold.
+            item.drawn = [replace(shape, bold=False) if isinstance(shape, Text) else shape for shape in shapes]
+            item.worked_out = True
+        objects.append(item)
     symbols = objects if document.is_set else []
     layers = {element.layer for entity in document.entities for element in entity.elements}
     layers.update(range(1, tables.LAYERS + 1))

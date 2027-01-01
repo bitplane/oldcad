@@ -159,7 +159,7 @@ def test_values_have_the_types_that_the_program_wants():
     """It refuses a file where one of these is different."""
     font = tables.font("Arial")
     spacing = font.cell / font.capital
-    item = one(Text((1, 1), "Post\nand rail", "Arial Bold", 3, 2, 0, line_spacing=spacing, pen=PEN))
+    item = one(Text((1, 1), "Post\nand rail", "Arial", 3, 2, 0, line_spacing=spacing, bold=True, pen=PEN))
     types = {key: kind for key, (kind, _) in item.look.items()}
     assert (types[raw.MODE], types[raw.ALIGN], types[raw.TEXT_BITS]) == (raw.WORD, raw.WORD, raw.WORD)
     assert (types[raw.KIND], types[raw.FLAGS], types[raw.SPACE]) == (raw.BYTE, raw.LONG, raw.BYTE)
