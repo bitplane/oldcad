@@ -41,6 +41,11 @@ RAISED = "the last figures are raised, and a text of their own"
 RETYPED = "one of its numbers was typed by hand, and has another below it"
 PREFIX = "one has Custom1 in front of its number"
 OTHERS = {
+    "07-dimension.cyc": RAISED,
+    "08-room.cyc": RAISED,
+    "09-hatch.cyc": RAISED,
+    "10-cuboid.cyc": RAISED,
+    "checks/dimensions.cyc": RAISED,
     "71-dim-angle": RAISED,
     "76-dims-altered": RETYPED,
     "80-dim-styles": RAISED,
