@@ -7,7 +7,7 @@ We drew all of these for this purpose in SuperCAD (Atari ST, German, 1987), unde
 | `.zng` | a drawing, as the program saved it: up to six layers and one symbol file |
 | `.bid` | one layer saved by itself |
 | `.smd` | a symbol file saved by itself |
-| `screen/` | every file opened again after a restart, in the normal view, without the program's frame. 4 units are one dot, and the picture begins at y 4. For the two symbol files it's the page of symbols. `-zoom1` and `-zoom2` in a name: zoomed in once, 2 units a dot, and twice, 1 unit a dot |
+| `screen/` | every file opened again after a restart, in the normal view, without the program's frame. 4 units are one dot, and the picture begins at y 0. For the two symbol files it's the page of symbols. `-zoom1` and `-zoom2` in a name: zoomed in once, 2 units a dot, and twice, 1 unit a dot |
 
 Positions are x,y in the units of the file, y down, zero at the upper left corner of the sheet. A unit is 1/320 inch, 0.0794 mm. We clicked the points with the mouse and then checked the numbers in the files. Angles are in degrees, counterclockwise from the right; the files have tenths. Lines have type 1 (solid), width 1 and plain ends, and everything is on layer 1, except where it says so. The order is the order of drawing.
 
