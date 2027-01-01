@@ -4,7 +4,7 @@ import itertools
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.felixcad.settings import MORE_SETTINGS, SETTINGS
 
 VERSIONS = {1: "2.1", 2: "2.1", 4: "3.0", 8: "5", 9: "5"}
@@ -538,7 +538,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a FelixCAD drawing")
+            raise UnknownFormat("Not a FelixCAD drawing")
         return _Parser(data, tolerant).run()
 
     def to_bytes(self):

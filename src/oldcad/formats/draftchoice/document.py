@@ -4,7 +4,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 BANNER = b"\x12DRAFT CHOICE 2.15\x1a"
 END, WINDOW, SIZES, SYMBOL, OLD_LAYERS, OLD_WINDOW, LAYER, NEW_SIZES, CHOICES = 1, 2, 4, 6, 8, 9, 11, 13, 14
@@ -130,11 +130,11 @@ class Document:
         banner = data.startswith(BANNER)
         place = len(BANNER) if banner else 0
         if not accepts(data) or len(data) < place + 4:
-            raise FormatError("Not a DraftChoice drawing")
+            raise UnknownFormat("Not a DraftChoice drawing")
         zero, version = struct.unpack_from("<HH", data, place)
         document = cls(version, banner=banner)
         if zero:
-            raise FormatError("Not a DraftChoice drawing")
+            raise UnknownFormat("Not a DraftChoice drawing")
         place += 4
         while True:
             if place + 4 > len(data):

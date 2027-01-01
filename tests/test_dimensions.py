@@ -164,7 +164,7 @@ def read(path):
         return None
     data = path.read_bytes()
     readers = oldcad.identify(data)
-    if len(readers) != 1 or readers == [dxf]:
+    if len(readers) != 1 or readers[0].name == "dxf":
         return None
     try:
         return oldcad.read(data)

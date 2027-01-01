@@ -165,7 +165,7 @@ def test_what_is_hidden():
 @pytest.mark.parametrize("path", PLANS, ids=lambda path: f"{path.stem}-{path.suffix[1:]}")
 def test_every_plan(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [homearchitect]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homearchitect"]]
     assert raw.Document.parse(data).to_bytes() == data
     drawing = oldcad.read(data)
     assert not [note for note in drawing.notes if "impossible" in note.text]

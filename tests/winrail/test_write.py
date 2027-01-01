@@ -199,7 +199,7 @@ def test_other_programs(name):
     if path.is_dir():
         path = next(one for one in sorted(path.glob("*.pln")))
     data, _ = winrail.write(oldcad.read(path))
-    assert oldcad.identify(data) == [winrail]
+    assert oldcad.identify(data) == [oldcad.FORMATS["winrail"]]
     again = winrail.read(data)
     assert again.objects
     picture, _ = raster.draw(again, (400, 400))

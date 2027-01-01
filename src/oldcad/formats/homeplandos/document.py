@@ -8,7 +8,7 @@ of the screen from its top left, with y going down, and a dot is a whole number 
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 SIZE = 83
 LINE, ERASED, TEXT, RECTANGLE, SMALL, ELLIPSE, BLANK, FRAMING, DIMENSION, END = range(10)
@@ -82,7 +82,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data) and not (tolerant and _has_header(data) and data[WORDS]):
-            raise FormatError("Not a Home Plan 3.1 plan")
+            raise UnknownFormat("Not a Home Plan 3.1 plan")
         document, place = cls(Record(data[:SIZE])), SIZE
         while len(data) >= place + SIZE and data[place] != END and len(document.records) < MOST_RECORDS:
             document.records.append(Record(data[place : place + SIZE]))

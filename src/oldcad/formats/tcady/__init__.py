@@ -4,12 +4,7 @@ from oldcad.formats.tcady.convert import convert
 from oldcad.formats.tcady.document import accepts, parse
 from oldcad.formats.tcady.write import LIMITS, VERSIONS, write
 
-NAME = "T-CAD-Y"
-EXTENSIONS = (".tex", ".pex", ".pol", ".mat")
-DESCRIPTION = "T-CAD-Y sheet"
-PILLOW_NAME = "TCADY"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "VERSIONS", "accepts", "read", "write"]
+__all__ = ["LIMITS", "VERSIONS", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

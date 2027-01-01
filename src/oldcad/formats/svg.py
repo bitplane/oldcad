@@ -14,10 +14,6 @@ from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 from oldcad.shared.simplify import DOT, Limits, simplify
 
-NAME = "SVG"
-EXTENSIONS = (".svg",)
-DESCRIPTION = "SVG picture"
-
 BORDER = 0.03  # to leave round a drawing without a sheet
 EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
 FINENESS = 5000  # how many times smaller than the drawing something is before nobody sees it

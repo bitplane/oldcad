@@ -9,7 +9,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"Landscape 1.0"
 START = re.compile(rb"Landscape 1\.0(\r?\n)<\r?\n\t[A-Z]+:\t")
@@ -84,7 +84,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         start = START.match(data)
         if not start:
-            raise FormatError("Not a 3D Landscape drawing")
+            raise UnknownFormat("Not a 3D Landscape drawing")
         newline = start[1].decode()
         document = cls([], newline=newline)
         try:

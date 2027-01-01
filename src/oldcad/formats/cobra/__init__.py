@@ -7,17 +7,8 @@ from oldcad.formats.cobra.convert import convert
 from oldcad.formats.cobra.document import Animation, Document, accepts, parse
 from oldcad.formats.cobra.write import LIMITS, write
 
-NAME = "3D Studio (Cobra Soft)"
-EXTENSIONS = (".obj", ".ani")
-DESCRIPTION = "3D Studio (Cobra Soft, Amstrad CPC) object"
-PILLOW_NAME = "COBRA3DSTUDIO"
-
 __all__ = [
-    "DESCRIPTION",
-    "EXTENSIONS",
     "LIMITS",
-    "NAME",
-    "PILLOW_NAME",
     "Animation",
     "Document",
     "accepts",

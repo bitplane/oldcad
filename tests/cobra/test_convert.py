@@ -25,7 +25,7 @@ def fine(name):
 @pytest.mark.parametrize("path", OBJECTS + ANIMATIONS, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [cobra]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cobra"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and drawing.objects
     assert cobra.write(drawing) == (data, [])

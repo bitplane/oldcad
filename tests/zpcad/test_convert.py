@@ -170,7 +170,7 @@ def test_attributes_that_were_never_set():
 
 def test_only_its_own_files():
     """SuperCAD's drawings have the same ending."""
-    assert all(oldcad.identify(path) == [zpcad] for path in FILES)
+    assert all(oldcad.identify(path) == [oldcad.FORMATS["zpcad"]] for path in FILES)
     others = [path for path in DATA.rglob("*") if path.is_file() and MINE not in path.parents]
     for path in others:
         with path.open("rb") as file:

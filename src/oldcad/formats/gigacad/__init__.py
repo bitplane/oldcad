@@ -4,12 +4,7 @@ from oldcad.formats.gigacad.convert import convert
 from oldcad.formats.gigacad.document import Document, accepts
 from oldcad.formats.gigacad.write import LIMITS, write
 
-NAME = "Giga-CAD 1.0"
-EXTENSIONS = (".seq",)
-DESCRIPTION = "Giga-CAD 1.0 object"
-PILLOW_NAME = "GIGACAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

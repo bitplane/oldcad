@@ -5,21 +5,24 @@ import math
 from PIL import Image, ImageFile
 
 import oldcad
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared import raster
+from oldcad.shared.beside import beside
 
 
 class DrawingImageFile(ImageFile.ImageFile):
     """A drawing from any of the programs. The size in pixels is up to whoever loads it."""
 
-    reader = None  # the module for the program's format
+    reader = None  # the format
 
     def _open(self):
         try:
             data = self.fp.read()
             if not self.reader.accepts(data):
-                raise FormatError(f"It isn't a {self.reader.DESCRIPTION}")
-            self.drawing = oldcad.read_as(self.reader, data, ImageFile.LOAD_TRUNCATED_IMAGES, self.filename)
+                raise UnknownFormat(f"It isn't a {self.reader.description}")
+            self.drawing = self.reader.read(
+                data, ImageFile.LOAD_TRUNCATED_IMAGES, beside(self.filename) if self.filename else None
+            )
             self._frame = raster.frame(self.drawing)
             missing = raster.missing_parts(self.drawing, self._frame)
         except FormatError as error:
@@ -75,13 +78,14 @@ class DrawingImageFile(ImageFile.ImageFile):
 
 def register(reader):
     """Let Pillow open one of the formats. There's deliberately no save handler: the files hold shapes, not pixels."""
-    about = {"format": reader.PILLOW_NAME, "format_description": reader.DESCRIPTION, "reader": reader}
-    plugin = type(f"{reader.PILLOW_NAME}ImageFile", (DrawingImageFile,), about)
+    about = {"format": reader.pillow, "format_description": reader.description, "reader": reader}
+    plugin = type(f"{reader.pillow}ImageFile", (DrawingImageFile,), about)
     # Pillow would only show it the first 16 bytes, and most of these programs' files need more of a look than that.
     Image.register_open(plugin.format, plugin)
-    Image.register_extensions(plugin.format, reader.EXTENSIONS)
+    Image.register_extensions(plugin.format, reader.extensions)
 
 
 Image.preinit()  # so that Pillow tries the commonest pictures before any of ours
-for _reader in oldcad.FORMATS:
-    register(_reader)
+for _reader in oldcad.FORMATS.values():
+    if _reader.reads:
+        register(_reader)

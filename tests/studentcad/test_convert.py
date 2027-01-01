@@ -41,7 +41,7 @@ def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
     if data:
-        assert oldcad.identify(data) == [studentcad]
+        assert oldcad.identify(data) == [oldcad.FORMATS["studentcad"]]
         assert not oldcad.read(path).problem
 
 

@@ -7,7 +7,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.fastcad.document import FURTHEST, NAME, Layer, Letters, numbers, string
 
 MAGIC = re.compile(rb"ECWin 4\.\d\d Drawing File:")
@@ -150,7 +150,7 @@ class Document:
         if not is_ours(data):
             if accepts(data):
                 raise FormatError("It's from EasyCAD or FastCAD for DOS, and oldcad only reads the ones for Windows")
-            raise FormatError("Not an EasyCAD drawing")
+            raise UnknownFormat("Not an EasyCAD drawing")
         reader = _Reader(bytes(data), tolerant)
         blocks = reader.blocks()
         return cls(reader.data[:START], blocks, reader.data[reader.place :], reader.problem)

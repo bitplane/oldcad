@@ -4,12 +4,7 @@ from oldcad.formats.cadgem.convert import convert
 from oldcad.formats.cadgem.document import Document, accepts
 from oldcad.formats.cadgem.write import LIMITS, write
 
-NAME = "CAD GEM"
-EXTENSIONS = (".seq",)
-DESCRIPTION = "CAD GEM drawing"
-PILLOW_NAME = "CADGEM"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

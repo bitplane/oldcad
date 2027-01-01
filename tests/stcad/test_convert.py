@@ -71,7 +71,7 @@ def test_letters(name, said):
 
 def test_only_its_own_files():
     """It has no header, and other programs use the same ending."""
-    assert all(oldcad.identify(path) == [stcad] for path in FILES)
+    assert all(oldcad.identify(path) == [oldcad.FORMATS["stcad"]] for path in FILES)
     others = [path for path in DATA.rglob("*") if path.suffix.lower() in (".cad", ".txt", ".asc", ".dxf", ".drw")]
     others = [path for path in others if MINE not in path.parents]
     assert len(others) > 20

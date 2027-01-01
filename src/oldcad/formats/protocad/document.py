@@ -10,7 +10,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"\rPC3D DRAWING\x1a"
 FACTOR = 1000  # of the file's numbers in one of the drawing's unit
@@ -102,7 +102,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not data.startswith(MAGIC):
-            raise FormatError("Not a ProtoCAD 3D drawing")
+            raise UnknownFormat("Not a ProtoCAD 3D drawing")
         found = cls(data)
         records, problem = _records(data)
         ended = next((place for place, record in enumerate(records) if record.type == END), None)

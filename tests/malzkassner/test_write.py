@@ -47,7 +47,7 @@ def made(*shapes, **more):
 
 def written(drawing):
     data, notes = malzkassner.write(drawing)
-    assert oldcad.identify(data) == [malzkassner]
+    assert oldcad.identify(data) == [oldcad.FORMATS["malzkassner"]]
     return Document.parse(data), [note.text for note in notes]
 
 

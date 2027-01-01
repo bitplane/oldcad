@@ -56,7 +56,7 @@ def test_every_file(path):
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem, drawing.notes) == ("Home Plan", "", [])
     assert homeplandos.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [homeplandos]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homeplandos"]]
     assert not any(item.kind == "unknown" for item in drawing.objects)
 
 
@@ -252,7 +252,7 @@ def test_plans_without_a_mark():
     """Those from before version 3 have nothing in the header but their size, so the rest has to be right."""
     data = path_of("scow").read_bytes()
     old = data[:9] + bytes(74) + data[83:]
-    assert oldcad.identify(old) == [homeplandos]
+    assert oldcad.identify(old) == [oldcad.FORMATS["homeplandos"]]
     assert len(oldcad.read(old).objects) == 26
     for wrong in (old[:-83], old[:-1], old + b"\0", old[:83] + b"\x20" + old[84:], bytes(166), old[:83]):
         assert not homeplandos.accepts(wrong)

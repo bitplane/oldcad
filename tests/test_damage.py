@@ -1,4 +1,4 @@
-"""Whatever is wrong with a file, a reader says so with a FormatError and nothing else."""
+"""Whatever is wrong with a file, a reader says so with a FormatError, and nothing else."""
 
 import random
 
@@ -9,11 +9,12 @@ from oldcad.errors import FormatError
 from tests.test_pillow import DATA, SAMPLES
 
 TIMES = 150
+READERS = [format for format in oldcad.FORMATS.values() if format.reads]
 
 
 def samples(reader):
     """Three different files of a format that aren't too big."""
-    folder = DATA.parent / SAMPLES[oldcad.name_of(reader)]
+    folder = DATA.parent / SAMPLES[reader.name]
     found = []
     for path in sorted(folder.rglob("*")):
         if len(found) < 30 and path.is_file() and 20 < path.stat().st_size < 100000:
@@ -31,7 +32,7 @@ def damaged(data, chance):
     return bytes(data)
 
 
-@pytest.mark.parametrize("reader", oldcad.FORMATS, ids=oldcad.name_of)
+@pytest.mark.parametrize("reader", READERS, ids=lambda reader: reader.name)
 def test_damaged_files(reader):
     chance = random.Random(1)
     files = samples(reader)
@@ -39,6 +40,6 @@ def test_damaged_files(reader):
     for _ in range(TIMES):
         data = damaged(chance.choice(files), chance)
         try:
-            list(oldcad.read_as(reader, data, tolerant=chance.random() < 0.5).walk())
+            list(reader.read(data, tolerant=chance.random() < 0.5).walk())
         except FormatError:
             pass

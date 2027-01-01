@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"AutoSketch drawing database\r\n\x1a"
 START = 0x2AA  # of the objects
@@ -75,7 +75,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not data.startswith(MAGIC):
-            raise FormatError("Not an AutoSketch 2.0 drawing")
+            raise UnknownFormat("Not an AutoSketch 2.0 drawing")
         document = cls(data[:START])
         if len(data) < START:
             document.problem = "The file is cut short"

@@ -4,12 +4,7 @@ from oldcad.formats.thinking2d.convert import convert
 from oldcad.formats.thinking2d.document import Document, accepts
 from oldcad.formats.thinking2d.write import LIMITS, write
 
-NAME = "Thinking2D 3.0"
-EXTENSIONS = (".2d",)
-DESCRIPTION = "Thinking2D 3.0 drawing"
-PILLOW_NAME = "THINKING2D"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

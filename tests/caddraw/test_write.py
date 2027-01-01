@@ -53,7 +53,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = caddraw.write(drawing)
-    assert oldcad.identify(data) == [caddraw]
+    assert oldcad.identify(data) == [oldcad.FORMATS["caddraw"]]
     document = Document.parse(data)
     boxes = [record.box for record in document.records]
     said = raw.PAPER.unpack_from(document.head, raw.PAPER_AT)

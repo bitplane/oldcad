@@ -38,7 +38,7 @@ def written(drawing):
     files, notes = homebuilders.write_files(drawing)
     assert list(files) == list(raw.ENDINGS)
     data = files[raw.COORDINATES]
-    assert oldcad.identify(data) == [homebuilders]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homebuilders"]]
     return Document.parse(data, beside=files), [note.text for note in notes]
 
 

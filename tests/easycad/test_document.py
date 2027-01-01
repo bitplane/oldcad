@@ -28,7 +28,7 @@ def test_nothing_else_is_one():
             with path.open("rb") as file:
                 assert not raw.accepts(file.read(200)), path
     for path in FILES:
-        assert oldcad.identify(path) == [easycad], path.name
+        assert oldcad.identify(path) == [oldcad.FORMATS["easycad"]], path.name
 
 
 @pytest.mark.parametrize("start", [b"ECAD v2.60", b"FCAD v2.67"])

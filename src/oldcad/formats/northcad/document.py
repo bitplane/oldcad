@@ -11,7 +11,7 @@ comes towards you. The program shows the last of those the other way round, and 
 import struct
 from dataclasses import dataclass, field, fields
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"\x04\0Ver8"  # which is a text with its length, and is there in files from version 4.2 as well
 SETTINGS = struct.Struct("<4f3h2h2h15h3h3h9hf8h")
@@ -90,7 +90,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a NorthCAD-3D drawing")
+            raise UnknownFormat("Not a NorthCAD-3D drawing")
         found = cls(Settings.parse(data), names=[])
         reader = _Reader(data, SIZE)
         try:

@@ -40,7 +40,7 @@ def only(name):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_everything_is_known(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [keycad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["keycad"]]
     drawing = keycad.read(data)
     assert not drawing.notes and not drawing.problem
     assert drawing.source.to_bytes() == data

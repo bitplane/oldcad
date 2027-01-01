@@ -11,7 +11,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.model.shapes import Place
 from oldcad.shared import compound
 
@@ -90,7 +90,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a DesignCAD file")
+            raise UnknownFormat("Not a DesignCAD file")
         reader = _Tagged(data, tolerant) if compound.is_compound(data) else _Text(data, tolerant)
         reader.found.data = data
         return reader.found

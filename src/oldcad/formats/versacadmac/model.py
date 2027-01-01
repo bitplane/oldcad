@@ -8,7 +8,7 @@ of those. In that there's one for each drawing that it was made from, with one f
 import math
 import re
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.model import drawing
 from oldcad.model.shapes import Colour, Fill, Pen, Place
 from oldcad.model.solids import Mesh
@@ -38,7 +38,7 @@ def accepts(content):
 
 def read(content, tolerant=False):
     if not accepts(content):
-        raise FormatError("Not a VersaCAD model")
+        raise UnknownFormat("Not a VersaCAD model")
     reader = _Reader(MacFile.parse(content, (MAC_TYPE,)).data)
     try:
         reader.run()

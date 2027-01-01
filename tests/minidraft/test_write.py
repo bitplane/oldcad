@@ -29,7 +29,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = minidraft.write(drawing)
-    assert oldcad.identify(data) == [minidraft]
+    assert oldcad.identify(data) == [oldcad.FORMATS["minidraft"]]
     return Document.parse(data).records, [note.text for note in notes]
 
 
@@ -262,7 +262,7 @@ def test_too_much_for_its_memory():
 def test_other_programs_drawings(name):
     """MiniDraft opened these and showed them right."""
     data, _ = minidraft.write(oldcad.read(DATA / name))
-    assert oldcad.identify(data) == [minidraft]
+    assert oldcad.identify(data) == [oldcad.FORMATS["minidraft"]]
     again = minidraft.read(data)
     assert again.sheet and minidraft.write(again) == (data, [])
     assert raster.draw(again, (300, 200))[0].convert("L").getextrema() == (0, 255)

@@ -42,7 +42,7 @@ def test_every_file_is_read_whole(path):
     found = Document.parse(data)
     assert (found.problem, found.damaged, found.rest) == ("", b"", b"")
     assert found.to_bytes() == data
-    assert oldcad.identify(data) == [supercad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["supercad"]]
     records = [record for layer in found.layers.values() for record in layer.records]
     assert all(record.known for record in records)
     drawing = oldcad.read(path)

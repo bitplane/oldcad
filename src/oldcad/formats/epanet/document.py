@@ -8,7 +8,7 @@ import math
 import struct
 from dataclasses import dataclass
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.epanet import network, text
 from oldcad.formats.epanet.network import Curve, Label, Link, Network, Node, Pattern
 
@@ -71,7 +71,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         kind = kind_of(data)
         if kind is None:
-            raise FormatError("Not an EPANET 2 file")
+            raise UnknownFormat("Not an EPANET 2 file")
         if kind != NET:
             found, problem = text.parse(data)
             if problem and not tolerant:
@@ -166,7 +166,7 @@ class _Reader:
         found = self.found
         self.at = len(MAGIC)
         if self.int() != VERSION:
-            raise FormatError("This version of EPANET isn't one that oldcad knows")
+            raise UnknownFormat("This version of EPANET isn't one that oldcad knows")
         for _ in range(10):
             self.int()
         found.title, found.remarks = self.string(), self.list()

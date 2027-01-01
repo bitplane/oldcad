@@ -202,7 +202,7 @@ def test_libraries_are_laid_out():
 
 @pytest.mark.parametrize("path", FILES, ids=lambda path: str(path.relative_to(DATA)))
 def test_only_this_program_has_them(path):
-    assert oldcad.identify(path.read_bytes()) == [pcdraftcad]
+    assert oldcad.identify(path.read_bytes()) == [oldcad.FORMATS["pcdraftcad"]]
 
 
 def test_other_programs_drawings():

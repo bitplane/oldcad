@@ -4,12 +4,7 @@ from oldcad.formats.stcad.convert import convert
 from oldcad.formats.stcad.document import Document, accepts
 from oldcad.formats.stcad.write import LIMITS, write
 
-NAME = "ST CAD 1.2 (Kidron)"
-EXTENSIONS = (".cad",)
-DESCRIPTION = "ST CAD drawing by Yaron Kidron's program"
-PILLOW_NAME = "STCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

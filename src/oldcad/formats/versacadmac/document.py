@@ -10,7 +10,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared.macfile import MacFile, is_wrapped
 
 SIZE = 128
@@ -124,7 +124,7 @@ class Document:
     @classmethod
     def parse(cls, content, tolerant=False):
         if not accepts(content):
-            raise FormatError("Not a VersaCAD drawing")
+            raise UnknownFormat("Not a VersaCAD drawing")
         file = MacFile.parse(content, MAC_TYPES)
         if not _starts_right(file.data):
             raise FormatError("There's too little of the file")

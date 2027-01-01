@@ -4,12 +4,7 @@ from oldcad.formats.anim8or.convert import convert
 from oldcad.formats.anim8or.document import Document, accepts
 from oldcad.formats.anim8or.write import LIMITS, write
 
-NAME = "Anim8or 0.9"
-EXTENSIONS = (".an8",)
-DESCRIPTION = "Anim8or 0.9 model"
-PILLOW_NAME = "ANIM8OR"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

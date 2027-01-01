@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"\xda\xda\xda\xda\x01\x02c\0"
 SETTINGS = 256  # bytes
@@ -135,7 +135,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a ZPCAD drawing")
+            raise UnknownFormat("Not a ZPCAD drawing")
         data = bytes(data)
         reader = _Reader(data)
         drawing = reader.record()

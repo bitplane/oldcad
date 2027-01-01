@@ -6,12 +6,7 @@ from oldcad.formats.versacadmac.document import Document
 from oldcad.formats.versacadmac.document import accepts as _flat
 from oldcad.formats.versacadmac.write import LIMITS, write
 
-NAME = "VersaCAD"
-EXTENSIONS = (".vcad", ".vcadlib", ".3d")
-DESCRIPTION = "VersaCAD 2.1 drawing, library or model for the Macintosh"
-PILLOW_NAME = "VERSACADMAC"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def accepts(data):

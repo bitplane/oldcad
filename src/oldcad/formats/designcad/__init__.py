@@ -4,17 +4,8 @@ from oldcad.formats.designcad.convert import convert
 from oldcad.formats.designcad.document import Document, accepts
 from oldcad.formats.designcad.write import LIMITS, VERSIONS, write
 
-NAME = "DesignCAD"
-EXTENSIONS = (".dc3", ".dc2", ".dcd", ".dc")
-DESCRIPTION = "DesignCAD drawing"
-PILLOW_NAME = "DESIGNCAD"
-
 __all__ = [
-    "DESCRIPTION",
-    "EXTENSIONS",
     "LIMITS",
-    "NAME",
-    "PILLOW_NAME",
     "VERSIONS",
     "Document",
     "accepts",

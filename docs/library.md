@@ -27,6 +27,34 @@ That's how text and symbols look right without X-CAD's fonts and symbol files. U
 `item.picture` for whichever is best to draw from: the real shapes when they give the
 same picture as those lines, and the lines when they don't.
 
+### Files
+
+What's in a file says which program it's from. `oldcad.identify("plan.xdr")` gives the formats that it
+could be, and `oldcad.FORMATS` has all of them by name:
+
+```python
+draftchoice = oldcad.FORMATS["draftchoice"]
+print(draftchoice.title, draftchoice.extensions, draftchoice.versions)
+```
+
+`read` takes a path, an open file or bytes, and `oldcad.read(data, format="gem")` skips the guessing.
+Some programs kept parts of a drawing in other files, which are found beside it. For a drawing in a zip,
+give `read` a function that finds them. It gets a name and returns bytes, or None:
+
+```python
+drawing = oldcad.read(data, beside=find_in_zip)
+```
+
+`oldcad.shared.beside` says what the names look like.
+
+### Errors
+
+They're all `oldcad.FormatError`, and `read` and `write` raise one of these:
+
+- `UnknownFormat`: it isn't from a program that oldcad knows
+- `DamagedFile`: there's something wrong in the file
+- `CannotWrite`: the format can't hold the drawing
+
 ## Saving
 
 ```python
@@ -102,6 +130,6 @@ turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is,
 - X-CAD can save drawings without the lines that it drew. Those have their text in
   Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
   drawing. Whatever's affected is listed in `image.info["missing"]`.
-- Damaged drawings raise `oldcad.FormatError`. To see what can be read of one that's
+- Damaged drawings raise `oldcad.DamagedFile`. To see what can be read of one that's
   cut short, use `oldcad.read(path, tolerant=True)`, or set Pillow's
   `ImageFile.LOAD_TRUNCATED_IMAGES`.

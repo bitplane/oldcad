@@ -9,7 +9,7 @@ import re
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = 0x100
 TABLE = HEADER + 8
@@ -120,7 +120,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data) or len(data) < TABLE:
-            raise FormatError("Not a Micro CADAM drawing")
+            raise UnknownFormat("Not a Micro CADAM drawing")
         table, words, first_free, made = struct.unpack_from("<4H", data, HEADER)
         size, base = (table - 1) // STEP, HEADER + 4 * table
         end = base + 4 * words

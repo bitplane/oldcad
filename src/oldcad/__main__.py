@@ -37,8 +37,8 @@ def main(arguments=None):
         writer = oldcad.writer(options.out, options.format) if options.out else None
     except FormatError as error:
         parser.error(str(error))
-    if options.file_version and options.file_version.lower() not in getattr(writer, "VERSIONS", {}):
-        there = ", ".join(getattr(writer, "VERSIONS", {})) or "only one"
+    if options.file_version and options.file_version.lower() not in (writer.versions if writer else ()):
+        there = ", ".join(writer.versions if writer else ()) or "only one"
         parser.error(f"there's no version {options.file_version} of that kind of file to save. There's {there}")
     try:
         if options.drawing.stat().st_size > MOST_BYTES:

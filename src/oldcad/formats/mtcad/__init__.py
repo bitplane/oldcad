@@ -3,20 +3,10 @@
 from oldcad.formats.mtcad.convert import convert
 from oldcad.formats.mtcad.document import Document, accepts
 from oldcad.formats.mtcad.write import LIMITS, write
-
-NAME = "MTcad 2.22"
-EXTENSIONS = (".dra", ".par")
-DESCRIPTION = "MTcad drawing or part"
-PILLOW_NAME = "MTCAD"
-USES_FOLDER = True
+from oldcad.shared.beside import nothing
 
 __all__ = [
-    "DESCRIPTION",
-    "EXTENSIONS",
     "LIMITS",
-    "NAME",
-    "PILLOW_NAME",
-    "USES_FOLDER",
     "Document",
     "accepts",
     "read",
@@ -24,12 +14,11 @@ __all__ = [
 ]
 
 
-def read(data, tolerant=False, folder=None):
-    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file.
+def read(data, tolerant=False, beside=nothing):
+    """Read a drawing from bytes. A tolerant one gives whatever can be read of a damaged file.
 
-    The drawings and texts that are linked to it are in other files, which are only looked for if there's a
-    folder that it came from.
+    The drawings and texts that are linked to it are in other files.
     """
     document = Document.parse(data, tolerant)
-    document.folder = folder
+    document.beside = beside
     return convert(document)

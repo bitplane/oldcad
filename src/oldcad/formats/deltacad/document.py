@@ -10,7 +10,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"MCB\x02\x04"
 LIBRARY = b"Sym"
@@ -174,7 +174,7 @@ class Document:
     def parse(cls, data, tolerant=False, counted=False):
         """One that's in a library says how many records it has."""
         if not _is_drawing(data):
-            raise FormatError("Not a DeltaCad 2.4 drawing")
+            raise UnknownFormat("Not a DeltaCad 2.4 drawing")
         document = cls(data[:HEADER])
         try:
             document._read(_Bytes(data, HEADER), counted)
@@ -246,7 +246,7 @@ class Library:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not _is_library(data):
-            raise FormatError("Not a DeltaCad symbol library")
+            raise UnknownFormat("Not a DeltaCad symbol library")
         library = cls()
         try:
             library._read(_Bytes(data, len(LIBRARY)), tolerant)

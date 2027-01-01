@@ -25,7 +25,7 @@ def made(*shapes, unit="ft", **more):
 
 def written(drawing):
     data, notes = landscape.write(drawing)
-    assert oldcad.identify(data) == [landscape]
+    assert oldcad.identify(data) == [oldcad.FORMATS["landscape"]]
     return Document.parse(data), [note.text for note in notes]
 
 

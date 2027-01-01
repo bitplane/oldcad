@@ -36,7 +36,7 @@ def spots(*points):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.name)
 def test_every_file(path):
     found = oldcad.read(path)
-    assert oldcad.identify(path) == [desi]
+    assert oldcad.identify(path) == [oldcad.FORMATS["desi"]]
     assert found.objects and found.sheet and not found.problem
     assert found.source.to_bytes() == path.read_bytes()
     for note in found.notes:

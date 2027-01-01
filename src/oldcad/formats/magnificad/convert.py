@@ -6,6 +6,7 @@ from oldcad.formats.magnificad import document as raw
 from oldcad.formats.magnificad import library, tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, BSpline, Ellipse, Line, Lines, Marker, Pen, Place, Reference, Text
+from oldcad.shared.beside import nothing
 
 KINDS = {
     raw.POLYLINE: "polyline",
@@ -26,17 +27,17 @@ WINDOW = 572  # pixels across the work area, when all of it shows
 CROSS = 2  # pixels from the middle of a point to its ends
 
 
-def convert(document, tolerant=False, folder=None):
+def convert(document, tolerant=False, beside=nothing):
     """Damaged parts are dealt with when the file is read, so there's nothing left to be strict about.
 
     The folder is where to look for the files of its symbols.
     """
-    return _Converter(document, folder).run()
+    return _Converter(document, beside).run()
 
 
 class _Converter:
-    def __init__(self, document, folder=None):
-        self.document, self.folder = document, folder
+    def __init__(self, document, beside):
+        self.document, self.beside = document, beside
         self.unit, self.size = tables.UNITS.get(document.unit, ("" if document.is_symbol else "mm", 1))
         area = [edge for edge in document.area if edge is not None and math.isfinite(edge)]
         wide = abs(area[1] - area[0]) if len(area) == 4 else 0
@@ -79,7 +80,7 @@ class _Converter:
                 if not isinstance(shape, Reference):
                     continue
                 if shape.name not in found:
-                    document = library.load(self.folder, shape.name) if self.folder else None
+                    document = library.load(self.beside, shape.name)
                     found[shape.name] = symbol = document and self.symbol(shape.name, document)
                     if symbol:
                         new.symbols.append(symbol)

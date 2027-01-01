@@ -9,7 +9,7 @@ from the top left, going right and down.
 import re
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.homebuilders import tables
 
 INCH = 60  # units
@@ -75,7 +75,7 @@ class Document:
     def parse(cls, data, tolerant=False, beside=None):
         """Read a project, given what's in its main file and in any of the others, by the ends of their names."""
         if not accepts(data):
-            raise FormatError("Not a Home Builders CAD project")
+            raise UnknownFormat("Not a Home Builders CAD project")
         document = cls()
         document.records, document.problem, document.rest = _records(data)
         beside = beside or {}

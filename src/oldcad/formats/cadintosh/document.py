@@ -11,7 +11,7 @@ record has the scale to get the real size with. Angles are in degrees. Whatever 
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared import macfile
 from oldcad.shared.macfile import MacFile
 
@@ -203,7 +203,7 @@ class Document:
         elif file.data.startswith(STARTS):
             read = reader.drawing
         else:
-            raise FormatError("Not a drawing from CADintosh")
+            raise UnknownFormat("Not a drawing from CADintosh")
         try:
             read(document)
         except FormatError as error:

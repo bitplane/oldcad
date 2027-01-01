@@ -55,7 +55,7 @@ NOTED = noted()
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == ([thinking2d] if len(data) > 2 else [])
+    assert oldcad.identify(data) == ([oldcad.FORMATS["thinking2d"]] if len(data) > 2 else [])
     assert not thinking2d.read(data).problem
 
 

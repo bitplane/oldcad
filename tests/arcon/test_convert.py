@@ -71,7 +71,7 @@ def places(name):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_project_reads_and_makes_a_picture(path):
     drawing = oldcad.read(path)
-    assert oldcad.identify(path) == [arcon]
+    assert oldcad.identify(path) == [oldcad.FORMATS["arcon"]]
     assert not drawing.problem
     assert not [note for note in drawing.notes if "couldn't be read" in note.text]
     image, missing = raster.draw(drawing, (200, 200))

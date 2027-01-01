@@ -4,12 +4,7 @@ from oldcad.formats.turbocad.convert import convert
 from oldcad.formats.turbocad.document import Document, accepts
 from oldcad.formats.turbocad.write import LIMITS, write
 
-NAME = "TurboCAD 4"
-EXTENSIONS = (".tcw", ".tct")
-DESCRIPTION = "TurboCAD 4 drawing or template"
-PILLOW_NAME = "TURBOCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

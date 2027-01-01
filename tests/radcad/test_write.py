@@ -380,7 +380,7 @@ def test_odd_numbers(seed):
 def test_other_programs_drawings(name):
     """Rad CAD opened these, showed them right, and saved the same bytes."""
     data, _ = radcad.write(oldcad.read(DATA / name))
-    assert oldcad.identify(data) == [radcad] and memory(data) < 330000
+    assert oldcad.identify(data) == [oldcad.FORMATS["radcad"]] and memory(data) < 330000
     again = radcad.read(data)
     assert radcad.write(again) == (data, [])
     for record in again.source.records:

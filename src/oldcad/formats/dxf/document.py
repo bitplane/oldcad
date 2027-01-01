@@ -6,7 +6,7 @@ import struct
 from dataclasses import dataclass, field
 from functools import cached_property
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.dxf import tables
 
 BINARY = b"AutoCAD Binary DXF\r\n\x1a\x00"
@@ -106,7 +106,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         data = bytes(data)
         if not accepts(data):
-            raise FormatError("Not a DXF file")
+            raise UnknownFormat("Not a DXF file")
         found = cls(data)
         try:
             found._read(_binary(data) if data.startswith(BINARY) else found._pairs(found._codec()))

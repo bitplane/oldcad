@@ -18,7 +18,7 @@ from oldcad.shared import compound, curves, hatching
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "turbocad-4"
-FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in turbocad.EXTENSIONS)
+FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in oldcad.FORMATS["turbocad"].extensions)
 near = pytest.approx
 
 
@@ -39,7 +39,7 @@ def close(points, others, away=1e-6):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_reads_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [turbocad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["turbocad"]]
     drawing = turbocad.read(data)
     assert not drawing.problem and drawing.source.whole
 

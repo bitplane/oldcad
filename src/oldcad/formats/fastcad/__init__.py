@@ -4,12 +4,7 @@ from oldcad.formats.fastcad.convert import convert
 from oldcad.formats.fastcad.document import Document, accepts
 from oldcad.formats.fastcad.write import LIMITS, write
 
-NAME = "FastCAD 32"
-EXTENSIONS = (".fcw", ".fsc", ".fct")
-DESCRIPTION = "FastCAD 32 drawing or symbol catalogue"
-PILLOW_NAME = "FASTCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

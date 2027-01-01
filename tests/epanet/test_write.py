@@ -16,7 +16,7 @@ from oldcad.shared.extent import points_of
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "epanet-2"
-FILES = sorted(path for path in MINE.rglob("*") if path.suffix in epanet.EXTENSIONS)
+FILES = sorted(path for path in MINE.rglob("*") if path.suffix in oldcad.FORMATS["epanet"].extensions)
 BLACK, WHITE, RED = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0)))
 INK = Pen(colour=BLACK)
 near = pytest.approx

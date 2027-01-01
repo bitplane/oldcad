@@ -28,7 +28,7 @@ def made(*shapes, unit="in", **more):
 
 def written(drawing, version=None):
     data, notes = tcady.write(drawing, version)
-    assert oldcad.identify(data) == [tcady]
+    assert oldcad.identify(data) == [oldcad.FORMATS["tcady"]]
     return parse(data), [note.text for note in notes]
 
 

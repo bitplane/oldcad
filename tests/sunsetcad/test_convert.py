@@ -40,7 +40,7 @@ def corners(line):
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == [sunsetcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["sunsetcad"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and not drawing.notes
     assert sunsetcad.write(drawing) == (data, [])
@@ -171,7 +171,7 @@ def test_other_data_is_not_taken():
     data = (MINE / "TEXT.SSD").read_bytes()
     chance = random.Random(2)
     for other in (b"", bytes(4000), chance.randbytes(4000), b"\xff" * 4000, bytes(1) + data, data[:0x500]):
-        assert sunsetcad not in oldcad.identify(other)
+        assert oldcad.FORMATS["sunsetcad"] not in oldcad.identify(other)
 
 
 def test_other_programs_files_are_not_taken():

@@ -10,7 +10,7 @@ The program's own manual describes the file, in section 8 of MICROCAD.DOC.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 EMPTY, POINT, LINE, ELLIPSE, RECTANGLE, TEXT, BOX = 0, 1, 2, 3, 4, 6, 8
 COLOUR, PATTERN = 0x1C, 0x1F  # what the user changed, which are among the objects
@@ -172,7 +172,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         document = _find(data)
         if document is None:
-            raise FormatError("Not a MicroCAD diagram")
+            raise UnknownFormat("Not a MicroCAD diagram")
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document

@@ -4,12 +4,7 @@ from oldcad.formats.clariscad.convert import convert
 from oldcad.formats.clariscad.document import Document, accepts
 from oldcad.formats.clariscad.write import LIMITS, write
 
-NAME = "Claris CAD"
-EXTENSIONS = (".cad", ".cst")
-DESCRIPTION = "Claris CAD 2 drawing"
-PILLOW_NAME = "CLARISCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

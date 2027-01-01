@@ -4,12 +4,7 @@ from oldcad.formats.jwcad.convert import convert
 from oldcad.formats.jwcad.document import Document, accepts
 from oldcad.formats.jwcad.write import LIMITS, write
 
-NAME = "Jw_cad 2"
-EXTENSIONS = (".jwc", ".jwk")
-DESCRIPTION = "Jw_cad drawing or figure"
-PILLOW_NAME = "JWCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

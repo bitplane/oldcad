@@ -10,7 +10,7 @@ millimetre from the top left of the sheet, with y going down.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, LAYER, LIBRARY = "drawing", "layer", "library"
 LAYERS, SLOTS = 6, 3  # how many layers a drawing can have, and files of symbols
@@ -223,7 +223,7 @@ class Document:
         data = bytes(data)
         kind = kind_of(data)
         if not kind:
-            raise FormatError("Not an ARCADE file")
+            raise UnknownFormat("Not an ARCADE file")
         found, problems = cls(kind), []
         if kind == LAYER:
             found.layers[1] = Layer.parse(data, problems)

@@ -4,12 +4,7 @@ from oldcad.formats.radcad.convert import convert
 from oldcad.formats.radcad.document import Document, accepts
 from oldcad.formats.radcad.write import LIMITS, write
 
-NAME = "Rad CAD 1.01"
-EXTENSIONS = (".cad",)
-DESCRIPTION = "Rad CAD 1.01 drawing"
-PILLOW_NAME = "RADCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

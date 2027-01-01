@@ -20,7 +20,7 @@ from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "jw-cad"
-FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in jwcad.EXTENSIONS)
+FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in oldcad.FORMATS["jwcad"].extensions)
 EXPORTS = sorted(path for path in OURS.rglob("*") if path.suffix.lower() == ".dxf")
 near = pytest.approx
 
@@ -259,7 +259,7 @@ def test_files_of_other_programs():
 def test_no_other_reader_takes_them():
     for path in FILES:
         data = path.read_bytes()
-        assert [module for module in oldcad.FORMATS if module.accepts(data)] == [jwcad], path
+        assert [module for module in oldcad.FORMATS.values() if module.accepts(data)] == [oldcad.FORMATS["jwcad"]], path
 
 
 def test_scales_that_cannot_be_right():

@@ -4,7 +4,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 START = b"\xac\x01\0\0\x01\0"  # the first record, which is always as long
 BLOCK_END, ABOUT, OBJECT, LINE, ARC, TEXT = 0, 1, 2, 3, 4, 6
@@ -164,7 +164,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data) or len(data) < SHORTEST[ABOUT]:
-            raise FormatError("Not an AllyCAD drawing")
+            raise UnknownFormat("Not an AllyCAD drawing")
         document = cls()
         place = 0
         while place < len(data):

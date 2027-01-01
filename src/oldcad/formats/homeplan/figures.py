@@ -5,7 +5,6 @@ Figures beside its own drawings.
 """
 
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from oldcad.formats.homeplan import document as raw
 
@@ -80,28 +79,11 @@ def parse(data):
     return found
 
 
-def load(folder, pages):
+def load(beside, pages):
     """The figures on some pages, from the files that are with a drawing or in a Figures folder there or beside it."""
     found = {}
     for page in sorted({*pages} & {*FILES}):
-        try:
-            path = _find(Path(folder).absolute(), FILES[page].lower())
-            if path and path.stat().st_size <= BIGGEST:
-                found |= {key: figure for key, figure in parse(path.read_bytes()).items() if key[0] == page}
-        except OSError:
-            continue
+        places = (f"{folder}{FILES[page]}" for folder in ("", f"{FOLDER}/", f"../{FOLDER}/"))
+        if data := next(filter(None, map(beside, places)), None):
+            found |= {key: figure for key, figure in parse(data).items() if key[0] == page}
     return found
-
-
-def _find(folder, name):
-    """A file, whatever capitals it has, or None."""
-    beside = [path for path in (*_inside(folder), *_inside(folder.parent)) if path.name.lower() == FOLDER]
-    for place in (folder, *beside):
-        for path in _inside(place):
-            if path.name.lower() == name and path.is_file():
-                return path
-    return None
-
-
-def _inside(folder):
-    return sorted(folder.iterdir()) if folder.is_dir() else []

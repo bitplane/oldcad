@@ -4,12 +4,7 @@ from oldcad.formats.cadintosh.convert import convert
 from oldcad.formats.cadintosh.document import Document, accepts
 from oldcad.formats.cadintosh.write import LIMITS, write
 
-NAME = "CADintosh"
-EXTENSIONS = (".cad", ".bib")
-DESCRIPTION = "CADintosh drawing"
-PILLOW_NAME = "CADINTOSH"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

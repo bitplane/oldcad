@@ -7,7 +7,7 @@ with a tab, up to an END. Each record keeps its own lines, so what hasn't change
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"#XTrkCad Version:"
 NEWEST = 4  # version of the file, which 1.1.2 writes. It opens older ones
@@ -137,7 +137,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not an XTrkCad 1 plan")
+            raise UnknownFormat("Not an XTrkCad 1 plan")
         found = _Parser(data).run()
         if found.problem and not tolerant:
             raise FormatError(found.problem)
@@ -161,7 +161,7 @@ class _Parser:
         self.header()
         found = self.found
         if found.version > NEWEST:
-            raise FormatError(f"It's from a newer XTrkCad, with version {found.version} of its files")
+            raise UnknownFormat(f"It's from a newer XTrkCad, with version {found.version} of its files")
         while self.at < len(self.lines):
             text = self.line()
             if text.rstrip() == "END":

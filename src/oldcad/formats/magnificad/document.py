@@ -8,7 +8,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, SYMBOL = (b"MCAD12", b"2D"), (b"MCAD1", b"2D_SYMBOL")
 POLYLINE, RECTANGLE, CIRCLE, ELLIPSE, TEXT, ARC, CURVE, INSERT, POLYGON, LINE, POINT, GROUP = range(1, 13)
@@ -87,7 +87,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a MagnifiCAD drawing")
+            raise UnknownFormat("Not a MagnifiCAD drawing")
         document = cls(end=[])
         try:
             document._read(_Lines(data))

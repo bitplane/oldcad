@@ -324,7 +324,7 @@ def test_other_formats(name):
     tracemalloc.stop()
     assert most < 60e6
     again = oldcad.read(data)
-    assert oldcad.identify(data) == [visualcadd]
+    assert oldcad.identify(data) == [oldcad.FORMATS["visualcadd"]]
     assert again.objects
     # A second time there's nothing left to lose.
     _, more = visualcadd.write(forget(again))

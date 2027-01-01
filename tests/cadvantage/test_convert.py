@@ -47,7 +47,7 @@ def font(name, number=0):
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == [cadvantage]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadvantage"]]
     drawing = oldcad.read(path)
     assert not drawing.problem
     assert cadvantage.write(drawing) == (data, [])
@@ -184,7 +184,7 @@ def test_other_programs_files_are_not_taken():
                 taken += [path] * cadvantage.accepts(file.read(100))
     assert not taken
     for version in (b"AC1009", b"AC1015"):
-        assert cadvantage not in oldcad.identify(version + bytes(500))
+        assert oldcad.FORMATS["cadvantage"] not in oldcad.identify(version + bytes(500))
 
 
 @pytest.mark.parametrize("size", [0, 5, 12, 101, 105, 111, 130, 500, 1000, 1690])

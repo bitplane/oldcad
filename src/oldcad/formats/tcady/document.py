@@ -12,7 +12,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 SHEET = 550, 175  # pixels
 SCREEN = 640, 200  # which nothing is bigger than
@@ -143,7 +143,7 @@ def parse(data, tolerant=False):
     """The picture, polygon or list of materials in a file."""
     kind = _kind(data)
     if kind is None:
-        raise FormatError("Not a file from T-CAD-Y")
+        raise UnknownFormat("Not a file from T-CAD-Y")
     return kind.parse(data, tolerant)
 
 

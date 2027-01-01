@@ -11,7 +11,7 @@ unit is, and y goes up. Angles of circles go clockwise, and other angles go anti
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.draftchoice.document import Look, pack_real, real
 
 HEADER = b"\x0fKeyCad Drawing\x1a"
@@ -149,7 +149,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Key CAD Complete file")
+            raise UnknownFormat("Not a Key CAD Complete file")
         document = cls(version=data[len(HEADER) : len(HEADER) + 4])
         try:
             document._read(data, len(HEADER) + 4)

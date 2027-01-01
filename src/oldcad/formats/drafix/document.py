@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"Drafix-II gpsi/lgp"
 VERSION = 100
@@ -87,7 +87,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Drafix drawing")
+            raise UnknownFormat("Not a Drafix drawing")
         document = cls()
         try:
             document._read(_Bytes(data))

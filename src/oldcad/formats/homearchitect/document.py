@@ -9,7 +9,7 @@ and lengths are in inches, with y going up, or in sixteenths of an inch where th
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 LIST, VERSION = 0x2B8, 30
 MAGIC = struct.pack("<2H", LIST, VERSION)
@@ -195,7 +195,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a 3D Home Architect plan")
+            raise UnknownFormat("Not a 3D Home Architect plan")
         document = cls(data[:START].ljust(START, b"\0"))
         try:
             if len(data) > MOST_BYTES:

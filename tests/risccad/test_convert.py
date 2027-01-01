@@ -99,7 +99,7 @@ def test_an_unchanged_file_is_written_as_it_was(path):
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem) == ("RiscCAD", "")
     assert risccad.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [risccad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["risccad"]]
     assert not raster.missing_parts(drawing)
 
 

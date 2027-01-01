@@ -31,7 +31,7 @@ def made(*shapes, **more):
 
 def written(drawing):
     data, notes = easymodel.write(drawing)
-    assert oldcad.identify(data) == [easymodel]
+    assert oldcad.identify(data) == [oldcad.FORMATS["easymodel"]]
     return Document.parse(data), [note.text for note in notes if note.text != NO_UNIT]
 
 

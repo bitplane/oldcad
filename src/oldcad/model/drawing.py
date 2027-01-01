@@ -167,6 +167,9 @@ class Drawing:
     layer_order: list = field(default_factory=list)  # the lowest first, if it wins over the order of the objects
     colour_order: list = field(default_factory=list)  # the same for the numbers of colours
     notes: list = field(default_factory=list)
+    format: str = field(
+        default="", compare=False
+    )  # the short name of the one that it was read from, such as "draftchoice"
     problem: str = ""  # why some of it is missing, if the file was damaged
     source: object = field(default=None, repr=False)
 

@@ -189,7 +189,7 @@ def test_symbols_become_macros():
 def test_other_programs_drawings(name):
     """STudent-CAD2 opened these four, showed them right, and saved them again."""
     data, _ = studentcad.write(oldcad.read(DATA / name))
-    assert oldcad.identify(data) == [studentcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["studentcad"]]
     again = studentcad.read(data)
     assert studentcad.write(again) == (data, [])
     assert raster.draw(again, (300, 200))[0].convert("L").getextrema() == (0, 255)

@@ -236,7 +236,7 @@ def test_only_this_format():
         if path.is_file() and path.suffix.lower() not in (".png", ".md"):
             assert visualcadd.accepts(path.read_bytes()) == (path in FILES), path
     for path in FILES:
-        assert oldcad.identify(path) == [visualcadd]
+        assert oldcad.identify(path) == [oldcad.FORMATS["visualcadd"]]
 
 
 @pytest.mark.parametrize("name", ["fine/MIX.VCD", "fine/SYMNEST.VCD", "bracket.vcs"])

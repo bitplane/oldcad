@@ -19,9 +19,6 @@ from oldcad.shared.facing import has_depth
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
 from oldcad.shared.simplify import DOT, PAGE
 
-NAME = "glTF"
-EXTENSIONS = WRITES = (".glb", ".gltf")
-DESCRIPTION = "glTF 3D model"
 VERSIONS = {"glb": "one binary file", "gltf": "text, with the numbers in it as base64"}
 
 FINENESS = 5000  # how many times smaller than the drawing something is before nobody sees it

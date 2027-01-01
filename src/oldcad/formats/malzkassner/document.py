@@ -14,7 +14,7 @@ import zipfile
 import zlib
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADS = ("Malz++Kassner TVG 4.50;", "TommySoftware TVG 4.20;", "TommySoftware TVG 4.00;")
 STARTS = tuple(head.encode("ascii") for head in HEADS)
@@ -253,7 +253,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         """Read a file. What can't be read of it is still kept, for a tolerant one."""
         if not accepts(data):
-            raise FormatError("Not a drawing from Malz++Kassner CAD")
+            raise UnknownFormat("Not a drawing from Malz++Kassner CAD")
         packed = data if data.startswith(ZIP) else None
         if packed:
             data = _unpacked(data, MOST + 1)

@@ -30,7 +30,7 @@ BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # These only have some of what's in a drawing, or add a border or letters of one size.
 DIFFERENT = {"homebuilders", "keycad", "landscape", "quikgrid", "tcady"}
 GREY = {"draftchoice"}  # its paper isn't black or white, so a panel of either shows, as it should
-WRITERS = [format for format in oldcad.FORMATS if hasattr(format, "write")]
+WRITERS = [format for format in oldcad.FORMATS.values() if format.reads and format.writes]
 
 
 def ink(drawing):
@@ -82,25 +82,25 @@ def example(ink, paper):
     return Drawing("Example", things, "mm", paper, layers={1: Layer(1, pen.colour, "ONE")}, symbols=[arrow, picture])
 
 
-@pytest.mark.parametrize("format", WRITERS, ids=oldcad.name_of)
+@pytest.mark.parametrize("format", WRITERS, ids=lambda format: format.name)
 def test_a_unit_is_kept_or_missed(format):
-    if oldcad.name_of(format) == "quikgrid":
+    if format.name == "quikgrid":
         pytest.skip("It only has surfaces")
     data, notes = format.write(example(BLACK, WHITE))
     said = ("unit", "dot", "size")  # a few say how big a dot of the screen is, or that it was made to fit
-    assert oldcad.read_as(format, data).unit or any(word in str(note) for note in notes for word in said)
+    assert format.read(data).unit or any(word in str(note) for note in notes for word in said)
 
 
 @pytest.mark.parametrize(
     "colours", [(BLACK, WHITE), (WHITE, BLACK), (BLACK, (102, 102, 153))], ids=["light", "dark", "between"]
 )
-@pytest.mark.parametrize("format", WRITERS, ids=oldcad.name_of)
+@pytest.mark.parametrize("format", WRITERS, ids=lambda format: format.name)
 def test_it_looks_the_same(format, colours):
-    if oldcad.name_of(format) in DIFFERENT:
+    if format.name in DIFFERENT:
         pytest.skip("It can't look the same there")
     drawing = example(*colours)
     data, _ = format.write(drawing)
-    before, after = ink(drawing), ink(oldcad.read_as(format, data))
+    before, after = ink(drawing), ink(format.read(data))
     kept, new = share(before, after), share(after, before)
-    least = 0.6 if oldcad.name_of(format) in GREY else 0.8
+    least = 0.6 if format.name in GREY else 0.8
     assert kept > 0.75 and new > least, f"{kept:.2f} of it is there, and {new:.2f} of that was in it"

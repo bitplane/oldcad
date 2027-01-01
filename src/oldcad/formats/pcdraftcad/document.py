@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = struct.Struct("<9s3Hf160s4h")
 VIEWS, VIEW = 10, struct.Struct("<8h")
@@ -155,7 +155,7 @@ class Document:
             return _Reader(data, tolerant).drawing()
         if is_library(data):
             return _Reader(data, tolerant).library()
-        raise FormatError("Not a PC-Draft-CAD drawing")
+        raise UnknownFormat("Not a PC-Draft-CAD drawing")
 
     def to_bytes(self):
         if self.listing is not None:

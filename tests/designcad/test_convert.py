@@ -37,7 +37,7 @@ def close(points, others, most=1e-3):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.name)
 def test_every_file_reads(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [designcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["designcad"]]
     drawing = designcad.read(data)
     assert not drawing.problem
     assert drawing.objects or path.stem.startswith("empty")

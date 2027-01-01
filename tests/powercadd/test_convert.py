@@ -46,7 +46,7 @@ def test_an_unchanged_file_is_written_as_it_was(path):
     assert (drawing.program, drawing.problem) == ("Professional Power CADD", "")
     assert Document.parse(data).to_bytes() == data
     assert powercadd.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [powercadd]
+    assert oldcad.identify(data) == [oldcad.FORMATS["powercadd"]]
 
 
 @pytest.mark.parametrize(

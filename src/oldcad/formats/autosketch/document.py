@@ -9,7 +9,7 @@ inches, whatever unit the program shows.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"\x0a\0\0\0\0\x0b\x03401"
 EXTENT, PREVIEW = 1, 2  # the parts that have numbers
@@ -150,7 +150,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not an AutoSketch 5 drawing")
+            raise UnknownFormat("Not an AutoSketch 5 drawing")
         document = cls(order=[])
         try:
             document._read(Bytes(data, len(MAGIC)))

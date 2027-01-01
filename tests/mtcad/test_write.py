@@ -19,7 +19,7 @@ from oldcad.shared import raster
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "mtcad"
 DRAWINGS = sorted(MINE.rglob("*.dra"))
-FILES = sorted(path for path in MINE.rglob("*") if path.suffix in mtcad.EXTENSIONS)
+FILES = sorted(path for path in MINE.rglob("*") if path.suffix in oldcad.FORMATS["mtcad"].extensions)
 RED, WHITE = Pen(colour=Colour(4)), Pen(colour=Colour(7))
 near = pytest.approx
 

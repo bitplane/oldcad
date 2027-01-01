@@ -10,7 +10,7 @@ the user changed. The rest is 120 bytes of whatever was in memory, with their le
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.macdraft import tables
 from oldcad.shared import macfile
 from oldcad.shared.macfile import MacFile
@@ -149,7 +149,7 @@ class Document:
         file = MacFile.parse(content, (MAC_TYPE,))
         data = file.data
         if not data.startswith(MARK):
-            raise FormatError("Not a drawing from MacDraft 1.2")
+            raise UnknownFormat("Not a drawing from MacDraft 1.2")
         if len(data) < START:
             raise FormatError("The file is cut short, before any of the drawing")
         document = cls(data[:START], file=file)

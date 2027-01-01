@@ -1,6 +1,7 @@
 """The command line, and files that have been through a lot."""
 
 import random
+import sys
 from pathlib import Path
 from types import ModuleType
 
@@ -54,7 +55,7 @@ def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys):
             main(wrong)
         assert error.value.code == 2
     message = capsys.readouterr().err
-    assert "no format called xcad to write. There's " in message
+    assert "no format called xcad here. There's " in message
     assert "draftchoice" in message
 
 
@@ -66,13 +67,13 @@ def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys):
     ],
 )
 def test_an_extension_that_several_programs_use(tmp_path, monkeypatch, capsys, extensions, message):
-    formats = []
+    formats = {"xcad": oldcad.FORMATS["xcad"]}
     for name, extension in zip(("first", "second"), extensions, strict=False):
-        format = ModuleType(f"oldcad.{name}")
-        format.EXTENSIONS, format.accepts = (extension,), lambda data: False
-        format.write = lambda drawing, name=name: (name.encode(), [])
-        formats.append(format)
-    monkeypatch.setattr(oldcad, "FORMATS", (oldcad.formats.xcad, *formats))
+        module = ModuleType(f"oldcad.formats.{name}")
+        module.write = lambda drawing, name=name: (name.encode(), [])
+        monkeypatch.setitem(sys.modules, module.__name__, module)
+        formats[name] = oldcad.Format(name, name, name, (extension,), reads=False)
+    monkeypatch.setattr(oldcad, "FORMATS", formats)
     drawing, out = oldcad.read(SAMPLE), tmp_path / f"out{extensions[0]}"
     with pytest.raises(oldcad.FormatError, match=message):
         oldcad.write(drawing, out)

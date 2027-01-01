@@ -11,9 +11,8 @@ file with the same name, which ends in `.mpi`.
 
 import struct
 from dataclasses import dataclass, field
-from pathlib import Path
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, LIBRARY, SETTINGS = b"TommySoftware MPG 1.00\0", b"TommySoftware TVL 1.00\0", b"TommySoftware MPI 1.00\0"
 SIZE, START = 0x18, 0x1C  # where it says how many bytes there are, and where the first object is
@@ -151,16 +150,8 @@ class Settings:
             self.layers.append((cut(name), bool(shown), tuple(rgb) if dyed else None))
 
     @classmethod
-    def beside(cls, path):
-        """The settings that were saved with a drawing, or None if they aren't there or can't be read."""
-        try:
-            names = (other for other in Path(path).parent.iterdir() if other.suffix.lower() == ".mpi")
-            found = next((other for other in sorted(names) if other.stem.lower() == Path(path).stem.lower()), None)
-            if not found or found.stat().st_size != SETTINGS_SIZE:
-                return None
-            data = found.read_bytes()
-        except OSError:
-            return None
+    def parse(cls, data):
+        """The settings that were saved with a drawing, or None if they can't be read."""
         if len(data) != SETTINGS_SIZE or not data.startswith(SETTINGS):
             return None
         settings = cls(data)
@@ -200,7 +191,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False, settings=None):
         if not accepts(data):
-            raise FormatError("Not a CAD/DRAW file")
+            raise UnknownFormat("Not a CAD/DRAW file")
         start = struct.unpack_from("<H", data, START)[0]
         size = struct.unpack_from("<I", data, SIZE)[0]
         if len(data) < start:

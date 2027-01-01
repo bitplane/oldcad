@@ -8,7 +8,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = struct.Struct("<IddI")  # always 1, the length of an arrow, the width of a bullet, and the number of a trial
 START = struct.Struct("<II3x4IB2I")
@@ -90,7 +90,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a TigerCad drawing")
+            raise UnknownFormat("Not a TigerCad drawing")
         document = cls(*HEADER.unpack_from(data)[1:])
         place = HEADER.size
         try:

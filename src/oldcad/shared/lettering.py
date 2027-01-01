@@ -4,8 +4,10 @@ import itertools
 import math
 import unicodedata
 from dataclasses import dataclass, field, replace
+from importlib import import_module
 
 from oldcad.model.shapes import Lines, Text
+from oldcad.shared.fonts import PLACES
 
 BOLD = 0.16  # how wide the lines of bold letters are, in heights of a capital
 
@@ -36,7 +38,24 @@ class Lettering:
         return [start + x for start, letter in letters for line in self.letters.get(letter, ()) for x, _ in line]
 
 
-KNOWN = {}  # by the name of the font
+class _Fonts(dict):
+    """Fonts by their names, which come from their own modules when somebody looks for them."""
+
+    def __contains__(self, name):
+        if not super().__contains__(name) and name in PLACES:
+            import_module(PLACES[name])
+        return super().__contains__(name)
+
+    def __missing__(self, name):
+        if name in self:
+            return self[name]
+        raise KeyError(name)
+
+    def get(self, name, default=None):
+        return super().get(name, default) if name in self else default
+
+
+KNOWN = _Fonts()
 
 
 def lines(text: Text):

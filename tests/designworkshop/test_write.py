@@ -38,7 +38,7 @@ def drawing(*shapes, unit="m", **fields):
 
 def again(made):
     data, notes = designworkshop.write(made)
-    assert oldcad.identify(data) == [designworkshop]
+    assert oldcad.identify(data) == [oldcad.FORMATS["designworkshop"]]
     return designworkshop.read(data), [note.text for note in notes]
 
 

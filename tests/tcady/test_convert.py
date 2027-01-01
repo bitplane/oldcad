@@ -33,7 +33,7 @@ def box(item):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [tcady]
+    assert oldcad.identify(data) == [oldcad.FORMATS["tcady"]]
     assert parse(data).to_bytes() == data
 
 

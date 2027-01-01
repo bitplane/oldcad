@@ -150,7 +150,7 @@ def test_the_vane():
 @pytest.mark.parametrize("path", [*DRAWINGS, *PARTS], ids=lambda path: path.name)
 def test_all_of_its_files_are_known(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [mcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["mcad"]]
     drawing = oldcad.read(path)
     assert (drawing.unit, drawing.problem, drawing.notes) == ("", "", [])
     assert mcad.write(drawing) == (data, [])

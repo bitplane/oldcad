@@ -202,9 +202,11 @@ def test_what_is_a_metafile():
                 assert gem.accepts(file.read()) == (OURS in path.parents and path.suffix == ".GEM"), path
     for name in OTHERS:
         data = (DATA / name).read_bytes()
-        assert [reader for reader in oldcad.FORMATS if reader.accepts(data)] == [gem], name
+        assert [reader for reader in oldcad.FORMATS.values() if reader.accepts(data)] == [oldcad.FORMATS["gem"]], name
     for path in OURS.rglob("*.GEM"):
-        assert [reader for reader in oldcad.FORMATS if reader.accepts(path.read_bytes())] == [gem]
+        assert [reader for reader in oldcad.FORMATS.values() if reader.accepts(path.read_bytes())] == [
+            oldcad.FORMATS["gem"]
+        ]
     assert not gem.accepts(b"\xff\xff" + bytes(100))
     assert not gem.accepts(b"")
 

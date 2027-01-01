@@ -43,7 +43,7 @@ def spots(points):
 
 @pytest.mark.parametrize("path", ALL, ids=lambda path: path.stem)
 def test_every_drawing_reads(path):
-    assert oldcad.identify(path) == [protocad]
+    assert oldcad.identify(path) == [oldcad.FORMATS["protocad"]]
     drawing = oldcad.read(path)
     notes = [note.text for note in drawing.notes]
     assert notes == (["A patch only has its edges, as there aren't four that meet"] if path.stem == "patch3" else [])

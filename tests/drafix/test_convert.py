@@ -109,7 +109,7 @@ def test_every_file(path):
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem) == ("Drafix 1", "")
     assert drafix.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [drafix]
+    assert oldcad.identify(data) == [oldcad.FORMATS["drafix"]]
 
 
 @pytest.mark.parametrize("path", EXPORTS, ids=lambda path: path.stem)

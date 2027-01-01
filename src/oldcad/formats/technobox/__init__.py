@@ -4,12 +4,7 @@ from oldcad.formats.technobox.convert import convert
 from oldcad.formats.technobox.document import Document, accepts
 from oldcad.formats.technobox.write import LIMITS, write
 
-NAME = "Technobox CAD4"
-EXTENSIONS = (".tcd", ".tcb")
-DESCRIPTION = "Technobox CAD4 drawing"
-PILLOW_NAME = "TECHNOBOX"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

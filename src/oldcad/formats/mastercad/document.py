@@ -8,7 +8,7 @@ the numbers are whole, with their high byte first. Neither kind of file starts w
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = struct.Struct(">2i")
 POINT = struct.Struct(">3i")
@@ -45,7 +45,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         elements, whole = _elements(data)
         if not whole and len(elements) < ENOUGH:
-            raise FormatError("Not a Master CAD model")
+            raise UnknownFormat("Not a Master CAD model")
         if not whole and not tolerant:
             raise FormatError(CUT)
         return cls(elements, "" if whole else CUT)
@@ -71,7 +71,7 @@ class PrintFile:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not _is_print(data):
-            raise FormatError("Not a Master CAD print file")
+            raise UnknownFormat("Not a Master CAD print file")
         _, zoom = HEADER.unpack_from(data)
         size = (len(data) - HEADER.size) // SEGMENT.size * SEGMENT.size
         lines = list(SEGMENT.iter_unpack(data[HEADER.size : HEADER.size + size]))

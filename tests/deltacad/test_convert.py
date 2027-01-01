@@ -298,7 +298,7 @@ def test_no_other_file_is_taken_for_one():
 
 @pytest.mark.parametrize("path", [*DRAWINGS[:3], *LIBRARIES], ids=lambda path: path.stem + path.suffix)
 def test_no_other_format_takes_it(path):
-    assert oldcad.identify(path) == [deltacad]
+    assert oldcad.identify(path) == [oldcad.FORMATS["deltacad"]]
 
 
 @pytest.mark.parametrize("name", ["GRPNEST.DC", "FIXTURE.SYM", "DIMPOLAR.DC", "fine/EVERYTHING.DC"])

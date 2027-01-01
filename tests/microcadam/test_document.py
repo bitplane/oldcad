@@ -45,7 +45,7 @@ def test_new_one_is_as_empty_as_the_program_makes_it():
 
 def test_is_known_by_what_is_in_it():
     data = NAMES["line"].read_bytes()
-    assert oldcad.identify(data)[0] is microcadam
+    assert oldcad.identify(data)[0] is oldcad.FORMATS["microcadam"]
     assert not microcadam.accepts((DATA / "DEMO00.XXX").read_bytes())
     assert not microcadam.accepts(b"")
     assert not microcadam.accepts(data[:2])

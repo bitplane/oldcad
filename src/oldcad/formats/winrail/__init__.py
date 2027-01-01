@@ -4,12 +4,7 @@ from oldcad.formats.winrail.convert import convert
 from oldcad.formats.winrail.document import Document, accepts
 from oldcad.formats.winrail.write import LIMITS, write
 
-NAME = "WinRail 5.0"
-EXTENSIONS = (".ral",)
-DESCRIPTION = "WinRail 5.0 track plan"
-PILLOW_NAME = "WINRAIL"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

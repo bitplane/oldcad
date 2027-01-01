@@ -11,7 +11,7 @@ Numbers have their low byte first. There are 12 to a drawing unit, which is an i
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 STEPS = 12  # to an inch
 FURTHEST = 1e12
@@ -157,7 +157,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         document = _find(data)
         if document is None:
-            raise FormatError("Not a JustCad file")
+            raise UnknownFormat("Not a JustCad file")
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document

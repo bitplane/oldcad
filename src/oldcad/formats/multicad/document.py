@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared.atari import decode
 
 MAGIC = b"MULTICAD c1994 JHTaylor\0"
@@ -96,7 +96,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a MultiCAD drawing")
+            raise UnknownFormat("Not a MultiCAD drawing")
         document = cls()
         place = 0
         if data.startswith(MAGIC):

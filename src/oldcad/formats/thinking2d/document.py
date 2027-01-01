@@ -12,7 +12,7 @@ below 0.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 VERSION = 3  # of every kind of thing
 NEW_KIND = 0xFFFF  # a tag that has a name after it
@@ -81,7 +81,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         document = _read(data)
         if document is None:
-            raise FormatError("Not a Thinking2D drawing")
+            raise UnknownFormat("Not a Thinking2D drawing")
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document

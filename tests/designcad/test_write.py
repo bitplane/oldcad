@@ -29,7 +29,7 @@ def drawing(*shapes, **fields):
 
 def again(made, version="dc3"):
     data, notes = designcad.write(made, version)
-    assert oldcad.identify(data) == [designcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["designcad"]]
     return designcad.read(data), [note.text for note in notes]
 
 

@@ -45,7 +45,7 @@ def made(*shapes, unit="in", **more):
 
 def written(drawing):
     data, notes = justcad.write(drawing)
-    assert oldcad.identify(data) == [justcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["justcad"]]
     return Document.parse(data), [note.text for note in notes]
 
 

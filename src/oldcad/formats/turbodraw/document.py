@@ -8,7 +8,7 @@ whatever was there before.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MORE, LINE, ELLIPSE, THROUGH, BEZIER, NAME, DOT, RING, ARROW, TEXT, ARC = 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 13
 # How many numbers each has. The rest of its bytes don't mean anything.
@@ -123,7 +123,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         header = Header.parse(data)
         if not header:
-            raise FormatError("Not a TurboDraw drawing")
+            raise UnknownFormat("Not a TurboDraw drawing")
         document = cls(header)
         try:
             document._read(data)

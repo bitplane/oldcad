@@ -35,7 +35,7 @@ def extent(name):
 
 @pytest.mark.parametrize("path", MODELS, ids=lambda path: path.stem)
 def test_reads_everything(path):
-    assert [reader.__name__ for reader in oldcad.identify(path.read_bytes())] == ["oldcad.formats.anim8or"]
+    assert [reader.name for reader in oldcad.identify(path.read_bytes())] == ["anim8or"]
     drawing = oldcad.read(path)
     assert not drawing.problem
     assert drawing.up == "y"

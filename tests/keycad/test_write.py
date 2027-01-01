@@ -32,7 +32,7 @@ def made(*shapes, unit="ft", **more):
 
 def written(drawing):
     data, notes = keycad.write(drawing)
-    assert oldcad.identify(data) == [keycad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["keycad"]]
     return keycad.read(data), [note.text for note in notes]
 
 

@@ -4,12 +4,7 @@ from oldcad.formats.designworkshop.convert import convert
 from oldcad.formats.designworkshop.document import Document, accepts
 from oldcad.formats.designworkshop.write import LIMITS, write
 
-NAME = "DesignWorkshop 1.8"
-EXTENSIONS = (".dw",)
-DESCRIPTION = "DesignWorkshop model"
-PILLOW_NAME = "DESIGNWORKSHOP"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

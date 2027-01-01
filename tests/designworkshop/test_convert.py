@@ -236,10 +236,10 @@ def test_the_eye_is_never_inside():
 
 def test_only_its_own_files():
     for path in MODELS:
-        assert oldcad.identify(path) == [designworkshop]
+        assert oldcad.identify(path) == [oldcad.FORMATS["designworkshop"]]
     for path in DATA.rglob("*"):
         if path.is_file() and path.suffix != ".dw":
-            assert designworkshop not in oldcad.identify(path)
+            assert oldcad.FORMATS["designworkshop"] not in oldcad.identify(path)
     assert not designworkshop.accepts(b"4\r\n//\tC:\\x.dw\r\n")
     assert not designworkshop.accepts(b"")
 

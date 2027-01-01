@@ -50,7 +50,7 @@ def joined(text):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_file_is_whole(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [northcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["northcad"]]
     assert Document.parse(data).to_bytes() == data
     drawing = northcad.read(data)
     assert not drawing.problem and not drawing.notes

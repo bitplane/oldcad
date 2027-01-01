@@ -69,7 +69,7 @@ def away(point, a, b):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_reads_all_of_it(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [winrail]
+    assert oldcad.identify(data) == [oldcad.FORMATS["winrail"]]
     document = Document.parse(data)
     assert document.to_bytes() == data
     assert not any(element.problem for element in document.elements)

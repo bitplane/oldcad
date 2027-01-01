@@ -41,7 +41,7 @@ def from_mark(*points):
 @pytest.mark.parametrize("path", ALL, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [minidraft]
+    assert oldcad.identify(data) == [oldcad.FORMATS["minidraft"]]
     drawing = oldcad.read(path)
     assert not drawing.problem
     assert minidraft.write(drawing) == (data, [])
@@ -184,7 +184,7 @@ def test_damaged_files(name):
     "data", [b"", b"\0" * 16, b"\0" * 14, b"\0\1" * 8, b"MiniDraft", b"\0\3\0\0\0\0", bytes(range(64))]
 )
 def test_other_things(data):
-    assert minidraft not in oldcad.identify(data)
+    assert oldcad.FORMATS["minidraft"] not in oldcad.identify(data)
 
 
 def test_strange_numbers():

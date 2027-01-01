@@ -54,7 +54,7 @@ def test_reads_and_writes_the_same(path):
 def test_nothing_else_is_one():
     paths = [path for path in sorted(DATA.rglob("*")) if path.is_file() and not path.is_symlink()]
     assert [path for path in paths if malzkassner.accepts(path.read_bytes())] == FILES
-    assert all(oldcad.identify(path.read_bytes()) == [malzkassner] for path in FILES)
+    assert all(oldcad.identify(path.read_bytes()) == [oldcad.FORMATS["malzkassner"]] for path in FILES)
 
 
 def test_lines():
@@ -181,7 +181,7 @@ def test_the_sheet():
 def test_older_files():
     """The program opened a file with this first line too."""
     data = changed("fine/line", (b"Malz++Kassner TVG 4.50;", b"TommySoftware TVG 4.20;"))
-    assert oldcad.identify(data) == [malzkassner]
+    assert oldcad.identify(data) == [oldcad.FORMATS["malzkassner"]]
     assert oldcad.read(data).objects[0].shapes[0].points[0] == near((50, 100))
 
 

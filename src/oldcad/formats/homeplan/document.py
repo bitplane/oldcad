@@ -8,7 +8,7 @@ down, and there are 32 steps to an inch or one to a millimetre.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 SIZE = 323
 MOST_RECORDS = 100000
@@ -98,7 +98,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Home Plan Pro drawing")
+            raise UnknownFormat("Not a Home Plan Pro drawing")
         count = len(data) // SIZE
         document = cls(Record(data[:SIZE].ljust(SIZE, b"\0")))
         if len(data) % SIZE:

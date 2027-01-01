@@ -79,7 +79,7 @@ def test_every_file(path):
     assert (drawing.program, drawing.problem) == ("TigerCad", "")
     assert Document.parse(data).to_bytes() == data
     assert tigercad.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [tigercad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["tigercad"]]
     theirs, ours = list(dxf(path.with_suffix(".dxf"))), list(strokes(drawing))
     assert Counter(shape[0] for shape in ours) == Counter(shape[0] for shape in theirs)
     # They're in the same order, but for the kinds.

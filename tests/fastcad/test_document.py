@@ -82,7 +82,7 @@ def test_nothing_else_is_one():
             with path.open("rb") as file:
                 assert not raw.accepts(file.read(200)), path
     for path in FILES:
-        assert oldcad.identify(path) == [fastcad], path.name
+        assert oldcad.identify(path) == [oldcad.FORMATS["fastcad"]], path.name
 
 
 @pytest.mark.parametrize("name", ["all2", "school-orchard", "dimset", "fsym", "attsym"])

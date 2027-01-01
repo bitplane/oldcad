@@ -5,12 +5,7 @@ from oldcad.formats.pcdraftcad.convert import convert
 from oldcad.formats.pcdraftcad.document import Document
 from oldcad.formats.pcdraftcad.write import LIMITS, write
 
-NAME = "PC-Draft-CAD 3.06g"
-EXTENSIONS = (".dwg", ".lib", ".cav")
-DESCRIPTION = "PC-Draft-CAD drawing or library"
-PILLOW_NAME = "PCDRAFTCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def accepts(data):

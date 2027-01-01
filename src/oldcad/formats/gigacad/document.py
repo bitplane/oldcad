@@ -13,7 +13,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 END = b"\r"
 COUNT = re.compile(rb" (\d{1,5}) \r")
@@ -61,7 +61,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         document = _object(data) or _macro(data)
         if document is None:
-            raise FormatError("Not a Giga-CAD object")
+            raise UnknownFormat("Not a Giga-CAD object")
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document

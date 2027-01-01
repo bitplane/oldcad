@@ -7,7 +7,7 @@ of either. Numbers have their low byte first, and most of them are doubles. Angl
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 SIGNATURE = b"CAD Vantage "
 VERSION = b"1.00c"
@@ -105,7 +105,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         data = bytes(data)
         if not accepts(data):
-            raise FormatError("Not a CAD Vantage drawing")
+            raise UnknownFormat("Not a CAD Vantage drawing")
         start = HEADER.size + len(MAIN)
         if data[HEADER.size : start] != MAIN:
             raise FormatError(CUT if len(data) < start else "The start of a CAD Vantage drawing is damaged")

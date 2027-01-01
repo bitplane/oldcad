@@ -31,7 +31,7 @@ def drawing(*shapes, **fields):
 
 def again(made):
     data, notes = protocad.write(made)
-    assert oldcad.identify(data) == [protocad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["protocad"]]
     return protocad.read(data), [note.text for note in notes]
 
 

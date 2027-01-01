@@ -22,7 +22,7 @@ from oldcad.shared import curves, raster
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "home-plan-pro"
 FINE = OURS / "fine"
-FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in homeplan.EXTENSIONS)
+FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in oldcad.FORMATS["homeplan"].extensions)
 EXPORTS = [path for path in FILES if path.with_name(f"{path.stem}-2000.dxf").exists() and path.suffix == ".pln"]
 # The export of the first is empty, and the others only have figures, which are in files that aren't here.
 EXPORTS = [path for path in EXPORTS if path.stem not in ("picture", "figures", "pages")]
@@ -56,7 +56,7 @@ def test_every_file(path):
     figures = any(item.kind == "figure" for item in drawing.objects)
     assert [note.text.startswith(FIGURES) for note in drawing.notes] == [True] * figures
     assert homeplan.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [homeplan]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homeplan"]]
     assert not any(item.kind == "unknown" for item in drawing.objects)
 
 

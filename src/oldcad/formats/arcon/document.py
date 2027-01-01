@@ -10,7 +10,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 NAME = b"ArCon - Projekt\0"
 TABLE, PLACE = 36, 16
@@ -183,7 +183,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not an ArCon project")
+            raise UnknownFormat("Not an ArCon project")
         document = cls(data)
         try:
             document._read(Bytes(data))

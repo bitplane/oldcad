@@ -10,7 +10,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 OFFSETS = struct.Struct("<20I")
 VERSION, SETTINGS = 0x50, 0x70  # where they always are
@@ -180,7 +180,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Visual CADD drawing")
+            raise UnknownFormat("Not a Visual CADD drawing")
         document = cls()
         reader = _Bytes(data)
         try:

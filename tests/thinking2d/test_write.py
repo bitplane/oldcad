@@ -289,7 +289,7 @@ def test_odd_numbers(seed):
 def test_other_programs_drawings(name):
     """Thinking2D opened these three, showed them right, and saved the same bytes."""
     data, _ = thinking2d.write(oldcad.read(DATA / name))
-    assert oldcad.identify(data) == [thinking2d]
+    assert oldcad.identify(data) == [oldcad.FORMATS["thinking2d"]]
     again = thinking2d.read(data)
     assert thinking2d.write(again) == (data, [])
     assert max(y for record in again.source.records for _, y in record.points[:2]) < 0

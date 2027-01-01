@@ -10,7 +10,7 @@ memory: mostly it's empty, but it can be what was taken back, or something from 
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared.atari import decode, encode
 
 LINE, ON, FRAME, CIRCLE, OVAL, ARC, POINT, TEXT, EMPTY = "L", "K", "F", "C", "O", "A", "P", "X", "\0"
@@ -49,7 +49,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not an ST CAD drawing")
+            raise UnknownFormat("Not an ST CAD drawing")
         records, place = [], 0
         while found := _match(data, place):
             kind, x, y, text, x2, y2 = found.groups()

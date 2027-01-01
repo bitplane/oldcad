@@ -38,7 +38,7 @@ def extent(drawing):
 @pytest.mark.parametrize("path", MODELS + PRINTS, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [mastercad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["mastercad"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and not drawing.notes
     assert drawing.source.to_bytes() == data

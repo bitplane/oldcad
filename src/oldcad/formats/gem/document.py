@@ -7,7 +7,7 @@ points and some whole numbers. A call that sets a colour or a width counts until
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 START = 0xFFFF  # the first word of the file, and the one after its last record
 SHORTEST = 15  # words that a header can have
@@ -91,7 +91,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         order, length = _start(data)
         if order is None:
-            raise FormatError("Not a GEM metafile")
+            raise UnknownFormat("Not a GEM metafile")
         header = struct.unpack_from(f"{order}{length}h", data)
         found = cls(header, big_endian=order == ">", ended=False)
         offset, end = 2 * length, len(data)

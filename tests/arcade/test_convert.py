@@ -50,7 +50,7 @@ def test_every_file_is_read_whole(path):
     found = Document.parse(data)
     assert (found.problem, found.damaged) == ("", b"")
     assert found.to_bytes() == data
-    assert oldcad.identify(data) == [arcade]
+    assert oldcad.identify(data) == [oldcad.FORMATS["arcade"]]
     records = [record for layer in found.layers.values() for record in layer.records]
     records += [record for symbol in (found.library.symbols if found.library else []) for record in symbol.records]
     assert all(record.known for record in records)

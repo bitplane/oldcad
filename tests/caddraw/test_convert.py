@@ -283,7 +283,7 @@ def test_no_other_program_has_files_like_these():
 
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_nothing_else_takes_these(path):
-    assert oldcad.identify(path.read_bytes()) == [caddraw]
+    assert oldcad.identify(path.read_bytes()) == [oldcad.FORMATS["caddraw"]]
 
 
 def test_films_are_something_else():

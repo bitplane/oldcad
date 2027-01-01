@@ -3,20 +3,10 @@
 from oldcad.formats.caddraw.convert import convert
 from oldcad.formats.caddraw.document import Document, Settings, accepts
 from oldcad.formats.caddraw.write import LIMITS, write
-
-NAME = "CAD/DRAW 1"
-EXTENSIONS = (".mpg", ".tvl")
-DESCRIPTION = "CAD/DRAW drawing"
-PILLOW_NAME = "CADDRAW"
-USES_PATH = True
+from oldcad.shared.beside import nothing
 
 __all__ = [
-    "DESCRIPTION",
-    "EXTENSIONS",
     "LIMITS",
-    "NAME",
-    "PILLOW_NAME",
-    "USES_PATH",
     "Document",
     "accepts",
     "read",
@@ -24,10 +14,10 @@ __all__ = [
 ]
 
 
-def read(data, tolerant=False, path=None):
-    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file.
+def read(data, tolerant=False, beside=nothing):
+    """Read a drawing from bytes. A tolerant one gives whatever can be read of a damaged file.
 
-    The sheet, the unit and the names of the layers are in another file, which has the same name and ends in `.mpi`.
-    It's only looked for if there's a path that the drawing came from.
+    The sheet, the unit and the names of the layers are in another file, with the same name but ending in `.mpi`.
     """
-    return convert(Document.parse(data, tolerant, Settings.beside(path) if path else None))
+    settings = beside("*.mpi")
+    return convert(Document.parse(data, tolerant, Settings.parse(settings) if settings else None))

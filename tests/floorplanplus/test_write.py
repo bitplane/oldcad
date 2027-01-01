@@ -33,7 +33,7 @@ def made(*shapes, unit="in", **more):
 
 def written(drawing):
     data, notes = floorplanplus.write(drawing)
-    assert oldcad.identify(data) == [floorplanplus]
+    assert oldcad.identify(data) == [oldcad.FORMATS["floorplanplus"]]
     return Document.parse(data), [note.text for note in notes]
 
 

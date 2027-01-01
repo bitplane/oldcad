@@ -4,12 +4,7 @@ from oldcad.formats.tigercad.convert import convert
 from oldcad.formats.tigercad.document import Document, accepts
 from oldcad.formats.tigercad.write import LIMITS, write
 
-NAME = "TigerCad"
-EXTENSIONS = (".tgc",)
-DESCRIPTION = "TigerCad drawing"
-PILLOW_NAME = "TIGERCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

@@ -7,17 +7,8 @@ from oldcad.formats.mastercad.convert import convert
 from oldcad.formats.mastercad.document import Document, PrintFile, accepts, parse
 from oldcad.formats.mastercad.write import LIMITS, write
 
-NAME = "Master CAD 1.00"
-EXTENSIONS = (".obj", ".prf")
-DESCRIPTION = "Master CAD 1.00 model"
-PILLOW_NAME = "MASTERCAD"
-
 __all__ = [
-    "DESCRIPTION",
-    "EXTENSIONS",
     "LIMITS",
-    "NAME",
-    "PILLOW_NAME",
     "Document",
     "PrintFile",
     "accepts",

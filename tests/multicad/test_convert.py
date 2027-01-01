@@ -33,7 +33,7 @@ def only(name):
 @pytest.mark.parametrize("path", ALL, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [multicad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["multicad"]]
     drawing = oldcad.read(path)
     assert not drawing.problem
     assert multicad.write(drawing) == (data, [])

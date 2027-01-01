@@ -9,7 +9,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared.atari import decode
 
 SIZE = 110
@@ -189,7 +189,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if data and not accepts(data):
-            raise FormatError("Not a STudent-CAD2 drawing")
+            raise UnknownFormat("Not a STudent-CAD2 drawing")
         whole = len(data) // SIZE * SIZE
         problem = "The file is cut short" if whole < len(data) else ""
         if problem and not tolerant:

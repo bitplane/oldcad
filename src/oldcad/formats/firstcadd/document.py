@@ -12,7 +12,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 POINT, LINE, RECTANGLE, POLYGON, CIRCLE, ARC, ELLIPSE, CURVE = 1, 2, 3, 4, 10, 11, 12, 13
 LETTER, LETTER_END, PLACED_LETTER = 20, 21, 22
@@ -91,7 +91,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         for_pc = _is_for_pc(data)
         if for_pc is None:
-            raise FormatError("Not a First CADD file")
+            raise UnknownFormat("Not a First CADD file")
         document = cls(for_pc=for_pc, end=b"")
         place = 0
         while place < len(data):

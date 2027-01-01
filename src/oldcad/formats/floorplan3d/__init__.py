@@ -4,12 +4,7 @@ from oldcad.formats.floorplan3d.convert import convert
 from oldcad.formats.floorplan3d.document import Document, accepts
 from oldcad.formats.floorplan3d.write import LIMITS, write
 
-NAME = "FloorPlan 3D"
-EXTENSIONS = (".bmf",)
-DESCRIPTION = "FloorPlan 3D plan"
-PILLOW_NAME = "FLOORPLAN3D"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

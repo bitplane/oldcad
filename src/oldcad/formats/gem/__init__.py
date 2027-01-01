@@ -4,12 +4,7 @@ from oldcad.formats.gem.convert import convert
 from oldcad.formats.gem.document import Document, accepts
 from oldcad.formats.gem.write import LIMITS, write
 
-NAME = "GEM metafile"
-EXTENSIONS = (".gem",)
-DESCRIPTION = "GEM metafile or Easy-Draw drawing"
-PILLOW_NAME = "GEM"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

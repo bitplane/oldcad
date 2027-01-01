@@ -11,7 +11,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared import compound
 from oldcad.shared.compound import Folder
 
@@ -124,7 +124,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         folder = _open(data)
         if not folder:
-            raise FormatError("Not a TurboCAD drawing")
+            raise UnknownFormat("Not a TurboCAD drawing")
         contents = folder.stream(CONTENTS)
         document = cls(folder, data=data, wide=bool(START.match(contents)[2][0] & 1))
         document.whole = False

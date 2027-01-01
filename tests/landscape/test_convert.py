@@ -41,7 +41,7 @@ def test_there_are_files():
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [landscape]
+    assert oldcad.identify(data) == [oldcad.FORMATS["landscape"]]
     assert Document.parse(data).to_bytes() == data
     drawing = oldcad.read(path)
     assert not drawing.problem

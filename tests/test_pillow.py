@@ -134,16 +134,18 @@ SAMPLES = {
 }
 
 
-@pytest.mark.parametrize("reader", oldcad.FORMATS, ids=lambda reader: reader.__name__.split(".")[-1])
+@pytest.mark.parametrize(
+    "reader", [each for each in oldcad.FORMATS.values() if each.reads], ids=lambda reader: reader.name
+)
 def test_opens_every_format(reader):
     """Pillow has to find the format by itself, from the start of the file or all of it."""
-    folder = DATA.parent / SAMPLES[reader.__name__.split(".")[-1]]
+    folder = DATA.parent / SAMPLES[reader.name]
     paths = [path for path in sorted(folder.rglob("*")) if path.is_file() and path.stat().st_size < 100_000]
     paths = [path for path in paths if oldcad.identify(path.read_bytes()) == [reader]][:3]
     assert paths
     for path in paths:
         with Image.open(path) as image:
-            assert image.format == reader.PILLOW_NAME
+            assert image.format == reader.pillow
 
 
 def test_sizes():

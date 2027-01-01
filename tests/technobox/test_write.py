@@ -30,7 +30,7 @@ def made(*shapes, **more):
 
 def written(drawing):
     data, notes = technobox.write(drawing)
-    assert oldcad.identify(data) == [technobox]
+    assert oldcad.identify(data) == [oldcad.FORMATS["technobox"]]
     document = Document.parse(data)
     # The program finds a layer by its place.
     assert all(row.number in (place, raw.GONE) for place, row in enumerate(document.layers))

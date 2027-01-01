@@ -8,7 +8,7 @@ Their objects are all the same. Lengths are in micrometres on the paper, from it
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, SHORT, OLD = b"RCAD", b"QCAD", b"RiscCAD\r310\r"
 START = {DRAWING: 0x4C8, SHORT: 0x10, OLD: 0x64}  # of the objects
@@ -80,7 +80,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         kind = next((kind for kind in START if data.startswith(kind)), None)
         if kind is None:
-            raise FormatError("Not a RiscCAD drawing")
+            raise UnknownFormat("Not a RiscCAD drawing")
         document = cls(kind, data[: START[kind]])
         try:
             if len(data) < START[kind]:

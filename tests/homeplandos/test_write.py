@@ -38,7 +38,7 @@ def text(x, y, words, height=6, **more):
 
 def written(drawing):
     data, notes = homeplandos.write(drawing)
-    assert oldcad.identify(data) == [homeplandos]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homeplandos"]]
     assert homeplandos.write(oldcad.read(data)) == (data, [])
     return Document.parse(data), [note.text for note in notes]
 

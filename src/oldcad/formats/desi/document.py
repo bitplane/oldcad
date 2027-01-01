@@ -8,7 +8,7 @@ and places are in millimetres on the paper, from the bottom left corner of the s
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"DESI-III-BIN-V"
 SIZES = {b"03": 170, b"05": 180, b"07": 180, b"08": 180}  # of a record, in each version
@@ -240,7 +240,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a DESI-III drawing")
+            raise UnknownFormat("Not a DESI-III drawing")
         document = cls(data[len(MAGIC) : len(MAGIC) + 2])
         document._read(data)
         if document.problem and not tolerant:

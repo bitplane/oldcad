@@ -44,7 +44,7 @@ def test_every_file(path):
     document = Document.parse(data)
     assert document.to_bytes() == data
     assert raw.checksum(document.records) == document.header.checksum or not document.records
-    assert oldcad.identify(data) == [cadprofessional]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadprofessional"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and not drawing.notes
 

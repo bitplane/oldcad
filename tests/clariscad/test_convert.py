@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad.formats import clariscad, draftchoice
+from oldcad.formats import clariscad
 from oldcad.formats.clariscad import document as raw
 from oldcad.formats.clariscad.document import Document
 from oldcad.formats.clariscad.write import turned_box
@@ -492,7 +492,7 @@ def test_only_layers_with_something_on_them_are_written():
 
 def test_a_drawing_from_another_program():
     shed = oldcad.read(DATA.parent / "draftchoice" / "shed.dch")
-    assert shed.program == draftchoice.NAME
+    assert shed.program == "DraftChoice"
     found, notes = written(shed)
     assert found.unit == "m"
     assert "A dimension became lines and text" in notes

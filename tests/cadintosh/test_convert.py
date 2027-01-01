@@ -57,7 +57,7 @@ def test_every_file(path):
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.unit, drawing.problem, drawing.notes) == ("CADintosh", "mm", "", [])
     assert cadintosh.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [cadintosh]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadintosh"]]
 
 
 @pytest.mark.parametrize(

@@ -30,7 +30,7 @@ def made(*shapes, unit="in", **more):
 
 def written(drawing):
     data, notes = homeplan.write(drawing)
-    assert oldcad.identify(data) == [homeplan]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homeplan"]]
     return Document.parse(data), [note.text for note in notes]
 
 
@@ -181,7 +181,7 @@ def test_limits():
 def test_a_name_that_other_programs_use():
     with pytest.raises(FormatError):
         oldcad.writer("house.pln")
-    assert oldcad.writer("house.pln", "homeplan") is homeplan
+    assert oldcad.writer("house.pln", "homeplan") is oldcad.FORMATS["homeplan"]
 
 
 @pytest.mark.parametrize("folder", ["deltacad", "claris-cad", "justcad", "minicad-mac-1"])

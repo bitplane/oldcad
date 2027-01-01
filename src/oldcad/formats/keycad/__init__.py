@@ -4,12 +4,7 @@ from oldcad.formats.keycad.convert import convert
 from oldcad.formats.keycad.document import Document, accepts
 from oldcad.formats.keycad.write import LIMITS, write
 
-NAME = "Key CAD Complete 6.0"
-EXTENSIONS = (".kcf", ".lib")
-DESCRIPTION = "Key CAD Complete drawing"
-PILLOW_NAME = "KEYCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

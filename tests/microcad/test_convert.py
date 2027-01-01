@@ -39,7 +39,7 @@ def placed(x, y):
 @pytest.mark.parametrize("path", DIAGRAMS, ids=lambda path: f"{path.parent.name}{path.suffix}")
 def test_the_same_bytes_come_back(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [microcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["microcad"]]
     assert Document.parse(data).to_bytes() == data
 
 

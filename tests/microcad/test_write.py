@@ -35,7 +35,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = microcad.write(drawing)
-    assert oldcad.identify(data)[0] is microcad
+    assert oldcad.identify(data)[0] is oldcad.FORMATS["microcad"]
     return Document.parse(data), [note.text for note in notes if note.text != NO_UNIT]
 
 

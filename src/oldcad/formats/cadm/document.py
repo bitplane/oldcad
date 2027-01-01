@@ -11,7 +11,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = 107
 FIRST = 3  # the first byte of every file, and what's added to the number of polygons
@@ -102,7 +102,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a CAD-M drawing")
+            raise UnknownFormat("Not a CAD-M drawing")
         header, count = data[:HEADER], data[COUNT] - FIRST
         if not count and data[HEADER:] in (EMPTY, b""):
             return cls(header)

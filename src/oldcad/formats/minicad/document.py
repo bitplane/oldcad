@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.minicad import tables
 from oldcad.shared import macfile
 from oldcad.shared.macfile import MacFile
@@ -126,7 +126,7 @@ class Document:
         file = MacFile.parse(data, MAC_TYPES)
         data = file.data
         if not data.startswith(START):
-            raise FormatError("Not a drawing from MiniCAD+ 1.0")
+            raise UnknownFormat("Not a drawing from MiniCAD+ 1.0")
         reader = _Reader(data, tolerant)
         document = cls(data[:SETTINGS], [], [], file=file)
         if len(data) < SETTINGS:

@@ -33,7 +33,7 @@ def corners(name):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [cadm]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadm"]]
     drawing = cadm.read(data)
     assert not drawing.notes and not drawing.problem and drawing.up == "y"
     assert cadm.write(drawing) == (data, [])

@@ -33,7 +33,7 @@ def near(points, *dots, height=8):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_reads(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [turbodraw]
+    assert oldcad.identify(data) == [oldcad.FORMATS["turbodraw"]]
     drawing = oldcad.read(path)
     assert not drawing.notes and drawing.objects
     assert drawing.source.to_bytes() == data

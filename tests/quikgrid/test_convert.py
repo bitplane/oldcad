@@ -57,7 +57,7 @@ def length(pairs):
 @pytest.mark.parametrize("path", GRIDS, ids=name_of)
 def test_every_grid_is_known(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [quikgrid]
+    assert oldcad.identify(data) == [oldcad.FORMATS["quikgrid"]]
     drawing = oldcad.read(path)
     assert not drawing.problem
     whole = path.stem not in ("cutoff", "hole-checker")

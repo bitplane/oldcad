@@ -9,7 +9,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.powercadd import tables
 
 MAGIC = 2
@@ -110,7 +110,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Professional Power CADD file")
+            raise UnknownFormat("Not a Professional Power CADD file")
         symbols = _is_set(data)
         size = SYMBOLS if symbols else DRAWING
         document = cls(data[:size])

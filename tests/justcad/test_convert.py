@@ -20,7 +20,7 @@ from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "justcad"
-FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in justcad.EXTENSIONS)
+FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in oldcad.FORMATS["justcad"].extensions)
 EXPORTS = sorted(path for path in OURS.rglob("*.dxf") if path.with_suffix(".jcd").exists())
 STYLES = "CONTINUOUS", "DASHED", "DOT", "DASHDOT", "PHANTOM"
 near = pytest.approx
@@ -104,7 +104,7 @@ def test_every_file(path):
     drawing = oldcad.read(data)
     assert (drawing.program, drawing.problem, drawing.notes) == ("JustCad", "", [])
     assert justcad.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [justcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["justcad"]]
 
 
 # The export of a few doesn't have all of the drawing in it, as only what's picked is exported.

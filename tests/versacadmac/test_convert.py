@@ -182,7 +182,7 @@ def test_units():
 def test_macbinary():
     for path in FINE.glob("*.macbin"):
         assert oldcad.read(path).objects == oldcad.read(path.with_suffix("")).objects
-        assert oldcad.identify(path) == [versacadmac]
+        assert oldcad.identify(path) == [oldcad.FORMATS["versacadmac"]]
 
 
 def test_only_its_own_files():

@@ -214,7 +214,7 @@ def test_too_much_for_it():
 def test_from_other_programs(name):
     """The program opened these, showed them right and saved the same bytes again, but for its own name."""
     data, _ = multicad.write(oldcad.read(DATA / name))
-    assert oldcad.identify(data) == [multicad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["multicad"]]
     assert multicad.write(multicad.read(data)) == (data, [])
     assert all(raw._usual(item) for item in Document.parse(data).items)
 

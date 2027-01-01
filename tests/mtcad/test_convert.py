@@ -17,10 +17,11 @@ from oldcad.formats.mtcad import links, tables
 from oldcad.formats.mtcad.document import Document, Item
 from oldcad.model.shapes import Arc, Area, Colour, Line, Marker, Reference, Text
 from oldcad.shared import curves, raster
+from oldcad.shared.beside import beside
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "mtcad"
-FILES = sorted(path for path in MINE.rglob("*") if path.suffix in mtcad.EXTENSIONS)
+FILES = sorted(path for path in MINE.rglob("*") if path.suffix in oldcad.FORMATS["mtcad"].extensions)
 near = pytest.approx
 
 
@@ -40,7 +41,7 @@ def ends(line):
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == [mtcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["mtcad"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and drawing.program == "MTcad"
 
@@ -243,9 +244,10 @@ def test_only_files_beside_it_are_read(tmp_path):
     (tmp_path / "in").mkdir()
     (tmp_path / "out.dra").write_bytes(b"secret")
     (tmp_path / "in" / "near.dra").write_bytes(b"near")
-    assert links.load(tmp_path / "in", "NEAR.DRA") == b"near"
-    assert links.load(tmp_path / "in", "../out.dra") is None
-    assert links.load(tmp_path / "in", str(tmp_path / "out.dra")) is None
+    near = beside(tmp_path / "in" / "drawing.dra")
+    assert links.load(near, "NEAR.DRA") == b"near"
+    assert links.load(near, "../out.dra") is None
+    assert links.load(near, str(tmp_path / "out.dra")) is None
 
 
 def test_drawings_shown_over_it():
@@ -295,7 +297,7 @@ def test_damaged_files():
                 data[place] = dice.choice((0, 0x7F, 0x80, 0xFF, dice.randrange(256)))
             tolerant = bool(dice.randrange(2))
             try:
-                drawing = mtcad.read(bytes(data), tolerant, MINE)
+                drawing = mtcad.read(bytes(data), tolerant, beside(MINE / "it.dra"))
                 raster.draw(drawing, (60, 60))
                 mtcad.write(drawing)
             except FormatError:

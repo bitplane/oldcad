@@ -11,7 +11,7 @@ import math
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 POINTS, LINE, OUTLINE, SPUN = range(4)
 CHANGES = 8  # that can have been the last one, from 0 for none to 7 for spun
@@ -82,7 +82,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         document = _read(data)
         if document is None:
-            raise FormatError("Not a Rad CAD drawing")
+            raise UnknownFormat("Not a Rad CAD drawing")
         if document.problem and not tolerant:
             raise FormatError(document.problem)
         return document

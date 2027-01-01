@@ -4,12 +4,7 @@ from oldcad.formats.macdraft.convert import convert
 from oldcad.formats.macdraft.document import Document, accepts
 from oldcad.formats.macdraft.write import LIMITS, write
 
-NAME = "MacDraft"
-EXTENSIONS = (".mdft",)
-DESCRIPTION = "MacDraft 1.2 drawing"
-PILLOW_NAME = "MACDRAFT"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

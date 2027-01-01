@@ -11,7 +11,7 @@ inch from the top left of the sheet, with y going down.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, LAYER, LIBRARY = "drawing", "layer", "library"
 LAYERS, SLOTS = 6, 3  # how many layers a drawing can have, and files of symbols
@@ -157,7 +157,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         kind = kind_of(data)
         if not kind:
-            raise FormatError("Not a SuperCAD file")
+            raise UnknownFormat("Not a SuperCAD file")
         found, problems = cls(kind), []
         long = 2 * int.from_bytes(data[:4], "big")
         if long > len(data):

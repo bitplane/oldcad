@@ -13,7 +13,7 @@ import struct
 import zlib
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 VERSION = 8
 MAKER = b"FloorPlan3D (cr: "
@@ -338,7 +338,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a FloorPlan 3D plan")
+            raise UnknownFormat("Not a FloorPlan 3D plan")
         packed, place = read_head(data)
         body, problem = data[place:], ""
         if packed:

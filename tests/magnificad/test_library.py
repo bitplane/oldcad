@@ -10,6 +10,7 @@ import oldcad.pillow
 from oldcad.formats import magnificad
 from oldcad.formats.magnificad import library
 from oldcad.model.shapes import Line, Reference
+from oldcad.shared.beside import beside
 from tests.magnificad.test_convert import FINE, OURS
 
 FLAG = [(0, 0), (60, 0), (60, 20), (0, 20)], [(0, 20), (20, 20), (20, 40), (0, 40)]
@@ -58,7 +59,7 @@ def test_a_name_cannot_lead_anywhere_else(tmp_path, name):
     inside = tmp_path / "in"
     inside.mkdir()
     shutil.copy(FINE / "Symbols" / "Standard" / "flag.symbol", tmp_path / "secret")
-    assert library.load(inside, name) is None
+    assert library.load(beside(inside / "it.cd2"), name) is None
 
 
 def test_a_symbol_with_itself_inside(tmp_path):

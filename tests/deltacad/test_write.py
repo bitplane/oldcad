@@ -373,7 +373,7 @@ def test_drawings_from_other_programs(name):
     """DeltaCad opened these and saved the same records again."""
     data, _ = deltacad.write(oldcad.read(DATA / name))
     back = oldcad.read(data)
-    assert back.objects and oldcad.identify(data) == [deltacad]
+    assert back.objects and oldcad.identify(data) == [oldcad.FORMATS["deltacad"]]
     assert back.source.to_bytes() == data
     svg.write(back)
 

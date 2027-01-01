@@ -18,7 +18,7 @@ def links(page):
 def test_every_format_is_listed():
     page = (DOCS / "formats.md").read_text()
     names = re.findall(r"^\|[^|]*\| `(\w+)` \|", page, re.MULTILINE)
-    assert sorted(names) == sorted(map(oldcad.name_of, (*oldcad.FORMATS, *oldcad.formats.EXPORTS)))
+    assert sorted(names) == sorted(oldcad.FORMATS)
 
 
 def test_every_manual_is_listed():

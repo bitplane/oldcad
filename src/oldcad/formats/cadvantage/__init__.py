@@ -4,12 +4,7 @@ from oldcad.formats.cadvantage.convert import convert
 from oldcad.formats.cadvantage.document import Document, accepts
 from oldcad.formats.cadvantage.write import LIMITS, write
 
-NAME = "CAD Vantage 1.00"
-EXTENSIONS = (".dwg",)
-DESCRIPTION = "CAD Vantage 1.00 drawing"
-PILLOW_NAME = "CADVANTAGE"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

@@ -184,7 +184,7 @@ def test_its_name_has_to_be_given():
     """Many programs have .obj files."""
     with pytest.raises(FormatError, match="mastercad"):
         oldcad.writer("house.obj")
-    assert oldcad.writer("house.obj", "mastercad") is mastercad
+    assert oldcad.writer("house.obj", "mastercad") is oldcad.FORMATS["mastercad"]
 
 
 def test_many_curves_are_rougher():

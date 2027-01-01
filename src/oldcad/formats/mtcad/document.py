@@ -9,8 +9,9 @@ another kind. Numbers have their low byte first, and letters are in Shift JIS.
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.mtcad import tables
+from oldcad.shared.beside import nothing
 
 VERSION = 5
 NAMED, PICTURED = 1, 2  # bits of the second byte
@@ -142,12 +143,12 @@ class Document:
     items: list = field(default_factory=list)
     rest: bytes = b""  # of a record that's cut short
     problem: str = ""
-    folder: object = field(default=None, repr=False, compare=False)  # where the files that it's linked to are
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files that it's linked to
 
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not an MTcad 2 drawing")
+            raise UnknownFormat("Not an MTcad 2 drawing")
         blocks, place = [], 0
         for size in (HEAD, PICTURE * bool(data[1] & PICTURED), NAMES * bool(data[1] & NAMED)):
             blocks.append(bytes(data[place : place + size]))

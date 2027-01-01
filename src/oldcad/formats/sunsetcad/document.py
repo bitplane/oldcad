@@ -9,7 +9,7 @@ with y going up.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 LAYERS = 64
 NAME = 16  # bytes in a layer's name, with a zero at the end
@@ -185,7 +185,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         data = bytes(data)
         if not accepts(data):
-            raise FormatError("Not a SunsetCAD drawing")
+            raise UnknownFormat("Not a SunsetCAD drawing")
         found = cls(Header.parse(data))
         _Reader(data, found).run()
         if found.problem and not tolerant:

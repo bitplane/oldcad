@@ -51,7 +51,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = cadintosh.write(drawing)
-    assert oldcad.identify(data) == [cadintosh]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadintosh"]]
     return Document.parse(data), [note.text for note in notes]
 
 

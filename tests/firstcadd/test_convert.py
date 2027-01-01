@@ -299,7 +299,7 @@ def test_damage(path):
 def test_only_its_own_files():
     """Its files are taken for nothing else, and nothing else for one of them."""
     for path in FILES:
-        assert oldcad.identify(path) == [firstcadd], path
+        assert oldcad.identify(path) == [oldcad.FORMATS["firstcadd"]], path
     others = [path for path in DATA.parent.rglob("*") if DATA not in path.parents and path.is_file()]
     for path in others:
         with path.open("rb") as file:

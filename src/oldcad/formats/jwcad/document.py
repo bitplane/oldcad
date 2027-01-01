@@ -11,7 +11,7 @@ program's own screen, with the sheet's width across it. In a figure they're real
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 DRAWING, FIGURE = b"jw_cad(c)data", b"jw_cad(c)sym"
 LETTERS = "cp932"
@@ -125,7 +125,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Jw_cad drawing")
+            raise UnknownFormat("Not a Jw_cad drawing")
         document = cls()
         try:
             document._read(_Bytes(data))

@@ -11,7 +11,7 @@ Numbers have their low byte first. Places and sizes are in millimetres, with y g
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEAD = 1102  # bytes before the tables
 SIZE = 4  # where it says how many bytes there are before the records
@@ -153,7 +153,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a Technobox CAD4 file")
+            raise UnknownFormat("Not a Technobox CAD4 file")
         size, counts = _size(data), _counts(data)
         tables, place = [], HEAD
         for count, length in zip(counts, (FONT, NUMBER, SWITCH, VARIABLE, WORDS, LAYER), strict=True):

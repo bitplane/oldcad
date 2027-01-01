@@ -10,7 +10,7 @@ An animation has AMSDOS's header. It's a list of finished pictures, and doesn't 
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 RECORD = 128
 END = b"\x1a"
@@ -50,7 +50,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         found = cls._parse(data)
         if found is None:
-            raise FormatError("Not a 3D Studio object")
+            raise UnknownFormat("Not a 3D Studio object")
         if found.problem and not tolerant:
             raise FormatError(found.problem)
         return found
@@ -118,7 +118,7 @@ class Animation:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not _is_animation(data):
-            raise FormatError("Not a 3D Studio animation")
+            raise UnknownFormat("Not a 3D Studio animation")
         size = int.from_bytes(data[24:26], "little")
         body = data[HEADER : HEADER + size]
         found = cls(original=data, problem=CUT if len(body) < size else "")

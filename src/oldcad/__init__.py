@@ -1,88 +1,74 @@
-"""Reads drawings from old CAD programs."""
+"""Reads drawings from old CAD programs, and writes them."""
 
 from pathlib import Path
 
-from oldcad.errors import FormatError
-from oldcad.formats import EXPORTS, FORMATS, SHARED_EXTENSIONS
+from oldcad.errors import CannotWrite, DamagedFile, FormatError, UnknownFormat
+from oldcad.format import Format, listed
+from oldcad.formats import FORMATS, SHARED_EXTENSIONS
+from oldcad.shared import beside as files
 
-__all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
-
-
-def _load(source):
-    if isinstance(source, (bytes, bytearray, memoryview)):
-        return bytes(source)
-    return source.read() if hasattr(source, "read") else Path(source).read_bytes()
+__all__ = [
+    "FORMATS",
+    "CannotWrite",
+    "DamagedFile",
+    "Format",
+    "FormatError",
+    "UnknownFormat",
+    "identify",
+    "read",
+    "write",
+    "writer",
+]
 
 
 def identify(source):
-    """The modules for the formats that a file could be in, going by what's in it. There's hardly ever more than one."""
-    data = _load(source)
-    return [reader for reader in FORMATS if reader.accepts(data)]
+    """The formats that a file could be in, going by what's in it. There's hardly ever more than one."""
+    data, _ = _load(source)
+    return [format for format in FORMATS.values() if format.accepts(data)]
 
 
-def read(source, tolerant=False):
+def read(source, *, format=None, tolerant=False, beside=None):
     """Read a drawing from a path, a binary file or bytes, as an `oldcad.model.drawing.Drawing`.
 
-    A damaged file raises FormatError. A tolerant read gives what's there before the damage.
+    What's in the file says which program it's from, unless there's the name of a format.
+
+    A damaged file raises DamagedFile. A tolerant read gives what's there before the damage.
+
+    Some programs kept parts of a drawing in other files. They're found beside the drawing if it has a path. For one
+    from anywhere else, such as a zip, `beside` is given their names and gives their bytes, or None. What the names
+    look like is in `oldcad.shared.beside`.
     """
-    data = _load(source)
-    problem = FormatError("Not a drawing from any program that oldcad reads")
-    for reader in identify(data):
-        try:
-            return read_as(reader, data, tolerant, source)
-        except FormatError as error:
-            problem = error
+    data, path = _load(source)
+    if beside is None and path:
+        beside = files.beside(path)
+    if format is not None:
+        return _named(format, FORMATS).read(data, tolerant, beside)
+    extension = extension_of(path) if path else ""
+    problem = UnknownFormat("Not a drawing from any program that oldcad reads")
+    # The likeliest are first, so that the others don't have to be loaded.
+    for likely in sorted(FORMATS.values(), key=lambda each: extension not in each.extensions):
+        if likely.accepts(data):
+            try:
+                return likely.read(data, tolerant, beside)
+            except FormatError as error:
+                problem = error
     raise problem
 
 
-def read_as(reader, data, tolerant=False, source=None):
-    """Read a drawing with the module for its format. If that needs other files, they're found from the drawing's path."""
-    if source and isinstance(source, (str, Path)) and getattr(reader, "USES_FOLDER", False):
-        return reader.read(data, tolerant, folder=Path(source).parent)
-    if source and isinstance(source, (str, Path)) and getattr(reader, "USES_PATH", False):
-        return reader.read(data, tolerant, path=Path(source))
-    return reader.read(data, tolerant)
+def writer(path, format=None):
+    """The format to save a file in, given its name or the format's own, or None if nothing writes files like that.
 
-
-def name_of(format):
-    """The short name of a format, such as "draftchoice"."""
-    return format.__name__.rpartition(".")[2]
-
-
-def writer(path, name=None):
-    """The module that writes a format, given its name or the name of a file, or None if nothing writes files like that.
-
-    A file's name has the first of the format's extensions. If other programs use that one too, it can't
-    be told which of them is meant, so it raises FormatError until it's given the format's name.
+    If several programs use the same extension, it can't be told which of them is meant. That raises
+    UnknownFormat until it's given the format's name.
     """
-    writers = {name_of(format): format for format in (*FORMATS, *EXPORTS) if hasattr(format, "write")}
-    if name is not None:
-        if name.lower() not in writers:
-            raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
-        return writers[name.lower()]
+    writers = {format.name: format for format in FORMATS.values() if format.writes}
+    if format is not None:
+        return _named(format, writers)
     extension = extension_of(path)
-    found = {name: format for name, format in writers.items() if extension in _written(format)}
+    found = {name: format for name, format in writers.items() if extension in format.writes}
     if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
-        raise FormatError(f"Several programs use {extension}, so it needs the name of the format: {_listed(found)}")
+        raise UnknownFormat(f"Several programs use {extension}, so it needs the name of the format: {listed(found)}")
     return next(iter(found.values()), None)
-
-
-def _written(format):
-    """The extensions that a format's new files can have, which is only the first unless it says."""
-    return getattr(format, "WRITES", format.EXTENSIONS[:1])
-
-
-def extension_of(path):
-    """What the end of a name says a file is. RISC OS has a type for that, which is after a comma elsewhere."""
-    name, comma, kind = Path(path).name.lower().rpartition(",")
-    if name and len(kind) == 3 and set(kind) <= set("0123456789abcdef"):
-        return comma + kind
-    return Path(path).suffix.lower()
-
-
-def _listed(names):
-    *most, last = sorted(names)
-    return f"{', '.join(most)} or {last}" if most else last
 
 
 def write(drawing, path, format=None, version=None):
@@ -94,27 +80,45 @@ def write(drawing, path, format=None, version=None):
 
     A few programs keep a drawing in several files that only have different endings. All of them are saved.
     """
-    module = writer(path, format)
-    if not module:
-        raise FormatError(f"There's nothing here that writes {extension_of(path) or 'files without an extension'}")
-    versions = getattr(module, "VERSIONS", {})
-    if version is not None and version.lower() not in versions:
-        there = f" There's {_listed(versions)}" if versions else ""
-        raise FormatError(f"{module.NAME} files don't have a version called {version} to write.{there}")
-    if version is None and extension_of(path)[1:] in versions:
-        version = extension_of(path)[1:]
-    if hasattr(module, "write_files"):
-        files, notes = module.write_files(drawing)
-        return _save_files(files, Path(path), notes)
-    data, notes = module.write(drawing, version.lower()) if version else module.write(drawing)
-    Path(path).write_bytes(data)
+    format, extension = writer(path, format), extension_of(path)
+    if not format:
+        raise UnknownFormat(f"There's nothing here that writes {extension or 'files without an extension'}")
+    if version is None and extension[1:] in format.versions:
+        version = extension[1:]
+    parts, notes = format.write_files(drawing, version)
+    _save(parts, Path(path))
     return notes
 
 
-def _save_files(files, path, notes):
+def extension_of(path):
+    """What the end of a name says a file is. RISC OS has a type for that, which is after a comma elsewhere."""
+    name, comma, kind = Path(path).name.lower().rpartition(",")
+    if name and len(kind) == 3 and set(kind) <= set("0123456789abcdef"):
+        return comma + kind
+    return Path(path).suffix.lower()
+
+
+def _load(source):
+    """What's in a file, and where it is if that's known."""
+    if isinstance(source, (bytes, bytearray, memoryview)):
+        return bytes(source), None
+    if not hasattr(source, "read"):
+        return Path(source).read_bytes(), Path(source)
+    name = getattr(source, "name", None)  # which is a number for some
+    return source.read(), Path(name) if isinstance(name, str) else None
+
+
+def _named(format, known):
+    if isinstance(format, Format):
+        format = format.name
+    if format.lower() not in known:
+        raise UnknownFormat(f"There's no format called {format} here. There's {listed(known)}")
+    return known[format.lower()]
+
+
+def _save(parts, path):
     """Save the files of a drawing, the first with the name that was asked for. The others have capitals if that does."""
-    (_, first), *others = files.items()
+    (_, first), *others = parts.items()
     path.write_bytes(first)
     for ending, data in others:
         path.with_suffix(ending.upper() if path.suffix.isupper() else ending).write_bytes(data)
-    return notes

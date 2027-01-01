@@ -61,7 +61,7 @@ class _Drawing:
     """The new drawing, and the other ones that are in it."""
 
     def __init__(self, document):
-        self.document, self.folder = document, document.folder
+        self.document, self.beside = document, document.beside
         self.numbers = itertools.count(1)
         self.linked = {}  # the numbers of symbols, by the name and the size
         self.files, self.others = {}, {}
@@ -104,7 +104,7 @@ class _Drawing:
     def file(self, name):
         """What's in another file, or None if it isn't there."""
         if name.lower() not in self.files:
-            self.files[name.lower()] = links.load(self.folder, name) if self.folder and name else None
+            self.files[name.lower()] = links.load(self.beside, name) if name else None
         return self.files[name.lower()]
 
     def other(self, name):

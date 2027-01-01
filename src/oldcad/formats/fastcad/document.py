@@ -8,7 +8,7 @@ import math
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.fastcad.implode import explode
 
 MAGIC = b"FCW (FastCAD for Windows)"
@@ -232,7 +232,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a FastCAD drawing")
+            raise UnknownFormat("Not a FastCAD drawing")
         header, data, packed = bytes(data[:START]), bytes(data[START:]), ()
         if header[PACKED]:
             whole = explode(data, BIGGEST, tolerant)

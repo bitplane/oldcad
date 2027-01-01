@@ -47,7 +47,7 @@ def middle(points):
 def test_every_file(path):
     data = path.read_bytes()
     assert Document.parse(data).to_bytes() == data
-    assert oldcad.identify(data) == [radcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["radcad"]]
     drawing = radcad.read(data)
     assert not drawing.problem and not drawing.notes
 

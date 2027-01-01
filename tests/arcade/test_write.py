@@ -37,7 +37,7 @@ def made(*shapes, sheet=True, unit="mm", **more):
 
 def written(drawing):
     data, notes = arcade.write(drawing)
-    assert oldcad.identify(data) == [arcade]
+    assert oldcad.identify(data) == [oldcad.FORMATS["arcade"]]
     found = Document.parse(data)
     assert found.to_bytes() == data and not found.problem
     return found, [note.text for note in notes]

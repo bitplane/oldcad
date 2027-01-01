@@ -7,7 +7,7 @@ have their fields in `Block.value` too.
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"ACDR"
 HEADER = 16
@@ -495,7 +495,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         """Read a drawing. A tolerant one gives whatever can be read before the damage."""
         if not accepts(data):
-            raise FormatError("Not an X-CAD drawing")
+            raise UnknownFormat("Not an X-CAD drawing")
         if len(data) < HEADER:
             raise FormatError("The X-CAD drawing is cut short")
         # The size of the data comes next, which X-CAD doesn't look at when it opens a file.

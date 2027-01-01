@@ -6,7 +6,7 @@ A chunk is a name with what's in it between curly brackets: numbers, words, list
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 START = re.compile(rb'\s*(?:/\*.{0,1000}?\*/\s*)*header\s*\{\s*version\s*\{\s*"[^"]{0,40}"\s*\}', re.DOTALL)
 TOKEN = re.compile(
@@ -80,7 +80,7 @@ class Document:
         """Everything in a file. A damaged one raises FormatError, or a tolerant read gives what there is."""
         data = bytes(data)
         if not accepts(data):
-            raise FormatError("This isn't an Anim8or file")
+            raise UnknownFormat("This isn't an Anim8or file")
         text = data.decode("latin-1")
         chunks, problem = _parse(text)
         if problem and not tolerant:

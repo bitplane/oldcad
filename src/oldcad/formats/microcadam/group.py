@@ -15,7 +15,7 @@ import struct
 from dataclasses import dataclass
 from pathlib import Path
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.microcadam.document import accepts
 
 ENTRY = 32  # bytes, of which the list's header has as many
@@ -79,7 +79,7 @@ def add(folder, data, name, user="DATA"):
     One with the same name is replaced.
     """
     if not accepts(data):
-        raise FormatError("Not a Micro CADAM drawing")
+        raise UnknownFormat("Not a Micro CADAM drawing")
     user = user.upper()
     if not re.fullmatch(r"[A-Z0-9]{1,6}", user):
         raise FormatError(f"{user!r} can't be a user of Micro CADAM: it's up to 6 letters")

@@ -51,7 +51,7 @@ def test_every_file(path):
     assert (drawing.program, drawing.unit, drawing.problem) == ("FloorPlan Plus", "in", "")
     assert [note.text.startswith(LEVELS) for note in drawing.notes] == [True] * (len(drawing.layers) > 1)
     assert floorplanplus.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [floorplanplus]
+    assert oldcad.identify(data) == [oldcad.FORMATS["floorplanplus"]]
 
 
 # Against the DXFs that the program made. They only have one level, and start at the upper left corner.

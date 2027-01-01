@@ -33,7 +33,7 @@ from tests.pictures import wrong_pixels
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "turbocad-4"
-FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in turbocad.EXTENSIONS)
+FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in oldcad.FORMATS["turbocad"].extensions)
 PEN = Pen()
 near = pytest.approx
 

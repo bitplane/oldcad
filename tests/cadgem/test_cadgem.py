@@ -37,7 +37,7 @@ def lines(drawing):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_file(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [cadgem]
+    assert oldcad.identify(data) == [oldcad.FORMATS["cadgem"]]
     drawing = cadgem.read(data)
     assert not drawing.problem and drawing.up == "y"
     assert cadgem.write(drawing) == (data, [])

@@ -18,7 +18,7 @@ from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "technobox-cad4-win"
-FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in technobox.EXTENSIONS)
+FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in oldcad.FORMATS["technobox"].extensions)
 near = pytest.approx
 
 
@@ -55,7 +55,7 @@ def test_reads_and_writes_the_same(path):
 def test_nothing_else_is_one():
     paths = [path for path in sorted(DATA.rglob("*")) if path.is_file() and not path.is_symlink()]
     assert [path for path in paths if technobox.accepts(path.read_bytes())] == FILES
-    assert all(oldcad.identify(path.read_bytes()) == [technobox] for path in FILES)
+    assert all(oldcad.identify(path.read_bytes()) == [oldcad.FORMATS["technobox"]] for path in FILES)
 
 
 @pytest.mark.parametrize(

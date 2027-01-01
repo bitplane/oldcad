@@ -8,7 +8,7 @@ have their low byte first. Places and lengths are in inches, with y going up, an
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 MAGIC = b"FloorPlan Plus/3D Drawing File\0"
 START = 0x7B6F  # of the first object
@@ -181,7 +181,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a FloorPlan Plus drawing")
+            raise UnknownFormat("Not a FloorPlan Plus drawing")
         document = cls(data[:START].ljust(START, b"\0"))
         document.problem = document.read_levels(data)
         if document.problem and not tolerant:

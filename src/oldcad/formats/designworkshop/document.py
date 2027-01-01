@@ -8,7 +8,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 KINDS = "Cube", "Extrusion", "Polyhedron", "Polyline"
 OPENINGS = "Opening", "PolyOpening"
@@ -98,7 +98,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a DesignWorkshop model")
+            raise UnknownFormat("Not a DesignWorkshop model")
         ending = START.match(data[:LONGEST_PATH]).group(1)
         return _Parser(data, ending).run(tolerant)
 

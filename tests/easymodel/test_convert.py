@@ -51,7 +51,7 @@ def vrml(name):
 @pytest.mark.parametrize("path", MODELS, ids=lambda path: path.stem)
 def test_every_model_is_known_and_its_parts_are_all_read(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [easymodel]
+    assert oldcad.identify(data) == [oldcad.FORMATS["easymodel"]]
     document = Document.parse(data)
     assert document.to_bytes() == data
     for number, record in enumerate(document.records):
@@ -153,7 +153,7 @@ def test_objects_saved_by_themselves():
 def test_damaged_files():
     data = (FINE / "OBJ3.emd").read_bytes()
     short = data[: 8 + 5 * FACE + 10]
-    assert oldcad.identify(short) == [easymodel]
+    assert oldcad.identify(short) == [oldcad.FORMATS["easymodel"]]
     with pytest.raises(FormatError, match="cut short"):
         oldcad.read(short)
     drawing = oldcad.read(short, tolerant=True)

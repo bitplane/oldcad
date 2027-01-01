@@ -32,7 +32,7 @@ def shapes(name):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.stem)
 def test_every_file_is_read_and_comes_back_the_same(path):
     data = path.read_bytes()
-    assert oldcad.identify(data) == [magnificad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["magnificad"]]
     drawing = magnificad.read(data)
     assert not drawing.problem
     assert drawing.source.to_bytes() == data

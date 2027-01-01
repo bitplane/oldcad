@@ -9,7 +9,7 @@ import re
 import struct
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 HEADER = 64
 TITLE = 36  # bytes for the program's name and version
@@ -110,7 +110,7 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a MiniDraft drawing")
+            raise UnknownFormat("Not a MiniDraft drawing")
         document, place = cls(), 0
         if MAGIC.match(data):
             if len(data) < HEADER:

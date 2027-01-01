@@ -32,7 +32,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = mcad.write(drawing)
-    assert oldcad.identify(data) == [mcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["mcad"]]
     return Document.parse(data).records, [note.text for note in notes if note.text != NO_UNIT]
 
 

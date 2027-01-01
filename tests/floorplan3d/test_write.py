@@ -37,7 +37,7 @@ def made(*shapes, unit="mm", layers=None, **more):
 def again(drawing):
     """What's read back, and the notes."""
     data, notes = floorplan3d.write(drawing)
-    assert oldcad.identify(data) == [floorplan3d]
+    assert oldcad.identify(data) == [oldcad.FORMATS["floorplan3d"]]
     found = floorplan3d.read(data)
     assert not found.problem
     assert all(record.known for storey in found.source.storeys for record in storey.records)

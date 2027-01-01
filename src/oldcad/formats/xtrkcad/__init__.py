@@ -4,12 +4,7 @@ from oldcad.formats.xtrkcad.convert import convert
 from oldcad.formats.xtrkcad.document import Document, accepts
 from oldcad.formats.xtrkcad.write import LIMITS, write
 
-NAME = "XTrkCad 1.1.2"
-EXTENSIONS = (".xtc", ".xti")
-DESCRIPTION = "XTrkCad 1.1.2 track plan"
-PILLOW_NAME = "XTRKCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

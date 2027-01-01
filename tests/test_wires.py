@@ -9,13 +9,14 @@ import pytest
 
 import oldcad
 from oldcad.errors import FormatError
-from oldcad.formats import cadgem, cadm, gigacad
 from oldcad.model.drawing import Drawing, Layer, Object, View
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
 from oldcad.model.solids import Extrusion, Mesh
 from oldcad.shared import raster, wires
 
-FORMATS = pytest.mark.parametrize("format", [cadm, cadgem, gigacad], ids=lambda format: format.PILLOW_NAME)
+FORMATS = pytest.mark.parametrize(
+    "format", [oldcad.FORMATS[name] for name in ("cadm", "cadgem", "gigacad")], ids=lambda format: format.name
+)
 BLACK, WHITE, RED = (0, 0, 0), (255, 255, 255), (255, 0, 0)
 BOX = Mesh(
     [(x, y, z) for z in (0, 30) for x, y in ((0, 0), (100, 0), (100, 50), (0, 50))],
@@ -138,7 +139,7 @@ def test_numbers_that_are_not(format):
 
 @FORMATS
 def test_nothing_at_all(format):
-    if format is cadm:
+    if format.name == "cadm":
         assert not written(format, drawing())[0].objects
         return
     with pytest.raises(FormatError):
@@ -152,7 +153,7 @@ def test_lines_that_meet_are_one(format):
     random.Random(1).shuffle(lines)
     found, _ = written(format, drawing(*lines))
     shapes = [seen.shape for seen in found.walk()]
-    if format is cadgem:
+    if format.name == "cadgem":
         assert len(shapes) == 4 and len(found.source.points) == 4
     else:
         assert len(shapes) == 1 and shapes[0].closed and len(shapes[0].points) == 4

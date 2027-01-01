@@ -33,7 +33,7 @@ def made(*shapes, unit="", **more):
 
 def written(drawing):
     data, notes = northcad.write(drawing)
-    assert oldcad.identify(data) == [northcad]
+    assert oldcad.identify(data) == [oldcad.FORMATS["northcad"]]
     back = northcad.read(data)
     assert not back.notes and not back.problem
     assert all(abs(value) <= raw.FURTHEST for point in back.source.points for value in point)

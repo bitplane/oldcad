@@ -9,7 +9,7 @@ colours are in the resource fork, and so is the size of the drawing.
 import struct
 from dataclasses import dataclass, field, replace
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 from oldcad.shared import macfile
 from oldcad.shared.macfile import MacFile
 
@@ -120,7 +120,7 @@ class Document:
         file = MacFile.parse(content, MAC_TYPES)
         data = file.data
         if not data.startswith((DRAWING, STATIONERY)):
-            raise FormatError("Not a drawing from Claris CAD 2")
+            raise UnknownFormat("Not a drawing from Claris CAD 2")
         if len(data) < HEADER:
             raise FormatError("The file is cut short, before any of the drawing")
         parts, place = [], HEADER

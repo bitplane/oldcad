@@ -68,7 +68,7 @@ def test_every_file(path):
     assert not [note.text for note in drawing.notes if "know" in note.text or "impossible" in note.text]
     assert all(record.known for storey in drawing.source.storeys for record in storey.records)
     assert floorplan3d.write(drawing) == (data, [])
-    assert oldcad.identify(data) == [floorplan3d]
+    assert oldcad.identify(data) == [oldcad.FORMATS["floorplan3d"]]
 
 
 # Walls and storeys

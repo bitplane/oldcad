@@ -4,12 +4,7 @@ from oldcad.formats.easycad.convert import convert
 from oldcad.formats.easycad.document import Document, accepts
 from oldcad.formats.easycad.write import LIMITS, write
 
-NAME = "EasyCAD"
-EXTENSIONS = (".ecw",)
-DESCRIPTION = "EasyCAD for Windows drawing"
-PILLOW_NAME = "EASYCAD"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

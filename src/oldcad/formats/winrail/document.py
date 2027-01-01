@@ -15,7 +15,7 @@ import struct
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 NAME = b"SWVer"
 START = b"SWVer323\x1a\0\xcd\xab"
@@ -323,9 +323,9 @@ class Document:
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise FormatError("Not a WinRail track plan")
+            raise UnknownFormat("Not a WinRail track plan")
         if data[: len(START)] != START:
-            raise FormatError("This is from another version of WinRail, and only files from version 5 can be read")
+            raise UnknownFormat("This is from another version of WinRail, and only files from version 5 can be read")
         document = _Reader(data).document(tolerant)
         if document.problem and not tolerant:
             raise FormatError(document.problem)

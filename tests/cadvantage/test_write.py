@@ -227,4 +227,4 @@ def test_its_name_has_to_be_given():
     """AutoCAD and others have .dwg files too."""
     with pytest.raises(FormatError, match="cadvantage"):
         oldcad.writer("plan.dwg")
-    assert oldcad.writer("plan.dwg", "cadvantage") is cadvantage
+    assert oldcad.writer("plan.dwg", "cadvantage") is oldcad.FORMATS["cadvantage"]

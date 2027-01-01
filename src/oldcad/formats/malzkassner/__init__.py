@@ -5,12 +5,7 @@ from oldcad.formats.malzkassner.convert import convert
 from oldcad.formats.malzkassner.document import Document, accepts
 from oldcad.formats.malzkassner.write import LIMITS, write
 
-NAME = "Malz++Kassner CAD"
-EXTENSIONS = (".t4g", ".t4l")
-DESCRIPTION = "Malz++Kassner CAD drawing"
-PILLOW_NAME = "MALZKASSNER"
-
-__all__ = ["DESCRIPTION", "EXTENSIONS", "LIMITS", "NAME", "PILLOW_NAME", "Document", "accepts", "read", "write"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):

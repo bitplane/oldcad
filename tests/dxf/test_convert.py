@@ -149,8 +149,8 @@ def test_a_file_that_is_cut_short():
 
 def test_what_looks_like_a_dxf():
     assert Document.parse(SOME[0].read_bytes()).entities
-    assert not any(format.NAME == "DXF" for format in oldcad.identify(b"0\nLINE\n"))
-    assert not any(format.NAME == "DXF" for format in oldcad.identify(b""))
+    assert not any(format.name == "dxf" for format in oldcad.identify(b"0\nLINE\n"))
+    assert not any(format.name == "dxf" for format in oldcad.identify(b""))
 
 
 def test_lines_only():

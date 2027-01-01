@@ -29,7 +29,7 @@ def made(*shapes, unit="in", **more):
 
 def written(drawing):
     data, notes = homearchitect.write(drawing)
-    assert oldcad.identify(data) == [homearchitect]
+    assert oldcad.identify(data) == [oldcad.FORMATS["homearchitect"]]
     return Document.parse(data), [note.text for note in notes]
 
 

@@ -9,7 +9,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from oldcad.errors import FormatError
+from oldcad.errors import FormatError, UnknownFormat
 
 END = b"\r"
 WHOLE = re.compile(rb" \d{1,5} \Z")  # how the program's BASIC writes a number to a disk
@@ -50,7 +50,7 @@ class Document:
     def parse(cls, data, tolerant=False):
         found = _start(data)
         if found is None:
-            raise FormatError("Not a CAD GEM drawing")
+            raise UnknownFormat("Not a CAD GEM drawing")
         counts, figures, at = found
         document = cls(figures)
         try:
