@@ -91,6 +91,7 @@ SAMPLES = {
     "northcad": "northcad-3d",
     "pcdraftcad": "pc-draft-cad",
     "powercadd": "power-cadd",
+    "protocad": "protocad-3d",
     "radcad": "rad-cad",
     "risccad": "risccad-8",
     "stcad": "st-cad-kidron",
