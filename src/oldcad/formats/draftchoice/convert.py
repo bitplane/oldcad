@@ -117,7 +117,7 @@ def fill_of(number):
 
 
 def _is_spoilt(look):
-    """Whether it was drawn without a line. The program gives it a very wide one when it opens it, and no fill."""
+    """Whether it was drawn without a line. The program gives a box a very wide one when it opens it, and no fill."""
     return look.width == tables.NO_LINE
 
 
@@ -162,7 +162,7 @@ class Maker:
 
     def pen(self, look, record):
         if _is_spoilt(look):
-            return Pen(tables.WIDEST, inside=record.kind == raw.POLYLINE)
+            return Pen(tables.WIDEST, inside=True) if record.kind == raw.POLYLINE else None
         styles, names = (tables.OLD_STYLES, tables.OLD_STYLE_NAMES) if self.old else (tables.STYLES, tables.STYLE_NAMES)
         pattern = styles[look.style] if look.style < len(styles) else ()
         dashes = tuple(length * look.spacing for length in pattern) if look.spacing > 0 else ()
