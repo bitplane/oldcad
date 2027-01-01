@@ -17,7 +17,6 @@ from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_PANELS = 20000
 EXTENSIONS = {SAIL: "sail3d", RIG: "sailrig"}
-_FONT = lettering.KNOWN[mcad.FONT]
 LIMITS = Limits(
     program=PROGRAM,
     unit="mm",
@@ -121,25 +120,14 @@ def _lines(item, new):
             new.note("solid-changed: A solid became the lines along its edges")
             found += geometry.join_lines(shape.edges)
         elif isinstance(shape, Text):
-            found += _letters(shape, new)
+            letters = lettering.drawn(shape, mcad.FONT, new.note)
+            found += letters.lines if letters else []
         elif isinstance(shape, Lines):
             found += shape.lines
         else:
             found.append([*shape.points, shape.points[0]] if shape.closed else shape.points)
     found = [[(*point, 0)[:3] for point in points] for points in found]
     return found + [line for child in item.children for line in _lines(child, new)]
-
-
-def _letters(shape, new):
-    """The lines of a text, as the program has no letters."""
-    plain = "".join(lettering.nearest(letter, _FONT.letters) for letter in shape.text)
-    if not plain.strip() or not shape.height:
-        return []
-    if plain != shape.text:
-        new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
-    new.note("text-changed: A text became the lines of its letters")
-    width = shape.width or shape.height * _FONT.width / _FONT.height
-    return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width)).lines
 
 
 def _along(points):

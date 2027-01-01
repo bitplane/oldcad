@@ -39,6 +39,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [Home Plan Pro 5](home-plan-pro.md) | `homeplan` | `.pln`, `.clp` | yes | `.pln` |
 | [JustCad 4.00](justcad.md) | `justcad` | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd` |
 | [Malz++Kassner CAD 4.5](malz-kassner-cad-45.md) | `malzkassner` | `.t4g`, `.t4l` | yes | `.t4g` |
+| [Metasequoia LE 2.1](metasequoia-le.md) | `metasequoia` | `.mqo`, `.mqm` | yes | `.mqo` |
 | [MTcad 2.22](mtcad.md) | `mtcad` | `.dra`, `.par` | yes | `.dra` |
 | [QuikGrid 3.1 and 5.4, for contour maps](quikgrid.md) | `quikgrid` | `.qg`, `.grd` | yes | `.qg` |
 | [Sailcut CAD 1.2, for sails](sailcut-cad.md) | `sailcut` | `.saildef`, `.sail3d`, `.sailrig`, `.txt`, `.sp4` | yes | `.sail3d`, `.sailrig` |
@@ -72,6 +73,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing. Writes `.pln`, and changes to a `.clp`.
 - **JustCad 4.00.** Writes `.jcd`, and changes to the others.
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`.
+- **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Textures are only names. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with what's linked to it if that's in the same folder, but linked pictures are only frames. Writes `.dra`, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with, but not the numbers on them. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.

@@ -65,3 +65,14 @@ texture showing; DXF gives it inside out. The other types can't be opened by LE,
 - `lib.mqm`: Material panel > Misc > Save to file, one red material mat1 (from mat_red). Load from file brought it back into a new document; no picture.
 
 - `owl.mqo` (picture `owl.png`, taken after a restart and File > Open): the owl from the film, a wooden barn owl to scare pigeons. Two objects. `obj1`: half a body (box 100 x 300 x 140 cut in four rows, inner faces on X=0 removed), mirrored Separated on X, patch Spline Type2, segment 8. `obj2`: eyes and pupils (scaled spheres), beak (sphere on X=0) and one foot (box), mirrored on X. Five materials: brown, cream, yellow, near-black, orange. Saved as MQO only.
+
+## Written by oldcad
+
+- `written/flat.mqo` is a sheet with a box, a circle, two areas and a text.
+- `written/lawn.mqo` is `owl.mqo` with a green square and a line.
+- `written/moved.mqo` is `box_spline2.mqo` in another place with another name.
+- `written/cages.mqo` has curved patches where three to six faces meet, lathes round each axis, and joined mirrors with
+  and without a limit. `cages.dxf` is what Metasequoia exported from it, with a layer for each object.
+
+Metasequoia LE opened all four. The `-kept` copies are what it saved again with **File > SaveAs**, which are the same
+but for `ortho`, as it was in perspective.

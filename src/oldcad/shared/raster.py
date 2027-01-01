@@ -108,9 +108,11 @@ def draw(drawing, size=None, dpi=None):
     """A picture of a drawing, which fits in a size in pixels if it's given one, and notes on what it lacks."""
     view = frame(drawing)
     lengths = view.millimetres
+    fits = size and not dpi
     dpi = dpi or (min(pixels * 25.4 / length for pixels, length in zip(size, lengths, strict=True)) if size else None)
     dpi = dpi or usual_dpi(lengths)
-    size = size_at(lengths, (dpi, dpi))
+    found = size_at(lengths, (dpi, dpi))
+    size = tuple(map(min, found, size)) if fits else found  # as rounding up can make it one more than that
     Image._decompression_bomb_check(size)
     return render(drawing, size, (dpi / 25.4,) * 2, 25.4 / usual_dpi(lengths), view), missing_parts(drawing, view)
 

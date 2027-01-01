@@ -49,6 +49,7 @@ FORMATS = {
         Format("cadprofessional", "CAD project 1.3", "CAD project drawing", (".cad",)),
         Format("stcad", "ST CAD 1.2 (Kidron)", "ST CAD drawing by Yaron Kidron's program", (".cad",)),
         Format("anim8or", "Anim8or 0.9", "Anim8or 0.9 model", (".an8",)),
+        Format("metasequoia", "Metasequoia LE 2.1", "Metasequoia model or materials", (".mqo", ".mqm")),
         Format("thinking2d", "Thinking2D 3.0", "Thinking2D 3.0 drawing", (".2d",)),
         Format("northcad", "NorthCAD-3D", "NorthCAD-3D drawing", (".n3d",)),
         Format("mcad", "mCAD 1.2.5", "mCAD 1.2.5 drawing", (".cad",)),

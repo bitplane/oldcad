@@ -92,6 +92,22 @@ def lines(text: Text):
     return Lines(found, pen, layer=text.layer)
 
 
+def drawn(shape: Text, font, note):
+    """A text as the lines of one of the fonts here, for a program without letters, or None if nobody would see it.
+
+    `note` is called with what changed.
+    """
+    known = KNOWN[font]
+    plain = "".join(nearest(letter, known.letters) for letter in shape.text)
+    if not plain.strip() or not shape.height:
+        return None
+    if plain != shape.text:
+        note("text-changed: Some of the letters became the nearest ones that there are lines for")
+    note("text-changed: A text became the lines of its letters")
+    width = shape.width or shape.height * known.width / known.height
+    return lines(replace(shape, text=plain, font=font, width=width))
+
+
 def strokes(code):
     """The lines in a letter, from their points. For an X they're "0,0 4,8/0,8 4,0"."""
     return [[tuple(map(float, point.split(","))) for point in line.split()] for line in code.split("/") if line]

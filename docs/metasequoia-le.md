@@ -537,6 +537,17 @@ and ticking "Flip Right and Left" at import did not cure it. DXF has no face
 direction; after import use Object > Align faces or turn the faces
 over.
 
+Seen in exports made with the default settings:
+
+- **SUF writes whole numbers only.** A corner at 100.78 becomes 101 and 0.34
+  becomes 0. For fine detail set Multiply in the export dialog, or use another
+  format.
+- Hidden objects are exported like the others.
+- Lines (two-point faces) are left out of SUF, DXF, X and POV files. RDS keeps
+  them.
+- Mirroring, Lathe and Patch are written as the finished surface, not as the
+  setting.
+
 The COB export writes the texture folder's full path into the file:
 check it in the dialog if that matters.
 
