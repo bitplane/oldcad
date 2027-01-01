@@ -8,8 +8,8 @@ import pytest
 
 import oldcad
 from oldcad.formats import turbocad
+from oldcad.formats.turbocad import dimensions, tables
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad import tables
 from oldcad.formats.turbocad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import (
@@ -18,6 +18,7 @@ from oldcad.model.shapes import (
     Bezier,
     BSpline,
     Colour,
+    Dimension,
     Ellipse,
     Fill,
     Hatch,
@@ -29,6 +30,8 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import raster
+from tests.dimension_sheet import SHEET, sheet
+from tests.dimension_sheet import found as measured
 from tests.pictures import wrong_pixels
 
 TESTS = Path(__file__).parents[1] / "data"
@@ -74,6 +77,8 @@ def test_an_unchanged_file_is_the_same(path):
 # The views on a sheet are left out as well, as what's in them gets the size that it has on paper.
 OTHER = {"brushes", "fills", "brushset", "staralternate", "starwinding", "points", "tree-bench", "workshop"}
 OTHER |= {"textmodes", "textmodes2", "textmodes3", "viewport1", "viewport2"}
+# The numbers of these dimensions were made wider than the program makes them when it opens the file again.
+OTHER |= {"dimh", "dimhe", "dimp", "dimv", "dim-more"}
 PLAIN = [path for path in FILES if path.stem not in OTHER and "hatch-" not in path.stem and "boxh" not in path.stem]
 
 
@@ -245,3 +250,57 @@ def test_a_big_drawing_takes_no_more_than_it_should():
 def test_an_empty_drawing():
     document, notes = written(made())
     assert not notes and not items(document) and document.layout == raw.KNOWN and document.whole
+
+
+def again(drawing):
+    data, notes = turbocad.write(drawing)
+    return oldcad.FORMATS["turbocad"].read(data), [note.text for note in notes]
+
+
+def settings(drawing):
+    return [shape.style for item in drawing.everything() for shape in item.shapes if isinstance(shape, Dimension)]
+
+
+def test_dimensions_of_another_program_stay_dimensions():
+    after, notes = again(sheet())
+    assert not any("dimension" in note for note in notes)
+    numbers = "100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"
+    assert [said for _, said in measured(after)] == list(numbers)
+    assert [size for size, _ in measured(after)] == [size for size, _ in measured(sheet())]
+
+
+@pytest.mark.parametrize("name", SHEET)
+def test_a_dimension_without_a_picture(name):
+    after, _ = again(sheet(name, drawn=False))
+    assert [size for size, _ in measured(after)] == [size for size, _ in measured(sheet(name))]
+
+
+def test_the_line_after_a_dimension_is_only_a_line():
+    """The program gives an object the tool of the one before, unless it has its own."""
+    document, _ = written(sheet("level", "radius"))
+    tools = [item.get(raw.TOOL) for item in items(document)]
+    assert len(tools) == 4 and [bool(tool) for tool in tools] == [False, True, False, True]
+    assert tools[2] == b""
+
+
+def test_a_whole_number_has_no_point_after_it():
+    """The program writes 100. if it's told to leave the zeros out and there are none."""
+    [style] = settings(again(sheet("level"))[0])
+    assert style[dimensions.ZEROS] == 0
+    assert turbocad.write(sheet("level"))[0].count(b"$LUPREC") == 1
+
+
+def test_a_dimension_keeps_its_number_at_another_scale():
+    drawing = sheet("level")
+    for layer in drawing.layers.values():
+        layer.scale = 10
+    after, _ = again(drawing)
+    assert [said for _, said in measured(after)] == ["100"]
+
+
+def test_a_dimension_whose_lines_were_taken_away_is_lines():
+    drawing = sheet("level")
+    item = drawing.objects[1]
+    item.drawn = [shape for shape in item.drawn if isinstance(shape, Text)]
+    after, notes = again(drawing)
+    assert not measured(after) and any("dimension" in note for note in notes)

@@ -5,8 +5,8 @@ import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.turbocad import dimensions, tables
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad import tables
 from oldcad.model import drawing
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
@@ -312,7 +312,7 @@ class _Converter:
 
     def is_group(self, item, children):
         plain = any(child.kind not in (raw.TOOL_DATA, raw.EXTENDED) for child in children)
-        return plain and item.get(raw.TOOL) is None and len(item.points) < 2
+        return plain and not item.get(raw.TOOL) and len(item.points) < 2
 
     def path_object(self, item, new):
         tool = item.get(raw.TOOL)
@@ -327,6 +327,10 @@ class _Converter:
             pen = self.pen(item) or Pen()
             new.shapes = [Dimension(new.word, points, text=text, pen=pen, style=values, roles=roles)]
             new.drawn = self.finished(finished)
+            if not finished and roles:
+                font = item.get(raw.FONT, b"Times New Roman")
+                font = words(font) if isinstance(font, bytes) else "Arial"
+                new.drawn, new.worked_out = dimensions.picture(new.shapes[0], values, pen, font), True
             return
         if tool == tables.CURVE:
             new.word = "curve"

@@ -33,7 +33,17 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves, geometry, parts
-from oldcad.shared.dimensions import ALIGNED, ANGULAR, DIAMETER, RADIUS, ROTATED, THREE_POINT, measure_of, written
+from oldcad.shared.dimensions import (
+    ALIGNED,
+    ANGULAR,
+    DIAMETER,
+    RADIUS,
+    ROTATED,
+    THREE_POINT,
+    measure_of,
+    remade,
+    written,
+)
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
@@ -145,11 +155,7 @@ def write(original):
         # What's new would be wrong in an older file, and in one whose places all mean something else.
         source = before = None
     same = _unchanged(before, original) if before else set()
-    plain = replace(
-        original,
-        objects=[_with_dimensions(item, same) for item in original.objects],
-        symbols=[_with_dimensions(item, same) for item in original.symbols],
-    )
+    plain = remade(original, same, _with_dimension)
     real = at_real_size(plain)
     # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
     on_sheet = bool(original.sheet and original.views) and real is plain
@@ -182,15 +188,10 @@ def _unchanged(before, original):
     }
 
 
-def _with_dimensions(item, same):
-    """An object whose dimensions are ones that this program has, if they can be, whatever it came from."""
-    if item.id in same:
-        return item
-    children = [_with_dimensions(child, same) for child in item.children]
-    alone = len(item.shapes) == 1 and isinstance(item.shapes[0], Dimension) and item.drawn != []
-    if alone and (found := _as_ours(item.shapes[0], item.drawn or ())):
-        return replace(item, shapes=[found], drawn=None, children=children)
-    return replace(item, children=children) if children else item
+def _with_dimension(item):
+    """A dimension of this program's for one from another, if it'd look about the same."""
+    found = _as_ours(item.shapes[0], item.drawn or ())
+    return found and replace(item, shapes=[found], drawn=None)
 
 
 def _as_ours(shape, drawn):
@@ -203,22 +204,18 @@ def _as_ours(shape, drawn):
     found = _Drawn(drawn, texts[0]) if drawn else None
     pen = replace(shape.pen, dashes=(), dots=())
     if kind == dimensions.ANGLE:
-        centre, start, end = measure.arc
-        on = points[10] if measure.type == THREE_POINT else points.get(16, points[14])
-        radius = math.dist(centre, on)
-        sides = [(centre[0] + radius * math.cos(turn), centre[1] + radius * math.sin(turn)) for turn in (start, end)]
+        centre, *_ = measure.arc
+        on, sides = measure.on, measure.tips
         roles, middle = ("corner", "start", "end", "line"), on
         if found and not found.round(centre, on, sides):
             return None
         places = [centre, *(found.starts if found else sides), on]
     elif kind == dimensions.DISTANCE:
-        a, b, on = (points[code] for code in (13, 14, 10))
+        a, b = points[13], points[14]
         way = math.atan2(b[1] - a[1], b[0] - a[0])
         if measure.type == ROTATED and abs(math.sin(way - measure.angle)) > 1e-6:
             return None  # as the program's always go along what they measure
-        up = -math.sin(way), math.cos(way)
-        high = _dot(up, _from(a, on))
-        ends = [(x + high * up[0], y + high * up[1]) for x, y in (a, b)]
+        ends = measure.tips
         places, roles = [a, b, ends[0]], ("first", "second", "line")
         middle = _middle(*ends)
         if found and not found.straight(ends, (a, b)):

@@ -1,10 +1,13 @@
 """How DesignCAD writes and draws a dimension, from the points that it keeps of it."""
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from oldcad.formats.designcad import tables
+from oldcad.model.shapes import Text
+from oldcad.shared import dimensions
+from oldcad.shared.dimensions import ALIGNED, DIAMETER, ORDINATE, RADIUS, ROTATED
 
 LINEAR, ANGLE, ACROSS, ALONG_ARC, FROM_CENTRE, FROM_ORIGIN, CHAMFER, COORDINATE = 75, 74, 76, 77, 78, 79, 80, 81
 KINDS = {
@@ -241,3 +244,150 @@ def _arc_heads(found, size):
     for angle, turn in ((start, -1), (end, 1)):
         tip = centre[0] + radius * math.cos(angle), centre[1] + radius * math.sin(angle)
         found.heads.append((tip, angle + turn * (math.pi / 2 - lean)))
+
+
+# Another program's dimensions, as ones of its own.
+
+OURS = {"arrow": 4, "open": tables.ARROW, "slash": tables.SLASH, "dot": tables.DOT, "circle": 7, "": tables.NO_HEAD}
+USUAL = {ANGLE: "(((+000050", LINEAR: "(((((((((,000050", ACROSS: "(((+000050"}  # what's after the first two codes
+MOST_DECIMALS = 8
+
+
+@dataclass
+class Made:
+    """What goes with a dimension that has the points that DesignCAD needs."""
+
+    kind: int
+    style: Style
+    head: float  # how long the arrowheads are, in heights of its letters
+
+    @property
+    def text(self):
+        """Its settings, as the file has them."""
+        style = self.style
+        found = "".join(chr(code + ord("(")) for code in (style.decimals, style.head, style.form))
+        found += USUAL[self.kind][1:]
+        found += "".join(f"{code}{part}" for code, part in (("\x01", style.before), ("\x02", style.after)) if part)
+        return f"{found}\x05C\x07100"
+
+
+def as_ours(item, usual):
+    """An object whose dimension is one of DesignCAD's, or None if it can't be, or would look quite different.
+
+    `usual` is how tall letters are if there's no picture to say.
+    """
+    shape = item.shapes[0]
+    measure = dimensions.measure_of(shape)
+    if not measure or measure.type == ORDINATE:
+        return None
+    drawn = item.drawn or dimensions.picture(measure, shape.text, usual, shape.pen)
+    tips = measure.tips
+    text = next((part for part in drawn if isinstance(part, Text) and not part.along and part.height > 0), None)
+    ends = tips[1:] if measure.type == RADIUS else tips
+    if not text or not dimensions.reaches(drawn, ends, text.height / 5):
+        return None
+    heads = [dimensions.head_at(drawn, tip, measure, text.height / 5) for tip in ends]
+    said = (shape.text or dimensions.wording(drawn)).replace("<>", dimensions.written(measure))
+    kind = {ROTATED: LINEAR, ALIGNED: LINEAR, RADIUS: ACROSS, DIAMETER: ACROSS}.get(measure.type, ANGLE)
+    value = math.degrees(measure.value) if kind == ANGLE else measure.value
+    style = _style(said, value, "°" if kind == ANGLE else "")
+    if not style or len({name for name, _ in heads}) > 1:
+        return None
+    style.head = OURS[heads[0][0]]
+    head = max(long for _, long in heads)
+    points = _points(kind, measure, drawn, text, head)
+    if not points or not math.isclose(picture(kind, points, 0).value, value, rel_tol=1e-6):
+        return None
+    made = Made(kind, style, head / text.height or 1)
+    # Nothing here needs a radius, so that's how tall the letters are.
+    shape = replace(shape, points=points, radius=text.height, roles=(), text=said, style=made)
+    return replace(item, shapes=[shape])
+
+
+def _style(said, value, sign):
+    """The settings that write a number the same way, with whatever is around it. None if it isn't in there."""
+    best = None
+    for form in (DECIMAL, FRACTION, FEET, FEET_AND_FRACTION):
+        for decimals in range(MOST_DECIMALS + 1):
+            style = Style(decimals, form=form)
+            number = style.write(value)
+            before, found, after = said.partition(number)
+            odd = before[-1:].isdigit() or before[-1:] in tuple(".,/-") or after[:1].isdigit()
+            if found and not odd and not (after[:1] in tuple(".,/") and after[1:2].isdigit()):
+                style.before, style.after = before, after.removeprefix(sign)
+                if not best or len(number) > best[0]:
+                    best = len(number), style
+    return best and best[1]
+
+
+def _points(kind, measure, drawn, text, head):
+    """Where the lines, arrows and text are, in the order that the program has them."""
+    a, b = measure.tips
+    middle, half = dimensions.middle_of(text), text.height / 2
+    up = -math.sin(text.angle), math.cos(text.angle)
+    low = half + 2 * half * RAISED
+    places = [tuple(m + u * far for m, u in zip(middle, up, strict=True)) for far in (-low, 2 * half - low)]
+    if kind == ANGLE:
+        centre, start, end = measure.arc
+        between = (_turn(centre, middle) - start) % math.tau
+        if between > end - start:
+            return None  # the program would take it for the other side of the angle
+        sides = [_side(drawn, centre, tip, half) or (tip, tip) for tip in (a, b)]
+        return [centre, a, b, *sides[0], *sides[1], *places]
+    first, second = _round_text(a, b, middle, text, half)
+    if kind == LINEAR:
+        ends = [measure.points[code][:2] for code in (13, 14)]
+        if 2 * head > (long := math.dist(a, b)) > 0:
+            # There's no room for both arrows, so they're outside.
+            first, second = (
+                tuple(p + (q - p) * far / long for p, q in zip(a, b, strict=True))
+                for far in (-2 * head, long + 2 * head)
+            )
+        sides = [_side(drawn, point, tip, half) or (tip, tip) for point, tip in zip(ends, (a, b), strict=True)]
+        return [*ends, *sides[0], *sides[1], first, a, second, b, *places]
+    out = b
+    if math.dist(a, middle) > math.dist(a, b) < math.dist(b, middle) + math.dist(a, b):
+        out = _edge(b, middle, text, half)
+    if measure.type == RADIUS:
+        return [a, a, second if first != second else a, b, a, b, a, a, b, out, *places]
+    return [first, a, second, b, a, b, a, a, b, out, *places]
+
+
+def _turn(centre, point):
+    return math.atan2(point[1] - centre[1], point[0] - centre[0])
+
+
+def _side(drawn, point, tip, half):
+    """The line from what's measured to one end of a dimension."""
+    found, long = dimensions.extension(drawn, point, tip, half * 0.4), math.dist(point, tip)
+    if not found or not long:
+        return None
+    return [
+        tuple(p + (q - p) * far / long for p, q in zip(point, tip, strict=True)) for far in (found[0], long + found[1])
+    ]
+
+
+def _extent(text, way, half):
+    """How far a text goes from its middle, in some direction. It's in the program's font, which can be wider."""
+    long = max(text.length or 0, tables.length_of(text.text) * text.height * SPREAD)
+    lean, wide = way - text.angle, (long + half) / 2
+    along, across = abs(math.cos(lean)), abs(math.sin(lean))
+    return min(wide / along if along > 1e-9 else math.inf, 1.5 * half / across if across > 1e-9 else math.inf)
+
+
+def _round_text(a, b, middle, text, half):
+    """Where the line between two points stops for the text and goes on, or its middle twice if they aren't near."""
+    long, way = math.dist(a, b), _turn(a, b)
+    cos, sin = math.cos(way), math.sin(way)
+    along = (middle[0] - a[0]) * cos + (middle[1] - a[1]) * sin
+    off = abs((middle[1] - a[1]) * cos - (middle[0] - a[0]) * sin)
+    free = _extent(text, way, half)
+    gap = (along - free, along + free) if off < half and free < along < long - free else (long / 2, long / 2)
+    return [(a[0] + far * cos, a[1] + far * sin) for far in gap]
+
+
+def _edge(start, middle, text, half):
+    """Where a line to the middle of a text gets to it."""
+    long, way = math.dist(start, middle), _turn(start, middle)
+    far = max(0, long - _extent(text, way, half))
+    return start[0] + far * math.cos(way), start[1] + far * math.sin(way)

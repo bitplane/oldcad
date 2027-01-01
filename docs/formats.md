@@ -67,7 +67,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it with areas as lines side by side.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl`.
 - **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
-- **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file.
+- **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it with texts as lines.
 - **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50.
 - **Easymodel 2.1.** Reads it with plain colours in place of the pictures on its faces, which aren't in the file. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
@@ -87,7 +87,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
-- **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save.
+- **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
 - **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04.
 - **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones.
 - **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, and the pieces in an `.xtp` library, which are put one above the other. Writes plans with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the plan, and there are no new ones.
