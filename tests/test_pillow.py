@@ -63,6 +63,7 @@ SAMPLES = {
     "autosketch2": "autosketch-acorn",
     "caddraw": "cad-draw",
     "cadintosh": "cadintosh-classic",
+    "cadprofessional": "cad-professional-atari",
     "cadvantage": "cad-vantage",
     "clariscad": "claris-cad",
     "deltacad": "deltacad",
@@ -72,8 +73,10 @@ SAMPLES = {
     "dxf": "qcad-1",
     "fastcad": "fastcad-32",
     "easycad": "easycad",
+    "easymodel": "easymodel",
     "felixcad": "felixcad",
     "firstcadd": "first-cadd-atari",
+    "floorplanplus": "floorplan-plus",
     "gem": "easy-draw-atari",
     "homeplan": "home-plan-pro",
     "justcad": "justcad",
@@ -106,6 +109,7 @@ SAMPLES = {
     "turbodraw": "turbodraw",
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
+    "winrail": "winrail",
     "xcad": "xcad",
 }
 
