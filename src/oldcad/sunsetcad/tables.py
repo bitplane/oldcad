@@ -21,6 +21,10 @@ AVERAGES = {
     "arial": (0.441, 0.479),
     "times new roman": (0.401, 0.427),
     "courier new": (0.6, 0.6),
+    # These three are lines, and the program measured them in Windows 3.1.
+    "modern": (0.55, 0.55),
+    "roman": (0.57, 0.57),
+    "script": (0.53, 0.53),
     "liberation sans": (0.58, 0.609),
     "liberation serif": (0.549, 0.576),
     "liberation mono": (0.6, 0.6),

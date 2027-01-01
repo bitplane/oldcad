@@ -87,8 +87,7 @@ class _Converter:
     def objects(self):
         groups = {}
         for block in self.document.blocks:
-            after = [*block.items[1:], None]
-            for record, following in zip(block.items, after, strict=True):
+            for record, following in pairwise([*block.items, None]):
                 if record.kind == raw.WORDS:
                     continue  # which is shown by the text before it, and not at all if that has gone
                 if record.kind not in KINDS or record.layer >= raw.LAYERS:

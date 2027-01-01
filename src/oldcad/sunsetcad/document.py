@@ -324,4 +324,8 @@ def accepts(data):
         return False
     last, *entries = struct.unpack_from(f"<{1 + BLOCKS * 6}H", data, HEADER.size)
     # An empty file, or one of zeros, could be anything.
-    return last < BLOCKS and all(count <= ROOM for count in entries[3::6]) and any(map(bytes.strip, header.names))
+    return (
+        last < BLOCKS
+        and all(count <= ROOM for count in entries[3::6])
+        and any(name.strip(b" \0") for name in header.names)
+    )
