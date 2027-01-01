@@ -266,8 +266,18 @@ def test_texts_and_dimensions():
     found, notes = again(made(Text((1, 2), "Turned", "", 0.3, 0.2, angle=1), line))
     assert "A text was made level" in notes
     assert every(found, "text")[0].shapes[0].text == "Turned"
+    found, _ = again(made(replace(line, pen=Pen(width=0.1, on_paper=False))))
     dimension = every(found, "dimension")[0]
     assert "5.00" in [shape.text for shape in dimension.picture if isinstance(shape, Text)]
+
+
+def test_what_is_too_small_for_the_program():
+    """The smallest text and the marks of a dimension would hide everything else in a drawing of 20 cm."""
+    line = Dimension("linear", [(0, 0), (0.1, 0), (0.05, -0.02)], roles=("first", "second", "line"))
+    found, notes = again(made(Text((0, 0), "TINY", "", 0.005, 0.004), line))
+    assert "A text became the lines of its letters" in notes
+    assert {item.word for item in every(found)} <= {"building", "storey", "line", "area"}
+    assert all(size < 20 for size in found.extent()[1][:2])
 
 
 def test_what_is_far_away_comes_to_the_page():

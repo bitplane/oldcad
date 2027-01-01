@@ -19,10 +19,11 @@ from oldcad.formats.arcon.planes import is_inside
 from oldcad.formats.arcon.sections import Sections
 from oldcad.model.buildings import Roof, Room, Storey, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Area, Dimension, Fill, Line, Place, Text
+from oldcad.model.shapes import Area, Dimension, Fill, Line, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import dimensions, facing
+from oldcad.shared import dimensions, facing, lettering
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
+from oldcad.shared.fonts import mcad
 from oldcad.shared.geometry import join_holes
 from oldcad.shared.prisms import prisms
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -33,6 +34,8 @@ PAGE = 27, 18  # metres of a new project's page, whose middle is at 0, 0
 USUAL_HEIGHT = 2.8
 NEXT = 0.6  # of a storey's height that walls have to start above it to be on the next one
 FIGURES = 8  # points
+LEAST = 0.75  # the smallest that a text can be and still be one, as the program has whole ones
+SHORTEST = 0.5  # metres of a dimension, as the program's marks at its ends always have the same size
 NAMES = 12  # the same for the names of rooms
 SAME = 0.006  # metres between two sizes that are the same
 ABOUT = 0.05  # metres between the height of a wall and its storey, as floors are lower than where people walk
@@ -71,6 +74,7 @@ LIMITS = Limits(
     unit="m",
     shapes=(Area, Line, Text, Mesh),
     fills=(Fill(),),
+    paper=(255, 255, 255),
     layers=0x10000,
     hides_layers=False,
     turned_text=False,
@@ -742,7 +746,7 @@ class _Writer:
         if (
             not measure
             or measure.type not in (dimensions.ROTATED, dimensions.ALIGNED)
-            or measure.value * self.size < 0.01
+            or measure.value * self.size < SHORTEST
         ):
             return None
         texts = [drawn for drawn in item.drawn or () if isinstance(drawn, Text)]
@@ -752,12 +756,18 @@ class _Writer:
         if said and not numbers and "<>" not in said:
             return None
         height = max((text.height for text in texts if not text.on_paper), default=0)
+        if 0 < height * self.size < LEAST * CAPITAL * POINT:
+            return None
         line = dimensions.line_of(measure)
         points = [point[:2] for point in measure.points.values()][:2]
         if measure.type == dimensions.ROTATED:
             points = [point[:2] for point in line]
         style = _style(shape) | {OURS: (points, [point[:2] for point in line], height)}
-        return replace(item, shapes=[replace(shape, style=style)], drawn=None)
+        return replace(
+            item,
+            shapes=[replace(shape, style=style, pen=Pen())],
+            drawn=None,
+        )
 
     def says(self, number, value, texts):
         """Whether the words of a dimension are its length, in some unit."""
@@ -852,6 +862,12 @@ class _Writer:
         return whole
 
     def text(self, floor, new, item, shape):
+        if shape.height < LEAST * CAPITAL * POINT:
+            self.look(new, shape.pen, item.layer)
+            drawn = lettering.drawn(shape, mcad.FONT, self.notes.note)
+            for points in drawn.lines if drawn else ():
+                self.line(floor, points)
+            return
         self.look(new, shape.pen, item.layer)
         size = self.points(shape.height)
         high = size * POINT

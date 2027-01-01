@@ -139,6 +139,8 @@ def shown(text, unit):
     if not found:
         return []
     size, off = number(found[0][1])
+    if re.search(r"\.\d\d 5$", text):
+        size, off = size + 0.005, 0.0025  # ArCon has a small 5 after the centimetres for half of one
     name = found[0][2].lower()
     one = UNITS.get(unit, 0)
     if not one:
