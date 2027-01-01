@@ -1,0 +1,13 @@
+@3(EDGEDEL
+
+ 0 face
+  
+
+ 3 aretes
+ab  bc  da  
+
+ 4 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 1 , 1 , 0 )                         d( 0 , 1 , 0 )
+
+

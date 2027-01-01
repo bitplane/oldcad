@@ -8,7 +8,7 @@ from oldcad import curves, geometry
 from oldcad.drawing import Attribute, Drawing, Layer, Object
 from oldcad.dxf import dimensions, hatches, qcad, tables
 from oldcad.dxf import text as lettering
-from oldcad.dxf.document import real
+from oldcad.dxf.document import real, whole
 from oldcad.shapes import (
     BY_LAYER,
     BY_SYMBOL,
@@ -502,15 +502,30 @@ class _Converter:
             align,
             mirrored=mirrored,
             underlined=underlined,
+            bold=bool(self.family(style)),
             pen=replace(pen, dashes=(), weight=1),
             length=length,
         )
         return qcad.styled(found, entity.text(7)) if self.document.from_qcad else found
 
     @staticmethod
-    def font(style):
+    def family(style):
+        """The name of the Windows font that AutoCAD adds to a style, if it's a bold one, or else nothing."""
+        app, family = "", ""
+        for code, value in style.tags if style else ():
+            if code == 1001:
+                app = str(value).upper()
+            elif code == 1000 and app == tables.AUTOCAD:
+                family = str(value)
+            elif code == 1071 and app == tables.AUTOCAD and whole(value) & tables.BOLD:
+                return family or tables.BOLD_FONT
+        return ""
+
+    def font(self, style):
         if not style:
             return ""
+        if family := self.family(style):
+            return family
         name = style.text(3).replace("\\", "/").rpartition("/")[2]
         name = name.rpartition(".")[0] or name
         if name.lower() not in ("", "txt"):
@@ -559,6 +574,7 @@ class _Converter:
                 align=("left", "centre", "right")[place % 3],
                 line_spacing=step,
                 underlined=found.underlined,
+                bold=found.bold if found.font else bool(self.family(style)),
                 pen=replace(pen, dashes=(), weight=1),
                 length=length,
             )

@@ -84,6 +84,10 @@ def test_counts(name, faces, objects):
     assert (len(triangles(drawing)), len(drawing.objects)) == (faces, objects)
 
 
+def test_its_models_stand_up():
+    assert oldcad.read(DATA / "stacker.emd").up == "y"
+
+
 def test_places():
     box, other, triangle = oldcad.read(FINE / "OBJ3.emd").objects
     assert extent(box) == [(320, 400), (-360, -300), (near(330), near(370))]

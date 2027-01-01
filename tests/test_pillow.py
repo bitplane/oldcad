@@ -59,6 +59,8 @@ def test_unusual_sheets_open_at_a_sensible_size(size, units, pixels):
 
 SAMPLES = {
     "allycad": "allycad",
+    "arcon": "arcon",
+    "arcade": "arcade-atari",
     "autosketch": "autosketch",
     "autosketch2": "autosketch-acorn",
     "caddraw": "cad-draw",
@@ -87,6 +89,7 @@ SAMPLES = {
     "keycad": "keycad",
     "magnificad": "magnificad",
     "malzkassner": "malz-kassner-cad-45",
+    "mastercad": "master-cad",
     "mcad": "mcad-amiga",
     "microcad": "micro-cad",
     "microcadam": "micro-cadam",
@@ -102,7 +105,9 @@ SAMPLES = {
     "risccad": "risccad-8",
     "stcad": "st-cad-kidron",
     "studentcad": "student-cad2",
+    "sunsetcad": "sunsetcad",
     "supercad": "supercad",
+    "tcady": "t-cad-y-atari",
     "technobox": "technobox-cad4-win",
     "thinking2d": "thinking2d",
     "tigercad": "tigercad",
@@ -112,6 +117,7 @@ SAMPLES = {
     "visualcadd": "visual-cadd",
     "winrail": "winrail",
     "xcad": "xcad",
+    "zpcad": "zpcad-atari",
 }
 
 

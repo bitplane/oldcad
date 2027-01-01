@@ -102,6 +102,7 @@ LIMITS = Limits(
     turned_text=False,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     wide_lines=True,
     ends=True,
     several=True,
@@ -630,7 +631,7 @@ class _Builder:
         name, _, looks = shape.font.partition(",")
         font = next((number for number, known in tables.FONTS.items() if known == name and number > 1), tables.SWISS)
         look = sum(bit for bit, word in tables.NAMED.items() if word in looks.split())
-        look |= tables.BOLD * (shape.pen.weight > 1)
+        look |= tables.BOLD * shape.bold
         return font, look | tables.ITALIC * (shape.slant > 0) | tables.UNDERLINED * shape.underlined
 
     def size(self, shape, text, font):

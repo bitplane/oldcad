@@ -1,0 +1,13 @@
+@3(OPHALFX
+
+ 4 faces
+acb  abd  adc  bcd  
+
+ 6 aretes
+ac  cb  ba  bd  da  dc  
+
+ 4 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 0 , 3 , 0 )                         d( 0 , 0 , 4 )
+
+

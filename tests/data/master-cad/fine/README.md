@@ -48,7 +48,7 @@ differ in one thing. The bigger first set is in the folder above (`../`).
 | PGONVFL.OBJ | PGON flipped by Process > V-Flip about y=0 | PGON: mirrored | PGONVFL | yes |
 | PGONPROP.OBJ | PGON after Process > Proportion about (0,0), from (2,2) to (4,2): twice as wide, same height | PGON: scaled unevenly | PGONPROP | yes |
 | RECT.OBJ, .PRF, .PI3 | Rectangle (0,0)-(4,3): 4 walls | base rectangle | RECT shaded | yes |
-| RECTZ50.OBJ | RECT's size drawn with the screen at Zm: 50; same bytes as RECT | RECT: zoom is not stored | RECTZ50 | yes |
+| RECTZ50.OBJ, .PRF | RECT's size drawn with the screen at Zm: 50; same bytes as RECT. The print file is at 1:50, with a page half as big | RECT: zoom is not stored | RECTZ50 | yes |
 | CIRCLE.OBJ, .PRF, .PI3 | Regular Polygon, centre (0,0) radius 3, step 18: 18 walls | base circle | CIRCLE | yes |
 | CIRCTRI.OBJ | the same with Spin Step dialog TRIANGLE: 3 walls | CIRCLE: step | CIRCTRI | yes |
 | CIRCHEX.OBJ | the same with HEXAGON: 6 walls | CIRCLE: step | CIRCHEX | yes |

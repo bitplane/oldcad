@@ -9,11 +9,11 @@ import math
 from dataclasses import replace
 
 from oldcad import curves, drawing, geometry, parts
-from oldcad.extent import around, points_of
+from oldcad.extent import points_of
 from oldcad.gem.ends import ARROW, ROUND, arrow_size
 from oldcad.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.gem.tables import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, WHITE, encode
-from oldcad.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Pen, Place, Reference, Text
+from oldcad.shapes import Arc, Area, Ellipse, Line, Outline, Pen, Place, Reference, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
@@ -26,6 +26,7 @@ from oldcad.supercad.convert import (
     reach_of,
 )
 from oldcad.supercad.document import Document, Layer, Library, Record, Symbol
+from oldcad.supercad.paper import Paper
 from oldcad.supercad.screen import Screen, TooMuch
 from oldcad.supercad.tables import DOT, UNIT
 
@@ -39,10 +40,6 @@ MOST_FLOODS = 40  # in one area
 FEW_FLOODS = 8  # any more in a black area are lines instead
 FURTHEST = 8000  # units from the corner of the sheet. Anything that goes further is cut off
 LARGEST = 4000  # units, for a radius
-MARGIN = 0.95  # how much of the sheet a drawing takes up, at most
-CLOSE = 1.04  # how much bigger than the part to draw on a sheet can be, as that leaves out the edges of the paper
-EDGE = 0.5  # millimetres that have to be free at the edge of a sheet
-TINY = 0.02  # of the sheet, for a drawing that's made bigger
 LONGER = 1.1  # how much longer a text can be than it was
 NAME = raw.NAME - 1  # letters
 PAGE = 640, 356  # dots that a page of symbols has, for their cells
@@ -53,7 +50,7 @@ _PATTERNS = {
     tables.dots_of(number): number for number in reversed(range(tables.PATTERNS)) if tables.dots_of(number) is not None
 }
 HIDES = "Some areas don't hide what's behind them"
-EFFECTS = BOLD | LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
+EFFECTS = LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
 
 
 def _is_kept(thing):
@@ -85,6 +82,7 @@ LIMITS = Limits(
     turned_text=(0, 90, 180, 270),
     slants=(0, letters.LEAN),
     underlines=True,
+    bold=True,
     wide_lines=True,
     even=True,
     nested=False,
@@ -117,10 +115,10 @@ class _Writer:
         self.same, self.same_symbols = set(), set()
         self.refused = set()  # symbols that there's no room for
         self.only_symbols = False  # it's a file of those, and nothing has been drawn
-        self.paper = _Paper(original)
+        self.paper = _paper(original)
         if before and source.kind == raw.LIBRARY and before.objects == original.objects:
             # The page isn't in the file, so it doesn't matter how big that is.
-            self.only_symbols, self.paper = True, _Paper(replace(original, objects=[]))
+            self.only_symbols, self.paper = True, _paper(replace(original, objects=[]))
         if not before or (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
             return
         if self.paper.scale != 1 or not all(1 <= number <= raw.LAYERS for number in original.layers):
@@ -213,10 +211,6 @@ class _Writer:
         return Document(raw.DRAWING, layers, libraries, order)
 
 
-def _is_mark(item):
-    return bool(item.picture) and all(isinstance(shape, Marker) for shape in item.picture)
-
-
 def _is_fussy(item, deep=0):
     """Whether something in a symbol only looks right in a copy that has its own size."""
     if deep > drawing.DEEPEST:
@@ -239,107 +233,8 @@ def _is_solid(edge):
     return isinstance(edge, Outline) or abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
 
 
-class _Paper:
-    """The sheet, and where things go on it."""
-
-    def __init__(self, original):
-        self.notes = []
-        self.scale, self.offset = 1, (0, 0)  # millimetres in the drawing for each on the sheet, and then on that
-        scales = {layer.scale for layer in original.layers.values() if layer.scale}
-        if original.sheet and (original.views or len(scales) == 1):
-            self.scale = 1 if original.views else scales.pop()
-            self.for_sheet(original)
-        else:
-            self.choose(original)
-        self.high = tables.SHEETS[self.number][1][1]
-
-    def for_sheet(self, original):
-        """The sheet that's most like one that the drawing has."""
-        if at_real_size(original) is not original:
-            ((_, view),) = original.views.items()
-            size, inch = drawing.UNITS.get(original.unit, 1) / view.scale, drawing.UNITS[original.sheet.unit]
-            self.scale = view.scale
-            self.offset = tuple(
-                start * size + place * inch for start, place in zip(view.origin, view.corner, strict=True)
-            )
-        wanted = original.millimetres
-        for number in tables.SHEETS:
-            if all(abs(a - b) < 0.1 for a, b in zip(_size(number), wanted, strict=True)):
-                self.number = number
-                return
-        shares = {number: min(a / b for a, b in zip(_size(number), wanted, strict=True)) for number in tables.SHEETS}
-        fits = [number for number, share in shares.items() if share * CLOSE >= 1]
-        self.number = min(fits, key=lambda number: math.prod(_size(number))) if fits else max(shares, key=shares.get)
-        if not fits:
-            share = shares[self.number]
-            self.notes.append("The sheet is smaller, as SuperCAD doesn't have paper that big")
-            self.scale /= share
-            self.offset = tuple(value * share for value in self.offset)
-            wanted = [length * share for length in wanted]
-        self.offset = tuple(
-            value + (a - b) / 2 for value, a, b in zip(self.offset, _size(self.number), wanted, strict=True)
-        )
-
-    def choose(self, original):
-        """Find a sheet and a scale for a drawing that doesn't have one."""
-        # Marks aren't written, so they don't need any room.
-        seen = [item for item in original.objects if item.children or not _is_mark(item)]
-        left, bottom, right, top = around(replace(original, objects=seen))
-        needed = right - left, top - bottom
-        known = {layer.scale for layer in original.layers.values() if layer.scale}
-        known |= {item.scale for item in original.everything() if item.scale}
-        self.scale = known.pop() if len(known) == 1 else 0
-        if self.scale:
-            self.number = self.least(needed, self.scale)
-            if not self.number:
-                self.notes.append(f"It's too big for SuperCAD's paper at 1:{self.scale:g}, so it's smaller")
-                self.scale = 0
-        if not self.scale:
-            self.number = raw.A4 if needed[1] >= needed[0] else raw.A4_SIDEWAYS
-            share = max(need / (length * MARGIN) for need, length in zip(needed, _size(self.number), strict=True))
-            self.scale = 1
-            if share > 1:
-                steps = (step * 10**power for power in range(300) for step in (1, 2, 5))
-                self.scale = next(step for step in steps if step >= share)
-            elif 0 < share < TINY:
-                self.scale = max(1e-6, 10.0 ** math.ceil(math.log10(share)))
-        if self.scale != 1:
-            self.notes.append(f"It's at 1:{self.scale:g} on the sheet")
-        middle = (left + right) / 2, (bottom + top) / 2
-        size = _size(self.number)
-        edge = EDGE * self.scale
-        far = [length * self.scale - edge for length in size]
-        if seen and (left < edge or bottom < edge or right > far[0] or top > far[1]):
-            self.notes.append("It was moved to the middle of the sheet")
-            self.offset = tuple(length / 2 - place / self.scale for length, place in zip(size, middle, strict=True))
-
-    @staticmethod
-    def least(needed, scale):
-        """The smallest sheet with room for something, or None."""
-        fits = [
-            number
-            for number in tables.SHEETS
-            if all(need <= (length - 2 * EDGE) * scale for need, length in zip(needed, _size(number), strict=True))
-        ]
-        return min(fits, key=lambda number: math.prod(_size(number)), default=None)
-
-    def scaled(self, original):
-        """The drawing with the scale on its layers, for what has a size on paper."""
-        layers = {number: replace(layer, scale=layer.scale or self.scale) for number, layer in original.layers.items()}
-        return original if original.sheet else replace(original, layers=layers)
-
-    def at(self, point):
-        """A place on the sheet in units, from one in the drawing in millimetres."""
-        x, y = (value / self.scale + away for value, away in zip(point[:2], self.offset, strict=True))
-        return x / UNIT, self.high - y / UNIT
-
-    def long(self, length):
-        return length / self.scale / UNIT
-
-
-def _size(number):
-    """How big the part of a sheet is that can be drawn on, in millimetres."""
-    return tuple(length * UNIT for length in tables.SHEETS[number][1])
+def _paper(original):
+    return Paper(original, PROGRAM, tables.SHEETS, UNIT, (raw.A4, raw.A4_SIDEWAYS))
 
 
 class _Sight:
@@ -703,6 +598,7 @@ class _Pencil:
         said = bytes(encode(shape.text))
         style = self.was.values[2] & EFFECTS if self.was and self.was.kind == raw.TEXT else 0
         style |= (ITALIC if shape.slant else 0) | (UNDERLINED if shape.underlined else 0)
+        style |= BOLD if shape.bold else 0
         if "?" in said.decode("latin-1") and said.count(b"?") > shape.text.count("?"):
             self.new.note("SuperCAD doesn't have some of the letters")
         dots, room = self.long(shape.height) / DOT, self.long(shape.length) / DOT * LONGER if shape.length else math.inf

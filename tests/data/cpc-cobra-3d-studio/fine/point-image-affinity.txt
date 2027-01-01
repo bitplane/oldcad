@@ -1,0 +1,12 @@
+@3(IMGAFF
+
+ 0 face
+  
+
+ 1 arete
+ab  
+
+ 2 points
+a( 1 , 2 , 3 )                         b(-2 , 2 , 3 )
+
+

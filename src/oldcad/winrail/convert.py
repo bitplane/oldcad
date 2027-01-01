@@ -317,7 +317,7 @@ class _Converter:
         down = size * tables.ABOVE
         corner = element.at[0] + math.sin(angle) * down, element.at[1] - math.cos(angle) * down
         words = element.text.replace("\r\n", "\n")
-        name = font.name + " Bold" * bold + " Italic" * font.italic
+        name = font.name + " Italic" * font.italic
         narrow = tables.TIMES if any(word in font.name.lower() for word in tables.SERIFS) else 1
         length = max(tables.width(line, bold) for line in words.split("\n")) * size * narrow
         return [
@@ -331,6 +331,7 @@ class _Converter:
                 slant=tables.SLANT if font.italic else 0,
                 line_spacing=tables.STEP / tables.CAPITAL,
                 underlined=font.underlined,
+                bold=bold,
                 pen=Pen(colour=colour_of(element.text_colour)),
                 length=length,
             )

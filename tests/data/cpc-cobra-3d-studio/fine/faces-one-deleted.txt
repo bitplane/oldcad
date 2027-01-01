@@ -1,0 +1,13 @@
+@3(FACEDEL
+
+ 1 face
+dce  
+
+ 6 aretes
+ab  bc  cd  da  ce  ed  
+
+ 5 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 1 , 1 , 0 )                         d( 0 , 1 , 0 )
+e( 0.5 , 1.5 , 0 )
+

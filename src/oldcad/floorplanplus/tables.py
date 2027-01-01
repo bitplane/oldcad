@@ -52,4 +52,3 @@ SPACE = 0.8  # heights, for the two spaces that the program puts on each side of
 ROOM = {"1": 0.3, "7": 0.4, "'": 0.2, '"': 0.4, " ": 0.2, "/": 0.2}
 DIGIT, SLANTED = 0.5, 0.4 / 3
 NARROWER = {"Times New Roman": 0.95}  # than Arial, of the fonts that were measured
-BOLD = " Bold"  # after the name of a font

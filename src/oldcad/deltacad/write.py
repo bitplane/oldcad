@@ -25,6 +25,7 @@ from oldcad.deltacad.convert import (
     UPRIGHT,
     convert,
     font_name,
+    is_bold,
     measures,
     unit_of,
 )
@@ -108,6 +109,7 @@ LIMITS = Limits(
     points=MOST_CORNERS,
     degree=3,
     slants=(0, tables.SLANT),
+    bold=True,
     wide_pens=True,
     even=True,
     ends=True,
@@ -639,23 +641,23 @@ class _Writer:
 
     # Texts.
 
-    def font(self, name, slant):
-        """The number of a font, whether it's bold and whether it was in the file. Any other becomes Arial."""
+    def font(self, name, slant, bold):
+        """The number of a font, and whether it was in the file. Any other becomes Arial."""
         for number, font in enumerate(self.source.fonts if self.source else []):
-            if font_name(font) == name and bool(slant) == bool(font.italic):
-                return number, font.weight >= 600, True
-        bold = "bold" in name.lower()
+            if (font_name(font), bool(font.italic), is_bold(font)) == (name, bool(slant), bold):
+                return number, True
         made = _arial(bold, bool(slant))
         if made not in self.fonts:
             self.fonts.append(made)
-        return self.fonts.index(made), bold, False
+        return self.fonts.index(made), False
 
     def text(self, shape, layer):
         lines = shape.text.rstrip().split("\n")
         letters = "\n".join(lines).encode("cp1252", "replace") + b"\0"
         if not any(line.strip() for line in lines) or not shape.height:
             return []
-        number, bold, known = self.font(shape.font, shape.slant)
+        bold = shape.bold
+        number, known = self.font(shape.font, shape.slant, bold)
         size = shape.height / tables.CAPITAL
         usual, longest = max((tables.width(line, bold) * size, len(line)) for line in lines)
         gap = shape.letter_spacing * size * tables.LETTER if known else 0
@@ -725,10 +727,10 @@ class _Writer:
         elif style.kind in (labels.SLOPING, labels.DIAMETER, labels.RADIUS):
             start = math.degrees(math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0]))
             style = replace(style, angles=(start, start + 90 if style.kind == labels.SLOPING else style.angles[1]))
-        number, bold, _ = self.font(style.font, style.font.endswith("Italic"))
+        number, _ = self.font(style.font, style.font.endswith("Italic"), style.bold)
         text, wide = style.text, style.width
         if shape.text != labels.plain(text):
-            text, wide = shape.text, tables.width(shape.text, bold) * style.size
+            text, wide = shape.text, tables.width(shape.text, style.bold) * style.size
         letters = text.encode("cp1252", "replace") + b"\0"
         places = [value for place in self.places(points) for value in place]
         points = max(1, round(style.size / self.inch * tables.POINT * 1000))

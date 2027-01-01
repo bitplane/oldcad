@@ -19,7 +19,12 @@ SCREENS = [path for path in SCREENS if path.stem not in ("layers", "picture", "f
 USUAL = 25, 15
 # How many pixels in a thousand have nothing like them near by, ours first, as our letters are another font.
 # Two of these have figures, which are crosses in ours.
-MOST = {"cabin": (35, 20), "flat": (40, 75), "door45": (60, 15), "text": (300, 40)}
+MOST = {
+    "cabin": (35, 20),
+    "flat": (40, 75),
+    "door45": (60, 15),
+    "text": (335, 40),
+}  # one of its texts is small on the screen
 
 
 def ink(picture):

@@ -1,0 +1,35 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  material { "ambblue"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 224 224 224 }
+      ambiant {
+        rgb { 0 0 255 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 224 224 224 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  cube {
+    name { "cube01" }
+    material { "ambblue" }
+    scale { 40 20 10 }
+    divisions { 1 1 1 }
+  }
+}

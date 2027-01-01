@@ -405,7 +405,8 @@ class _Converter:
                 letter_spacing=gap / width,
                 line_spacing=tables.STEP / tables.CAPITALS,
                 underlined=bool(look & tables.UNDERLINED),
-                pen=Pen(2 if look & tables.BOLD else 1, colour=self.colour(self.value(raw.TEXT_COLOUR))),
+                bold=bool(look & tables.BOLD),
+                pen=Pen(colour=self.colour(self.value(raw.TEXT_COLOUR))),
                 length=length or usual,
             )
         )

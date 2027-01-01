@@ -7,7 +7,7 @@ from oldcad import drawing, parts
 from oldcad.gem import tables as gem
 from oldcad.gem.ends import ARROW, ROUND, with_ends
 from oldcad.gem.ink import INK, PALETTE, PAPER
-from oldcad.gem.tables import ITALIC, UNDERLINED
+from oldcad.gem.tables import BOLD, ITALIC, UNDERLINED
 from oldcad.multicad.convert import weight_of
 from oldcad.multicad.letters import edges
 from oldcad.multicad.tables import dashes
@@ -202,7 +202,8 @@ class _Converter:
         long = letters.length(said, font, times, style) * self.dot
         place, slant = self.at(record.x, record.y), letters.LEAN if style & ITALIC else 0
         shape = Text(place, said, font.name, font.height * tall, font.width * tall, quarters * math.pi / 2, slant)
-        shape.length, shape.underlined, shape.pen = long, bool(style & UNDERLINED), pen
+        shape.length, shape.pen = long, pen
+        shape.underlined, shape.bold = bool(style & UNDERLINED), bool(style & BOLD)
         made.shapes, made.worked_out = [shape], True
         half = self.dot / 2
         cos, sin = ((1, 0), (0, 1), (-1, 0), (0, -1))[quarters]

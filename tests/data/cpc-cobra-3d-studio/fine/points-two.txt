@@ -1,0 +1,12 @@
+@3(POINTS2
+
+ 0 face
+  
+
+ 0 arete
+  
+
+ 2 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+
+
