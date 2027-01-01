@@ -15,6 +15,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
 | EasyCAD 4.50, Windows | `.ecw` | yes, and files of version 4.07 | yes, and it opens in 4.50 |
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
+| TurboDraw (EZCAD 2.0), DOS | `.drw` | yes | yes, with areas as lines. Choose the size of the sheet before you load one that isn't on A |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | NorthCAD-3D 4.2, DOS | `.n3d` | yes, but not the surfaces of version 8, as no file with any is known | yes, with everything as lines, 3000 at most |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
@@ -31,9 +32,11 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
+| Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | ArCon+ 5.0, Windows | `.acp` | yes, with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions | no, as too little of a project is known to make one |
+| FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
 | MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
@@ -47,6 +50,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
+| ProtoCAD 3D 2.0, DOS | `.pcf` | yes, but not the surface of a patch that doesn't have four edges | yes, with areas as outlines and no letters beyond ASCII |
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |

@@ -34,7 +34,8 @@ a few pixels lower, still touching the word, the button does nothing and no mess
 - **X grows to the right. Y grows downward.** Z is depth.
 - X can go to 160 either side of the middle and Y to 100.
 - Each entry takes at most **three characters**, the minus sign included: typing -125 enters -12.
-  Use whole numbers; the decimal point is not taken. Numbers are stored as typed, with no scaling.
+  Use whole numbers; the decimal point is not taken. So X runs from -99 to 160, Y from -99 to 100 and Z from
+  -99 to 160. (Multipliers at SCALE take a decimal point, such as `.5`.) Numbers are stored as typed, with no scaling.
 - A value out of range is not accepted: the prompt simply clears and waits. It is easy to miss, and then
   the next number you type lands in the wrong field. Read the top line as you type.
 - Stay inside the edges. A point at the very corner (160, 100, with Z 99) stopped the program with
@@ -79,11 +80,24 @@ With more than one figure in memory, the program first asks
 | button | put it down; the figure is redrawn |
 | RUN/STOP | back to the EDIT menu |
 
-**LINES** works on the lines, **ADD** adds points or lines, **DELETE** removes them (it asks
-`DELETE THIS POINT?` or `DELETE THIS LINE?`). **LIST** lists points or lines, to the screen or the
-printer.
+**LINES** shows one line at a time (`LINE # 1  FROM PT.  TO PT.`).
+
+**Deleting one point or line:** in POINTS or LINES, go to it and press **D**; at `DELETE THIS POINT?` or
+`DELETE THIS LINE?` answer `Y`. A point that still has lines is not deleted.
+
+**DELETE** on the EDIT menu is different: it asks `ARE YOU SURE?` (YES, NO) and YES removes the whole figure.
+
+**ADD** asks POINTS or LINES. ADD > LINES works like joining at CREATE. **Avoid ADD > POINTS:** the new point
+shows on the screen, but the program does not raise its point count, so SAVE leaves the point out of the file.
+Deleting a point afterwards can then write a file whose lines use a point that is not there.
+
+**LIST** asks POINTS or LINES, then SCREEN or PRINTER. The printer gets a table with four decimals (cut, not
+rounded); line ends are point numbers counted from 1.
 
 ## VIEW
+
+ROTATE, SHIFT, SCALE and DISTORT **change the figure itself**: the new numbers, often fractions, are what
+EDIT shows and SAVE writes. Rotations are slightly inexact, so save first if you want the typed values back.
 
 VIEW draws what is in memory, in perspective: a point with a positive Z is farther away and is drawn nearer the
 middle of the screen. The screen on which you enter and join points shows no perspective.
@@ -105,6 +119,10 @@ formatted disk for figures and put it in the drive when asked for the name.
 With several figures in memory it first asks `SAVE AS ONE FIGURE?`; N keeps them as separate figures in
 one file. Then `SAVE UNDER WHAT NAME:`. With a single figure in memory, the figure is stored under this file name,
 whatever you called it at CREATE.
+
+Spaces in a name are not kept (`PART 2 OF 10` becomes `PART2OF10`). Keep names short: a file saved under a
+15-character name stopped the program with `?STRING TOO LONG ERROR` when loaded.
+SAVE with points but no lines writes nothing and goes back to the main menu.
 
 On disk the file is a SEQ file whose name is an invisible control character (byte 1) followed by what you typed.
 Many directory listers show it as a dot, as in `.BOX`. **LOAD lists only files whose name starts with this byte**:
