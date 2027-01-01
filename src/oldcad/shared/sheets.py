@@ -2,27 +2,7 @@
 
 from dataclasses import replace
 
-from oldcad.model.drawing import Note, View
-
-
-def for_one(original, program):
-    """What a program that only has one sheet gets, and notes on what it doesn't."""
-    if original.front and original.has_model and not _shows_the_drawing(original):
-        original = original.on(None)  # as the paper has nothing of it
-    left, notes = one(original), []
-    if left is original:
-        return original, notes
-    if original.front is None:
-        notes.append(Note("sheet-lost: Its sheets were left out, and it's the drawing itself", len(original.sheets)))
-    elif len(original.sheets) > 1:
-        text = f"sheet-lost: {program} only has one sheet, so the others were left out"
-        notes.append(Note(text, len(original.sheets) - 1))
-    return left, notes
-
-
-def _shows_the_drawing(original):
-    """Whether there's a window on the drawing itself on the sheet in front."""
-    return any(view.of_drawing and view.open for view in original.views_in_front().values())
+from oldcad.model.drawing import View
 
 
 def one(original):

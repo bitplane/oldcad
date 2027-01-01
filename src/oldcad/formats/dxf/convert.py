@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
-from oldcad.shared import curves, dimensions, geometry, looking, windows
+from oldcad.shared import curves, dimensions, geometry, looking, one_sheet, windows
 from oldcad.shared.beside import NOT_HERE, linked
 from oldcad.shared.facing import from_direction
 
@@ -148,6 +148,10 @@ class _Converter:
             drawing.objects += [replace(item, view=itself) for item in objects]
         if drawing.sheets and drawing.front is None and not drawing.has_model:
             drawing.in_front = 0
+        elif drawing.front and one_sheet.shows_little(drawing):
+            # TurboCAD writes what it has on one page as a drawing, with only its windows on the paper.
+            drawing.in_front = None
+            drawing.note("place-info: The paper only shows a little of the drawing, so that's in front")
 
     def frame(self, found):
         """The edge of a window, which is on a layer as any other line is."""

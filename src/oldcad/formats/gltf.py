@@ -17,7 +17,7 @@ from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
-from oldcad.shared.sheets import for_one
+from oldcad.shared.one_sheet import for_one
 from oldcad.shared.simplify import DOT, PAGE
 
 VERSIONS = {"glb": "one binary file", "gltf": "text, with the numbers in it as base64"}

@@ -2,6 +2,7 @@
 
 import io
 import json
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -16,6 +17,7 @@ from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 from oldcad.shared.sheets import one
 
+DATA = Path(__file__).parent / "data"
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 
 
@@ -127,6 +129,26 @@ def test_a_program_with_one_sheet_gets_the_one_in_front(house):
     found = oldcad.read(data)
     low, high = found.extent()
     assert (high[0] - low[0]) * UNITS[found.unit] == pytest.approx(10000, rel=1e-3)
+
+
+def test_what_no_window_shows_is_said(house):
+    full, part = (oldcad.FORMATS["deltacad"].write(house.on(name))[1] for name in ("Plan", "Corner"))
+    assert "place-lost" not in {note.code for note in full}
+    assert [note.count for note in part if note.code == "place-lost"] == [1], "only a corner of the house shows"
+    house.views[2].size = 15000, 12000
+    assert not [note for note in oldcad.FORMATS["deltacad"].write(house)[1] if note.code == "place-lost"]
+    house.add(square(20000, 0, GREEN, 50))
+    [lost] = [note for note in oldcad.FORMATS["deltacad"].write(house)[1] if note.code == "place-lost"]
+    assert lost.count == 1
+
+
+def test_paper_that_shows_a_little_isnt_in_front():
+    """TurboCAD shows the whole bench, and its DXF says that the paper was open, with a window on one corner."""
+    drawing = oldcad.read(DATA / "turbocad-4/tree-bench.dxf")
+    assert len(drawing.sheets) == 1 and drawing.front is None
+    assert "place-info" in {note.code for note in drawing.notes}
+    assert len(list(drawing.walk())) > 100
+    assert oldcad.read(DATA / "turbocad-4/viewport2.dxf").front, "most of the yard is in its windows"
 
 
 def test_a_sheet_without_the_drawing_isnt_what_others_get(house):

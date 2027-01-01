@@ -234,7 +234,8 @@ class _Writer:
         if isinstance(shape, Reference):
             self.reference(shape, layer, self.boxes.get(item.id))
         elif isinstance(shape, Marker):
-            for places in itertools.batched(map(self.at, shape.points), 2):
+            points = [self.at(point) for point in shape.points]
+            for places in (points[index : index + 2] for index in range(0, len(points), 2)):
                 self.add(raw.NODE, layer, raw.PENS + 1, 0, [(*places[0], *(places[1] if len(places) > 1 else (0, 0)))])
         elif isinstance(shape, Area):
             self.area(shape, layer)

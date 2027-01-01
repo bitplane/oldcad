@@ -135,8 +135,10 @@ it's a window on the drawing itself and not only on the objects in that view.
 
 If a drawing has one sheet and no such window, the objects that aren't in any view are on that sheet.
 
-Some formats keep all the sheets, and `oldcad.FORMATS["dxf"].sheets` says if one does. The others get the sheet that's
-in front, or the drawing itself if that is, with the note `sheet-lost`.
+`oldcad.FORMATS["dxf"].sheets` says if files of a format can have sheets that are apart from the drawing. DXF from 2000 on
+keeps them all. FelixCAD and older DXF have one, and FastCAD 32 keeps the ones that a file had already. Everything else gets
+the sheet that's in front, or the drawing itself if that is. The note `sheet-lost` says so when there were more, and
+`place-lost` when the windows on the sheet don't show all of the drawing. Use `drawing.on(None)` to save that instead.
 
 ### Pictures in a drawing
 

@@ -5,7 +5,7 @@ from importlib import import_module
 
 from oldcad.errors import CannotWrite, DamagedFile, FormatError, UnknownFormat
 from oldcad.shared.beside import nothing
-from oldcad.shared.sheets import for_one
+from oldcad.shared.one_sheet import for_one
 
 FIRST = ("",)  # only the first of the format's extensions
 

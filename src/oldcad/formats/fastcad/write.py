@@ -34,7 +34,8 @@ from oldcad.model.shapes import (
 from oldcad.model.solids import SOLIDS
 from oldcad.shared import curves, textures
 from oldcad.shared.extent import millimetre
-from oldcad.shared.sheets import for_one, one
+from oldcad.shared.one_sheet import for_one
+from oldcad.shared.sheets import one
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 HEADER = b"FCW (FastCAD for Windows) 5.16 drawing file.\r\n\x1a\x15".ljust(raw.START - 1, b"\0") + b"\xff"
