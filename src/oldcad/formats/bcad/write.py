@@ -21,11 +21,12 @@ from oldcad.formats.bcad.convert import (
 )
 from oldcad.formats.bcad.document import ARC, CIRCLE, FILLED, GROUP, NAME, POLYLINE, TEXT, Document, Layer, Record
 from oldcad.model.shapes import Arc, Area, Fill, Line, Lines, Text
-from oldcad.shared import geometry, triangles
+from oldcad.shared import curves, geometry, triangles
 from oldcad.shared.lettering import KNOWN, nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 STEPS = 36  # in a circle
+ROUND = 0.0005  # how far off the edge of a round area can be, in its size
 FINE = math.radians(3)  # a step of an arc
 MOST_LAYERS = 250
 MOST_DASHES = 2000  # in one line
@@ -41,7 +42,7 @@ LIMITS = Limits(
     real_dashes=True,
     weights=(1, HEAVY),
     fills=(Fill(),),
-    palette=tuple(RGB[number] for number in OFFERED),
+    palette=(*(RGB[number] for number in OFFERED), PAPER),
     paper=PAPER,
     layers=MOST_LAYERS,
     layer_name=NAME - 1,
@@ -118,13 +119,21 @@ class _Writer:
 
     def shape(self, shape, layer):
         if isinstance(shape, Area):
+            colour = tuple(self.new.rgb(shape.fill.colour, layer) or ())
+            if colour == PAPER:
+                self.new.note("fill-lost: Areas as dark as the paper were left out, as bCAD has no black")
+                if shape.pen:
+                    for edge in self.edges(shape):
+                        yield from self.shape(Line(edge, shape.pen, True), layer)
+                return
             # It goes wrong with anything that bends both ways, so that's in parts.
-            whole = all(map(triangles.is_convex, shape.boundaries))
-            for edge in shape.boundaries if whole else triangles.pieces(shape.boundaries) or shape.boundaries:
+            edges = [[point[:2] for point in points] for points in self.edges(shape)]
+            whole = len(edges) == 1 and triangles.is_convex(edges[0])
+            for edge in edges if whole else triangles.pieces(edges) or edges:
                 points = [_deep(point) for point in edge]
                 yield Record(POLYLINE, points, shape=FILLED, colour=self.colour(shape.fill.colour, layer))
             if shape.pen and self.new.rgb(shape.pen.colour, layer) != self.new.rgb(shape.fill.colour, layer):
-                for edge in shape.boundaries:
+                for edge in edges:
                     yield from self.shape(Line(edge, shape.pen, True), layer)
             return
         pen = shape.pen
@@ -142,6 +151,11 @@ class _Writer:
             if len(points) > 1:
                 pieces = _pieces(points, pen.dashes) if pen.dashes else []
                 yield Record(POLYLINE, [_deep(point) for point in points[::-1]], pieces, **look)
+
+    def edges(self, area):
+        """The corners of an area, where a curve has many."""
+        sizes = [edge.radius for edge in area.boundaries if isinstance(edge, Arc)]
+        return curves.boundaries(area, max(sizes, default=1) * ROUND)
 
     def text(self, shape, look):
         text = "".join(nearest(letter, letters.LETTERS) for letter in shape.text)

@@ -197,6 +197,13 @@ def test_areas_that_bcad_would_fill_wrongly_are_in_parts():
     assert group.kind == GROUP and len(group.parts) > 1 and all(part.shape == FILLED for part in group.parts)
 
 
+def test_round_areas_and_ones_that_are_as_dark_as_the_paper():
+    (area,) = shapes(again(made(Area([Arc((0, 0), 10)], Fill(RED))))[0], Area)
+    assert len(area.boundaries[0]) > 50 and all(math.hypot(*point) == near(10) for point in area.boundaries[0])
+    new, notes = again(made(Area([[(0, 0), (9, 0), (9, 9)]], Fill(Colour(rgb=(0, 0, 0)))), paper=(0, 0, 0)))
+    assert not new.objects and any("dark" in note for note in notes)
+
+
 def test_layers():
     new = made(Line([(0, 0), (1, 0)]))
     new.layers = {7: drawing.Layer(7, RED, "a name that is long")}
