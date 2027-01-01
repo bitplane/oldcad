@@ -4,12 +4,13 @@ import math
 
 from oldcad import drawing
 from oldcad.cobra import document as raw
-from oldcad.shapes import Colour, Lines, Marker, Pen, Place
+from oldcad.shapes import Colour, Fill, Lines, Marker, Pen, Place
 from oldcad.solids import Mesh
 
 PROGRAM = "3D Studio"
 BLACK, PAPER = (0, 0, 0), (0, 128, 128)  # as it is on the screen
 PEN = Pen(colour=Colour(rgb=BLACK))
+FILL = Fill(Colour(rgb=PAPER), shine=0)  # as all that a face does is hide what's behind it
 LAYER = VIEW = 1
 SLOPE = 0.5 * math.sqrt(0.5)  # what comes towards you is half as long, and goes down to the left at 45 degrees
 OBLIQUE = Place(x=(-SLOPE, -SLOPE, 1), y=(1, 0, 0), z=(0, 1, 0))
@@ -49,7 +50,7 @@ def _shapes(document):
         # An edge can be taken away from a face.
         hidden = [[side not in edges for side in found] for found in sides]
         mesh = Mesh(
-            [places[number - 1] for number in used], [[order[number] for number in face] for face in faces], PEN
+            [places[number - 1] for number in used], [[order[number] for number in face] for face in faces], PEN, FILL
         )
         mesh.hidden = hidden if any(map(any, hidden)) else []
         shapes.append(mesh)

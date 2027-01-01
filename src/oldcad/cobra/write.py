@@ -24,6 +24,7 @@ MOST = 99  # points, edges or faces
 MOST_CORNERS = 28  # of a face
 WEIGHTS, ROOM = (18, 38, 24), 5600  # what points, edges and faces take up, apart from the corners, and what there is
 ROUGH = 300, 100, 30, 15  # times smaller than a drawing that the errors of its curves can be
+NO_FILLS = "Fills were left out, as faces only hide what's behind them"
 FURTHEST = 1e37  # that BASIC can have
 NAMES = [letter for letter in map(chr, range(33, 127)) if letter not in '",']  # which are between things in a file
 NAMES.sort(key=lambda letter: (not letter.islower(), not letter.isupper(), not letter.isdigit(), letter))
@@ -160,7 +161,7 @@ class _Writer:
 
     def shape(self, shape, layer):
         if isinstance(shape, Mesh):
-            self.mesh(shape)
+            self.mesh(shape, layer)
         elif isinstance(shape, Marker):
             for point in shape.points:
                 self.point(point)
@@ -202,7 +203,7 @@ class _Writer:
                 self.edges.add(frozenset(ends))
                 self.found.edges.append(ends)
 
-    def mesh(self, shape):
+    def mesh(self, shape, layer):
         numbers = [self.point(shape.points[place]) for face in shape.faces for place in face]
         numbers = iter(numbers)
         bare = shape.pen is None or not any(map(any, shape.sides()))
@@ -212,6 +213,8 @@ class _Writer:
                 if side or bare:
                     self.line(ends)
             self.face(corners)
+        if shape.fill and self.new.rgb(shape.fill.colour, layer) != PAPER:
+            self.new.note(NO_FILLS)
 
     def area(self, shape):
         edges = curves.boundaries(shape, self.new_size(shape))
@@ -223,7 +226,7 @@ class _Writer:
         if len(edges) > 1:
             self.new.note("An area with holes became its edges, as a face can't have any")
         if shape.fill:
-            self.new.note("Fills were left out, as faces only hide what's behind them")
+            self.new.note(NO_FILLS)
 
     def new_size(self, shape):
         points = [point[:2] for point in points_of(shape)]

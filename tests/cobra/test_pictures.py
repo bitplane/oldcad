@@ -1,10 +1,13 @@
 """Our pictures against the program's screen, which makes everything as big as fits."""
 
+from dataclasses import replace
+
 import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
 from oldcad import raster
+from oldcad.solids import Mesh
 from tests.cobra.samples import DATA
 
 SCREEN = 64, 70, 704, 470
@@ -54,10 +57,11 @@ def test_matches_the_screen(path):
     animation = DATA / "fine" / f"{path.stem}.ANI"
     if not animation.exists():
         drawing = oldcad.read(animation.with_suffix(".OBJ"))
-        picture = ours(drawing, box)
-        assert missing(theirs, picture) < 1
+        assert missing(ours(drawing, box), theirs) < 1
         # Hidden edges are dotted there.
-        assert missing(picture, theirs) < 1 or drawing.source.faces
+        for item in drawing.objects:
+            item.shapes = [replace(shape, fill=None) if isinstance(shape, Mesh) else shape for shape in item.shapes]
+        assert missing(theirs, ours(drawing, box)) < 1
         return
     drawing, found = oldcad.read(animation), []
     for item in drawing.objects:
@@ -66,6 +70,15 @@ def test_matches_the_screen(path):
         picture = ours(drawing, box)
         found.append(max(missing(theirs, picture), missing(picture, theirs)))
     assert min(found) < 1
+
+
+def test_hidden_edges_dont_show():
+    """The program leaves them out too, unless it's told otherwise."""
+    drawing = oldcad.read(DATA / "CUBE.OBJ")
+    box = 100, 50, 400, 350
+    hidden = sum(ours(drawing, box).histogram()[:60])
+    drawing.objects[0].shapes[0].fill = None
+    assert hidden < 0.85 * sum(ours(drawing, box).histogram()[:60])
 
 
 def test_the_picture_is_black_on_the_programs_paper():
