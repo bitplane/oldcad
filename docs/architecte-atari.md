@@ -139,7 +139,8 @@ A wall with thickness is drawn as a Surf/Vol. of its footprint, or as two lines.
 ### Exact lengths: Mode > Dépl. clav (keyboard moves)
 
 After the first point, choose **Mode > Dépl. clav** and type the distance in X, then in Y, from the last point. It asks again
-after every point. Press Return on an empty X box and then on an empty Y box to stop. +Y is up.
+after every point. Press Return on an empty X box and then on an empty Y box to stop. +Y is up. Type whole millimetres:
+fractions are dropped (1234.5 gives 1234).
 
 ### Circles and arcs: Elem > Cercle Arc
 
@@ -157,6 +158,9 @@ Circles are made inside a line:
 
 Click where the text starts, click a second point for its direction (to the right for level text), answer "Votre texte ?",
 then **Elem > Fin Elem.** Text is in millimetres on the plan, so it shrinks and grows with the view.
+
+A text holds at most 39 characters; typing more keeps overwriting the last one. Accented letters are stored, but the
+program's own lettering does not draw them properly, so write without accents.
 
 - **Parm > Taille txt** (text size), before drawing the text: "Taille du texte? (1 - 20, RETURN pour 4)". The number is not
   a smooth scale. Capital letters are about 0.1 m high on the plan with 1 (and 12), 0.2 m with 4 (the setting at the start),
@@ -235,7 +239,7 @@ Then choose the action, and click a point of the element; an **X** marks it.
 |---|---|---|
 | Deplacer | move | the point; the new place |
 | Rotation | rotate | the point; the centre; a point on the new axis. The picked point turns onto the line from the centre to the last point |
-| Miroir | mirror | the point; two points of the mirror line. A line is moved to its mirror image (the original goes). A placed component may instead flip across its own direction line. A question "Combinaison Copie/miroir? (J/N)" (copy and mirror?) exists |
+| Miroir | mirror | the point; two points of the mirror line. A line is moved to its mirror image (the original goes). A placed component instead flips across its own direction line, whatever two points are given, and does not move. A question "Combinaison Copie/miroir? (J/N)" (copy and mirror?) exists |
 | Copier | copy | the point; the destination |
 | Repeter | repeat | the point, click it again; then the questions below |
 | Supprimer | delete | the point, click it again to confirm |
@@ -329,7 +333,7 @@ choose Angle vue again **and type a number** (for example `60`) before any view;
 
 | File | Content |
 |---|---|
-| `NAME.des` + `NAME.elm` | a plan: `.des` (480 bytes) holds the layer table, view and settings, `.elm` the elements (mm, with heights) |
+| `NAME.des` + `NAME.elm` | a plan: `.des` (480 bytes) holds only the layer table (which layers are hidden), `.elm` the elements (mm, with heights) |
 | `NAME.DIR` + `NAME.ELM` | a component library |
 | `NAME.plt` | plotter file, HP-GL text |
 | `SURE.des` + `SURE.elm` | safety copy ("sûreté") of the last plan |
@@ -337,7 +341,9 @@ choose Angle vue again **and type a number** (for example `60`) before any view;
 - **Plan > Sauver**: the selector shows `*.DES` with the name `NIEUW` (Dutch: "new") offered. Press **Esc** to clear it, or
   the plan is saved as NIEUW. An existing name asks "Le fichier existe déjà,écrasement ?(J ou N)?" (overwrite?).
 - The selector may show drive **A:** the first time: click the drive you want before typing the name.
-- **Plan > Ouvrir** opens a plan with its stored view.
+- **Plan > Ouvrir** opens a plan fitted to its points, so an arc, a component or large text can be cut off; **Vue > Diminuer**
+  (once or twice) shows it all. The scale, zoom, grid, precision, text size, heights, hatching and
+  perspective settings are **not saved** with it; set them again.
 - **Plan > Nouv. Plan** saves the plan on screen as `SURE` and clears the screen, **without asking**.
 - **Plan > Quitter** asks "Voulez-vous arreter ? (J ou N)" (do you want to stop?). The manual says the plan is saved as
   `SURE` first.
@@ -362,6 +368,7 @@ perspective. The help also describes folders `H.V.A.C.`, `ELECTRON` and `PLOT` t
 
 ## Plotting and printing
 
+- The plot is of the view on screen: what is outside it is cut, and hidden layers are left out. Zoom out first.
 - **Impr > Plotter** asks "Nom du fichier à plotter ?" (name of the plot file) and writes `NAME.plt` in HP-GL (commands SP,
   PU, PA, PD, AA, SI, LB; pens differ between walls and dimensions, texts are plotter lettering). Heights do not go into it:
   it is the drawing as flat lines.

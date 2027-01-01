@@ -68,7 +68,7 @@ The on-disk tutorial also demonstrates an alternate roof construction for the pr
 
 1. Pick the **A** tool. Enter a short string in **ENTER YOUR TEXT** and choose **CONFIRM**.
 2. Size the text in the front pane with a bounding rectangle. Left-drag from one corner to the opposite corner, then confirm that corner. You can also double-click there.
-3. Click in the top pane to give the remaining position. Check the front for the letter outlines and the top or side for their thickness. The library glyphs become editable geometry. A one-letter **L** made this way saved as a mesh and reopened.
+3. Click in the top pane to give the remaining position. Check the front for the letter outlines and the top or side for their thickness. The library glyphs become editable geometry, one object per letter. A one-letter **L** made this way saved as a mesh and reopened.
 4. Use **Preferences > Font Editor** to work on the 3D glyphs themselves. The bundled font is `3D:3D_fonts/initial.f`.
 
 ### Other tools at the right
@@ -96,10 +96,10 @@ The program has separate point, facet and object editing screens. The object ins
 
 | Item | Result |
 |---|---|
-| New | Erase the current drawing after confirmation. |
+| New | Erase the current drawing after confirmation (**ERASE EVERYTHING ?**). The palette of the last file loaded stays. |
 | Save as > Object | Native editable drawing. Saves the model and 16-entry palette. |
 | Save as > Part | Native reusable geometry. Uses the same basic layout as Object, with differences in object ranges. |
-| Save as > VSO | VideoScape-compatible **3DG1** text. Faces are polygon records with zero-based indices. One saved wedge emitted two opposite-winding copies of each face. |
+| Save as > VSO | VideoScape-compatible **3DG1** text. The requester may ask for a disk in **DF0:** first: choose **Cancel**, and if **Can't find directory !** follows, choose **OK** and press Return in the **Drawer** field. Faces are polygon records with zero-based indices. One saved wedge emitted two opposite-winding copies of each face. |
 | Save as > Screen | IFF **ILBM** picture of the current display. Without interlace it is 640 × 256 with 4 bitplanes. |
 | Save as > Wire drawing | Flat **32086** text vector projections. It contains the orthographic views and the perspective as outlines. |
 | Save as > Solid drawing | Flat **32086** text vector output from the solid projection. Fills and outlines are separate paths. |
@@ -154,7 +154,7 @@ The text’s **Number of objects** is a zero-based final object number. It is 0 
 
 - **Wireframe > Solid** and **Highlight** choose whether the preview draws the wire edges plainly or highlighted.
 - **Polygons > Wire** retains facet boundaries in the selected preview mode.
-- **Color** fills with the model’s colors.
+- **Color** fills with the model’s colors. Some facets are stored as not to be filled (state 2 or 3 in the file) and stay as outlines.
 - **Solid 1** shades using palette shades. **Solid 2** uses dot-pattern shading. Set the four lamps in **Parameters**. The shading modes are described in the period review. [Solid-model menu and rendering discussion](https://amigaland.com/dataz/press_magazine/Amazing_Computing/PDF_TXT/Amazing_Computing_Vol_04_09_1989_Sep.pdf#page=42)
 
 ## Animations

@@ -270,6 +270,13 @@ On the CAD screen, **F9** followed by a function key assigns a file to that key.
 | Label and style | `(label) show`, `n setpen` (0–4), `n setdash`, `n scalefont`. |
 | User input | `input` requests a value. `getcursor` takes a clicked point and sets `cursorx` and `cursory`. |
 
+Things found by running macros in US-1.29:
+
+- **Arcs do not wrap through 0°.** `80 60 30 315 45 arc` drew the long 270° arc, open to the right, not the 90° arc across zero. `80 60 30 315 405 arc` drew only a dot.
+- **A second piece of text can crash.** A macro that showed `ABC` and then `DEF` at another place sent the program back to the desktop in all three tries, one of them split into two macros. Type several lines with the **TEXT** tool instead. Save before running such a macro.
+- `setpen` does not change lettering, and an empty string `()` adds nothing.
+- Lettering from `show` takes the attributes set under **Parameters → Text** (bold, italic, underline, mirrored, angle, width) and the loaded font.
+
 If you see **Not Enough Parameters**, check the operands before the command and separate them with spaces. **Structural Error** calls for checking balanced loop braces. The manual gives limits of 100 items on the stack and ten nested loops. Reduce unused values or nesting for **Stack Full** or **Too Many Loops**. Check the command against F9 Help for an unrecognized instruction. Test a changed macro on a disposable drawing, since commands before an error may already have drawn objects.
 
 ## Files and the GEM Item Selector

@@ -282,7 +282,7 @@ call it is known.
 Set height, angle, underline and slant in the Text menu first: they apply to new text. Click
 **TEXT**, click the insertion point ("Einzeiligen Text positionieren" / "Placez le Texte Simple"),
 type, press Return. With **mehrzeiliger** / **Lignes Multiples** each Return starts the next line;
-Return on an empty field ends. Each line is a separate object. There is a "modifiziere Text" /
+Return on an empty field ends. Each line is a separate object. The field holds 40 characters: further typing only replaces the last one. There is a "modifiziere Text" /
 "Modification Texte" command in the program, but no way to call it is known.
 
 ## Dimensions
@@ -348,6 +348,8 @@ Return.
   n'existe pas ! Voulez-vous créer un nouveau calque ?" Yes creates it and makes it active.
 - The active layer cannot be hidden.
 - `.DRA` files keep hidden layers. `.PLT` files hold only visible ones.
+- An empty drawing cannot be saved as `.DRA` (**Sichern als** does nothing); **Plotdatei** still writes a
+  `.PLT` that holds only the header.
 - Deleting a layer is in the program's prompts ("Ebene löschen:" / "Détruit Calque:"), but the
   menus have no entry for it.
 
@@ -362,6 +364,8 @@ Return.
    Symboles**), then click where the two reference points should go. The same spacing and
    direction keeps size and angle; anything else scales and turns the symbol. The placed copy is
    ordinary lines, so the drawing doesn't need the library.
+   A typed second point counts from the first one, although the prompt says **(a)**. After
+   **Datei > Neu**, **SYM** does nothing until the library is activated again.
 4. **Delete:** **Global > Symbole löschen** / **Général > Symboles Détruit**, click the name,
    confirm. Copies already placed stay.
 

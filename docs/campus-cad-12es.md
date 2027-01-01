@@ -52,9 +52,9 @@ A left click on the sheet (or Return) while no tool or question is active opens 
 ### Ficha (file)
 Under the heading `Dibujar` (drawing):
 - `New`: start another drawing. It asks `Möchten Sie die Zeichnung s i c h e r n ?` even straight after saving: `Salir` cancels, `S I` saves, `N O` discards. The title screen and the new-drawing box follow.
-- `Carga`: load a drawing.
+- `Carga`: load a drawing. With a drawing open it first asks the same save question as `New`, even if nothing was changed; after `N O` a splash screen shows for a few seconds before the file selector.
 - `Complem`: add (merge) another drawing into this one.
-- `Grabar`: save under the drawing's own name; if the file exists it asks to overwrite (`Ja`).
+- `Grabar`: save under the drawing's own name; if the file exists it asks to overwrite (`Ja`). A drawing with no elements in it is not saved (`Grabar como` does nothing).
 - `Grabar como`: save under a name. An existing name asks `Eine Datei mit gleichem Namen existiert bereits. Überschreiben?` (overwrite?) `Nein` / `Ja`.
 - `Plotdatei`: write a plot file (`.PLT`) for printing or plotting.
 
@@ -201,14 +201,20 @@ Pick the icon, pick what to measure, then click where the figure goes. Dimension
 
 | Row | Icons |
 |---|---|
-| 1 | first: length of a line (`Medida del Tramo: Definir la Línea`); second and third: chain and base-line variants (the program then asks `Definr Punto Final` for further points); fifth: arrow |
+| 1 | first: length of a line (`Medida del Tramo: Definir la Línea`); second and third: the same, but with the arrows coming from outside and the figure between them (second) or to the right of the line (third), for short lines; each asks for a line and then the place of the figure; fifth: an arrow with a note (two points, then the note at `Maßeingabe:`; the arrow is as long as the note needs) |
 | 2 | three variants of a dimension between two points (`Medición: 1.Definir el Punto`, then `Maßabstand definieren`, the distance of the dimension line) |
 | 3 | first: angle between two lines (`Medición (Angulo Inter):` first line, second line, place); second: the other angle form |
 | 4 | inner circle (`Medida Círculo Interior`), outer circle (`Medida Círculo Exterior`), diameter (`Medida de Diámetro`), inside radius (`Medida Radio Interno`, writes e.g. `R15.0`), outside radius |
 
+## Text
+
+- One line holds 40 characters; further keys overwrite the last one.
+- Accented letters are typed as their Atari code on the number pad with Alt held (with Num Lock on, in Hatari): 130 é, 164 ñ, 129 ü, 168 ¿. The program's lettering draws ü, but shows é, ñ and ¿ as a small triangle (they are saved correctly).
+- `Modi TEXT` changes the words of a text already drawn.
+
 ## Layers
 
-Lines go to the active layer (`Aktiv:1` at first). `Ficha` > `Activarlos` asks `Ebene aktivieren :`. `Desenfocar` asks `Ebene ausblenden:` and the layer's contents vanish from the screen (they stay in the file); `Enfocarlos` asks `Ebene einblenden:`. `Borrar` asks `Ebene löschen:` and then `Soll diese Ebene wirklich gelöscht werden!` (really delete this layer?). The active layer cannot be hidden, deleted or activated again.
+Lines go to the active layer (`Aktiv:1` at first). `Ficha` > `Activarlos` asks `Ebene aktivieren :`; a number that has no layer yet gets `Diese Ebene ist nicht vorhanden. Ebene erstellen?` (create it?), answer `Ja`. `Desenfocar` asks `Ebene ausblenden:` and the layer's contents vanish from the screen (they stay in the file); `Enfocarlos` asks `Ebene einblenden:`. `Borrar` asks `Ebene löschen:` and then `Soll diese Ebene wirklich gelöscht werden!` (really delete this layer?), where `Nein` is preset: click `Ja`. A deleted layer is gone from the saved file. The active layer cannot be hidden, deleted or activated again.
 
 ## Hatching
 
@@ -220,7 +226,7 @@ With the preset `45Grad Izqda` the strokes cross the sheet edges 14.1 mm apart (
 
 ## Symbols
 
-The symbol group (second row of group symbols, first) has five buttons: `Fixiert Def.` (define a fixed symbol, placed at its own size), `Normal Def.` (define one that can be enlarged: placing it asks `Vergrösserung:`), `Umbenennen` (rename), `Borrar` (delete), `Aufruf` (place).
+A symbol framed inside a new fixed symbol is not taken into it: symbols do not nest. The symbol group (second row of group symbols, first) has five buttons: `Fixiert Def.` (define a fixed symbol, placed at its own size), `Normal Def.` (define one that can be enlarged: placing it asks `Vergrösserung:` only if `Genera` > `con Escalas` is set; with `sin`, the preset, it goes in at its own size), `Umbenennen` (rename), `Borrar` (delete), `Aufruf` (place).
 
 **Libraries** are `.SYM` files. The disk comes with `ARCHITEK`, `BEISPIEL`, `DEMO`, `ELEKTRO`, `LAYOUT`, `SCHRIFTF` and a furniture library (`MÖBEL`) in `CAMPUS\SYM\`. Open one with `Ficha` > `Simb.Bibl.` > `Activarlos`, or make one with `Crearlos`. The program first looks in `A:\CAMPUS\CAMPUS\SYM\` (the setting is in `CAMPUS.SET`). From a hard disk it says `This application cannot find the folder or file you just tried to access.`: click `OK`, then the drive letter and the folders in the file selector.
 
@@ -288,4 +294,4 @@ The program also has typed commands and macros (`Befehlseingabe:`, `Befehlsliste
 
 ## Where this comes from
 
-Tool behaviour is as the program behaves. The plotter driver details are from `INFO_ACC.DOC` on the disk. Taken from the program's own texts and words: the meanings of `Complem`, `Enfocarlos`, layer `Borrar`, `Optimizar`, `Normal Def.`, `Umbenennen`, symbol `Borrar`, the hatch patterns other than `45Grad Izqda`, `Distanc`, `bearbeiten`, `löschen`, `abbrechen`, the `Medidas` menu entries, the chain, two-point, circle and diameter dimensions, `Textsatz`, `sichtbar`, `Ebene symb.`, copying and moving texts and symbols, erasing symbols and hatching, `Modi` for symbols and hatching, `Linie dehnen`, macros and command lists, and the Graphtec spooler.
+Tool behaviour is as the program behaves. The plotter driver details are from `INFO_ACC.DOC` on the disk. Taken from the program's own texts and words: the meanings of `Enfocarlos`, `Optimizar`, `Umbenennen`, symbol `Borrar`, the hatch patterns other than `45Grad Izqda`, `Distanc`, `bearbeiten`, `löschen`, `abbrechen`, the `Medidas` menu entries, `Textsatz`, `sichtbar`, `Ebene symb.`, copying and moving texts and symbols, erasing symbols and hatching, `Modi` for symbols and hatching, `Linie dehnen`, macros and command lists, and the Graphtec spooler.

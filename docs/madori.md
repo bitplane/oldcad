@@ -74,7 +74,9 @@ In the selector: the category buttons at the top; a preview; four `回転` (rota
 
 If you click a second category without closing the selector, the new names may be added **below** the old ones: scroll down, or close and reopen the selector.
 
-The note box starts with the part's name. Whatever is in it is shown as a label on the part.
+The note box starts with the part's name (for some parts it is empty). Whatever is in it is shown as a label on the part.
+
+**Never type a comma in a note.** The plan saves, but the program cannot open it again: it says `型が一致しません` (type mismatch) and closes. Quotation marks are safe, and so are commas in the file's comment. To repair such a file, open it in a text editor (Shift-JIS) and take the extra commas out of the text after the fifth comma of that line.
 
 ### All parts
 
@@ -125,6 +127,8 @@ From the help: parts are plain bitmaps in the program folder. You can replace a 
 
 Parts snap to the grid by themselves.
 
+**At most 99 parts.** A 100th can be set down and is counted in the floor area, but it is not saved.
+
 **Undo trap:** it brings back parts deleted with the scissors (selection delete). Used after placing a part, or after deleting one by right-click, it wrecked the plan: a stray `txtRoom` label and a part jumped to the top left and the rest vanished. Do not save over your file then; quit and reopen it.
 
 **Overlapping parts:** each part gets the lowest free number, and higher numbers are drawn on top. After deleting, a new part may take an old number and slip *under* later ones. The help's recipes for a closet cut into a room:
@@ -149,7 +153,7 @@ Close with `設定終了`. The settings are not stored in the plan file, and a f
 - **Export:** none. To get a picture out, copy a selection to the clipboard, or take a screenshot.
 - **`MDRWIN.INI`** in the program folder is the program's own settings file.
 
-A `.MDW` file is plain Shift-JIS text: the comment, nine number lines, then 99 lines `number, part, x, y ,NNN_,label`. `part` is the number of the picture `NNN_20.bmp` (so each facing of a room has its own number); x and y are the top-left corner in twips (15 to a screen pixel). Positions 10000,10000 and 20000,20000 mean an empty line.
+A `.MDW` file is plain Shift-JIS text: the comment, nine number lines, then 99 lines `number, part, x, y ,NNN_,label`. `part` is the number of the picture `NNN_20.bmp` (so each facing of a room has its own number); x and y are the top-left corner in twips (15 to a screen pixel). Lines at 10000,10000 or 20000,20000 draw nothing: they are unused numbers, deleted parts (the scissors leave the picture number and note behind, with part 0), or a part that was chosen but never set down (it still counts in the floor area). After `新規作成` the unused lines read 10000,10000. Photographs are part 1000 plus the picture number (`PH100_20.BMP` is part 1100).
 
 ## Printing
 

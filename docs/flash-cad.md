@@ -262,7 +262,7 @@ moved.
 | **ARCS** | points as for circles; if the last point comes round to the start you get a full circle | as CIRCLES |
 | **ELLIPSE** | centre, then a second point: F10 `4`,`2` gives a tilted ellipse | `1P CE`, `ARCS` (then pick start and end counterclockwise), `CPYAR`, `CPYEL`, `CENTR`, `CONCN`, `RATIO` (three points set the axes), `ISOMT`, `UNDO` |
 | **POLYGONS** | hexagon by default: centre, then a corner | `HEXGN`, `NSIDES` (type the number), `ELIPT`, `1P 1P`, `CE 1P`, `FIXED`, `CONCN`, `RATIO`, `UNDO`, `RPEAT` |
-| **CURVES** | "PARABOLIC CURVES": click the points (up to 300), then `0` | `OPEN`, `CLOSD`, `FACTR` (smoothness 1 to 9), `UNDO` |
+| **CURVES** | "PARABOLIC CURVES": click the points (up to 300), then `0` | `OPEN`, `CLOSD`, `FACTR` (smoothness 1 to 9), `UNDO`. With only three or four points `CLOSD` left one straight segment; eight points round an oval closed properly |
 | **DASHEDLINE** | start, end; more ends chain on; `0` breaks off | `DASHD`, `DTDSH` (dot-dash) |
 | **PROJECTION** | like RANDOM copy, and joins the ends of the two copies with lines | as copy |
 | **OFFSETS** | see below | `THICK`, `UNDO`, `OFSET`, `SECT.`, `WALLS` |
@@ -387,7 +387,7 @@ of them.
 
 | Option | Does |
 |---|---|
-| `ROTAT` | angle, typed, clockwise from level |
+| `ROTAT` | tilted text: pick two points for its direction, or press **Space** and type the angle. `30` makes the text climb to the right, anticlockwise |
 | `MULTI` | several lines; Esc ends |
 | `LEFT`, `CENTR`, `RIGHT` | what the clicked point is |
 | `MONO` | equal spacing; off, an M is wider than an I |
@@ -430,7 +430,7 @@ type the path at `Enter file name :`.
 
 After INLIN or OFSET a second row appears: `PARAL` / `PERPN` (number along or across the line),
 `AUTO` (measure by itself; off, you type the number), `DIAM` (diameter sign), `DECIM` (1 to 4
-decimals), `ZEROS` (keep trailing zeros), `DUAL` (metric in brackets after inches), `HORIZ`, `VERTI`,
+decimals), `ZEROS` (keep trailing zeros), `DUAL` (metric in brackets after inches; when we tried it the brackets held only question marks), `HORIZ`, `VERTI`,
 `UNDO` (remove the last). PARAL, AUTO and DECIM start on.
 
 INLIN: click the two ends. OFSET: the two ends, then where the line goes. The number is written in the

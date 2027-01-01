@@ -212,6 +212,7 @@ Pick the element, give VERSCHIEBE GEPICT (`move-pic`). The box "Gepicte Elemente
 ### Rotate and scale
 These need two points in this order: **first the centre, then the element**. With only one point nothing happens; with the wrong number of points SCAL answers "Abbruch zu viel/wenig Pic's" ("aborted, too many or too few points"; **Aha** closes it). Then:
 - `rota-pic` / `ROTA-HOT` asks "Rotationswinkel:"; positive angles turn anticlockwise.
+- Text does not turn: rotating moves its anchor and the writing stays as it was. At 90 degrees the anchor landed correctly; at 45 degrees it was put on the zero point (0,0) each time it was tried.
 - `scal-pic` / `SCAL-HOT` asks "Scalierungsfactor".
 
 Put the centre on **empty paper**: if the first click lands on an element, SCAL-PIC can change that element too.
@@ -219,9 +220,12 @@ Put the centre on **empty paper**: if the first click lands on an element, SCAL-
 ### Mirror
 `MIRR-PIC` (or **1 PIC** in the SPIEGELN list) asks nothing and mirrors about the **X axis** (the horizontal line through zero), not about the construction line. **4 PIC-Kopie** keeps the original. The mirrored element often lands outside the view: zoom out.
 
+Pick **twice** before it: a point on empty paper, then the element. With only the one pick on the element, `mirr-pic` changed nothing. Typing `mirr` (key **)**) opens the SPIEGELN list.
+
 ### Break, offset, adjust
 - **BRAK** (key **6**): click a line or circle and give BRAK. A line becomes two lines, a circle two arcs. Points and text cannot be broken. Use a clicked point; a point set by `_xy` may not break anything.
 - **OFFS**: pick the element, click the side you want, give OFFS, type the distance.
+  For a circle or arc the program adds **half** of the typed distance to the radius (typed 3, radius 5 became 6.5) and draws a full dotted circle. In one test with a line the parallel came out on the side away from the click: check it.
 - **ORTH** and **LENL** straighten the construction line or set its length; follow with **LINE** for an exact horizontal, vertical or given-length line.
 - **INFO** (key **e**): click an element; a box shows its database number, angle or radius, and the zoom factor.
 - **INTS** (key **i**): click two elements that cross, then INTS. The two points are replaced by one at the crossing.
@@ -403,6 +407,11 @@ In the APT file Y counts upwards. With **1-Ja** some of the picked elements are 
 ## Traps
 - **Loading a flat drawing hangs the program.** If a drawing has no width or no height (one horizontal or vertical line, a single circle, point or text, a single ordinate dimension), **LADEN** never returns: the busy pointer stays and only a restart helps. Open another drawing first, then use **HINZULADEN**. Before saving, make sure the drawing extends both ways.
 - After HINZULADEN the view does not change; use ZOOM Out or FIT to see what arrived.
+- **Saving after a delete:** when DELE-PIC has left only one element, save answers "KEINE ELEMENTE !" (no elements) and writes nothing. Draw a second element before saving. An empty drawing cannot be saved either.
+- A text holds at most 37 characters; further typing overwrites the last one.
+- **No commas in a text** (the program's key file says "Komma bitte nicht im Text!"): a drawing with the text `A,B;C "D" 1,5` saved, but opening it stopped the program with "Panic: Address Error", each of three times.
+- `TEXT VER` is not a setting: it enters a vertical text at the picked point, as `TEXT HOR` enters a level one.
+- TG2K with a pick that was not on a circle once closed the program to the desktop.
 - The file selector keeps the last name. Press **Esc** before typing, or the old file is loaded again. Type the name with `.MOD` when loading.
 - Nothing appears when you draw: line colour or style is 0. Type `SETA-STY-01` and `SETA-LINECO-01`.
 - A black screen with no drawing can follow setting the background colour to Schwarz (it does not always). Set SETA-BACKCO to Weiss, or load a drawing.

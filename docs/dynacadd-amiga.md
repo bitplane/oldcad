@@ -82,7 +82,7 @@ The names below are the tokens used in the command interpreter or the online hel
 | Tangents | `LINE TANTO` takes two conics. `TANPOINT` takes an outside point and a circle or arc. The side where you pick can choose between solutions. |
 | Circle | `CIRCLE C2POINT` (default) takes center and rim. `CIRRAD` and `CIRDIA` take a number then center. `CIRCIRCUM` takes three points on the rim. `CBETWEEN` takes the endpoints of a diameter. The fixed-radius, two-rim-point option uses the radius and the order of the two picks. |
 | Circular arc | `ARC ARC3POINTS` uses center, start and end direction. It sweeps counterclockwise. `ARCRAD` and `ARCDIA` supply a size first. `ARCCIRCUM` takes three points on the arc, `ABETWEEN` constructs between diameter endpoints, and `ARCRADLOC` takes a radius and two rim points. Start/end-angle overrides still require the prompted position picks. |
-| Round a corner | `FILLET FILRAD` or `FILDIA` takes radius or diameter, then two lines. `CFILRAD` and `CFILDIA` are three-line corner rounds. Pick the sides you intend to retain and check the trim. |
+| Round a corner | `FILLET FILRAD` or `FILDIA` takes radius or diameter, then two lines. `CFILRAD` and `CFILDIA` are three-line corner rounds. Check the trim. On two lines that cross, `FILRAD` keeps the part of each line on the far side of the corner from your pick, so pick the ends you want cut off. |
 | Ellipse or elliptic arc | `ELLIPSE` takes center, major-axis position and minor-axis position. `ELLARC` adds start and end directions. The option pad sets major/minor radii or diameters, rotation, and start/end angles for the arc. |
 | Rectangle and regular polygon | `BOX` takes opposite corners. `POLYGON` takes center and a second point for size and rotation. The default polygon has six sides. Set sides, rotation, corner radius, corner-to-corner diameter or flat-to-flat width on its option pad. |
 | Filled 2D polygon | `SOLID` takes three or four corner positions. Finish after three for a triangle. After a quadrilateral the last two points become the first two for the next filled panel. |
@@ -119,11 +119,11 @@ Most linear dimension commands have an additional point for the dimension line o
 | `DIMHORI`, `DIMVERT` | Horizontal or vertical distance between positions |
 | Horizontal/vertical line options | Dimension the horizontal or vertical component of a selected line |
 | `DIMRAD`, `DIMDIA` | Radius or diameter of a circle or arc |
-| `DIMHCHAIN`, `DIMVCHAIN` | Horizontal or vertical chain between successive features |
+| `DIMHCHAIN`, `DIMVCHAIN` | Horizontal or vertical chain between successive features. With typed positions, give the features in order, then the position of the dimension line last, then right-click |
 | `DIMHBASE`, `DIMVBASE` | Horizontal or vertical dimensions with a common starting point |
 | `DIMCHCHAIN`, `DIMCVCHAIN` | Horizontal or vertical chain with constant placement |
 | `DIMCLINE`, `DIMCCLINE` | Centerline on a selected object, or circular center marking from a center and selected objects |
-| `LEADER` | Enter text, pick the arrow and leader points, and finish the chain |
+| `DIMLEADER` | Enter text in the editor, accept with Ctrl+Return, give the arrow tip and the leader points, and finish with the right button |
 | `DIMANGLE` | Pick two lines and place the angular dimension in the quadrant you want |
 
 **Setze → Bemaßung** controls arrows, circles or ticks, inside/outside placement, filled or hollow heads, extension and dimension lines, text position and formatting, units/precision, and linear and angular tolerances. Tolerances can be shown as limits, deviations or a symmetrical allowance. Dimension text shares the current text size settings. Arrow length follows text height. Right-click after the last feature of a repeated dimension to end the run. If you need to edit only the text or one arrow, release the dimension group first. For a projected sheet dimension of a 3D object, dimension in 2D from the displayed view. For a dimension in model space, work in 3D with the appropriate construction plane.
@@ -157,7 +157,7 @@ Select **TRANSFORM** at the top left. For a command taking several objects, sele
 
 ## Layers, pens and reports
 
-DynaCADD provides 256 numbered layers, 0–255. **Setze → Layer** shows the layer name, status, active flag, lock, color, width and style. Click a cell to edit it and use the right-side arrows to page. The active layer is shown above the sheet. The **EDITLAYER** pad has active layer, transparent layer, on/off, lock/unlock, rename and copy-to-layer. Text entry for layer sets accepts names, numbers and ranges such as `3-7,12`. A locked layer prevents edits and an off layer prevents viewing. Use the copy-to-layer tool to duplicate selected objects onto another layer, or **TRANSFORM → MODIFY → Objekt in andere Ebene** to reassign them.
+DynaCADD provides 256 numbered layers, 0–255. **Setze → Layer** shows the layer name, status, active flag, lock, color, width and style. Click a cell to edit it and use the right-side arrows to page. The active layer is shown above the sheet. The **EDITLAYER** pad has active layer, transparent layer, on/off, lock/unlock, rename and copy-to-layer. `SELLAYER` makes a layer active **and turns every other layer off**. `SELLAYERT` makes it active and leaves the others as they are. Text entry for layer sets accepts names, numbers and ranges such as `3-7,12`. A locked layer prevents edits and an off layer prevents viewing. Use the copy-to-layer tool to duplicate selected objects onto another layer, or **TRANSFORM → MODIFY → Objekt in andere Ebene** to reassign them.
 
 Under **Setze → Stiftparameter**, pick the pen color, line style and width. **Stiftstil definieren** edits the dash pattern and name. The **EDITLAYER** pad’s color, style and weight by layer switches (`COLLAYER`, `COLSTYLE`, `COLWEIGHT`) make the corresponding properties follow the layer. Check these switches if changing the current pen has no visible effect on new geometry. **Programmfarben** and **Papierfarbe** control screen colors. A low-color Workbench mode may make several pen colors look similar.
 

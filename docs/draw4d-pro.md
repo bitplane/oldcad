@@ -163,6 +163,9 @@ drawing: **Point X, Point Y, Point Z**, **Current Point** with `<` `>`, and the 
   polygon so that the current point lands there.
 - Press DONE, then **right click in the drawing**. Without the right click Save keeps the old
   shape, although the screen shows the new one.
+- The same goes before **New Poly**: a first point placed with Move Pnt was saved as 0,0,0 when New
+  Poly was pressed next. Finish each polygon with DONE and a right click.
+- The Point fields take **whole numbers only**; the decimal point is ignored (1.5 becomes 15).
 
 Just after loading a drawing the current point reads NA until you use New Poly or New Pnt.
 
@@ -172,19 +175,25 @@ Just after loading a drawing the current point reads NA until you use New Poly o
 (0, 0, 0), **Grid** (Off) and **Segments X, Y, Z**, then ACCEPT. A length of 0 leaves the
 rectangle flat in that direction.
 
-*Tools > Make An Arc* (SH m) asks for Segments, Center, Radii and Angle.
+*Tools > Make An Arc* (SH m): **Angle**, **Segments**, **Center X, Y, Z** and **Set Radii**, which opens
+*Arc Radii* (*Sigrad* and 16 radii). With Angle 360, Segments 12 and the radii left alone
+you get a 12-sided polygon of radius 10000; 90 degrees gives a quarter arc closed by its chord. A
+negative angle made nothing. The requesters keep what you last typed.
 
 ### Extrude, lathe, extrude along a path
 
 - **Extrude** (10L): select a polygon, left-click the icon, drag a short way in the drawing,
   right click. A rectangle becomes a closed box of 6 polygons. The depth and direction are
   the Offset in *Extrude Defaults* (right button, CTRL e), 10000 along Y to start:
-  Offset X, Y, Z (0, 10000, 0), Final X, Y, Z % (100: smaller tapers the far end), Segments (1),
+  Offset X, Y, Z (0, 10000, 0), Final X, Y, Z % (100: smaller tapers the far end), Segments (1). A taper shrinks the far end
+  towards the current point, not towards the middle.
   Last Poly (On: closes the end), Swell (Near) and Power (0).
 - **Lathe** (11L): select, left-click, drag to the right, right click. The outline is swept
   round in steps. *Sweep Defaults* (right button, CTRL l): Angle (360), Segments (12),
   Connect Last (On), Solid (On), Type 1 to 4 (3), Final X, Y, Z % (100), Offset X, Y, Z (0).
-  A flat outline turned within its own plane stays flat.
+  A flat outline turned within its own plane stays flat. The axis chosen with X, Y, Z runs through the
+  **current point**, so leave that point on the intended axis: a line from (3000,0,-3000) to (0,0,3000),
+  axis Z, 4 segments, gives a square pyramid. A line lying along the axis gives only copies of itself.
 - **Extrude along a path** (10R): select the path, left-click the icon. The message *Click OK,
   then choose shape to extrude* appears: click OK, then click the shape near one of its points.
 
@@ -192,11 +201,13 @@ rectangle flat in that direction.
 
 Select first. See "The way the changing tools work" above.
 
-- **Rotate** (6L): turns about the origin. Drag sideways; a fairly short drag to the right
-  gives about 90 degrees. *Rotate Requester* (right button): Rotate X, Y, Z.
+- **Rotate** (6L): drag sideways; a fairly short drag to the right gives about 90 degrees and
+  turns about the origin. *Rotate Requester* (right button): Rotate X, Y, Z in degrees;
+  ACCEPT turns the selection at once, about the **current point**; right click to keep it.
 - **Scale** (11R): each axis separately, about the centre of the object. Across changes the
   width, up and down the height. Dragging far past zero makes the factor negative, which
-  mirrors the shape. *Scale Defaults* (CTRL s): Scale X, Y, Z (50) and Radial (Off).
+  mirrors the shape. *Scale Defaults* (CTRL s): Scale X, Y, Z (50) and Radial (Off), in percent; with something
+  selected, ACCEPT scales it at once (200, 100, 50 doubles the width and halves the height).
 - **Mirror** (13R): needs exactly one path in the selection; without it the message is *One
   path must be selected*. Make a path (see "Paths and animation"), use *Tools > Select All*,
   left-click the icon: the mirrored shape is drawn at once. Right click to accept. With all

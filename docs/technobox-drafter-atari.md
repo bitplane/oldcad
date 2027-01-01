@@ -91,7 +91,7 @@ Icons are listed by row, then column (1 to 5). The German names are the ones the
 
 | col | name | order of clicks and prompts |
 |--|--|--|
-| 1 | `Vollkreis` (full circle) | `Mittelpunkt (a)`: give the centre. Box `Radius:` (at first 10.0, later the last value). Each further centre you give gets a circle of the same radius, without asking, until you choose another icon |
+| 1 | `Vollkreis` (full circle) | `Mittelpunkt (a)`: give the centre. Box `Radius:` (at first 10.0, later the last value). Each further centre you give gets a circle of the same radius, without asking. The box does not come back in the same session, even after other icons and a new drawing. Restart the program to type a new radius |
 | 2 | `Kreisbogen links` (arc anticlockwise) | `Mittelpunkt (a)` centre, `Kreisanfang (r)` start, `Kreisende (r)` end. Start and end are both measured from the centre |
 | 3 | `Kreisbogen rechts` (arc clockwise) | the same, turning the other way |
 | 4 | `Kreis durch 3 Punkte` (arc through 3 points) | three points, each relative to the one before |
@@ -244,7 +244,7 @@ The status line shows the layers as `Ebene: >2<1,( )`: the active one in `> <`, 
 | `X-Y-Z Achsen...` | your own axes: boxes `X - Achse:` and `Y - Achse:`. The angle must be more than 5 and less than 75 degrees, says the program's message |
 | `Einheiten...` (units) | box `Koordinatenanzeige` (coordinate display): `Einheit` Millimeter, Zentimeter, Dezimeter, Meter, 1/10 Inch, Inch, Foot, Yard; `Darstellung` `Normal`, `Polar`, `Keine` (none); `Kommast.:` decimal places |
 
-With an American sheet size the unit starts as 1/10 inch.
+With an American sheet size the unit starts as 1/10 inch. Typed coordinates are in the chosen unit (with `Inch`, `x=1,y=1` is the point 25.4 mm from the corner). The unit is not saved in the drawing, and a unit chosen before `Neu` does not carry over to the new drawing.
 
 ### Linie (line)
 

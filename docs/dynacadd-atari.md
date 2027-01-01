@@ -268,7 +268,7 @@ A linear dimension is a group of two extension lines, two arrowheads, two dimens
 | `SETPSPACE` | character spacing |
 | `TEXTLEFT`, `TEXTRIGHT`, `TEXTCENT` | justification |
 
-**Trap:** text width and height are **always in millimetres on a metric sheet and in inches otherwise**, not in the sheet's unit. On a centimetre sheet, height `1` gives 1 mm lettering. The values stay as defaults for later text and dimensions. The default font is `LEROY_R` at 0.1 x 0.125 inch.
+**Trap:** text width and height are **always in millimetres on a metric sheet and in inches otherwise**, not in the sheet's unit. On a centimetre sheet, height `1` gives 1 mm lettering. The values stay as defaults for later text and dimensions. With the mouse, the width and height icons open the calculator; they do not stay dark afterwards. The default font is `LEROY_R` at 0.1 x 0.125 inch.
 
 Special characters: `%%c` diameter, `%%d` degree, `%%p` plus/minus, `%%nnn` character number.
 
@@ -431,7 +431,7 @@ You get two walls 2 units high. `PROJSCALE` makes the copy larger or smaller as 
 4. Click the profile (or **ALL** on the lower pad), then `;` or the right button.
 5. Give two positions for the axis, then `;` or the right button **again**.
 
-With the mouse, **Revolve** is the curly arrow in the Transform family. The angle and number of copies are forgotten each time the command starts.
+With the mouse, **Revolve** is the curly arrow in the Transform family. Angle and number of copies are forgotten each time the command starts; their icons turn dark once set, and pressing a dark one switches it off.
 
 **Keep the profile just off the axis.** A profile that ends on the axis itself may never finish. Ending it at X = 0.05 works. On an 8 MHz ST, a profile of 9 lines turned into 16 copies with faces, in two views, takes about two minutes, and `HIDEFACE` afterwards about six.
 
@@ -548,6 +548,7 @@ Native files begin `DYNACADD2.0` and hold coordinates in inches whatever the she
 - **In:** DEF, DXF 2D, DXF 3D, 3D2 (CAD-3D 2.0), and a merge button. In the selector type the file name **with its extension**.
 - **Out:** DEF 3.0, DXF 2D, DXF 3D, 3D2. Type a name; the extension is added. Writing a surfaced model can take a minute or more on an ST. The hourglass shows until it's finished.
 - The **Imagine** and **Sculpt 3D** buttons are greyed.
+- Writing takes a while for a surfaced model (a minute or more on an ST). The hourglass shows, and the file may be empty until it is finished.
 
 **DEF** is DynaCADD's own exchange text. It carries 2D objects, the model and the views; `DEF300.DOC` on the disks describes it. DEF 1.0 files are not read by version 2.0 and later, and since version 3.00 the `Version` entry is required.
 
