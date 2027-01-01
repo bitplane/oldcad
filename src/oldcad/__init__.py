@@ -46,6 +46,7 @@ from oldcad import (
     versacadmac,
     visualcadd,
     xcad,
+    zpcad,
 )
 from oldcad.errors import FormatError
 
@@ -91,6 +92,7 @@ FORMATS = (
     cadvantage,
     pcdraftcad,
     supercad,
+    zpcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
