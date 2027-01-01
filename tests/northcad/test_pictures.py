@@ -14,6 +14,7 @@ FULL = (0, 0, 640, 480), (319.5, 239.5), (640, 480), 1.146
 MENU = (2, 21, 548, 479), (274.5, 249.5), (550, 459), 1.157  # beside the menu
 FULL_SCREEN = sorted(path.stem for path in (DATA / "screen").glob("*.png") if not path.stem.endswith("-views"))
 WITH_MENU = sorted(path.stem for path in (DATA / "fine" / "screen").glob("*.png"))
+WRITTEN = "edit", "solids"  # by oldcad, and then by the program
 WHITE = 255, 255, 255
 MOST = 15  # dots of a picture that can have nothing like them near by
 MORE = "settings", "grid", "bg4"  # The first two have axes, and the last a cursor that isn't white
@@ -44,6 +45,7 @@ def missing(one, other):
     ("path", "screen", "part"),
     [
         *((DATA / f"{name}.n3d", DATA / "screen" / f"{name}.png", FULL) for name in FULL_SCREEN),
+        *((DATA / "written" / f"{name}.n3d", DATA / "written" / "screen" / f"{name}.png", FULL) for name in WRITTEN),
         *((DATA / "fine" / f"{name}.n3d", DATA / "fine" / "screen" / f"{name}.png", MENU) for name in WITH_MENU),
     ],
     ids=lambda value: value.stem if isinstance(value, Path) and value.suffix == ".n3d" else "",

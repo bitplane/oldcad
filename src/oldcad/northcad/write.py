@@ -32,7 +32,9 @@ WIDE = 50  # units, for a line to be shown as both of its edges
 COARSER = 1000, 300, 100  # how many times smaller than the drawing the errors of a curve can be, if it has to be so
 TURNED = 0.02  # how far from the way that it was seen a view can be without a note
 LETTERS = FONTS["romans"]
-ALIKE = {"×": "x", "–": "-", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"', "ø": "o", "Ø": "O", "µ": "u", "ß": "s"}
+ALIKE = str.maketrans(
+    {"×": "x", "–": "-", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"', "ø": "o", "Ø": "O", "µ": "u", "ß": "ss"}
+)
 _FONT = lettering.KNOWN[LETTERS]
 # The program's frame and menus use the last three colours, so those are the last to change.
 SLOTS = range(1, raw.COLOURS)
@@ -212,7 +214,7 @@ class _Writer:
         return [(edge, look.colour) for edge in edges] if look else []
 
     def text(self, shape):
-        plain = "".join(map(_nearest, shape.text))
+        plain = "".join(map(_nearest, shape.text.translate(ALIKE)))
         if not plain.strip() or not shape.height:
             return []
         if plain != shape.text:
@@ -246,7 +248,7 @@ class _Writer:
         points = [point for stroke in strokes for point in stroke.ends]
         if not points:
             return strokes
-        if _fits(points, turn) and _whole(points) and _size([points]) >= LEAST:
+        if _fits(points, turn, 1, raw.ALL, raw.ALL) and _whole(points) and _size([points]) >= LEAST:
             return strokes
         middle = _middle(points)
         around = [tuple(a - b for a, b in zip(point, middle, strict=True)) for point in points]
@@ -360,12 +362,12 @@ def _whole(points):
     return all(float(value).is_integer() for point in points for value in point)
 
 
-def _fits(points, turn, size=1):
+def _fits(points, turn, size, wide=ACROSS, high=UP):
     """Whether everything is on the screen, and in the space that the program has."""
     if any(abs(value) * size > raw.FURTHEST - 1 for point in points for value in point):
         return False
     seen = (turn.point(point) for point in points)
-    return all(abs(x) * size <= ACROSS and abs(y) * size <= UP for x, y, _ in seen)
+    return all(abs(x) * size <= wide and abs(y) * size <= high for x, y, _ in seen)
 
 
 def _axes(turn):
@@ -392,6 +394,5 @@ def _angles(turn):
 
 def _nearest(letter):
     """The same letter if there are lines for it, or else without its accent, or a question mark."""
-    letter = ALIKE.get(letter, letter)
     plain = unicodedata.normalize("NFKD", letter)[0]
     return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")
