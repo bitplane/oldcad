@@ -65,7 +65,6 @@ LIMITS = Limits(
     length_of=_length_of,
     slants=(0, letters.SLANT),
     underlines=True,
-    points=raw.MOST_POINTS,
     even=True,
     spacing=True,
     furthest=FURTHEST * 1000,
@@ -232,12 +231,8 @@ class _Writer:
         picked = shown & ~seen
         active = active if active & shown else shown & -shown or 1
         struct.pack_into("<4I", data, 78, active, picked & every, seen, used)
-        boxes = [found.box for found in elements]
-        if boxes:
-            low, high = (
-                [pick(box[place + axis] for box in boxes) for axis in (0, 1)] for pick, place in ((min, 0), (max, 2))
-            )
-            struct.pack_into("<4f", data, 102, *low, *high)
+        if elements:
+            struct.pack_into("<4f", data, 102, *_around(elements))
         return Sheet.new(replace(header, data=bytes(data)), elements, self.version)
 
     def layer_name(self, layer):
@@ -286,7 +281,15 @@ class _Writer:
         return self.round(shape, layer, number, looks)
 
     def line(self, shape, layer, number, looks):
-        points = [self.at(point) for point in shape.points]
+        points, most = [self.at(point) for point in shape.points], raw.MOST_POINTS
+        if len(points) > most:
+            points += points[:1] if shape.closed else []
+            pieces = [points[start : start + most] for start in range(0, len(points) - 1, most - 1)]
+            return [found for some in pieces for found in self.pieces(some, False, layer, number, looks)]
+        return self.pieces(points, shape.closed, layer, number, looks)
+
+    def pieces(self, points, closed, layer, number, looks):
+        """A line with few enough points for one object."""
         box = _box(points)
         if len(points) == 2 and not looks.get("hatch_width"):
             return [element(raw.LINE, layer, number, second=points[0], third=points[1], box=box, **looks)]
@@ -296,7 +299,7 @@ class _Writer:
             ahead = some[:1] if kind == raw.MORE and some else [(0, 0)]
             some = some[1:] if kind == raw.MORE else some
             packed = b"".join(struct.pack("<2f", *point) for point in some).ljust(64, b"\0")
-            counts = {"closed": int(shape.closed), "count": len(points), "steps": 0}
+            counts = {"closed": int(closed), "count": len(points), "steps": 0}
             one = element(kind, layer, number, points=packed, box=box, **counts, **looks)
             found.append(
                 Element(one.data[:106] + struct.pack("<2f", *ahead[0]) + bytes(12) + one.data[126:])
@@ -346,16 +349,16 @@ class _Writer:
         looks = {"hatch": hatch, "hatch_width": number, "distance": distance, "shift": 0.0}
         found = []
         for boundary in shape.boundaries:
-            if pen or not fill.lines:
+            simple = not isinstance(boundary, list) or len(boundary) <= raw.MOST_POINTS
+            if simple and (pen or not fill.lines):
                 found += self.edge(boundary, layer, edge or number, **looks)
-            else:
-                found += self.bare(boundary, layer, number, looks)
+                continue
+            # The lines between these two are only its edge, and aren't drawn.
+            sides = self.edge(boundary, layer, edge or number)
+            looks["box"] = _around(sides)
+            found += [element(raw.AREA, layer, number, **looks), *sides, element(raw.AREA_END, layer, number, **looks)]
+            found += sides if edge and pen else []
         return found
-
-    def bare(self, boundary, layer, number, looks):
-        """Hatching without a line round it isn't possible, so that gets the faintest dots."""
-        self.new.note("Hatching has a dotted line round it, as it can't be without one")
-        return self.edge(boundary, layer, number, pattern=2, **looks)
 
     def reference(self, shape, layer):
         place, scale = shape.place, shape.place.scale[0]
@@ -416,3 +419,7 @@ class _Writer:
 def _box(points):
     xs, ys = zip(*points, strict=True)
     return min(xs), min(ys), max(xs), max(ys)
+
+
+def _around(elements):
+    return _box([found.box[place : place + 2] for found in elements for place in (0, 2)])
