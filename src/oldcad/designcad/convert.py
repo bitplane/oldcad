@@ -68,7 +68,7 @@ class _Maker:
     def __init__(self, document):
         self.document = document
         self.unit = document.unit or 1
-        self.new = Drawing("DesignCAD", [], problem=document.problem, source=document)
+        self.new = Drawing("DesignCAD", [], up="y", problem=document.problem, source=document)
         self.next = 0
         self.symbols = {}  # the numbers of the objects for them, by their keys
 

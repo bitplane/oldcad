@@ -51,6 +51,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
+| 3D viewers and editors | `.glb`, `.gltf` | no | yes |
 
 ```python
 import oldcad
@@ -97,6 +98,12 @@ was in feet or inches.
 An SVG is as big as the real thing, or as the sheet if there is one. Each layer is a group with
 its name, and text can still be edited. Solids are drawn from the same side as in a picture, with
 what's behind them hidden.
+
+A glTF is for looking at models in today's 3D viewers, from `oldcad.write(drawing, "model.glb")` or
+`oldcad model.n3d model.glb`. A `.gltf` is the same as text, also in one file. Everything is at its real
+size in metres. Solids and filled areas become triangles, and lines, curves and the letters of texts become
+thin lines. Layers, symbols and objects keep their names, and copies of a symbol share one mesh. A flat
+drawing stands up on a sheet of its paper.
 
 ## Pictures
 
