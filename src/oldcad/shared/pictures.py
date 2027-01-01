@@ -26,9 +26,9 @@ def extensions():
     return {extension for extension, format in Image.registered_extensions().items() if format in Image.SAVE}
 
 
-def write(drawing, extension, size=None):
+def write(drawing, extension, size=None, show=None):
     """The bytes of a picture that fits in a size in pixels, and notes on what it lacks."""
-    image, missing = raster.draw(drawing, (size, size) if isinstance(size, int) else size)
+    image, missing = raster.draw(drawing, (size, size) if isinstance(size, int) else size, show=show)
     file = io.BytesIO()
     try:
         image.save(file, Image.registered_extensions()[extension])

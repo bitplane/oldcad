@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, geometry, hatching
+from oldcad.shared import curves, geometry, hatching, looking
 
 DRAW = 1  # a bit of a point: there's a line to it from the one before
 HANDLE = 0x800  # and another: it's only there to be picked up
@@ -40,6 +40,8 @@ SMALL = 1e-9
 FINENESS = 2000  # how many times smaller than a curve the errors of its lines are, for a pattern in it
 BLACK = Colour(0, (0, 0, 0))
 MAIN = 1  # the view that everything is in, if there are any
+
+USUAL_VIEW = "View_0"
 
 
 def convert(document, tolerant=False):
@@ -197,6 +199,13 @@ class _Converter:
         for root in roots or document.entries(raw.DRAWING):
             new.objects += self.objects(root.children)
         self.show()
+        for entry in document.entries(raw.VIEWS):
+            name, box = self.plain(raw.VIEWS, entry[0]), entry[1][2]
+            # The first is only a page, which the program makes for every drawing.
+            if words(name) != USUAL_VIEW and isinstance(box, tuple) and len(box) == 4:
+                looking.add(
+                    new, words(name), (box[0], box[2], box[1], box[3]), view=MAIN if MAIN in new.views else None
+                )
         return new
 
     def show(self):

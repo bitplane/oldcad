@@ -2,6 +2,7 @@
 
 import itertools
 import math
+import struct
 from dataclasses import replace
 
 from oldcad.formats.visualcadd import document as raw
@@ -26,7 +27,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, looking
 
 # Properties of an entity, and one of the drawing.
 LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
@@ -132,6 +133,10 @@ class _Converter:
             self.definitions()
         self.new.objects += map(self.object, document.entities)
         self.layers()
+        shown = document.setting(raw.VIEW) if not document.header else None
+        if shown and len(shown.extra) >= 44:
+            box = (length * self.size for length in struct.unpack_from("<4d", shown.extra, 12))
+            looking.add(self.new, "", tuple(box), last=True)
         return self.new
 
     def definitions(self):

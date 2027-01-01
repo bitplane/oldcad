@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Seen
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, parts, pixels, textures
+from oldcad.shared import curves, dimensions, geometry, looking, parts, pixels, textures
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
@@ -34,9 +34,9 @@ WIDTHS = [
 _FORBIDDEN = re.compile("[^\t\n\r\x20-\x7e\xa0-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 
 
-def write(original):
+def write(original, show=None):
     """The bytes of a file, and notes on what it doesn't show."""
-    return _Writer(original).run()
+    return _Writer(*looking.at(original, show)).run()
 
 
 def _keeps(shape):
@@ -150,7 +150,8 @@ class _Group:
 
 
 class _Writer:
-    def __init__(self, original):
+    def __init__(self, original, aim=None):
+        self.aim = aim
         self.original = original
         self.defs = {}  # elements by what they're made from, which can be used many times
         self.symbols = {}  # the marks of each, by its number and the colour of the layer that it's on
@@ -158,15 +159,16 @@ class _Writer:
         self.pictures = {}  # links to what's in them, by that
         seen = list(original.walk())
         tilted = any(view.open and view.turn and not view.turn.flat for view in original.views.values())
+        tilted = tilted or bool(aim and aim.turn and not aim.turn.flat)
         self.solid = tilted or any(map(has_depth, seen))
         self.seen = seen if self.solid else []
-        self.facing = way_to_face(original, seen) if self.solid else None
+        self.facing = aim and aim.turn or (way_to_face(original, seen) if self.solid else None)
         if self.solid:
             self.new = replace(original, notes=list(original.notes))
             self.scale = UNITS.get(original.unit, 1)
             self.millimetre = 1 if original.views else millimetre(original) * self.scale
         else:
-            self.new = simplify(original, LIMITS)
+            self.new = simplify(original, LIMITS, facing=self.facing)
             self.millimetre = millimetre(original) * UNITS.get(original.unit, 1)
             if original.sheet and original.views:
                 self.millimetre = 1
@@ -190,7 +192,11 @@ class _Writer:
         old = self.original
         # A sheet with things at a scale that aren't in a view would be another size than they are.
         scaled = any(thing.scale for thing in (*old.layers.values(), *old.everything()))
-        if old.sheet and not self.solid and (old.views or not scaled):
+        if self.aim and self.aim.box:
+            on_paper = looking.on_paper if self.solid and old.views else looking.at_size
+            left, low, right, up = on_paper(old, self.aim.view)
+            top, wide, high = -up, right - left, up - low
+        elif old.sheet and (self.aim.sheet if self.aim else not self.solid and (old.views or not scaled)):
             wide, high = old.millimetres
             left, top = 0, -high
         else:

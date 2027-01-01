@@ -4,6 +4,7 @@ import itertools
 import math
 
 from oldcad.errors import FormatError
+from oldcad.formats.mtcad import document as raw
 from oldcad.formats.mtcad import tables
 from oldcad.formats.mtcad.document import (
     BASE,
@@ -23,6 +24,7 @@ from oldcad.formats.mtcad.document import (
 )
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Picture, Place, Reference, Text
+from oldcad.shared import looking
 from oldcad.shared.beside import NOT_HERE, linked
 
 ALIGNS = "left", "centre", "right"
@@ -85,6 +87,8 @@ class _Drawing:
         self.new.objects = main.run() + main.overlays()
         self.new.groups = main.groups
         self.layers()
+        box = tuple(place * size for place in raw.WINDOW.unpack_from(self.document.head, raw.SEEN))
+        looking.add(self.new, "", box, last=True)
         return self.new
 
     def layers(self):

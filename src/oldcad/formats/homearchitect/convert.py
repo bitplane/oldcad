@@ -3,6 +3,7 @@
 import contextlib
 import itertools
 import math
+import struct
 from dataclasses import replace
 
 from oldcad.formats.homearchitect import document as raw
@@ -11,6 +12,7 @@ from oldcad.formats.homearchitect.joints import LEFT, RIGHT, Run, go_round, join
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text
+from oldcad.shared import looking
 from oldcad.shared.arial import width  # of the letters of Arial
 
 PROGRAM = "3D Home Architect"
@@ -235,6 +237,15 @@ class _Converter:
             source=self.document,
         )
         new.symbols = list(self.symbols.values())
+        settings = self.document.settings
+        (wide,) = struct.unpack_from("<H", settings, raw.VIEW_WIDE)
+        (scale, _, across), (_, other, down) = (
+            struct.unpack_from("<3d", settings, place) for place in (raw.VIEW_ACROSS, raw.VIEW_DOWN)
+        )
+        if scale > 0 > other:
+            # The file doesn't say how high the window was.
+            high = wide * tables.WINDOW[1] / tables.WINDOW[0]
+            looking.add(new, "", (-across / scale, (high - down) / other, (wide - across) / scale, -down / other), True)
         if self.document.settings[raw.SHOWN_TOO] & raw.ROOM_SIZES and any(item.word == "room" for item in new.objects):
             new.note("dimension-lost: The sizes that the program writes in rooms aren't shown")
         if self.lost:

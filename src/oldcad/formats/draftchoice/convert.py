@@ -22,7 +22,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
 )
-from oldcad.shared import geometry
+from oldcad.shared import geometry, looking
 
 DIMENSIONS = ("along", "ordinate", "level", "bearing")
 MOST_SIDES = 1000
@@ -53,7 +53,7 @@ def convert(document, tolerant=False):
             use.name, use.target = symbols[use.target - 1].name, numbers[use.target - 1]
         else:
             use.name, use.target = str(use.target), None
-    return drawing.Drawing(
+    new = drawing.Drawing(
         program="DraftChoice",
         objects=objects,
         unit="m",
@@ -69,6 +69,22 @@ def convert(document, tolerant=False):
         problem=document.problem,
         source=document,
     )
+    shown, named = document.views
+    for name, left, bottom, across, up in named:
+        # A new drawing has eight of them, which are all the same until you save one.
+        if (left, bottom, across, up) != named[0][1:] or len({view[1:] for view in named}) > 1:
+            looking.add(new, name, _seen(left, bottom, across, up))
+    if shown:
+        looking.add(new, "", _seen(*shown), last=True)
+    return new
+
+
+def _seen(left, bottom, across, up):
+    """What's in the window, given its corner and its scales."""
+    if not across > 0 or not up > 0:
+        return 0, 0, 0, 0
+    wide, high = tables.WINDOW
+    return left, bottom, left + wide / across, bottom + high / up
 
 
 def colour_of(number):

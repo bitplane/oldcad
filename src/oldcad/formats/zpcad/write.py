@@ -22,7 +22,7 @@ from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, sim
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # The plotter's pens, as the program's own formats for plots in colour have them, and then the paper.
 PALETTE = BLACK, (255, 0, 0), (0, 0, 255), (0, 160, 0), (255, 128, 0), (255, 255, 0), BLACK, BLACK, WHITE
-SCREEN = 1.568306011  # how much wider it is than high
+SCREEN = raw.SCREEN
 DETAIL_SCREEN = 573 / 365  # the same, for a detail
 ROOM = 1.05, 1.4  # how much higher than the drawing its area is, and than a detail's frame that is
 AREA = -784.153, -500, 1000  # the left, bottom and height of the usual one

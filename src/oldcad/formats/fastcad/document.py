@@ -272,6 +272,26 @@ class Document:
         return next((block.data for block in self.blocks if isinstance(block, Table) and block.kind == kind), b"")
 
     @property
+    def views(self):
+        """The name and box of each saved view and set of views, and of what was in the first window."""
+        found, sets = [], self.table(VIEW_SETS)
+        place = 18
+        while place + 56 <= len(sets):
+            (size,) = struct.unpack_from("<I", sets, place)
+            name = sets[place + 4 : place + 36].split(b"\0")[0].decode("cp1252", "replace")
+            last = name == "unnamed"
+            found.append(("" if last else name, _seen(sets, place + 40), last))
+            if size < 56:
+                break
+            place += size
+        views = self.table(VIEWS)
+        for place in range(16, len(views) - 79, 80):
+            name = views[place + 52 : place + 80].split(b"\0")[0].decode("cp1252", "replace")
+            if name and name.lower() != "unnamed view":
+                found.append((name, _seen(views, place), False))
+        return found
+
+    @property
     def settings(self):
         data = self.table(SETTINGS)
         if len(data) < 104:
@@ -427,3 +447,9 @@ def corners(points):
         return None
     xs, ys = ([point[axis] for point in points] for axis in (0, 1))
     return min(xs), min(ys), max(xs), max(ys)
+
+
+def _seen(data, place):
+    """A box that's saved as its width, its height and its middle."""
+    wide, high, x, y = struct.unpack_from("<4f", data, place)
+    return x - wide / 2, y - high / 2, x + wide / 2, y + high / 2

@@ -7,6 +7,7 @@ from oldcad.formats.zpcad import document as raw
 from oldcad.formats.zpcad.letters import FONTS
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Colour, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.shared import looking
 from oldcad.shared.atari import decode
 from oldcad.shared.black_and_white import INK, PAPER
 
@@ -48,6 +49,9 @@ def convert(document):
     scale = 1 / scale if 1e-9 < scale < 1e9 and scale != 1 else None
     for number in sorted(used):
         new.layers[number] = drawing.Layer(number, COLOURS[0], name_of(number), scale=scale)
+    left, bottom, height = document.setting(raw.AREA, 3)
+    if height > 0:
+        looking.add(new, "", (left, bottom, left + raw.SCREEN * height, bottom + height), last=True)
     return new
 
 

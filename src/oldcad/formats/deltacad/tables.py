@@ -53,3 +53,7 @@ def dashes(pattern, settings, length):
         return ()
     count = max(2, math.ceil((length + between) / (most + between) - 1e-9))
     return ((length + between) / count - between, gap, *short)
+
+
+# How many inches of paper a window on a usual screen shows at the scale 1. The file only has where its middle is.
+WINDOW = 10, 6.5

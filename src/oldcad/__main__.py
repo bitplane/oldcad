@@ -12,6 +12,7 @@ from pathlib import Path
 
 import oldcad
 from oldcad.errors import FormatError
+from oldcad.shared import looking
 
 FINE, UNREADABLE, WRONG, DAMAGED, NO_FILE = range(5)
 MOST_BYTES = 256 << 20
@@ -27,6 +28,12 @@ def main(arguments=None):
     parser.add_argument("--file-version", metavar="NAME", help="which version of it to save, such as 2007 for a DXF")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
     parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
+    parser.add_argument(
+        "--show",
+        metavar="WHAT",
+        type=_part,
+        help="for a picture: sheet, all, last, the name of a view, or a part such as 0,0,100,50",
+    )
     parser.add_argument("--strict", action="store_true", help="don't save it if anything would be lost")
     parser.add_argument("--version", action="version", version=f"oldcad {_version()}")
     options = parser.parse_args(arguments)
@@ -58,7 +65,13 @@ def main(arguments=None):
     if options.out:
         try:
             notes = oldcad.write(
-                drawing, options.out, options.format, options.file_version, strict=options.strict, size=options.size
+                drawing,
+                options.out,
+                options.format,
+                options.file_version,
+                strict=options.strict,
+                size=options.size,
+                show=options.show,
             )
         except ImportError:
             print("Pictures need Pillow, from: pip install oldcad[pillow]", file=sys.stderr)
@@ -72,6 +85,14 @@ def main(arguments=None):
         print(f"{options.drawing}: {drawing.problem}", file=sys.stderr)
         return DAMAGED
     return FINE
+
+
+def _part(text):
+    """What to show: four numbers if it's that, or else a name."""
+    try:
+        return tuple(map(float, text.split(","))) if text.count(",") == 3 else text
+    except ValueError:
+        return text
 
 
 def _version():
@@ -91,6 +112,8 @@ def about(drawing):
     lines = [f"Program: {drawing.program}", f"Unit: {drawing.unit or 'unknown'}"]
     if drawing.sheet:
         lines.append(f"Sheet: {drawing.sheet.size[0]:g} x {drawing.sheet.size[1]:g} {drawing.sheet.unit}")
+    if views := looking.names(drawing):
+        lines.append(f"Views: {', '.join(views)}")
     lines.append(f"Objects: {len(everything)}")
     lines += [f"  {kind}: {count}" for kind, count in sorted(kinds.items())]
     lines += [f"Note: {note}" for note in drawing.notes]

@@ -13,7 +13,7 @@ from oldcad.formats.cycas.signs import Sign
 from oldcad.model.buildings import Room
 from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Lines, Pen
-from oldcad.shared import hatching
+from oldcad.shared import hatching, looking
 
 PROGRAM = "CYCAS"
 SCALE = 100
@@ -85,6 +85,10 @@ class Converter:
             if values["group"]:
                 groups.setdefault(values["group"], []).append(number)
         self.new.groups = [Group(str(number), members) for number, members in groups.items()]
+        cameras = [element.values for element in self.document.elements if element.tag == "OCAM"]
+        for number, values in enumerate(cameras, 1):
+            name = f"camera {number}" if len(cameras) > 1 else "camera"
+            looking.camera(self.new, name, values["eye"], values["target"], values["angle"])
         return self.new
 
     def pen(self, number, line=0):

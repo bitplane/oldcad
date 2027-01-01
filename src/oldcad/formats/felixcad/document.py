@@ -170,6 +170,7 @@ class Screen:
     height: float = 1
     twist: float = 0
     name: str = ""
+    ratio: float = 1.3874  # how many times wider it is than high
 
     def pack(self):
         out = _Out()
@@ -177,10 +178,20 @@ class Screen:
         out.add("2d", *self.centre)
         out.add("6d", 0, 0, 1, 1, 1, 1)
         out.add("3d3d", *self.direction, *self.target)
-        out.add("7d", self.height, 1.3874, 50, 0, 0, 0, self.twist)
+        out.add("7d", self.height, self.ratio, 50, 0, 0, 0, self.twist)
         out.add("10H", 1, 0, 0, 100, 1, 1, 0, 0, 0, 0)
         out.add("s", self.name)
         return bytes(out.data)
+
+
+@dataclass
+class SavedView:
+    name: str
+    centre: tuple
+    size: tuple
+    direction: tuple
+    target: tuple
+    twist: float = 0
 
 
 @dataclass
@@ -532,6 +543,7 @@ class Document:
     layers: list = field(default_factory=list)
     styles: list = field(default_factory=list)
     screen: Screen | None = None
+    named: list = field(default_factory=list)  # the views that were saved
     problem: str = ""
     original: bytes = field(default=b"", repr=False)
 
@@ -616,11 +628,27 @@ class _Parser:
             screen = Screen(centre=io.get("2d"))
             io.take(48)
             screen.direction, screen.target = io.get("3d"), io.get("3d")
-            screen.height, _, _, _, _, _, screen.twist = io.get("7d")
+            screen.height, screen.ratio, _, _, _, _, screen.twist = io.get("7d")
             io.take(20)
             screen.name = io.get("s")
             if self.document.screen is None:
                 self.document.screen = screen
+
+    def read_views(self, io):
+        """The views with names. What's between the target and the name isn't all known, so a strange one ends them."""
+        try:
+            for _ in range(io.count(130)):
+                io.take(6)
+                high, wide = io.get("2d")
+                centre, direction, target = io.get("2d"), io.get("3d"), io.get("3d")
+                io.take(34)
+                name = io.get("s")
+                if not name.isprintable() or not 0 < wide < 1e30 or not 0 < high < 1e30:
+                    return
+                self.document.named.append(SavedView(name, centre, (wide, high), direction, target))
+                io.take(12)
+        except FormatError:
+            return
 
     def read_line_types(self, io):
         for _ in range(io.count(30)):

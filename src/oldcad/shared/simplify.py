@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, dimensions, geometry, parts, textures
+from oldcad.shared import curves, dimensions, geometry, looking, parts, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 
@@ -79,6 +79,7 @@ class Limits:
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
     textures: object = None  # a function that says if a shape can be filled with its picture
+    saved_views: bool = False  # it has places to look at a drawing from, with names
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
 
 
@@ -197,10 +198,34 @@ class _Simplifier:
                 if item.view == view.same_as:
                     self.new.objects += self.inside(replace(item, id=self.number(), view=number), None, None)
         self.leftovers()
+        self.look_at()
         if self.limits.palette:
             self.new.palette = self.limits.palette
         self.new.paper = self.limits.paper or self.old.paper
         return self.new
+
+    def look_at(self):
+        """Put the saved views where things are now, for the formats that can have them."""
+        old, self.new.saved_views, self.new.last_view = self.old, [], None
+        if not self.limits.saved_views:
+            if old.saved_views and not self.same:
+                self.note("view-lost: Its saved views were left out")
+            return
+        unit = drawing.UNITS.get(self.new.unit, 1)
+        for view in (*old.saved_views, old.last_view):
+            if not view or not view.box:
+                continue
+            window = old.views.get(view.view)
+            turn = view.turn or window and window.turn
+            if turn and (turn.eye if self.heights else turn != (window and window.turn or self.turn)):
+                self.note("view-lost: A saved view that looks another way was left out")
+                continue
+            box = tuple(length / unit for length in looking.at_size(old, view))
+            new = drawing.SavedView(view.name, box, turn if self.heights else None)
+            if view is old.last_view:
+                self.new.last_view = new
+            else:
+                self.new.saved_views.append(new)
 
     def backgrounds(self):
         """The areas that can't be seen, as they're the colour of the paper and there's nothing behind them."""

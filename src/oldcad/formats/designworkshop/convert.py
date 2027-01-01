@@ -12,6 +12,7 @@ from oldcad.formats.designworkshop.document import Group
 from oldcad.model import drawing
 from oldcad.model.shapes import Colour, Fill, Line, Pen, Place
 from oldcad.model.solids import Mesh
+from oldcad.shared.facing import seen_from
 from oldcad.shared.hiding import normal_of
 
 PROGRAM = "DesignWorkshop"
@@ -34,7 +35,6 @@ LOOK = 5  # feet up, which is where that view looks at in the middle of any floo
 AWAY = 29.9014, -51.7907, 27.6138  # and how far off that it's seen from, with such a floor
 NEAREST = 0.75  # how much of the way to the eye something can be, before the eye is put further away
 ROOM = 1.5
-UPRIGHT = 1e-6
 DEEPEST = 100  # groups inside groups
 
 
@@ -75,21 +75,6 @@ def rgb_of(colour):
 def line_colour(rgb):
     """Lines are half as light on the screen as the colour that they have."""
     return tuple(level // 2 for level in rgb)
-
-
-def seen_from(eye, look, parallel=False):
-    """How to turn the model so that somebody at the eye sees it, with the look point in the middle."""
-    away = tuple(a - b for a, b in zip(eye, look, strict=True))
-    far = math.hypot(*away)
-    if not far:
-        return None
-    back = tuple(value / far for value in away)
-    level = math.hypot(*back[:2])
-    right = (-back[1] / level, back[0] / level, 0) if level > UPRIGHT else (1, 0, 0)
-    up = tuple(back[a] * right[b] - back[b] * right[a] for a, b in ((1, 2), (2, 0), (0, 1)))
-    axes = list(zip(right, up, back, strict=True))
-    origin = tuple(-sum(a * b for a, b in zip(way, look, strict=True)) for way in (right, up, back))
-    return Place(origin, *axes, eye=None if parallel else (0, 0, far))
 
 
 def mesh_of(solid):

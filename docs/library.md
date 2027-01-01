@@ -218,6 +218,30 @@ open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing
 `image.info["missing"]` lists what isn't in the file, such as fonts and symbols, which have
 something plain in their place.
 
+### What to show
+
+A picture shows the sheet if there is one, or else everything. `show` picks something else, for pictures and SVGs:
+
+```python
+oldcad.write(drawing, "plan.png", show="sheet")
+oldcad.write(drawing, "plan.png", show="all")  # not only what's on the sheet
+oldcad.write(drawing, "plan.png", show="last")  # what was on the screen when it was saved
+oldcad.write(drawing, "plan.svg", show="Kitchen")  # a view, by its name
+oldcad.write(drawing, "plan.svg", show=(0, 0, 100, 50))  # a part: its left, bottom, right and top
+```
+
+The numbers of a part are in the drawing's own unit, or on the sheet if that has several views. `image.load()`
+takes `show` too.
+
+`drawing.saved_views` has the views that were saved with a name, and `drawing.last_view` is what was on the
+screen, or None if the file doesn't say. Each is a `SavedView` with a `box`, and a `turn` if it looks at a model from
+some other side. You can make your own and use it as `show`. A few programs only keep the middle or a corner of their
+window, so the edges are where they'd be in one of the usual size. A DXF keeps the views, and other formats leave them
+out.
+
+`drawing.views` is something else: those are windows that are part of the drawing, each with its place on the sheet.
+Their names work with `show` as well.
+
 ### X-CAD
 
 X-CAD's drawings look like they do in X-CAD 2000, without the marks that it doesn't print:
@@ -233,7 +257,7 @@ X-CAD's drawings look like they do in X-CAD 2000, without the marks that it does
 ## The command
 
 `oldcad plan.xdr plan.png` draws a file, `oldcad plan.xdr plan.dch`
-turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
+turns it into another kind of drawing, `oldcad plan.xdr part.png --show=0,0,100,50` draws a part of it, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
 
 ## Limits
 
