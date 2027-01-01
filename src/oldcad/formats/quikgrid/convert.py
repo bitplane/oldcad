@@ -3,13 +3,19 @@
 from oldcad.formats.quikgrid import contours
 from oldcad.formats.quikgrid.document import POINTS
 from oldcad.model import drawing
-from oldcad.model.shapes import Colour, Lines, Marker, Pen, Place
+from oldcad.model.shapes import Colour, Lines, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
+from oldcad.shared import arial
 
 PROGRAM = "QuikGrid"
 BLUE = Colour(rgb=(0, 0, 255))  # of its grid
 BLACK = Colour(rgb=(0, 0, 0))
 THICK = 2  # dots across a bold contour
+# The numbers on contours are always the same size on the screen. This is what they are in its window when it's opened,
+# in parts of how far the grid is across, or up if that's more.
+EM = 11 / 591
+CAPITAL = 0.716  # of that
+ROOM = 1.15  # from the top to the bottom of the white behind one, in ems
 ABOVE = 1  # the view that it opens with
 SURFACE, CONTOUR, POINT = "surface", "contour", "point"
 
@@ -36,16 +42,33 @@ def convert(document):
     if not found:
         return new
     heights = [height for column in document.columns for height in column if height is not None]
+    size = max(document.across[-1] - document.across[0], document.up[-1] - document.up[0])
+    written = []
     for level, bold in contours.levels(min(heights), max(heights)):
         lines = contours.trace(document, found, level)
         if lines:
+            words, label = f"{level:.5g}", []
+            if bold:
+                places = contours.numbers(lines, size, written)
+                written += places
+                half = arial.width(words) * EM * size / 2, ROOM * EM * size / 2
+                lines = [piece for line in lines for piece in contours.without(line, [(at[:2], half) for at in places])]
+                label = [written_at(words, place, size) for place in places]
             shape = Lines(lines, Pen(THICK if bold else 1, colour=BLACK))
             # The file doesn't have them. The program makes them whenever it opens one.
             item = drawing.Object(
-                len(new.objects) + 1, CONTOUR, view=ABOVE, drawn=[shape], worked_out=True, name=f"{level:g}"
+                len(new.objects) + 1, CONTOUR, view=ABOVE, drawn=[shape, *label], worked_out=True, name=f"{level:g}"
             )
             new.objects.append(item)
     return new
+
+
+def written_at(words, place, size):
+    """The height of a contour, in the middle of a place on it."""
+    height = EM * CAPITAL * size
+    at = place[0], place[1] - height / 2, place[2]
+    length = arial.width(words) * EM * size
+    return Text(at, words, "Arial", height, align="centre", length=length, pen=Pen(colour=BLACK))
 
 
 def cells(document):

@@ -10,7 +10,7 @@ from oldcad.formats.xtrkcad import document as raw
 from oldcad.formats.xtrkcad import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Bezier, Colour, Line, Marker, Pen, Place, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, extent
 
 PROGRAM = "XTrkCad"
 KINDS = {
@@ -25,6 +25,7 @@ KINDS = {
     raw.NOTE: "note",
     raw.EDGE: "table edge",
 }
+GAP = 1  # inch that we leave between the pieces of a library
 FINE = 0.002  # inches that short lines can be from a curve
 TRACK = Pen(colour=Colour(rgb=tables.BLACK))
 
@@ -80,6 +81,10 @@ class _Converter:
                 number, free = free, free + 1
             used.add(number)
             self.new.objects.append(self.object(number, record))
+        if document.library:
+            self.spread()
+            self.new.note("place-info: The pieces of the library are one above the other, as they have no places")
+            return self.new
         layers = {item.layer for item in self.new.objects} | {
             number for number in range(raw.LAYERS) if not document.shows(number)
         }
@@ -89,6 +94,18 @@ class _Converter:
             shown = document.shows(number)
             self.new.layers[number] = drawing.Layer(number, Colour(rgb=tables.BLACK), "", shown, shown)
         return self.new
+
+    def spread(self):
+        """Put the pieces of a library where they can all be seen, with the first one at the top."""
+        top = 0
+        for item in self.new.objects:
+            points = [point for shape in item.drawn or item.shapes for point in extent.edges(shape)]
+            if points:
+                left, high = min(x for x, *_ in points), max(y for _, y, *_ in points)
+                place = Place((-left, top - high, 0))
+                top -= high - min(y for _, y, *_ in points) + GAP
+                item.shapes = [curves.moved(shape, place, FINE) for shape in item.shapes]
+                item.drawn = item.drawn and [curves.moved(shape, place, FINE) for shape in item.drawn]
 
     def object(self, number, record):
         item = drawing.Object(number, KINDS.get(record.kind, "unknown"), record.values.get("layer", 0), source=record)

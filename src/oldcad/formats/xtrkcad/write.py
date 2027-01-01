@@ -58,6 +58,8 @@ HEAD = b"#XTrkCad Version: 1.1.2, Date: Sat Feb 01 12:00:00 1997", b"", b"VERSIO
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
+    if source and source.library:  # which only gives a plan, as that's the kind of file this makes
+        source = None
     before = convert(source) if source else None
     if before and before == original and not source.problem:
         return source.data, []

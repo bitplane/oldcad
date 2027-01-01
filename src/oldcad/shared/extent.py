@@ -93,7 +93,7 @@ def _round(shape):
     return [(x + a * cos - b * sin, y + a * sin + b * cos, *shape.centre[2:]) for a, b in spots]
 
 
-def _edges(shape):
+def edges(shape):
     """Points that show how far a shape goes, as closely as its curves allow."""
     if isinstance(shape, Text):
         rows = shape.text.count("\n") * shape.line_spacing
@@ -110,7 +110,7 @@ def _edges(shape):
 
 def corners(original):
     """The lowest and highest corner of what there is to see, in the drawing's unit. They have heights if it does."""
-    found = [point for shape in original.find() for point in _edges(shape) if all(map(math.isfinite, point))]
+    found = [point for shape in original.find() for point in edges(shape) if all(map(math.isfinite, point))]
     if not found:
         return None
     flat = all(len(point) == 2 for point in found)

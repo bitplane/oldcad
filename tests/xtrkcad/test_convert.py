@@ -1,5 +1,6 @@
 """Plans from XTrkCad against what was typed or drawn in it."""
 
+import itertools
 import math
 from pathlib import Path
 
@@ -8,8 +9,9 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats.xtrkcad import document as raw
+from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Line, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, extent
 
 DATA = Path(__file__).parents[1] / "data" / "xtrkcad"
 FILES = sorted(path for path in DATA.rglob("*") if path.suffix.lower() in (".xtc", ".xti"))
@@ -33,7 +35,7 @@ def test_every_plan():
         assert len(drawing.objects) == path.read_bytes().count(b"END\r\n") + path.read_bytes().count(b"\nTEXT") - 1
 
 
-@pytest.mark.parametrize("suffix", [".xtp", ".xtr", ".bmp", ".md"])
+@pytest.mark.parametrize("suffix", [".xtr", ".bmp", ".md"])
 def test_others(suffix):
     for path in DATA.rglob(f"*{suffix}"):
         assert not oldcad.formats.xtrkcad.accepts(path.read_bytes())
@@ -226,3 +228,54 @@ def test_notes():
     drawing = oldcad.read(b"#XTrkCad Version: 1.1.2, Date: x\r\n\r\nVERSION 4\r\n" + body)
     assert [item.attributes["text"].value for item in drawing.objects] == ["One\nTwo END", "END!"]
     assert not drawing.notes
+
+
+def boxes(drawing):
+    """How far each object goes, as its lowest and highest corner."""
+    return [
+        extent.corners(model.Drawing("test", [item], drawing.unit, layers=drawing.layers)) for item in drawing.objects
+    ]
+
+
+@pytest.mark.parametrize(
+    ("name", "names"),
+    [
+        ("CUSTOM", ["Short left", "Short right", "Low shed"]),
+        ("DESIGNS", ["Three-way test", "Straight test section", "Curve test section"]),
+    ],
+)
+def test_libraries(name, names):
+    drawing = oldcad.read(DATA / f"{name}.xtp")
+    assert [item.name for item in drawing.objects] == names
+    assert [note.code for note in drawing.notes] == ["place-info"]
+    found = boxes(drawing)
+    assert [low[0] for low, _ in found] == near([0] * len(names), abs=1e-6)
+    for (low, _), (_, high) in itertools.pairwise(found):
+        assert low[1] - high[1] == near(1, abs=1e-3)
+
+
+def test_sizes_in_a_library():
+    _, straight, curve = oldcad.read(DATA / "DESIGNS.xtp").objects
+    assert math.dist(*straight.shapes[0].points) == near(6)
+    (arc,) = curve.shapes
+    assert (arc.radius, abs(arc.end - arc.start)) == near((10, math.pi / 4), abs=1e-4)
+
+
+def test_names_in_a_library():
+    """Some that came with the program start with a quote too many."""
+    piece = b"STRUCTURE HO %s\r\n\tL 0 0 0.0 0.0 3.0 0.0\r\n\tEND\r\n"
+    names = b'"Shed"', b'"1"" Tree"', b'"""Old"" barn"', b'""Crossing #1"'
+    data = b"CONTENTS Things\r\n# A remark\r\n" + b"".join(piece % name for name in names)
+    drawing = oldcad.read(data)
+    assert drawing.source.titles[0] == "Things"
+    assert [item.name for item in drawing.objects] == ["Shed", '1" Tree', '"Old" barn', "Crossing #1"]
+
+
+def test_a_damaged_library():
+    data = (DATA / "CUSTOM.xtp").read_bytes()
+    data = data[: data.rindex(b"\tEND")]
+    with pytest.raises(oldcad.DamagedFile):
+        oldcad.read(data)
+    drawing = oldcad.read(data, tolerant=True)
+    assert [item.name for item in drawing.objects] == ["Short left", "Short right"]
+    assert drawing.problem

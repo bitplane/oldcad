@@ -13,7 +13,9 @@ FINE = Path(__file__).parents[1] / "data" / "quikgrid" / "fine"
 LEFT, RIGHT, BOTTOM = 85, 676, 524  # where the sides of a grid that's 40 across are on its screen
 
 
-@pytest.mark.parametrize("name", ["base", "z-one-changed", "z-negative", "z-tiny", "z-flat", "hole-one", "hole-column"])
+@pytest.mark.parametrize(
+    "name", ["base", "z-one-changed", "z-negative", "z-all-negative", "z-tiny", "z-flat", "hole-one", "hole-column"]
+)
 def test_matches_the_screen(name):
     with Image.open(FINE / "pictures" / f"{name}.png") as picture:
         screen = picture.convert("RGB").crop((LEFT - 4, 76, RIGHT + 6, BOTTOM + 2))

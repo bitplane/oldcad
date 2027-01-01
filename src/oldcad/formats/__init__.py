@@ -100,7 +100,7 @@ FORMATS = {
             writes=(".net", ".inp", ".map"),
             versions=("net", "inp", "map"),
         ),
-        Format("xtrkcad", "XTrkCad 1.1.2", "XTrkCad 1.1.2 track plan", (".xtc", ".xti")),
+        Format("xtrkcad", "XTrkCad 1.1.2", "XTrkCad 1.1.2 track plan", (".xtc", ".xti", ".xtp")),
         Format(
             "homearchitect", "3D Home Architect", "3D Home Architect plan", (".pl1", ".pl0", ".pl2", ".pl3", ".pl4")
         ),

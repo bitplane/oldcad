@@ -179,3 +179,12 @@ def test_from_other_programs(name):
     found = xtrkcad.read(xtrkcad.write(drawing)[0])
     assert found.objects
     assert raster.draw(found, (300, 300))[0].convert("L").getextrema()[0] < 200
+
+
+def test_a_library_becomes_a_plan():
+    drawing = oldcad.read(MINE / "CUSTOM.xtp")
+    data, _ = xtrkcad.write(drawing)
+    again = xtrkcad.read(data)
+    assert data.startswith(b"#XTrkCad Version")
+    assert not again.source.library
+    assert len(again.objects) >= 3

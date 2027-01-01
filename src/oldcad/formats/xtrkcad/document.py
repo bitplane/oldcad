@@ -49,11 +49,25 @@ PARTS = {
     ARC: _ROUND,
     TRACK_ARC: _ROUND,
 }
+# A library has tracks and structures to put in plans, which have a scale and a name, and are all at 0.
+CONTENTS = "CONTENTS"  # what the name of a library comes after
+PIECE = "s:scale s:name"
+_LIBRARY = re.compile(
+    rb'(?:(?:#[^\n]*|CONTENTS [^\n]*|\s*)\n)*(?:TURNOUT|STRUCTURE) +[^\s"]+ +"[^\n]*"[ \r]*\n[\t ]+[A-Z] '
+)
 _TOKEN = re.compile(r'"(?:[^"]|"")*"|[^\s"]+')
 _LINE = re.compile(rb"[^\n]*\n|[^\n]+")
 
 
 def accepts(data):
+    return is_plan(data) or is_library(data)
+
+
+def is_library(data):
+    return _LIBRARY.match(data) is not None
+
+
+def is_plan(data):
     return data[: len(MAGIC)] == MAGIC and re.search(rb"^VERSION +\d", data[:1000], re.MULTILINE) is not None
 
 
@@ -132,13 +146,14 @@ class Document:
     scale: str = ""
     mask: int = -1  # with a bit for each layer that shows
     current: int = 0
+    library: bool = False  # of pieces for plans
     problem: str = ""
 
     @classmethod
     def parse(cls, data, tolerant=False):
         if not accepts(data):
-            raise UnknownFormat("Not an XTrkCad 1 plan")
-        found = _Parser(data).run()
+            raise UnknownFormat("Not an XTrkCad 1 plan, or a library for them")
+        found = (_Parser if is_plan(data) else _LibraryParser)(data).run()
         if found.problem and not tolerant:
             raise FormatError(found.problem)
         return found
@@ -217,13 +232,14 @@ class _Parser:
         first, text = self.at, self.line()
         self.at += 1
         kind, _, rest = text.partition(" ")
-        found = Record(kind, [])
+        found = Record(kind.strip(), [])
+        kind = found.kind
         if not re.fullmatch("[A-Z][A-Z0-9]*", kind):
             raise FormatError(DAMAGED)
         try:
             if kind not in RECORDS:
                 raise FormatError(DAMAGED)
-            found.values = _fields(RECORDS[kind], rest)
+            found.values = self.values(kind, rest)
             if not 0 <= found["layer"] < LAYERS:
                 raise FormatError(DAMAGED)
         except FormatError:
@@ -237,6 +253,9 @@ class _Parser:
             self.parts(found)
         found.lines = self.lines[first : self.at]
         return found
+
+    def values(self, kind, rest):
+        return _fields(RECORDS[kind], rest)
 
     def note(self, found, rest):
         """The words of a note, whose length counts one letter for the end of each line."""
@@ -278,3 +297,32 @@ class _Parser:
             raise FormatError(DAMAGED)
         if found.kind == JOINT and found.known and not found["radius"] * found["length"]:
             raise FormatError(DAMAGED)
+
+
+class _LibraryParser(_Parser):
+    """Goes through a library, which has nothing but pieces and remarks."""
+
+    def run(self):
+        found = self.found
+        found.library = True
+        while self.at < len(self.lines):
+            first, text = self.at, self.line()
+            word, _, rest = text.partition(" ")
+            if word == CONTENTS and not found.titles[0]:
+                found.titles = rest.strip(), ""
+            if word == CONTENTS or not text.strip() or text.startswith("#"):
+                self.at += 1
+                continue
+            try:
+                found.records.append(self.record())
+            except FormatError:
+                found.problem = DAMAGED
+                self.at = max(self.at, first + 1)
+                self.skip()
+        return found
+
+    def values(self, kind, rest):
+        if kind not in (TURNOUT, STRUCTURE):
+            raise FormatError(DAMAGED)
+        rest = re.sub(r'^(\S+ +)""(?=[^"\s])', r'\1"', rest)  # as two of the names that came with it start that way
+        return {"layer": 0, "visible": 1, "x": 0, "y": 0, "angle": 0} | _fields(PIECE, rest)

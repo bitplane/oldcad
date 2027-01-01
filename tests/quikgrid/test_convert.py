@@ -13,7 +13,7 @@ from oldcad.formats import quikgrid
 from oldcad.formats.quikgrid import contours
 from oldcad.formats.quikgrid.convert import cells
 from oldcad.formats.quikgrid.document import Document
-from oldcad.model.shapes import Lines
+from oldcad.model.shapes import Lines, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 
@@ -180,16 +180,17 @@ def _away(point, one, other):
     ("name", "every", "bold"),
     # These are counted on the program's screen, after it opened the grid.
     [
-        ("fine/base", 4, [0, 20, 40]),
-        ("fine/z-large", 4e5, [0, 2e6, 4e6]),
-        ("fine/z-tiny", 4e-5, [0, 2e-4, 4e-4]),
-        ("fine/z-all-negative", 4, [-100, -80, -60]),
+        ("fine/base", 4, [20, 40]),
+        ("fine/z-large", 4e5, [2e6, 4e6]),
+        ("fine/z-tiny", 4e-5, [2e-4, 4e-4]),
+        ("fine/z-all-negative", 4, [-80, -60]),
+        ("fine/z-negative", 4, [0]),
         ("fine/z-decimals", 120, [600, 1200]),
-        ("fine/z-one-changed", 8, [0, 40, 80]),
-        ("fine/min-4x4", 2, [0, 10, 20, 30]),
+        ("fine/z-one-changed", 8, [40, 80]),
+        ("fine/min-4x4", 2, [10, 20, 30]),
         ("fine/many-nodes", 10, [50, 100, 150]),
         ("fine/z-flat", 0, []),
-        ("5.4/rise", 1, [0, 5]),
+        ("5.4/rise", 1, [5]),
         ("clay-pit/pit", 2, [100, 110, 120, 130]),
     ],
 )
@@ -221,6 +222,43 @@ def test_how_far_apart_contours_are(steps, every):
     for size in steps:
         assert contours.step(0, size) == near(every)
         assert contours.step(-size * 1000, 0) == near(every * 1000)
+
+
+def written(name):
+    found = {}
+    for item in read(name).objects:
+        for shape in item.drawn or ():
+            if isinstance(shape, Text):
+                found.setdefault(shape.text, []).append(shape)
+    return found
+
+
+@pytest.mark.parametrize(
+    ("name", "numbers"),
+    # These are counted on the program's screen too.
+    [
+        ("many-nodes", {"50": 5, "100": 13, "150": 6}),
+        ("z-one-changed", {"40": 7, "80": 1}),
+        ("hole-one", {"20": 1, "40": 3}),
+        ("z-large", {"2e+06": 3, "4e+06": 3}),
+        ("z-decimals", {"600": 1}),
+        ("z-negative", {"0": 3}),
+        ("z-flat", {}),
+    ],
+)
+def test_numbers_on_contours(name, numbers):
+    assert {words: len(places) for words, places in written(f"{name}.qg").items()} == numbers
+
+
+def test_numbers_are_in_gaps_in_the_line():
+    (contour,) = [item for item in read("base.qg").objects if item.name == "20"]
+    lines, *numbers = contour.drawn
+    middles = [(shape.position[0], shape.position[1] + shape.height / 2) for shape in numbers]
+    # Each is where the line crosses from one triangle to the next.
+    assert middles == [near(place) for place in [(210 / 11, 100 / 11), (200 / 11, 200 / 11), (190 / 11, 300 / 11)]]
+    assert len(lines.lines) == 4
+    for x, y in middles:
+        assert min(math.dist((x, y), point[:2]) for line in lines.lines for point in line) > numbers[0].height / 2
 
 
 def test_contours_are_marked_as_ours():

@@ -81,7 +81,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Textures are only names. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with what's linked to it if that's in the same folder, but linked pictures are only frames. Writes `.dra`, and changes to a `.par`.
-- **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with, but not the numbers on them. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
+- **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
 - **SunsetCAD 1.00, Windows 3.1.** Writes it with areas as lines side by side, other than round dots.
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`.
@@ -89,8 +89,8 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save.
 - **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04.
-- **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D, but not the pictures in it. Writes it with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones.
-- **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, but not its `.xtp` libraries. Writes it with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the file, and there are no new ones.
+- **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D, but not the pictures in it. Writes it with lines, areas and texts. Tracks stay if they were in the plan, and there are no new ones.
+- **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, and the pieces in an `.xtp` library, which are put one above the other. Writes plans with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the plan, and there are no new ones.
 
 ## DOS
 
