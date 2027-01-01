@@ -231,6 +231,12 @@ def test_the_scale_of_a_sheet():
     assert line.points == [(300, 2900), (2300, 1700)]
 
 
+def test_something_far_from_the_rest():
+    lines = [Line([(1, 1 + row), (9, 1 + row)], BLACK) for row in range(5)]
+    found, notes = elements(new(*lines, Line([(1e6, 1e6), (1e6, 2e6)], BLACK)))
+    assert len(found) == 5 and "Something that's too far away for TurboDraw was left out" in notes
+
+
 def test_too_much():
     """The program shows nothing of a file with too many records. Lines in areas are the first to go."""
     wall = [(0, 0), (10, 0), (10, 0.09), (0, 0.09)]

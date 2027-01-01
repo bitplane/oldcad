@@ -205,6 +205,10 @@ def _round_size(size):
     return next(ten * times for times in (1, 2, 5, 10) if ten * times >= size * (1 - 1e-9))
 
 
+class _TooFarError(Exception):
+    """A place doesn't fit in the numbers of a file."""
+
+
 def _width(edges):
     """About how wide an area is the narrow way."""
     size = around = 0
@@ -235,7 +239,12 @@ class _Builder:
             if item.id in same:
                 found += same[item.id]
                 continue
-            made = [element for shape in _shapes(item) for element in self.shape(shape, shape.layer or item.layer)]
+            made = []
+            for shape in _shapes(item):
+                try:
+                    made += self.shape(shape, item.layer if shape.layer is None else shape.layer)
+                except _TooFarError:
+                    self.note(f"Something that's too far away for {PROGRAM} was left out")
             if made and names.get(item.id):
                 name = encoded(names[item.id].replace("\n", " "))
                 if len(name) > LONGEST_NAME:
@@ -252,7 +261,7 @@ class _Builder:
         exact = self.page.at(point)
         found = tuple(math.floor(value + 0.5) for value in exact)
         if max(map(abs, found)) > FURTHEST:
-            raise FormatError(f"Something is too far away for {PROGRAM}")
+            raise _TooFarError
         off = math.dist(exact, found)
         if off > CLOSE:
             self.note("Things moved to the nearest 400th of an inch", off / self.page.long(1))
