@@ -1,5 +1,7 @@
 """The colours of NorthCAD-3D on a VGA screen, which were read off that."""
 
+from functools import lru_cache
+
 from oldcad.northcad.document import PALETTE
 
 BLACK = 0, 0, 0
@@ -26,6 +28,7 @@ def apart(one, other):
     return sum(share * (a - b) ** 2 for share, a, b in zip((3, 6, 1), one, other, strict=True))
 
 
+@lru_cache(maxsize=4096)
 def nearest(rgb):
     """The colour of the program's that's most like another one."""
     return min(COLOURS, key=lambda other: apart(other, rgb))

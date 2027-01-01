@@ -19,7 +19,7 @@ from oldcad.northcad import document as raw
 from oldcad.northcad import tables
 from oldcad.northcad.convert import PROGRAM, convert, facing
 from oldcad.northcad.document import Document, Settings
-from oldcad.shapes import Area, Fill, Line, Place, Text
+from oldcad.shapes import BY_LAYER, Area, Fill, Line, Marker, Place, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
@@ -40,7 +40,7 @@ SLOTS = range(1, raw.COLOURS)
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
-    shapes=(Line, Area, Text, Mesh),
+    shapes=(Line, Area, Marker, Text, Mesh),
     fills=(Fill(),),  # which are only shown by their edges, but the lines of a hatch are lines
     palette=tables.COLOURS,
     layers=65536,  # which only matter for their colours
@@ -144,14 +144,22 @@ class _Writer:
             for shape in item.shapes:
                 layer = item.layer if shape.layer is None else shape.layer
                 for points, colour in self.lines(shape):
-                    rgb = self.new.rgb(colour, layer if layer in self.new.layers else min(self.new.layers))
+                    rgb = self.colour(colour, layer if layer in self.new.layers else min(self.new.layers))
                     points = [(*point, 0)[:3] for point in points]
                     points = [point for point in points if all(map(math.isfinite, point))]
                     moving = [pair for pair in itertools.pairwise(points) if pair[0] != pair[1]]
                     # Something with no size is still a dot.
                     pairs = moving or [(point, point) for point in points[:1]]
-                    found += [_Stroke(pair, rgb or self.new.clearest().rgb) for pair in pairs]
+                    found += [_Stroke(pair, rgb) for pair in pairs]
         return found
+
+    def colour(self, colour, layer):
+        """One of the program's own colours, which isn't the paper's if it was another."""
+        rgb = self.new.rgb(colour, layer)
+        near = rgb and tables.nearest(rgb)
+        if near and (near != self.new.paper or rgb == near):
+            return near
+        return max(tables.COLOURS, key=lambda other: tables.apart(other, self.new.paper))
 
     def lines(self, shape):
         """The points along each line of a shape, and its colour."""
@@ -161,6 +169,11 @@ class _Writer:
             return self.solid(shape)
         if isinstance(shape, Area):
             return self.area(shape)
+        if isinstance(shape, Marker):
+            if shape.kind == "point":
+                return [([point], BY_LAYER) for point in shape.points]
+            self.new.note("A mark for the screen was left out")
+            return []
         return [(points, shape.pen.colour) for points in self.thin(curves.flatten(shape, 0), shape.pen)]
 
     def thin(self, points, pen):
