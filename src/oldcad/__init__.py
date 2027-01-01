@@ -46,6 +46,7 @@ from oldcad import (
     pcdraftcad,
     powercadd,
     protocad,
+    quikgrid,
     radcad,
     risccad,
     stcad,
@@ -124,6 +125,7 @@ FORMATS = (
     arcon,
     zpcad,
     easymodel,
+    quikgrid,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
