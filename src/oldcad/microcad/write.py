@@ -44,6 +44,7 @@ SIZED = "line", "rectangle", "box"  # the kinds of object that can have sizes on
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Line, Arc, Ellipse, Area, Text, Marker, Mesh),
     styles=None,
     first_layer=0,

@@ -42,6 +42,7 @@ ALIGNS = {"left": raw.LEFT, "centre": raw.CENTRE, "right": raw.RIGHT}
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Line, Lines, Marker, Text),
     styles=tables.DASHES,
     in_dots=True,

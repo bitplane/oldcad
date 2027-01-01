@@ -36,6 +36,7 @@ _FONT = lettering.KNOWN[tables.FONT]
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Line, Lines, Area, Text, Mesh),
     styles=None,
     weights=tuple(range(1, 11)),

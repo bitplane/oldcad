@@ -23,6 +23,7 @@ def _keeps(thing):
 LIMITS = Limits(
     program="TigerCad",
     unit="",  # it doesn't have any
+    says_unit=False,
     shapes=(Arc, Area, Line, Text),
     styles=tables.STYLES,
     in_dots=True,

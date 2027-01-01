@@ -10,6 +10,7 @@ from oldcad import drawing as model
 from oldcad.cobra.document import Document
 from oldcad.errors import FormatError
 from oldcad.shapes import Arc, Area, Colour, Fill, Line, Lines, Pen, Place, Text
+from oldcad.simplify import NO_UNIT
 from oldcad.solids import Mesh
 from tests.cobra.samples import BLACK, DATA, INK, SAVED, WHITE, box, made, plate
 
@@ -20,7 +21,7 @@ ROOM = 5000
 def written(drawing):
     data, notes = cobra.write(drawing)
     assert cobra.accepts(data) and len(data) % 128 == 0
-    return Document.parse(data), [note.text for note in notes]
+    return Document.parse(data), [note.text for note in notes if note.text != NO_UNIT]
 
 
 def places(found):

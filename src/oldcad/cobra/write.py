@@ -43,6 +43,7 @@ def _length(text):
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Area, Line, Lines, Marker, Text),
     palette=(BLACK, PAPER),
     paper=PAPER,

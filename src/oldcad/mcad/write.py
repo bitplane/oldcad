@@ -31,6 +31,7 @@ def _length(text):
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Line, Marker, Text),
     styles=tables.STYLES,
     in_dots=True,

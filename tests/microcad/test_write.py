@@ -15,6 +15,7 @@ from oldcad.microcad.convert import turning
 from oldcad.microcad.document import Document
 from oldcad.microcad.write import _angles
 from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.simplify import NO_UNIT
 from oldcad.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data"
@@ -35,7 +36,7 @@ def made(*shapes, unit="mm", **more):
 def written(drawing):
     data, notes = microcad.write(drawing)
     assert oldcad.identify(data)[0] is microcad
-    return Document.parse(data), [note.text for note in notes]
+    return Document.parse(data), [note.text for note in notes if note.text != NO_UNIT]
 
 
 def forgotten(path):

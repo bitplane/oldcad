@@ -31,6 +31,7 @@ FONT = "Arial"
 LIMITS = Limits(
     program=PROGRAM,
     unit="",
+    says_unit=False,
     shapes=(Line, Lines, Bezier, Area, Text, Mesh),
     degree=3,
     fills=(Fill(),),

@@ -68,6 +68,15 @@ def example(ink, paper):
     return Drawing("Example", things, "mm", paper, layers={1: Layer(1, pen.colour, "ONE")}, symbols=[arrow, picture])
 
 
+@pytest.mark.parametrize("format", WRITERS, ids=oldcad.name_of)
+def test_a_unit_is_kept_or_missed(format):
+    if oldcad.name_of(format) == "quikgrid":
+        pytest.skip("It only has surfaces")
+    data, notes = format.write(example(BLACK, WHITE))
+    said = ("unit", "dot", "size")  # a few say how big a dot of the screen is, or that it was made to fit
+    assert oldcad.read_as(format, data).unit or any(word in str(note) for note in notes for word in said)
+
+
 @pytest.mark.parametrize(
     "colours", [(BLACK, WHITE), (WHITE, BLACK), (BLACK, (102, 102, 153))], ids=["light", "dark", "between"]
 )

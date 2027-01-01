@@ -18,6 +18,7 @@ DOT = 0.35  # millimetres on paper, for a line that's measured in dots
 FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `_apart`
 PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
 MOST_BACKGROUNDS = 1000  # areas to look behind, so that a big drawing doesn't take for ever
+NO_UNIT = "The file doesn't say what unit its numbers are in"
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
 
@@ -28,6 +29,7 @@ class Limits:
     program: str
     unit: str  # that its numbers are in, or "" if it can have any
     shapes: tuple  # the kinds of shape that it has
+    says_unit: bool = True  # or nobody can tell from the file what its numbers are in
     styles: tuple | None = ((),)  # the lengths of dashes and gaps that it has, at any size, or None if it can have any
     dotted: tuple = ()  # the styles that it has in dots as well, which only have the one size
     in_dots: bool = False  # its styles are in dots, and only have the one size
@@ -149,6 +151,8 @@ class _Simplifier:
 
     def run(self):
         self.new.unit = self.limits.unit or self.old.unit
+        if self.seen and self.new.unit and not self.limits.says_unit:
+            self.note(NO_UNIT)
         self.across = self.extent()
         self.tolerance = self.tolerance or self.across / FINENESS or 1e-6
         known = self.old.views or any(layer.scale for layer in self.old.layers.values())

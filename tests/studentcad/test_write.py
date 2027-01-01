@@ -10,6 +10,7 @@ import oldcad
 from oldcad import drawing as model
 from oldcad import raster, studentcad
 from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.simplify import NO_UNIT
 from oldcad.studentcad import document as raw
 from oldcad.studentcad.document import Document
 
@@ -28,7 +29,7 @@ def made(*shapes, unit="mm", **more):
 
 def written(drawing):
     data, notes = studentcad.write(drawing)
-    return Document.parse(data).records, [note.text for note in notes]
+    return Document.parse(data).records, [note.text for note in notes if note.text != NO_UNIT]
 
 
 def box(left, bottom, right, top):

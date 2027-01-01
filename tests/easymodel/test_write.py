@@ -14,6 +14,7 @@ from oldcad.easymodel.convert import PAPER
 from oldcad.easymodel.document import NO_LIGHT, NORMAL, Document
 from oldcad.errors import FormatError
 from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.simplify import NO_UNIT
 from oldcad.solids import Extrusion, Mesh, Turned
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"
@@ -30,7 +31,7 @@ def made(*shapes, **more):
 def written(drawing):
     data, notes = easymodel.write(drawing)
     assert oldcad.identify(data) == [easymodel]
-    return Document.parse(data), [note.text for note in notes]
+    return Document.parse(data), [note.text for note in notes if note.text != NO_UNIT]
 
 
 def square(x, y, size):

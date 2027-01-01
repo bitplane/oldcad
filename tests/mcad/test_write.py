@@ -13,6 +13,7 @@ from oldcad.errors import FormatError
 from oldcad.mcad import tables
 from oldcad.mcad.document import Document
 from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "mcad-amiga"
@@ -31,7 +32,7 @@ def made(*shapes, unit="mm", **more):
 def written(drawing):
     data, notes = mcad.write(drawing)
     assert oldcad.identify(data) == [mcad]
-    return Document.parse(data).records, [note.text for note in notes]
+    return Document.parse(data).records, [note.text for note in notes if note.text != NO_UNIT]
 
 
 @pytest.mark.parametrize("path", DRAWINGS, ids=lambda path: path.stem)
@@ -221,7 +222,7 @@ def test_a_name_that_other_programs_use(tmp_path):
     drawing = made(SLOPE)
     with pytest.raises(FormatError):
         oldcad.write(drawing, tmp_path / "out.cad")
-    assert oldcad.write(drawing, tmp_path / "out.cad", format="mcad") == []
+    assert [note.text for note in oldcad.write(drawing, tmp_path / "out.cad", format="mcad")] == [NO_UNIT]
     assert oldcad.read(tmp_path / "out.cad").program == "mCAD"
 
 

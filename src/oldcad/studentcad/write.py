@@ -41,6 +41,7 @@ def _keeps(thing):
 LIMITS = Limits(
     program="STudent-CAD2",
     unit="mm",
+    says_unit=False,
     shapes=(Line, Arc, Ellipse, Area, Text),
     styles=((), *(dots for dots in tables.DASHES.values() if dots)),
     in_dots=True,
