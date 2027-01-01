@@ -20,6 +20,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [3D Home Architect 1.1, Windows 3.1](3d-home-architect.md) | `homearchitect` | `.pl1`, and `.pl0` to `.pl4` for the other floors | yes | yes |
 | [3D Landscape 1.0, Windows 3.1](landscape-3d-btw.md) | `landscape` | `.lnd` | yes | yes |
 | [Sierra LandDesigner 3D 7.0, Windows 95](sierra-landdesigner.md) | `landdesigner` | `.3dl` | yes | yes |
+| [SolveSpace 2.0, Windows](solvespace-2.md) | `solvespace` | `.slvs` | yes | yes |
 | [AllyCAD 3](allycad.md) | `allycad` | `.drg` | yes | `.drg` |
 | [Anim8or 0.9](anim8or.md) | `anim8or` | `.an8` | yes | yes |
 | [ArCon+ 5.0](arcon.md) | `arcon` | `.acp` | yes | no |
@@ -55,6 +56,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, doors, windows and texts. Lines and arcs are furniture, in two colours, with areas as their edges.
 - **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
 - **Sierra LandDesigner 3D 7.0, Windows 95.** Reads the Top view, with plants and accessories as plain shapes, as their pictures come with the program, and without the slope of the ground. Writes it with lines as marker lines, walls as stone walls, areas as the paving or pool with the nearest colour, and texts as notes. Circles become lines with many sides.
+- **SolveSpace 2.0, Windows.** Reads sketches, comments, lengths, diameters and angles, and the finished solid, whose curves have as many corners as the program gave them. Other constraints, such as parallel lines, are only in `source`. Things added to a file go into a new group, and the rest stays as it was. If anything else changes, what held it together is gone. Solids become the lines along their edges, dimensions become lines and text, and texts are in Arial, Times New Roman or Courier New.
 - **AllyCAD 3.** Reads it, but not from AllyCAD for DOS.
 - **Anim8or 0.9.** Reads the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
 - **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.

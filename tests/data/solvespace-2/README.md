@@ -187,3 +187,11 @@ text.slvs
   groups: sketch in 3d '#references'; sketch in workplane 'sketch-in-plane'
   requests: ttf text
 ```
+
+## Written by oldcad
+
+The files in `written/` are from oldcad. SolveSpace opened each one and saved it again, as `-kept`.
+
+- `flat`: `fine/everything-flat.slvs` without what holds it together, so its dimensions are lines, areas and texts.
+- `filled`: areas that came from Visual CADD, two of which touch.
+- `added`: `axle-block/axleblock.slvs` with a frame round it and a text, in a group of their own.

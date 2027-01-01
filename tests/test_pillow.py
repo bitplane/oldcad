@@ -117,6 +117,7 @@ SAMPLES = {
     "quikgrid": "quikgrid",
     "radcad": "rad-cad",
     "risccad": "risccad-8",
+    "solvespace": "solvespace-2",
     "stcad": "st-cad-kidron",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",

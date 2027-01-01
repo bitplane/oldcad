@@ -686,7 +686,15 @@ class _Simplifier:
             yield from self.area(shape, size, real)
             return
         pen = getattr(shape, "pen", None)
-        if limits.wide_lines and pen and pen.width and pen.filled and not isinstance(shape, kinds.Text):
+        on_paper = limits.wide_pens and pen and pen.on_paper
+        if (
+            limits.wide_lines
+            and not on_paper
+            and pen
+            and pen.width
+            and pen.filled
+            and not isinstance(shape, kinds.Text)
+        ):
             across = pen.width * (real * size if pen.on_paper else 1)
             shape = replace(
                 shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across, round=pen.round)
@@ -697,7 +705,7 @@ class _Simplifier:
             for points in curves.strokes(shape, self.tolerance):
                 yield from self.line(kinds.Line(points, shape.pen, layer=shape.layer))
             return
-        wide = pen and pen.width and not (limits.wide_pens and pen.on_paper)
+        wide = pen and pen.width and not on_paper
         if wide and not isinstance(shape, kinds.Text):
             across = pen.width * (real * size if pen.on_paper else 1)
             edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
