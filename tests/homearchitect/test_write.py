@@ -16,6 +16,7 @@ from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "3d-home-architect" / "fine"
+WRITTEN = FINE.parent / "written"
 PEN = Pen()
 near = pytest.approx
 
@@ -228,3 +229,24 @@ def test_too_much():
     lines = [Line([(x, 0), (x, 10 + place)], PEN) for place, x in enumerate(range(6000))]
     with pytest.raises(FormatError, match="too much"):
         homearchitect.write(made(*lines))
+
+
+@pytest.mark.parametrize("name", ["house", "shapes", "overpass", "changed"])
+def test_what_the_program_saved_from_ours(name):
+    """It keeps everything, in an order of its own, and only adds the rooms that it finds."""
+    ours, theirs = (oldcad.read(WRITTEN / f"{name}{more}.PL1") for more in ("", "-saved"))
+    found = [
+        [item for item in drawing.objects if item.kind != "room" and item.layer != 13] for drawing in (ours, theirs)
+    ]
+    assert sorted(item.kind for item in found[0]) == sorted(item.kind for item in found[1])
+    assert colours(ours) <= colours(theirs)
+    places = [[item.trade.start + item.trade.end for item in kinds if item.trade] for kinds in found]
+    assert places[0] == places[1]
+    for one, other in zip(ours.symbols, theirs.symbols, strict=True):
+        assert len(one.shapes) == len(other.shapes)
+
+
+def test_the_same_changes_make_the_same_file():
+    """What's written now is what the program opened."""
+    drawing = oldcad.read(DATA / "floorplan-plus" / "fine" / "everything.fp2")
+    assert homearchitect.write(drawing)[0] == (WRITTEN / "house.PL1").read_bytes()

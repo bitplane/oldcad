@@ -23,7 +23,7 @@ EXPORTS = {
     if path.with_suffix(".DXF").exists() and path.parent.name != "3d-home-architect"
 }
 # The lines of these dimensions stop at other places beside their numbers, as the DXF has the widths of another font.
-NUMBERED = {"ALL", "WALLDIM", "XDIM", "DIMS"}
+NUMBERED = {"ALL", "WALLDIM", "XDIM", "DIMS", "changed-saved"}
 STEP = 3  # inches between the places that are compared
 near = pytest.approx
 
