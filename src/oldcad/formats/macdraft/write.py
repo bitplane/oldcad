@@ -8,6 +8,7 @@ import struct
 from dataclasses import replace
 
 from oldcad.formats.macdraft import document as raw
+from oldcad.formats.macdraft import own as dimensions
 from oldcad.formats.macdraft import tables
 from oldcad.formats.macdraft.convert import TO_CORNER, convert, smooth
 from oldcad.formats.macdraft.document import Document, Record
@@ -24,7 +25,6 @@ MOST_LETTERS = 255
 CLOSE = 1e-6  # of the size of something, for numbers that are the same
 OFF = 1.5  # points that the end of an arc can be away from where it should be
 LABEL_HIGH, LABEL_LEFT = 18, 3  # points, for the box of a label
-PLACES = 3  # after the decimal point
 LINE = 16 / 9  # from one line of text to the next, in heights of capitals
 DOWN = 7 / 12  # how far the letters of a text go under it, in sizes
 
@@ -118,8 +118,17 @@ def write(original):
     fills = tuple(tables.fill(number, patterns) for number in range(1, len(patterns)))
     limits = replace(LIMITS, unit=paper.unit, fills=fills)
     limits.keeps = lambda thing: paper.measures(thing) if isinstance(thing, Dimension) else keeps(thing)
+    notes = []
+    if any(isinstance(shape, Dimension) for item in plain.everything() for shape in item.shapes):
+        if not source:
+            # What its own say depends on the scale, and that on how big everything else is.
+            trial = simplify(plain, replace(limits, keeps=keeps), same=same)
+            paper.fit(trial, original)
+            notes = [note for note in trial.notes if note.code == "scale-changed"]
+        plain = dimensions.remade(plain, same, paper)
     new = simplify(plain, limits, same=same)
     paper.fit(new, original)
+    new.notes[:0] = [note for note in notes if note not in new.notes]
     builder = _Builder(new, paper, patterns, own)
     records = builder.objects(new.objects, same)
     if source:
@@ -148,11 +157,14 @@ class _Paper:
         unit = original.unit if original.unit in UNITS else "mm"
         self.unit = unit if unit in OWN_UNITS else "ft" if unit in ("yd", "mi") else "mm"
         self.kind = OWN_UNITS[self.unit]
+        self.step = UNITS[unit] / UNITS[self.unit]  # how long a unit of the drawing is in that
         self.code = None
         if source:
             self.use(source.scale)
             self.size = source.number(raw.WIDTH), source.number(raw.HEIGHT)
             return
+        if self.unit == "in" and dimensions.has_decimals(original):
+            self.kind = tables.DECIMAL_INCHES
         known = {layer.scale for layer in original.layers.values() if layer.scale}
         known |= {view.scale for view in original.views.values()} if original.front else set()
         # What's in a view gets the size that it is on the sheet.
@@ -192,6 +204,7 @@ class _Paper:
             new.note(
                 f"scale-changed: MacDraft doesn't have the scale 1:{self.wanted:g}, so it's at 1:{self.scale.ratio:g}"
             )
+        self.wanted = self.scale.ratio
         size = [length / 25.4 for length in original.millimetres] if original.millimetres else [0, 0]
         most = tables.MOST_PAPER / tables.PAGE_UNITS
         if max(needed) > (most - 2 * MARGIN) * self.inch:
@@ -227,9 +240,16 @@ class _Paper:
         self.offset = across / self.steps, height - up / self.steps
 
     def measures(self, shape):
-        """Whether the program would show a dimension just like this."""
+        """Whether the program would show a dimension just like this, which can still be in the unit of the drawing."""
         if not self.code or shape.kind != "linear" or len(shape.points) != 2 or shape.radius:
             return False
+        sizes = [1] if self.step == 1 or not shape.text else [1, self.step]
+        return any(
+            self.shows(replace(shape, points=[tuple(value * size for value in point[:2]) for point in shape.points]))
+            for size in sizes
+        )
+
+    def shows(self, shape):
         unit = 0 if not shape.text else self.metric_unit(shape)
         # The program garbles most metric lengths that aren't whole.
         garbled = self.kind == tables.METRIC and not self.source and "." in self.label(shape, unit or 0)
@@ -244,14 +264,14 @@ class _Paper:
         return tables.length_shown(
             math.dist(*[[round(value * self.steps) for value in point[:2]] for point in shape.points]),
             self.code,
-            self.places(shape),
+            self.look(shape).places,
             settings[raw.SHOWS_FEET],
             settings[raw.SHOWS_INCHES],
             unit,
         )
 
-    def places(self, shape):
-        return shape.style if isinstance(shape.style, int) and 0 <= shape.style <= 4 else PLACES
+    def look(self, shape):
+        return shape.style if isinstance(shape.style, tables.Label) else tables.Label()
 
     def settings(self):
         """The settings of a new drawing."""
@@ -463,16 +483,14 @@ class _Builder:
         """A line that's measured, and a record for its label."""
         unit = self.paper.metric_unit(shape) or 0
         [line] = self.line(shape.points, shape.pen, None, False, flags=raw.MEASURED, turn=unit * raw.FIRST_METRIC_UNIT)
-        text = self.paper.label(shape, unit)
-        wide = max(1, round(12 * tables.room_for(text, False))) + 2 * LABEL_LEFT
+        text, look = self.paper.label(shape, unit), self.paper.look(shape)
+        wide = max(1, round(look.size * tables.room_for(text, False))) + 2 * LABEL_LEFT
         across, down = (
             (a + b) / 2 * 8 for a, b in zip(*[self.page(self.at(p)[::-1]) for p in shape.points], strict=True)
         )
         left, top = round(across / 8 - 4 * wide), round(down / 8 - 4 * LABEL_HIGH)
         page = _whole((top, left, top + 8 * LABEL_HIGH, left + 8 * wide))
-        data = bytes(8) + struct.pack(
-            ">8B4h2B", 0, 13, tables.GENEVA, 12, 1, 1, 0, 0, *page, self.paper.places(shape), 4
-        )
+        data = bytes(8) + struct.pack(">8B4h2B", 0, 13, tables.GENEVA, look.size, 1, 1, 0, 0, *page, look.places, 4)
         whole = [
             pick(pair) for pick, pair in zip((min, min, max, max), zip(line.page_box, page, strict=True), strict=True)
         ]

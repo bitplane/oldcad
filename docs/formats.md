@@ -187,6 +187,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 
 - **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`. New dimensions become its own if they have arrows, and the text goes along the line. One that's measured at an angle of its own is lines and text.
 - **Claris CAD 2.** New dimensions become its own if they have arrows. If you move the text of one, the program lays it out again and works out the number in inches.
+- **MacDraft 1.2.** A new dimension becomes its own if it's a straight one that says its length and has room for that in its line. The label is level and has the unit after it. Those in millimetres that aren't whole are lines and text, as the program garbles them.
 - **VersaCAD 2.1.** Writes 2D drawings, and changes to a library.
 
 ## Acorn

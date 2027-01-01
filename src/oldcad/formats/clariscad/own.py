@@ -111,14 +111,7 @@ def _drawn(part, points, pen, layer=None):
 
 def _rest(look, drawn, known):
     """The lines that aren't along any of some others."""
-    near, found = look.height / 20, []
-    for pair in dimensions.segments(drawn):
-        if any(max(abs(beside(point, a, b)[1]) for point in pair) < near for a, b in known if a != b):
-            continue
-        if any(max(math.dist(point, tip) for point in pair) < look.head * 1.5 for tip in look.measure.tips):
-            continue  # as it's part of an arrow
-        found.append((Part(2, loose=True), list(pair)))
-    return found
+    return [(Part(2, loose=True), list(pair)) for pair in dimensions.other_lines(look, drawn, known)]
 
 
 def _along(look, drawn, a, b):

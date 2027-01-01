@@ -78,6 +78,14 @@ SHOWN_AS_HALF = 0x0E, 0x16  # scales whose lengths in feet the program gets wron
 
 
 @dataclass(frozen=True)
+class Label:
+    """How a dimension line says its length."""
+
+    places: int = 3  # after the decimal point
+    size: int = 12  # of its letters, in points
+
+
+@dataclass(frozen=True)
 class Scale:
     ratio: float  # how many times smaller things are on paper
     unit: str
