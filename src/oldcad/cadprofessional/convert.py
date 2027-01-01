@@ -29,6 +29,7 @@ UNDERLINE, OUTLINES = 1, 2  # of a text
 USELESS = 1 << 15 | 1 << 14 | 1 << 2  # parts of a text's look that don't change how it's drawn
 INSIDE = 1 << 1  # for a line or a text that's in something else
 STYLES = (1 << 13, BOLD), (1 << 14, LIGHT), (1 << 15, ITALIC)
+MOST_UNDERLINED = 5000  # dots across
 SMALL = 8  # the largest size with the small letters
 # How many dots the row that letters stand on is above the bottom of their box. It goes by the number after them, which
 # is 3 for the usual letters and 1 for small ones. The others are as the demo shows them, which may not have their fonts.
@@ -295,7 +296,7 @@ class _Converter:
                 found |= {(x + start, y) for x, y in letters.dots(letter, font, 1, style & ~(UNDERLINED | LIGHT))}
                 covered |= {(x + start, y) for x, y in letters.cell(letter, font, 1, style)}
         if style & UNDERLINED:
-            found |= {(x, -font.under) for x in range(starts[0], starts[-1] + font.width)}
+            found |= {(x, -font.under) for x in range(starts[0], min(starts[-1] + font.width, MOST_UNDERLINED))}
         if style & LIGHT:
             found = {(x, y) for x, y in found if (x + y) % 2}
         shown = whole.rstrip()

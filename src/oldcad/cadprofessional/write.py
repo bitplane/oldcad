@@ -37,7 +37,7 @@ from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.studentcad import letters
 
-MOST_POINTS = 120  # in a new line or area
+MOST_POINTS = 250  # in a new line or area. The program breaks down somewhere between 300 and 600
 MOST_RECORDS = 1500  # that the demo opens
 MOST_LETTERS = 200  # in one text, which is words in the file anyway
 WIDEST = 15  # dots
