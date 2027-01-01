@@ -9,7 +9,7 @@ from oldcad.formats.megacad import labels, letters, tables
 from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Text
 
 NO_HEAD, FILLED, HOLLOW, SLASH, OPEN, CIRCLE, BAR, BASE = range(8)
-PAST = 2 / 3.5  # how far a line to what's measured goes past the dimension, in lengths of its arrow
+PAST = 2 / 3.5  # how far a line to what's measured goes past the dimension, in heights of its text, if nothing says so
 SMALL = 0.7  # how big the letters of a tolerance are, compared with the number
 RAISED = 0.8  # how far the upper one's place is above that of the number, in heights of a capital
 SIDES, BELOW, OVER = 0.35, 0.2, 1.65  # how far from the letters a line stops, in heights, from the place of the text
@@ -64,9 +64,9 @@ class Figure:
                 return None
             middle = way + turn / 2
             on = d[0] + radius * math.cos(middle), d[1] + radius * math.sin(middle)
-            text = "" if _is(text.removesuffix("°"), math.degrees(turn)) else text
+            text = "" if says(text.removesuffix("°"), math.degrees(turn)) else text
             return Dimension("angle", [a, b, on, d], text=text, pen=self.pen, roles=("start", "end", "line", "corner"))
-        text = "" if _is(text, self.long(a, b, c, d)) else text
+        text = "" if says(text, self.long(a, b, c, d)) else text
         if kind == raw.RADIUS:
             return self.across(a, b, text)
         name = {raw.ACROSS: "horizontal", raw.UP: "vertical"}.get(kind, "along")
@@ -117,6 +117,7 @@ class Figure:
             found += self.arc(a, b, c, d, first, second)
         else:
             way = _way(c, d)
+            in_line = bool(self.switches[1] & IN_LINE)
             outside = math.pi if not self.switches[3] & INSIDE and c != d else 0
             part = self.switches[3] & PARTS
             ends = [(a, c, way, first), (b, d, way + math.pi, second)]
@@ -131,10 +132,10 @@ class Figure:
                     back = ahead + outside
                     found += self.lines([(self.short(tip, back, kind), _off(tip, back, self.pointer))])
             if outside and part != ONLY_FEET:
-                found += self.lines([(c, d)], cut=True)
+                found += self.lines([(c, d)], cut=in_line)
             elif part in (ALL, NO_FEET) and c != d:
                 line = self.short(c, way, first), self.short(d, way + math.pi, second)
-                found += self.lines([line], cut=True)
+                found += self.lines([line], cut=in_line)
         return [*found, *texts]
 
     def lines(self, lines, cut=False):
@@ -149,7 +150,8 @@ class Figure:
         long = math.dist(foot, tip)
         if long <= CLOSE:
             return None
-        far = 1 + PAST * self.arrow / long
+        high, _, past = self.words.numbers[3:6]
+        far = 1 + (past or PAST * high) / long
         return foot, tuple(p + (q - p) * far for p, q in zip(foot, tip, strict=True))
 
     def short(self, tip, way, kind):
@@ -291,7 +293,7 @@ def _off(point, way, far):
     return point[0] + far * math.cos(way), point[1] + far * math.sin(way)
 
 
-def _is(said, length):
+def says(said, length):
     """Whether a text is a number, to as many decimals as it has."""
     try:
         return abs(float(said) - length) <= 0.51 * 10 ** -len(said.partition(".")[2])

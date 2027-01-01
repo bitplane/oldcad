@@ -183,7 +183,8 @@ z 2,14 14,14 2,0 14,0
 
 SHAPES = {line[0]: strokes(line[2:]) for line in _SHAPES.strip("\n").splitlines()}
 # The Polish program leaves these out of most of its fonts, but older files are often German.
-for _letter, _base in zip("äöüÄÖÜ", "aouAOU", strict=True):
+UMLAUTS, WITH_UMLAUTS = "äöüÄÖÜ", "tfont8.vft"  # one of those that do have them
+for _letter, _base in zip(UMLAUTS, "aouAOU", strict=True):
     _top = max(point[1] for line in SHAPES[_base] for point in line) + 3
     SHAPES[_letter] = [*SHAPES[_base], [(5, _top), (5, _top + 1)], [(10, _top), (10, _top + 1)]]
 LETTERS = Lettering(SHAPES, CAPITAL, ACROSS, ACROSS + GAP, UNDER * CAPITAL, 0)
@@ -239,11 +240,24 @@ def measured(data):
     return found
 
 
+def length(count):
+    """How long a text with so many letters usually is, in widths of a letter."""
+    return (count * (ACROSS + GAP) - GAP) / ACROSS
+
+
 def has(letter):
     """Whether the program can write and draw a letter."""
     return letter == " " or letter in SHAPES and letter in _BYTES
 
 
+def plain(text):
+    """A text with the signs that the program has in place of others that look the same."""
+    return text.translate(_ALIKE)
+
+
 def packed(text):
     """The bytes for a text. Anything that there isn't a letter for is a question mark."""
-    return bytes(_BYTES.get(letter, 63) if letter not in "\0\n" else 32 for letter in text)
+    return bytes(_BYTES.get(letter, 63) if letter not in "\0\n" else 32 for letter in plain(text))
+
+
+_ALIKE = str.maketrans("⌀μβ‘’“”–—−\u00a0", "Øµß''\"\"--- ")

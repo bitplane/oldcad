@@ -1,6 +1,7 @@
 """What isn't in a MegaCAD file: its colours, its styles of line and its patterns."""
 
 import math
+import struct
 
 from oldcad.model.shapes import Colour
 
@@ -65,3 +66,18 @@ def rules(pattern, scale, angle):
 # What the units of a drawing are called. The last is the user's own, and the file only says how big that is.
 UNITS = ("in", "mm", "ft", "cm", "yd", "m", "")
 OWN = 6
+
+# What a new file starts with. New objects get a colour for each kind of record, and then come a grid, a scale of 1 and
+# the sizes of new texts and dimensions.
+_COLOURS = bytes.fromhex("141314161212131313131313131616131717171717171717171717171717171717")
+_LETTERS = struct.pack("<6f", math.pi / 2, 0, 2.45, 3.5, 0.7, 1.6)
+HEAD = [(12 + 4 * kind, bytes((0, 0, 1, colour))) for kind, colour in enumerate(_COLOURS)] + [
+    (210, struct.pack("<4d", 0, math.pi / 2, 20, 20)),
+    (242, struct.pack("<4d", 0, math.pi / 2, 5, 5)),
+    (275, bytes((4, 2))),
+    (278, struct.pack("<d", 1)),
+    (288, _LETTERS),
+    (312, bytes((9, 17))),
+    (316, struct.pack("<5d", 1, 0.4, 1.2, 0.6, 5)),
+    (356, _LETTERS),
+]

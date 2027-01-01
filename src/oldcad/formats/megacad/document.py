@@ -233,7 +233,9 @@ def pairs(values):
 class Words:
     """What a text says, and how."""
 
-    numbers: tuple  # in the order that they have in version 11
+    # In the order that they have in version 11. The sixth is how far the lines are apart, or in a dimension how far the
+    # ones from what's measured go past it, where 0 is the usual.
+    numbers: tuple
     said: bytes
     font: str = "tfont1.vft"
     bits: int = 0
@@ -246,10 +248,11 @@ class Words:
             return cls._first(data[32 if measured else 6 :], measured)
         if version < FONTS_NAMED:
             place = item.start + ((12 if version >= 5 else 11) * item.wide if measured else 0)
-            x, y, *ways, lean, angle, wide, high, gap, _ = item.numbers(12, place)
+            x, y, *ways, lean, angle, wide, high, gap, past = item.numbers(12, place)
             # The place is on the line that the letters stand on, and how far apart the lines are isn't said by itself.
             x, y = x + 0.3 * high * math.sin(angle), y - 0.3 * high * math.cos(angle)
             between = math.hypot(*ways[2:]) / high / 1.6 if high and item.kind == BLOCK else 1
+            between = past if measured else between
             said = b"" if measured else data[58:]
             font = data[DIMENSION_FONT if version >= 5 else DIMENSION_FONT - 4] if measured else item.u16(54)
             return cls((lean, angle, wide, high, gap, between, x, y, *ways), said, f"tfont{font + 1}.vft")
@@ -269,7 +272,7 @@ class Words:
         ways = along - x, up - y
         wide = 0.75 * high
         gap = (math.hypot(*ways) - (count + 1) * wide) / max(count - 1, 1)
-        numbers = math.pi / 2, math.atan2(ways[1], ways[0]), wide, high, gap, 1, x, y, *ways, 0, 0
+        numbers = math.pi / 2, math.atan2(ways[1], ways[0]), wide, high, gap, 1 - measured, x, y, *ways, 0, 0
         return cls(numbers, b"" if measured else said)
 
     @property

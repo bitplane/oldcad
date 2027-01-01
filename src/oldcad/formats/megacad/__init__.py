@@ -2,8 +2,9 @@
 
 from oldcad.formats.megacad.convert import convert
 from oldcad.formats.megacad.document import Document, accepts
+from oldcad.formats.megacad.write import LIMITS, write
 
-__all__ = ["Document", "accepts", "read"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):
