@@ -26,7 +26,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import Limits, at_real_size, simplify, with_a_view
 
 LETTERS = 1000  # in a text
 CORNERS = 10000  # of a poly
@@ -98,6 +98,7 @@ def write(original):
     # A damaged one may be without its settings.
     source = source if source and raw.SETTINGS in source.parts and not source.problem else None
     before = before if source else None
+    original = original if source else with_a_view(original)
     same = _unchanged(before, original) if before and before.unit == original.unit else []
     kept = _hatching(before) if before else []
 

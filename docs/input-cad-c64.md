@@ -15,10 +15,9 @@ The sheet is 1024 x 1024 pixels; the screen shows 320 x 192 of it.
 import from or export to other programs' formats.
 
 Everything on screen is in German. This page gives the screen texts as they are, with
-English meanings.
 
 There's a [film of drawing a coffee line from house to barn](https://youtu.be/j62tr91a3MA) in it.
-
+English meanings.
 ## Read this first
 
 - **There is no finished program on any magazine disk.** See [Building V4](#building-v4-from-the-four-issues).
@@ -43,7 +42,7 @@ pagetable.com, under `docs/input64/`.
 For each issue: start the magazine (`LOAD"*",8,1`), page through the contents with SPACE
 (*Leertaste*) until **I N P U T - C A D** is shown, and press RETURN. It is programme 01 in
 11/86, 05 in 12/86, 02 in 1/87 and 05 in 2/87. On the program's title screen, put your own
-disk in the drive, press **CTRL+S**, then **D** (disk), then RETURN.
+disk in the drive, press **CTRL+S**, then **D**, then RETURN.
 
 | Issue | File written to your disk |
 |---|---|
@@ -166,7 +165,7 @@ To open it again after a restart: `S`, `N`, type `plan 1` and three spaces, RETU
 ## The cursor and coordinates
 
 The same keys work when you place lines, rectangles, circles, objects, texts and when you
-delete (they work in all of these):
+delete :
 
 | Key | Does |
 |---|---|
@@ -212,9 +211,9 @@ The screen shows:
 | `L` | **LIN.TYPEN**, the line type editor |
 | `V` | move the whole drawing |
 | cursor keys, ← | move the screen window over the sheet (the small frame) |
-| F1 / F2 | show lines: `LINIEN: JA` / `NEIN` |
-| F3 / F4 | show objects: `OBJEKTE: JA` / `NEIN` |
-| F5 / F6 | show texts: `TEXTE: JA` / `NEIN` |
+| F1 / F2 | show lines: `LINIEN : JA` / `NEIN` |
+| F3 / F4 | show objects: `OBJEKTE : JA` / `NEIN` |
+| F5 / F6 | show texts: `TEXTE : JA` / `NEIN` |
 | F7 / F8 | rebuild the screen: `LOESCHEN: JA` / `NEIN`. With `NEIN`, things you delete stay visible until the screen is next rebuilt (press F7) |
 | STOP | main menu |
 
@@ -254,7 +253,7 @@ quick. STOP leaves line drawing.
 
 In line drawing press `R`. Give two opposite corners with RETURN each, choose the line type
 as above, RETURN. A rectangle is stored as four lines. STOP goes back to the drawing
-screen: press F1 for the next line.
+screen (the booklet says to line drawing): press F1 for the next line.
 
 ### Circles and arcs
 
@@ -272,7 +271,8 @@ In line drawing press `K`. A preview circle appears and the status line shows
 
 **Angles.** A full turn is 1024 units. **0 is at the bottom of the circle** (6 o'clock), and the
 numbers run anticlockwise: 256 (90 degrees) is at the right, 512 at the top, 768 at the left. The
-arc is drawn from `SW` anticlockwise to `EW`. `SW: 0 EW: 1023` is a whole circle.
+arc is drawn from `SW` anticlockwise to `EW`. `SW: 0 EW: 1023` is a whole circle, and so is any
+`EW` equal to `SW`.
 
 | Arc | SW | EW |
 |---|---|---|
@@ -287,6 +287,10 @@ After RETURN the status line says **KREISTYP (CRSR,<,>,M)**: choose thickness an
 a line, press `M` to switch the centre mark on or off (an `M` appears after the prompt), then RETURN.
 The status line then shows **KREIS** again for the next circle; STOP leaves.
 
+The centre mark is off when the program starts. The circle keeps **its own** centre, radius, angles
+and mark setting from one circle to the next: it does not start at the drawing cursor, and the first
+one appears at `80; 80`. Move it with the cursor keys.
+
 ### Texts
 
 Press F5. At **TEXT:** type the text and press RETURN. Besides capital letters you can use the
@@ -297,6 +301,9 @@ and off. Then:
 2. Set size and direction: cursor right wider, left narrower, up smaller, down larger;
    `.` and `,` turn the text in steps of 90 degrees.
 3. RETURN writes it.
+
+Size and direction stay as set for the next text, so set them back after a large or turned one.
+A text holds at most 34 characters; further typing overwrites the last one.
 
 The status line for step 2 is `TEXTART (CRSR,<,>):` with a size sample and the angle
 (`0 GRAD`). An empty RETURN at the text prompt brings back what was typed last, which may
@@ -310,7 +317,9 @@ memory allows. There are two shapes of object: a wide one and a tall one.
 
 **The object editor** (`O` in the ZEICHNEN menu): **ZU EDITIERENDES OBJEKT WAEHLEN** (choose the
 object), **WAEHLEN MIT CRSR UP/DOWN, RETURN**. The object stored under the shown **NUMMER** is
-pictured. The editing field is made of three squares of 48 × 42 points: use either the two side by
+pictured. Cursor up/down only steps through the numbers that exist: with one object defined it stays
+at `1`. **To make a second object use F7 (copy) on the drawing screen**, which proposes the next number
+(copy an empty part of the drawing to start with an empty field). The editing field is made of three squares of 48 × 42 points: use either the two side by
 side (96 × 42; `SPALTE` 0 to 95, `ZEILE` 0 to 41) or the two above each other; which it is depends on
 where you set points.
 
@@ -333,7 +342,8 @@ The screen is headed **OBJEKT EDITIEREN**, shows **NUMMER** (number), **SPALTE**
 | SPACE | VERLASSEN | finish |
 | STOP | | give up without saving |
 
-The `+ - *` and `D` in the bottom line light up to show the mode.
+The `+ - *` and `D` in the bottom line light up to show the mode. `D` can still be on the next time you
+open the editor: look before you press it.
 
 - **Draw outlines with `+`.** In invert mode a point passed twice goes out again, for example the
   corner where a square closes.
@@ -352,7 +362,7 @@ object editor. After SPACE and RETURN there you are at the ZEICHNEN menu: press 
 to the drawing. The original stays on the drawing. This is the easy way to make an object out of a
 circle or a few letters.
 
-**Placing** (F3): the status line shows **OBJEKTPOSITION: x; y NR. n** and the object is pictured at
+**Placing** (F3): the status line shows **OBJEKTPOSITION : x; y NR. n** and the object is pictured at
 the cursor. Move to the place, choose the object with `.` and `,`, press RETURN. STOP leaves.
 
 ### Deleting single parts
@@ -360,7 +370,8 @@ the cursor. Move to the place, choose the object with `.` and `,`, press RETURN.
 DEL on the drawing screen shows **WAS LOESCHEN ?** (delete what?) with the cursor position at the
 right: move to the spot and press RETURN. What is found there blinks and the program asks
 **DIESE LINIE LOESCHEN?**, **DIESES OBJEKT LOESCHEN?** or **DIESEN TEXT LOESCHEN? (RETURN/SPACE)**:
-RETURN deletes it, SPACE keeps it. Every line, then object, then text at the spot is offered in turn. Then **WAS LOESCHEN ?** comes back for the next one; STOP leaves. Circles and rectangles
+RETURN deletes it, SPACE keeps it. Every line, then object, then text at the spot is offered in turn
+. Then **WAS LOESCHEN ?** comes back for the next one; STOP leaves. Circles and rectangles
 count as lines.
 
 ### Moving the whole drawing
@@ -371,6 +382,10 @@ both sides: 4 to the right shows as `RECHTS 4`, `LINKS 1020`. Set the shift with
 the cursor keys (← for the step, HOME sets it back to 0), then RETURN. Everything on the
 sheet moves, and what leaves one side comes in at the other; STOP cancels.
 
+**Don't move lines across an edge of the sheet.** Each end wraps round on its own, so a line with
+one end over the edge is left with ends at both sides of the sheet, and is no longer drawn on the
+screen. Undo it by moving back by the same amount.
+
 ## The line type editor
 
 `L` in the ZEICHNEN menu opens **LINIENTYP - EDITOR**. It shows the line types as rows of
@@ -380,7 +395,7 @@ points that you can redraw.
 |---|---|
 | `+`, `-`, `*` | mode **SETZEN** (set), **LOESCHEN** (erase), **INVERTIEREN** (invert) |
 | cursor keys | **CURSOR BEWEGEN**, move |
-| RETURN | **PUNKT INVERTIEREN**, change the point |
+| RETURN | **PUNKT INVERTIEREN**, change the point and step one to the right |
 | HOME | **AUSGANGSPOSITION**, start position |
 | DEL | **LINIE LOESCHEN**, clear the row |
 | SPACE | leave **MIT UEBERNAHME** (keep the changes) |
@@ -412,13 +427,13 @@ over the rest.
 
 | DATENART | Saved or loaded |
 |---|---|
-| Gesamtdaten | everything (all data) |
-| Linien | the lines, with rectangles and circles |
-| Objekte | the object pictures only |
-| Texte | the texts and their places |
-| Objektdefinitionen | the objects with their places |
-| Linientypen | the line type patterns |
-| Parameter | the stored positions |
+| Gesamtdaten | everything (all data) (`.g`) |
+| Linien | the lines, with rectangles and circles, and the line type patterns (`.l`) |
+| Objekte | the object pictures and their places (`.o`) |
+| Texte | the texts and their places (`.t`) |
+| Objektdefinitionen | the object pictures only (`.i`) |
+| Linientypen | the line type patterns (`.k`) |
+| Parameter | the stored positions, the last cursor position and the screen window (`.p`) |
 
 The disk file name is your name, filled up with spaces to 14 characters, followed by a dot
 and a letter for the kind of data, for example `PLAN 1        .g` for *Gesamtdaten*.
@@ -429,7 +444,8 @@ A *Gesamtdaten* file also brings back the screen window it was saved with. If a 
 cut off or missing, move the window with the cursor keys on the ZEICHNEN screen.
 
 Loading **adds** to what is already there. Lines only drawings can be combined this way.
-Use a new name for each save.
+Use a new name for each save: saving under a name that is already on the disk ends in
+**- FEHLER -** (error).
 
 **Disk commands.** `D` opens **DISKETTENKOMMANDO/INHALT**:
 
@@ -448,7 +464,8 @@ blocks). Move the `>` `<` marks with cursor up/down and press RETURN: you are ba
 If a disk access fails, confirm the message with RETURN and then read the error channel with `S`
 here.
 
-With tape (SuperTape) the program always reports an error after saving; ignore it. The C64's normal tape format can't be used.
+With tape (SuperTape) the program always reports an error after saving; ignore it
+. The C64's normal tape format can't be used.
 
 ## Delete (LOESCHEN)
 
@@ -505,7 +522,8 @@ reversed compared with the MPS-801, and the maximum print width in dots (`01E0` 
 | `E` | Epson FX-80 / Data Becker interface, 960 dots |
 | `W` | the same, 480 dots |
 
-With the Data Becker interface, DIP switch 2-4 must be on, or there is no line feed. Settings for further printers were printed in the 4/87 booklet.
+With the Data Becker interface, DIP switch 2-4 must be on, or there is no line feed
+. Settings for further printers were printed in the 4/87 booklet.
 
 ## Files
 
