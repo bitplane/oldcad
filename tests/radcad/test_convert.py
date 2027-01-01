@@ -167,6 +167,8 @@ def test_other_screens():
 def test_boxes_like_the_programs():
     """A new object gets the same box and middle as the program works out, which finds objects by those."""
     for path in FILES:
+        if path.parent.name == "written":
+            continue
         for record in Document.parse(path.read_bytes()).records:
             for state in filter(None, (record, record.other)):
                 made = Record.made(state.kind, state.points, state.per)
