@@ -100,7 +100,7 @@ picks one with the cursor *(not tried)*.
 | Erase or join elements | E, E and E, J |
 | Pull a corner | L, P. All lines that end there come along |
 | Delete a line | L, D, and both of its ends |
-| Keep what's in a box, or cut a hole | 2, W and 2, H |
+| Keep what's in a box, or cut a hole | 2, W and 2, H. Both make a new element and ask whether to erase the old one |
 | Place a part from a file | F, L, then the place and the file |
 | Hide elements | U. Del takes one off the list, Ins puts it back. There are no layers |
 | Show a grid | S, G |
@@ -192,7 +192,12 @@ the plot.** Return goes back, and no file is written.
 ## Traps
 
 - **A line of the style Combo with a spacing of 0 stops the program for good** as soon as it's
-  drawn. Give a spacing of 1 or more.
+  drawn. Give a spacing of 1 or more. A dotted line with a spacing of 0 (style 1 in a macro) is no
+  better: it shows one dot and never finishes.
+- The standard font, `DANCAD3D.FON`, has no accented letters: Å, é, ñ and ü draw nothing.
+- In a macro, `# 1 WINDOW_ELEMENT 240 x1 y1 z1 x2 y2 z2` keeps the old element and adds the part
+  inside as a new one. There's no such command for a hole: with `HOLE_ELEMENT` a macro ended with
+  the program back at DOS.
 - After loading a drawing, the drawing editor may open with a list of element numbers. Numbers
   without an arrow aren't shown. Press C, I and Return to show them all.
 - Write empties the drawing. Choose Save when it asks, and the drawing comes back.

@@ -154,6 +154,7 @@ where you can hide, lock and colour them. Вставка > Локальная С
 | Kind | Notes |
 |---|---|
 | `.m3d`, `.cdw`, `.frw` | V8. Newer KOMPAS should open them *(not tried)* |
+| `.m3t`, `.cdt`, `.frt` | templates of the three. For a part, Сохранить как offers the type Шаблон КОМПАС-Детали (`*.m3t`). All three open with Открыть |
 | DXF | opens as a new `.frw`. A line, a circle and a text came in right |
 | DWG | LT can open it *(not tried)* |
 

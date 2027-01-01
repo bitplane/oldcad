@@ -35,6 +35,7 @@ It runs under Wine 11, but see Traps.
 
 You don't pick a colour or a line width. You pick a **symbol**, such as "road" or "wood", and
 draw. The symbol says how it looks. Change the symbol, and everything drawn with it changes.
+But don't give a used symbol a new number. Its objects keep the old one, and show as thin grey lines.
 
 The boxes at the right are the symbols. The buttons at the top are the tools.
 
@@ -56,7 +57,7 @@ The boxes at the right are the symbols. The buttons at the top are the tools.
 
 | Symbol | How |
 |---|---|
-| Point | click. To turn it, drag in the direction that it should point. A drawing tool must be on |
+| Point | click. To turn it, drag: the top of the symbol goes the way that you drag. So an arrow drawn pointing right isn't turned when you drag up, and points up when you drag left. A drawing tool must be on |
 | Line | with any drawing tool |
 | Area | the same. It closes by itself |
 | Text | click, and type in the box. Or drag a box first, and the text stays inside it |
@@ -107,6 +108,7 @@ The numbers at the bottom show where the mouse is, in mm on paper. 0,0 is the mi
 
 You can't type a position, and nothing snaps to the grid. Each click lands on a screen dot. At 4X
 that's 0.08 mm on the paper. Zoom in for smaller steps.
+When you pick a closer zoom in the View menu, a box follows the mouse. Click to say where to look.
 
 For real places, set the scale, the offset and the angle in Options > Scales. Then tick "Real
 world coordinates" in Options > Preferences. The numbers at the bottom are then metres. The grid
@@ -120,11 +122,11 @@ The black arrow picks a whole object, and the white arrow picks points. Click th
 
 | To | Do |
 |---|---|
-| Move it | black arrow, drag |
+| Move it | black arrow, drag one of its points. Dragging the middle of a straight line did nothing |
 | Move a point | white arrow, drag the point |
 | Give it another symbol | click the symbol, then the Change symbol button |
 | Copy it | the Duplicate button. The copy is a bit up and to the right |
-| Put a border round an area | click a line symbol, then Fill or make border |
+| Put a border round an area | click a line symbol, then Fill or make border. If the area was drawn with the Straight tool, its last side gets no border |
 | Cut a hole in an area | pick the area and a drawing tool, click Cut hole, draw the hole |
 | Cut a line in two | pick it, click the scissors, click the place |
 | Cut a gap | the same, but drag along the piece |
@@ -140,7 +142,7 @@ The black arrow picks a whole object, and the white arrow picks points. Click th
 A dashed line starts afresh at every corner, with a dash on each side. If the dashes look
 wrong at a bend, make the point a corner.
 
-F2 to F4 make the picked symbol normal, protected or hidden. Nothing with a hidden symbol is
+Symbol > Normal, Protect and Hide (F2 to F4) make the picked symbol normal, protected or hidden. Nothing with a hidden symbol is
 shown or printed.
 
 ## Files

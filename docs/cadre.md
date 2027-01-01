@@ -29,6 +29,10 @@ Each start tells you how many times you've evaluated it. Nothing had changed aft
 Run `SETUP`, then CADRE. Accept the agreement. The first model you open or make brings one more
 notice about registering. `CADRE.EXE C:\WORK\NAME.FEM` opens a model at once.
 
+Under Wine, two things must be there. **A font called Arial:** without it the frame isn't drawn, and the
+status bar says "Invalid property value". **A printer:** without one, Print Input and Print Results do
+nothing, also when you only want to print to a file.
+
 ## How it sees a frame
 
 - **Nodes** are the joints, each with a number and a place in X, Y and Z.
@@ -114,6 +118,10 @@ the numbers under View:
 - **Internal Loads** has the forces and moments at the ends of each beam.
 - **Reactions** has the forces on the supports.
 
+**Solve, Incr. Displacement** (static models) puts the load on in steps and asks how many. With 10 steps
+and a small bend the result differed only in the seventh digit, and the end of the beam also moved a
+little along the beam.
+
 There are no stresses. For bending, divide the moment by the section modulus, which is b × h² / 6 for a
 solid bar. Then compare that with what the material can take.
 
@@ -159,7 +167,14 @@ with the left button and the other with the right, and split or delete it. The s
 without a beam let you add one. It has no stiffness until you give it a section with Edit, Elements.
 Nodes can be moved by dragging, in one of three flat views.
 
-Tools can sort and renumber the nodes. Merge joins two models *(not tried)*.
+The Tools menu has more:
+
+- **Sort Nodes, Sort Elements, Sort Bounds, Sort Loads** put a list in order of node numbers.
+- **Re-Identify Nodes** asks for a first number and a step, and numbers all nodes anew.
+- **Re-Order Nodes** opens the Bandwidth Manager: click a node to start from, press Go, then OK, and
+  answer Yes to keep the new numbers.
+- **Disable Autosort** stops the automatic sorting. Leave it alone (see Traps).
+- **Merge** joins two models. Under Wine it stopped the program *(not tried)*.
 
 ## Files
 
@@ -180,7 +195,13 @@ Tools can sort and renumber the nodes. Merge joins two models *(not tried)*.
 - A beam without stiffness gives "Division by zero in solver".
 - The Save window doesn't take a folder in the name. Double-click the folder first.
 - After Ctrl+T and back, the picture is squashed.
-- Check the centre of a mass again with Edit, Mass. It went back to the node once.
+- The centre of a mass typed into a new model is ignored and the node's place is saved. Set it with
+  Edit, Mass, and save again.
+- **With Autosort disabled, answering No to "Sort Now?" gives wrong supports and loads.** If you typed
+  the nodes out of order, the program then holds and loads other nodes than the ones you named.
+- A deleted beam leaves its nodes and their loads behind, and the model then won't solve: "Improper
+  node in load". Delete those loads too.
+- File names are at most 8 characters, also for printed reports: "Name too long".
 - Use a 32-bit Wine 9.0 if you can. CADRE ran in it for hours without a crash. In a Wine 11 with no
   32-bit side of its own, it often crashed when a file window opened. If you have to use that, save early.
   Two ways to open a model don't need that window: the command line, and its name at the bottom of the
