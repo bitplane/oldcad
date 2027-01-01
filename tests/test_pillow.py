@@ -67,6 +67,7 @@ SAMPLES = {
     "clariscad": "claris-cad",
     "deltacad": "deltacad",
     "designcad": "designcad",
+    "desi": "desi-iii",
     "drafix": "drafix-atari",
     "draftchoice": "draftchoice",
     "dxf": "qcad-1",

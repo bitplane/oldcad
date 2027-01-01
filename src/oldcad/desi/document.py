@@ -248,28 +248,31 @@ class Document:
 
     def _read(self, data):
         size = SIZES[self.version]
+        place = self._read_sheets(data, size)
+        self.end = data[place:]
+        if not self.problem and (len(self.end) < 2 * size or not self.end.startswith(MAGIC, size)):
+            self.problem = CUT
+
+    def _read_sheets(self, data, size):
+        """Reads as far as it can, and gives the place where that is."""
         place, sheet = 0, None
         while place + size <= len(data):
-            record = data[place : place + size]
+            record, after = data[place : place + size], place + size
             if record.startswith(MAGIC):
-                if data[place + size : place + size + len(MAGIC)] == MAGIC or place + size == len(data):
-                    self.end = data[place:]
-                    if len(self.end) < 2 * size:
-                        self.problem = CUT
-                    return
-                settings = data[place + size : place + (HEADERS + 1) * size]
-                if len(settings) < HEADERS * size:
+                if data[after : after + len(MAGIC)] == MAGIC:
+                    break  # as two in a row are the end
+                after += HEADERS * size
+                if after > len(data):
                     break
-                sheet = Sheet(record, Header(settings, self.version))
+                sheet = Sheet(record, Header(data[place + size : after], self.version))
                 self.sheets.append(sheet)
-                place += (HEADERS + 1) * size
-                continue
-            if record[:4] != b"\x01\0\0\0":
+            elif record[:4] == b"\x01\0\0\0":
+                sheet.elements.append(Element(record))
+            else:
                 self.problem = "There's something that isn't an object"
-                return
-            sheet.elements.append(Element(record))
-            place += size
-        self.problem = CUT
+                break
+            place = after
+        return place
 
     def to_bytes(self):
         return b"".join(sheet.to_bytes() for sheet in self.sheets) + self.end
