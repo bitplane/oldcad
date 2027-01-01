@@ -62,6 +62,7 @@ from oldcad import (
     visualcadd,
     winrail,
     xcad,
+    zpcad,
 )
 from oldcad.errors import FormatError
 
@@ -121,6 +122,7 @@ FORMATS = (
     mastercad,
     sunsetcad,
     arcon,
+    zpcad,
     easymodel,
     dxf,
 )

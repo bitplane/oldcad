@@ -115,6 +115,7 @@ SAMPLES = {
     "visualcadd": "visual-cadd",
     "winrail": "winrail",
     "xcad": "xcad",
+    "zpcad": "zpcad-atari",
 }
 
 
