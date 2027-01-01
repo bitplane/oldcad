@@ -26,6 +26,7 @@ from oldcad import (
     firstcadd,
     floorplanplus,
     gem,
+    gigacad,
     gltf,
     homeplan,
     justcad,
@@ -118,6 +119,7 @@ FORMATS = (
     easymodel,
     cadgem,
     cadm,
+    gigacad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

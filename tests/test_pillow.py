@@ -81,6 +81,7 @@ SAMPLES = {
     "firstcadd": "first-cadd-atari",
     "floorplanplus": "floorplan-plus",
     "gem": "easy-draw-atari",
+    "gigacad": "giga-cad",
     "homeplan": "home-plan-pro",
     "justcad": "justcad",
     "macdraft": "macdraft-1",
