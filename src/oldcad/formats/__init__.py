@@ -18,7 +18,7 @@ FORMATS = {
         Format("macdraft", "MacDraft", "MacDraft 1.2 drawing", (".mdft",)),
         Format("allycad", "AllyCAD", "AllyCAD drawing", (".drg",), uses_others=True),
         Format("autosketch", "AutoSketch 5", "AutoSketch 5 drawing or template", (".skf", ".skt")),
-        Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",)),
+        Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",), sheets=True),
         Format("tigercad", "TigerCad", "TigerCad drawing", (".tgc",)),
         Format("technobox", "Technobox CAD4", "Technobox CAD4 drawing", (".tcd", ".tcb")),
         Format("turbocad", "TurboCAD 4", "TurboCAD 4 drawing or template", (".tcw", ".tct")),

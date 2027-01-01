@@ -1,10 +1,12 @@
 """The windows on a drawing that AutoCAD puts on its paper, which several programs have too."""
 
+import itertools
+import math
 from dataclasses import dataclass, field, replace
 
-from oldcad.model.drawing import UNITS, View
+from oldcad.model.drawing import UNITS, Note, View
 from oldcad.model.shapes import Line, Place
-from oldcad.shared.facing import has_depth, way_to_face
+from oldcad.shared.facing import from_direction, has_depth, way_to_face
 from oldcad.shared.sheets import one
 
 INCHES = 50  # that a sheet can be long, when nothing says what unit it's in
@@ -50,6 +52,7 @@ class Window:
     box: tuple  # that part, once the drawing is turned
     turn: Place | None
     frame: object = None  # the object that's its edge, if there is one
+    layer: int | None = None  # which that's on in the new drawing
 
 
 @dataclass
@@ -59,10 +62,73 @@ class Paper:
     sheet: object
     drawing: object  # only what's on the paper, and not what shows in its windows
     windows: list = field(default_factory=list)
+    active: bool = True  # the one that was open last
+    open: bool = True  # and it still is
+    objects: list = field(default_factory=list)  # once they're simple enough for a format
+    unit: str = ""
+    size: tuple = ()
+    per: float = 1  # how many of that unit there are in one of the sheet's
+
+    def join(self, new, made, unit):
+        """Take the objects that were made for a file, whose other symbols and layers are in `new`."""
+        for note in made.notes:
+            new.note(note)
+        self.unit, self.per = unit, UNITS[self.sheet.unit] / UNITS[unit]
+        self.size = tuple(float(length * self.per) for length in self.sheet.size)
+        layers = _layers(new, made)
+        symbols = {symbol.id: symbol for symbol in made.symbols}
+        used = _used(made.objects, symbols)
+        free = itertools.count(max([*(item.id for item in new.everything()), *symbols], default=0) + 1)
+        numbers = {number: next(free) for number in used}
+
+        def moved(item):
+            shapes = []
+            for shape in item.shapes:
+                if getattr(shape, "target", None) in numbers:
+                    shape = replace(shape, target=numbers[shape.target])
+                shapes.append(replace(shape, layer=layers[shape.layer]) if shape.layer in layers else shape)
+            children = [moved(child) for child in item.children]
+            number, layer = numbers.get(item.id, item.id), layers.get(item.layer)
+            return replace(item, id=number, layer=layer, shapes=shapes, children=children)
+
+        new.symbols += [moved(symbols[number]) for number in sorted(used)]
+        self.objects = [moved(item) for item in made.objects]
+        for window in self.windows:
+            if window.frame:
+                wanted = layers.get(window.frame.layer, window.frame.layer)
+                window.layer = wanted if wanted in new.layers else next(iter(new.layers), None)
 
 
-def apart(original):
-    """The drawing itself, and a `Paper` for each sheet, for a file that keeps those apart."""
+def _layers(new, made):
+    """Which layers of a drawing some others are, by their numbers. The ones that aren't there are added."""
+    found = {}
+    for number, layer in made.layers.items():
+        known = [key for key, other in new.layers.items() if replace(other, number=number) == layer]
+        if not known:
+            known = [max([*new.layers, number - 1]) + 1]
+            new.layers[known[0]] = replace(layer, number=known[0])
+        found[number] = number if number in known else known[0]
+    return found
+
+
+def _used(objects, symbols):
+    """The symbols that are used in some objects, and in those symbols."""
+    used, left = set(), list(objects)
+    while left:
+        for item in tree(left.pop()):
+            for shape in item.shapes:
+                target = getattr(shape, "target", None)
+                if target in symbols and target not in used:
+                    used.add(target)
+                    left.append(symbols[target])
+    return used
+
+
+def apart(original, only_one=""):
+    """The drawing itself, a `Paper` for each sheet and notes, for a file that keeps those apart.
+
+    `only_one` is the name of a program that only has one sheet.
+    """
     itself = one(original.on(None))
     seen = list(itself.walk())
     facing = way_to_face(itself, seen) if any(map(has_depth, seen)) else None
@@ -75,23 +141,54 @@ def apart(original):
             if view.of_drawing and view.open and (made := _numbers(original, sheet, view, extent, facing)):
                 found.windows.append(made)
         views = {number: replace(view, sheet=0, of_drawing=False) for number, view in here.items()}
-        objects = [item for item in original.objects if any(one.view in views for one in _tree(item))]
+        objects = [item for item in original.objects if any(one.view in views for one in tree(item))]
         for window in found.windows:
             window.frame = next((item for item in objects if _is_edge(item, views, window)), None)
         edges = [id(window.frame) for window in found.windows]
         objects = [item for item in objects if id(item) not in edges]
-        left = replace(
-            original, sheets=[sheet], in_front=0, views=views, objects=objects, saved_views=[], last_view=None
+        # Sizes on paper are its own there.
+        layers = {number: replace(layer, scale=None) for number, layer in original.layers.items()}
+        found.drawing = replace(
+            original,
+            sheets=[sheet],
+            in_front=0,
+            views=views,
+            objects=objects,
+            layers=layers,
+            groups=[],
+            saved_views=[],
+            last_view=None,
         )
-        found.drawing = replace(left, groups=[])
+        found.active = place == (original.in_front or 0)
+        found.open = found.active and original.front is not None
         papers.append(found)
-    return itself, papers
+    notes = []
+    if only_one and len(papers) > 1:
+        text = f"sheet-lost: {only_one} only has one sheet, so the others were left out"
+        notes = [Note(text, len(papers) - 1)]
+        papers = [paper for paper in papers if paper.active]
+    return itself, papers, notes
 
 
-def _tree(item):
+def look(box, turn):
+    """The middle of a view, its height, how much wider it is, the way to its eye and its twist in degrees."""
+    left, low, right, high = box
+    turn = turn or Place()
+    way = turn.x[2], turn.y[2], turn.z[2]
+    usual = from_direction(way)
+    across, up = ([axis[place] for axis in (turn.x, turn.y, turn.z)] for place in (0, 1))
+    twist = math.atan2(
+        *(sum(a * b[0] for a, b in zip(row, (usual.x, usual.y, usual.z), strict=True)) for row in (up, across))
+    )
+    middle = (left + right) / 2 - turn.origin[0], (low + high) / 2 - turn.origin[1], 0.0
+    return middle, high - low, (right - left) / (high - low), way, round(math.degrees(twist), 9) % 360
+
+
+def tree(item):
+    """An object and everything in it."""
     yield item
     for child in item.children:
-        yield from _tree(child)
+        yield from tree(child)
 
 
 def _numbers(original, sheet, view, extent, facing):

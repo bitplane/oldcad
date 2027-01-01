@@ -36,7 +36,6 @@ from oldcad.model.solids import Mesh
 from oldcad.shared import curves, dimensions, geometry, pixels, triangles, windows
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
-from oldcad.shared.facing import from_direction
 from oldcad.shared.hiding import normal_of
 from oldcad.shared.sheets import one
 from oldcad.shared.simplify import DOT, FAINT, Limits, at_real_size, simplify
@@ -117,7 +116,7 @@ def write(original, version=None):
         raise FormatError(f"There's no DXF version {version} to write. There's {' or '.join(VERSIONS)}")
     papers, lost = [], []
     if one(original) is not original:
-        original, papers, lost = _apart(original, version)
+        original, papers, lost = windows.apart(original, "DXF R12" if version == "r12" else "")
     if original.unit in drawing.UNITS:
         original = at_real_size(original)
     unit = original.unit if original.unit in drawing.UNITS else ""
@@ -134,76 +133,14 @@ def write(original, version=None):
     return writer.run(), new.notes
 
 
-def _apart(original, version):
-    """The drawing itself, its sheets and notes. Before R2000 there can only be one sheet."""
-    itself, papers = windows.apart(original)
-    first = original.in_front or 0
-    notes = []
-    if version == "r12" and len(papers) > 1:
-        notes = [drawing.Note("sheet-lost: DXF R12 only has one sheet, so the others were left out", len(papers) - 1)]
-        papers, first = [papers[first]], 0
-    for place, paper in enumerate(papers):
-        paper.active, paper.open = place == first, place == first and original.front is not None
-    return itself, papers, notes
-
-
 def _on_paper(paper, new, version):
-    """A sheet with its objects as simple as the version needs, and its own symbols and layers among the others."""
+    """Make a sheet's objects as simple as the version needs, and put its symbols and layers among the others."""
     unit = paper.sheet.unit if paper.sheet.unit in ("mm", "in") else "mm"
     if version == "r12":
         unit = new.unit or unit  # as there's no way to say that it has another
-    old = replace(
-        paper.drawing, layers={key: replace(layer, scale=None) for key, layer in paper.drawing.layers.items()}
-    )
-    made = simplify(dimensions.with_symbols(old, TEXT_HEIGHT), _limits(version, unit))
-    for note in made.notes:
-        new.note(note)
-    layers = {}
-    for number, layer in made.layers.items():
-        known = next((key for key, other in new.layers.items() if replace(other, number=number) == layer), None)
-        known = known if number not in new.layers or new.layers[number] != layer else number
-        if known is None:
-            known = number if number not in new.layers else max(new.layers) + 1
-            new.layers[known] = replace(layer, number=known)
-        layers[number] = known
-    used, left = set(), list(made.objects)
-    symbols = {symbol.id: symbol for symbol in made.symbols}
-    while left:
-        for item in _tree(left.pop()):
-            for shape in item.shapes:
-                target = getattr(shape, "target", None)
-                if target in symbols and target not in used:
-                    used.add(target)
-                    left.append(symbols[target])
-    others = [item.id for item in new.everything()]
-    free = itertools.count(max([*others, *symbols], default=0) + 1)
-    numbers = {number: next(free) for number in used}
-
-    def moved(item):
-        shapes = [
-            replace(shape, target=numbers[shape.target]) if getattr(shape, "target", None) in numbers else shape
-            for shape in item.shapes
-        ]
-        shapes = [replace(shape, layer=layers[shape.layer]) if shape.layer in layers else shape for shape in shapes]
-        children = [moved(child) for child in item.children]
-        return replace(
-            item, id=numbers.get(item.id, item.id), layer=layers.get(item.layer), shapes=shapes, children=children
-        )
-
-    new.symbols += [moved(symbols[number]) for number in sorted(used)]
-    paper.drawing, paper.unit = old, unit
-    paper.objects = [moved(item) for item in made.objects]
-    for window in paper.windows:
-        window.layer = layers.get(window.frame.layer, window.frame.layer) if window.frame else None
-        if window.layer is not None and window.layer not in new.layers:
-            window.layer = next(iter(new.layers), None)
+    made = simplify(dimensions.with_symbols(paper.drawing, TEXT_HEIGHT), _limits(version, unit))
+    paper.join(new, made, unit)
     return paper
-
-
-def _tree(item):
-    yield item
-    for child in item.children:
-        yield from _tree(child)
 
 
 def _number(value):
@@ -240,7 +177,7 @@ class _Writer:
         self.on_paper = False
         self.hidden = None  # the layer for windows without an edge
         used = {item.layer for item in new.everything()} | {next(iter(new.layers), None)}
-        used |= {item.layer for paper in papers for thing in paper.objects for item in _tree(thing)}
+        used |= {item.layer for paper in papers for thing in paper.objects for item in windows.tree(thing)}
         used |= {window.layer for paper in papers for window in paper.windows}
         new.layers = {number: layer for number, layer in new.layers.items() if layer.name or number in used}
         self.layers = self.names({number: layer.name or f"LAYER{number}" for number, layer in new.layers.items()})
@@ -441,7 +378,7 @@ class _Writer:
         """A window. `per` is how many of the file's units there are in one of the sheet's."""
         unit = self.original_unit if number > 1 else 1
         box = tuple(value * unit for value in window.box)
-        middle, high, _, way, twist = _look(drawing.SavedView(box=box, turn=_grown(window.turn, unit)))
+        middle, high, _, way, twist = windows.look(box, _grown(window.turn, unit))
         (x, y), (wide, tall) = (tuple(float(value * per) for value in pair) for pair in (window.centre, window.size))
         place = [*self.point(10, (x, y)), (40, wide), (41, tall)]
         if self.old:
@@ -1065,7 +1002,7 @@ class _Writer:
         """A row for each, whose names can't have spaces in the older versions."""
         rows, used = [], set()
         for number, saved in enumerate(self.new.saved_views, 1):
-            (x, y, _), high, ratio, way, twist = _look(saved)
+            (x, y, _), high, ratio, way, twist = windows.look(saved.box, saved.turn)
             name = re.sub(r"[^\w$-]+", "_", saved.name.upper(), flags=re.ASCII).strip("_")[:31] or f"VIEW{number}"
             while name in used:
                 name = f"{name[:25]}_{number}"
@@ -1101,7 +1038,7 @@ class _Writer:
         middle, size, ratio, twist = (*middle, 0.0), size * 1.1, 1.4, 0.0
         way = 0.0, 0.0, 1.0
         if self.new.last_view:
-            middle, size, ratio, way, twist = _look(self.new.last_view)
+            middle, size, ratio, way, twist = windows.look(self.new.last_view.box, self.new.last_view.turn)
         view = [
             (2, "*ACTIVE"), (70, 0), (10, 0.0), (20, 0.0), (11, 1.0), (21, 1.0), (12, middle[0]), (22, middle[1]),
             (13, 0.0), (23, 0.0), (14, 1.0), (24, 1.0), (15, 0.0), (25, 0.0), (16, way[0]), (26, way[1]), (36, way[2]),
@@ -1289,17 +1226,3 @@ def _clamped(points, weights, knots, degree):
         lifted, knots = lifted[::-1], tuple(-knot for knot in reversed(knots))
     points = [tuple(value / w for value in values) for *values, w in lifted]
     return points, tuple(w for *_, w in lifted) if weights else (), tuple(knot - knots[0] for knot in knots)
-
-
-def _look(view):
-    """The middle of a view, its height, how much wider it is, the way to its eye and its twist in degrees."""
-    left, low, right, high = view.box
-    turn = view.turn or Place()
-    way = turn.x[2], turn.y[2], turn.z[2]
-    usual = from_direction(way)
-    across, up = ([axis[place] for axis in (turn.x, turn.y, turn.z)] for place in (0, 1))
-    twist = math.atan2(
-        *(sum(a * b[0] for a, b in zip(row, (usual.x, usual.y, usual.z), strict=True)) for row in (up, across))
-    )
-    middle = (left + right) / 2 - turn.origin[0], (low + high) / 2 - turn.origin[1], 0.0
-    return middle, high - low, (right - left) / (high - low), way, round(math.degrees(twist), 9) % 360

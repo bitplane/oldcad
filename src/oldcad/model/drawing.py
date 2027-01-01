@@ -319,7 +319,7 @@ class Drawing:
         place = self.sheet_number(sheet)
         new = View(unit=self.sheets[place].unit, sheet=place)
         for number, view in self.views.items():
-            if view == new:
+            if replace(view, name="") == new:
                 return number
         number = max(self.views, default=0) + 1
         self.views[number] = new
