@@ -13,7 +13,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | glTF | `gltf` | `.glb`, `.gltf` | no | yes |
 | SVG | `svg` | `.svg` | no | yes |
 
-- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has.
+- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has. Sheets with their windows are read from any version. 2007 keeps all of them, and R12 has room for one.
 
 ## Windows
 

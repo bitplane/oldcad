@@ -129,7 +129,9 @@ FORMATS = {
         Format(
             "homebuilders", "Home Builders CAD 2.0", "Home Builders CAD project", (".coordinates",), uses_others=True
         ),
-        Format("dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007"), uses_others=True),
+        Format(
+            "dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007"), uses_others=True, sheets=True
+        ),
         Format("svg", "SVG", "SVG picture", (".svg",), reads=False, shows=True),
         Format(
             "gltf",
