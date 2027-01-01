@@ -1,0 +1,800 @@
+"""Turns what's in a 3D Home Architect plan into a general drawing."""
+
+import contextlib
+import itertools
+import math
+from dataclasses import replace
+
+from oldcad import drawing
+from oldcad.buildings import Opening, Wall
+from oldcad.deltacad.tables import width  # of the letters of Arial
+from oldcad.homearchitect import document as raw
+from oldcad.homearchitect import labels, tables
+from oldcad.homearchitect.joints import LEFT, RIGHT, Run, join
+from oldcad.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text
+
+PROGRAM = "3D Home Architect"
+SIXTEENTHS = 16
+FURTHEST = 1e6  # inches
+KINDS = {
+    raw.WALL: "wall",
+    raw.DOOR: "door",
+    raw.WINDOW: "window",
+    raw.BAY: "bay window",
+    raw.BOW: "bow window",
+    raw.FIREPLACE: "fireplace",
+    raw.HEARTH: "fireplace",
+    raw.PIER: "pier",
+    raw.OBJECT: "cabinet",
+    raw.ROOM: "room",
+    raw.DIMENSION: "dimension",
+    raw.TEXT: "text",
+    raw.ARROW_TEXT: "text",
+    raw.STAIRS: "stairs",
+    raw.LANDING: "landing",
+}
+HOLES = raw.DOOR, raw.WINDOW, raw.BAY, raw.BOW, raw.FIREPLACE
+IN_WALLS = raw.DOOR, raw.WINDOW, raw.BAY, raw.BOW, raw.FIREPLACE, raw.PIER
+GROUPS = {raw.FIXTURE: "fixture", raw.FURNITURE: "furniture", raw.SIGN: "sign"}
+OUTLET, BIG_OUTLET, LIGHT, SWITCH = 1, 2, 3, 4
+FIRST_SIGN = 10  # what the numbers of things whose signs are in the file start after
+NONE = 0xFFFF
+# These are what the program draws with, in inches.
+GARAGE_LESS = 8  # from the height of a garage door to how far in it goes
+BEVEL = 5  # how much narrower the back of the place for a fire is, on each side
+CORNER = 6  # how far from the corner of a room a cabinet can be and still join the one round it
+BUILT_IN = 1, 2, 6, 11, 12, 14  # the kinds of fixtures that go in a cabinet
+AT_FRONT = 12, 14  # the ones that go against the front of it, and not in the middle
+GAP = 6  # how far apart two cabinets in a row can be and still have one front
+COUNTER = 36  # a cabinet that starts above this is drawn with dashes
+BESIDE = 0.1  # how far apart the sides of two cabinets can be and still touch
+DOUBLE = 48  # a folding or a pocket door that's as wide as this is two
+DOT = 0.2  # the radius of a circle that only says where the letters of a sign go
+STAIR_LETTERS = 5
+LOOSE = 1.03
+NEAR_LIGHT = 7.2
+
+
+class _Impossible(ValueError):
+    """Something has a number that can't be a place or a size."""
+
+
+def convert(document):
+    return _Converter(document).drawing()
+
+
+def _sane(*values, most=FURTHEST):
+    if not all(abs(value) < most for value in values):
+        raise _Impossible  # which isn't a number, or is one that's far too big
+    return values
+
+
+def run_of(record, place=raw.PLACE, way=raw.WAY, long=raw.LONG, thickness=raw.W_THICKNESS):
+    """The middle line of a wall, or of a part of a bay window."""
+    start, step, (size,) = record.reals(place), record.reals(way), record.reals(long, 1)
+    _sane(*start, size)
+    if size < 0 or abs(math.hypot(*step) - 1) > 1e-3:
+        raise _Impossible
+    return Run(start, step, size, record.whole(thickness) / SIXTEENTHS / 2)
+
+
+def _corners(record):
+    """The corners of an object, from one end of its back to the other."""
+    (x, y), (a, b) = record.reals(raw.PLACE), record.reals(raw.WAY)
+    deep, half = record.reals(raw.O_DEPTH, 1)[0], record.whole(raw.O_WIDTH) / 2
+    _sane(x, y, a, b, deep)
+    ways = (1, 0), (1, deep), (-1, deep), (-1, 0)
+    return [(x - b * side * half + a * out, y + a * side * half + b * out) for side, out in ways]
+
+
+def _without(line, others):
+    """The parts of a line that aren't on any of the others."""
+    start, end = line
+    long = math.dist(start, end)
+    if not long:
+        return []
+    a, b = (end[0] - start[0]) / long, (end[1] - start[1]) / long
+    places = [
+        [((x - start[0]) * a + (y - start[1]) * b, (y - start[1]) * a - (x - start[0]) * b) for x, y in other]
+        for other in others
+    ]
+    covered = sorted(
+        sorted(along for along, _ in other) for other in places if all(abs(off) < BESIDE for _, off in other)
+    )
+    found, reached = [], 0
+    for first, last in [*covered, [long, long]]:
+        if first > reached + BESIDE:
+            found.append([(start[0] + at * a, start[1] + at * b) for at in (reached, min(first, long))])
+        reached = max(reached, min(last, long))
+    return found
+
+
+class _Converter:
+    def __init__(self, document):
+        self.document = document
+        self.runs = {}  # the walls, by their number, which starts from 1
+        self.holes = {}  # what's in each of them
+        self.corners = {}
+        self.objects = {}  # the corners of cabinets and others, by the numbers that they know each other by
+        self.boxes = []  # the records of cabinets
+        self.chains = {}  # the parts of each bay window
+        self.symbols = {}
+        self.lost = 0
+        self.walls = []  # the numbers of the records of walls
+        self.before = None  # where the last electrical thing was
+        self.first = len(document.records) + len(document.electrical) + 1  # number for a symbol
+        self.looks = self.layers()
+
+    def layers(self):
+        settings = self.document.settings
+        shown, too = settings[raw.SHOWN], settings[raw.SHOWN_TOO]
+        hidden = {
+            tables.MANUAL: not shown & raw.MANUAL_SIZES,
+            tables.AUTOMATIC: not shown & raw.AUTOMATIC_SIZES,
+            tables.ROOMS: not shown & raw.ROOM_NAMES,
+            tables.TEXTS: not shown & raw.TEXTS,
+            tables.HIDDEN: not too & raw.HIDDEN_WALLS,
+            tables.BEAMS: not too & raw.BEAMS,
+        }
+        return {
+            number: drawing.Layer(number, self.colour(number), name, visible=not hidden.get(number))
+            for number, name in tables.LAYERS.items()
+        }
+
+    def colour(self, layer):
+        place = raw.COLOURS + tables.COLOUR_PLACES[layer]
+        return tables.colour(self.document.settings[place])
+
+    def drawing(self):
+        self.find_walls()
+        objects, wall, landing, room = [], None, None, False
+        for number, record in enumerate(self.document.records, 1):
+            if record.kind == raw.WALL:
+                wall = number
+            if record.kind == raw.LANDING_EDGE and landing:
+                self.fill_in(landing, record)
+            if record.kind not in KINDS:
+                continue
+            item = drawing.Object(number, KINDS[record.kind], source=record)
+            if record.kind in IN_WALLS:
+                item.source = record, number - (wall or 0)
+            self.fill_in(item, record, wall, number, room)
+            room = record.kind == raw.ROOM
+            landing = item if record.kind == raw.LANDING else landing
+            objects.append(item)
+        places = len(self.document.records) + 1
+        for number, record in enumerate(self.document.electrical, places):
+            item = drawing.Object(number, "electrical", tables.ELECTRICAL, source=record)
+            self.fill_in(item, record)
+            objects.append(item)
+        new = drawing.Drawing(
+            PROGRAM,
+            objects,
+            "in",
+            layers=self.looks,
+            palette=tables.PALETTE,
+            problem=self.document.problem,
+            source=self.document,
+        )
+        new.symbols = list(self.symbols.values())
+        if self.lost:
+            new.note("Something with an impossible size or place isn't shown", count=self.lost)
+        return new
+
+    def find_walls(self):
+        """Every wall, with what's in it and where its faces end."""
+        number, count = None, 0
+        for place, record in enumerate(self.document.records, 1):
+            if record.kind == raw.OBJECT:
+                count += 1
+                with contextlib.suppress(_Impossible):
+                    self.objects[raw.BESIDE_FIRST + count] = _corners(record)
+                    if not raw.has_symbol(record) or self.document.records[place].data[raw.S_KIND] in BUILT_IN:
+                        self.boxes.append(record)
+            if record.kind == raw.WALL:
+                number = place
+                self.walls.append(number)
+                try:
+                    run = run_of(record)
+                    shift = -record.signed(raw.W_SHIFT) / SIXTEENTHS / 2
+                    self.runs[number] = run = replace(run, start=run.at(0, shift), shift=shift)
+                    run.solid = not record.data[raw.W_FLAGS] & (raw.INVISIBLE | raw.RAILING)
+                except _Impossible:
+                    self.lost += 1
+                    number = None
+                    continue
+                self.holes[number] = []
+                for corner in record.corners:
+                    self.corners.setdefault(corner, []).append(number)
+            elif record.kind in HOLES and number:
+                try:
+                    middle, wide = _sane(*record.reals(raw.ALONG))
+                    if record.kind in (raw.BAY, raw.BOW):
+                        self.chains[place] = self.chain(record, number, place)
+                        continue
+                except _Impossible:
+                    continue
+                sizes = record.whole(raw.D_HEIGHT), 0
+                if record.kind == raw.WINDOW:
+                    sizes = sizes[0] - record.whole(raw.I_SILL), record.whole(raw.I_SILL)
+                self.holes[number].append(Opening(KINDS[record.kind], middle - wide / 2, wide, *sizes))
+        nodes = [record for record in self.document.records if record.kind == raw.CORNER]
+        meetings = []
+        for corner, walls in self.corners.items():
+            if not 0 < corner <= len(nodes):
+                continue
+            place = nodes[corner - 1].reals(raw.PLACE)
+            meetings.append([(self.runs[number], self.runs[number].along(place)) for number in dict.fromkeys(walls)])
+        join(meetings)
+
+    def fill_in(self, item, record, *more):
+        makers = {
+            raw.WALL: self.wall,
+            raw.DOOR: self.door,
+            raw.WINDOW: self.window,
+            raw.BAY: self.bay,
+            raw.BOW: self.bay,
+            raw.FIREPLACE: self.fireplace,
+            raw.HEARTH: self.hearth,
+            raw.PIER: self.pier,
+            raw.OBJECT: self.object,
+            raw.ROOM: self.room,
+            raw.DIMENSION: self.dimension,
+            raw.TEXT: self.text,
+            raw.ARROW_TEXT: self.arrow_text,
+            raw.STAIRS: self.stairs,
+            raw.LANDING: self.landing,
+            raw.LANDING_EDGE: self.landing_edge,
+            raw.ELECTRICAL: self.electrical,
+        }
+        try:
+            makers[record.kind](item, record, *more)
+        except _Impossible:
+            self.lost += 1
+
+    def pen(self, dashed=False):
+        return Pen(dots=tables.DASHES if dashed else ())
+
+    # Walls and what's in them.
+
+    def wall(self, item, record, _, number, room):
+        flags = record.data[raw.W_FLAGS]
+        item.layer = tables.WALLS
+        if flags & raw.BEAM:
+            item.layer = tables.BEAMS
+        elif flags & raw.INVISIBLE:
+            item.layer = tables.HIDDEN
+        run = self.runs.get(number)
+        if not run:
+            return
+        height = self.document.number(raw.HEIGHT) / SIXTEENTHS
+        holes = self.holes[number]
+        item.trade = Wall(run.at(0), run.at(run.long), 2 * run.half, height, holes)
+        pen = self.pen(flags & (raw.INVISIBLE | raw.BEAM))
+        lines = run.faces([(hole.along, hole.along + hole.width) for hole in holes]) + run.caps
+        item.shapes = [Lines(lines, pen)] if lines else []
+
+    def frame(self, record, wall):
+        """What puts a place along a wall, from the middle of something in it, and across it into the drawing."""
+        if wall not in self.runs:
+            raise _Impossible
+        run, (middle, wide) = self.runs[wall], _sane(*record.reals(raw.ALONG))
+        if wide < 0:
+            raise _Impossible
+        return run, wide / 2, lambda along, across=0: run.at(middle + along, across)
+
+    def door(self, item, record, wall, *_):
+        item.layer = tables.DOORS
+        run, half, at = self.frame(record, wall)
+        kind = record.whole(raw.D_KIND)
+        side = -1 if record.whole(raw.D_RIGHT) else 1  # that it opens to
+        way = -1 if record.whole(raw.D_FAR) else 1  # from its hinge, along the wall
+        thick, leaf = run.half, record.data[raw.D_LEAF] / SIXTEENTHS
+
+        def put(along, up):
+            return at(way * along, side * up)
+
+        shift = run.shift * side  # which the program moves a door by once more
+        lines = [[put(end, -thick), put(end, thick)] for end in (-half, half)]
+        pen, shapes = self.pen(), []
+        match kind:
+            case raw.HINGED | raw.DOUBLE:
+                angle = tables.WAYS.get(abs(record.signed(raw.D_WAY)), math.nan)
+                angle += math.pi if record.signed(raw.D_WAY) < 0 else 0
+                wide = half if kind == raw.DOUBLE else 2 * half
+                shapes = self.leaf(put, -half, -half + wide, thick, shift, leaf, angle)
+                if kind == raw.DOUBLE:
+                    shapes += self.leaf(put, half, half - wide, thick, shift, leaf, angle, True)
+            case raw.SLIDING:
+                for end, up in ((-half, -1), (-half / 2, 1)):
+                    shapes.append(self.box(put, end, up * thick / 4, end + half, up * thick * 3 / 4))
+            case raw.POCKET | raw.BIFOLD:
+                both = 2 * half >= DOUBLE
+                wide, lines = half if both else 2 * half, [] if kind == raw.POCKET else lines
+                for turn in (1, -1) if both else (1,):
+
+                    def turned(along, up, turn=turn):
+                        return put(turn * along, up)
+
+                    if kind == raw.BIFOLD:
+                        shapes += self.folds(turned, half, wide, leaf)
+                        continue
+                    shapes.append(self.box(turned, -half - wide / 2, -leaf / 2, wide / 2 - half, leaf / 2))
+                    lines += [[turned(-half, side * thick), turned(-half, side * thick / 2)] for side in (1, -1)]
+                if kind == raw.POCKET and not both:
+                    lines.append([put(half, -thick), put(half, thick)])
+            case raw.GARAGE:
+                high = record.whole(raw.D_HEIGHT) - GARAGE_LESS
+                shapes = [
+                    Line(
+                        [put(-half, thick), put(-half, thick + high), put(half, thick + high), put(half, thick)],
+                        self.pen(True),
+                    )
+                ]
+                lines += [[put(-half, up), put(half, up)] for up in (-thick, thick)]
+        outside = {0: thick, 1: -thick}.get(record.data[raw.D_OUTSIDE])
+        if kind != raw.GARAGE and outside:
+            lines.append([at(-half, outside), at(half, outside)])
+        item.shapes = [Lines(lines, pen), *shapes]
+
+    def folds(self, put, half, wide, leaf):
+        """Both parts of a door that folds."""
+        long, thin, found = wide / 2 * math.sqrt(0.5), leaf * math.sqrt(0.5), []
+        for (x, y), up in (((0, 0), 1), ((long + thin, long - thin), -1)):
+            corners = (
+                (x, y),
+                (x + long, y + up * long),
+                (x + long + thin, y + up * (long - thin)),
+                (x + thin, y - up * thin),
+            )
+            found.append(Line([put(along - half, out) for along, out in corners], self.pen(), True))
+        return found
+
+    def box(self, put, left, low, right, high):
+        return Line([put(left, low), put(right, low), put(right, high), put(left, high)], self.pen(), True)
+
+    def leaf(self, put, hinge, edge, thick, shift, leaf, angle, other=False):
+        """A door that's open, and the way that its edge goes to shut it, which is to the middle of the wall."""
+        pen, corner, end = self.pen(), put(hinge, thick + shift), put(edge, -shift)
+        across = put(1, 0)[0] - put(0, 0)[0], put(1, 0)[1] - put(0, 0)[1]
+        out = put(0, 1)[0] - put(0, 0)[0], put(0, 1)[1] - put(0, 0)[1]
+        a, b = math.cos(angle), math.sin(angle)
+        if other:
+            # The other half of a double door is its reflection.
+            along = a * across[0] + b * across[1]
+            a, b = a - 2 * along * across[0], b - 2 * along * across[1]
+        if not a * out[0] + b * out[1] > 0:
+            a, b = out
+        wide = abs(edge - hinge)
+        way = 1 if edge > hinge else -1
+        side = (-b, a) if (-b * across[0] + a * across[1]) * way > 0 else (b, -a)
+        tip = corner[0] + wide * a, corner[1] + wide * b
+        ends = [(x + side[0] * leaf, y + side[1] * leaf) for x, y in (tip, corner)]
+        start = math.atan2(b, a)
+        turn = math.remainder(math.atan2(end[1] - corner[1], end[0] - corner[0]) - start, math.tau)
+        return [Line([tip, corner, ends[1], ends[0]], pen), Arc(corner, wide, start, start + turn, pen)]
+
+    def window(self, item, record, wall, *_):
+        item.layer = tables.WINDOWS
+        run, half, at = self.frame(record, wall)
+        item.shapes = self.glass(at, half, run.half)
+
+    def glass(self, at, half, thick):
+        panes = [[at(-half, up * thick / 5), at(half, up * thick / 5)] for up in (1, -1)]
+        return [self.box(at, -half, -thick, half, thick), Lines(panes, self.pen())]
+
+    def chain(self, record, wall, place):
+        """The walls of a bay or a bow window, in the order that they go along the wall that it's in."""
+        run, *_ = self.frame(record, wall)
+        if record.kind == raw.BAY:
+            parts = [
+                run_of(record, start, start + raw.B_WAY, start + raw.B_LONG, start + raw.B_THICKNESS)
+                for start in raw.B_PARTS
+            ]
+            windows = [record.reals(start) for start in raw.B_WINDOWS]
+            # The last of the sides is in the other direction, and the front comes after both.
+            first, last, front = parts
+            (middle, wide) = windows[1]
+            last = Run(last.at(last.long), (-last.way[0], -last.way[1]), last.long, last.half)
+            parts = [(first, windows[0]), (front, windows[2]), (last, (last.long - middle, wide))]
+        else:
+            first = run_of(
+                record, raw.C_PART, raw.C_PART + raw.B_WAY, raw.C_PART + raw.B_LONG, raw.C_PART + raw.B_THICKNESS
+            )
+            count = record.whole(raw.C_COUNT)
+            if not 1 < count < 100:
+                raise _Impossible
+            (a, b), (c, d) = first.way, run.way
+            turn = -2 * math.atan2(b * c - a * d, a * c + b * d) / (count - 1)
+            parts, start = [], first.start
+            for number in range(count):
+                cos, sin = math.cos(turn * number), math.sin(turn * number)
+                part = Run(start, (a * cos - b * sin, a * sin + b * cos), first.long, first.half)
+                parts.append((part, record.reals(raw.C_WINDOW)))
+                start = part.at(part.long)
+        for _, window in parts:
+            _sane(*window)
+        line = [run, *(part for part, _ in parts), run]
+        for side in (LEFT, RIGHT):
+            edges = [one.crossing(side, other, side) for one, other in itertools.pairwise(line)]
+            backs = [other.crossing(side, one, side) for one, other in itertools.pairwise(line)]
+            if edges[0] is None or backs[-1] is None:
+                raise _Impossible
+            run.gaps[side].append((edges[0], backs[-1]))
+            for (part, _), start, end in zip(parts, backs, edges[1:], strict=False):
+                part.ends[side] = [0 if start is None else start, part.long if end is None else end]
+        return parts
+
+    def bay(self, item, record, _, number, *more):
+        """A window that sticks out of the wall."""
+        item.layer = tables.WINDOWS
+        if number not in self.chains:
+            return
+        parts, lines = self.chains[number], []
+        windows = []
+        for part, (middle, wide) in parts:
+            windows.append((middle - wide / 2, middle + wide / 2))
+            item.shapes += self.glass(
+                lambda along, up, part=part, middle=middle: part.at(middle + along, up), wide / 2, part.half
+            )
+        if record.kind == raw.BAY:
+            for (part, _), window in zip(parts, windows, strict=True):
+                lines += part.faces([window])
+        else:
+            # The pieces between two windows go straight from the corner of one to the corner of the next.
+            for side in (LEFT, RIGHT):
+                ends = [parts[0][0].face(side, parts[0][0].ends[side][0])]
+                for (part, _), window in zip(parts, windows, strict=True):
+                    ends += [part.face(side, along) for along in window]
+                ends.append(parts[-1][0].face(side, parts[-1][0].ends[side][1]))
+                lines += [list(pair) for pair in zip(ends[::2], ends[1::2], strict=True)]
+        item.shapes.append(Lines(lines, replace(self.pen(), colour=self.looks[tables.WALLS].colour)))
+
+    def fireplace(self, item, record, wall, *_):
+        item.layer = tables.WALLS
+        run, half, at = self.frame(record, wall)
+        (shift,), side = _sane(*record.reals(raw.F_SHIFT, 1)), -1 if record.whole(raw.F_RIGHT) else 1
+        item.shapes = self.hearth_lines(record, half, lambda along, out: at(along, side * (out - run.half - shift)))
+
+    def hearth(self, item, record, *_):
+        """A fireplace that isn't in a wall."""
+        item.layer = tables.WALLS
+        (x, y), (a, b) = record.reals(raw.PLACE), record.reals(raw.WAY)
+        _sane(x, y, a, b)
+        raise _Impossible
+
+    def hearth_lines(self, record, half, at):
+        """The outline of a fireplace, the place for the fire in it, and the hearth before it."""
+        box, deep, back, front = (record.whole(place) for place in (raw.F_BOX, raw.F_DEEP, raw.F_BACK, raw.F_FRONT))
+        out, side = deep + back, box / 2
+        inner = [(side, out), (side, out - deep / 3), (side - BEVEL, out - deep), (BEVEL - side, out - deep)]
+        inner += [(-side, out - deep / 3), (-side, out)]
+        outline = [at(*corner) for corner in ((-half, 0), (half, 0), (half, out), *inner, (-half, out))]
+        mat = [at(half, out), at(half, out + front), at(-half, out + front), at(-half, out)]
+        return [Line(outline, self.pen(), True), Line(mat, self.pen())]
+
+    def pier(self, item, record, wall, *_):
+        item.layer = tables.WALLS
+        _, half, at = self.frame(record, wall)
+        if record.whole(raw.P_SHAPE) == raw.ROUND:
+            item.shapes = [Arc(at(0), half, 0, math.tau, self.pen(True))]
+        else:
+            item.shapes = [replace(self.box(at, -half, -half, half, half), pen=self.pen(True))]
+
+    # Things in rooms.
+
+    def object(self, item, record, _, number, *more):
+        """A cabinet, a fixture or some furniture, whose place is the middle of its back."""
+        (x, y), (a, b) = record.reals(raw.PLACE), record.reals(raw.WAY)
+        (deep,) = record.reals(raw.O_DEPTH, 1)
+        _sane(x, y, a, b, deep)
+        item.layer = tables.CABINETS
+        following = self.document.records[number : number + 1]
+        if raw.has_symbol(record) and following:
+            (symbol,) = following
+            item.kind, item.name = (
+                GROUPS.get(symbol.data[raw.S_GROUP], "symbol"),
+                symbol.words(raw.S_TITLE, raw.S_TITLED).replace("@", " "),
+            )
+            if item.kind == "furniture":
+                item.layer = tables.FURNITURE
+            back = deep - symbol.floats(raw.S_SIZE)[0]
+            back /= 1 if symbol.data[raw.S_KIND] in AT_FRONT else 2
+            place = Place.at((x + a * back, y + b * back), angle=math.atan2(a, -b))
+            item.shapes = [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))]
+            if item.kind == "furniture" or symbol.data[raw.S_KIND] not in BUILT_IN:
+                return
+        item.shapes += self.cabinet(record)
+
+    def cabinet(self, record):
+        """The edges of a cabinet, apart from where there's a wall or another cabinet beside it."""
+        corners = _corners(record)
+        first, last, behind = (record.whole(place) for place in raw.O_BESIDE)
+        others = [self.objects[link] for link in (first, last, behind) if link in self.objects]
+        edges = [edge for other in others for edge in itertools.pairwise([*other, other[0]])]
+        sides = [corners[:2], corners[1:3], corners[2:], [corners[3], corners[0]]]
+        against = [0 < link <= raw.BESIDE_FIRST for link in (first, 0, last, behind)]
+        for turn in self.turns(record):
+            # The fronts of two cabinets in a corner of a room stop where they meet.
+            end, place = turn
+            sides[1] = [place, sides[1][1]] if not end else [sides[1][0], place]
+            against[2 * end] = True
+        above = record.whole(raw.O_BOTTOM) > COUNTER * SIXTEENTHS
+        lines = [
+            line for side, hidden in zip(sides, against, strict=True) if not hidden for line in _without(side, edges)
+        ]
+        return [Lines(lines, self.pen(above))] if lines else []
+
+    def turns(self, record):
+        """Which end of the front of a cabinet is in a corner, and where it meets the front of the next one."""
+        low, high = record.whole(raw.O_BOTTOM), record.whole(raw.O_TOP)
+        left, right = _corners(record)[1:3]
+        for other in self.boxes:
+            if other is record or other.whole(raw.O_BOTTOM) >= high or other.whole(raw.O_TOP) <= low:
+                continue
+            (a, b), (c, d) = record.reals(raw.WAY), other.reals(raw.WAY)
+            size = a * d - b * c
+            if abs(size) < 0.2:
+                continue
+            x, y = _corners(other)[1:3]
+            # Both fronts go at a right angle to the way that the cabinets face.
+            one, two = a * left[0] + b * left[1], c * x[0] + d * x[1]
+            place = (one * d - two * b) / size, (two * a - one * c) / size
+            ends = [
+                min((0, 1), key=lambda end, pair=pair: math.dist(pair[end], place)) for pair in ((left, right), (x, y))
+            ]
+            near, far = (left, right)[ends[0]], (left, right)[1 - ends[0]]
+            others_near, others_far = (x, y)[ends[1]], (x, y)[1 - ends[1]]
+            reach = CORNER + max(record.reals(raw.O_DEPTH, 1)[0], other.reals(raw.O_DEPTH, 1)[0])
+            if math.dist(near, place) > reach or math.dist(others_near, place) > reach:
+                continue
+            inside = (others_far[0] - place[0]) * a + (others_far[1] - place[1]) * b
+            if inside > 0 and (far[0] - place[0]) * c + (far[1] - place[1]) * d > 0:
+                yield ends[0], place
+
+    def symbol(self, record):
+        """The number of a symbol, which the file has again for each copy."""
+        words = record.words(raw.S_NAME, 8), record.data[raw.S_PARTS :], record.data[raw.S_KIND]
+        if words not in self.symbols:
+            shapes = [shape for kind, numbers in record.parts for shape in self.part(kind, numbers, record)]
+            number = self.first + len(self.symbols)
+            self.symbols[words] = drawing.Object(number, "symbol", name=words[0], shapes=shapes, source=record)
+        return self.symbols[words].id
+
+    def part(self, kind, numbers, record):
+        pen = self.pen()
+        _sane(*numbers)
+        letters = tables.LETTERS_ON_SIGNS.get(record.data[raw.S_KIND])
+        match kind:
+            case raw.LINE:
+                x, y, *end = numbers
+                return [Line([(x, y), tuple(end)], pen)]
+            case raw.ARC:
+                start, end, centre = numbers[:2], numbers[2:4], numbers[4:6]
+                first, last = (math.atan2(y - centre[1], x - centre[0]) for x, y in (start, end))
+                return [Arc(tuple(centre), numbers[6], first, first + ((last - first) % math.tau or math.tau), pen)]
+            case raw.CIRCLE if letters and record.data[raw.S_GROUP] == raw.SIGN and numbers[2] < DOT:
+                height = tables.SIGN_LETTERS / (1 if len(letters) == 1 else 1.3)
+                return [self.words(letters, (numbers[0], numbers[1] - height * tables.CAPITAL / 2), height, "centre")]
+            case raw.CIRCLE:
+                return [Arc(tuple(numbers[:2]), numbers[2], 0, math.tau, pen)]
+            case raw.BOX:
+                return self.rounded(*numbers)
+        return []
+
+    def rounded(self, left, low, right, high, tall, radius):
+        """A box with round corners, from the line across its middle."""
+        long = math.hypot(right - left, high - low)
+        if not long:
+            return []
+        a, b = (right - left) / long, (high - low) / long
+
+        def at(along, up):
+            return left + along * a - up * b, low + along * b + up * a
+
+        half, angle = tall / 2, math.atan2(b, a)
+        radius = min(radius, half, long / 2) if radius > 0 else 0
+        if not radius:
+            return [Line([at(0, -half), at(long, -half), at(long, half), at(0, half)], self.pen(), True)]
+        shapes, near, far = [], (radius, half - radius), (long - radius, radius - half)
+        corners = (near[0], far[1]), (far[0], far[1]), (far[0], near[1]), (near[0], near[1])
+        for count, corner in enumerate(corners):
+            start = angle + math.pi * (1 + count / 2)
+            shapes.append(Arc(at(*corner), radius, start, start + math.pi / 2, self.pen()))
+        sides = [[at(near[0], -half), at(far[0], -half)], [at(long, far[1]), at(long, near[1])]]
+        sides += [[at(far[0], half), at(near[0], half)], [at(0, near[1]), at(0, far[1])]]
+        return [*shapes, Lines(sides, self.pen())]
+
+    def room(self, item, record, *_):
+        item.layer = tables.ROOMS
+        (area,) = _sane(*record.reals(raw.R_AREA, 1), most=1e12)
+        item.attributes["area"] = drawing.Attribute(abs(area), "area", "sq in")
+        ceiling = record.whole(raw.R_CEILING)
+        if ceiling != raw.USUAL_CEILING:
+            item.attributes["ceiling height"] = drawing.Attribute(ceiling / SIXTEENTHS, "length", "in")
+
+    # Texts and measurements.
+
+    def words(self, words, place, height, align="left", angle=0, long=0):
+        """One line of text, given the bottom of its capitals."""
+        sizes = height * tables.CAPITAL, height * tables.LETTER
+        long = long or width(words) * height * tables.EM
+        return Text(place, words, tables.FONT, *sizes, angle, align=align, length=long, pen=self.pen())
+
+    def text(self, item, record, _, number, room):
+        """Some text, which is the label of a room if it comes after that."""
+        item.layer = tables.ROOMS if room else tables.TEXTS
+        (x, y), (height, wide, tall) = record.reals(raw.PLACE), record.floats(raw.T_HEIGHT, 3)
+        _sane(x, y, height, wide, tall)
+        if not height > 0:
+            raise _Impossible
+        size = record.whole(raw.T_COUNT)
+        words = record.data[-size - 1 : -1].decode("cp1252", "replace") if size < len(record.data) - raw.T_WORDS else ""
+        item.name = words if room else ""
+        lines = [
+            line for part in words.split("\r\n") for line in labels.wrapped(part, wide / height / tables.EM * LOOSE)
+        ]
+        for count, line in enumerate(lines):
+            down = y - (tables.BASELINE + count * tables.LINE) * height
+            if line.strip():
+                item.shapes.append(self.words(line, (x - wide / 2, down), height))
+
+    def arrow_text(self, item, record, *more):
+        self.text(item, record, *more)
+        (x, y), (height, wide, tall) = record.reals(raw.PLACE), record.floats(raw.T_HEIGHT, 3)
+        tip, middle = (_sane(*record.floats(place, 2)) for place in (raw.T_TIP, raw.T_TIP + 8))
+        if abs(middle[0] - x) > wide / 2:
+            # The program leaves more room on the left.
+            start = x - wide / 2 - 4 if middle[0] < x else x + wide / 2 + 2, y - tall / 2
+        else:
+            start = x, y + 4 if middle[1] > y - tall / 2 else y - tall - 4
+        angle = math.atan2(tip[1] - middle[1], tip[0] - middle[0])
+        cos, sin = math.cos(angle) * height, math.sin(angle) * height
+        barbs = [(tip[0] - cos - side * sin / 2, tip[1] - sin + side * cos / 2) for side in (1, -1)]
+        item.shapes.append(Lines([[start, middle, tip], [barbs[0], tip, barbs[1]]], self.pen()))
+
+    def dimension(self, item, record, *_):
+        """A line with one or more measurements on it."""
+        item.layer = tables.MANUAL if record.whole(raw.M_MANUAL) else tables.AUTOMATIC
+        item.worked_out, item.drawn = True, []
+        line = run_of(record)
+        marks, height = [], self.document.number(raw.NUMBER_HEIGHT)
+        for number in range(record.whole(raw.M_COUNT)):
+            place = raw.M_MARKS + raw.MARK * number
+            (along,), side, out = record.floats(place), record.signed(place + 4), record.signed(place + 6)
+            marks.append((*_sane(along + side / SIXTEENTHS), -out))
+        marks.sort()
+        pen, lines = self.pen(), []
+        for (one, near), (other, far) in itertools.pairwise(marks):
+            points = [line.at(one, near), line.at(other, far), line.at(one), line.at(other)]
+            item.shapes.append(
+                Dimension("linear", points, pen=pen, roles=("first", "second", "line", "line end"), style=height)
+            )
+            words = labels.length_text(other - one)
+            middle, long = (one + other) / 2, width(words) * height * tables.EM
+            gap = long / 2 + 2
+            if other - one > 2 * gap:
+                lines += [[line.at(one), line.at(middle - gap)], [line.at(middle + gap), line.at(other)]]
+            else:
+                lines.append([line.at(one), line.at(other)])
+            angle = math.remainder(math.atan2(line.way[1], line.way[0]), math.pi)
+            angle += math.pi if angle <= -math.pi / 2 + 1e-4 else 0
+            (x, y), down = line.at(middle), height * tables.CAPITAL / 2
+            place = x + down * math.sin(angle), y - down * math.cos(angle)
+            item.drawn.append(self.words(words, place, height, "centre", angle))
+            lines += [[line.at(end - turn * 3, turn * 1.5), line.at(end)] for end, turn in ((one, -1), (other, 1))]
+        for along, out in marks:
+            way = math.copysign(1, out)
+            lines.append([line.at(along, out - 5 * way if abs(out) > 8 else 3 * way), line.at(along, -3 * way)])
+        if lines:
+            item.drawn.insert(0, Lines(lines, pen))
+
+    # Stairs.
+
+    def stairs(self, item, record, *_):
+        item.layer = tables.STAIRS
+        line = run_of(record)
+        half, treads = _sane(*record.reals(raw.U_WIDE, 1))[0] / 2, record.whole(raw.U_TREADS)
+        if not 0 < treads < 1000:
+            raise _Impossible
+        steps = [line.long * step / treads for step in range(treads + 1)]
+        outline = [line.at(0, half), line.at(line.long, half), line.at(line.long, -half), line.at(0, -half)]
+        down = record.whole(raw.U_DOWN)
+        arrow = replace(self.pen(), colour=self.looks[tables.MANUAL].colour)
+        item.shapes = [Line(outline, self.pen(), True)]
+        if record.whole(raw.U_LINK) != NONE:
+            item.shapes.append(Lines([[line.at(step, -half), line.at(step, half)] for step in steps[1:-1]], self.pen()))
+            return
+        words, centre = "DN" if down else "UP", line.long - 10 if down else 10
+        place = line.at(centre)
+        item.shapes.append(Lines([[line.at(step, -half), line.at(step, half)] for step in steps[1:-1]], self.pen()))
+        ends = (line.long - 19, 10) if down else (19, line.long - 10)
+        item.shapes.append(Line([line.at(end) for end in ends], arrow))
+        item.shapes.append(
+            replace(
+                self.words(words, (place[0], place[1] - STAIR_LETTERS * tables.CAPITAL / 2), STAIR_LETTERS, "centre"),
+                pen=arrow,
+            )
+        )
+
+    def landing(self, item, record, *_):
+        item.layer = tables.STAIRS
+
+    def landing_edge(self, item, record, *_):
+        line = run_of(record)
+        if not item.shapes:
+            item.shapes = [Lines([], self.pen())]
+        item.shapes[0].lines.append([line.at(0), line.at(line.long)])
+
+    # Electrical things.
+
+    def electrical(self, item, record, *_):
+        """A light, a switch or something else, and a curve from what's before it on the same circuit."""
+        item.layer = tables.ELECTRICAL
+        kind, wall = record.whole(raw.E_KIND), record.whole(raw.E_WALL)
+        item.attributes["height"] = drawing.Attribute(record.whole(raw.E_HEIGHT), "length", "in")
+        x, y = _sane(*record.floats(raw.E_PLACE, 2))
+        line = None
+        if wall:
+            if wall > len(self.walls) or self.walls[wall - 1] not in self.runs:
+                raise _Impossible
+            run = self.runs[self.walls[wall - 1]]
+            side = -1 if record.whole(raw.E_SIDE) else 1
+            a, b = run.way
+            line = Run(run.face(side, x), (-b * side, a * side), 0, 0)  # which goes into the room
+        else:
+            line = Run((x, y), (0, -1), 0, 0)
+        item.name, item.shapes, reach = self.sign(kind, line, not wall)
+        here = line.at(reach)
+        if self.before and not record.whole(raw.E_FIRST):
+            item.shapes += self.wire(*self.before, here, kind)
+        self.before = here, kind
+
+    def sign(self, kind, line, free):
+        """The name of something electrical, what it looks like, and how far from the wall its wire starts."""
+        pen = self.pen()
+
+        def cross(out, half):
+            return [line.at(out, -half), line.at(out, half)]
+
+        if kind in (OUTLET, BIG_OUTLET):
+            lines = [[line.at(0, side), line.at(8.1, side)] for side in (2, -2)]
+            lines += [[line.at(0), line.at(9)]] if kind == BIG_OUTLET else []
+            name = "220V outlet" if kind == BIG_OUTLET else "110V outlet"
+            return name, [Arc(line.at(17 / 3), 10 / 3, 0, math.tau, pen), Lines(lines, pen)], 9
+        if kind == LIGHT:
+            line = line if free else Run(line.at(17 / 3), line.way, 0, 0)
+            ways = [(math.cos(turn * math.pi / 2), math.sin(turn * math.pi / 2)) for turn in range(4)]
+            lines = [[line.at(size * a, size * b) for size in (10 / 3, 17 / 3)] for a, b in ways]
+            return "light", [Arc(line.at(0), 10 / 3, 0, math.tau, pen), Lines(lines, pen)], 0
+        if kind == SWITCH:
+            angle, size = math.atan2(line.way[1], line.way[0]), 5 / 3
+            lines = [[line.at(0), line.at(34 / 3)], cross(17 / 3, 1)]
+            lines += [[line.at(9, 1), line.at(9, -8 / 3)], [line.at(7 / 3, -1), line.at(7 / 3, 8 / 3)]]
+            quarter = math.pi / 2
+            arcs = [
+                Arc(line.at(22 / 3, 1), size, angle, angle + 2 * quarter, pen),
+                Arc(line.at(4, -1), size, angle + 2 * quarter, angle + 4 * quarter, pen),
+            ]
+            return "switch", [Lines(lines, pen), *arcs], 41 / 3
+        for symbol in self.document.signs:
+            if symbol.data[raw.S_KIND] + FIRST_SIGN == kind:
+                start = line.at(-17 / 3 if free else 0)
+                place = Place.at(start, angle=math.atan2(line.way[0], -line.way[1]))
+                name = symbol.words(raw.S_TITLE, raw.S_TITLED).replace("@", " ")
+                return name, [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))], 41 / 3
+        raise _Impossible
+
+    def wire(self, start, first, end, last):
+        """Part of a circle, that stops short of a light."""
+        (x, y), (u, v) = start, end
+        if start == end:
+            return []
+        centre = (x + u) / 2 - 0.7 * (v - y), (y + v) / 2 + 0.7 * (u - x)
+        radius = math.dist(start, centre)
+        angles = [math.atan2(b - centre[1], a - centre[0]) for a, b in (start, end)]
+        turn = (angles[1] - angles[0]) % math.tau
+        short = NEAR_LIGHT / radius
+        begin = angles[0] + (short if first == LIGHT else 0)
+        stop = angles[0] + turn - (short if last == LIGHT else 0)
+        return [Arc(centre, radius, begin, stop, Pen(dots=tables.WIRES))] if stop > begin else []
