@@ -21,6 +21,7 @@ from oldcad.shared import triangles
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 from oldcad.shared.facing import has_depth
 from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.walls import find, without
 
 BLACK, MAGENTA = 7, 6
 PALETTE = (*((number, FIRST[number]) for number in range(1, MAGENTA + 1)), (BLACK, (0, 0, 0)))  # of lines
@@ -73,8 +74,10 @@ def write(original):
     else:
         source, gone, added = template.empty(), set(), original
     lost = []
-    walls, fittings = building.find(added, lost.append)
-    added = replace(added, objects=building.without(added.objects, {*walls, *fittings}))
+    walls, fittings = find(added, lost.append)
+    if any(planned.wall.openings for planned in walls.values()):
+        lost.append(building.PLAIN)
+    added = replace(added, objects=without(added.objects, {*walls, *fittings}))
     limits = DEEP if any(map(has_depth, added.walk())) else LIMITS
     new = simplify(at_real_size(added), limits)
     for note in dict.fromkeys(lost):

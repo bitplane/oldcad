@@ -19,7 +19,7 @@ from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data" / "arcon"
-FILES = sorted(DATA.rglob("*.acp"))
+FILES = sorted(path for path in DATA.rglob("*.acp") if path.parent.name != "written")
 DXF = [path for path in FILES if path.with_suffix(".dxf").exists() and path.stem not in ("01-empty", "empty")]
 near = pytest.approx
 

@@ -94,6 +94,7 @@ class _Converter:
     def __init__(self, document):
         self.document = document
         self.next = 1
+        self.record = None  # that something is being made from
         self.tests = 0
         self.drawing = drawing.Drawing(PROGRAM, [], "cm", source=document, problem=document.problem)
         self.floors = []
@@ -127,6 +128,7 @@ class _Converter:
         return found
 
     def add(self, floor, kind, shapes, drawn=None, **fields):
+        fields.setdefault("source", self.record)
         item = drawing.Object(self.number(), kind, shapes=shapes, drawn=drawn, **fields)
         item.worked_out = drawn is not None
         floor.object.children.append(item)
@@ -186,6 +188,8 @@ class _Converter:
 
     def safely(self, kind, convert, *values):
         """Convert something, or note that it couldn't be."""
+        record = values[0][-1] if kind == raw.ROOFS else values[0]
+        self.record = record if isinstance(record, raw.Bytes) else None
         try:
             found = convert(*values)
         except (Damaged, ZeroDivisionError, OverflowError, ValueError):
@@ -271,7 +275,8 @@ class _Converter:
         trade = buildings.Wall(scaled.start, scaled.end, scaled.thickness, high, openings)
         drawn = [Area([part], HATCH) for part, holes in parts if not holes]
         drawn.append(Lines(lines, PEN))
-        shapes = [Mesh(made.points, made.faces, PEN, PLASTER, SEAM)] if made.faces else []
+        fill = Fill(Colour(rgb=wall.colour)) if wall.colour else PLASTER
+        shapes = [Mesh(made.points, made.faces, PEN, fill, SEAM)] if made.faces else []
         item = self.add(floor, "wall", shapes, drawn, trade=trade, source=wall)
         for gap in mine:
             self.opening(floor, item, scaled, gap)
@@ -379,6 +384,8 @@ class _Converter:
         self.block(floor, kind, outline, floor.low, floor.low + high, fill)
 
     def block(self, floor, kind, outline, low, high, fill, hatch=HATCH):
+        if high == low and fill is not TIMBER and kind == "block":
+            return self.add(floor, "area", [Area([[(*point, low) for point in outline]], fill, PEN)])
         solid = Solid()
         solid.block(outline, level(low), level(high))
         drawn = [Area([outline], hatch, PEN)] if hatch else [Line(outline, DASHED, True)]
@@ -408,7 +415,7 @@ class _Converter:
 
     def roof(self, record):
         """The roof, and the storey that it's on. It's added later, to be on top."""
-        storey, kind, outline, settings = record
+        storey, kind, outline, settings, whole = record
         floor = self.floor(storey)
         name = ROOFS.get(kind, "")
         if not outline:
@@ -418,17 +425,26 @@ class _Converter:
             found = roofs.roof(roofs.sides_of(settings, len(outline)), floor.level)
         except Damaged:
             self.drawing.note("building-changed: Some roofs are only an outline, as their settings aren't known")
-            return [(floor, drawing.Object(self.number(), "roof", shapes=[Line(edge, PEN, True)], name=name))]
+            return [
+                (floor, drawing.Object(self.number(), "roof", shapes=[Line(edge, PEN, True)], name=name, source=whole))
+            ]
         if not found.faces:
             self.drawing.note("building-changed: Some roofs are only an outline, as they have too many corners")
-            return [(floor, drawing.Object(self.number(), "roof", shapes=[Line(found.edge, PEN, True)], name=name))]
+            return [
+                (
+                    floor,
+                    drawing.Object(
+                        self.number(), "roof", shapes=[Line(found.edge, PEN, True)], name=name, source=whole
+                    ),
+                )
+            ]
         floor.roofs.append(found)
         solid = Solid()
         for face, slope in found.faces:
             solid.face([(*point, height(slope, point)) for point in face])
         mesh = Mesh(solid.points, solid.faces, PEN, TILES, SEAM)
         flat = [[point[:2] for point in line] for line in mesh.edges]
-        item = drawing.Object(self.number(), "roof", shapes=[mesh], drawn=[Lines(flat, THIN)], name=name)
+        item = drawing.Object(self.number(), "roof", shapes=[mesh], drawn=[Lines(flat, THIN)], name=name, source=whole)
         item.worked_out = True
         item.trade = self.trade_of(found, floor)
         return [(floor, item)]
@@ -640,9 +656,15 @@ class _Converter:
             if not record.number(place + 1):
                 break
             place += 29
+        if high == 0 and len(outline) == 2:
+            points = [(*point, floor.level + base) if floor.level + base else point for point in outline]
+            self.add(floor, "line", [Line(points, PEN)])
+            return
         if len(outline) < 3:
             raise Damaged("A block has no outline")
-        self.block(floor, "block", outline, floor.level + base, floor.level + base + high, TIMBER)
+        colour = record.colour(60)
+        fill = Fill(Colour(rgb=colour)) if colour else TIMBER
+        self.block(floor, "block", outline, floor.level + base, floor.level + base + high, fill)
 
     def object(self, record):
         """A cross where something from the library is, as only its name is in the file. Its own size isn't."""
@@ -670,7 +692,7 @@ class _Converter:
     def section(self, record):
         ends, name = record
         line = Line([tuple(value * 100 for value in point) for point in ends], DASHED)
-        return [drawing.Object(self.number(), "section", shapes=[line], name=name)]
+        return [drawing.Object(self.number(), "section", shapes=[line], name=name, source=self.record)]
 
 
 ROOFS = {
