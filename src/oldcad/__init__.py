@@ -54,6 +54,7 @@ from oldcad import (
     sunsetcad,
     supercad,
     svg,
+    tcady,
     technobox,
     thinking2d,
     tigercad,
@@ -63,6 +64,7 @@ from oldcad import (
     visualcadd,
     winrail,
     xcad,
+    zpcad,
 )
 from oldcad.errors import FormatError
 
@@ -123,7 +125,9 @@ FORMATS = (
     mastercad,
     sunsetcad,
     arcon,
+    zpcad,
     easymodel,
+    tcady,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
