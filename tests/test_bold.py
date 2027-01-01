@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
-from oldcad import dxf, lettering, raster, svg
+from oldcad import dxf, gltf, lettering, raster, svg
 from oldcad.drawing import Drawing, Layer, Object
 from oldcad.dxf.text import paragraphs
 from oldcad.shapes import Colour, Line, Pen, Text
@@ -87,6 +87,13 @@ def test_svg():
     text = Text((10, 10), "Gate", "Arial", 5, 4)
     assert b"font-weight" not in svg.write(drawing(text))[0]
     assert b'font-weight="bold"' in svg.write(drawing(replace(text, bold=True)))[0]
+
+
+def test_gltf():
+    """The letters are lines there, and bold ones are wide enough to be faces."""
+    text = Text((10, 10), "Gate", "", 5, 4)
+    plain, bold = (gltf.write(drawing(one), "gltf")[0] for one in (text, replace(text, bold=True)))
+    assert len(bold) > 1.5 * len(plain)
 
 
 def test_what_dxf_says():
