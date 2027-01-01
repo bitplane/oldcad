@@ -88,6 +88,7 @@ SAMPLES = {
     "floorplanplus": "floorplan-plus",
     "gem": "easy-draw-atari",
     "gigacad": "giga-cad",
+    "homebuilders": "home-builders-cad",
     "homeplan": "home-plan-pro",
     "homeplandos": "home-plan-dos",
     "justcad": "justcad",
