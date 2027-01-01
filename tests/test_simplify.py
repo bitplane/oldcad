@@ -130,6 +130,13 @@ def test_solids_and_tables():
     assert sum(isinstance(shape, Line) for shape in shapes) == 6
 
 
+def test_what_is_only_drawn():
+    """Something can have no shapes of its own, but only what its program drew for it."""
+    item = Object(1, "", 0, drawn=[Line([(0, 0), (9, 9)], Pen())])
+    new = simplify(Drawing("test", [item], "mm", layers={0: Layer(0, Colour(rgb=RED))}), SOME)
+    assert [shape.points for item in new.objects for shape in item.shapes] == [[(0, 0), (9, 9)]]
+
+
 def test_gaps_and_wide_lines():
     line = Line([(0, 0), (10, 0), (10, 10)], PEN, hidden=[((4, 0), (6, 0)), ((10, 5), (10, 6))])
     assert [found.points for found in cut(FEW, line)[0]] == [
