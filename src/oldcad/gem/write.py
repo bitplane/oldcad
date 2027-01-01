@@ -15,7 +15,7 @@ from oldcad.gem import tables
 from oldcad.gem.convert import ARROW, PAGE, ROUND, SQUARE, Figure, convert
 from oldcad.gem.document import Document, Record
 from oldcad.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Reference, Text
-from oldcad.simplify import Limits, simplify
+from oldcad.simplify import Limits, simplify, with_a_view
 
 MOST_POINTS = 128  # in one line, which is what GEM can take
 MOST_LETTERS = 120  # in one line of text
@@ -127,6 +127,7 @@ def write(original):
             source = None
     paper, drawing = _Paper(source), original
     if not source:
+        original = with_a_view(original)
         drawing = paper.choose(original)
     new = simplify(drawing, LIMITS, same=same)
     for text in paper.notes:
