@@ -56,7 +56,7 @@ def test_a_new_file_has_the_same_items(path):
     """What was read is written from the shapes alone, and compared with what the program saved."""
     drawing = oldcad.read(path)
     before = drawing.source
-    drawing.source = None
+    drawing.source, drawing.saved_views = None, []  # as a new file doesn't have those
     for item in drawing.everything():
         item.source = None
     after, items, notes = written(drawing)

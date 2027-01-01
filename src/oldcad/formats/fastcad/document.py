@@ -273,14 +273,18 @@ class Document:
 
     @property
     def views(self):
-        """The name and box of each saved view and set of views, and of what was in the first window."""
+        """The name and box of each saved view and set of views, and whether it's the set that was in use."""
         found, sets = [], self.table(VIEW_SETS)
-        place = 18
+        place, current = 18, struct.unpack_from("<H", sets, 16)[0] if len(sets) > 17 else 0
         while place + 56 <= len(sets):
             (size,) = struct.unpack_from("<I", sets, place)
             name = sets[place + 4 : place + 36].split(b"\0")[0].decode("cp1252", "replace")
-            last = name == "unnamed"
-            found.append(("" if last else name, _seen(sets, place + 40), last))
+            box = _seen(sets, place + 40)
+            if not current:
+                found.append(("", box, True))
+            if name != "unnamed":
+                found.append((name, box, False))
+            current -= 1
             if size < 56:
                 break
             place += size

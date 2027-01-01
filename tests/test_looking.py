@@ -189,6 +189,7 @@ LAST = {
     "mtcad/metre.dra": (0.146, 0.47, 5.254, 3.53),
     "mtcad/p01.dra": (146.1, 470, 5253.9, 3530),
     "fastcad-32/school-orchard-after.fcw": None,
+    "fastcad-32/viewset2.fcw": (0, 0, 4, 3),
     "felixcad-31b/fine/view-iso.flx": None,
 }
 
