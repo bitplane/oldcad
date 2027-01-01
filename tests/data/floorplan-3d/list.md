@@ -116,3 +116,5 @@ The plans in `written` came from oldcad, and the ones that end in `-saved` are w
 | `solids` | "Big box", 2000 x 1500 x 1000, red, the edges of a blue one like it that hangs at 1000, and a green triangle that stands up |
 | `wall-text-changed` | `13-text`, with "Back door" turned by 0.5 radians in place of its text, a red line, and a blue box of 900 x 600 x 700, "Crate" |
 | `walls` | a house of 8000 x 6000 with two walls inside that cross, three doors, one of them double, a bare opening and two windows. Beside it are two walls that meet at a sharp corner, one of them 300 and the other 200 thick, three that meet like a Y, and a blue one that hangs at 1500 |
+| `doors` | 36 doors in six walls at three angles, each drawn in both directions. Every wall has a door for each side with its hinge at each end, and a double one for each side |
+| `door-kinds` | two walls drawn in opposite directions, with a sliding door, six folding ones, two garage doors, a hinged one that's open by 60 degrees, a plain one, a window and an opening |

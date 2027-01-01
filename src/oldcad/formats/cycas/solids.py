@@ -1,12 +1,14 @@
 """Walls and solids as faces, with holes where the doors and windows are."""
 
 import math
+from dataclasses import replace
 
-from oldcad.formats.cycas.signs import KINDS
+from oldcad.formats.cycas.signs import DOOR, KINDS, way_of
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Colour, Fill, Pen
 from oldcad.model.solids import SEAM, Mesh
 from oldcad.shared import triangles
+from oldcad.shared.walls import swing_to
 
 PLAIN = (200, 200, 200)
 # The colours of the program's own materials, as a file only has their names.
@@ -185,13 +187,18 @@ def trade(values):
     if thickness < SAME or top - base < SAME:
         return None
     # The ends can be cut off at an angle, so what's half way isn't quite on the middle line's own way.
-    openings = []
+    openings, line = [], Wall(start, end, thickness, top - base)
     for opening in values["openings"]:
         places = [(point[0] - start[0]) * along[0] + (point[1] - start[1]) * along[1] for point in opening["lower"][:2]]
         low, high = opening["lower"][0][2], opening["upper"][0][2]
-        openings.append(
-            Opening(KINDS.get(opening["kind"], ""), min(places), abs(places[1] - places[0]), high - low, low - base)
-        )
+        hole = Opening(KINDS.get(opening["kind"], ""), min(places), abs(places[1] - places[0]), high - low, low - base)
+        if opening["kind"] == DOOR and opening["sign"]:
+            hole.opens = "hinged"
+        if way := way_of(opening):
+            *points, both = way
+            swing = swing_to(line, *points)
+            hole.swing = replace(swing, hinges=(False, True)) if both else swing
+        openings.append(hole)
     if base:
         start, end = (*start, base), (*end, base)
     return Wall(start, end, thickness, top - base, openings)

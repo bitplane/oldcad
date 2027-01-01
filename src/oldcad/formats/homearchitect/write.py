@@ -16,6 +16,7 @@ from oldcad.formats.homearchitect import tables
 from oldcad.formats.homearchitect.convert import PROGRAM, SHOWN, SIXTEENTHS, convert, is_shown
 from oldcad.formats.homearchitect.document import Document, Record
 from oldcad.model.buildings import Wall
+from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import BY_LAYER, Arc, Line, Lines, Place, Text
 from oldcad.shared import curves
 from oldcad.shared.arial import width  # of the letters of Arial
@@ -118,12 +119,14 @@ def _records(item):
 
 
 def _walls(original):
-    """The walls of a drawing that can be the program's own."""
-    found = {}
+    """The walls of a drawing that can be the program's own, in inches."""
+    size = UNITS.get(original.unit, 1) / UNITS["in"]
+    found, inches = {}, Place(x=(size, 0, 0), y=(0, size, 0), z=(0, 0, size))
     for item in original.objects:
         wall = item.trade
-        if not isinstance(wall, Wall) or item.place not in (None, Place()) or original.unit != "in":
+        if not isinstance(wall, Wall) or item.place not in (None, Place()) or not wall.length:
             continue
+        wall = wall.moved(inches)
         layer = original.layers.get(item.layer)
         if layer and not layer.visible:
             continue
@@ -139,11 +142,11 @@ def _points(shape):
 
 def _fittings(original, walls):
     """The doors and windows that are the ones in those walls: the wall and its opening, and how a door opens."""
-    found, taken = {}, set()
+    found, taken, size = {}, set(), UNITS.get(original.unit, 1) / UNITS["in"]
     for item in original.objects:
         if item.word not in ("door", "window") or item.place not in (None, Place()) or item.trade:
             continue
-        points = [point[:2] for shape in item.shapes for point in _points(shape)]
+        points = [(x * size, y * size) for shape in item.shapes for x, y, *_ in _points(shape)]
         for name, wall in walls.items():
             (x, y), way = wall.start, [(b - a) / wall.length for a, b in zip(wall.start, wall.end, strict=True)]
             at = [((u - x) * way[0] + (v - y) * way[1], (v - y) * way[0] - (u - x) * way[1]) for u, v in points]
@@ -342,6 +345,17 @@ class _Writer:
         for place, hole in enumerate(wall.openings):
             self.records.append(self.opening(hole, angle, hung.get(place)))
 
+    @staticmethod
+    def kind_of(hole):
+        """What the program has for a door, if it's known how it opens: its kind, its side and its hinge."""
+        swing = hole.swing
+        both = swing and len(swing.hinges) > 1
+        kinds = {"hinged": raw.DOUBLE if both else raw.HINGED, "sliding": raw.SLIDING, "folding": raw.BIFOLD}
+        kind = {**kinds, "garage": raw.GARAGE}.get(hole.opens)
+        if kind is None or not swing and hole.opens != "sliding":
+            return None
+        return kind, bool(swing and swing.right), bool(swing and swing.hinges == (True,))
+
     def opening(self, hole, angle, door):
         places = struct.pack("<2d", hole.along + hole.width / 2, hole.width)
         top = struct.pack("<H", _whole(hole.sill + (hole.height or USUAL_DOOR)))
@@ -349,8 +363,8 @@ class _Writer:
             sill = struct.pack("<H", _whole(hole.sill))
             more = (raw.I_SILL, sill), (raw.D_OUTSIDE, bytes.fromhex("040000ff00ff0000ffffff0000ff"))
             return _record(raw.WINDOW, (raw.ALONG, places), (raw.D_HEIGHT, top), *more)
-        kind, right, far = door or (raw.DOORWAY, False, False)
-        way = _way(angle + (-90 if right else 90)) if door else 0
+        kind, right, far = self.kind_of(hole) or door or (raw.DOORWAY, False, False)
+        way = _way(angle + (-90 if right else 90)) if kind in (raw.HINGED, raw.DOUBLE) else 0
         more = struct.pack("<4Hh2B", USUAL_LEAF, far, right, kind, way, 0, 0xFF)
         return _record(
             raw.DOOR,

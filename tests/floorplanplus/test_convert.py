@@ -14,7 +14,7 @@ from oldcad.formats import floorplanplus
 from oldcad.formats.floorplanplus import document as raw
 from oldcad.formats.floorplanplus import labels
 from oldcad.formats.floorplanplus.document import Document
-from oldcad.model.buildings import Opening, Wall
+from oldcad.model.buildings import Opening, Swing, Wall
 from oldcad.model.shapes import Area, Dimension, Line, Lines, Reference, Text
 from oldcad.shared import curves, raster
 
@@ -213,7 +213,8 @@ def test_walls():
     (below,) = read("wall-flipped").objects
     assert (below.trade.start, below.trade.end) == ((-120, -3), (120, -3))
     wall, door = read("wall-door").objects
-    assert door.word == "door" and wall.trade.openings == [Opening("door", 104, 32, 84, 0)]
+    swing = Swing(False, (False,))
+    assert door.word == "door" and wall.trade.openings == [Opening("door", 104, 32, 84, 0, "hinged", swing)]
     wall, window = read("wall-window").objects
     assert window.word == "window" and wall.trade.openings == [Opening("window", 90, 60, 48, 36)]
     wall = read("wall-door-window").objects[0]

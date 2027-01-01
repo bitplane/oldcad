@@ -58,7 +58,8 @@ LINES = "object-changed: Lines are blocks without any width, as the program has 
 FLAT = "fill-changed: Filled areas are blocks without any height, which have lines across them on the plan"
 SLOPING = "solid-lost: Solids that don't go straight up are only the lines of their edges"
 DOORS = "building-changed: Doors are all of one plain kind from the program's library, with a single leaf"
-HINGES = "building-changed: Doors that aren't drawn with one open leaf have the program's usual hinge"
+HINGES = "building-changed: Doors without one leaf that's known to open some way have the program's usual hinge"
+KINDS = "building-changed: Sliding, folding and garage doors are hinged ones"
 SMALL = "building-changed: Doors and windows that are too small for the program are only holes"
 WINDOWS = "building-changed: Windows are all of one plain kind, in the right sizes"
 TALL = "building-changed: Every wall is as high as its storey"
@@ -621,8 +622,10 @@ class _Writer:
                 project.add(raw.OPENINGS, floor, records.window(project.number(), floor.number, middle, angle, *sizes))
             elif hole.kind == "door" and high > 0.2 and width > 0.2 and place not in planned.doorways:
                 self.notes.note(DOORS)
-                swing = planned.swings.get(place)
-                if not swing or len(swing.hinges) != 1:
+                swing = hole.swing
+                if hole.opens not in ("", "hinged"):
+                    self.notes.note(KINDS)
+                elif not swing or len(swing.hinges) != 1:
                     self.notes.note(HINGES)
                 floor.doors.append((floor.walls[-1], along + width / 2, middle, angle, (width, sill, high), swing))
             else:
@@ -641,9 +644,10 @@ class _Writer:
             # The program sees an outer wall from the end that has the inside on its left.
             other = any(first <= along <= last for first, last in turned_round.get(id(wall), ()))
             right, far = (swing.right, swing.hinges == (True,)) if swing else (other, other)
+            opened = swing.opened if swing else None
             number = self.project.number()
             ways = right != other, far != right
-            record = records.door(number, floor.number, middle, angle, *sizes, *ways)
+            record = records.door(number, floor.number, middle, angle, *sizes, *ways, opened)
             self.project.add(raw.OPENINGS, floor, record)
 
     def is_same(self, was, hole):

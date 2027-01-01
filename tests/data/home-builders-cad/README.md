@@ -31,3 +31,7 @@ wall-item-report.txt is the byte-for-byte
 wall. It opens as a fixed-width text report, with material 35.76, labor
 53.02, overhead 0.00 and total 88.78. The picture above is 2.0's
 on-screen view of the same item cost.
+
+## Written by oldcad
+
+`written/doors` came from oldcad. It has 36 doors in six walls at three angles, each drawn in both directions. Every wall has a door for each side with its hinge at each end, and a double one for each side. Home Builders CAD showed them all, and saved the same bytes.

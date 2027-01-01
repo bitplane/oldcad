@@ -10,6 +10,22 @@ FRAME = 0.08  # how wide and deep one is, in metres
 AXIS = 0.1  # how much longer the line along the middle of an opening is at each end
 LEAF = 1.0  # how wide the leaf of a door beside a pane is, whatever the opening's width
 OTHER_SIDE, OUTWARDS = 1, 2  # of a door's leaf
+TWO = 2, 5  # the signs for a door with two of them
+
+
+def way_of(opening):
+    """Where a door's hinge is, its edge when it's shut and when it's open, and whether it has two leaves.
+
+    It's None for a hole without a leaf, and for two leaves that go to different sides.
+    """
+    sign, leaf = opening["sign"], opening["leaf"]
+    if opening["kind"] != DOOR or sign in (0, 3):
+        return None
+    a, b, c = (point[:2] for point in opening["lower"][:3])
+    hinge, shut = (b, a) if leaf & OTHER_SIDE and sign not in TWO else (a, b)
+    way = -1 if leaf & OUTWARDS and sign < 3 else 1  # the ones in a frame all open inwards
+    opened = tuple(at + way * (q - p) for at, p, q in zip(hinge, b, c, strict=True))
+    return hinge, shut, opened, sign in TWO
 
 
 class Sign:

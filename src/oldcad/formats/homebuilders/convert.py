@@ -8,6 +8,7 @@ from oldcad.formats.homebuilders.document import INCH
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Roof, Wall
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.shared.walls import as_drawn
 
 PROGRAM = "Home Builders CAD"
 LEVEL = 110 * INCH  # how much of the height the program shows at a time, starting from 0
@@ -135,6 +136,9 @@ class _Converter:
         while place < len(records):
             record, after = records[place], records[place + 1] if place + 1 < len(records) else None
             count = 2 if after and self.is_pair(record, after) else 1
+            other = records[place + 2] if count == 2 and place + 2 < len(records) else None
+            if other and record.code == tables.CUT and after.code in tables.HINGED and other.code in tables.HINGED:
+                count = 3  # a doorway with two leaves
             found.append(tuple(records[place : place + count]))
             place += count
         return found
@@ -296,7 +300,12 @@ class _Converter:
             codes = [tables.HINGED.get(part.code) or tables.PARTS[part.code].kind for part in parts]
             kind = "opening" if not codes else "window" if "window" in codes else "door"
             sizes = (start, end - start, cut.high - cut.low, max(0, cut.low - record.low))
-            item.trade.openings.append(Opening(kind, *(value / INCH for value in sizes)))
+            hole = Opening(kind, *(value / INCH for value in sizes))
+            leaves = [Area([self.edge(corners_of(part))]) for part in parts if part.code in tables.HINGED]
+            if kind == "door":
+                hole.opens = next((tables.PARTS[part.code].opens for part in parts if part.code in tables.PARTS), "")
+                hole = as_drawn(item.trade, hole, leaves, 1)
+            item.trade.openings.append(hole)
         edges, reached = [], 0
         for start, end in [*sorted(holes), (long, long)]:
             if start > reached:

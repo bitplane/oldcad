@@ -5,6 +5,7 @@ import struct
 from dataclasses import dataclass
 
 from oldcad.formats.floorplan3d import document as raw
+from oldcad.model.buildings import Swing
 from oldcad.model.shapes import Colour, Line, Lines, Pen
 
 BLACK = Colour(rgb=(0, 0, 0))
@@ -12,8 +13,15 @@ WIDTHS = {1: 10, 2: 8, 4: 12, 5: 10, 6: 8, 8: 4, 9: 8, 10: 20, 11: 28}  # where 
 LINED, BAYS = (1, 2, 4, 5, 8, 9), (10, 11)  # the ones that have sashes, and that stand out from the wall
 SASH = {1: 42, 2: 48, 4: 44, 5: 42, 8: 52, 9: 40}  # where its width is
 LEFT, RIGHT, BOTH = 0, 1, 2
-HINGED, ARCHED, FOLDING = 1, 2, 7
+HINGED, ARCHED, FOLDING, POCKET, ALONG, GLAZED, ROLLED, TILTED = 1, 2, 7, 8, 9, 10, 11, 12
+WAYS = {
+    **dict.fromkeys((HINGED, ARCHED), "hinged"),
+    FOLDING: "folding",
+    **dict.fromkeys((POCKET, ALONG, GLAZED), "sliding"),
+    **dict.fromkeys((ROLLED, TILTED), "garage"),
+}
 MOST = 100000  # millimetres
+OVERHEAD = 304.8  # millimetres, that the sign of a garage door comes out of the wall
 STEP = math.radians(12)  # of the line that a door swings along
 GOLD, LEAF = (Pen(colour=Colour(rgb=rgb)) for rgb in ((218, 182, 37), (154, 147, 101)))  # doors on the plan
 GLASS = 190, 215, 230
@@ -77,6 +85,18 @@ def _shape_of(kind):
     return None
 
 
+def ways_of(shape, part):
+    """What sort of door it is, and which way it opens, as somebody sees it from the start of its wall."""
+    opens = WAYS.get(shape.style, "") if shape.leaf and not shape.solids else ""
+    if opens in ("", "sliding"):
+        return opens, None
+    # Its leaves go to the right of where it starts, and one that's turned round starts at its far end.
+    turned = math.cos(math.radians(part.angle)) < 0
+    hinges = (False, True) if shape.hand == BOTH else ((shape.hand == RIGHT) != turned,)
+    hinges = () if opens == "garage" else hinges
+    return opens, Swing(not turned, hinges, math.radians(90 * min(max(part.opened, 0), 100) / 100))
+
+
 def _rectangle(builder, left, right, front, back, pen):
     corners = (left, front), (right, front), (right, back), (left, back)
     return Line([builder.at(*corner) for corner in corners], pen, True)
@@ -88,13 +108,13 @@ def _pens(found):
 
 
 def door(shape, builder, materials, opened):
-    """The sign of a door, which the program draws wide open, and the door with its frame."""
+    """The sign of a door, which the program draws wide open, and the door with its frame, from the side of the wall in."""
     leaf, edge, *_ = _pens(materials)
-    half, left, right = shape.depth / 2, shape.frame, shape.width - shape.frame
-    drawn = [_rectangle(builder, *ends, -half, half, GOLD) for ends in ((0, left), (right, shape.width)) if shape.frame]
+    deep, left, right = shape.depth, shape.frame, shape.width - shape.frame
+    drawn = [_rectangle(builder, *ends, 0, deep, GOLD) for ends in ((0, left), (right, shape.width)) if shape.frame]
     for ends in (0, left), (right, shape.width):
-        builder.box(ends, (-half, half), (0, shape.height))
-    builder.box((left, right), (-half, half), (shape.height - shape.frame, shape.height))
+        builder.box(ends, (0, deep), (0, shape.height))
+    builder.box((left, right), (0, deep), (shape.height - shape.frame, shape.height))
     solids = [builder.mesh(edge.colour)]
     top = shape.height - shape.frame
     if not shape.leaf:
@@ -109,25 +129,32 @@ def door(shape, builder, materials, opened):
             # Each of two doors has the line of the other one to swing along.
             other = shape.leaf - long if shape.hand == BOTH and way > 0 else long if shape.hand == BOTH else size
             steps = [*(STEP * step for step in range(math.ceil(math.pi / 2 / STEP))), math.pi / 2]
-            swing = [(hinge + way * other * math.cos(angle), -half - other * math.sin(angle)) for angle in steps]
+            swing = [(hinge + way * other * math.cos(angle), -other * math.sin(angle)) for angle in steps]
             drawn.append(Line([builder.at(*point) for point in swing], GOLD))
-            drawn.append(Line([builder.at(hinge, -half), builder.at(hinge, -half - size)], LEAF))
+            drawn.append(Line([builder.at(hinge, 0), builder.at(hinge, -size)], LEAF))
             x, y = way * math.cos(turn), -math.sin(turn)
             a, b = -y * shape.thick * way, x * shape.thick * way
             corners = (0, 0), (x * size, y * size), (x * size + a, y * size + b), (a, b)
-            builder.prism([(hinge + p, -half + q) for p, q in corners], 0, top)
+            builder.prism([(hinge + p, q) for p, q in corners], 0, top)
     else:
         if shape.style == FOLDING:
-            # It's half open, in two parts for each leaf.
-            parts = ((left, 1), (right, -1)) if shape.hand == BOTH else ((left, 1),)
-            size = shape.leaf / len(parts) / 2
+            # It's half open, in three parts for each leaf.
+            parts = {LEFT: ((left, 1),), RIGHT: ((right, -1),)}.get(shape.hand, ((left, 1), (right, -1)))
+            size = shape.leaf / len(parts) / 3 * math.sqrt(0.5)
             for hinge, way in parts:
-                fold = [(hinge, 0), (hinge + way * size * 0.7, -size * 0.7), (hinge + way * size * 1.4, 0)]
+                fold = [(hinge + way * size * step, -size * (step % 2)) for step in range(4)]
                 drawn.append(Line([builder.at(*point) for point in fold], LEAF))
+        elif shape.style == GLAZED:
+            # One pane is behind the other, and goes past the middle by its thickness.
+            long, thick = shape.leaf / 2 + shape.thick, shape.thick
+            for ends, back in (((left, left + long), -1.75), ((right - long, right), -0.25)):
+                drawn.append(_rectangle(builder, *ends, deep / 2 + back * thick, deep / 2 + (back + 1) * thick, LEAF))
+        elif shape.style in (ROLLED, TILTED):
+            drawn.append(_rectangle(builder, 0, shape.width, -OVERHEAD, 0, GOLD))
         else:
-            middle = [(left, 0), (right, 0)]
+            middle = [(left, deep / 2), (right, deep / 2)]
             drawn.append(Line([builder.at(*point) for point in middle], LEAF))
-        builder.box((left, right), (-shape.thick / 2, shape.thick / 2), (0, top))
+        builder.box((left, right), ((deep - shape.thick) / 2, (deep + shape.thick) / 2), (0, top))
     return drawn, [*solids, builder.mesh(leaf.colour)]
 
 

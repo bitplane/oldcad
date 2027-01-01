@@ -195,7 +195,12 @@ class _Converter:
         high = max((piece.top for piece in record.pieces), default=0) - bottom
         holes = [
             buildings.Opening(
-                _opening(part, shape), gap.start - start, gap.end - gap.start, gap.high - gap.low, gap.low - bottom
+                _opening(part, shape),
+                gap.start - start,
+                gap.end - gap.start,
+                gap.high - gap.low,
+                gap.low - bottom,
+                *openings.ways_of(shape, part),
             )
             for (part, shape), gap in zip([pair for pair in found if pair[1]], gaps, strict=True)
         ]

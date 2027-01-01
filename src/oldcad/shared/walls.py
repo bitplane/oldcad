@@ -4,9 +4,9 @@ import itertools
 import math
 from dataclasses import dataclass, field, replace
 
-from oldcad.model.buildings import Wall
+from oldcad.model.buildings import Swing, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Line, Lines, Place
+from oldcad.model.shapes import Arc, Area, Line, Lines, Place, Reference
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves
 from oldcad.shared.extent import edges
@@ -51,14 +51,6 @@ def joined(walls, close):
     return found
 
 
-@dataclass(frozen=True)
-class Swing:
-    """How a door is drawn open. Left, right and the ends are those of its wall, seen from the wall's start."""
-
-    right: bool  # the side of the wall that it opens to
-    hinges: tuple  # for each leaf, whether it's at the far end of the doorway. Empty if it can't tell
-
-
 @dataclass
 class Planned:
     """A wall that's going to be in the plan, in millimetres."""
@@ -67,8 +59,8 @@ class Planned:
     level: float  # of its bottom
     colour: tuple | None
     layer: int | None
-    swings: dict = field(default_factory=dict)  # of the doors that are drawn open, by their places in the openings
-    doorways: set = field(default_factory=set)  # the places of the ones without a door in them
+    doorways: set = field(default_factory=set)  # the places of the openings without a door in them
+    signs: dict = field(default_factory=dict)  # the ids of the objects for doors, by the places of their openings
 
 
 @dataclass
@@ -96,12 +88,15 @@ def find(original, note):
         item, wall = seen.object, seen.object.trade
         if item.id in found or not isinstance(wall, Wall):
             continue
-        move = seen.place.origin if seen.place else (0, 0, 0)
-        if seen.place and replace(seen.place, origin=(0, 0, 0)) != Place():
+        if any(isinstance(step, Reference) for step in seen.path) and replace(seen.place, origin=(0, 0, 0)) != Place():
+            continue  # as a symbol can be there several times, each turned another way
+        try:
+            wall = wall.moved(seen.place) if seen.place else wall
+        except ValueError:
             continue
         if not wall.length * size > CLOSE or not THINNEST <= wall.thickness * size <= THICKEST:
             continue
-        found[item.id] = _planned(original, item, seen.layer, wall, size, move, note)
+        found[item.id] = _planned(original, seen, wall, size, note)
     walls = joined({name: planned.wall for name, planned in found.items()}, CLOSE)
     found = {name: replace(planned, wall=walls[name]) for name, planned in found.items() if walls[name].length > CLOSE}
     taken = set()
@@ -110,11 +105,54 @@ def find(original, note):
         if planned or not sign.points:
             taken.add(name)
         for place in places if sign.word == "door" else ():
+            planned.signs[place] = name
             if sign.name == DOORWAY:
                 planned.doorways.add(place)
-            elif opens := swing(planned.wall, planned.wall.openings[place], sign.strokes, size):
-                planned.swings[place] = opens
+            else:
+                planned.wall.openings[place] = hung(planned.wall, planned.wall.openings[place], sign.strokes, size)
     return found, taken
+
+
+def with_doors(original, wanted):
+    """A drawing whose walls say how their doors open, as they're seen on the plan, without the signs of those doors.
+
+    It's for writers that have both in one record, and `wanted` tells them which objects will be walls.
+    """
+    found, gone = find(original, lambda note: None)[0], set()
+
+    def changed(item):
+        planned = found.get(item.id)
+        if planned and wanted(item) and len(planned.wall.openings) == len(item.trade.openings):
+            mine = []
+            for place, (hole, seen) in enumerate(zip(item.trade.openings, planned.wall.openings, strict=True)):
+                mine.append(replace(hole, opens=seen.opens, swing=seen.swing))
+                if seen.swing and seen.opens == "hinged" and place in planned.signs:
+                    gone.add(planned.signs[place])
+            item = replace(item, trade=replace(item.trade, openings=mine))
+        return replace(item, children=[changed(child) for child in item.children]) if item.children else item
+
+    objects = [changed(item) for item in original.objects]
+    return replace(original, objects=without(objects, gone))
+
+
+def hung(wall, hole, strokes, size=1):
+    """An opening that says how its door opens, which comes from how it's drawn if it doesn't say so yet."""
+    if hole.kind != "door" or hole.swing or hole.opens not in ("", "hinged"):
+        return hole
+    found = swing(wall, hole, strokes, size)
+    return replace(hole, swing=found, opens="hinged") if found else hole
+
+
+def as_drawn(wall, hole, shapes, fine):
+    """The same from shapes in the units of the wall, whose curves are lines to within a distance."""
+    drawn = [shape for shape in shapes if isinstance(shape, (Line, Lines, Arc, Area))]
+    return hung(wall, hole, [line for shape in drawn for line in curves.strokes(shape, fine)])
+
+
+def swing_to(wall, hinge, shut, opened):
+    """How a door with one leaf opens, from where its hinge is, and its edge when it's shut and when it's open."""
+    (start, _), (end, _) = _beside(wall, *hinge[:2]), _beside(wall, *shut[:2])
+    return Swing(_beside(wall, *opened[:2])[1] < _beside(wall, *hinge[:2])[1], (start > end,))
 
 
 def swing(wall, hole, strokes, size=1):
@@ -137,15 +175,19 @@ def swing(wall, hole, strokes, size=1):
 
 def _beside(wall, x, y):
     """How far along a wall a place is, and how far to the left of it."""
-    way = [(b - a) / wall.length for a, b in zip(wall.start, wall.end, strict=True)]
+    way = [(b - a) / wall.length for a, b in zip(wall.start[:2], wall.end[:2], strict=True)]
     x, y = x - wall.start[0], y - wall.start[1]
     return x * way[0] + y * way[1], y * way[0] - x * way[1]
 
 
-def _planned(original, item, layer, wall, size, move, note):
+def _planned(original, seen, wall, size, note):
+    """A wall in millimetres, which is where its object's own place puts it."""
+    item, layer = seen.object, seen.layer
     solids = [shape for shape in item.shapes if isinstance(shape, Mesh)]
     fill = next((shape.fill for shape in solids if shape.fill), None)
     points = [point for shape in solids for point in shape.points if len(point) > 2]
+    if seen.place:
+        points = [seen.place.point(point) for point in points]
     bottom = min((point[2] for point in points), default=(*wall.start, 0)[2])
     height = wall.height * size or USUAL_HEIGHT
     holes = []
@@ -159,13 +201,10 @@ def _planned(original, item, layer, wall, size, move, note):
             holes.append(replace(hole, along=hole.along * size, width=hole.width * size, height=high, sill=sill))
     if not wall.height or any(not hole.height for hole in wall.openings):
         note(NO_HEIGHT)
-    start, end = (
-        tuple((value + more) * size for value, more in zip(point[:2], move, strict=False))
-        for point in (wall.start, wall.end)
-    )
+    start, end = (tuple(value * size for value in point[:2]) for point in (wall.start, wall.end))
     return Planned(
         Wall(start, end, wall.thickness * size, height, holes),
-        (bottom + (*move, 0)[2]) * size,
+        bottom * size,
         original.rgb(fill.colour, layer) if fill else None,
         layer,
     )
