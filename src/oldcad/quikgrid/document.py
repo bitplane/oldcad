@@ -45,7 +45,7 @@ class Document:
         data = bytes(data)
         if data.startswith(MAGIC):
             return _surfer(data, tolerant)
-        if _header(data):
+        if accepts(data) or _looks_damaged(data):
             return _grid(data, tolerant)
         return _points(data, tolerant)
 
@@ -73,7 +73,7 @@ def _written(value):
 def accepts(data):
     """Whether it's a grid. The numbers have to go with each other, as a `.qg` has nothing else to know it by.
 
-    One that's cut short needs the places of all its columns and rows, and a height.
+    One that's cut short needs the places of all its columns and rows, and half of its heights.
     """
     data = bytes(data)
     if data.startswith(MAGIC):
@@ -83,10 +83,18 @@ def accepts(data):
     if not header:
         return False
     columns, rows, _, _, start = header
-    numbers, good = _numbers(data, start, columns + rows + columns * rows + 1)
-    if len(numbers) > columns + rows + columns * rows or not good and len(numbers) <= columns + rows:
+    places, heights = columns + rows, columns * rows
+    numbers, _ = _numbers(data, start, places + heights + 1)
+    if not places + heights / 2 <= len(numbers) <= places + heights:
         return False
-    return len(numbers) > columns + rows and _rises(numbers[:columns]) and _rises(numbers[columns : columns + rows])
+    return _rises(numbers[:columns]) and _rises(numbers[columns:places])
+
+
+def _looks_damaged(data):
+    """Whether it starts like a grid. The first of some points can too, but their lines are usually shorter."""
+    header = _header(data)
+    words = data[header[-1] : header[-1] + LONGEST].split(b"\n")[0].split() if header else []
+    return len(words) >= 4 and all(_number(word) is not None for word in words)
 
 
 def _could_be(columns, rows):

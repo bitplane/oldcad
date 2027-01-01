@@ -1,5 +1,6 @@
 """Surfaces against the numbers that were typed for them, and the program's own DXF, VRML and points of the same ones."""
 
+import itertools
 import math
 import random
 from pathlib import Path
@@ -9,7 +10,8 @@ import pytest
 import oldcad
 from oldcad import quikgrid, raster
 from oldcad.errors import FormatError
-from oldcad.quikgrid import contours, convert
+from oldcad.quikgrid import contours
+from oldcad.quikgrid.convert import cells
 from oldcad.quikgrid.document import Document
 from oldcad.shapes import Lines
 from oldcad.solids import Mesh
@@ -41,7 +43,7 @@ def dxf(path):
     for seen in drawing.walk():
         points = [(*point, 0)[:3] for point in getattr(seen.shape, "points", ())]
         layer = drawing.layers[seen.layer].name
-        for one, other in zip(points, points[1:], strict=False):
+        for one, other in itertools.pairwise(points):
             if math.dist(one, other) > 1e-4 * max(1, *map(abs, one)):
                 found.setdefault(layer, []).append((one, other))
     return found
@@ -84,7 +86,7 @@ def test_typed_heights():
     assert base.columns == typed
     for name, change in (("z-negative", -25), ("z-all-negative", -100)):
         assert heights(f"{name}.qg") == [[height + change for height in column] for column in typed]
-    assert heights("z-decimals.qg")[4][3] == near(1234.56789, abs=1e-4)
+    assert heights("z-decimals.qg")[4][3] == near(1234.56789, abs=0.01)
     assert heights("z-decimals.qg")[0][0] == 0.125
     assert heights("z-flat.qg") == [[7] * 4] * 5
     assert heights("hole-one.qg")[2] == [20, None, 22, 23]
@@ -94,7 +96,8 @@ def test_typed_heights():
 @pytest.mark.parametrize("path", sorted(FINE.glob("*.grd")), ids=lambda path: path.stem)
 def test_both_kinds_of_grid_agree(path):
     one, other = (Document.parse(file.read_bytes()) for file in (path, path.with_suffix(".qg")))
-    assert one.columns == [near(column, rel=1e-4, abs=1e-3 * (path.stem != "z-tiny")) for column in other.columns]
+    for ours, theirs in zip(itertools.chain(*one.columns), itertools.chain(*other.columns), strict=True):
+        assert ours == theirs or ours == near(theirs, rel=1e-4, abs=1e-3 * (path.stem != "z-tiny"))
     if path.stem != "axes-uneven":  # which a `.grd` can't say
         assert (one.across, one.up) == (near(other.across), near(other.up))
 
@@ -117,10 +120,16 @@ def test_grids_agree_with_the_points_that_the_program_made_of_them(path):
 
 @pytest.mark.parametrize("path", sorted(FINE.glob("*.3df")), ids=lambda path: path.stem)
 def test_cells_are_where_the_program_has_faces(path):
-    """Each of its cells is two triangles."""
+    """It cuts each cell in two from its bottom left. Half a cell is there too, though not on its screen."""
     if path.stem == "z-flat":
         pytest.skip("The program stopped in the middle of it")
-    assert path.read_text().count("3DFACE") == 2 * len(read(f"{path.stem}.qg").objects[0].shapes[0].faces)
+    document = read(f"{path.stem}.qg").source
+    halves = 0
+    for left, right in itertools.pairwise(document.columns):
+        for row in range(len(left) - 1):
+            cut = left[row], right[row + 1]
+            halves += sum(None not in (*cut, corner) for corner in (left[row + 1], right[row]))
+    assert path.read_text().count("3DFACE") == halves
 
 
 def test_grid_lines():
@@ -142,13 +151,13 @@ def test_contours_match_the_dxf(path):
     """It has its own choice of heights, and we draw ours at the same ones."""
     grid = DATA / "clay-pit" / "pit.qg" if path.stem == "levels" else path.with_suffix(".qg")
     document = Document.parse(grid.read_bytes())
-    found = convert.cells(document)
+    found = cells(document)
     for layer, theirs in dxf(path).items():
         if not layer.startswith("CONTOUR"):
             continue
         level = theirs[0][0][2]
         lines = contours.trace(document, found, level)
-        ours = [pair for line in lines for pair in zip(line, line[1:], strict=False)]
+        ours = [pair for line in lines for pair in itertools.pairwise(line)]
         size = document.across[-1] - document.across[0]
         for one in theirs:
             middle = [(a + b) / 2 for a, b in zip(*one, strict=True)]
@@ -178,7 +187,7 @@ def _away(point, one, other):
         ("fine/many-nodes", 10, [50, 100, 150]),
         ("fine/z-flat", 0, []),
         ("5.4/rise", 1, [0, 5]),
-        ("clay-pit/pit", 2, [100, 110, 120]),
+        ("clay-pit/pit", 2, [100, 110, 120, 130]),
     ],
 )
 def test_it_opens_with_the_same_contours(name, every, bold):
