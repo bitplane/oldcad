@@ -38,6 +38,7 @@ RECORDS = {
 # And in the lines below it.
 END, JOINED, PATH = "E", "T", "P"
 LINE, ARC, TRACK_LINE, TRACK_ARC = "L", "A", "S", "C"
+STROKES = LINE, ARC, TRACK_LINE, TRACK_ARC
 _STROKE, _ROUND = "i:colour i:width f:x f:y f:x2 f:y2", "i:colour i:width f:radius f:x f:y f:start f:sweep"
 PARTS = {
     END: "f:x f:y f:angle",

@@ -155,7 +155,7 @@ class _Writer:
         """Make the room big enough for a new drawing, and move that into it if it isn't there already."""
         if not any(item.shapes for item in self.new.objects):
             return
-        left, bottom, right, top = around(self.new)
+        left, bottom, right, top = (length / 25.4 for length in around(self.new))
         long = max(right - left, top - bottom)
         texts = [shape.height for item in self.new.objects for shape in item.shapes if isinstance(shape, Text)]
         least = min((height for height in texts if height > 0), default=0) / tables.CAPITAL * tables.POINTS

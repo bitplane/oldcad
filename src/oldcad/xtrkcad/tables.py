@@ -12,6 +12,8 @@ LIFT = 0.125  # from the place of a text to the line that it stands on, in sizes
 DOTS = 96  # to an inch, for the width of a line
 ZOOM = 8  # how many times smaller things are on the screen in a new plan
 
+GAUGES = {"N": 0.3531, "HO": 0.6486, "Nn3": 0.2559}  # inches between the rails, for the scales in the test files
+
 
 def rgb(stored):
     return stored >> 16 & 255, stored >> 8 & 255, stored & 255

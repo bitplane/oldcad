@@ -4,8 +4,9 @@ It has angles in degrees clockwise from the top, and places in inches of the mod
 """
 
 import math
+from dataclasses import replace
 
-from oldcad import drawing
+from oldcad import curves, drawing
 from oldcad.shapes import Arc, Bezier, Colour, Line, Marker, Pen, Place, Text
 from oldcad.xtrkcad import document as raw
 from oldcad.xtrkcad import tables
@@ -22,6 +23,7 @@ KINDS = {
     raw.TEXT: "text",
     raw.NOTE: "note",
 }
+FINE = 0.002  # inches that short lines can be from a curve
 TRACK = Pen(colour=Colour(rgb=tables.BLACK))
 
 
@@ -47,6 +49,19 @@ def pen_of(part):
         round=part["width"] > 0,
         colour=Colour(rgb=tables.rgb(part["colour"])),
     )
+
+
+def beside(shape, side):
+    """A line along another, on its left, or its right if `side` is less than 0."""
+    if isinstance(shape, Arc):
+        outwards = side if shape.end < shape.start else -side
+        return replace(shape, radius=abs(shape.radius + outwards))
+    points, found = curves.flatten(shape, FINE), []
+    for number, (x, y) in enumerate(points):
+        before, after = points[max(0, number - 1)], points[min(len(points) - 1, number + 1)]
+        length = math.dist(before, after) or 1
+        found.append((x - (after[1] - before[1]) / length * side, y + (after[0] - before[0]) / length * side))
+    return Line(found, shape.pen)
 
 
 class _Converter:
@@ -85,6 +100,8 @@ class _Converter:
         if record.kind in raw.TRACKS:
             self.about(item, record)
         item.shapes = getattr(self, record.kind.lower(), self.strokes)(record)
+        if record.kind in raw.TRACKS:
+            self.rails(item, record)
         return item
 
     def about(self, item, record):
@@ -98,6 +115,23 @@ class _Converter:
         if not record["visible"]:
             item.attributes["hidden"] = drawing.Attribute(True)
             self.new.note("A track that may be in a tunnel looks like the others")
+
+    def rails(self, item, record):
+        """A track as it's on the screen, with both of its rails and a line across each end."""
+        gauge = tables.GAUGES.get(record["scale"])
+        if not gauge:
+            self.new.note("A track is only one line, as nobody knows how wide its scale is")
+            return
+        plain = [part.kind in (raw.LINE, raw.ARC) for part in record.parts if part.kind in raw.STROKES]
+        plain = plain or [record.kind == raw.TURNTABLE, False]
+        found = []
+        for shape, whole in zip(item.shapes, plain, strict=False):
+            found += [shape] if whole else [beside(shape, side * gauge / 2) for side in (1, -1)]
+        if record.kind != raw.TURNTABLE:  # as the tracks that come to it have those lines
+            for part in record.of(raw.END, raw.JOINED):
+                place = Place.at((part["x"], part["y"]), angle=-math.radians(part["angle"]))
+                found.append(Line([place.point((-gauge, 0)), place.point((gauge, 0))], TRACK))
+        item.drawn, item.worked_out = found, True
 
     def straight(self, record):
         return [Line(record.ends, TRACK)]
