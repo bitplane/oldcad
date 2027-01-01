@@ -668,7 +668,9 @@ class _Converter:
         type_ = entity.whole(70)
         if type_ & 15 == 7 and entity.has(13) and entity.has(14):
             # Not a real kind, but the first QCad has it for an arrow.
-            return [Line(_flat([entity.point(13), entity.point(14)]), pen, ends=("", "arrow"))]
+            size = self.setting("$DIMASZ", 3) if self.document.from_qcad else 0
+            points = _flat([entity.point(13), entity.point(14)])
+            return [Line(points, pen, ends=("", "arrow"), end_sizes=(0, abs(size)))]
         measure = _measure(entity, type_)
         if self.document.from_qcad and measure:
             return self.qcad_dimension(entity, item, pen, measure)
@@ -695,13 +697,14 @@ class _Converter:
 
     def qcad_dimension(self, entity, item, pen, measure):
         """One that never has a picture in the file, and has its text in three parts."""
-        middle = None
+        end = None
         if measure.type == dimensions.RADIUS:
-            middle, measure = measure.points[15][:2], qcad.measured(entity, measure)
+            end, measure = measure.points[15][:2], qcad.measured(entity, measure)
         value = str(entity.get(1, "")).strip()
         rounding, places = self.setting("$DIMRND", 0.01), int(self.setting("$DIMADEC", 2))
         label, upper, lower = qcad.wording(value, measure, rounding, places)
-        *lines, written = dimensions.picture(measure, label, self.setting("$DIMTXT", 5) or 5, pen, middle) or [None]
+        sizes = [abs(self.setting(name, usual)) for name, usual in qcad.SIZES.items()]
+        *lines, written = qcad.picture(measure, label, (sizes[0] or 5, *sizes[1:]), pen, end) or [None]
         item.drawn = [*lines, *qcad.with_tolerances(written, upper, lower)] if written else []
         item.worked_out = True
         text = f"{label} {'/'.join(filter(None, (upper, lower)))}" if upper or lower else label
