@@ -1,6 +1,7 @@
 """Files that we write for FastCAD. The program opened ones like these, and what it saved from them was the same."""
 
 import math
+import struct
 from dataclasses import replace
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from oldcad.formats.fastcad import document as raw
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Colour, Fill, Hatch, Line, Pen, Text
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -130,7 +132,7 @@ def test_dashes():
 
 
 def test_what_is_lost_is_said():
-    dimension = oldcad.read(DATA / "fastcad-32" / "dimp.fcw")
+    dimension = oldcad.read(DATA / "fastcad-32" / "dimo.fcw")
     dimension.source = None
     assert "A dimension became lines and text" in again(dimension)[1]
     font = new(Text((0, 0), "Abc", "Palatino", 3, 2, pen=PEN))
@@ -145,3 +147,42 @@ def test_from_other_programs(name):
     original = oldcad.read(DATA / name)
     after, _ = again(original)
     assert len(list(after.walk())) >= len(after.objects) > 4
+
+
+OWN = sorted((DATA / "fastcad-32").glob("dim*.fcw"))
+
+
+@pytest.mark.parametrize("path", [path for path in OWN if path.stem != "dimo"], ids=lambda path: path.stem)
+def test_dimensions_are_written_again_as_they_were(path):
+    """All of their settings, apart from the numbers of the objects that they measure."""
+    original = oldcad.read(path)
+    after, _ = again(replace(original, source=None))
+    for new, old in zip(
+        *([e for e in one.source.entities if 20 <= e.kind <= 23] for one in (after, original)), strict=True
+    ):
+        new, old = raw.label(new.body), raw.label(old.body)
+        assert (new.height, new.arrow_length, new.arrow_height) == pytest.approx(
+            (old.height, old.arrow_length, old.arrow_height), rel=1e-3
+        )
+        assert (new.places, new.arrow, len(new.rest)) == (old.places, old.arrow, len(old.rest))
+        # Linked numbers and whether it's for a slanted line aside, both measure the same.
+        start = {46: 2, 42: 6}.get(len(old.rest), 12)
+        count = (min(len(old.rest), 40) - start) // 4
+        assert struct.unpack_from(f"<{min(count, 5)}f", new.rest, start) == pytest.approx(
+            struct.unpack_from(f"<{min(count, 5)}f", old.rest, start), abs=0.01
+        )
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    after, notes = again(sheet(drawn=drawn))
+    assert [text for _, text in found(after)] == ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100"]
+    assert "A dimension became lines and text" in notes  # as there's always a number
+
+
+@pytest.mark.parametrize("name, said", [("level", "99"), ("radius", "R49.5"), ("angle", "61°")])
+def test_a_number_that_is_not_what_it_measures_is_typed(name, said):
+    drawing = sheet(name, drawn=False)
+    drawing.objects[1].shapes[0].text = said
+    (dimension,) = (item for item in again(drawing)[0].objects if item.word == "dimension")
+    assert dimension.shapes[0].text == said

@@ -6,8 +6,8 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.easycad import dimensions, tables
 from oldcad.formats.easycad import document as raw
-from oldcad.formats.easycad import tables
 from oldcad.formats.easycad.convert import SCREENFUL, convert
 from oldcad.formats.easycad.document import Document, Entity, Table
 from oldcad.formats.fastcad import document as other
@@ -16,8 +16,22 @@ from oldcad.formats.fastcad import tables as letters
 from oldcad.formats.fastcad.convert import ARROWED, INCH
 from oldcad.formats.fastcad.write import CLOSE, HOLLOW, MERGE, STANDARD, Writer, keeps, parts_of, tree_of, unchanged
 from oldcad.formats.fastcad.write import LIMITS as OTHERS
-from oldcad.model.shapes import BY_LAYER, Area, BSpline, Fill, Hatch, Line, Lines, Outline, Pen, Reference, Text
+from oldcad.model.shapes import (
+    BY_LAYER,
+    Area,
+    BSpline,
+    Dimension,
+    Fill,
+    Hatch,
+    Line,
+    Lines,
+    Outline,
+    Pen,
+    Reference,
+    Text,
+)
 from oldcad.model.solids import SOLIDS
+from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import at_real_size, simplify
 
 HEADER = b"ECWin 4.50 Drawing File: Unlabeled drawing.".ljust(65) + b"\r\n\x1a\x0e"
@@ -39,6 +53,8 @@ def _keeps(shape):
     """Whether a shape can stay as it is."""
     if isinstance(shape, Pen):
         return shape.name in (HOLLOW, ON_SCREEN)
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Outline):
         return all(map(_keeps, shape.parts))
     if isinstance(shape, (Line, BSpline)) and len(shape.points) >= MOST_POINTS:
@@ -100,7 +116,9 @@ def write(original):
     )
     # If it can't have the same paper, what's drawn still has to show on the nearest one.
     paper = None if tuple(original.paper) in tables.PALETTE else _paper(original)
-    new = simplify(at_real_size(_coloured(marked, same)), replace(LIMITS, paper=paper), same=same)
+    real = at_real_size(_coloured(marked, same))
+    plain = dimensions.remade(real, same, millimetre(real))
+    new = simplify(plain, replace(LIMITS, paper=paper), same=same)
     if paper:
         new.note("colour-changed: The paper has the nearest colour there is")
     left = {item.id for item in new.objects}
@@ -213,7 +231,8 @@ class _Writer(Writer):
         self.tables = {block.kind: block.data for block in source.blocks if isinstance(block, Table)} if source else {}
         self.styles = {style.number: style for style in source.styles} if source else {}
         self.fonts = dict(source.fonts) if source else {}
-        self.added = {raw.STYLES: [], raw.FONTS: []}
+        self.measures = list(source.dimension_styles) if source else []
+        self.added = {raw.STYLES: [], raw.FONTS: [], raw.DIMENSION_STYLES: []}
         self.known = {}  # styles by how they look
         for number, style in self.styles.items():
             self.known.setdefault(_look_of(style), number)
@@ -314,6 +333,20 @@ class _Writer(Writer):
                 inner |= dict.fromkeys(members, number)
         for number, group in inner.items():
             _put(entities[number], group, self.parents)
+
+    def dimension(self, shape):
+        """One of the program's own, which needs a style that looks like it."""
+        font, _ = self.font(shape.style.font, shape.style.proportional)
+        wanted = dimensions.style_of(shape, font)
+        number = next((known.number for known in self.measures if replace(known, number=0) == wanted), None)
+        if number is None:
+            number = max((known.number for known in self.measures), default=-1) + 1
+            if (len(self.measures) + 1) * raw.DIMENSION_STYLE + 8 > MOST_NUMBERS:
+                raise FormatError("There are too many kinds of dimension")
+            self.measures.append(replace(wanted, number=number))
+            self.added[raw.DIMENSION_STYLES].append(dimensions.packed(self.measures[-1]))
+        kind, body = dimensions.entity(shape, number)
+        return [self.entity(kind, body, self.pen(shape.pen))]
 
     def strokes(self, shape, was=None):
         parts, pen = parts_of(shape), shape.pen
@@ -456,9 +489,12 @@ class _Writer(Writer):
         struct.pack_into("<f", settings, 52, self.inches)
         self.tables[raw.SETTINGS] = bytes(settings)
         self.tables[raw.LAYERS] = self.layer_table()
-        for kind, count in ((raw.STYLES, len(self.styles)), (raw.FONTS, len(self.fonts))):
+        tables_now = {raw.STYLES: self.styles, raw.FONTS: self.fonts, raw.DIMENSION_STYLES: self.measures}
+        for kind, known in tables_now.items():
             if self.added[kind]:
-                self.tables[kind] = _table(kind, self.tables.get(kind, b"")[8:] + b"".join(self.added[kind]), count)
+                self.tables[kind] = _table(
+                    kind, self.tables.get(kind, b"")[8:] + b"".join(self.added[kind]), len(known)
+                )
         if self.parents:
             last = max(self.parents)
             rows = b"".join(struct.pack("<2H", 1, self.parents.get(number, 0)) for number in range(1, last + 1))

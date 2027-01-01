@@ -69,10 +69,10 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
 - **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it with texts as lines.
-- **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50.
+- **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50. New dimensions become its own if they say what they measure, with words before and after it. Others are lines and text.
 - **Easymodel 2.1.** Reads it with the pictures on its faces. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
 - **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, and the picture behind a map if that's in the same folder. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
-- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16.
+- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16. New dimensions become its own if there's a number in them, and that's always in the middle of the line.
 - **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new. New dimensions become its own and keep their looks, until the program draws one again because somebody changed it.
 - **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it with walls, doors and windows, which are plain ones in the right sizes. Rooms have no floors or ceilings of their own, and everything else is lines and solids.
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.

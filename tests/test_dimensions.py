@@ -305,7 +305,7 @@ def test_arrows_outside_a_narrow_place_are_found():
     measure = measure_of(Dimension("linear", [(0, 0), (10, 0), (0, 5), (1, 5)], roles=STRAIGHT))
     outside = [Line([(0, 5), (-5, 4.35), (-5, 5.65)][1:2] + [(0, 5), (-5, 5.65)])]
     name, size = head_at(outside, measure.tips[0], measure, 0.4)
-    assert name == "open" and size == pytest.approx(5.04, abs=0.01)
+    assert name == "open" and size == pytest.approx(5)
 
 
 def test_the_line_from_what_is_measured():

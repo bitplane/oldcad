@@ -26,6 +26,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -184,8 +185,7 @@ def test_white_on_black():
 
 
 def test_what_is_lost_is_said():
-    dimension = oldcad.read(DATA / "easycad" / "native" / "BRKT450.ECW")
-    dimension.source = None
+    dimension = sheet("only words")
     assert "A dimension became lines and text" in again(dimension)[1]
     square = [[(0, 0), (9, 0), (9, 9)]]
     assert "Hatching became lines" in again(new(Hatch(square, 2, 0.5, PEN)))[1]
@@ -213,3 +213,38 @@ def test_white_lines_on_grey_still_show():
     assert found.paper == (255, 255, 255)
     assert found.rgb(seen.shape.pen.colour, seen.layer) == (0, 0, 0)
     assert notes
+
+
+OWN = sorted((DATA / "easycad" / "fine").glob("D*.ECW"))
+
+
+@pytest.mark.parametrize("path", [path for path in OWN if path.stem != "DAN2"], ids=lambda path: path.stem)
+def test_dimensions_are_drawn_again_as_they_were(path):
+    original = oldcad.read(path)
+    dimensions = [item for item in original.objects if item.word == "dimension"]
+    after, _ = again(replace(original, source=None))
+    made = [item for item in after.objects if item.word == "dimension"]
+    assert len(made) == len(dimensions)
+    for new, old in zip(made, dimensions, strict=True):
+        (new,), (old,) = ([shape for shape in item.drawn if isinstance(shape, Text)] for item in (new, old))
+        assert (new.text, new.align) == (old.text, old.align)
+        assert new.position == pytest.approx(old.position, abs=0.01)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    after, notes = again(sheet(drawn=drawn))
+    assert [text for _, text in found(after)] == ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100"]
+    assert "A dimension became lines and text" in notes  # as there's always a number
+
+
+def test_dimensions_that_look_the_same_share_a_style():
+    after, _ = again(sheet(drawn=False))
+    styles = after.source.dimension_styles
+    assert [(style.places, style.before) for style in styles] == [(0, ""), (4, ""), (0, ""), (4, ""), (0, "about ")]
+
+
+def test_a_number_that_is_not_what_it_measures_stays_a_text():
+    drawing = sheet("level", drawn=False)
+    drawing.objects[1].shapes[0].text = "99"
+    assert "A dimension became lines and text" in again(drawing)[1]

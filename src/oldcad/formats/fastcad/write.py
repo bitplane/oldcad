@@ -7,8 +7,8 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.fastcad import dimensions, strokes, tables
 from oldcad.formats.fastcad import document as raw
-from oldcad.formats.fastcad import strokes, tables
 from oldcad.formats.fastcad.convert import ARROWED, INCH, convert
 from oldcad.formats.fastcad.document import Document, Entity, Table
 from oldcad.model import drawing
@@ -19,6 +19,7 @@ from oldcad.model.shapes import (
     Bezier,
     BSpline,
     Colour,
+    Dimension,
     Ellipse,
     Fill,
     Hatch,
@@ -32,6 +33,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.model.solids import SOLIDS
 from oldcad.shared import curves, textures
+from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 HEADER = b"FCW (FastCAD for Windows) 5.16 drawing file.\r\n\x1a\x15".ljust(raw.START - 1, b"\0") + b"\xff"
@@ -64,6 +66,8 @@ def keeps(shape):
     """Whether a shape can stay as it is."""
     if isinstance(shape, Pen):
         return shape.name == HOLLOW
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Line):
         return len(shape.points) < MOST_POINTS
     if isinstance(shape, Outline):
@@ -149,7 +153,8 @@ def write(original):
         objects=[_marked(item, same, source) for item in original.objects],
         symbols=[_marked(item, same, source) for item in original.symbols],
     )
-    new = simplify(at_real_size(marked), limits, same=same)
+    real = at_real_size(marked)
+    new = simplify(dimensions.remade(real, same, millimetre(real)), limits, same=same)
     if late:
         new.note("file-info: It's a file of an older version now, with only what that has")
     sources = {item.id: item.source for item in original.everything()} if source else {}
@@ -384,7 +389,14 @@ class Writer:
             return [self.entity(raw.POINT, self.pack(point[:2]), self.pen(pen)) for point in shape.points]
         if isinstance(shape, Area):
             return self.area(shape)
+        if isinstance(shape, Dimension):
+            return self.dimension(shape)
         return self.strokes(shape, was)
+
+    def dimension(self, shape):
+        font, _ = self.font(shape.style.font, shape.style.proportional)
+        kind, body = dimensions.entity(shape, font)
+        return [self.entity(kind, body, self.pen(shape.pen))]
 
     def strokes(self, shape, was=None):
         """The entities for a line or a curve."""
@@ -533,15 +545,7 @@ class Writer:
         style |= raw.BOLD if shape.bold else 0
         style |= raw.ITALIC if shape.slant > 0 else 0
         style |= raw.UNDERLINED if shape.underlined else 0
-        font = next((number for number, known in self.fonts.items() if known.lower() == name.lower()), None)
-        if font is None:
-            wanted = tables.COURIER if not shape.proportional else "Arial"
-            wanted = next((known for known in FONTS if known.lower() == name.lower()), wanted)
-            if wanted.lower() != name.lower():
-                self.new.note("text-changed: A text has another font")
-            font = next((number for number, known in self.fonts.items() if known == wanted), None)
-            font = self.add_font(wanted) if font is None else font
-            name = wanted
+        font, name = self.font(name, shape.proportional)
         fixed = name.lower() == tables.COURIER.lower()
         height = shape.height / (tables.COURIER_CAPITAL if fixed else tables.CAPITAL)
         if not height or not shape.text.strip():
@@ -557,6 +561,18 @@ class Writer:
         place = ("left", "centre", "right").index(shape.align)
         found = raw.Letters(font, (x, y), height, stretch, shape.angle, spacing, style, place, "\r\n".join(rows))
         return [self.entity(raw.TEXT, self.letters(found), self.look(shape.pen.colour))]
+
+    def font(self, name, proportional=True):
+        """The number of a font, and its name, which is another one if the program may not have it."""
+        font = next((number for number, known in self.fonts.items() if known.lower() == name.lower()), None)
+        if font is not None:
+            return font, name
+        wanted = tables.COURIER if not proportional else "Arial"
+        wanted = next((known for known in FONTS if known.lower() == name.lower()), wanted)
+        if wanted.lower() != name.lower():
+            self.new.note("text-changed: A text has another font")
+        font = next((number for number, known in self.fonts.items() if known == wanted), None)
+        return self.add_font(wanted) if font is None else font, wanted
 
     def is_struck(self, was):
         return bool(raw.letters(was.body).style & raw.STRUCK)
@@ -665,7 +681,7 @@ class Writer:
                 down = (len(rows) - 1) * shape.line_spacing * shape.height
                 for x, y in itertools.product((left, left + length), (-down, shape.height)):
                     found.append((shape.position[0] + x * cos - y * sin, shape.position[1] + x * sin + y * cos))
-            elif isinstance(shape, Marker):
+            elif isinstance(shape, (Marker, Dimension)):
                 found += [point[:2] for point in shape.points]
             elif isinstance(shape, (Area, Hatch)):
                 for edge in shape.boundaries:

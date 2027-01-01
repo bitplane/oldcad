@@ -493,6 +493,9 @@ class Look:
     colour: object
     heads: list  # what `head_at` finds at each end. A radius only has the second
     extensions: list  # what `extension` finds for each end, which only something straight has
+    length: float = 0  # of its text
+    proportional: bool = True  # whether the letters are as wide as they need to be
+    thin: float = 1 / 3  # how wide its arrows are, compared with how long
 
     @property
     def straight(self):
@@ -518,9 +521,9 @@ class Look:
         return None not in self.extensions
 
 
-def look_of(item, usual):
+def look_of(item, usual, one_arm=False):
     """How a dimension was drawn, or None if it doesn't measure anything or its line or text isn't there. `usual` is how
-    tall the letters are if nothing was drawn."""
+    tall the letters are if nothing was drawn. With `one_arm`, a diameter can only have a line from one side."""
     shape = item.shapes[0]
     measure = measure_of(shape)
     if not measure or measure.type == ORDINATE:
@@ -531,15 +534,32 @@ def look_of(item, usual):
         return None
     text, tips = texts[0], measure.tips
     near = text.height / 5
-    if not reaches(drawn, tips[measure.type == RADIUS :], near):
+    needed = tips[measure.type == RADIUS or one_arm and measure.type == DIAMETER :]
+    if not reaches(drawn, needed, near):
         return None
     heads = [head_at(drawn, tip, measure, near) for tip in tips]
     ends = []
     if measure.type in (ROTATED, ALIGNED):
         ends = [extension(drawn, measure.points[code][:2], tip, near) for code, tip in zip((13, 14), tips, strict=True)]
     said = (shape.text or wording(drawn)).replace("<>", written(measure))
+    # A sign and a number can be two texts, and the first only says how wide the letters are.
+    length = text.length or length_of(text.text) * text.width / LETTER
+    length *= max(1, length_of(said) / (length_of(text.text) or 1))
     place = middle_of(text)
-    return Look(measure, said, text.height, place, text.angle, text.font, text.pen.colour, heads, ends)
+    return Look(
+        measure,
+        said,
+        text.height,
+        place,
+        text.angle,
+        text.font,
+        text.pen.colour,
+        heads,
+        ends,
+        length,
+        text.proportional,
+        width_of_head(drawn, tips, near),
+    )
 
 
 def along_itself(item):
@@ -652,6 +672,51 @@ def reading(text, measure):
     return None
 
 
+def around_number(text, measure=None):
+    """Which part of a text is a number: the measurement if that's there, or else the first one. None without any."""
+    found = measure and reading(text, measure)
+    if found or not (number := NUMBER.search(text)):
+        return found
+    return Reading(text[: number.start()], number[0], text[number.end() :])
+
+
+def arms(drawn, measure, near):
+    """How far from the corner of an angle the line along each of its sides starts and ends, or None without one."""
+    centre, *ways = measure.arc
+    radius, found = math.dist(centre, measure.on), []
+    for way in ways:
+        reach = None
+        for shape in drawn:
+            if not isinstance(shape, Line) or len(shape.points) != 2 or shape.closed:
+                continue
+            sides = [beside(point, centre, towards(centre, way, 1)) for point in shape.points]
+            low, high = sorted(along for along, _ in sides)
+            if max(abs(across) for _, across in sides) < near and -near < low < radius + near and high > radius - near:
+                reach = low, high
+        found.append(reach)
+    return found
+
+
+def towards(point, angle, length):
+    """The point that's so far away in a direction."""
+    return point[0] + length * math.cos(angle), point[1] + length * math.sin(angle)
+
+
+def without_sign(text, measure):
+    """A text without the sign for a radius, a diameter or degrees, which many programs put there by themselves."""
+    if measure.type in (RADIUS, DIAMETER):
+        return text.removeprefix("R" if measure.type == RADIUS else "Ø").strip()
+    return text.replace("°", "", 1) if measure.type in (ANGULAR, THREE_POINT) else text
+
+
+def beside(point, a, b):
+    """How far along a line something is, and how far to the left of it."""
+    long = math.dist(a, b) or 1
+    cos, sin = (b[0] - a[0]) / long, (b[1] - a[1]) / long
+    x, y = point[0] - a[0], point[1] - a[1]
+    return x * cos + y * sin, y * cos - x * sin
+
+
 def wording(shapes):
     """What the picture of a dimension says, or "" if that's nothing or on several lines."""
     texts = [shape for shape in shapes or () if isinstance(shape, Text) and not shape.along]
@@ -716,19 +781,39 @@ def head_at(shapes, tip, measure, near):
             if isinstance(edge, list) and len(edge) > 2:
                 far = [math.dist(tip, point[:2]) for point in edge]
                 if min(far) < near and max(far) < most * 1.5:
-                    return "arrow", max(far)
+                    return "arrow", _length_of_head(tip, [p for p, long in zip(edge, far, strict=True) if long > 0])
                 if max(far) - min(far) < near and max(far) < most:
                     return "dot", 2 * max(far)
-    slash = opened = 0
+    slash, opened = 0, []
     for a, b in _segments(shapes):
         long = math.dist(a, b)
         if long > most * 1.5 or is_along(measure, tip, a, b):
             continue
         if long < most and math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), tip) < near:
             slash = max(slash, long / 2)
-        elif min(math.dist(a, tip), math.dist(b, tip)) < near:
-            opened = max(opened, long)
-    return ("slash", slash) if slash else ("open", opened) if opened else ("", 0)
+        elif min(ends := (math.dist(a, tip), math.dist(b, tip))) < near:
+            opened.append(a if ends[0] > ends[1] else b)
+    return ("slash", slash) if slash else ("open", _length_of_head(tip, opened)) if opened else ("", 0)
+
+
+def width_of_head(shapes, tips, near):
+    """How wide a filled arrow is, compared with how long, or a third if there isn't one."""
+    for shape in shapes:
+        for edge in shape.boundaries if isinstance(shape, Area) else ():
+            if not isinstance(edge, list) or len(edge) < 3:
+                continue
+            for tip in tips:
+                far = [point for point in edge if math.dist(point[:2], tip) > near]
+                if 0 < len(far) < len(edge) and (long := _length_of_head(tip, far)):
+                    return max(math.dist(a[:2], b[:2]) for a, b in itertools.combinations([*far, far[0]], 2)) / long
+    return 1 / 3
+
+
+def _length_of_head(tip, corners):
+    """How long an arrow is from its tip to the middle of the far corners, as its edges are longer than that."""
+    far = max(math.dist(tip, corner[:2]) for corner in corners)
+    corners = [corner for corner in corners if math.dist(tip, corner[:2]) > 0.99 * far]
+    return math.dist(tip, [sum(corner[axis] for corner in corners) / len(corners) for axis in (0, 1)])
 
 
 def is_along(measure, tip, a, b):

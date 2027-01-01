@@ -210,7 +210,8 @@ def _angle(self):
     fixed = struct.unpack_from("<f", label.rest, 38)[0] if len(label.rest) >= 42 else 0
     centre, end = (x, y), start + turn
     middle = towards(centre, start + turn / 2, reach)
-    words = self.text(self.words(math.degrees(abs(turn)), fixed, after="°"), middle)
+    said = self.words(math.degrees(abs(turn)), fixed, after="°")
+    words = self.text(said, middle)
     steps = 64
     arc = [towards(centre, start + turn * step / steps, radius) for step in range(steps + 1)]
     found = []
@@ -225,25 +226,27 @@ def _angle(self):
     found += self.head(arc[-1], end - way * (math.pi / 2 + lean))
     points = [centre, arc[0], arc[-1], middle]
     roles = ("corner", "start", "end", "") if turn >= 0 else ("corner", "end", "start", "")
-    shape = Dimension("angle", points, radius, self.fixed(fixed), self.pen, roles=roles)
+    shape = Dimension("angle", points, radius, said if fixed else "", self.pen, roles=roles)
     return shape, [*found, *filter(None, [words])]
 
 
 def _radius(self):
     label = self.label
     x, y, radius, angle, length = raw.numbers("5f", label.rest, 12)
+    (fixed,) = raw.numbers("f", label.rest, 8)
     whole = label.flags & DIAMETER == DIAMETER
     centre, edge = (x, y), towards((x, y), angle, radius)
     tip = towards(edge, angle, length)
-    side = 1 if math.cos(angle) >= 0 else -1
+    side = 1 if (math.cos(angle) >= 0) == (length >= 0) else -1
     tail = tip[0] + side * label.arrow_length, tip[1]
-    words = self.words(radius * 2 if whole else radius, before="Ø" if whole else "R")
+    words = self.words(radius * 2 if whole else radius, fixed, "Ø" if whole else "R")
     start = tail[0] + side * MARGIN * label.height, tail[1]
-    words = self.text(words, start, 3 if side > 0 else 5)
+    text = self.text(words, start, 3 if side > 0 else 5)
     found = [Line([edge, tip, tail], self.pen), *self.head(edge, angle if length >= 0 else angle + math.pi)]
     kind = "diameter" if whole else "radius"
-    shape = Dimension(kind, [centre, edge, tip], radius, pen=self.pen, roles=("centre", "edge", ""))
-    return shape, [*found, *filter(None, [words])]
+    said = words if fixed else ""
+    shape = Dimension(kind, [centre, edge, tip], radius, said, self.pen, roles=("centre", "edge", ""))
+    return shape, [*found, *filter(None, [text])]
 
 
 def _ordinate(self):
