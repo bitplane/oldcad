@@ -104,10 +104,10 @@ def _unit_for(original):
     """The drawing's own unit if the program has it, or else one like it."""
     unit = {"cm": "mm", "km": "m", "yd": "ft", "mi": "ft"}.get(original.unit, original.unit)
     unit = unit if unit in raw.UNITS.values() else "mm"
-    across = _across(original, unit)
-    if across < LEAST:
+    if _across(original, unit) < LEAST:
         return "mm"
-    return "m" if across > FURTHEST / 2 else unit
+    furthest = max(map(abs, around(original))) / UNITS[unit]
+    return "m" if furthest > FURTHEST / 2 else unit
 
 
 def _palette(original):

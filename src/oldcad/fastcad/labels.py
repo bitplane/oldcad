@@ -94,10 +94,10 @@ def dimension(entity, fonts, pen):
     if not all(abs(value) < raw.FURTHEST for value in values):
         raise FormatError("There's a number that makes no sense in a dimension")
     draw = {raw.LENGTH: _length, raw.ANGLE: _angle, raw.RADIUS: _radius, raw.ORDINATE: _ordinate}[entity.kind]
-    return draw(_Label(label, fonts, pen))
+    return draw(Drawer(label, fonts, pen))
 
 
-class _Label:
+class Drawer:
     def __init__(self, label, fonts, pen):
         self.label = label
         self.fonts = fonts
@@ -139,15 +139,15 @@ class _Label:
         return [(position[0] + x * cos - y * sin, position[1] + x * sin + y * cos) for x, y in corners]
 
 
-def _towards(point, angle, length):
+def towards(point, angle, length):
     return point[0] + length * math.cos(angle), point[1] + length * math.sin(angle)
 
 
-def _way(a, b):
+def way_to(a, b):
     return math.atan2(b[1] - a[1], b[0] - a[0])
 
 
-def _outside(points, corners):
+def outside(points, corners):
     """The parts of a line that aren't in the space for a text."""
     if not corners:
         return [points]
@@ -181,26 +181,26 @@ def _length(self):
     fixed = struct.unpack_from("<f", label.rest, 42)[0] if len(label.rest) >= 46 else 0
     first, line, second, line_end = points = [values[place : place + 2] for place in range(0, 8, 2)]
     value = math.dist(line, line_end)
-    way = _way(line, line_end)
+    way = way_to(line, line_end)
     found = []
     for start, end in ((first, line), (second, line_end)):
         if math.dist(start, end) > label.gap:
-            up = _way(start, end)
-            found += self.line(_towards(start, up, label.gap), _towards(end, up, label.past))
-    middle = _mid(line, line_end)
+            up = way_to(start, end)
+            found += self.line(towards(start, up, label.gap), towards(end, up, label.past))
+    middle = middle_of(line, line_end)
     turn = 0
     if label.flags & ALONG:
         turn = math.remainder(way, math.pi)
         turn = math.pi / 2 if math.isclose(turn, -math.pi / 2) else turn
     words = self.text(self.words(value, fixed), middle, angle=turn)
-    found += [Line(part, self.pen) for part in _outside([line, line_end], self.around(words, middle))]
+    found += [Line(part, self.pen) for part in outside([line, line_end], self.around(words, middle))]
     found += self.head(line, way) + self.head(line_end, way + math.pi)
     kind = "aligned" if label.flags & SLANTED else "linear"
     roles = "first", "line", "second", "line end"
     return Dimension(kind, points, text=self.fixed(fixed), pen=self.pen, roles=roles), [*found, *filter(None, [words])]
 
 
-def _mid(a, b):
+def middle_of(a, b):
     return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
 
 
@@ -209,13 +209,13 @@ def _angle(self):
     x, y, radius, start, turn, reach = raw.numbers("6f", label.rest, 6)
     fixed = struct.unpack_from("<f", label.rest, 38)[0] if len(label.rest) >= 42 else 0
     centre, end = (x, y), start + turn
-    middle = _towards(centre, start + turn / 2, reach)
+    middle = towards(centre, start + turn / 2, reach)
     words = self.text(self.words(math.degrees(abs(turn)), fixed, after="°"), middle)
     steps = 64
-    arc = [_towards(centre, start + turn * step / steps, radius) for step in range(steps + 1)]
+    arc = [towards(centre, start + turn * step / steps, radius) for step in range(steps + 1)]
     found = []
-    for part in _outside(arc, self.around(words, middle)):
-        ends = [start + math.remainder(_way(centre, point) - start - turn / 2, math.tau) + turn / 2
+    for part in outside(arc, self.around(words, middle)):
+        ends = [start + math.remainder(way_to(centre, point) - start - turn / 2, math.tau) + turn / 2
                 for point in (part[0], part[-1])]  # fmt: skip
         found.append(Arc(centre, radius, *ends, self.pen))
     way = math.copysign(1, turn)
@@ -233,8 +233,8 @@ def _radius(self):
     label = self.label
     x, y, radius, angle, length = raw.numbers("5f", label.rest, 12)
     whole = label.flags & DIAMETER == DIAMETER
-    centre, edge = (x, y), _towards((x, y), angle, radius)
-    tip = _towards(edge, angle, length)
+    centre, edge = (x, y), towards((x, y), angle, radius)
+    tip = towards(edge, angle, length)
     side = 1 if math.cos(angle) >= 0 else -1
     tail = tip[0] + side * label.arrow_length, tip[1]
     words = self.words(radius * 2 if whole else radius, before="Ø" if whole else "R")
@@ -255,14 +255,14 @@ def _ordinate(self):
     found, points = [], [(x, y)]
     turn = math.pi / 2 if label.flags >> QUARTERS & 1 else 0
     for value, away in [(0, reach), *zip(values[::2], values[1::2], strict=True)]:
-        end = _towards((x, y), across, value)
-        start = _towards(end, out, -away)
+        end = towards((x, y), across, value)
+        start = towards(end, out, -away)
         points.append(start)
         if away > label.gap:
-            found += self.line(_towards(start, out, label.gap), end)
+            found += self.line(towards(start, out, label.gap), end)
         # The text is on the far side of the line, and reads from the left or from below.
         place = 3 if label.flags >> QUARTERS & 3 < 2 else 5
-        words = self.text(self.words(abs(value)), _towards(end, out, MARGIN * label.height), place, turn)
+        words = self.text(self.words(abs(value)), towards(end, out, MARGIN * label.height), place, turn)
         found += [words] if words else []
     return Dimension("ordinate", points, pen=self.pen), found
 

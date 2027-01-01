@@ -40,3 +40,16 @@ Made in MiniDraft 1.10 (header `MiniDraft v1.10 Aug 1992 J. Taylor`). Each `NAME
 | smokehouse-24pin.prn | File > Hardcopy of the same, default settings (24 pin, 1:2, landscape): Epson graphics data as sent to the printer |
 
 CADja ASCII export is disabled in the unregistered version.
+
+## Files that oldcad wrote
+
+The program opened all of the files in `written/`, and the pictures are of its screen.
+
+| File | Contents |
+|---|---|
+| letters, words, sizes, looks, corners | put together record by record, to see all its letters, which of them are narrower, system text at sizes that the menus don't have, line and text looks, and polygons with up to 128 points |
+| made | one of each kind of shape |
+| upright | lines on a portrait sheet |
+| wagon, shelf, checkers | `macdraft-1/parade-wagon.mdft`, `tigercad/funnel-shelf/funnel-shelf.tgc` and `multicad-atari/CHECKERS.MDF` |
+
+The ones with `-saved` are what it saved after it opened them. Only the corner of its window, bytes 40 to 43, is different.

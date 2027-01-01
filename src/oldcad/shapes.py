@@ -34,6 +34,7 @@ class Pen:
     dashes: tuple = ()  # lengths of dashes and gaps
     on_paper: bool = False  # the width and dashes are in millimetres on the paper
     filled: bool = True  # or just the outline of a wide line
+    round: bool = False  # and has round ends, not square ones, if it has a width
     inside: bool = False  # all of its weight is inside a closed line, and not half of it
     colour: Colour = BY_LAYER
     name: str = ""  # of a style that isn't in the file
