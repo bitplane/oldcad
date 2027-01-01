@@ -57,6 +57,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | CAD-M, Commodore 64 | `.seq`, as all three of these are when they're copied from a disk | yes, in 3D | yes, with everything as polygons in 3 colours, 252 at most, and it opens in the program |
+| CAD GEM, Commodore 64 | `.seq` | yes, in 3D | yes, with everything as lines in one colour, and it opens in the program if its name on the disk starts with byte 1 |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 | 3D viewers and editors | `.glb`, `.gltf` | no | yes |

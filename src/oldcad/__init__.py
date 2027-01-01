@@ -7,6 +7,7 @@ from oldcad import (
     autosketch,
     autosketch2,
     caddraw,
+    cadgem,
     cadintosh,
     cadm,
     cadprofessional,
@@ -115,6 +116,7 @@ FORMATS = (
     pcdraftcad,
     supercad,
     easymodel,
+    cadgem,
     cadm,
     dxf,
 )

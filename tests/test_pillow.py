@@ -62,6 +62,7 @@ SAMPLES = {
     "autosketch": "autosketch",
     "autosketch2": "autosketch-acorn",
     "caddraw": "cad-draw",
+    "cadgem": "cad-gem-c64",
     "cadintosh": "cadintosh-classic",
     "cadm": "cad-m-c64",
     "cadprofessional": "cad-professional-atari",
