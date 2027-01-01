@@ -4,6 +4,7 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    arcon,
     autosketch,
     autosketch2,
     caddraw,
@@ -117,6 +118,7 @@ FORMATS = (
     supercad,
     mastercad,
     sunsetcad,
+    arcon,
     easymodel,
     dxf,
 )
