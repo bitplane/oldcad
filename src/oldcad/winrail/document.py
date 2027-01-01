@@ -624,10 +624,10 @@ class _Reader:
         new.sleepers = sleepers if shown else None
         if new.kind == FLEX:
             self.take(FLEX_SIZES)
-            count, size = self.unpack("2I")
-            if size != 8 * count:
+            count, size = self.unpack("IH")
+            if size != 8 * count & 0xFFFF or 8 * count > self.end - self.place:
                 raise FormatError(DAMAGED)
-            places = self.unpack(f"{2 * count}i") if size <= self.end - self.place else self.take(-1)
+            places = self.unpack(f"{2 * count}i")
             new.course = list(zip(places[::2], places[1::2], strict=True))
 
     def connector(self):

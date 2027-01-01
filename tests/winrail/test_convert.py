@@ -142,6 +142,17 @@ def test_tracks():
     assert all(arc.end - arc.start == near(math.radians(36)) for arc in arcs)
 
 
+def test_easement():
+    """Its curve gets tighter, from straight on to 285 mm, and the file has places all along it."""
+    [item] = read("EASEMENT.RAL").objects
+    course = item.source.course
+    last = item.source.connectors[1]
+    assert course[0] == (0, 0) and len(course) == 138
+    assert all(math.dist(*ends) < 2 for ends in pairwise(course))
+    assert math.dist(course[-1], last.at) < 1.5 and last.heading == near(math.radians(13.5))
+    assert len(item.shapes) == 5  # both sides, a line across each end and the label
+
+
 def test_joined_tracks():
     def signs(name):
         return [shape for shape in read(name).objects[1].shapes if not isinstance(shape, (Line, Text))]

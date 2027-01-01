@@ -27,6 +27,7 @@ GROUND = "ground"
 FLAT = 1e-6  # millimetres between heights that are the same
 NEAR = 1  # millimetre from a track to where its connector is
 PIECE = math.radians(5)  # of a curve that goes up
+APART = 12  # places along a flexible track, to have a smooth line
 MOST_PIECES = 720  # in a curve
 MOST_SLEEPERS = 20000  # under one track
 CIRCLE = 0, math.tau
@@ -208,7 +209,7 @@ class _Converter:
         pen = self.pen
         plain = [stroke for stroke in element.strokes if stroke.kind not in (raw.TRACK_LINE, raw.TRACK_ARC)]
         ways = [stroke for stroke in element.strokes if stroke.kind in (raw.TRACK_LINE, raw.TRACK_ARC)]
-        course = element.course if len(element.course) > 1 else []
+        course = _thinned(element) if len(element.course) > 1 else []
         drawn = self.strokes(plain, pen)
         wide = element.wide or tables.WIDE
         wides = [stroke.wide or wide for stroke in ways]
@@ -418,6 +419,14 @@ def _along(stroke):
     pieces = min(MOST_PIECES, max(1, math.ceil(abs(end - start) / PIECE)))
     angles = (start + (end - start) * piece / pieces for piece in range(pieces + 1))
     return [(x + stroke.radius * math.cos(angle), y + stroke.radius * math.sin(angle)) for angle in angles]
+
+
+def _thinned(element):
+    """Some of the places along a flexible track, as they're in whole millimetres and only one apart."""
+    course = element.course
+    if len(element.connectors) == 2:
+        course = [element.connectors[0].at, *course[APART // 2 : -APART // 2], element.connectors[1].at]
+    return [*course[:-1:APART], course[-1]]
 
 
 def _beside(places, side):

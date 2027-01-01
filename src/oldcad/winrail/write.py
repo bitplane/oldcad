@@ -4,6 +4,7 @@ Whatever came from one and hasn't changed keeps its records, so tracks stay trac
 areas, texts and dimensions that the program can have without one of its libraries.
 """
 
+import itertools
 import math
 import struct
 from dataclasses import replace
@@ -242,7 +243,7 @@ class _Writer:
             places = [point[:2] for point in points]
             if len(places) == 1:
                 places *= 2
-            for a, b in zip(places, places[1:], strict=False):
+            for a, b in itertools.pairwise(places):
                 if a != b or len(places) == 2:
                     self.strokes.append((raw.LINE, a, b, 0, 0, 0))
                 if len(self.strokes) >= MOST_STROKES:
@@ -253,7 +254,7 @@ class _Writer:
         """The lines themselves, or all their dashes, as the program doesn't have any."""
         if not any(pattern):
             return lines
-        length = sum(math.dist(a[:2], b[:2]) for points in lines for a, b in zip(points, points[1:], strict=False))
+        length = sum(math.dist(a[:2], b[:2]) for points in lines for a, b in itertools.pairwise(points))
         if length / sum(pattern) * len(pattern) > MOST_DASHES:
             self.new.note("A line with too many dashes doesn't have any")
             return lines

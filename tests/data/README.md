@@ -173,7 +173,8 @@ Each folder has its own README, with what is in every file:
   grids with and without holes, outlines, contours, and every grid, DXF and VRML file it writes.
 - `winrail`: a railway bridge over a farm lane and about 15 smaller layouts from the demo of WinRail 5.0 for Windows:
   joined and raised track, an easement, insulated joints, ground with heights, a shed with its parts library,
-  prices and stock, and one layout in seven picture and drawing formats.
+  prices and stock, and one layout in seven picture and drawing formats. `solids` has every shape that a part can have,
+  and `written` has files from oldcad that the program opened.
 - `metalman`: the reports and screen pictures of a chute for a seed cleaner and a small bent and punched part, from the
   MetalMan 2.0 evaluation for Windows, which can't save.
 - `visual-cadd`: the dial of a grain mill in six formats and 10 smaller drawings from Corel Visual CADD 2.04 for
