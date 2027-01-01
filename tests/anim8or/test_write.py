@@ -55,7 +55,7 @@ def test_something_that_moved_is_still_a_block():
     original.objects[0].children[0].name = "post"
     data, notes = anim8or.write(original)
     assert not notes
-    text, was = data.decode("latin-1"), (OWN / "mailbox.an8").read_text("latin-1", newline="")
+    text, was = data.decode("latin-1"), (OWN / "mailbox.an8").read_bytes().decode("latin-1")
     assert "origin { (1 20 0) }" in text
     assert 'name { "post" }' in text
     # Everything after that object is as it was, with the figure and the scene.
