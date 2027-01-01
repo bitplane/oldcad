@@ -19,13 +19,13 @@ from oldcad.landscape.document import Block, Document, plain, point_text, points
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Place, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
-MOST_POINTS = 200  # in an item of ours. The program has been seen to open that many
+MOST_POINTS = 200  # in an item of ours, which the program is known to open
 MOST_WORDS = 200
 WALL = "wall "  # and its number, for something that was a wall before it was simplified
 MARGIN = 0.05  # of the drawing's size, that's left free round it
 SMALLEST = 1  # feet, across a plot of ours
 THIN = 400  # times longer than a line of no width that a small plot is
-NOTE = 13 * DOT  # feet, that a note is high at the zoom that every plot is opened at
+NOTE = 13 * DOT  # feet, that a note is high when 100 by 80 feet fill the program's window
 CLOSE = 1e-6
 PLACES = "POSITION", "START", "STOP"
 SHAPES = "BOUNDSPOLYGON", "POLYGON", "POLYLINE"

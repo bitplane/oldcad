@@ -176,3 +176,14 @@ def test_forgotten_drawings_can_still_be_seen():
     assert after.settings[1].numbers("BOUNDS", 4) == [0, 0, 80, 60]
     picture, _ = raster.draw(landscape.read(after.to_bytes()), (160, 120))
     assert len(picture.convert("RGB").getcolors(100000)) > 5
+
+
+def test_the_program_kept_what_was_written():
+    """It opened a file of ours and saved it again."""
+    ours, theirs = (Document.parse((OURS / "written" / name).read_bytes()) for name in ("mixed.lnd", "mixed-saved.lnd"))
+    assert [item.kind for item in ours.items] == [item.kind for item in theirs.items]
+    for one, other in zip([*ours.settings, *ours.items], [*theirs.settings, *theirs.items], strict=True):
+        assert [name for name, _ in one.lines] == [name for name, _ in other.lines]
+        for name, _ in one.lines:
+            assert one.numbers(name) == near(other.numbers(name), abs=1e-3)
+        assert one.words("STRING") == other.words("STRING")

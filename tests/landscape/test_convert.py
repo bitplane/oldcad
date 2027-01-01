@@ -14,7 +14,7 @@ from oldcad.landscape.document import MOST_ITEMS, Document, plain
 from oldcad.shapes import Arc, Ellipse, Line, Lines, Outline, Text
 
 OURS = Path(__file__).parents[1] / "data" / "landscape-3d-btw"
-FILES = sorted(OURS.rglob("*.lnd"))
+FILES = sorted(path for path in OURS.rglob("*.lnd") if path.parent.name != "written")
 near = pytest.approx
 
 
