@@ -1,0 +1,1990 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  cube {
+    name { "cube01" }
+    base {
+      origin { (-94.179 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube02" }
+    base {
+      origin { (-84.615 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube03" }
+    base {
+      origin { (-75.052 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube04" }
+    base {
+      origin { (-65.489 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube05" }
+    base {
+      origin { (-55.925 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube06" }
+    base {
+      origin { (-46.362 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube07" }
+    base {
+      origin { (-36.798 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube08" }
+    base {
+      origin { (-27.235 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube09" }
+    base {
+      origin { (-17.672 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube10" }
+    base {
+      origin { (-8.1081 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube11" }
+    base {
+      origin { (1.4553 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube12" }
+    base {
+      origin { (11.019 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube13" }
+    base {
+      origin { (20.582 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube14" }
+    base {
+      origin { (30.146 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube15" }
+    base {
+      origin { (39.709 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube16" }
+    base {
+      origin { (49.272 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube17" }
+    base {
+      origin { (58.836 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube18" }
+    base {
+      origin { (68.399 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube19" }
+    base {
+      origin { (77.963 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube20" }
+    base {
+      origin { (87.526 63.202 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube21" }
+    base {
+      origin { (-94.179 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube22" }
+    base {
+      origin { (-84.615 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube23" }
+    base {
+      origin { (-75.052 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube24" }
+    base {
+      origin { (-65.489 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube25" }
+    base {
+      origin { (-55.925 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube26" }
+    base {
+      origin { (-46.362 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube27" }
+    base {
+      origin { (-36.798 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube28" }
+    base {
+      origin { (-27.235 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube29" }
+    base {
+      origin { (-17.672 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube30" }
+    base {
+      origin { (-8.1081 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube31" }
+    base {
+      origin { (1.4553 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube32" }
+    base {
+      origin { (11.019 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube33" }
+    base {
+      origin { (20.582 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube34" }
+    base {
+      origin { (30.146 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube35" }
+    base {
+      origin { (39.709 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube36" }
+    base {
+      origin { (49.272 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube37" }
+    base {
+      origin { (58.836 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube38" }
+    base {
+      origin { (68.399 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube39" }
+    base {
+      origin { (77.963 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube40" }
+    base {
+      origin { (87.526 51.143 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube41" }
+    base {
+      origin { (-94.179 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube42" }
+    base {
+      origin { (-84.615 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube43" }
+    base {
+      origin { (-75.052 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube44" }
+    base {
+      origin { (-65.489 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube45" }
+    base {
+      origin { (-55.925 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube46" }
+    base {
+      origin { (-46.362 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube47" }
+    base {
+      origin { (-36.798 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube48" }
+    base {
+      origin { (-27.235 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube49" }
+    base {
+      origin { (-17.672 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube50" }
+    base {
+      origin { (-8.1081 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube51" }
+    base {
+      origin { (1.4553 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube52" }
+    base {
+      origin { (11.019 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube53" }
+    base {
+      origin { (20.582 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube54" }
+    base {
+      origin { (30.146 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube55" }
+    base {
+      origin { (39.709 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube56" }
+    base {
+      origin { (49.272 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube57" }
+    base {
+      origin { (58.836 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube58" }
+    base {
+      origin { (68.399 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube59" }
+    base {
+      origin { (77.963 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube60" }
+    base {
+      origin { (87.526 39.085 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube61" }
+    base {
+      origin { (-94.179 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube62" }
+    base {
+      origin { (-84.615 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube63" }
+    base {
+      origin { (-75.052 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube64" }
+    base {
+      origin { (-65.489 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube65" }
+    base {
+      origin { (-55.925 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube66" }
+    base {
+      origin { (-46.362 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube67" }
+    base {
+      origin { (-36.798 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube68" }
+    base {
+      origin { (-27.235 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube69" }
+    base {
+      origin { (-17.672 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube70" }
+    base {
+      origin { (-8.1081 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube71" }
+    base {
+      origin { (1.4553 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube72" }
+    base {
+      origin { (11.019 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube73" }
+    base {
+      origin { (20.582 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube74" }
+    base {
+      origin { (30.146 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube75" }
+    base {
+      origin { (39.709 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube76" }
+    base {
+      origin { (49.272 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube77" }
+    base {
+      origin { (58.836 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube78" }
+    base {
+      origin { (68.399 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube79" }
+    base {
+      origin { (77.963 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube80" }
+    base {
+      origin { (87.526 27.027 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube81" }
+    base {
+      origin { (-94.179 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube82" }
+    base {
+      origin { (-84.615 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube83" }
+    base {
+      origin { (-75.052 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube84" }
+    base {
+      origin { (-65.489 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube85" }
+    base {
+      origin { (-55.925 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube86" }
+    base {
+      origin { (-46.362 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube87" }
+    base {
+      origin { (-36.798 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube88" }
+    base {
+      origin { (-27.235 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube89" }
+    base {
+      origin { (-17.672 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube90" }
+    base {
+      origin { (-8.1081 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube91" }
+    base {
+      origin { (1.4553 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube92" }
+    base {
+      origin { (11.019 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube93" }
+    base {
+      origin { (20.582 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube94" }
+    base {
+      origin { (30.146 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube95" }
+    base {
+      origin { (39.709 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube96" }
+    base {
+      origin { (49.272 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube97" }
+    base {
+      origin { (58.836 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube98" }
+    base {
+      origin { (68.399 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube99" }
+    base {
+      origin { (77.963 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube100" }
+    base {
+      origin { (87.526 14.969 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube101" }
+    base {
+      origin { (-94.179 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube102" }
+    base {
+      origin { (-84.615 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube103" }
+    base {
+      origin { (-75.052 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube104" }
+    base {
+      origin { (-65.489 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube105" }
+    base {
+      origin { (-55.925 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube106" }
+    base {
+      origin { (-46.362 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube107" }
+    base {
+      origin { (-36.798 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube108" }
+    base {
+      origin { (-27.235 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube109" }
+    base {
+      origin { (-17.672 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube110" }
+    base {
+      origin { (-8.1081 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube111" }
+    base {
+      origin { (1.4553 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube112" }
+    base {
+      origin { (11.019 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube113" }
+    base {
+      origin { (20.582 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube114" }
+    base {
+      origin { (30.146 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube115" }
+    base {
+      origin { (39.709 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube116" }
+    base {
+      origin { (49.272 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube117" }
+    base {
+      origin { (58.836 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube118" }
+    base {
+      origin { (68.399 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube119" }
+    base {
+      origin { (77.963 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube120" }
+    base {
+      origin { (87.526 2.9106 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube121" }
+    base {
+      origin { (-94.179 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube122" }
+    base {
+      origin { (-84.615 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube123" }
+    base {
+      origin { (-75.052 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube124" }
+    base {
+      origin { (-65.489 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube125" }
+    base {
+      origin { (-55.925 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube126" }
+    base {
+      origin { (-46.362 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube127" }
+    base {
+      origin { (-36.798 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube128" }
+    base {
+      origin { (-27.235 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube129" }
+    base {
+      origin { (-17.672 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube130" }
+    base {
+      origin { (-8.1081 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube131" }
+    base {
+      origin { (1.4553 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube132" }
+    base {
+      origin { (11.019 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube133" }
+    base {
+      origin { (20.582 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube134" }
+    base {
+      origin { (30.146 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube135" }
+    base {
+      origin { (39.709 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube136" }
+    base {
+      origin { (49.272 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube137" }
+    base {
+      origin { (58.836 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube138" }
+    base {
+      origin { (68.399 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube139" }
+    base {
+      origin { (77.963 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube140" }
+    base {
+      origin { (87.526 -9.1476 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube141" }
+    base {
+      origin { (-94.179 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube142" }
+    base {
+      origin { (-84.615 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube143" }
+    base {
+      origin { (-75.052 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube144" }
+    base {
+      origin { (-65.489 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube145" }
+    base {
+      origin { (-55.925 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube146" }
+    base {
+      origin { (-46.362 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube147" }
+    base {
+      origin { (-36.798 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube148" }
+    base {
+      origin { (-27.235 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube149" }
+    base {
+      origin { (-17.672 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube150" }
+    base {
+      origin { (-8.1081 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube151" }
+    base {
+      origin { (1.4553 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube152" }
+    base {
+      origin { (11.019 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube153" }
+    base {
+      origin { (20.582 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube154" }
+    base {
+      origin { (30.146 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube155" }
+    base {
+      origin { (39.709 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube156" }
+    base {
+      origin { (49.272 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube157" }
+    base {
+      origin { (58.836 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube158" }
+    base {
+      origin { (68.399 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube159" }
+    base {
+      origin { (77.963 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube160" }
+    base {
+      origin { (87.526 -21.206 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube161" }
+    base {
+      origin { (-94.179 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube162" }
+    base {
+      origin { (-84.615 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube163" }
+    base {
+      origin { (-75.052 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube164" }
+    base {
+      origin { (-65.489 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube165" }
+    base {
+      origin { (-55.925 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube166" }
+    base {
+      origin { (-46.362 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube167" }
+    base {
+      origin { (-36.798 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube168" }
+    base {
+      origin { (-27.235 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube169" }
+    base {
+      origin { (-17.672 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube170" }
+    base {
+      origin { (-8.1081 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube171" }
+    base {
+      origin { (1.4553 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube172" }
+    base {
+      origin { (11.019 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube173" }
+    base {
+      origin { (20.582 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube174" }
+    base {
+      origin { (30.146 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube175" }
+    base {
+      origin { (39.709 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube176" }
+    base {
+      origin { (49.272 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube177" }
+    base {
+      origin { (58.836 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube178" }
+    base {
+      origin { (68.399 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube179" }
+    base {
+      origin { (77.963 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube180" }
+    base {
+      origin { (87.526 -33.264 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube181" }
+    base {
+      origin { (-94.179 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube182" }
+    base {
+      origin { (-84.615 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube183" }
+    base {
+      origin { (-75.052 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube184" }
+    base {
+      origin { (-65.489 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube185" }
+    base {
+      origin { (-55.925 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube186" }
+    base {
+      origin { (-46.362 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube187" }
+    base {
+      origin { (-36.798 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube188" }
+    base {
+      origin { (-27.235 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube189" }
+    base {
+      origin { (-17.672 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube190" }
+    base {
+      origin { (-8.1081 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube191" }
+    base {
+      origin { (1.4553 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube192" }
+    base {
+      origin { (11.019 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube193" }
+    base {
+      origin { (20.582 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube194" }
+    base {
+      origin { (30.146 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube195" }
+    base {
+      origin { (39.709 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube196" }
+    base {
+      origin { (49.272 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube197" }
+    base {
+      origin { (58.836 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube198" }
+    base {
+      origin { (68.399 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube199" }
+    base {
+      origin { (77.963 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube200" }
+    base {
+      origin { (87.526 -45.322 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube201" }
+    base {
+      origin { (-94.179 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube202" }
+    base {
+      origin { (-84.615 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube203" }
+    base {
+      origin { (-75.052 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube204" }
+    base {
+      origin { (-65.489 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube205" }
+    base {
+      origin { (-55.925 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube206" }
+    base {
+      origin { (-46.362 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube207" }
+    base {
+      origin { (-36.798 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube208" }
+    base {
+      origin { (-27.235 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube209" }
+    base {
+      origin { (-17.672 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube210" }
+    base {
+      origin { (-8.1081 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube211" }
+    base {
+      origin { (1.4553 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube212" }
+    base {
+      origin { (11.019 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube213" }
+    base {
+      origin { (20.582 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube214" }
+    base {
+      origin { (30.146 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube215" }
+    base {
+      origin { (39.709 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube216" }
+    base {
+      origin { (49.272 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube217" }
+    base {
+      origin { (58.836 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube218" }
+    base {
+      origin { (68.399 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube219" }
+    base {
+      origin { (77.963 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+  cube {
+    name { "cube220" }
+    base {
+      origin { (87.526 -57.38 0) }
+    }
+    material { " -- default --" }
+    scale { 8.316 8.316 8.316 }
+    divisions { 1 1 1 }
+  }
+}

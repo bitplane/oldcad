@@ -34,7 +34,7 @@ def convert(document):
 class _Converter:
     def __init__(self, document):
         self.document = document
-        self.new = Drawing(PROGRAM, [], document.unit, PAPER, problem=document.problem, source=document)
+        self.new = Drawing(PROGRAM, [], document.unit, PAPER, up="y", problem=document.problem, source=document)
         self.number = 0
 
     def run(self):

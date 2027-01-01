@@ -1,0 +1,12 @@
+@3(BAKPAIR
+
+ 0 face
+  
+
+ 2 aretes
+ab  bc  
+
+ 3 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 1 , 1 , 0 )
+
