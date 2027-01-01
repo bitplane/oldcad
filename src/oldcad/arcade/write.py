@@ -22,7 +22,7 @@ from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.supercad.paper import Paper
 
 MOST_LETTERS = 100  # in a text
-MOST_CORNERS = 128  # in a polygon
+MOST_CORNERS = 50  # in a polygon with the first one again at its end. The program crashes with 51
 WIDTHS = 1, 3, 5, 7, 9  # dots
 THIN = 2  # dots. A line that's any wider than this in the drawing is an area
 FURTHEST = 30000  # units from the corner of the sheet, as anything over 32767 doesn't go in a file
