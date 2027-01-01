@@ -22,6 +22,7 @@ from oldcad import (
     dxf,
     easycad,
     easymodel,
+    epanet,
     fastcad,
     felixcad,
     firstcadd,
@@ -54,6 +55,7 @@ from oldcad import (
     sunsetcad,
     supercad,
     svg,
+    tcady,
     technobox,
     thinking2d,
     tigercad,
@@ -126,6 +128,8 @@ FORMATS = (
     zpcad,
     easymodel,
     cobra,
+    epanet,
+    tcady,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

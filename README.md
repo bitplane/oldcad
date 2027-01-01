@@ -31,6 +31,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CAD project 1.3, Atari ST | `.cad` | yes | yes, in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
+| T-CAD-Y, Atari ST | `.tex`, `.pex`, `.pol`, `.mat` | yes, as the shapes of what's black, since its drawings are pictures without lines, texts or a scale. TeX's `.tex` is something else | `.tex`, in black and white, `.pex` as its version "part", and changes to a `.pol` |
 | ARCADE 1.2, Atari ST | `.zng`, `.bid`, `.smd` | yes, with the layers of a `.zng` from the files beside it or the folder that it names. What's drawn in XOR mode is only see-through | `.bid`, as all the shapes are in those, and changes to a `.smd` |
 | ZPCAD 1.00, Atari ST | `.zng` | yes, with what's in its details, as its plots have | yes, with filled areas as hatching |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
@@ -60,6 +61,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
 | Master CAD 1.00, Atari ST | `.obj`, `.prf` | yes, but not Wavefront's `.obj`. Its texts and dimensions are only lines | `.obj`, with texts and curves as lines, and changes to a `.prf` |
 | 3D Studio by Cobra Soft, Amstrad CPC | `.obj`, `.ani` | yes, but not Wavefront's `.obj`. An animation shows its first picture, and the others are hidden | `.obj`, with curves and texts as lines, and no more than 99 points and 99 edges |
+| EPANET 2.00.12, Windows, for water pipes | `.net`, `.inp`, `.map` | yes, with what's written about each pipe, pump and tank, but not the picture behind a map | `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges |
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
