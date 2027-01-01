@@ -87,6 +87,7 @@ SAMPLES = {
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",
     "keycad": "keycad",
+    "landscape": "landscape-3d-btw",
     "magnificad": "magnificad",
     "malzkassner": "malz-kassner-cad-45",
     "mastercad": "master-cad",
