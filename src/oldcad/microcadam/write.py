@@ -85,6 +85,7 @@ LIMITS = Limits(
     slants=True,
     keeps=_keeps,
     holes=True,
+    areas_on_top=True,
     even=True,
     furthest=FURTHEST,
 )

@@ -47,6 +47,7 @@ LIMITS = Limits(
     layers=1,
     layer_name=0,
     hides_layers=False,
+    areas_on_top=True,
     text=MOST_LETTERS,
     letters="latin-1",
     aligns=("left",),

@@ -76,13 +76,20 @@ class _Writer:
         self.names = {}  # of the parts, by the symbol's number
         self.scale = 1
         self.palette = LIMITS.palette
+        self.paper = tables.PAPER
         if sum(original.paper) > 382:
             # White lines come out black on paper, so black ones have to be white here.
             black = tables.COLOURS[0]
+            self.paper = None
             self.palette = (black, *(black if n == tables.WHITE else c for n, c in enumerate(self.palette) if n))
 
     def limits(self):
-        return replace(LIMITS, palette=self.palette, unit=self.original.unit and ("in" if self.feet else self.unit))
+        return replace(
+            LIMITS,
+            palette=self.palette,
+            paper=self.paper,
+            unit=self.original.unit and ("in" if self.feet else self.unit),
+        )
 
     @property
     def unit(self):

@@ -33,7 +33,7 @@ from oldcad.shapes import (
     Reference,
     Text,
 )
-from oldcad.simplify import DOT, Limits, simplify
+from oldcad.simplify import DOT, FAINT, Limits, simplify
 from oldcad.solids import Mesh
 
 VERSIONS = {"r12": "AC1009", "2007": "AC1021"}
@@ -217,6 +217,7 @@ class _Writer:
         self.version = version
         self.page = "cp1252" if self.old else "utf-8"
         self.paper = original.paper
+        self.used = None  # the colours of everything, once they're needed
         # How many of the new units there are in one of the old, for what hasn't been scaled already.
         unit_size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS.get(new.unit, 1) if new.unit else 1
         self.millimetre = millimetre(original) * unit_size
@@ -308,6 +309,14 @@ class _Writer:
                 found.append((420, rgb[0] << 16 | rgb[1] << 8 | rgb[2]))
         return found
 
+    def uses(self, rgb):
+        """Whether anything in the drawing has a colour."""
+        if self.used is None:
+            things = [(item.layer, shape) for item in self.new.everything() for shape in item.shapes]
+            looks = [(layer, getattr(shape, look, None)) for layer, shape in things for look in ("pen", "fill")]
+            self.used = {self.new.rgb(look.colour, layer) for layer, look in looks if look}
+        return rgb in self.used
+
     def nearest(self, rgb, number=None):
         """The number of a colour, where 7 is black on white and white on black."""
         colours = tables.COLOURS
@@ -319,6 +328,9 @@ class _Writer:
         black, white = _apart(self.paper, (0, 0, 0)), _apart(self.paper, (255, 255, 255))
         if rgb in ((0, 0, 0), (255, 255, 255)):
             if (rgb == (0, 0, 0)) == (black > white):
+                return tables.WHITE
+            # On a paper between the two, both can show. The program's own is black or white, and only 7 shows on either.
+            if min(black, white) > FAINT and not self.uses((255 - rgb[0],) * 3):
                 return tables.WHITE
             return 250 if rgb == (0, 0, 0) else 255
         return min((n for n in range(1, 256) if n != tables.WHITE), key=lambda n: _apart(colours[n], rgb))

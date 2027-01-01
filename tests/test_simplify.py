@@ -20,6 +20,7 @@ from oldcad.shapes import (
     Ellipse,
     Fill,
     Line,
+    Marker,
     Pen,
     Place,
     Reference,
@@ -232,6 +233,42 @@ def test_a_line_that_shows_does_not_become_the_paper():
     colours = [Colour(rgb=rgb) for rgb in ((255, 128, 64), (250, 250, 250), (255, 255, 255))]
     lines, _, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
     assert [line.pen.colour.number for line in lines] == [1, 0, 0]
+
+
+def test_a_line_that_shows_does_not_become_nearly_the_paper():
+    limits = Limits("Old", "mm", (Line,), palette=((20, 20, 20), (200, 200, 200)), paper=(0, 0, 0))
+    (line,), _, new = cut(limits, Line([(0, 0), (1, 1)], Pen(colour=Colour(rgb=(0, 0, 0)))), paper=(102, 102, 153))
+    assert new.rgb(line.pen.colour) == (200, 200, 200)
+
+
+def test_symbols_go_if_there_can_not_be_copies_of_them():
+    symbol = Object(2, "symbol", children=[Object(3, "line", shapes=[Line([(0, 0), (1, 1)], Pen())])])
+    drawn = Drawing("New", [Object(1, "copy", shapes=[Reference("s", Place(), 2)])], "mm", symbols=[symbol])
+    assert not simplify(drawn, Limits("Old", "mm", (Line,))).symbols
+    assert simplify(drawn, Limits("Old", "mm", (Line, Reference))).symbols
+
+
+@pytest.mark.parametrize("shapes", [(Line, Marker), (Line, Marker, Reference)])
+def test_a_dimension_that_came_apart_has_no_points(shapes):
+    picture = [Line([(0, 0), (5, 0)], Pen()), Marker("point", [(0, 0)])]
+    symbol = Object(2, "symbol", children=[Object(3 + n, "part", shapes=[part]) for n, part in enumerate(picture)])
+    size = Object(1, "dimension", shapes=[Dimension("linear", [(0, 0), (5, 0)])], drawn=[Reference("*D", Place(), 2)])
+    point = Object(9, "point", shapes=[Marker("point", [(7, 7)])])
+    new = simplify(Drawing("New", [size, point], "mm", symbols=[symbol]), Limits("Old", "mm", shapes))
+    markers = [found.shape for found in new.walk() if isinstance(found.shape, Marker)]
+    assert [marker.points for marker in markers] == [[(7, 7)]]
+
+
+def test_a_background_goes_if_it_would_hide_what_is_on_it():
+    limits = Limits("Old", "mm", (Line, Area), fills=(Fill(),), areas_on_top=True)
+    white = Area([[(0, 0), (9, 0), (9, 9), (0, 9)]], Fill(Colour(rgb=(255, 255, 255))))
+    line = Line([(1, 1), (8, 8)], Pen())
+    assert [type(shape) for shape in cut(limits, white, line)[0]] == [Line]
+    # Here there's something that it's meant to hide.
+    assert [type(shape) for shape in cut(limits, line, white)[0]] == [Line, Area]
+    # Its outline stays.
+    framed = replace(white, pen=Pen())
+    assert [type(shape) for shape in cut(limits, framed, line)[0]] == [Line, Line]
 
 
 def test_the_scale_of_all_the_layers_is_the_scale_of_the_sheet():

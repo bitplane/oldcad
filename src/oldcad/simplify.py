@@ -17,6 +17,7 @@ from oldcad.solids import SOLIDS, Mesh, mesh
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
 FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `_apart`
 PAGE = 270  # millimetres on paper that a drawing without a scale is taken to be across
+MOST_BACKGROUNDS = 1000  # areas to look behind, so that a big drawing doesn't take for ever
 FINENESS = 5000  # how many times smaller than the drawing the errors of a curve have to be
 
 
@@ -70,6 +71,7 @@ class Limits:
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
+    areas_on_top: bool = False  # an area hides the lines and texts that come after it too
 
 
 def simplify(original, limits, tolerance=None, same=(), facing=None):
@@ -126,6 +128,7 @@ class _Simplifier:
         self.known = {item.id: item for item in original.everything()}
         self.symbols = {item.id for item in original.symbols}
         self.deep = 0
+        self.measured = False  # it's in a dimension that came apart
         self.old = original
         self.limits = limits
         self.new = replace(
@@ -138,6 +141,7 @@ class _Simplifier:
         self.turn = way_to_face(original, self.seen) if self.depth and not self.heights else None
         self.size = self.unit_size()
         self.tolerance = tolerance
+        self.blank = self.backgrounds() if limits.areas_on_top else set()
         self.next = max(self.known, default=0) + 1
         self.nearest = {}  # the numbers of the colours in the palette, by what they stand for
         self.numbers = {}  # of the new layers, by the old one's number and a colour
@@ -151,11 +155,18 @@ class _Simplifier:
         # A drawing that doesn't say what scale it's at is taken to fit on a page.
         self.paper = 1 if known else max(1, self.across * drawing.UNITS.get(self.new.unit, 1) / PAGE)
         self.layers()
-        for symbol in self.old.symbols:
+        # Without copies there's nothing to have symbols for, and what's in them mustn't be drawn by itself.
+        symbols = (
+            self.old.symbols if self.limits.keeps or kinds.Reference in self.limits.shapes else self.same_symbols()
+        )
+        measured = self.of_dimensions()
+        for symbol in symbols:
             if symbol.id in self.same:
                 self.new.symbols.append(symbol)
                 continue
+            self.measured = symbol.id in measured
             found = self.inside(symbol, kinds.Place(), None, in_symbol=True)
+            self.measured = False
             if len(found) == 1 and found[0].id == symbol.id and found[0].children:
                 found = found[0].children  # as the symbol isn't a group in itself too
             self.new.symbols.append(drawing.Object(symbol.id, symbol.kind, name=symbol.name, children=found))
@@ -175,6 +186,33 @@ class _Simplifier:
             self.new.palette = self.limits.palette
         self.new.paper = self.limits.paper or self.old.paper
         return self.new
+
+    def backgrounds(self):
+        """The areas that can't be seen, as they're the colour of the paper and there's nothing behind them."""
+        blank, needed, boxes = set(), set(), []
+        for found in self.seen:
+            shape, box = found.shape, _box(_placed_corners(found))
+            if isinstance(shape, kinds.Area) and len(blank) + len(needed) < MOST_BACKGROUNDS:
+                fill = shape.fill
+                rgb = self.old.rgb(fill.colour, found.layer, found.colour)
+                plain = not (fill.lines or fill.marks or fill.dots or fill.back or fill.pattern)
+                behind = any(view == found.view and _overlap(box, other) for view, other in boxes if other)
+                empty = plain and rgb == self.old.paper and not behind
+                (blank if empty else needed).add(id(shape))
+            boxes.append((found.view, box))
+        return blank - needed
+
+    def of_dimensions(self):
+        """The symbols that are only the pictures of dimensions, which the format doesn't have."""
+        pictures, others = set(), set()
+        for item in self.known.values():
+            apart = any(isinstance(shape, kinds.Dimension) and not self.has(shape) for shape in item.shapes)
+            targets = {shape.target for shape in item.picture if isinstance(shape, kinds.Reference)}
+            (pictures if apart else others).update(targets)
+        return pictures - others
+
+    def same_symbols(self):
+        return [symbol for symbol in self.old.symbols if symbol.id in self.same]
 
     def note(self, text, error=0):
         self.new.note(text, error)
@@ -289,7 +327,11 @@ class _Simplifier:
         if paper and paper != self.old.paper and (rgb == self.old.paper or self.limits.palette[number] == paper):
             # What didn't show still doesn't, and what did isn't lost.
             self.note("Something has another colour, because the paper does")
-            return kinds.Colour(self.limits.palette.index(paper), paper) if rgb == self.old.paper else self.clearest()
+            if rgb != self.old.paper:
+                return self.clearest()
+            # Not every palette has the paper's own colour.
+            number = min(range(len(self.limits.palette)), key=lambda place: _apart(self.limits.palette[place], paper))
+            return kinds.Colour(number, self.limits.palette[number])
         if self.limits.palette[number] != rgb:
             self.note("A colour became the nearest one there is")
         return kinds.Colour(number, self.limits.palette[number])
@@ -298,7 +340,8 @@ class _Simplifier:
         """The nearest colour that there is, unless that hides a line that could be seen."""
         near, rgb = self.colour(colour), self.old.rgb(colour)
         paper = self.limits.paper or self.old.paper
-        if self.limits.palette and near.rgb == paper and rgb and _apart(rgb, self.old.paper) > FAINT:
+        hidden = self.limits.palette and near.rgb and _apart(near.rgb, paper) <= FAINT
+        if hidden and rgb and _apart(rgb, self.old.paper) > FAINT:
             return self.clearest()
         return near
 
@@ -371,7 +414,16 @@ class _Simplifier:
             place = item.place.inside(place)
         real = self.real_size(layer, scale, view)
         found, together = [], []
-        for shape in self.best(item):
+        picture = self.best(item)
+        # A dimension that came apart doesn't need the points that it was measured from.
+        measured, self.measured = self.measured, self.measured or _came_apart(item, picture)
+        for shape in picture:
+            if self.measured and isinstance(shape, kinds.Marker):
+                continue
+            if id(shape) in self.blank:
+                if shape.pen is None:
+                    continue
+                shape = kinds.Lines([_ring(edge, self.tolerance, shape.open) for edge in shape.boundaries], shape.pen)
             number = layer if shape.layer is None else shape.layer
             if not self.limits.hides_layers and number in self.old.layers and not self.old.layers[number].visible:
                 self.note("Something hidden was left out")
@@ -388,6 +440,7 @@ class _Simplifier:
                     continue
                 known = not found and len(item.picture) == 1
                 found.append(drawing.Object(item.id if known else self.number(), item.kind, on, shapes=[part]))
+        self.measured = measured
         if together:
             on = together[0].layer
             together = [replace(part, layer=None if part.layer == on else part.layer) for part in together]
@@ -992,6 +1045,29 @@ def _colour_of(shape):
         return shape.colour
     look = getattr(shape, "fill", None) or getattr(shape, "pen", None)
     return look.colour if look else None
+
+
+def _box(points):
+    """The left, bottom, right and top of some points, or None if there aren't any."""
+    if not points:
+        return None
+    xs, ys = [point[0] for point in points], [point[1] for point in points]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _overlap(one, other):
+    """Whether two boxes have any of the paper in common, and not only an edge."""
+    return bool(one) and one[0] < other[2] and other[0] < one[2] and one[1] < other[3] and other[1] < one[3]
+
+
+def _ring(edge, tolerance, is_open):
+    points = list(curves.flatten(edge, tolerance))
+    return points if is_open or points[0] == points[-1] else [*points, points[0]]
+
+
+def _came_apart(item, picture):
+    """Whether these shapes are in place of a dimension."""
+    return picture is not item.shapes and any(isinstance(shape, kinds.Dimension) for shape in item.shapes)
 
 
 def _apart(one, other):
