@@ -133,6 +133,9 @@ def test_symbols_stay_a_file_of_them():
     group, line = library.symbols[1].records
     assert (group.kind, group.box) == (raw.GROUP, line.box)
     assert line.box == (0, 0, 200, 200) and line.values[raw.LOOK :] == (0, 200, 200, 0)
+    # The little picture is in the middle of its frame, as in the program's own files.
+    assert library.symbols[1].scale == near(20 / 200) and library.symbols[1].corner == (44, 3)
+    assert wedge.source.corner == (39, 3)
     again = arcade.read(after.to_bytes())
     assert [symbol.name for symbol in again.symbols] == ["WEDGE", "NEW"] and again.problem == ""
 

@@ -183,6 +183,17 @@ def test_drawings_have_their_layers_in_other_files(tmp_path):
     assert arcade.write(alone)[0] == (MINE / "fine/LAY2.ZNG").read_bytes()
 
 
+def test_layers_can_be_in_a_folder_beside_the_drawings(tmp_path):
+    """The program comes with its drawings like that, and each says which folder it was. These say C:\\ARCADE\\T."""
+    for name in ("zeich", "t"):
+        (tmp_path / name).mkdir()
+    shutil.copy(MINE / "fine/LAY2.ZNG", tmp_path / "zeich")
+    shutil.copy(MINE / "fine/L1.BID", tmp_path / "t")
+    shutil.copy(MINE / "fine/L2.BID", tmp_path / "t")
+    drawing = oldcad.read(tmp_path / "zeich/LAY2.ZNG")
+    assert len(drawing.objects) == 2 and drawing.notes == []
+
+
 def test_a_layer_has_to_be_as_long_as_the_drawing_says(tmp_path):
     """The program only says that there was an error, and opens nothing."""
     for name in ("LAY2.ZNG", "L1.BID"):

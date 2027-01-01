@@ -31,15 +31,26 @@ def read(data, tolerant=False, folder=None):
     """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file.
 
     A drawing only has the names of its layers. Those are in other files, which are looked for if there's a folder
-    that it came from.
+    that it came from: in there, or in a folder beside it with the name that the drawing says.
     """
     document = Document.parse(data, tolerant)
     if folder and document.kind == DRAWING:
         for number, link in enumerate(document.links[:LAYERS], 1):
-            found = _layer(Path(folder), link.title, tolerant) if link.title else None
+            places = [Path(folder), *_beside(Path(folder), link.place)] if link.title else []
+            found = next(filter(None, (_layer(place, link.title, tolerant) for place in places)), None)
             if found:
                 document.layers[number] = found
     return convert(document)
+
+
+def _beside(folder, name):
+    """The folders beside one that have a name, whatever capitals it has."""
+    try:
+        return [
+            path for path in sorted(folder.resolve().parent.iterdir()) if path.name.upper() == name and path.is_dir()
+        ]
+    except OSError:
+        return []
 
 
 def _layer(folder, name, tolerant):

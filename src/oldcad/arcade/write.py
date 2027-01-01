@@ -33,6 +33,7 @@ MOST_WORDS = 0x7FFF  # in a group
 LARGEST = 15000  # units, for a radius
 ROW, COLUMN = 40, 120  # dots from one symbol to the next
 CELL = 108, 35  # dots, which is how big the frames of symbols are
+ROOM = 26  # dots, from the top of a frame to its name
 PICTURE = 102, 20  # dots for what's in one
 CORNER = 10, 26  # dots, of the first one on a page
 ACROSS, DOWN = 5, 8  # how many there are on one
@@ -165,16 +166,19 @@ class _Writer:
             inside = [_moved(record, -left, -top) for record in inside]
             records = _group(inside, self.new)
             size = min(PICTURE[0] / max(1, right - left), PICTURE[1] / max(1, low - top))
+            corner = tuple(
+                _whole((room - across * size) / 2) for room, across in ((CELL[0], right - left), (ROOM, low - top))
+            )
             name = bytes(encode(item.name))[: raw.NAME].ljust(raw.NAME, b"\0")
             if was:
                 name = was.name if was.title == name.partition(b"\0")[0] else name
-                made.append(replace(was, name=name, records=records, scale=_single(size)))
+                made.append(replace(was, name=name, records=records, scale=_single(size), corner=corner))
                 continue
             highest += 1
             page, row, column = next(places)
             x, y = CORNER[0] + column * COLUMN, CORNER[1] + row * ROW
             cell = x, y, x + CELL[0], y + CELL[1]
-            made.append(Symbol(highest, name, records, page, cell, _single(size)))
+            made.append(Symbol(highest, name, records, page, cell, _single(size), corner))
         found = replace(old, symbols=made, highest=highest, length=None, rest=b"")
         return Document(raw.LIBRARY, library=found).to_bytes()
 

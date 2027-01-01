@@ -18,7 +18,7 @@ LAYER_HEAD = struct.Struct(">IH8s2H6s")
 LAYER_SIGN = b"ACB 2.0\0"
 LIBRARY_HEAD = struct.Struct(">IH8s2H8sH12s")
 LIBRARY_SIGN = b"ACS 2.0\0"
-SYMBOL_HEAD = struct.Struct(">H4h2Hf16s6s")
+SYMBOL_HEAD = struct.Struct(">H4h2Hf16s2hH")
 LAYER_SUM, LIBRARY_SUM = 2202, 21  # what the two words after the sign come to. They're never the same two
 LINK = struct.Struct(">60s20s")  # a folder and the name of a file
 SETTINGS = struct.Struct(">6H4H2sH2HH8s2s9I4s")
@@ -106,7 +106,8 @@ class Symbol:
     page: int = 0
     cell: tuple = (0, 0, 0, 0)  # its left, top, right and bottom on the page, in dots of the screen
     scale: float = 0.01  # dots of its little picture in a unit
-    middle: tuple = (3, 0)  # nobody knows what these are
+    corner: tuple = (0, 3)  # where the picture starts in the frame, in dots
+    spare: int = 0
 
     @property
     def title(self):
@@ -115,8 +116,10 @@ class Symbol:
     def to_bytes(self):
         body = b"".join(record.to_bytes() for record in self.records)
         words = (SYMBOL_HEAD.size + len(body)) // 2
-        after = struct.pack(">3H", len(body) // 2 + 3, *self.middle)
-        return SYMBOL_HEAD.pack(words, *self.cell, self.page, self.number, self.scale, self.name, after) + body
+        return (
+            SYMBOL_HEAD.pack(words, *self.cell, self.page, self.number, self.scale, self.name, *self.corner, self.spare)
+            + body
+        )
 
 
 @dataclass
@@ -166,6 +169,11 @@ class Link:
     @property
     def title(self):
         return self.name.partition(b"\0")[0].decode("cp437")
+
+    @property
+    def place(self):
+        """The name of the folder itself, without the ones that it's in."""
+        return self.folder.partition(b"\0")[0].decode("cp437").upper().rstrip("\\").rpartition("\\")[2]
 
 
 @dataclass
@@ -264,13 +272,12 @@ def _records(data, problems):
 def _symbol(data, problems):
     """The symbol at the start of some bytes and how many it has, or None if there isn't one."""
     if len(data) >= SYMBOL_HEAD.size:
-        words, *cell, page, number, scale, name, after = SYMBOL_HEAD.unpack_from(data)
+        words, *cell, page, number, scale, name, across, down, spare = SYMBOL_HEAD.unpack_from(data)
         size = 2 * words
         if SYMBOL_HEAD.size <= size <= len(data):
             records, rest = _records(data[SYMBOL_HEAD.size : size], problems)
-            inside, *middle = struct.unpack(">3H", after)
-            if not rest and inside == words - SYMBOL_HEAD.size // 2 + 3:
-                return Symbol(number, name, records, page, tuple(cell), scale, tuple(middle)), size
+            if not rest:
+                return Symbol(number, name, records, page, tuple(cell), scale, (across, down), spare), size
     problems.append("A symbol can't be read")
     return None, 0
 

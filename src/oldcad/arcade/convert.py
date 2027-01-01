@@ -24,7 +24,7 @@ KINDS = {
 DEEPEST = 50  # groups inside groups
 TOP = 20  # dots from the top of the screen to the first row of symbols
 PAGE = 400  # dots from one page of symbols to the next
-ABOVE = 4  # dots from the top of a symbol's frame to its picture
+ABOVE = 1  # dots that a little picture is lower than its file says
 
 
 def convert(document):
@@ -101,10 +101,9 @@ class Converter:
             size = symbol.scale * DOT
             if not symbol.records or not 1e-6 < size < 1e6:
                 continue
-            left, top, right, _ = symbol.cell
-            first, _, last, _ = symbol.records[0].box
-            x = (left + right) / 2 * DOT - (first + last) / 2 * size
-            y = (top - TOP + ABOVE + PAGE * symbol.page) * DOT
+            left, top, *_ = symbol.cell
+            x = (left + symbol.corner[0]) * DOT
+            y = (top + symbol.corner[1] - TOP + ABOVE + PAGE * symbol.page) * DOT
             place = Place.at(self.at((x, y)), (size, size))
             shapes = [Reference(name, place, made.id)]
             self.new.objects.append(drawing.Object(next(self.numbers), "symbol", 1, shapes=shapes))
