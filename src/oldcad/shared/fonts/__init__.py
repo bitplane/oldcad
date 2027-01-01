@@ -35,6 +35,7 @@ PLACES = {
             "5x7",
             "8x14",
         ),
+        "oldcad.formats.megacad.letters": ("tfont1.vft",),
         "oldcad.formats.multicad.letters": (
             "MultiCAD Line",
             "MultiCAD CADja",

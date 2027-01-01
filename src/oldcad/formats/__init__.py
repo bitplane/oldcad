@@ -20,6 +20,7 @@ FORMATS = {
         Format("autosketch", "AutoSketch 5", "AutoSketch 5 drawing or template", (".skf", ".skt")),
         Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",)),
         Format("tigercad", "TigerCad", "TigerCad drawing", (".tgc",)),
+        Format("megacad", "MegaCAD 1.5", "MegaCAD drawing or symbol", (".prt", ".mac")),
         Format("technobox", "Technobox CAD4", "Technobox CAD4 drawing", (".tcd", ".tcb")),
         Format("turbocad", "TurboCAD 4", "TurboCAD 4 drawing or template", (".tcw", ".tct")),
         Format("risccad", "RiscCAD", "RiscCAD drawing", (",020",)),
