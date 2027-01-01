@@ -108,7 +108,7 @@ def test_text():
     assert (text.text, text.font, text.align) == ("PLATE", "Liberation Sans", "left")
     assert text.height == near(0.28 * face.capital) and math.degrees(text.angle) == near(12)
     fine = {name: only(f"fine/T{name}", "text").shapes for name in ("BOLD", "ITALIC", "UNDER", "STRIKE", "RIGHT")}
-    assert fine["BOLD"][0].font.endswith(" Bold") and fine["ITALIC"][0].slant == tables.SLANT
+    assert fine["BOLD"][0].bold and not fine["ITALIC"][0].bold and fine["ITALIC"][0].slant == tables.SLANT
     assert fine["UNDER"][0].underlined and [type(shape) for shape in fine["STRIKE"]] == [Text, Line]
     assert fine["RIGHT"][0].align == "right" and only("fine/TCENTRE").shapes[0].align == "centre"
     assert only("fine/TMONO").shapes[0].proportional is False

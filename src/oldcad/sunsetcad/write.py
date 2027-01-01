@@ -10,7 +10,6 @@ from dataclasses import dataclass, field, replace
 from itertools import pairwise
 
 from oldcad import drawing
-from oldcad.cadvantage.tables import BOLD_NAME
 from oldcad.errors import FormatError
 from oldcad.extent import around, millimetre
 from oldcad.shapes import Arc, Area, Line, Lines, Marker, Pen, Text
@@ -75,6 +74,7 @@ LIMITS = Limits(
     line_spacing=True,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     furthest=FURTHEST,
     keeps=lambda thing: isinstance(thing, Arc) or _is_disc(thing),
 )
@@ -413,7 +413,7 @@ class _Writer:
         words = shape.text.replace("\0", " ").replace("\n", "\r\n").encode("cp1252", "replace")
         if not shape.text.strip() or not shape.height:
             return
-        name, bold = self.font_of(shape)
+        name, bold = self.font_of(shape), shape.bold
         number = self.font(name)
         _, family, _ = self.fonts[number]
         face, lines = tables.letters_of(name, family), shape.text.split("\n")
@@ -454,17 +454,14 @@ class _Writer:
         )
 
     def font_of(self, shape):
-        """The name of the font to use, and whether it's bold."""
-        name, bold = shape.font, False
-        for word in (" Italic", BOLD_NAME, " Italic"):
-            if name.endswith(word) and name != word:
-                name, bold = name[: -len(word)], bold or word == BOLD_NAME
+        """The name of the font to use."""
+        name = shape.font.removesuffix(" Italic")
         known = [*(font[0] for font in self.fonts), *FONTS, *OTHERS]
         found = next((one for one in known if one.lower() == name.lower()), None)
         if found is None or found not in [font[0] for font in self.fonts] and len(self.fonts) == raw.FONTS:
             self.new.note("A text has another font")
             found = "Arial" if shape.proportional else "Courier New"
-        return found, bold
+        return found
 
     def font(self, name):
         """The number of a font, which is a new one if it wasn't there."""

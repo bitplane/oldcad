@@ -36,6 +36,7 @@ BOLD = [
     "minidraft",
     "powercadd",
     "studentcad",
+    "sunsetcad",
     "supercad",
     "technobox",
     "turbocad",
