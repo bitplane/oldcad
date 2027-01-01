@@ -27,7 +27,8 @@ There's a [film of drawing a grindstone axle block](https://youtu.be/5ha8DVeEZxo
   made into a solid.
 - **Text needs a TrueType font** in `C:\Windows\Fonts`. With no fonts there, the text tool draws a crossed box.
 - **There is no Print command.** Export the view as PDF, EPS or HPGL and print that.
-- The program has no built-in help. Help > Website / Manual opens `http://solvespace.com/helpmenu` in a browser; that site describes newer versions too.
+- The program has no built-in help. Help > Website / Manual opens `http://solvespace.com/helpmenu` in a browser
+ ; that site describes newer versions too.
 
 ## Getting it and starting it
 
@@ -138,12 +139,17 @@ arcs and rectangles need a workplane.
   passes through; the text window calls it "INTERPOLATING C2 CUBIC SPLINE". Press Esc to stop. After only one click,
   Esc removes the curve. Ctrl+Z removes the whole curve, not just its last point.
 
-The program's texts also name a "PERIODIC C2 CUBIC SPLINE" (a closed one).
+- **A closed spline**: click at least a few points and then click the first point again. It joins into a smooth loop,
+  which the text window calls "PERIODIC C2 CUBIC SPLINE".
 
 ### Text
 
 Select the text. The text window shows "TRUETYPE FONT TEXT", the font, and the text with a `[change]` link; below, a
 list of the fonts in `C:\Windows\Fonts` to choose from. The letters are real outlines, so they can be extruded.
+
+A text, and a comment, keeps **at most 63 characters**: the rest is cut off without a message. In
+Wine, accented letters such as é or ß come out as boxes in TrueType text and as gaps in comments, though the file
+stored them (as Windows-1252 bytes).
 
 ## Editing
 
@@ -151,7 +157,7 @@ list of the fonts in `C:\Windows\Fonts` to choose from. The letters are real out
 |---|---|---|
 | Undo, Redo | Ctrl+Z, Ctrl+Y | |
 | Regenerate All | Space | recalculate everything |
-| Snap Selection to Grid |. | select points (or comments), then "." They jump to the nearest grid point. To snap a line, select its end points |
+| Snap Selection to Grid | . | select points (or comments), then "." They jump to the nearest grid point. To snap a line, select its end points |
 | Rotate Imported 90° | 9 | turns an imported part a quarter turn |
 | Cut, Copy, Paste | Ctrl+X, C, V | work only in a workplane. The pasted copy appears a little way off, selected |
 | Paste Transformed... | Ctrl+T | see below |
@@ -162,7 +168,9 @@ list of the fonts in `C:\Windows\Fonts` to choose from. The letters are real out
 **Paste Transformed**: copy something first, then Ctrl+T. The text window shows "PASTE TRANSFORMED" with *repeat*,
 *rotate* (degrees), *about pt*, *translate* and *scale*. Change them with the `[change]` links, or select points and
 click `[use selected]`, then click **paste transformed now**. With repeat 3 and rotate 30 you get three copies, turned
-30, 60 and 90 degrees about the point.
+30, 60 and 90 degrees about the point. A negative *scale* gives a mirror image, left to right. A paste that would make
+too many things at once is refused with "Too many items to paste; split this into smaller pastes." (199 copies of one
+line were refused, 99 went in).
 
 **The snap grid**: View > Show Snap Grid (key `>`) draws it in the active workplane. The spacing is 5 mm unless changed
 on the configuration page.
@@ -189,7 +197,7 @@ pressing Del.
 | Perpendicular | [ | two lines; a line and a normal; two normals |
 | Same Orientation | X | two normals |
 | Lock Point Where Dragged | ] | one point: it stays where you put it |
-| Comment |; | click where the text goes; it reads "NEW COMMENT -- DOUBLE-CLICK TO EDIT" |
+| Comment | ; | click where the text goes; it reads "NEW COMMENT -- DOUBLE-CLICK TO EDIT" |
 
 The lists of what to select are the program's own messages. For Symmetric with no line or plane given, you must be in a
 workplane. Tangent needs the two curves joined first with On Point.
@@ -261,7 +269,8 @@ until you constrain it to the rest. The group is named after the file, and its p
 | Show Toolbar | |
 | Dimensions in Inches / in Millimeters | |
 
-The amount of perspective is the "perspective factor" on the configuration page (0.300 to start with; 0 is none).
+The amount of perspective is the "perspective factor" on the configuration page (0.300 to start with; 0 is none)
+.
 
 ## Measuring and checking (Analyze menu)
 
@@ -376,9 +385,9 @@ and radius or diameter; a face's normal; a curve's points. Every page ends with 
 | Ctrl+T | paste transformed | Shift+A, I | tangent arc, split |
 | Del, Ctrl+A, Esc | delete, select all, unselect | 2, 3 | draw in workplane, in 3d |
 | Ctrl+E | select edge chain | D, N, U, E | distance, angle, other angle, reference |
-|. | snap to grid | H, V, O, Q | horizontal, vertical, on, equal |
+| . | snap to grid | H, V, O, Q | horizontal, vertical, on, equal |
 | 9 | rotate imported part | Z, M, Y, L | ratio, midpoint, symmetric, parallel/tangent |
-| F, +, - | fit, zoom | [, X, ],; | perpendicular, orientation, lock, comment |
+| F, +, - | fit, zoom | [, X, ], ; | perpendicular, orientation, lock, comment |
 | W, F2, F3, F4 | align, ortho, isometric, centre | Shift+X, L | extrude, lathe |
 | >, `, Tab | grid, perspective, text window | Shift+T, R | step translating, rotating |
 | Space | regenerate | Shift+3, W, I | new 3d group, new workplane, import |

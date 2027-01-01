@@ -2,7 +2,7 @@
 
 [![A board to carry four nursery pots](pictures/pd-cadd.png)](https://youtu.be/ZA2RA0zuupg)
 
-PD CADD is a 2D DOS drafting program by Sundtec Software Systems. This guide covers the 1992 2.1A demo. It saves native `.DWG` drawings and reusable `.BLK` blocks. The demo keeps the menu entries for Plot, DXF Out, Read DXF and Save TXT, but selecting any of them displays “Removed for demo”.
+PD CADD is a 2D DOS drafting program by Sundtec Software Systems. This guide covers the 1992 2.1A demo. It saves native drawings and reusable blocks. The demo keeps the menu entries for Plot, DXF Out, Read DXF and Save TXT, but selecting any of them displays “Removed for demo”.
 
 - [Start and draw a part](#start-and-draw-a-part)
 - [Points, units and the screen](#points-units-and-the-screen)
@@ -88,7 +88,7 @@ Use zoom to separate close targets. For exact construction, start with a snapped
 
 ## Text
 
-Set size, width, spacing and angle before placing text. The demo draws letters as grey strokes on the active layer. When a drawing is saved and reopened, the letters are still visible, but the original string and insertion point are absent from the saved file. Replace an incorrect label by erasing its strokes with a window and placing it again.
+Set size, width, spacing and angle before placing text. The demo draws letters as grey strokes on the active layer. The font covers plain ASCII up to `z`: accented letters, other high characters and `{ | } ~` from a Data In file drew nothing. When a drawing is saved and reopened, the letters are still visible, but the original string and insertion point are absent from the saved file. Replace an incorrect label by erasing its strokes with a window and placing it again.
 
 | Menu item | Keys | Procedure |
 | --- | --- | --- |
@@ -118,8 +118,8 @@ Use right-click for the measured points and check each snap. For linear dimensio
 | Place text | `PT` | Set L, C or R for left, centre or right on the dimension line. |
 | Cumulative | `CU` | Toggle CUMUL in the status box. Start a dimension and place it normally. In the checked `DX` workflow the tool then asked for another second point with the original first point retained. Pick the next point, click the placement, and continue or press Escape. Stagger the placement clicks to keep the labels legible. Toggle `CU` off when done. |
 | Dim extend | `DE` | Select 1 for Away, 2 for Toward or 3 for Stretch. These control how far the witness lines extend from the dimension line. Stretch makes the line reach the measured point with the chosen Toward extension. With Stretch off, Toward is measured from the dimension line. Use `DE` as shown in the heading and the menu file. The manual's procedure prints `DW`. |
-| Y-rotate | `YR` | Set Y for 90° lettering on vertical dimensions, or N for horizontal lettering. |
-| Arrow type | `AT` | `0` none, `1` arrow, `2` slash, `3` circle. These settings apply to `DX`, `DY` and `DA`. |
+| Y-rotate | `YR` | Press Y for 90° lettering on vertical dimensions, or N for horizontal lettering, without Enter. |
+| Arrow type | `AT` | `0` none, `1` arrow, `2` slash, `3` circle. Press the digit alone, without Enter. These settings apply to `DX`, `DY` and `DA`, and the drawing file keeps the current one. |
 | Msure dist | `MD` | Snap to two points and read their distance in the lower-right area. |
 | Msure X | `MX` | Snap to two points for their horizontal separation. |
 | Msure Y | `MY` | Snap to two points for their vertical separation. |
@@ -181,7 +181,7 @@ A window starts with one corner and ends with the opposite corner. Leave a littl
 | Menu item | Keys | Use |
 | --- | --- | --- |
 | Rectangle | `RE` | Choose a first corner and the opposite corner. The second can be a typed relative `X,Y` offset. A rectangle is four lines. |
-| Circle | `CI` | Choose a centre and pick a radius point or type a radius. Circles are grey and have their own radius in the saved file. The manual gives a 300-circle limit. |
+| Circle | `CI` | Choose a centre and pick a radius point or type a radius. Circles are grey and have their own radius in the saved file. The manual gives a 300-circle limit, but the demo saved and reopened a drawing with 301. |
 | Polygon | `PO` | Choose centre, enter the number of sides (at least 3), then choose a radius point or type a radius. Use `PO` even though the manual heading prints `PG`. Many sides and unequal X/Y scaling with `WZ` approximate an ellipse. |
 | Arc | `AR` | Choose centre, start direction, end direction and radius, in that order. Swap the two directions to draw the complementary arc. The direction is counter-clockwise and the result is saved as line segments. |
 | Curve 3 | `C3` | Pick start, end, then a shaping point. |
@@ -194,14 +194,14 @@ A window starts with one corner and ends with the opposite corner. Leave a littl
 | Radial Copy | `RC` | Window the source, choose a pivot, enter count and total sweep. Enter accepts a full circle at the sweep prompt. Positive sweep is counter-clockwise. |
 | Block Create | `BC` | Window source linework, pick the insertion reference point, then name the block. Keep the name within eight DOS basename characters. At most 20 blocks can be resident per the manual. |
 | Block Place | `BP` | Choose an in-memory block, then click or snap its reference point into the drawing. Escape finishes placing copies. |
-| Block Angle | `BA` | Set the angle for subsequent placements, with positive values counter-clockwise. |
+| Block Angle | `BA` | Set the angle for subsequent placements, with positive values counter-clockwise. Typing `-30` left the angle at 0 in the demo: enter `330`. |
 | Block Unld | `BU` | Select a block to remove from memory. Save the block first if you need to load it again. Existing placed linework remains in the drawing. |
 | Layer Select | `LS` | Enter an active visible layer from 1 through 499. Subsequent objects use it. |
 | Layer Hide | `LH` | Enter a layer to toggle visibility. Switch away from the active layer before hiding it. `500` makes all layers visible. |
 | Fillet Radius | `FR` | Enter the radius before using `FL` on perpendicular horizontal and vertical lines. |
 | Chamfer | `CH` | Set `FR` to 0 and enter the setback before using `FL` on an axis-aligned right-angle corner. Set `CH` back to 0 for a square corner. |
 
-To reuse a detail, draw it in lines, create it with `BC` and save it with `BS`. `BS` wrote the block to the current DOS directory in DOSBox-X. Put the resulting file in the program’s `BLK` subdirectory before a new launch, load it with `BL` and position it with `BP`. Use `BA 0` to clear a previous placement angle. A saved drawing holds the placed lines independently of the library. A circle-only block produced a bad save in the demo. For a circle-like block outline, use a many-sided polygon.
+To reuse a detail, draw it in lines, create it with `BC` and save it with `BS`. `BS` writes the block to the current DOS directory. Put the resulting file in `C:\PDC\BLK` before a new launch, load it with `BL` and position it with `BP`. Use `BA 0` to clear a previous placement angle. A saved drawing holds the placed lines independently of the library. A circle-only block produced a bad save in the demo, and a block made from a line and a circle was saved with the line alone. For a circle-like block outline, use a many-sided polygon. Lettering inside the window goes into the `.BLK` as ordinary lines. `ED` (Erase Dwg) also dropped the blocks in memory: load them again with `BL`. A right-click placement puts one copy and returns to `Enter Command`.
 
 ## Configuration
 
@@ -245,12 +245,12 @@ ZA;
 
 | Input record | Meaning |
 | --- | --- |
-| `OR;x,y` | Set the origin for subsequent geometry. If omitted, the manual says the program prompts for a point. |
-| `LI;x1,y1,x2,y2` | Draw a line between two points relative to the chosen origin. |
+| `OR;x,y` | Set the origin for subsequent geometry. If omitted, the manual says the program prompts for a point. In the demo the x value had no effect and y moved the drawing **down**: after `OR;500,300` the point `10,10` was saved at X 10, Y −290 (X was also unchanged with `OR;500,0`). Use `OR;0,0` and write the coordinates you want. |
+| `LI;x1,y1,x2,y2` | Draw a line between two points relative to the chosen origin. A line given right to left is saved left to right. |
 | `LC;n`, `LT;n` | Set line colour 1–15 and line type 0 or 1. |
 | `DU;label` | Set drawing units or label. |
 | `TA;angle`, `TZ;size` | Set angle in degrees and size in model units for text. |
-| `TP;x,y,count` | Place text at a point relative to the origin. The next `count` rows are literal text. |
+| `TP;x,y,count` | Place text at a point relative to the origin. The next `count` rows are literal text. Several rows were spaced for `TL 1` even with `TL 2` set. Type the text with `TP` if you need another spacing. |
 | `RE;x,y,dx,dy` | Start the rectangle at an origin-relative point. The last pair is an offset from the first corner. |
 | `CI;x,y,radius` | Draw a circle about the supplied centre. |
 | `PO;x,y,radius,sides` | Draw a regular polygon. The radius precedes the side count in this file syntax. |
@@ -265,7 +265,8 @@ The demo listed local scripts from `SCRIPT`. Running the test questionnaire from
 ## Recovery and file compatibility
 
 - Open with `DL` in PD CADD first. The native `.DWG` has a floating-point layout specific to PD CADD and is unrelated to AutoCAD DWG. The four vendor drawings in the demo archive and new drawings saved by the demo use the same observed layout. Compatibility with other PD CADD releases is unverified.
-- Keep at least one ordinary line in every saved drawing. An empty drawing or one containing only circles failed at `DS` with error 83 and left an incomplete header. Add a short registration line to a circle or lettering example and save under a fresh name.
+- Keep at least one ordinary line in every saved drawing. An empty drawing, or one containing only circles or only lettering, failed at `DS` with error 83 and left an incomplete header. Add a short registration line to a circle or lettering example and save under a fresh name.
 - If an opened drawing seems blank, try `LH` with `500`, `ZA` and `RG`, in that order. Hidden layers can be restored after reopening. If only fragments remain after an edit, redraw before deciding whether the operation changed the geometry.
-- The geometry outputs are native `.DWG` and `.BLK`. `DO` writes a coordinate list. Native files store floating-point geometry. Text is stored as strokes, curves as facets, and dimensions as resolved geometry. Layer signs carry visibility information.
+- The geometry outputs are native `.DWG` and `.BLK`. `DO` writes a coordinate list.
 - The demo archive identifies Sundtec Software Systems of Commerce, Georgia, as the original source for the retail program and printed manual. No surviving retail copy was located. The demo was exercised without a key or expiry prompt.
+

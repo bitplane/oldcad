@@ -5,6 +5,7 @@
 Giga-CAD is a German 3D modelling and rendering program for the Commodore 64 by **Stefan Vilsmeier and Stefan Lippstreu**. You build solids from flat polygons or bodies of revolution with a joystick, look at them as wire frame, with hidden lines removed or shaded, save pictures, compute 24-frame films and print at up to 1000 × 640 dots. It was published as type-in listings in the magazine 64'er, Sonderheft (special issue) 6/86. Its successor, GIGA-CAD Plus, is a different program with different files; this page is about version 1.0.
 
 There's a [film of drawing a rain-gauge funnel](https://youtu.be/glrmtEqBr3U) in it.
+
 The magazine article "Auf zu neuen Grafikdimensionen mit Giga-CAD" in 64'er explains the program in German: https://www.64er-magazin.de/SH8606/gigacad.html
 
 ## What you need and how to start it

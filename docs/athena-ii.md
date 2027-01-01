@@ -42,9 +42,10 @@ Eight icons run down each side. An icon opens its menu as a panel over the drawi
 | 5 | Fill Menu | Grid Menu |
 | 6 | Layer Menu | B-Spline Menu |
 | 7 | Erase Menu | Isometric Menu |
-| 8 | Text Menu (`TEXT`) | File Menu (disk) |
+| 8 | Text Menu (`TEXT`) | File Menu |
 
 - The line **above** the drawing shows the prompt and takes your typing. The line **below** shows the selection mode (`ENTITY SELECT`, `AREA SELECT`) and, if you switch it on, the pointer position.
+- A right click ends a command only where the prompt says `(RT TO QUIT)` or `(RT TO END)`. At a later `DIGITIZE ...` prompt it places a point where the pointer is.
 - **Left button** chooses and digitizes (places a point). **Right button** ends or leaves a command; `(RT TO QUIT)` in a prompt means this.
 - After a tool, a right click brings its menu back. A right click with the pointer **on** an open panel does nothing: move off it first.
 - Most drawing commands repeat until you right-click or choose another icon (READ_ME).
@@ -81,19 +82,22 @@ Start the program. The title screen can stay; the icons work over it. Positions 
 
 ### Lines (Line Menu)
 
-The panel has tool buttons with pictures, and nine line styles down its right side. Click a style first, then a tool; the style applies to what you draw next. From the top the styles are: solid, dashed, dotted, dash-dot, long dashes, dash-dot-dot, and three wider or double lines.
+The panel has tool buttons with pictures, and nine boxes down its right side: six **line styles** and, below them, three **line widths**. Click a style and a width first, then a tool; they apply to what you draw next, and they combine (dash-dot at width 3, say). From the top the styles are solid, dashed, dotted, dash-dot, long dashes, dash-dot-dot; the widths are 3 (three strokes), 2 (two) and 1 (one, the setting at start).
 
 | Tool | Prompts | Notes |
 |---|---|---|
 | Line between two points | `DIGITIZE FIRST POINT`, `DIGITIZE SECOND POINT` | A rubber band follows the pointer. Asks for a new first point afterwards. |
 | Rectangle | two opposite corners | Makes four ordinary lines, which you can erase or trim one by one. |
-| Parallel | `SELECT REFERENCE LINE`, `DISTANCE [..]:` | Type the offset. The new line goes to the side of where you clicked the reference line (READ_ME). |
+| Parallel | `SELECT REFERENCE LINE`, `DISTANCE [..]:`, then `DIGITIZE FIRST POINT`, `DIGITIZE SECOND POINT` | Type the offset. The two points set where the new line starts and ends; they are projected onto the parallel line. |
 | Perpendicular | `SELECT REFERENCE LINE`, then points | from the program's texts |
-| Tangent, point to circle | `SELECT POINT` / `SELECT CIRCLE` | from the program's texts |
+| Tangent, point to circle | `SELECT CIRCLE`, then `DIGITIZE POINT` | The circle first, then the point. |
 | Tangent to two circles | `SELECT FIRST CIRCLE`, `SELECT SECOND CIRCLE` | from the program's texts |
 | Continuous polyline | `DIGITIZE POINT 1`, then each next point; right-click ends | from the program's texts |
 | Line at an angle | `DIGITIZE ANCHOR POINT`, `DIGITIZE SECOND POINT OR ENTER ANGLE`, `ANGLE:`, `LENGTH:` | from the program's texts |
-| Vertical, horizontal and the distance forms | by the button pictures: vertical line, horizontal line, vertical at a distance, two verticals | |
+| Vertical (bottom row, 1st) | `DIGITIZE FIRST POINT`, `DIGITIZE SECOND POINT` | A vertical line: it keeps the first point's X. |
+| Horizontal (bottom row, 2nd) | the same | It keeps the first point's Y. |
+| Point to end of line (bottom row, 3rd) | `SELECT POINT`, `SELECT LINE` | Draws from a point object to an end of the line. |
+| Join two lines (bottom row, 4th) | `SELECT FIRST LINE`, `SELECT SECOND LINE` | Draws a line from an end of the first to an end of the second. |
 
 ### Points (Point Menu)
 
@@ -106,7 +110,7 @@ Five tools: a point where you click (`DIGITIZE POINT`; the program also has `X C
 | Top row, 1st and 2nd | circle through 2 points; through 3 points (`DIGITIZE FIRST POINT` ...) |
 | Top row, 3rd | `DIGITIZE CENTER`, `DIGITIZE RADIUS` (the program also has a `RADIUS:` entry) |
 | Middle row, 1st | ellipse: centre, then one corner point that gives both semi-axes |
-| Middle row, 2nd | ellipse: `DIGITIZE CENTER`, `DIGITIZE X SEMI-AXIS:`, `DIGITIZE Y SEMI-AXIS:` (`X SEMI-AXIS:`, `Y SEMI-AXIS:` to type them) |
+| Middle row, 2nd | **elliptical arc**: `DIGITIZE CENTER`, `DIGITIZE X SEMI-AXIS:`, `DIGITIZE Y SEMI-AXIS:`, `DIGITIZE BEGIN:`, `DIGITIZE END:`; counter-clockwise from begin to end |
 | Bottom row, 1st | arc: centre, begin, end, drawn **counter-clockwise** from begin to end |
 | Bottom row, 2nd | arc through 3 points |
 | Bottom row, 3rd | fillet: select two lines; `SELECT 2ND LINE OR SET RADIUS = n` lets you set the radius first |
@@ -118,7 +122,6 @@ Centre lines: `CENTER LINES ON` / `CENTER LINES OFF` (off at start) decide wheth
 - `INSERT SPLINE`: `DIGITIZE POINT 1 (RT TO QUIT)`, then 2, 3 ... Straight lines join the points while you digitize; right-click draws the curve. It starts on the first point, ends on the last and passes inside the others.
 - `MOVE CTRL PT`: `SELECT POINT TO MOVE`; the control points are shown joined up, each with a mark. Then `DIGITIZE POINT TO MOVE TO`.
 - `INSERT CTRL PT`: `SELECT POINT TO ADD AFTER`, `DIGITIZE NEW POINT`. `DELETE CTRL PT`: `SELECT POINT TO DELETE`.
-
 
 ## Selecting objects
 
@@ -148,7 +151,7 @@ Commands that change objects ask you to pick them. The line below the drawing sh
 | `TRIM` | `SELECT ENTITY TO BE TRIMMED`: click the line **on the part to throw away**; `SELECT ENTITY TO TRIM TO`: click the boundary | shortened |
 | `BREAK ITEM` | `SELECT ENTITY TO BREAK`: one click where it should be cut | split |
 | `ARRAY COPY` | `SELECT ENTITY TO COPY:`, `NUMBER OF ROWS:`, `NUMBER OF COLUMNS:`, `HORIZONTAL SPACING:`, `VERTICAL SPACING:` | stays |
-| `MOVE LAYER` | moves everything on a layer to another (READ_ME) | |
+| `MOVE LAYER` | moves **everything on the current layer** by one step: `DIGITIZE MOVE ORIGIN`, `DIGITIZE DESTINATION`. It does not put objects on another layer | |
 | `CHANGE LAYER` | first make the destination the current layer in the Layer Menu, then choose `CHANGE LAYER` and pick the objects (READ_ME) | |
 
 - **BREAK ITEM** turns a line into two lines that meet at the click (`LINE HAS BEEN BROKEN`). A whole ellipse becomes one elliptical arc with a small gap at the click (`ELLIPSE HAS BEEN BROKEN`). The program also reports broken circles and arcs. Break a line first when you want to trim out a piece from its middle (READ_ME).
@@ -168,7 +171,8 @@ The Erase Menu has a button for each kind of thing (line, circle, arc, B-spline,
 
 The Layer Menu has two 16 x 16 grids, `SELECTED` and `VISIBLE`, lettered A to P both ways: 256 layers. A layer is named by row letter then column letter, so `CB` is row C, column B.
 
-- Click a square under `SELECTED` to make it the current layer (hatched). New objects go there. `AA` is current at start and stays marked when you leave it.
+- **Right-click** a square under `SELECTED` to make it the current layer. New objects go there; `SCREEN INFORMATION` names it under `CURRENT LAYER`. `AA` is current at start.
+- A left click only marks a square; it does not change the current layer.
 - `VISIBLE` (every square filled at start) sets which layers are shown.
 
 ## Dimensions
@@ -180,10 +184,10 @@ The Dimension Menu has 12 buttons, four to a row. All repeat until you right-cli
 | Row 1, 1st: horizontal | `SELECT REFERENCE LINE`, `DIGITIZE LOCATION POINT` | horizontal length of the line, e.g. `4.500` |
 | Row 1, 2nd: vertical | the same | vertical length |
 | Row 1, 3rd: aligned | the same | true length of a slanted line |
-| Row 1, 4th (three lines meeting at a point) | `SELECT LINE` | |
+| Row 1, 4th (three lines meeting at a point) | `SELECT LINE` | adds an arrowhead at the end of the line nearest your click |
 | Row 2, 1st: horizontal from a base line | `SELECT BASE LINE`, `SELECT NEXT LINE (RT TO END)`, `DIGITIZE TEXT LOCATION`, then more `SELECT NEXT LINE` | each further value is stacked below the last, all measured from the base |
-| Row 2, 2nd: vertical from a base line | the same prompts | |
-| Row 2, 3rd and 4th | a second pair of base-line buttons; the 3rd gives the same stacked values as the 1st | |
+| Row 2, 2nd: vertical, chained | the same prompts | each value is measured from the line picked before it (2.000, then 3.000 beside it) |
+| Row 2, 3rd and 4th: horizontal and vertical from a base line | the same prompts | values stacked outwards, all from the base (3.000, 5.000). The 1st button gives the same horizontal result as the 3rd |
 | Row 3, 1st: diameter | `SELECT CIRCLE`, `DIGITIZE TEXT LOCATION` | `2.000 DIA` with a leader |
 | Row 3, 2nd: radius | `SELECT ARC`, `SELECT LOCATION` | `1.000 R` |
 | Row 3, 3rd: angle | `SELECT FIRST LINE`, `SELECT SECOND LINE` | drawn at once, in degrees, no degree sign |
@@ -198,11 +202,13 @@ Sizes are under Info Menu > `SET DEFAULT SETTING` > `DIMENSIONS`: `ARROW SIZE` (
 | Button | What it does |
 |---|---|
 | `ADD TEXT` | `DIGITIZE LOCATION`, then `TEXT:`; type and Return. Sometimes `TEXT SIZE [..]:` comes first. |
-| `ADD ROTATED TEXT` | text at an angle (`/ANGLE:`) |
+| `ADD ROTATED TEXT` | `DIGITIZE LOCATION`, `TEXT:` (type, Return), then `ANGLE:` in degrees, counter-clockwise |
 | `CHANGE TEXT SIZE` | sets the height for new text (`TEXT SIZE [..]:`) |
 | `EDIT TEXT SIZE` | `SELECT TEXT`, then a new height |
 | `DISPLAY TEXT` / `DO NOT DISPLAY TEXT` | shows or hides text; hiding makes redraws quicker. `DISPLAY TEXT` is on at start |
 
+- One text holds at most **30 characters**; the rest is dropped.
+- `DO NOT DISPLAY TEXT` is saved with the drawing: a file saved that way opens with its text hidden. Choose `DISPLAY TEXT` to see it.
 - The default height is 0.25. The text starts at the point you clicked (on the grid if snap is on).
 - Keep the pointer still until you have pressed Return: the text is placed where the pointer is then.
 - While `TEXT:` is waiting, mouse clicks do nothing. Press Return to get out.
@@ -226,7 +232,8 @@ A part is a group of objects saved in its own file (`.PRT`) and placed in any dr
 
 - `CREATE PART`: `SELECT ENTITIES TO PUT IN PART`, right-click, `DIGITIZE ORIGIN OF PART` (the point you will place it by), then name the file, ending `.PRT`. The drawing is not changed.
 - `INSERT PART`: choose the file. The part follows the pointer; `DIGITIZE DESTINATION (RT FOR COPIES)`: click to place it, or use the right button to put down several.
-- `DELETE PART` removes a placed part; `BREAK PART` (`SELECT PART TO BREAK`) turns it back into separate objects.
+- **`DELETE PART` deletes a part file from the disk**: the file selector opens on `*.PRT`, and the file you choose is gone, without a question. To remove a placed part from the drawing, use the part button of the Erase Menu and click the part's origin.
+- `BREAK PART` (`SELECT PART TO BREAK`) turns a placed part back into separate objects. The program marks each part's origin with a small square: click that.
 - `ARCHLIB.001` on the disk holds Architecture Library #1, sorted into folders. Open a folder in the file selector to reach its parts.
 
 ## Isometric views (Isometric Menu, right 7th)
@@ -285,6 +292,7 @@ Using the file selector:
 - Click `LOAD` briefly. A held click can carry through to the selector and open the folder that appears under the pointer.
 - Press Esc to clear the name field, then type the name with its extension.
 - `SAVE` overwrites an existing file without asking.
+- `SAVE` wrote no file, and showed no message, when the drawing was empty.
 - `LOAD` asks for the file first and then `Loading a file erases the drawing in memory. Continue?`. **`CANCEL` is the default**: click `OK`.
 - READ_ME: a drawing saved by an earlier version may give an error message because it has no aspect ratio in it. Carry on; save it again and the message goes away.
 - READ_ME also warns that the program does not notice a full disk. Keep free space on the data disk.
@@ -299,12 +307,14 @@ Using the file selector:
 2. `Page Orientation`: `HORIZONTAL` or `VERTICAL`.
 3. `Scale Output`: `DRAWING` or `VIEW WINDOW` (what is on screen).
 4. `Print Output`: `BEST FIT` (one 8.5 x 11 in. page) or `TO SCALE` (then type the scale at `PRINTING SCALE`: 1.0 full size, .5 half, .25 quarter).
-5. `Pages required: n`: Return to print, Esc to back out. Drawings larger than a page get cut marks for joining the sheets (READ_ME).
+5. `Pages required : n`: Return to print, Esc to back out. Drawings larger than a page get cut marks for joining the sheets (READ_ME).
 6. `DONE!`
 
 `Printer not responding` means the printer port is not ready.
 
-**Plotting** is for the Roland DGY-800, one pen only: File Menu > `PLOT`, pick `ROLANDP.PLT`, give `DRAWING SCALE [1.000000]:`. READ_ME says the driver is for the plotter's printer (parallel) port, and that some line attributes on screen may not come out on the plotter.
+**Plotting** is for the Roland DGY-800, one pen only: File Menu > `PLOT`, pick `ROLANDP.PLT`, give `DRAWING SCALE [1.000000]:`. **Do not plot a drawing with a B-spline: the program crashes** (`Panic: Illegal Instruction`). Fills are left out of the plot. The output is plain text (`M x,y` move, `D x,y` draw, in 0.1 mm at scale 1).
+
+READ_ME says the driver is for the plotter's printer (parallel) port, and that some line attributes on screen may not come out on the plotter.
 
 ## If something goes wrong
 

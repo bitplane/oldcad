@@ -1,0 +1,27 @@
+      setup     filename: Results:setup-background
+
+      HiRes off                       Page  Width    Height  
+      Interlace off                 Pixels  320      256  
+      Ham off                   Dimensions  25.00    18.75 centimeters  
+      BitPlanes 5                Positions  0.00 x   0.00 y 
+      DualScreen off  
+                             DrawMode fill            DistOPP 30.00  
+      AutoDraw on            Dither 7                 Genlock off  
+      AutoClear on           Outlined off             Stereo off  
+      Light more             WorkEnhanced on          PrinterColumns 960  
+      Wattage 800.00         FrontFacetsOnly on       PrinterRows 500  
+
+      Disk:Drawer  RAM:  
+      Library_Disk:Drawer  Page3D:3Dlib/  
+ 
+      ViewPoint  0.000  0.000  0.000                  Colors:  
+      ObservPoint  75.000  75.000  75.000             BackGround 005  
+      LightSource  200.000  -200.000  100.000         Detail 000  
+      GordOrigin  0.000  0.000  0.000                 Register_0 000  
+      CSysOrigin  0.000  0.000  0.000  
+ 
+      Axis on                Icons on  
+      Centers on             Setlace off  
+
+      ArraySpacing 15.00 15.00 15.00 centimeters  
+      HexArraySpacing 15.00 centimeters  

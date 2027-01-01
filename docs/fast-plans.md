@@ -4,9 +4,10 @@
 
 Fast Plans is a shareware program for drawing house floor plans, by Black Mountain Software P/L of Kuranda, Queensland, Australia. It is a 32-bit Windows program. You type wall lengths, drop in windows, doors and stairs, and it adds the dimensions itself. It also has "design rooms": rectangles that you push around the screen until the layout suits you.
 
-This page covers the whole program as version 6.1. Everything about the unregistered **demo** applies to the demo only. The author's price for the full program was US$63 (A$89).
 
 There's a [film of drawing a bunkhouse for sheep shearers](https://youtu.be/feBHD5Kt68Y) in it.
+
+This page covers the whole program as version 6.1. Everything about the unregistered **demo** applies to the demo only. The author's price for the full program was US$63 (A$89).
 
 ## The demo: what is limited and refused
 
@@ -105,7 +106,7 @@ This draws an 8000 x 5000 mm house with a window, a door and an inside wall.
 
 1. **File > New.** Click OK on the DEMO notice. Type a name, up to 24 letters, without an extension. Choose "drawing external walls" and "metric dimensions", then OK.
 2. In the "external wall" box pick **solid brick - 230 m.m** and press Enter.
-3. In the "multi line drawing" box leave **BELOW main line** and press Enter. This puts the inner face below the first wall you draw, which is right if you start along the top and go clockwise.
+3. In the "multi line drawing" box leave **BELOW main line** and press Enter. This puts the inner face below the first wall you draw, which is right if you start along the top and go clockwise. Do not choose ABOVE for this: the first wall is then recorded from right to left, the second wall starts from the wrong end of it, and the box doesn't close.
 4. Put the mouse towards the top left of the screen and press **Enter**. This is the start of the outside face.
 5. Press **Right arrow**, type `8000`, press Enter.
 6. Press **Down arrow**, type `5000`, Enter.
@@ -187,6 +188,7 @@ For **angled walls and bay windows**: move the cursor roughly to the far end of 
 ## Internal walls
 
 **Draw Internal Wall.** The box asks the width (110 offered) and on which side of your line the second one goes: LEFT, RIGHT, ABOVE or BELOW. Put the cursor on the start, preferably the inner line of an existing wall, and press Enter. Press an arrow key; the box offers the distance to the next wall that way. Accept or change it.
+
  After a length, another arrow key carries on from the end. The command ends when the wall meets another wall; to end a wall that stops in mid air press **+**. For an angled partition press Enter on both end points.
 
 **EXTEND / SHORTEN Internal Wall.** Lengthens or shortens a wall and tidies the corners of walls that join it. Follow the guide line.
@@ -291,7 +293,7 @@ Before using ALTER, finish all other design rooms; only one room can be altered 
 
 ## Manual dimensions
 
-**Other > Manual Dimension.** Press Enter on the first point, then on the second. A "measurement" box shows the distance; accept it or type something else. Dimensions are horizontal or vertical only, and the first point also sets how far the dimension line stands off.
+**Other > Manual Dimension.** Press Enter on the first point, then on the second. A "measurement" box shows the distance; accept it or type another number (words typed here came out as 0; to show words, use Change text/number afterwards). Dimensions are horizontal or vertical only, and the first point also sets how far the dimension line stands off.
 
 ## Tools menu
 
@@ -302,13 +304,13 @@ Lines, curves and text drawn with these are plain objects, not walls.
 - **Arc.** Press Enter on both ends, which must be exactly level or exactly upright, then type the "ARC HEIGHT". A minus puts the arc below (level ends) or to the right (upright ends).
 - **Circle.** Drag from the centre, or press Enter on the centre and type the radius in the "RADIUS" box.
 - **Ellipse.** Hold the left button at one end and drag.
-- **Draw Multilines.** Type the number of lines over the words "Number of Lines". Draw the first line (Enter, arrow key, length), then put the cursor where the last line should be and press Enter. The others are spaced evenly between.
+- **Draw Multilines.** Type the number of lines over the words "Number of Lines". Draw the first line (Enter, arrow key, length), then put the cursor where the last line should be and press Enter. The others are spaced evenly between. 50 and 99 lines work; with 200 typed only 2 were drawn.
 - **Rectangle.** Enter on a corner, then an arrow key and length for one side, and again for the other.
 - **RoundRect.** First a "RADIUS" box asks the corner radius in millimetres; then draw it as a Rectangle.
-- **Text.** In "text details" choose whether the cursor is the centre of the text or its left end, and horizontal or vertical; the box shows the current font (Arial, weight 700, 12 point at first). Click the point, type (up to 80 characters), press Enter. With text to the right of the cursor, Enter starts a new line below and Enter twice ends.
+- **Text.** In "text details" choose whether the cursor is the centre of the text or its left end, and horizontal or vertical; the box shows the current font (Arial, weight 700, 12 point at first). Click the point, type (up to 79 characters: at the limit of 80 the program damages the text, and after reopening its start is lost and stray boxes appear), press Enter. Enter on an empty box writes the word "text". Italic chosen in the font box is not saved. With text to the right of the cursor, Enter starts a new line below and Enter twice ends.
 - **Change text/number.** As in the Edit menu.
 - **Change Colour.** Colour for objects drawn from now on.
-- **Tool Line Style.** Solid thin, solid thick, dashed thin, dotted thin or dot dash thin. Some tools draw only solid at thickness 2.
+- **Tool Line Style.** Solid thin, solid thick, dashed thin, dotted thin or dot dash thin. Some tools draw only solid at thickness 2: a rectangle stays solid with dashed chosen. Thick lines can look thin on screen.
 - **Textsize.** A Windows font box: font, weight and point size. 6 to 12 points are usual on plans. Some fonts stretch when vertical or rotated.
 
 ## Edit menu
@@ -317,7 +319,7 @@ These work on drawn objects, not external walls. A selecting box must **complete
 
 - **Copy.** Drag a box round the items.
 - **Paste.** The copy appears towards the bottom left. Click a reference point on it, click where that point should go (arrow keys fine tune), press Enter.
-- **Move or Rotate.** Drag a box, click a reference point. Then left-click the new place to move, or right-click to rotate: a "ROTATE" box asks degrees clockwise (90 offered), and + and - then fine tune. Press Enter to lock.
+- **Move or Rotate.** Drag a box, click a reference point. Then left-click the new place to move, or right-click to rotate: a "ROTATE" box asks degrees clockwise (90 offered), and + and - then fine tune. Press Enter to lock. Rectangles and rounded rectangles refuse other angles: "RECT and RNDRECT objects only rotate in 90, 180 and 270 degree increments".
 - **Change text/number.** Click the middle (or try the start) of a text or dimension and type the new wording, up to 24 characters. A dimension can be replaced by a word; it is then only text and no longer tells the measurement.
 - **Alter Finished Room.** See Design rooms.
 - **Erase/Delete.** Drag right over the items. "WALLS will not be deleted with this function", says the guide line, meaning external walls.
@@ -363,16 +365,17 @@ Introduction, Contents, Search for, Context help, Examples, Hints,reminders, How
 
 ## The file format
 
-One `.DB0` file in `dwgs\` holds the whole drawing, all floors. There is no export in the demo (bitmap export is refused) and no import. It is plain text with CR LF line ends, and coordinates in millimetres from the centre of the plan, x to the right and y **up**.
+One `.DB0` file in `dwgs\` holds the whole drawing, all floors. There is no export in the demo (bitmap export is refused) and no import. It is plain text with CR LF line ends, and coordinates in millimetres (metric drawings) or in 1/24 inch (feet and inches drawings) from the centre of the plan, x to the right and y **up**.
 
-The first line is six integers: number of records, rooms created so far, windows and doors counted so far, and three further values of unknown meaning. Each record is a line with its type number followed by one or more lines that start with the same number, then the floor (50 ground, 51 first, 52 second, 53 site) and the data. A record with floor 0 draws nothing but is included in the count.
+The first line is six integers: number of records, rooms created so far, windows and doors counted so far, a 2, the units (1 metric, 0 feet and inches, 2 in a library symbol) and the last id number given out. Library symbols (`libs\`) use the same text format. Each record is a line with its type number followed by one or more lines that start with the same number, then the floor (50 ground, 51 first, 52 second, 53 site) and the data. A record with floor 0 draws nothing but is included in the count.
 
 | Type | Record |
 |---|---|
 | 1 | line |
 | 3 | arc |
 | 5, 6, 7, 8 | ellipse, circle, rectangle, rounded rectangle (bounding box) |
-| 4, 35, 36, 34 | text, label, room name, dimension text |
+| 4, 24 | text centred on the click, text starting at the click |
+| 35, 36, 34 | label, room name, wall dimension text |
 | 37 | floor title |
 | 1000 | external wall |
 | 1500 | internal or finished-room wall |

@@ -7,7 +7,6 @@ You build objects in it, give them colours and textures, place them with lights 
 and turn a series of frames into an animation.
 
 This page covers every editor, menu and command, the files it reads and writes, its settings and the things that catch people out.
-
 **Contents:** 1 Running it today · 2 First things to know · 3 Worked example: from nothing to an animation · 4 Project Editor ·
 5 Detail Editor · 6 Attributes, textures and brushes · 7 Stage Editor · 8 Action Editor · 9 Forms Editor · 10 Cycle Editor ·
 11 Spline Editor · 12 Preferences and settings · 13 Files · 14 Traps and messages
@@ -274,7 +273,7 @@ scrolling or changing view size); **Reset Views**.
 
 | Item | What it does |
 |---|---|
-| Load A+L, Save A+S | object files. A loaded object is not picked. **Save writes only picked objects and says nothing if none is** |
+| Load A+L, Save A+S | object files. A loaded object is not picked. **Save writes only picked objects and says nothing if none is**. A file holds one object or one group: with two ungrouped objects picked it asks `Overwrite existing file ?` for the second, and **Yes** leaves only one of them in the file. Group them first |
 | Convert IFF/ILBM | makes an object from a picture |
 | Check Obj | checks an object for faults |
 | Cut A+K, Copy A+C, Paste A+P | clipboard; pasted objects come in picked |
@@ -313,11 +312,11 @@ Phong shading on, it renders looking rounded.
 
 | Item | Key | Use |
 |---|---|---|
-| Pick Groups | 1 or A+1 | whole groups |
-| Pick Objects | 2 | single objects of a group |
-| Pick Points | 3 | click a point; **Shift** adds more |
-| Pick Edges | 4 | |
-| Pick Faces | 5 | |
+| Pick Groups | A+1 | whole groups |
+| Pick Objects | A+2 | single objects of a group |
+| Pick Points | A+3 | click a point; **Shift** adds more |
+| Pick Edges | A+4 | `4` alone does nothing |
+| Pick Faces | A+5 | |
 | Add Points, Add Edges, Add Faces | A+6, A+7, A+8 | build a mesh by hand |
 | Add Lines | A+9 | each click adds a point joined to the last one (in the picked object) |
 | Drag Points | A+0 | move points with the mouse |
@@ -348,7 +347,7 @@ left button) or with **Pick All**; a single click on an edge or face may not tak
 | Cycle Setup, Cycle Shuffle, Cycle Tranforms | prepare objects for the Cycle Editor |
 | Quick Attributes | 25 ready-made surfaces (glass, chrome, gold, ...), kept as `attribs/quick/1.atr` to `25.atr` |
 | Smooth Fracture | fractures a row of edges and rounds it off |
-| Randomize Face Clrs | gives each face a random colour |
+| Randomize Face Clrs | gives each face a random colour; asks `Random Seed` (click in the box before typing) |
 | Apply Stage F/X | applies a stage effect to the object |
 | Smoothing Tool | smooths a mesh; iterations, and whether to lock the outline |
 
@@ -376,7 +375,7 @@ Play Loop, Play Big previews them.
 **Group** A+G makes the picked objects a group (the first one is the parent); **UnGroup** A+Y; **UnHook**, **ReHook** (take a
 member out of a group and put it back). **Freeze** sets limits on an object's movement and rotation, in world or local
 coordinates, and joint locks; **Constrain** (a check mark) makes dragging obey them; **Release**, **Release All** remove them
-(see `docs/freeze.txt`, with the sample `objects/hand.bon`).
+(`docs/freeze.txt`, with the sample `objects/hand.bon`).
 **Bones Subgrps**, **Bones Update** (skeletons that bend a mesh), **Strip Obj.** (remove chosen data), **Cascade Group**.
 
 **Skeletons**: pick the faces that a bone should move, choose **Functions > Make > Mk. Sm. Bone Subgrp** (or
@@ -396,6 +395,8 @@ Transform Axes Only. Rotation order is Z, X, Y. Angles are in degrees; Scale is 
 **Save DXF** asks: layer name (default `0`, the object's name, or one you give), colour numbers (none, one per object, or one
 given), and **"PolyFace Mesh"** (the default, smaller) or **"3D Face"** format (understood by more programs). **Lines that
 belong to no face are lost**: 3D Face drops them; PolyFace Mesh writes their points but not the lines.
+The choices in this requester stay set until you leave Imagine, so look at them before each export. Colour numbers are the ones you
+type (or count up from it), not the objects' colours.
 **Load DXF** asks how to split the file into objects (One object; New entity, Layer change or Color change -> new object; One
 object per layer or per color) and has **Ignore "2D" data**, ticked at first: lines and circles are then left out. Untick it to
 get them; a circle arrives as a filled disk of 36 faces. Imagine reports `Object(s) have been rescaled/repositioned`. If it says
@@ -406,7 +407,7 @@ get them; a circle arrives as a filled disk of 36 faces. Imagine reports `Object
 
 Pick an object, then **Functions > Attributes**.
 
-- **Obj Name**: the name used in the Action Editor and group lists.
+- **Obj Name**: the name used in the Action Editor and group lists; up to 17 characters are kept.
 - Tick a box before you use the sliders: with no box ticked they are greyed.
 - Sliders **Red**, **Green**, **Blue** (or **Value**), 0 to 255, for whichever box is ticked: **Color**, **Reflect** (how much of
   the surroundings it mirrors, by colour), **Filter** (how much light passes through), **Specular** (highlight colour),

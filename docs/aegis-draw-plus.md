@@ -51,22 +51,24 @@ The left column of **Tools** uses plain F1–F10. The uppercase F1–F10 labels 
 | Rectangle | F2 | Click opposite corners. |
 | Polygon | F3 | Click around the outline, then double-click the final vertex. DRAW Plus closes it to the first vertex. |
 | FreeHand | F4 | Hold the left button and trace a stroke. Let go to finish. The file stores the sampled points. |
-| Arc | F5 | Pick the center, a point defining the starting radius and angle, then the end of the sweep. Watch the preview before clicking the last point. |
+| Arc | F5 | Pick the center, a point defining the starting radius and angle, then the end of the sweep. The arc always runs counterclockwise from the first angle to the second. Watch the preview before clicking the last point. |
 | Circle | F6 | Pick the center, then a point on the circumference. |
 | Ellipse | F7 | Pick opposite corners of the bounding rectangle. |
 | Text | F8 | Click the text anchor, type the label, and press Return. Set the character size in **Options > Font Size** before placing it. |
 | Dimension | F9 | Pick two endpoints. DRAW Plus draws the dimension on that span. To place it parallel to an edge with clearance, use a separate pair of points and turn off Data Snap if the existing edge keeps attracting the pointer. |
 | Part | F10 | Choose a stocked definition, then double-click in the drawing to place an instance. |
 
+Two limits seen when making test drawings: the Text tool keeps only the first 30 characters of a label, and a coordinate or Format value of one million or more can be saved with its last digit missing (1000000 is written as 100000), so keep drawings below 1,000,000 units.
+
 To make a filled outline, select **Options > Fill Pattern**, then choose **Preferences > Filled > On** before drawing. The Fill flag can be on even when you use a tool that cannot make a filled area. **Options > Line Pattern** and **Line Weight** set the stroke independently.
 
-For a smooth path, choose **Preferences > Smoothing > On**, then use **Line** with several vertices and double-click the last one. The saved drawing retains the vertices and flags the path for smoothing. Turn it off again for ordinary straight-sided outlines. CURVES reopen view
+For a smooth path, choose **Preferences > Smoothing > On**, then use **Line** with several vertices and double-click the last one. The saved drawing retains the vertices and flags the path for smoothing. Turn it off again for ordinary straight-sided outlines.
 
 A first technical drawing can be made with **Polygon** for the perimeter, **Circle** for the holes, **Text** for a label and **Dimension** for the width. Use the grid to place repeated offsets. The BRACKET reopen view shows a stepped perimeter, two holes and a separate width dimension.
 
 ## Enter and inspect exact geometry
 
-With a drawing tool active, move the pointer into the drawing and press **Tab**. The **ENTER** strip at the top shows that tool's parameter order and starts the entry with the current snapped X,Y. Replace the prefilled coordinates to place the object elsewhere. Separate the numbers with commas, press Return to accept, or click **CANCEL** at the right. For a line, enter `110,25,22.5,30` for a line 22.5 units long at 30 degrees from (110,25). Turn off **Grid Snap** for free mouse placement and **Data Snap** if nearby geometry interferes. Tab entry supplies the coordinates directly. The line entry strip
+With a drawing tool active, move the pointer into the drawing and press **Tab**. The **ENTER** strip at the top shows that tool's parameter order and starts the entry with the current snapped X,Y. Replace the prefilled coordinates to place the object elsewhere. Separate the numbers with commas, press Return to accept, or click **CANCEL** at the right. For a line, enter `110,25,22.5,30` for a line 22.5 units long at 30 degrees from (110,25). Turn off **Grid Snap** for free mouse placement and **Data Snap** if nearby geometry interferes. Tab entry supplies the coordinates directly.
 
 | Tool | Numeric input |
 | --- | --- |
@@ -76,9 +78,9 @@ With a drawing tool active, move the pointer into the drawing and press **Tab**.
 | Polygon | X,Y pairs for successive vertices |
 | Arc | X, Y, radius, first angle, second angle |
 
-The line example was verified in the running program. The parameter order for the other tools is recorded in the executable's entry prompts.
+The line example was verified in the running program. If Tab doesn't open the entry strip in an emulator, **Edit > Numeric** and the grid snap give exact positions too. The parameter order for the other tools is recorded in the executable's entry prompts.
 
-**Tools > Stats** inspects individual geometry. Double-click the feature on its outline or at a point to open its requester. A rectangle's edge produces **Polygon Line**, with length, angle and layer. Use **Modify** after changing its fields or **Cancel** to inspect only. **Edit > Numeric** is a separate area operation. Enclose objects in a selection box and use the **Edit Numerically** requester to enter coordinates, width, height and angle for the selection. The first X,Y pair starts at the selection origin and the second pair starts at the same position for the result. Enter a smaller Width or Height to scale along that axis. Angles are entered in degrees. Numeric area requester
+**Tools > Stats** inspects individual geometry. Double-click the feature on its outline or at a point to open its requester. A rectangle's edge produces **Polygon Line**, with length, angle and layer. Use **Modify** after changing its fields or **Cancel** to inspect only. **Edit > Numeric** is a separate area operation. Enclose objects in a selection box and use the **Edit Numerically** requester to enter coordinates, width, height and angle for the selection. The first X,Y pair starts at the selection origin and the second pair starts at the same position for the result. Enter a smaller Width or Height to scale along that axis. Angles are entered in degrees.
 
 ## Editing single objects
 
@@ -130,7 +132,7 @@ The CLIP reopen view shows a standalone part loaded into stock and placed. GROUP
 | --- | --- |
 | Zoom → In | Magnify a chosen area. Click one corner of the region and double-click the other. |
 | Zoom → Out | Return toward a wider view. |
-| Zoom → Window | Mark a region as for Zoom In. DRAW Plus opens a detail window for the same drawing. Keep the overview behind it, or close the detail with its upper-left gadget. Zoom Window screenshot |
+| Zoom → Window | Mark a region as for Zoom In. DRAW Plus opens a detail window for the same drawing. Keep the overview behind it, or close the detail with its upper-left gadget. |
 | Full Display | Return the active view to the full drawing format. |
 | Grid On/Off | Show or hide the grid. **Grid Snap** is independent of grid visibility. |
 | Ruler On/Off | Show or hide the coordinate rulers. |
@@ -206,3 +208,4 @@ Save with a blank drawer if you want a native file header with a bare name. If t
 - If points jump near an existing edge or vertex, turn off Data Snap. Check Grid Size after zooming if the spacing seems to have changed. A contemporary DRAW Plus report describes grid behavior changing with zoom. [1987 DRAW Plus user discussion](https://decnotes.datacellar.net/showtopic.php?conf=25&topic=1073745106&userno=101)
 - If a part is in stock but absent from the canvas, use **Tools > Part** to place it. Part definitions and part placements are separate.
 - Watch **About Draw** for available memory. Many windows and interlaced resolution use more chip memory, and complex drawings can redraw slowly. If an edit warns that memory for undo is low, save a separate copy before trying it again. A period review describes the redraw delay on complex drawings. [Commodore Magazine, February 1989, p. 105](https://electronicsandbooks.com/edt/manual/Magazine/C/Commodore%20Magazine%20US/Commodore_Magazine_Vol-10-N02_1989_Feb.pdf#page=107)
+

@@ -85,6 +85,7 @@ The door types are our own, made with Add New: a flat leaf, 2050 high, in a fram
 | `56-slab-upstairs` | the slab of 56 on the second floor. It lies on the floor's level, 2743.2, and its top is at 3048 |
 | `59-fence` | "Private fence" from 1000,500 to 4000,500 |
 | `60-driveway`, `61-balustrade` | the same line |
+| `60-driveway-bent` | a driveway 1000 wide through 0,0, 4000,0 and 6000,3000. The plan shows its outline in orange. Zoom Extents doesn't count driveways, so it goes to an empty place when there's nothing else |
 | `64-cabinet-run` | the wall of 02 and base cabinets "4 drawers-24"w" from 2000,1000 to 3000,1000 |
 | `65-lot` | a square lot of 15,240, corner at 1000,500 |
 | `92-bathroom-checked` | the room of 3500 x 2350 with its closet, a door, a turning circle and a floor sheet. See below |
@@ -100,3 +101,17 @@ The door types are our own, made with Add New: a flat leaf, 2050 high, in a fram
 - **Toilet floor:** our type "Toilet floor 1525 x 1420", a green sheet 5 thick that we wrote as `92-toilet-floor.3ds` and imported as furniture. Its middle is at 761.8,813.3, turned by 90 degrees, and it hangs 700 off the floor. So it covers x 51.8 to 1471.8 and y 50.8 to 1575.8.
 
 The circle and the sheet overlap on the plan. The program lets them, because the sheet hangs higher.
+
+## Lines from a DXF file
+
+`93-dxf-colours` has the wall of 02 and `93-dxf-colours.dxf`, a file that we typed, read in with File > Import in millimetres. On its layer FRAME, whose colour is 3, there's a line in that colour, a red one (1), a blue one (5), and an arc of radius 500. NOTES, whose colour is 5, has the texts "Hello world", 200 high, and "Up", 300 high, red and turned by 90 degrees, a line of three points and a solid. The program moved it all to the middle of its plan.
+
+## Written by oldcad
+
+The plans in `written` came from oldcad, and the ones that end in `-saved` are what the program made of them when it opened them and saved them again.
+
+| File | What it is |
+|---|---|
+| `lines-and-texts` | a frame of 4000 x 3000, black, with a red diagonal. On another layer a blue circle of radius 1000, "Straight words" and "Turned words" at 37 degrees. The layer "Hidden", with one line, is hidden. The filled triangle became lines |
+| `solids` | "Big box", 2000 x 1500 x 1000, red, the edges of a blue one like it that hangs at 1000, and a green triangle that stands up |
+| `wall-text-changed` | `13-text`, with "Back door" turned by 0.5 radians in place of its text, a red line, and a blue box of 900 x 600 x 700, "Crate" |

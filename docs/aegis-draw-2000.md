@@ -55,9 +55,9 @@ In **Tools**, the lowercase **f1–f10** labels indicate plain function keys. Th
 | Arc | F5 | Click the center, click the start of the sweep to set its radius, then double-click at the end angle. Watch the preview for the direction. |
 | Circle | F6 | Click the center, then double-click a point on the circumference. |
 | Ellipse | F7 | Click one corner of the bounding rectangle and double-click the other. |
-| Text | F8 | Click the anchor, type the label and press Return. Set its character dimensions with **Options > Font Size**. |
+| Text | F8 | Click the anchor, type the label and press Return. Set its character dimensions with **Options > Font Size**. Use plain ASCII: é, à, ô, ñ and ü typed with Alt dead keys were not taken, and a lone ¨ was stored but drew nothing. |
 | Dimension | F9 | Click one endpoint and double-click the other. The label measures the point-to-point span. For an offset dimension, select a second pair of points parallel to the measured edge. Disable Data Snap if it pulls the dimension onto that edge. |
-| Part | F10 | Select a definition from **Parts In Stock**, then double-click at the insertion point. |
+| Part | F10 | Choose **Tools > Part** from the menu to get **Parts In Stock** (the F10 key selected the tool without opening the list). Select a definition, click **OK**, then double-click at the insertion point. |
 
 **Fast Menu** contains both rows of tools plus **SAVE**, **Z-IN**, **Z-OT**, **FILL**, **SMTH**, **GRID**, **DATA**, **RND**, **NUM**, **UNDO** and a row of color swatches. **GRID** and **DATA** toggle snapping. Use **Display > Grid On/Off** to hide the grid itself. The panel has its own close gadget at the left of the title.
 
@@ -113,14 +113,14 @@ For most **Edit** commands, click a clear first corner, drag out the rubber-band
 | Group | Ask for a name, replace the selection with a part instance and add its definition to stock. |
 | Mirror | Click the first and opposite box corners once each, then click outside the box in the desired direction. A click to the right reflects a copy across the right edge of the box. |
 | Array | Box the original, then set Width and Height offsets, Angle, and # Of Copies in **Array Area**. For example, Width 35, Height −5, Angle 0 and # Of Copies 2 keep the original and add copies 35 units right and 5 down, then 70 units right and 10 down. |
-| Numeric | Box the objects to open **Edit Numerically**. The first X,Y pair is the selection origin, the second is the result origin. Width and Height start at the box's dimensions. Adjust either dimension to scale along that axis, or enter an Angle in degrees. Click **Modify**. Numeric area requester |
+| Numeric | Box the objects to open **Edit Numerically**. The first X,Y pair is the selection origin, the second is the result origin. Width and Height start at the box's dimensions. Adjust either dimension to scale along that axis, or enter an Angle in degrees. Click **Modify**. |
 
 A contemporary V1.00 report also describes the Paste shortcut failure. [John Steiner, *Amazing Computing*, March 1989, p. 54](https://amigaland.com/dataz/press_magazine/Amazing_Computing/PDF_TXT/Amazing_Computing_Vol_04_03_1989_Mar.pdf#page=56)
 
 ## Make, insert and share parts
 
 1. Draw the component and use **Edit > Group**. Enclose it in a box and double-click the opposite corner. Click the name field in **Type Name**, enter a short stock name and press Return.
-2. Choose **Tools > Part** to reopen **Parts In Stock**. Choose the name, move the preview to the insertion point and double-click. Each placed instance refers to the stock definition. A shape in stock becomes visible in the drawing once you place it.
+2. Choose **Tools > Part** to reopen **Parts In Stock**. Choose the name, move the preview to the insertion point and double-click. Each placed instance refers to the stock definition. A shape in stock becomes visible in the drawing once you place it. The insertion point of a part is the second corner of the box you drew to group it. Grouping a selection that already holds a part copies that part's objects into the new one, so parts do not nest. Stretching a part unequally leaves its circles round. **Mirror** on a part stores a mirrored reference.
 3. Use **Project > Save As > Part** to write an independent definition. Pick its name, click **OK**, then enter a writable drawer and a filename. Open that file in another drawing with **Project > Open > Parts**, then place it using the Part tool.
 4. Save the receiving drawing to retain its stock definitions and references. **Save As > Part List** writes a text inventory with the names and counts of placed parts. The data disk's library has **Appliances**, **Electrical**, **Electronic**, **FloorPlans**, **Furnishings**, **PC.Board** and **Plumbing**. Enter a category drawer such as `DF1:Parts/Plumbing` in the requester and press Return to browse its definitions.
 
@@ -140,9 +140,9 @@ A contemporary V1.00 report also describes the Paste shortcut failure. [John Ste
 | Layers Shown | Select which layers appear. |
 | Resolution > Medium, High, Workbench | Use a 640 × 200 or 640 × 400 private screen, or put the drawing on Workbench. |
 
-**Preferences > Layer** selects the layer that receives new objects. The requester's columns run **A–Y** and rows **0–9**. For example, select B in row 0 for **B0**. **Display > Layers Shown** controls visibility separately. If a known object has vanished, check the visible layers, zoom and pen color. The native file retains layer assignments. Use **Stats** to inspect a selected object's layer.
+**Preferences > Layer** selects the layer that receives new objects. The requester's columns run **A–Y** and rows **0–9**. For example, select B in row 0 for **B0**. Only **A0** to **P0**, the sixteen boxes drawn with an inner outline, can be picked. Clicks on the others do nothing, although drawings on the data disk use higher layers. **Display > Layers Shown** controls visibility separately. It is not saved with the drawing. A hidden layer is left out of a plot. If a known object has vanished, check the visible layers, zoom and pen color. The native file retains layer assignments. Use **Stats** to inspect a selected object's layer.
 
-High mode uses an interlaced display. Medium mode uses fewer scan lines. In Workbench mode the drawing sits in an ordinary desktop window and takes on the Workbench palette. Switch back to High or Medium for the full drawing palette. A 1989 account reports that Workbench mode can use available Fast RAM. 55](https://amigaland.com/dataz/press_magazine/Amazing_Computing/PDF_TXT/Amazing_Computing_Vol_04_03_1989_Mar.pdf#page=57)
+High mode uses an interlaced display. Medium mode uses fewer scan lines. In Workbench mode the drawing sits in an ordinary desktop window and takes on the Workbench palette. Switch back to High or Medium for the full drawing palette. A 1989 account reports that Workbench mode can use available Fast RAM. · [John Steiner, *Amazing Computing*, March 1989, p. 55](https://amigaland.com/dataz/press_magazine/Amazing_Computing/PDF_TXT/Amazing_Computing_Vol_04_03_1989_Mar.pdf#page=57)
 
 ## Drafting settings and colors
 
@@ -153,10 +153,10 @@ High mode uses an interlaced display. Medium mode uses fewer scan lines. In Work
 | Fill Pattern | Choose one of eight samples, including solid, horizontal, vertical, grid and diagonal hatch. Enable **Filled** for a closed shape. |
 | Grid Size | Set separate X and Y spacing. The supplied settings start at 5 by 5. Click **Modify** to apply the values. |
 | Grid Pattern | Set the pattern of the visible grid. |
-| Units | Choose **English**, **Decimal** or **Feet** for measurement display. Decimal is convenient for the exact-entry examples here. |
+| Units | Choose **English**, **Decimal** or **Feet**. Decimal is convenient for the exact-entry examples here. In **Feet**, type feet and inches with marks (`20'`, `1'8"`, `80'6"`): a plain `30.5` got **Bad Number Format or Values**, and `2'6.5"` as a length was taken as 2 feet. The drawing then holds feet, and does not record which unit was used. |
 | Orient Plot | Choose **Horizontal** or **Vertical**. |
 | Set Rounding | Set the numeric rounding increment, then turn **Preferences > Rounding** on. |
-| Format | Set the drawing name, lower-left X,Y, width, height and scale in **Drawing Format**. The initial sheet is (0,0) to (168,120). Use **Full Display** to see the new extent. |
+| Format | Set the drawing name, lower-left X,Y, width, height and scale in **Drawing Format**. The number fields are short: a width typed as 1000000 became 100000. The initial sheet is (0,0) to (168,120). Use **Full Display** to see the new extent. |
 | Font Size | Set independent character Width and Height for new text and dimensions. The default settings list 5 and 10. |
 
 | Preferences command | Effect |

@@ -1,0 +1,5 @@
+facet   cart   Results:tri-rot-z-30
+center  0.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+f00   0 0 0   5 8.66 0   8.66 -5 0

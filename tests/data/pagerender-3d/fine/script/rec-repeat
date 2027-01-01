@@ -1,0 +1,3 @@
+script   Results:rec-repeat
+
+{ rotate z 30 }*3

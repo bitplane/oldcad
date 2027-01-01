@@ -84,12 +84,12 @@ There is no "draw line" command: in EDIT mode, a left click starts a line. Each 
 |---|---|---|
 | Type ligne | line type | box *Définir type ligne*: solid, dashes, widely spaced dashes, dash-dot |
 | Largeur ligne | line width | 0.3 to 4.5 mm, used in steps of 0.3 mm |
-| Sélectionner ligne | select line | opens the box *Propriétés ligne* (line properties) with *sans* (none), *électr.* (electrical), *autres* (other) |
+| Sélectionner ligne | select line | opens the box *Propriétés ligne* (line properties): click *sans* (none), *électr.* (electrical) or *autres* (other). Lines drawn from then on carry that mark in the file; they look the same |
 | Ajuster extrémités | fit ends | on/off: a new point clicked close to the end of an existing line jumps to that end |
 | Montrer épaisseur ligne | show line width | on/off: draws wide lines wide on screen. When off, every line looks thin |
 | Repères X, Repères Y | X and Y marks | reference lines along X or Y (mode words LIGNE-X and LIGNE-Y) |
 | Direction préférent. | preferred direction | on/off: lines are held horizontal or vertical |
-| Couper ligne | cut line | click a line (it turns dotted), then click it again: **the whole line is deleted** |
+| Couper ligne | cut line | click a line (it turns dotted), then click it again: **the whole line is deleted**. In two later tries the line left the screen but was still in the saved drawing: check after reopening |
 | Tronquer ligne | trim lines | two clicks, see below |
 
 The type and width stay as set for everything you draw next.
@@ -98,7 +98,7 @@ The type and width stay as set for everything you draw next.
 
 ## Circles, rectangles and arcs (menu Options)
 
-**Tracer cercle** (circle). Move to the centre, hold the left button and drag right and down. A circle in a dotted box grows round the centre; watch it and release at the size you want (a purely sideways drag gives nothing). Left click to fix it, right button to leave.
+**Tracer cercle** (circle). Move to the centre, hold the left button and drag right and down. A circle in a dotted box grows round the centre; watch it and release at the size you want (a purely sideways drag gives nothing). The radius comes out at about half the distance dragged to the right. Left click to fix it, right button to leave.
 
 **Tracer ellipse.** The same: hold at the centre, drag right and down. The distance dragged in X and in Y gives the two half axes.
 
@@ -117,20 +117,22 @@ Circles, ellipses and arcs are made of many short straight lines. Once drawn the
 ## Hatching (Options > Hachurer)
 
 1. The first box, *Espacement et angle hachures* (hatch spacing and angle), takes an angle from -90 to +90 degrees and a spacing from 0.3 to 4.5 mm; it starts at 45 and 3.0. Click OK.
-2. A second box, *Angle et espacement grille* (angle and spacing of the grid), starts at -45 and 3.0. It is the second direction for cross hatching. Click OK.
+2. A second box, *Angle et espacement grille* (angle and spacing of the grid), starts at -45 and 3.0. It is the second direction for cross hatching. Click OK, or click **Annuler** to hatch in one direction only.
 3. Click a line of the outline. The outline turns dotted and the box *Polygone* asks **OK** or **cont** (continue). Click OK.
 4. Click a line of the outline again. The hatching is drawn.
 
-If the program cannot follow a closed outline it reports *Polygone incréable* (polygon cannot be made).
+*cont* doesn't make a shape with a hole: clicking an inner rectangle after it brings the message below. If the program cannot follow a closed outline it reports *Polygone incréable* (polygon cannot be made).
 
 ## Dimensions (Options > Mesures)
 
 1. In the box *limitation ligne de cote* choose the ends of the dimension line: **Flèche** (arrow), **Tiret** (stroke) or **Aucune** (none).
-2. In the box *Chiffres après virgule* choose the number of decimals, 0 to 3.
+2. In the box *Chiffres après virgule* choose the number of decimals, 0 to 3. The button *2*, which is highlighted at first, doesn't close the box, and Return then gives a figure with no decimals. 0, 1 and 3 work.
 3. Click the first of the two lines to be measured (it turns dotted), then the second. The dimension line appears at the height where you clicked the second.
 4. The figure now follows the cross-hair. Click where it is to stand, and only then press the right button.
 
 For example, on a rectangle 20 mm wide, clicking the left side and then the right side gives the figure 20.
+
+With a scale other than 1:1 (Image > Echelle) the status line counts in **m**, and so does the figure: a 40 mm line at 1:10 reads 0.400. With the unit set to Inch/10 the same 40 mm line read 20.000.
 
 The dimension is ordinary lines and lettering. It does not change if you later move or stretch the part.
 
@@ -157,6 +159,8 @@ The dimension is ordinary lines and lettering. It does not change if you later m
 | Copier | copy (ticked at first) | hold inside the box and drag: a copy follows, the original stays |
 | Déplacer | move | with this ticked, dragging moves the part instead of copying it |
 
+Letters are mirrored with their part, but turn only in steps of 90 degrees: after a turn of 30 degrees they move and stay upright.
+
 **Finish every change the same way:** while the dotted box is shown you can still drag it to its place; then **left click to fix it, and only then press the right button**. If you press the right button before the left click, the changed part is thrown away: mirror a part, press the right button at once, and it is gone from the drawing.
 
 Which things a window picks up is set in **Définitions** (menu 2), under *Les manip. de fenêtres n'agissent que sur* (window operations act only on): *Texte* and *Lignes*, both ticked at first. Below them are *Couper* (cut) and *Extrait* (extract, ticked at first).
@@ -167,7 +171,7 @@ A symbol is a part saved in its own file with the extension `.SYM`.
 
 **Sauvegarder symbole** (save symbol). Select a window round the part, choose the command and give a name in the file selector.
 
-**Charger symbole** (load symbol). In the selector open the folder you want and give the file name **with its extension**, for example `CHAISE.SYM`. Without the extension nothing appears. The symbol comes in a dotted box near the lower left of the view, at the place it had relative to 0,0 when it was saved. Hold inside the box and drag it to its place, release, left click, then right button.
+**Charger symbole** (load symbol). In the selector open the folder you want and give the file name **with its extension**, for example `CHAISE.SYM`. Without the extension nothing appears. The symbol comes in a dotted box near the lower left of the view, at the place it had relative to 0,0 when it was saved. Hold inside the box and drag it to its place, release, left click, then right button. When you drag, the lower left corner of the window that was saved goes to where the pointer is. A symbol can be saved with other symbols inside it.
 
 **Effacer symbole** (delete symbol) and **Renommer symbole** (rename symbol) work on symbol files.
 
@@ -188,7 +192,7 @@ The folder DEMOS holds the sample drawings CHIMIE.000, COTE.000, PLAN.000 and SP
 
 ## Text
 
-In EDIT mode, move the cross-hair to where the text is to start and type, **without clicking first**. At the normal size the letters are 3 mm apart. Press the right button when you have finished. Return does not end the text; it draws a character. After a left click you are drawing a line, and typing then shows nothing.
+In EDIT mode, move the cross-hair to where the text is to start and type, **without clicking first**. At the normal size the letters are 3 mm apart (the size, 1/4 to 4, multiplies this). Text does not wrap: at the right edge of the view every further character lands on the same spot. Press the right button when you have finished. Return does not end the text; it draws a character. After a left click you are drawing a line, and typing then shows nothing.
 
 Set how new text is written in **Définitions** (menu 2) before you type:
 
@@ -201,7 +205,7 @@ Set how new text is written in **Définitions** (menu 2) before you type:
 
 At 90 degrees the text runs upward.
 
-Extra characters: **Control-A to Control-N** type the characters with codes 224 to 239. **Control-Q** puts two arrows on the last line.
+Extra characters: **Control-A to Control-N** type the characters with codes 224 to 239 (Control-A to F give 224-229 and Control-I to N 232-237; Control-G and H give nothing). **Control-Q** puts two arrows on the last line.
 
 **Etat > Jeu de caractères** shows the character set.
 
@@ -218,16 +222,16 @@ GFA-Draft has 10 layers, *Plan 1* to *Plan 10*. Each layer is a drawing file of 
 | French | Meaning | Notes |
 |---|---|---|
 | Zoom extrait | zoom the view | box *Extrait image, agrandir / réduire* (enlarge / reduce): 4, 3, 2, 1, 1/2, 1/3, 1/4. Choose 1 to return |
-| Déplacer | move the picture | under the heading *Modification de l'image entière* (change the whole picture) |
+| Déplacer | move the picture | under the heading *Modification de l'image entière* (change the whole picture). A box *Déplacer image* asks *Valeur X* and *Valeur Y* in mm (10 and 10 at first); negative values work |
 | Effacer image | erase the picture | asks *Effacer image complète*, OK / Annuler |
-| Zoom image complète | scale the whole drawing | changes the drawing itself, not just the view |
-| Rotation 90 degrés | turn the whole drawing | |
+| Zoom image complète | scale the whole drawing | changes the drawing itself, not just the view. Box *Facteur d'agrandissement image*, 0.01 to 9.99; it scales from the point 0,0 |
+| Rotation 90 degrés | turn the whole drawing | it turns about the whole sheet (a point x,y goes to 660-y, x), so a drawing near 0,0 ends up far to the right of the view |
 | Quadrillage | grid | *Echelle du quadrillage*: 2, 4, 5, 8, 10, 16, or Annuler |
 | Sélectionner plan / Montrer plans / Couleurs des plans | layers | see above |
 | Coordonnées | coordinates | *Type de la position*: absolue, relative or distance. Click a choice |
 | Inverser | invert the screen | |
 | Echelle | scale | *Définir échelle*, 1:1 to 1:1000 |
-| Dimensions: pouces/mm | inches or millimetres | switches the status line between mm and Inch/10 |
+| Dimensions : pouces/mm | inches or millimetres | switches the status line between mm and Inch/10 |
 
 ## Printing (menu 2: Imprimante)
 
@@ -254,7 +258,7 @@ The items are those of the printer menu without *Densité*. The installed plotte
 2. Box *Interface*: click **Centronics** (parallel port) or **RS 232** (serial port).
 3. After a sheet, the box *Feuille suivante* (next sheet) offers **OK** or **Annuler**. Click one; Return does nothing.
 
-For a serial plotter set the Atari's RS 232 port to **XON/XOFF** handshaking first. The program's message *Objet hors limites* means that something lies outside the limits of the sheet.
+For a serial plotter set the Atari's RS 232 port to **XON/XOFF** handshaking first (READ.ME). The program's message *Objet hors limites* means that something lies outside the limits of the sheet.
 
 ## Settings (menu 2: Définitions)
 
@@ -288,7 +292,7 @@ The plotter menu opens a selector on the folder `TABLETR`, but on this disk the 
 - **Plotters supplied** (folder PLOTTER): APPLE_CP, B_1500, CX_6000, C_1603, C_1604, DMP_3, DMP_40, HI_80, HPX_84, HP_7475, KYOCERA, MP_1000, NPR_5000, PIXY_3, PL_1000, PL_22_B, SE_281, SPL_410, VP_6801.
 - **Printers supplied** (folder PRINTER): 5520_E, 5520_I, CP_80X, DP_510, EPSON, EPSON_A3, HP_LASER, IBM, IBM_A3, LQ2500, LQ800, ML_182, ML_92, NEC_CP6, NEC_CP7, NEC_P2, NEC_P2C, NEC_P3, NEC_P3C, NEC_P6, NEC_P7, OKI292, OKI293, OKI293_C.
 
-For a device that is not listed, copy the file `EXEMPLE` in the same folder and edit it with any text editor.
+For a device that is not listed, copy the file `EXEMPLE` in the same folder and edit it with any text editor (READ.ME).
 
 ## CONVERT.PRG
 
@@ -327,4 +331,4 @@ Drawings are compact binary files (the small ones are 512 bytes): the drawing is
 - **Boxes that ignore Return** have to be clicked.
 - **The view has moved:** read X-POS and Y-POS, or scroll back with the arrows at the right and bottom.
 - Line type, line width and text settings stay until you change them.
-- Do not use desk accessories with windows while the program runs.
+- Do not use desk accessories with windows while the program runs (READ.ME).

@@ -133,6 +133,16 @@ change one.
 - Nothing checks that the sizes make sense together. You can draw a 1 x 1 inch tote bag with
   full-length straps.
 
+**The program drafts in whole inches** for most sizes:
+
+- **Pocket Height and Width in halves are rounded to the nearest even whole number:** 4.5 x 3.5 gives a
+  4 x 4 pocket, 6.5 x 5.5 gives 6 x 6. The box and the pattern then disagree, and no message tells you.
+- **In centimetres, sizes other than Around Head are rounded to whole inches** before the pattern is drafted:
+  a band height of 14 cm is drafted 6 in (15.24 cm), a bag width of 40 cm as 16 in (40.64 cm), a shawl length
+  of 100 cm as 39 in (99 cm). A 10 x 8 cm pocket is drafted 4 x 3 in. The style sheet shows the converted
+  figure (15, 41, 99), though for pockets it shows what you chose. Around Head is used as chosen. Measure the
+  printed piece if a centimetre matters.
+
 **What is remembered while the program runs:**
 
 | Settings | When you choose another style |
@@ -349,7 +359,7 @@ program ends.
 
 ### The print screen
 
-The title is **Print: PATTERNS**, **Print: POCKET** or **Print: STYLESHEET**, according to
+The title is **Print : PATTERNS**, **Print : POCKET** or **Print : STYLESHEET**, according to
 the tab. Red dashed lines show how the drawing falls on sheets of paper. Each tab is printed
 separately.
 
@@ -417,7 +427,7 @@ saved. Return to previous screen?" Yes discards everything.
 | **Open Image** | add a picture |
 | **Scale Image** | resize the selected picture |
 | **Rotate Image** | turn it |
-| **Copy Image** | make one copy, to the right |
+| **Copy Image** | make one copy, 5 inches to the right; nothing is selected afterwards |
 | **Flip Horz.** | turns it **upside down** |
 | **Flip Vertical** | mirrors it **left to right** |
 | **Zoom All** | show everything |
@@ -446,7 +456,8 @@ are under it.
 
 - **Select a picture** by clicking inside it: it is covered with red hatching.
 - **Select a pattern piece** by clicking **on one of its lines**: the piece turns red.
-- **Move** either by dragging. Over a selected object the pointer becomes a four-way arrow.
+- **Move** either by dragging. Over a selected object the pointer becomes a four-way arrow
+.
 - **Delete key** removes the selected picture. There is no undo. Pattern pieces can't be
   deleted.
 - Scale, Rotate, Copy and the flips work on pictures only. Otherwise you get "Please select an
@@ -459,8 +470,12 @@ present size. Type a figure or use the arrows (1 % steps), then **Apply**. **Pro
 (ticked) keeps the shape; untick it to stretch one way only. The box stays open until you
 close it. The picture shrinks or grows about its middle.
 
-**Rotate Image** offers 45 (the default), 90, 135, 180, 225, 270 and 315 degrees, or type any
-angle in the **Deg.** box, then **Apply**. Angles are anticlockwise.
+**Rotate Image** offers 45 (the default), 90, 135, 180, 225, 270 and 315 degrees, or type an
+angle in the **Deg.** box, then **Apply**. Angles are anticlockwise, and turns add up.
+
+**Trap:** anything **over 90 and up to 270 degrees only turns the picture half way round**. To get 135 degrees, turn 90 and then 45; to get 270, turn 90
+three times. 30, 45, 90 and 315 work as asked. A black-and-white (1-bit) BMP can go blank after turning
+it 90 degrees: save such a design as a 24-bit BMP.
 
 If parts of lines or pictures go missing after a change, use Zoom All to redraw.
 
@@ -471,6 +486,9 @@ they stay together:
 
 1. Drag a box round the piece and its pictures.
 2. Click **Group**.
+
+The box must go right round an object to catch it. To move a group of pictures or pieces, drag a box round it
+first, then drag one of its parts.
 
 A click on a line of the piece then selects the whole group. **Ungroup** separates them again;
 select the group first. With nothing selected you get "Please select the objects to group" or

@@ -1,0 +1,34 @@
+##RenderMan RIB-Structure 1.0
+version 3.03
+
+Display "hama_out.tif" "file" "rgba"
+Format 320 240 1
+Projection "perspective" "fov" [30.537 ]
+Rotate -14.036 1 0 0
+Rotate -0.000 0 1 0
+Translate -0.000 -5.000 20.000
+FrameBegin 1
+LightSource "ambientlight" 1 "intensity" [0.3 ]
+Attribute "light" "shadows" "on"
+LightSource "pointlight" 0  "intensity" [100]  "lightcolor" [1.000 1.000 1.000]  "from" [5.000 5.000 5.000] 
+WorldBegin
+## patch_obj_00
+AttributeBegin
+Color [0.922 0.173 0.663]
+Surface "plastic" "Ka" [0.5 ] "Kd" [0.5 ] "Ks" [2 ]
+TransformBegin
+Basis "bezier" 3 "bezier" 3
+TransformEnd
+AttributeEnd
+
+## patch_obj_01
+AttributeBegin
+Color [0.922 0.173 0.663]
+Surface "plastic" "Ka" [0.5 ] "Kd" [0.5 ] "Ks" [2 ]
+TransformBegin
+Basis "bezier" 3 "bezier" 3
+TransformEnd
+AttributeEnd
+
+WorldEnd
+FrameEnd

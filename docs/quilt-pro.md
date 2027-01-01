@@ -134,14 +134,20 @@ there. It doesn't select the old one.
   Set Patch Width, Patch Height, Patches Across and Down, tick "Show patch guidelines", and
   pick a colour with Line Colors. They start 1 inch in from the top left.
 
-**Options > Snap** has:
+**Options > Snap** has these. Only one of Rotation Increments, Size Increments and Grid Snap can be on, and
+clicking the one that's on turns it off:
 
 | Setting | What it does |
 |---|---|
-| Rotation Increments | rotating moves in steps of this angle. 5 to 355 degrees. With 45 it turns exactly 45 |
+| Rotation Increments | rotating moves in steps of this angle. 5 to 355 degrees. With 45 it turns exactly 45 and with 15 exactly 15 |
 | Size Increments | patches grow in steps of this size while you draw |
 | Grid Snap | as the Snap button |
 | Point Snap Distance | how near a corner a right click must be |
+
+**Small circles** are saved in the wrong place. A circle with a radius under about 7/8 inch at 100% zoom comes
+back round the top left corner when the file is opened again. Zoom in with `>>` before you draw one, so that its
+radius on the screen is an inch or more. Don't try to repair one with Move or Flip, which scatter it further:
+delete it and draw it again.
 
 ## Selecting
 
@@ -218,7 +224,7 @@ In a quilt layout Undo only takes back painting.
 | Setting | Choices |
 |---|---|
 | Pen Type | Solid, Dash, Dot, Null (no outline) |
-| Width | 1 to 5. The help says Windows can't draw a dashed or dotted line wider than 2 |
+| Width | 1 to 5. Set it with the small arrows, as a typed number may not take. A dashed or dotted line wider than 2 comes out solid |
 | Brush Type | Solid, Fabric, Null (see-through) |
 | Pen Color >>, Brush Color >> | a grid of 256 colours |
 | Change selected only | tick to change the selected patches |
@@ -312,8 +318,8 @@ size when you lay it out.
 | Block menu | What it does |
 |---|---|
 | New | clear the drawing area |
-| Open | open a block. The box shows a preview and the title. It comes in zoomed to fit, with everything selected |
-| Save, Save As | write a `.BLK`, with a title of up to 32 characters |
+| Open | open a block. The box shows a preview and the title. The block is **added to** what's already drawn, zoomed to fit, with the new patches selected. Choose Block > New first unless you want both |
+| Save, Save As | write a `.BLK`, with a title of up to 29 characters |
 | Template | print cutting templates. See [Printing](#printing) |
 | Delete | pick a block, press Delete, answer Yes to "Are you sure?" It can't be undone |
 
@@ -401,7 +407,7 @@ alternate two blocks, use odd numbers across and down.
 |---|---|
 | One per block | one border unit beside each block |
 | As many as fit | as many units as fit at the design length |
-| Specific Count | the number you give |
+| Specific Count | the number you give. Use the small arrows, as a typed number may not take |
 
 **Set the fitting from the right-click on the border.** Changing it with the Border Fitting
 button under Block Settings changes nothing, on screen or in the saved file. Right-click
@@ -531,6 +537,8 @@ background gets painted over the appliqué. Refresh puts the order right on scre
 | `.PAL` | 16 colours | `PALETTES` |
 | `.BMP` | a fabric | `FABRICS` |
 | `QUILTPRO.INI` | your settings | `C:\QUILTPRO` itself |
+
+A drawing with nothing in it can't be saved ("Can't Save: No patches to save").
 
 **File menu:** New Project, Open Project, Save Project, Save Project As, Delete Project, Save
 Settings, Preferences, Print, Print Setup, Exit.

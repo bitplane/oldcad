@@ -1,0 +1,22 @@
+1,1,845,57,Face Rail(s),Oak-19
+2,1,845,38,Face Rail(s),Oak-19
+4,2,775,51,Stile(s),Oak-19
+5,1,679,51,Mullion(s),Oak-19
+6,1,397,51,Mid Rail(s),Oak-19
+7,1,895,946,Back,Oak ply-6
+8,1,949,613,Top,Oak ply-19
+9,1,930,584,Bottom,Oak ply-19
+10,1,876,584,Side(s),Baltic birch-10
+11,1,876,584,Side(s),Oak ply-19
+12,1,454,584,Shelve(s),Oak ply-19
+13,1,746,584,Divider(s),Oak ply-19
+14,1,946,117,Toekick,Oak ply-19
+16,2,930,51,Nailer(s),Oak ply-19
+17,1,422,152,Dw Face(s),Oak-19
+18,1,346,102,Dw Front(s),Baltic birch-13
+19,1,346,102,Dw Back(s),Baltic birch-13
+21,2,508,114,Dw Side(s),Baltic birch-13
+22,1,508,359,Dw Bottom(s),Oak ply-6
+23,1,416,308,Dr Panel(s),Oak-19
+25,2,527,64,Dr Stile(s),Oak-19
+27,2,314,64,Dr Rails(s),Oak-19

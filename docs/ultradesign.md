@@ -166,7 +166,7 @@ A practical copy operation is **Empty → Box In → Clone**. Draw the selection
 | **Ortho Swit** | Ctrl+F8 | Toggle orthogonal drafting constraint. |
 | **Q Hatching** | Ctrl+F9 | Substitute a quick display for patterned hatching. |
 
-**Linear** sets the coordinate and measurement representation. Choices are decimal feet and inches (**Eng X' X.X"**), feet with fractional inches (**Eng X' X-X/X"**), decimal feet, decimal inches, miles, millimeters, centimeters, meters and kilometers. **Angular** offers decimal degrees, degrees with decimal minutes, degrees/minutes/seconds, radians and gradians. Select the wanted format before typing numbers into command or setup fields.
+**Linear** sets the coordinate and measurement representation. Choices are decimal feet and inches (**Eng X' X.X"**), feet with fractional inches (**Eng X' X-X/X"**), decimal feet, decimal inches, miles, millimeters, centimeters, meters and kilometers. **Angular** offers decimal degrees, degrees with decimal minutes, degrees/minutes/seconds, radians and gradians. Select the wanted format before typing numbers into command or setup fields. The file keeps millimeters whatever the setting; decimal feet are converted as US survey feet (304.8006 mm), inches as 25.4 mm.
 
 **Origins → Set Temporary (Ctrl+T)** picks a local reference point. **Restore** removes that temporary reference. **Set Permanent (Ctrl+O)** picks the new drawing origin. Save a separate copy before a permanent change if other drawings use the old reference.
 
@@ -180,7 +180,7 @@ Each drawing object belongs to one layer and one group and references a pen. Let
 
 | **Setup → Attributes** | Keys | Use |
 | --- | --- | --- |
-| **Pen Styles** | P | Choose or add pens. Edit display color, hardcopy color, line pattern, plotting order, carousel and autopen settings. |
+| **Pen Styles** | P | Choose or add pens. Edit display color, hardcopy color, plotting order, carousel and autopen settings, and a comment. The V1.0(44)-F requester has no line pattern or line width. |
 | **Layers** | L | Choose or add a named category. Manage its display, lock, ghosting and plotting properties. |
 | **Groups** | G | Choose a group in the drawing tree. Add a child relative to the current path. Manage group color, comment and the assembly setting when building a library. |
 | **Lettering Styles** | S | Choose or add a style, load/select a stroke font, and set font height, sheet height, slant and aspect ratio. |
@@ -197,7 +197,7 @@ Library **Maintenance** opens or writes a library as the working document. **Use
 | --- | --- | --- |
 | **Use Library** | RAmiga+U | Choose a `.ulb` as the source. |
 | **Insertion Setup** | RAmiga+S | Set **Rotation** and **Scale**. Use **X-Flip** or **Y-Flip** for a reflected part and **Clip** to select the inserted geometry for further operations. |
-| **Select Assembly** | RAmiga+I | Browse the group tree in the chosen library and pick the wanted assembly. |
+| **Select Assembly** | RAmiga+I | Browse the group tree in the chosen library. Clicking a name opens that branch, so to choose an item type its name in **Entry**, then click **Select**. |
 | **Insert Assembly** | RAmiga+P | Follow the request for the insertion handle point on the destination drawing. |
 | **Maintenance → Load, Save As, Save, New** | | Open, name, update or create a working library. Finish and save the current drawing before changing document mode. |
 
@@ -214,7 +214,7 @@ To build a library, create a separate group per reusable part and put its geomet
 | **Cmds → Array** | | Launch `arraycopy.uurx` in ARexx. |
 | **Cmds → Example** | | Read and execute the disk's `example.uucm`. Use a scratch drawing, since the script changes settings and adds geometry. |
 
-Put each command on its own line and press Return. The following example sets millimeters, creates a pen and adds a three-sided chain and label. Use it on a fresh drawing.
+Put each command on its own line and press Return. The following example creates a pen and adds a three-sided chain and label, in the drawing's current units (millimeters in a new drawing). Use it on a fresh drawing.
 
 ```text
 $$linear_units=mm
@@ -224,7 +224,40 @@ line 35,28 105,28 105,65 35,65
 text 40,75 "Plate"
 ```
 
-The coordinate pair is `x,y` and quotation marks delimit a string with spaces. Create one attribute at a time with `create pen`, `create layer` or `create group`, then select it with `set current/pen`, `set current/layer` or `set current/group`. `set color 6 0C0` sets one palette slot from three hexadecimal RGB digits. Disk 1's `Dialog/example.uucm` also sets `$$bound_x_min`, `$$bound_y_min`, `$$bound_x_max` and `$$bound_y_max`. Use `!` for comment lines in a command file, and `TAKE example.uucm` to execute the file from the configured Dialog drawer. `LOAD_DIALOG` in the configuration names the command file to run at launch.
+The coordinate pair is `x,y` and quotation marks delimit a string with spaces. Use `!` for comment lines in a command file, and `take example.uucm` to execute a file from the configured Dialog drawer. `LOAD_DIALOG` in the configuration names the command file to run at launch.
+
+### Commands that work
+
+These were run in V1.0(44)-F. Qualifiers start with `/` and follow a word or value with no space.
+
+| Command | What it does |
+| --- | --- |
+| `line x,y x,y ...` | A chain of lines. Add `/rel` to a point to give it relative to the one before: `line 20,30 100,0/rel 0,50/rel`. |
+| `ellipse cx,cy,rx,ry` | Circle or ellipse. `/start=0/end=90` makes an arc (counterclockwise from start to end), `/rotate=30` turns it. |
+| `text x,y "string"` | Lettering in the current style. `/rotate=45` turns it. |
+| `hatch/fill x,y` | Solid fill of an outline. |
+| `hatch/file=Hatch_Lib_One/pattern=Grid/scale=1/rotate=45 x,y` | Patterned fill. Keep another qualifier after the pattern name: a space straight after the name stops the pattern being found. |
+| `create pen Name/color=6/hardcolor=0F0` | New pen. `/template=Default_Pen` copies one. |
+| `create layer Name/nodisplay`, `/lock`, `/ghost`, `/noplot` | New layer with that setting. |
+| `create group Name` | New group under the current group. |
+| `create style Name/height=10/slant=20/aspect=2` | New lettering style. |
+| `set current/pen Name`, `current/layer`, `current/group`, `current/style` | Choose what new objects use. |
+| `set color 6 0C0` | Set a palette slot from three hexadecimal RGB digits. |
+| `clip/drag/offset=80,20`, `clip/clone/from=x,y/to=x,y`, `clip/scale/steady=x,y/factor=1.5`, `clip/rotate/steady=x,y/angle=90`, `clip/flip/x=100`, `clip/flip/y=70` | Work on the clip buffer. Fill it on the drawing screen first, for example with **B** (Box In). Flipping mirrors lettering too. |
+| `save name.uvw/view`, `load name.uvw/view`, `new/view` | Save, load, clear. `new/view` keeps the pens, layers, groups and styles; load an empty drawing to reset them. |
+| `new/library`, `save name.ulb/library` | Start and save a symbol library. |
+
+The console prints `parse error` after `save/view`, `load/view` and `new/view` although they have worked. A command file prints nothing.
+
+### Traps
+
+- **The two unit variables are swapped.** `$$linear_units=` sets the angle unit and `$$angular_units=` sets the length unit, by position in the other list. `$$angular_units=grad` gives millimeters, `=rad` inches, `=degms` decimal feet; `$$linear_units=edi` gives degrees, `=di` radians, `=mm` gradians. The disk's `example.uucm` says `$$linear_units=mm`, which leaves the lengths alone and switches angles to gradians. The **Setup → Linear** menu is the safe way.
+- `/ghost` stays on: layers, pens and groups created later in the same session come out ghosted (dotted) until the program is restarted.
+- `line` with `/toarrow` or `/fromarrow`, and `text` with `/handle=`, are accepted and have no effect. Use the toolbar arrow buttons.
+- `create style .../font=triplex_times` reports `Could not find font`. Choose fonts in **Lettering Styles**.
+- `set current/group` found only groups directly under the root.
+- A command file with accented (Latin-1) characters in a string hung the console.
+- `save name.uvw/view` to another volume reported success and left no file. Save to the current directory.
 
 The supplied `arraycopy.uurx` requests the column and row counts and spacing, then a corner pick. Prepare a clip selection before running it. The script uses `RESULT @` for an interactive point and `CLIP/CLONE/FROM=` and `CLIP/CLONE/TO=` for the copies. ARexx needs a working ARexx host and `rexxsyslib.library`. The program's port names use `UltraDesign_P` followed by an instance number. Use the disk script as the syntax reference for this release. The interactive console and command files were tested. The ARexx array example was examined from disk.
 

@@ -1,0 +1,1 @@
+.N;19:.I;;17:IN;PA;SP1;LTPU;PU    0,    0;PD15657,10960;PU;SP;.N;19:.I;;17:IN;PA;SP1;PU;SP;.N;19:.I;;17:IN;PA;SP1;PU;SP;.N;19:.I;;17:IN;PA;SP1;PU    0, 7519;PD 4916,10960;PU;SP;.N;19:.I;;17:IN;PA;SP1;PU 4917,    0;PD13600, 6078;PU;SP;.N;19:.I;;17:IN;PA;PU;SP;

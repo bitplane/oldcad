@@ -95,7 +95,7 @@ The construction names and dash lengths are from `DC.HLP`. For `Q`, `H`, `I`, `V
 
 ### Arcs and circles
 
-Press `E R`. Select the starting point and the point on the direction of the other end. At **ARC, select center with (R)**, move to the center and press `R`. The center-to-start distance determines the radius. Give the same start and second point for a full circle. Inspect the result before the next `R` because additional input can start another arc. The saved examples include an open arc and a full circle. A point snapped just off the start produces an arc rather than a circle.
+Press `E R`. The arc runs **clockwise on the screen** from the first point to the second, so swap them to get the other part of the circle. Select the starting point and the point on the direction of the other end. At **ARC, select center with (R)**, move to the center and press `R`. The center-to-start distance determines the radius. Give the same start and second point for a full circle. Inspect the result before the next `R` because additional input can start another arc. The saved examples include an open arc and a full circle. A point snapped just off the start produces an arc rather than a circle.
 
 ### Lettering and repeats
 
@@ -114,20 +114,35 @@ Leave entry mode first. Point directly at a visible element and press the key fo
 
 | Main-prompt key | Selected item | Choices shown by the program |
 | --- | --- | --- |
-| `L` | Line | `D` delete, `M` modify, `J`, `K`, `L` line adjustments, `F` dimension, `X` cancel |
+| `L` | Line | `D` delete, `M`, `J`, `K`, `L` move ends (below), `F` dimension or turned copy, `X` cancel |
 | `A` | Lettering | `D` delete, `M` modify, `X` cancel |
 | `S` | Two-character symbol | `D` delete, `M` modify, `X` cancel |
 | `P` | Named pseudo | `D` delete, `M` modify, `X` cancel |
 | `R` | Arc | `D` delete or `X` cancel when the arc edit prompt appears |
 
-The bare `M` at the main prompt is a coordinate readout. Move the cursor to see X and Y in the title bar and press `M` again to turn the readout off. A mouse click can still act on the underlying drawing tool, so use the pointer alone while reading coordinates.
+With a line picked, move the pointer to the new place and then press the letter; no click is needed.
+
+- `M` moves the end of the line nearer the pointer to the pointer. Lines joined there stay where they are.
+- `J` moves that end and carries a line joined there along, parallel to where it was.
+- `K` moves the shared corner: both joined lines follow it and stay joined.
+- `L` splits the line into two that meet at the pointer.
+
+At the other edit prompts, `M` moves lettering, a symbol or a pseudo to the pointer. There is no command to turn, mirror or scale a symbol or pseudo.
+
+The bare `M` at the main prompt is a coordinate readout. While it is on (`M TO QUIT`), other keys do nothing. Move the cursor to see X and Y in the title bar and press `M` again to turn the readout off. A mouse click can still act on the underlying drawing tool, so use the pointer alone while reading coordinates.
 
 ### Add a dimension to a line
 
 1. Draw a horizontal line and return to the main prompt. Hover over the line and press `L` until its edit prompt appears. Press `F`, then `H` for a horizontal dimension. The same prompt offers `V` for vertical.
 2. Move the pointer to the desired offset from the original line. Press `C` to center the label along the dimension or Return to position it at the pointer. Give the extension lines enough room between the dimension and the object.
 3. Press `C` at the calculation prompt to compute the label from the current units, or Return to type your own value. Use `X` to leave the dimension tool and `N` to repaint.
-4. A tested line produced the value `3.625` with extension lines and opposing arrowheads after repainting. Its DRW records store separate lines, arrow symbols and lettering. Repeat the dimensioning operation if you change the measured line. The `+` and `-` choices prompt for a degree value and for whether to include the arc. This is the angular dimension path shown by the program.
+4. A tested line produced the value `3.625` with extension lines and opposing arrowheads after repainting. Its DRW records store separate lines, arrow symbols and lettering. Repeat the dimensioning operation if you change the measured line. Despite sitting in the same prompt, `+` and `-` are not dimensions: they **draw a turned copy of the line**. Type the angle at `degree =` and press Return, then press `A` to add the arc between the two lines or Return for none. The copy has the same length and turns about the end nearer the pointer, `+` counterclockwise and `-` clockwise. The first line stays.
+
+### Traps with lettering and number fields
+
+- **Number fields seem dead.** In the Parameters dialogs (unit size, weights, levels, view percent, row and column) typing is ignored while the field holds its old value. Click on its last digit, press Shift+BackSpace and then Shift+Delete, type the new number and press Return. Seen under Kickstart 3.1.
+- **Lettering sizes move by one after reloading.** Labels typed at different **Alpha Size** settings came back after **File → In** each at the size of the label typed before it, and the first at 140. Check sizes after reopening a drawing.
+- `@` is not accepted in a label, and some punctuation (among `: ; < = > ? [ \ ] ^ _ { | } ~`) draws as long lines across the sheet.
 
 ## Groups and cross-hatching
 
@@ -135,16 +150,16 @@ Point at the first corner of the intended box and press `G`. Move to the opposit
 
 - `S` searches the group for a symbol to use as the reference point. Include a simple built-in symbol in the box. Once the reference is found, the next prompt offers `M` to move, `R` to repeat or `P` to define a named pseudo. For repositioning, use the reference point as the origin of the move or repeat.
 - `D` deletes the contents of the selected group.
-- `F` hatches the selected rectangular area. Choose `E`, `S` or `F` for every grid, every second or every fourth. Choose `L` or `R` for one diagonal direction, or `B` for both. Choose weight `M`, `N`, `O` or `P` to finish. The tested keys after the two corners were `F S B M`. The result was a rectangle of separate diagonal line records, with the rectangle governed by the two selected corners.
+- `F` hatches the selected rectangular area. Choose `E`, `S` or `F` for every grid, every second or every fourth. Choose `L` or `R` for one diagonal direction, or `B` for both. Choose weight `M`, `N`, `O` or `P` to finish. The screen draws the four alike. The tested keys after the two corners were `F S B M`. The result was a rectangle of separate diagonal line records, with the rectangle governed by the two selected corners.
 - `V` puts new group geometry on the current entry level. Leave it unused to keep the original levels. `I` limits the operation to the displayed partial elements. The unmodified operation includes all elements. These two options are described in `DC.HLP`.
 
 If a subsequent line edit still offers the group choices `M`, `R` and `P`, dismiss that prompt and repaint. Finish or cancel the group operation before attempting a dimension.
 
 ## Symbols and pseudos
 
-A symbol uses a two-character pattern code. Move to the anchor, press `E S` and type the two characters at the title-bar prompts. For example, `E S E G` places a small open circular mark. The `S` is supplied by the command. A DRW record ending in `SEG` refers to code `EG`.
+A symbol uses a two-character pattern code. Move to the anchor, press `E S` and type the two characters at the title-bar prompts. For example, `E S E G` places a small open circular mark. `EA` to `EM` all have shapes (a dot, quarter arcs, a square, circles, diodes, short lines); `ZB` is an arrowhead. A code with no shape is stored without showing anything. The `S` is supplied by the command. A DRW record ending in `SEG` refers to code `EG`.
 
-A pseudo can contain several primitives, symbols or fields. Point at the anchor and press `E P`, type its name and press Return. If the **Select Library File** requester opens, use `DynCAD_libs:` and select by base name. The supplied libraries are `ARCH1.LIB` for architectural items, `MISC.LIB` for miscellaneous electrical components and `LIB7400.LIB` for logic components. Their plain-text definitions begin on lines with `P` followed by the name. Enter the name without that leading `P`. For example, place `OUTLET` or `RECPT1` from `ARCH1` or `RES1` from `MISC`. For a component with numbered pins and variable text, the question marks separate fields. The tested `RES1?1?2?R1?1K` placed pin labels `1` and `2`, reference `R1` and value `1K`.
+A pseudo can contain several primitives, symbols or fields. Point at the anchor and press `E P`, type its name and press Return. A large library such as `LIB7400` takes a long while to load from floppy. A click in this requester can also place a copy of the pseudo under the pointer, so check for a stray one afterwards. If the **Select Library File** requester opens, use `DynCAD_libs:` and select by base name. The supplied libraries are `ARCH1.LIB` for architectural items, `MISC.LIB` for miscellaneous electrical components and `LIB7400.LIB` for logic components. Their plain-text definitions begin on lines with `P` followed by the name. Enter the name without that leading `P`. For example, place `OUTLET` or `RECPT1` from `ARCH1` or `RES1` from `MISC`. For a component with numbered pins and variable text, the question marks separate fields. The tested `RES1?1?2?R1?1K` placed pin labels `1` and `2`, reference `R1` and value `1K`.
 
 To make your own reusable pseudo, draw the component and add an `EG` mark at its intended anchor. Enclose the entire shape with `G G`, then press `S`. When the group prompt offers `M`, `R` and `P`, press `P`, enter a name at **NAME P**, and press Return. The original geometry stays in place. Move to a new anchor and place the name with `E P`. At another point, `E Z` repeats the same definition. A test with a triangular outline and an `EG` anchor stored the custom definition and both placed references inside the DRW. The reopened drawing displayed them without a separate library file.
 
@@ -219,4 +234,3 @@ Save Screen was verified at 640 × 400 pixels. It captures what is visible in th
 | `DCPREP` | Initializes a data floppy in `DF1:` as `DCDATA`, then creates samples and libraries directories. Running it formats that disk. |
 | `DC12UPINSTALL`, `DC12UP` | Instructions and update script for preparing a DynamicCAD master from an AmigaDOS 1.1 setup for 1.2. Use the supplied instructions and a backup working disk. |
 
-The keyboard reference comes from the live prompts of Rev 2.10 and `DC.HLP`. The settings and installation descriptions also use `DCDBM.DOC`, `FILEDBM.DOC` and the scripts on the program disk.

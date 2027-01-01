@@ -29,6 +29,7 @@ BOLD = [
     "easycad",
     "epanet",
     "fastcad",
+    "floorplan3d",
     "floorplanplus",
     "gem",
     "homeplan",

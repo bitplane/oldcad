@@ -193,7 +193,7 @@ so take the unpacked file from that link.
 ### Screen and menus
 
 The menu is down the left side and prompts are along the bottom. The status line looks like
-`M I. T B. C   in [ 0", 0"]`:
+`M I . T B . C   in [ 0", 0"]`:
 
 | Place | Shows |
 |---|---|
@@ -576,7 +576,7 @@ Options: Template, Marker, Xaxis / Yaxis (major axis horizontal / vertical), Rot
 - **THREE PTS** (default): two ends, then a point on the arc. **R**adius types a radius; the cursor
   then picks which of the possible arcs.
 - **Centr/2pts** (C): centre, first end, second end. The arc runs **counterclockwise**;
-  **D**irection reverses it. **I**nc angle types the included angle
+  **D**irection (offered once the first end is placed) reverses it. **I**nc angle types the included angle
   (`Enter new included angle:`). Radius.
 
 Both also have Arrow, Template, Marker and FREE.
@@ -622,7 +622,7 @@ types (`First: In  Last: In`), channel width and length. A spline is saved as on
 | Option | Does |
 |---|---|
 | A, T, M | arrow, template, markers |
-| F, L, B | end type for First, Last or Both ends: **I**n (curves toward the other end), **O**ut (away), **C**lamped (pulled tight), **R**elaxed (most curvature) |
+| F, L, B | (offered once the first point is placed) end type for First, Last or Both ends: **I**n (curves toward the other end), **O**ut (away), **C**lamped (pulled tight), **R**elaxed (most curvature) |
 | D Detach | start a new spline elsewhere |
 | S Stream | freehand: points are taken as the mouse moves |
 | C Channel | `Channel width:` and `length:`, the box limiting the curve and the spacing of segments |
@@ -637,6 +637,8 @@ Click to place points until Q. **A**rrow draws an arrowhead instead of a dot, **
 
 At `Text:` type a line and press Enter, then click its lower left corner. Repeat. Enter on an empty
 `Text:` line leaves.
+
+A line takes 72 characters at most. A string holding a backslash or a backquote did not go in here.
 
 | While typing | Does |
 |---|---|
@@ -896,7 +898,8 @@ original.
   counterclockwise); **Abs angle**.
 - **Scale**: stationary point, handle point. **F** factor, **L** length (new distance from the
   stationary point to the handle). **M**ove scales only the spacing, **S**cale only the sizes,
-  **B**oth (default) both. **U**nproportional is offered when all members have the same rotation.
+  **B**oth (default) both. **U**nproportional is offered when all members have the same rotation
+.
 - **Image**: mirror line as in Modify. With **C** (Copy) it asks a group name and keeps the
   original.
 - **Explode**: `Put exploded objects into the current group (Y/N) ?` With N the originals stay in
@@ -933,7 +936,7 @@ parallel lines inside a computed boundary.
 | Item | Does |
 |---|---|
 | New | forget the picked objects and boundary. Without it new picks are added to the old, and both areas are hatched |
-| Pick | click bounding objects. **A**ll: the whole object. **P**artial: only part. **U**npick removes one, `<` `>` **N**ext step through. **Q** ends |
+| Pick | click bounding objects. **A**ll: the whole object. A takes the next click only: press A again before each further object (with one A and three clicks, only the last one was hatched here). A linear dimension's line can be found instead of an object lying along it (`You cannot select this type of object for the hatch boundary.`). **P**artial: only part. **U**npick removes one, `<` `>` **N**ext step through. **Q** ends |
 | Boundary | compute it. It is also reported calculated for an open line, so check it. Kept until New, so you can hatch again |
 | Inquire | blink the boundary; Enter stops |
 | Hatch | `spacing:` (first time, the increment), `shift:` (0), `angle:` (45), `number:` (1) |
@@ -1289,7 +1292,7 @@ Says whether sizes are meant on paper (**D**evice) or in the drawing (**W**orld)
 | Item | Sets | Default |
 |---|---|---|
 | Units | inches or millimeters for device sizes | inches |
-| Factor | the scale you will plot at (or a plot spec's name) | 1": 1" |
+| Factor | the scale you will plot at (or a plot spec's name) | 1" : 1" |
 | Text | how text sizes are given | world |
 | Dimension | slash length, object offset, outside length and chord | device: 1/8", 1/16", 1/4", 5/32" |
 | lineStyle | pattern length | device, 1" |
@@ -1331,7 +1334,7 @@ Names found in macros, the supplied command files and the program include: `cmd`
 
 ### Basics
 
-- Menu top left, a viewport, prompts below, then the status line `M I. T B.   in [ X, Y, Z ]`:
+- Menu top left, a viewport, prompts below, then the status line `M I . T B .   in [ X, Y, Z ]`:
   input (`M`, `A`, `R`), snap, tracking, blink.
 - Inches by default. **Z is up.** The starting view looks from (50,-50,50) at (0,0,0).
 - **A highlighted coordinate field is locked.** At the start Z is locked, so the mouse moves the
@@ -1504,7 +1507,8 @@ several viewports you pick one.
   transfer).
 
 The 3D menu file also has menus for Bezier and B-spline surfaces (Bezier, b_Spline, Construct,
-sPacing, Division; Change, Append, Remove, Display) that none of the menus above leads to.
+sPacing, Division; Change, Append, Remove, Display) that none of the menus above leads to
+.
 
 ## 3D object editor (Create)
 

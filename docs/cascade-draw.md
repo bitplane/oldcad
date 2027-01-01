@@ -1,10 +1,9 @@
 # Using Cascade DRAW (DOS, 1990)
 
 [![A sliding shutter for a cellar vent](pictures/cascade-draw.png)](https://youtu.be/qA-jIjPx1nI)
+Cascade DRAW is a 2D drafting program for DOS from Cascade Graphics Systems, Inc., of Irvine, California. The title screen shows copyright 1990. The archived `CASSTART.EXE` is dated 9 April 1990 and the operations manual is marked 4 April 1990. The program displays no separate release number. J. Matthew Fabris is credited for the manual.
 
-Cascade DRAW is a 2D drafting program for DOS from Cascade Graphics Systems, Inc., of Irvine, California. It saves drawings in its own binary Cascade `.DWG` format. The title screen shows copyright 1990. The archived `CASSTART.EXE` is dated 9 April 1990 and the operations manual is marked 4 April 1990. The program displays no separate release number. J. Matthew Fabris is credited for the manual.
-
-The distribution is `programs/cad_gen/cascade.zip` on the archived disc. It includes the manual, command card, font, drivers and seven example drawings. DRAW can create, revise, save and reopen its own sheets. The manual advertises the separate CasCAD, Phoenix and Atlas products for larger drawings and features such as automatic dimensions, hatch patterns, symbol libraries, DXF and plotters. DRAW itself provides solid fill, text, groups, a screen print and its native drawing format. [Archived disc](https://discmaster.textfiles.com/browse/10958)
+The [archived disc](https://discmaster.textfiles.com/browse/10958) holds the working distribution at `programs/cad_gen/cascade.zip`, including its manual, command card, font, drivers and seven example drawings. It is the complete working DRAW distribution located for this guide. DRAW can create, revise, save and reopen its own sheets. The manual advertises the separate CasCAD, Phoenix and Atlas products for larger drawings and features such as automatic dimensions, hatch patterns, symbol libraries, DXF and plotters. DRAW itself provides solid fill, text, groups, a screen print and its native drawing format.
 
 The command numbers and prompts below were verified in the April 1990 build under DOSBox-X with VGA and the Keyboard driver. The supplied `README.DOC` and `COMMANDS.TXT` explain the physical peripherals and input shortcuts. Where those disagree with the running program, use the tested menu numbers below. Physical mouse, tablet and printer instructions are identified separately.
 
@@ -14,7 +13,7 @@ There's a [film of drawing a sliding shutter for a cellar vent](https://youtu.be
 
 1. On DOS, copy the supplied files to a writable program directory or a working program floppy. Start in that directory with `DRAW` (`DRAW.BAT`), which loads the input, video, pixel and drawing-buffer drivers before running `CASSTART`. Use a separate formatted work disk or create a DOS data directory. The manual recommends `BUFFERS=20` and `FILES=15` in a real DOS installation's `CONFIG.SYS`.
 2. On first start, the hardware screen may open directly. Otherwise press Down at `Logon` to highlight **Change Hardware Configuration** and press Enter. Use Up and Down to choose a field and Space to cycle its settings. Esc leaves the screen. Highlight **Configure System** and press Enter to write the hardware selection. DRAW writes `BOOTBLOC` and updates `DRAW.BAT`. Restart DOS so the newly selected resident drivers load into a fresh session.
-3. In DOSBox-X, mount the directory containing your program files on C: and use a writable FAT12 floppy image mounted as A: for drawings. A plain mounted host directory can leave Active Drawings empty even when files are present. For the tested setup choose **VGA PS/2 8 Color** and **Keyboard**. Leave **COM1:** and **LPT1:** unless you need different ports.
+3. Choose **VGA PS/2 8 Color**, **Keyboard**, and leave **COM1:** and **LPT1:** unless you need different ports. In an emulator, a plain mounted host directory can leave Active Drawings empty even when files are present. Use a FAT disk image for A: instead.
 4. At **Logon** press Enter with the field blank. The manual says a typed name or initials go into the drawing's metadata. Esc at Logon exits to DOS.
 
 The hardware screen provides video, input driver, input port, printer port and Configure System. The supplied video drivers cover two CGA modes (320 × 200 colour and 640 × 200 monochrome), two EGA choices (640 × 350 and AutoSwitch 480), VGA at 640 × 480, and Hercules. The manual describes a Microsoft-compatible serial mouse using the maker's DOS mouse driver, and a SummaGraphics BIT Pad I-compatible tablet. The input port connects a serial device, typically COM1. The printer port chooses LPT1, LPT2 or LPT3. With a tablet, the manual says to pick lower-left and upper-right corners in sequence for the drawing area, the Group area and the Command area when prompted. The Command area can select menu numbers. DRAW has no Group-area symbol library. Keyboard input requires no tablet setup. A host mouse click in Keyboard mode had no drawing effect.
@@ -45,6 +44,8 @@ Use a name of at most eight letters or digits, with an underscore if needed, and
 | `29 Width`, `30 Height` | Enter paper width and height in the units shown alongside the fields. Default imperial sheet is 17 × 11 in. The default metric sheet is 42 × 29.7 cm. Model inputs use the selected drawing units and are drawn at the chosen scale. |
 | `26 Abort Setup` | Return to the Opening Menu. |
 | `42 Setup OK` | Starts the drawing. Its coordinate origin is at the centre, with X right and Y up. |
+
+The unit choice converts nothing except millimetres. At scale 1 one typed unit is one inch of paper on an in, ft, yd or mi sheet, and one centimetre of paper on a cm, m or km sheet; on a mm sheet 10 units make a centimetre. So for a plan at 1:100 typed in metres, where 1 m is 1 cm on paper, leave the scale at 1. The setup screen did not take very small scales such as `.00001`. A pick or typed point outside the sheet is refused.
 
 ## Work between the menu and the drawing
 
@@ -97,7 +98,7 @@ Choose attributes before picking a new object. A level is a numbered overlay. Us
 | `/L7-`, `/L7+` | Hide or show level 7. |
 | `/L*-`, `/L*+` | Hide or show all levels. |
 
-End the slash input with Enter. After changing visibility, use `99 Redraw` to refresh. A hidden level can make a drawing appear empty. Visibility is saved with the file. To change an existing object's attributes, use `64 ATTR Edit`.
+End the slash input with Enter, except `/G` and `/X`: those act as soon as the letter is typed, and an Enter after them rejects your last pick (a line just drawn disappears). After changing visibility, use `99 Redraw` to refresh. A hidden level can make a drawing appear empty. Visibility is saved with the file. To change an existing object's attributes, use `64 ATTR Edit`.
 
 ## Draw geometry
 
@@ -107,7 +108,7 @@ For a line, type `27`, then `(2,3)` and `(8,5)`. More points extend the same pol
 
 For a rectangle, type `28`, then two opposite corners. `16 Ang` sets the angle in degrees before the picks. Positive turns counterclockwise. Bare Enter once after placement removes the rectangle and leaves the first corner picked, so you can try another opposite corner. A second Enter rejects the first corner.
 
-For either tool, choose `11 Solid`, `12 Dash`, `13 Center` or `14 Phantom`. With `20 +Solid` enabled, a rectangle fills automatically and a polyline fills when you invoke `19 Close`. For a filled outline, use a simple closed polygon with at most 50 sides, as specified by the manual. Toggle `20` back to **+NO Fill** for outlines.
+For either tool, choose `11 Solid`, `12 Dash`, `13 Center` or `14 Phantom`. With `20 +Solid` enabled, a rectangle fills automatically and a polyline fills when you invoke `19 Close`. For a filled outline, use a simple closed polygon with at most 50 sides, as specified by the manual. Toggle `20` back to **+NO Fill** for outlines. Choosing `28` again also turns the fill off, so type `20` again for the next filled shape. A filled line that jumps with `22 MoveToPnt` to a second outline and back leaves a hole. Overlapping fills mix their colours (red over aqua shows white), whichever was drawn first.
 
 ### 29 Arc, 30 Circle and 31 Ellipse
 
@@ -130,7 +131,7 @@ With `32 Arrows`, set the following options and then pick a line or free positio
 | Arrows option | Action |
 | --- | --- |
 | `11 +Flow` | Cycle Flow, Vee, Arch, Direction, Stylized, Slash and Dot. |
-| `12 Reverse Dir.` | Reverse the latest placement immediately after making it. |
+| `12 Reverse Dir.` | Meant to reverse the latest placement immediately after making it. On an arrow placed at the end of a line it changes nothing. |
 | `13 +Solid / +Open` | Toggle filled or open arrowhead. |
 | `16 +Place At End / +Both Ends / +Free` | Place at the selected end of a line, at both ends, or at an arbitrary point. For a single end, pick near the desired endpoint. |
 | `18 Angle` | Set degrees for a free arrow, counterclockwise for positive values. |
@@ -145,13 +146,13 @@ Invoke `51 Text`, type one line, press Enter and pick its anchor. Type a new str
 
 | Text option | Setting |
 | --- | --- |
-| `11 XSize`, `12 YSize` | Character width and height. Initial values are 0.125 in on an inch sheet and 0.300 cm on a metric sheet. |
+| `11 XSize`, `12 YSize` | Character width and height. Initial values are 0.125 in on an inch sheet and 0.300 cm on a metric sheet. Setting YSize also sets XSize and XStep to the same value, so set YSize first and then the other two. |
 | `13 XStep`, `14 YStep` | Character-to-character offsets. XStep controls horizontal spacing. Nonzero YStep makes the letters climb or descend. The initial YStep is zero. |
 | `15 Ang` | Angle of the whole text line in degrees. |
-| `16 Slnt` | Slant of individual glyphs, documented from −60° to 60°. Positive leans right. |
+| `16 Slnt` | Slant of individual glyphs, documented from −60° to 60°. Positive leans right; 25 and 60 worked. A typed negative value was refused and the old one stayed. |
 | `17 Font` | Font number. The archive includes `STANDARD.FN0`. The menu accepts 0 and 2 as documented. At the same size and placement, `Jig` produced identical VGA pixels in both tested fonts. |
 
-In the slant test the saved glyphs for +25° and −25° both leaned right. Check the displayed and reopened text if slant direction matters.
+Read the Slnt value on the menu after typing it: a refused value leaves the earlier slant in force. A line of text holds 79 characters: an 80th is dropped, and when 84 were typed only the last four were placed. Braces show as round brackets in the standard font.
 
 For legible text in a full-sheet view, try `11^.6` Enter, `12^.6` Enter, `13^.6` Enter, then type `Jig` and press Enter. Pick `(-4,2)`. Width and step are separate, so increasing only glyph width can make letters overlap.
 
@@ -165,8 +166,8 @@ Most tools use the object's **origin** as the reference point. For a line this s
 | `35 Copy` | `11 By Origin` or `12 By Rectangle`. The original stays on the sheet. Depending on the selection, DRAW can enter a confirmation or drag stage. |
 | `36 Delete` | `11 Object` deletes an object on picking it. With `12 Rectangle`, pick lower left and upper right, then follow the prompt to confirm with `42`. |
 | `37 Rotate` | `11 Ang` sets the angle in degrees, initially 90. `12 Repeat` sets the number of copies, initially 0. Then pick an object. With zero repeats it turns about its origin. A positive angle turns counterclockwise. With repeats the original stays, and the copies are spaced by the given angle. |
-| `38 Scale` | `11 Xscale` sets both factors. `12 Yscale` changes Y independently. The initial factors are 0.5. Pick an object to apply them about its origin. With `15 Calc. SCALE`, pick a line and type its desired length. DRAW calculates scale factors from the measured line. Pick the object to apply the resulting factors. |
-| `39 Mirror` | `11` toggles Mirror X (flips top/bottom) and Mirror Y (flips left/right), each through the object's origin. `12` toggles Copy Off/On. Pick the object. Copy On keeps both versions. |
+| `38 Scale` | `11 Xscale` sets both factors. `12 Yscale` changes Y independently. The initial factors are 0.5. Pick an object to apply them about its origin. With `15 Calc. SCALE`, pick a line and type its desired length. DRAW calculates scale factors from the measured line. Pick the object to apply the resulting factors. Unequal factors turn a circle or arc into a many-sided polyline for good. |
+| `39 Mirror` | `11` toggles Mirror X (flips top/bottom) and Mirror Y (flips left/right), each through the object's origin. `12` toggles Copy Off/On. Pick the object. Copy On keeps both versions. Text is not drawn back to front: Mirror X turns it half round, reading from the other end. |
 
 For rectangle selection, pick the lower-left then upper-right corner. The rectangle selects by object origin. A stroke can cross an edge of the box while its object remains eligible or ineligible according to the origin. For Move and Copy by rectangle, the destination is the **new lower-left corner of the box**, so its displacement sets the displacement of the selection. If DRAW prompts **Touch Stylus or Enter 42 to Accept**, type `42`.
 
@@ -182,7 +183,7 @@ Move and Copy offer `16 Drag Object`. When enabled, the operation can remain act
 
 ### 64 ATTR Edit
 
-Choose `11 +Display` and pick an object to inspect its attributes on the menu screen. Choose **+Edit** and use `12` to cycle the scope. **+Member** applies to a primitive. **+Group** applies to the top group. **+All** also edits the contents of nested groups. Return to Display and pick again to check the results.
+Choose `11 +Display` and pick an object to inspect its attributes on the menu screen. Choose **+Edit** and use `12` to cycle the scope (+Member, then +ALL, then +Group). +Group alone changes the group's own settings and nothing you can see; use +ALL to recolour what is in a group. **+Member** applies to a primitive. **+Group** applies to the top group. **+All** also edits the contents of nested groups. Return to Display and pick again to check the results.
 
 | Edit menu | Procedure |
 | --- | --- |
@@ -235,7 +236,7 @@ The manual lists F9/F10 for zoom in/out and Alt+F1 through Alt+F4 to store a vie
 | `19 X-Grid` | Set the X spacing. This also resets Y, so set X first. |
 | `20 Y-Grid` | Set Y spacing independently. Isometric grids tie their displayed X spacing to Y. Switch to the rectangular grid for independent adjustment. |
 
-The manual lists X-Grid and Y-Grid as 28 and 29. Use 19 and 20 in the tested build. If the grid becomes too fine at the current zoom, increase the spacing or zoom in. Grid settings persist in the drawing. Use `/G` to see them after opening.
+The manual lists X-Grid and Y-Grid as 28 and 29. Use 19 and 20 in the tested build. If the grid becomes too fine at the current zoom, increase the spacing or zoom in. Grid settings persist in the drawing. Use `/G` to see them after opening. The Rotate and Scale factors and the arrow angle are not saved with it.
 
 ## Save, pack, recover and print
 

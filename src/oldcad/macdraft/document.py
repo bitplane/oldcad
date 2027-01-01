@@ -215,7 +215,7 @@ def accepts(content):
     """Whether it could be one, from as much of the start of it as there is."""
     if not macfile.accepts(content, (MAC_TYPE,), MARK):
         return False
-    if SHORT < len(content) <= macfile.HEADER and not content.startswith(MARK):
+    if len(content) != SHORT and len(content) <= macfile.HEADER and not content.startswith(MARK):
         return False  # only a name, and a whole file is more than that
     data = MacFile.parse(content, (MAC_TYPE,)).data if len(content) > macfile.HEADER else content
     if len(data) < START:

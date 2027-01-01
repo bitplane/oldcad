@@ -1,0 +1,5 @@
+facet   cart   Results:square-rot-y30
+center  0.000  0.000  0.000 
+axis  theta 30.000   phi 0.000
+
+f00   -4.33 5 2.5   4.33 5 -2.5   4.33 -5 -2.5   -4.33 -5 2.5
