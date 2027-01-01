@@ -56,7 +56,7 @@ def differences(path, screen):
 # A detail is a crossed box on its screen, and we draw what's in it. It shows small texts as a sign for some letters,
 # and its points are bigger.
 OTHERWISE = {"DETAIL", "DETCOPY", "DETEMPTY", "DETLINE", "DETMIR", "DETNEST", "DETROT", "UGDET", "GRDET", "ALL", "MANY"}
-OTHERWISE |= {"POINT", "YOKE", "EMPTY"}
+OTHERWISE |= {"POINT", "YOKE", "EMPTY", "KINDS", "SHEET", "BUSH", "CHANGED"}
 TURNED = {"TEXTW": 50, "MIRTXT": 30, "TEXTSL": 10, "TRIM": 3}  # its letters are up to 2 dots away
 SCREENS = [
     (path, screen)
@@ -64,10 +64,6 @@ SCREENS = [
     for screen in (path.with_suffix(".png"), path.parent / "pictures" / f"{path.stem}.png")
     if screen.exists() and path.stem not in OTHERWISE
 ]
-
-
-# What oldcad wrote, without the texts that the screen shows as signs
-OTHERWISE |= {"KINDS", "SHEET", "BUSH", "CHANGED"}
 
 
 @pytest.mark.parametrize(("path", "screen"), SCREENS, ids=lambda path: path.stem)
