@@ -11,6 +11,7 @@ from oldcad import (
     cadvantage,
     clariscad,
     deltacad,
+    desi,
     designcad,
     drafix,
     draftchoice,
@@ -90,6 +91,7 @@ FORMATS = (
     caddraw,
     cadvantage,
     pcdraftcad,
+    desi,
     supercad,
     dxf,
 )
