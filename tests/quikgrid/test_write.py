@@ -46,10 +46,8 @@ def test_the_same_numbers_written_new(path):
 
 def test_a_moved_surface():
     original = oldcad.read(DATA / "fine" / "hole-one.qg")
-    surface = original.objects[0]
-    surface.shapes = [
-        replace(surface.shapes[0], points=[(x + 5, y, z * 2 - 9) for x, y, z in surface.shapes[0].points])
-    ]
+    for item in original.objects:
+        item.shapes = [replace(one, points=[(x + 5, y, z * 2 - 9) for x, y, z in one.points]) for one in item.shapes]
     found, notes = written(original)
     assert notes == []
     assert found.across == [5, 15, 25, 35, 45]
@@ -102,3 +100,20 @@ def test_no_surface():
     for shape in (flat, wall, Line([(0, 0, 0), (5, 5, 5)], Pen())):
         with pytest.raises(FormatError):
             quikgrid.write(drawing(shape))
+
+
+def test_a_height_on_its_own_stays():
+    original = oldcad.read(DATA / "5.4" / "rise.qg")
+    before = original.source.columns
+    original.objects[0].shapes[0].pen = None
+    found, notes = written(original)
+    assert notes == []
+    assert found.columns == [near(column) if None not in column else column for column in before]
+
+    original.objects[1].shapes[0].points[0] = (11.3, 20, 5)
+    assert written(original)[1] == ["A point that isn't part of a surface was left out"]
+
+
+def test_a_hole_is_noted():
+    sides = [[(0, 0, 0), (9, 0, 0), (9, 9, 5), (0, 9, 5)], [(3, 3, 5 / 3), (6, 3, 5 / 3), (6, 6, 10 / 3)]]
+    assert "A hole in an area was filled in" in written(drawing(Area(sides, Fill())))[1]

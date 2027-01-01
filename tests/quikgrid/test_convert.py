@@ -59,7 +59,8 @@ def test_every_grid_is_known(path):
     assert oldcad.identify(data) == [quikgrid]
     drawing = oldcad.read(path)
     assert not drawing.problem
-    assert sum(isinstance(shape, Mesh) for item in drawing.objects for shape in item.shapes) == 1
+    whole = path.stem not in ("cutoff", "hole-checker")
+    assert sum(isinstance(shape, Mesh) for item in drawing.objects for shape in item.shapes) == whole
 
 
 @pytest.mark.parametrize("path", [path for path in POINTS if "latlon" not in path.stem], ids=name_of)
@@ -113,9 +114,10 @@ def test_grids_agree_with_the_points_that_the_program_made_of_them(path):
     if "latlon" in path.stem or not grid.exists():
         pytest.skip("It isn't the points of a grid")
     rows = [tuple(map(float, line.split()[:3])) for line in path.read_text().splitlines() if line.strip()]
-    ours = quikgrid.read(grid.read_bytes()).objects[0].shapes[0].points
+    drawing = quikgrid.read(grid.read_bytes())
+    ours = sorted(point for item in drawing.objects for shape in item.shapes for point in shape.points)
     left_out = -1 if path.stem == "xyz-tab-null" else -99999
-    assert ours == [near(row, rel=1e-4, abs=1e-5) for row in rows if row[2] != left_out]
+    assert ours == [near(row, rel=1e-4, abs=1e-5) for row in sorted(rows) if row[2] != left_out]
 
 
 @pytest.mark.parametrize("path", sorted(FINE.glob("*.3df")), ids=lambda path: path.stem)
@@ -230,7 +232,7 @@ def test_contours_are_marked_as_ours():
 def test_no_whole_cell():
     drawing = read("hole-checker.qg")
     assert len(drawing.objects[0].shapes[0].points) == 10
-    assert "None of its grid is drawn" in drawing.notes[0].text
+    assert "Some heights aren't drawn" in drawing.notes[0].text
     raster.draw(drawing, (100, 100))
 
 

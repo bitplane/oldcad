@@ -23,12 +23,17 @@ def convert(document):
         for number, (place, comment) in enumerate(document.points, 1):
             new.objects.append(drawing.Object(number, POINT, shapes=[Marker("point", [place])], name=comment))
         return new
-    surface = mesh(document)
     new.views[ABOVE] = drawing.View("From above", turn=Place())
-    new.objects.append(drawing.Object(1, SURFACE, view=ABOVE, shapes=[surface]))
     found = cells(document)
+    if found:
+        new.objects.append(drawing.Object(1, SURFACE, view=ABOVE, shapes=[mesh(document, found)]))
+    used = {(column + a, row + b) for column, row in found for a in (0, 1) for b in (0, 1)}
+    loose = [point for node, point in nodes(document).items() if node not in used]
+    if loose:
+        new.note("Some heights aren't drawn, as four next to each other have to be there", count=len(loose))
+        item = drawing.Object(len(new.objects) + 1, POINT, view=ABOVE, shapes=[Marker("point", loose)])
+        new.objects.append(item)
     if not found:
-        new.note("None of its grid is drawn, as no four heights next to each other are all there")
         return new
     heights = [height for column in document.columns for height in column if height is not None]
     for level, bold in contours.levels(min(heights), max(heights)):
@@ -53,16 +58,23 @@ def cells(document):
     return found
 
 
-def mesh(document):
-    """A face for each cell. A height that isn't next to enough others is there without one."""
+def nodes(document):
+    """Where each height is, by its column and row, for the ones that are there."""
+    return {
+        (column, row): (document.across[column], document.up[row], height)
+        for column, heights in enumerate(document.columns)
+        for row, height in enumerate(heights)
+        if height is not None
+    }
+
+
+def mesh(document, found):
+    """A face for each cell."""
+    around = [[(a, b), (a + 1, b), (a + 1, b + 1), (a, b + 1)] for a, b in found]
+    used = {node for face in around for node in face}
     points, numbers = [], {}
-    for column, heights in enumerate(document.columns):
-        for row, height in enumerate(heights):
-            if height is not None:
-                numbers[column, row] = len(points)
-                points.append((document.across[column], document.up[row], height))
-    faces = [
-        [numbers[column, row], numbers[column + 1, row], numbers[column + 1, row + 1], numbers[column, row + 1]]
-        for column, row in cells(document)
-    ]
-    return Mesh(points, faces, Pen(colour=BLUE))
+    for node, point in nodes(document).items():
+        if node in used:
+            numbers[node] = len(points)
+            points.append(point)
+    return Mesh(points, [[numbers[node] for node in face] for face in around], Pen(colour=BLUE))

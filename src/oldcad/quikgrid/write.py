@@ -13,7 +13,7 @@ from oldcad.drawing import Note
 from oldcad.errors import FormatError
 from oldcad.quikgrid.convert import CONTOUR, PROGRAM, convert
 from oldcad.quikgrid.document import GRID, Document
-from oldcad.shapes import Area
+from oldcad.shapes import Area, Marker
 from oldcad.triangles import face as triangles
 
 NODES = 101  # along the longer side of a new grid. The older version of the program has room for 125
@@ -34,11 +34,15 @@ def write(original):
         if count:
             notes.append(Note(text, count))
 
-    faces, loose, others = _faces(original)
+    faces, loose, others, holes = _faces(original)
     if not faces:
         raise FormatError("QuikGrid only has surfaces, and nothing in the drawing has any height to make one from")
     note("Everything that isn't a surface was left out", others)
+    note("A hole in an area was filled in", holes)
     grid = _as_it_is(faces, loose)
+    if not grid:
+        note("A point that isn't part of a surface was left out", len(loose))
+        grid = _as_it_is(faces, [])
     if not grid:
         grid = _from_above(faces)
         across, up = len(grid.across), len(grid.up)
@@ -53,33 +57,38 @@ def write(original):
 
 
 def _faces(original):
-    """The corners of every face with some height, the corners that no face has, and how many other things there are."""
-    found = []
+    """The corners of every face, the heights that are only points, and how many other things and holes there are.
+
+    There are no faces if everything is flat.
+    """
+    found, loose = [], []
     others = 0
     for seen in original.walk():
         shape = seen.shape
-        if isinstance(shape, (Area, *solids.SOLIDS)):
+        if isinstance(shape, Marker) and len(shape.points[0]) == 3:
+            loose += [seen.place.point(point) if seen.place else point for point in shape.points]
+        elif isinstance(shape, (Area, *solids.SOLIDS)):
             found.append((shape, seen.place))
         elif not (original.program == PROGRAM and seen.object.kind == CONTOUR):
             others += 1  # the program makes the contours again by itself
     size = max((_size(shape) for shape, _ in found), default=0)
-    faces, loose = [], []
+    faces = []
+    holes = 0
     for shape, place in found:
         if place:
             shape = curves.moved(shape, place, size * SMOOTH)
         if isinstance(shape, Area):
             edges = [[(*point, 0)[:3] for point in edge] for edge in curves.boundaries(shape, size * SMOOTH)]
             faces += [edge for edge in edges[:1] if len(edge) > 2]
+            holes += len(edges) - 1 if edges else 0
             continue
         flat = solids.mesh(shape, size * SMOOTH or 1)
         faces += [[flat.points[corner] for corner in face] for face in flat.faces]
-        used = {corner for face in flat.faces for corner in face}
-        loose += [point for number, point in enumerate(flat.points) if number not in used]
         if len(faces) > MOST_FACES:
             raise FormatError(f"A surface for QuikGrid can't be made from more than {MOST_FACES} faces")
     if not any(point[2] for face in faces for point in face):
         faces = []
-    return faces, loose, others
+    return faces, loose, others, holes
 
 
 def _size(shape):
