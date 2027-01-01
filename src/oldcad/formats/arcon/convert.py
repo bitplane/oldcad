@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from oldcad.formats.arcon import document as raw
 from oldcad.formats.arcon import roofs, walls
 from oldcad.formats.arcon.document import Damaged
+from oldcad.formats.arcon.inside import inside_on_right
 from oldcad.formats.arcon.planes import Solid, area, height, is_inside, level, rising, unit
 from oldcad.formats.arcon.stairs import outline_of
 from oldcad.formats.arcon.stairs import stairs as steps_of
@@ -34,15 +35,14 @@ EM = 127 / 360  # centimetres on paper to a point
 CAPITAL, RISE, LINE = 0.716, 0.905, 1.15  # of the letters of Arial, and how far apart its lines are
 TICK, CROSSING = 12.5, 25  # the ends of a dimension
 OVERHANG = 50  # of a guideline, past everything else
+MOST_MEETINGS = 4000000  # of walls with each other, to know which side of them is the inside
 MOST_TESTS = 2000000  # of whether an opening is in a wall, or a name in a room
 ON_WALL = 5  # centimetres that an opening can be from the middle of its wall
 NAMED, WITH_AREA = 1, 8  # what the label of a room shows
 TO_CEILING = 0.1  # how far what's as high as its storey is from the next one
 OLD_PREFIXES = ("Ke", "Er", "Ob", "Da")  # kinds of storey, in front of the names in the oldest projects
 
-LIBRARY_OPENINGS = (
-    "building-changed: The doors and windows are only holes, as their shapes are in the program's own library"
-)
+LIBRARY_OPENINGS = "building-changed: Doors have one plain leaf and windows are only holes, as their shapes are in the program's library"
 LIBRARY_OBJECTS = "building-lost: Furniture and other objects only have their places marked, as they're in the program's own library: "
 TEXTURES = "colour-lost: Colours and textures were left out"
 UNKNOWN_SIZES = (
@@ -71,6 +71,9 @@ class _Floor:
     joints: dict = field(default_factory=dict)  # how many walls end at each place
     rooms: list = field(default_factory=list)  # the closed lines round them
     roofs: list = field(default_factory=list)
+    turned_round: dict | None = (
+        None  # the stretches of walls that have the inside on their right, by the id of the wall
+    )
     dormers: list = field(default_factory=list)  # the line along the front of each, and how thick its walls are
 
     @property
@@ -96,6 +99,7 @@ class _Converter:
         self.next = 1
         self.record = None  # that something is being made from
         self.tests = 0
+        self.meetings = 0
         self.drawing = drawing.Drawing(PROGRAM, [], "cm", source=document, problem=document.problem)
         self.floors = []
         for index, building in enumerate(document.buildings):
@@ -295,23 +299,51 @@ class _Converter:
             drawn.append(Line([self.at(wall, left), self.at(wall, right)], PEN))
             if hole.label:
                 drawn += self.letters(hole.label, [f"SH {hole.sill * 100:.2f}"])
-        # It's only a frame in the middle of the wall.
+        # It's only a frame in the middle of the wall, and a leaf.
         frame = [
             (*point, height(slope, point))
             for slope, places in zip(gap.slopes, ((left, right), (right, left)), strict=True)
             for point in (self.at(wall, place) for place in places)
         ]
+        shapes = [Line(frame, PEN, True)]
+        if hole.opened is not None:
+            leaf = self.leaf(floor, wall, gap, item.source)
+            drawn.append(Line(leaf, PEN))
+            low, top = (height(slope, leaf[0]) for slope in gap.slopes)
+            shapes.append(Line([(*point, low) for point in leaf] + [(*point, top) for point in leaf[::-1]], PEN, True))
         item.children.append(
             drawing.Object(
                 self.number(),
                 hole.kind,
-                shapes=[Line(frame, PEN, True)],
+                shapes=shapes,
                 drawn=drawn,
                 worked_out=True,
                 name=hole.library,
                 source=hole,
             )
         )
+
+    def leaf(self, floor, wall, gap, source):
+        """Both ends of an open door, from its hinge."""
+        along, (outwards, turned) = gap.along + gap.width / 2, gap.hole.swing
+        other = any(first <= along / 100 <= last for first, last in self.turned_round(floor).get(id(source), ()))
+        right = outwards != other
+        far = turned != right
+        hinge, way = (gap.along + gap.width, -1) if far else (gap.along, 1)
+        side = -1 if right else 1
+        off = side * wall.thickness / 2
+        across, up = math.cos(gap.hole.opened) * gap.width, math.sin(gap.hole.opened) * gap.width
+        return [self.at(wall, hinge, off), self.at(wall, hinge + way * across, off + side * up)]
+
+    def turned_round(self, floor):
+        if floor.turned_round is None:
+            floor.turned_round = {}
+            listed = [wall for wall in floor.storey.walls if _scaled(wall)]
+            self.meetings += len(listed) ** 2
+            if self.meetings <= MOST_MEETINGS:
+                for index, first, last in inside_on_right([(wall.start, wall.end) for wall in listed]):
+                    floor.turned_round.setdefault(id(listed[index]), []).append((first, last))
+        return floor.turned_round
 
     def room(self, record):
         floor = self.floor(record.number(8))

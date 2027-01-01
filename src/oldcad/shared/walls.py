@@ -6,7 +6,7 @@ from dataclasses import dataclass, field, replace
 
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Place
+from oldcad.model.shapes import Arc, Area, Line, Lines, Place
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves
 from oldcad.shared.extent import edges
@@ -15,7 +15,9 @@ USUAL_HEIGHT, USUAL_DOOR, USUAL_WINDOW, USUAL_SILL = 2438.4, 2050, 1219.2, 800  
 CLOSE = 2  # millimetres between the ends of two walls that meet
 SHARPEST = math.sin(math.radians(10))  # of a corner that the sides of two walls are made to meet at
 THINNEST, THICKEST = 1, 4000
+FINE = 10  # millimetres, for the curves of an open door
 FITTINGS = "door", "window"
+DOORWAY = "doorway"  # the name of a door that's only its opening
 NO_HEIGHT = "building-changed: Walls, doors and windows without a height got the program's usual one"
 
 
@@ -49,6 +51,14 @@ def joined(walls, close):
     return found
 
 
+@dataclass(frozen=True)
+class Swing:
+    """How a door is drawn open. Left, right and the ends are those of its wall, seen from the wall's start."""
+
+    right: bool  # the side of the wall that it opens to
+    hinges: tuple  # for each leaf, whether it's at the far end of the doorway. Empty if it can't tell
+
+
 @dataclass
 class Planned:
     """A wall that's going to be in the plan, in millimetres."""
@@ -57,6 +67,18 @@ class Planned:
     level: float  # of its bottom
     colour: tuple | None
     layer: int | None
+    swings: dict = field(default_factory=dict)  # of the doors that are drawn open, by their places in the openings
+    doorways: set = field(default_factory=set)  # the places of the ones without a door in them
+
+
+@dataclass
+class _Sign:
+    """What's drawn for a door or a window."""
+
+    word: str
+    name: str
+    points: list = field(default_factory=list)
+    strokes: list = field(default_factory=list)
 
 
 def find(original, note):
@@ -67,7 +89,10 @@ def find(original, note):
         fitting = next((thing for thing in seen.path if getattr(thing, "word", None) in FITTINGS), None)
         if fitting is not None:
             shape = curves.moved(seen.shape, seen.place, 1 / size) if seen.place else seen.shape
-            signs.setdefault(fitting.id, (fitting.word, []))[1].extend(edges(shape))
+            sign = signs.setdefault(fitting.id, _Sign(fitting.word, fitting.name))
+            sign.points += edges(shape)
+            if fitting.word == "door" and isinstance(shape, (Line, Lines, Arc, Area)):
+                sign.strokes += curves.strokes(shape, FINE / size)
         item, wall = seen.object, seen.object.trade
         if item.id in found or not isinstance(wall, Wall):
             continue
@@ -79,8 +104,42 @@ def find(original, note):
         found[item.id] = _planned(original, item, seen.layer, wall, size, move, note)
     walls = joined({name: planned.wall for name, planned in found.items()}, CLOSE)
     found = {name: replace(planned, wall=walls[name]) for name, planned in found.items() if walls[name].length > CLOSE}
-    taken = {name for name, (word, points) in signs.items() if _is_in(word, points, size, found.values())}
+    taken = set()
+    for name, sign in signs.items():
+        planned, places = _wall_of(sign, size, found.values())
+        if planned or not sign.points:
+            taken.add(name)
+        for place in places if sign.word == "door" else ():
+            if sign.name == DOORWAY:
+                planned.doorways.add(place)
+            elif opens := swing(planned.wall, planned.wall.openings[place], sign.strokes, size):
+                planned.swings[place] = opens
     return found, taken
+
+
+def swing(wall, hole, strokes, size=1):
+    """How a door is drawn open in a wall, or None if it isn't. The strokes are in units of `size`."""
+    found = [[_beside(wall, x * size, y * size) for x, y, *_ in line] for line in strokes]
+    ups = [up for line in found for _, up in line]
+    if not ups:
+        return None
+    furthest = max(ups, key=abs)
+    far = abs(furthest)
+    # A leaf that's shut, or that slides, stays near the wall.
+    if far <= wall.thickness / 2 + hole.width / 12:
+        return None
+    hinges = set()
+    for a, b in (pair for line in found for ends in itertools.pairwise(line) for pair in (ends, ends[::-1])):
+        if b[1] * furthest > 0 and abs(b[1]) > far * 0.9 and abs(a[1]) <= wall.thickness + hole.width / 10:
+            hinges.add(a[0] > hole.along + hole.width / 2)
+    return Swing(furthest < 0, tuple(sorted(hinges)))
+
+
+def _beside(wall, x, y):
+    """How far along a wall a place is, and how far to the left of it."""
+    way = [(b - a) / wall.length for a, b in zip(wall.start, wall.end, strict=True)]
+    x, y = x - wall.start[0], y - wall.start[1]
+    return x * way[0] + y * way[1], y * way[0] - x * way[1]
 
 
 def _planned(original, item, layer, wall, size, move, note):
@@ -112,24 +171,24 @@ def _planned(original, item, layer, wall, size, move, note):
     )
 
 
-def _is_in(word, points, size, walls):
-    """Whether what's drawn for a door or a window is for one that's in a wall."""
-    if not points:
-        return True
-    for planned in walls:
+def _wall_of(sign, size, walls):
+    """The wall that a door or a window is in, and the places of the openings that it could be for."""
+    for planned in walls if sign.points else ():
         wall = planned.wall
-        way = [(b - a) / wall.length for a, b in zip(wall.start, wall.end, strict=True)]
-        places = [(x * size - wall.start[0], y * size - wall.start[1]) for x, y, *_ in points]
-        along = [x * way[0] + y * way[1] for x, y in places]
-        across = [y * way[0] - x * way[1] for x, y in places]
+        along, across = zip(*(_beside(wall, x * size, y * size) for x, y, *_ in sign.points), strict=True)
         room = wall.thickness
-        near = min(across) <= room and max(across) >= -room
-        if near and any(
-            hole.kind == word and hole.along - room <= min(along) and max(along) <= hole.along + hole.width + room
-            for hole in wall.openings
-        ):
-            return True
-    return False
+        if min(across) > room or max(across) < -room:
+            continue
+        places = [
+            place
+            for place, hole in enumerate(wall.openings)
+            if hole.kind == sign.word
+            and hole.along - room <= min(along)
+            and max(along) <= hole.along + hole.width + room
+        ]
+        if places:
+            return planned, places
+    return None, []
 
 
 def without(objects, gone):
