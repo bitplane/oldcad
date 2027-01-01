@@ -18,8 +18,8 @@ from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Reference, Text
 from oldcad.simplify import Limits, at_real_size, nearest_style, simplify
 
 # A drawing belongs to a project, whose code is in front of the drawing's name. The program only brings in those of
-# projects that it has, and a new database has one with this code and no name.
-CODE, PROJECT = "mpt", b""
+# projects that it has. This is the one that it comes with. Without the name, the drawing ends up in a nameless project.
+CODE, PROJECT = "mpt", b"0Learn"
 NAMELESS = "Drawing"
 MOST_NAME = raw.NAME - len(CODE) - 1
 MARGIN = 10  # millimetres of paper around a drawing that isn't on a sheet
@@ -355,8 +355,9 @@ class _Writer:
         looks = {"hatch": hatch, "hatch_width": number, "distance": distance, "shift": 0.0}
         found = []
         for boundary in shape.boundaries:
-            simple = not isinstance(boundary, list) or len(boundary) <= raw.MOST_POINTS
-            if simple and (pen or not fill.lines):
+            # The program doesn't plot the lines of hatching in a curve.
+            few = not fill.lines and (not isinstance(boundary, list) or len(boundary) <= raw.MOST_POINTS)
+            if few or isinstance(boundary, (Arc, Ellipse)):
                 found += self.edge(boundary, layer, edge or number, **looks)
                 continue
             # The lines between these two are only its edge, and aren't drawn.

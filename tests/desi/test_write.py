@@ -116,6 +116,17 @@ def test_new_shapes():
     assert (found[8].hatch, found[8].hatch_width, found[8].distance) == (30, 2, 2)
 
 
+def test_hatching_with_lines():
+    """The program doesn't plot it in a closed curve, but does between an area's start and end."""
+    square, lines = [(0, 0), (4, 0), (4, 2), (0, 2)], Fill(RED, lines=((0, 2),))
+    edge = [raw.CURVE, raw.MORE]
+    found = [element.kind for element in elements(Area([square], lines, Pen()))]
+    assert found == [raw.AREA, *edge, raw.AREA_END, *edge]
+    circle = Arc((0, 0), 3, 0, math.tau, Pen())
+    (round_one,) = elements(Area([circle], lines, Pen()))
+    assert (round_one.kind, round_one.hatch_width, round_one.distance) == (raw.ARC, 2, 2)
+
+
 def test_many_points():
     """There can't be more than 17 in one object."""
     points = [(x, x % 2) for x in range(40)]
