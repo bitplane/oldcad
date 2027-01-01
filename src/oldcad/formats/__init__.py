@@ -16,7 +16,7 @@ FORMATS = {
         Format("powercadd", "Professional Power CADD", "Professional Power CADD drawing", (".dwg", ".prt", ".sym")),
         Format("protocad", "ProtoCAD 3D 2.0", "ProtoCAD 3D drawing", (".pcf",)),
         Format("macdraft", "MacDraft", "MacDraft 1.2 drawing", (".mdft",)),
-        Format("allycad", "AllyCAD", "AllyCAD drawing", (".drg",)),
+        Format("allycad", "AllyCAD", "AllyCAD drawing", (".drg",), uses_others=True),
         Format("autosketch", "AutoSketch 5", "AutoSketch 5 drawing or template", (".skf", ".skt")),
         Format("felixcad", "FelixCAD", "FelixCAD drawing", (".flx",)),
         Format("tigercad", "TigerCad", "TigerCad drawing", (".tgc",)),
@@ -100,6 +100,7 @@ FORMATS = {
             (".net", ".inp", ".map"),
             writes=(".net", ".inp", ".map"),
             versions=("net", "inp", "map"),
+            uses_others=True,
         ),
         Format("xtrkcad", "XTrkCad 1.1.2", "XTrkCad 1.1.2 track plan", (".xtc", ".xti", ".xtp")),
         Format(
@@ -118,7 +119,7 @@ FORMATS = {
         Format(
             "homebuilders", "Home Builders CAD 2.0", "Home Builders CAD project", (".coordinates",), uses_others=True
         ),
-        Format("dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007")),
+        Format("dxf", "DXF", "Drawing exchange file", (".dxf",), versions=("r12", "2007"), uses_others=True),
         Format("svg", "SVG", "SVG picture", (".svg",), reads=False),
         Format(
             "gltf",

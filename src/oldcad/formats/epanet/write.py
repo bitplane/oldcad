@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.epanet import network, tables, text
-from oldcad.formats.epanet.convert import LABEL, convert, dot_of
+from oldcad.formats.epanet.convert import BACKDROP, LABEL, convert, dot_of
 from oldcad.formats.epanet.document import INP, MAP, NET, Document, to_net
 from oldcad.formats.epanet.network import JUNCTION, LINK, LINKS, NODE, PIPE, Label, Link, Network, Node, values_for
 from oldcad.model.drawing import Note
@@ -133,7 +133,7 @@ class _Writer:
         self.notes.append(new)
 
     def run(self):
-        original = self.original
+        original = self.original = self.without_backdrop()
         self.dot = dot_of(self.source.network.size) if self.source else 1
         nodes, links, labels, redrawn = {}, {}, {}, {}
         for item in original.objects:
@@ -173,6 +173,18 @@ class _Writer:
         for shape in self.texts:
             self.label(shape)
         return found
+
+    def without_backdrop(self):
+        """The drawing without the picture behind the map, as the network still has that if it was there."""
+        old = next((item for item in self.before.values() if item.word == BACKDROP), None)
+        if not old:
+            return self.original
+        new = next((item for item in self.original.objects if item.id == old.id and item.word == BACKDROP), None)
+        if not new:
+            self.source = replace(self.source, network=replace(self.source.network, backdrop=""))
+        elif new != old:
+            self.note("picture-changed: The picture behind the map is as it was")
+        return replace(self.original, objects=[item for item in self.original.objects if item is not new])
 
     def start(self, unit):
         """The network with nothing on its map."""

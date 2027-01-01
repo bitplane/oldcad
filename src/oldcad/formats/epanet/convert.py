@@ -7,10 +7,13 @@ from oldcad.formats.epanet import network, tables
 from oldcad.formats.epanet.document import DAMAGED
 from oldcad.formats.epanet.network import PUMP, RESERVOIR, TANK, VALVE
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Picture, Place, Text
+from oldcad.shared import pixels
+from oldcad.shared.beside import linked
 
 PROGRAM = "EPANET 2"
 LABEL = "label"
+BACKDROP = "backdrop"
 LEAST = 1e-9  # of a dot, if the map has no size
 FLAT = 1e-9  # the slope of a level link
 MOST_SIZE = 100  # dots that a sign can be
@@ -77,8 +80,26 @@ class _Converter:
                 self.new.problem = self.new.problem or DAMAGED
             self.new.objects.append(item)
         if found.backdrop:
-            self.new.note("picture-lost: The picture behind the map is in another file, and isn't here")
+            self.backdrop(len(things) + 1)
         return self.new
+
+    def backdrop(self, number):
+        """The picture behind everything, which is as big as the map lets it be."""
+        name, (left, low, right, high) = self.network.backdrop, self.network.size
+        data = linked(self.document.beside, name) or b""
+        size = pixels.size_of(data)
+        wide, tall = right - left, high - low
+        if not size or not (0 < wide < math.inf and 0 < tall < math.inf):
+            self.new.note("picture-lost: The picture behind the map is in another file, and isn't here")
+            return
+        if size[0] > size[1]:
+            tall = wide * size[1] / size[0]
+        else:
+            wide = tall * size[0] / size[1]
+        across, down = self.network.offset
+        place = Place.at((left + across, high - down - tall), (wide, tall))
+        item = drawing.Object(number, BACKDROP, name=name, shapes=[Picture(place, data, name)], source=name)
+        self.new.objects.insert(0, item)
 
     def attributes(self, item):
         source = item.source

@@ -1,7 +1,7 @@
 """What an object is, in a few words that are the same for every program."""
 
 from oldcad.model.buildings import Roof, Room, Storey, Wall
-from oldcad.model.shapes import Area, Dimension, Hatch, Line, Lines, Marker, Outline, Reference, Table, Text
+from oldcad.model.shapes import Area, Dimension, Hatch, Line, Lines, Marker, Outline, Picture, Reference, Table, Text
 from oldcad.model.solids import SOLIDS
 
 TRADES = {Wall: "wall", Room: "room", Storey: "storey", Roof: "roof"}
@@ -25,7 +25,14 @@ WORDS = {
     "plant": ("plant", "tree", "bush", "hedge", "vine"),
 }
 NAMED = {word: kind for kind, words in WORDS.items() for word in words}
-SHAPES = {Text: "text", Dimension: "dimension", Table: "table", Marker: "point", Reference: "symbol"}
+SHAPES = {
+    Text: "text",
+    Dimension: "dimension",
+    Table: "table",
+    Marker: "point",
+    Reference: "symbol",
+    Picture: "picture",
+}
 KINDS = ("line", "curve", "area", "solid", *SHAPES.values(), "group", *WORDS)
 
 

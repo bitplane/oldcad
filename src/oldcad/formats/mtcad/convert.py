@@ -4,7 +4,7 @@ import itertools
 import math
 
 from oldcad.errors import FormatError
-from oldcad.formats.mtcad import links, tables
+from oldcad.formats.mtcad import tables
 from oldcad.formats.mtcad.document import (
     BASE,
     BITMAP,
@@ -22,7 +22,8 @@ from oldcad.formats.mtcad.document import (
     Document,
 )
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Picture, Place, Reference, Text
+from oldcad.shared.beside import NOT_HERE, linked
 
 ALIGNS = "left", "centre", "right"
 WHOLE = 360 * DEGREE
@@ -104,7 +105,7 @@ class _Drawing:
     def file(self, name):
         """What's in another file, or None if it isn't there."""
         if name.lower() not in self.files:
-            self.files[name.lower()] = links.load(self.beside, name) if name else None
+            self.files[name.lower()] = linked(self.beside, name) if name else None
         return self.files[name.lower()]
 
     def other(self, name):
@@ -335,8 +336,11 @@ class _Objects:
         return found, None
 
     def bitmap(self, item):
-        self.note("picture-lost: A linked picture is only shown as its frame")
-        return [Reference(item.text)], self.box(item, self.pen(item), crossed=False)
+        corner, angle, wide, high = self.corner(item)
+        data = self.outer.file(item.text) or b""
+        if not data:
+            self.note(NOT_HERE)
+        return [Picture(Place.at(corner, (wide, high), angle), data, item.text)], None
 
     def copy(self, item):
         """A copy of a group, whose shapes aren't in the file again."""

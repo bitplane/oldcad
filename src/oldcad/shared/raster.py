@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts
+from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts, pixels
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -127,6 +127,8 @@ def missing_parts(drawing, view=None):
             missing.add(f"font {shape.font}".strip())
         elif isinstance(shape, kinds.Reference):
             missing.add(f"symbol {shape.name}")
+        elif isinstance(shape, kinds.Picture) and not pixels.opened(shape.data):
+            missing.add(f"picture {shape.name}".strip())
         elif isinstance(shape, kinds.Dimension):
             missing.add("dimensions")
         elif isinstance(shape, (kinds.Area, *SOLIDS)) and shape.fill and shape.fill.pattern:
@@ -254,6 +256,8 @@ class _Lens:
             points = [go(point) for point in mesh(shape, self.flat(found) * 100).points]
         elif isinstance(shape, kinds.Area):
             points = [go(point) for boundary in curves.boundaries(shape, self.flat(found)) for point in boundary]
+        elif isinstance(shape, kinds.Picture):
+            points = [go(point) for point in shape.corners]
         elif isinstance(shape, kinds.Reference):
             points = [go(shape.place.origin[:2])]
         else:
@@ -285,7 +289,7 @@ class _Lens:
                     if in_order and pieces:
                         done += self.faces(pieces)
                         pieces = []
-                    paint = kind, lists, self.colour(colour, layer, found), detail, edges
+                    paint = kind, lists, colour and self.colour(colour, layer, found), detail, edges
                     (done if in_order else flat).append(paint)
             if self.points > MOST_POINTS:
                 self.drawing.note("object-lost: There's too much in the drawing to show all of it")
@@ -307,6 +311,9 @@ class _Lens:
             return *go(point), turn.point((*point, 0) if len(point) == 2 else point)[2] * deep
 
         flat = self.flat(found)
+        if isinstance(shape, kinds.Picture) and (image := self.image(shape, found)):
+            look = image, [put(corner) for corner in shape.corners], self.edges(found)
+            return [Piece([put(corner) for corner in shape.corners], [False] * 4, (look, None, None))]
         pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
         ink = pen and self.colour(pen.colour, layer, found)
         weight = pen and max(SUPERSAMPLE, round(pen.weight * self.dot))
@@ -355,7 +362,12 @@ class _Lens:
         for piece in back_to_front(small):
             paint, ink, weight, *dots = piece.look
             points = [(x * size, -y * size) for x, y, _ in piece.points]
-            if paint and any(dots):
+            if paint and isinstance(paint[0], Image.Image):
+                # Only a part of it, if something goes through it.
+                image, (low, _, right, left), edges = paint
+                corners = [corner[:2] for corner in (left, right, low)]
+                paints.append(("picture", [corners, points], None, image, edges))
+            elif paint and any(dots):
                 # A pattern is flat colours, which the light doesn't change.
                 paints.append(("dots", [points], paint[0], (dots[0], max(1, round(self.dot))), everywhere))
             elif paint:
@@ -377,6 +389,11 @@ class _Lens:
             return self.area(shape, found)
         if isinstance(shape, kinds.Text):
             return self.text(shape, found)
+        if isinstance(shape, kinds.Picture):
+            if image := self.image(shape, found):
+                low, _, right, left = shape.corners
+                return [("picture", [[left, right, low]], None, image)]
+            return self.lines([[*shape.corners, shape.corners[0]]], kinds.Pen(), found)
         if isinstance(shape, kinds.Reference):
             x, y = shape.place.origin[:2]
             arm = SYMBOL_DOTS * self.dot / self.pixels(found)
@@ -384,6 +401,15 @@ class _Lens:
             return self.lines(cross, kinds.Pen(colour=shape.colour), found)
         # Markers are only for the screen.
         return []
+
+    def image(self, shape, found):
+        """What to paint for a picture, without more pixels than there's room for, or None if it can't be opened."""
+        image, size = pixels.opened(shape.data), self.pixels(found)
+        if not image:
+            return None
+        room = [max(1, length * size) for length in shape.place.scale]
+        times = [max(1, int(length / space)) for length, space in zip(image.size, room, strict=True)]
+        return image.reduce(tuple(times)) if max(times) > 1 else image
 
     def lines(self, lines, pen, found):
         # The thinnest is still a whole pixel, as it would fade away otherwise. One that's meant to be faint isn't.
@@ -547,7 +573,7 @@ class _Band:
     def paint(self, kind, lists, colour, detail, edges):
         """Paint what's in this band and inside the view."""
         if kind == "picture":
-            self.picture(lists[0], colour, detail, edges)
+            self.picture(lists, colour, detail, edges)
             return
         near = self.near(edges, detail + 1 if kind == "lines" else 1)
         if near[0] >= near[2] or near[1] >= near[3]:
@@ -635,8 +661,12 @@ class _Band:
         xs, ys = [x for x, _ in points], [y for _, y in points]
         return math.floor(min(xs)), math.floor(min(ys)), math.floor(max(xs)) + 1, math.floor(max(ys)) + 1
 
-    def picture(self, corners, colour, picture, edges):
-        """Paint through a mask, given where its top left, top right and bottom left corners go."""
+    def picture(self, lists, colour, picture, edges):
+        """Paint a picture, or a colour through a mask, given where its top left, top right and bottom left corners go.
+
+        If there's another list, it's the corners of the part to paint.
+        """
+        corners, *part = lists
         (ax, ay), (bx, by), (cx, cy) = ((x, y - self.top) for x, y in corners)
         xs, ys = (ax, bx, cx, bx + cx - ax), (ay, by, cy, by + cy - ay)
         left, top = max(0, min(xs), edges[0]), max(0, min(ys), edges[1] - self.top)
@@ -651,8 +681,19 @@ class _Band:
         d, e = -across[1] / size * picture.height, across[0] / size * picture.height
         x, y = left - ax, top - ay
         matrix = a, b, a * x + b * y, d, e, d * x + e * y
-        how = Image.Transform.AFFINE, matrix, Image.Resampling.BILINEAR
-        self.image.paste(colour, (left, top), picture.transform((right - left, bottom - top), *how))
+        size = right - left, bottom - top
+        if colour:
+            how = Image.Transform.AFFINE, matrix, Image.Resampling.BILINEAR
+            self.image.paste(colour, (left, top), picture.transform(size, *how))
+            return
+        # The pixels of old pictures have sharp edges when they're big.
+        seen = picture.transform(size, Image.Transform.AFFINE, matrix, Image.Resampling.NEAREST)
+        mask = seen.getchannel("A")
+        for points in part:
+            shown = Image.new("L", size)
+            ImageDraw.Draw(shown).polygon([(x - left, y - self.top - top) for x, y in points], 255)
+            mask = ImageChops.darker(mask, shown)
+        self.image.paste(seen.convert("RGB"), (left, top), mask)
 
 
 @lru_cache(1)

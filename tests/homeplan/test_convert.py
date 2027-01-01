@@ -51,7 +51,7 @@ def only(name):
 @pytest.mark.parametrize("path", FILES, ids=lambda path: path.name)
 def test_every_file(path):
     data = path.read_bytes()
-    drawing = oldcad.read(data)
+    drawing = oldcad.read(path)
     assert (drawing.program, drawing.problem) == ("Home Plan Pro", "")
     figures = any(item.word == "figure" for item in drawing.objects)
     assert [note.text.startswith(FIGURES) for note in drawing.notes] == [True] * figures
@@ -298,7 +298,11 @@ def test_layers_and_units():
     assert metric.unit == "mm"
     assert metric.objects[0].shapes[0].points == [near((3100, -1850)), near((8100, -1850))]
     assert "5000mm" in [shape.text for shape in metric.objects[1].drawn if isinstance(shape, Text)]
-    assert read("picture").objects[0].name == "C:\\plans\\test.bmp"
+    (item,) = read("picture").objects
+    (picture,) = item.shapes
+    assert picture.name == item.name == "C:\\plans\\test.bmp"
+    assert picture.data == (OURS / "test.bmp").read_bytes()
+    assert picture.place.scale == (64, 48)
 
 
 # Damage.

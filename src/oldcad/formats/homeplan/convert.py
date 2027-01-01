@@ -21,11 +21,13 @@ from oldcad.model.shapes import (
     Lines,
     Outline,
     Pen,
+    Picture,
     Place,
     Reference,
     Text,
 )
 from oldcad.shared.arial import width  # of the letters of Arial
+from oldcad.shared.beside import NOT_HERE, linked
 from oldcad.shared.curves import moved
 
 PROGRAM = "Home Plan Pro"
@@ -151,6 +153,9 @@ class _Converter:
         new = drawing.Drawing(PROGRAM, objects, self.unit, layers=layers, source=self.document)
         new.symbols = [symbol for symbol in self.symbols.values() if symbol]
         new.problem = self.document.problem
+        gone = sum(isinstance(shape, Picture) and not shape.data for item in objects for shape in item.shapes)
+        if gone:
+            new.note(NOT_HERE, count=gone)
         if any(item.word == "unknown" for item in objects):
             new.note("object-lost: Something of a kind that oldcad doesn't know isn't shown")
         if lost := {page for (page, _), symbol in self.symbols.items() if not symbol}:
@@ -252,8 +257,8 @@ class _Converter:
                 name = record.words(raw.WORDS, raw.MOST_WORDS).decode("cp1252", "replace")
                 size = [abs(b - a) / self.steps for a, b in zip(start, end, strict=True)]
                 corner = self.point((min(start[0], end[0]), max(start[1], end[1])))
-                around = Line(self.points(_box(start, end)), pen, True)  # as the picture itself is in another file
-                return _Parts([Reference(name, Place.at(corner, size)), around], name=name)
+                picture = Picture(Place.at(corner, size), linked(self.document.beside, name) or b"", name)
+                return _Parts([picture], name=name)
             case raw.BEZIER:
                 if len(points) < 4:
                     return _Parts([Line(self.points((start, end)), pen)])

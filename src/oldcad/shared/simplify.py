@@ -687,6 +687,12 @@ class _Simplifier:
         if isinstance(shape, kinds.Area):
             yield from self.area(shape, size, real)
             return
+        if isinstance(shape, kinds.Picture):
+            if self.has(shape):
+                yield shape
+                return
+            self.note("picture-lost: A picture became only a frame")
+            shape = shape.frame
         pen = getattr(shape, "pen", None)
         on_paper = limits.wide_pens and pen and pen.on_paper
         if (
@@ -1035,6 +1041,8 @@ def _corners(shape):
         return [(x - reach, y - reach, *more), (x + reach, y + reach, *more)]
     if isinstance(shape, kinds.Conic):
         return [shape.start, shape.corner, shape.end]
+    if isinstance(shape, kinds.Picture):
+        return shape.corners
     if isinstance(shape, kinds.Reference):
         return [shape.place.origin[:2]]
     found = getattr(shape, "points", None)
@@ -1050,6 +1058,9 @@ def _flat(shape):
     """A shape without any heights."""
     if isinstance(shape, list):
         return [point[:2] for point in shape]
+    if isinstance(shape, kinds.Picture):
+        origin, x, y = ((*part[:2], 0) for part in (shape.place.origin, shape.place.x, shape.place.y))
+        return replace(shape, place=kinds.Place(origin, x, y))
     changes = {}
     for name in ("centre", "position", "start", "corner", "end"):
         if isinstance(value := getattr(shape, name, None), tuple):

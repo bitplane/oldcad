@@ -14,8 +14,22 @@ from oldcad.formats.homeplan import labels, tables
 from oldcad.formats.homeplan.convert import PROGRAM, Look, convert, extent, symbol_of, zoom_of
 from oldcad.formats.homeplan.document import Document, Record
 from oldcad.formats.homeplan.figures import Figure, numbers_of
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
-from oldcad.shared import curves
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Pen,
+    Picture,
+    Place,
+    Reference,
+    Text,
+)
+from oldcad.shared import curves, pixels
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -35,10 +49,9 @@ def keeps(thing):
     if isinstance(thing, Ellipse):
         return _whole(thing) and _is_whole_number(math.degrees(thing.angle))
     if isinstance(thing, Reference):
-        if thing.target is None and numbers_of(thing.name):
-            return _figure_numbers(thing.place) is not None
-        level = thing.place.square and not thing.place.mirrored and abs(math.sin(thing.place.angle)) < CLOSE
-        return thing.target is None and level and thing.name.lower().endswith(PICTURES)
+        return thing.target is None and bool(numbers_of(thing.name)) and _figure_numbers(thing.place) is not None
+    if isinstance(thing, Picture):
+        return pixels.is_upright(thing) and thing.name.lower().endswith(PICTURES)
     return isinstance(thing, Dimension) and isinstance(thing.style, Look) and len(thing.points) == 2
 
 
@@ -278,6 +291,8 @@ class _Writer:
                 return [self.record(raw.DIMENSION, *map(self.at, shape.points), shape.pen, changes=changes)]
             case Reference():
                 return [self.reference(shape)]
+            case Picture():
+                return [self.picture(shape)]
         self.lose(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
@@ -405,15 +420,17 @@ class _Writer:
         ]
         return [self.record(raw.TEXT, corner, end, changes=changes)]
 
+    def picture(self, shape):
+        """Only the name of its file, which is all that the program keeps."""
+        self.new.note("picture-info: The pictures are in files of their own, which the drawing only has the names of")
+        (x, y), (across, up) = shape.place.origin[:2], shape.place.scale
+        name = shape.name.encode("cp1252", "replace")[: raw.MOST_WORDS]
+        changes = [(raw.SCALES, 100), (raw.SCALES + 4, 100), (raw.WORDS, raw.letters(name, 0))]
+        return self.record(raw.PICTURE, self.at((x, y + up)), self.at((x + across, y)), changes=changes)
+
     def reference(self, shape):
         place = shape.place
         numbers = numbers_of(shape.name) if shape.target is None else None
-        if shape.target is None and not numbers:
-            across, up = place.scale
-            x, y = place.origin[:2]
-            name = shape.name.encode("cp1252", "replace")[: raw.MOST_WORDS]
-            changes = [(raw.SCALES, 100), (raw.SCALES + 4, 100), (raw.WORDS, raw.letters(name, 0))]
-            return self.record(raw.PICTURE, self.at((x, y + up)), self.at((x + across, y)), changes=changes)
         if not numbers:
             figure = self.figures[shape.target]
             numbers = figure.page, figure.number

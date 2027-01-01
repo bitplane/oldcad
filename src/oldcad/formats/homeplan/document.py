@@ -9,6 +9,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
+from oldcad.shared.beside import nothing
 
 SIZE = 323
 MOST_RECORDS = 100000
@@ -94,6 +95,7 @@ class Document:
     records: list = field(default_factory=list)
     problem: str = ""
     figures: dict = field(default_factory=dict, repr=False, compare=False)  # those of the program that were found
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @classmethod
     def parse(cls, data, tolerant=False):

@@ -11,6 +11,7 @@ from oldcad.formats import epanet
 from oldcad.formats.epanet import network, text
 from oldcad.formats.epanet.document import Document, real, real_bytes, to_net
 from oldcad.model.shapes import Area, Line, Text
+from oldcad.shared.beside import beside
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "epanet-2"
@@ -234,8 +235,25 @@ def test_fonts_and_names():
     assert words == ["P1", "J1", "J2"]
 
 
-def test_the_backdrop_is_only_a_note():
-    assert "picture" in str(read("backdrop.net").notes[0])
+@pytest.mark.parametrize("name", ["backdrop.net", "backdrop.inp", "backdrop.map"])
+def test_the_backdrop(name):
+    """It's 200 by 100, so it's as wide as the map and in the top half of it, which is what the program shows."""
+    drawing = read(name)
+    (picture,) = drawing.objects[0].shapes
+    assert picture.corners == [(0, 5000), (10000, 5000), (10000, 10000), (0, 10000)]
+    assert picture.data == (FINE / "backdrop.bmp").read_bytes()
+    assert not drawing.notes
+    alone = oldcad.read((FINE / name).read_bytes())
+    assert [note.code for note in alone.notes] == ["picture-lost"]
+    assert len(alone.objects) == len(drawing.objects) - 1
+
+
+def test_a_backdrop_that_was_moved():
+    document = epanet.Document.parse((FINE / "backdrop.net").read_bytes())
+    document.beside = beside(FINE / "backdrop.net")
+    document.network.offset, document.network.size = (100, 300), (0, 0, 9000, 2000)
+    (picture,) = epanet.convert(document).objects[0].shapes
+    assert picture.corners == [(100, -2800), (9100, -2800), (9100, 1700), (100, 1700)]
 
 
 def test_ten_byte_numbers():

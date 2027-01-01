@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Marker,
     Outline,
     Pen,
+    Picture,
     Place,
     Reference,
     Spline,
@@ -30,6 +31,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
 from oldcad.shared import curves, dimensions, geometry
+from oldcad.shared.beside import NOT_HERE, linked
 
 PAPER = 0, 0, 0
 MOST_COPIES = 10000  # of a symbol in one array
@@ -261,6 +263,21 @@ class _Converter:
             size = math.hypot(*normal) or 1
             return [Extrusion(line, tuple(value / size * height for value in normal), pen, self.see_none())]
         return [line]
+
+    def read_image(self, entity, item, pen):
+        """A picture, whose file is in the list of those. Its own axes are as long as a pixel."""
+        found = self.document.pictures.get(entity.text(340).strip().upper())
+        name = found.text(1) if found else ""
+        (wide, high), x, y = entity.point(13)[:2], entity.point(11), entity.point(12)
+        if not (wide > 0 and high > 0 and any(x) and any(y)):
+            return None
+        if entity.whole(280) and len(entity.points(14)) > 2:
+            self.drawing.note("picture-changed: A picture that was cut to a shape is whole")
+        place = Place(entity.point(10), tuple(value * wide for value in x), tuple(value * high for value in y))
+        data = linked(self.document.beside, name) or b""
+        if not data:
+            self.drawing.note(NOT_HERE)
+        return [Picture(place, data, name)]
 
     def read_point(self, entity, item, pen):
         return [Marker("point", _flat([entity.point(10)]))]
@@ -772,7 +789,7 @@ def _sound(shapes):
         for name in ("centre", "position"):
             numbers += getattr(shape, name, None) or ()
         numbers += [getattr(shape, name, 0) for name in ("radius", "height", "width", "length")]
-        if isinstance(shape, Reference):
+        if isinstance(shape, (Picture, Reference)):
             numbers += [*shape.place.origin, *shape.place.x, *shape.place.y]
         if not all(abs(value) < FURTHEST for value in numbers):
             return False

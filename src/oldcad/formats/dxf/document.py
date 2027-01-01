@@ -8,6 +8,7 @@ from functools import cached_property
 
 from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.dxf import tables
+from oldcad.shared.beside import nothing
 
 BINARY = b"AutoCAD Binary DXF\r\n\x1a\x00"
 MOST_ENTITIES = 500000
@@ -101,6 +102,8 @@ class Document:
     unit: str = ""  # from a comment that oldcad writes
     problem: str = ""
     odd_lines: int = 0
+    pictures: dict = field(default_factory=dict)  # the files that are linked to, by the numbers that say which
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds those
 
     @classmethod
     def parse(cls, data, tolerant=False):
@@ -182,7 +185,7 @@ class Document:
     def _read(self, pairs):
         section, table, name, block, owner = None, None, None, None, None
         current = None
-        count, ended = 0, False
+        count, ended, files = 0, False, []
         for code, value in pairs:
             if code == 999:
                 if value.startswith("oldcad unit: "):
@@ -232,6 +235,9 @@ class Document:
                 elif section != "BLOCKS" or block is not None:
                     owner = current if kind in ("POLYLINE", "INSERT") else None
                     (block.parts if block is not None else self.entities).append(current)
+            elif section == "OBJECTS" and kind == "IMAGEDEF":
+                files.append(current)
+        self.pictures = {entity.text(5).strip().upper(): entity for entity in files}
         if not ended and section is not None:
             raise FormatError("The file ends before the drawing does")
 

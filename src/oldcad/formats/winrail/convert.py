@@ -2,13 +2,13 @@
 
 import itertools
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.winrail import document as raw
 from oldcad.formats.winrail import rounds, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Lines, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Lines, Outline, Pen, Picture, Place, Text
 
 PROGRAM = "WinRail"
 KINDS = {
@@ -124,8 +124,8 @@ class _Converter:
         elif element.kind == raw.DIMENSION:
             self.dimension(item, element)
         elif element.kind == raw.PICTURE:
-            item.shapes = [self.frame(element)]
-            self.new.note("picture-lost: A picture only has its edge here")
+            picture = self.picture(element)
+            item.shapes, item.drawn = [picture], [picture, replace(picture.frame, pen=self.pen)]
         elif element.kind in raw.TRACKS:
             self.track(item, element, number - 1)
         else:
@@ -380,9 +380,11 @@ class _Converter:
         item.shapes[0].style = Style(element.flipped)
         item.drawn, item.worked_out = draw_dimension(a, b, element.flipped, self.pen), True
 
-    def frame(self, element):
+    def picture(self, element):
+        """A picture from its top left corner, whose height is less than 0."""
         wide, high = element.size
-        return Line([self.point(place) for place in ((0, 0), (wide, 0), (wide, high), (0, high))], self.pen, True)
+        x, y = self.point((0, high))
+        return Picture(Place((x, y, 0), (wide, 0, 0), (0, -high, 0)), element.picture, element.picture_name)
 
 
 def draw_dimension(a, b, flipped, pen):

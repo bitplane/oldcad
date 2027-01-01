@@ -1,6 +1,7 @@
 """Plans that oldcad made or changed, saved for WinRail. The program opened and saved some of them again."""
 
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ from oldcad.formats import winrail
 from oldcad.formats.winrail import document as raw
 from oldcad.formats.winrail.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Picture, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 
@@ -211,3 +212,14 @@ def test_as_other_formats(target):
     """What's seen from the side doesn't go on a plan."""
     _, notes = oldcad.writer("", target).write(read("OVERPASS.RAL"))
     assert not any("solid" in note.text for note in notes)
+
+
+def test_pictures():
+    """WinRail opened one of these and saved it again with the same picture."""
+    data = (DATA / "home-plan-pro" / "test.bmp").read_bytes()
+    picture = Picture(Place.at((100, -400), (64, 48)), data, "test.bmp")
+    found, notes = written(FRAME, picture, replace(picture, place=Place.at((500, -400), (64, 48), 0.5)))
+    (element,) = (element for element in found.elements if element.kind == raw.PICTURE)
+    assert (element.size, element.at) == ([64, -48], near((200, -452)))
+    assert (element.picture, element.picture_name) == (data, "test.bmp")
+    assert notes == ["A picture became only a frame"]

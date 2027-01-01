@@ -23,8 +23,8 @@ SCREENS = [
 ]
 
 # How many pixels can have nothing of the same colour near them in the other picture: ours, and then the program's.
-# Dashes start at another place round a circle. The linked picture in extras is only a frame for us.
-SHOWN = {"arcs": (15, 0), "circles": (45, 15), "curves": (2, 0), "extras": (400, None)}
+# Dashes start at another place round a circle. The texts in extras are left out of ours.
+SHOWN = {"arcs": (15, 0), "circles": (45, 15), "curves": (2, 0), "extras": (4, None)}
 
 
 def window(drawing, size):

@@ -123,6 +123,8 @@ def _seen(shape, place, tolerance):
         return shape, place.seen_at(shape.position)
     if isinstance(shape, (kinds.Arc, kinds.Ellipse)) and place.level:
         return shape, place.seen_at(shape.centre)
+    if isinstance(shape, kinds.Picture):
+        return shape, place.seen_at(shape.place.point((0.5, 0.5)))  # roughly, if some of it's further off
     if isinstance(shape, kinds.Hatch):
         return kinds.Lines(strokes(shape, tolerance), shape.pen, layer=shape.layer), place
     if isinstance(shape, (kinds.Spline, kinds.Bezier, kinds.BSpline, kinds.Conic)):
@@ -283,8 +285,9 @@ def _(shape: kinds.Table, place, tolerance):
     }
 
 
-@_moved.register
-def _(shape: kinds.Reference, place, tolerance):
+@_moved.register(kinds.Picture)
+@_moved.register(kinds.Reference)
+def _(shape, place, tolerance):
     return {"place": shape.place.inside(place)}
 
 

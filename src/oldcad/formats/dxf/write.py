@@ -27,12 +27,13 @@ from oldcad.model.shapes import (
     Marker,
     Outline,
     Pen,
+    Picture,
     Place,
     Reference,
     Text,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, geometry, triangles
+from oldcad.shared import curves, dimensions, geometry, pixels, triangles
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.hiding import normal_of
@@ -68,6 +69,8 @@ def _keeps_old(shape):
 
 
 def _keeps_new(shape):
+    if isinstance(shape, Picture):
+        return bool(shape.name and pixels.size_of(shape.data))
     if isinstance(shape, (Bezier, BSpline, Conic, Ellipse)):
         return not shape.pen.width
     return _keeps_old(shape)
@@ -232,6 +235,7 @@ class _Writer:
         self.symbols = {symbol.id: symbol for symbol in new.symbols}
         self.box = None
         self.owner = "0"
+        self.pictures = {}  # the numbers of their files, by name and size, and who uses each
         self.sizes = {}  # the names of the styles of dimensions, by how tall their letters are
         used = {item.layer for item in new.everything()} | {next(iter(new.layers), None)}
         new.layers = {number: layer for number, layer in new.layers.items() if layer.name or number in used}
@@ -416,6 +420,7 @@ class _Writer:
             Measured: self.dimension,
             Mesh: self.mesh,
             Outline: self.outline,
+            Picture: self.picture,
             Reference: self.reference,
             Text: self.text,
         }[type(shape)]
@@ -572,6 +577,30 @@ class _Writer:
         for point in points:
             tags += self.point(10, point)
         return self.entity("SPLINE", layer, shape.pen, tags=tags, sub="AcDbSpline")
+
+    def picture(self, shape, layer):
+        """A link to the file that it's from, as a DXF can't have the pixels."""
+        self.new.note("picture-info: The pictures are in files of their own, which the DXF only has the names of")
+        wide, high = pixels.size_of(shape.data)
+        for corner in shape.corners:
+            self.point(10, corner)
+        known, users = self.pictures.setdefault((shape.name, wide, high), (self.next(), []))
+        user = self.next()
+        tags = [
+            (90, 0),
+            *self.point(10, shape.place.origin),
+            *self.point(11, tuple(length / wide for length in shape.place.x), False),
+            *self.point(12, tuple(length / high for length in shape.place.y), False),
+            *self.point(13, (wide, high), False)[:2],
+            (340, known),
+            (70, 3),  # it shows, and at any angle
+            *((280, 0), (281, 50), (282, 50), (283, 0)),
+            (360, user),
+            *((71, 1), (91, 2), (14, -0.5), (24, -0.5), (14, wide - 0.5), (24, high - 0.5)),
+        ]
+        found = self.entity("IMAGE", layer, tags=tags, sub="AcDbRasterImage")
+        users.append((user, found[1][1]))
+        return found
 
     def marker(self, shape, layer):
         if shape.kind in ("attribute", "empty text"):
@@ -1069,7 +1098,21 @@ class _Writer:
         found = [(0, "SECTION"), (2, "OBJECTS")]
         found += [(0, "DICTIONARY"), (5, root), (330, "0"), (100, "AcDbDictionary"), (281, 1)]
         found += [(3, "ACAD_GROUP"), (350, group)]
+        files = self.next() if self.pictures else None
+        found += [(3, "ACAD_IMAGE_DICT"), (350, files)] if files else []
         found += [(0, "DICTIONARY"), (5, group), (330, root), (100, "AcDbDictionary"), (281, 1)]
+        if files:
+            found += [(0, "DICTIONARY"), (5, files), (330, root), (100, "AcDbDictionary"), (281, 1)]
+            for place, (known, _) in enumerate(self.pictures.values(), 1):
+                found += [(3, f"PICTURE{place}"), (350, known)]
+        for (name, wide, high), (known, users) in self.pictures.items():
+            found += [(0, "IMAGEDEF"), (5, known), (102, "{ACAD_REACTORS"), (330, files)]
+            found += [(330, user) for user, _ in users]
+            found += [(102, "}"), (330, files), (100, "AcDbRasterImageDef"), (90, 0), (1, name)]
+            found += [(10, float(wide)), (20, float(high)), (11, 1 / wide), (21, 1 / wide), (280, 1), (281, 0)]
+            for user, image in users:
+                found += [(0, "IMAGEDEF_REACTOR"), (5, user), (330, image)]
+                found += [(100, "AcDbRasterImageDefReactor"), (90, 2), (330, image)]
         return [*found, (0, "ENDSEC")]
 
 

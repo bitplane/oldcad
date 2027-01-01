@@ -6,11 +6,12 @@ one part ends and the next starts, so it has to be read in order.
 
 import math
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.epanet import network, text
 from oldcad.formats.epanet.network import Curve, Label, Link, Network, Node, Pattern
+from oldcad.shared.beside import nothing
 
 MAGIC = b"\x06\x09<EPANET2>"
 VERSION = 20008
@@ -66,6 +67,7 @@ class Document:
     kind: str
     network: Network
     problem: str = ""
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the picture behind the map
 
     @classmethod
     def parse(cls, data, tolerant=False):

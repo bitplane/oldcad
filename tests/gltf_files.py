@@ -19,6 +19,7 @@ class Part:
     cover: float
     groups: list  # of one, two or three corners
     normals: list  # the same for triangles
+    picture: dict  # where each corner is on a picture, if it has one
 
 
 def load(data):
@@ -57,7 +58,7 @@ def _accessors(found, data):
         place = view.get("byteOffset", 0) + about["byteOffset"]
         assert about["count"] > 0
         assert place % 4 == 0
-        each, letter = {"VEC3": (3, "f"), "SCALAR": (1, "I")}[about["type"]]
+        each, letter = {"VEC3": (3, "f"), "VEC2": (3, "f"), "SCALAR": (1, "I")}[about["type"]]  # as they share rows
         assert about["componentType"] == {"f": 5126, "I": 5125}[letter]
         assert about["byteOffset"] + 4 * each * about["count"] <= view["byteLength"]
         assert view.get("byteStride", 4) == 4 * each
@@ -169,4 +170,8 @@ def _part(primitive, matrix, path, found, lists):
         normals = ways_of
     material = found["materials"][primitive["material"]]
     *colour, cover = material["pbrMetallicRoughness"]["baseColorFactor"]
-    return Part(path, primitive["mode"], tuple(colour), cover, groups, normals)
+    picture = ()
+    if "TEXCOORD_0" in primitive["attributes"]:
+        where = [(u, v) for u, v, _ in lists[primitive["attributes"]["TEXCOORD_0"]]]
+        picture = {points[number]: where[number] for number in indices}
+    return Part(path, primitive["mode"], tuple(colour), cover, groups, normals, picture)

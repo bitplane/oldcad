@@ -4,7 +4,20 @@ import math
 from dataclasses import replace
 
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Lines, Marker, Place, Reference, Table, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Dimension,
+    Ellipse,
+    Hatch,
+    Lines,
+    Marker,
+    Picture,
+    Place,
+    Reference,
+    Table,
+    Text,
+)
 from oldcad.model.solids import SOLIDS, mesh
 from oldcad.shared import curves, geometry
 from oldcad.shared.facing import has_depth, way_to_face
@@ -23,6 +36,8 @@ def points_of(shape):
         return [(x - reach, y - reach), (x + reach, y + reach)]
     if isinstance(shape, Reference):
         return [shape.place.origin[:2]]
+    if isinstance(shape, Picture):
+        return shape.corners
     if isinstance(shape, Text) and shape.on_paper:
         return [shape.position[:2]]  # as it has no size until the scale is known
     if isinstance(shape, Text):
