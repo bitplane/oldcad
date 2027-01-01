@@ -164,6 +164,7 @@ def test_a_changed_print_file():
     """The program for printing opened this one, and showed it on its page."""
     drawing = changed_print()
     data, notes = mastercad.write(drawing)
+    assert data == (DATA / "written" / "TOOLS2.PRF").read_bytes()
     new, old = PrintFile.parse(data), PrintFile.parse((DATA / "TOOLS.PRF").read_bytes())
     assert new.lines[: len(old.lines) - 10] == old.lines[10:]
     assert new.lines[-1] == (65500 - 50000, 50000 - 25000, 0, 50000 - 25000)

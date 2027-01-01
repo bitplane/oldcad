@@ -23,7 +23,7 @@ PICTURES = [
     path
     for path in sorted([*DATA.glob("*.png"), *DATA.glob("written/*.png"), *(DATA / "fine" / "pictures").glob("*.png")])
     # The program draws LINEBIG wrong, as two lines.
-    if not path.stem.endswith("-shaded") and path.stem not in ("TOOLS.PRF", "LINEBIG")
+    if not path.stem.endswith("-shaded") and not path.stem.endswith(".PRF") and path.stem != "LINEBIG"
 ]
 
 

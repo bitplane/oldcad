@@ -47,7 +47,7 @@ def test_every_file(path):
 
 def test_there_are_files():
     assert len([path for path in MODELS if path.parent.name != "written"]) == 83
-    assert len([path for path in PRINTS if path.parent.name != "written"]) == 20
+    assert len([path for path in PRINTS if path.parent.name != "written"]) == 21
 
 
 def test_a_line_is_a_wall():
@@ -136,7 +136,11 @@ def test_faces_are_only_wires_when_its_opened():
     assert isinstance(wires, Lines) and len(wires.lines) == 12 and item.worked_out
 
 
-@pytest.mark.parametrize("path", [path for path in PRINTS if path.parent.name == "fine"], ids=lambda path: path.stem)
+@pytest.mark.parametrize(
+    "path",
+    [path for path in PRINTS if path.parent.name == "fine" and path.stem != "RECTZ50"],
+    ids=lambda path: path.stem,
+)
 def test_print_files_have_the_lines_of_the_model(path):
     """The program worked them out itself, with (0, 0) in the middle of the screen."""
     printed = oldcad.read(path)
@@ -159,6 +163,10 @@ def test_print_files_have_the_lines_of_the_model(path):
 def test_print_files_say_their_scale():
     drawing = oldcad.read(DATA / "TOOLS.PRF")
     assert drawing.layers[1].scale == 100 and drawing.millimetres == (262, 200)
+    bigger = oldcad.read(DATA / "fine" / "RECTZ50.PRF")
+    assert bigger.layers[1].scale == 50 and bigger.millimetres == (262, 200)
+    xs, ys = zip(*(point for item in bigger.objects for point in item.shapes[0].points), strict=True)
+    assert (min(xs), max(xs) - min(xs), max(ys) - min(ys)) == near((6.55, 4, 3))
 
 
 # Damage.
