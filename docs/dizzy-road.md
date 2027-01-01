@@ -4,9 +4,9 @@
 
 Dizzy is Paul Kunkel’s road alignment and survey point calculator. Give it a horizontal centreline, optionally add a vertical profile and cross slopes, and it calculates coordinates at the stations and offsets you ask for. It writes points back to the coordinate file and can export alignments to Tripod Data Systems (TDS) and Geodimeter equipment. You work at text prompts in DOS. The program has no drawing window. Use a TDS point list with its coordinates for plotting in TDS.
 
-This guide covers the July 1994 executables in the October 1994 `DIZZY.ZIP` from the Simtel engineering collection. The archive includes Kunkel’s reference (`DIZZY.TXT` and `DIZZY.WRI`), tutorial (`TUTOR.TXT` and an illustrated `TUTOR.WRI`), and a set of `TEST*` files. The reference and tutorial describe the original workflows. The HP-95 and serial sections follow the instructions for the original hardware. [Simtel MS-DOS engineering index](https://infania.net/misc/simtelnet/msdos/engin.html)
 
 There's a [film of drawing a lane around a springhouse](https://youtu.be/l5rc9qcWppg) in it.
+This guide covers the July 1994 executables in the October 1994 `DIZZY.ZIP` from the Simtel engineering collection. The archive includes Kunkel’s reference (`DIZZY.TXT` and `DIZZY.WRI`), tutorial (`TUTOR.TXT` and an illustrated `TUTOR.WRI`), and a set of `TEST*` files. The reference and tutorial describe the original workflows. The keys, saved files and numerical examples below were checked in DOSBox-X. The HP-95 and serial sections distinguish DOS testing from the instructions for the original hardware. [Simtel MS-DOS engineering index](https://infania.net/misc/simtelnet/msdos/engin.html)
 
 ## Start and save
 
@@ -36,7 +36,7 @@ The PC version asks for these in order.
 | **Input horizontal offset** | Distance or expression. Enter alone initially means zero. |
 | **Input vertical offset** | Elevation difference or expression, offered when a profile is loaded. Enter alone initially means zero. |
 
-Station numbers on screen have the conventional plus sign. Use plain numbers at prompts and in files. In the PC version, typing `5+00` for the starting station sets it to 5, displayed as `0+05.00`. The numerical units come from your coordinates. Use the same linear unit for all coordinates, station lengths, curve lengths and offsets.
+Station numbers on screen have the conventional plus sign. Use plain numbers at prompts and in files. Typing `5+00` for the starting station set it to 5, displayed as `0+05.00`. The numerical units come from your coordinates. Use the same linear unit for all coordinates, station lengths, curve lengths and offsets.
 
 The startup has no setting to remember a chosen profile, a line range or the initial station in the PC coordinate file. Record them for each alignment. To switch the baseline sequence or profile, finish and start a new session. You can change the other settings from **C** while the job is open.
 
@@ -46,9 +46,9 @@ Use a plain text editor. In DOS, the lines normally end with CRLF. Name the coor
 
 ### Coordinates, `.ASC` or another text extension
 
-Each point has a number, northing, easting, elevation and description in that order, separated by commas. For example, `1,2000,1000,95,START` places point 1 at northing 2000, easting 1000 and elevation 95. Point numbers must be integers from 1 to 999999. Use `-9999` where no elevation is known. Use simple descriptions without commas for reliable interchange. Keep the extension distinct from `.SEQ`.
+Each point has a number, northing, easting, elevation and description in that order, separated by commas. For example, `1,2000,1000,95,START` places point 1 at northing 2000, easting 1000 and elevation 95. Point numbers must be integers from 1 to 999999. **List the points in ascending number order before Dizzy reads the file.** In the tested PC version, each record threw away every point already read that had a higher number, without a message, and exit saved the file without them. A file listing points 7, 3 and 12 came back as 3 and 12. One listing 5, 6, 2, 9, 1 came back as point 1 alone. Gaps are fine, and computing a new point into a gap did not disturb higher points. High numbers are slow: at startup Dizzy builds a working file with a 70-byte slot for every number from 1 to the highest, so a job numbered near 999999 needs about 70 MB and minutes of `Transferring`. Use `-9999` where no elevation is known. An empty elevation field is saved as 0. Use simple descriptions without commas for reliable interchange. Keep the extension distinct from `.SEQ`.
 
-The rewrite brings northings and eastings to up to eight decimal places and elevations to up to five. It pads descriptions to 20 characters and truncates longer descriptions. Gaps in point numbers are allowed. The control points’ input elevations stay in the coordinate file. Station elevations are calculated from the PVI profile when there is one. Without a profile, the program stores `-9999` for new points even when the control points have elevations.
+The rewrite brings northings and eastings to up to eight decimal places and elevations to up to five. It pads descriptions to 20 characters and truncates longer descriptions. Gaps in point numbers are allowed. The control points’ input elevations stay in the coordinate file. Station elevations are calculated from the PVI profile when there is one. Without a profile, the tested program stored `-9999` for new points even when the control points had elevations.
 
 ### Horizontal sequence, `.SEQ`
 
@@ -60,9 +60,10 @@ A baseline is an ordered sequence of points within the coordinate file. Start ev
 | `.10*13` | Expand the ascending range into 10, 11, 12 and 13. |
 | `11 -20 12` | Begin the circular curve at 11 (PC), use 20 as the centre or radius point (RP), and end at 12 (PT). |
 | `11 -20 -12` | Use the sweep greater than 180° from 11 to 12 about 20. The minus on 12 marks the long sweep. The next number can be a new negative RP, as at a reverse or compound curve. |
+| `11 -20 -11` | A full circle about 20, starting and ending at 11. It turns left (counterclockwise). |
 | `@ MAIN ROAD` | Comment. The rest of that physical line is ignored, even after point entries. |
 
-For a circle, supply matching distances from RP to PC and to PT. Dizzy reports mismatched radii or a missing PT. Start a baseline at a real station point, since it cannot begin at a radius point. A PC is the point of curvature and a PT is the point of tangency. A PRC is a point of reverse curvature, a PCC is a point of compound curvature, and an AP is an angle point between elements. Spirals are outside the sequence grammar.
+At exactly 180° the sign of the PT picks the direction: a positive PT turns left (counterclockwise) and a negative PT turns right. For a circle, supply matching distances from RP to PC and to PT. Dizzy reports mismatched radii or a missing PT. Start a baseline at a real station point, since it cannot begin at a radius point. A PC is the point of curvature and a PT is the point of tangency. A PRC is a point of reverse curvature, a PCC is a point of compound curvature, and an AP is an angle point between elements. Spirals are outside the sequence grammar.
 
 The physical line selection picks one baseline at a time, even if a file contains several. Write the profile name in a comment as a reminder. Select that PVI file yourself at the prompt. Reversing a baseline changes the direction of increasing station and swaps its notion of left and right.
 
@@ -78,7 +79,7 @@ For example, the following describes a climb from 100 to the PVI at elevation 11
 220,110,0
 ```
 
-A PVI is the intersection of the straight grade tangents. The travelled profile follows the parabola through the curve limits when the length is nonzero. Add entries to cover the full horizontal range for which you want elevations. The PC version saved `-9999` for stations outside the profile span. Two entries at a single station can model a vertical step, such as a manhole drop. A query for a station at a step gives the elevation on approach. The point list export included both elevations at that location. The road file export omitted the profile after warning about the vertical drop.
+A PVI is the intersection of the straight grade tangents. The travelled profile follows the parabola through the curve limits when the length is nonzero. Add entries to cover the full horizontal range for which you want elevations. The PC version saved `-9999` for stations outside the profile span. Two entries at a single station can model a vertical step, such as a manhole drop. In the tested step at station 50, an odd-station query returned the elevation on approach. The point list export included both elevations at that location. The road file export omitted the profile after warning about the vertical drop.
 
 ### Cross slopes, `.SUP`
 
@@ -99,13 +100,13 @@ For example, station `130` halfway between `100,-0.02,1` and `160,0.04,1` uses a
 | **G** | Geodimeter roadline. Writes the current horizontal alignment. |
 | **E** | Exit. Saves the coordinate file and returns to DOS. |
 
-With **A**, enter the interval, first station and last station. Dizzy generates the stations at multiples of the interval within that range, plus the baseline’s ends, tangent and circular junctions, and angle points in range. Use an interval of `0` for those geometric breakpoints alone. Give another first and last station to run a second range at the same interval. Press Enter at the **first station** prompt to leave the command. The program can write both an interval point and a breakpoint at the same station when they coincide, so check for duplicate coordinates with different IDs.
+With **A**, enter the interval, first station and last station. Dizzy generates the stations at multiples of the interval within that range, plus the baseline’s ends, tangent and circular junctions, and angle points in range. Use an interval of `0` for those geometric breakpoints alone. Give another first and last station to run a second range at the same interval. Press Enter at the **first station** prompt to leave the command. The tested program could write both an interval point and a breakpoint at the same station when they coincided, so check for duplicate coordinates with different IDs.
 
 With **O**, enter a whole or fractional station, such as `130` or `1254.87`. Any accepted point gets a point ID, and the next query uses the next number. Press Enter at the **station** prompt to return.
 
-With **A** at a sharp turn, a horizontal offset uses the perpendicular to the incoming element and the perpendicular to the outgoing element. Both results can have the same station label. **O** at the same angle point gives the incoming-side result alone. On a right-angle baseline starting at station 500, a ten-unit left offset at station 600 gives `N1010,E1100` and `N1000,E1090`. Tangents continuing smoothly into arcs normally give one offset. The tutorial also describes two offsets at a broken-back curve junction.
+With **A** at a sharp turn, a horizontal offset uses the perpendicular to the incoming element and the perpendicular to the outgoing element. Both results can have the same station label. **O** at the same angle point returned the incoming-side result alone. In the tested right-angle baseline starting at station 500, a ten-unit left offset at station 600 produced `N1010,E1100` and `N1000,E1090`. Tangents continuing smoothly into arcs normally give one offset. The tutorial also describes two offsets at a broken-back curve junction.
 
-The screen shows point numbers and station/offset descriptions during computation. After **E**, inspect the coordinate file for the full northing, easting and elevation. A generated description such as `1+30.00\Rt10.00` means station 130, ten units right. `Lt` means left and the number after it is a magnitude. The label is rounded for readability.
+The screen showed point numbers and station/offset descriptions during computation. After **E**, inspect the coordinate file for the full northing, easting and elevation. A generated description such as `1+30.00\Rt10.00` means station 130, ten units right. `Lt` means left and the number after it is a magnitude. The label is rounded for readability.
 
 ### Change offset parameters, main **C**
 
@@ -117,7 +118,7 @@ The screen shows point numbers and station/offset descriptions during computatio
 | **V** | Vertical offset expression. It appears when a PVI profile is loaded. |
 | **E** | Return to the main menu with the new settings. |
 
-The menu shows the current defaults. If a point number is occupied, the program offers **O** to overwrite or **S** to search from a point number. Use a backup and pick an ID greater than the highest existing point when keeping the original controls matters. In the PC version, **S** after a collision at 2 offers 3 as the default and reuses point 3 even if it is occupied. The menu warning is therefore insufficient to guarantee that a starting number entered in the search is free.
+The menu shows the current defaults. If a point number is occupied, the program offers **O** to overwrite or **S** to search from a point number. Use a backup and pick an ID greater than the highest existing point when keeping the original controls matters. Selecting **S** after a collision at 2 offered 3 as the default and reused occupied point 3 when that default was accepted. The menu warning is therefore insufficient to guarantee that a starting number entered in the search is free.
 
 ### Offset expressions
 
@@ -152,13 +153,13 @@ In the PC build, the generated point list used centreline plan coordinates. A no
 
 Type a name without `.RD5`. Dizzy writes horizontal segments, optional vertical grades and curves, and the cross-slope transitions when loaded. It also creates a point for the road’s start in the coordinate file. Record its number and save it with main **E**. TDS needs that starting coordinate and elevation when solving the alignment. Entering the same name as the point list is fine because the extensions differ.
 
-The road file starts with template references named `TDS_LT` and `TDS_RT`. Set up the real templates in TDS, adjust their initial cross slopes and add widenings if needed. Dizzy supplies no template cross sections or widening records. For a profile, make its first station no later than the horizontal start and cover the horizontal end. A vertical step is incompatible with this export. The program can warn and write a horizontal-only road instead. Always inspect **VR** in a text editor or check the solved profile in TDS. Grade records can end before the horizontal end, and a road with only two PVI entries can get an empty **VR** section. Keep the original PVI file.
+The road file starts with template references named `TDS_LT` and `TDS_RT`. Set up the real templates in TDS, adjust their initial cross slopes and add widenings if needed. Dizzy supplies no template cross sections or widening records. For a profile, make its first station no later than the horizontal start and cover the horizontal end. A vertical step is incompatible with this export. The program can warn and write a horizontal-only road instead. Always inspect **VR** in a text editor or check the solved profile in TDS. In testing, **VR** always left out the straight grade after the last vertical curve or grade break. A profile with one break or one curve got the records up to there and nothing beyond, and a profile of just two PVI entries got an empty **VR** section, although the computed point elevations were right. Add the last grade in TDS, and keep the original PVI file.
 
 ### Geodimeter roadline, main **G**
 
-Type a DOS filename, including any extension you want. `BEND.RL` is an example. The export uses the selected horizontal baseline and starting station. It has its own northings and eastings and creates no coordinate IDs. It carries a radius on curved elements and no vertical profile. A 270° arc is split into two pieces for this format. Repeated stations, curves, direction and dimensions can be checked by reading the resulting text.
+Type a DOS filename, including any extension you want. `BEND.RL` is an example. The export uses the selected horizontal baseline and starting station. It has its own northings and eastings and creates no coordinate IDs. It carries a radius on curved elements and no vertical profile. The tested program split a 270° arc into two pieces for this format, and wrote the last vertex twice when the alignment ended on an arc. **Do not use a roadline for a full circle.** The file for a 100-radius circle put its halfway vertex, labelled station 314.159, a quarter of the way round instead of opposite the start. A TDS point list of a full circle is also incomplete, because it gives the radius and two identical end points and nothing that places the centre. Repeated stations, curves, direction and dimensions can be checked by reading the resulting text.
 
-Kunkel describes this as the instrument’s native roadline layout. The contemporaneous GSP program could not upload it as-is. Use the bundled serial utility appropriate to your computer. The two serial utilities can identify a local file and prompt for its instrument destination.
+Kunkel describes this as the instrument’s native roadline layout. The contemporaneous GSP program could not upload it as-is. Use the bundled serial utility appropriate to your computer. The two serial utilities can identify a local file and prompt for its instrument destination. An instrument is needed to test the actual transfer.
 
 ## HP-95 and transfer utilities
 
@@ -170,7 +171,7 @@ The menus and offsets work as on the PC. The HP-95 point list workflow skips the
 
 ### ROADOUT on a PC
 
-The manual calls for the Geodimeter port setting `COM=1.8.0.9600` and `END=4` under F79. Use the cable for the Geodimeter PC transfer utilities. Launch `ROADOUT`, enter the roadline filename you wrote with **G**, then enter the instrument’s destination name. The manual gives a maximum of 15 characters for that instrument name. The utility ends after transfer.
+The manual calls for the Geodimeter port setting `COM=1.8.0.9600` and `END=4` under F79. Use the cable for the Geodimeter PC transfer utilities. Launch `ROADOUT`, enter the roadline filename you wrote with **G**, then enter the instrument’s destination name. The manual gives a maximum of 15 characters for that instrument name. The utility ends after transfer. With a DOSBox-X dummy COM port, the local roadline passed the file check and the program asked for the destination. Transfer to an instrument was not tested.
 
 ### GEO on a DOS field computer
 
@@ -183,7 +184,7 @@ Kunkel’s manual calls for `COM=1.7.2.1200` and `END=4` on the instrument. Star
 | **3** | Transfer an existing job file. |
 | **Esc** | Exit. |
 
-Enter the local file followed by the Geodimeter destination. The manual describes the rest of the coordinate transfer prompts. Choose whether to create a new destination or add to an existing file, whether to send descriptions, and the range of coordinate point numbers. When appending, use IDs that are absent from the destination file. According to the manual, individual existing points cannot be overwritten separately. A point with elevation at or below zero is sent without elevation. The stated speed is about 120 points per minute.
+Enter the local file followed by the Geodimeter destination. The manual describes the rest of the coordinate transfer prompts. Choose whether to create a new destination or add to an existing file, whether to send descriptions, and the range of coordinate point numbers. When appending, use IDs that are absent from the destination file. According to the manual, individual existing points cannot be overwritten separately. A point with elevation at or below zero is sent without elevation. The stated speed is about 120 points per minute. In DOSBox-X, options 1 and 2 found our local files and reached the destination prompt. The instrument responses and serial transfer were documented in the archive and were not tested with hardware.
 
 ## A small job you can type
 

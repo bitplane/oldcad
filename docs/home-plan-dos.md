@@ -37,7 +37,7 @@ This draws an 8 ft by 4 ft room with a 3 ft door, a sofa, a label and a dimensio
 
 1. Run `HOMEPLN`, press Esc at the title screen, choose **1: Start a NEW Plan**, and press Enter to accept the default size, 53 ft × 39 ft.
 2. If a mouse tool bar is showing, press Alt+H to hide it. Press `*` on the number pad to centre the cursor. The bottom line shows `Speed 1.0 ft`: each press of a number-pad arrow now moves the cursor one foot.
-3. **Room.** Press Alt+R, then Enter (first corner). Press number-pad 6 sixteen times and number-pad 2 twelve times. Press `=` for a double wall; a small box asks for the thickness (4 to begin with, `+` and `-` change it). Press Enter.
+3. **Room.** Press Alt+R, then Enter (first corner). Press number-pad 6 sixteen times and number-pad 2 twelve times. Press `=` for a double wall; a small box asks for the thickness (4 to begin with, `+` and `-` change it; use the main keyboard's, the number pad's did nothing in the box in our run). Press Enter.
 4. **Door.** The cursor is at the bottom right corner. Press number-pad 4 eight times. Press `\`, then Enter (hinge). Press number-pad 4 three times, Enter (other side of the doorway), then the Up arrow (the way the door opens).
 5. **Sofa.** Press `*`, then number-pad 6 eight times and number-pad 2 three times. Press Alt+F, click **sofa** in the table of figures (or move the cursor onto it and press Enter). Press Enter again to set it down.
 6. **Label.** Press number-pad 2 four times. Press Ins, then Enter for the starting place, type `LIVING ROOM` and press Enter.
@@ -81,9 +81,9 @@ Every command shows instructions at the top of the screen. Esc cancels; Alt+U ta
 | Double-wall circle | Alt+C … `=` | Press `=` at the last step, `Position the Circle`, not while dragging the rim |
 | Arc | Alt+`)` or Alt+`(` | Enter at the first end, Enter at the second, move the rim, Enter |
 | Walls | Alt+W | Set the thickness, Enter. Put the cursor at the start, Enter; move level or upright to the end, Enter; go on wall by wall (corners are joined). Esc ends |
-| Door | `\` (also `/`) | Enter at the hinge, Enter at the other side of the doorway, then an arrow key for the way it opens. The door is drawn open with its swing |
+| Door | `\` (also `/`) | Enter at the hinge, Enter at the other side of the doorway (left, right, above or below), then an arrow key for the way it opens. The door is drawn open with its swing and the doorway's width |
 | Dimension | Alt+D | Enter at one end, move, Enter at the other. The line is level or upright, whichever the movement mostly was. There is no room for it under about 2 ft at the default size |
-| Text | Ins | Enter at the starting place, type, Enter. Up to 70 characters; Left, Right, Insert, Delete, Ctrl+Left/Right, Ctrl+Home and Ctrl+End edit |
+| Text | Ins | Enter at the starting place, type, Enter. Up to 70 characters (further typing is dropped); Enter with nothing typed still stores an empty text, which shows nothing; accented letters can't be typed; Left, Right, Insert, Delete, Ctrl+Left/Right, Ctrl+Home and Ctrl+End edit |
 | Figure | Alt+F | Pick from the table and press Enter; move it with cursor keys or mouse; Tab or right button turns it a quarter turn; `+` and `-` size it; Enter sets it down |
 | Move or copy a figure | Shift+Alt+F | Cursor near the figure's centre; then as above. Shift+Enter moves, Ctrl+Enter copies |
 | Clone | `=` | Repeats the last element: move the cursor to the new place and press Enter |
@@ -107,17 +107,17 @@ Alt+T shows the tool bar and Alt+H hides it. So does moving the pointer into the
 
 The manual gives keys for these (Ctrl+F10 for the menu, Ctrl+F1 to Ctrl+F6 for the items); in DOSBox-X click the Alter Plan Menu. Save first: what is deleted here cannot be brought back.
 
-- **Reverse Horiz / Reverse Vertical** mirrors the whole plan about the middle of the screen at once. Walls drawn with Alt+W may not mirror cleanly; Shift+Ctrl+W switches between keeping the corners and keeping the position.
-- **Move Plan**: a box surrounds the plan; move it and press Enter, Esc to finish.
+- **Reverse Horiz / Reverse Vertical** mirrors the whole plan about the middle of the screen at once. Figures land in the mirrored place but, turn the wrong way: a chair facing as picked came out turned half way after Reverse Horiz, and a quarter-turned one kept its back on the same side; Reverse Vertical did the opposite (kept the first, flipped the second). Check figures after mirroring and turn them again if needed. Walls drawn with Alt+W may not mirror cleanly; Shift+Ctrl+W switches between keeping the corners and keeping the position.
+- **Move Plan**: a box surrounds the plan; move it and press Enter, Esc to finish. One press of a number-pad arrow moved it 10 pixels and the box stops at the edges of the screen.
 - **Select Group**: draw a box; elements wholly inside are picked. Move the box, then Shift+Enter moves, Ctrl+Enter copies, Del deletes.
-- **Select Element**: put the cursor on an element and press Enter; Tab tries the next candidate. Arcs, ovals and figures are picked at their centres, doors at the hinge. Then move it, `+`/`-` to size, Shift+Enter to move, Ctrl+Enter to copy, Del to delete.
+- **Select Element**: put the cursor on an element and press Enter; Tab tries the next candidate. Arcs, ovals and figures are picked at their centres, doors at the hinge. Then move it, `+`/`-` to size, Shift+Enter to move, Ctrl+Enter to copy, Del to delete. A new size is kept only when you finish with Shift+Enter. The on-screen prompt reads as if plain Enter moved, but only Shift+Enter does. Deleted elements are removed from the file.
 - **View / Purge** replays the plan in the order it was drawn. The bottom line shows `Operation #` and the kind of element, which is drawn in another colour. Home goes to the first, `+` and `-` step by one, PgUp and PgDn by ten, End shows all, Del deletes the one shown, Esc leaves.
 
 ## Files
 
 | Command | Key | Notes |
 |---|---|---|
-| New plan | Alt+N | `A` abandons the current plan, `S` saves it first. Then choose the size with `+` and `-`: 53 × 39 ft moves 1 inch at the finest, the larger sizes 2, 3 inches and so on. The size cannot be changed later |
+| New plan | Alt+N | `A` abandons the current plan, `S` saves it first. Then choose the size with `+` and `-`: 53 × 39 ft moves 1 inch at the finest, the larger sizes 2, 3 inches and so on, up to 1547 × 1136 ft (two steps up is 160 × 118 ft). The size cannot be changed later |
 | Save | Alt+S | Type a name; `.PLN` is added. Once a plan has a name the box holds it already, with the cursor at the front: delete it (Del) before typing a new one. An existing name asks before overwriting |
 | Load | Alt+L | May first ask `LOAD a NEW FILE?`: `A` abandons the current plan, `S` saves it. Pick with the arrow keys and Enter, or click. Typing jumps down the list (to the closest match), so check the highlighted name. Drives are along the bottom |
 | Delete a file | Ctrl+D | Asks for confirmation |
@@ -158,11 +158,11 @@ A plan is a list of records of 83 bytes each, numbers little-endian. The first r
 | 8 | dimension | the two ends; the figure is not stored |
 | 237 | wall | a diagonal across the wall; the string holds four points as text, `XXXYYY` each: the two ends of one face, then of the other |
 | 241 | arc | centre x, y, start angle, end angle; string is the radius |
-| 242 | door | hinge, end of the open door; string is a direction code (`5` doorway to the right and door opened up, `6` to the left and up, `7` to the right and down) |
-| 4, 12 | found only in the sample plans; 4 has numbers like a circle | |
+| 242 | door | hinge, end of the open door; string is a direction code, doorway from the hinge / way the door opens: `1` down/left, `2` up/left, `3` down/right, `4` up/right, `5` right/up, `6` left/up, `7` right/down, `8` left/down |
+| 4 | found only in a sample plan (`PLAN2`); numbers like a very small circle |  |
 | 254 | double-wall circle | as kind 5; string is the thickness |
 | 255 | double-wall rectangle | as kind 3; string is the thickness |
-| 51 to 154 | figure | x1, y1 is its centre; kind = 46 + 5 × figure number (1 sofa to 21 refrigerator, in the order listed above) + quarter turns (0 to 3); string is the size factor, `1.0` normally |
+| 51 to 154 | figure | x1, y1 is its centre; kind = 46 + 5 × figure number (1 sofa to 21 refrigerator, in the order listed above) + quarter turns (0 to 3); string is the size factor, `1.0` normally (`+`/`-` change it by 0.1). x2, y2 are 0, except in a figure made with Clone (`=`), where x2 holds its offset from the figure it was cloned from |
 
 Deleted areas and erased lines are kept as elements: nothing is removed from the file by them.
 
