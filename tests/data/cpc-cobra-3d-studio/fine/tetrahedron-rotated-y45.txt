@@ -1,0 +1,13 @@
+@3(OPROTY
+
+ 4 faces
+acb  abd  adc  bcd  
+
+ 6 aretes
+ac  cb  ba  bd  da  dc  
+
+ 4 points
+a( 0 , 0 , 0 )                         b( 1.41 , 0 ,-1.41 )
+c( 0 , 3 , 0 )                         d( 2.83 , 0 , 2.83 )
+
+

@@ -1,0 +1,12 @@
+@3(MIDPT
+
+ 0 face
+  
+
+ 1 arete
+am  
+
+ 3 points
+a( 0 , 0 , 0 )                         b( 2 , 4 , 7 )
+m( 1 , 2 , 3.5 )
+

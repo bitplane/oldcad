@@ -1,0 +1,19 @@
+@3(HEXPRISM
+
+ 8 faces
+fedcba  ghijkl  abhg    bcih    cdji    dekj    eflk    fagl    
+
+
+ 18 aretes
+fe  ed  dc  cb  ba  af  gh  hi  ij  jk  kl  lg  bh  ga  ci  
+dj  ek  fl  
+
+ 12 points
+a( 2 , 0 , 0 )                         b( 1 , 2 , 0 )
+c(-1 , 2 , 0 )                         d(-2 , 0 , 0 )
+e(-1 ,-2 , 0 )                         f( 1 ,-2 , 0 )
+g( 2 , 0 , 3 )                         h( 1 , 2 , 3 )
+i(-1 , 2 , 3 )                         j(-2 , 0 , 3 )
+k(-1 ,-2 , 3 )                         l( 1 ,-2 , 3 )
+
+

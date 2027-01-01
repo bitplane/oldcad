@@ -1,0 +1,11 @@
+@3(POINT
+
+ 0 face
+  
+
+ 0 arete
+  
+
+ 1 point
+a( 1 , 2 , 3 )
+
