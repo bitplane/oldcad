@@ -655,6 +655,8 @@ class _Band:
         for points in lists:
             if len(points) < 2:
                 continue
+            if kind == "lines" and detail == SUPERSAMPLE and all(map(_straight, points, points[1:])):
+                points = [(_within(x, self.image.width), _within(y, self.bottom)) for x, y in points]
             xs, ys = [x for x, _ in points], [y for _, y in points]
             if max(xs) < near[0] or min(xs) > near[2] or max(ys) < near[1] or min(ys) > near[3]:
                 continue
@@ -678,8 +680,8 @@ class _Band:
     def near(self, edges, margin):
         """The part of a view that's in this band, or within a margin of it."""
         return (
-            max(edges[0] - TINY, -margin),
-            max(edges[1] - TINY, self.top - margin),
+            max(edges[0], -margin),
+            max(edges[1], self.top - margin),
             min(edges[2], self.image.width + margin),
             min(edges[3], self.top + self.image.height + margin),
         )
@@ -697,15 +699,10 @@ class _Band:
                 left, top = round(xs[0] - width / 2), round(ys[0] - width / 2)
                 draw.rectangle((left, top, left + width - 1, top + width - 1), colour)
             elif width == SUPERSAMPLE and all(a[0] == b[0] or a[1] == b[1] for a, b in itertools.pairwise(points)):
-                for box in _on_pixels([self.inside(point) for point in points]):
+                for box in _on_pixels(points):
                     draw.rectangle(box, colour)
             else:
                 draw.line(points, colour, width, joint="curve")
-
-    def inside(self, point):
-        """A point in the last pixel, if it's right on the edge of the picture, as a frame around a sheet is."""
-        (x, y), right, top, bottom = point, self.image.width, -self.top, self.bottom - self.top
-        return x - (x == right) + (x == -1), y - (y == bottom) + (y == top - 1)
 
     def area(self, lists, colour, cover, dots=(), dot=1, coat=None, join=False):
         if len(lists) == 1 and cover == 1 and not dots and not coat:
@@ -879,6 +876,18 @@ def _dotted(size, left, top, dots, dot):
         for y in range(-top % step - step, size[1], step):
             mask.paste(tile, (x, y))
     return mask
+
+
+def _straight(a, b):
+    """Whether a line goes across or up, apart from some rounding."""
+    return abs(a[0] - b[0]) < TINY or abs(a[1] - b[1]) < TINY
+
+
+def _within(value, most):
+    """A place in the first or last pixel, if it's right on the edge of the picture, as a frame around a sheet is."""
+    if abs(value) < TINY:
+        return 0
+    return most - 1 if abs(value - most) < TINY else value
 
 
 def _on_pixels(points):
