@@ -50,11 +50,13 @@ class Settings:
     first: bool  # a line at the side
     second: bool
     level: int
+    clockwise: bool = False  # from the first line of an angle to the second
+    outside: bool = False  # an angle's arrows point at its arc from outside
 
     @classmethod
     def of(cls, element, old):
         bits = element.settings
-        level = bits >> 28
+        level, direction = bits >> 28, bits >> 24 & 3
         kind, arrow, place = element.kind, bits & 7, bits >> 19 & 3
         if old:
             arrow = TICK if place & 2 else FILLED
@@ -67,10 +69,12 @@ class Settings:
             bool(bits >> 21 & 1),
             bool(bits >> 22 & 1),
             bool(bits >> 23 & 1),
-            bits >> 24 & 3,
+            direction,
             bool(bits >> 26 & 1),
             bool(bits >> 27 & 1),
             level - 16 if level > 7 else level,
+            clockwise=kind == raw.ANGLE and not old and not direction,
+            outside=kind == raw.ANGLE and not old and place != BEFORE,
         )
 
 
@@ -235,14 +239,20 @@ class _Drawer:
         self.write(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), way, CLEAR)
 
     def angle(self):
-        """An arc that goes anticlockwise round a corner."""
+        """An arc round a corner."""
         corner, a, b = self.element.first, self.element.second, self.element.third
+        sides = self.settings.first, self.settings.second
         radius = math.dist(corner, a)
+        if self.settings.clockwise:
+            a, b, sides = b, a, sides[::-1]
         start, end = (math.atan2(point[1] - corner[1], point[0] - corner[0]) for point in (a, b))
         end = start + (end - start) % math.tau
         self.found.ends = a, b
-        self.found.arcs.append((corner, radius, start, end))
-        for angle, there, turn in ((start, self.settings.first, 1), (end, self.settings.second, -1)):
+        outside = self.settings.outside and radius > 0
+        stub = STUB / radius if outside else 0
+        self.found.arcs.append((corner, radius, start - stub, end + stub))
+        for angle, there, turn in ((start, sides[0], 1), (end, sides[1], -1)):
+            turn = -turn if outside else turn
             out = math.cos(angle), math.sin(angle)
             if there:
                 self.found.lines.append([_add(corner, out, self.settings.gap), _add(corner, out, radius + PAST)])
@@ -250,9 +260,8 @@ class _Drawer:
         middle = (start + end) / 2
         out = math.cos(middle), math.sin(middle)
         way = out[1], -out[0]
-        clear = CLEAR
-        if way[0] < -1e-6:
-            way, clear = (-way[0], -way[1]), -CLEAR - self.height
+        if way[0] < -1e-6 or abs(way[0]) <= 1e-6 and way[1] < 0:
+            way = -way[0], -way[1]  # so the text is inside the arc there
         # Its middle is that of the number alone, without the sign for degrees.
         number = letters.length_of(self.said.rstrip("°"), self.element.font) * self.height
-        self.write(_add(_add(corner, out, radius), way, (self.wide - number) / 2), way, clear)
+        self.write(_add(_add(corner, out, radius), way, (self.wide - number) / 2), way, CLEAR)

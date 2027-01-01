@@ -3,7 +3,8 @@
 import math
 import struct
 
-from oldcad.formats.draftchoice.tables import STEP
+from oldcad.formats.draftchoice import dimensions
+from oldcad.formats.draftchoice.tables import CAPITALS, STEP
 from oldcad.formats.draftchoice.write import Shapes as DraftChoiceShapes
 from oldcad.formats.draftchoice.write import around, is_spline
 from oldcad.formats.keycad import document as raw
@@ -11,7 +12,8 @@ from oldcad.formats.keycad import letters, tables
 from oldcad.formats.keycad.convert import FRAME, convert, fill_of, size_of
 from oldcad.formats.keycad.document import Document, Record, Symbol, pack
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Line, Pen, Reference, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Pen, Reference, Text
+from oldcad.shared import extent
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 LAYERS = 16  # which there always are, and there can be more
@@ -39,6 +41,8 @@ CLEAR = [(fill_of(number | tables.SEE_THROUGH), number | tables.SEE_THROUGH) for
 def _keeps(thing):
     if isinstance(thing, Pen):
         return thing.name in tables.STYLE_NAMES.values()
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, dimensions.Ours)
     return is_spline(thing)
 
 
@@ -88,7 +92,12 @@ def write(original):
         if before.symbols == original.symbols and not source.is_library:
             were = {item.id: item for item in before.everything()}
             same = [item.id for item in original.everything() if were.get(item.id) == item]
-    original = at_real_size(original)
+    original, angles = at_real_size(original), None
+    size = drawing.UNITS.get(original.unit, 1) / 1000 / CAPITALS
+    if same:
+        angles = source.unit[1], source.text_size[1] / size
+    usual = extent.millimetre(original)
+    original, angles = dimensions.remade(original, same, usual, angles, tables.UNITS, rounds=False)
     new = simplify(original, LIMITS, same=same)
     left, bottom, right, top = around(new)
     framed = bool(new.objects) and new.objects[0].word == FRAME
@@ -117,7 +126,7 @@ def write(original):
         if not framed and left >= -slack and bottom >= -slack:
             left, bottom, right, top = 0, 0, paper[1] * scale * INCH, paper[2] * scale * INCH
             document.objects.insert(0, _frame(right, top))
-        document.settings = _settings(new, paper, scale, (left, bottom, right, top))
+        document.settings = _settings(new, paper, scale, (left, bottom, right, top), (angles[0], angles[1] * size))
     if any(_too_small(record) for record in document.records()):
         new.note(
             "dash-changed: The program shows dashes and hatches this small as plain lines, and lines close together"
@@ -155,20 +164,22 @@ def _layers(new):
         yield Record(raw.LAYER, bytes([raw.NAME]) + name + struct.pack("<BBH", layer.visible, 0, layer.colour.number))
 
 
-def _settings(new, paper, scale, edges):
-    left, bottom, right, top = edges
+def _settings(new, paper, scale, edges, angles):
+    (decimals, height), (left, bottom, right, top) = angles, edges
     dots = min(SCREEN[0] / (right - left or 1), SCREEN[1] / SQUAT / (top - bottom or 1))
     corner = left - MARGIN / dots, bottom - MARGIN / SQUAT / dots
     inch = scale * INCH
     window = pack(*corner, raw.VERSION[2], dots, inch, inch, inch / 4, inch / 4)
     views = [b"\x08" + f"View-{number} ".ljust(8).encode() for number in range(1, VIEWS + 1)]
-    sizes = pack(
-        1, 0, 1.57, inch, inch, inch / 4, inch / 4, inch / 5, 1.2, inch / 8, inch / 8, inch / 40, math.pi / 2, 1
-    )
-    more = pack(0, inch / 4, inch / 2, 0, 0, inch / 8, 0.125, inch / 8, paper[2], 1.016)
+    # The program swaps the height and the width of the text for angles.
+    high = height or inch / 5
+    wide = high * 1.25
+    sizes = pack(1, 0, 1.57, inch, inch, inch / 4, inch / 4, high, 1.2, inch / 8, inch / 8, inch / 40, math.pi / 2, 1)
+    more = pack(0, wide, inch / 2, 0, 0, inch / 8, 0.125, inch / 8, paper[2], 1.016)
     choices = list(CHOICES)
     choices[UNIT] = next((number for number, (name, *_) in tables.UNITS.items() if name == new.unit), raw.FEET)
     choices[PAPER] = paper[0]
+    choices[DECIMALS] = decimals if height else choices[DECIMALS]
     return [
         Record(raw.VIEW, window),
         Record(raw.SAVED, struct.pack("<H", 1)),

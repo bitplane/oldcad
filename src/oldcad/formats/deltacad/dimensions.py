@@ -120,7 +120,7 @@ def _place(item, look, lengths):
         flags |= labels.NOT_FIRST * (look.extensions[0] is None) | labels.NOT_LAST * (look.extensions[1] is None)
         outwards = all(
             kind in ("arrow", "open", "") for kind, _ in look.heads
-        ) and _goes_on(drawn, (a, way + math.pi), (b, way), lengths.arrow)  # fmt: skip
+        ) and dimensions.goes_on(drawn, (a, way + math.pi), (b, way), lengths.arrow)  # fmt: skip
         along, flags = _along(look, a, b, flags, lengths)
         if 0 <= along <= far:
             room = _across(look, way, flags) / 2
@@ -148,7 +148,7 @@ def _place(item, look, lengths):
             clear = _clear(along, far, _across(look, way, flags) / 2, (lengths.arrow * whole, lengths.arrow))
             outwards, label = False, dimensions.towards(a, way, along if clear is None else clear)
         else:
-            outwards, label = not _crosses(drawn, a, b, near), _elbow(look, centre, b, lengths)
+            outwards, label = not dimensions.crosses(drawn, a, b, near), _elbow(look, centre, b, lengths)
         angles, points = (way, way), [a, b, label]
     else:
         centre, *angles = measure.arc
@@ -214,31 +214,3 @@ def _elbow(look, centre, edge, lengths):
     room = lengths.leader + lengths.space + look.length / 2
     along, _ = dimensions.beside((look.middle[0] - side * room, look.middle[1]), centre, edge)
     return dimensions.towards(centre, way, max(along, radius * (1 + CLOSE)))
-
-
-def _goes_on(drawn, *ends):
-    """Whether a line goes on past both ends, for arrows that point in from there."""
-    *ends, long = ends
-    if not drawn:
-        return False
-    return all(
-        any(
-            abs(math.sin(math.atan2(q[1] - p[1], q[0] - p[0]) - way)) < 0.02
-            and min(math.dist(p, tip), math.dist(q, tip)) < long * 1.05
-            and max(dimensions.beside(end, tip, dimensions.towards(tip, way, 1))[0] for end in (p, q)) > long * 1.05
-            for p, q in dimensions.segments(drawn)
-        )
-        for tip, way in ends
-    )
-
-
-def _crosses(drawn, a, b, near):
-    """Whether there's a line from one point to another, or past that."""
-    if not drawn:
-        return True
-    far = math.dist(a, b)
-    for pair in dimensions.segments(drawn):
-        (low, one), (high, other) = sorted(dimensions.beside(point, a, b) for point in pair)
-        if max(abs(one), abs(other)) < near and low < near and high > far / 3:
-            return True
-    return False

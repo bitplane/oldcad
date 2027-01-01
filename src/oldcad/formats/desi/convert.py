@@ -439,7 +439,8 @@ class _Converter:
         a, b = at(element.second), at(element.third)
         kind, points, roles = {1: "horizontal", 2: "vertical"}.get(settings.direction, "aligned"), [a, b], None
         if settings.kind == raw.ANGLE:
-            kind, points, roles = "angle", [at(element.first), a, b], ("corner", "start", "end")
+            ends = [b, a] if settings.clockwise else [a, b]
+            kind, points, roles = "angle", [at(element.first), *ends], ("corner", "start", "end")
         elif said.startswith(dimensions.DIAMETER):
             kind, roles = "diameter", ("far", "edge")
         elif settings.kind == raw.ARROW:

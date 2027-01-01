@@ -88,7 +88,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **SunsetCAD 1.00, Windows 3.1.** Writes it, with round dots as its own.
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`. New dimensions become its own if they have arrows, and not slashes or dots.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
-- **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
+- **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings. New dimensions become its own if they're a number and then words, with one size for all of them. We couldn't open those in the program, so we compared them with the ones in its own files.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
 - **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04. Dimensions become its own, with other words where they have them. The text of a straight one is always in the middle of its line, so one with its text elsewhere is lines and text.
 - **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones.
@@ -113,8 +113,9 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [T-Square 2.3](t-square.md) | `tsquare` | `.drw`, `.seg` | yes | `.drw` |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
 
-- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
+- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with dimensions of any drawing as its own, but one that's measured at an angle of its own, or whose letters are much smaller than its smallest, as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
+- **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
 - **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
@@ -196,7 +197,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 
 - **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS. New dimensions become its own, but it has none for a radius or diameter.
 - **AutoSketch 5.** Writes `.skf`. New dimensions become its own, but not those of a place across or up from another, and of angles over 180°.
-- **RiscCAD 8.01.** Reads it, and files from before version 8.
+- **RiscCAD 8.01.** Reads it, and files from before version 8. New dimensions become its own, but it has none for an angle, and a number has to be a decimal.
 
 ## Commodore 64
 

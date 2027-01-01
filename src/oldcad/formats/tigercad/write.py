@@ -5,13 +5,14 @@ import math
 import struct
 from collections import Counter
 
-from oldcad.formats.tigercad import dimensions, tables
+from oldcad.formats.tigercad import dimensions, own, tables
 from oldcad.formats.tigercad import document as raw
 from oldcad.formats.tigercad.convert import convert, hatching
 from oldcad.formats.tigercad.document import Document, Element
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Outline, Pen, Text
 from oldcad.shared import curves
-from oldcad.shared.simplify import Limits, simplify
+from oldcad.shared.extent import millimetre
+from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 
 def _keeps(thing):
@@ -57,7 +58,9 @@ def write(original):
             return source.to_bytes(), []
         were = {item.id: item for item in before.objects}
         same = [item.id for item in original.objects if were.get(item.id) == item]
-    new = simplify(original, LIMITS, same=same)
+    real = at_real_size(original)
+    plain = own.remade(real, same, millimetre(real), source.arrow if source and same else 0)
+    new = simplify(plain, LIMITS, same=same)
     layers = {item.layer if shape.layer is None else shape.layer for item in new.objects for shape in item.shapes}
     if len(layers) > 1:
         new.note("layer-lost: TigerCad doesn't have layers")

@@ -17,6 +17,7 @@ from oldcad.formats.tigercad.document import HEADER, START, Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data" / "tigercad"
 FILES = sorted(DATA.glob("**/*.tgc"))
@@ -280,12 +281,12 @@ def test_a_text_that_is_too_narrow_or_long():
 
 def test_dimensions_of_other_programs_become_lines():
     points = [(0, 0), (9, 0)]
-    document, _ = written(Dimension("linear", points, pen=Pen()))
+    document, _ = written(Dimension("length", points, pen=Pen()))
     kinds = [element.kind for element in document.elements]
     (usual,) = written(Dimension("angle", [(0, 0), (6, 8), (5, 0), (0, 5)], 5, style=dimensions.Style(2, "TYP")))[
         0
     ].elements
-    assert kinds[0] == 0 and len(kinds) > 3 and usual.kind not in kinds
+    assert kinds[0] == 0 and usual.kind not in kinds
     style = dimensions.Style(2, "TYP")
     ours = Dimension("angle", [(0, 0), (6, 8), (5, 0), (0, 5)], 5, style=style)
     (element,) = written(ours)[0].elements
@@ -352,3 +353,32 @@ def test_damaged_files_do_not_crash(name):
             tigercad.write(from_nothing(drawing))
         except oldcad.FormatError:
             pass
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = oldcad.formats.tigercad.write(sheet(drawn=drawn))
+    texts = [text for _, text in found(oldcad.read(data))]
+    assert texts == ["100", "80", "100", "85.293", "R 50", "100 DIA.", "60.255"]
+    assert "A dimension became lines and text" in [note.text for note in notes]  # as words can't come before a number
+
+
+DIMENSIONS = sorted(path for path in DATA.glob("**/dim-*.tgc"))
+
+
+@pytest.mark.parametrize("path", DIMENSIONS, ids=lambda path: path.stem)
+def test_dimensions_are_made_again_as_they_were(path):
+    original, before = oldcad.read(path), oldcad.read(path)
+    original.source = None
+    for item in original.objects:
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                shape.style = None
+    after = oldcad.read(oldcad.formats.tigercad.write(original)[0])
+    were, now = ([s for i in d.objects for s in i.shapes if isinstance(s, Dimension)] for d in (before, after))
+    assert len(now) == len(were) > 0
+    for new, old in zip(now, were, strict=True):
+        assert (new.kind, dimensions.text_of(new)) == (old.kind, dimensions.text_of(old))
+        assert new.style.arrow == near(old.style.arrow, rel=1e-3)
+        for place, point in zip(new.points[:3], old.points, strict=False):
+            assert place == near(point, abs=0.3 * old.style.arrow)
