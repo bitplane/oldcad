@@ -157,11 +157,13 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 
 | program | name | files | reads | writes |
 |---|---|---|---|---|
+| [CYCAS 1.78](cycas-amiga.md) | `cycasamiga` | `.cyc`, `.sym`, `.part`, and drawings without an ending | yes | `.cyc` |
 | [Home Builders CAD 2.0](home-builders-cad.md) | `homebuilders` | `.COORDINATES`, and the `.TEXT`, `.CUSTOM` and `.TYPES` beside it | yes | yes |
 | [MagnifiCAD 1.2](magnificad.md) | `magnificad` | `.cd2`, `.symbol` | yes | `.cd2` |
 | [mCAD 1.2.5](mcad-amiga.md) | `mcad` | `.cad`, and parts without an ending | yes | yes |
 | [X-CAD Designer, Professional and 2000](x-cad.md) | `xcad` | `.xdr` | yes | no |
 
+- **CYCAS 1.78.** Writes `.cyc`, and changes to a `.sym` or `.part`. Every line gets one of its four pens and four types of line, colour fillings become close patterns, and only straight dimensions stay dimensions. New drawings come without its lists of walls, texts and so on, which **Project → Preferences → Load** brings back.
 - **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots.
 - **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, and changes to a `.symbol`.
 - **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it with everything as lines.

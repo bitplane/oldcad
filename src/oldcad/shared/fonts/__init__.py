@@ -25,6 +25,7 @@ PLACES = {
         ),
         "oldcad.formats.bcad.letters": ("bCAD",),
         "oldcad.formats.cycas.letters": ("RundProp",),
+        "oldcad.formats.cycas.fonts": ("Simpel", "Freihand", "Rund", "SimpelProp", "Outline"),
         "oldcad.formats.desi.letters": ("DESI-III",),
         "oldcad.shared.fonts.mcad": ("mCAD",),
         "oldcad.formats.homebuilders.letters": ("Topaz 8",),

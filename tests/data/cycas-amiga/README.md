@@ -36,3 +36,19 @@ Made in the English 1.78 FFP build from a new drawing, in the full Amiga release
 The EPS, HP-GL, 3D DXF, LWOB and RPL pictures come from reading the exported bytes. The geometry previews for RPL and LWOB were rendered from the stored vertex lists without running the destination application. The DXF Flip-Y and part filenames were cleaned up on the host after saving, with the file contents preserved. Amiga emulator metadata sidecars were omitted.
 
 The pump shed is the drawing from the CYCAS film. Its native project, exports and proof images are grouped together.
+
+## Checks
+
+The drawings in `checks/` have one of everything in rows, and come from oldcad. CYCAS opened each one and exported the EPS beside it.
+
+- `signs`: openings, doors and windows with every sign, and doors with their leaf each way, first without a stop and then with one. Each wall is 3 m long with a 1.2 m opening. At the bottom is an 18 m line.
+- `fonts`: every letter in the six fonts, 3.5 mm high. From the bottom they're Simpel, Freihand, Rund, SimpelProp, RundProp and Outline, which are 0 to 5 in the file.
+- `dimensions`: chains with the styles 0 to 11 and the marks 0 to 3. The program only knows the styles up to 5, feet, and writes no figures for the others.
+
+## Written by oldcad
+
+The drawings in `written/` are from oldcad too. CYCAS opened each one and saved it again, as `-kept`. It keeps every value and all the settings, and leaves out layers that have nothing on them.
+
+- `KINDS`: lines, curves, texts, areas, hatches and dimensions of every kind.
+- `HOUSE`: walls with doors and windows, a room, a roof, and solids. It shows the layer `House`, and the roof is on the next one.
+- `ADDED`: the pump shed with a line, a text and a filled square.

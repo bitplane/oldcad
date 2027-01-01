@@ -52,6 +52,7 @@ FORMATS = {
         Format("metasequoia", "Metasequoia LE 2.1", "Metasequoia model or materials", (".mqo", ".mqm")),
         Format("bcad", "bCAD 1.00", "bCAD drawing", (".bdf", ".mcr")),
         Format("cycas", "CYCAS 2", "CYCAS drawing", ("",)),
+        Format("cycasamiga", "CYCAS 1.78", "CYCAS 1.78 drawing, symbol or part", (".cyc", ".sym", ".part")),
         Format("solvespace", "SolveSpace 2.0", "SolveSpace sketch", (".slvs",)),
         Format("thinking2d", "Thinking2D 3.0", "Thinking2D 3.0 drawing", (".2d",)),
         Format("northcad", "NorthCAD-3D", "NorthCAD-3D drawing", (".n3d",)),

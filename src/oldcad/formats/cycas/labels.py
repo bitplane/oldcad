@@ -41,6 +41,9 @@ def figure(length, style):
 class Label:
     """One dimension. `millimetre` is how long a millimetre on paper is in the drawing."""
 
+    tick = TICK
+    altered = "*"  # before a length that somebody typed
+
     def __init__(self, values, pen, figure_pen, millimetre):
         self.values, self.pen, self.figure_pen = values, pen, figure_pen
         self.millimetre, self.height = millimetre, values["height"]
@@ -60,18 +63,20 @@ class Label:
 
     def said(self, length, altered=0):
         whole, small = figure(altered or length, self.values["style"])
-        return ("*" if altered else "") + whole, small
+        return (self.altered if altered else "") + whole, small
 
     def write(self, place, words, angle, moved=(0, 0), align="centre"):
         """Figures above a place on a line. What's after them doesn't count for where their middle is."""
         text, small = words
+        if not text:
+            return
         values, size = self.values, self.height * self.millimetre
         up = values["gap"] * size
         cos, sin = math.cos(angle), math.sin(angle)
         place = place[0] - up * sin + moved[0], place[1] + up * cos + moved[1]
         self.drawn.append(written(values, text, place, self.figure_pen, angle, align=align, millimetre=self.millimetre))
         if small:
-            along = letters.natural(text) * values["width"] + values["space"] * len(text)
+            along = letters.natural(text, values["font"]) * values["width"] + values["space"] * len(text)
             if align == "centre":
                 along = (along + values["space"]) / 2
             smaller, higher = (1, 0) if small == DEGREE else (SMALL, RAISED)
@@ -102,11 +107,11 @@ class Label:
         for number, place in enumerate(self.points):
             self.lines.append([beside(place, 0, high), beside(place, 0, -high)])
             if values["mark"] == SLASH:
-                far = TICK * self.height
+                far = self.tick * self.height
                 self.lines.append([beside(place, far, far), beside(place, -far, -far)])
             elif values["mark"] == BULLET:
                 self.drawn.append(Arc(place, DOT * self.height * size, pen=self.pen))
-            else:
+            elif values["mark"] is not None:
                 for turn in [0] * (number < len(pairs)) + [math.pi] * (number > 0):
                     self.arrow(place, values["angle"] + turn, SHORTER)
         for first, second in pairs:
@@ -152,7 +157,7 @@ class Label:
         if radius:
             # It's at the outer end of the line, so its middle is half its length from there.
             values = self.values
-            full = letters.natural(text) * values["width"] + values["space"] * (len(text) - 1)
+            full = letters.natural(text, values["font"]) * values["width"] + values["space"] * (len(text) - 1)
             back = full / 2 * self.height * self.millimetre
             place = end[0] - back * math.cos(angle), end[1] - back * math.sin(angle)
         self.write(place, (text, small), angle + (math.pi if turned else 0))
@@ -201,19 +206,19 @@ class Label:
 def length_of(text, values):
     """How long some figures are on paper."""
     gaps = values["space"] * max(0, len(text) - 1)
-    return (letters.natural(text) * values["width"] + gaps) * values["height"]
+    return (letters.natural(text, values["font"]) * values["width"] + gaps) * values["height"]
 
 
-def overhang(text, align, width, space):
+def overhang(text, align, width, space, font):
     """How far before its place a text ends, or its middle is, in heights. Letters have some space after them."""
-    after = (letters.natural(text) - letters.reach(text)) * width
+    after = (letters.natural(text, font) - letters.reach(text, font)) * width
     return {"right": after + space, "centre": after / 2}.get(align, 0)
 
 
 def written(values, text, place, pen, angle=None, align="left", length=0, millimetre=0):
     """A text in the size and font that something has. `millimetre` is how long one on paper is in the drawing."""
     angle = values["angle"] if angle is None else angle
-    back = overhang(text, align, values["width"], values["space"]) * values["height"] * millimetre
+    back = overhang(text, align, values["width"], values["space"], values["font"]) * values["height"] * millimetre
     if back:
         place = place[0] - back * math.cos(angle), place[1] - back * math.sin(angle)
     height, width = values["height"], values["height"] * values["width"] * letters.WIDTH / letters.HEIGHT

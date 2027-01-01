@@ -74,6 +74,7 @@ SAMPLES = {
     "clariscad": "claris-cad",
     "cobra": "cpc-cobra-3d-studio",
     "cycas": "cycas",
+    "cycasamiga": "cycas-amiga",
     "deltacad": "deltacad",
     "designcad": "designcad",
     "desi": "desi-iii",

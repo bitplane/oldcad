@@ -36,6 +36,8 @@ def rgb(colour):
 
 
 class Converter:
+    label = labels.Label
+
     def __init__(self, document):
         self.document = document
         pens, lines = document.of("PPEN"), document.of("PLIN")
@@ -127,7 +129,8 @@ class Converter:
         length = 0
         if values["align"] == JUSTIFIED:
             # The space after the last letter counts.
-            after = letters.natural(values["text"]) - letters.reach(values["text"])
+            words = values["text"], values["font"]
+            after = letters.natural(*words) - letters.reach(*words)
             length = max(0, values["length"] / self.millimetre - after * values["height"] * values["width"])
         align = ALIGNS[values["align"]] if values["align"] < len(ALIGNS) else "left"
         where = {"align": align, "length": length, "millimetre": self.millimetre}
@@ -180,7 +183,7 @@ class Converter:
 
     def dimension(self, item, values, pen):
         item.word = "dimension"
-        found = labels.Label(values, pen, replace(self.pen(values["figure_pen"]), dashes=()), self.millimetre)
+        found = self.label(values, pen, replace(self.pen(values["figure_pen"]), dashes=()), self.millimetre)
         item.shapes, item.drawn, item.worked_out = found.shapes, found.drawn, True
 
     def pattern(self, item, values, pen):

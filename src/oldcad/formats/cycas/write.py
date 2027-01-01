@@ -10,6 +10,7 @@ import re
 import struct
 from collections import Counter
 from dataclasses import dataclass, field, replace
+from typing import ClassVar
 
 from oldcad.formats.cycas import labels, letters, settings, solids
 from oldcad.formats.cycas.convert import CROSSED, PAINTED, PAPER, RULED, convert, rgb
@@ -38,7 +39,7 @@ EMPTY = HOLE, 1, 0
 PAINT_LINE = 101  # the type of line that a colour filling has
 SHEET = 0.19, 0.27  # metres of an A4 sheet that a drawing without a scale can take up
 SCALES = tuple(size * 10.0**power for power in range(-6, 6) for size in (1, 2, 2.5, 5))
-FONTS = letters.FONT, "Filled_1", "Simpel"
+FONTS = letters.FONT, "Filled_1", "Simpel", "Freihand", "Rund", "SimpelProp", "Outline"
 STANDING = Place(x=(1, 0, 0), y=(0, 0, 1), z=(0, -1, 0))  # for a model whose height is y
 ROOM_HEIGHT = 2.5
 HALF = 0.5  # of an area is covered, for a pattern of marks
@@ -89,7 +90,12 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
+    return written(original, Writer, convert)
+
+
+def written(original, writer, convert):
+    """The same for a version of the program, given what writes and reads its files."""
+    source = original.source if isinstance(original.source, writer.document) else None
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
@@ -103,11 +109,13 @@ def write(original):
         flat = replace(flat, objects=[replace(item, scale=item.scale or scale) for item in flat.objects])
     trades = {}
     if not laid_out:
-        flat = replace(flat, objects=[_ours(item, flat.unit, scale, kept, trades) for item in flat.objects])
+        flat = replace(
+            flat, objects=[_ours(item, flat.unit, scale, kept, trades, writer.measures) for item in flat.objects]
+        )
     standing = original.up == "y" and not laid_out and any(map(has_depth, flat.walk()))
-    new = simplify(flat, LIMITS, same=kept, facing=STANDING if standing else None)
+    new = simplify(flat, writer.limits, same=kept, facing=STANDING if standing else None)
     groups = {number: group.name for group in original.groups for number in group.members}
-    return _Writer(new, source if kept else None, kept, scale, trades, groups).run(), new.notes
+    return writer(new, source if kept else None, kept, scale, trades, groups).run(), new.notes
 
 
 def _from_nothing(original):
@@ -162,11 +170,11 @@ def _style(shape):
     return shape.style if isinstance(shape.style, dict) else {}
 
 
-def _ours(item, unit, scale, kept, trades):
+def _ours(item, unit, scale, kept, trades, measures):
     """An object whose walls, rooms and dimensions can be found again after everything else has become simpler."""
     if item.id in kept:
         return item
-    children = [_ours(child, unit, scale, kept, trades) for child in item.children]
+    children = [_ours(child, unit, scale, kept, trades, measures) for child in item.children]
     trade = item.trade
     if isinstance(trade, Wall) and item.shapes and trade.length and trade.thickness > 0 and trade.height > 0:
         fill = next((shape.fill for shape in item.shapes if getattr(shape, "fill", None)), None)
@@ -179,7 +187,7 @@ def _ours(item, unit, scale, kept, trades):
         item = replace(item, shapes=item.picture, drawn=None)
         if any(isinstance(shape, Line) and shape.closed for shape in item.shapes):
             trades[item.id], word = trade, f"{ROOM}{item.id}"
-    shapes = [_ours_too(shape, item, number, unit, scale) for number, shape in enumerate(item.shapes)]
+    shapes = [_ours_too(shape, item, number, unit, scale, measures) for number, shape in enumerate(item.shapes)]
     return replace(item, word=word, shapes=shapes, children=children)
 
 
@@ -202,10 +210,10 @@ def _signs(item):
     return found
 
 
-def _ours_too(shape, item, number, unit, scale):
+def _ours_too(shape, item, number, unit, scale, measures):
     """A dimension that says how the program can have it, if it can."""
     measure = measure_of(shape) if isinstance(shape, Dimension) else None
-    if not measure or measure.type not in (ROTATED, ALIGNED, RADIUS, DIAMETER, THREE_POINT):
+    if not measure or measure.type not in measures:
         return shape
     style = _style(shape)
     figures = next((part for part in item.drawn or () if isinstance(part, Text) and part.height), None)
@@ -250,14 +258,29 @@ class _Part:
 
 
 @dataclass
-class _Writer:
+class Writer:
     new: object
-    source: Document | None
+    source: object
     kept: dict  # what's in the file for the objects that stay
     scale: float
     trades: dict
     groups: dict  # the name of each object's group
     found: list = field(default_factory=list)  # a chunk, or the parts of an object with its layer and group
+
+    document: ClassVar = Document
+    limits: ClassVar = LIMITS
+    measures: ClassVar = (ROTATED, ALIGNED, RADIUS, DIAMETER, THREE_POINT)  # the kinds of dimension that it has
+    fonts: ClassVar = FONTS
+    no_letters: ClassVar = ""  # that its fonts don't have, where another version's do
+    materials: ClassVar = solids.MATERIALS
+    wall_material: ClassVar = "Wall_white"
+    most_points: ClassVar = MOST_POINTS
+    point_size: ClassVar = 24  # bytes of a corner of a solid
+    pens_change: ClassVar = True  # a file has its own pens and types of line
+    rooms_have_pens: ClassVar = True
+    few: ClassVar = "eight"
+    given_pens: ClassVar = tuple((rgb(colour), width) for width, colour in settings.PENS)
+    given_lines: ClassVar = tuple(dashes for _, dashes in settings.LINES)
 
     def run(self):
         self.millimetre = self.scale / 1000
@@ -267,10 +290,7 @@ class _Writer:
             group = self.numbers.get(self.groups.get(item.id), 0)
             if item.id in self.kept:
                 chunk = self.kept[item.id]
-                values = chunk.values | {"group": group}
-                same = group == chunk.values["group"]
-                data = chunk.data if same else chunk.data[:2] + struct.pack(">H", group) + chunk.data[4:]
-                self.found.append(Chunk(chunk.tag, values, data))
+                self.found.append(chunk if group == chunk.values["group"] else self.regrouped(chunk, group))
                 continue
             self.parts = []  # with the layer of each
             self.item(item, item.layer)
@@ -279,7 +299,14 @@ class _Writer:
             self.found += [(part, layer, group) for part, layer in self.parts]
         self.looks()
         elements = [found if isinstance(found, Chunk) else self.chunk(*found) for found in self.found]
-        return Document(self.settings(), elements).to_bytes()
+        return self.file(elements).to_bytes()
+
+    def regrouped(self, chunk, group):
+        data = chunk.data[:2] + struct.pack(">H", group) + chunk.data[4:]
+        return Chunk(chunk.tag, chunk.values | {"group": group}, data)
+
+    def file(self, elements):
+        return Document(self.settings(), elements)
 
     def group_numbers(self):
         """The number of each group, which is its name if that's a number already."""
@@ -386,9 +413,9 @@ class _Writer:
 
     def text(self, shape, look, layer):
         text = shape.text
-        font = shape.font if shape.font in FONTS else letters.FONT
-        if font == letters.FONT:
-            text = "".join(nearest(letter, KNOWN[font].steps) for letter in text)
+        font = shape.font if shape.font in self.fonts else letters.FONT
+        if font in KNOWN:
+            text = "".join(nearest(letter, KNOWN[font].steps.keys() - {*self.no_letters}) for letter in text)
             if text != shape.text:
                 self.new.note("text-changed: Some of the letters became the nearest ones that CYCAS has")
         if not text.strip() or not shape.height:
@@ -398,7 +425,7 @@ class _Writer:
         height = shape.height / self.millimetre
         width = shape.width / shape.height * letters.HEIGHT / letters.WIDTH
         space = shape.letter_spacing * shape.width / shape.height
-        back = labels.overhang(text, shape.align, width, space) * shape.height
+        back = labels.overhang(text, shape.align, width, space, font) * shape.height
         x, y = shape.position[:2]
         self.add(
             *("TEX2", look[:2] if look != GUIDE else look, layer),
@@ -461,7 +488,7 @@ class _Writer:
         self.pattern(RULED, self.outlines(edges), shape.pen or Pen(), layer, sets)
 
     def outlines(self, edges):
-        most = MOST_POINTS - len(edges)
+        most = self.most_points - len(edges)
         if sum(map(len, edges)) > most:
             self.new.note("curve-changed: An area with a great many corners has fewer")
             step = math.ceil(sum(map(len, edges)) / most)
@@ -525,7 +552,7 @@ class _Writer:
             )
 
         for face in faces:
-            size = 64 + 24 * (len(points) + len(face)) + 4 * (len(sizes) + 1 + len(corners) + len(face))
+            size = 64 + self.point_size * (len(points) + len(face)) + 4 * (len(sizes) + 1 + len(corners) + len(face))
             if size > MOST and sizes:
                 done()
                 points, sizes, corners = {}, [], []
@@ -538,8 +565,8 @@ class _Writer:
         colour = fill and self.new.rgb(fill.colour, layer)
         if not colour:
             return white
-        name = min(solids.MATERIALS, key=lambda name: distance(solids.MATERIALS[name], colour))
-        if distance(solids.MATERIALS[name], colour) > distance((0, 0, 0), (24, 24, 24)):
+        name = min(self.materials, key=lambda name: distance(self.materials[name], colour))
+        if distance(self.materials[name], colour) > distance((0, 0, 0), (24, 24, 24)):
             self.new.note("colour-changed: Solids have the nearest of the program's materials")
         return white if name == "Default" else name
 
@@ -585,7 +612,7 @@ class _Writer:
             upper=upper,
             line_count=len(lines),
             opening_count=len(openings),
-            material=self.material(fill, layer, "Wall_white"),
+            material=self.material(fill, layer, self.wall_material),
             gable=0,
             ridge=[(0, 0, 0)] * 2,
             lines=lines,
@@ -604,7 +631,7 @@ class _Writer:
             xs, ys = zip(*points[:-1], strict=True)
             floor = _height_of(shape.points[0])
             self.add(
-                *("ROO2", self.look(shape.pen, on), on),
+                *("ROO2", self.look(shape.pen if self.rooms_have_pens else Pen(), on), on),
                 place=((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2),
                 font=letters.FONT,
                 zero=0,
@@ -694,10 +721,12 @@ class _Writer:
     def looks(self):
         """Gives the pens and the types of line that are wanted their numbers."""
         old = self.source
-        self.pens = {number: look for number, look in enumerate(_given_pens())}
-        self.types = {number: dashes for number, (_, dashes) in enumerate(settings.LINES)}
+        self.pens = {number: look for number, look in enumerate(self.given_pens)}
+        self.types = dict(enumerate(self.given_lines))
         fixed = {(0, False), (0, True)}  # the first of the lines is always a plain one
-        if old:
+        if not self.pens_change:
+            fixed = {(number, False) for number in self.pens} | {(number, True) for number in self.types}
+        elif old:
             self.pens |= {pen["number"]: (rgb(pen["colour"]), round(pen["width"], 4)) for pen in old.of("PPEN")}
             for line in old.of("PLIN"):
                 dashes = tuple(round(length, 4) for pair in line["dashes"][: line["count"]] for length in pair)
@@ -712,13 +741,13 @@ class _Writer:
         pens = Counter(look[:2] for look in looks)
         lines = Counter(look[2] for look in looks if len(look) > 2)
         held = {number for number, line in fixed if not line}
-        self.pen_of = self.choose(pens, self.pens, held, PENS, _pens_apart)
+        self.pen_of = self.choose(pens, self.pens, held, len(self.given_pens), _pens_apart)
         held = {number for number, line in fixed if line}
-        self.line_of = self.choose(lines, self.types, held, LINES, _dashes_apart)
+        self.line_of = self.choose(lines, self.types, held, len(self.given_lines), _dashes_apart)
         if any(self.pens[number] != pen for pen, number in self.pen_of.items()):
-            self.new.note("colour-changed: There are only eight pens, so some lines have the nearest one")
+            self.new.note(f"colour-changed: There are only {self.few} pens, so some lines have the nearest one")
         if any(_dashes_apart(self.types[number], dashes) > 1e-3 for dashes, number in self.line_of.items()):
-            self.new.note("dash-changed: There are only eight types of line, so some have the nearest one")
+            self.new.note(f"dash-changed: There are only {self.few} types of line, so some have the nearest one")
 
     def choose(self, wanted, known, fixed, most, apart):
         """A number for everything that's wanted, which changes the known ones that aren't fixed if it has to."""
@@ -789,10 +818,6 @@ class _Writer:
             if chunk.tag != "LAYR":
                 found.append(chunk)
         return [*found, *layers]
-
-
-def _given_pens():
-    return [(rgb(colour), width) for width, colour in settings.PENS]
 
 
 def _used(values):
