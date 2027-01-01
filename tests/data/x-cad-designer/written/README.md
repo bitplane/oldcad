@@ -8,5 +8,5 @@ ones that X-CAD saved.
 |---|---|
 | `everything` | each kind of object, with wide, hollow and dashed lines, on a sheet at 1:20 |
 | `dimensions` | each kind of dimension. Two that say more than their size are lines and texts |
-| `compass` | `tests/data/cad-vantage/compass.dwg`, in five colours |
+| `compass` | `tests/data/cad-vantage/compass.dwg`, in colour |
 | `added` | `symbols.xdr` with a line, a text and an arc added. The symbol keeps the lines that it had |
