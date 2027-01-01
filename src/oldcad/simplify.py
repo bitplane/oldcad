@@ -815,7 +815,9 @@ class _Simplifier:
         width = pen.width if limits.wide_pens and pen.on_paper else 0
         if limits.in_dots:
             dots = self.dots(pen, dashes) if any(dashes) else ()
-            colour = pen.colour if pen.colour.by else self.line_colour(pen.colour)
+            # Without colours of its own, it still needs this one to find its layer.
+            plain = pen.colour.by or not limits.own_colours
+            colour = pen.colour if plain else self.line_colour(pen.colour)
             kept = pen.name if limits.keeps and limits.keeps(pen) else ""
             if pen.name and not kept:
                 self.note(f"The line style {pen.name} isn't in the file")
