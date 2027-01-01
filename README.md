@@ -28,6 +28,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
+| ZPCAD 1.00, Atari ST | `.zng` | yes, with what's in its details, as its plots have | yes, with filled areas as hatching |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |

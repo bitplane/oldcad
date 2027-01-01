@@ -11,12 +11,14 @@ from oldcad.zpcad import document as raw
 DATA = Path(__file__).parents[1] / "data" / "zpcad-atari"
 WIDE, TOP, LOW = 574, 17, 383  # the part of the screen that has the drawing
 SCREEN = WIDE, 400
+POINTER = 545, 353, WIDE, LOW
 
 
 def dark(picture):
     found = ImageOps.invert(picture.convert("L")).point(lambda level: 255 * (level > 128)).crop((0, 0, *SCREEN))
     found.paste(0, (0, 0, WIDE, TOP))
     found.paste(0, (0, LOW - 1, *SCREEN))
+    found.paste(0, POINTER)
     return found
 
 
@@ -33,3 +35,9 @@ def ours_and_theirs(path, screen):
 def alone(one, other):
     """How many dark pixels have none within a pixel of them in the other picture."""
     return ImageChops.subtract(one, other.filter(ImageFilter.MaxFilter(3))).histogram()[255]
+
+
+def differences(path, screen):
+    ours, theirs = ours_and_theirs(path, screen)
+    assert ours.getbbox()
+    return alone(ours, theirs), alone(theirs, ours)

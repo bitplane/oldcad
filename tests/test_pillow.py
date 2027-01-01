@@ -100,6 +100,7 @@ SAMPLES = {
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
     "xcad": "xcad",
+    "zpcad": "zpcad-atari",
 }
 
 
