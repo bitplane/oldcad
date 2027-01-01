@@ -50,3 +50,14 @@ GRID 15.0*10.0 (1 pixel across = 1/3 inch), so the dots are about a foot apart. 
 
 `reopened/wall.png` is WALL.TEX loaded again after a restart (the status bar shows the running program's 45x32, which the file does not
 store). `reopened/door.png` is DOOR.PEX converted with `notes/tools/tex_read.py`, not reopened in the program. No polygon was drawn, so there is no .POL.
+
+## Files that other software wrote
+
+The ones in `written/` were made by oldcad, and T-CAD-Y opened them in CONFIG > LOAD and saved them again on 1 January 2027, under
+the same name with a Z in front. The pictures are its whole screen after it opened each of them.
+
+| File | What is in it |
+|---|---|
+| MADE.TEX | A box 240 by 160 inches at the scale of the grid 22.0*16.0, where the program measures it as 20'0" by 13'4". In it a circle of radius 30, 3 pixels wide, a half grey square with a square hole, a hatched square, a black box with a white line across it, a dashed line, a line 4 inches wide, "Ten foot box", and "Up" reading upwards |
+| CHNG.TEX | `fine/EVERY.TEX` without its circle, with the box 40 to the right, and a wide line along the bottom |
+| HALL.TEX | STudent-CAD2's `hall.zei`, made to fit the sheet |

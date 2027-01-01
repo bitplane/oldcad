@@ -107,6 +107,7 @@ SAMPLES = {
     "studentcad": "student-cad2",
     "sunsetcad": "sunsetcad",
     "supercad": "supercad",
+    "tcady": "t-cad-y-atari",
     "technobox": "technobox-cad4-win",
     "thinking2d": "thinking2d",
     "tigercad": "tigercad",
