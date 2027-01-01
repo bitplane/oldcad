@@ -7,7 +7,7 @@ You can show contours from above, inspect the surface in 3D, and export either t
 grid or geometry. The measurements and the generated grid are separate. Keep the point file
 to regenerate the surface and the grid file to preserve a particular result.
 
-These pages describe QuikGrid 3.1 Standard Data and the English interface of 5.4. Coulthard also provides the 5.4 help as a web page.
+This guide covers QuikGrid 3.1 Standard Data and the English interface of 5.4. Coulthard also provides the 5.4 help as a web page.
 [QuikGrid documentation](https://www.galiander.ca/quikgrid/quikgrid_doc.html)
 
 There's a [film of drawing a clay pit with two hollows](https://youtu.be/Cu8xkSo-8qU) in it.
@@ -24,9 +24,10 @@ There's a [film of drawing a clay pit with two hollows](https://youtu.be/Cu8xkSo
   code. **About** identifies the build, and **Help** opens the Windows Help topics.
 - **5.4.** Run `qgrid54.exe`, choose the destination, press **Start**, and launch
   `quikgrid.exe` from the installed directory. `quikgridf.exe` has French menus and dialogs, with
-  English help. Keep the installed DLL, help and contents files with the program. Its
-  executables are dated 7 December 2009. The 32-bit editor and installer run under Wine. The 16-bit 3.1
-  editor crashes there in its file dialog, so use Windows 3.1 for it. The 5.4 README suggests turning off **Input data in the background** and **Use fast
+  English help. Keep the installed DLL, help and contents files with the program. The package
+  contains executables dated 7 December 2009. The 32-bit editor and installer ran under Wine 11 with
+  WoW64. The 16-bit 3.1 editor started under Wine's VDM but crashed in its file dialog, so use Windows
+  3.1 there. The 5.4 README suggests turning off **Input data in the background** and **Use fast
   screen update** if Wine has trouble. Use the web help if the legacy Help viewer is unavailable.
   [QuikGrid downloads](https://www.galiander.ca/quikgrid/availability.html)
 
@@ -85,7 +86,7 @@ at the character positions where those fields start. For geographical columns us
 and `LON`. This overrides the free-form field positions. The fixed-width comment ends at
 its first blank. In normal metric input everything after the three coordinates becomes a comment.
 In 3.1 the metric reader accepts several triples on one line and expects whitespace-separated
-numbers. A word after the numbers makes it stop with a read error on the following line.
+numbers. An appended word in the test file caused it to stop with a read error on the following line.
 
 An outline file is plain text. Two fields mean X Y and the line sits at the grid's minimum Z.
 Three fields specify its own Z. Add a fourth field or trailing words to title that point on the
@@ -100,11 +101,11 @@ to a region far away. The outline stays visible even if it would be behind the s
 | --- | --- |
 | **Save grid in the QuikGrid format** | `.qg`, the numeric X and Y axes, heights and undefined nodes. This is the portable grid. Title, display options, raw points, outlines and extra layers are separate. |
 | **Save grid as x,y,z triplets** | `.xyz`, one line per defined node by default. The output options in 5.4 can include undefined nodes with a chosen marker. **Input metric data points** reads these back as measurements and computes a new grid. Use `.qg` for a direct grid round trip. |
-| **Save grid in the ER Mapper format** | A text `.ers` plus a binary raster with the same basename and no extension. Keep them together. QuikGrid 5.4 reads its own pair via **Input a grid → Load an ER Mapper raster file**. The 3.1 **Save grid in ER Mapper format** command writes a different registration header. The 3.1 menu has no ER Mapper import and 5.4 rejects the 3.1 pair. The export can change the lowest height, for example from −2 to 0, in both releases. Keep the `.qg` for the original values. |
+| **Save grid in the ER Mapper format** | A text `.ers` plus a binary raster with the same basename and no extension. Keep them together. QuikGrid 5.4 reads its own pair via **Input a grid → Load an ER Mapper raster file**. The 3.1 **Save grid in ER Mapper format** command writes a different registration header. The 3.1 menu has no ER Mapper import and 5.4 rejected the 3.1 pair. The export writes 0 for every node that is at the lowest input height (a minimum of −2 came out as 0 in both releases; in 5.4 a flat surface at 7 came out all zeros). The raster also assumes evenly spaced grid lines. Keep the `.qg` for the original values. |
 | **Save grid in the Surfer GRD format** | 5.4 writes Surfer's text DSAA variant. Use Surfer or a DSAA reader to open it. Its undefined value defaults to `-99999` and can be changed under **Output Options**. |
-| **Export a DXF file** | Unrotated 3D drawing from the enabled grid, contour lines, data points and outline. DXF layers separate them, and each contour elevation gets its own layer. The 3.1 command is **Generate a DXF file**. Open and zoom to extents in a DXF viewer. |
-| **Export a DXF 3D Face file** | 5.4 writes triangles as DXF `3DFACE` entities. The file dialog uses `.3df`; use `.dxf` if the receiving application filters by that suffix. Set the vertical factor to zero or disable export Z scaling to preserve height coordinates. |
-| **Export a VRML file** | 5.4 writes ASCII VRML 1.0 `.wrl` with a coloured surface if the coloured grid is selected. Axes and outlines can be included. Use a reader supporting VRML **1.0**. This export can shift the minimum Z to zero even with the vertical factor set to zero. |
+| **Export a DXF file** | Unrotated 3D drawing from the enabled grid, contour lines, data points and outline. DXF layers separate them, and each contour elevation gets its own layer. The 3.1 command is **Generate a DXF file**. Titles, colours and the titles of outline points are not written. Open and zoom to extents in a DXF viewer. |
+| **Export a DXF 3D Face file** | 5.4 writes triangles as DXF `3DFACE` entities. The file dialog uses `.3df`; use `.dxf` if the receiving application filters by that suffix. In a test with vertical factor 60 the `.3df` heights were unchanged, unlike VRML. On a flat surface (all heights equal) this export crashed the program under Wine. |
+| **Export a VRML file** | 5.4 writes ASCII VRML 1.0 `.wrl` with a coloured surface if the coloured grid is selected. Axes and outlines can be included. Use a reader supporting VRML **1.0**. This export can shift the minimum Z to zero even with the vertical factor set to zero. A flat surface crashed this export too under Wine. |
 
 DXF **Export a DXF file** uses `LINE` by default. Select **Use Polylines for DXF output**
 for connected polylines, and **Never label DXF contour polylines** if you need uninterrupted
@@ -129,8 +130,10 @@ from these export commands. A dense grid can make a large DXF or VRML file. In 5
   **with corner coordinates** and **black and white display** directly under **View**.
 - **View → as latitude/longitude data** displays longitude and latitude in degrees and minutes
   instead of plain decimal numbers. It also affects the geographic mode used when writing
-  files. Use the numeric longitude sign to check orientation, since a western grid
-  can show a signed axis label ending in E. Input can reset the option, so check it after loading. In 5.4 a command-file
+  files. **Check Lat/Lon XYZ saves before relying on them:** 5.4 wrote `N450 W7330 0` for
+  45° 0′ N 73° 30′ W, without the zero padding of `N4500.00 W07330.00`, and its own Lat/Lon
+  import then refused the file. Keep the original points, or save XYZ with this view off. Use the numeric longitude sign to check orientation, since the reopened western
+  test grid showed a signed axis label ending in E. Input can reset the option, so check it after loading. In 5.4 a command-file
   Lat/Lon import followed by `View as LatLon on` wrote the `LatLonData` flag when saving a
   `.qg`. DXF uses decimal degrees.
 - Click with the left button to zoom towards a spot. **Window → Fit to screen (unzoom)**
@@ -172,7 +175,7 @@ from these export commands. A dense grid can make a large DXF or VRML file. In 5
 | **Output Options** (5.4) | Choose blank or tab separators, whether XYZ writes undefined nodes, the XYZ/GRD undefined value, DXF line or polyline output, DXF label suppression, points on elevation-based DXF layers, six or twelve significant digits for DXF and Z scaling of 3DFACE and VRML. Also controls VRML triangulation. |
 | **Input Options** / **Data Input Options** | Choose point sampling and whether to ignore DCA zero heights. 5.4 adds background reading, skip bad or incomplete lines, old-style metric/NOS input, discard comments, swap X/Y, reverse Z, automatic ratio and maximum, rounded metric coordinates, and custom field positions. |
 | **View Data Point Options** | Show marks, sequential numbers, XY, Z or comments. In 5.4 choose whether points are connected in input order and whether only points inside the grid show. |
-| **Vertical Scale Factor** / **Surface z-ratio** | Sets the displayed Z range as a percentage of the X range. The documented default is 60%. Zero uses the input Z values at the same scale as X and Y. The 5.4 3DFACE and VRML export switch can apply this scaling. |
+| **Vertical Scale Factor** / **Surface z-ratio** | Sets the displayed Z range as a percentage of the X range. The documented default is 60%. Zero uses the input Z values at the same scale as X and Y. The 5.4 export switch applies this scaling to VRML (the 3DFACE heights stayed unscaled in a test). |
 | **Right mouse button options** (5.4) | Selects what inspection shows. |
 | **Zoom and Pan Options** (5.4) | Sets the step sizes for zoom (default 150%) and pan (default 10% of the view). |
 
@@ -276,3 +279,11 @@ suffix is treated as metric text. Output suffixes select `.qg`, `.ers`, `.dxf`, 
 `.xyz`, `.grd` or `.wrl`. An unrecognised output suffix gives XYZ. These associations
 also apply to dragging a file onto the program icon. If a format is ambiguous, explicitly
 choose its import command from File.
+
+Some things to know about 5.4:
+
+- `quikgrid.exe points.xyz out.ers` (or `out.xyz`) wrote the file and exited. With a `.qg` as the input, QuikGrid only opened it and wrote nothing.
+- In a command file write `File Input LatLon`; `File Input Lat/Lon` gave **Invalid command encountered**.
+- `Edit Grid Template` needs at least 3 grid lines on each axis (**Number of grid lines is too large or less than 3**). A 3 × 3 grid saved and exported, but QuikGrid drew only its axes; 4 × 4 drew normally.
+- Give `Edit Contour Lines` a label precision above 0: with 0 the labels read like `1e+01`. The quotes of `BOLD LABEL "High"` show on the label and go into the DXF text.
+- There is no command for saving ER Mapper or XYZ; use the File menu.
