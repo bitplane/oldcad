@@ -97,9 +97,8 @@ def body(wall, parts, low, high, roofs):
                 if not part:
                     continue
                 found = True
-                under = (
-                    cut(cut(part, less(top, slope)) or [], less(slope, bottom)) if cut(part, less(top, slope)) else []
-                )
+                under = cut(part, less(top, slope))
+                under = cut(under, less(slope, bottom)) if under else []
                 if under:
                     cut_blocks.append((under, bottom, slope))
                 whole = cut(part, less(slope, top))

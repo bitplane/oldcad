@@ -464,14 +464,12 @@ def _found(section, mark):
 
 
 def _skylights(section):
-    for record in _searched(section, struct.pack("<2I", 120, 0)):
-        yield record
+    yield from _searched(section, struct.pack("<2I", 120, 0))
 
 
 def _objects(section):
     """Furniture and whatever else comes from the program's library."""
-    for record in _searched(section, struct.pack("<3I", 0x1000, 85, 0)):
-        yield record
+    yield from _searched(section, struct.pack("<3I", 0x1000, 85, 0))
 
 
 def _rooms(section):

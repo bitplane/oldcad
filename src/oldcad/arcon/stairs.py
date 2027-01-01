@@ -1,5 +1,6 @@
 """The steps of stairs, which the file only has settings for. Everything is in centimetres."""
 
+import itertools
 import math
 from dataclasses import dataclass
 
@@ -176,7 +177,7 @@ def _l_winding(path, setting, number, points):
 
     lines = [line(whole * step / (number - 1)) for step in range(number)]
     steps = []
-    for (inner, outer, before), (next_inner, next_outer, past) in zip(lines, lines[1:], strict=False):
+    for (inner, outer, before), (next_inner, next_outer, past) in itertools.pairwise(lines):
         corner = [path.at(first + width, 0)] if past and not before else []
         steps.append([inner, outer, *corner, next_outer, next_inner])
     return steps

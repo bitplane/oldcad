@@ -62,7 +62,7 @@ def places(name):
     """Every corner in the VRML that the program made, in centimetres."""
     found = []
     for listed in re.findall(r"point\s*\[([^\]]*)\]", (DATA / f"{name}.wrl").read_text("latin1")):
-        numbers = [float(number) * 100 for number in re.findall(r"-?\d+\.?\d*(?:e[-+]?\d+)?", listed, re.I)]
+        numbers = [float(number) * 100 for number in re.findall(r"-?\d+\.?\d*(?:e[-+]?\d+)?", listed, re.IGNORECASE)]
         found += [(x, -z, y) for x, y, z in zip(*[iter(numbers)] * 3, strict=True)]
     return found
 
