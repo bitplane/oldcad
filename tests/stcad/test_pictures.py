@@ -67,3 +67,11 @@ def test_every_dot_of_the_letters(name, monkeypatch):
         picture.crop((290, 170, 400, 220)) for picture in ours_and_theirs(path, path.parent / "screen" / f"{name}.png")
     )
     assert ours.getbbox() and not ImageChops.difference(ours, theirs).getbbox()
+
+
+@pytest.mark.parametrize("name", ["GARTEN", "FORMEN", "TEXTS", "TESTSH", "FULL", "KINDS2"])
+def test_what_oldcad_wrote(name, monkeypatch):
+    """The program opened these files of ours, and shows what we do."""
+    monkeypatch.setattr(raster, "SUPERSAMPLE", 1 if name in ("FORMEN", "GARTEN") else 4)
+    ours, theirs = ours_and_theirs(DATA / "written" / f"{name}.CAD", DATA / "written" / f"{name}.png")
+    assert ours.getbbox() and alone(ours, theirs) <= 1 and alone(theirs, ours) <= 30
