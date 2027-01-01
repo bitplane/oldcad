@@ -193,6 +193,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [RiscCAD 8.01](risccad-8.md) | `risccad` | `,020` | yes | yes |
 
 - **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS. New dimensions become its own, but it has none for a radius or diameter.
+- **AutoSketch 5.** Writes `.skf`. New dimensions become its own, but not those of a place across or up from another, and of angles over 180°.
 - **RiscCAD 8.01.** Reads it, and files from before version 8.
 
 ## Commodore 64

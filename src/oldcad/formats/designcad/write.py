@@ -12,7 +12,7 @@ from oldcad.formats.designcad.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, extent
-from oldcad.shared.dimensions import remade
+from oldcad.shared.dimensions import has_another_size, remade
 from oldcad.shared.simplify import Limits, simplify
 
 DEFAULT = "dc3"
@@ -131,7 +131,11 @@ class _Writer:
     def run(self):
         limits = replace(LIMITS, heights=self.axes == 3)
         usual = LETTERS * extent.millimetre(self.original)
-        original = remade(self.original, self.same, lambda item: dimensions.as_ours(item, usual), placed=False)
+
+        def make(item):
+            return None if has_another_size(self.original, item) else dimensions.as_ours(item, usual)
+
+        original = remade(self.original, self.same, make, placed=False)
         new = simplify(original, limits, same=self.same)
         if new.unit:
             new.note("unit-lost: The file doesn't say what unit its numbers are in")

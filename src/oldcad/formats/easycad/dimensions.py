@@ -34,7 +34,11 @@ class Ours:
 def remade(original, same, millimetre):
     """A drawing with this program's dimensions."""
     usual = others.LETTERS * millimetre
-    return dimensions.remade(original, same, lambda item: _ours(item, usual))
+
+    def make(item):
+        return None if dimensions.has_another_size(original, item) else _ours(item, usual)
+
+    return dimensions.remade(original, same, make)
 
 
 def _ours(item, usual):
@@ -96,7 +100,7 @@ def _ours(item, usual):
         arms = dimensions.arms(item.drawn or (), measure, size / 5)
         flags = labels.START * (arms[0] is not None) | labels.END * (arms[1] is not None)
         radius = math.dist(*points[:2])
-        style.past = max((arm[1] - radius for arm in arms if arm), default=0) / size
+        style.past = min((arm[1] - radius for arm in arms if arm), default=0) / size
         # The line starts a gap away from what's measured, which has to be in the circle.
         points += [dimensions.towards(points[0], way, max(0, arm[0]) if arm else radius)
                    for way, arm in zip(measure.arc[1:], arms, strict=True)]  # fmt: skip

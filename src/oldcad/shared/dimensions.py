@@ -303,6 +303,14 @@ def remade(original, same, make, placed=True):
     return _Remade(original, same, make, placed).run()
 
 
+def has_another_size(original, item):
+    """Whether something has another size on the sheet than it really has, for programs that only write what's on that.
+    So they can't work out its measurement. Use this in `make`, as that gets to know which view something is in.
+    """
+    view = original.views.get(item.view) if original.sheet else None
+    return bool(view) and (abs((view.scale or 1) - 1) > 1e-6 or view.unit not in ("", original.unit))
+
+
 def _from_the_side(original):
     """Whether a model is turned to be looked at."""
     turns = [view.turn for view in original.views.values() if view.turn]
@@ -346,9 +354,10 @@ class _Remade:
         found = []
         for shape, part in zip(item.shapes, _shared(item.shapes, drawn), strict=True):
             heights = {point[2] if len(point) == 3 else 0 for point in shape.points}
-            new = len(heights) == 1 and self.make(replace(item, shapes=[shape], drawn=part))
+            new = len(heights) == 1 and self.make(replace(item, shapes=[shape], drawn=part, view=where[1]))
             if not new:
                 return [item]
+            new.view = item.view
             found.append(new)
         for new in found[1:]:
             self.number += 1
@@ -541,7 +550,8 @@ def look_of(item, usual, one_arm=False):
     ends = []
     if measure.type in (ROTATED, ALIGNED):
         ends = [extension(drawn, measure.points[code][:2], tip, near) for code, tip in zip((13, 14), tips, strict=True)]
-    said = (shape.text or wording(drawn)).replace("<>", written(measure))
+    # What was drawn has the number as its own program writes it, with the decimals and signs of that.
+    said = "<>" not in shape.text and shape.text or wording(drawn) or shape.text.replace("<>", written(measure))
     # A sign and a number can be two texts, and the first only says how wide the letters are.
     length = text.length or length_of(text.text) * text.width / LETTER
     length *= max(1, length_of(said) / (length_of(text.text) or 1))

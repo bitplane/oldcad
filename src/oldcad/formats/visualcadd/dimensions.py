@@ -132,7 +132,7 @@ def _ours(item, usual, unit, original):
         places = [centre, a, b, on]
         made.sides = (False, False)
         made.level = True
-    made.units = _written(text, measure, unit)
+    made.units = None if dimensions.has_another_size(original, item) else _written(text, measure, unit)
     if not made.units:
         made.typed, made.units = text, _units()
     pen = replace(shape.pen, dashes=(), dots=(), width=0)

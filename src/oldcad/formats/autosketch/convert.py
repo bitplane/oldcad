@@ -346,7 +346,8 @@ class _Converter:
         points = [(x * size, y * size) for x, y in zip(values[: 3 * count : 3], values[1::3], strict=False)]
         if digits < 0:
             digits = self.setting(raw.ANGLE_DIGITS if kind == dimensions.ANGULAR else raw.DIGITS)
-        unit = self.shown if unit < 0 else unit
+        if unit < 0:
+            unit = 0 if kind == dimensions.ANGULAR else self.shown
         style = dimensions.Settings(
             letter * size, height * size, font, unit, digits, gap, beyond, leader, arrow, flags, text, size
         )

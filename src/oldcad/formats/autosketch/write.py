@@ -8,12 +8,26 @@ import zlib
 from dataclasses import replace
 
 from oldcad.formats.autosketch import document as raw
-from oldcad.formats.autosketch import tables
+from oldcad.formats.autosketch import own, tables
 from oldcad.formats.autosketch.convert import CLOSED, FIRST, HIDDEN, LARGEST, MAIN, WIDE, convert, curve_points
 from oldcad.formats.autosketch.document import Document, Entity, Group, Layer, Symbol
 from oldcad.model import drawing
-from oldcad.model.shapes import BY_LAYER, Arc, Area, Bezier, BSpline, Fill, Line, Outline, Pen, Reference, Text
+from oldcad.model.shapes import (
+    BY_LAYER,
+    Arc,
+    Area,
+    Bezier,
+    BSpline,
+    Dimension,
+    Fill,
+    Line,
+    Outline,
+    Pen,
+    Reference,
+    Text,
+)
 from oldcad.shared import extent
+from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 from oldcad.shared.typefaces import is_serif
 
@@ -96,6 +110,8 @@ def write(original):
             return _bulges(shape) is not None
         if isinstance(shape, Arc):
             return bool(shape.pen and shape.pen.width)
+        if isinstance(shape, Dimension):
+            return isinstance(shape.style, own.Ours)
         return isinstance(shape, (BSpline, Bezier)) and curve_points(shape) is not None
 
     unit = original.unit if original.unit in tables.UNITS else "in"
@@ -106,7 +122,8 @@ def write(original):
         keeps=keeps,
         keeps_fill=lambda fill: _hatch(fill) or any(_alike(fill, known) for known, _ in kept),
     )
-    new = simplify(at_real_size(original), limits, same=same)
+    real = at_real_size(original)
+    new = simplify(own.remade(real, same, millimetre(real), lambda name: _font(name, source)), limits, same=same)
     return _Writer(original, new, before, source, same, kept).run(), new.notes
 
 
@@ -456,6 +473,8 @@ class _Writer:
             return [self.insert(shape)]
         if isinstance(shape, Area):
             return self.area(shape)
+        if isinstance(shape, Dimension):
+            return [self.dimension(shape)]
         if isinstance(shape, Line) and len(shape.points) == 2 and not shape.pen.width:
             made = self.look(raw.LINE, shape.pen)
             made.geometry = b"".join(self.place(point) for point in shape.points) + bytes(16) + UP[16:] + bytes(16)
@@ -597,7 +616,7 @@ class _Writer:
         if not shape.text.strip() or not shape.height:
             return []
         lines = shape.text.split("\n")
-        font = self.font(shape.font)
+        font = _font(shape.font, self.source)
         longest = max(tables.width(line, 1, font) for line in lines)
         letter = shape.length / longest if shape.length and longest else shape.width
         # The place in the file is where its last line is.
@@ -617,13 +636,21 @@ class _Writer:
         )
         return [made]
 
-    def font(self, name):
-        """A font that Windows has, for one from another program."""
-        if self.source and name:
-            return name
-        if "courier" in name.lower():
-            return "Courier New"
-        return "Times New Roman" if is_serif(name) or name.lower().endswith(" serif") else "Arial"
+    def dimension(self, shape):
+        kind = shape.style.kind
+        made = self.look(own.KIND.get(kind, own.STRAIGHT), shape.pen)
+        made.codes = 0, kind
+        made.geometry = own.geometry(shape, self.size)
+        return made
+
+
+def _font(name, source):
+    """A font that Windows has, for one from another program."""
+    if source and name:
+        return name
+    if "courier" in name.lower():
+        return "Courier New"
+    return "Times New Roman" if is_serif(name) or name.lower().endswith(" serif") else "Arial"
 
 
 def _usual():
