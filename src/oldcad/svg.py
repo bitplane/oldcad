@@ -326,7 +326,7 @@ class _Writer:
             # A line with a round end is as long again as it's wide, and that would close the gaps.
             found["stroke_dasharray"] = " ".join(_number(max(dash, width / 2)) for dash in dashes)
             found["stroke_linecap"] = "butt"
-        elif pen.width:
+        elif pen.width and not pen.round:
             found["stroke_linecap"] = "butt"
             found["stroke_linejoin"] = "miter"
         return found

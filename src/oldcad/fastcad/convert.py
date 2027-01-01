@@ -59,7 +59,7 @@ MOST_DRAWN = 200000  # shapes in the copies that need their own dashes or hatche
 
 
 def convert(document, tolerant=False):
-    return _Converter(document, tolerant).run()
+    return Converter(document, tolerant).run()
 
 
 def unit_of(inches):
@@ -82,7 +82,12 @@ def _is_moved(place):
     )
 
 
-class _Converter:
+class Converter:
+    """Other programs by the same makers only change some of this."""
+
+    program = "FastCAD"
+    palette = tables.PALETTE
+
     def __init__(self, document, tolerant):
         self.document = document
         self.tolerant = tolerant
@@ -97,7 +102,7 @@ class _Converter:
             if entity.kind == raw.SYMBOL:
                 self.definitions.setdefault(raw.name_of(entity), entity)
         self.symbols = {name: next(self.numbers) for name in self.definitions}
-        self.last = Colour(1, tables.PALETTE[1])  # the colour of what was drawn last
+        self.last = Colour(1, self.palette[1])  # the colour of what was drawn last
         self.lasts = {}  # the same at the end of each symbol
         self.special = {}  # what's in each symbol that doesn't grow or turn with it
         self.drawn = 0
@@ -106,11 +111,11 @@ class _Converter:
         document, settings = self.document, self.settings
         unit = unit_of(settings.inches)
         self.new = drawing.Drawing(
-            "FastCAD",
+            self.program,
             [],
             unit,
-            paper=tables.PALETTE[settings.paper],
-            palette=tables.PALETTE,
+            paper=self.palette[settings.paper],
+            palette=self.palette,
             source=document,
             problem=document.problem,
         )
@@ -131,7 +136,7 @@ class _Converter:
         for number in [*known, *sorted(used - {*known})]:
             layer = known.get(number, raw.Layer(number, 0, ""))
             shown = not layer.flags & raw.HIDDEN
-            colour = Colour(ink, tables.PALETTE[ink])
+            colour = Colour(ink, self.palette[ink])
             self.new.layers[number] = drawing.Layer(number, colour, layer.name, shown, shown)
 
     def definition(self, name, entity, deep=0):
@@ -153,9 +158,9 @@ class _Converter:
     def colour(self, entity):
         """The colour of an object, which the next one can have too if this one is really drawn."""
         if entity.colour != tables.SAME and (entity.layer in self.hidden or entity.kind in (raw.LINE_3D, raw.PATH_3D)):
-            return Colour(entity.colour, tables.PALETTE[entity.colour])
+            return Colour(entity.colour, self.palette[entity.colour])
         if entity.colour != tables.SAME:
-            self.last = Colour(entity.colour, tables.PALETTE[entity.colour])
+            self.last = Colour(entity.colour, self.palette[entity.colour])
         return self.last
 
     def object(self, entity, in_symbol=False):
@@ -204,13 +209,28 @@ class _Converter:
             self.text(item, replace(letters, text=tag), colour)
             item.visible = not in_symbol  # as each copy has the value in its place
         elif kind in DIMENSIONS:
-            shape, item.drawn = labels.dimension(entity, self.fonts, Pen(colour=colour))
+            shape, item.drawn = self.dimension(entity, Pen(colour=colour))
             item.shapes, item.worked_out = [shape], True
         else:
             item.shapes, item.drawn = self.dress(entity, self.outline(entity), colour)
             item.worked_out = item.drawn is not None
             if kind in (raw.LINE_3D, raw.PATH_3D):
-                self.new.note("FastCAD keeps its 3D lines, but never shows them")
+                self.new.note(f"{self.program} keeps its 3D lines, but never shows them")
+
+    def dimension(self, entity, pen):
+        return labels.dimension(entity, self.fonts, pen)
+
+    def weight(self, entity):
+        """How many dots across the lines of an object are."""
+        return 1
+
+    def arrow(self, entity):
+        """The kind of arrowhead that an object has, and how long and how high it is."""
+        settings = self.settings
+        return settings.arrow, settings.arrow_length, settings.arrow_height
+
+    def back(self, fill):
+        """The colour behind the dots of a fill, if it has one."""
 
     def action(self, item, entity):
         """A box that runs a command when it's clicked. The program only shows it while it's being drawn."""
@@ -273,7 +293,7 @@ class _Converter:
             self.new.note("A line style isn't in the file")
         on_paper = bool(dashes and style.flags & raw.ON_PAPER)
         dashes = tuple(dash * INCH for dash in dashes) if on_paper else dashes
-        pen = Pen(colour=colour, dashes=dashes, on_paper=on_paper)
+        pen = Pen(self.weight(entity), colour=colour, dashes=dashes, on_paper=on_paper)
         if width and on_paper:
             # A pen has its width and its dashes on the same scale.
             pen = replace(pen, dashes=(), on_paper=False)
@@ -310,14 +330,13 @@ class _Converter:
         ends = [bool(entity.flags & flag) for flag in (raw.AT_START, raw.AT_END)]
         if not any(ends) or entity.kind not in ARROWED or strokes.is_closed(outline[0]):
             return []
-        settings, thin = self.settings, labels.plain(pen)
-        size = settings.arrow_length, settings.arrow_height
-        tips = _ends(outline[0], ends, settings.arrow_length)
-        return [part for tip, way in tips for part in labels.head(settings.arrow, tip, way, *size, thin)]
+        kind, length, height = self.arrow(entity)
+        thin, tips = labels.plain(pen), _ends(outline[0], ends, length)
+        return [part for tip, way in tips for part in labels.head(kind, tip, way, length, height, thin)]
 
     def area(self, entity, outline, fill, filled, pen, style):
         """Something that goes all the way round, and what's in it."""
-        edges = _edges(strokes.loops(outline))
+        edges = edges_of(strokes.loops(outline))
         around = pen if fill.outlined else None
         dashes = around and self.stroke(outline, pen, style)
         border = dashes or ([replace(shape, pen=pen) for shape in outline] if around else [])
@@ -326,7 +345,7 @@ class _Converter:
             area = Area(edges, Fill(pen.colour), around)
             return [area], [Area(edges, Fill(pen.colour)), *border] if dashes else None
         if fill.type == raw.DOTS:
-            area = Area(edges, Fill(pen.colour, dots=tuple(fill.data[:8])), around)
+            area = Area(edges, Fill(pen.colour, back=self.back(fill), dots=tuple(fill.data[:8])), around)
             return [area], [replace(area, pen=None), *border] if dashes else None
         corners = curves.boundaries(Area(edges, Fill()), (strokes.size_of(outline) or 1) / strokes.FINE)
         corners = [[point[:2] for point in points] for points in corners]
@@ -410,7 +429,7 @@ class _Converter:
             if isinstance(part, raw.Entity) and part.kind == raw.ATTRIBUTE:
                 tag, _, value, letters = raw.attribute(part)
                 item.attributes[tag] = drawing.Attribute(value)
-                own = Colour(part.colour, tables.PALETTE[part.colour]) if part.colour != tables.SAME else colour
+                own = Colour(part.colour, self.palette[part.colour]) if part.colour != tables.SAME else colour
                 child = drawing.Object(next(self.numbers), "value", part.layer, name=tag, place=place, source=part)
                 self.text(child, letters, own)
                 item.children.append(child)
@@ -495,7 +514,7 @@ def _ends(shape, wanted, length):
             yield line[0][:2], math.atan2(past[1] - line[0][1], past[0] - line[0][0])
 
 
-def _edges(loops):
+def edges_of(loops):
     """The boundaries for an area, from lists of the shapes that make each of them."""
     found = []
     for loop in loops:

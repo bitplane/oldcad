@@ -80,6 +80,22 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     return _Simplifier(original, limits, tolerance, set(same), facing).run()
 
 
+def with_a_view(original):
+    """A drawing on a sheet whose layers have the scale, with a view of that scale in the place of it.
+
+    That's the same drawing, for programs that have one scale for the whole sheet.
+    """
+    scales = {layer.scale or 1 for layer in original.layers.values()}
+    if not original.sheet or original.views or len(scales) != 1 or scales == {1}:
+        return original
+    if any(item.layer is None for item in original.objects):
+        return original
+    (scale,) = scales
+    layers = {key: replace(layer, scale=None) for key, layer in original.layers.items()}
+    objects = [replace(item, view=1) for item in original.objects]
+    return replace(original, views={1: drawing.View(scale=scale)}, layers=layers, objects=objects)
+
+
 def at_real_size(original):
     """A drawing whose sheet only has one flat view, of all there is, without that sheet. Its layers have the scale."""
     if not original.sheet or len(original.views) != 1:
@@ -410,7 +426,7 @@ class _Simplifier:
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
                 self.note("Hatching became lines")
                 return item.drawn
-        return item.shapes if item.picture else []
+        return item.shapes or item.picture if item.picture else []
 
     def only_named(self, fill):
         """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""
@@ -601,7 +617,9 @@ class _Simplifier:
         pen = getattr(shape, "pen", None)
         if limits.wide_lines and pen and pen.width and pen.filled and not isinstance(shape, kinds.Text):
             across = pen.width * (real * size if pen.on_paper else 1)
-            shape = replace(shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across))
+            shape = replace(
+                shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across, round=pen.round)
+            )
             if limits.keeps and limits.keeps(shape):
                 yield shape
                 return
