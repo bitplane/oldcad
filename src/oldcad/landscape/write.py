@@ -166,6 +166,7 @@ class _Writer:
         self.kept, self.walls = kept, walls
         self.move = 0, 0
         self.box = [0, 0, 0, 0]
+        self.layer = 0  # of what's highest so far. The program draws by that first, and then in the order of the file
 
     def run(self):
         objects = [item for item in self.new.objects if self.kept.get(item.id, True) is not None]
@@ -184,6 +185,7 @@ class _Writer:
         for item in objects:
             if item.id in self.kept:
                 items.append(self.kept[item.id])
+                self.layer = max(self.layer, int(items[-1].number_of("LAYER")))
                 continue
             for shape in item.shapes:
                 items += self.shape(shape, item.kind)
@@ -284,7 +286,7 @@ class _Writer:
             ("WIDTH", plain(max(wide, 1 / raw.STEPS))),
             ("TYPE", str(type_number)),
         ]
-        return [_item(name, _around(middles, wide), own)]
+        return [_item(name, self.layer, _around(middles, wide), own)]
 
     def bubble(self, curve):
         self.new.note("Circles and ellipses are bubbles, which have one colour")
@@ -293,7 +295,7 @@ class _Writer:
             radii = radii[::-1]
         x, y = self.at(curve.centre)
         box = [(x - radii[0], y - radii[1]), (x + radii[0], y + radii[1])]
-        return [_item("Bubble", box, [("STRING", "")], bounds=False, circular=True)]
+        return [_item("Bubble", self.layer, box, [("STRING", "")], bounds=False, circular=True)]
 
     def area(self, area, kind):
         (edge,) = area.boundaries
@@ -308,7 +310,7 @@ class _Writer:
         near = min(tables.GROUND, key=lambda name: math.dist(tables.GROUND[name], rgb))
         self.new.note("Areas are the kind of ground with the nearest colour, and its own line round it")
         own = [("POLYGON", points_text(points)), ("HEIGHT", "0" if near in tables.WET else "0.01001")]
-        return [_item(near, points, own)]
+        return [_item(near, self.layer, points, own)]
 
     def text(self, text):
         words = text.text.replace("\t", " ").strip()
@@ -319,7 +321,7 @@ class _Writer:
         x, y = self.at(text.position)
         top = y + BASELINE * tall
         box = [(x, top - tall), (x + width(words, True) * tall, top)]
-        return [_item("Note", box, [("STRING", words)], bounds=False, sizeable=False)]
+        return [_item("Note", self.layer, box, [("STRING", words)], bounds=False, sizeable=False)]
 
 
 def _points(shape):
@@ -368,11 +370,11 @@ def _around(points, wide):
     return sides[0] + sides[1][::-1]
 
 
-def _item(kind, points, own, bounds=True, circular=False, sizeable=True):
+def _item(kind, layer, points, own, bounds=True, circular=False, sizeable=True):
     """An item with the lines that all of them have, and then its own."""
     xs, ys = zip(*points, strict=True)
     left, top = min(xs), max(ys)
-    layer, mask = tables.KINDS[kind]
+    mask = tables.TOOLS if kind in ("Bubble", "Note") else tables.THINGS
     lines = [
         ("POSITION", f"{plain(left)}\t{plain(top)}"),
         ("HEIGHTOFFGROUND", "0"),

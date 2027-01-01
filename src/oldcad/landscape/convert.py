@@ -64,7 +64,8 @@ class _Converter:
     def run(self):
         objects = [self.plot()]
         grid = self.grid()
-        for item in self.document.items:
+        # The program saves them in this order, but it can also open files that aren't.
+        for item in sorted(self.document.items, key=lambda item: item.number_of("LAYER")):
             if grid and item.number_of("LAYER") >= OVER_GRID:
                 objects.append(grid)
                 grid = None

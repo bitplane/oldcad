@@ -119,6 +119,24 @@ def test_text():
     assert any(note.startswith("Texts are notes") for note in notes)
 
 
+@pytest.mark.parametrize("bold", [True, False])
+def test_every_text_is_bold(bold):
+    data, notes = landscape.write(made(Text((10, 10), "Gate", "Arial", 2, 1.5, bold=bold)))
+    assert landscape.read(data).objects[1].shapes[0].bold
+    assert [note.text for note in notes] == [
+        "Texts are notes, which are black and bold and have one size on the screen"
+    ]
+
+
+def test_what_is_in_front():
+    """The program draws by the number of the layer first, so what's added has to be as high as what's below it."""
+    drawing = oldcad.read(OURS / "house.lnd")
+    drawing.objects.append(model.Object(99, "", 1, shapes=[area((0, 170, 85))]))
+    after, _ = written(drawing)
+    assert after.items[2].kind == "Lawn"
+    assert after.items[2].number_of("LAYER") == after.items[1].number_of("LAYER") == 15
+
+
 def test_walls():
     """A wall is still one, with a gap for its door but not for its window."""
     trade = Wall((10, 10), (30, 10), 0.5, 8, [Opening("door", 5, 3, 7), Opening("window", 12, 3, 3, 3)])

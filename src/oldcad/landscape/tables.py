@@ -108,19 +108,8 @@ PLANTS = {
     179: "Weeping tree",
 }
 
-# What the writer makes: the program's number for when it draws each kind, and the one for the menu that hides it.
-KINDS = {
-    "Lawn": (0, 1),
-    "Planting Bed": (2, 1),
-    "Edging": (5, 1),
-    "Driveway": (7, 1),
-    "Road": (8, 1),
-    "Pond": (12, 1),
-    "Pool": (13, 1),
-    "Garden Wall": (25, 1),
-    "Bubble": (42, 16),
-    "Note": (45, 16),
-}
+# What hides the items that the writer makes, as a number for the View menu.
+THINGS, TOOLS = 1, 16
 GROUND = {
     "Lawn": GREEN,
     "Planting Bed": CRIMSON,
