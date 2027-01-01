@@ -10,6 +10,7 @@ from PIL import Image
 
 import oldcad
 from oldcad.__main__ import main
+from oldcad.format import Format
 from oldcad.shared import raster
 
 DATA = Path(__file__).parent / "data"
@@ -35,27 +36,33 @@ def test_a_picture(tmp_path, capsys):
     assert "Program: X-CAD" in capsys.readouterr().out
 
 
-def test_another_kind_of_drawing(tmp_path, capsys):
+@pytest.fixture
+def unwritten(monkeypatch):
+    """A format that's only read."""
+    monkeypatch.setitem(oldcad.FORMATS, "only", Format("only", "Only", "Only drawing", (".only",), writes=()))
+
+
+def test_another_kind_of_drawing(tmp_path, capsys, unwritten):
     out = tmp_path / "out.dch"
     assert main([str(SAMPLE.with_name("text.xdr")), str(out)]) == 0
     assert "A text lost its slant" in capsys.readouterr().err
     assert oldcad.read(out).program == "DraftChoice"
-    with pytest.raises(oldcad.FormatError, match="nothing here that writes .acp"):
-        oldcad.write(oldcad.read(out), tmp_path / "out.acp")
+    with pytest.raises(oldcad.FormatError, match="nothing here that writes .only"):
+        oldcad.write(oldcad.read(out), tmp_path / "out.only")
 
 
-def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys):
+def test_a_drawing_with_the_name_of_its_format(tmp_path, capsys, unwritten):
     out = tmp_path / "out.dat"
     text = SAMPLE.with_name("text.xdr")
     assert main([str(text), str(out), "--format", "DraftChoice"]) == 0
     assert oldcad.read(out).program == "DraftChoice"
     capsys.readouterr()
-    for wrong in ([str(text), str(out), "--format", "arcon"], [str(text), "--info", "--format", "draftchoice"]):
+    for wrong in ([str(text), str(out), "--format", "only"], [str(text), "--info", "--format", "draftchoice"]):
         with pytest.raises(SystemExit) as error:
             main(wrong)
         assert error.value.code == 2
     message = capsys.readouterr().err
-    assert "no format called arcon here. There's " in message
+    assert "no format called only here. There's " in message
     assert "draftchoice" in message
 
 

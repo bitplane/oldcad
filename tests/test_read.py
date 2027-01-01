@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import oldcad
+from oldcad.format import Format
 from oldcad.formats import draftchoice
 from oldcad.shared.fonts import PLACES
 from oldcad.shared.lettering import KNOWN
@@ -82,7 +83,7 @@ def test_what_is_wrong_with_a_file():
     drawing = oldcad.read(SAMPLE, format="xcad")
     assert drawing.format == "xcad"
     with pytest.raises(oldcad.CannotWrite):
-        oldcad.FORMATS["arcon"].write(drawing)
+        Format("only", "Only", "Only drawing", (".only",), writes=()).write(drawing)
 
 
 def test_other_files_can_come_from_anywhere():

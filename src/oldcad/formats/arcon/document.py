@@ -25,12 +25,15 @@ OBJECTS, STOREYS, GUIDELINES, DIMENSIONS, TEXTS = 3, 4, 6, 8, 9
 STAIRS, ROOFS, SUPPORTS, CHIMNEYS, OPENINGS, CEILING_CUTOUTS, WALL_CUTOUTS = 16, 17, 18, 19, 20, 22, 23
 SKYLIGHTS, ROOMS, BUILDINGS, VIEW, PLOT, SECTIONS = 25, 26, 28, 31, 32, 36
 BEAMS, DORMERS, DORMER_WINDOWS, BLOCKS = 40, 41, 46, 53
+BUILDING, LAST_BUILDING = 16, 0xFFFE  # between the numbers of two, and the one that the blocks of the first are for
 
 WALL_SIZES = (103, 107, 147, 159, 210)
 DOOR_SIZES = (86, 90, 142, 394, 470)
 DOOR, WINDOW = 2, 3
 FULL_DOOR, FULL_WINDOWS = 394, range(481, 483)  # the sizes of the records whose settings are known
 VIRTUAL = 68  # bytes before each virtual wall
+SIDE, FACES = 241, (44, 91, 138)  # bytes of a side of a wall, and where its surfaces are, the last of which shows
+PICTURE = 36  # in a surface, which is not 0 if it has one
 DESIGNED = b"Fenster-V00.99"
 ROOF, DORMER = b"Dach-V05.00", b"GAUBEN-V01.00"
 OLD_ROOF = b"Dach-V"
@@ -47,8 +50,14 @@ LARGE, LARGEST = 4096, 1 << 17  # bytes, more than any stairs or dormer has, and
 class Bytes:
     """Numbers at places in some bytes. Anything that isn't there, or that can't be a size, raises Damaged."""
 
-    def __init__(self, data):
+    def __init__(self, data, at=0):
         self.data = data
+        self.at = at  # where they are in the file
+
+    def __eq__(self, other):
+        return isinstance(other, Bytes) and (self.at, self.data) == (other.at, other.data)
+
+    __hash__ = None
 
     def __len__(self):
         return len(self.data)
@@ -96,7 +105,11 @@ class Bytes:
         end = len(self.data) if size is None else start + size
         if not 0 <= start <= end <= len(self.data):
             raise Damaged("Part of it ends too early")
-        return Bytes(self.data[start:end])
+        return Bytes(self.data[start:end], self.at + start)
+
+    def colour(self, place):
+        """The red, green and blue of a surface, or None if it has a picture on it."""
+        return None if self.byte(place + PICTURE) else tuple(round(255 * part) for part in self.lengths(place + 2, 3))
 
     def words(self, place, most=None):
         """Letters up to a zero."""
@@ -128,6 +141,8 @@ class Wall:
     thickness: float
     sides: list  # of its two faces, and its ends if nothing joins them. Each is a pair of points, with the wall on its left
     virtual: bool = False  # it only divides a room, and has no body
+    at: int = 0  # where its record is in the file
+    colour: tuple | None = None  # of its first face, or None if that has a picture
 
 
 @dataclass
@@ -161,6 +176,7 @@ class Hole:
     right: tuple | None = None  # the sill and height of its other end, if they aren't the same
     label: Font | None = None
     library: str = ""  # the first of the program's own shapes that it's made with
+    at: int = 0  # where its record is in the file
 
 
 @dataclass
@@ -226,7 +242,9 @@ class Document:
                 section = sections.pop((place, kind), None)
                 building.found[kind] = self._some(kind, section, reader) or []
             self.buildings.append(building)
-        for (_, kind), section in sections.items():
+        for (place, kind), section in sections.items():
+            if kind > BLOCKS and place == LAST_BUILDING + BUILDING * (kind - BLOCKS) - 0x10000:
+                kind = BLOCKS  # of another building
             if kind in SHARED:
                 self.shared.setdefault(kind, []).extend(self._some(kind, section, SHARED[kind]) or [])
         view = sections.get((0, VIEW))
@@ -299,10 +317,12 @@ def _run(part, place, end, virtual=False):
         if size in WALL_SIZES:
             if wall:
                 yield wall
-            wall = Wall(*record.points(8, 2), record.length(32), [], virtual)
+            wall = Wall(*record.points(8, 2), record.length(32), [], virtual, record.at - VIRTUAL * virtual)
         elif wall is None or size < 36:
             raise Damaged("A wall isn't as expected")
         elif len(wall.sides) < MOST_WALL_SIDES:
+            if not wall.sides and size == SIDE:
+                wall.colour = record.colour(FACES[-1])
             wall.sides.append((record.points(12, 1)[0], record.points(28, 1)[0]))
         place += size
     if wall:
@@ -355,7 +375,9 @@ def _openings(section):
     for start, end in zip(places, [*places[1:], len(data)], strict=False):
         count += 1
         part = section.part(start, end - start)
-        yield _door(part.part(12)) if part.byte(8) == DOOR else _window(part.part(40))
+        hole = _door(part.part(12)) if part.byte(8) == DOOR else _window(part.part(40))
+        hole.at = part.at
+        yield hole
     if count != section.number(8):
         raise Damaged("Some doors or windows aren't as expected")
 
@@ -413,7 +435,13 @@ def _cutouts(section):
         [position] = record.points(12, 1)
         left, right = record.lengths(24, 2), record.lengths(40, 2)
         yield Hole(
-            "cutout", record.number(8), position, record.length(56), *left, right=None if left == right else right
+            "cutout",
+            record.number(8),
+            position,
+            record.length(56),
+            *left,
+            right=None if left == right else right,
+            at=record.at,
         )
 
 
@@ -445,8 +473,9 @@ def _roof(section, mark):
                 section.number(start + 44),
                 section.points(mark - 8 * count, count),
                 section.about(mark, LARGEST),
+                section.about(start, 148 + 8 * count),
             )
-    return 0, -1, [], section.about(mark, LARGEST)
+    return 0, -1, [], section.about(mark, LARGEST), None
 
 
 def _dormers(section):
@@ -540,6 +569,6 @@ READERS = {
     DORMER_WINDOWS: _openings,
     DIMENSIONS: _records,
     GUIDELINES: _records,
-    TEXTS: lambda section: _records(section, lambda record: record.number(85)),
+    TEXTS: lambda section: _records(section, lambda record: record.number(85) + record.number(89)),
 }
 SHARED = {OBJECTS: _objects, BLOCKS: _blocks, PLOT: _plot, SECTIONS: _sections}
