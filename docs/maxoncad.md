@@ -18,7 +18,7 @@ The demo is on the Amiga Plus CD 2 of 1995, which is on
 Its text says that all rights are reserved, and that it may not be copied or passed on without
 permission. There's no time limit.
 
-The full version cost DM 348 in 1994. We haven't used it.
+The full version cost DM 348 in 1994, and has [its own guide](maxoncad-full.md).
 
 ## Starting it
 
