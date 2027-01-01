@@ -2,6 +2,8 @@
 
 We drew all of these for this purpose, in OCAD 6.10. There are no names in them. The symbols are ours too, made in maps that began with OCAD's empty symbol set. None of the maker's symbols are inside.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 | File | What it is |
 |---|---|
 | `NAME.ocd` | the map, as OCAD saved it |

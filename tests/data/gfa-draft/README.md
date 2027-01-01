@@ -2,6 +2,8 @@
 
 These are original drawings constructed in the Atari program. The numbered files contain geometry. Keep each **.INF** with its same-stem numbered file. The INF files are Atari settings sidecars emitted by the program and contain generic guest paths. Screenshots show the files reopened in the monochrome 640×400 application after an emulator restart.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 | Drawing | Exact contents | Reopened |
 | --- | --- | --- |
 | BLANK.000 | Empty image. Only the six-byte level header is present. | BLANK |

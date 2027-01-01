@@ -1,0 +1,26 @@
+1/1/2027,     7:06:27 PM
+
+Results: ,Base with a pinned beam and four unequal joints
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+002.000,       0.000E+00,    -7.778E+00,     0.000E+00,     0.000E+00,     0.000E+00,    -8.333E-03,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, 0.000E+00,    1.000E+02,    0.000E+00,    0.000E+00,    0.000E+00,    1.000E+05, 
+            ,Global Axis,  0.000E+00,    -1.000E+02,   0.000E+00,    0.000E+00,    0.000E+00,    8.754E-12, 
+            ,Local  Origin,0.000E+00,    1.000E+02,    0.000E+00,    0.000E+00,    0.000E+00,    1.000E+05, 
+            ,Local  Axis,  0.000E+00,    -1.000E+02,   0.000E+00,    0.000E+00,    0.000E+00,    8.754E-12,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          0.000E+00,     1.000E+02,     0.000E+00,     0.000E+00,     0.000E+00,     1.000E+05,

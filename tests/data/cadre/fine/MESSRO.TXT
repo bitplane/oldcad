@@ -1,0 +1,54 @@
+1/1/2027      7:23:46 PM
+
+Nodes and beams typed out of order
+
+Basic Data:
+
+Structrual Nodes,,            4 
+Reference Nodes,,             1 
+Number of elements,,          3 
+Properties per Element,,      4 
+Number of bounds,,            2 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 1 ,          0000.0000,     0000.0000,     0000.0000,
+ 2 ,          1000.0000,     0000.0000,     0000.0000,
+ 3 ,          1000.0000,     0700.0000,     0000.0000,
+ 4 ,          2000.0000,     0000.0000,     0000.0000,
+
+ 5 ,          0000.0000,     0000.0000,     1000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0002.0004,    S,              2 ,            4 ,            5 ,           Bar A,
+0003.0002,    S,              3 ,            2 ,            5 ,           Bar A,
+0001.0002,    S,              1 ,            2 ,            5 ,           Bar A,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0002.0004,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+0003.0002,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+0001.0002,  S, 1.000E+08,     2.000E+10,     3.000E+10,     4.000E+10,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 1 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+ 4 ,          Fixed,         Fixed,         Fixed,         Free,          Free,          Free,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+ 3 ,          4.000E+01,     -6.000E+01,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+

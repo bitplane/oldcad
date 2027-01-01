@@ -410,7 +410,7 @@ distance between two, and an area. It writes the result at the bottom, such as
 | DWG | `DWG\WDWG.EXE`. Choose AutoCAD 2.5, 2.6, 9, 10, 11 or 12 in its menu |
 | HP-GL | `PLOT\WPLOT5.EXE`. Load a drawing, place it on the sheet, then use the button for an HPGL file |
 
-A DXF from it has symbols and hatchings as blocks, curves as bent lines, and **dimensions as
+A DXF from it has hatchings as blocks, symbols as loose shapes, curves as bent lines, and **dimensions as
 loose lines and a text**. Curves lose nothing, since they were bent lines already. Reading
 one back gave the same picture, but dimensions don't come back as dimensions.
 

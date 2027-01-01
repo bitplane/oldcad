@@ -68,13 +68,24 @@ planes. A part is one shape. There are no holes, no roundings and no joining of 
 - Drawing in a finished sketch again takes the solid away.
 
 **To move a part**, use the middle button on it, Position > Angle, and type where its
-origin goes and how it's turned about x, y and z.
+origin goes and how it's turned about x, y and z. Position > Direction asks instead for the origin,
+the direction of the part's z axis, and any vector in its x-z plane.
+
+- A negative width, or an end height below the start, is accepted and makes the solid on the other
+  side. Its volume is then negative, and with a density so is its mass. Keep the end above the start
+  and the sizes positive.
+- Equal start and end heights give a System Error ("Inappropriate to normalize zero vector").
+- A rectangle of 1000 by 500 m gave a System Error ("a primitive has failed") when it was drawn at
+  the first zoom. 300 by 150 was fine.
+- Names are typed in the box that appears when a thing is made. Western European letters and € are
+  kept. Greek or Russian letters came out as other letters or `?`.
 
 ## Weight
 
 Dynamic > Mass > the part, and type a density in kg/m³. Steel is about 7850, wood 400 to
 800. The mass and the moments are worked out. Or click User Specify and type them. A new
-part weighs nothing.
+part weighs nothing. The list under Dynamic > Mass is in the order of the alphabet, not the order in
+which the parts were made.
 
 A circle is really a shape with 16 sides. It weighs 2.6% less than a true cylinder.
 
@@ -137,9 +148,13 @@ The first click in a newly opened Animation window may only wake it up. Click ag
 appears. The left one tips the view, the right one turns it. This works while it's moving
 too. Zoom In wants a box dragged round the place. Zoom Out halves the size.
 
-Simulation > Plot draws curves: places, speeds, and the forces in every joint. A click in
-the list adds a curve, a second click takes it out. Plot > Export writes them as a text
-table.
+Simulation > Plot draws curves: places, speeds, and the forces in every joint. Pick a marker in the
+submenu, then in the plot window Plot > Select. A click in the list adds a curve, a second click takes
+it out. `rOfO1`, `rOfO2` and `rOfO3` are X, Y and Z of the marker in the world. The first click in that
+window may be lost. Plot > Export writes the curves as a text table with tabs.
+
+In the Animation window you can type the first and last picture to play (Start, End) and the speed,
+and Direction offers Forward and Backward. These are saved with the drawing.
 
 ## Files
 
@@ -162,7 +177,8 @@ table.
 | System Error, with Write Report and Terminate | mostly something was chosen in the wrong order. Choose Terminate and start the program again. Going on left broken parts behind |
 | "It is not possible to locate a point in a plane viewing it on edge" | the view doesn't match the plane |
 | A sketch is gone after opening | it's there. Choose it under Select > Sketch |
-| Insert > Marker gives no marker | another marker was hit instead of the face |
+| Insert > Marker gives no marker | another marker was hit instead of the face, or nothing was ("Please make a selection first") |
+| System Error on Insert > Marker | the click hit one of the long axes of the world. Click the face away from them |
 | The menus don't answer | the Transcript or a dialog is in front. Click the title of the main window |
 
 Edit > Undo brought back a part that had been cut.

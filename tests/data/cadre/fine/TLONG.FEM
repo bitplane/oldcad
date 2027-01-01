@@ -1,0 +1,22 @@
+[CADRE102]
+0,0
+[Title]
+"word01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40"
+[Operation]
+1
+[Size]
+2,1,3,6,1,3,4,1,1,1
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[Definitions]
+Bar A,1,1E+08,2E+10,3E+10,4E+10,,,,
+[Nodes]
+0,0,0,1,0
+1000,0,0,2,0
+0,1000,0,99,1
+[Elements]
+0001.0002,1,1,2,99,1,0,0,1,2,3
+ 1E+08, 2E+10, 3E+10, 4E+10
+[Bounds]
+1,1E-90,1E-90,1E-90,1E-90,1E-90,1E-90,1
+[Loads]
+2,0,-100,0,0,0,0,2

@@ -2,6 +2,8 @@
 
 All made for these tests, in the 2006 version, by its scripting interface or by hand. They were all opened in the program again after a restart.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 - `*.frw`: flat drawings without a sheet
 - `*.cdw`: sheets
 - `*.m3d`: parts
