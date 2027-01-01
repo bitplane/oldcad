@@ -1,0 +1,13 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template 0 10 40 0 10 30
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\outline-2d.xyz
+Edit Contour Lines 10 1 3
+View with Hidden Coloured Grid
+File Input Outline D:\in\outline-2d.out
+File Save Grid QuikGrid file D:\out\outline-2d.qg
+File Save Grid GRD file D:\out\outline-2d.grd
+File Export DXF file D:\out\outline-2d.dxf
+File Export DXF 3D Face file D:\out\outline-2d.3df
+File Export VRML file D:\out\outline-2d.wrl
