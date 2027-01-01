@@ -73,6 +73,7 @@ from oldcad import (
     visualcadd,
     winrail,
     xcad,
+    xtrkcad,
     zpcad,
 )
 from oldcad.errors import FormatError
@@ -144,6 +145,7 @@ FORMATS = (
     cadm,
     gigacad,
     epanet,
+    xtrkcad,
     tcady,
     quikgrid,
     dxf,
