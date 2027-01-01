@@ -31,6 +31,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | CAD project 1.3, Atari ST | `.cad` | yes | yes, in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
+| T-CAD-Y, Atari ST | `.tex`, `.pex`, `.pol`, `.mat` | yes, as the shapes of what's black, since its drawings are pictures without lines, texts or a scale. TeX's `.tex` is something else | `.tex`, in black and white, `.pex` as its version "part", and changes to a `.pol` |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |

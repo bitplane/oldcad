@@ -185,7 +185,7 @@ class _Writer:
         middle = (left + right) / 2 * self.size, (low + top) / 2 * self.size / TALL
         if self.version == "part":
             size = [
-                math.ceil((high - low) * self.size / tall) + 3
+                math.ceil((high - low) * self.size / tall - 1e-6) + 3
                 for low, high, tall in ((left, right, 1), (low, top, TALL))
             ]
         else:
@@ -222,9 +222,12 @@ class _Writer:
         lines = shape.lines if isinstance(shape, Lines) else curves.strokes(shape, 0)
         if pen.dashes and sum(pen.dashes) > 0:
             dashes = [*pen.dashes, *pen.dashes] if len(pen.dashes) % 2 else pen.dashes
-            # A gap of less than a pixel wouldn't be one.
-            least = min(length for length in dashes) * self.size
-            dashes = [max(length * self.size, 1) / self.size for length in dashes] if least < 1 else dashes
+            dashes = [max(length * self.size, 1) for length in dashes]
+            # Both ends of a dash have a whole pixel, which would make the gaps smaller. One of no length is a dot.
+            pairs = zip(dashes[::2], dashes[1::2], strict=True)
+            dashes = [
+                length / self.size for on, off in pairs for length in (max(on - 1, 0.01), off + min(on - 0.01, 1))
+            ]
             lines = geometry.split_dashes([[point[:2] for point in line] for line in lines], dashes, MOST_DASHES)
         rgb = self.new.rgb(pen.colour, layer)
         colour = WHITE if rgb == PALETTE[WHITE] else self.own(rgb) or BLACK
