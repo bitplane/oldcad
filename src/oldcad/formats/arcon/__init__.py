@@ -1,9 +1,10 @@
-"""Reads projects from ArCon+ 5, for Windows. They can't be written."""
+"""Reads and writes projects of ArCon+ 5, for Windows."""
 
 from oldcad.formats.arcon.convert import convert
 from oldcad.formats.arcon.document import Document, accepts
+from oldcad.formats.arcon.write import LIMITS, write
 
-__all__ = ["Document", "accepts", "read"]
+__all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
 
 def read(data, tolerant=False):
