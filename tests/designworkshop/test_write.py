@@ -1,4 +1,8 @@
-"""Models that we make or change."""
+"""Models that we make or change.
+
+DesignWorkshop Lite 1.8 opened files like these, showed them as they are here, and saved the same places again. It
+turned some faces round when it did.
+"""
 
 import math
 from dataclasses import replace
