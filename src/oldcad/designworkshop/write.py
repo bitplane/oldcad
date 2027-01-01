@@ -14,6 +14,7 @@ from oldcad.designworkshop import document as raw
 from oldcad.designworkshop.convert import (
     BLACK,
     GRID,
+    MAIN,
     MOST,
     PROGRAM,
     UNITS,
@@ -125,8 +126,9 @@ def write(original):
         original = at_real_size(original)
     numbers, plain = _materials(source, original)
     limits = LIMITS if original.unit in LENGTHS else replace(LIMITS, unit="ft" if original.unit == "yd" else "mm")
-    new = simplify(_with_groups(plain), limits, same=same)
-    return _Writer(original, new, source, before, same, numbers).run().to_bytes(), new.notes
+    plain = _with_groups(plain)
+    new = simplify(plain, limits, same=same)
+    return _Writer(plain, new, source, before, same, numbers).run().to_bytes(), new.notes
 
 
 def _unchanged(before, original):
@@ -268,7 +270,8 @@ class _Writer:
             return
         size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS[self.new.unit]
         for key, view in original.views.items():
-            if not view.turn or view.turn == Place() and len(original.views) == 1:
+            opened = key == MAIN and original.program == PROGRAM  # which the program makes for itself
+            if opened or not view.turn or view.turn == Place() and len(original.views) == 1:
                 continue
             found = _looking(view.turn, size)
             if found:
@@ -362,7 +365,7 @@ class _Writer:
     def line(self, points, closed, phase, colour):
         points = [flipped(_deep(point)) for point in points]
         points = [point for point, _ in itertools.groupby(points)]
-        if len(points) > 3 and points[0] == points[-1]:
+        if len(points) > 3 and math.dist(points[0], points[-1]) <= CLOSE * _size(points):
             points.pop()
             closed = True
         if len(points) < 2:
@@ -428,6 +431,11 @@ class _Writer:
 
 def _deep(point):
     return tuple(map(float, (*point, 0)[:3]))
+
+
+def _size(points):
+    """How far it is across a box round them."""
+    return math.dist(*([way(values) for values in zip(*points, strict=True)] for way in (min, max)))
 
 
 def _doubled(rgb):
