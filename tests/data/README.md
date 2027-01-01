@@ -50,6 +50,7 @@ was used to check how it treats files like them.
 Each folder has its own README, with what is in every file:
 
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
+  `written` has two that oldcad made and the program saved.
 - `felixcad-31b`: drawings (`.FLX` 3.0 and 2.1) with DXF and DWG exports from FelixCAD 3.1b
 - `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
   hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
@@ -163,6 +164,7 @@ Each folder has its own README, with what is in every file:
 - `st-cad-kidron`: 9 small drawings from ST CAD 1.2 by Yaron Kidron for the Atari ST, a different
   program from ST-CAD. Plain text, one value per line. The program draws circles in the wrong size
   after loading, so there's a picture of each drawing as drawn and as reopened.
+  `fine` has 44 more with one thing each, and `written` has files from oldcad that the program opened.
 - `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed
@@ -261,7 +263,8 @@ Each folder has its own README, with what is in every file:
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
-  shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
+  shapes, from Rad CAD 1.01 for DOS. With a screen picture of each. Four in `written` were made by oldcad and opened
+  in the program.
 - `versacad`: 2D drawings, 3D scenes and objects, a symbol library, exports (DXF, IGES, TWGES, plots) and a bill of
   materials from VersaCAD Design 5.3, with pictures
 - `power-cadd`: drawings (`.DWG`, not AutoCAD's), a part, a symbol set and HP-GL and DMPL plots from Professional Power

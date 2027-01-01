@@ -1,0 +1,23 @@
+NEW
+NEWDSTYLE over
+0;.3;.15;.1;.2;Arial;.3;;;2;1;0
+SETDSTYLE over
+DIMP 1,1 4,3 2,3.5
+NEWDSTYLE under
+0;.3;.15;.1;.2;Arial;.3;;;2;2;0
+SETDSTYLE under
+DIMP 6,1 9,3 7,3.5
+NEWDSTYLE along
+0;.3;.15;.1;.2;Arial;.3;;;2;16;0
+SETDSTYLE along
+DIMP 11,1 14,3 12,3.5
+NEWDSTYLE alongover
+2;.3;.15;.1;.2;Arial;.3;;;2;17;0
+SETDSTYLE alongover
+DIMP 16,1 19,3 17,3.5
+NEWDSTYLE fix
+1;.3;.15;.1;.2;Arial;.3;ca ; mm;4;0;0
+SETDSTYLE fix
+DIMP 21,1 24,3 22,3.5
+ZEXT
+SAVEASM C:\W\DSTY.ECW

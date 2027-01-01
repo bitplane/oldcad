@@ -406,7 +406,10 @@ class _Lens:
         dots = [count * self.dot / self.pixels(found) for count in pen.dots]
         if across and pen.filled:
             lines = geometry.split_dashes(lines, dots, MOST_DASHES) if dots else lines
-            edges = (geometry.widen(line, across) for line in lines)
+            edges = [geometry.widen(line, across) for line in lines]
+            if pen.round:
+                ends = {tuple(end[:2]) for line in lines if line for end in (line[0], line[-1])}
+                edges += [geometry.disc(end, across / 2, self.flat(found)) for end in sorted(ends)]
             return [("area", [edge], pen.colour, 1) for edge in edges if edge]
         if across:
             lines = [edge for line in lines if (edge := geometry.widen(line, across))]
@@ -667,14 +670,17 @@ def _font_for(text, font):
 
 def _places(line, wide_kinds):
     """How many places each letter takes up, in a font where they're all as wide or twice as wide as a figure."""
-    return [2 if east_asian_width(letter) in wide_kinds else 1 for letter in line]
+    return [2 if not wide_kinds or east_asian_width(letter) in wide_kinds else 1 for letter in line]
 
 
 def _places_in(text, lines):
-    """The most places in any line of a text, and the kinds of letters that take up two."""
+    """The most places in any line of a text, and the kinds of letters that take up two, or "" if all of them do."""
     most, most_wide = (max(sum(_places(line, kinds)) for line in lines) for kinds in ("WF", "WFA"))
     # A sign such as ° is only wide in some fonts, and the length of the text can tell.
     known = (text.length / text.width + text.letter_spacing) / (1 + text.letter_spacing) if text.length else 0
+    whole = 2 * max(map(len, lines))
+    if most_wide < whole and whole - 0.99 < known < whole + 0.01:  # as it can end with a gap or without it
+        return whole, ""
     return (most_wide, "WFA") if most < most_wide and known > (most + most_wide) / 2 else (most, "WF")
 
 

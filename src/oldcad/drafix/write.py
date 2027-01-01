@@ -15,7 +15,7 @@ from oldcad.drafix import tables
 from oldcad.drafix.convert import CLOSED, FILLED, GROUP, convert
 from oldcad.drafix.document import Document, Item, Symbol
 from oldcad.shapes import BY_LAYER, Arc, Area, Fill, Line, Reference, Text
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import Limits, at_real_size, simplify, with_a_view
 
 LETTERS = 60  # in a line of a note. The program crashes at about twice that
 NOTE = 250  # letters in the whole of one, as it also crashes at about 300
@@ -70,6 +70,7 @@ def write(original):
     before = convert(source, tolerant=True) if source else None
     if before and before == original:
         return source.to_bytes(), []
+    original = original if source else with_a_view(original)
     limits = LIMITS
     if source and not source.header:
         limits = replace(limits, shapes=tuple(kind for kind in limits.shapes if kind is not Reference))

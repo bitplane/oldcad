@@ -1,0 +1,12 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template 0 5 15 0 5 15
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\min-4x4.xyz
+Edit Contour Lines 5 0 3
+View with Hidden Coloured Grid
+File Save Grid QuikGrid file D:\out\min-4x4.qg
+File Save Grid GRD file D:\out\min-4x4.grd
+File Export DXF file D:\out\min-4x4.dxf
+File Export DXF 3D Face file D:\out\min-4x4.3df
+File Export VRML file D:\out\min-4x4.wrl
