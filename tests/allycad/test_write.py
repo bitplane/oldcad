@@ -15,6 +15,7 @@ from oldcad.formats.allycad.write import SOLID, _line_type, pattern_of
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Outline, Pen, Text
 from oldcad.shared import curves, raster
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -260,3 +261,49 @@ def test_drawings_from_another_program(name):
         raster.render(after, size, (scale / times, scale / times), times / scale, other),
     ]
     assert wrong_pixels(*(picture.convert("L") for picture in pictures), reach=2) < 25
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """An angle of the program's own always has the end of its arc twice."""
+    after = allycad.read(allycad.write(sheet(drawn=drawn))[0])
+    assert [size for size, _ in found(after)] == ["100", "80", "100", "85.29", "R50", "Ø100", "60.26°", "100", "100"]
+    (angle,) = [part for item in after.source.tree()[1] for part in item.parts if part.kind == raw.ANGLE]
+    assert angle.all("2d", 44) == angle.all("2d", 98)
+
+
+def test_dimensions_are_the_ones_that_it_writes():
+    """One of its own, made again from the general drawing."""
+    for name in ("dim-horizontal", "dim-vertical", "dim-slope", "dim-radius", "dim-radius-arc"):
+        drawing = oldcad.read(FINE / f"{name}.drg")
+        again = allycad.read(allycad.write(replace(drawing, source=None))[0])
+        theirs, mine = (
+            next(part for item in one.source.tree()[1] for part in item.parts if part.kind in (7, 8, 9))
+            for one in (drawing, again)
+        )
+        assert mine.kind == theirs.kind
+        assert mine.all("6d", 12) == pytest.approx(theirs.all("6d", 12), abs=100), name
+        assert mine.all("2H", 92) == theirs.all("2H", 92)
+        assert len(mine.data) == len(theirs.data)
+
+
+def test_new_dimensions_in_an_old_file():
+    """They get the sizes that are there, unless that would look quite different."""
+    drawing = oldcad.read(FINE / "dim-horizontal.drg")
+    settings = drawing.source.one(raw.DIMENSION_STYLE).data
+    for number, size in enumerate((2.4, 9)):
+        item = sheet("level", size=size).objects[1]
+        drawing.objects.append(replace(item, id=900 + number, layer=next(iter(drawing.layers))))
+    data, notes = allycad.write(drawing)
+    after = allycad.read(data)
+    assert after.source.one(raw.DIMENSION_STYLE).data == settings
+    assert [size for size, _ in found(after)] == ["50", "100"]
+    assert [note.text for note in notes] == ["A dimension became lines and text"]
+
+
+def test_an_area_whose_edge_is_a_line():
+    square = Line([(0, 0), (4, 0), (4, 4), (0, 4)], PEN, True)
+    drawing = oldcad.read(FINE / "line.drg")
+    drawing.objects[0].shapes = [Area([square, [(1, 1), (2, 1), (2, 2)]], Fill(BLUE))]
+    after = allycad.read(allycad.write(drawing)[0])
+    assert len(after.objects[0].source.parts) == 7

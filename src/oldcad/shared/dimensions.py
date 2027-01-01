@@ -396,6 +396,68 @@ def _millimetre(original):
     return extent.millimetre(original)
 
 
+@dataclass
+class Look:
+    """What's drawn for a dimension, to make a program's own look like it."""
+
+    measure: Measure
+    text: str  # what it says, with no "<>" in it
+    height: float  # of its letters, and where the middle of them is, and how they're turned
+    middle: tuple
+    angle: float
+    font: str
+    colour: object
+    heads: list  # what `head_at` finds at each end. A radius only has the second
+    extensions: list  # what `extension` finds for each end, which only something straight has
+
+    @property
+    def straight(self):
+        return self.measure.type in (ROTATED, ALIGNED)
+
+    @property
+    def head(self):
+        """The size of its arrows, or 0 if it has anything else."""
+        heads = self.heads[1:] if self.measure.type == RADIUS else self.heads
+        return max(size for _, size in heads) if all(kind in ("arrow", "open") for kind, _ in heads) else 0
+
+    @property
+    def gap(self):
+        return max((found[0] for found in self.extensions if found), default=0)
+
+    @property
+    def past(self):
+        return max((found[1] for found in self.extensions if found), default=0)
+
+    @property
+    def whole(self):
+        """Whether there's a line from each thing that's measured."""
+        return None not in self.extensions
+
+
+def look_of(item, usual):
+    """How a dimension was drawn, or None if it doesn't measure anything or its line or text isn't there. `usual` is how
+    tall the letters are if nothing was drawn."""
+    shape = item.shapes[0]
+    measure = measure_of(shape)
+    if not measure or measure.type == ORDINATE:
+        return None
+    drawn = picture(measure, shape.text, usual, shape.pen) if item.drawn is None else item.drawn
+    texts = [part for part in drawn if isinstance(part, Text) and not part.along and part.text.strip()]
+    if not texts or texts[0].height <= 0:
+        return None
+    text, tips = texts[0], measure.tips
+    near = text.height / 5
+    if not reaches(drawn, tips[measure.type == RADIUS :], near):
+        return None
+    heads = [head_at(drawn, tip, measure, near) for tip in tips]
+    ends = []
+    if measure.type in (ROTATED, ALIGNED):
+        ends = [extension(drawn, measure.points[code][:2], tip, near) for code, tip in zip((13, 14), tips, strict=True)]
+    said = (shape.text or wording(drawn)).replace("<>", written(measure))
+    place = middle_of(text)
+    return Look(measure, said, text.height, place, text.angle, text.font, text.pen.colour, heads, ends)
+
+
 def along_itself(item):
     """An object with a level, upright or turned dimension, for a program whose own only go along what they measure.
 
