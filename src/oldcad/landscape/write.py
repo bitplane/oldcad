@@ -14,7 +14,7 @@ from oldcad.drawing import UNITS
 from oldcad.errors import FormatError
 from oldcad.landscape import document as raw
 from oldcad.landscape import tables
-from oldcad.landscape.convert import BASELINE, GRID, PLOT, PROGRAM, convert, plot_of
+from oldcad.landscape.convert import BASELINE, DOT, GRID, PLOT, PROGRAM, convert, plot_of
 from oldcad.landscape.document import Block, Document, plain, point_text, points_text
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Place, Text
 from oldcad.simplify import Limits, at_real_size, simplify
@@ -24,8 +24,8 @@ MOST_WORDS = 200
 WALL = "wall "  # and its number, for something that was a wall before it was simplified
 MARGIN = 0.05  # of the drawing's size, that's left free round it
 SMALLEST = 1  # feet, across a plot of ours
-THIN = 400  # times longer than a line of no width that the plot is
-NOTE = 13 / 430  # how high the letters of a note are on the screen, when the whole plot is 1
+THIN = 400  # times longer than a line of no width that a small plot is
+NOTE = 13 * DOT  # feet, that a note is high at the zoom that every plot is opened at
 CLOSE = 1e-6
 PLACES = "POSITION", "START", "STOP"
 SHAPES = "BOUNDSPOLYGON", "POLYGON", "POLYLINE"
@@ -277,7 +277,7 @@ class _Writer:
         else:
             self.new.note("Lines are edging, which has one colour")
             name, height, type_number = "Edging", 0.25, 2
-        wide = line.pen.width or self.size / THIN * max(1, line.pen.weight)
+        wide = line.pen.width or min(DOT, self.size / THIN) * max(1, line.pen.weight)
         middles = _with_middles(points, False)
         own = [
             ("POLYLINE", points_text(middles)),
@@ -317,7 +317,7 @@ class _Writer:
         if not words or not text.height:
             return []
         self.new.note("Texts are notes, which are black and bold and have one size on the screen")
-        tall = NOTE * self.size
+        tall = NOTE
         x, y = self.at(text.position)
         top = y + BASELINE * tall
         box = [(x, top - tall), (x + width(words, True) * tall, top)]

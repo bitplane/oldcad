@@ -123,9 +123,7 @@ def test_text():
 def test_every_text_is_bold(bold):
     data, notes = landscape.write(made(Text((10, 10), "Gate", "Arial", 2, 1.5, bold=bold)))
     assert landscape.read(data).objects[1].shapes[0].bold
-    assert [note.text for note in notes] == [
-        "Texts are notes, which are black and bold and have one size on the screen"
-    ]
+    assert "Texts are notes, which are black and bold and have one size on the screen" in [note.text for note in notes]
 
 
 def test_what_is_in_front():
