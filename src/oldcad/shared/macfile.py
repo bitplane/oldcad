@@ -74,9 +74,7 @@ def accepts(content, kinds, starts):
     """
     if content.startswith(starts):
         return True
-    if len(content) < START:
-        return False  # as that's all of it
-    if len(content) == START:
+    if len(content) <= START:
         name = content[2 : 2 + content[1]] if len(content) > 2 and content[0] == 0 and 0 < content[1] < 64 else b""
         return bool(name) and min(name) >= 32
     return is_wrapped(content, kinds) and content[HEADER + _more(content) :].startswith(starts)

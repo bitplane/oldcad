@@ -67,6 +67,7 @@ MIRRORED, EVEN_LETTERS = 4, 1  # in the flags of a text
 PLAIN = 64  # in the flags of every copy of a symbol
 # In the flags of a dimension
 ALONG, LEVEL, NO_ZEROS = 0x20, 0x40, 0x8000
+TYPED = 1  # in the flags of what it measures, to show a text in place of that
 SIGNS = {raw.DIAMETRIC: "Ø", raw.RADIAL: "R"}
 
 
@@ -660,8 +661,6 @@ class _Blocks:
         look, (place, top) = shape.style, shape.points[-2:]
         height = math.dist(place, top)
         text = shape.text
-        if text and _usual(text, kind, dimensions.measure_of(shape), look.places, look.zeros):
-            text = ""
         upright = way if look.was else 0 if look.level else geometry.upright(way)
         was = look.was
         flags = (was.flags if was else LEVEL if look.level else ALONG) & ~NO_ZEROS | NO_ZEROS * (not look.zeros)
@@ -682,7 +681,7 @@ class _Blocks:
         numbers = [value for point in points for value in point[:2]] + [0] * (10 - 2 * len(points))
         if kind in SIGNS:
             numbers[4:10] = *centre, 0, 0, radius, 0
-        details = struct.pack(">BB11dBB", kind, 0, *numbers, radius, 0, len(points))
+        details = struct.pack(">BB11dBB", kind, TYPED if text else 0, *numbers, radius, 0, len(points))
         letters = raw.TextStyle(look.font, height, height * look.ratio, upright, tables.GAP, look.slant, -1, 0, ROW)
         blocks = [(17, 0, style.to_bytes()), (19, 0, details), (11, 0, letters.to_bytes())]
         yield raw.DIMENSION, [*blocks, _said(text)] if text else blocks
@@ -747,17 +746,11 @@ class _Look:
 def _with_dimensions(original, same):
     """The drawing with the dimensions that X-CAD can have said the way that it says them."""
 
-    def inside(item):
-        if item.id in same:
-            return item
-        children = [inside(child) for child in item.children]
-        alone = len(item.shapes) == 1 and isinstance(item.shapes[0], Dimension) and item.drawn != []
-        if alone and (found := _as_ours(original, item, item.shapes[0])):
-            return replace(item, shapes=[found], drawn=None, children=children)
-        return replace(item, children=children) if children else item
+    def make(item):
+        found = _as_ours(original, item, item.shapes[0])
+        return found and replace(item, shapes=[found], drawn=None)
 
-    objects, symbols = ([inside(item) for item in some] for some in (original.objects, original.symbols))
-    return replace(original, objects=objects, symbols=symbols)
+    return dimensions.remade(original, same, make)
 
 
 def _as_ours(original, item, shape):
@@ -797,7 +790,10 @@ def _as_ours(original, item, shape):
         return None
     kind = "diameter" if measure.type == dimensions.DIAMETER else shape.kind if "centre" not in roles else "radius"
     points, roles = [*points, place, (place[0], place[1] + height)], (*roles, "", "")
-    return Dimension(kind, points, 0, shape.text or look.said, shape.pen or Pen(), look, None, roles, layer=shape.layer)
+    found = Dimension(kind, points, 0, "", shape.pen or Pen(), look, None, roles, layer=shape.layer)
+    ours, text = _kind_of(found), shape.text or look.said
+    # X-CAD always writes the measurement, whatever else the file says.
+    return found if ours and (not text or _usual(text, ours[0], measure, look.places, look.zeros)) else None
 
 
 def _numbers_in(drawn):

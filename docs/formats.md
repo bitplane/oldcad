@@ -167,7 +167,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots.
 - **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, and changes to a `.symbol`.
 - **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it with everything as lines.
-- **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs. Symbols are in files of their own, which it looks for beside the drawing and in a `symbols` folder there. Writes `.xdr`, and changes to a `.sym`. Each layer has one of 8 colours, patterns become lines across the area, and symbols from other programs become loose shapes.
+- **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs. Symbols are in files of their own, which it looks for beside the drawing and in a `symbols` folder there. Writes `.xdr`, and changes to a `.sym`. Each layer has one of 8 colours, patterns become lines across the area, dimensions that say anything but their size become lines and text, and symbols from other programs become loose shapes.
 
 ## Macintosh
 

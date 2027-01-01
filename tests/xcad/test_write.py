@@ -190,7 +190,7 @@ def test_angles_are_never_below_zero():
 
 def test_dimensions():
     line = Dimension("linear", [(0, 0), (30, 40), (-10, 20)], roles=("first", "second", "line"))
-    level = Dimension("horizontal", [(0, 0), (30, 40), (15, 60)], text="30 or so")
+    level = Dimension("horizontal", [(0, 0), (30, 40), (15, 60)], text="30")
     radius = Dimension("radius", [(50, 50), (60, 50)])
     diameter = Dimension("diameter", [(40, 50), (60, 50)])
     angle = Dimension("angle", [(0, 0), (10, 0), (0, 10), (7, 7)])
@@ -202,7 +202,11 @@ def test_dimensions():
     assert found[2].points == [(60, 50)]
     values = [oldcad.shared.dimensions.measure_of(shape).value for shape in again(made(line, level, radius, diameter))]
     assert values == [near(50), near(30), near(10), near(20)]
-    assert [entity.one(12) for entity in drawn(document)][:2] == [None, "30 or so"]
+    assert not any(entity.one(12) for entity in drawn(document))
+    # X-CAD only writes what it measures.
+    document, notes = written(made(replace(level, text="30 or so")))
+    assert notes == ["A dimension became lines and text"]
+    assert "30 or so" in [entity.one(12) for entity in drawn(document)]
 
 
 def test_letters():
