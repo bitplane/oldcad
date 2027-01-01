@@ -373,7 +373,17 @@ class _Builder:
             return self.line(corners_of(edge), pen, fill, True, kind=raw.SMOOTHED)
         if isinstance(edge, Outline):
             if (arc := slice_of(edge)) is not None:
-                return self.arc(replace(arc, pen=None), fill)
+                found = self.arc(replace(arc, pen=None), fill) if fill else []
+                if pen:
+                    # The program never draws the straight sides of one, so they're lines of their own.
+                    ends = [
+                        arc.radius * math.cos(angle) + 1j * arc.radius * math.sin(angle)
+                        for angle in (arc.start, arc.end)
+                    ]
+                    x, y = arc.centre[:2]
+                    sides = [(x + ends[0].real, y + ends[0].imag), (x, y), (x + ends[1].real, y + ends[1].imag)]
+                    found += [*self.arc(replace(arc, pen=pen), None), *self.line(sides, pen, None, False)]
+                return found
             *box, across, up = parts.box_of(edge)
             corner = struct.pack(">2h", *_whole((2 * up * self.steps, 2 * across * self.steps)))
             return [self.boxed(raw.ROUNDED, box, pen, fill, 0, corner)]

@@ -91,7 +91,10 @@ def write(original):
             return _written(original, same, before)
         except _TooFar:
             pass  # so everything gets another scale
-    return _written(original, set(), None)
+    try:
+        return _written(original, set(), None)
+    except _TooFar:
+        return _written(original, set(), None, True)
 
 
 def _unchanged(before, original):
@@ -105,12 +108,13 @@ def _unchanged(before, original):
     return same
 
 
-def _written(original, same, before):
+def _written(original, same, before, hidden=False):
+    """What's hidden only has room made for it if it's far from the rest."""
     plain, coloured = in_black_and_white(_with_widths(at_real_size(original), same), same)
     new = simplify(plain, LIMITS, same=same)
     if coloured:
         new.note("colour-changed: Its colours are black and white, as PC-Draft-CAD's prints are")
-    document = _Writer(new, same, before).run()
+    document = _Writer(new, same, before, hidden).run()
     return document.to_bytes(), new.notes
 
 
@@ -154,12 +158,12 @@ def _whole(value):
 
 
 class _Writer:
-    def __init__(self, new, same, before):
+    def __init__(self, new, same, before, hidden=False):
         self.new, self.same = new, same
         self.source = before and before.source
         self.objects = {}  # by number
         self.symbols = {}  # the number of each, and what its places are measured with
-        self.box = _box_of(new)
+        self.box = _box_of(new, hidden)
         self.header = self.source.header if self.source else self.new_header()
         self.grid = _Grid(self.header.scale) if self.source else _Grid(self.header.scale, self.middle, (MIDDLE, MIDDLE))
 
@@ -429,10 +433,10 @@ def _around(points):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def _box_of(new):
-    """The left, bottom, right and top of all that's seen, in inches."""
+def _box_of(new, hidden):
+    """The left, bottom, right and top of all that's seen, or of all there is, in inches."""
     points = []
-    for found in new.walk():
+    for found in new.walk(hidden):
         if not isinstance(found.shape, Reference):
             some = _points(found.shape)
             points += [found.place.point(point)[:2] for point in some] if found.place else some

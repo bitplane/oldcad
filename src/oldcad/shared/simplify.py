@@ -316,7 +316,7 @@ class _Simplifier:
                 layer,
                 number=new,
                 name=name,
-                colour=self.colour(layer.colour),
+                colour=self.layer_colour(layer.colour),
                 visible=layer.visible or not limits.hides_layers,
             )
         if not self.new.layers:
@@ -388,6 +388,10 @@ class _Simplifier:
             return self.clearest()
         return near
 
+    def layer_colour(self, colour):
+        """The nearest colour for a layer, which has to show if there are only lines to put on it."""
+        return self.colour(colour) if kinds.Area in self.limits.shapes else self.line_colour(colour)
+
     def clearest(self):
         """The colour that shows up best on the paper."""
         palette = self.limits.palette or ((0, 0, 0), (255, 255, 255))
@@ -400,7 +404,7 @@ class _Simplifier:
         plain = self.numbers.get((layer, None), next(iter(self.new.layers)))
         if colour is None or colour.by or self.limits.own_colours:
             return plain
-        near = self.colour(colour)
+        near = self.layer_colour(colour)
         if self.new.layers[plain].colour.rgb == near.rgb:
             return plain
         if (layer, near.number) not in self.numbers:
@@ -765,7 +769,7 @@ class _Simplifier:
                         kinds.Area([edge[:-1]], kinds.Fill(pen.colour), thin, layer=shape.layer), size, real
                     )
                 else:
-                    yield kinds.Line(edge[:-1], thin, True, layer=shape.layer)
+                    yield kinds.Line(edge[:-1], self.pen(thin, real * size), True, layer=shape.layer)
             return
         if pen:
             shape = replace(shape, pen=self.pen(pen, real * size))
@@ -911,6 +915,8 @@ class _Simplifier:
 
     def edge(self, edge):
         """The edge of an area, as its corners if the format doesn't have what it's made of."""
+        if isinstance(edge, kinds.Line):
+            return list(edge.points)
         if isinstance(edge, list) or self.limits.keeps and self.limits.keeps(edge):
             return edge
         simple = type(edge) in self.limits.shapes and not isinstance(edge, kinds.Bezier)

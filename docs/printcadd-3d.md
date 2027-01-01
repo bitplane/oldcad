@@ -87,9 +87,18 @@ step for x, y and z. There are 43 kinds of units. The file is always in inches.
 | Turn an outline into a round shape | `Surf`, `Revolve`, then two points of the axis |
 | Copies round an axis | `Surf`, `radArray` |
 | Letters | `Text`, `Fontselect`, then `Textscale`, then a way to place them. A new drawing has a tiny scale |
-| Dimensions | `Dims`. Set the letter scale and `arrowScale` first |
+| Dimensions | `Dims`. Set the letter scale and `arrowScale` first. `Horizontal` asks for the place of the line and then the two points. `Aligned` asks for the two points and then the place |
 | Colours, dashes, patterns | `cOlr`. They count for what you draw next, also in the next drawing |
 | Layers | `lAyr`, `Create` and `Select`. `Lock` turns one off |
+
+With `Aligned`, the place can become the new end of the line by the second point, so its side lines
+slant if the place isn't square to the points.
+
+**Arcs.** `sTart` and `End` are degrees, and the arc always runs counter-clockwise from Start. It
+covers the difference between the two numbers, whichever is larger: Start 300, End 60 gives 240
+degrees, from 300 to 180. To cross 0, type an End above 360, such as 420. An End typed as 0 is taken
+as 360. The settings stay for the next curve, so look at them before a full circle. An arc isn't
+ended as a surface. Use `Mdfy`, `surf Last` if you want that.
 
 **The centre of a face matters.** Filling starts there and spreads to the lines. Put it inside the
 shape. Escape puts it on the first corner, and the fill goes wrong.
@@ -106,6 +115,9 @@ between them. `Thickness` works on it too, and makes a proper hole.
 | Stretch | `Mdfy`, `Stretch`, a box round the points, and two places |
 | Take back the last line, row or surface | `Mdfy`, `Deletelast` |
 | Get rid of deleted things in the file | `File`, `Purge` |
+
+`cHangecolr` asks nothing: it gives the group the line colour that's chosen now. `Scale` has one
+factor for all directions.
 
 There's no undo but `Deletelast`. A turn of 90 goes counter-clockwise, seen from the second point of
 the axis.
@@ -162,6 +174,10 @@ That brought back the names and the hidden layer.
 
 A part comes in as lines, not faces. Repeat its first point at the end, or the last line is missing.
 
+After `Surf part`, choose how to place it. `Box` takes three points, and giving the two lower corners
+the other way round mirrors the part. `bEtween` takes two points, and first offers `X scale` and
+`Y scale`, then `Cont`: the part is stretched to the distance, at that angle.
+
 **Printing.** `Output`, `Print`, `printFile` writes a `.PFL` for a dot matrix or laser printer, with
 hidden lines removed if you ask. Take `Continuous`. After `Touchup` it finished the file and then
 answered no more keys. Output on a real printer: *(not tried)*.
@@ -184,7 +200,8 @@ lines are plotted, also the hidden ones.
 - Letters and dimensions are only lines afterwards. A dimension doesn't change with the shape.
 - User patterns are in `PRCAD.DEF`, not in the drawing. Another copy of the program shows its own.
 - `Edit`, `Touchup` lets you improve a picture for printing. It warns that nothing is saved.
-- In feet and inches, 40 means 40 inches.
+- In feet and inches, 40 means 40 inches. In metres, a bare number is centimetres: 6 is saved as
+  6 cm.
 
 ## What it's good at
 

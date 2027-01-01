@@ -1,0 +1,46 @@
+ 0 
+SECTION
+ 2 
+ENTITIES
+ 0 
+POINT
+ 8 
+CONTROL-PT
+ 10 
+   2000.00000000
+ 20 
+   1000.00000000
+ 62 
+5
+ 0 
+TEXT
+ 8 
+CONTROL-PTNO
+ 40 
+ 2 
+ 10 
+   2000.00000
+ 20 
+   1002.00000
+ 1 
+ 1 
+ 62 
+5
+ 0 
+TEXT
+ 8 
+CONTROL-DESC
+ 40 
+ 2 
+ 10 
+   2002.00
+ 20 
+    996.00
+ 1 
+ZERO
+ 62 
+5
+ 0 
+ENDSEC
+ 0 
+EOF

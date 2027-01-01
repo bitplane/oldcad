@@ -384,6 +384,7 @@ def _new(original, notes):
     if len(numbered) > MOST_FLOORS:
         raise FormatError(f"{PROGRAM} can't have that many storeys")
     main = min(numbered, key=lambda floor: abs(floor.level))
+    shown = [floor for floor in numbered if any(_is_seen(original, item) for item in floor.items)]
     if loose and not numbered[0].items and len(numbered) == 1:
         numbered[0].items = loose
     else:
@@ -413,7 +414,8 @@ def _new(original, notes):
     head = struct.pack(f"<4I{len(names)}I", 16, 0, len(names), 16 + first, *starts)
     project.sections[raw.BUILDINGS << 16] = head + b"".join(names)
     view = bytearray(project.sections[raw.VIEW << 16])
-    struct.pack_into("<I", view, 36, main.number)
+    opened = main if main in shown or not shown else min(shown, key=lambda floor: abs(floor.level))
+    struct.pack_into("<I", view, 36, opened.number)
     project.sections[raw.VIEW << 16] = bytes(view)
     return project, numbered
 
@@ -467,6 +469,11 @@ def _moved(items, move=(0, 0, 0)):
         here = tuple(a + b for a, b in zip(move, item.place.origin, strict=True)) if item.place else move
         yield item, here
         yield from _moved(item.children, here)
+
+
+def _is_seen(original, item):
+    layer = original.layers.get(item.layer)
+    return item.visible and (layer is None or layer.visible)
 
 
 def _floors(original):

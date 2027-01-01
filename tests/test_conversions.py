@@ -105,3 +105,12 @@ def test_it_looks_the_same(format, colours):
     kept, new = share(before, after), share(after, before)
     least = 0.6 if format.name in GREY else 0.8
     assert kept > 0.75 and new > least, f"{kept:.2f} of it is there, and {new:.2f} of that was in it"
+
+
+@pytest.mark.parametrize("name", ["floorplanplus", "magnificad"])
+def test_the_edge_of_an_area_can_be_a_line(name):
+    edge = Line([(0, 0), (60, 0), (60, 40), (0, 40)], closed=True)
+    drawing = Drawing("", [Object(1, "", 1, shapes=[Area([edge], Fill(Colour(1, (255, 0, 0))))])], "mm")
+    drawing.layers[1] = Layer(1, Colour(1, (255, 0, 0)))
+    found = oldcad.read(oldcad.dumps(drawing, name))
+    assert any(isinstance(shape, Area) for item in found.walk() for shape in [item.shape])

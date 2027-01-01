@@ -260,3 +260,20 @@ def test_a_dimension_in_feet_and_inches():
     drawing.objects[1].shapes[0].text = "100'-0\""
     data, _ = oldcad.FORMATS["draftchoice"].write(drawing)
     assert found(oldcad.FORMATS["draftchoice"].read(data))[0][1] == "100'-0\""
+
+
+def test_every_pattern_is_drawn_as_on_the_screen():
+    found = []
+    for name in "fills-1", "fills-2", "fills-3":
+        drawing = oldcad.read(DATA / f"fine/{name}.dch")
+        found += [shape.fill for item in drawing.objects[1:] for shape in item.picture]
+    assert len(found) == 36
+    assert all(len(fill.dots) == 8 and not fill.pattern for fill in found)
+    assert len({fill.dots for fill in found}) == 36
+
+
+def test_a_line_without_a_width_is_not_seen():
+    """The program only shows a mark where it starts. A box without one gets a very wide line instead."""
+    drawing = oldcad.read(DATA / "fine/line-width-none.dch")
+    assert not drawing.objects[1].picture
+    assert oldcad.read(DATA / "none.dch").objects[1].picture[0].pen.weight > 5

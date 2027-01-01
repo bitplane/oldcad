@@ -14,6 +14,7 @@ from oldcad.formats.keycad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "keycad"
@@ -185,3 +186,11 @@ def test_what_the_program_saved_again(name, origin):
     theirs = oldcad.read(WRITTEN / f"{name}.KCF")
     assert not theirs.notes
     assert seen(theirs) == seen(ours)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """It has none for circles, and always works out what to write."""
+    data, notes = keycad.write(sheet(drawn=drawn))
+    assert [text for _, text in found(keycad.read(data))] == ["100 MM", "80 MM", "100 MM", "85.2925 MM", "60.2551"]
+    assert "A dimension became lines and text" in [note.text for note in notes]

@@ -1,0 +1,5 @@
+LOCAL DRAWING MODULE text_tall();
+BEGINMODULE
+  text(#1,vec(10,10),0,"Gate 12":TSIZE=12);
+  lin_free(#2,vec(10,5),vec(110,5));
+ENDMODULE
