@@ -1,0 +1,13 @@
+LOCAL DRAWING MODULE text_high();
+INT i;
+INT j;
+STRING s*20;
+BEGINMODULE
+  for i:=0 to 5 do
+    s:="";
+    for j:=0 to 15 do
+      s:=s+chr(160+16*i+j);
+    endfor;
+    text(#1,vec(10,60-10*i),0,s);
+  endfor;
+ENDMODULE

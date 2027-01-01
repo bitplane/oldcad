@@ -911,6 +911,8 @@ class _Simplifier:
 
     def edge(self, edge):
         """The edge of an area, as its corners if the format doesn't have what it's made of."""
+        if isinstance(edge, kinds.Line):
+            return list(edge.points)
         if isinstance(edge, list) or self.limits.keeps and self.limits.keeps(edge):
             return edge
         simple = type(edge) in self.limits.shapes and not isinstance(edge, kinds.Bezier)

@@ -97,6 +97,9 @@ front or left view first.
 
 We couldn't round a corner with `-FILT`, neither on a line with corners nor between two lines.
 
+If a click says "Element not found" in `-DEST`, `-ERA`, `-HTCH` or `-HOLE`, type the object's name
+instead (`$PLYN_2`, `$SHAP_1`). A box that has found an object shows its name.
+
 ## Solids
 
 | To do | Code |
@@ -105,7 +108,7 @@ We couldn't round a corner with `-FILT`, neither on a line with corners nor betw
 | Round bar | `-CCYL`, two ends of the axis, then the radius |
 | Cone | `-CONE`, two ends, two radii |
 | Pull a shape | `-CYL`, the shape, then two points for how far and which way. It can lean |
-| Turn a line or shape round an axis | `-REVO`. For an open line, the axis can be left out: it's found from the ends |
+| Turn a line or shape round an axis | `-REVO`. For an open line, the axis can be left out: it's found from the ends. A half circle turned this way makes a ball; a whole circle turned round an axis beside it makes a ring |
 | Along a path | `-PIPE`, the outline, then the path |
 | A shape with a profile line run round its edge | `-EVVO`, the line, then the shape |
 | Between two open lines | `-RULE` |
@@ -119,7 +122,9 @@ two cuts with the same tool, draw the tool twice.
 **Faces that lie in the same plane give trouble**, by the maker's own word: "Result is not correct".
 Let a tool stick out past the solid.
 
-Round solids are made of flat strips, 32 to a full turn, so volumes come out a little small.
+Round solids are made of flat strips, 32 to a full turn, so volumes come out a little small. Setting
+Seg/Circ (under `-DSPM`) to 8 changes how circles are drawn, but a round bar or a pulled circle made
+after that still has 32 strips.
 
 ## How it was made
 
@@ -162,7 +167,8 @@ solid. `-AREA` and `-GRAV` (centre of gravity) aren't written yet.
 ## Colours and lines
 
 At the bottom of the screen: click a colour, then the object. The two buttons above them, `0.1` and
-`FIL`, are the width and the kind of line. They change with each click.
+`FIL`, are the width and the kind of line. They change with each click: eight widths, 0.1 to 0.8,
+then 0.1 again; lines solid, dashed, or dash and dot.
 
 ## Libraries
 
@@ -185,8 +191,25 @@ There are no dimensions. You have these:
 
 - `-DSGN` makes a flat line drawing of a solid as one view shows it, without the hidden lines. It
   doesn't follow the solid later.
-- `-TEXT`, in three fonts
-- `-HTCH` fills a shape with lines
+- `-TEXT`, in three fonts. Click the lines Vert Just and Horz Just to set which part of the text
+  sits on the point: CENTER, TOP, BOTTOM and CENTER, RIGHT, LEFT. Length is the space from letter to
+  letter, Height the size. Font 1 has no accented letters and no %: they are kept in the file, but
+  come out as gaps.
+- `-HTCH` fills a shape, or a face with holes, with lines. Set Angle and Step first
+
+## Limits
+
+The program says nothing when you pass them.
+
+- **Save keeps only the first 255 things in a drawing** (the views count). Of 300 lines, 252 were
+  in the file. Copies made with Assembly set to YES are one thing: 595 lines in six sets were all
+  saved.
+- A polyline takes 63 points. With 66 typed, nothing is drawn, and with 70, a line drawn before
+  can be lost too.
+- A text keeps 63 characters.
+- A curve keeps 10 control points. Of 12 typed, the last two are left out.
+- Very large numbers are saved right, but a line from -1,000,000 to 1,000,000 isn't drawn:
+  "WARNING: Bad hidden line removal".
 
 ## Files
 
@@ -215,4 +238,14 @@ VRML takes solids and patches, as triangles, all in grey.
 ## Good at, not good at
 
 Cuts, joins and overlaps of solids take a second. Hidden lines go away by themselves. Exact sizes are
-easy to type. It has no dimensions, no undo and no rounded edges. Printing (`-PLOT`) is *(not tried)*.
+easy to type. It has no dimensions, no undo and no rounded edges.
+
+## Printing
+
+`-PLOT` prints through Windows. The box has View, Color (BLACK & WH or COLOR), Scale (FITTED, or a
+number), Orientat., Frame (YES or NO), and ALL or ONLY. **Fill View first**, by clicking in the view
+to print. With it empty, Return does nothing. Then press Return.
+
+With Scale FITTED and Frame NO, on a PostScript printer, the lines, circles, hatching and letters
+were all there, but everything came out black, thin and solid, even with COLOR chosen. That may be
+the printer driver. Other scales and the frame are *(not tried)*.

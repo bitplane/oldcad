@@ -1,0 +1,4 @@
+LOCAL DRAWING MODULE point_one();
+BEGINMODULE
+  poi_free(#1,vec(40,30));
+ENDMODULE

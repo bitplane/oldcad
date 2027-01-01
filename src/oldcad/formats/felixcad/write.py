@@ -10,12 +10,14 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.felixcad import document as raw
 from oldcad.formats.felixcad import settings, tables
-from oldcad.formats.felixcad.convert import LAYOUT, convert
+from oldcad.formats.felixcad.convert import LAYOUT, MODEL, convert
 from oldcad.formats.felixcad.document import Document, Record
+from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Fill, Line, Marker, Outline, Pen, Reference, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions
+from oldcad.shared import curves, dimensions, windows
 from oldcad.shared.facing import from_direction
+from oldcad.shared.sheets import one
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 SCREEN = 4 / 3  # how many times wider than high the window is, more or less
@@ -25,6 +27,9 @@ MOST_FACES = 50000  # in one area. Only a tangle of lines needs more
 ODD_LETTERS = re.compile(r"[^0-9A-Z$_-]")
 LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 STRAIGHT = dimensions.ROTATED, dimensions.ALIGNED
+# What a window has in its file, such as how long the lens is, apart from what's known.
+WINDOW_START = 0, 0, 0, 0, 0, 0, 16
+WINDOW_END = struct.unpack("<53H", struct.pack("<3d2H36x4d10x", 50, 0, 0, 0, 100, 1, 1, 10, 10))
 FONTS = "TXT", "SIMPLEX", "COMPLEX", "ISO"
 
 
@@ -73,6 +78,7 @@ class _Writer:
 
     def __init__(self, original):
         self.original = original
+        self.papers, self.lost = [], []
         self.next = 1
         self.records = {}  # the handle of each object that's still in one piece
         self.line_types = [raw.LineType("CONTINUOUS", "Solid Line")]
@@ -86,7 +92,8 @@ class _Writer:
     def limits(self):
         return replace(
             LIMITS,
-            unit=self.original.unit and ("in" if self.feet else self.unit),
+            # The layout is in millimetres if it isn't in inches, and both are in the same unit.
+            unit=self.original.unit and ("in" if self.feet else "mm" if self.papers else self.unit),
         )
 
     @property
@@ -98,7 +105,15 @@ class _Writer:
         return self.original.unit in ("in", "ft")
 
     def run(self):
+        if one(self.original) is not self.original:
+            self.original, self.papers, self.lost = windows.apart(self.original, "FelixCAD")
         new = simplify(dimensions.with_symbols(at_real_size(self.original), LETTERS), self.limits())
+        for note in self.lost:
+            new.note(note)
+        for paper in self.papers:
+            unit = new.unit or (paper.sheet.unit if paper.sheet.unit in ("mm", "in") else "mm")
+            made = simplify(dimensions.with_symbols(paper.drawing, LETTERS), replace(LIMITS, unit=unit))
+            paper.join(new, made, unit)
         if new.unit and not self.feet:
             new.note("unit-lost: The file doesn't say what unit its numbers are in")
         used = {"0"}
@@ -110,6 +125,10 @@ class _Writer:
                 continue
             self.layers[number] = len(layers)
             layers.append(self.layer(layer, len(layers), self.name(layer.name or f"LAYER{number}", used, new)))
+        if any(window.frame is None for paper in self.papers for window in paper.windows):
+            # Nobody sees what's on this, but what the windows show is still there.
+            self.hidden = len(layers)
+            layers.append(raw.Layer(self.name("WINDOWS", used, new), -tables.WHITE, self.hidden, status=0x40))
         self.name_symbols(new.symbols, {"0"}, new)
         parts = [self.part(symbol) for symbol in _inner_first(new.symbols)]
         entities = [entity for item in new.objects for entity in self.object(item)]
@@ -119,6 +138,14 @@ class _Writer:
             "LUPREC": 4 if self.feet else 2,
         }
         values |= self.look(new)
+        for paper in self.papers:
+            entities += self.layout(paper)
+            wide, high = paper.size
+            values |= {"PLIMMIN": (0.0, 0.0), "PLIMMAX": paper.size, "TILEMODE": int(not paper.open)}
+            if paper.open:
+                values |= {"VIEWCTR": (wide / 2, high / 2), "VIEWSIZE": max(high, wide / SCREEN) * 1.05}
+                values["VIEWDIR"] = (0.0, 0.0, 1.0)
+        values["HANDSEED"] = self.next
         if self.sizes:
             size = self.sizes.most_common(1)[0][0]
             # For when the program draws one again, as somebody stretches it.
@@ -143,6 +170,46 @@ class _Writer:
             marks={"entities": self.groups(new) + raw.NO_PROGRAMS},
         )
         return made.to_bytes(), new.notes
+
+    def layout(self, paper):
+        """What's on a sheet: the window for the paper itself, the others and then the rest."""
+        wide, high = paper.size
+        itself = windows.Window((wide / 2, high / 2), (wide, high), high, (0, 0, wide, high), None)
+        found = [self.window(itself, 1, 1, 1, {})]
+        size = UNITS.get(self.original.unit, 1) / UNITS[paper.unit] if self.original.unit else 1
+        for number, window in enumerate(paper.windows, 2):
+            layer = self.layers.get(window.layer, 0) if window.frame else self.hidden
+            looks = {"layer": layer} if layer else {}
+            pen = window.frame.shapes[0].pen if window.frame else None
+            if pen and not pen.colour.by:
+                looks["colour"] = self.colour(pen.colour)
+            found.append(self.window(window, number, paper.per, size, looks))
+        for entity in (entity for item in paper.objects for entity in self.object(item)):
+            entity.values["paper"] = 1
+            entity.values["flags"] |= raw.PAPER
+            found.append(entity)
+        return found
+
+    def window(self, window, number, per, size, looks):
+        """`per` is how many of the file's units there are in one of the sheet's, and `size` in one of the drawing's."""
+        turn = window.turn and replace(window.turn, origin=tuple(value * size for value in window.turn.origin))
+        middle, high, _, way, twist = windows.look(tuple(value * size for value in window.box), turn)
+        return self.entity(
+            raw.VIEWPORT,
+            {**looks, "paper": 1},
+            centre=_deep(tuple(value * per for value in window.centre)),
+            width=float(window.size[0] * per),
+            height=float(window.size[1] * per),
+            status=number,
+            number=number,
+            unknown=WINDOW_START,
+            target=(0.0, 0.0, 0.0),
+            direction_of_view=_deep(way),
+            twist=twist,
+            view_height=float(high),
+            view_centre=tuple(map(float, middle[:2])),
+            unknown_2=WINDOW_END,
+        )
 
     def layer(self, layer, index, name):
         colour = self.colour(layer.colour)
@@ -502,7 +569,11 @@ class _Changer(_Writer):
 
     def run(self):
         original, before, source = self.original, self.before, self.source
-        for name, what in (("unit", "unit"), ("views", "views"), ("sheets", "sheet"), ("paper", "colour of the paper")):
+        odd = any(item.view not in (None, MODEL, LAYOUT) for item in original.objects)
+        papers = [(drawing.sheets, drawing.in_front, drawing.views) for drawing in (original, before)]
+        if odd or papers[0] != papers[1]:
+            return _Writer(original).run()  # as the layout has to be made again
+        for name, what in (("unit", "unit"), ("paper", "colour of the paper")):
             if getattr(original, name) != getattr(before, name):
                 raise FormatError(f"The {what} of a FelixCAD file can't be changed yet")
         were = {item.id: item for item in (*before.objects, *before.symbols)}
@@ -519,7 +590,7 @@ class _Changer(_Writer):
             flat = [item if item.id in same else replace(item, view=None) for item in items]
             limits = self.limits()
             plain = dimensions.with_symbols(replace(original, objects=flat), LETTERS, same)
-            new = simplify(replace(plain, views={}, sheets=[]), limits, same=same)
+            new = simplify(replace(plain, views={}, sheets=[], in_front=0), limits, same=same)
             if not paper:
                 layers = self.change_layers(new)
                 self.name_symbols([one for one in new.symbols if one.id not in same], self.used(), new)

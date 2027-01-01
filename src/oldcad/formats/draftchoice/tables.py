@@ -87,15 +87,50 @@ PATTERNS |= dict(
         21,
     )
 )
-# The dots of the patterns that are in our test drawings, from the screen. The rest are only grey.
+# The dots of the patterns that are in our test drawings, traced from the screen. The other two are only grey.
 DOTS = {
+    3: "00ff000000ff0000",
+    4: "2222222222222222",
+    5: "0c0c1221c0c02112",
+    6: "4488112244881122",
+    7: "0804020180402010",
+    8: "0800800102442010",
+    9: "0018181818f9f900",
     10: "7887877878878778",
+    11: "0000010000001000",
+    12: "0001001000040040",
+    13: "4001100440011004",
     14: "8822882288228822",
-    16: "aa55aa55aa55aa55",  # which is a guess, as it was never clear on a screen
+    15: "8855225588552255",
+    16: "aa66aa66aa66aa66",
+    17: "77aaddaa77aaddaa",
+    18: "77dd77dd77dd77dd",
+    19: "bffeeffbbffeeffb",
+    20: "fffffeffffffefff",
+    21: "0087000000780000",
     22: "1010ff020202ff10",
     23: "0040e0f1fbf1e040",
+    24: "00008080e3808000",
+    25: "00f71414141414f7",
+    26: "ff444444ff444444",
+    27: "80808080ff808080",
     28: "11ff444444ff1111",
+    29: "a044440a0a1111a0",
+    30: "00040a11a0400000",
+    31: "0330b7b730037b7b",
+    32: "0814224180412214",
+    33: "0000ff018040ff00",
+    34: "00ffff0000000000",
+    35: "00ffffffff000000",
+    36: "1111aa444444aa11",
+    37: "80808041221c2241",
+    38: "01ff010204ff4080",
+    39: "2448902142840912",
+    41: "7887878787787878",
+    42: "000000e3e3e3e3e3",
+    44: "0488402010880102",
     45: "000c12e100c0211e",
+    46: "0000838300003838",
 }
 DOTS = {number: tuple(bytes.fromhex(rows)) for number, rows in DOTS.items()}
 

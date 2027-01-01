@@ -114,7 +114,7 @@ def about(drawing):
         name = f"{sheet.name}, " if sheet.name and len(drawing.sheets) > 1 else ""
         front = ", in front" if sheet is drawing.front and len(drawing.sheets) > 1 else ""
         lines.append(f"Sheet: {name}{sheet.size[0]:g} x {sheet.size[1]:g} {sheet.unit}{front}")
-    if views := looking.names(drawing):
+    if views := looking.view_names(drawing):
         lines.append(f"Views: {', '.join(views)}")
     lines.append(f"Objects: {len(everything)}")
     lines += [f"  {kind}: {count}" for kind, count in sorted(kinds.items())]

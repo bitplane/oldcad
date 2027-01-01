@@ -7,7 +7,7 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
-from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object
+from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object, Sheet, View
 from oldcad.model.shapes import (
     Arc,
     Area,
@@ -58,7 +58,8 @@ KINDS = {
     **dict.fromkeys(raw.DIMENSIONS, "dimension"),
 }
 FLATTEST = 1e-9  # how far from level an arc can be, next to its size
-NOTHING = "handle", "window"
+NOTHING = ("handle",)
+INCHES = 100  # that a sheet can be long, as the file doesn't say its unit
 
 
 def convert(document, tolerant=False):
@@ -89,12 +90,42 @@ class _Maker:
         groups = {}
         new.objects = self.objects(document.records, groups)
         new.groups = [Group("", members) for members in groups.values() if len(members) > 1]
+        self.sheets(groups)
         used = {item.layer for item in new.everything() if item.layer is not None}
         for number in sorted(used - {*new.layers}):
             new.layers[number] = Layer(number, Colour(rgb=(0, 0, 0)))
         if not document.unit:
             new.note("scale-info: The file doesn't say how big a unit is, so its sizes are the numbers in it")
         return new
+
+    def sheets(self, groups):
+        """Each has a view for what's on the paper, and windows that are closed, as nobody knows yet what they show."""
+        document, new = self.document, self.new
+        for place, layout in enumerate(document.layouts):
+            unit = "in" if max(layout.size) <= INCHES else "mm"
+            new.sheets.append(Sheet(layout.name, layout.size, unit))
+            paper = max(new.views, default=0) + 1
+            new.views[paper] = View(unit=unit, sheet=place)
+            self.unit = layout.unit
+            for item in self.objects(layout.records, groups):
+                item.view = paper
+                new.objects.append(item)
+                for record in item.source:
+                    if record.kind == raw.WINDOW and item.shapes:
+                        corners = [self.flat(point) for point in record.points[:4]]
+                        low, high = (tuple(map(pick, zip(*corners, strict=True))) for pick in (min, max))
+                        size = tuple(b - a for a, b in zip(low, high, strict=True))
+                        new.views[max(new.views) + 1] = View(
+                            unit=unit, size=size, corner=low, open=False, sheet=place, of_drawing=True
+                        )
+        if document.layouts:
+            current = next((place for place, layout in enumerate(document.layouts) if layout.current), 0)
+            new.in_front = current if document.on_paper else None
+
+    def _window(self, item, record):
+        """The frame of a window on the paper. After its corners comes the first one again, and then its middle."""
+        item.shapes = [Line(self.points(record)[:4], self.pen(record), True)]
+        self.new.note("view-lost: What a window on the paper shows isn't drawn, as it isn't known which part that is")
 
     def number(self):
         self.next += 1
@@ -131,8 +162,6 @@ class _Maker:
             self.new.note(f"object-lost: One {item.word} has too few points, so it isn't drawn")
         if not kind:
             self.new.note(f"object-lost: Nobody knows what an object of kind {first.kind} is, so it isn't drawn")
-        elif kind == "window":
-            self.new.note("building-lost: A window on the paper isn't drawn")
         if first.material and first.material != tables.GENERAL:
             known = first.material < len(tables.MATERIALS)
             name = tables.MATERIALS[first.material] if known else first.material

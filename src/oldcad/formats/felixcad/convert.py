@@ -29,13 +29,14 @@ from oldcad.model.shapes import (
 from oldcad.model.solids import Extrusion, Mesh
 from oldcad.shared import curves, geometry, looking
 from oldcad.shared.facing import from_direction, has_depth
+from oldcad.shared.windows import paper_unit
+from oldcad.shared.windows import window as window_of
 
 DIMENSIONS = ("turned", "aligned", "angle", "diameter", "radius", "angle", "ordinate")
 MODEL, LAYOUT = 1, 2  # the numbers of the views. Each window on the layout has one after them
 STRAIGHT = 1e-9  # a side that bends less than this doesn't
 MOST_DASHES = 20000  # in one object
 MOST_COPIES = 10000  # of a part in rows and columns
-INCHES = 50  # that a sheet can be across, before it's more likely to be in millimetres
 SIGN = re.compile(r"%%(?:(\d{3})|(.))")
 
 
@@ -162,7 +163,7 @@ class _Maker:
             turn = None if turn == Place() else turn
             looking.add(made, saved.name, looking.round_middle(saved.centre, saved.size), turn=turn, view=model)
         screen = self.document.screen
-        if screen and (model is None or made.views[MODEL].open):
+        if screen and not made.front:
             size = screen.height * screen.ratio, screen.height
             looking.add(made, "", looking.round_middle(screen.centre, size), last=True, view=model)
 
@@ -201,35 +202,27 @@ class _Maker:
         level = turn == Place()
         if level and not paper and not any(map(has_depth, made.walk())):
             return
-        for item in made.objects:
-            item.view = LAYOUT if item.source.get("paper") else MODEL
-        made.views[MODEL] = drawing.View("model", turn=turn, open=not on_layout)
         if not paper:
+            for item in made.objects:
+                item.view = MODEL
+            made.views[MODEL] = drawing.View("model", turn=turn)
             return
-        made.views[LAYOUT] = layout = drawing.View("layout", open=on_layout)
-        if not on_layout:
-            return
+        for item in made.objects:
+            item.view = LAYOUT if item.source.get("paper") else None
         made.sheets = [sheet := self.sheet(made)]
+        made.in_front = 0 if on_layout else None
         left, bottom = self.corner
-        layout.unit, layout.origin = sheet.unit, (-left, -bottom)
+        made.views[LAYOUT] = drawing.View("layout", unit=sheet.unit, origin=(-left, -bottom))
         for window in windows:
             # The first is the window that shows the layout itself.
             if window["number"] == 1 or not window["status"] or not window["height"] or not window["view height"]:
                 continue
-            wide, high = window["width"], window["height"]
-            scale = window["view height"] / high
-            middle = window["view centre"]
-            made.views[max(made.views) + 1] = drawing.View(
-                f"window {window['number']}",
-                (wide * scale, high * scale),
-                sheet.unit,
-                scale,
-                origin=(wide * scale / 2 - middle[0], high * scale / 2 - middle[1]),
-                corner=(window["centre"][0] - wide / 2 - left, window["centre"][1] - high / 2 - bottom),
-                ratio=scale,
-                turn=from_direction(window["direction of view"], math.radians(window["twist"]), window["target"]),
-                same_as=MODEL,
-            )
+            (x, y), size = window["centre"][:2], (window["width"], window["height"])
+            way = from_direction(window["direction of view"], math.radians(window["twist"]), window["target"])
+            made.views[max(made.views) + 1] = window_of(
+                made, 0, (x - left, y - bottom), size, window["view height"], window["view centre"], way,
+                name=f"window {window['number']}",
+            )  # fmt: skip
 
     def sheet(self, made):
         """The paper goes from one limit to the other, or round what's on it if that's more."""
@@ -245,7 +238,7 @@ class _Maker:
             low, high = (min(xs) - edge, min(ys) - edge), (max(xs) + edge, max(ys) + edge)
         self.corner = low
         size = tuple((b - a) if b > a else 1 for a, b in zip(low, high, strict=True))
-        return drawing.Sheet("layout", size, "in" if max(size) <= INCHES else "mm")
+        return drawing.Sheet("layout", size, paper_unit(made.unit, size))
 
     def object(self, entity, in_part=False):
         """What an entity is."""

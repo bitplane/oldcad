@@ -1,0 +1,7 @@
+LOCAL GEOMETRY MODULE arc_tilt();
+BEGINMODULE
+  csys_1p(#1,"TILT",vec(0,0,0),30,0,0);
+  mode_local(#1);
+  arc_1pos(#2,vec(0,0),20,0,180);
+  mode_basic();
+ENDMODULE

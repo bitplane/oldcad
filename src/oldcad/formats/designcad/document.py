@@ -19,6 +19,8 @@ DIMENSIONS = range(74, 82)
 FLAT_TEXT, TEXT = 3, 13  # which are the same but for where the corners are
 ATTRIBUTE, HATCH, ON_ARC, SYMBOL = 15, 17, 22, 26
 MESH, ROW, WINDOW = 32, 33, 91
+ON_PAPER = 4057
+EIGHTHS = 8  # of a unit of the paper, in the points that are on it
 WITH_TEXT = {3, 13, ATTRIBUTE, HATCH, ON_ARC, SYMBOL, *DIMENSIONS}
 MOST_POINTS = 1000000  # in one object
 MOST_RECORDS = 1000000
@@ -77,6 +79,17 @@ class SymbolInfo:
 
 
 @dataclass
+class LayoutInfo:
+    """A sheet of paper, and what's on it."""
+
+    name: str = ""
+    size: tuple = (0, 0)
+    current: bool = False  # the one that's in use, if the paper shows
+    unit: float = 1
+    records: list = field(default_factory=list)
+
+
+@dataclass
 class Document:
     form: str  # "dc2", "dc3", "old" for a DC2 from before there was a DC3, "dc" or "dcd"
     data: bytes = field(default=b"", repr=False)
@@ -85,6 +98,8 @@ class Document:
     records: list = field(default_factory=list)
     symbols: dict = field(default_factory=dict)
     patterns: dict = field(default_factory=dict)  # the lines of a hatch, by its name
+    layouts: list = field(default_factory=list)
+    on_paper: bool = False  # the paper was showing when it was saved
     problem: str = ""
 
     @classmethod
@@ -307,12 +322,16 @@ class _Tagged:
         contents = folder.stream("Contents")
         found.form = "dcd" if contents[4:].startswith(HEADS[1]) else "dc"
         found.unit, found.records, _ = self.contents(contents)
+        found.on_paper = any(tag == ON_PAPER and value for tag, value in values(contents))
         self.layers(folder.stream("Layer") or contents)
         self.plane(folder.stream("Working Plane") or contents)
         self.patterns(folder.stream("Hatch Pattern") or b"")
         symbols = folder.entries.get("SYMBOL")
         if isinstance(symbols, compound.Folder):
             self.symbols(symbols)
+        paper = folder.entries.get("PAPER SPACE")
+        if isinstance(paper, compound.Folder):
+            self.layouts(paper)
 
     def damaged(self, what):
         problem = f"The file is damaged in {what}"
@@ -461,6 +480,22 @@ class _Tagged:
             elif lines and tag == 1102:
                 gap = len(lines[-1]) % 2 == 0  # as every other one is
                 lines[-1].append(-value * size if gap else value * size)
+
+    def layouts(self, folder):
+        """Each has a folder, and its points are in eighths, as they are in a new drawing."""
+        names = [value for tag, value in values(folder.stream("Layout Table") or b"") if tag == 5022]
+        for name in names:
+            inside = folder.entries.get(name.decode("cp1252", "replace"))
+            if not isinstance(inside, compound.Folder):
+                continue
+            about = dict(values(inside.stream("Layout Configuration") or b""))
+            size = about.get(1103, 0), about.get(1104, 0)
+            if not all(0 < length <= FURTHEST for length in size):
+                self.damaged("the size of a sheet")
+                continue
+            _, records, _ = self.contents(inside.stream("Contents") or b"", "what's on a sheet")
+            title = about.get(5021, b"").decode("cp1252", "replace")
+            self.found.layouts.append(LayoutInfo(title, size, bool(about.get(4061)), EIGHTHS, records))
 
     def symbols(self, folder):
         found = {}

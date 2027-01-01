@@ -2,24 +2,7 @@
 
 from dataclasses import replace
 
-from oldcad.model.drawing import Note, View
-
-
-def for_one(original, program):
-    """What a program that only has one sheet gets, and notes on what it doesn't."""
-    left, notes = one(original), []
-    if left is original:
-        return original, notes
-    if original.front is None:
-        notes.append(Note("sheet-lost: Its sheets were left out, and it's the drawing itself", len(original.sheets)))
-    elif len(original.sheets) > 1:
-        text = f"sheet-lost: {program} only has one sheet, so the others were left out"
-        notes.append(Note(text, len(original.sheets) - 1))
-    if original.front and not any(view.of_drawing for view in original.views_in_front().values()):
-        bare = sum(item.view is None and bool(item.picture) for item in original.objects)
-        if bare:
-            notes.append(Note("object-lost: Something that isn't on the sheet was left out", bare))
-    return left, notes
+from oldcad.model.drawing import View
 
 
 def one(original):
@@ -27,7 +10,8 @@ def one(original):
 
     A drawing that's like that already is given back as it is.
     """
-    if not original.sheets or len(original.sheets) == 1 and not original.has_model:
+    windows = any(view.of_drawing for view in original.views.values())
+    if not original.sheets or len(original.sheets) == 1 and original.front and not (windows or original.has_model):
         return original
     if original.front is None:
         objects = _only(original.objects, {None: None})

@@ -1,0 +1,10 @@
+LOCAL GEOMETRY MODULE tri_mirr();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(40,10));
+  lin_free(#2,vec(40,10),vec(25,35));
+  lin_free(#3,vec(25,35),vec(10,10));
+  tform_mirr(#4,vec(45,0,0),vec(45,10,0),vec(45,0,1));
+  tcopy(#5,#1,#4);
+  tcopy(#6,#2,#4);
+  tcopy(#7,#3,#4);
+ENDMODULE

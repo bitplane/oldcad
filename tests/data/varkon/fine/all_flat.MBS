@@ -1,0 +1,16 @@
+LOCAL DRAWING MODULE all_flat();
+BEGINMODULE
+  poi_free(#1,vec(10,80));
+  lin_free(#2,vec(10,10),vec(70,10):PEN=2);
+  lin_free(#3,vec(70,10),vec(70,50):LFONT=1);
+  lin_free(#4,vec(70,50),vec(10,50):LFONT=2,LEVEL=2);
+  lin_free(#5,vec(10,50),vec(10,10));
+  arc_1pos(#6,vec(30,30),10:PEN=3);
+  arc_1pos(#7,vec(100,30),20,30,200);
+  xhatch(#8,4,45,#2,#3,#4,#5,#6);
+  cur_spline(#9,"FREE",vec(80,60),,vec(95,75),,vec(110,62),,vec(130,80));
+  text(#10,vec(20,75),0,"Gate 12":TSIZE=6);
+  ldim(#11,vec(10,10),vec(70,10),vec(35,0),0);
+  rdim(#12,#7,vec(125,48),vec(137,48));
+  group(#13,"Frame",#2,#3,#4,#5);
+ENDMODULE

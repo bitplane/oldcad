@@ -1,0 +1,10 @@
+LOCAL DRAWING MODULE comp_tri();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(40,10));
+  lin_free(#2,vec(40,10),vec(25,35));
+  lin_free(#3,vec(25,35),vec(10,10));
+  cur_comp(#4,#1,#2,#3:PEN=2);
+  blank(#1);
+  blank(#2);
+  blank(#3);
+ENDMODULE

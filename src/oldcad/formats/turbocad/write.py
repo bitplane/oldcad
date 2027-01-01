@@ -13,7 +13,7 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.turbocad import dimensions, tables
 from oldcad.formats.turbocad import document as raw
-from oldcad.formats.turbocad.convert import MAIN, convert
+from oldcad.formats.turbocad.convert import FRAMES, MAIN, convert
 from oldcad.formats.turbocad.document import Document, Item, Section
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
@@ -221,7 +221,7 @@ def _without_windows(original, before):
     if not main:
         return original, notes
     layers = {number: replace(layer, scale=main.scale) for number, layer in original.layers.items()}
-    left = {number for number, view in original.views.items() if number != MAIN}
+    left = {number for number, view in original.views.items() if number not in (MAIN, FRAMES)}
     objects = [replace(item, view=None, scale=None) for item in original.objects if item.view not in left]
     return replace(original, sheets=[], views={}, layers=layers, objects=objects), notes
 

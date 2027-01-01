@@ -2,6 +2,7 @@
 
 import io
 import json
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -16,6 +17,7 @@ from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 from oldcad.shared.sheets import one
 
+DATA = Path(__file__).parent / "data"
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 
 
@@ -49,8 +51,8 @@ def colours(drawing, show=None):
 def test_what_shows_on_each(house):
     assert [sheet.name for sheet in house.sheets] == ["Plan", "Corner"]
     assert house.front is house.sheets[0]
-    assert [found.view for found in house.walk()] == [1, 2]
-    assert [found.view for found in house.on("Corner").walk()] == [3, 4]
+    assert [found.view for found in house.walk()] == [2, 1]
+    assert [found.view for found in house.on("Corner").walk()] == [4, 3]
     assert [found.view for found in house.on(None).walk()] == [None]
     assert house.on(None).extent() == ((0, 0), (10000, 10000))
     assert len(list(house.everything())) == 3
@@ -129,11 +131,38 @@ def test_a_program_with_one_sheet_gets_the_one_in_front(house):
     assert (high[0] - low[0]) * UNITS[found.unit] == pytest.approx(10000, rel=1e-3)
 
 
+def test_what_no_window_shows_is_said(house):
+    full, part = (oldcad.FORMATS["deltacad"].write(house.on(name))[1] for name in ("Plan", "Corner"))
+    assert "place-lost" not in {note.code for note in full}
+    assert [note.count for note in part if note.code == "place-lost"] == [1], "only a corner of the house shows"
+    house.views[2].size = 15000, 12000
+    assert not [note for note in oldcad.FORMATS["deltacad"].write(house)[1] if note.code == "place-lost"]
+    house.add(square(20000, 0, GREEN, 50))
+    [lost] = [note for note in oldcad.FORMATS["deltacad"].write(house)[1] if note.code == "place-lost"]
+    assert lost.count == 1
+
+
+def test_paper_that_shows_a_little_isnt_in_front():
+    """TurboCAD shows the whole bench, and its DXF says that the paper was open, with a window on one corner."""
+    drawing = oldcad.read(DATA / "turbocad-4/tree-bench.dxf")
+    assert len(drawing.sheets) == 1 and drawing.front is None
+    assert "place-info" in {note.code for note in drawing.notes}
+    assert len(list(drawing.walk())) > 100
+    assert oldcad.read(DATA / "turbocad-4/viewport2.dxf").front, "most of the yard is in its windows"
+
+
+def test_a_sheet_without_the_drawing_isnt_what_others_get(house):
+    for view in house.views.values():
+        view.open = not view.of_drawing
+    _, notes = oldcad.FORMATS["turbodraw"].write(house)
+    assert [note.count for note in notes if note.about == "sheet"] == [2]
+
+
 def test_one_sheet_is_left_alone():
     drawing = Drawing(unit="mm", sheets=[Sheet("A4", (297, 210), "mm")], views={1: View(scale=10)})
     drawing.add(square(0, 0, RED, 100), view=1)
-    drawing.add(square(0, 0, BLUE, 100))
-    assert one(drawing) is drawing and len(list(drawing.walk())) == 2
+    assert one(drawing) is drawing and not drawing.has_model
+    assert colours(drawing, "model") == {RED.rgb}
     assert not [note for note in oldcad.FORMATS["turbodraw"].write(drawing)[1] if note.about == "sheet"]
 
 
@@ -163,6 +192,20 @@ def test_a_second_sheet_leaves_what_was_on_the_first():
     drawing.add_sheet("Second", (100, 100))
     assert picture(drawing).tobytes() == before
     assert not colours(drawing, "Second")
+
+
+def test_writing_on_the_only_sheet_leaves_what_was_on_it():
+    drawing = Drawing(unit="mm", sheets=[Sheet("", (200, 100), "mm")])
+    drawing.add(square(0, 0, RED, 20))
+    drawing.add(square(50, 50, BLUE, 20), sheet=0)
+    assert colours(drawing) == {RED.rgb, BLUE.rgb}
+
+
+def test_a_new_sheet_is_empty():
+    drawing = Drawing(unit="mm")
+    drawing.add(square(0, 0, RED, 20))
+    drawing.add_sheet("A4", (297, 210))
+    assert not colours(drawing) and colours(drawing, "model") == {RED.rgb}
 
 
 def test_groups_with_things_on_several_sheets(house):

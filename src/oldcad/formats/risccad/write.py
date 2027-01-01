@@ -8,13 +8,13 @@ from dataclasses import replace
 from fractions import Fraction
 
 from oldcad.errors import FormatError
+from oldcad.formats.risccad import dimensions, labels, tables
 from oldcad.formats.risccad import document as raw
-from oldcad.formats.risccad import labels, tables
 from oldcad.formats.risccad.convert import convert, dimension_of, pointer_of, symbol_shapes
 from oldcad.formats.risccad.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
-from oldcad.shared.extent import around
+from oldcad.shared.extent import around, millimetre
 from oldcad.shared.fonts import risccad
 from oldcad.shared.simplify import Limits, nearest_style, simplify, with_a_view
 
@@ -85,6 +85,8 @@ def write(original):
     original = original if before else with_a_view(original)
     placed = original if original.front else _on_a_sheet(original)
     view = _only_view(placed)
+    unit = source.unit if before and before.unit == original.unit else tables.MICROMETRES[_unit_of(original, view)]
+    placed = dimensions.remade(placed, same, millimetre(placed), unit)
     new = simplify(placed, LIMITS, TOLERANCE, same=same)
     if view:
         new.notes = [note for note in new.notes if not note.text.endswith(SCALES)]
@@ -184,7 +186,7 @@ class _Writer:
         if tables.COLOURS[colour] != self.original.paper:
             self.new.note("colour-changed: The paper has the nearest colour there is")
         unit = (self.view and self.view.unit) or self.original.unit
-        self.unit = unit if unit in tables.MICROMETRES else "m" if unit in ("km", "mi") else "mm"
+        self.unit = _unit_of(self.original, self.view)
         if unit in drawing.UNITS and self.unit != unit:
             self.new.note(f"unit-changed: RiscCAD doesn't have {unit}, so its lengths are shown in {self.unit}")
         if self.source and self.original.unit == self.source_unit():
@@ -444,10 +446,12 @@ class _Writer:
         return [_record(raw.SYMBOL, layer, box, x, y, round(degrees) % 360, round(tenths), number)]
 
     def dimension(self, shape, layer):
-        style = shape.style
+        style = shape.style.on_paper(shape.points) if isinstance(shape.style, dimensions.Ours) else shape.style
         ends = [_micrometres(point) for point in shape.points]
         values = list(itertools.chain(*ends))
         if style.code in labels.POINTERS:
+            if style.code == labels.BUBBLE:
+                values += values[2:4]  # there is room for a bend here, which is where the arrow is if there is none
             values.append(round(style.arrow * 10))
             data = b""
             if style.code in (labels.BUBBLE, labels.BENT_BUBBLE):
@@ -458,19 +462,38 @@ class _Writer:
             record = Record(style.code, layer, 0, (0, 0, 0, 0), data)
             shapes = labels.pointer(*pointer_of(record), None, risccad.FONT)
         else:
-            look = bytes((style.typed is not None, style.decimals, style.align, style.boxed))
-            data = struct.pack("<6i", *values) + look
-            data += struct.pack("<3i", round(style.size * 10), round(style.arrow * 10), round(style.typed or 0))
-            for text in (style.before, style.after):
-                data += (text.encode("latin-1", "replace")[:7] + b"\r").ljust(8, b"\0")
-            record = Record(style.code, layer, 0, (0, 0, 0, 0), data)
-            points, style = dimension_of(record)
-            letters = labels.worded(points, style, self.scale, struct.unpack_from("<I", self.head, raw.UNIT)[0])
+            record, points, letters = self.measured(style, values, layer)
+            if letters != shape.text and isinstance(shape.style, dimensions.Ours):
+                # It's measured on the sheet here, or moving its points to whole micrometres made a difference.
+                style.typed = shape.style.value
+                record, points, letters = self.measured(style, values, layer)
             if letters != shape.text:
                 self.new.note("dimension-changed: A dimension shows another length, as it's measured again")
+            style = dimension_of(record)[1]
             shapes = labels.dimension(points, style, letters, None, risccad.FONT)
         record.box = _around([*map(_shape_box, shapes), *((*point, *point) for point in ends)])
         return record
+
+    def measured(self, style, values, layer):
+        """A dimension that isn't a pointer, its points, and what it says."""
+        look = bytes((style.typed is not None, style.decimals, style.align, style.boxed))
+        data = struct.pack("<6i", *values) + look
+        data += struct.pack("<3i", round(style.size * 10), round(style.arrow * 10), round(style.typed or 0))
+        for text in (style.before, style.after):
+            data += (text.encode("latin-1", "replace")[:7] + b"\r").ljust(8, b"\0")
+        record = Record(style.code, layer, 0, (0, 0, 0, 0), data)
+        points, style = dimension_of(record)
+        return (
+            record,
+            points,
+            labels.worded(points, style, self.scale, struct.unpack_from("<I", self.head, raw.UNIT)[0]),
+        )
+
+
+def _unit_of(original, view):
+    """The unit that it shows its lengths in."""
+    unit = (view and view.unit) or original.unit
+    return unit if unit in tables.MICROMETRES else "m" if unit in ("km", "mi") else "mm"
 
 
 def _empty_head():

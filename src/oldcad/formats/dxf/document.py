@@ -103,6 +103,7 @@ class Document:
     problem: str = ""
     odd_lines: int = 0
     pictures: dict = field(default_factory=dict)  # the files that are linked to, by the numbers that say which
+    layouts: list = field(default_factory=list)  # what the file says about each sheet
     beside: object = field(default=nothing, repr=False, compare=False)  # finds those
 
     @classmethod
@@ -125,6 +126,11 @@ class Document:
             if code is None or found == code:
                 return value
         return default
+
+    @cached_property
+    def records(self):
+        """The names of the blocks, by the numbers that layouts know them by."""
+        return {entity.text(5).upper(): entity.text(2) for entity in self.tables.get("BLOCK_RECORD", ())}
 
     @cached_property
     def from_qcad(self):
@@ -193,7 +199,7 @@ class Document:
                 continue
             if code != 0:
                 if current is not None:
-                    if current.kind == "SECTION" and code == 2:
+                    if current.kind == "SECTION" and code == 2 and not section:
                         section = value.strip().upper()
                     elif current.kind == "TABLE" and code == 2 and table is None:
                         table = self.tables.setdefault(value.strip().upper(), [])
@@ -237,6 +243,8 @@ class Document:
                     (block.parts if block is not None else self.entities).append(current)
             elif section == "OBJECTS" and kind == "IMAGEDEF":
                 files.append(current)
+            elif section == "OBJECTS" and kind == "LAYOUT":
+                self.layouts.append(current)
         self.pictures = {entity.text(5).strip().upper(): entity for entity in files}
         if not ended and section is not None:
             raise FormatError("The file ends before the drawing does")

@@ -1,0 +1,8 @@
+LOCAL DRAWING MODULE hatch_0deg();
+BEGINMODULE
+  lin_free(#1,vec(10,10),vec(70,10));
+  lin_free(#2,vec(70,10),vec(70,50));
+  lin_free(#3,vec(70,50),vec(10,50));
+  lin_free(#4,vec(10,50),vec(10,10));
+  xhatch(#5,5,0,#1,#2,#3,#4);
+ENDMODULE

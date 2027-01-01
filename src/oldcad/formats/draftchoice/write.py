@@ -243,7 +243,7 @@ class Shapes:
 
     def dimension(self, shape, look):
         """One of the program's own, whose radius is how tall its letters are."""
-        style, height = shape.style, shape.radius / self.tables.CAPITALS
+        style, height = shape.style, shape.radius / tables.CAPITALS
         if shape.kind == "angle":
             radius = math.dist(*shape.points[:2])
             start, end = (math.atan2(y - shape.points[0][1], x - shape.points[0][0]) for x, y in shape.points[1:])

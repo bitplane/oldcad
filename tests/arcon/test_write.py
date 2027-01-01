@@ -437,3 +437,10 @@ def test_written_ones(path):
     assert arcon.write(drawing) == (path.read_bytes(), [])
     drawing.source = None
     assert again(drawing)[0]
+
+
+def test_it_opens_at_a_storey_that_shows():
+    """The ground floor is hidden here, and the slab is upstairs."""
+    [path] = (DATA.parent / "floorplan-3d").rglob("56-slab-upstairs.bmf")
+    found, _ = again(oldcad.read(path))
+    assert list(found.walk())

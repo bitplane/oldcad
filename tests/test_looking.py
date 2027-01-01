@@ -91,7 +91,7 @@ def paper():
     }
     drawing.add(square(0, 0, RED, 1000), view=1)
     drawing.add(square(-50, -50, BLUE, 100), view=2)
-    drawing.add(Line([(400, 100), (410, 100)], Pen()))
+    drawing.add(Line([(400, 100), (410, 100)], Pen()), sheet=0)
     return drawing
 
 

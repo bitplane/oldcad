@@ -196,6 +196,11 @@ class Seen:
     path: tuple = ()  # the objects and references that it's in, from the outside to its own object
 
 
+def _is_bare(item):
+    """Whether there's something in an object that isn't in any view."""
+    return item.view is None and (bool(item.picture) or any(map(_is_bare, item.children)))
+
+
 @dataclass
 class Drawing:
     program: str = ""
@@ -259,12 +264,12 @@ class Drawing:
 
     @property
     def has_model(self):
-        """Whether the drawing itself is something else than what's on the sheets.
+        """Whether there's something in the drawing itself, which is the objects that aren't in any view.
 
-        With only one sheet and no window on it, the objects that aren't in any view are on that sheet.
+        If a drawing has one sheet and no views, they're on that sheet.
         """
-        windows = any(view.of_drawing for view in self.views.values())
-        return len(self.sheets) > 1 or windows or self.in_front is None
+        apart = len(self.sheets) > 1 or self.in_front is None or self.views
+        return bool(self.sheets and apart) and any(map(_is_bare, self.objects))
 
     def _number(self):
         """A number that no object has. They're only all looked at again if something else put objects in."""
@@ -286,12 +291,16 @@ class Drawing:
 
     def add_sheet(self, name, size, unit="mm"):
         """A new sheet of paper, to give to `add_view` and `add`."""
-        if len(self.sheets) == 1 and not self.has_model and any(item.view is None for item in self.objects):
-            # What was on the only sheet stays there.
+        self._keep_on_paper()
+        self.sheets.append(Sheet(name, tuple(size), unit))
+        self._paper(self.sheets[-1])  # so that the drawing itself isn't on it
+        return self.sheets[-1]
+
+    def _keep_on_paper(self):
+        """Give the only sheet a window on what's on it, before there are other things there."""
+        if len(self.sheets) == 1 and not self.views and self.in_front == 0 and any(map(_is_bare, self.objects)):
             scale = next((layer.scale for layer in self.layers.values() if layer.scale), 1)
             self.add_view(0, scale)
-        self.sheets.append(Sheet(name, tuple(size), unit))
-        return self.sheets[-1]
 
     def add_view(self, sheet, scale=1, corner=(0, 0), size=None, of_drawing=True, **more):
         """A window on the drawing itself, with its bottom left corner at a place on a sheet.
@@ -310,7 +319,7 @@ class Drawing:
         place = self.sheet_number(sheet)
         new = View(unit=self.sheets[place].unit, sheet=place)
         for number, view in self.views.items():
-            if view == new:
+            if replace(view, name="") == new:
                 return number
         number = max(self.views, default=0) + 1
         self.views[number] = new
@@ -327,6 +336,7 @@ class Drawing:
         if isinstance(view, View):
             view = next(key for key, other in self.views.items() if other is view)
         if sheet is not None:
+            self._keep_on_paper()
             view = self._paper(sheet)
         item = Object(self._number(), layer=number, shapes=list(shapes), view=view, **more)
         return self._put(item, self.objects if inside is None else inside.children)

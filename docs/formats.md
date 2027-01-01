@@ -13,7 +13,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | glTF | `gltf` | `.glb`, `.gltf` | no | yes |
 | SVG | `svg` | `.svg` | no | yes |
 
-- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has.
+- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has. Sheets with their windows are read from any version. 2007 keeps all of them, and R12 has room for one.
 
 ## Windows
 
@@ -69,13 +69,13 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, and changes to a `.tvl`.
 - **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`. New dimensions become its own if their arrows are as long as most of the others', as a drawing has one size for all.
-- **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
+- **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it with the sheets of its paper space, but what the windows on those show isn't known yet. Most hatches are missing, as their lines aren't in the file. Writes only the drawing itself, without the sheets. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it.
 - **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50. New dimensions become its own if they say what they measure, with words before and after it. Others are lines and text.
 - **Easymodel 2.1.** Reads it with the pictures on its faces. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
 - **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, and the picture behind a map if that's in the same folder. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
-- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16. New dimensions become its own if there's a number in them, and that's always in the middle of the line.
-- **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new. New dimensions become its own and keep their looks, until the program draws one again because somebody changed it.
+- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. The sheets for printing are there too, if the files that they show are beside it. Writes it, and it opens in 5.16. The sheets stay as they were, but new ones are left out. New dimensions become its own if there's a number in them, and that's always in the middle of the line.
+- **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new. New dimensions become its own and keep their looks, until the program draws one again because somebody changed it. It has one layout, so the sheet in front becomes that, with its windows.
 - **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it with walls, doors and windows, which are plain ones in the right sizes. Rooms have no floors or ceilings of their own, and everything else is lines and solids.
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
@@ -88,7 +88,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **SunsetCAD 1.00, Windows 3.1.** Writes it, with round dots as its own.
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`. New dimensions become its own if they have arrows, and not slashes or dots.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
-- **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
+- **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings. New dimensions become its own if they're a number and then words, with one size for all of them. We couldn't open those in the program, so we compared them with the ones in its own files.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
 - **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04. Dimensions become its own, with other words where they have them. The text of a straight one is always in the middle of its line, so one with its text elsewhere is lines and text.
 - **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones.
@@ -113,8 +113,9 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [T-Square 2.3](t-square.md) | `tsquare` | `.drw`, `.seg` | yes | `.drw` |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
 
-- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
+- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with dimensions of any drawing as its own, but one that's measured at an angle of its own, or whose letters are much smaller than its smallest, as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
+- **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
 - **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
@@ -196,7 +197,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 
 - **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS. New dimensions become its own, but it has none for a radius or diameter.
 - **AutoSketch 5.** Writes `.skf`. New dimensions become its own, but not those of a place across or up from another, and of angles over 180°.
-- **RiscCAD 8.01.** Reads it, and files from before version 8.
+- **RiscCAD 8.01.** Reads it, and files from before version 8. New dimensions become its own, but it has none for an angle, and a number has to be a decimal.
 
 ## Commodore 64
 

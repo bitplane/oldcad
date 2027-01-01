@@ -4,10 +4,10 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.dxf import hatches, qcad, tables
+from oldcad.formats.dxf import hatches, layouts, qcad, tables
 from oldcad.formats.dxf import text as lettering
 from oldcad.formats.dxf.document import real, whole
-from oldcad.model.drawing import Attribute, Drawing, Layer, Object
+from oldcad.model.drawing import Attribute, Drawing, Layer, Object, Sheet, View
 from oldcad.model.shapes import (
     BY_LAYER,
     BY_SYMBOL,
@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
-from oldcad.shared import curves, dimensions, geometry, looking
+from oldcad.shared import curves, dimensions, geometry, looking, one_sheet, windows
 from oldcad.shared.beside import NOT_HERE, linked
 from oldcad.shared.facing import from_direction
 
@@ -118,15 +118,62 @@ class _Converter:
         self.break_circles()
         paper = [entity for entity in document.entities if entity.whole(67)]
         model = [entity for entity in document.entities if not entity.whole(67)]
-        if paper and any(entity.kind not in SILENT for entity in model):
-            drawing.note("place-lost: What's only on the paper layout was left out", count=len(paper))
-        else:
-            model = document.entities
         drawing.objects = self.objects(model)
+        self.sheets(paper)
         if not self.numbers:
             self.layer("0")
         self.look_at()
         return drawing
+
+    def sheets(self, paper):
+        """The paper, with windows on the drawing and what else is there."""
+        drawing = self.drawing
+        for layout in layouts.layouts(self.document, paper):
+            low, size, unit = layouts.paper_of(self.document, layout)
+            place = len(drawing.sheets)
+            drawing.sheets.append(Sheet(layout.name, size, unit or windows.paper_unit(drawing.unit, size)))
+            if layout.active and not int(self.setting("$TILEMODE", 1)):
+                drawing.in_front = place
+            elif not place:
+                drawing.in_front = None
+            itself = max(drawing.views, default=0) + 1
+            origin = tuple(-edge for edge in low)
+            drawing.views[itself] = View(unit=drawing.sheets[place].unit, origin=origin, sheet=place)
+            for entity in layout.entities:
+                found = layouts.window_of(entity, layout)
+                if found and not found.itself and min(found.size) > 0:
+                    drawing.objects.append(replace(self.frame(found), view=itself))
+                    self.window(found, place, low)
+            objects = self.objects([part for part in layout.entities if part.kind != "VIEWPORT"])
+            drawing.objects += [replace(item, view=itself) for item in objects]
+        if drawing.sheets and drawing.front is None and not drawing.has_model:
+            drawing.in_front = 0
+        elif drawing.front and one_sheet.shows_little(drawing):
+            # TurboCAD writes what it has on one page as a drawing, with only its windows on the paper.
+            drawing.in_front = None
+            drawing.note("place-info: The paper only shows a little of the drawing, so that's in front")
+
+    def frame(self, found):
+        """The edge of a window, which is on a layer as any other line is."""
+        entity = found.entity
+        layer = self.layer(entity.text(8, "0") or "0")
+        (x, y), (wide, high) = found.centre, (length / 2 for length in found.size)
+        corners = [(x - wide, y - high), (x + wide, y - high), (x + wide, y + high), (x - wide, y + high)]
+        return Object(self.number(), "viewport", layer, shapes=[Line(corners, self.pen(entity, layer), True)])
+
+    def window(self, found, place, low):
+        centre = tuple(at - edge for at, edge in zip(found.centre, low, strict=True))
+        if not found.shown > 0:
+            self.drawing.note(
+                "view-lost: A window on the paper has nothing in it, as the file doesn't say what it shows"
+            )
+            return
+        view = windows.window(
+            self.drawing, place, centre, found.size, found.shown, found.middle, found.turn, open=found.open
+        )
+        self.drawing.views[max(self.drawing.views) + 1] = view
+        if found.entity.has(331) or found.entity.has(341):
+            self.drawing.note("view-changed: A layer that's only hidden in one window shows in it")
 
     def look_at(self):
         """The views with names, and what the first window showed."""

@@ -1,0 +1,4 @@
+LOCAL GEOMETRY MODULE arc_3d();
+BEGINMODULE
+  arc_3pos(#1,vec(20,0,0),vec(0,20,10),vec(-20,0,0));
+ENDMODULE
