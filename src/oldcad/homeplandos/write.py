@@ -6,26 +6,40 @@ in it. So walls, doors and dimensions are still that.
 
 import itertools
 import math
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 from oldcad import curves, geometry, lettering
 from oldcad.errors import FormatError
 from oldcad.homeplandos import document as raw
 from oldcad.homeplandos import figures, labels, letters
-from oldcad.homeplandos.convert import BASELINE, DOTS, INK, PAPER, PROGRAM, THICK, convert, symbol_of
+from oldcad.homeplandos.convert import BASELINE, DOTS, INK, PAPER, PROGRAM, THICK, Look, convert, symbol_of
 from oldcad.homeplandos.document import Document, Record
-from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Place, Reference, Text
+from oldcad.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Place, Reference, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 
 MOST = 999  # elements. The program leaves out what comes after the first thousand, without a word
 ROOM = 620, 440  # dots of the screen to put a new drawing on
 MIDDLE = 320, 234
+EDGE = 639, 469  # the last dots that show the plan
 MOST_STEP = raw.LARGEST - raw.SMALLEST + 1
 SIZES = [digit * 10**power for power in range(9) for digit in (1, 2, 5)]  # to make a drawing bigger or smaller by
 SMALL, WANTED = 24, 200  # dots: what's smaller than the first gets to be at least the second
-SAME_SIZE = 0.6, 1.5  # how many times bigger letters can be than the program's, and still be a text
+BIGGEST_LETTER = 1.5  # times the size of the program's, for one that's still a text
 SMALLEST_LETTER = 4  # dots, for one that's made of lines
 CLOSE = 1e-6
+
+
+@dataclass(frozen=True)
+class Saving:
+    """Ways to have fewer elements."""
+
+    tolerance: float  # dots that a curve can be out
+    apart: int = 1  # how many dots there are to the next line in an area
+    plain: bool = False  # texts are never made of lines
+    bare: bool = False  # areas aren't filled
+
+
+SAVINGS = Saving(0.25), Saving(0.25, 2), Saving(0.5, 4), Saving(1, 8, plain=True), Saving(1, plain=True, bare=True)
 ROUND = 1.5  # dots that an arc can be out, as its angles are whole degrees
 
 
@@ -34,6 +48,14 @@ def keeps(thing):
     if isinstance(thing, Ellipse):
         return _whole(thing) and abs(math.sin(2 * thing.angle)) < CLOSE
     return isinstance(thing, (Line, Arc)) and bool(thing.pen.width)
+
+
+def _is_ours(thing, metric):
+    """Whether a dimension is one that the program would show with the same number."""
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+        return False
+    (x, y), (right, top) = (point[:2] for point in thing.points)
+    return thing.style.metric == metric and min(abs(right - x), abs(top - y)) < CLOSE and not thing.text
 
 
 def _whole(curve):
@@ -78,19 +100,32 @@ def write(original):
     def keeps_copy(target, place):
         return target.id in found and figures.turn_of(found[target.id], place) is not None
 
-    limits = replace(LIMITS, unit="mm" if metric else "in", keeps_copy=keeps_copy)
+    def keeps_ours(thing):
+        return keeps(thing) or _is_ours(thing, metric)
+
+    limits = replace(LIMITS, unit="mm" if metric else "in", keeps=keeps_ours, keeps_copy=keeps_copy)
     original, same = at_real_size(original), {*kept, *found}
     inch = labels.MILLIMETRES if metric else 1
     if source:
-        sheet = _Sheet(source.step * inch)
+        sheet, notes = _Sheet(source.step * inch), []
     else:
         sheet, step, notes = _fit(simplify(original, limits, same=same), inch)
         source = Document.new(step, metric)
-    new = simplify(original, limits, tolerance=sheet.dot / 4, same=same)
-    if not before:
-        for text in notes:
-            new.note(text)
-    return _Writer(new, source, sheet, kept, found).run(), new.notes
+    for saving in SAVINGS:
+        if saving.bare:
+            limits = replace(limits, keeps_fill=lambda fill: True)
+        new = simplify(original, limits, tolerance=sheet.dot * saving.tolerance, same=same)
+        writer = _Writer(new, source, sheet, kept, found, saving)
+        records = writer.records()
+        if len(records) <= MOST:
+            break
+    else:
+        raise FormatError(f"That's too much for {PROGRAM}: {len(records)} elements, and it takes {MOST}")
+    for text in notes:
+        new.note(text)
+    for text, error in writer.lost.items():
+        new.note(text, error)
+    return replace(source, records=records).to_bytes(), new.notes
 
 
 def _kept(before, original, source):
@@ -151,7 +186,8 @@ class _Sheet:
 
 def _fit(new, inch):
     """A sheet for a new drawing, the number of inches in its dots, and notes on what that changes."""
-    points = [point for item in new.objects for shape in item.shapes for point in _extent(shape)]
+    symbols, shapes = {item.id: item for item in new.symbols}, [shape for item in new.objects for shape in item.shapes]
+    points = [point for shape in shapes for point in _extent(shape, symbols)]
     points = [point for point in points if all(map(math.isfinite, point[:2]))]
     if not points:
         return _Sheet(inch), 1, []
@@ -164,7 +200,7 @@ def _fit(new, inch):
         if not less:
             raise FormatError(f"That's too big for {PROGRAM}")
         size, notes = 1 / less, [f"It's {less} times smaller, as the biggest plan is 1547 by 1136 feet"]
-    elif 0 < max(wide, high) < SMALL * inch:
+    elif 0 < max(wide, high) < SMALL * inch and not any(isinstance(shape, Dimension) for shape in shapes):
         size = next((size for size in SIZES if max(wide, high) * size >= WANTED * inch), SIZES[-1])
         notes = [f"It's {size} times bigger, as nothing can be smaller than an inch"]
     step = max(1, math.ceil(needed * size - CLOSE))
@@ -174,7 +210,7 @@ def _fit(new, inch):
     return _Sheet(dot, origin), step, notes
 
 
-def _extent(shape):
+def _extent(shape, symbols):
     """Points that something reaches to."""
     match shape:
         case Text():
@@ -183,13 +219,10 @@ def _extent(shape):
             cos, sin = math.cos(shape.angle), math.sin(shape.angle)
             return [(x + a * cos - b * sin, y + a * sin + b * cos) for a in (0, along) for b in (0, up)]
         case Reference():
-            points = [
-                point
-                for part in figures.shapes(figures.NAMES.index(shape.name))
-                for line in curves.strokes(part, 1)
-                for point in line
-            ]
-            return [shape.place.point(point) for point in points]
+            lines = [line for part in symbols[shape.target].shapes for line in curves.strokes(part, 1)]
+            return [shape.place.point(point) for line in lines for point in line]
+        case Dimension():
+            return shape.points
         case Area():
             return [point for edge in shape.boundaries for point in _corners(edge)]
     return _corners(shape)
@@ -203,24 +236,10 @@ def _corners(edge):
 
 
 class _Writer:
-    def __init__(self, new, source, sheet, kept, figures):
+    def __init__(self, new, source, sheet, kept, figures, saving):
         self.new, self.source, self.sheet = new, source, sheet
-        self.kept, self.figures = kept, figures
-
-    def run(self):
-        # Areas are made of lines, which are further apart if there are too many.
-        for self.apart in (1, 2, 4, 8, 16):
-            self.lost, self.filled = {}, False
-            records = self.records()
-            if len(records) <= MOST or not self.filled:
-                break
-        if len(records) > MOST:
-            raise FormatError(f"That's too much for {PROGRAM}: {len(records)} elements, and it takes {MOST}")
-        if self.apart > 1:
-            self.lose("The lines that fill an area are further apart, as there's only room for so many")
-        for text, error in self.lost.items():
-            self.new.note(text, error)
-        return replace(self.source, records=records).to_bytes()
+        self.kept, self.figures, self.saving = kept, figures, saving
+        self.lost = {}  # notes, with how far something is from its place at most
 
     def lose(self, text, error=0):
         self.lost[text] = max(error, self.lost.get(text, 0))
@@ -286,6 +305,8 @@ class _Writer:
                 return self.text(shape)
             case Reference():
                 return [self.figure(shape)]
+            case Dimension():
+                return [self.record(raw.DIMENSION, [value for point in shape.points for value in self.at(point)])]
         self.lose(f"A {type(shape).__name__.lower()} was left out")
         return []
 
@@ -350,13 +371,22 @@ class _Writer:
         found = []
         box = _box(edges[0]) if white and len(edges) == 1 else None
         if box:
-            found.append(self.record(raw.BLANK, box))
+            # The program clears the whole screen if any corner is out of place or off the edge.
+            (left, top), (right, bottom) = (
+                [min(most, max(0, value)) for value, most in zip(corner, EDGE, strict=True)]
+                for corner in (box[:2], box[2:])
+            )
+            if left < right and top < bottom:
+                found.append(self.record(raw.BLANK, (left, top, right, bottom)))
+        elif self.saving.bare:
+            self.lose("Areas aren't filled, as there's only room for so many lines")
         else:
-            self.filled = True
-            apart = self.apart * round(1 / area.fill.cover)
+            apart = self.saving.apart * round(1 / area.fill.cover)
             kind = raw.ERASED if white else raw.LINE
             found += [self.record(kind, (start, y, end, y)) for y, start, end in _rows(edges, apart)]
             self.lose("A filled area became lines")
+            if self.saving.apart > 1:
+                self.lose("The lines that fill an area are further apart, as there's only room for so many")
         if area.pen:
             for edge in area.boundaries:
                 if isinstance(edge, list):
@@ -370,8 +400,11 @@ class _Writer:
         if not words.strip() or not text.height:
             return []
         size = text.height / self.sheet.dot / letters.HEIGHT
-        level = abs(math.remainder(text.angle, math.tau)) < CLOSE and not self.is_paper(text.pen.colour)
-        if level and size <= SAME_SIZE[1]:
+        white = self.is_paper(text.pen.colour)
+        level = self.saving.plain or abs(math.remainder(text.angle, math.tau)) < CLOSE
+        if level and not white and (size <= BIGGEST_LETTER or self.saving.plain):
+            if abs(math.remainder(text.angle, math.tau)) >= CLOSE:
+                self.lose("A text was made level")
             if abs(size - 1) > 0.02:
                 self.lose("The letters of a text are the only size there is")
             x, y = self.at(text.position)
@@ -404,7 +437,10 @@ def _box(places):
     if len(places) != 4:
         return None
     (left, top), (right, bottom) = places[0], places[2]
-    return (left, top, right, bottom) if {places[1], places[3]} == {(right, top), (left, bottom)} else None
+    if {places[1], places[3]} != {(right, top), (left, bottom)}:
+        return None
+    (left, right), (top, bottom) = sorted((left, right)), sorted((top, bottom))
+    return left, top, right, bottom
 
 
 def _rows(edges, apart):

@@ -37,12 +37,13 @@ DOORS = (DOWN, LEFT), (UP, LEFT), (DOWN, RIGHT), (UP, RIGHT), (RIGHT, UP), (LEFT
 # How far the letters on a door stand from where it is when it's shut, at each of the two sizes of plan that have them.
 DOOR_LABELS = {UP: (-2, 1), DOWN: (7, 5), LEFT: (-1, 2), RIGHT: (9, 6)}
 DOOR_LETTERS = 2 / 3  # the size of those
+LEAST_DOOR = 24  # inches, or as many times 25 mm, that a door has a label from
 # In dots.
-LEAST_DOOR, LEAST_ARROWS, LEAST_STUDS = 24, 36, 3  # what's shorter has no label, no arrows, or nothing in it
+LEAST_ARROWS, LEAST_STUDS = 36, 3  # what's shorter has no arrows, or nothing in it
 TICK, ARROW = 5, 3
 BASELINE = 4  # under the place of a text
 BESIDE, AROUND = 2.5, 12.5  # from a label to the line that it's in, at its ends and above it
-STUD = 2
+STUD = 2  # but only one on any bigger plan
 
 
 @dataclass(frozen=True)
@@ -214,15 +215,15 @@ class _Converter:
         (start, end), (low, high) = sorted((x, right)), sorted((y, bottom))
         if not level:
             (start, end), (low, high) = (low, high), (start, end)
-        apart = (24 if record.words.strip() == b"24" else 16) / self.step
-        count = int((end - start) / apart) + 1
+        apart = (24 if record.words.strip() == b"24" else 16) // self.step
         if apart < LEAST_STUDS or start == end:
             return shapes
+        count = (end - start) // apart + 1
         if 2 * count > self.left:
             self.left = -1
             return shapes
         self.left -= 2 * count
-        stud = STUD / self.step
+        stud = STUD if self.step == 1 else 1
         places = {end - stud}
         for number in range(count):
             places |= {start + number * apart, start + number * apart + stud}
@@ -264,7 +265,7 @@ class _Converter:
         edge = [centre, *(self._on(centre, arc, number / 32) for number in range(33))]
         shapes = [Line([centre, b], Pen(THICK)), Area([edge], Fill(white)), Line([centre, a], Pen(colour=white))]
         shapes += [Line([centre, b], Pen()), arc]
-        if reach < LEAST_DOOR or self.step > len(DOOR_LABELS[UP]):
+        if reach * self.step < LEAST_DOOR or self.step > len(DOOR_LABELS[UP]):
             return shapes
         words = labels.length_text(math.floor(reach + 1e-6), self.step, self.metric, spaced=False)
         half = letters.width(words) * DOOR_LETTERS / 2
