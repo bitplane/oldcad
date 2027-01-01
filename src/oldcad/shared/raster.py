@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts, pixels
+from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts, pixels, textures
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -48,6 +48,7 @@ WIDE_FONTS = (
     "ヒラギノ角ゴシック W3.ttc",
     "Hiragino Sans GB.ttc",
 )
+MOST_TILED = 1 << 22  # pixels of a texture with all its copies on one face
 SYMBOL_DOTS = 5  # half the size of the cross for a symbol that isn't in the file
 
 
@@ -131,8 +132,11 @@ def missing_parts(drawing, view=None):
             missing.add(f"picture {shape.name}".strip())
         elif isinstance(shape, kinds.Dimension):
             missing.add("dimensions")
-        elif isinstance(shape, (kinds.Area, *SOLIDS)) and shape.fill and shape.fill.pattern:
-            missing.add(f"pattern {shape.fill.pattern}")
+        elif isinstance(shape, (kinds.Area, *SOLIDS)) and shape.fill:
+            if shape.fill.pattern:
+                missing.add(f"pattern {shape.fill.pattern}")
+            if shape.fill.texture and not pixels.opened(shape.fill.texture.data):
+                missing.add(f"texture {shape.fill.texture.name}".strip())
         elif isinstance(shape, curves.STROKES) and pen.name:
             missing.add(f"line style {pen.name}")
     if view and view.strays:
@@ -333,9 +337,24 @@ class _Lens:
                     for face, sides in zip(shape.faces, shape.sides(), strict=True)
                 ]
                 self.points += sum(map(len, shape.faces))
-                paint = self.colour(fill.colour, layer, found), fill.shine
-                return [Piece(points, sides, (paint, ink, weight)) for points, sides in lists if len(points) > 2]
-            look = (self.colour(fill.colour, layer, found), fill.shine), ink, weight, fill.dots
+                rgb, cover = self.colour(fill.colour, layer, found), 0.5 if fill.shade else fill.cover
+                paint = textures.tinted(fill, rgb), fill.shine, _Coat(cover)
+                if not (fill.texture and shape.on_texture and pixels.opened(fill.texture.data)):
+                    return [Piece(points, sides, (paint, ink, weight)) for points, sides in lists if len(points) > 2]
+                pieces = []
+                for number, (points, sides) in enumerate(lists):
+                    spots = number < len(shape.on_texture) and shape.on_texture[number]
+                    real = [shape.points[place] for place in shape.faces[number]]
+                    for some, own, skin in textures.skins(fill.texture, real, spots, put) if spots else ():
+                        look = (rgb, fill.shine, _Coat(cover, skin)) if skin else paint
+                        ends = [a and sides[place] for a, place in zip(own, some, strict=True)]
+                        pieces.append(Piece([points[place] for place in some], ends, (look, ink, weight)))
+                    if not spots and len(points) > 2:
+                        pieces.append(Piece(points, sides, (paint, ink, weight)))
+                return pieces
+            rgb = textures.tinted(fill, self.colour(fill.colour, layer, found))
+            cover = 1 if fill.back else 0.5 if fill.shade else fill.cover
+            look = (rgb, fill.shine, _Coat(cover)), ink, weight, fill.dots
             return [Piece([put(p) for p in points], sides, look) for points, sides in lists]
         pieces = []
         for kind, lines, colour, width in self.shape(shape, found):
@@ -359,8 +378,10 @@ class _Lens:
             for piece in pieces
         ]
         paints, everywhere = [], (0, 0, math.inf, math.inf)
+        clear = None  # the last piece, if it's see-through
         for piece in back_to_front(small):
             paint, ink, weight, *dots = piece.look
+            before, clear = clear, None
             points = [(x * size, -y * size) for x, y, _ in piece.points]
             if paint and isinstance(paint[0], Image.Image):
                 # Only a part of it, if something goes through it.
@@ -371,7 +392,20 @@ class _Lens:
                 # A pattern is flat colours, which the light doesn't change.
                 paints.append(("dots", [points], paint[0], (dots[0], max(1, round(self.dot))), everywhere))
             elif paint:
-                paints.append(("area", [points], lit(*paint, piece.normal), 1, everywhere))
+                rgb, shine, coat = paint
+                colour = lit(rgb, shine, piece.normal)
+                if coat.skin:
+                    light = lit((0,) * 3, shine, piece.normal)[0], lit((255,) * 3, shine, piece.normal)[0]
+                    paints.append(("skin", [points], rgb, replace(coat, light=light), everywhere))
+                elif coat.cover < 1:
+                    if before and before.look[0] is paint and _in_line(before, piece):
+                        # Where the parts of a face meet, they'd be there twice.
+                        paints[-1][1].append(points)
+                    else:
+                        paints.append(("glass", [points], colour, coat, everywhere))
+                    clear = None if ink and any(piece.sides) else piece
+                else:
+                    paints.append(("area", [points], colour, 1, everywhere))
             if ink:
                 around = [*points, points[0]] if paint else points
                 lines = [[a, b] for a, b, side in zip(around, around[1:], piece.sides) if side]
@@ -460,10 +494,21 @@ class _Lens:
         elif fill.dots:
             paints.append(("dots", boundaries, fill.colour, (fill.dots, max(1, round(self.dot)))))
         elif not fill.lines:
-            paints.append(("area", boundaries, fill.colour, cover))
+            skin = self.tiled(fill.texture, boundaries, found)
+            paints.append(("skin", boundaries, fill.colour, _Coat(cover, skin)) if skin else
+                          ("area", boundaries, fill.colour, cover))  # fmt: skip
         if shape.pen:
             paints += self.lines(curves.strokes(shape, flat), shape.pen, found)
         return paints
+
+    def tiled(self, texture, boundaries, found):
+        """A texture with its dots as big as the screen's, or None if there isn't one that can be shown."""
+        image = texture and pixels.opened(texture.data)
+        points = [point for points in boundaries for point in map(self.place(found), points)] if image else []
+        if not points or any(not abs(value) < FURTHEST for point in points for value in point):
+            return None
+        corner, dot = [math.floor(min(values)) for values in zip(*points, strict=True)], max(1, round(self.dot))
+        return textures.Skin.level(texture, corner, image.width * dot, -image.height * dot)
 
     def inside(self, line, width):
         """Both edges of a line that's all inside a closed one. A small shape gets a thinner one."""
@@ -562,6 +607,21 @@ class _Lens:
         return paints
 
 
+@dataclass(frozen=True)
+class _Coat:
+    """How something is covered."""
+
+    cover: float  # how much of what's behind it is hidden
+    skin: textures.Skin | None = None
+    light: tuple = (0, 255)  # what black and white look like in the light that there is
+
+
+def _in_line(one, other):
+    """Whether two faces are in the same plane."""
+    away = (sum(a * b for a, b in zip(one.normal, piece.points[0], strict=True)) for piece in (one, other))
+    return math.dist(one.normal, other.normal) < 1e-6 and abs(next(away) - next(away)) < 1e-6
+
+
 class _Band:
     """Some rows of the picture, in supersampled pixels."""
 
@@ -600,6 +660,8 @@ class _Band:
             self.lines(clipped, colour, detail)
         elif clipped and kind == "dots":
             self.area(clipped, colour, 1, *detail)
+        elif clipped and kind in ("skin", "glass"):
+            self.area(clipped, colour, detail.cover, coat=detail, join=kind == "glass")
         elif clipped:
             self.area(clipped, colour, detail)
 
@@ -630,8 +692,8 @@ class _Band:
             else:
                 draw.line(points, colour, width, joint="curve")
 
-    def area(self, lists, colour, cover, dots=(), dot=1):
-        if len(lists) == 1 and cover == 1 and not dots:
+    def area(self, lists, colour, cover, dots=(), dot=1, coat=None, join=False):
+        if len(lists) == 1 and cover == 1 and not dots and not coat:
             ImageDraw.Draw(self.image).polygon(lists[0], colour)
             return
         lists = [geometry.clip_area(points, (0, 0, *self.image.size)) for points in lists]
@@ -646,14 +708,21 @@ class _Band:
             part = Image.new("1", (box[2] - box[0], box[3] - box[1]))
             ImageDraw.Draw(part).polygon([(x - box[0], y - box[1]) for x, y in points], 1)
             place = box[0] - left, box[1] - top, box[2] - left, box[3] - top
-            mask.paste(ImageChops.logical_xor(mask.crop(place), part), place)
+            both = ImageChops.logical_or if join else ImageChops.logical_xor
+            mask.paste(both(mask.crop(place), part), place)
         if dots:
             mask = ImageChops.logical_and(mask, _dotted(size, left, top + self.top, dots, dot))
-        elif cover == 0.5:
+        elif cover == 0.5 and not coat:
             # Every other pixel, which come out as an even mix.
             mask = ImageChops.logical_and(mask, _chequers(size, left + top + self.top))
         elif cover < 1:
             mask = mask.convert("L").point(lambda level: round(level * cover))
+        if coat and coat.skin:
+            seen = _patch(coat, colour, lists, (left, top), self.top, size)
+            self.image.paste(
+                seen.convert("RGB"), (left, top), ImageChops.multiply(mask.convert("L"), seen.getchannel("A"))
+            )
+            return
         self.image.paste(colour, (left, top), mask)
 
     def box(self, points):
@@ -694,6 +763,57 @@ class _Band:
             ImageDraw.Draw(shown).polygon([(x - left, y - self.top - top) for x, y in points], 255)
             mask = ImageChops.darker(mask, shown)
         self.image.paste(seen.convert("RGB"), (left, top), mask)
+
+
+def _patch(coat, colour, lists, corner, above, size):
+    """The part of a texture that's in a box, with its colour and the light. `above` is how far down the band starts."""
+    skin, image = coat.skin, pixels.opened(coat.skin.texture.data)
+    (left, top), (wide, high) = corner, size
+    points = [(x, y + above) for points in lists for x, y in points]
+    across, up = zip(*map(skin.spot, points), strict=True)
+    low = math.floor(min(across)), math.floor(min(up))
+    copies = tuple(max(1, math.ceil(max(some)) - least) for some, least in zip((across, up), low, strict=True))
+    # There's no use for more pixels than there are on the screen.
+    seen = (max(across) - min(across)) * image.width * (max(up) - min(up)) * image.height
+    times = max(1, int(math.sqrt(seen / (wide * high))))
+    while math.prod(copies) * (image.width / times + 1) * (image.height / times + 1) > MOST_TILED and (
+        times < max(image.size)
+    ):
+        times *= 2
+    if math.prod(copies) > MOST_TILED:
+        whole, copies, low = (
+            Image.new("RGBA", (1, 1), (*(pixels.average(skin.texture.data) or colour), 255)),
+            (1, 1),
+            (0, 0),
+        )
+        skin = replace(skin, rows=((0, 0, 0.5), (0, 0, 0.5), (0, 0, 1)))
+    else:
+        whole = _tiled(skin.texture.data, times, copies)
+    # From a place on the screen to one in the copies, whose first row is at the top.
+    (a, b, c), (d, e, f), (g, h, i) = skin.rows
+    start = left, top + above
+    c, f, i = (one * start[0] + two * start[1] + three for one, two, three in ((a, b, c), (d, e, f), (g, h, i)))
+    rows = (
+        [(p - low[0] * q) * whole.width / copies[0] for p, q in zip((a, b, c), (g, h, i), strict=True)],
+        [((low[1] + copies[1]) * q - p) * whole.height / copies[1] for p, q in zip((d, e, f), (g, h, i), strict=True)],
+    )
+    i = i or 1e-12
+    numbers = [value / i for value in (*rows[0], *rows[1], g, h)]
+    seen = whole.transform(size, Image.Transform.PERSPECTIVE, numbers, Image.Resampling.NEAREST)
+    dark, bright = coat.light
+    levels = [round(dark + (bright - dark) * level * own / 255 / 255) for own in colour for level in range(256)]
+    return seen.point([*levels, *range(256)])
+
+
+@lru_cache(32)
+def _tiled(data, times, copies):
+    """Some copies of a picture side by side, with fewer pixels than it has."""
+    image = pixels.opened(data)
+    image = image.reduce(times) if times > 1 else image
+    whole = Image.new("RGBA", (image.width * copies[0], image.height * copies[1]))
+    for x, y in itertools.product(range(copies[0]), range(copies[1])):
+        whole.paste(image, (x * image.width, y * image.height))
+    return whole
 
 
 @lru_cache(1)

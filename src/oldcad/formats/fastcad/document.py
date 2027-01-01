@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.fastcad.implode import explode
+from oldcad.shared.beside import nothing
 
 MAGIC = b"FCW (FastCAD for Windows)"
 START = 128  # where the blocks begin
@@ -223,6 +224,7 @@ class Document:
     end: bytes = b""  # what's left over
     problem: str = ""
     packed: tuple = field(default=(), repr=False)  # the blocks as they were, and the same packed
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @property
     def start(self):

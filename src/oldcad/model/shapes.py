@@ -52,18 +52,31 @@ class Mark:
     row: tuple  # and to the next row of them
 
 
+@dataclass(frozen=True)
+class Texture:
+    """A picture that covers something, over and over.
+
+    On an area it starts at the top left of that, and each dot of it is a dot of the screen. On a solid it's wherever
+    the mesh says.
+    """
+
+    data: bytes = field(default=b"", repr=False)  # a whole file, such as a PNG or a BMP, or empty if it isn't there
+    name: str = ""  # of the file that it's from, just as the drawing has it, which can be a whole path
+
+
 @dataclass
 class Fill:
     colour: Colour = BY_LAYER
     pattern: str = ""  # the name of one that isn't in the file
     shade: str = ""  # "half-tone" or "shadow", which let some of what's behind show through
-    cover: float = 1  # how much of the area gets the colour
+    cover: float = 1  # how much of the area gets the colour, or how much of what's behind a solid it hides
     back: Colour | None = None  # what goes on the rest of it, if it isn't see-through
     lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
     marks: tuple = ()  # to draw on it, and not fill it
     dots: tuple = ()  # 8 rows of 8 bits from the top left, or 16 rows of two bytes, in dots of the screen
     shine: float | None = None  # how much paler the face of a solid is where it looks at you, up to 1. Its inside
     # is darker. With 0 it's the same colour all over, and without any it's darker where it's turned from the light
+    texture: Texture | None = None  # a picture to fill it with. The colour tints that, and white leaves it as it is
 
     @property
     def spacing(self):

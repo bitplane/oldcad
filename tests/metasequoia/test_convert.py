@@ -97,7 +97,7 @@ def test_materials_have_a_colour_and_a_cover():
     fills = [mesh.fill for mesh in meshes(read("fine/mat-two.mqo").objects)]
     assert [fill.colour.rgb for fill in fills] == [(255, 0, 0), (0, 255, 0)]
     assert meshes(read("fine/mat-alpha.mqo").objects)[0].fill.cover == 0.5
-    assert meshes(read("fine/tex.mqo").objects)[0].fill.pattern == "check.bmp"
+    assert meshes(read("fine/tex.mqo").objects)[0].fill.texture.name == "check.bmp"
 
 
 def test_settings_are_attributes():

@@ -19,9 +19,9 @@ def surface(points, faces, segments, kind):
 class _Surface:
     def __init__(self, points, faces, segments, kind):
         self.points, self.segments, self.pulled = points, segments, kind == PULLED_IN
-        self.faces = [(corners, look) for corners, look in faces if len(set(corners)) == 4 == len(corners)]
+        self.faces = [face for face in faces if len(set(face[0])) == 4 == len(face[0])]
         self.beside = {}
-        for number, (corners, _) in enumerate(self.faces):
+        for number, (corners, *_) in enumerate(self.faces):
             for side in range(4):
                 self.beside.setdefault(frozenset((corners[side], corners[side - 1])), []).append(number)
         self.sums, self.places = {}, {}
@@ -29,14 +29,16 @@ class _Surface:
     def run(self):
         steps, made = range(self.segments + 1), []
         rows = [_weights(step / self.segments) for step in steps]
-        for number, (corners, look) in enumerate(self.faces):
+        for number, (corners, look, spots) in enumerate(self.faces):
             pulls = [self.corner(number, side) for side in range(4)]
             keys = {}
             for i, j in product(steps, steps):
                 keys[i, j] = self.key(number, corners, i, j)
                 self.add(keys[i, j], self.point(corners, pulls, rows[i], rows[j], i / steps[-1], j / steps[-1]))
             for j, i in product(steps[:-1], steps[:-1]):
-                made.append(([keys[i, j], keys[i + 1, j], keys[i + 1, j + 1], keys[i, j + 1]], look))
+                square = (i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)
+                places = [_between(spots, *(step / self.segments for step in at)) for at in square] if spots else []
+                made.append(([keys[at] for at in square], look, places))
         return [tuple(value / count for value in total) for *total, count in self.sums.values()], made
 
     def key(self, number, corners, i, j):
@@ -135,6 +137,12 @@ class _Surface:
             edge = next(corner for corner in (corners[at - 1], corners[(at + 1) % 4]) if corner != edge)
             found.append((edge, corners[(at + 2) % 4]))
         return found, False
+
+
+def _between(spots, u, v):
+    """Where a point of a patch is on its texture, from where its corners are."""
+    a, b, c, d = ((1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v)
+    return tuple(p * a + q * b + r * c + s * d for p, q, r, s in zip(*spots, strict=True))
 
 
 def _nearer(out, in_):

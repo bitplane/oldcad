@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, dimensions, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, parts, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 
@@ -77,6 +77,7 @@ class Limits:
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
+    textures: object = None  # a function that says if a shape can be filled with its picture
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
 
 
@@ -87,7 +88,11 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     a place that turns it to be looked at, if that isn't the usual way.
     """
     original = in_space(original) if limits.models else original
-    return _Simplifier(original, limits, tolerance, set(same), facing).run()
+    original, count = textures.without(original, set(same), limits.textures)
+    new = _Simplifier(original, limits, tolerance, set(same), facing).run()
+    if count:
+        new.note(textures.LOST, count=count)
+    return new
 
 
 def with_a_view(original):
@@ -969,6 +974,10 @@ class _Simplifier:
 
     def fill(self, fill):
         """The nearest fill that there is."""
+        if fill.texture:
+            # Its colour is only a tint, so it can be the colour of the paper.
+            near = self.fill(replace(fill, texture=None, colour=kinds.BY_LAYER))
+            return replace(near, texture=fill.texture, colour=fill.colour)
         if not self.limits.fills and (self.limits.own_fills or not self.limits.own_colours):
             return fill
         if not self.limits.fills or self.limits.keeps_fill and self.limits.keeps_fill(fill):

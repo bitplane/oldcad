@@ -9,6 +9,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError
+from oldcad.shared.beside import nothing
 
 COUNT = struct.Struct("<i")
 CORNER = struct.Struct("<5fB3x")  # its place, its place on the picture, and whether it's selected
@@ -103,6 +104,7 @@ class Document:
     alone: bool = False  # it's an object that was saved by itself
     problem: str = ""
     data: bytes = field(default=b"", compare=False, repr=False)  # the whole file
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @classmethod
     def parse(cls, data, tolerant=False):

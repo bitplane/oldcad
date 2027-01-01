@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
+from oldcad.shared.beside import nothing
 
 START = re.compile(rb'\s*(?:/\*.{0,1000}?\*/\s*)*header\s*\{\s*version\s*\{\s*"[^"]{0,40}"\s*\}', re.DOTALL)
 TOKEN = re.compile(
@@ -74,6 +75,7 @@ class Document:
     text: str  # all of it, with a letter for each byte
     chunks: list
     problem: str = ""
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @classmethod
     def parse(cls, data, tolerant=False):

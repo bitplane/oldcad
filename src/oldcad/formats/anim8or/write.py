@@ -10,11 +10,24 @@ import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
-from oldcad.formats.anim8or.convert import CAPITAL, DEFAULT, KINDS, PAPER, PROGRAM, SMOOTH, convert, fill_of, length_of
+from oldcad.formats.anim8or.convert import (
+    CAPITAL,
+    DEFAULT,
+    EDITORS,
+    KINDS,
+    ON_TEXTURE,
+    PAPER,
+    PROGRAM,
+    SMOOTH,
+    convert,
+    files_of,
+    fill_of,
+    length_of,
+)
 from oldcad.formats.anim8or.document import Chunk, Document
 from oldcad.model.shapes import Area, Bezier, Fill, Line, Lines, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import arial, curves, lettering, triangles
+from oldcad.shared import arial, curves, lettering, textures, triangles
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 ROOM = 190, 130, 190  # of the program's units that there are in its front view when it opens a file, and as deep
@@ -35,6 +48,7 @@ LIMITS = Limits(
     degree=3,
     fills=(Fill(),),
     keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks or fill.dots),
+    textures=textures.is_linked,
     paper=PAPER,
     layers=65536,  # which only matter for their colours
     layer_name=0,
@@ -155,6 +169,7 @@ class _Writer:
         self.lift = self.level = 0
         self.faces = 0
         self.names, self.looks, self.made = set(), {}, []
+        self.files, self.pictures = files_of(source) if source else {}, {}  # of textures, and the names of the new ones
         self.shared = {chunk.title: chunk for chunk in source.every("material")} if source else {}
 
     def run(self):
@@ -166,6 +181,10 @@ class _Writer:
             text = self.again(text)
         else:
             text += self.object("object01", self.new.objects) + "\n"
+        if self.pictures:
+            first = min(at for name in ("object", *EDITORS) if (at := text.find(f"\n{name} {{")) >= 0) + 1
+            made = [Chunk("texture", [title, Chunk("file", [name])]) for name, title in self.pictures.items()]
+            text = text[:first] + "".join(f"{_text(chunk)}\n" for chunk in made) + text[first:]
         return text.replace("\r\n", "\n").replace("\n", ending).encode("latin-1", "replace")
 
     def again(self, text):
@@ -258,7 +277,7 @@ class _Writer:
         own = {part.title: part for part in kept if part.name == "material"}
         self.looks, self.made = {}, []
         for title, material in (self.shared | own).items():
-            self.looks.setdefault(_look(fill_of(material)), title)
+            self.looks.setdefault(_look(fill_of(material, self.files)), title)
         self.looks[_look(fill_of(None))] = DEFAULT
         self.titles = {*self.shared, *own, DEFAULT}
         self.names = {item.name for item in self.original.everything()}
@@ -314,7 +333,8 @@ class _Writer:
     def material(self, fill, layer):
         """The name of a material for a fill, which is a new one if there isn't any."""
         rgb = tuple(max(0, min(255, round(level))) for level in self.new.rgb(fill.colour, layer) or (0, 0, 0))
-        look = rgb, int(max(0, min(1, fill.cover)) * 255 + EXACT), ""
+        picture = self.texture(fill.texture) if fill.texture else ""
+        look = rgb, int(max(0, min(1, fill.cover)) * 255 + EXACT), fill.texture.name if picture else ""
         if look in self.looks:
             return self.looks[look]
         start = "colour {} {} {}".format(*rgb) + (f" {look[1]}" if look[1] < 255 else "")
@@ -323,14 +343,31 @@ class _Writer:
         self.titles.add(title)
         self.looks[look] = title
 
-        def part(name, share, rgb=rgb):
-            return Chunk(name, [Chunk("rgb", list(rgb)), Chunk("factor", [float(share)])])
+        def part(name, share, rgb=rgb, more=()):
+            return Chunk(name, [Chunk("rgb", list(rgb)), Chunk("factor", [float(share)]), *more])
+
+        how = [Chunk("blendmode", [_Raw("decal")]), Chunk("alphamode", [_Raw("none")])]
+        more = [Chunk("texturename", [picture]), Chunk("textureparams", how)] if picture else []
 
         surface = [Chunk("rgb", list(rgb)), Chunk("lockambiantdiffuse")]
-        surface += [part("ambiant", 0.3), part("diffuse", 0.7), part("specular", 0.2, (255,) * 3)]
+        surface += [part("ambiant", 0.3), part("diffuse", 0.7, more=more), part("specular", 0.2, (255,) * 3)]
         surface += [Chunk("alpha", [look[1]])] if look[1] < 255 else []
         self.made.append(Chunk("material", [title, Chunk("surface", [*surface, Chunk("phongsize", [32])])]))
         return title
+
+    def texture(self, texture):
+        """What the program is to call a picture, which has its own name for each file."""
+        known = next((title for title, name in self.files.items() if name == texture.name), None)
+        name = textures.file_name(texture)
+        if known or not name:
+            return known or ""
+        if name not in self.pictures:
+            self.new.note(textures.LINKED)
+            stem = _plain(name.rpartition(".")[0]) or "texture"
+            used = {*self.files, *self.pictures.values()}
+            titles = itertools.chain([stem], (f"{stem}{number}" for number in itertools.count(2)))
+            self.pictures[name] = next(title for title in titles if title not in used)
+        return self.pictures[name]
 
     # Shapes.
 
@@ -421,18 +458,23 @@ class _Writer:
         if shape.pen:
             self.new.note("solid-changed: A solid lost the lines along its edges, and only has its faces")
         points = [self.put(point) for point in shape.points]
-        faces, more = [], dict(zip(points, range(len(points)), strict=True))
-        for face in shape.faces:
+        faces, more, spots = [], dict(zip(points, range(len(points)), strict=True)), []
+        for number, face in enumerate(shape.faces):
+            own = shape.on_texture[number] if number < len(shape.on_texture) else []
             corners = [points[place] for place in face]
             facing = triangles.normal(corners) if len(corners) > 2 else None
             if not facing:
                 continue
             if len(face) == 3 or triangles.is_convex([triangles.Plane(corners, facing).down(c) for c in corners]):
                 faces.append(list(face))
+                spots.append(own)
                 continue
+            spot = textures.spot_finder(corners, own) if own else None
             for three in triangles.face(corners, facing):
                 faces.append([more.setdefault(corner, len(more)) for corner in three])
-        return self.mesh(points, more, faces, shape.fill, layer, max(1, round(math.degrees(shape.smooth))))
+                spots.append(list(map(spot, three)) if spot else [])
+        smooth = max(1, round(math.degrees(shape.smooth)))
+        return self.mesh(points, more, faces, shape.fill, layer, smooth, spots)
 
     def area(self, shape, layer):
         edges = [edge for edge in curves.boundaries(shape, 0) if len(edge) > 2]
@@ -457,18 +499,25 @@ class _Writer:
             self.level -= 0.5
         return found
 
-    def mesh(self, points, more, faces, fill, layer, smooth):
-        """A mesh with some points, and the ones after them by their numbers."""
+    def mesh(self, points, more, faces, fill, layer, smooth, spots=()):
+        """A mesh with some points, and the ones after them by their numbers. `spots` are on a texture."""
         points = [*points, *(point for point, number in more.items() if number >= len(points))]
-        faces = [[a for a, b in zip(face, [face[-1], *face], strict=False) if a != b] for face in faces]
-        faces = [face for face in faces if len(face) > 2]
+        places, found = {}, []
+        for face, own in itertools.zip_longest(faces, spots, fillvalue=()):
+            kept = [a != b for a, b in zip(face, [face[-1], *face], strict=False)]
+            corners = [[corner] for corner in itertools.compress(face, kept)]
+            for corner, spot in zip(corners, itertools.compress(own, kept), strict=False):
+                corner.append(places.setdefault(spot, len(places)))
+            if len(corners) > 2:
+                found.append(corners)
+        faces = found
         self.faces += len(faces)
         if self.faces > MOST_FACES:
             raise FormatError(f"{PROGRAM} would need more than {MOST_FACES} faces for this")
         if not faces:
             return []
         name = self.material(fill, layer)
-        sides = [[len(face), 1, 0, -1, [[corner] for corner in reversed(face)]] for face in faces]
+        sides = [[len(face), ON_TEXTURE if len(face[0]) > 1 else 1, 0, -1, face[::-1]] for face in faces]
         return [
             Chunk(
                 "mesh",
@@ -478,6 +527,7 @@ class _Writer:
                     Chunk("smoothangle", [smooth]),
                     Chunk("materiallist", [Chunk("materialname", [name])]),
                     Chunk("points", [list(point) for point in points]),
+                    *([Chunk("texcoords", [list(place) for place in places])] if places else []),
                     Chunk("faces", [value for side in sides for value in side]),
                 ],
             )
@@ -493,7 +543,7 @@ def _round_number(value, up):
 
 
 def _look(fill):
-    return tuple(fill.colour.rgb), int(fill.cover * 255 + EXACT), fill.pattern
+    return tuple(fill.colour.rgb), int(fill.cover * 255 + EXACT), fill.texture.name if fill.texture else ""
 
 
 def _deep(point):

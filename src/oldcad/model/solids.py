@@ -21,6 +21,9 @@ class Mesh(Shape):
     fill: Fill | None = None  # without one, you can see through it
     smooth: float = 0  # the pen leaves out a side where two faces turn by less than this
     hidden: list = field(default_factory=list)  # for each face, whether the pen leaves out each of its sides
+    # For each face, where its corners are on the texture of the fill: from (0, 0) at the bottom left of that to (1, 1)
+    # at the top right, and past those on the next copies of it. A face without them has the texture's average colour.
+    on_texture: list = field(default_factory=list)
 
     def _along(self):
         """The way that the faces on each side of every edge look."""
@@ -170,7 +173,8 @@ def mirrored(mesh, point, normal):
     # Its faces go round the other way, to still be seen from outside.
     hidden = [[*sides[-2::-1], sides[-1]] for sides in mesh.hidden]
     faces = [face[::-1] for face in mesh.faces]
-    return Mesh(points, faces, mesh.pen, mesh.fill, mesh.smooth, hidden, layer=mesh.layer)
+    spots = [face[::-1] for face in mesh.on_texture]
+    return Mesh(points, faces, mesh.pen, mesh.fill, mesh.smooth, hidden, spots, layer=mesh.layer)
 
 
 @curves._moved.register

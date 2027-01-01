@@ -120,6 +120,37 @@ its pixels, so copy that file to where the drawing goes.
 
 To get the pixels, use `Image.open(io.BytesIO(photo.data))` with Pillow.
 
+### Textures
+
+A `Texture` in a `Fill` covers something with a picture, over and over. The colour of the fill tints it, and white
+leaves it as it is:
+
+```python
+from oldcad.model.shapes import Area, Colour, Fill, Texture
+from oldcad.model.solids import Mesh
+
+bricks = Texture(Path("bricks.png").read_bytes(), "bricks.png")
+white = Colour(rgb=(255, 255, 255))
+
+# On something flat it starts at the top left, and each dot of the picture is a dot of the screen.
+drawing.add(Area([[(0, 0), (40, 0), (40, 30), (0, 30)]], Fill(white, texture=bricks)))
+
+# A mesh says where each corner of each face is on the picture, so this wall is 4 copies long and 2 high.
+wall = Mesh([(0, 0, 0), (40, 0, 0), (40, 0, 20), (0, 0, 20)], [[0, 1, 2, 3]], fill=Fill(white, texture=bricks))
+wall.on_texture = [[(0, 0), (4, 0), (4, 2), (0, 2)]]
+drawing.add(wall)
+```
+
+`(0, 0)` is the bottom left of the picture and `(1, 1)` its top right. Faces without places get the average colour of
+the picture, and so does everything in formats that can't have one, with the note `fill-changed`. SVG and glTF have
+the pictures inside. Anim8or, Easymodel, FastCAD and Metasequoia files only have their names, so copy them to where the
+drawing goes. Those programs open BMP files, and not always other kinds.
+
+### Seeing through things
+
+`Fill(cover=0.4)` lets 60% of what's behind a solid show through, or what's behind an area. Pictures, SVG, glTF,
+Anim8or and Metasequoia have it.
+
 ## Saving
 
 ```python
