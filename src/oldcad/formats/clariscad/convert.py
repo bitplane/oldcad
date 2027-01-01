@@ -15,7 +15,7 @@ from oldcad.formats.clariscad import tables
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS, Attribute, Drawing, Group, Layer, Object, Sheet
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Lines, Marker, Pen, Text
-from oldcad.shared import parts
+from oldcad.shared import curves, parts
 
 KINDS = {
     raw.TEXT: "text",
@@ -29,6 +29,7 @@ KINDS = {
     raw.WALL: "wall",
     raw.POINT: "point",
 }
+CURVES = "arc", "polygon", "freehand"  # that the arc of an angle can be
 DEEPEST = 50
 CROSS = 2  # points that the cross for a point goes to each side
 CORNER = 4096  # parts of a point, for the size of a rounded corner
@@ -182,12 +183,40 @@ class Maker:
         item.scale = scales.pop() if len(scales) == 1 else None
         lines = [shape for child in children for shape in child.shapes if isinstance(shape, Line)]
         texts = [shape.text for shape in shapes if isinstance(shape, Text)]
-        points, roles = _measured(lines) if item.word in ("linear dimension", "dimension") else ([], ())
+        points, roles = self.measured(item.word, children, lines)
         points = points or [point for line in lines[:1] for point in line.points]
         pen = lines[0].pen if lines else Pen()
         item.shapes = [Dimension(item.word, points, text=" ".join(texts), pen=pen, roles=roles)]
         item.drawn = shapes
         item.children = []
+
+    def measured(self, word, children, lines):
+        """The points of a dimension and what they are. An angle or a circle has lines first that it's of, and which are
+        only seen if they're drawn."""
+        if word in ("linear dimension", "dimension"):
+            return _measured(lines)
+        found = []
+        for child in children:
+            if (record := child.source) and not isinstance(record, list) and record.kind == raw.LINE:
+                ruler = self.rulers[record.ruler] if record.ruler < len(self.rulers) else None
+                found.append(Shapes(self, record, ruler or self.ruler_used).ends())
+        if word == "radius" and found:
+            return found[0], ("centre", "edge")
+        if word == "diameter" and found:
+            centre, edge = found[0]
+            return [tuple(2 * a - b for a, b in zip(centre, edge, strict=True)), edge], ("far", "edge")
+        paths = [
+            curves.flatten(shape, self.ruler_used.scale * tables.POINT / UNITS[self.ruler_used.unit])
+            for child in children
+            if child.word in CURVES
+            for shape in child.shapes
+            if not isinstance(shape, Area)
+        ]
+        path = max(paths, key=lambda points: math.dist(points[0], points[-1]), default=())
+        if word == "angular dimension" and len(found) > 1 and len(path) > 2:
+            roles = "first", "first end", "second", "second end", "line"
+            return [*found[0], *found[1], path[len(path) // 2][:2]], roles
+        return [], ()
 
     def library(self):
         """The things that the drawing has names for, to use them again."""
@@ -339,9 +368,8 @@ class Shapes:
         angle, (up, near, down, far) = found
         return angle, (left + (near + far) / 2, top + (up + down) / 2), far - near, down - up
 
-    def line(self):
-        if not self.pen:
-            return [], None
+    def ends(self):
+        """The two points of a line."""
         top, left, bottom, right = self.box
         if self.record.flags & raw.HAS_CHUNK:
             # The box would have the arrowheads in it.
@@ -352,7 +380,12 @@ class Shapes:
             )
         across = (right, left) if self.record.data[17] & raw.LEFTWARDS else (left, right)
         up = (bottom, top) if self.record.data[17] & raw.UPWARDS else (top, bottom)
-        points = [self.at(across[0], up[0]), self.at(across[1], up[1])]
+        return [self.at(across[0], up[0]), self.at(across[1], up[1])]
+
+    def line(self):
+        if not self.pen:
+            return [], None
+        points = self.ends()
         if not self.record.flags & raw.HAS_CHUNK:
             return [Line(points, self.pen)], None
         which = struct.unpack_from(">H", self.record.chunk, 2)[0]

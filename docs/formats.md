@@ -186,6 +186,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [VersaCAD 2.1](versacad-mac.md) | `versacadmac` | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | `2D` |
 
 - **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`. New dimensions become its own if they have arrows, and the text goes along the line. One that's measured at an angle of its own is lines and text.
+- **Claris CAD 2.** New dimensions become its own if they have arrows. If you move the text of one, the program lays it out again and works out the number in inches.
 - **VersaCAD 2.1.** Writes 2D drawings, and changes to a library.
 
 ## Acorn

@@ -384,6 +384,7 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
         "allycad",
         "autosketch",
         "cadintosh",
+        "clariscad",
         "deltacad",
         "fastcad",
         "justcad",

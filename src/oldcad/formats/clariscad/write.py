@@ -11,12 +11,13 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.clariscad import document as raw
-from oldcad.formats.clariscad import tables
+from oldcad.formats.clariscad import own, tables
 from oldcad.formats.clariscad.convert import CROSS, convert, library_items, spline, spline_lines, turn
 from oldcad.formats.clariscad.document import Document, Record, pack_heap, pascal_strings
 from oldcad.model import drawing
-from oldcad.model.shapes import Area, Bezier, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.model.shapes import Area, Bezier, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.shared import curves
+from oldcad.shared.extent import millimetre
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import DOT, Limits, simplify
 
@@ -38,7 +39,9 @@ BOX_SPARE = 2  # points that the box of a caption is wider than its letters
 
 
 def keeps(thing):
-    """Whether something odd can stay: a pen with a pattern, or a curve that's just what the program would make."""
+    """Whether something odd can stay: a pen with a pattern, or a curve or a dimension that the program would make."""
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, own.Ours)
     if isinstance(thing, Bezier):
         held = thing.points[::3]
         if thing.degree != 3 or len(held) < 3 or len(thing.points) % 3 != 1:
@@ -105,6 +108,8 @@ def write(original):
         else item
         for item in original.objects
     ]
+    with_own = own.remade(replace(original, objects=plain), same, millimetre(original))
+    plain, symbols = with_own.objects, with_own.symbols
     layers = original.layers
     if not source:
         # The empty ones aren't worth keeping, as some programs always have 256.
@@ -115,7 +120,12 @@ def write(original):
     runs = []
     for scale, items in itertools.groupby(plain, _scales(original)):
         runs.append(
-            (scale, simplify(replace(original, objects=list(items), layers=layers, groups=[]), limits, same=same))
+            (
+                scale,
+                simplify(
+                    replace(original, objects=list(items), symbols=symbols, layers=layers, groups=[]), limits, same=same
+                ),
+            )
         )
     if not runs:
         runs = [(_scales(original)(None), simplify(replace(original, layers=layers, groups=[]), limits))]
@@ -343,6 +353,8 @@ class _Builder:
         """The records for a shape that's been cut down to the ones that there are."""
         if isinstance(shape, Text):
             return self.text(shape)
+        if isinstance(shape, Dimension):
+            return self.dimension(shape)
         if isinstance(shape, Marker):
             boxes = [(x - CROSS, y - CROSS, x + CROSS, y + CROSS) for x, y in map(self.at, shape.points)]
             number, _, pattern, dash = self.pen(Pen(colour=tables.colour(2)))
@@ -364,6 +376,30 @@ class _Builder:
             return [self.line(points, look, shape.ends if isinstance(shape, Line) else ("", ""))]
         kind = raw.POLYGON | raw.CLOSED * closed
         return [self.path(kind, points, look, inside, 0)]
+
+    def dimension(self, shape):
+        """A group with the parts of a dimension, in the order that the program has them in."""
+        found, text = own.pieces(shape)
+        parts = [], []
+        for part, about in found:
+            records = self.shape(part)
+            if not records:
+                return []  # as its arc is too small to see
+            (record,) = records
+            parts[about.late].append(own.marked(record if about.seen else own.unseen(record), about.number))
+        numbers = {own.ANGULAR: own.ANGLE_TEXT, own.LINEAR: own.LENGTH_TEXT}
+        (text,) = self.text(text)
+        top, left, bottom, right = text.box
+        nothing, margin = self.pen(None), own.MARGIN
+        around = self.record(raw.RECTANGLE, (left - margin, top - margin, right + margin, bottom + margin), nothing)
+        middle = ((left + right) / 2, (top + bottom) / 2) * 2
+        last = [
+            own.marked(self.record(raw.LINE, middle, nothing), number, raw.IN_DIMENSION)
+            for number in own.LAST.get(shape.kind, own.USUAL_LAST)
+        ]
+        around = own.marked(around, own.BOX, raw.IN_DIMENSION)
+        text = own.marked(text, numbers.get(shape.kind, own.ROUND_TEXT))
+        return own.group(shape.kind, [around, *parts[0], text, *parts[1], *last])
 
     def path(self, kind, points, look, inside, held):
         box = _box(points)
@@ -628,7 +664,7 @@ def _around(new):
             cos, sin = math.cos(shape.angle), math.sin(shape.angle)
             x, y = shape.position
             points += [(x + a * cos - b * sin, y + a * sin + b * cos) for a in (0, size) for b in (0, shape.height)]
-        elif isinstance(shape, Marker):
+        elif isinstance(shape, (Dimension, Marker)):
             points += shape.points
         else:
             edge = shape.boundaries[0] if isinstance(shape, Area) else shape

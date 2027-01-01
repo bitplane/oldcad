@@ -22,6 +22,8 @@ from oldcad.model.drawing import Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.shared import curves
 from oldcad.shared.macfile import MacFile
+from tests.dimension_sheet import found as dimensions_in
+from tests.dimension_sheet import sheet
 
 DATA = Path(__file__).parents[1] / "data" / "claris-cad"
 FILES = [path for folder in (DATA, DATA / "fine") for path in sorted(folder.glob("*.c[as][dt].bin"))]
@@ -497,6 +499,33 @@ def test_a_drawing_from_another_program():
     assert found.unit == "m"
     assert "A dimension became lines and text" in notes
     assert len(found.objects) >= len(shed.objects)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    drawing, notes = written(sheet(drawn=drawn))
+    texts = [text for _, text in dimensions_in(drawing)]
+    assert texts == ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"]
+    assert "A dimension became lines and text" not in notes
+
+
+def test_the_lines_of_a_dimension_are_in_the_programs_order():
+    """It finds them by their place when somebody moves the text."""
+
+    def numbers(data):
+        records = [record for layer in Document.parse(data).layers for record in layer.records]
+        first, last = (next(i for i, r in enumerate(records) if r.kind == kind) for kind in (raw.START, raw.END))
+        return [struct.unpack_from(">f", record.data, 28)[0] for record in records[first + 1 : last]]
+
+    for kind, name in (("level", "dim-lin"), ("radius", "dim-radius"), ("diameter", "dim-diam")):
+        ours = numbers(clariscad.write(sheet(kind))[0])
+        theirs = numbers((DATA / "fine" / f"{name}.cad.bin").read_bytes())
+        assert ours == theirs
+
+
+def test_a_dimension_too_small_to_see():
+    _, notes = written(oldcad.read(DATA.parent / "draftchoice" / "angle-far.dch"))
+    assert "A curve too small to see was left out" in notes
 
 
 def test_rounded_corners_are_curves():
