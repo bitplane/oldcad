@@ -1,0 +1,314 @@
+"""Turns a general drawing into a Master CAD model, or into a print file if it came from one.
+
+Whatever came from one and hasn't changed keeps its bytes. All that the program has is lines and flat faces in space.
+"""
+
+import itertools
+import math
+import unicodedata
+from dataclasses import replace
+
+from oldcad import curves, geometry, lettering
+from oldcad.errors import FormatError
+from oldcad.mastercad import document as raw
+from oldcad.mastercad import tables
+from oldcad.mastercad.convert import PAGE, PROGRAM, SOLID, convert
+from oldcad.risccad.tables import FONT
+from oldcad.shapes import Area, Line, Lines, Text
+from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.solids import Mesh
+
+MOST_CORNERS = 120
+MOST_ELEMENTS = 20000
+FURTHEST = 1600  # metres from 0, as the program stops at anything that's further off its screen than that
+SMALLEST = 1  # metre across a drawing, so that it has enough steps to look right
+CLOSE = 1e-9
+
+
+def _length(text):
+    """How long a text is in the letters that are used for it, in widths of one."""
+    font = lettering.KNOWN[FONT]
+    return max(0, (len(text) - 1) * font.step + font.width) / font.width
+
+
+LIMITS = Limits(
+    program=PROGRAM,
+    unit="m",
+    shapes=(Area, Line, Lines, Text),
+    paper=tables.PAPER,
+    layers=65536,  # which aren't in the file
+    first_layer=0,
+    layer_name=0,
+    hides_layers=False,
+    letters="latin-1",
+    length_of=_length,
+    points=MOST_CORNERS,
+    slants=True,
+    mirrored_text=True,
+    heights=True,
+    several=True,
+    groups=True,
+    keeps=lambda shape: isinstance(shape, Line),  # as it can have any number of them one after the other
+)
+PRINTED = replace(LIMITS, shapes=(Line, Lines, Text), heights=False)
+
+
+def write(original):
+    """The bytes of a file, and notes on what it couldn't hold."""
+    source = original.source if isinstance(original.source, (raw.Document, raw.PrintFile)) else None
+    before = convert(source) if source else None
+    if before and before == original:
+        return source.to_bytes(), []
+    kept = {}
+    if before and before.unit == original.unit and before.layers == original.layers and before.views == original.views:
+        were = {item.id: item for item in before.objects}
+        kept = {item.id: item.source for item in original.objects if were.get(item.id) == item}
+    printed = isinstance(source, raw.PrintFile)
+    new = simplify(at_real_size(original), PRINTED if printed else LIMITS, same=kept)
+    looks = [getattr(shape, "pen", None) for item in new.objects if item.id not in kept for shape in _shapes(item)]
+    if any(pen and new.rgb(pen.colour, next(iter(new.layers))) not in (None, tables.INK) for pen in looks):
+        new.note("Every line is black")
+    if any(
+        isinstance(shape, Area) and len(shape.boundaries) > 1 for item in original.everything() for shape in item.shapes
+    ):
+        new.note("There's a line from the edge of an area to each hole in it")
+    if source and source.problem:
+        new.note("What couldn't be read in the file was left out")
+    if printed:
+        return _printed(new, source, kept), new.notes
+    return _Writer(new, kept, {item.id for item in before.objects} if before else set()).run(), new.notes
+
+
+def _printed(new, source, kept):
+    """A print file for the same page. Whatever isn't on that is left out, as the program does."""
+    lines, size = [], source.zoom / 1000
+    for item in new.objects:
+        if item.id in kept:
+            lines.append(kept[item.id])
+            continue
+        for points in _strokes(item, new):
+            for ends in itertools.pairwise(point[:2] for point in points):
+                found = _clipped(ends, [length * size for length in PAGE])
+                if found != ends:
+                    new.note("What isn't on the page was left out")
+                if found:
+                    lines.append(
+                        tuple(
+                            round(length * source.zoom - value * raw.PRINT_STEPS)
+                            for point in found
+                            for value, length in zip(point, raw.PAGE, strict=True)
+                        )
+                    )
+    return raw.PrintFile(source.zoom, lines).to_bytes()
+
+
+def _clipped(ends, page):
+    """The part of a line that's on the page, or None."""
+    (x, y), there = ends
+    first, last = 0, 1
+    for start, way, most in zip((x, y), (there[0] - x, there[1] - y), page, strict=True):
+        if not way:
+            if not -CLOSE <= start <= most + CLOSE:
+                return None
+            continue
+        near, far = sorted(((-CLOSE - start) / way, (most + CLOSE - start) / way))
+        first, last = max(first, near), min(last, far)
+    if first > last:
+        return None
+    if (first, last) == (0, 1):
+        return ends
+    return tuple((x + (there[0] - x) * part, y + (there[1] - y) * part) for part in (first, last))
+
+
+def _strokes(item, new):
+    """All the lines in an object, and in the ones that are in it."""
+    for shape in _shapes(item):
+        if isinstance(shape, Text):
+            yield from _letters(shape, new)
+        else:
+            yield from _lines(shape)
+
+
+def _shapes(item):
+    left = [item]
+    while left:
+        item = left.pop()
+        yield from item.shapes
+        left += reversed(item.children)
+
+
+def _lines(shape):
+    if isinstance(shape, Lines):
+        return shape.lines
+    return [[*shape.points, shape.points[0]]] if shape.closed else [shape.points]
+
+
+def _letters(shape, new):
+    """The lines of a text, which is all that the program makes of one too."""
+    known = lettering.KNOWN[FONT].letters
+    plain = "".join(_nearest(letter, known) for letter in shape.text)
+    if not plain.strip() or not shape.height:
+        return []
+    new.note("A text became lines, as Master CAD has no others")
+    if plain != shape.text:
+        new.note("Some of the letters became the nearest ones that there are lines for")
+    return lettering.lines(replace(shape, text=plain, font=FONT)).lines
+
+
+def _nearest(letter, known):
+    """The same letter if there's one, or else without its accent, or a question mark."""
+    plain = unicodedata.normalize("NFKD", letter)[0]
+    return next((one for one in (letter, plain) if one in known or one.isspace()), "?")
+
+
+class _Writer:
+    def __init__(self, new, kept, taken):
+        self.new, self.kept, self.taken = new, kept, taken
+
+    def run(self):
+        self.found = []  # elements with their points in metres
+        same = set()
+        number = max(self.taken, default=0)
+        for item in self.new.objects:
+            if item.id in self.kept:
+                same |= set(map(id, self.kept[item.id]))
+                self.found += self.kept[item.id]
+                continue
+            if item.id in self.taken:
+                own = item.id - 1
+            else:
+                own, number = number, number + 1
+            for shape in _shapes(item):
+                self.found += self.elements(shape, item, own)
+        if len(self.found) > MOST_ELEMENTS:
+            raise FormatError(
+                f"{PROGRAM} can only have {MOST_ELEMENTS} lines and faces, and this needs {len(self.found)}"
+            )
+        place = self.fitted([element for element in self.found if id(element) not in same], bool(same))
+        found = [element if id(element) in same else self.in_steps(element, *place) for element in self.found]
+        return raw.Document(found).to_bytes()
+
+    # Shapes.
+
+    def elements(self, shape, item, number):
+        if isinstance(shape, Mesh):
+            return self.mesh(shape, item, number)
+        if isinstance(shape, Area):
+            shade = self.shade(shape.fill, item)
+            edges = [[_deep(point) for point in edge] for edge in curves.boundaries(shape, self.fineness(shape))]
+            return [raw.Element(_closed(edge), raw.FLAT, shade, number) for edge in edges if len(edge) > 2]
+        lines = _letters(shape, self.new) if isinstance(shape, Text) else _lines(shape)
+        pairs = ([_deep(a), _deep(b)] for points in lines for a, b in itertools.pairwise(points))
+        return [raw.Element(pair, raw.FLAT, raw.NO_SHADE, number) for pair in pairs]
+
+    def fineness(self, shape):
+        points = [point for edge in shape.boundaries if isinstance(edge, list) for point in edge]
+        sizes = [max(values) - min(values) for values in zip(*(point[:2] for point in points), strict=True)]
+        return max(sizes, default=1) / FURTHEST or 1
+
+    def mesh(self, shape, item, number):
+        if shape.pen is None or shape.smooth or shape.hidden:
+            self.new.note("Every side of a face has a line, as the program doesn't leave any out")
+        shade, found = self.shade(shape.fill, item), []
+        for face in shape.faces:
+            corners = [_deep(shape.points[place]) for place in face]
+            if len(corners) < 3:
+                continue
+            pieces = [corners]
+            if len(corners) >= MOST_CORNERS:
+                self.new.note(f"A face with more than {MOST_CORNERS} corners was cut up")
+                pieces = geometry.cut_up(corners, MOST_CORNERS - 1)
+            for piece in pieces:
+                wall = _wall(piece)
+                if wall:
+                    kind = raw.FLAT if item.kind == SOLID and item.id in self.taken else raw.WALL
+                    found.append(raw.Element(wall, kind, shade, number))
+                else:
+                    found.append(raw.Element(piece if len(piece) < 5 else _closed(piece), raw.FLAT, shade, number))
+        return found
+
+    def shade(self, fill, item):
+        """The nearest of the eight shades, or none if nothing is known about it."""
+        if fill is None:
+            return raw.NO_SHADE
+        if item.id in self.taken and item.source:
+            for shade in {element.shade for element in item.source}:
+                if tables.FILLS[shade] == fill:
+                    return shade
+        if fill == tables.FILLS[raw.NO_SHADE]:
+            return raw.NO_SHADE
+        self.new.note("Fills became shades of grey, which only show in the 3-D part of the program")
+        cover = 0.5 if fill.shade else 0.25 if fill.lines or fill.marks else fill.cover
+        dark = _darkness(self.new.rgb(fill.colour, item.layer))
+        behind = _darkness(self.new.rgb(fill.back, item.layer)) if fill.back else 0
+        dark = cover * dark + (1 - cover) * behind
+        shades = [shade for shade in raw.SHADES if shade < 0]
+        return min(shades, key=lambda shade: abs(dark - _cover(tables.FILLS[shade])))
+
+    # Sizes.
+
+    def fitted(self, elements, fixed):
+        """What to make everything bigger by, and what to move to 0, so that the program can hold and show it."""
+        points = [point for element in elements for point in element.points]
+        if not points:
+            return 1, (0, 0, 0)
+        if not all(math.isfinite(value) for point in points for value in point):
+            raise FormatError("Something is at a place that isn't a number")
+        ends = [(min(values), max(values)) for values in zip(*points, strict=True)]
+        reach, across = max(abs(value) for pair in ends for value in pair), max(high - low for low, high in ends)
+        if fixed:
+            if reach > FURTHEST:
+                raise FormatError(f"Something is too far away for {PROGRAM}")
+            return 1, (0, 0, 0)
+        middle = (0, 0, 0)
+        if reach > FURTHEST and reach > across:
+            self.new.note(f"Everything was moved to the middle, as {PROGRAM} can't show things so far away")
+            middle = tuple((low + high) / 2 for low, high in ends)
+            reach = across / 2
+        size = 1
+        while reach * size > FURTHEST:
+            size /= 10
+        if size < 1:
+            self.new.note(f"Everything is {round(1 / size)} times smaller, as {PROGRAM} can't show things so far away")
+        elif across:
+            while across * size < SMALLEST and reach * size * 10 <= FURTHEST:
+                size *= 10
+            if size > 1:
+                self.new.note(f"Everything is {size} times bigger, as {PROGRAM} only keeps half millimetres")
+        return size, middle
+
+    def in_steps(self, element, size, middle):
+        points = [
+            tuple(round((value - start) * size * raw.STEPS) for value, start in zip(point, middle, strict=True))
+            for point in element.points
+        ]
+        return replace(element, points=points)
+
+
+def _deep(point):
+    return tuple(map(float, point if len(point) == 3 else (*point, 0)))
+
+
+def _closed(points):
+    """A flat polygon ends where it starts, in the program's own files."""
+    return points if points[0] == points[-1] else [*points, points[0]]
+
+
+def _wall(points):
+    """A face between two upright sides, from the top of one of them as the program has it. Or None if it isn't one."""
+    if len(points) != 4:
+        return None
+    for turn in range(4):
+        a, b, c, d = found = points[turn:] + points[:turn]
+        if a[:2] == d[:2] and b[:2] == c[:2] and a[:2] != b[:2] and a[2] > d[2] and b[2] > c[2]:
+            return found
+    return None
+
+
+def _darkness(rgb):
+    red, green, blue = rgb or (0, 0, 0)
+    return 1 - (0.299 * red + 0.587 * green + 0.114 * blue) / 255
+
+
+def _cover(fill):
+    return 0 if fill.colour == tables.WHITE else fill.cover

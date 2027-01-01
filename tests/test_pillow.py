@@ -81,6 +81,7 @@ SAMPLES = {
     "jwcad": "jw-cad",
     "magnificad": "magnificad",
     "malzkassner": "malz-kassner-cad-45",
+    "mastercad": "master-cad",
     "mcad": "mcad-amiga",
     "microcad": "micro-cad",
     "microcadam": "micro-cadam",
