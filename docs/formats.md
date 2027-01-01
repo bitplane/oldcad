@@ -112,7 +112,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Rad CAD 1.01](rad-cad.md) | `radcad` | `.cad` | yes | yes |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
 
-- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes.
+- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
