@@ -29,9 +29,14 @@ LEAST = 2  # inches that a drawing can be across before it's made bigger
 CLOSE = 1e-3
 NOWHERE = len(tables.RGB)  # the number for the colour of the paper, which isn't one of the program's
 WIDEST = 4 * tables.PRINTED  # units that a line can be across before it takes several to fill it
+OUT = "Something that's the colour of the paper was left out"
+LIKE_PAPER = 80  # how far from the colour of the paper that of an area can be, and not be seen
+THIN = 40  # units across that an area can be and still be solid. What's on a bigger one has to show
+SPARSE = 3  # rows of the screen from one line to the next in those
 NEAR = 1.6  # times bigger or smaller that a text can become
 SOLID = 0.95  # how much of an area has to be covered for it to be solid
 MOST_SPACED = 64  # times further apart that the lines in an area can be, if there isn't room for them all
+LIKE = str.maketrans({"°": "º", "±": "+/-", "µ": "u", "²": "2", "·": "."})  # for letters that it doesn't have
 QUARTER = math.pi / 2
 MOST_TURN = math.radians(280)  # of an arc, whose ends are too close together for its middle to be right past that
 
@@ -86,10 +91,14 @@ def write(original):
     boxes = [box for item in objects for shape in _shapes(item) if (box := _reach(shape))]
     page = _Page(source.header) if source else _fitted(original, new, boxes)
     names = {item.id: item.name for item in original.everything() if item.name}
-    spaced = 1
+    spaced, faint = 1, False
     while True:
-        builder = _Builder(new, page, spaced)
+        builder = _Builder(original, new, page, spaced, faint)
         elements = builder.elements(same, names)
+        if not elements and OUT in builder.notes and not faint:
+            # All of it was nearly the colour of the paper, and there'd be nothing left.
+            faint = True
+            continue
         count = sum(len(element.data) // raw.DATA for element in elements)
         if count <= MOST_RECORDS or not builder.filled or spaced >= MOST_SPACED:
             break
@@ -196,11 +205,23 @@ def _round_size(size):
     return next(ten * times for times in (1, 2, 5, 10) if ten * times >= size * (1 - 1e-9))
 
 
+def _width(edges):
+    """About how wide an area is the narrow way."""
+    size = around = 0
+    for points in edges:
+        sides = list(zip(points, [*points[1:], points[0]], strict=True))
+        whole = sum(ax * by - bx * ay for (ax, ay), (bx, by) in sides) / 2
+        size = abs(size - abs(whole))
+        around += sum(math.dist(a, b) for a, b in sides)
+    return 2 * size / around if around else 0
+
+
 class _Builder:
     """Makes the records of a file."""
 
-    def __init__(self, new, page, spaced):
-        self.new, self.page = new, page
+    def __init__(self, original, new, page, spaced, faint):
+        self.original, self.new, self.page = original, new, page
+        self.faint = faint  # whether things that are the colour of the paper are white
         self.spaced = spaced  # how many times further apart the lines in an area are than they should be
         self.filled = False  # whether there are any of those
         self.notes = {}
@@ -242,13 +263,24 @@ class _Builder:
         colour = look.colour
         if colour.by:
             colour = self.new.layers[layer].colour if layer in self.new.layers else tables.COLOURS[0]
-        return min(colour.number or 0, NOWHERE)
+        number = min(colour.number or 0, NOWHERE)
+        return 0 if number == NOWHERE and self.faint else number
+
+    def fill_colour(self, fill, layer):
+        """The same for an area, which still has the colour that it had. One that's nearly the paper's isn't seen."""
+        rgb = self.original.rgb(fill.colour) if not fill.colour.by else None
+        if rgb is None:
+            return self.colour(fill, layer)
+        if math.dist(rgb, self.original.paper) < LIKE_PAPER and not self.faint:
+            return NOWHERE
+        near = min(range(len(LIMITS.palette)), key=lambda number: math.dist(LIMITS.palette[number], rgb))
+        return 0 if near == NOWHERE else near
 
     def style(self, pen, layer, curve=False):
         """The style of a line, or None if it's the colour of the paper."""
         number = self.colour(pen, layer)
         if number == NOWHERE:
-            self.note("Something that's the colour of the paper was left out")
+            self.note(OUT)
             return None
         dots = pen.dots if any(pen.dots) else ()
         weight = pen.weight
@@ -342,12 +374,12 @@ class _Builder:
     # Letters.
 
     def text(self, shape, layer):
-        said = shape.text.rstrip()
+        said = shape.text.translate(LIKE).rstrip()
         number = self.colour(shape.pen, layer)
         if not said or not shape.height > 0:
             return []
         if number == NOWHERE:
-            self.note("Something that's the colour of the paper was left out")
+            self.note(OUT)
             return []
         tall = self.page.long(shape.height) / tables.DOWN
         long = self.page.long(shape.length or _length_of(said) * shape.width) / tables.ACROSS
@@ -406,20 +438,21 @@ class _Builder:
     def wide(self, shape, layer):
         """A line that's too wide for the program, as lines all over it."""
         pen, found = shape.pen, []
+        number = self.colour(pen, layer)
         for points in curves.strokes(shape, 1 / self.page.long(1)):
             edge = geometry.widen([point[:2] for point in points], pen.width)
             if edge:
                 thin = Pen(colour=pen.colour)
-                found += self.area(Area([edge[:-1]], Fill(pen.colour), thin), layer)
+                found += self.area(Area([edge[:-1]], Fill(pen.colour), thin), layer, number)
         return found
 
-    def area(self, shape, layer):
+    def area(self, shape, layer, number=None):
         """The edge of an area, and lines all over it. The program only fills things once it's registered."""
         fill, page = shape.fill, self.page
         if dot := self.dot(shape, layer):
             return dot
-        number = self.colour(fill, layer)
-        pen = shape.pen or Pen(colour=fill.colour)
+        number = self.fill_colour(fill, layer) if number is None else number
+        pen = shape.pen or Pen(colour=tables.COLOURS[number % NOWHERE])
         found = []
         if shape.pen or number != NOWHERE:
             for edge in shape.boundaries:
@@ -442,9 +475,9 @@ class _Builder:
                 lines += geometry.repeated_marks(edges, fill.marks, size, geometry.MOST_CORNERS)
         else:
             cover = 0.5 if fill.shade else fill.cover
-            solid = cover >= SOLID
+            solid = cover >= SOLID and _width(edges) * page.long(1) < THIN
             # The widest lines are next to each other when they're printed, and a little over each other on the screen.
-            spacing = 3 * tables.PRINTED if solid else tables.DOWN / max(0.1, cover)
+            spacing = 3 * tables.PRINTED if solid else SPARSE * tables.DOWN / max(0.3, cover)
             style += 2 if solid else 0
             lines = geometry.hatch_lines(edges, spacing * unit * self.spaced, 0, geometry.MOST_CORNERS)
         self.note("A filled area became lines")
@@ -456,7 +489,7 @@ class _Builder:
         edge, *more = shape.boundaries or [None]
         if more or not isinstance(edge, Arc) or abs(edge.end - edge.start) < math.tau - CLOSE:
             return None
-        number = self.colour(shape.fill, layer)
+        number = self.fill_colour(shape.fill, layer)
         if number == NOWHERE or not math.isclose(self.page.long(edge.radius), tables.DOT, abs_tol=0.01):
             return None
         return [Element.new(raw.DOT, self.put(edge.centre), style=number << 3)]

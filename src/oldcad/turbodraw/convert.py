@@ -140,7 +140,10 @@ def ellipse(one, other, pen):
 
 
 def arc(start, end, bulge, pen):
-    """An arc from its ends, and the tangent of a quarter of its angle. It goes clockwise if that's less than 0."""
+    """An arc from its ends, and the tangent of a quarter of its angle. It goes clockwise if that's less than 0.
+
+    The program isn't exact: what it stores can be for 5 degrees less than was drawn, and it shows a few straight lines.
+    """
     if not bulge or start == end:
         return None
     across, up = end[0] - start[0], end[1] - start[1]
