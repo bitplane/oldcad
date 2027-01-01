@@ -128,8 +128,8 @@ def test_new_shapes():
         made(
             Area([square, hole], Fill(RED)),
             Line([(0, 0), (40, 0), (40, -20)], Pen(colour=RED)),
-            Bezier([(40, 0), (50, 20), (60, 20), (70, 0), (80, -20), (90, -20), (100, 0)], Pen()),
-            Text((0, 50), 'Café "1"', "Arial", 9.2, 7, angle=math.pi / 2, bold=True),
+            Bezier([(40, 0), (50, 20), (60, 20), (70, 0), (75, -20), (80, -20), (90, 0)], Pen()),
+            Text((-20, 0), 'Café "1"', "Arial", 9.2, 7, angle=math.pi / 2, bold=True),
         )
     )
     shapes = [found.shape for found in new.walk()]
@@ -152,10 +152,10 @@ def test_new_shapes():
 
 
 def test_a_model_with_z_up_stands_on_its_feet():
-    points = [(0, 0, 0), (30, 0, 0), (30, 20, 0), (0, 20, 0), (15, 10, 90)]
+    points = [(0, 0, 0), (30, 0, 0), (30, 20, 0), (0, 20, 0), (15, 10, 60)]
     faces = [[3, 2, 1, 0], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]
     new, _ = again(made(Mesh(points, faces, None, Fill(RED))))
-    assert max(y for _, y, _ in places(new)) == 90
+    assert max(y for _, y, _ in places(new)) == 60
     (shape,) = [found.shape for found in new.walk()]
     # They still go round the same way.
     assert [[shape.points[corner] for corner in face] for face in shape.faces] == [
@@ -168,8 +168,9 @@ def test_a_model_with_z_up_stands_on_its_feet():
 def test_any_size_fits(size):
     new, _ = again(made(Line([(9 * size, 0), (10 * size, size)], Pen())))
     xs, ys, _ = zip(*places(new, Line), strict=True)
-    assert 10 <= max(xs) - min(xs) <= 2000
-    assert max(map(abs, (*xs, *ys))) <= 20000
+    assert max(xs) - min(xs) > 15 or max(ys) - min(ys) > 15
+    assert max(map(abs, xs)) <= 95.01
+    assert max(map(abs, ys)) <= 65.01
 
 
 def test_a_white_line_on_black_shows():

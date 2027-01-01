@@ -19,6 +19,7 @@ OWN = {"minidraft": {"font": "Atari 8x16", "height": 1.2, "width": 0.8}}
 WRITERS = {oldcad.name_of(format): format for format in oldcad.FORMATS if hasattr(format, "write")}
 BOLD = [
     "allycad",
+    "anim8or",
     "cadprofessional",
     "cadvantage",
     "clariscad",

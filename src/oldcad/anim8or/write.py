@@ -18,9 +18,9 @@ from oldcad.shapes import Area, Bezier, Fill, Line, Lines, Place, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
-MOST_ACROSS = 2000  # of the program's units, which its views still show. They start with 200 or so
-LEAST_ACROSS = 20  # or its texts would be too small, as their sizes are whole numbers
-USUAL_ACROSS = 100  # for what has to be made bigger
+ROOM = 190, 130, 190  # of the program's units that there are in its front view when it opens a file, and as deep
+SMALL = 0.25  # of the room, for a drawing that has to be made bigger
+STEPS = 1, 2, 5, 10  # times a power of ten, for how much bigger or smaller
 LIFT = 1e-4  # how far something flat is above what's before it, in sizes of the drawing
 MOST_LIFT = 0.02  # and all of them together
 MOST_FACES = 300000
@@ -222,17 +222,20 @@ class _Writer:
             self.new.note("There's nothing in it that can be seen")
             return
         sides = list(zip(*map(self.put, points), strict=True))
-        across = max(max(side) - min(side) for side in sides)
-        if across and not LEAST_ACROSS <= across <= MOST_ACROSS:
-            bigger = across < LEAST_ACROSS
-            # The same as a whole power of ten, so that it's easy to put back.
-            power = math.log10(USUAL_ACROSS / across) if bigger else math.log10(across / MOST_ACROSS)
-            times = 10.0 ** (math.floor(power) if bigger else math.ceil(power - EXACT))
+        lengths = [max(side) - min(side) for side in sides]
+        across, full = max(lengths), max(length / room for length, room in zip(lengths, ROOM, strict=True))
+        if full and not SMALL <= full <= 1:
+            bigger = full < 1
+            times = _round_number(1 / full if bigger else full, up=not bigger)
             self.size = times if bigger else 1 / times
-            self.new.note(f"It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's views")
-        if max(abs(value) * self.size for side in sides for value in side) > MOST_ACROSS:
-            self.move = tuple(-(max(side) + min(side)) / 2 * self.size for side in sides)
-            self.new.note("It was moved to the middle, as the program can't show things that are far away")
+            self.new.note(f"It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's view")
+        ends = [(min(side) * self.size, max(side) * self.size) for side in sides]
+        self.move = tuple(
+            0 if -room / 2 <= low and high <= room / 2 else -(low + high) / 2
+            for (low, high), room in zip(ends, ROOM, strict=True)
+        )
+        if any(self.move):
+            self.new.note("It was moved to the middle of the program's view")
         if not deep:
             count = sum(isinstance(shape, Area) for item in self.new.everything() for shape in item.shapes)
             self.lift = min(LIFT, MOST_LIFT / (count or 1)) * across * self.size
@@ -405,7 +408,7 @@ class _Writer:
         font = shape.font
         if font in lettering.KNOWN or not font or _plain(font) != font:
             font = FONT
-            self.new.note("A text has other letters than it had")
+            self.new.note("A text has another font")
         wide = length_of(shape.text, size, shape.bold)
         if shape.length and font == FONT and abs(wide / (shape.length * self.size) - 1) > 0.05:
             self.new.note("A text is wider or narrower than it was, as its letters can't be stretched")
@@ -484,6 +487,14 @@ class _Writer:
         ]
 
 
+def _round_number(value, up):
+    """The nearest of the steps that isn't less than a number, or isn't more."""
+    power = 10.0 ** math.floor(math.log10(value))
+    if up:
+        return next((step for step in STEPS if step * power >= value * (1 - EXACT)), STEPS[-1]) * power
+    return max(step for step in STEPS if step == 1 or step * power <= value * (1 + EXACT)) * power
+
+
 def _look(fill):
     return tuple(fill.colour.rgb), int(fill.cover * 255 + EXACT), fill.pattern
 
@@ -526,7 +537,8 @@ def _corner_knots(points, closed):
 def _knots(points):
     """Knots for curves that follow on from each other, and whether they end where they start."""
     points = [_deep(point) for point in points]
-    closed = len(points) > 4 and math.dist(points[0], points[-1]) <= EXACT * max(
+    # The program doesn't close a line that only has two knots.
+    closed = len(points) > 7 and math.dist(points[0], points[-1]) <= EXACT * max(
         map(math.hypot, *zip(*points)), default=1
     )
     ends, found = points[::3], []
