@@ -92,8 +92,13 @@ def at(drawing, show):
 
 def names(drawing):
     """What the sheets and views that can be asked for are called."""
-    sheets = drawing.sheets if len(drawing.sheets) > 1 else []
-    found = [thing.name for thing in (*sheets, *drawing.views.values(), *drawing.saved_views) if thing.name]
+    sheets = [sheet.name for sheet in drawing.sheets if sheet.name and len(drawing.sheets) > 1]
+    return list(dict.fromkeys([*sheets, *view_names(drawing)]))
+
+
+def view_names(drawing):
+    """The names of the views that have one."""
+    found = [thing.name for thing in (*drawing.views.values(), *drawing.saved_views) if thing.name]
     return list(dict.fromkeys(found))
 
 

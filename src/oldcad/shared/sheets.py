@@ -7,6 +7,8 @@ from oldcad.model.drawing import Note, View
 
 def for_one(original, program):
     """What a program that only has one sheet gets, and notes on what it doesn't."""
+    if original.front and original.has_model and not _shows_the_drawing(original):
+        original = original.on(None)  # as the paper has nothing of it
     left, notes = one(original), []
     if left is original:
         return original, notes
@@ -15,11 +17,14 @@ def for_one(original, program):
     elif len(original.sheets) > 1:
         text = f"sheet-lost: {program} only has one sheet, so the others were left out"
         notes.append(Note(text, len(original.sheets) - 1))
-    if original.front and not any(view.of_drawing for view in original.views_in_front().values()):
-        bare = sum(item.view is None and bool(item.picture) for item in original.objects)
-        if bare:
-            notes.append(Note("object-lost: Something that isn't on the sheet was left out", bare))
     return left, notes
+
+
+def _shows_the_drawing(original):
+    """Whether there's a window on the drawing itself on the sheet in front, if there's anything in that."""
+    if any(view.of_drawing and view.open for view in original.views_in_front().values()):
+        return True
+    return next(iter(original.on(None).walk()), None) is None
 
 
 def one(original):

@@ -129,6 +129,13 @@ def test_a_program_with_one_sheet_gets_the_one_in_front(house):
     assert (high[0] - low[0]) * UNITS[found.unit] == pytest.approx(10000, rel=1e-3)
 
 
+def test_a_sheet_without_the_drawing_isnt_what_others_get(house):
+    for view in house.views.values():
+        view.open = not view.of_drawing
+    _, notes = oldcad.FORMATS["turbodraw"].write(house)
+    assert [note.count for note in notes if note.about == "sheet"] == [2]
+
+
 def test_one_sheet_is_left_alone():
     drawing = Drawing(unit="mm", sheets=[Sheet("A4", (297, 210), "mm")], views={1: View(scale=10)})
     drawing.add(square(0, 0, RED, 100), view=1)
