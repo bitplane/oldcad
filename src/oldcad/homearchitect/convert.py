@@ -45,6 +45,7 @@ BEVEL = 5  # how much narrower the back of the place for a fire is, on each side
 CORNER = 6  # how far from the corner of a room a cabinet can be and still join the one round it
 BUILT_IN = 1, 2, 6, 11, 12, 14  # the kinds of fixtures that go in a cabinet
 AT_FRONT = 12, 14  # the ones that go against the front of it, and not in the middle
+EDGE, SPA_EDGE = 3, 0.05  # how far a sink can be from the front, and a spa from the back
 GAP = 6  # how far apart two cabinets in a row can be and still have one front
 COUNTER = 36  # a cabinet that starts above this is drawn with dashes
 BESIDE = 0.1  # how far apart the sides of two cabinets can be and still touch
@@ -78,13 +79,35 @@ def run_of(record, place=raw.PLACE, way=raw.WAY, long=raw.LONG, thickness=raw.W_
     return Run(start, step, size, record.whole(thickness) / SIXTEENTHS / 2)
 
 
-def _corners(record):
-    """The corners of an object, from one end of its back to the other."""
+def _corners(record, whole=True):
+    """The corners of an object, from one end of its back to the other, without its round ends unless it's whole."""
     (x, y), (a, b) = record.reals(raw.PLACE), record.reals(raw.WAY)
     deep, half = record.reals(raw.O_DEPTH, 1)[0], record.whole(raw.O_WIDTH) / 2
     _sane(x, y, a, b, deep)
-    ways = (1, 0), (1, deep), (-1, deep), (-1, 0)
-    return [(x - b * side * half + a * out, y + a * side * half + b * out) for side, out in ways]
+    first, last = [(half, 0), (half, deep)], [(-half, deep), (-half, 0)]
+    if not whole:
+        shape, leg = record.data[raw.O_SHAPE], record.whole(raw.O_LEG)
+        # Round ends are drawn with two lines each.
+        wide = min(deep, half if shape == 3 else 2 * half)
+        curve = [(wide * (1 - math.cos(turn)), deep * math.sin(turn)) for turn in (math.pi / 4, math.pi / 2)]
+        if shape in raw.FIRST_ROUND:
+            first[1:] = [(half - along, out) for along, out in curve]
+        if shape in raw.LAST_ROUND:
+            last[:1] = [(along - half, out) for along, out in reversed(curve)]
+        if 0 < leg < min(deep, 2 * half):
+            # It goes round a corner of a room, and its front is cut off or has a corner of its own.
+            inner = [] if record.data[raw.O_KIND] == raw.WALL_CABINET else [(half - leg, leg)]
+            last[:1] = [(half - leg, deep), *inner, (-half, leg)]
+    return [(x - b * along + a * out, y + a * along + b * out) for along, out in first + last]
+
+
+def _meet(one, way, other, across):
+    """Where the lines through two places meet, that are at a right angle to two ways."""
+    size = way[0] * across[1] - way[1] * across[0]
+    if abs(size) < 0.2:
+        return None
+    first, second = way[0] * one[0] + way[1] * one[1], across[0] * other[0] + across[1] * other[1]
+    return (first * across[1] - second * way[1]) / size, (second * way[0] - first * across[0]) / size
 
 
 def _without(line, others):
@@ -115,12 +138,12 @@ class _Converter:
         self.runs = {}  # the walls, by their number, which starts from 1
         self.holes = {}  # what's in each of them
         self.corners = {}
-        self.objects = {}  # the corners of cabinets and others, by the numbers that they know each other by
-        self.boxes = []  # the records of cabinets
+        self.cabinets = {}  # and other objects, by the numbers that they know each other by
+        self.boxes = []  # the ones that can have another round a corner
         self.chains = {}  # the parts of each bay window
         self.symbols = {}
         self.lost = 0
-        self.walls = []  # the numbers of the records of walls
+        self.walls = {}  # the numbers of their records, by the numbers that other things know them by
         self.before = None  # where the last electrical thing was
         self.first = len(document.records) + len(document.electrical) + 1  # number for a symbol
         self.looks = self.layers()
@@ -188,12 +211,15 @@ class _Converter:
             if record.kind == raw.OBJECT:
                 count += 1
                 with contextlib.suppress(_Impossible):
-                    self.objects[raw.BESIDE_FIRST + count] = _corners(record)
+                    _corners(record)
+                    self.cabinets[raw.BESIDE_FIRST + count] = record
+                    if record.data[raw.O_SHAPE] or record.whole(raw.O_LEG):
+                        continue
                     if not raw.has_symbol(record) or self.document.records[place].data[raw.S_KIND] in BUILT_IN:
                         self.boxes.append(record)
             if record.kind == raw.WALL:
                 number = place
-                self.walls.append(number)
+                self.walls[record.whole(raw.W_NUMBER) + 1] = number
                 try:
                     run = run_of(record)
                     shift = -record.signed(raw.W_SHIFT) / SIXTEENTHS / 2
@@ -459,13 +485,12 @@ class _Converter:
     def hearth(self, item, record, *_):
         """A fireplace that isn't in a wall."""
         item.layer = tables.WALLS
-        (x, y), (a, b) = record.reals(raw.PLACE), record.reals(raw.WAY)
-        _sane(x, y, a, b)
-        raise _Impossible
+        run = run_of(record, thickness=raw.H_WIDTH)
+        item.shapes = self.hearth_lines(record, run.half * SIXTEENTHS, lambda along, out: run.at(out, along), raw.H_BOX)
 
-    def hearth_lines(self, record, half, at):
+    def hearth_lines(self, record, half, at, place=raw.F_BOX):
         """The outline of a fireplace, the place for the fire in it, and the hearth before it."""
-        box, deep, back, front = (record.whole(place) for place in (raw.F_BOX, raw.F_DEEP, raw.F_BACK, raw.F_FRONT))
+        box, deep, back, front = (record.whole(place + 2 * count) for count in range(4))
         out, side = deep + back, box / 2
         inner = [(side, out), (side, out - deep / 3), (side - BEVEL, out - deep), (BEVEL - side, out - deep)]
         inner += [(-side, out - deep / 3), (-side, out)]
@@ -499,58 +524,75 @@ class _Converter:
             if item.kind == "furniture":
                 item.layer = tables.FURNITURE
             back = deep - symbol.floats(raw.S_SIZE)[0]
-            back /= 1 if symbol.data[raw.S_KIND] in AT_FRONT else 2
+            kind = symbol.data[raw.S_KIND]
+            if kind == raw.SPA:
+                back = min(back / 2, SPA_EDGE)
+            elif kind not in AT_FRONT:
+                back -= min(back / 2, EDGE) if kind in BUILT_IN else back / 2
             place = Place.at((x + a * back, y + b * back), angle=math.atan2(a, -b))
             item.shapes = [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))]
-            if item.kind == "furniture" or symbol.data[raw.S_KIND] not in BUILT_IN:
+            if item.kind == "furniture" or kind not in BUILT_IN:
                 return
         item.shapes += self.cabinet(record)
 
     def cabinet(self, record):
         """The edges of a cabinet, apart from where there's a wall or another cabinet beside it."""
-        corners = _corners(record)
-        first, last, behind = (record.whole(place) for place in raw.O_BESIDE)
-        others = [self.objects[link] for link in (first, last, behind) if link in self.objects]
+        corners = _corners(record, False)
+        *links, past = (record.whole(place) for place in raw.O_BESIDE)
+        first, last, behind = links
+        links += [past] if record.whole(raw.O_LEG) else []
+        near = [self.cabinets[link] for link in links if link in self.cabinets]
+        others = [_corners(other) for other in near if other.whole(raw.O_TOP) == record.whole(raw.O_TOP)]
         edges = [edge for other in others for edge in itertools.pairwise([*other, other[0]])]
-        sides = [corners[:2], corners[1:3], corners[2:], [corners[3], corners[0]]]
-        against = [0 < link <= raw.BESIDE_FIRST for link in (first, 0, last, behind)]
-        for turn in self.turns(record):
-            # The fronts of two cabinets in a corner of a room stop where they meet.
-            end, place = turn
-            sides[1] = [place, sides[1][1]] if not end else [sides[1][0], place]
-            against[2 * end] = True
+        sides = [list(side) for side in itertools.pairwise([*corners, corners[0]])]
+        hidden = {len(sides) - 1: behind}
+        if record.data[raw.O_SHAPE] not in raw.FIRST_ROUND:
+            hidden[0] = first
+        if record.data[raw.O_SHAPE] not in raw.LAST_ROUND:
+            hidden[len(sides) - 2] = last
+        hidden = {side for side, link in hidden.items() if 0 < link <= raw.BESIDE_FIRST}
+        for end, front, back in self.turns(record):
+            # The fronts of two cabinets in a corner of a room, or nearly beside each other, stop where they meet.
+            sides[1][end] = front
+            if back:
+                sides[-1][1 - end] = back
+            hidden.add(2 * end)
         above = record.whole(raw.O_BOTTOM) > COUNTER * SIXTEENTHS
-        lines = [
-            line for side, hidden in zip(sides, against, strict=True) if not hidden for line in _without(side, edges)
-        ]
+        lines = [line for count, side in enumerate(sides) if count not in hidden for line in _without(side, edges)]
         return [Lines(lines, self.pen(above))] if lines else []
 
     def turns(self, record):
-        """Which end of the front of a cabinet is in a corner, and where it meets the front of the next one."""
-        low, high = record.whole(raw.O_BOTTOM), record.whole(raw.O_TOP)
-        left, right = _corners(record)[1:3]
+        """Which ends of a cabinet go on to the next one, and where they meet it at the front and at the back."""
+        if record not in self.boxes:
+            return
+        high = record.whole(raw.O_TOP)
+        back, left, right, other_back = _corners(record)
+        for end, corner in enumerate((left, right)):
+            other = self.cabinets.get(record.whole(raw.O_BESIDE[end]))
+            if other and other in self.boxes:
+                place, (a, b) = _corners(other)[2 - end], record.reals(raw.WAY)
+                out = (place[0] - corner[0]) * a + (place[1] - corner[1]) * b
+                if BESIDE < math.dist(place, corner) < GAP and abs(out) < BESIDE:
+                    yield end, place, None
         for other in self.boxes:
-            if other is record or other.whole(raw.O_BOTTOM) >= high or other.whole(raw.O_TOP) <= low:
+            if other is record or other.whole(raw.O_TOP) != high:
                 continue
-            (a, b), (c, d) = record.reals(raw.WAY), other.reals(raw.WAY)
-            size = a * d - b * c
-            if abs(size) < 0.2:
+            way, across = record.reals(raw.WAY), other.reals(raw.WAY)
+            corners = _corners(other)
+            place = _meet(left, way, corners[1], across)
+            if not place:
                 continue
-            x, y = _corners(other)[1:3]
-            # Both fronts go at a right angle to the way that the cabinets face.
-            one, two = a * left[0] + b * left[1], c * x[0] + d * x[1]
-            place = (one * d - two * b) / size, (two * a - one * c) / size
-            ends = [
-                min((0, 1), key=lambda end, pair=pair: math.dist(pair[end], place)) for pair in ((left, right), (x, y))
-            ]
-            near, far = (left, right)[ends[0]], (left, right)[1 - ends[0]]
-            others_near, others_far = (x, y)[ends[1]], (x, y)[1 - ends[1]]
+
+            def beyond(corner, place=place, way=across):
+                return (corner[0] - place[0]) * way[0] + (corner[1] - place[1]) * way[1]
+
+            end = 0 if beyond(left) < beyond(right) else 1
+            other_end = 0 if beyond(corners[1], way=way) < beyond(corners[2], way=way) else 1
             reach = CORNER + max(record.reals(raw.O_DEPTH, 1)[0], other.reals(raw.O_DEPTH, 1)[0])
-            if math.dist(near, place) > reach or math.dist(others_near, place) > reach:
+            if max(math.dist((left, right)[end], place), math.dist(corners[1 + other_end], place)) > reach:
                 continue
-            inside = (others_far[0] - place[0]) * a + (others_far[1] - place[1]) * b
-            if inside > 0 and (far[0] - place[0]) * c + (far[1] - place[1]) * d > 0:
-                yield ends[0], place
+            if beyond((left, right)[1 - end]) > -BESIDE and beyond(corners[2 - other_end], way=way) > -BESIDE:
+                yield end, place, _meet((back, other_back)[end], way, corners[0], across)
 
     def symbol(self, record):
         """The number of a symbol, which the file has again for each copy."""
@@ -736,9 +778,9 @@ class _Converter:
         x, y = _sane(*record.floats(raw.E_PLACE, 2))
         line = None
         if wall:
-            if wall > len(self.walls) or self.walls[wall - 1] not in self.runs:
+            if self.walls.get(wall) not in self.runs:
                 raise _Impossible
-            run = self.runs[self.walls[wall - 1]]
+            run = self.runs[self.walls[wall]]
             side = -1 if record.whole(raw.E_SIDE) else 1
             a, b = run.way
             line = Run(run.face(side, x), (-b * side, a * side), 0, 0)  # which goes into the room
