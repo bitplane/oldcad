@@ -637,6 +637,10 @@ class _Simplifier:
         if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:
             self.note("fill-changed: Hatching became lines")
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
+        if isinstance(shape, kinds.Hatch):
+            edges = [self.edge(edge) for edge in shape.boundaries]
+            same = all(new is old for new, old in zip(edges, shape.boundaries, strict=True))
+            return [shape if same else replace(shape, boundaries=edges)]
         if isinstance(shape, kinds.Line) and shape.hidden:
             return [replace(part, hidden=[]) for part in _with_gaps(shape)]
         ends = self.limits.ends and self.has(shape)
