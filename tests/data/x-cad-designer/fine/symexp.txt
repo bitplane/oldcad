@@ -1,0 +1,9 @@
+== symexp.xdr: version 100 count 4 size 830 (file 846)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 2 circle/arc layer 0
+     @500 03.00[16] points (100,100)
+     @526 05.00[24] radius 10 start 0 end 360 deg
+  no 3 line layer 0
+     @770 03.00[32] points (100,100) (120,120)

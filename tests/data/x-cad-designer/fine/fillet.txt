@@ -1,0 +1,11 @@
+== fillet.xdr: version 100 count 5 size 928 (file 944)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (20,50) (40,50)
+  no 2 line layer 0
+     @606 03.00[32] points (20,50) (20,70)
+  no 3 circle/arc layer 0
+     @712 03.00[16] points (40,70)
+     @738 05.00[24] radius 20 start 270 end 540 deg

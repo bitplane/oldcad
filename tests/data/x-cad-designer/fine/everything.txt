@@ -1,0 +1,52 @@
+== everything.xdr: version 100 count 20 size 5194 (file 5210)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (10,10) (10,200)
+  no 2 line layer 0
+     @606 03.00[32] points (10,200) (287,200)
+  no 3 line layer 0
+     @712 03.00[32] points (287,200) (287,10)
+  no 4 line layer 0
+     @818 03.00[32] points (287,10) (10,10)
+  no 5 circle/arc layer 0
+     @924 03.00[16] points (50,160)
+     @950 05.00[24] radius 20 start 0 end 360 deg
+  no 6 circle/arc layer 0
+     @1230 03.00[16] points (100,160)
+     @1256 05.00[24] radius 20 start 0 end 180 deg
+  no 7 ellipse layer 0
+     @1444 03.00[16] points (160,160)
+     @1470 06.00[40] semi-axes 25 12 turned 0 start 0 end 360 deg
+  no 8 spline layer 0
+     @1778 03.00[64] points (200,150) (215,180) (235,150) (250,180)
+  no 9 polygon layer 0
+     @2094 03.02[64] closed ring (30,60) (70,60) (50,100) (30,60)
+  no 10 hatch layer 0
+     @2246 03.02[80] closed ring (90,60) (130,60) (130,100) (90,100) (90,60)
+     @2336 08.00[16] hatch spacing 5 angle 45 deg
+  no 11 string layer 0
+     @2706 03.00[64] points (150,60) (165,100) (180,60) (195,100)
+  no 12 cpoint layer 0
+     @2852 03.00[16] points (220,80)
+  no 13 text layer 0
+     @2932 03.00[16] points (30,30)
+     @2958 0c.00[8] string 'OLD CAD'
+     @2976 0b.00[36] textstyle STANDARD height 10 width 6.66667 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 14 polygon layer 0
+     @3418 03.02[64] closed ring (54.6,137.8) (50,140) (53.4,136.2) (54.6,137.8)
+  no 15 string layer 0
+     @3570 03.00[48] points (50,140) (70,125) (90,125)
+  no 16 text layer 0
+     @3696 03.00[16] points (92,122)
+     @3722 0c.00[6] string 'Hole'
+     @3738 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 17 dimension layer 0
+     @4088 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @4138 13.00[92] dimension kind 0 doubles 90 60 130 60 110 45 0 0 0 0 1.3915e-309
+     @4240 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5
+  no 18 symbol layer 0
+     @4878 03.00[16] points (240,100)
+     @4904 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @4940 0c.00[14] string 'symbols:mark'

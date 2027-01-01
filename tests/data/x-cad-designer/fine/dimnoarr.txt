@@ -1,0 +1,8 @@
+== dimnoarr.xdr: version 100 count 3 size 1224 (file 1240)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 dimension layer 0
+     @500 11.00[40] dimension settings fractions 0 flags 2020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @550 13.00[92] dimension kind 0 doubles 20 50 100 50 60 70 0 0 0 0 1.3915e-309
+     @652 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5

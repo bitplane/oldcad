@@ -1,0 +1,10 @@
+== symnest.xdr: version 100 count 4 size 922 (file 938)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 symbol layer 0
+     @500 03.00[16] points (100,100)
+     @526 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @562 0c.00[14] string 'symbols:mark'
+  no 2 line layer 0
+     @862 03.00[32] points (100,100) (140,100)

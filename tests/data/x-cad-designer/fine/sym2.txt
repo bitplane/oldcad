@@ -1,0 +1,12 @@
+== sym2.xdr: version 100 count 4 size 1178 (file 1194)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 symbol layer 0
+     @500 03.00[16] points (60,100)
+     @526 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @562 0c.00[14] string 'symbols:mark'
+  no 2 symbol layer 1
+     @862 03.00[16] points (140,100)
+     @888 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @924 0c.00[14] string 'symbols:mark'

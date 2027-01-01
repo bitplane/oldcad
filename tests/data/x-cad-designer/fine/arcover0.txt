@@ -1,0 +1,7 @@
+== arcover0.xdr: version 100 count 3 size 606 (file 622)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 circle/arc layer 0
+     @500 03.00[16] points (100,100)
+     @526 05.00[24] radius 25 start 330 end 390 deg

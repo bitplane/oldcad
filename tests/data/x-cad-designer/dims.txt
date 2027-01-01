@@ -1,0 +1,90 @@
+== dims.xdr: version 100 count 26 size 16018 (file 16034)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 dimension layer 0
+     @500 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @550 13.00[92] dimension kind 0 doubles 20 185 70.5 185 45 193 0 0 0 0 1.3915e-309
+     @652 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 2 dimension layer 0
+     @1330 11.00[40] dimension settings fractions 0 flags 0021 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @1380 13.00[92] dimension kind 0 doubles 20 165 70.5 165 45 173 0 0 0 0 1.39152e-309
+     @1482 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 3 dimension layer 0
+     @2122 11.00[40] dimension settings fractions 0 flags 0023 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @2172 13.00[92] dimension kind 0 doubles 20 145 70.5 145 45 153 0 0 0 0 1.39152e-309
+     @2274 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 4 dimension layer 0
+     @2876 11.00[40] dimension settings fractions 0 flags 0020 gap 6 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @2926 13.00[92] dimension kind 0 doubles 20 125 70.5 125 45 133 0 0 0 0 1.39152e-309
+     @3028 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 5 dimension layer 0
+     @3706 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 10 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @3756 13.00[92] dimension kind 0 doubles 20 105 70.5 105 45 113 0 0 0 0 1.39152e-309
+     @3858 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 6 dimension layer 0
+     @4536 11.00[40] dimension settings fractions 0 flags 0024 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @4586 13.00[92] dimension kind 0 doubles 20 85 70.5 85 45 93 0 0 0 0 1.39152e-309
+     @4688 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 7 dimension layer 0
+     @5378 11.00[40] dimension settings fractions 0 flags 0028 gap 2 ext 4 arrow length 8 ratio 0.5 scale 1 denominator 0 precision 3
+     @5428 13.00[92] dimension kind 0 doubles 20 65 70.5 65 45 73 0 0 0 0 1.39154e-309
+     @5530 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 8 dimension layer 0
+     @6200 11.00[40] dimension settings fractions 0 flags 0030 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @6250 13.00[92] dimension kind 0 doubles 20 45 70.5 45 45 53 0 0 0 0 1.39154e-309
+     @6352 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 9 dimension layer 0
+     @7014 11.00[40] dimension settings fractions 0 flags 2020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @7064 13.00[92] dimension kind 0 doubles 20 25 70.5 25 45 33 0 0 0 0 1.39154e-309
+     @7166 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 10 dimension layer 0
+     @7752 11.00[40] dimension settings fractions 0 flags 0040 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @7802 13.00[92] dimension kind 0 doubles 150 185 200.5 185 175 193 0 0 0 0 1.39154e-309
+     @7904 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 11 line layer 0
+     @8582 03.00[32] points (150,173) (200.5,173)
+  no 12 line layer 0
+     @8688 03.00[32] points (150,167) (150,177)
+  no 13 line layer 0
+     @8794 03.00[32] points (200.5,167) (200.5,177)
+  no 14 string layer 0
+     @8900 03.00[64] points (155,174) (150,173) (155,172) (155,174)
+  no 15 string layer 0
+     @9046 03.00[64] points (195.5,172) (200.5,173) (195.5,174) (195.5,172)
+  no 16 text layer 0
+     @9192 03.00[16] points (162,176)
+     @9218 0c.00[8] string '50.500'
+     @9236 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 17 dimension layer 0
+     @9708 11.00[40] dimension settings fractions 0 flags 8020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @9758 13.00[92] dimension kind 0 doubles 150 145 200.5 145 175 153 0 0 0 0 1.39154e-309
+     @9860 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 18 dimension layer 0
+     @10406 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @10456 13.00[92] dimension kind 0 doubles 150 125 200.5 125 175 133 0 0 0 0 1.39154e-309
+     @10558 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 19 dimension layer 0
+     @11236 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @11286 13.00[92] dimension kind 1 doubles 150 40 150 90 160 65 0 0 0 0 1.39154e-309
+     @11388 0b.00[36] textstyle STANDARD height 6 width 4 angle 90 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 20 dimension layer 0
+     @12056 11.00[40] dimension settings fractions 0 flags 0040 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @12106 13.00[92] dimension kind 1 doubles 200 40 200 90 215 65 0 0 0 0 1.39154e-309
+     @12208 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 21 dimension layer 0
+     @12876 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @12926 13.00[92] dimension kind 0 doubles 150 105 200.5 105 175 113 0 0 0 0 1.39154e-309
+     @13028 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 22 dimension layer 0
+     @13706 11.00[40] dimension settings fractions 1 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 16 precision 3
+     @13756 13.00[92] dimension kind 0 doubles 150 25 200.5 25 175 33 0 0 0 0 1.39154e-309
+     @13858 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 23 dimension layer 0
+     @14536 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @14586 13.00[92] dimension kind 0 doubles 225 150 275.5 150 250 160 0 0 0 0 1.39156e-309
+     @14688 0b.00[36] textstyle STANDARD height 8 width 5.33333 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 24 dimension layer 0
+     @15366 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 1
+     @15416 13.00[92] dimension kind 0 doubles 225 120 275.5 120 250 128 0 0 0 0 1.39156e-309
+     @15518 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5

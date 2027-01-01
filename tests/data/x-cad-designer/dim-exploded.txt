@@ -1,0 +1,18 @@
+== dim-exploded.xdr: version 100 count 8 size 1446 (file 1462)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 2 line layer 0
+     @500 03.00[32] points (20,108) (70.5,108)
+  no 3 line layer 0
+     @606 03.00[32] points (20,102) (20,112)
+  no 4 line layer 0
+     @712 03.00[32] points (70.5,102) (70.5,112)
+  no 5 string layer 0
+     @818 03.00[64] points (25,109) (20,108) (25,107) (25,109)
+  no 6 string layer 0
+     @964 03.00[64] points (65.5,107) (70.5,108) (65.5,109) (65.5,107)
+  no 7 text layer 0
+     @1110 03.00[16] points (37.2,111)
+     @1136 0c.00[6] string '50.5'
+     @1152 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5

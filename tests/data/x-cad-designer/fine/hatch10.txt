@@ -1,0 +1,7 @@
+== hatch10.xdr: version 100 count 3 size 858 (file 874)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 hatch layer 0
+     @500 03.02[80] closed ring (20,50) (100,50) (100,100) (20,100) (20,50)
+     @590 08.00[16] hatch spacing 10 angle 45 deg

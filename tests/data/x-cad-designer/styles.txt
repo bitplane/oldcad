@@ -1,0 +1,31 @@
+== styles.xdr: version 100 count 11 size 1758 (file 1774)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (20,180) (120,180)
+     @542 04.01[2] pen weight 1 style 1
+  no 2 line layer 0
+     @618 03.00[32] points (20,165) (120,165)
+     @660 04.01[2] pen weight 1 style 2
+  no 3 line layer 0
+     @736 03.00[32] points (20,150) (120,150)
+     @778 04.01[2] pen weight 1 style 3
+  no 4 line layer 0
+     @854 03.00[32] points (20,135) (120,135)
+     @896 04.01[2] pen weight 1 style 4
+  no 5 line layer 0
+     @972 03.00[32] points (20,120) (120,120)
+     @1014 04.01[2] pen weight 1 style 7
+  no 6 line layer 0
+     @1090 03.00[32] points (20,105) (120,105)
+     @1132 04.01[2] pen weight 3 style 0
+  no 7 line layer 0
+     @1208 03.00[32] points (20,90) (120,90)
+     @1250 04.01[2] pen weight 5 style 0
+  no 8 line layer 0
+     @1326 03.00[32] points (20,70) (120,70)
+     @1368 04.03[104] pen weight 1 style 0 width 4
+  no 9 line layer 0
+     @1564 03.00[32] points (20,55) (120,55)
+     @1606 04.03[104] pen weight 1 style 0 width 4 filled
