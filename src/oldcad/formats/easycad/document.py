@@ -172,6 +172,23 @@ class Document:
         return len(self.table(SETTINGS)) >= LEAST and bool(self.styles)
 
     @property
+    def views(self):
+        """The name and box of each saved view. The drawing opens with the one called Startup."""
+        found, data = [], self.table(VIEWS)
+        place = 8
+        while place + 52 <= len(data):
+            (size,) = struct.unpack_from("<H", data, place)
+            name = data[place + 4 : place + 36].split(b"\0")[0].decode("cp437")
+            wide, high, x, y = struct.unpack_from("<4f", data, place + 36)
+            if name and name != "Last":  # which is the one before, for going back to
+                box = x - wide / 2, y - high / 2, x + wide / 2, y + high / 2
+                found.append(("" if name == "Startup" else name, box, name == "Startup"))
+            if size < 52:
+                break
+            place += size
+        return found
+
+    @property
     def settings(self):
         data = self.table(SETTINGS)
         if len(data) < 56:

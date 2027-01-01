@@ -9,11 +9,12 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.felixcad import document as raw
 from oldcad.formats.felixcad import settings, tables
-from oldcad.formats.felixcad.convert import LAYOUT, convert, facing
+from oldcad.formats.felixcad.convert import LAYOUT, convert
 from oldcad.formats.felixcad.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Fill, Line, Marker, Outline, Pen, Reference, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves
+from oldcad.shared.facing import from_direction
 from oldcad.shared.simplify import Limits, simplify
 
 SCREEN = 4 / 3  # how many times wider than high the window is, more or less
@@ -162,7 +163,7 @@ class _Writer:
             views = [view.turn for view in self.original.views.values() if view.open and view.turn]
             place = views[0] if views else None
             values["VIEWDIR"] = (place.x[2], place.y[2], place.z[2]) if place else (-1.0, -1.0, 1.0)
-            turn = facing(values["VIEWDIR"])
+            turn = from_direction(values["VIEWDIR"])
         points = []
         for found in new.walk():
             for point in _corners(found.shape):

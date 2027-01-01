@@ -122,7 +122,7 @@ def _around(points):
 
 
 def solid(points, faces, smooth=0):
-    """Triangles for the faces of a solid, and the normals at their corners.
+    """Triangles for the faces of a solid, the normals at their corners, and the number of the face they're from.
 
     Faces that share a side are made to look the same way, which is outwards if they close it. Those that
     turn by less than `smooth` look like one curve.
@@ -132,12 +132,13 @@ def solid(points, faces, smooth=0):
     same = [
         places.setdefault(tuple(round(value / (size * SAME)) for value in point), at) for at, point in enumerate(points)
     ]
-    flat = []
-    for corners in faces:
+    flat, numbers = [], []
+    for number, corners in enumerate(faces):
         corners = [same[corner] for corner in corners]
         corners = [a for a, b in zip(corners, [corners[-1], *corners], strict=False) if a != b] if corners else []
         if len(corners) > 2 and normal([points[corner] for corner in corners]):
             flat.append(corners)
+            numbers.append(number)
     flat = _outwards(points, flat)
     normals = [normal([points[corner] for corner in corners]) for corners in flat]
     around = {}
@@ -146,7 +147,7 @@ def solid(points, faces, smooth=0):
             for corner in corners:
                 around.setdefault(corner, []).append(number)
     found, least = [], math.cos(smooth)
-    for corners, facing in zip(flat, normals, strict=True):
+    for corners, facing, own in zip(flat, normals, numbers, strict=True):
         looks = {}
         for corner in corners if smooth else ():
             near = around[corner]
@@ -154,7 +155,7 @@ def solid(points, faces, smooth=0):
                 near = [normals[number] for number in near if dot(normals[number], facing) > least]
                 looks[points[corner]] = unit(tuple(map(sum, zip(*near, strict=True)))) if near else None
         for triangle in face([points[corner] for corner in corners], facing):
-            found.append((triangle, tuple(looks.get(point) or facing for point in triangle)))
+            found.append((triangle, tuple(looks.get(point) or facing for point in triangle), own))
     return found
 
 

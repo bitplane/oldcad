@@ -24,7 +24,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import arial
+from oldcad.shared import arial, looking
 from oldcad.shared.curves import flatten, moved
 
 KINDS = {
@@ -173,6 +173,10 @@ class _Converter:
         self.right_way_up(objects)
         self.new.objects = objects
         self.new.symbols = self.symbols
+        if self.settings.view > 0:  # or it opens with all of it
+            middle = [place * self.size for place in self.settings.middle]
+            size = [length * self.settings.view * self.inch for length in tables.WINDOW]
+            looking.add(self.new, "", looking.round_middle(middle, size), last=True)
         return self.new
 
     def layer(self, number, name=""):

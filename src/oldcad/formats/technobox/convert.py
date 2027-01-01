@@ -2,11 +2,13 @@
 
 import itertools
 import math
+import struct
 
 from oldcad.formats.technobox import document as raw
 from oldcad.formats.technobox import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.shared import looking
 
 PROGRAM = "Technobox CAD4"
 KINDS = {
@@ -55,6 +57,8 @@ class _Converter:
             self.new.views[1] = drawing.View(scale=1 / document.scale, ratio=1 / document.scale, origin=origin)
             for item in self.new.objects:
                 item.view = 1
+        box = struct.unpack_from("<4d", document.head, raw.VIEW)
+        looking.add(self.new, "", box, last=True, view=1 if self.new.views else None)
         return self.new
 
     def layers(self):

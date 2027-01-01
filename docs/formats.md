@@ -62,7 +62,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Sierra LandDesigner 3D 7.0, Windows 95.** Reads the Top view, with plants and accessories as plain shapes, as their pictures come with the program, and without the slope of the ground. Writes it with lines as marker lines, walls as stone walls, areas as the paving or pool with the nearest colour, and texts as notes. Circles become lines with many sides.
 - **SolveSpace 2.0, Windows.** Reads sketches, comments, lengths, diameters and angles, and the finished solid, whose curves have as many corners as the program gave them. Other constraints, such as parallel lines, are only in `source`. Things added to a file go into a new group, and the rest stays as it was. If anything else changes, what held it together is gone. Solids become the lines along their edges, dimensions become lines and text, and texts are in Arial, Times New Roman or Courier New.
 - **AllyCAD 3.** Reads it, with its pictures if they're in the same folder, but not from AllyCAD for DOS. Changes keep the pictures that were there, and new ones are frames. New dimensions become its own if they have arrows and letters as tall as most of the others, as a drawing has one size for all.
-- **Anim8or 0.9.** Reads the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
+- **Anim8or 0.9.** Reads the objects in it with the pictures on them, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
 - **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it with areas as lines side by side.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl`.
@@ -70,16 +70,16 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it with texts as lines.
 - **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50.
-- **Easymodel 2.1.** Reads it with plain colours in place of the pictures on its faces, which aren't in the file. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
+- **Easymodel 2.1.** Reads it with the pictures on its faces. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
 - **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, and the picture behind a map if that's in the same folder. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
-- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6. Writes it, and it opens in 5.16.
+- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16.
 - **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new.
 - **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it with walls, doors and windows, which are plain ones in the right sizes. Rooms have no floors or ceilings of their own, and everything else is lines and solids.
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
 - **JustCad 4.00.** Writes `.jcd`, and changes to the others.
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`. New dimensions become its own.
-- **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Textures are only names. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
+- **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Reads the pictures on things, but not the ones that say how see-through or bumpy something is. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
@@ -162,13 +162,13 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [Home Builders CAD 2.0](home-builders-cad.md) | `homebuilders` | `.COORDINATES`, and the `.TEXT`, `.CUSTOM` and `.TYPES` beside it | yes | yes |
 | [MagnifiCAD 1.2](magnificad.md) | `magnificad` | `.cd2`, `.symbol` | yes | `.cd2` |
 | [mCAD 1.2.5](mcad-amiga.md) | `mcad` | `.cad`, and parts without an ending | yes | yes |
-| [X-CAD Designer, Professional and 2000](x-cad.md) | `xcad` | `.xdr` | yes | no |
+| [X-CAD Designer, Professional and 2000](x-cad.md) | `xcad` | `.xdr`, `.sym` | yes | `.xdr` |
 
 - **CYCAS 1.78.** Writes `.cyc`, and changes to a `.sym` or `.part`. Every line gets one of its four pens and four types of line, colour fillings become close patterns, and only straight dimensions stay dimensions. New drawings come without its lists of walls, texts and so on, which **Project → Preferences → Load** brings back.
 - **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots.
 - **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, and changes to a `.symbol`.
 - **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it with everything as lines.
-- **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs.
+- **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs. Symbols are in files of their own, which it looks for beside the drawing and in a `symbols` folder there. Writes `.xdr`, and changes to a `.sym`. Each layer has one of 8 colours, patterns become lines across the area, dimensions that say anything but their size become lines and text, and symbols from other programs become loose shapes.
 
 ## Macintosh
 

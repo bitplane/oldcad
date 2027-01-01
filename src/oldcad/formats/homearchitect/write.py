@@ -33,7 +33,7 @@ ROOMY = 1.05  # how much room a text has, for how long it is
 OTHER = {raw.FIXTURE: 0, raw.FURNITURE: 101}  # kinds of symbols that aren't anything special
 USUAL_LEAF = 0x16  # how thick a door is, in sixteenths
 EDGE = 0.5  # what a symbol with no size is given on each side
-WINDOW, USUAL_SCALE = (772, 372), 2.164  # in pixels, and how many of them an inch is
+USUAL_SCALE = 2.164  # pixels to an inch
 ROUND = math.tau * (1 - 1e-9)
 USUAL_DEPTH, USUAL_TOP = 0x180, 0x240  # of furniture, in sixteenths
 LIMITS = Limits(
@@ -553,7 +553,7 @@ def new_settings(new):
     struct.pack_into("<H", settings, raw.HEIGHT, USUAL_HEIGHT * SIXTEENTHS)
     points = [point for found in new.walk() for point in _ends(found)] or [(0, 0)]
     (left, right), (low, high) = ((min(axis), max(axis)) for axis in zip(*points, strict=True))
-    wide, tall = WINDOW
+    wide, tall = tables.WINDOW
     scale = min(USUAL_SCALE, wide * 0.8 / max(right - left, 1), tall * 0.8 / max(high - low, 1))
     across, down = wide / 2 - scale * (left + right) / 2, tall / 2 + scale * (low + high) / 2
     struct.pack_into("<H", settings, raw.VIEW_WIDE, wide)

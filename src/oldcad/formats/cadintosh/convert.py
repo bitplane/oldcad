@@ -25,7 +25,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Reference,
     Text,
 )
-from oldcad.shared import parts
+from oldcad.shared import looking, parts
 
 PROGRAM = "CADintosh"
 POLYLINE, CURVED, SPLINE, MARKERS, ELLIPSE, ROUNDED = 0, 1, 2, 3, 11, 12  # the kinds of curve
@@ -120,7 +120,23 @@ class _Converter:
         else:
             self.drawing()
         self.layers()
+        if document.symbols is None:
+            self.look_at()
         return self.new
+
+    def look_at(self):
+        """The views that were saved, and what the window showed."""
+        document = self.document
+        for row in document.views:
+            looking.add(
+                self.new, raw.string_at(row, 0).decode("mac_roman"), struct.unpack_from(">4d", row, raw.VIEW_BOX)
+            )
+        if len(document.settings) >= tables.VIEW + 24:
+            left, bottom, dot = struct.unpack_from(">3d", document.settings, tables.VIEW)
+            top, start, low, end = struct.unpack_from(">4h", document.settings, tables.PLACE)
+            wide, high = end - start - tables.BARS[0], low - top - tables.BARS[1]
+            if dot > 0:
+                looking.add(self.new, "", (left, bottom, left + wide * dot, bottom + high * dot), last=True)
 
     def drawing(self):
         records = self.document.records

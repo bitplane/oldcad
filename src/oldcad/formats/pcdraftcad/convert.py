@@ -9,7 +9,7 @@ from oldcad.formats.pcdraftcad.curves import ROUND, double_line, smooth
 from oldcad.formats.pcdraftcad.dimensions import dimension
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Conic, Ellipse, Fill, Line, Lines, Marker, Pen, Place, Reference
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, looking
 from oldcad.shared.black_and_white import INK, PALETTE
 
 PROGRAM = "PC-Draft-CAD"
@@ -68,7 +68,22 @@ class _Converter:
                 self.symbol(number)
         if not document.header:
             self.beside()
+        else:
+            self.look_at(document.header)
         return new
+
+    def look_at(self, header):
+        """The ten views, which a function key brings back. They're all the same until you change one."""
+        found = [self.seen(view) for view in raw.VIEW.iter_unpack(header.views)]
+        usual = max(found, key=found.count)
+        for number, box in enumerate(found):
+            if box != usual:
+                looking.add(self.new, f"F{number + 1}", box)
+        looking.add(self.new, "", found[header.view], last=True)
+
+    def seen(self, view):
+        _, _, left, right, top, bottom, *_ = view
+        return (*self.at((left, bottom)), *self.at((right, top)))
 
     def put(self, layer, placement):
         """A copy of an object, where a layer has it."""

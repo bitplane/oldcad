@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, dimensions, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, looking, parts, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 
@@ -59,6 +59,7 @@ class Limits:
     bold: bool = False  # a text can be bold
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
+    hollow_lines: bool = False  # and can be only the outline of that
     heights: bool = False  # every point can have a height, and solids can be meshes
     models: bool = False  # it's for solids, so they're better than the plan that a building has of them
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
@@ -77,6 +78,8 @@ class Limits:
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
+    textures: object = None  # a function that says if a shape can be filled with its picture
+    saved_views: bool = False  # it has places to look at a drawing from, with names
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
 
 
@@ -87,7 +90,11 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     a place that turns it to be looked at, if that isn't the usual way.
     """
     original = in_space(original) if limits.models else original
-    return _Simplifier(original, limits, tolerance, set(same), facing).run()
+    original, count = textures.without(original, set(same), limits.textures)
+    new = _Simplifier(original, limits, tolerance, set(same), facing).run()
+    if count:
+        new.note(textures.LOST, count=count)
+    return new
 
 
 def with_a_view(original):
@@ -191,10 +198,34 @@ class _Simplifier:
                 if item.view == view.same_as:
                     self.new.objects += self.inside(replace(item, id=self.number(), view=number), None, None)
         self.leftovers()
+        self.look_at()
         if self.limits.palette:
             self.new.palette = self.limits.palette
         self.new.paper = self.limits.paper or self.old.paper
         return self.new
+
+    def look_at(self):
+        """Put the saved views where things are now, for the formats that can have them."""
+        old, self.new.saved_views, self.new.last_view = self.old, [], None
+        if not self.limits.saved_views:
+            if old.saved_views and not self.same:
+                self.note("view-lost: Its saved views were left out")
+            return
+        unit = drawing.UNITS.get(self.new.unit, 1)
+        for view in (*old.saved_views, old.last_view):
+            if not view or not view.box:
+                continue
+            window = old.views.get(view.view)
+            turn = view.turn or window and window.turn
+            if turn and (turn.eye if self.heights else turn != (window and window.turn or self.turn)):
+                self.note("view-lost: A saved view that looks another way was left out")
+                continue
+            box = tuple(length / unit for length in looking.at_size(old, view))
+            new = drawing.SavedView(view.name, box, turn if self.heights else None)
+            if view is old.last_view:
+                self.new.last_view = new
+            else:
+                self.new.saved_views.append(new)
 
     def backgrounds(self):
         """The areas that can't be seen, as they're the colour of the paper and there's nothing behind them."""
@@ -700,12 +731,15 @@ class _Simplifier:
             and not on_paper
             and pen
             and pen.width
-            and pen.filled
+            and (pen.filled or limits.hollow_lines)
             and not isinstance(shape, kinds.Text)
         ):
             across = pen.width * (real * size if pen.on_paper else 1)
             shape = replace(
-                shape, pen=replace(self.pen(replace(pen, width=0), real * size), width=across, round=pen.round)
+                shape,
+                pen=replace(
+                    self.pen(replace(pen, width=0), real * size), width=across, round=pen.round, filled=pen.filled
+                ),
             )
             if limits.keeps and limits.keeps(shape):
                 yield shape
@@ -969,6 +1003,10 @@ class _Simplifier:
 
     def fill(self, fill):
         """The nearest fill that there is."""
+        if fill.texture:
+            # Its colour is only a tint, so it can be the colour of the paper.
+            near = self.fill(replace(fill, texture=None, colour=kinds.BY_LAYER))
+            return replace(near, texture=fill.texture, colour=fill.colour)
         if not self.limits.fills and (self.limits.own_fills or not self.limits.own_colours):
             return fill
         if not self.limits.fills or self.limits.keeps_fill and self.limits.keeps_fill(fill):
@@ -1067,6 +1105,8 @@ def _flat(shape):
             changes[name] = value[:2]
     if hasattr(shape, "points"):
         changes["points"] = _flat(shape.points)
+    if isinstance(shape, kinds.Lines):
+        changes["lines"] = [_flat(line) for line in shape.lines]
     if hasattr(shape, "boundaries"):
         changes["boundaries"] = [_flat(boundary) for boundary in shape.boundaries]
     if hasattr(shape, "parts"):

@@ -13,6 +13,7 @@ MISSING = {
     "font": "font-changed: The letters aren't the right ones, as oldcad doesn't have the {}",
     "symbol": "symbol-lost: The {} isn't in the file",
     "picture": "picture-lost: There's only a frame where the {} goes, as it isn't here or oldcad can't show it",
+    "texture": "picture-lost: There's a plain colour where the {} goes, as it isn't here or oldcad can't show it",
     "dimensions": "dimension-changed: The dimensions may look different in the program",
     "pattern": "fill-changed: The {} isn't in the file, so it's plain",
     "line": "dash-changed: The {} isn't in the file, so its lines are plain",
@@ -25,9 +26,9 @@ def extensions():
     return {extension for extension, format in Image.registered_extensions().items() if format in Image.SAVE}
 
 
-def write(drawing, extension, size=None):
+def write(drawing, extension, size=None, show=None):
     """The bytes of a picture that fits in a size in pixels, and notes on what it lacks."""
-    image, missing = raster.draw(drawing, (size, size) if isinstance(size, int) else size)
+    image, missing = raster.draw(drawing, (size, size) if isinstance(size, int) else size, show=show)
     file = io.BytesIO()
     try:
         image.save(file, Image.registered_extensions()[extension])

@@ -6,6 +6,7 @@ from oldcad.formats.northcad import document as raw
 from oldcad.formats.northcad import tables
 from oldcad.model import drawing
 from oldcad.model.shapes import Colour, Line, Pen, Place
+from oldcad.shared import looking
 
 PROGRAM = "NorthCAD-3D"
 MAIN = 1  # the number of the view
@@ -32,6 +33,7 @@ def convert(document):
     new = drawing.Drawing(PROGRAM, [], "", palette[settings.background], palette=palette, source=document)
     new.problem = document.problem
     new.views[MAIN] = drawing.View("saved", turn=facing(settings.rotation, settings.tip))
+    looking.add(new, "", settings.window, last=True, view=MAIN)
     new.layers[0] = drawing.Layer(0, _colour(settings.colour, palette))
     # The program takes a file at its word if that says it's empty.
     shown = bool(settings.has_lines)

@@ -120,6 +120,37 @@ its pixels, so copy that file to where the drawing goes.
 
 To get the pixels, use `Image.open(io.BytesIO(photo.data))` with Pillow.
 
+### Textures
+
+A `Texture` in a `Fill` covers something with a picture, over and over. The colour of the fill tints it, and white
+leaves it as it is:
+
+```python
+from oldcad.model.shapes import Area, Colour, Fill, Texture
+from oldcad.model.solids import Mesh
+
+bricks = Texture(Path("bricks.png").read_bytes(), "bricks.png")
+white = Colour(rgb=(255, 255, 255))
+
+# On something flat it starts at the top left, and each dot of the picture is a dot of the screen.
+drawing.add(Area([[(0, 0), (40, 0), (40, 30), (0, 30)]], Fill(white, texture=bricks)))
+
+# A mesh says where each corner of each face is on the picture, so this wall is 4 copies long and 2 high.
+wall = Mesh([(0, 0, 0), (40, 0, 0), (40, 0, 20), (0, 0, 20)], [[0, 1, 2, 3]], fill=Fill(white, texture=bricks))
+wall.on_texture = [[(0, 0), (4, 0), (4, 2), (0, 2)]]
+drawing.add(wall)
+```
+
+`(0, 0)` is the bottom left of the picture and `(1, 1)` its top right. Faces without places get the average colour of
+the picture, and so does everything in formats that can't have one, with the note `fill-changed`. SVG and glTF have
+the pictures inside. Anim8or, Easymodel, FastCAD and Metasequoia files only have their names, so copy them to where the
+drawing goes. Those programs open BMP files, and not always other kinds.
+
+### Seeing through things
+
+`Fill(cover=0.4)` lets 60% of what's behind a solid show through, or what's behind an area. Pictures, SVG, glTF,
+Anim8or and Metasequoia have it.
+
 ## Saving
 
 ```python
@@ -187,6 +218,30 @@ open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing
 `image.info["missing"]` lists what isn't in the file, such as fonts and symbols, which have
 something plain in their place.
 
+### What to show
+
+A picture shows the sheet if there is one, or else everything. `show` picks something else, for pictures and SVGs:
+
+```python
+oldcad.write(drawing, "plan.png", show="sheet")
+oldcad.write(drawing, "plan.png", show="all")  # not only what's on the sheet
+oldcad.write(drawing, "plan.png", show="last")  # what was on the screen when it was saved
+oldcad.write(drawing, "plan.svg", show="Kitchen")  # a view, by its name
+oldcad.write(drawing, "plan.svg", show=(0, 0, 100, 50))  # a part: its left, bottom, right and top
+```
+
+The numbers of a part are in the drawing's own unit, or on the sheet if that has several views. `image.load()`
+takes `show` too.
+
+`drawing.saved_views` has the views that were saved with a name, and `drawing.last_view` is what was on the
+screen, or None if the file doesn't say. Each is a `SavedView` with a `box`, and a `turn` if it looks at a model from
+some other side. You can make your own and use it as `show`. A few programs only keep the middle or a corner of their
+window, so the edges are where they'd be in one of the usual size. A DXF keeps the views, and other formats leave them
+out.
+
+`drawing.views` is something else: those are windows that are part of the drawing, each with its place on the sheet.
+Their names work with `show` as well.
+
 ### X-CAD
 
 X-CAD's drawings look like they do in X-CAD 2000, without the marks that it doesn't print:
@@ -202,13 +257,13 @@ X-CAD's drawings look like they do in X-CAD 2000, without the marks that it does
 ## The command
 
 `oldcad plan.xdr plan.png` draws a file, `oldcad plan.xdr plan.dch`
-turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
+turns it into another kind of drawing, `oldcad plan.xdr part.png --show=0,0,100,50` draws a part of it, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
 
 ## Limits
 
 - Pillow's `Image.save()` can't write these, as they hold shapes and not pixels.
 - X-CAD can save drawings without the lines that it drew. Those have their text in
-  Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
+  Pillow's font, plainer dimensions, and only the symbols whose files are there. Patterned areas are plain in any
   drawing. Whatever's affected is listed in `image.info["missing"]`.
 - Damaged drawings raise `oldcad.DamagedFile`. To see what can be read of one that's
   cut short, use `oldcad.read(path, tolerant=True)`, or set Pillow's

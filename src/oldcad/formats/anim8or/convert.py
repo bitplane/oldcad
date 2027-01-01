@@ -4,9 +4,10 @@ import itertools
 import math
 
 from oldcad.model import drawing
-from oldcad.model.shapes import Bezier, Colour, Fill, Line, Lines, Pen, Place, Text
+from oldcad.model.shapes import Bezier, Colour, Fill, Line, Lines, Pen, Place, Text, Texture
 from oldcad.model.solids import Mesh
-from oldcad.shared import arial, curves
+from oldcad.shared import arial, curves, textures
+from oldcad.shared.beside import linked, nothing
 
 PROGRAM = "Anim8or"
 PAPER = (102, 102, 153)
@@ -28,6 +29,7 @@ KINDS = {
     "modifier": "modifier",
 }
 EDITORS = "figure", "sequence", "scene"
+ON_TEXTURE = 4  # a flag of a face
 MOST_FACES = 300000  # in a file
 MOST_ROUND = 6  # times that a shape is cut finer
 CLOSE = 1e-6
@@ -55,8 +57,14 @@ def place_of(chunk):
     )
 
 
-def fill_of(material):
-    """How a face looks with a material."""
+def files_of(document):
+    """The names of the files of its textures, by the textures' own names."""
+    files = {chunk.title: chunk.find("file") for chunk in document.every("texture")}
+    return {title: str(chunk.values[0]) for title, chunk in files.items() if chunk is not None and chunk.values}
+
+
+def fill_of(material, files=None, beside=nothing):
+    """How a face looks with a material. `files` has the names of the pictures."""
     surface = material.find("surface") if material else None
     if surface is None:
         return Fill(Colour(rgb=GREY))
@@ -72,7 +80,9 @@ def fill_of(material):
             picture = part.value("texturename", "")
     rgb = tuple(max(0, min(255, round(level))) for level in light)
     cover = max(0, min(255, surface.value("alpha", 255))) / 255
-    return Fill(Colour(rgb=rgb), pattern=picture, cover=cover)
+    name = (files or {}).get(picture, picture)
+    texture = Texture(linked(beside, name) or b"", name) if name else None
+    return Fill(Colour(rgb=rgb), cover=cover, texture=texture)
 
 
 class _Converter:
@@ -82,13 +92,15 @@ class _Converter:
         self.ids = itertools.count(1)
         self.shared = {chunk.title: chunk for chunk in document.every("material")}
         self.materials = {}
+        self.fills = {}  # by the names of the materials
+        self.files = files_of(document)
         self.faces = 0
 
     def run(self):
         new, document = self.new, self.document
         for number, chunk in enumerate(document.every("object"), 1):
             own = {part.title: part for part in chunk.every("material")}
-            self.materials = self.shared | own
+            self.materials, self.fills = self.shared | own, {}
             new.views[number] = drawing.View(chunk.title, turn=Place(), open=number == 1)
             item = drawing.Object(next(self.ids), "object", view=number, name=chunk.title, source=chunk)
             item.children = self.parts(chunk)
@@ -119,9 +131,10 @@ class _Converter:
             item.shapes = self.mesh(chunk)
         else:
             points, faces = getattr(self, chunk.name)(chunk)
-            name = self.material(chunk)
             if faces:
-                item.shapes = [Mesh(points, faces, None, self.fill(name), math.radians(SMOOTH))]
+                fill = self.fill(self.material(chunk))
+                spots = _spots(chunk, points, faces) if fill.texture else []
+                item.shapes = [Mesh(points, faces, None, fill, math.radians(SMOOTH), on_texture=spots)]
         return item
 
     # How things look.
@@ -131,7 +144,11 @@ class _Converter:
         return found or DEFAULT
 
     def fill(self, name):
-        return fill_of(self.materials.get(name))
+        if name not in self.fills:
+            self.fills[name] = fill = fill_of(self.materials.get(name), self.files, self.document.beside)
+            if fill.texture and not fill.texture.data:
+                self.new.note(textures.NOT_HERE)
+        return self.fills[name]
 
     def enough(self, count):
         """Whether there's room for more faces, which are counted."""
@@ -235,6 +252,10 @@ class _Converter:
         for point in chunk.find("points").values if chunk.find("points") else []:
             good = isinstance(point, list) and len(point) >= 3 and all(_is_number(value) for value in point[:3])
             points.append(tuple(point[:3]) if good else None)
+        places = [
+            tuple(place[:2]) if isinstance(place, list) and len(place) > 1 and all(map(_is_number, place)) else None
+            for place in (chunk.find("texcoords").values if chunk.find("texcoords") else [])
+        ]
         values = chunk.find("faces").values if chunk.find("faces") else []
         found, before, lost = [], [], 0
         for value in values:
@@ -246,9 +267,12 @@ class _Converter:
                 isinstance(corner, int) and 0 <= corner < len(points) and points[corner] for corner in corners
             )
             kind = before[2] if len(before) > 2 and isinstance(before[2], int) else 0
+            flags = before[1] if len(before) > 1 and isinstance(before[1], int) else 0
             before = []
             if good:
-                found.append((corners[::-1], kind))  # as the program has them clockwise, seen from outside
+                spots = [_place_on(corner, places) for corner in value] if flags & ON_TEXTURE else []
+                spots = [] if None in spots else spots
+                found.append((corners[::-1], kind, spots[::-1]))  # as the program has them clockwise, seen from outside
             else:
                 lost += 1
         if lost:
@@ -257,21 +281,23 @@ class _Converter:
             return []
         if chunk.name == "subdivision":
             for _ in range(min(MOST_ROUND, int(chunk.value("working", 0)))):
-                if not self.enough(sum(len(corners) for corners, _ in found)):
+                if not self.enough(sum(len(corners) for corners, *_ in found)):
                     break
                 points, found = _rounder(points, found)
         names = chunk.find("materiallist")
         names = [name.title for name in names.every("materialname")] if names else []
         smooth = math.radians(max(0, min(180, chunk.value("smoothangle", SMOOTH))))
         looks = {}
-        for corners, kind in found:
+        for corners, kind, spots in found:
             name = names[kind] if 0 <= kind < len(names) else self.material(chunk)
-            looks.setdefault(name, []).append(corners)
+            looks.setdefault(name, []).append((corners, spots))
         made = []
         for name, faces in looks.items():
             used = {}
-            faces = [[used.setdefault(corner, len(used)) for corner in corners] for corners in faces]
-            made.append(Mesh([points[corner] for corner in used], faces, None, self.fill(name), smooth))
+            fill = self.fill(name)
+            spots = [spots for _, spots in faces] if fill.texture else []
+            faces = [[used.setdefault(corner, len(used)) for corner in corners] for corners, _ in faces]
+            made.append(Mesh([points[corner] for corner in used], faces, None, fill, smooth, on_texture=spots))
         return made
 
     # Flat things.
@@ -350,6 +376,50 @@ def length_of(words, size, bold=False):
     return arial.width(words, bold) * size * CAPITAL / arial.CAPITAL
 
 
+def _place_on(corner, places):
+    """Where the corner of a face in the file is on a texture, or None if that's missing."""
+    number = corner[1] if len(corner) > 1 else None
+    return places[number] if isinstance(number, int) and 0 <= number < len(places) else None
+
+
+def _spots(chunk, points, faces):
+    """Where the corners of one of the program's own solids are on a texture."""
+    if chunk.find("geodesic"):
+        return []  # as in the program, where it's only the average colour
+    if chunk.name == "cube":
+        # It goes straight through from the front to the back.
+        sizes = [size or 1 for size in chunk.numbers("scale", 3)]
+        return [[(points[at][0] / sizes[0] + 0.5, points[at][1] / sizes[1] + 0.5) for at in face] for face in faces]
+    # Once round anything else, starting at the right, and up from its bottom.
+    low, high = (pick(point[1] for point in points) for pick in (min, max))
+    tall = (high - low) or 1
+    found = []
+    for face in faces:
+        turns = [_turn(points[at]) for at in face]
+        known = [turn for turn in turns if turn is not None]
+        if max(known, default=0) - min(known, default=0) > 0.5 and len({points[at][1] for at in face}) > 1:
+            turns = [turn + 1 if turn is not None and turn < 0.5 else turn for turn in turns]
+            known = [turn for turn in turns if turn is not None]
+        middle = sum(known) / (len(known) or 1)
+        found.append(
+            [
+                (middle if turn is None else turn, _height(chunk, (points[at][1] - low) / tall))
+                for at, turn in zip(face, turns, strict=True)
+            ]
+        )
+    return found
+
+
+def _turn(point):
+    """How far round the y axis something is, or None if it's on that."""
+    return math.atan2(-point[2], point[0]) / math.tau % 1 if math.hypot(point[0], point[2]) > CLOSE else None
+
+
+def _height(chunk, share):
+    """How far up a texture something is, which goes by the angle on a ball."""
+    return math.acos(max(-1, min(1, 1 - 2 * share))) / math.pi if chunk.name == "sphere" else share
+
+
 def _is_number(value):
     return isinstance(value, (int, float))
 
@@ -397,9 +467,9 @@ def _along(a, point, b):
 def _rounder(points, faces):
     """The next finer faces of a subdivided solid, as Catmull and Clark did it."""
     points = [point or (0, 0, 0) for point in points]
-    middles = [_mean([points[corner] for corner in corners]) for corners, _ in faces]
+    middles = [_mean([points[corner] for corner in corners]) for corners, *_ in faces]
     beside, around = {}, {}
-    for number, (corners, _) in enumerate(faces):
+    for number, (corners, *_) in enumerate(faces):
         for a, b in zip(corners, [*corners[1:], corners[0]], strict=True):
             beside.setdefault((min(a, b), max(a, b)), []).append(number)
             around.setdefault(a, []).append(number)
@@ -426,11 +496,13 @@ def _rounder(points, faces):
         near = [middles[number] for number in numbers] if len(numbers) == 2 else []
         new.append(_mean([points[a], points[b], *near]))
     found = []
-    for (corners, kind), middle in zip(faces, middles, strict=True):
+    for (corners, kind, spots), middle in zip(faces, middles, strict=True):
         new.append(middle)
         sides = [at[min(a, b), max(a, b)] for a, b in zip(corners, [*corners[1:], corners[0]], strict=True)]
+        halves = [_mean(pair) for pair in zip(spots, [*spots[1:], *spots[:1]], strict=True)]
         for place, corner in enumerate(corners):
-            found.append(([corner, sides[place], len(new) - 1, sides[place - 1]], kind))
+            own = [spots[place], halves[place], _mean(spots), halves[place - 1]] if spots else []
+            found.append(([corner, sides[place], len(new) - 1, sides[place - 1]], kind, own))
     return new, found
 
 

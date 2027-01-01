@@ -41,7 +41,6 @@ from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = b"2.0.4\0Visual CADD Drawing V \0\0\0\0"
 SOLID = 17  # a property that every filled area has
-VIEW = 26  # the property of the drawing with which part of it is on the screen, and which layers are hidden
 ON_PAPER = 3  # the kind of a line type whose dashes are
 LAYERS = 1024
 MASK = LAYERS // 8  # bytes
@@ -291,9 +290,9 @@ class _Writer:
             view = struct.pack("<2H4h4dH", 1, 42 + MASK, 0, 0, 1200, 800, *self.view(), 1)
             document.settings = [
                 Property(MEASURES, 3, bytes(units)),
-                Property(VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK)),
+                Property(raw.VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK)),
             ]
-        found = document.setting(VIEW)
+        found = document.setting(raw.VIEW)
         if found and len(found.extra) >= MASK:
             mask = bytearray(b"\xff" * MASK)
             for number, layer in enumerate(document.layers[:LAYERS]):

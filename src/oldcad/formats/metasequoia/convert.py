@@ -7,8 +7,10 @@ from oldcad.formats.metasequoia import patch
 from oldcad.formats.metasequoia.document import unquoted
 from oldcad.model import drawing
 from oldcad.model.drawing import Attribute, Object
-from oldcad.model.shapes import Colour, Fill, Lines, Pen, Place
+from oldcad.model.shapes import Colour, Fill, Lines, Pen, Place, Texture
 from oldcad.model.solids import Mesh
+from oldcad.shared import textures
+from oldcad.shared.beside import linked, nothing
 
 PROGRAM = "Metasequoia"
 PAPER = (30, 63, 87)
@@ -41,11 +43,13 @@ def convert(document):
     return _Converter(document).run()
 
 
-def fill_of(material):
+def fill_of(material, beside=nothing):
     """How a face looks with a material."""
     if material is None:
         return WHITE
-    return Fill(Colour(rgb=_rgb(material.colour)), pattern=material.picture, cover=max(0, min(1, material.cover)))
+    name = material.picture
+    texture = Texture(linked(beside, name) or b"", name) if name else None
+    return Fill(Colour(rgb=_rgb(material.colour)), cover=max(0, min(1, material.cover)), texture=texture)
 
 
 def view_of(scene):
@@ -70,6 +74,7 @@ class _Converter:
         self.new = drawing.Drawing(PROGRAM, [], paper=PAPER, up="y", problem=document.problem, source=document)
         self.ids = itertools.count(1)
         self.faces = 0
+        self.fills = {}  # by the numbers of the materials
 
     def run(self):
         new, document = self.new, self.document
@@ -100,7 +105,7 @@ class _Converter:
         item.visible = block.number("visible", 15) != 0
         pen = Pen(colour=Colour(rgb=_rgb(block.numbers("color", (1, 1, 1)))))
         smooth = math.radians(max(0, min(180, block.number("facet", 59.5)))) if block.number("shading", 1) else 0
-        faces = [(face.corners, face.material) for face in solid.faces]
+        faces = [(face.corners, face.material, face.spots) for face in solid.faces]
         points, more = self.finished(solid, faces, item)
         found = self.looks(points, more, pen, smooth)
         if more == faces:
@@ -136,31 +141,42 @@ class _Converter:
     def looks(self, points, faces, pen, smooth):
         """A mesh for each of the materials, and the lines."""
         found = {}
-        for corners, material in faces:
+        for corners, material, spots in faces:
             if len(corners) > 1:
-                found.setdefault("line" if len(corners) == 2 else material, []).append(corners)
+                found.setdefault("line" if len(corners) == 2 else material, []).append((corners, spots))
         made = []
         for look, group in found.items():
             if look == "line":
-                made.append(Lines([[points[corner] for corner in corners] for corners in group], pen))
+                made.append(Lines([[points[corner] for corner in corners] for corners, _ in group], pen))
                 continue
-            used = {}
+            used, places = {}, group
             # The program has them clockwise, seen from outside.
-            group = [[used.setdefault(corner, len(used)) for corner in reversed(corners)] for corners in group]
+            group = [[used.setdefault(corner, len(used)) for corner in reversed(corners)] for corners, _ in places]
             known = look is not None and 0 <= look < len(self.document.materials)
-            fill = fill_of(self.document.materials[look] if known else None)
-            made.append(Mesh([points[corner] for corner in used], group, None, fill, smooth))
+            fill = self.fill(look if known else None)
+            spots = [spots[::-1] for _, spots in places] if fill.texture else []
+            made.append(Mesh([points[corner] for corner in used], group, None, fill, smooth, on_texture=spots))
         return made
+
+    def fill(self, number):
+        if number not in self.fills:
+            material = None if number is None else self.document.materials[number]
+            self.fills[number] = fill = fill_of(material, self.document.beside)
+            if fill.texture and not fill.texture.data:
+                self.new.note(textures.NOT_HERE)
+            if material and "aplane(" in material.row:
+                self.new.note("fill-changed: A picture that says how see-through something is was left out")
+        return self.fills[number]
 
     def turned(self, points, faces, axis, steps):
         """Lines go round an axis, starting from another axis. They have no material."""
-        lines = [(corners, material) for corners, material in faces if len(corners) == 2]
+        lines = [corners for corners, *_ in faces if len(corners) == 2]
         if not lines or not self.enough(len(lines) * steps):
             return points, faces
         one, two = (place for place in range(3) if place != axis)
         points, made = list(points), [face for face in faces if len(face[0]) != 2]
         rings = {}
-        for corner in {corner for corners, _ in lines for corner in corners}:
+        for corner in {corner for corners in lines for corner in corners}:
             rings[corner] = []
             reach = math.hypot(points[corner][one], points[corner][two])
             for step in range(steps):
@@ -169,10 +185,10 @@ class _Converter:
                 point[one], point[two] = reach * cos, reach * sin
                 rings[corner].append(len(points))
                 points.append(tuple(point))
-        for (start, end), _ in lines:
+        for start, end in lines:
             for step in range(steps):
                 after = (step + 1) % steps
-                made.append(([rings[start][step], rings[end][step], rings[end][after], rings[start][after]], None))
+                made.append(([rings[start][step], rings[end][step], rings[end][after], rings[start][after]], None, []))
         return points, made
 
     def mirrored(self, points, faces, sides, reach=0):
@@ -182,7 +198,9 @@ class _Converter:
                 continue
             count = len(points)
             other = [tuple(-value if place == axis else value for place, value in enumerate(point)) for point in points]
-            both = faces + [([corner + count for corner in reversed(corners)], look) for corners, look in faces]
+            both = faces + [
+                ([corner + count for corner in reversed(corners)], look, spots[::-1]) for corners, look, spots in faces
+            ]
             both += _between(points, faces, axis, reach)
             points, faces = [*points, *other], both
         return points, faces
@@ -197,7 +215,7 @@ class _Converter:
             return points, flat
         found, made = patch.surface(points, cage, segments, kind)
         start = len(points)
-        return [*points, *found], flat + [([corner + start for corner in corners], look) for corners, look in made]
+        return [*points, *found], flat + [([corner + start for corner in corners], *rest) for corners, *rest in made]
 
     def blobs(self, block):
         item = Object(next(self.ids), "blobs", view=VIEW, name=unquoted(block.words[0]) if block.words else "")
@@ -223,7 +241,7 @@ class _Converter:
 def _between(points, faces, axis, reach):
     """Faces between the open edges near a mirror and the same ones on its other side."""
     beside = {}
-    for corners, look in faces:
+    for corners, look, _ in faces:
         if len(corners) > 2:
             for a, b in zip(corners, [*corners[1:], corners[0]], strict=True):
                 beside.setdefault((min(a, b), max(a, b)), []).append((a, b, look))
@@ -232,7 +250,7 @@ def _between(points, faces, axis, reach):
         a, b, look = uses[0]
         far = max(abs(points[a][axis]), abs(points[b][axis]))
         if len(uses) == 1 and 0 < far <= reach:
-            made.append(([b, a, a + count, b + count], look))
+            made.append(([b, a, a + count, b + count], look, []))
     return made
 
 

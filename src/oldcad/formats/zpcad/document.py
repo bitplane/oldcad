@@ -14,6 +14,7 @@ from oldcad.errors import FormatError, UnknownFormat
 MAGIC = b"\xda\xda\xda\xda\x01\x02c\0"
 SETTINGS = 256  # bytes
 WINDOW, WINDOW_SET, PLOT_SCALE = 126, 182, 184  # where in them the part to plot and its scale are
+SCREEN = 1.568306011  # how much wider it is than high
 AREA = 158  # and the left, bottom and height of what the screen shows
 LINE, ARC, TEXT, HATCHING, DETAIL, POINT = "letSdp"
 END = 0

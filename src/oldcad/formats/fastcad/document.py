@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
 from oldcad.formats.fastcad.implode import explode
+from oldcad.shared.beside import nothing
 
 MAGIC = b"FCW (FastCAD for Windows)"
 START = 128  # where the blocks begin
@@ -223,6 +224,7 @@ class Document:
     end: bytes = b""  # what's left over
     problem: str = ""
     packed: tuple = field(default=(), repr=False)  # the blocks as they were, and the same packed
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @property
     def start(self):
@@ -268,6 +270,30 @@ class Document:
     def table(self, kind):
         """The first table of a kind, or nothing."""
         return next((block.data for block in self.blocks if isinstance(block, Table) and block.kind == kind), b"")
+
+    @property
+    def views(self):
+        """The name and box of each saved view and set of views, and whether it's the set that was in use."""
+        found, sets = [], self.table(VIEW_SETS)
+        place, current = 18, struct.unpack_from("<H", sets, 16)[0] if len(sets) > 17 else 0
+        while place + 56 <= len(sets):
+            (size,) = struct.unpack_from("<I", sets, place)
+            name = sets[place + 4 : place + 36].split(b"\0")[0].decode("cp1252", "replace")
+            box = _seen(sets, place + 40)
+            if not current:
+                found.append(("", box, True))
+            if name != "unnamed":
+                found.append((name, box, False))
+            current -= 1
+            if size < 56:
+                break
+            place += size
+        views = self.table(VIEWS)
+        for place in range(16, len(views) - 79, 80):
+            name = views[place + 52 : place + 80].split(b"\0")[0].decode("cp1252", "replace")
+            if name and name.lower() != "unnamed view":
+                found.append((name, _seen(views, place), False))
+        return found
 
     @property
     def settings(self):
@@ -425,3 +451,9 @@ def corners(points):
         return None
     xs, ys = ([point[axis] for point in points] for axis in (0, 1))
     return min(xs), min(ys), max(xs), max(ys)
+
+
+def _seen(data, place):
+    """A box that's saved as its width, its height and its middle."""
+    wide, high, x, y = struct.unpack_from("<4f", data, place)
+    return x - wide / 2, y - high / 2, x + wide / 2, y + high / 2

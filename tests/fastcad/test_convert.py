@@ -1,5 +1,6 @@
 """What's in FastCAD's files, against what was typed into it and what it wrote to other formats."""
 
+import io
 import itertools
 import math
 from pathlib import Path
@@ -208,7 +209,9 @@ def test_what_is_not_drawn():
     assert isinstance(action.shapes[0], Marker) and action.attributes["command"].value == "ZEXT;"
     note = next(item for item in read("note").objects if item.word == "note")
     assert note.name == "Bolts" and "\n" in note.attributes["note"].value
-    assert any("picture" in note.text for note in read("fpictile").notes)
+    assert not read("fpictile").notes  # its picture is beside it
+    alone = oldcad.read(io.BytesIO((DATA / "fpictile.fcw").read_bytes()))
+    assert ["picture-lost"] == [note.code for note in alone.notes]
 
 
 def test_units():

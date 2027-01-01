@@ -14,7 +14,7 @@ from oldcad.formats.metasequoia.convert import PAPER, PROGRAM, VIEW, convert, fi
 from oldcad.formats.metasequoia.document import END, MAGIC, VERSION, Document, Solid
 from oldcad.model.shapes import Area, Fill, Line, Lines, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, lettering, triangles
+from oldcad.shared import curves, lettering, textures, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.fonts import mcad
 from oldcad.shared.hiding import normal_of
@@ -41,6 +41,7 @@ LIMITS = Limits(
     shapes=(Line, Lines, Area, Text, Mesh),
     fills=(Fill(),),
     keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks or fill.dots),
+    textures=textures.is_linked,
     paper=PAPER,
     layers=65536,  # which only matter for their colours
     layer_name=0,
@@ -251,36 +252,44 @@ class _Writer:
         parts = []
         for line in lines:
             points = [self.put(point) for point in line]
-            parts += [((a, b), None) for a, b in itertools.pairwise(points) if a != b]
+            parts += [((a, b), None, []) for a, b in itertools.pairwise(points) if a != b]
         self.add(found, tuple(self.new.rgb(pen.colour, layer) or (0, 0, 0)), parts)
 
     def material(self, fill, layer):
         """The number of a material for a fill, which is a new one if there isn't any."""
         rgb = tuple(max(0, min(255, round(level))) for level in self.new.rgb(fill.colour, layer) or (0, 0, 0))
-        look = rgb, round(max(0, min(1, fill.cover)), 3), ""
+        name = textures.file_name(fill.texture) if fill.texture else ""
+        look = rgb, round(max(0, min(1, fill.cover)), 3), name
+        if name and (*look[:2], fill.texture.name) in self.looks:
+            return self.looks[(*look[:2], fill.texture.name)]
         if look not in self.looks:
             self.looks[look] = len(self.rows)
             colour = " ".join(f"{level / 255:.3f}" for level in rgb)
             self.rows.append(
                 f'"mat{len(self.rows) + 1}" col({colour} {look[1]:.3f})'
-                " dif(1.000) amb(0.250) emi(0.250) spc(0.000) power(5.00)"
+                " dif(1.000) amb(0.250) emi(0.250) spc(0.000) power(5.00)" + (f' tex("{name}")' if name else "")
             )
+            if name:
+                self.new.note(textures.LINKED)
         return self.looks[look]
 
     def solid(self, shape, layer):
         look = self.material(shape.fill, layer)
         points = [self.put(point) for point in shape.points]
         found = []
-        for face in shape.faces:
+        for number, face in enumerate(shape.faces):
             corners = [points[place] for place in face]
             facing = normal_of(corners) if len(corners) > 2 else None
             if not facing:
                 continue
+            spots = shape.on_texture[number] if number < len(shape.on_texture) else []
+            spot = textures.spot_finder(corners, spots) if spots else None
             plane = triangles.Plane(corners, facing)
             if len(corners) == 3 or len(corners) == 4 and triangles.is_convex([plane.down(c) for c in corners]):
-                found.append((corners[::-1], look))
+                found.append((corners[::-1], look, spots[::-1]))
             else:
-                found += [(list(three)[::-1], look) for three in triangles.face(corners, facing)]
+                threes = [list(three)[::-1] for three in triangles.face(corners, facing)]
+                found += [(three, look, list(map(spot, three)) if spot else []) for three in threes]
         return found
 
     def area(self, shape, layer):
@@ -297,8 +306,8 @@ class _Writer:
             return []
         look = self.material(shape.fill, layer)
         faces = [[plane.up(point) for point in three] for three in cut]
-        found = [(face[::-1], look) for face in faces]
-        return found + [(face, look) for face in faces] if self.deep else found
+        found = [(face[::-1], look, []) for face in faces]
+        return found + [(face, look, []) for face in faces] if self.deep else found
 
     def object(self, name, colour, parts):
         name = _plain(name)
@@ -308,12 +317,15 @@ class _Writer:
         self.names.add(name)
         rgb = USUAL if colour is None else [level / 255 for level in colour]
         points, faces = {}, []
-        for corners, look in parts:
+        for corners, look, spots in parts:
             places = [points.setdefault(_corner(corner), len(points)) for corner in corners]
-            places = [a for a, b in zip(places, [places[-1], *places], strict=False) if a != b]
+            kept = [a != b for a, b in zip(places, [places[-1], *places], strict=False)]
+            places, spots = list(itertools.compress(places, kept)), list(itertools.compress(spots, kept))
             if len(places) > 2 or look is None and len(places) == 2:
                 material = "" if look is None else f" M({look})"
-                faces.append(f"\t\t{len(places)} V({' '.join(map(str, places))}){material}")
+                where = " ".join(f"{value + 0.0:.5f}" for across, up in spots for value in (across, 1 - up))
+                where = f" UV({where})" if where else ""
+                faces.append(f"\t\t{len(places)} V({' '.join(map(str, places))}){material}{where}")
         rows = ["visible 15", "locking 0", "shading 1", "facet 59.5", "color {:.3f} {:.3f} {:.3f}".format(*rgb)]
         return "\n".join(
             [
@@ -333,7 +345,7 @@ _MADE = "Material", "Object", "Blob"
 
 
 def _look(fill):
-    return tuple(fill.colour.rgb), round(fill.cover, 3), fill.pattern
+    return tuple(fill.colour.rgb), round(fill.cover, 3), fill.texture.name if fill.texture else ""
 
 
 def _three(point):

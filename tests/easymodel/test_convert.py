@@ -136,10 +136,13 @@ def test_looks():
     smooth, sharp = (oldcad.read(DATA / f"box-{name}.emd").objects[0].shapes[0].smooth for name in ("blue", "unsmooth"))
     assert (smooth, sharp) == (SMOOTH, 0)
     drawing = oldcad.read(FINE / "TWOTEXB.emd")
-    assert [item.shapes[0].fill.pattern for item in drawing.objects] == ["wood16t[1].jpg", "metal27t[1].jpg"]
-    assert raster.missing_parts(drawing) == ["pattern metal27t[1].jpg", "pattern wood16t[1].jpg"]
+    assert [item.shapes[0].fill.texture.name.split("\\")[-1] for item in drawing.objects] == [
+        "wood16t[1].jpg",
+        "metal27t[1].jpg",
+    ]
+    assert raster.missing_parts(drawing) == ["texture C:\\em\\metal27t[1].jpg", "texture C:\\em\\wood16t[1].jpg"]
     assert [str(note) for note in drawing.notes] == [
-        "The pictures on the faces aren't in the file, so they have plain colours (2 times)"
+        "There's a plain colour in place of a picture, as its file isn't here or can't be read (2 times)"
     ]
 
 

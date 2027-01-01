@@ -2,6 +2,7 @@
 
 import itertools
 import math
+import ntpath
 import struct
 from dataclasses import replace
 
@@ -30,7 +31,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SOLIDS
-from oldcad.shared import curves
+from oldcad.shared import curves, textures
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 HEADER = b"FCW (FastCAD for Windows) 5.16 drawing file.\r\n\x1a\x15".ljust(raw.START - 1, b"\0") + b"\xff"
@@ -75,9 +76,19 @@ def keeps(shape):
     return isinstance(shape, (Arc, Ellipse))
 
 
+NEEDS_PATH = (
+    "picture-info: FastCAD may not find a picture if its name isn't a whole path, such as C:\\PICTURES\\TILE.BMP"
+)
+
+
 def _keeps_fill(fill):
     plain = not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks)
     return plain and (len(fill.dots) == 8 or fill.cover == 1 and not fill.dots)
+
+
+def _is_linked(shape):
+    name = shape.fill.texture.name
+    return isinstance(shape, Area) and name.isascii() and name.isprintable() and bool(name)
 
 
 LIMITS = Limits(
@@ -108,6 +119,7 @@ LIMITS = Limits(
     keeps=keeps,
     keeps_fill=_keeps_fill,
     furthest=MOST_FAR,
+    textures=_is_linked,
 )
 
 
@@ -444,7 +456,16 @@ class Writer:
         dots = bytes(fill.dots) if fill.dots else b"\xff" * 8
         joined = bool(pen) and not pen.width and not shape.open
         joined = joined and self.colour(pen.colour, True) == self.colour(fill.colour, True)
-        look = self.pen(pen if joined else Pen(colour=fill.colour), self.fill(raw.DOTS, dots, joined))
+        kind = raw.DOTS
+        if fill.texture:
+            joined = bool(pen) and not pen.width and not shape.open
+            name = fill.texture.name
+            kind, dots = raw.PICTURE, b"\1\0" + name.encode("ascii") + b"\0"
+            self.new.note(textures.LINKED if ntpath.isabs(name) else NEEDS_PATH)
+            if self.new.rgb(fill.colour) != textures.WHITE.rgb:
+                self.new.note("colour-changed: A picture that had a colour over it has only its own")
+            fill = replace(fill, colour=pen.colour if pen else self.new_ink())
+        look = self.pen(pen if joined else Pen(colour=fill.colour), self.fill(kind, dots, joined))
         found = [self.filled(shape.boundaries, look)]
         if pen and not joined:
             for edge in shape.boundaries:

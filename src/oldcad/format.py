@@ -21,6 +21,7 @@ class Format:
     versions: tuple = ()  # the names of the ones that a new file can be
     reads: bool = True
     uses_others: bool = False  # some of a drawing can be in other files beside it
+    shows: bool = False  # it can be given which part of a drawing to show
     pillow: str = ""  # what Pillow calls it, if that's not the short name in capitals
 
     def __post_init__(self):
@@ -67,25 +68,28 @@ class Format:
         drawing.format = self.name
         return drawing
 
-    def write(self, drawing, version=None):
+    def write(self, drawing, version=None, show=None):
         """The bytes of a new file, and a list of notes on what it couldn't hold."""
-        return self._written(self.module.write if self.writes else None, drawing, version)
+        return self._written(self.module.write if self.writes else None, drawing, version, show)
 
-    def write_files(self, drawing, version=None):
+    def write_files(self, drawing, version=None, show=None):
         """The same for a format that needs several files, as a dictionary by what their names end in."""
         if hasattr(self.module, "write_files"):
-            return self._written(self.module.write_files, drawing, version)
-        data, notes = self.write(drawing, version)
+            return self._written(self.module.write_files, drawing, version, show)
+        data, notes = self.write(drawing, version, show)
         return {self.writes[0]: data}, notes
 
-    def _written(self, write, drawing, version):
+    def _written(self, write, drawing, version, show):
         if not write:
             raise CannotWrite(f"Nothing here writes {self} files")
         if version is not None and version.lower() not in self.versions:
             there = f" There's {listed(self.versions)}" if self.versions else ""
             raise CannotWrite(f"{self} files don't have a version called {version} to write.{there}")
+        if show is not None and not self.shows:
+            raise CannotWrite(f"Only pictures can show a part of a drawing, and {self} files have all of it")
+        more = {"show": show} if show is not None else {}
         try:
-            return write(drawing, version.lower()) if version else write(drawing)
+            return write(drawing, version.lower(), **more) if version else write(drawing, **more)
         except CannotWrite:
             raise
         except FormatError as error:

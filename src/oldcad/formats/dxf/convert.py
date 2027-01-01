@@ -30,8 +30,9 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
-from oldcad.shared import curves, dimensions, geometry
+from oldcad.shared import curves, dimensions, geometry, looking
 from oldcad.shared.beside import NOT_HERE, linked
+from oldcad.shared.facing import from_direction
 
 PAPER = 0, 0, 0
 MOST_COPIES = 10000  # of a symbol in one array
@@ -124,7 +125,29 @@ class _Converter:
         drawing.objects = self.objects(model)
         if not self.numbers:
             self.layer("0")
+        self.look_at()
         return drawing
+
+    def look_at(self):
+        """The views with names, and what the first window showed."""
+        for entity in self.document.tables.get("VIEW", []):
+            if not entity.whole(70) & 1:  # or it's of the paper
+                box = looking.round_middle(entity.point(10), (entity.number(41), entity.number(40)))
+                self.seen(entity, entity.text(2), box, (11, 12, 50), False)
+        for entity in self.document.tables.get("VPORT", []):
+            if entity.text(2).upper() == "*ACTIVE":
+                high = entity.number(40)
+                box = looking.round_middle(entity.point(12), (high * entity.number(41, 1), high))
+                self.seen(entity, "", box, (16, 17, 51), True)
+                break
+
+    def seen(self, entity, name, box, codes, last):
+        direction, target, twist = codes
+        towards, look = entity.point(direction), entity.point(target)
+        turn = from_direction(towards if any(towards) else (0, 0, 1), math.radians(entity.number(twist)), look)
+        places = zip((*turn.origin, *turn.x, *turn.y), (0, 0, 0, 1, 0, 0, 0, 1, 0), strict=True)
+        flat = all(abs(a - b) < 1e-9 for a, b in places)
+        looking.add(self.drawing, name, box, last, turn=None if flat else turn)
 
     def number(self):
         self.next += 1

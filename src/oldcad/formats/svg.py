@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Seen
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, parts, pixels
+from oldcad.shared import curves, dimensions, geometry, looking, parts, pixels, textures
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
@@ -34,9 +34,9 @@ WIDTHS = [
 _FORBIDDEN = re.compile("[^\t\n\r\x20-\x7e\xa0-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 
 
-def write(original):
+def write(original, show=None):
     """The bytes of a file, and notes on what it doesn't show."""
-    return _Writer(original).run()
+    return _Writer(*looking.at(original, show)).run()
 
 
 def _keeps(shape):
@@ -66,6 +66,7 @@ LIMITS = Limits(
     holes=True,
     keeps=_keeps,
     keeps_fill=lambda fill: True,
+    textures=lambda shape: True,
 )
 
 
@@ -149,7 +150,8 @@ class _Group:
 
 
 class _Writer:
-    def __init__(self, original):
+    def __init__(self, original, aim=None):
+        self.aim = aim
         self.original = original
         self.defs = {}  # elements by what they're made from, which can be used many times
         self.symbols = {}  # the marks of each, by its number and the colour of the layer that it's on
@@ -157,15 +159,16 @@ class _Writer:
         self.pictures = {}  # links to what's in them, by that
         seen = list(original.walk())
         tilted = any(view.open and view.turn and not view.turn.flat for view in original.views.values())
+        tilted = tilted or bool(aim and aim.turn and not aim.turn.flat)
         self.solid = tilted or any(map(has_depth, seen))
         self.seen = seen if self.solid else []
-        self.facing = way_to_face(original, seen) if self.solid else None
+        self.facing = aim and aim.turn or (way_to_face(original, seen) if self.solid else None)
         if self.solid:
             self.new = replace(original, notes=list(original.notes))
             self.scale = UNITS.get(original.unit, 1)
             self.millimetre = 1 if original.views else millimetre(original) * self.scale
         else:
-            self.new = simplify(original, LIMITS)
+            self.new = simplify(original, LIMITS, facing=self.facing)
             self.millimetre = millimetre(original) * UNITS.get(original.unit, 1)
             if original.sheet and original.views:
                 self.millimetre = 1
@@ -189,7 +192,11 @@ class _Writer:
         old = self.original
         # A sheet with things at a scale that aren't in a view would be another size than they are.
         scaled = any(thing.scale for thing in (*old.layers.values(), *old.everything()))
-        if old.sheet and not self.solid and (old.views or not scaled):
+        if self.aim and self.aim.box:
+            on_paper = looking.on_paper if self.solid and old.views else looking.at_size
+            left, low, right, up = on_paper(old, self.aim.view)
+            top, wide, high = -up, right - left, up - low
+        elif old.sheet and (self.aim.sheet if self.aim else not self.solid and (old.views or not scaled)):
             wide, high = old.millimetres
             left, top = 0, -high
         else:
@@ -378,8 +385,8 @@ class _Writer:
         elif fill.dots:
             found.append(_tag("path", d=path, fill=self.dotted(fill.dots, colour), fill_rule="evenodd"))
         elif not fill.lines and not fill.marks:
-            cover = 0.5 if fill.shade else fill.cover
-            cover = None if cover >= 1 else max(0, cover)
+            cover = _opacity(fill)
+            colour = self.tiled(fill, look.rgb(fill.colour), edges) or colour
             found.append(_tag("path", d=path, fill=colour, fill_rule="evenodd", fill_opacity=cover))
         if shape.pen:
             found.append(_tag("path", d=path, **self.stroke(shape.pen, look)))
@@ -388,6 +395,50 @@ class _Writer:
             return None
         text = found[0] if len(found) == 1 else _tag("g", "".join(found))
         return _Mark(text, box, box)
+
+    def tiled(self, fill, rgb, edges):
+        """The name of a pattern with a texture whose dots are as big as others are, or None if it can't be there."""
+        if not (name := self.tile(fill, rgb)):
+            return None
+        wide, high = pixels.size_of(fill.texture.data)
+        size = DOT * self.millimetre
+        xs, ys = zip(*(point[:2] for edge in edges for point in edge), strict=True)
+        return self.pattern(name, (wide * size, 0, 0, high * size, min(xs), -max(ys)))
+
+    def pattern(self, tile, matrix):
+        """The name of a pattern that puts a picture, which is 1 by 1, somewhere over and over."""
+        key = tile, tuple(map(_number, matrix))
+        if key not in self.defs:
+            self.names[key] = name = f"texture{len(self.names) + 1}"
+            self.defs[key] = _tag(
+                "pattern",
+                xlink__href=f"#{tile}",
+                id=name,
+                patternTransform=f"matrix({' '.join(key[1])})",
+            )
+        return f"url(#{self.names[key]})"
+
+    def tile(self, fill, rgb):
+        """The name of a pattern with the picture of a fill in a colour, 1 by 1, or None if it can't be there."""
+        if not fill.texture:
+            return None
+        key = "tile", fill.texture.data, rgb
+        if key not in self.defs:
+            found = pixels.as_one_of(pixels.in_colour(fill.texture.data, rgb), ("png", "jpeg", "gif"))
+            if not found:
+                self.new.note(textures.NOT_HERE)
+                return None
+            self.names[key] = name = f"tile{len(self.names) + 1}"
+            image = _tag(
+                "image",
+                width=1,
+                height=1,
+                preserveAspectRatio="none",
+                image_rendering="pixelated",
+                xlink__href=f"data:image/{found[1]};base64,{base64.b64encode(found[0]).decode()}",
+            )
+            self.defs[key] = _tag("pattern", image, id=name, width=1, height=1, patternUnits="userSpaceOnUse")
+        return self.names[key]
 
     def dotted(self, dots, colour):
         """The name of a pattern of 8 by 8 or 16 by 16 dots."""
@@ -531,7 +582,8 @@ class _Writer:
                 else replace(pen, width=pen.width * big, dashes=tuple(dash * big for dash in pen.dashes))
             )
             ink = self.stroke(pen, look)
-        paint = (look.rgb(fill.colour), fill.shine) if fill else None
+        rgb = fill and look.rgb(fill.colour)
+        paint = (textures.tinted(fill, rgb), fill.shine, None if fill.back else _opacity(fill), None) if fill else None
         if isinstance(shape, SOLIDS):
             shape = mesh(shape, self.fine / big)
             corners = [place.point(point) for point in shape.points]
@@ -543,7 +595,10 @@ class _Writer:
                 ([corners[number] for number in face], sides if pen else [False] * len(face))
                 for face, sides in zip(shape.faces, shape.sides(), strict=True)
             ]
-            return [Piece(points, sides, (paint, ink, layer)) for points, sides in faces if len(points) > 2]
+            tile = self.tile(fill, rgb) if shape.on_texture else None
+            if not tile:
+                return [Piece(points, sides, (paint, ink, layer)) for points, sides in faces if len(points) > 2]
+            return self.textured(shape, faces, place.point, (paint, ink, layer), tile)
         if isinstance(shape, kinds.Area):
             points = geometry.join_holes(curves.boundaries(shape, self.fine / big))
             points = [(*place.point(point), 0)[:3] for point in points]
@@ -554,6 +609,23 @@ class _Writer:
             line = [(*place.point(point), 0)[:3] for point in line]
             found += [Piece([a, b], [True, False], (None, ink, layer)) for a, b in itertools.pairwise(line)]
         return found
+
+    def textured(self, shape, faces, put, look, tile):
+        """The faces of something with a texture, in parts that it goes evenly across."""
+        paint, ink, layer = look
+        pieces = []
+        for number, (points, sides) in enumerate(faces):
+            spots = number < len(shape.on_texture) and shape.on_texture[number]
+            real = [shape.points[corner] for corner in shape.faces[number]]
+            for some, own, skin in textures.skins(shape.fill.texture, real, spots, put) if spots else ():
+                corners = [points[corner] for corner in some]
+                ends = [a and sides[corner] for a, corner in zip(own, some, strict=True)]
+                matrix = skin and _matrix(skin, corners)
+                pattern = self.pattern(tile, matrix) if matrix else None
+                pieces.append(Piece(corners, ends, ((*paint[:3], pattern), ink, layer)))
+            if not spots and len(points) > 2:
+                pieces.append(Piece(points, sides, look))
+        return pieces
 
     def faces(self, pieces):
         """The marks for some pieces, with the nearest last. Faces that look away from the light are darker."""
@@ -570,10 +642,15 @@ class _Writer:
             if isinstance(paint, kinds.Picture):
                 text = self.part_of(paint, points)
             elif paint:
-                colour = _colour(lit(*paint, piece.normal))
+                rgb, shine, cover, pattern = paint
+                colour = pattern or _colour(lit(rgb, shine, piece.normal))
                 # A thin line of its own colour hides the crack between it and the next face.
-                thin = DOT * self.millimetre / 4
-                text = _tag("path", d=_corners(points) + "Z", fill=colour, stroke=colour, stroke_width=thin)
+                thin = {} if cover else {"stroke": colour, "stroke_width": DOT * self.millimetre / 4}
+                path = _corners(points) + "Z"
+                text = _tag("path", d=path, fill=colour, **thin)
+                if pattern and (light := _light(shine, piece.normal)):
+                    text += _tag("path", d=path, **light)
+                text = _tag("g", text, opacity=cover) if cover else text
             if ink:
                 around = [*points, points[0]] if paint else points
                 sides = zip(around, around[1:], piece.sides, strict=False)
@@ -621,6 +698,41 @@ class _Look:
         if self.inside and colour.by == "symbol":
             return "currentColor"
         return _colour(self.rgb(colour))
+
+
+def _opacity(fill):
+    """How much a fill hides of what's behind it, or None if that's all of it."""
+    cover = 0.5 if fill.shade else fill.cover
+    return None if cover >= 1 else max(0, cover)
+
+
+def _light(shine, normal):
+    """What to put over a texture to make it as light as the face that it's on, or None if it's that already."""
+    dark, bright = (lit((level,) * 3, shine, normal)[0] for level in (0, 255))
+    cover = 1 - (bright - dark) / 255
+    if cover < 0.002:
+        return None
+    return {"fill": _colour((min(255, round(dark / cover)),) * 3), "fill_opacity": round(cover, 3)}
+
+
+def _matrix(skin, corners):
+    """Where a 1 by 1 picture with its top left corner at 0 goes for a texture to be right at some corners of a face.
+
+    SVG has no way to make things smaller further away, so a big face that goes away from you is only about right.
+    """
+    a, b, c = (corners[number][:2] for number in textures.widest(corners))
+    p, q, r = ((across, -up) for across, up in map(skin.spot, (a, b, c)))
+    size = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])
+    if abs(size) < 1e-12:
+        return None
+    found = []
+    for axis in (0, 1):
+        one, two = b[axis] - a[axis], c[axis] - a[axis]
+        across = (one * (r[1] - p[1]) - two * (q[1] - p[1])) / size
+        down = (two * (q[0] - p[0]) - one * (r[0] - p[0])) / size
+        found.append((across, down, a[axis] - across * p[0] - down * p[1]))
+    (a, c, e), (b, d, f) = found
+    return a, -b, c, -d, e, -f
 
 
 def _grouped(marks):

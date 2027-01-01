@@ -181,7 +181,8 @@ class _Paper:
         origin = tuple((length - place) / unit for length, place in zip(half, middle, strict=True))
         sheet = Sheet("", tuple(length / 10 for length in tables.PAGES[number][0]), "mm")
         objects = [replace(item, view=PAGE, scale=None) for item in original.objects]
-        view = View(scale=scale, origin=origin, unit=original.unit if original.unit in UNITS else "mm")
+        turn = next((view.turn for view in original.views.values() if view.turn), None)
+        view = View(scale=scale, origin=origin, unit=original.unit if original.unit in UNITS else "mm", turn=turn)
         return replace(original, sheet=sheet, views={PAGE: view}, objects=objects)
 
     def least(self, needed):
