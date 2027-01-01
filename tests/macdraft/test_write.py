@@ -280,3 +280,12 @@ def test_drawings_from_other_programs(name):
     data, _ = macdraft.write(oldcad.read(DATA / name))
     drawing = oldcad.read(data)
     assert drawing.program == "MacDraft" and macdraft.write(drawing)[0] == data
+
+
+def test_a_slice_keeps_the_line_around_it():
+    """The program doesn't draw the straight sides of a slice, so those are lines of their own."""
+    found = oldcad.read(oldcad.dumps(oldcad.read(DATA / "easy-draw-atari/fine/PIEFLIP.GEM"), "macdraft"))
+    shapes = [shape for item in found.objects for shape in item.picture]
+    assert sorted(type(shape).__name__ for shape in shapes if shape.pen) == ["Arc", "Line"]
+    [sides] = [shape for shape in shapes if isinstance(shape, Line)]
+    assert [math.dist(*pair) for pair in zip(sides.points, sides.points[1:])] == near([0.5, 0.5], abs=0.01)
