@@ -1,5 +1,6 @@
 """The letters of ARCADE's texts, which are made of lines, from pictures of its screen."""
 
+from oldcad.arcade.tables import DOT
 from oldcad.gem.tables import decode
 from oldcad.lettering import KNOWN, Lettering, strokes
 
@@ -118,6 +119,17 @@ KNOWN[FONT] = _font()
 def length_of(text):
     """How far it is from the start of a text to where another one could go on from it, in steps of the grid."""
     return sum(KNOWN[FONT].steps.get(letter, STEP) for letter in text)
+
+
+def length_on_screen(text, height):
+    """The same in units, for letters of a height in units. The program only goes on by whole dots."""
+    return sum(length_of(letter) * height // (TALL * DOT) * DOT for letter in text)
+
+
+def goes_below(text):
+    """Whether any of the letters go under the line."""
+    found = KNOWN[FONT].letters
+    return any(y < 0 for letter in text for line in found.get(letter, ()) for _, y in line)
 
 
 def reach_of(text):

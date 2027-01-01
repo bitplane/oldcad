@@ -26,6 +26,8 @@ MOST_CORNERS = 128  # in a polygon
 WIDTHS = 1, 3, 5, 7, 9  # dots
 THIN = 2  # dots. A line that's any wider than this in the drawing is an area
 FURTHEST = 30000  # units from the corner of the sheet, as anything over 32767 doesn't go in a file
+MOST_SLANT = 45  # degrees
+THICK = 9  # dots, for the lines in letters
 LONGER = 1.1  # how much longer a text can be than it was
 MOST_WORDS = 0x7FFF  # in a group
 LARGEST = 15000  # units, for a radius
@@ -60,7 +62,7 @@ LIMITS = Limits(
     shapes=(Line, Arc, Ellipse, Area, Text),
     styles=((), *(dots for dots in tables.STYLES.values() if dots)),
     in_dots=True,
-    weights=WIDTHS,
+    weights=range(1, THICK + 1),  # for texts, as lines only have some of them
     fills=tuple(
         tables.fill(number, mode)
         for number in range(tables.PATTERNS)
@@ -146,7 +148,7 @@ class _Writer:
         old = self.source.library
         known = {id(symbol) for symbol in old.symbols}
         made, highest, page = [], old.highest, max((symbol.page for symbol in old.symbols), default=-1) + 1
-        places = itertools.product(itertools.count(page), range(DOWN), range(ACROSS))
+        places = ((n, row, column) for n in itertools.count(page) for row in range(DOWN) for column in range(ACROSS))
         for item in self.new.symbols:
             was = self.sources.get(item.id)
             was = was if id(was) in known else None
@@ -204,8 +206,17 @@ class _Pencil:
 
     def add(self, kind, places, pattern=0, style=1, weight=1, paint=OUTLINED, mode=tables.NORMAL):
         if kind == raw.ARC:
-            x, y, across, up, *_ = places
+            x, y, across, up, start, end = places
             box = x - across, y - up, x + across, y + up
+            if (end - start) % 3600 == 900 and not start % 900:
+                # The program has the box of a quarter itself.
+                right, above = start in (0, 2700), start < 1800
+                box = (
+                    (x if right else box[0]),
+                    (box[1] if above else y),
+                    (box[2] if right else x),
+                    (y if above else box[3]),
+                )
         else:
             xs, ys = places[::2], places[1::2]
             box = min(xs), min(ys), max(xs), max(ys)
@@ -224,7 +235,7 @@ class _Pencil:
         if pen.colour == PAPER or pen.width and weight > THIN:
             self.wide(shape, max(1, weight) * DOT)
             return
-        weight = min(WIDTHS, key=lambda dots: abs(dots - weight))
+        weight = self.width(weight)
         if weight > 1 and any(pen.dots):
             self.new.note("A wide line lost its dashes")
         look = {"style": _STYLES.get(pen.dots, 1) if weight == 1 else 1, "weight": weight}
@@ -260,11 +271,17 @@ class _Pencil:
                 continue
             self.run(run, **look)
 
+    def width(self, weight):
+        near = min(WIDTHS, key=lambda dots: abs(dots - weight))
+        if near != weight:
+            self.new.note("A line has the nearest width there is")
+        return near
+
     def run(self, points, **look):
         whole = [tuple(map(_whole, point)) for point in points]
         kept = [point for point, before in zip(whole, [None, *whole], strict=False) if point != before]
         for a, b in itertools.pairwise(kept if len(kept) > 1 else kept * 2):
-            self.add(raw.LINE, (*a, *b), **look)
+            self.add(raw.LINE, (*a, *b), paint=FILLED | OUTLINED, **look)
 
     def wide(self, shape, across):
         """A line as an area, for one that's wider than the program's are, or white."""
@@ -291,7 +308,6 @@ class _Pencil:
             angles = tuple(round(math.degrees(angle) * 10) % 3600 for angle in sorted((shape.start, shape.end)))
             if angles[0] == angles[1]:
                 return None
-            angles = angles[0], angles[1] or 3600
         return (*map(_whole, middle), *radii, *angles)
 
     # Areas.
@@ -300,7 +316,7 @@ class _Pencil:
         pen = shape.pen
         fills = self.fills(shape.fill)
         # One that's all in one record looks the same when it's moved, and nothing can come between its parts.
-        weight = pen.weight if pen else 0
+        weight = self.width(pen.weight) if pen and not pen.width else 0
         whole = len(shape.boundaries) == 1 and pen and pen.colour == INK and not pen.width and not shape.open
         arc = not isinstance(shape.boundaries[0], list)
         whole = whole and not (arc and not _is_round(shape.boundaries[0]) and (weight > 1 or any(pen.dots)))
@@ -368,7 +384,7 @@ class _Pencil:
             return
         height = self.long(shape.height) * letters.TALL / letters.KNOWN[letters.FONT].height
         if shape.length:
-            room = self.long(shape.length) * LONGER * letters.TALL / letters.length_of(said)
+            room = self.long(shape.length) * LONGER * letters.TALL / letters.reach_of(said)
             if room < height:
                 self.new.note("A text has smaller letters, so that it isn't longer than it was")
                 height = room
@@ -382,18 +398,15 @@ class _Pencil:
             self.new.note("A text is turned by a whole number of degrees")
         x, y = map(_whole, place)
         angle, slant = round(angle) % 360, max(-MOST_SLANT, min(MOST_SLANT, round(slant)))
-        long, tall = letters.length_of(said) * height / letters.TALL, 0.75 * height
+        long, tall = letters.length_on_screen(said, height), _in_dots(0.75 * height)
+        deep = _in_dots(height / 4) if letters.goes_below(said) else 0
         cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-        xs, ys = zip(*((a * cos - b * sin, a * sin + b * cos) for a in (0, long) for b in (0, tall)), strict=True)
+        xs, ys = zip(*((a * cos - b * sin, a * sin + b * cos) for a in (0, long) for b in (-deep, tall)), strict=True)
         box = _in_reach(map(_whole, (x + min(xs), y - max(ys), x + max(xs), y - min(ys))))
         weight = min(THICK, max(1, round(shape.pen.weight)))
         values = 0, x, y, angle, slant, height, 0, weight, 0, 1, 0, 0, 0
         numbers = bytes(encode(said))
         self.records.append(Record(raw.TEXT, box, values, numbers + bytes(2 - len(numbers) % 2)))
-
-
-MOST_SLANT = 45  # degrees
-THICK = 9  # dots
 
 
 def _spelled(original, same):
@@ -478,6 +491,11 @@ def _closed(corners):
 def _is_round(edge):
     """Whether a curve goes all the way round."""
     return not isinstance(edge, Outline) and abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
+
+
+def _in_dots(length):
+    """A length in units without the part of a dot."""
+    return length // DOT * DOT
 
 
 def _whole(value):
