@@ -34,6 +34,7 @@ from oldcad.model.shapes import (
 from oldcad.model.solids import SOLIDS
 from oldcad.shared import curves, textures
 from oldcad.shared.extent import millimetre
+from oldcad.shared.sheets import for_one, one
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 HEADER = b"FCW (FastCAD for Windows) 5.16 drawing file.\r\n\x1a\x15".ljust(raw.START - 1, b"\0") + b"\xff"
@@ -136,6 +137,7 @@ def write(original):
     before = convert(source, tolerant=True) if source else None
     if before and before == original:
         return source.to_bytes(), []
+    original, lost = _without_sheets(original, before)
     solid = any(isinstance(shape, SOLIDS) for item in original.everything() for shape in item.shapes)
     late = False
     if source and (
@@ -159,9 +161,34 @@ def write(original):
         new.note("file-info: It's a file of an older version now, with only what that has")
     sources = {item.id: item.source for item in original.everything()} if source else {}
     try:
-        return Writer(new, source, same, sources).run(), new.notes
+        return Writer(new, source, same, sources).run(), [*lost, *new.notes]
     except (OverflowError, struct.error) as error:
         raise FormatError("There's a number that's too big for the file") from error
+
+
+def _without_sheets(original, before):
+    """What's in the drawing itself, which has the sheets that came from such a file, if they're still the same.
+
+    A new one can't be made, as its windows need the name of the file that the drawing is going to be in.
+    """
+    if not original.sheets:
+        return original, []
+    if before and (before.sheets, before.views) == (original.sheets, original.views):
+        were = {item.id: item for item in before.objects if item.view is not None}
+        if were == {item.id: item for item in original.objects if item.view is not None}:
+            # What the windows show of other files isn't in this one.
+            others = {symbol.id for symbol in before.symbols if symbol.source is None}
+            symbols = [symbol for symbol in original.symbols if symbol.id not in others]
+            itself = one(replace(original.on(None), symbols=symbols))
+            used = {layer.number for layer in before.source.layers} | {item.layer for item in itself.everything()}
+            added = before.layers.keys() - used
+            return replace(
+                itself, layers={key: layer for key, layer in original.layers.items() if key not in added}
+            ), []
+    objects = [
+        item for item in original.objects if not (item.source and getattr(item.source, "kind", 0) == raw.ASSEMBLY)
+    ]
+    return for_one(replace(original, objects=objects), "FastCAD")
 
 
 def unchanged(before, original):

@@ -21,10 +21,8 @@ def for_one(original, program):
 
 
 def _shows_the_drawing(original):
-    """Whether there's a window on the drawing itself on the sheet in front, if there's anything in that."""
-    if any(view.of_drawing and view.open for view in original.views_in_front().values()):
-        return True
-    return next(iter(original.on(None).walk()), None) is None
+    """Whether there's a window on the drawing itself on the sheet in front."""
+    return any(view.of_drawing and view.open for view in original.views_in_front().values())
 
 
 def one(original):
@@ -32,7 +30,8 @@ def one(original):
 
     A drawing that's like that already is given back as it is.
     """
-    if not original.sheets or len(original.sheets) == 1 and not original.has_model:
+    windows = any(view.of_drawing for view in original.views.values())
+    if not original.sheets or len(original.sheets) == 1 and original.front and not (windows or original.has_model):
         return original
     if original.front is None:
         objects = _only(original.objects, {None: None})

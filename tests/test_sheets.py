@@ -49,8 +49,8 @@ def colours(drawing, show=None):
 def test_what_shows_on_each(house):
     assert [sheet.name for sheet in house.sheets] == ["Plan", "Corner"]
     assert house.front is house.sheets[0]
-    assert [found.view for found in house.walk()] == [1, 2]
-    assert [found.view for found in house.on("Corner").walk()] == [3, 4]
+    assert [found.view for found in house.walk()] == [2, 1]
+    assert [found.view for found in house.on("Corner").walk()] == [4, 3]
     assert [found.view for found in house.on(None).walk()] == [None]
     assert house.on(None).extent() == ((0, 0), (10000, 10000))
     assert len(list(house.everything())) == 3
@@ -139,8 +139,8 @@ def test_a_sheet_without_the_drawing_isnt_what_others_get(house):
 def test_one_sheet_is_left_alone():
     drawing = Drawing(unit="mm", sheets=[Sheet("A4", (297, 210), "mm")], views={1: View(scale=10)})
     drawing.add(square(0, 0, RED, 100), view=1)
-    drawing.add(square(0, 0, BLUE, 100))
-    assert one(drawing) is drawing and len(list(drawing.walk())) == 2
+    assert one(drawing) is drawing and not drawing.has_model
+    assert colours(drawing, "model") == {RED.rgb}
     assert not [note for note in oldcad.FORMATS["turbodraw"].write(drawing)[1] if note.about == "sheet"]
 
 
@@ -170,6 +170,20 @@ def test_a_second_sheet_leaves_what_was_on_the_first():
     drawing.add_sheet("Second", (100, 100))
     assert picture(drawing).tobytes() == before
     assert not colours(drawing, "Second")
+
+
+def test_writing_on_the_only_sheet_leaves_what_was_on_it():
+    drawing = Drawing(unit="mm", sheets=[Sheet("", (200, 100), "mm")])
+    drawing.add(square(0, 0, RED, 20))
+    drawing.add(square(50, 50, BLUE, 20), sheet=0)
+    assert colours(drawing) == {RED.rgb, BLUE.rgb}
+
+
+def test_a_new_sheet_is_empty():
+    drawing = Drawing(unit="mm")
+    drawing.add(square(0, 0, RED, 20))
+    drawing.add_sheet("A4", (297, 210))
+    assert not colours(drawing) and colours(drawing, "model") == {RED.rgb}
 
 
 def test_groups_with_things_on_several_sheets(house):

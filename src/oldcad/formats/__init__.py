@@ -70,6 +70,7 @@ FORMATS = {
             "FastCAD 32 drawing or symbol catalogue",
             (".fcw", ".fsc", ".fct"),
             uses_others=True,
+            sheets=True,
         ),
         Format("easycad", "EasyCAD", "EasyCAD for Windows drawing", (".ecw",)),
         Format("designcad", "DesignCAD", "DesignCAD drawing", (".dc3", ".dc2", ".dcd", ".dc"), versions=("dc3", "dc2")),
