@@ -1,0 +1,105 @@
+3DC {
+  asci 1
+  vs "0.0"
+  sf "Metasequoia"
+  vers "0.0.0.0"
+}
+sc {
+  ob {
+vmda {
+  nm "obj1"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 0.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+    EdgA 3,4
+    EdgA 4,5
+    EdgA 0,5
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+    PgSz 4
+    Pgon 3,4,5,0
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+}
+tr {
+  gr {
+    nm "ユニバース"
+    MPSt 0
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj1"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+  }
+}
+}

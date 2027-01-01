@@ -1,0 +1,2279 @@
+3DC {
+  asci 1
+  vs "0.0"
+  sf "Metasequoia"
+  vers "0.0.0.0"
+}
+sc {
+  ob {
+vmda {
+  nm "obj1"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 0.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj2"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 0.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj3"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 1.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj4"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 1.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 1.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj5"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 2.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj6"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 2.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 2.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj7"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 3.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj8"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 3.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 3.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj9"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 4.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj10"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 4.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 4.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj11"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 5.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj12"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 5.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 5.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj13"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 6.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj14"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 6.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 6.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj15"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 7.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj16"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 7.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 7.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj17"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 8.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj18"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 8.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 8.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj19"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 9.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj20"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 9.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 9.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj21"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 10.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj22"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 10.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 10.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj23"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 11.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj24"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 11.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 11.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj25"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 12.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj26"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 12.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 12.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj27"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 13.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj28"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 13.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 13.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj29"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 14.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj30"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 14.50000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.50000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.50000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 14.50000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+vmda {
+  nm "obj31"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 15.00000,0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 15.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 15.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 15.00000,0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+}
+tr {
+  gr {
+    nm "ユニバース"
+    MPSt 0
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj1"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj2"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj3"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj4"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj5"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj6"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj7"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj8"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj9"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj10"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj11"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj12"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj13"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj14"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj15"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj16"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj17"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj18"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj19"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj20"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj21"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj22"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj23"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj24"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj25"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj26"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj27"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj28"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj29"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj30"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj31"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+  }
+}
+}

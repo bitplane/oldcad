@@ -1,0 +1,217 @@
+obj suf obj1 {
+atr noname
+prim uvshade (	0 0 0 255 0 0 0 0
+	0 100 0 255 0 0 0 0
+	0 100 100 255 0 0 0 0
+	0 0 100 255 0 0 0 0 )
+}
+obj suf obj2 {
+atr noname
+prim uvshade (	5 0 0 255 0 0 0 0
+	5 100 0 255 0 0 0 0
+	5 100 100 255 0 0 0 0
+	5 0 100 255 0 0 0 0 )
+}
+obj suf obj3 {
+atr noname
+prim uvshade (	10 0 0 255 0 0 0 0
+	10 100 0 255 0 0 0 0
+	10 100 100 255 0 0 0 0
+	10 0 100 255 0 0 0 0 )
+}
+obj suf obj4 {
+atr noname
+prim uvshade (	15 0 0 255 0 0 0 0
+	15 100 0 255 0 0 0 0
+	15 100 100 255 0 0 0 0
+	15 0 100 255 0 0 0 0 )
+}
+obj suf obj5 {
+atr noname
+prim uvshade (	20 0 0 255 0 0 0 0
+	20 100 0 255 0 0 0 0
+	20 100 100 255 0 0 0 0
+	20 0 100 255 0 0 0 0 )
+}
+obj suf obj6 {
+atr noname
+prim uvshade (	25 0 0 255 0 0 0 0
+	25 100 0 255 0 0 0 0
+	25 100 100 255 0 0 0 0
+	25 0 100 255 0 0 0 0 )
+}
+obj suf obj7 {
+atr noname
+prim uvshade (	30 0 0 255 0 0 0 0
+	30 100 0 255 0 0 0 0
+	30 100 100 255 0 0 0 0
+	30 0 100 255 0 0 0 0 )
+}
+obj suf obj8 {
+atr noname
+prim uvshade (	35 0 0 255 0 0 0 0
+	35 100 0 255 0 0 0 0
+	35 100 100 255 0 0 0 0
+	35 0 100 255 0 0 0 0 )
+}
+obj suf obj9 {
+atr noname
+prim uvshade (	40 0 0 255 0 0 0 0
+	40 100 0 255 0 0 0 0
+	40 100 100 255 0 0 0 0
+	40 0 100 255 0 0 0 0 )
+}
+obj suf obj10 {
+atr noname
+prim uvshade (	45 0 0 255 0 0 0 0
+	45 100 0 255 0 0 0 0
+	45 100 100 255 0 0 0 0
+	45 0 100 255 0 0 0 0 )
+}
+obj suf obj11 {
+atr noname
+prim uvshade (	50 0 0 255 0 0 0 0
+	50 100 0 255 0 0 0 0
+	50 100 100 255 0 0 0 0
+	50 0 100 255 0 0 0 0 )
+}
+obj suf obj12 {
+atr noname
+prim uvshade (	55 0 0 255 0 0 0 0
+	55 100 0 255 0 0 0 0
+	55 100 100 255 0 0 0 0
+	55 0 100 255 0 0 0 0 )
+}
+obj suf obj13 {
+atr noname
+prim uvshade (	60 0 0 255 0 0 0 0
+	60 100 0 255 0 0 0 0
+	60 100 100 255 0 0 0 0
+	60 0 100 255 0 0 0 0 )
+}
+obj suf obj14 {
+atr noname
+prim uvshade (	65 0 0 255 0 0 0 0
+	65 100 0 255 0 0 0 0
+	65 100 100 255 0 0 0 0
+	65 0 100 255 0 0 0 0 )
+}
+obj suf obj15 {
+atr noname
+prim uvshade (	70 0 0 255 0 0 0 0
+	70 100 0 255 0 0 0 0
+	70 100 100 255 0 0 0 0
+	70 0 100 255 0 0 0 0 )
+}
+obj suf obj16 {
+atr noname
+prim uvshade (	75 0 0 255 0 0 0 0
+	75 100 0 255 0 0 0 0
+	75 100 100 255 0 0 0 0
+	75 0 100 255 0 0 0 0 )
+}
+obj suf obj17 {
+atr noname
+prim uvshade (	80 0 0 255 0 0 0 0
+	80 100 0 255 0 0 0 0
+	80 100 100 255 0 0 0 0
+	80 0 100 255 0 0 0 0 )
+}
+obj suf obj18 {
+atr noname
+prim uvshade (	85 0 0 255 0 0 0 0
+	85 100 0 255 0 0 0 0
+	85 100 100 255 0 0 0 0
+	85 0 100 255 0 0 0 0 )
+}
+obj suf obj19 {
+atr noname
+prim uvshade (	90 0 0 255 0 0 0 0
+	90 100 0 255 0 0 0 0
+	90 100 100 255 0 0 0 0
+	90 0 100 255 0 0 0 0 )
+}
+obj suf obj20 {
+atr noname
+prim uvshade (	95 0 0 255 0 0 0 0
+	95 100 0 255 0 0 0 0
+	95 100 100 255 0 0 0 0
+	95 0 100 255 0 0 0 0 )
+}
+obj suf obj21 {
+atr noname
+prim uvshade (	100 0 0 255 0 0 0 0
+	100 100 0 255 0 0 0 0
+	100 100 100 255 0 0 0 0
+	100 0 100 255 0 0 0 0 )
+}
+obj suf obj22 {
+atr noname
+prim uvshade (	105 0 0 255 0 0 0 0
+	105 100 0 255 0 0 0 0
+	105 100 100 255 0 0 0 0
+	105 0 100 255 0 0 0 0 )
+}
+obj suf obj23 {
+atr noname
+prim uvshade (	110 0 0 255 0 0 0 0
+	110 100 0 255 0 0 0 0
+	110 100 100 255 0 0 0 0
+	110 0 100 255 0 0 0 0 )
+}
+obj suf obj24 {
+atr noname
+prim uvshade (	115 0 0 255 0 0 0 0
+	115 100 0 255 0 0 0 0
+	115 100 100 255 0 0 0 0
+	115 0 100 255 0 0 0 0 )
+}
+obj suf obj25 {
+atr noname
+prim uvshade (	120 0 0 255 0 0 0 0
+	120 100 0 255 0 0 0 0
+	120 100 100 255 0 0 0 0
+	120 0 100 255 0 0 0 0 )
+}
+obj suf obj26 {
+atr noname
+prim uvshade (	125 0 0 255 0 0 0 0
+	125 100 0 255 0 0 0 0
+	125 100 100 255 0 0 0 0
+	125 0 100 255 0 0 0 0 )
+}
+obj suf obj27 {
+atr noname
+prim uvshade (	130 0 0 255 0 0 0 0
+	130 100 0 255 0 0 0 0
+	130 100 100 255 0 0 0 0
+	130 0 100 255 0 0 0 0 )
+}
+obj suf obj28 {
+atr noname
+prim uvshade (	135 0 0 255 0 0 0 0
+	135 100 0 255 0 0 0 0
+	135 100 100 255 0 0 0 0
+	135 0 100 255 0 0 0 0 )
+}
+obj suf obj29 {
+atr noname
+prim uvshade (	140 0 0 255 0 0 0 0
+	140 100 0 255 0 0 0 0
+	140 100 100 255 0 0 0 0
+	140 0 100 255 0 0 0 0 )
+}
+obj suf obj30 {
+atr noname
+prim uvshade (	145 0 0 255 0 0 0 0
+	145 100 0 255 0 0 0 0
+	145 100 100 255 0 0 0 0
+	145 0 100 255 0 0 0 0 )
+}
+obj suf obj31 {
+atr noname
+prim uvshade (	150 0 0 255 0 0 0 0
+	150 100 0 255 0 0 0 0
+	150 100 100 255 0 0 0 0
+	150 0 100 255 0 0 0 0 )
+}

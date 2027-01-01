@@ -1,0 +1,329 @@
+3DC {
+  asci 1
+  vs "0.0"
+  sf "Metasequoia"
+  vers "0.0.0.0"
+}
+sc {
+  ob {
+vmda {
+  nm "obj1"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 0.00000,5.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,4.33013,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,12.24745,7.07107
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,14.14214,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,4.33013
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.07107,12.24745
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,14.14214
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-2.50000,4.33013
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-7.07107,12.24745
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-4.33013,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-12.24745,7.07107
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-5.00000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-14.14214,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-4.33013,-2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-12.24745,-7.07107
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-2.50000,-4.33013
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-7.07107,-12.24745
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,-5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,-14.14214
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,-4.33013
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.07107,-12.24745
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,4.33013,-2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,12.24745,-7.07106
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+    EdgA 2,3
+    EdgA 1,2
+    EdgA 0,1
+    EdgA 0,3
+    EdgA 1,4
+    EdgA 4,5
+    EdgA 2,5
+    EdgA 1,2
+    EdgA 2,5
+    EdgA 4,5
+    EdgA 1,4
+    EdgA 1,2
+    EdgA 4,6
+    EdgA 6,7
+    EdgA 5,7
+    EdgA 4,5
+    EdgA 5,7
+    EdgA 6,7
+    EdgA 4,6
+    EdgA 4,5
+    EdgA 6,8
+    EdgA 8,9
+    EdgA 7,9
+    EdgA 6,7
+    EdgA 7,9
+    EdgA 8,9
+    EdgA 6,8
+    EdgA 6,7
+    EdgA 8,10
+    EdgA 10,11
+    EdgA 9,11
+    EdgA 8,9
+    EdgA 9,11
+    EdgA 10,11
+    EdgA 8,10
+    EdgA 8,9
+    EdgA 10,12
+    EdgA 12,13
+    EdgA 11,13
+    EdgA 10,11
+    EdgA 11,13
+    EdgA 12,13
+    EdgA 10,12
+    EdgA 10,11
+    EdgA 12,14
+    EdgA 14,15
+    EdgA 13,15
+    EdgA 12,13
+    EdgA 13,15
+    EdgA 14,15
+    EdgA 12,14
+    EdgA 12,13
+    EdgA 14,16
+    EdgA 16,17
+    EdgA 15,17
+    EdgA 14,15
+    EdgA 15,17
+    EdgA 16,17
+    EdgA 14,16
+    EdgA 14,15
+    EdgA 16,18
+    EdgA 18,19
+    EdgA 17,19
+    EdgA 16,17
+    EdgA 17,19
+    EdgA 18,19
+    EdgA 16,18
+    EdgA 16,17
+    EdgA 18,20
+    EdgA 20,21
+    EdgA 19,21
+    EdgA 18,19
+    EdgA 19,21
+    EdgA 20,21
+    EdgA 18,20
+    EdgA 18,19
+    EdgA 20,22
+    EdgA 22,23
+    EdgA 21,23
+    EdgA 20,21
+    EdgA 21,23
+    EdgA 22,23
+    EdgA 20,22
+    EdgA 20,21
+    EdgA 0,22
+    EdgA 0,3
+    EdgA 3,23
+    EdgA 22,23
+    EdgA 3,23
+    EdgA 0,3
+    EdgA 0,22
+    EdgA 22,23
+  }
+  Pgns {
+    PgSz 0
+    Pgon 
+    PgSz 4
+    Pgon 0,1,2,3
+    PgSz 4
+    Pgon 3,2,1,0
+    PgSz 4
+    Pgon 1,4,5,2
+    PgSz 4
+    Pgon 2,5,4,1
+    PgSz 4
+    Pgon 4,6,7,5
+    PgSz 4
+    Pgon 5,7,6,4
+    PgSz 4
+    Pgon 6,8,9,7
+    PgSz 4
+    Pgon 7,9,8,6
+    PgSz 4
+    Pgon 8,10,11,9
+    PgSz 4
+    Pgon 9,11,10,8
+    PgSz 4
+    Pgon 10,12,13,11
+    PgSz 4
+    Pgon 11,13,12,10
+    PgSz 4
+    Pgon 12,14,15,13
+    PgSz 4
+    Pgon 13,15,14,12
+    PgSz 4
+    Pgon 14,16,17,15
+    PgSz 4
+    Pgon 15,17,16,14
+    PgSz 4
+    Pgon 16,18,19,17
+    PgSz 4
+    Pgon 17,19,18,16
+    PgSz 4
+    Pgon 18,20,21,19
+    PgSz 4
+    Pgon 19,21,20,18
+    PgSz 4
+    Pgon 20,22,23,21
+    PgSz 4
+    Pgon 21,23,22,20
+    PgSz 4
+    Pgon 22,0,3,23
+    PgSz 4
+    Pgon 23,3,0,22
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+}
+tr {
+  gr {
+    nm "ユニバース"
+    MPSt 0
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj1"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+  }
+}
+}

@@ -1,0 +1,852 @@
+3DC {
+  asci 1
+  vs "0.0"
+  sf "Metasequoia"
+  vers "0.0.0.0"
+}
+sc {
+  ob {
+vmda {
+  nm "obj1"
+  hjmp 0
+  fidl 1
+  xprm {
+    PmSt {
+Pmsh {
+  CAng 59.5
+  UVMo 3
+  UPSA 0,1
+  ABoo 0
+  USMn 0.000000,0.000000
+  USMx 1.000000,1.000000
+  UAxM 0
+  UAxs 0,0,0
+  UMaI 0,0,0
+  UMaJ 0,0,0
+  UMaK 0,0,0
+  Vrts {
+    VerS {
+      Posn 0.00000,-0.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,10.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,8.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,7.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,6.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,5.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,3.75000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,2.50000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,0.00000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,1.25000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,1.25000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,-0.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,2.50000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,3.75000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,5.00000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,6.25000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,7.50000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,8.75000,-0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+    VerS {
+      Posn 0.00000,10.00000,0.00000
+      Flag 25
+      UV 0.00000,0.00000
+    }
+  }
+  Edgs {
+    EdgA 0,1
+    EdgA 1,2
+    EdgA 2,3
+    EdgA 0,3
+    EdgA 1,4
+    EdgA 4,5
+    EdgA 2,5
+    EdgA 1,2
+    EdgA 4,6
+    EdgA 6,7
+    EdgA 5,7
+    EdgA 4,5
+    EdgA 6,8
+    EdgA 8,9
+    EdgA 7,9
+    EdgA 6,7
+    EdgA 8,10
+    EdgA 10,11
+    EdgA 9,11
+    EdgA 8,9
+    EdgA 10,12
+    EdgA 12,13
+    EdgA 11,13
+    EdgA 10,11
+    EdgA 12,14
+    EdgA 14,15
+    EdgA 13,15
+    EdgA 12,13
+    EdgA 14,16
+    EdgA 16,17
+    EdgA 15,17
+    EdgA 14,15
+    EdgA 2,3
+    EdgA 2,18
+    EdgA 18,19
+    EdgA 3,19
+    EdgA 2,5
+    EdgA 5,20
+    EdgA 18,20
+    EdgA 2,18
+    EdgA 5,7
+    EdgA 7,21
+    EdgA 20,21
+    EdgA 5,20
+    EdgA 7,9
+    EdgA 9,22
+    EdgA 21,22
+    EdgA 7,21
+    EdgA 9,11
+    EdgA 11,23
+    EdgA 22,23
+    EdgA 9,22
+    EdgA 11,13
+    EdgA 13,24
+    EdgA 23,24
+    EdgA 11,23
+    EdgA 13,15
+    EdgA 15,25
+    EdgA 24,25
+    EdgA 13,24
+    EdgA 15,17
+    EdgA 17,26
+    EdgA 25,26
+    EdgA 15,25
+    EdgA 18,19
+    EdgA 18,27
+    EdgA 27,28
+    EdgA 19,28
+    EdgA 18,20
+    EdgA 20,29
+    EdgA 27,29
+    EdgA 18,27
+    EdgA 20,21
+    EdgA 21,30
+    EdgA 29,30
+    EdgA 20,29
+    EdgA 21,22
+    EdgA 22,31
+    EdgA 30,31
+    EdgA 21,30
+    EdgA 22,23
+    EdgA 23,32
+    EdgA 31,32
+    EdgA 22,31
+    EdgA 23,24
+    EdgA 24,33
+    EdgA 32,33
+    EdgA 23,32
+    EdgA 24,25
+    EdgA 25,34
+    EdgA 33,34
+    EdgA 24,33
+    EdgA 25,26
+    EdgA 26,35
+    EdgA 34,35
+    EdgA 25,34
+    EdgA 27,28
+    EdgA 27,36
+    EdgA 36,37
+    EdgA 28,37
+    EdgA 27,29
+    EdgA 29,38
+    EdgA 36,38
+    EdgA 27,36
+    EdgA 29,30
+    EdgA 30,39
+    EdgA 38,39
+    EdgA 29,38
+    EdgA 30,31
+    EdgA 31,40
+    EdgA 39,40
+    EdgA 30,39
+    EdgA 31,32
+    EdgA 32,41
+    EdgA 40,41
+    EdgA 31,40
+    EdgA 32,33
+    EdgA 33,42
+    EdgA 41,42
+    EdgA 32,41
+    EdgA 33,34
+    EdgA 34,43
+    EdgA 42,43
+    EdgA 33,42
+    EdgA 34,35
+    EdgA 35,44
+    EdgA 43,44
+    EdgA 34,43
+    EdgA 36,37
+    EdgA 36,45
+    EdgA 45,46
+    EdgA 37,46
+    EdgA 36,38
+    EdgA 38,47
+    EdgA 45,47
+    EdgA 36,45
+    EdgA 38,39
+    EdgA 39,48
+    EdgA 47,48
+    EdgA 38,47
+    EdgA 39,40
+    EdgA 40,49
+    EdgA 48,49
+    EdgA 39,48
+    EdgA 40,41
+    EdgA 41,50
+    EdgA 49,50
+    EdgA 40,49
+    EdgA 41,42
+    EdgA 42,51
+    EdgA 50,51
+    EdgA 41,50
+    EdgA 42,43
+    EdgA 43,52
+    EdgA 51,52
+    EdgA 42,51
+    EdgA 43,44
+    EdgA 44,53
+    EdgA 52,53
+    EdgA 43,52
+    EdgA 45,46
+    EdgA 45,54
+    EdgA 54,55
+    EdgA 46,55
+    EdgA 45,47
+    EdgA 47,56
+    EdgA 54,56
+    EdgA 45,54
+    EdgA 47,48
+    EdgA 48,57
+    EdgA 56,57
+    EdgA 47,56
+    EdgA 48,49
+    EdgA 49,58
+    EdgA 57,58
+    EdgA 48,57
+    EdgA 49,50
+    EdgA 50,59
+    EdgA 58,59
+    EdgA 49,58
+    EdgA 50,51
+    EdgA 51,60
+    EdgA 59,60
+    EdgA 50,59
+    EdgA 51,52
+    EdgA 52,61
+    EdgA 60,61
+    EdgA 51,60
+    EdgA 52,53
+    EdgA 53,62
+    EdgA 61,62
+    EdgA 52,61
+    EdgA 54,55
+    EdgA 54,63
+    EdgA 63,64
+    EdgA 55,64
+    EdgA 54,56
+    EdgA 56,65
+    EdgA 63,65
+    EdgA 54,63
+    EdgA 56,57
+    EdgA 57,66
+    EdgA 65,66
+    EdgA 56,65
+    EdgA 57,58
+    EdgA 58,67
+    EdgA 66,67
+    EdgA 57,66
+    EdgA 58,59
+    EdgA 59,68
+    EdgA 67,68
+    EdgA 58,67
+    EdgA 59,60
+    EdgA 60,69
+    EdgA 68,69
+    EdgA 59,68
+    EdgA 60,61
+    EdgA 61,70
+    EdgA 69,70
+    EdgA 60,69
+    EdgA 61,62
+    EdgA 62,71
+    EdgA 70,71
+    EdgA 61,70
+    EdgA 63,64
+    EdgA 63,72
+    EdgA 72,73
+    EdgA 64,73
+    EdgA 63,65
+    EdgA 65,74
+    EdgA 72,74
+    EdgA 63,72
+    EdgA 65,66
+    EdgA 66,75
+    EdgA 74,75
+    EdgA 65,74
+    EdgA 66,67
+    EdgA 67,76
+    EdgA 75,76
+    EdgA 66,75
+    EdgA 67,68
+    EdgA 68,77
+    EdgA 76,77
+    EdgA 67,76
+    EdgA 68,69
+    EdgA 69,78
+    EdgA 77,78
+    EdgA 68,77
+    EdgA 69,70
+    EdgA 70,79
+    EdgA 78,79
+    EdgA 69,78
+    EdgA 70,71
+    EdgA 71,80
+    EdgA 79,80
+    EdgA 70,79
+  }
+  Pgns {
+    PgSz 4
+    Pgon 0,1,2,3
+    PgSz 4
+    Pgon 1,4,5,2
+    PgSz 4
+    Pgon 4,6,7,5
+    PgSz 4
+    Pgon 6,8,9,7
+    PgSz 4
+    Pgon 8,10,11,9
+    PgSz 4
+    Pgon 10,12,13,11
+    PgSz 4
+    Pgon 12,14,15,13
+    PgSz 4
+    Pgon 14,16,17,15
+    PgSz 4
+    Pgon 3,2,18,19
+    PgSz 4
+    Pgon 2,5,20,18
+    PgSz 4
+    Pgon 5,7,21,20
+    PgSz 4
+    Pgon 7,9,22,21
+    PgSz 4
+    Pgon 9,11,23,22
+    PgSz 4
+    Pgon 11,13,24,23
+    PgSz 4
+    Pgon 13,15,25,24
+    PgSz 4
+    Pgon 15,17,26,25
+    PgSz 4
+    Pgon 19,18,27,28
+    PgSz 4
+    Pgon 18,20,29,27
+    PgSz 4
+    Pgon 20,21,30,29
+    PgSz 4
+    Pgon 21,22,31,30
+    PgSz 4
+    Pgon 22,23,32,31
+    PgSz 4
+    Pgon 23,24,33,32
+    PgSz 4
+    Pgon 24,25,34,33
+    PgSz 4
+    Pgon 25,26,35,34
+    PgSz 4
+    Pgon 28,27,36,37
+    PgSz 4
+    Pgon 27,29,38,36
+    PgSz 4
+    Pgon 29,30,39,38
+    PgSz 4
+    Pgon 30,31,40,39
+    PgSz 4
+    Pgon 31,32,41,40
+    PgSz 4
+    Pgon 32,33,42,41
+    PgSz 4
+    Pgon 33,34,43,42
+    PgSz 4
+    Pgon 34,35,44,43
+    PgSz 4
+    Pgon 37,36,45,46
+    PgSz 4
+    Pgon 36,38,47,45
+    PgSz 4
+    Pgon 38,39,48,47
+    PgSz 4
+    Pgon 39,40,49,48
+    PgSz 4
+    Pgon 40,41,50,49
+    PgSz 4
+    Pgon 41,42,51,50
+    PgSz 4
+    Pgon 42,43,52,51
+    PgSz 4
+    Pgon 43,44,53,52
+    PgSz 4
+    Pgon 46,45,54,55
+    PgSz 4
+    Pgon 45,47,56,54
+    PgSz 4
+    Pgon 47,48,57,56
+    PgSz 4
+    Pgon 48,49,58,57
+    PgSz 4
+    Pgon 49,50,59,58
+    PgSz 4
+    Pgon 50,51,60,59
+    PgSz 4
+    Pgon 51,52,61,60
+    PgSz 4
+    Pgon 52,53,62,61
+    PgSz 4
+    Pgon 55,54,63,64
+    PgSz 4
+    Pgon 54,56,65,63
+    PgSz 4
+    Pgon 56,57,66,65
+    PgSz 4
+    Pgon 57,58,67,66
+    PgSz 4
+    Pgon 58,59,68,67
+    PgSz 4
+    Pgon 59,60,69,68
+    PgSz 4
+    Pgon 60,61,70,69
+    PgSz 4
+    Pgon 61,62,71,70
+    PgSz 4
+    Pgon 64,63,72,73
+    PgSz 4
+    Pgon 63,65,74,72
+    PgSz 4
+    Pgon 65,66,75,74
+    PgSz 4
+    Pgon 66,67,76,75
+    PgSz 4
+    Pgon 67,68,77,76
+    PgSz 4
+    Pgon 68,69,78,77
+    PgSz 4
+    Pgon 69,70,79,78
+    PgSz 4
+    Pgon 70,71,80,79
+  }
+  AVer {
+  }
+}
+    }
+  }
+}
+}
+tr {
+  gr {
+    nm "ユニバース"
+    MPSt 0
+    so {
+      inpr {
+        AnTr 1
+        Cloa 1
+        Cast 1
+        tran {
+          po 0,0,0
+        }
+        ob "obj1"
+        fleF {
+          RayT {
+            maxF 2
+            isEx 1
+          }
+        }
+      }
+    }
+  }
+}
+}
