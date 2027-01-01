@@ -4,6 +4,8 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    arcade,
+    arcon,
     autosketch,
     autosketch2,
     caddraw,
@@ -32,6 +34,7 @@ from oldcad import (
     macdraft,
     magnificad,
     malzkassner,
+    mastercad,
     mcad,
     microcad,
     microcadam,
@@ -47,6 +50,7 @@ from oldcad import (
     risccad,
     stcad,
     studentcad,
+    sunsetcad,
     supercad,
     svg,
     technobox,
@@ -112,12 +116,16 @@ FORMATS = (
     floorplanplus,
     cadvantage,
     pcdraftcad,
+    arcade,
     supercad,
+    mastercad,
+    sunsetcad,
+    arcon,
     easymodel,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
-SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".pln")
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".obj", ".pln")
 
 __all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 

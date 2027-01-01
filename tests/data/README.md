@@ -97,7 +97,8 @@ Each folder has its own README, with what is in every file:
 - `multicad-atari`: drawings (`.MDF`) with their settings files from MultiCAD 1.30
 - `t-cad-y-atari`: pictures (`.TEX`), shapes and material lists from T-CAD-Y
 - `first-cadd-atari`: drawings (`.DWG`), components and ASCII exports from First CADD 1.0
-- `arcade-atari`: layers (`.BID`) and a drawing (`.ZNG`) from ARCADE 1.2
+- `arcade-atari`: layers (`.BID`), drawings (`.ZNG`) and a symbol file (`.SMD`) from ARCADE 1.2. `written` has files
+  from oldcad that it opened
 - `master-cad`: drawings (`.OBJ`), a print file and an HP-GL plot from Master CAD 1.00
 - `cpc-3d-dreh`: figures as BASIC `DATA` lines for 3D-Dreh
 - `cpc-3d-mini-painter`: solids (`.3D`) and a screen picture from 3D Mini-Painter
@@ -189,7 +190,8 @@ Each folder has its own README, with what is in every file:
 - `justcad`: a winder for a mason's line and 27 smaller drawings from JustCad 4.00 for Windows, with reusable parts
   (`.jca`), hatch tiles (`.jch`), multiple lines (`.jcm`) and some DXF. A picture shows each one opened again.
 - `sunsetcad`: the drain board of a cider press and 35 smaller drawings from SunsetCAD 1.00 for Windows 3.1: every drawing
-  tool, most edits, layers, copies in rows and rings, and paper sizes. A picture shows each one opened again.
+  tool, most edits, layers, copies in rows and rings, and paper sizes. A picture shows each one opened again. `fine` has
+  25 more for arcs, text, colours and styles, and `written` has files that oldcad made.
 - `easycad`: a cistern gasket and 13 smaller drawings from EasyCAD 4.50 for Windows 3.1: holes in rows, rounded and cut
   corners, curves, fills, symbols and parts. Some also as DXF, WMF and PostScript. `replay` has the commands
   that draw them.
