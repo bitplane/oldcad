@@ -1045,8 +1045,8 @@ def nearest_style(dashes, styles, sized=False):
 
 
 def _plain_fill(fill):
-    """A fill without its own colours."""
-    return replace(fill, colour=kinds.BY_LAYER, back=kinds.BY_LAYER if fill.back else None)
+    """A fill without its own colours, or how it takes the light."""
+    return replace(fill, shine=None, colour=kinds.BY_LAYER, back=kinds.BY_LAYER if fill.back else None)
 
 
 def _fill_apart(one, other):
