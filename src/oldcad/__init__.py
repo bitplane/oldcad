@@ -32,6 +32,7 @@ from oldcad import (
     macdraft,
     magnificad,
     malzkassner,
+    mastercad,
     mcad,
     microcad,
     microcadam,
@@ -113,11 +114,12 @@ FORMATS = (
     cadvantage,
     pcdraftcad,
     supercad,
+    mastercad,
     easymodel,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
-SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".pln")
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".obj", ".pln")
 
 __all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 
