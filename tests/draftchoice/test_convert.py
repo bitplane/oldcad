@@ -13,8 +13,9 @@ from oldcad.formats.draftchoice.convert import fill_of
 from oldcad.formats.draftchoice.document import Document, pack_real, real
 from oldcad.model import shapes
 from oldcad.model.drawing import Drawing, Object
-from oldcad.model.shapes import Area, Pen
+from oldcad.model.shapes import Area, Line, Pen
 from oldcad.shared import raster
+from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "draftchoice"
@@ -233,3 +234,29 @@ def test_damage():
     drawing = oldcad.read(data[:-20], tolerant=True)
     assert "cut short" in drawing.problem
     assert len(drawing.objects) > 80
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    """Those with other words stay lines, as the program always works out what to write."""
+    data, notes = oldcad.FORMATS["draftchoice"].write(sheet(drawn=drawn))
+    dimensions = found(oldcad.FORMATS["draftchoice"].read(data))
+    assert [text for _, text in dimensions] == [
+        "100 MM", "80 MM", "100 MM", "85.2925 MM", "R50 MM", "Ø100 MM", "60.2551"
+    ]  # fmt: skip
+    assert "A dimension became lines and text" in [note.text for note in notes]
+
+
+def test_lines_up_to_a_dimension_are_loose():
+    data, _ = oldcad.FORMATS["draftchoice"].write(sheet("level"))
+    item = oldcad.FORMATS["draftchoice"].read(data)
+    lines = [shape.points for one in item.objects for shape in one.shapes if isinstance(shape, Line)]
+    assert len(lines) == 3  # what it measures, and one from each end
+
+
+def test_a_dimension_in_feet_and_inches():
+    drawing = sheet("level", drawn=False)
+    drawing.unit = "ft"
+    drawing.objects[1].shapes[0].text = "100'-0\""
+    data, _ = oldcad.FORMATS["draftchoice"].write(drawing)
+    assert found(oldcad.FORMATS["draftchoice"].read(data))[0][1] == "100'-0\""

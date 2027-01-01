@@ -253,7 +253,7 @@ class Maker:
             arc = self.arc((x, y, *rest), pen)
             if not isinstance(arc, Arc):
                 raise FormatError("The arc of an angle isn't round")
-            ends = [_on(arc, arc.start), _on(arc, arc.end)]
+            ends = [_on(arc, arc.start), _on(arc, arc.end), _on(arc, (arc.start + arc.end) / 2)]
             shape = Dimension("angle", [start, *ends], arc.radius, pen=pen, style=style)
             drawn = labels.angle(arc, self.document.text_size, self.decimals, pen)
         elif kind == raw.COORDINATE:

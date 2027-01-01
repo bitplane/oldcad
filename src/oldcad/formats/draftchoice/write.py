@@ -5,14 +5,27 @@ import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.draftchoice import dimensions, tables
 from oldcad.formats.draftchoice import document as raw
-from oldcad.formats.draftchoice import tables
 from oldcad.formats.draftchoice.convert import convert, fill_of, middle
 from oldcad.formats.draftchoice.document import Document, Look, Record, pack_real
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Ellipse, Line, Marker, Outline, Pen, Reference, Text
-from oldcad.shared import curves
-from oldcad.shared.simplify import Limits, simplify
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    BSpline,
+    Dimension,
+    Ellipse,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Reference,
+    Text,
+)
+from oldcad.shared import curves, extent
+from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = 2151
 LAYERS = 256  # that the program always writes
@@ -43,6 +56,8 @@ def _is_plain(spline):
 
 
 def _keeps(thing):
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, dimensions.Ours)
     return thing.name in tables.STYLE_NAMES.values() if isinstance(thing, Pen) else is_spline(thing)
 
 
@@ -85,12 +100,18 @@ def write(original):
         if before.symbols == original.symbols:
             were = {item.id: item for item in before.everything()}
             same = [item.id for item in original.everything() if were.get(item.id) == item]
+    original, angles = at_real_size(original), None
+    if same:
+        height = source.text_size[0] * tables.CAPITALS * 1000 / drawing.UNITS.get(original.unit, 1)
+        angles = source.unit[1], height
+    original, angles = dimensions.remade(original, same, extent.millimetre(original), angles)
     new = simplify(original, LIMITS, same=same)
     document = Document(source.version, banner=source.banner) if same else Document(VERSION, banner=True)
     left, bottom, right, top = around(new)
     usual = max(right - left, top - bottom) / PAGE or 1
     steps = {number: (layer.scale or usual) * tables.STEP / 1000 for number, layer in new.layers.items()}
-    document.records = _settings(new, source if same else None, min(steps.values()))
+    size = angles[1] * drawing.UNITS.get(original.unit, 1) / 1000 / tables.CAPITALS
+    document.records = _settings(new, source if same else None, min(steps.values()), (angles[0], size))
     numbers = {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}
     shapes = Shapes(same, numbers, steps)
     for symbol in new.symbols:
@@ -107,7 +128,7 @@ def _reals(*values):
     return b"".join(map(pack_real, values))
 
 
-def _settings(new, source, step):
+def _settings(new, source, step, angles):
     layers = []
     for number in range(1, LAYERS + 1):
         layer = new.layers.get(number) or drawing.Layer(number, new.layers[min(new.layers)].colour)
@@ -123,10 +144,10 @@ def _settings(new, source, step):
     grid = 10 ** round(math.log10(max(right - left, top - bottom, 1e-9) / 20))
     margin = 4 / scale
     window = left - margin, bottom - margin, VERSION, scale, grid, grid, grid / 4, grid / 4
-    text = 40 * grid / 200
+    decimals, text = angles if angles[1] else (CHOICES[5], 40 * grid / 200)
     sizes = 1, 0, 1.57, grid, grid, grid / 4, grid / 4, text, 1.2, step, step, step / 5, 1.5708, 1
     unit = next((number for number, (name, _, _) in tables.UNITS.items() if name == new.unit), 2)
-    choices = [*CHOICES[:6], unit, *CHOICES[7:]]
+    choices = [*CHOICES[:5], decimals, unit, *CHOICES[7:]]
     return [
         Record(raw.WINDOW, _reals(*window)),
         Record(3, struct.pack("<H", 1)),
@@ -153,7 +174,7 @@ def around(new):
             size = tables.length_of(shape.text) * shape.width / tables.LETTER_WIDTH
             cos, sin = math.cos(shape.angle) * size, math.sin(shape.angle) * size
             corners = [shape.position, (shape.position[0] + cos, shape.position[1] + sin)]
-        elif isinstance(shape, Marker):
+        elif isinstance(shape, (Dimension, Marker)):
             corners = shape.points
         elif isinstance(shape, Reference):
             corners = [shape.place.origin[:2]]
@@ -220,6 +241,21 @@ class Shapes:
         head = struct.pack("<HBBBBH", look.style, look.width, look.font, look.fill, 0, look.layer)
         return self.record_class(kind, head + pack_real(look.spacing) + _reals(*values) + after)
 
+    def dimension(self, shape, look):
+        """One of the program's own, whose radius is how tall its letters are."""
+        style, height = shape.style, shape.radius / self.tables.CAPITALS
+        if shape.kind == "angle":
+            radius = math.dist(*shape.points[:2])
+            start, end = (math.atan2(y - shape.points[0][1], x - shape.points[0][0]) for x, y in shape.points[1:])
+            arc = Arc(shape.points[0], radius, start, start + (end - start) % math.tau)
+            return _round(arc, lambda _, *values: [self.record(raw.ANGLE, look, *values)])
+        look.style, look.width, look.font = style.unit, style.details & 255, style.details >> 8
+        start, step = shape.points[0], _step(*shape.points)
+        sizes = height, height * dimensions.WIDTH
+        if shape.kind == "linear":
+            return [self.record(raw.DIMENSION, look, *start, *step, *sizes, after=struct.pack("<H", 1))]
+        return [self.record(raw.RADIUS, look, *start, *step, *sizes[::-1], after=bytes(2))]
+
     def shape(self, shape, layer, step):
         """The records for a shape that's been cut down to the ones that there are."""
         pen, fill = getattr(shape, "pen", None), None
@@ -245,6 +281,8 @@ class Shapes:
             return [found for point in outline.points for found in record(raw.MARK, *point)]
         if isinstance(outline, (Arc, Ellipse)):
             return _round(outline, record)
+        if isinstance(outline, Dimension):
+            return self.dimension(outline, look)
         if isinstance(outline, Bezier):
             start, control, end = outline.points
             return record(raw.BEZIER, *start, *_step(start, end), *_step(start, control))
