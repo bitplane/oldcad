@@ -60,7 +60,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [XTrkCad 1.1.2, Windows 3.1, for model railways](xtrkcad.md) | `xtrkcad` | `.xtc`, `.xti` | yes | yes |
 
 - **bCAD 1.00, DOS.** Reads drawings and macros, but not the files from version 2 and later, which have the same extension. Dimensions are groups of lines and texts, as that's all there is in the file. Colours become the nearest of its 14, widths are thin or thick, other curves become short lines, and it has no letters with accents.
-- **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, windows, texts, and doors that are hinged, sliding, folding or for a garage and open the way they should. Lines and arcs are furniture, in two colours, with areas as their edges.
+- **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, windows, texts, and doors that are hinged, sliding, folding or for a garage and open the way they should. A file is one floor, so if several storeys show, the walls of the others are only lines. Lines and arcs are furniture, in two colours, with areas as their edges.
 - **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
 - **CYCAS 2.08, Linux.** Reads plans and models, but not the textures of its materials, which are only names in the file. Walls keep their doors and windows when they're written, and roofs become solids. Doors open the way they should, but all of them are hinged. There are eight pens and eight types of line, so other lines get the nearest, and materials do too. A dimension with other words stays lines and text, as its own can only have another number with a star.
 - **Sierra LandDesigner 3D 7.0, Windows 95.** Reads the Top view, with plants and accessories as plain shapes, as their pictures come with the program, and without the slope of the ground. Writes it with lines as marker lines, walls as stone walls, areas as the paving or pool with the nearest colour, and texts as notes. Circles become lines with many sides.
@@ -189,7 +189,9 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [MiniCAD+ 1.0](minicad-mac-1.md) | `minicad` | `.mcd`, or in MacBinary | yes | yes |
 | [VersaCAD 2.1](versacad-mac.md) | `versacadmac` | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | `2D` |
 
-- **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`.
+- **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`. New dimensions become its own if they have arrows, and the text goes along the line. One that's measured at an angle of its own is lines and text.
+- **Claris CAD 2.** New dimensions become its own if they have arrows. If you move the text of one, the program lays it out again and works out the number in inches.
+- **MacDraft 1.2.** A new dimension becomes its own if it's a straight one that says its length and has room for that in its line. The label is level and has the unit after it. Those in millimetres that aren't whole are lines and text, as the program garbles them.
 - **VersaCAD 2.1.** Writes 2D drawings, and changes to a library.
 
 ## Acorn

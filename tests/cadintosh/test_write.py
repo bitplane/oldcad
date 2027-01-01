@@ -15,6 +15,7 @@ from oldcad.errors import FormatError
 from oldcad.formats import cadintosh
 from oldcad.formats.cadintosh import document as raw
 from oldcad.formats.cadintosh import tables
+from oldcad.formats.cadintosh.convert import SETTINGS
 from oldcad.formats.cadintosh.document import ARC, COPY, CURVE, DIMENSION, HATCH, LINE, SYMBOL, TEXT, Document
 from oldcad.formats.cadintosh.write import MOST_POINTS
 from oldcad.model import drawing as model
@@ -35,6 +36,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Text,
 )
 from oldcad.shared import macfile
+from tests.dimension_sheet import found, sheet
 
 OURS = Path(__file__).parents[1] / "data" / "cadintosh-classic"
 FINE = OURS / "fine"
@@ -259,9 +261,56 @@ def test_a_changed_dimension():
     assert [dimension.get(name) for name in SAME[DIMENSION]] == [before.get(name) for name in SAME[DIMENSION]]
 
 
-def test_a_dimension_from_another_program():
-    after, _ = written(made(Dimension("linear", [(0, 0), (10, 0)], text="10")))
-    assert not after.of(DIMENSION) and after.of(LINE) and [record.text for record in after.of(TEXT)] == [b"10"]
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = cadintosh.write(sheet(drawn=drawn))
+    texts = [text for _, text in found(cadintosh.read(data))]
+    assert texts == ["100", "80", "100", "R50", "Ø100", "60.2551°", "about 100", "see note"]
+    assert "A dimension became lines and text" in [note.text for note in notes]  # the one at an angle of its own
+
+
+def test_sizes_of_dimensions():
+    """The arrows and gaps are for the whole drawing, and as they are on paper."""
+    data, _ = cadintosh.write(sheet("level", "upright", size=6))
+    after = Document.parse(data)
+    main = after.of(DIMENSION)[0].get("scale")
+    sizes = [struct.unpack_from(">d", after.settings, SETTINGS[name])[0] / main for name in ("arrow", "over", "gap")]
+    assert sizes == near((6, 3, 0), abs=0.01)
+    (x, y), (_, top) = [after.of(DIMENSION)[0].get("box")[place : place + 2] for place in (0, 4)]
+    under = struct.unpack_from(">d", after.settings, SETTINGS["under"])[0]
+    assert y / main == near(50 + under / main) and top > y and 0 < x / main < 50
+
+
+def test_a_diameter_is_read_from_its_first_point():
+    """The program writes its text towards the second, so it's upside down if they're the other way round."""
+    for start, end in (((-40, -30), (40, 30)), ((40, 30), (-40, -30)), ((0, 50), (0, -50))):
+        after, _ = written(made(Dimension("diameter", [start, end], 50, roles=("far", "edge"))))
+        first, second = (after.of(DIMENSION)[0].get(name) for name in ("first", "second"))
+        assert (second[0], second[1]) > (first[0], first[1])
+
+
+def test_the_arc_of_an_angle():
+    (item,) = (item for item in oldcad.read(FINE / "dim-angle.cad").objects if item.word == DIMENSION)
+    (arc,) = (shape for shape in item.drawn if isinstance(shape, Arc))
+    assert item.shapes[0].radius == near(arc.radius)
+
+
+@pytest.mark.parametrize("name", ["angle", "chain", "diameter", "horizontal", "parallel", "radius", "vertical"])
+def test_dimensions_are_made_again_as_they_were(name):
+    original, before = (oldcad.read(FINE / f"dim-{name}.cad") for _ in range(2))
+    original.source = None
+    for item in original.objects:
+        if item.word == DIMENSION:
+            item.shapes[0].style = None
+    data, _ = cadintosh.write(original)
+    were, now = (
+        [shape for item in drawing.objects if item.word == DIMENSION for shape in item.drawn if isinstance(shape, Text)]
+        for drawing in (before, cadintosh.read(data))
+    )
+    assert len(now) == len(were) > 0
+    for new, old in zip(now, were, strict=True):
+        assert (new.text, new.height, new.angle) == (old.text, near(old.height, rel=0.05), near(old.angle))
+        assert new.position == near(old.position, abs=0.5)
 
 
 def test_big_areas_are_cut_up():

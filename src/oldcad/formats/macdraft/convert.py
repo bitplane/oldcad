@@ -150,7 +150,9 @@ class Maker:
         top, left, bottom, right = (length / tables.PAGE_UNITS * self.inch for length in record.page_box)
         shape = item.shapes[0]
         item.word = "dimension"
-        item.shapes = [Dimension("linear", shape.points, text=text, pen=shape.pen, style=places)]
+        item.shapes = [
+            Dimension("linear", shape.points, text=text, pen=shape.pen, style=tables.Label(min(places, 4), size))
+        ]
         corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
         item.drawn.append(Area([[(x, self.height - y) for x, y in corners]], Fill(tables.WHITE)))
         length = max(1, (right - left) / self.point - 2 * LABEL_EDGE) * self.point

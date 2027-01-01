@@ -13,6 +13,9 @@ from oldcad.formats.macdraft import document as raw
 from oldcad.formats.macdraft.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Pen, Text
+from oldcad.shared.dimensions import measure_of, picture
+from tests.dimension_sheet import found as dimensions_in
+from tests.dimension_sheet import sheet as dimension_sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "macdraft-1"
@@ -167,6 +170,35 @@ def test_a_moved_dimension_stays_one():
     after, notes = written(drawing)
     assert not notes and [record.kind for record in after.records] == [raw.POLYGON, raw.LABEL]
     assert macdraft.read(after.to_bytes()).objects[0].shapes[0].text == '2"'
+
+
+def test_dimensions_of_other_programs():
+    after, notes = written(dimension_sheet())
+    assert [text for _, text in dimensions_in(macdraft.read(after.to_bytes()))] == ["80mm", "100mm"]
+    assert "A dimension became lines and text" in notes  # as the program has no other kinds, or no room for its label
+
+
+@pytest.mark.parametrize(
+    ("unit", "length", "text", "found"),
+    [
+        ("mm", 200, "200", "200mm"),
+        ("mm", 200.5, "200.5", None),  # the program garbles it
+        ("cm", 20, "20", "20cm"),
+        ("m", 12, "12", "12m"),
+        ("in", 8, '8"', '8"'),
+        ("in", 8.5, "8 1/2", '8  1/2"'),
+        ("in", 8.25, "8.25", '8.25"'),
+        ("ft", 12.5, "12.5", "12.5'"),
+        ("mm", 200, "205", None),
+        ("mm", 200, "ca. 200", None),
+    ],
+)
+def test_the_words_of_a_dimension(unit, length, text, found):
+    shape = Dimension("linear", [(0, 0), (length, 0), (0, length / 4)], text=text, pen=PEN)
+    drawing = model.Drawing("test", unit=unit, layers={1: model.Layer(1, BLACK)})
+    drawing.add(shape, drawn=picture(measure_of(shape), text, length / 30, PEN), layer=1)
+    after, _ = written(drawing)
+    assert [said for _, said in dimensions_in(macdraft.read(after.to_bytes()))] == ([found] if found else [])
 
 
 def test_a_dimension_that_says_something_else():

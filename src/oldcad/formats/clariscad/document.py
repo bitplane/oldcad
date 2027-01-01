@@ -31,6 +31,7 @@ IN_LIBRARY, DELETED, SELECTED, HAS_ID, UNDONE, LOCKED, HAS_CHUNK, TURNED = (1 <<
 # The high bits of the kind.
 LEFTWARDS, UPWARDS = 0x20, 0x40  # for a line
 CLOSED = 0x20  # for a polygon. A rounded rectangle has round ends
+IN_DIMENSION = 0x80  # for a part that nobody sees
 HIDDEN_LAYER, LOCKED_LAYER = 1 << 31, 1 << 30
 
 

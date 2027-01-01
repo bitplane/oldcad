@@ -794,6 +794,16 @@ def segments(shapes):
             yield from (pair for pair in itertools.pairwise(points) if pair[0] != pair[1])
 
 
+def other_lines(look, drawn, known):
+    """Each straight bit that isn't along any of some lines, or part of an arrow."""
+    near = look.height / 20
+    for pair in segments(drawn):
+        if any(max(abs(beside(point, a, b)[1]) for point in pair) < near for a, b in known if a != b):
+            continue
+        if not any(max(math.dist(point, tip) for point in pair) < look.head * 1.5 for tip in look.measure.tips):
+            yield pair
+
+
 def head_at(shapes, tip, measure, near):
     """What's drawn at the end of a dimension line, and how big it is. That's one of the kinds that programs have:
 

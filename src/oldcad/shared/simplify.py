@@ -518,7 +518,7 @@ class _Simplifier:
 
     def best(self, item):
         """What an object is if the format has that, or what the program drew for it."""
-        if item.drawn is not None and not self.depth and any(map(is_deep, item.shapes)):
+        if item.drawn is not None and not self.depth and (item.trade or any(map(is_deep, item.shapes))):
             # It's on a plan, and how it looks from the side isn't.
             return item.drawn
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
