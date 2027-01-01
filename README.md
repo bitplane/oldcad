@@ -27,6 +27,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | MiniDraft 1.10, Atari ST | `.dbd`, `.blk` | yes, but shapes that are mixed with what is behind them are drawn plain | `.dbd`, and changes to a `.blk` |
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
 | PC-Draft-CAD 3.06g, DOS | `.dwg`, `.lib`, `.cav` | yes, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines | `.dwg` |
+| DESI-III 6.03, DOS | `.din` | yes, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers | `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
 | CAD project 1.3, Atari ST | `.cad` | yes | yes, in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |

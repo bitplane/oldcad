@@ -74,6 +74,7 @@ SAMPLES = {
     "cobra": "cpc-cobra-3d-studio",
     "deltacad": "deltacad",
     "designcad": "designcad",
+    "desi": "desi-iii",
     "designworkshop": "designworkshop",
     "drafix": "drafix-atari",
     "draftchoice": "draftchoice",
