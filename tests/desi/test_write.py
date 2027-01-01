@@ -65,12 +65,6 @@ def test_from_the_shapes_alone(path):
     assert ink(again) == near(ink(drawing), abs=0.003)
 
 
-def test_names_stay():
-    drawing = replace(oldcad.read(MINE / "PLACED.DIN"), source=None)
-    document, _ = written(drawing)
-    assert [sheet.header.name for sheet in document.sheets] == ["mpt=Placed", "mpt=Part"]
-
-
 def test_changed():
     """Only what's changed gets new records."""
     path = MINE / "DIMS2.DIN"
@@ -106,7 +100,7 @@ def test_new_shapes():
         Text((0, 1), "Hello", "", 0.5, 0.3, math.pi / 2, pen=Pen()),
     )
     kinds = [raw.LINE, raw.CURVE, raw.MORE, raw.ARC, raw.ARC, raw.ELLIPSE, raw.CURVE, raw.MORE]
-    kinds += [raw.AREA, raw.CURVE, raw.MORE, raw.AREA_END, raw.TEXT]
+    kinds += [raw.AREA, *[raw.LINE] * 4, raw.AREA_END, raw.TEXT]
     assert [element.kind for element in found] == kinds
     assert found[0].width == 2 and found[1].width == 10
     assert (found[1].count, found[1].closed, found[1].steps) == (4, 1, 0)
@@ -119,9 +113,8 @@ def test_new_shapes():
 def test_hatching_with_lines():
     """The program doesn't plot it in a closed curve, but does between an area's start and end."""
     square, lines = [(0, 0), (4, 0), (4, 2), (0, 2)], Fill(RED, lines=((0, 2),))
-    edge = [raw.CURVE, raw.MORE]
     found = [element.kind for element in elements(Area([square], lines, Pen()))]
-    assert found == [raw.AREA, *edge, raw.AREA_END, *edge]
+    assert found == [raw.AREA, *[raw.LINE] * 4, raw.AREA_END, raw.CURVE, raw.MORE]
     circle = Arc((0, 0), 3, 0, math.tau, Pen())
     (round_one,) = elements(Area([circle], lines, Pen()))
     assert (round_one.kind, round_one.hatch_width, round_one.distance) == (raw.ARC, 2, 2)
@@ -140,16 +133,26 @@ def test_many_points():
 
 
 def test_symbols():
-    line = model.Object(5, "", 1, shapes=[Line([(0, 0), (10, 5)], Pen())])
-    symbol = model.Object(4, "symbol", name="A very long name for one", children=[line])
-    turned = Place.at((30, 20), (2, 2), math.pi / 6, mirrored=True)
-    for copy in (Reference("", Place.at((0, 0)), 4), Reference("", turned, 4)):
-        drawing = made(copy, Line([(0, 0), (100, 100)], Pen()), symbols=[symbol])
-        document, _ = written(drawing)
-        assert [sheet.header.name for sheet in document.sheets] == ["mpt=Drawing", "mpt=A very long name"]
-        found = desi.read(document.to_bytes())
-        place = found.objects[0].shapes[0].place
-        assert place.point((10, 5)) == near(copy.place.point((10, 5)), abs=1e-4)
+    """A file only has one drawing, as the program doesn't import more, so what's in a symbol goes in there."""
+    drawing = replace(oldcad.read(MINE / "PLACED.DIN"), source=None)
+    (sheet,) = written(drawing)[0].sheets
+    assert sheet.header.name == "mpt=Placed"
+    lines, circles = ([one for one in sheet.elements if one.kind == kind] for kind in (raw.LINE, raw.ARC))
+    assert (len(lines), len(circles)) == (36, 9)
+    found = {(round(one.third[0], 1), round(one.third[1], 1)): one.radius for one in circles}
+    assert found[55, 55] == near(3) and found[110, 60] == near(6) and found[195, 55] == near(3)
+
+
+def test_a_new_symbol_in_a_file_that_has_some():
+    drawing = oldcad.read(MINE / "PLACED.DIN")
+    line = model.Object(500, "", 1, shapes=[Line([(0, 0), (10, 5)], Pen())])
+    drawing.symbols.append(model.Object(501, "symbol", name="A very long name for one", children=[line]))
+    place = Place.at((30, 20), (2, 2), math.pi / 6, mirrored=True)
+    drawing.objects.append(model.Object(502, "", 1, shapes=[Reference("", place, 501)], view=1))
+    document, _ = written(drawing)
+    assert [sheet.header.name for sheet in document.sheets] == ["mpt=Part", "mpt=Placed", "mpt=A very long name"]
+    found = desi.read(document.to_bytes()).objects[-1].shapes[0].place
+    assert found.point((10, 5)) == near(place.point((10, 5)), abs=1e-4)
 
 
 @pytest.mark.parametrize("align", ["left", "centre", "right"])

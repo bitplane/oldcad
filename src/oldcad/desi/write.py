@@ -132,16 +132,15 @@ def _unit(new):
 
 def _new(original):
     plain = at_real_size(original)
-    new = simplify(plain, _limits(original.unit))
+    # The program only imports the first drawing of a file, so that has to do without the symbols.
+    limits = _limits(original.unit)
+    new = simplify(plain, replace(limits, shapes=tuple(kind for kind in limits.shapes if kind is not Reference)))
     size, scale, origin = _paper(original, plain, new)
     names = [view.name for view in original.views.values() if view.open and view.name]
     name = f"{CODE}={_short(names[0] if names else NAMELESS, MOST_NAME)}"
     header = raw.header(raw.encode(name), PROJECT, size, scale, _unit(new), origin)
-    writer = _Writer(new, Frame(header), raw.NEWEST, {})
-    writer.taken.add(name)
-    writer.name_symbols()
-    sheets = [writer.sheet(header, new.objects), *(writer.symbol(item) for item in new.symbols)]
-    return Document(raw.NEWEST, sheets, raw.marker() * 2).to_bytes(), new.notes
+    sheet = _Writer(new, Frame(header), raw.NEWEST, {}).sheet(header, new.objects)
+    return Document(raw.NEWEST, [sheet], raw.marker() * 2).to_bytes(), new.notes
 
 
 def _paper(original, plain, new):
@@ -361,11 +360,23 @@ class _Writer:
                 found += self.edge(boundary, layer, edge or number, **looks)
                 continue
             # The lines between these two are only its edge, and aren't drawn.
-            sides = self.edge(boundary, layer, edge or number)
+            sides = self.sides(boundary, layer, edge or number)
+            if not sides:
+                continue
             looks["box"] = _around(sides)
             found += [element(raw.AREA, layer, number, **looks), *sides, element(raw.AREA_END, layer, number, **looks)]
-            found += sides if edge and pen else []
+            found += self.edge(boundary, layer, edge) if edge and pen else []
         return found
+
+    def sides(self, boundary, layer, number):
+        """The edge of an area in single lines. With curves for them, the program has too many points and goes astray."""
+        points = [self.at(point) for point in (boundary.points if isinstance(boundary, Line) else boundary)]
+        return [
+            found
+            for pair in zip(points, points[1:] + points[:1], strict=True)
+            if pair[0] != pair[1]
+            for found in self.pieces(pair, False, layer, number, {})
+        ]
 
     def reference(self, shape, layer):
         place, scale = shape.place, shape.place.scale[0]
