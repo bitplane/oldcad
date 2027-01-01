@@ -3,6 +3,8 @@
 The name in the second column is what `--format` and `format=` take, for endings that several programs share.
 What doesn't make it through is under each table. [The manuals](programs.md) say how to use the programs.
 
+Some programs don't have letters, filled areas or curves of their own, and get them as lines. A program that has them gets its own.
+
 ## Files of today
 
 | program | name | files | reads | writes |
@@ -11,7 +13,6 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | glTF | `gltf` | `.glb`, `.gltf` | no | yes |
 | SVG | `svg` | `.svg` | no | yes |
 
-- **bCAD 1.00, DOS.** Reads drawings and macros, but not the files from version 2 and later, which have the same extension. Dimensions are groups of lines and texts, as that's all there is in the file. Colours become the nearest of its 14, widths are thin or thick, other curves become short lines, and it has no letters with accents.
 - **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has.
 
 ## Windows
@@ -56,6 +57,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [WinRail 5.0, for model railways](winrail.md) | `winrail` | `.ral` | yes | yes |
 | [XTrkCad 1.1.2, Windows 3.1, for model railways](xtrkcad.md) | `xtrkcad` | `.xtc`, `.xti` | yes | yes |
 
+- **bCAD 1.00, DOS.** Reads drawings and macros, but not the files from version 2 and later, which have the same extension. Dimensions are groups of lines and texts, as that's all there is in the file. Colours become the nearest of its 14, widths are thin or thick, other curves become short lines, and it has no letters with accents.
 - **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, doors, windows and texts. Lines and arcs are furniture, in two colours, with areas as their edges.
 - **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
 - **CYCAS 2.08, Linux.** Reads plans and models, but not the textures of its materials, which are only names in the file. Walls keep their doors and windows when they're written, and roofs become solids. There are eight pens and eight types of line, so other lines get the nearest, and materials do too. A dimension with other words stays lines and text, as its own can only have another number with a star.
@@ -64,11 +66,11 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **AllyCAD 3.** Reads it, with its pictures if they're in the same folder, but not from AllyCAD for DOS. Changes keep the pictures that were there, and new ones are frames. New dimensions become its own if they have arrows and letters as tall as most of the others, as a drawing has one size for all.
 - **Anim8or 0.9.** Reads the objects in it with the pictures on them, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
 - **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.
-- **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it with areas as lines side by side.
-- **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl`.
+- **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it.
+- **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, and changes to a `.tvl`.
 - **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
 - **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
-- **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it with texts as lines.
+- **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it.
 - **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50. New dimensions become its own if they say what they measure, with words before and after it. Others are lines and text.
 - **Easymodel 2.1.** Reads it with the pictures on its faces. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
 - **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, and the picture behind a map if that's in the same folder. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
@@ -83,7 +85,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
-- **SunsetCAD 1.00, Windows 3.1.** Writes it with areas as lines side by side, other than round dots.
+- **SunsetCAD 1.00, Windows 3.1.** Writes it, with round dots as its own.
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`. New dimensions become its own if they have arrows, and not slashes or dots.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
@@ -112,15 +114,15 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 
 - **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
-- **Home Plan 3.1.** Writes it with areas as lines, letters in one size and everything at the nearest inch or more. 999 elements at most.
+- **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
 - **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
-- **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it with everything as lines, 3000 at most.
+- **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it, with 3000 lines at most.
 - **PC-Draft-CAD 3.06g.** Reads it, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines.
 - **Professional Power CADD 6.5.** Reads it, but not AutoCAD's `.dwg`. Writes `.dwg`, and changes to a `.sym`.
 - **ProtoCAD 3D 2.0.** Reads it, but not the surface of a patch that doesn't have four edges. Writes it with areas as outlines and no letters beyond ASCII.
-- **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with areas as their edges and texts as lines.
-- **TurboDraw (EZCAD 2.0).** Writes it with areas as lines. Choose the size of the sheet before you load one that isn't on A.
+- **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with the edges of areas.
+- **TurboDraw (EZCAD 2.0).** Writes it. Choose the size of the sheet before you load one that isn't on A.
 
 ## Atari ST
 
@@ -145,7 +147,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Drafix 1.** Writes `.dwg`, and changes to a `.sym`.
 - **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.
 - **First CADD 1.0.** Reads it, and what its converter makes for the PC. Writes `.dwg`, and changes to the others.
-- **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, with texts and curves as lines, and changes to a `.prf`.
+- **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, and changes to a `.prf`.
 - **MiniDraft 1.10.** Reads it, but shapes that are mixed with what is behind them are drawn plain. Writes `.dbd`, and changes to a `.blk`.
 - **MultiCAD 1.30.** Reads it with the names of the layers if the `.INF` is beside it or in `INFFILES`. Writes `.mdf`, and changes to a `.blk`.
 - **ST CAD 1.2 by Yaron Kidron.** Reads it, but every arc is an upper half, as the angles aren't in the file. Writes it with short lines in place of round shapes, which the program opens with the wrong size.
@@ -166,8 +168,8 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 
 - **CYCAS 1.78.** Writes `.cyc`, and changes to a `.sym` or `.part`. Every line gets one of its four pens and four types of line, colour fillings become close patterns, and only straight dimensions stay dimensions. New drawings come without its lists of walls, texts and so on, which **Project → Preferences → Load** brings back.
 - **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots.
-- **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, and changes to a `.symbol`.
-- **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it with everything as lines.
+- **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, as the program can't open its own drawings again with a text in them, and changes to a `.symbol`.
+- **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it.
 - **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs. Symbols are in files of their own, which it looks for beside the drawing and in a `symbols` folder there. Writes `.xdr`, and changes to a `.sym`. Each layer has one of 8 colours, patterns become lines across the area, dimensions that say anything but their size become lines and text, and symbols from other programs become loose shapes.
 
 ## Macintosh

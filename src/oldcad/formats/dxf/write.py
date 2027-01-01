@@ -38,7 +38,7 @@ from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import from_direction
 from oldcad.shared.hiding import normal_of
-from oldcad.shared.simplify import DOT, FAINT, Limits, simplify
+from oldcad.shared.simplify import DOT, FAINT, Limits, at_real_size, simplify
 
 VERSIONS = {"r12": "AC1009", "2007": "AC1021"}
 DEFAULT = "r12"
@@ -114,6 +114,8 @@ def write(original, version=None):
     version = str(version or DEFAULT).lower()
     if version not in VERSIONS:
         raise FormatError(f"There's no DXF version {version} to write. There's {' or '.join(VERSIONS)}")
+    if original.unit in drawing.UNITS:
+        original = at_real_size(original)
     unit = original.unit if original.unit in drawing.UNITS else ""
     if original.sheet and original.views:
         unit = unit or original.sheet.unit

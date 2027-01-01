@@ -370,3 +370,11 @@ def test_a_dimension_without_a_unit_is_in_millimetres():
     drawing.unit = ""
     data, _ = visualcadd.write(drawing)
     assert found(visualcadd.read(data))[0][1] == "100"
+
+
+def test_a_hatch_with_a_curved_edge():
+    """The edges of this one have B-splines, which the program doesn't have."""
+    drawing = oldcad.read(DATA / "cocreate-drafting" / "bell.dxf")
+    data, notes = visualcadd.write(drawing)
+    assert any(one.kind == raw.HATCH for one in Document.parse(data).entities)
+    assert "curve-changed" in {note.code for note in notes}

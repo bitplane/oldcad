@@ -168,3 +168,14 @@ def test_the_command(tmp_path, capsys):
     assert "There's r12, 2007" in capsys.readouterr().err
     with pytest.raises(oldcad.FormatError, match="There's 2007 or r12"):
         oldcad.write(oldcad.read(source), out, version="1066")
+
+
+@pytest.mark.parametrize("name", ["autosketch/harness-sign/harness-sign.skt", "sunsetcad/PGSCALE.SSD"])
+@pytest.mark.parametrize("version", ["r12", "2007"])
+def test_what_is_on_a_sheet_with_a_scale_has_its_real_size(name, version):
+    drawing = oldcad.read(DATA / name)
+    assert next(iter(drawing.views.values())).scale > 1
+    wanted = drawing.extent()
+    found = oldcad.read(oldcad.dumps(drawing, "dxf", version)).extent()
+    for one, other in zip(found, wanted, strict=True):
+        assert one == pytest.approx(other, abs=0.02)

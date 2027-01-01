@@ -232,3 +232,12 @@ def test_other_programs_drawings():
         drawing = oldcad.read(DATA / name)
         after = autosketch.read(autosketch.write(drawing)[0])
         assert len(after.objects) >= len(drawing.objects) / 2
+
+
+def test_a_drawing_without_a_unit_is_in_the_same_place_on_the_sheet():
+    """Its 0 is inside the sheet, and the numbers are taken to be millimetres."""
+    (path,) = (Path(__file__).parents[1] / "data" / "minidraft-atari").rglob("block-pasted.dbd")
+    old = oldcad.read(path)
+    new = oldcad.read(oldcad.dumps(old, "autosketch"))
+    (was,), (now,) = old.views.values(), new.views.values()
+    assert now.origin == pytest.approx([start / 25.4 for start in was.origin], rel=1e-4)
