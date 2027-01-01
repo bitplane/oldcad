@@ -7,7 +7,7 @@ import pytest
 from PIL import ImageOps
 
 from oldcad.model import solids
-from oldcad.model.drawing import Drawing, Layer, Object, View
+from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
 from oldcad.model.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
 from oldcad.shared import accents, curves, facing, geometry, hiding, parts, raster
 
@@ -384,3 +384,13 @@ def test_a_cut_through_a_corner_is_not_an_edge():
                     abs(sum(p * q for p, q in zip(normal, point, strict=True)) - away) < 1e-9 for point in (a, b)
                 )
                 assert side != along
+
+
+@pytest.mark.parametrize("size", [(300, 300), (400, 400), (200, 100), (210, 110), (77, 77)])
+def test_a_frame_on_the_edge_of_the_sheet(size):
+    """Each side is in the last pixel, and not in the one after that."""
+    sides = Line([(0, 0), (200, 0), (200, 100), (0, 100)], Pen(colour=Colour(rgb=(0, 0, 0))), closed=True)
+    image, _ = raster.draw(drawing(sides, unit="mm", sheet=Sheet("", (200, 100), "mm")), size)
+    wide, high = image.size
+    middles = [(0, high // 2), (wide - 1, high // 2), (wide // 2, 0), (wide // 2, high - 1)]
+    assert [image.getpixel(place) for place in middles] == [(0, 0, 0)] * 4

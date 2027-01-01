@@ -22,6 +22,7 @@ THINNEST = 20  # times longer that one side can be than the other, if there's no
 EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
 BORDER = 0.03  # to leave round a drawing without a sheet
 SUPERSAMPLE = 4
+TINY = 1e-6  # of a pixel, which is only from rounding
 BAND_PIXELS = 1 << 23  # supersampled pixels to hold at once
 MARGIN = 1 << 14  # how far outside the picture Pillow can be asked to draw
 FLATNESS = 0.5  # how far a curve can be from where it should be, in supersampled pixels
@@ -162,7 +163,7 @@ def render(drawing, size, scale, dot, view=None):
     rows = max(1, BAND_PIXELS // (pixels[0] * SUPERSAMPLE))
     for top in range(0, size[1], rows):
         height = min(rows, size[1] - top)
-        band = _Band(pixels[0], height * SUPERSAMPLE, top * SUPERSAMPLE, drawing.paper)
+        band = _Band(pixels[0], height * SUPERSAMPLE, top * SUPERSAMPLE, drawing.paper, pixels[1])
         for paint in paints:
             band.paint(*paint)
         image.paste(band.image.reduce(SUPERSAMPLE), (0, top))
@@ -633,10 +634,11 @@ def _in_line(one, other):
 class _Band:
     """Some rows of the picture, in supersampled pixels."""
 
-    def __init__(self, width, height, top, paper):
+    def __init__(self, width, height, top, paper, bottom):
         self.image = Image.new("RGB", (width, height), paper)
         self.paper = paper
         self.top = top
+        self.bottom = bottom  # of the whole picture
 
     def paint(self, kind, lists, colour, detail, edges):
         """Paint what's in this band and inside the view."""
@@ -676,8 +678,8 @@ class _Band:
     def near(self, edges, margin):
         """The part of a view that's in this band, or within a margin of it."""
         return (
-            max(edges[0], -margin),
-            max(edges[1], self.top - margin),
+            max(edges[0] - TINY, -margin),
+            max(edges[1] - TINY, self.top - margin),
             min(edges[2], self.image.width + margin),
             min(edges[3], self.top + self.image.height + margin),
         )
@@ -695,10 +697,15 @@ class _Band:
                 left, top = round(xs[0] - width / 2), round(ys[0] - width / 2)
                 draw.rectangle((left, top, left + width - 1, top + width - 1), colour)
             elif width == SUPERSAMPLE and all(a[0] == b[0] or a[1] == b[1] for a, b in itertools.pairwise(points)):
-                for box in _on_pixels(points):
+                for box in _on_pixels([self.inside(point) for point in points]):
                     draw.rectangle(box, colour)
             else:
                 draw.line(points, colour, width, joint="curve")
+
+    def inside(self, point):
+        """A point in the last pixel, if it's right on the edge of the picture, as a frame around a sheet is."""
+        (x, y), right, top, bottom = point, self.image.width, -self.top, self.bottom - self.top
+        return x - (x == right) + (x == -1), y - (y == bottom) + (y == top - 1)
 
     def area(self, lists, colour, cover, dots=(), dot=1, coat=None, join=False):
         if len(lists) == 1 and cover == 1 and not dots and not coat:

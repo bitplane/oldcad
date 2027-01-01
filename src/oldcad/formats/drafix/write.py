@@ -415,8 +415,9 @@ class _Writer:
                 (view,) = original.views.values()
                 scale = view.scale
                 # The corner of the sheet is where the view's is, and that's where its own bottom left is.
+                size_of_unit = drawing.UNITS.get(original.unit, 1) / drawing.UNITS["in"] * unit
                 corner = tuple(
-                    -start * self.size - place * inch * scale * unit
+                    -start * size_of_unit - place * inch * scale * unit
                     for start, place in zip(view.origin, view.corner, strict=True)
                 )
             return size, scale, corner
