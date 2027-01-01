@@ -14,7 +14,7 @@ from oldcad.protocad.convert import PAPER, convert
 from oldcad.protocad.document import Document, Looking, Record, pack_points, pack_real
 from oldcad.shapes import Area, Bezier, BSpline, Fill, Line, Text
 from oldcad.simplify import Limits, simplify
-from oldcad.solids import Mesh
+from oldcad.solids import SOLIDS, Mesh
 
 LAYERS = 32
 MOST_OBJECTS, MOST_POINTS = 10000, 32512  # that the program has room for
@@ -76,6 +76,7 @@ def write(original):
         source = before = None
     were = {item.id: item for item in before.everything()} if before else {}
     same = {item.id for item in original.everything() if item.source and were.get(item.id) == item}
+    original = _in_wire(original, same)
     limits = replace(LIMITS, unit=before.unit if before else _unit_for(original), palette=_palette(original))
     tolerance = None
     for _ in range(TRIES):
@@ -92,6 +93,26 @@ def write(original):
     settings = _settings(new, records, source)
     data = b"".join(map(raw.pack_record, [*settings, Record(raw.END, b""), *records]))
     return raw.MAGIC + data, new.notes
+
+
+def _in_wire(original, same):
+    """The drawing without what fills the faces that have edges, as it's the edges that give things their colour."""
+
+    def bare(item):
+        children = [bare(child) for child in item.children]
+        shapes, drawn = ([plain(shape) for shape in some or ()] for some in (item.shapes, item.drawn))
+        if item.id in same or not item.children and shapes == item.shapes and drawn == (item.drawn or []):
+            return item
+        return replace(item, children=children, shapes=shapes, drawn=None if item.drawn is None else drawn)
+
+    def plain(shape):
+        if not getattr(shape, "pen", None) or not getattr(shape, "fill", None):
+            return shape
+        if isinstance(shape, Area) and original.rgb(shape.fill.colour) == original.paper:
+            return replace(shape, fill=Fill(shape.pen.colour))
+        return replace(shape, fill=None) if isinstance(shape, SOLIDS) else shape
+
+    return replace(original, objects=[bare(item) for item in original.objects])
 
 
 def _across(original, unit):

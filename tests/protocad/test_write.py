@@ -141,6 +141,16 @@ def test_lines_that_show(paper):
         assert high - low > 60
 
 
+def test_faces_that_hide_things_are_wires():
+    """Their fill is the colour of the paper, and it's the edges that show."""
+    points = [(0, 0, 0), (10, 0, 0), (10, 10, 5), (0, 10, 5)]
+    white, black = Colour(rgb=(255, 255, 255)), Colour(rgb=(0, 0, 0))
+    made = drawing(Mesh(points, [[0, 1, 2, 3]], Pen(colour=white), fill=Fill(black)), paper=(0, 0, 0))
+    back, notes = again(made)
+    assert notes == ["A layer was split, because each can only have one colour"]
+    assert back.layers[back.objects[0].layer].colour.rgb == (255, 255, 255)
+
+
 def test_what_is_looked_at_is_in_the_window():
     back, _ = again(drawing(Line([(1000, 2000, 0), (1500, 2300, 400)], PEN)))
     looking = back.source.looking
