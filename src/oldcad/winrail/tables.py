@@ -25,7 +25,7 @@ WIDE = 30  # millimetres from one side of an H0 track to the other
 LEAST_JOINT = 3  # from the middle of the circle where two tracks meet to its edge, which is usually a third of that
 RAILS = 0.275  # from the middle of a track to a rail, in widths of its bed
 SLEEPERS = 0.42  # and to the end of a sleeper
-SLEEPER, SLEEPER_STEP = 8, 23.5  # how wide one is, and how far it is to the next. They're closer if you zoom in
+SLEEPER, SLEEPER_STEP = 9, 24.2  # how wide one is, and how far it is to the next. They're closer if you zoom in
 TICK = 50  # millimetres that the line across the end of a track goes to each side
 
 
