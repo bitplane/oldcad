@@ -336,8 +336,9 @@ class _Writer:
             if at_real_size(original) is original:
                 return size, 1, (0, 0)
             (view,) = original.views.values()
+            size_of_unit = drawing.UNITS.get(original.unit, 1) / drawing.UNITS["in"]
             corner = tuple(
-                -start * self.size - place * inch * view.scale
+                -start * size_of_unit - place * inch * view.scale
                 for start, place in zip(view.origin, view.corner, strict=True)
             )
             if all(1 / LARGEST < length < LARGEST for length in (*size, view.scale)):
