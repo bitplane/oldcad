@@ -40,7 +40,7 @@ NAMES = {
 NAMED = 42  # letters that there's room for in a name, and then in a part number and a category
 
 NUMBER = 1
-W_COLOUR, W_LINE, W_FILL, W_THICKNESS, W_HEIGHT, W_ENDS, W_FACE, W_LENGTH, W_ANGLE = (
+W_COLOUR, W_LINE, W_FILL, W_THICKNESS, W_HEIGHT, W_ENDS, W_FACE, W_LENGTH, W_LEFT, W_ANGLE = (
     5,
     6,
     8,
@@ -49,6 +49,7 @@ W_COLOUR, W_LINE, W_FILL, W_THICKNESS, W_HEIGHT, W_ENDS, W_FACE, W_LENGTH, W_ANG
     0x9C,
     0xBC,
     0xCC,
+    0xD0,  # whether its thickness is on the left
     0xD1,
 )
 ALONG, IN_WALL, O_COLOUR, O_LINE, O_FILL, O_WIDTH, O_HEIGHT, O_SILL, O_BOX = 5, 9, 56, 58, 59, 60, 64, 68, 292

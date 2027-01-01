@@ -108,7 +108,6 @@ def test_the_same_as_its_dxf(path):
     # Its walls don't have holes, so those are compared by themselves.
     plain = [item for item in drawing.objects if item.layer == first]
     mine, theirs = list(seen(drawing, plain)), list(seen(other, other.objects))
-    walls = [shape for shape in theirs if isinstance(shape, Area) and shape.pen is None]
     ours = [line for shape in mine for line in lines_of(shape)]
     others = [tuple((x * size, y * size) for x, y, *_ in line) for shape in theirs for line in lines_of(shape)]
     holes = any(item.kind in ("door", "window") for item in plain)
@@ -123,8 +122,12 @@ def test_the_same_as_its_dxf(path):
         assert not ours and not others
         return
     (left, _, _, top), (x, _, _, y) = (box([point for line in lines for point in line]) for lines in (ours, others))
-    ours = [tuple((a + x - left, b + y - top) for a, b in line) for line in ours]
-    assert furthest(ours, others) < 0.02 or walls and holes
+    inside = [item for item in plain if item.kind != "wall"]  # as walls have ends where their holes are
+    ours, rest = (
+        [tuple((a + x - left, b + y - top) for a, b in line) for line in lines]
+        for lines in (ours, [line for shape in seen(drawing, inside) for line in lines_of(shape)])
+    )
+    assert furthest(rest if holes else ours, others) < 0.02
     if not holes:
         # The line of a metric dimension has a gap for another text.
         assert furthest(others, ours) < (2 if size != 1 else 0.02)

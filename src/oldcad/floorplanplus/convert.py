@@ -77,15 +77,20 @@ def place_in_wall(wall, record):
     (left, top), (right, _), (_, bottom) = record.points(raw.O_BOX, 3)
     if right == left or top == bottom:
         raise _Impossible
-    wide = record.real(raw.O_WIDTH)
-    flags = record.data[raw.O_TURN]
-    size, middle = wide / (right - left), record.real(raw.ALONG) + wide / 2
-    fits = record.kind == raw.WINDOW or record.data[raw.O_FITS]
-    up = abs(thick) / (top - bottom) if fits else 1
-    low = -abs(thick) / 2 if fits else 0  # as a door starts in the middle of the wall
-    size, up = -size if flags & 1 else size, -up if flags & 2 else up
-    low = -low if flags & 2 else low
-    away = middle - size * (left + right) / 2, thick / 2 + low - up * bottom
+    wide, left_side = record.real(raw.O_WIDTH), bool(wall.data[raw.W_LEFT])
+    backwards, over = (bool(record.data[raw.O_TURN] & bit) for bit in (1, 2))
+    up = abs(thick) / (top - bottom)
+    if record.kind == raw.WINDOW:
+        up, low = thick / (top - bottom), thick * over
+    elif record.data[raw.O_FITS]:
+        # The program puts these beside a wall whose thickness is on the right, and not in it.
+        low, backwards = thick * over, backwards == left_side
+    else:
+        # Others open to the side that the wall's thickness is on, and start in the middle of the wall.
+        up, low, over = 1, thick / 2, over == left_side
+    size = wide / (right - left) * (-1 if backwards else 1)
+    up = -up if over else up
+    away = record.real(raw.ALONG) + wide / 2 - size * (left + right) / 2, low - up * bottom
     (x, y), (a, b) = start, across
     origin = x + away[0] * a - away[1] * b, y + away[0] * b + away[1] * a, 0
     return Place(origin, (a * size, b * size, 0), (-b * up, a * up, 0))
