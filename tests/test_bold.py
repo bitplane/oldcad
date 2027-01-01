@@ -26,6 +26,7 @@ BOLD = [
     "designcad",
     "dxf",
     "easycad",
+    "epanet",
     "fastcad",
     "floorplanplus",
     "gem",
