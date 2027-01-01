@@ -97,6 +97,7 @@ SAMPLES = {
     "homearchitect": "3d-home-architect",
     "jwcad": "jw-cad",
     "keycad": "keycad",
+    "landdesigner": "sierra-landdesigner",
     "landscape": "landscape-3d-btw",
     "magnificad": "magnificad",
     "malzkassner": "malz-kassner-cad-45",

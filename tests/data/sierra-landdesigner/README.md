@@ -42,3 +42,9 @@ The first guest disk was damaged after filming. The native design was rebuilt in
 
 - `nursery-view8.bmp` is the 804 × 517 overhead view from File > Export Bitmap, **8-bit image** (an indexed 8-bit BMP). The **16-bit image** option writes a 24-bit BMP.
 - `nursery-shopping.txt` is the tab-separated, CRLF-terminated list from Features > Shopping List > Export Spreadsheet. It retains the program's quantities and default prices.
+
+## Written by oldcad
+
+`written/yard.3dl` was made from nothing, and has lines, a circle, areas, notes, and a wall with a gap for a door.
+`written/changed.3dl` is `nursery.3dl` without its fence, with a plant moved, and with a note and a pool added. The
+program opened both (Wine 11) and saved them again with **File > Save As** as `yard-kept.3dl` and `changed-kept.3dl`.

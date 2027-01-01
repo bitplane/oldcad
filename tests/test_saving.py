@@ -41,6 +41,7 @@ def test_bytes(drawing):
     assert oldcad.read(oldcad.dumps(drawing, "dxf", "2007")).format == "dxf"
     assert oldcad.dumps(drawing, "draftchoice") == oldcad.FORMATS["draftchoice"].write(drawing)[0]
     assert oldcad.dumps(drawing, "PNG", size=(50, 50)).startswith(b"\x89PNG")
+    assert oldcad.dumps(drawing, "PNG", size=50) == oldcad.dumps(drawing, "PNG", size=(50, 50))
     with pytest.raises(oldcad.UnknownFormat, match="writes .nothing files"):
         oldcad.dumps(drawing, "nothing")
     with pytest.raises(oldcad.CannotWrite, match="files, and not one"):

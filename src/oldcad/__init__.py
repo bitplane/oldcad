@@ -83,7 +83,8 @@ def write(drawing, target, format=None, version=None, *, strict=False, size=None
 
     A few programs keep a drawing in several files that only have different endings. All of them are saved.
 
-    The name can also be of a picture, such as "plan.png", if there's Pillow. `size` is what to fit that in, in pixels.
+    The name can also be of a picture, such as "plan.png", if there's Pillow. `size` is what to fit that in, in pixels:
+    a width and a height, or one number for both.
     """
     path = _path_of(target)
     parts, notes = _written(drawing, path, format, version, strict, size)

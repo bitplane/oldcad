@@ -15,14 +15,13 @@ from oldcad.formats.landscape.convert import BASELINE, DOT, GRID, PLOT, PROGRAM,
 from oldcad.formats.landscape.document import Block, Document, plain, point_text, points_text
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Place, Text
 from oldcad.shared.arial import width  # of the letters of Arial
+from oldcad.shared.gardens import WALL, corners_of, pairs, round_corners, start_of, with_walls
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_POINTS = 200  # in an item of ours, which the program is known to open
 MOST_WORDS = 200
-WALL = "wall "  # and its number, for something that was a wall before it was simplified
-MARGIN = 0.05  # of the drawing's size, that's left free round it
 SMALLEST = 1  # feet, across a plot of ours
 THIN = 400  # times longer than a line of no width that a small plot is
 NOTE = 13 * DOT  # feet, that a note is high when 100 by 80 feet fill the program's window
@@ -74,40 +73,15 @@ def write(original):
     kept = _kept(before, original) if before else {}
     walls = {item.id: item.trade for item in original.everything() if isinstance(item.trade, Wall)}
     flat = at_real_size(original)
-    flat = replace(flat, objects=[_with_walls(item, kept) for item in flat.objects])
+    flat = replace(flat, objects=[with_walls(item, kept) for item in flat.objects])
     new = simplify(flat, LIMITS, same=kept)
     return _Writer(original, new, source, kept, walls).run(), new.notes
-
-
-def _with_walls(item, kept):
-    """An object whose walls are lines down the middle of them, with gaps for the doors."""
-    if item.id in kept:
-        return item
-    children = [_with_walls(child, kept) for child in item.children]
-    wall = item.trade
-    if not isinstance(wall, Wall) or not wall.length or not item.shapes:
-        return replace(item, children=children) if children else item
-    lines, along = [], 0
-    for hole in sorted(wall.openings, key=lambda hole: hole.along):
-        if not hole.sill:
-            lines.append((along, max(along, hole.along)))
-            along = max(along, hole.along + hole.width)
-    lines.append((along, wall.length))
-
-    def at(length):
-        share = length / wall.length
-        return tuple(a + (b - a) * share for a, b in zip(wall.start[:2], wall.end[:2], strict=True))
-
-    pen = next((shape.pen for shape in item.shapes if getattr(shape, "pen", None)), None) or Pen()
-    pen = Pen(width=wall.thickness, colour=pen.colour)
-    shapes = [Line([at(a), at(b)], pen) for a, b in lines if b - a > CLOSE]
-    return replace(item, word=f"{WALL}{item.id}", shapes=shapes, drawn=None, children=children)
 
 
 def _kept(before, original):
     """The items of the objects that are as they were in the file, or have only been moved."""
     found = {}
-    for old, item in _pairs(before.objects, original.objects):
+    for old, item in pairs(before.objects, original.objects):
         if old.source is None:
             if item == old:
                 found[item.id] = None  # the plot or the grid
@@ -116,11 +90,6 @@ def _kept(before, original):
         if same is not None:
             found[item.id] = same
     return found
-
-
-def _pairs(before, after):
-    were = {item.id: item for item in before}
-    return [(were.get(item.id), item) for item in after if item.id in were]
 
 
 def _same(old, item, outer=(0, 0)):
@@ -132,10 +101,10 @@ def _same(old, item, outer=(0, 0)):
         across, up = across + item.place.origin[0], up + item.place.origin[1]
     if replace(item, place=None, children=old.children) != old:
         return None
-    pairs = _pairs(old.children, item.children)
-    if len(pairs) != len(item.children):
+    both = pairs(old.children, item.children)
+    if len(both) != len(item.children):
         return None
-    inner = [_same(was, now, (across, up)) for was, now in pairs]
+    inner = [_same(was, now, (across, up)) for was, now in both]
     if None in inner:
         return None
     block = _moved(old.source, across, up)
@@ -210,18 +179,13 @@ class _Writer:
 
     def place(self, objects):
         """Make a plot that everything fits on, which starts at 0."""
-        points = [point for item in objects for shape in item.shapes for point in _points(shape)]
+        points = [point for item in objects for shape in item.shapes for point in corners_of(shape)]
         if not points:
             self.box = [0, 0, 100, 80]
             return
         xs, ys = zip(*points, strict=True)
         left, low, right, high = min(xs), min(ys), max(xs), max(ys)
-        size = max(right - left, high - low)
-        free = max(size * MARGIN, 1 / 16)
-        move = [0, 0]
-        for axis, least in enumerate((left, low)):
-            if least < 0 or least > size:
-                move[axis] = free - least
+        move, free = start_of((left, low, right, high))
         if any(move):
             self.new.note("place-changed: Everything was moved to the corner of a plot")
         self.move = tuple(move)
@@ -304,7 +268,7 @@ class _Writer:
             around = Line(edge, area.pen, not area.open) if area.pen and isinstance(edge, list) else edge
             return self.shape(around, kind) if area.pen else []
         if not isinstance(edge, list):
-            edge = _round_corners(edge)
+            edge = round_corners(edge)
         points = _with_middles([self.at(point) for point in edge], True)
         rgb = self.rgb(area.fill.colour)
         near = min(tables.GROUND, key=lambda name: math.dist(tables.GROUND[name], rgb))
@@ -322,29 +286,6 @@ class _Writer:
         top = y + BASELINE * tall
         box = [(x, top - tall), (x + width(words, True) * tall, top)]
         return [_item("Note", self.layer, box, [("STRING", words)], bounds=False, sizeable=False)]
-
-
-def _points(shape):
-    if isinstance(shape, Text):
-        return [shape.position[:2]]
-    if isinstance(shape, (Arc, Ellipse)):
-        radius = shape.radius if isinstance(shape, Arc) else max(shape.radii)
-        x, y = shape.centre[:2]
-        return [(x - radius, y - radius), (x + radius, y + radius)]
-    edges = shape.boundaries if isinstance(shape, Area) else [shape.points]
-    return [point[:2] for edge in edges for point in (edge if isinstance(edge, list) else _points(edge))]
-
-
-def _round_corners(curve, count=64):
-    radii = (curve.radius, curve.radius) if isinstance(curve, Arc) else curve.radii
-    turn = 0 if isinstance(curve, Arc) else curve.angle
-    cos, sin = math.cos(turn), math.sin(turn)
-    x, y = curve.centre[:2]
-    found = []
-    for number in range(count):
-        a, b = radii[0] * math.cos(number * math.tau / count), radii[1] * math.sin(number * math.tau / count)
-        found.append((x + a * cos - b * sin, y + a * sin + b * cos))
-    return found
 
 
 def _with_middles(points, closed):

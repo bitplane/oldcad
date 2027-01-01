@@ -67,6 +67,7 @@ FORMATS = {
         Format("floorplan3d", "FloorPlan 3D", "FloorPlan 3D plan", (".bmf",)),
         Format("floorplanplus", "FloorPlan Plus 2.0", "FloorPlan Plus 2.0 drawing", (".fp2",)),
         Format("landscape", "3D Landscape 1.0", "3D Landscape 1.0 garden", (".lnd",)),
+        Format("landdesigner", "Sierra LandDesigner 3D 7.0", "Sierra LandDesigner 3D garden", (".3dl",)),
         Format("cadvantage", "CAD Vantage 1.00", "CAD Vantage 1.00 drawing", (".dwg",)),
         Format("pcdraftcad", "PC-Draft-CAD 3.06g", "PC-Draft-CAD drawing or library", (".dwg", ".lib", ".cav")),
         Format("desi", "DESI-III 6.03", "DESI-III drawing", (".din", ".bin"), pillow="DESI3"),
