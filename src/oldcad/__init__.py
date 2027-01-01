@@ -239,6 +239,8 @@ def write(drawing, path, format=None, version=None):
     The format is the one that the file's name says, or the one that's named, such as "draftchoice".
     Some formats have several versions, and `version` picks one, such as "2007" for a DXF. The
     end of the file's name does too, if there's a version called that.
+
+    A few programs keep a drawing in several files that only have different endings. All of them are saved.
     """
     module = writer(path, format)
     if not module:
@@ -249,6 +251,18 @@ def write(drawing, path, format=None, version=None):
         raise FormatError(f"{module.NAME} files don't have a version called {version} to write.{there}")
     if version is None and extension_of(path)[1:] in versions:
         version = extension_of(path)[1:]
+    if hasattr(module, "write_files"):
+        files, notes = module.write_files(drawing)
+        return _save_files(files, Path(path), notes)
     data, notes = module.write(drawing, version.lower()) if version else module.write(drawing)
     Path(path).write_bytes(data)
+    return notes
+
+
+def _save_files(files, path, notes):
+    """Save the files of a drawing, the first with the name that was asked for. The others have capitals if that does."""
+    (_, first), *others = files.items()
+    path.write_bytes(first)
+    for ending, data in others:
+        path.with_suffix(ending.upper() if path.suffix.isupper() else ending).write_bytes(data)
     return notes
