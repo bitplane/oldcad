@@ -302,6 +302,7 @@ def _points(shape):
 
 
 def _nearest(letter):
-    """The same letter if there are lines for it, or else without its accent, or a question mark."""
+    """The same letter if there are lines for it, or else without its accent, or a question mark. A pound is an L."""
+    letter = "L" if letter == "£" else letter
     plain = unicodedata.normalize("NFKD", letter)[0]
     return next((one for one in (letter, plain) if one in _FONT.letters or one.isspace()), "?")
