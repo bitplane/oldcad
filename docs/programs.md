@@ -208,7 +208,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [Real 3D 1.3 demo](real-3d.md) | 1990 |  | [A wooden toy engine](https://youtu.be/JFux131pXfs) |
 | [UltraDesign](ultradesign.md) | 1990 |  | [A slide that meters seed](https://youtu.be/OhGEZmkNFRg) |
 | [X-CAD 2000](x-cad.md) | 1995 |  | [A wind pump](https://youtu.be/cnmJWEe4sgk) |
-| [X-CAD Designer 1.0](x-cad-designer.md) | 1989 |  |  |
+| [X-CAD Designer 1.0](x-cad-designer.md) | 1989 |  | [A stove bellows board](https://youtu.be/Q6SiQJpAi5E) |
 
 ## Macintosh
 

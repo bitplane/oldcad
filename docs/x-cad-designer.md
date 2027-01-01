@@ -1,5 +1,7 @@
 # Using X-CAD Designer 1.0 (Amiga, 1989)
 
+[![The bottom board of a stove bellows, with dimensions](pictures/x-cad-designer.png)](https://youtu.be/Q6SiQJpAi5E)
+
 X-CAD Designer is a two-dimensional drafting program for the Amiga. Its title line reads
 "X-CAD Designer Release 1.0 Copyright (C) 1989 Cadvision International." You draw in real
 units on a sheet of a standard size, by typing commands, by picking them from menus, or both.
@@ -7,6 +9,8 @@ Drawings are `.xdr` files. It plots to HPGL, Epson and IFF files. It has no DXF.
 
 The disk has no help files and the program has no help command. The command and option words
 here are the program's own, from its option boxes. The program was sold with a dongle.
+
+There's a [film of drawing the bottom board of a stove bellows](https://youtu.be/Q6SiQJpAi5E) in it.
 
 ## Starting it
 
