@@ -70,7 +70,7 @@ def ours_and_theirs(path, picture):
         theirs = dark(screen)
     drawing = oldcad.read(path)
     # The upper left of the sheet is in the middle of the first dot.
-    frame, top = raster.frame(drawing), drawing.sheet.size[1]
+    frame, top = raster.frame(drawing), drawing.front.size[1]
     frame.box = -DOT / 2, top - (SCREEN[1] - 0.5) * DOT, (SCREEN[0] - 0.5) * DOT, top + DOT / 2
     ours = dark(raster.render(drawing, SCREEN, (1 / DOT, 1 / DOT), DOT, frame))
     for both in (ours, theirs):

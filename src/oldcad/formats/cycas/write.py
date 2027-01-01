@@ -104,7 +104,7 @@ def written(original, writer, convert):
     if not source:
         flat = _from_nothing(flat)
     scale = _scale(flat)
-    laid_out = bool(flat.sheet and flat.views)
+    laid_out = bool(flat.front and flat.views)
     if not laid_out and not any(layer.scale for layer in flat.layers.values()):
         flat = replace(flat, objects=[replace(item, scale=item.scale or scale) for item in flat.objects])
     trades = {}
@@ -141,7 +141,7 @@ def _from_nothing(original):
 def _kept(before, original):
     """What's in the file for each object that hasn't changed."""
     scales = [{layer.scale for layer in one.layers.values()} for one in (before, original)]
-    if original.unit != before.unit or original.sheet or original.up != before.up or scales[0] != scales[1]:
+    if original.unit != before.unit or original.front or original.up != before.up or scales[0] != scales[1]:
         return {}
     were = {item.id: item for item in before.objects}
     return {item.id: item.source for item in original.objects if item == were.get(item.id)}
@@ -149,7 +149,7 @@ def _kept(before, original):
 
 def _scale(original):
     """The scale of a drawing, or a usual one that it fits on a sheet with."""
-    if original.sheet and original.views:
+    if original.front and original.views:
         return 1
     used = Counter(found.layer for found in original.walk())
     scales = Counter()

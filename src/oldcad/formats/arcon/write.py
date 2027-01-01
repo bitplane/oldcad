@@ -202,7 +202,7 @@ def _counter(kind, data, start):
 
 def _changes(source, before, original):
     """The project with its storeys, without what's gone and with what's new, if the rest of it can stay."""
-    if source.problem or source.missing & ADDED or original.sheet or original.unit != before.unit:
+    if source.problem or source.missing & ADDED or original.front or original.unit != before.unit:
         return None
     layers = {number: layer for number, layer in original.layers.items() if number in before.layers}
     rest = {"objects": [], "layers": {}, "notes": [], "source": None}

@@ -79,7 +79,7 @@ def frame(drawing, aim=None):
     tilted = tilted or bool(aim and aim.turn and not aim.turn.flat)
     solid = tilted or any(map(has_depth, seen))
     turn = aim and aim.turn or (way_to_face(drawing, seen) if solid else None)
-    if drawing.sheet and (aim.sheet if aim else not solid):
+    if drawing.front and (aim.sheet if aim else not solid):
         return Frame((0, 0, *drawing.millimetres), turn, solid)
     lens = _Lens(drawing, Frame(EMPTY, turn, solid), (1, 1), 0)
     boxes = []
@@ -204,7 +204,7 @@ class _Lens:
         self.scale = scale
         self.bottom = bottom
         self.dot = dot * min(scale)
-        self.sheet_unit = UNITS[drawing.sheet.unit] if drawing.sheet else 1
+        self.sheet_unit = UNITS[drawing.front.unit] if drawing.front else 1
         self.points = 0
 
     def zoom(self, found):

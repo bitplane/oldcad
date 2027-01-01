@@ -82,7 +82,7 @@ class _Converter:
                 if not all(-1 <= place <= side + 1 for place, side in zip(away, size, strict=True)):
                     self.new.note("place-lost: The sheet was left out, as some of the drawing isn't on it")
                     return
-        self.new.sheet = drawing.Sheet("", header.sheet, "mm")
+        self.new.sheets = [drawing.Sheet("", header.sheet, "mm")]
         self.new.views[SHEET] = drawing.View(scale=1 / header.dot, ratio=1 / header.dot, origin=tuple(start))
         for item in self.new.objects:
             item.view = SHEET

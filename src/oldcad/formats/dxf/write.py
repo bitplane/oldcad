@@ -117,8 +117,8 @@ def write(original, version=None):
     if original.unit in drawing.UNITS:
         original = at_real_size(original)
     unit = original.unit if original.unit in drawing.UNITS else ""
-    if original.sheet and original.views:
-        unit = unit or original.sheet.unit
+    if original.front and original.views:
+        unit = unit or original.front.unit
     if version == "r12" and unit:
         # The file can't say, and most programs take the numbers to be one of these.
         unit = "mm" if unit in ("mm", "cm", "m", "km") else "in"

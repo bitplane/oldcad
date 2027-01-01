@@ -94,7 +94,7 @@ class _Converter:
             number = tables.USUAL_SHEET
         name, size = tables.SHEETS[number]
         self.dot = size[0] / document.dots
-        self.new.sheet = drawing.Sheet(name, size, "mm")
+        self.new.sheets = [drawing.Sheet(name, size, "mm")]
         used = {item.layer // LAYERS for items in self.items for item in items}
         for group in sorted(used) or [document.current // LAYERS]:
             self.view(group)

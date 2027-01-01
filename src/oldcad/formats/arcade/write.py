@@ -113,12 +113,12 @@ class _Writer:
         self.only_symbols = bool(before and source.kind == raw.LIBRARY and before.objects == original.objects)
         original = replace(original, objects=[]) if self.only_symbols else original
         self.sources = {item.id: item.source for item in original.everything()}
-        sheets, looks = {tables.USUAL: tables.SHEETS[tables.USUAL]}, ("unit", "sheet", "views")
+        sheets, looks = {tables.USUAL: tables.SHEETS[tables.USUAL]}, ("unit", "sheets", "views")
         ours = before and all(getattr(before, name) == getattr(original, name) for name in looks)
-        if ours and before.sheet:
+        if ours and before.front:
             # Places are from the top of the sheet, and that isn't in a layer.
-            size = tuple(round(length / UNIT) for length in before.sheet.size)
-            sheets = {tables.USUAL: (before.sheet.name, size)}
+            size = tuple(round(length / UNIT) for length in before.front.size)
+            sheets = {tables.USUAL: (before.front.name, size)}
             if size != tables.SHEETS[tables.USUAL][1]:
                 self.notes.append(
                     "place-changed: The sheet isn't in the file, and ARCADE shows it on DIN A3 until you choose another"

@@ -122,7 +122,7 @@ def write(original):
         return source.to_bytes(), []
     usable = source and source.revision > raw.FLOATS and not source.problem
     if not usable or any(
-        getattr(before, name) != getattr(original, name) for name in ("unit", "sheet", "views", "palette", "paper")
+        getattr(before, name) != getattr(original, name) for name in ("unit", "sheets", "views", "palette", "paper")
     ):
         source = None
     same = _unchanged(before, original) if source else set()
@@ -227,10 +227,10 @@ class _Writer:
         if self.source or self.views and _can_keep_views(original):
             return self.with_views(original)
         flat = at_real_size(original)
-        on_sheet = bool(flat.sheet and flat.views)
+        on_sheet = bool(flat.front and flat.views)
         unit = "mm" if on_sheet or flat.unit not in UNITS else ""
         new = self.fitted(flat, unit)
-        sheet = flat.sheet if flat.sheet and flat.sheet.unit in UNITS and not _scale_of(flat) else None
+        sheet = flat.front if flat.front and flat.front.unit in UNITS and not _scale_of(flat) else None
         sheet, view = _paper_for(new, sheet, _scale_of(flat))
         size = (view.scale if view else 1) / drawing.UNITS.get(new.unit, 1)
         self.add(new, 1 if view else 0, size, None)
@@ -254,7 +254,7 @@ class _Writer:
         layers = original.layers
         for number in dict.fromkeys(numbers.values()):
             view = next((view for old, view in original.views.items() if numbers[old] == number), None)
-            unit = view.unit or original.unit if view else original.sheet.unit
+            unit = view.unit or original.unit if view else original.front.unit
             scale = view.scale if view and number else 1
             objects = [replace(item, view=None) for item in original.objects if numbers.get(item.view) == number]
             if not objects and (number or self.found):
@@ -263,7 +263,7 @@ class _Writer:
                 original,
                 objects=objects,
                 views={},
-                sheet=None,
+                sheets=[],
                 unit=unit,
                 layers={key: replace(layer, scale=scale) for key, layer in layers.items()},
             )
@@ -273,7 +273,7 @@ class _Writer:
         views = {numbers[old]: view for old, view in original.views.items()}
         views = {number: replace(view, unit=view.unit or original.unit) for number, view in views.items()}
         views.pop(0, None)
-        return self.file(original.sheet, views)
+        return self.file(original.front, views)
 
     def edges(self, original, view, number):
         """The left, bottom, right and top of a view, in its own unit."""
@@ -281,7 +281,7 @@ class _Writer:
             port = self.source.viewports[number][1]
             (x, y), size = (port.x_origin, port.y_origin), (port.x_max / port.scale, port.y_max / port.scale)
         else:
-            (x, y), size = (view.origin, view.size) if view and number else ((0, 0), original.sheet.size)
+            (x, y), size = (view.origin, view.size) if view and number else ((0, 0), original.front.size)
         return -x, -y, size[0] - x, size[1] - y
 
     def add(self, new, view, millimetre, edges):
@@ -381,7 +381,7 @@ def _numbered(original):
 def _can_keep_views(original):
     """Whether the views are like X-CAD's, which are flat windows that have a size."""
     views = list(original.views.values())
-    if not views or not original.sheet or len(views) >= MOST_VIEWS or original.sheet.unit not in UNITS:
+    if not views or not original.front or len(views) >= MOST_VIEWS or original.front.unit not in UNITS:
         return False
     return (
         all(

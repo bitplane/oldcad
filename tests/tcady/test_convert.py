@@ -62,7 +62,7 @@ def test_an_empty_sheet_only_has_its_edge():
     (edge,) = drawing.objects
     assert edge.word == "edge"
     assert box(edge) == (0, 0, 549, 174)
-    assert drawing.sheet.size == (550, near(175 * 2.236))
+    assert drawing.front.size == (550, near(175 * 2.236))
     assert drawing.unit == ""
 
 

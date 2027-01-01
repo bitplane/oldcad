@@ -281,7 +281,7 @@ def test_a_background_goes_if_it_would_hide_what_is_on_it():
 def test_the_scale_of_all_the_layers_is_the_scale_of_the_sheet():
     line = Object(1, "line", layer=1, shapes=[Line([(0, 0), (240, 0)], Pen())])
     drawing = Drawing(
-        "Test", unit="in", sheet=Sheet("", (8, 10), "in"), layers={1: Layer("", None, scale=24)}, objects=[line]
+        "Test", unit="in", sheets=[Sheet("", (8, 10), "in")], layers={1: Layer("", None, scale=24)}, objects=[line]
     )
     seen = with_a_view(drawing)
     assert seen.views[1].scale == 24 and seen.objects[0].view == 1 and seen.layers[1].scale is None
@@ -438,7 +438,7 @@ def test_windows_on_the_same_objects():
     views = {1: View(open=False), 2: View(), 3: View(same_as=1, scale=2, corner=(50, 0))}
     items = [Object(1, "line", 1, 1, shapes=[Line([(0, 0), (10, 0)], PEN)])]
     drawing = Drawing(
-        "", items, "mm", sheet=Sheet("A4", (297, 210), "mm"), layers={1: Layer(1, Colour(rgb=RED))}, views=views
+        "", items, "mm", sheets=[Sheet("A4", (297, 210), "mm")], layers={1: Layer(1, Colour(rgb=RED))}, views=views
     )
     (item,) = simplify(drawing, SOME).objects
     assert item.shapes[0].points == [(50, 0), (55, 0)]
@@ -555,7 +555,7 @@ def test_curves_are_as_fine_as_the_sheet_that_they_are_on():
         "",
         [Object(1, "arc", 1, 1, shapes=[Arc((0, 0), 1e6, 0, math.pi, PEN)])],
         "mm",
-        sheet=Sheet("", (420, 297), "mm"),
+        sheets=[Sheet("", (420, 297), "mm")],
         layers={1: Layer(1, Colour(rgb=RED))},
         views={1: View(scale=1e4)},
     )
@@ -596,7 +596,7 @@ def test_a_symbol_is_not_a_group_as_well():
 def test_what_is_in_the_only_view_is_still_seen():
     lines = [Object(number, "line", 1, view=number, shapes=[Line([(0, 0), (1, 1)], PEN)]) for number in (1, 2)]
     group = Object(3, "group", 1, view=1, children=[Object(4, "circle", 1, shapes=[Arc((0, 0), 9, 0, 6.28, PEN)])])
-    drawing = Drawing("", [*lines, group], "m", sheet=Sheet("", (17, 11), "in"), views={1: View(scale=50)})
+    drawing = Drawing("", [*lines, group], "m", sheets=[Sheet("", (17, 11), "in")], views={1: View(scale=50)})
     plain = at_real_size(drawing)
     # Nothing shows the second, as there isn't a view with that number.
     assert [found.object.id for found in drawing.walk()] == [found.object.id for found in plain.walk()] == [1, 4]
@@ -604,11 +604,11 @@ def test_what_is_in_the_only_view_is_still_seen():
 
 
 def test_a_sheet_with_one_view_of_everything():
-    drawing = Drawing("", [], "m", layers={1: Layer(1, Colour(1))}, sheet=Sheet("", (17, 11), "in"))
+    drawing = Drawing("", [], "m", layers={1: Layer(1, Colour(1))}, sheets=[Sheet("", (17, 11), "in")])
     assert at_real_size(drawing) is drawing
     drawing.views = {1: View(scale=50)}
     plain = at_real_size(drawing)
-    assert (plain.sheet, plain.views, plain.layers[1].scale) == (None, {}, 50)
+    assert (plain.front, plain.views, plain.layers[1].scale) == (None, {}, 50)
     # A view that only shows some of it, or that isn't the only one, needs the sheet.
     for views in ({1: View(scale=50, size=(1, 1))}, {1: View(scale=50), 2: View(scale=20)}):
         drawing.views = views

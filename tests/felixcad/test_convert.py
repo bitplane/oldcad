@@ -179,7 +179,7 @@ def test_dimensions_hatches_and_groups():
 
 def test_layouts():
     drawing = sample("viewports-two")
-    assert drawing.sheet.size == (12, 9)
+    assert drawing.front.size == (12, 9)
     assert [view.open for view in drawing.views.values()] == [False, True, True, True]
     seen = [found.view for found in drawing.walk() if isinstance(found.shape, Arc)]
     assert seen == [3, 4]

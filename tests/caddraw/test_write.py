@@ -39,7 +39,7 @@ OURS = DATA / "cad-draw"
 DRAWINGS = sorted(OURS.rglob("*.mpg"))
 PEN = Pen(width=0.5, on_paper=True)
 RED, WHITE, BLACK = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (255, 255, 255), (0, 0, 0)))
-A4 = {"sheet": model.Sheet("", (210, 297), "mm"), "views": {1: model.View(origin=(0, 297))}}
+A4 = {"sheets": [model.Sheet("", (210, 297), "mm")], "views": {1: model.View(origin=(0, 297))}}
 near = pytest.approx
 
 
@@ -88,7 +88,7 @@ def test_an_unchanged_drawing_is_the_same_file(path):
 @pytest.mark.parametrize("path", DRAWINGS, ids=lambda path: path.stem)
 def test_a_new_file_looks_the_same(path):
     drawing = forgotten(path)
-    drawing.sheet, drawing.views = None, {}
+    drawing.sheets, drawing.views = [], {}
     for item in drawing.objects:
         item.view = None
     after = oldcad.read(caddraw.write(drawing)[0])
@@ -123,7 +123,7 @@ def test_a_new_file_has_the_same_records(name):
     drawing = forgotten(path)
     for item in drawing.objects:
         item.view = 1
-    drawing.sheet, drawing.views = A4["sheet"], A4["views"]
+    drawing.sheets, drawing.views = A4["sheets"], A4["views"]
     after, notes = written(drawing)
     before = Document.parse(path.read_bytes())
     assert not notes
@@ -153,7 +153,7 @@ def test_a_new_file_has_the_same_records(name):
 def test_a_dimension_is_like_the_program_has_it(name):
     path = OURS / f"{name}.mpg"
     drawing = forgotten(path)
-    drawing.sheet, drawing.views = A4["sheet"], A4["views"]
+    drawing.sheets, drawing.views = A4["sheets"], A4["views"]
     for item in drawing.objects:
         item.view = 1
     (one,), (other,) = written(drawing)[0].records, Document.parse(path.read_bytes()).records
@@ -379,7 +379,7 @@ def test_where_things_go():
     assert after.records[0].points == [near((-85, 118.5)), near((15, 78.5))]
     # At a scale, in inches.
     sheet, views = model.Sheet("", (11, 8.5), "in"), {1: model.View(scale=48, origin=(24, 48), corner=(0, 0))}
-    after, _ = written(made(Line([(0, 0), (48, 96)], PEN), unit="in", sheet=sheet, views=views))
+    after, _ = written(made(Line([(0, 0), (48, 96)], PEN), unit="in", sheets=[sheet], views=views))
     assert after.scale == near(1 / 48)
     corner = -5.5 * 25.4, -4.25 * 25.4
     assert after.records[0].points == [

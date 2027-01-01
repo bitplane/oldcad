@@ -80,7 +80,7 @@ def write(original):
         if note.text == "A copy of a symbol became loose shapes":
             note.text = "A copy of a symbol has shapes of its own"
     # What's in views on a sheet gets the size that it is there, unless there's only one that shows everything.
-    on_sheet = bool(original.sheet and original.views) and real is plain
+    on_sheet = bool(original.front and original.views) and real is plain
     return _Writer(original, new, source, same, on_sheet).run(), new.notes
 
 
@@ -402,14 +402,14 @@ class _Writer:
         """The scale and the left, bottom, width and height of the sheet in real millimetres, or None if it's the same."""
         original, old = self.original, self.document
         scales = [layer.scale for layer in original.layers.values() if layer.scale]
-        if original.sheet and not self.on_sheet:
+        if original.front and not self.on_sheet:
             view = next(iter(original.views.values()), None)
             smaller = view.scale if view else scales[0] if scales else 1
             size = tuple(length * smaller for length in original.millimetres)
             unit = UNITS.get(view.unit or original.unit, 1) if view else 1
             corner = tuple(-place * unit for place in view.origin) if view else (0, 0)
             if view and any(view.corner):
-                paper = UNITS[original.sheet.unit]
+                paper = UNITS[original.front.unit]
                 corner = tuple(a - b * paper * smaller for a, b in zip(corner, view.corner, strict=True))
             if (
                 old.records
@@ -418,7 +418,7 @@ class _Writer:
             ):
                 return None
             return 1 / smaller, *corner, *size
-        if original.sheet:
+        if original.front:
             return 1, 0, 0, *original.millimetres
         return self.fitted(scales[0] if scales else None)
 

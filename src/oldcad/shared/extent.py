@@ -136,7 +136,7 @@ def corners(original):
 def millimetre(original):
     """How long a millimetre on paper is in the drawing, which is a guess if it doesn't say what scale it's at."""
     unit = 1 / drawing.UNITS.get(original.unit, 1)
-    if original.sheet and original.views:
+    if original.front and original.views:
         return unit  # as what's written is the sheet
     scales = [thing.scale for thing in (*original.layers.values(), *original.views.values()) if thing.scale]
     scales += [item.scale for item in original.everything() if item.scale]

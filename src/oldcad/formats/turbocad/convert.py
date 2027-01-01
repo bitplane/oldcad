@@ -222,7 +222,7 @@ class _Converter:
             return
         settings = self.document.settings
         size = tuple(self.first(settings.get(name)) / 10 for name in (b"$PAPERW", b"$PAPERH"))
-        new.sheet = drawing.Sheet("paper", size if all(size) else (279.4, 215.9), "mm")
+        new.sheets = [drawing.Sheet("paper", size if all(size) else (279.4, 215.9), "mm")]
         turn = Place() if self.depth else None
         new.views[MAIN] = drawing.View("drawing", unit=self.unit, scale=scale, ratio=scale, turn=turn)
         frames = {id(item) for item, _ in self.windows}

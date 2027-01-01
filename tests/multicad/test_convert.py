@@ -133,8 +133,8 @@ def test_units_and_sheets():
     base, millimetres, centimetres = (read(f"fine/{name}") for name in ("LBASE", "LMM", "LCM"))
     assert [drawing.unit for drawing in (base, millimetres, centimetres)] == ["in", "mm", "cm"]
     assert millimetres.objects[0].shapes[0].points == [near((25.4, 25.4)), near((101.6, 50.8))]
-    assert base.sheet.size == (210, 297)
-    assert read("fine/LA3LAND").sheet.size == (420, 297)
+    assert base.front.size == (210, 297)
+    assert read("fine/LA3LAND").front.size == (420, 297)
     (view,) = read("fine/LSCALE2").views.values()
     assert view.scale == 0.5  # as what's on the sheet is twice as big
 
@@ -159,7 +159,7 @@ def test_names_beside_the_program(tmp_path):
 def test_a_block():
     block = oldcad.read(FINE / "MIXED.BLK")
     drawing = read("fine/MIXED")
-    assert block.sheet is None
+    assert block.front is None
     assert [item.word for item in block.objects] == [item.word for item in drawing.objects]
 
 

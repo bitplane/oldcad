@@ -209,7 +209,7 @@ class _Maker:
         made.views[LAYOUT] = layout = drawing.View("layout", open=on_layout)
         if not on_layout:
             return
-        made.sheet = sheet = self.sheet(made)
+        made.sheets = [sheet := self.sheet(made)]
         left, bottom = self.corner
         layout.unit, layout.origin = sheet.unit, (-left, -bottom)
         for window in windows:

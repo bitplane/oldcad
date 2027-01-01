@@ -25,8 +25,8 @@ near = pytest.approx
 def made(*shapes, unit="in", scale=1, sheet=(8, 10), **more):
     objects = [model.Object(number, "", 1, shapes=[shape]) for number, shape in enumerate(shapes, 1)]
     layers = {1: model.Layer(1, BLACK, scale=scale)}
-    sheet = sheet and model.Sheet("", sheet, "in")
-    return model.Drawing("test", objects, unit, sheet=sheet, layers=layers, **more)
+    sheets = [model.Sheet("", sheet, "in")] if sheet else []
+    return model.Drawing("test", objects, unit, sheets=sheets, layers=layers, **more)
 
 
 def written(drawing):

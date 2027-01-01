@@ -32,7 +32,7 @@ def convert(document):
 def _(document: Picture):
     width, height = document.width, document.height
     new = _drawing(document)
-    new.sheet = drawing.Sheet("", (width, high(height)), "mm")
+    new.sheets = [drawing.Sheet("", (width, high(height)), "mm")]
     pixels = {
         (x, y): colour for y, row in enumerate(document.rows) for x, colour in enumerate(row[:width]) if colour != WHITE
     }

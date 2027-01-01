@@ -107,12 +107,12 @@ def _polygon(original, source):
 
 class _Writer:
     def __init__(self, original, before, source, version):
-        known = original.unit in drawing.UNITS or original.sheet and original.views
+        known = original.unit in drawing.UNITS or original.front and original.views
         self.original, self.source, self.version = original, source, version
         self.metric = original.unit in ("mm", "cm", "m", "km")
         self.real = known and not source
         self.same = {}
-        if before and (before.sheet, before.views, before.layers) == (original.sheet, original.views, original.layers):
+        if before and (before.front, before.views, before.layers) == (original.front, original.views, original.layers):
             were = {item.id: item for item in before.objects}
             self.same = {item.id for item in original.objects if were.get(item.id) == item}
         limits = replace(LIMITS, unit="in") if self.real else LIMITS

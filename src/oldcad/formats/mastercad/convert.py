@@ -67,7 +67,7 @@ def _mesh(faces, pen, fill):
 
 def _printed(document, new):
     """What's on the page, which is turned half round in the file."""
-    new.sheet = drawing.Sheet("page", PAGE, "mm")
+    new.sheets = [drawing.Sheet("page", PAGE, "mm")]
     new.layers[LAYER].scale = document.zoom
     pen = Pen(colour=tables.BLACK)
     for number, line in enumerate(document.lines, 1):

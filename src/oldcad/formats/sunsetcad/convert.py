@@ -68,7 +68,7 @@ class _Converter:
                     "scale-changed: The drawing's scale can't be right, so it's at the size that it is on paper"
                 )
             if paper := paper_of(page):
-                self.new.sheet = drawing.Sheet(*paper, self.new.unit)
+                self.new.sheets = [drawing.Sheet(*paper, self.new.unit)]
             self.new.views[VIEW] = drawing.View(scale=self.scale, corner=self.origin)
         self.objects()
         self.layers()

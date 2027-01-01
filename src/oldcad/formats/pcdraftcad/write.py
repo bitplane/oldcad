@@ -85,7 +85,7 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    if before and source.header and before.unit == original.unit and not original.sheet and not original.views:
+    if before and source.header and before.unit == original.unit and not original.front and not original.views:
         same = _unchanged(before, original)
         try:
             return _written(original, same, before)

@@ -65,7 +65,7 @@ class Maker:
             "MacDraft",
             [],
             self.unit,
-            sheet=Sheet("", (width / tables.PAGE_UNITS, height / tables.PAGE_UNITS), "in"),
+            sheets=[Sheet("", (width / tables.PAGE_UNITS, height / tables.PAGE_UNITS), "in")],
             layers={1: Layer(1, tables.BLACK, scale=scale.ratio)},
             palette=tables.COLOURS,
             problem=document.problem,

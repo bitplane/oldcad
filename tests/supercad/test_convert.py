@@ -117,7 +117,7 @@ def test_texts():
 @pytest.mark.parametrize("name, size", [("eckea4", (2560, 3624)), ("eckeq", (3616, 2560)), ("eckea3", (3616, 5120))])
 def test_the_line_ends_in_the_corner_of_the_sheet(name, size):
     drawing = oldcad.read(MINE / f"fine/{name}.zng")
-    assert drawing.sheet.size == near([length * UNIT for length in size])
+    assert drawing.front.size == near([length * UNIT for length in size])
     assert drawing.objects[0].shapes[0].points[1] == near((size[0] * UNIT, 0))
 
 
@@ -148,7 +148,7 @@ def test_a_flood_fill_goes_to_the_lines_around_it():
 def test_a_flood_fill_gets_out_through_a_gap():
     drawing = oldcad.read(MINE / "fuellauf.zng")
     (area,) = drawing.objects[-1].shapes
-    assert sum(map(area_of, area.boundaries)) > 0.95 * math.prod(drawing.sheet.size)
+    assert sum(map(area_of, area.boundaries)) > 0.95 * math.prod(drawing.front.size)
     assert any("flood fill" in note.text for note in drawing.notes)
     # A dashed line doesn't hold it, and a gap has to have a whole dot in it.
     fills = [item.shapes[0] for item in oldcad.read(MINE / "strich.zng").objects if item.word == "flood fill"]

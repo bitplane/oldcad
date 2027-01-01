@@ -80,7 +80,7 @@ def test_shapes():
     drawing = made(
         Arc((2, 2), 1, 0, math.pi / 2, Pen()),
         Area([[(1, 1), (3, 1), (3, 2), (1, 2)]], Fill(BLACK)),
-        sheet=model.Sheet("", (203.2, 254), "mm"),
+        sheets=[model.Sheet("", (203.2, 254), "mm")],
     )
     document, notes = written(drawing)
     assert not notes
@@ -116,7 +116,7 @@ def test_texts():
     drawing = made(
         Text((1, 5), "Title", "Dutch", 24 / 72 * tables.CAPITALS, 0.2, underlined=True, pen=Pen()),
         Text((1, 4), "zażółć", "Helvetica", 0.05, 0.03, pen=Pen()),
-        sheet=model.Sheet("", (203.2, 254), "mm"),
+        sheets=[model.Sheet("", (203.2, 254), "mm")],
     )
     document, notes = written(drawing)
     assert any("letters" in note for note in notes)
@@ -127,7 +127,7 @@ def test_texts():
 def test_pages():
     line = Line([(0, 0), (250, 150)], Pen())
     for size, number in (((210, 297), 7), ((279.4, 215.9), 3), ((420, 284), 11)):
-        document, _ = written(made(line, unit="mm", sheet=model.Sheet("", size, "mm")))
+        document, _ = written(made(line, unit="mm", sheets=[model.Sheet("", size, "mm")]))
         assert next(r.values[4] for r in document.records if r.extra == 158) == number
     document, notes = written(made(line, unit="m"))
     assert any("on the page" in note for note in notes)

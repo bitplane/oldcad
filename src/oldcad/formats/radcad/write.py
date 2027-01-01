@@ -109,7 +109,7 @@ def _with_others(original):
 def _facing(original):
     """How to turn a drawing that has some depth, or None if it's flat or isn't all turned the same way."""
     seen = list(original.walk())
-    if original.sheet and original.views or not any(map(has_depth, seen)):
+    if original.front and original.views or not any(map(has_depth, seen)):
         return None
     turns = []
     for found in seen:

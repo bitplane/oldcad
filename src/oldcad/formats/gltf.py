@@ -17,6 +17,7 @@ from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
+from oldcad.shared.sheets import for_one
 from oldcad.shared.simplify import DOT, PAGE
 
 VERSIONS = {"glb": "one binary file", "gltf": "text, with the numbers in it as base64"}
@@ -42,8 +43,11 @@ NEAREST, EDGE, REPEAT = 9728, 33071, 10497  # how pictures are shown: with sharp
 
 def write(original, version="glb"):
     """The bytes of a file, and notes on what it doesn't have."""
+    if original.front and original.has_model and any(map(has_depth, original.on(None).walk())):
+        original = original.on(None)  # as it's for looking at the model, and not at pictures of it on paper
+    original, notes = for_one(original, "glTF")
     writer = _Writer(original)
-    return writer.run(version), writer.new.notes
+    return writer.run(version), [*notes, *writer.new.notes]
 
 
 @dataclass(frozen=True)
@@ -141,7 +145,7 @@ class _Writer:
             self.without_windows()
         self.box = self.around()
         self.size = max((b - a for a, b in zip(self.box[:3], self.box[3:], strict=True)), default=0)
-        known = scales or original.sheet and self.flat
+        known = scales or original.front and self.flat
         self.millimetre = self.scale if known else self.size / PAGE or 1  # how long one on paper is
         self.views = {found.view for found in self.seen if found.view in original.views}
         # Solids without a fill can be seen through, but if they all are it's only how the program draws.
@@ -174,7 +178,7 @@ class _Writer:
         if self.standing:
             size *= self.scale / (self.scale_of(found) or 1)
             if view:
-                sheet = UNITS[self.old.sheet.unit] * self.scale if self.old.sheet else self.scale
+                sheet = UNITS[self.old.front.unit] * self.scale if self.old.front else self.scale
                 where = *(o * size + c * sheet for o, c in zip(view.origin, view.corner, strict=True)), 0
         place = kinds.Place(where, (size, 0, 0), (0, size, 0), (0, 0, size))
         return view.turn.inside(place) if self.standing and view and view.turn else place
@@ -209,7 +213,7 @@ class _Writer:
     # What there is
 
     def run(self, version):
-        root = _Node(self.old.sheet and self.old.sheet.name or f"{self.old.program} drawing")
+        root = _Node(self.old.front and self.old.front.name or f"{self.old.program} drawing")
         self.levels = _Levels((*self.box[:2], *self.box[3:5]))
         self.shared = {}
         try:
@@ -317,7 +321,7 @@ class _Writer:
 
     def paper(self):
         """The sheet, which is behind everything."""
-        if self.old.sheet:
+        if self.old.front:
             left, low, (right, high) = 0, 0, (length * self.scale for length in self.old.millimetres)
         elif not self.levels.box:
             return None

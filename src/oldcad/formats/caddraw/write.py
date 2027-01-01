@@ -93,7 +93,7 @@ def write(original):
         return source.to_bytes(), []
     if source and source.library:
         return _library(original, before)
-    placed = ("unit", "sheet", "views")
+    placed = ("unit", "sheets", "views")
     if before and any(getattr(before, name) != getattr(original, name) for name in placed):
         before = None
     were = {item.id: item for item in before.objects} if before else {}
@@ -167,7 +167,7 @@ class _Paper:
     def of(cls, original):
         """The place that the drawing says that it has on its sheet, if it has one."""
         place, real = cls(), at_real_size(original)
-        if original.sheet:
+        if original.front:
             size = original.millimetres
             place.origin = tuple(-length / 2 for length in size)
             if real is original:
@@ -175,7 +175,7 @@ class _Paper:
                 place.on_sheet, place.scale = bool(original.views), 1 if original.views else 1 / scale
                 return place
             view = next(iter(original.views.values()))
-            unit, sheet = drawing.UNITS.get(original.unit, 1), drawing.UNITS[original.sheet.unit]
+            unit, sheet = drawing.UNITS.get(original.unit, 1), drawing.UNITS[original.front.unit]
             place.scale = 1 / view.scale
             place.origin = tuple(
                 start * unit * place.scale + corner * sheet - length / 2

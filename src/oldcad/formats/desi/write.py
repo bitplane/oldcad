@@ -87,7 +87,7 @@ def write(original):
 
 def _only_first_differs(before, original):
     """Whether the paper and all other drawings in the file are as they were."""
-    if (before.unit, before.sheet, before.views) != (original.unit, original.sheet, original.views):
+    if (before.unit, before.front, before.views) != (original.unit, original.front, original.views):
         return False
     names = [sheet.header.name for sheet in before.source.sheets]
     if not before.views or len(set(names)) < len(names):
@@ -147,13 +147,13 @@ def _new(original):
 def _paper(original, plain, new):
     """The size of the sheet, the scale on it and where 0,0 is, in millimetres."""
     unit = drawing.UNITS[new.unit]
-    if original.sheet:
-        size = tuple(length * drawing.UNITS[original.sheet.unit] for length in original.sheet.size)
-        if plain.sheet:
+    if original.front:
+        size = tuple(length * drawing.UNITS[original.front.unit] for length in original.front.size)
+        if plain.front:
             return size, 1, (0, 0)  # as everything is where it was on the sheet
         (view,) = original.views.values()
         zoom = unit / view.scale
-        corner = (value * drawing.UNITS[original.sheet.unit] for value in view.corner)
+        corner = (value * drawing.UNITS[original.front.unit] for value in view.corner)
         return size, 1 / view.scale, tuple(a * zoom + b for a, b in zip(view.origin, corner, strict=True))
     left, bottom, right, top = around(new)
     wide, high = right - left, top - bottom

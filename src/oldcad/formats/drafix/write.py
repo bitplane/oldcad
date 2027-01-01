@@ -386,7 +386,7 @@ class _Writer:
         header = bytearray(self.source.header if self.source else _header())
         if not self.source or self.before.unit != original.unit:
             struct.pack_into(">H", header, raw.MEASURE, tables.UNITS.index(new.unit))
-        kept = self.source and self.before.sheet == original.sheet and self.before.views == original.views
+        kept = self.source and self.before.front == original.front and self.before.views == original.views
         if kept:
             return bytes(header)
         unit = self.angle
@@ -408,9 +408,9 @@ class _Writer:
         """The size of the sheet in inches, how many times smaller things are on it, and where its corner is."""
         original, unit = self.original, self.angle
         real = at_real_size(original)
-        if original.sheet:
-            inch = drawing.UNITS[original.sheet.unit] / drawing.UNITS["in"]
-            size, scale, corner = tuple(length * inch for length in original.sheet.size), 1, (0, 0)
+        if original.front:
+            inch = drawing.UNITS[original.front.unit] / drawing.UNITS["in"]
+            size, scale, corner = tuple(length * inch for length in original.front.size), 1, (0, 0)
             if real is not original:
                 (view,) = original.views.values()
                 scale = view.scale

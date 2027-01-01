@@ -86,7 +86,7 @@ def write(original):
     before = convert(source) if source else None
     if before and before == original:
         return source.to_bytes(), []
-    same_paper = before and (original.unit, original.sheet, original.views) == (before.unit, before.sheet, before.views)
+    same_paper = before and (original.unit, original.front, original.views) == (before.unit, before.front, before.views)
     kept = _kept(before, original) if same_paper else {}
     plain = at_real_size(original)
     page, notes = (source.page, []) if same_paper and is_sound(source.page) else _page(original, plain)
@@ -136,9 +136,9 @@ def _page(original, plain):
     unit = "in" if original.unit in ("in", "ft", "yd", "mi") else "mm"
     number, size = (raw.INCHES, drawing.UNITS["in"]) if unit == "in" else (raw.MILLIMETRES, 1)
     page = Page(unit=number)
-    if original.sheet and original.views:
-        sheet = drawing.UNITS[original.sheet.unit]
-        wide, high = (length * sheet for length in original.sheet.size)
+    if original.front and original.views:
+        sheet = drawing.UNITS[original.front.unit]
+        wide, high = (length * sheet for length in original.front.size)
         if plain is not original:
             (view,) = original.views.values()
             zoom = drawing.UNITS.get(original.unit, 1) / view.scale

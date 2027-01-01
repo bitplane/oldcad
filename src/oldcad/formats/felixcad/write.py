@@ -502,7 +502,7 @@ class _Changer(_Writer):
 
     def run(self):
         original, before, source = self.original, self.before, self.source
-        for name, what in (("unit", "unit"), ("views", "views"), ("sheet", "sheet"), ("paper", "colour of the paper")):
+        for name, what in (("unit", "unit"), ("views", "views"), ("sheets", "sheet"), ("paper", "colour of the paper")):
             if getattr(original, name) != getattr(before, name):
                 raise FormatError(f"The {what} of a FelixCAD file can't be changed yet")
         were = {item.id: item for item in (*before.objects, *before.symbols)}
@@ -519,7 +519,7 @@ class _Changer(_Writer):
             flat = [item if item.id in same else replace(item, view=None) for item in items]
             limits = self.limits()
             plain = dimensions.with_symbols(replace(original, objects=flat), LETTERS, same)
-            new = simplify(replace(plain, views={}, sheet=None), limits, same=same)
+            new = simplify(replace(plain, views={}, sheets=[]), limits, same=same)
             if not paper:
                 layers = self.change_layers(new)
                 self.name_symbols([one for one in new.symbols if one.id not in same], self.used(), new)

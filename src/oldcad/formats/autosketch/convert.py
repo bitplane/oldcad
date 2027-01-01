@@ -126,7 +126,7 @@ class _Converter:
         scale = float(f"{(page[3] - page[0]) / size[0]:.9g}")
         if not 1 / LARGEST < scale < LARGEST:
             return
-        self.new.sheet = drawing.Sheet("", size, "in")
+        self.new.sheets = [drawing.Sheet("", size, "in")]
         origin = -page[0] * self.size, -page[1] * self.size
         self.new.views[SHEET] = drawing.View(scale=scale, ratio=scale, origin=origin)
 

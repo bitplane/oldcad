@@ -244,7 +244,7 @@ def test_a_sheet_that_fits():
 
 
 def test_a_new_file_starts_like_one_of_its_own():
-    after, _ = written(model.Drawing("test", [], "mm", sheet=model.Sheet("", (297, 210), "mm")))
+    after, _ = written(model.Drawing("test", [], "mm", sheets=[model.Sheet("", (297, 210), "mm")]))
     before = Document.parse((OURS / "fine" / "EMPTY.TCD").read_bytes())
     assert after.numbers[:110] == near(before.numbers[:110])
     assert (after.widths[:8], after.colours[:9]) == (before.widths[:8], before.colours[:9])

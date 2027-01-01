@@ -58,7 +58,7 @@ def screen(path):
 def drawn(drawing):
     """The part of a drawing that the program shows first, with a dot for each unit."""
     origin = drawing.source.header.origin
-    drawing.sheet, drawing.views = None, {1: model.View()}
+    drawing.sheets, drawing.views = [], {1: model.View()}
     left, bottom = (corner - place for corner, place in zip(CORNER, origin, strict=True))
     frame = raster.Frame((left, bottom, left + SIZE[0], bottom + SIZE[1]))
     picture = ImageOps.invert(raster.render(drawing, SIZE, (1, 1), 1, frame).convert("L"))
@@ -101,7 +101,7 @@ def test_wide_lines_get_wider():
     """Printed at twice the size, a line that's 5 dots wide is 10."""
     line = Record(raw.LINE, (1100, 1100, 1200, 1100), bytes((5, 1, 1, 0, 0, 1)))
     drawing = convert(Document(Header(), [line]))
-    drawing.sheet, drawing.views = None, {1: model.View()}
+    drawing.sheets, drawing.views = [], {1: model.View()}
     frame = raster.Frame((0, -25, 100, 25))
     picture = raster.render(drawing, (200, 100), (2, 2), 1, frame).convert("1")
     assert sum(picture.getpixel((100, y)) == 0 for y in range(100)) in (10, 11)

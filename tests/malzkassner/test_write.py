@@ -42,7 +42,7 @@ near = pytest.approx
 
 def made(*shapes, **more):
     objects = [model.Object(number, "", 1, shapes=[shape]) for number, shape in enumerate(shapes, 1)]
-    more.setdefault("sheet", model.Sheet("", (210, 297), "mm"))
+    more.setdefault("sheets", [model.Sheet("", (210, 297), "mm")])
     return model.Drawing("test", objects, more.pop("unit", "mm"), (255, 255, 255), **more)
 
 
@@ -335,14 +335,14 @@ def test_a_unit_and_a_scale():
 
 
 def test_a_sheet_that_fits():
-    after, _ = written(made(Line([(1000, 1000), (3000, 1000)], PEN), sheet=None))
+    after, _ = written(made(Line([(1000, 1000), (3000, 1000)], PEN), sheets=[]))
     assert after.rows("PAGE")[0] == ["1", "2", "297", "210"]
     points = Parts(after.records(raw.OBJECTS)[0].rows).points
     assert points == [near((-100, 0), abs=1e-6), near((100, 0), abs=1e-6)]
 
 
 def test_a_sheet_that_fits_in_metres():
-    after, _ = written(made(Line([(1, 1), (21, 1)], PEN), sheet=None, unit="m"))
+    after, _ = written(made(Line([(1, 1), (21, 1)], PEN), sheets=[], unit="m"))
     assert after.rows("PAGE")[0] == ["1", "2", "297", "210"]
     points = Parts(after.records(raw.OBJECTS)[0].rows).points
     assert points == [near((-100, 0), abs=1e-6), near((100, 0), abs=1e-6)]

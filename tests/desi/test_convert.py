@@ -37,7 +37,7 @@ def spots(*points):
 def test_every_file(path):
     found = oldcad.read(path)
     assert oldcad.identify(path) == [oldcad.FORMATS["desi"]]
-    assert found.objects and found.sheet and not found.problem
+    assert found.objects and found.front and not found.problem
     assert found.source.to_bytes() == path.read_bytes()
     for note in found.notes:
         assert "special line" in note.text
@@ -66,7 +66,7 @@ def test_shapes():
 def test_units():
     """These were typed in centimetres."""
     found = oldcad.read(DATA / "UNITS.DIN")
-    assert found.unit == "cm" and found.sheet == drawing.Sheet("A3", (297, 420), "mm")
+    assert found.unit == "cm" and found.front == drawing.Sheet("A3", (297, 420), "mm")
     assert found.views[1].scale == 2 and found.views[1].origin == near((10, 5))
     lines = [item.shapes[0].points for item in found.objects]
     assert lines == [spots((0, 0), (20, 10)), spots((-4, 0), (0, 0)), spots((0, 0), (0, 10))]

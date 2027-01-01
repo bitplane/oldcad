@@ -100,7 +100,7 @@ class _Converter:
         header = self.document.header
         self.new = drawing.Drawing(PROGRAM, [], "mm", PAPER.rgb, palette=PALETTE, source=self.document)
         self.new.problem = self.document.problem
-        self.new.sheet = drawing.Sheet(f"A{header.sheet}", self.sheet, "mm")
+        self.new.sheets = [drawing.Sheet(f"A{header.sheet}", self.sheet, "mm")]
         self.new.views[SHEET] = drawing.View(scale=self.scale, ratio=self.scale)
         self.new.objects = self.objects(0, len(self.document.records), 0)
         return self.new

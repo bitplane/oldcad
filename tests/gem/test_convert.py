@@ -43,7 +43,7 @@ def inches(*units):
 
 def test_a_rectangle():
     drawing = oldcad.read(FINE / "RBASE.GEM")
-    assert (drawing.program, drawing.unit, drawing.sheet.size) == ("Easy-Draw", "in", (203.2, 254))
+    assert (drawing.program, drawing.unit, drawing.front.size) == ("Easy-Draw", "in", (203.2, 254))
     (item,) = drawing.objects
     (area,) = item.shapes
     assert isinstance(area, Area) and area.fill.colour.rgb == atari.WHITE and area.pen.colour.rgb == atari.BLACK
@@ -169,7 +169,7 @@ def test_a_placed_picture():
 )
 def test_pages(name, size):
     drawing = oldcad.read(FINE / f"{name}.GEM")
-    assert drawing.sheet.size == near(size)
+    assert drawing.front.size == near(size)
     corners = drawing.objects[0].shapes[0].boundaries[0]
     # The same box, so the same number of units, on every page: 910 to an inch, or 36 to a millimetre.
     wide = max(x for x, _ in corners) - min(x for x, _ in corners)
@@ -190,7 +190,7 @@ def test_an_upside_down_page():
     assert "upside down" in drawing.notes[0].text
     points = [point for item in drawing.objects for shape in item.shapes for point in getattr(shape, "points", [])]
     # The title is under the bell, and there's more room above it.
-    assert min(y for _, y in points) < drawing.sheet.size[1] / 4
+    assert min(y for _, y in points) < drawing.front.size[1] / 4
 
 
 def test_what_is_a_metafile():

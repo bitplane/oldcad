@@ -212,7 +212,7 @@ def _document(original, before, source, settings=None):
     own = source.settings if source else settings
     if settings or source and unit == before.unit and scales <= {layer.scale for layer in before.layers.values()}:
         scale = own.scale
-    elif original.sheet and original.views and real is original:
+    elif original.front and original.views and real is original:
         scale = INCH / UNITS[unit]  # as what's written is the sheet
     else:
         paper = millimetre(original) * UNITS.get(original.unit, 1)

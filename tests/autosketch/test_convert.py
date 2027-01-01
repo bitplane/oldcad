@@ -92,7 +92,7 @@ def test_units_and_scale():
     assert corners("meters") == [near((0.0254, 0.0254)), near((0.127, 0.0254))]
     (view,) = read("scale2").views.values()
     assert view.scale == near(2)
-    assert read("base").sheet.size == near((8.5, 11), abs=0.02)
+    assert read("base").front.size == near((8.5, 11), abs=0.02)
 
 
 def test_texts():

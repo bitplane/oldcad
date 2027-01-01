@@ -10,7 +10,7 @@ pip install oldcad
 import oldcad
 
 drawing = oldcad.read("plan.xdr")
-print(drawing.sheet.size, drawing.sheet.unit)
+print(drawing.program, drawing.unit)
 for item in drawing.objects:
     print(item.kind, drawing.layers[item.layer].name, item.shapes)
 ```
@@ -97,6 +97,46 @@ drawing.add(Arc((20, 20), 5), Text((20, 30), "Tap", height=3), inside=shed)
 bolt = drawing.symbol("Bolt", Arc((0, 0), 1))
 drawing.copy(bolt, (10, 10), scale=2)
 ```
+
+### Sheets
+
+A drawing can have sheets of paper, with windows on it that are at a scale. Draw things at their real size, and then
+put them on paper:
+
+```python
+plan = drawing.add_sheet("Plan", (420, 297), "mm")
+drawing.add_view(plan, scale=50, corner=(20, 40))  # everything in the drawing, 20 mm from the left and 40 from below
+drawing.add(Text((20, 15), "Plan, 1:50", height=5), sheet=plan)  # on the paper itself, in the sheet's unit
+
+detail = drawing.add_sheet("Corner", (210, 297), "mm")
+drawing.add_view(detail, scale=10, corner=(20, 40), origin=(-60, 0), size=(100, 50))  # only a part of it
+```
+
+`drawing.sheets` has them all, and each has a `name`, a `size` and a `unit`. `drawing.front` is the one that shows,
+which was open when the file was saved. It's the first if nothing says otherwise, and None if it's the drawing itself.
+It can be set to another, or to its name:
+
+```python
+drawing.front = "Corner"
+```
+
+`walk`, `find`, `extent` and pictures only have what's on the sheet in front. `drawing.on(sheet)` gives the same drawing
+with another one there, so this finds the texts on all of them:
+
+```python
+for sheet in drawing.sheets:
+    for text in drawing.on(sheet).find(Text):
+        print(sheet.name, text.text)
+```
+
+`drawing.on(None)` is the drawing itself, without paper. `drawing.everything()` has all the objects, wherever they are.
+The windows are in `drawing.views`. Each `view.sheet` is the place of its sheet in the list, and `of_drawing` says that
+it's a window on the drawing itself and not only on the objects in that view.
+
+If a drawing has one sheet and no such window, the objects that aren't in any view are on that sheet.
+
+Some formats keep all the sheets, and `oldcad.FORMATS["dxf"].sheets` says if one does. The others get the sheet that's
+in front, or the drawing itself if that is, with the note `sheet-lost`.
 
 ### Pictures in a drawing
 
@@ -220,10 +260,12 @@ something plain in their place.
 
 ### What to show
 
-A picture shows the sheet if there is one, or else everything. `show` picks something else, for pictures and SVGs:
+A picture shows the sheet in front if there is one, or else everything. `show` picks something else, for pictures and SVGs:
 
 ```python
 oldcad.write(drawing, "plan.png", show="sheet")
+oldcad.write(drawing, "plan.png", show="Corner")  # a sheet by its name, or "2" for the second
+oldcad.write(drawing, "plan.png", show="model")  # the drawing itself, without its sheets
 oldcad.write(drawing, "plan.png", show="all")  # not only what's on the sheet
 oldcad.write(drawing, "plan.png", show="last")  # what was on the screen when it was saved
 oldcad.write(drawing, "plan.svg", show="Kitchen")  # a view, by its name
@@ -232,6 +274,14 @@ oldcad.write(drawing, "plan.svg", show=(0, 0, 100, 50))  # a part: its left, bot
 
 The numbers of a part are in the drawing's own unit, or on the sheet if that has several views. `image.load()`
 takes `show` too.
+
+With Pillow, each sheet of a drawing with several is a frame. The one in front is the first, and the others are in their
+usual order. So this makes a PDF with a page for each:
+
+```python
+with Image.open("plan.dxf") as image:
+    image.save("plan.pdf", save_all=True)
+```
 
 `drawing.saved_views` has the views that were saved with a name, and `drawing.last_view` is what was on the
 screen, or None if the file doesn't say. Each is a `SavedView` with a `box`, and a `turn` if it looks at a model from

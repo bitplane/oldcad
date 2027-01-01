@@ -116,7 +116,7 @@ def test_what_the_program_saved(name):
     ours, theirs = ((MINE / "written" / f"{name}{end}.dbd").read_bytes() for end in ("", "-saved"))
     assert (ours[:40], ours[44:]) == (theirs[:40], theirs[44:])
     drawing = oldcad.read(ours)
-    assert drawing.sheet and not drawing.notes and minidraft.write(drawing) == (ours, [])
+    assert drawing.front and not drawing.notes and minidraft.write(drawing) == (ours, [])
 
 
 def test_lines_and_curves():
@@ -148,7 +148,7 @@ def test_fits_on_the_sheet():
     for wide, high in ((3000, 2000), (2, 3), (0.001, 0.002), (1e6, 1)):
         data, _ = minidraft.write(made(Line([(0, 0), (wide, high)], INK)))
         drawing = oldcad.read(data)
-        assert (drawing.sheet.size[0] > drawing.sheet.size[1]) == (wide > high)
+        assert (drawing.front.size[0] > drawing.front.size[1]) == (wide > high)
         ((start, end),) = [shape.points for item in drawing.objects for shape in item.shapes]
         assert start == (0, 0)
         assert max(end[0] / 1977, end[1] / 1438) > 0.35 or wide < high
@@ -264,5 +264,5 @@ def test_other_programs_drawings(name):
     data, _ = minidraft.write(oldcad.read(DATA / name))
     assert oldcad.identify(data) == [oldcad.FORMATS["minidraft"]]
     again = minidraft.read(data)
-    assert again.sheet and minidraft.write(again) == (data, [])
+    assert again.front and minidraft.write(again) == (data, [])
     assert raster.draw(again, (300, 200))[0].convert("L").getextrema() == (0, 255)

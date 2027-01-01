@@ -130,7 +130,7 @@ def test_nothing_to_see(name):
 
 def dots(drawing, width):
     """A drawing in black and white, from an inch of its corner."""
-    drawing.sheet.size = (25.4, 25.4)
+    drawing.front.size = (25.4, 25.4)
     return raster.draw(drawing, (width, width))[0].convert("1")
 
 

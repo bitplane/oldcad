@@ -87,8 +87,9 @@ def write(drawing, target, format=None, version=None, *, strict=False, size=None
     a width and a height, or one number for both.
 
     `show` is what to have in a picture or an SVG: "sheet", "all", "last" for what was on the screen when the drawing
-    was saved, the name of one of its views, a `SavedView`, or the left, bottom, right and top of a part of it. Those
-    are in the drawing's own units, or on the sheet if it has several views there.
+    was saved, "model" for the drawing itself without its sheets, a `Sheet` or a `SavedView`, the name of a sheet or a
+    view, the number of a sheet such as "2", or the left, bottom, right and top of a part of it. Those are in the
+    drawing's own units, or on the sheet if it has several views there.
     """
     path = _path_of(target)
     parts, notes = _written(drawing, path, format, version, strict, size, show)

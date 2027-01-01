@@ -155,7 +155,7 @@ def test_hidden_layers():
     drawing = sample("shedplan")
     hidden = {number for number, layer in drawing.layers.items() if not layer.visible}
     assert hidden == {2, 3, 4, 6, 8}
-    assert drawing.sheet.size == (297, 210)
+    assert drawing.front.size == (297, 210)
 
 
 def test_marks():
@@ -175,7 +175,7 @@ def test_a_figure():
     ]
     # Its base point was the corner of a box of 50 by 30 on paper at 1:100.
     assert {(round(x), round(y)) for x, y in points} == {(0, 0), (5000, 0), (5000, 3000), (0, 3000)}
-    assert not drawing.sheet
+    assert not drawing.front
     assert next(iter(drawing.layers.values())).scale == 100
 
 
@@ -192,7 +192,7 @@ def patched(name, changes):
 
 def test_a_sheet_that_nobody_knows():
     drawing = jwcad.read(patched("lines.jwc", {11: 15}))
-    assert drawing.sheet.name == "A3"
+    assert drawing.front.name == "A3"
     assert "sheet" in drawing.notes[0].text
 
 

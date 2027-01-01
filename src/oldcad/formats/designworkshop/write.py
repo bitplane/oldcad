@@ -128,7 +128,7 @@ def write(original):
     if before and before.unit != original.unit:
         source = before = None
     same = {item.id for item in _unchanged(before, original)} if before else set()
-    if original.sheet or before is None:
+    if original.front or before is None:
         original = at_real_size(original)
     numbers, plain = _materials(source, original)
     limits = LIMITS if original.unit in LENGTHS else replace(LIMITS, unit="ft" if original.unit == "yd" else "mm")
@@ -283,7 +283,7 @@ class _Writer:
     def views(self):
         """The drawing's own views, if they look at a model."""
         original = self.original
-        if original.sheet:
+        if original.front:
             return
         size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS[self.new.unit]
         for key, view in original.views.items():

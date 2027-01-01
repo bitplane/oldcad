@@ -58,7 +58,7 @@ class _Converter:
         if header:
             self.new.unit, self.size = unit_of(header)
             size = header.size[::-1] if header.landscape else header.size
-            self.new.sheet = drawing.Sheet("", size, "mm")
+            self.new.sheets = [drawing.Sheet("", size, "mm")]
             one, other = header.scale
             self.new.views[SHEET] = drawing.View(scale=one / other, ratio=one / other)
         # How long one on the paper is.

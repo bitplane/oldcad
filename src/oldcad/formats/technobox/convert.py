@@ -47,7 +47,7 @@ class _Converter:
         self.new = drawing.Drawing(PROGRAM, [], "mm", paper, palette=tuple(pens), source=document)
         self.new.problem = document.problem
         size = tuple(length * document.scale for length in document.sheet)
-        self.new.sheet = drawing.Sheet("", size, "mm")
+        self.new.sheets = [drawing.Sheet("", size, "mm")]
         self.find_circles(document.records)
         self.new.objects = [self.object(record) for record in document.records]
         self.layers()

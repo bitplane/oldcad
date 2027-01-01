@@ -40,7 +40,7 @@ def test_opens():
     with Image.open(DATA / "lines.xdr") as image:
         assert (image.format, image.get_format_mimetype(), image.mode, image.size) == ("XCAD", None, "RGB", (842, 596))
         assert image.info == {"dpi": (72, 72)}
-        assert image.drawing.sheet.size == (297, 210)
+        assert image.drawing.front.size == (297, 210)
         image.load()
         again = image.im
         image.load()

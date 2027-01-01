@@ -110,7 +110,7 @@ def write(original):
             if were.get(item.id) == item and item.layer in range(1, tables.LAYERS + 1)
         ]
     placed = at_real_size(original)
-    if not placed.sheet:
+    if not placed.front:
         usual = LETTERS * extent.millimetre(placed)
         placed = remade(placed, same, lambda item: _with_dimension(item, usual), placed=False)
     thinner = replace(
