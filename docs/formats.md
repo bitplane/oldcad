@@ -79,7 +79,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it with walls, doors and windows, which are plain ones in the right sizes. Rooms have no floors or ceilings of their own, and everything else is lines and solids.
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
-- **JustCad 4.00.** Writes `.jcd`, and changes to the others.
+- **JustCad 4.00.** Writes `.jcd`, and changes to the others. New dimensions become its own, but it has none for a diameter, and it doesn't leave a gap for a text in its line.
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`. New dimensions become its own.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Reads the pictures on things, but not the ones that say how see-through or bumpy something is. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.

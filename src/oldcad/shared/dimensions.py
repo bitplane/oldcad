@@ -786,6 +786,8 @@ def head_at(shapes, tip, measure, near):
     most = math.dist(*measure.tips) / 2
     for shape in shapes:
         edges = shape.boundaries if isinstance(shape, Area) else [shape]
+        if isinstance(shape, Line) and shape.closed and len(shape.points) in (3, 4):
+            edges = [shape.points]  # a triangle that isn't filled is still a closed arrow
         for edge in edges:
             if isinstance(edge, Arc) and math.dist(edge.centre[:2], tip) < near and edge.radius < most:
                 return "dot" if isinstance(shape, Area) else "circle", 2 * edge.radius
