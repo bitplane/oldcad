@@ -14,7 +14,7 @@ SCREEN = 64, 70, 704, 470
 KEYS = 0, 360, 90, 400  # what it says about them
 PICTURES = [
     path
-    for path in sorted((DATA / "fine" / "pictures").glob("*.png"))
+    for path in sorted([*(DATA / "fine" / "pictures").glob("*.png"), *(DATA / "written").glob("*.png")])
     # Without an edge there's only the list of points.
     if path.stem not in ("point", "points-two")
 ]
@@ -54,7 +54,8 @@ def missing(one, other):
 def test_matches_the_screen(path):
     theirs = screen(path)
     box = ImageChops.invert(theirs).getbbox()
-    animation = DATA / "fine" / f"{path.stem}.ANI"
+    folder = DATA / "fine" if path.parent.name == "pictures" else path.parent
+    animation = folder / f"{path.stem}.ANI"
     if not animation.exists():
         drawing = oldcad.read(animation.with_suffix(".OBJ"))
         assert missing(ours(drawing, box), theirs) < 1
