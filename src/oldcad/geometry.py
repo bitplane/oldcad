@@ -28,6 +28,11 @@ def flatten_ellipse(centre, radii, angle, start, end, tolerance):
     return points
 
 
+def disc(centre, radius, tolerance):
+    """The boundary of something round."""
+    return flatten_ellipse(centre, (radius, radius), 0, 0, math.tau, tolerance)
+
+
 def _circle(a, b, c):
     """The middle of the circle through three points, or None if they're in a line."""
     bx, by, cx, cy = b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]
