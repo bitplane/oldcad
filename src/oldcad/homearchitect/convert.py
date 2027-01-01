@@ -43,7 +43,9 @@ NONE = 0xFFFF
 GARAGE_LESS = 8  # from the height of a garage door to how far in it goes
 BEVEL = 5  # how much narrower the back of the place for a fire is, on each side
 CORNER = 6  # how far from the corner of a room a cabinet can be and still join the one round it
-BUILT_IN = 1, 2, 6, 11, 12, 14  # the kinds of fixtures that go in a cabinet
+SINKS = 1, 2, 3  # the kinds of fixtures that go in a cabinet when they're not too high to
+BUILT_IN = 5, 6, 7, 11, 12, 14  # the ones that always do
+HIGH = 20
 AT_FRONT = 12, 14  # the ones that go against the front of it, and not in the middle
 EDGE, SPA_EDGE = 3, 0.05  # how far a sink can be from the front, and a spa from the back
 GAP = 6  # how far apart two cabinets in a row can be and still have one front
@@ -53,7 +55,7 @@ DOUBLE = 48  # a folding or a pocket door that's as wide as this is two
 DOT = 0.2  # the radius of a circle that only says where the letters of a sign go
 STAIR_LETTERS = 5
 LOOSE = 1.03
-NEAR_LIGHT = 7.2
+NEAR_LIGHT = 8  # where a wire stops
 
 
 class _Impossible(ValueError):
@@ -108,6 +110,12 @@ def _meet(one, way, other, across):
         return None
     first, second = way[0] * one[0] + way[1] * one[1], across[0] * other[0] + across[1] * other[1]
     return (first * across[1] - second * way[1]) / size, (second * way[0] - first * across[0]) / size
+
+
+def _is_built_in(symbol):
+    """Whether it's a fixture that the program draws in a cabinet."""
+    kind = symbol.data[raw.S_KIND]
+    return kind in BUILT_IN or kind in SINKS and symbol.floats(raw.S_HEIGHT)[0] < HIGH
 
 
 def _without(line, others):
@@ -206,16 +214,15 @@ class _Converter:
 
     def find_walls(self):
         """Every wall, with what's in it and where its faces end."""
-        number, count = None, 0
+        number = None
         for place, record in enumerate(self.document.records, 1):
             if record.kind == raw.OBJECT:
-                count += 1
                 with contextlib.suppress(_Impossible):
                     _corners(record)
-                    self.cabinets[raw.BESIDE_FIRST + count] = record
+                    self.cabinets[raw.BESIDE_FIRST + 1 + record.whole(raw.O_NUMBER)] = record
                     if record.data[raw.O_SHAPE] or record.whole(raw.O_LEG):
                         continue
-                    if not raw.has_symbol(record) or self.document.records[place].data[raw.S_KIND] in BUILT_IN:
+                    if not raw.has_symbol(record) or _is_built_in(self.document.records[place]):
                         self.boxes.append(record)
             if record.kind == raw.WALL:
                 number = place
@@ -528,10 +535,10 @@ class _Converter:
             if kind == raw.SPA:
                 back = min(back / 2, SPA_EDGE)
             elif kind not in AT_FRONT:
-                back -= min(back / 2, EDGE) if kind in BUILT_IN else back / 2
+                back -= min(back / 2, EDGE) if _is_built_in(symbol) else back / 2
             place = Place.at((x + a * back, y + b * back), angle=math.atan2(a, -b))
             item.shapes = [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))]
-            if item.kind == "furniture" or kind not in BUILT_IN:
+            if item.kind == "furniture" or not _is_built_in(symbol):
                 return
         item.shapes += self.cabinet(record)
 
@@ -784,13 +791,14 @@ class _Converter:
             side = -1 if record.whole(raw.E_SIDE) else 1
             a, b = run.way
             line = Run(run.face(side, x), (-b * side, a * side), 0, 0)  # which goes into the room
+            line = Run(line.at(-y), line.way, 0, 0)
         else:
             line = Run((x, y), (0, -1), 0, 0)
         item.name, item.shapes, reach = self.sign(kind, line, not wall)
-        here = line.at(reach)
+        here = line.at(reach), line.way if wall else None
         if self.before and not record.whole(raw.E_FIRST):
-            item.shapes += self.wire(*self.before, here, kind)
-        self.before = here, kind
+            item.shapes += self.wire(*self.before, *here)
+        self.before = here
 
     def sign(self, kind, line, free):
         """The name of something electrical, what it looks like, and how far from the wall its wire starts."""
@@ -808,7 +816,7 @@ class _Converter:
             line = line if free else Run(line.at(17 / 3), line.way, 0, 0)
             ways = [(math.cos(turn * math.pi / 2), math.sin(turn * math.pi / 2)) for turn in range(4)]
             lines = [[line.at(size * a, size * b) for size in (10 / 3, 17 / 3)] for a, b in ways]
-            return "light", [Arc(line.at(0), 10 / 3, 0, math.tau, pen), Lines(lines, pen)], 0
+            return "light", [Arc(line.at(0), 10 / 3, 0, math.tau, pen), Lines(lines, pen)], 0 if free else 41 / 3
         if kind == SWITCH:
             angle, size = math.atan2(line.way[1], line.way[0]), 5 / 3
             lines = [[line.at(0), line.at(34 / 3)], cross(17 / 3, 1)]
@@ -824,19 +832,29 @@ class _Converter:
                 start = line.at(-17 / 3 if free else 0)
                 place = Place.at(start, angle=math.atan2(line.way[0], -line.way[1]))
                 name = symbol.words(raw.S_TITLE, raw.S_TITLED).replace("@", " ")
-                return name, [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))], 41 / 3
+                return name, [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))], 0 if free else 41 / 3
         raise _Impossible
 
     def wire(self, start, first, end, last):
-        """Part of a circle, that stops short of a light."""
-        (x, y), (u, v) = start, end
-        if start == end:
+        """Part of a circle between two places, each with the way out of the wall that it's at, if it's at one.
+
+        It leaves the wall as straight as it can, and stops short of something that isn't at a wall.
+        """
+        x, y = end[0] - start[0], end[1] - start[1]
+        long = math.hypot(x, y)
+        if not long:
             return []
-        centre = (x + u) / 2 - 0.7 * (v - y), (y + v) / 2 + 0.7 * (u - x)
-        radius = math.dist(start, centre)
-        angles = [math.atan2(b - centre[1], a - centre[0]) for a, b in (start, end)]
-        turn = (angles[1] - angles[0]) % math.tau
-        short = NEAR_LIGHT / radius
-        begin = angles[0] + (short if first == LIGHT else 0)
-        stop = angles[0] + turn - (short if last == LIGHT else 0)
-        return [Arc(centre, radius, begin, stop, Pen(dots=tables.WIRES))] if stop > begin else []
+        a, b = first or last or (0, 0)
+        side = 1 if a * y - b * x >= 0 else -1
+        centre = (start[0] + end[0]) / 2 - 0.7 * side * y, (start[1] + end[1]) / 2 + 0.7 * side * x
+        angles = []
+        for (u, v), way, turn in ((start, first, 1), (end, last, -1)):
+            near = 0 if way else turn * NEAR_LIGHT / long
+            angles.append(math.atan2(v + near * y - centre[1], u + near * x - centre[0]))
+        begin, stop = angles[:: int(side)]
+        turn = (stop - begin) % math.tau
+        # There's nothing left of it between two lights that are close together.
+        whole = 2 * math.atan2(0.5, 0.7) + 1e-6
+        return (
+            [Arc(centre, math.dist(start, centre), begin, begin + turn, Pen(dots=tables.WIRES))] if turn < whole else []
+        )
