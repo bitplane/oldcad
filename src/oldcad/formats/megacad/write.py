@@ -452,7 +452,7 @@ class _Writer:
             ) + NO_WINDOWS, bits | raw.BOLD * shape.bold
         else:
             if shape.bold:
-                self.new.note("text-changed: Bold letters are like the others")
+                self.new.note("text-changed: A bold text became an ordinary one")
             name = letters.WITH_UMLAUTS if set(shape.text) & set(letters.UMLAUTS) else letters.FONT
         return name.encode().ljust(32, b"\0") + NO_FONT, bits | 1
 
