@@ -1,5 +1,6 @@
 """Where the two faces of each wall start and end, which depends on the walls that it meets."""
 
+import itertools
 import math
 from dataclasses import dataclass, field
 
@@ -20,7 +21,7 @@ class Run:
     gaps: dict = field(default_factory=lambda: {LEFT: [], RIGHT: []})  # where something else joins each face
     ends: dict = field(default_factory=dict)  # for each face, how far along it starts and stops
     caps: list = field(default_factory=list)  # lines across it where it ends
-    solid: bool = True  # so that other walls stop at it
+    look: int = 0  # other walls stop at the ones with 0, and the rest only join the ones that are like them
     shift: float = 0  # how far its middle has been moved to the left
 
     def __post_init__(self):
@@ -78,6 +79,20 @@ class _Ray:
         return side if self.forward else -side
 
 
+def go_round(run, parts):
+    """Make the faces of a wall go along the parts of a bay window that's in it."""
+    line = [run, *parts, run]
+    for side in (LEFT, RIGHT):
+        edges = [one.crossing(side, other, side) for one, other in itertools.pairwise(line)]
+        backs = [other.crossing(side, one, side) for one, other in itertools.pairwise(line)]
+        if edges[0] is None or backs[-1] is None:
+            return False
+        run.gaps[side].append((edges[0], backs[-1]))
+        for part, start, end in zip(parts, backs, edges[1:], strict=False):
+            part.ends[side] = [0 if start is None else start, part.long if end is None else end]
+    return True
+
+
 def join(corners):
     """Work out the faces of walls, from lists of (run, how far along it) for each corner that any of them have."""
     for meeting in corners:
@@ -88,40 +103,42 @@ def join(corners):
                 rays.append(_Ray(run, True, here, not starts))
             if not starts:
                 rays.append(_Ray(run, False, here, not ends))
-        if len(rays) == 1:
-            _cap(rays[0])
+        solid = [ray for ray in rays if not ray.run.look]
+        for ray in rays if solid else ():
+            if ray.run.look and not ray.through:
+                _stop(ray, solid)
+        looks = {ray.run.look for ray in rays}
+        for alike in [solid] if solid else [[ray for ray in rays if ray.run.look == look] for look in looks]:
+            _join(alike)
+
+
+def _join(rays):
+    """Make the faces of some walls that meet stop where they cross."""
+    if len(rays) == 1:
+        _cap(rays[0])
+        return
+    rays.sort(key=lambda ray: ray.angle)
+    cuts = []
+    for one, other in zip(rays, [*rays[1:], *rays[:1]], strict=True):
+        if one.run is other.run and one.through:
             continue
-        solid = [ray for ray in rays if ray.run.solid]
-        if solid and len(solid) < len(rays):
-            for ray in rays:
-                if not ray.run.solid and not ray.through:
-                    _stop(ray, solid)
-            rays = solid
-            if len(rays) == 1:
-                _cap(rays[0])
-                continue
-        rays.sort(key=lambda ray: ray.angle)
-        cuts = []
-        for one, other in zip(rays, [*rays[1:], *rays[:1]], strict=True):
-            if one.run is other.run and one.through:
-                continue
-            left, right = one.side(LEFT), other.side(RIGHT)
-            first, second = one.run.crossing(left, other.run, right), other.run.crossing(right, one.run, left)
-            if first is None:
-                first, second = one.here, other.here
-                step = [one.run.face(left, first), other.run.face(right, second)]
-                if math.dist(*step) > CLOSE:
-                    one.run.caps.append(step)
-            cuts += [(one, left, first), (other, right, second)]
-        for run in {id(ray.run): ray.run for ray in rays}.values():
-            for side in (LEFT, RIGHT):
-                mine = [(ray, cut) for ray, its, cut in cuts if ray.run is run and its == side]
-                if any(ray.through for ray, _ in mine):
-                    places = [cut for _, cut in mine]
-                    run.gaps[side].append((min(places), max(places)))
-                else:
-                    for ray, cut in mine:
-                        run.ends[side][0 if ray.forward else 1] = cut
+        left, right = one.side(LEFT), other.side(RIGHT)
+        first, second = one.run.crossing(left, other.run, right), other.run.crossing(right, one.run, left)
+        if first is None:
+            first, second = one.here, other.here
+            step = [one.run.face(left, first), other.run.face(right, second)]
+            if math.dist(*step) > CLOSE:
+                one.run.caps.append(step)
+        cuts += [(one, left, first), (other, right, second)]
+    for run in {id(ray.run): ray.run for ray in rays}.values():
+        for side in (LEFT, RIGHT):
+            mine = [(ray, cut) for ray, its, cut in cuts if ray.run is run and its == side]
+            if any(ray.through for ray, _ in mine):
+                places = [cut for _, cut in mine]
+                run.gaps[side].append((min(places), max(places)))
+            else:
+                for ray, cut in mine:
+                    run.ends[side][0 if ray.forward else 1] = cut
 
 
 def _cap(ray):
