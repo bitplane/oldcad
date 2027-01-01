@@ -72,6 +72,7 @@ SAMPLES = {
     "dxf": "qcad-1",
     "fastcad": "fastcad-32",
     "easycad": "easycad",
+    "easymodel": "easymodel",
     "felixcad": "felixcad",
     "firstcadd": "first-cadd-atari",
     "gem": "easy-draw-atari",
