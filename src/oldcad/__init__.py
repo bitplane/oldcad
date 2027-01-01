@@ -9,6 +9,7 @@ from oldcad import (
     autosketch2,
     caddraw,
     cadintosh,
+    cadprofessional,
     cadvantage,
     clariscad,
     deltacad,
@@ -17,6 +18,7 @@ from oldcad import (
     draftchoice,
     dxf,
     easycad,
+    easymodel,
     fastcad,
     felixcad,
     firstcadd,
@@ -53,6 +55,7 @@ from oldcad import (
     turbodraw,
     versacadmac,
     visualcadd,
+    winrail,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -88,6 +91,7 @@ FORMATS = (
     multicad,
     minidraft,
     studentcad,
+    cadprofessional,
     stcad,
     thinking2d,
     northcad,
@@ -95,6 +99,7 @@ FORMATS = (
     jwcad,
     mtcad,
     visualcadd,
+    winrail,
     cadintosh,
     fastcad,
     easycad,
@@ -107,6 +112,7 @@ FORMATS = (
     pcdraftcad,
     supercad,
     arcon,
+    easymodel,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.

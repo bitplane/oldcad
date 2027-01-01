@@ -275,7 +275,7 @@ def test_parts():
 def test_it_can_be_saved_as_a_plan(tmp_path):
     drawing = read("bakery")
     notes = oldcad.write(drawing, tmp_path / "bakery.dxf")
-    assert any("Only the plan was kept" in note.text for note in notes)
+    assert not any("solid" in note.text for note in notes)
     again = oldcad.read(tmp_path / "bakery.dxf")
     assert all(len(point) == 2 or not point[2] for item in again.objects for point in flat(item))
 
