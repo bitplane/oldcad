@@ -212,9 +212,9 @@ def plain(letter):
     return letter in _LETTERS and not any(letter in (start, end) for start, (end, *_) in FRAMES.items())
 
 
-def length_of(text):
-    """How long a text is with its margins, in its heights."""
-    return max(0, sum(_STEPS.get(letter, 0) for letter in text) - SPACE) / STEPS
+def length_of(text, font=0):
+    """How long a text is with its margins, in its heights. It leans over further than its foot."""
+    return max(0, sum(_STEPS.get(letter, 0) for letter in text) - SPACE) / STEPS + (math.tan(SLANT) if font else 0)
 
 
 def parsed(text, size):
@@ -230,8 +230,9 @@ def text(start, said, height, angle, font, pen, underlined=False):
     """A text from the corner of its margins, which has a height of that much with them."""
     step = height / STEPS
     cos, sin = math.cos(angle), math.sin(angle)
-    place = start[0] + (cos - sin) * step, start[1] + (sin + cos) * step
     slant = SLANT if font else 0
+    along = 1 + math.tan(slant)
+    place = start[0] + (along * cos - sin) * step, start[1] + (along * sin + cos) * step
     look = {"angle": angle, "slant": slant, "underlined": underlined, "pen": pen}
     return Text(place, said, FONT, HEIGHT * step, WIDTH * step, **look)
 

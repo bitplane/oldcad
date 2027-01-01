@@ -388,7 +388,7 @@ class _Converter:
 
     def reference(self, item, element):
         name, (size, turn) = element.name(self.document.version), element.second
-        across, up = element.mirrors
+        up, across = element.mirrors
         target = self.symbol(name)
         scale = short(size) * self.main.size / self.frame.size
         if not 0 < abs(scale) < DEEPEST_NUMBER or not math.isfinite(turn):
@@ -407,10 +407,10 @@ class _Converter:
             return
         height, angle = tables.size(size), element.angle if math.isfinite(element.angle) else 0
         zone = element.zone if element.zone > 0 else 3
-        gap = height / 4 if zone > 20 else 0
+        gap = height / 4 if zone > 20 else tables.OLD_GAP if zone > 10 and self.document.version in raw.OLD else 0
         column, row = divmod((zone - 1) % 10 % 9, 3)
         # It starts, has its middle or ends at its place, and is under it, level with it or above it.
-        wide = letters.length_of(said) * height
+        wide = letters.length_of(said, element.font) * height
         along = (gap, -wide / 2, -wide - gap)[column]
         up = (-height - gap, -height / 2, gap)[row]
         pen = self.pen(element, element.text_colour)
@@ -428,7 +428,8 @@ class _Converter:
         return letters.text(start, said, height / size, angle, font, pen, underlined)
 
     def dimension(self, item, element):
-        found = dimensions.drawn(element, self.document.version in (b"03", b"05"))
+        old = self.document.version in raw.OLD
+        found = dimensions.drawn(element, old)
         origin, size, at = self.frame.origin, self.frame.size, self.frame.at
 
         def real(point):
@@ -446,14 +447,14 @@ class _Converter:
             height = tables.size(found.size)
             item.drawn.append(self.lettering(place, 0, 0, said, height, angle, element.font, look))
         item.worked_out = True
-        said, settings = element.text.strip(), dimensions.Settings.of(element, False)
+        said, settings = element.text.strip(), dimensions.Settings.of(element, old)
         a, b = at(element.second), at(element.third)
         kind, points, roles = {1: "horizontal", 2: "vertical"}.get(settings.direction, "aligned"), [a, b], None
-        if element.kind == raw.ANGLE:
+        if settings.kind == raw.ANGLE:
             kind, points, roles = "angle", [at(element.first), a, b], ("corner", "start", "end")
         elif said.startswith(dimensions.DIAMETER):
             kind, roles = "diameter", ("far", "edge")
-        elif element.kind == raw.ARROW:
+        elif settings.kind == raw.ARROW:
             kind, roles = ("radius", ("centre", "edge")) if said.startswith("R") else ("leader", ("", ""))
         if roles is None:
             points.append(real(found.ends[1]))

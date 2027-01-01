@@ -16,7 +16,6 @@ PAST = 1  # how far the lines at the side go past the line
 CLEAR = 1  # between the text and the line
 STUB = 4  # how long the line is outside an arrow
 FILLED, HOLLOW, OPEN, POINT, TICK = range(1, 6)
-OLD_ARROWS = {2: POINT, 3: TICK}  # from before version 7
 HEAD = 3  # the length of an arrow
 HALVES = {FILLED: 0.5, HOLLOW: 0.75, OPEN: 1}  # and half its width
 ROUND = 0.5  # the radius of a point
@@ -24,12 +23,23 @@ SLASH = 0.7  # how far a tick goes each way
 LEVEL, UPRIGHT, ALONG = 1, 2, 3
 BETWEEN, AFTER, BEFORE = range(3)
 DIAMETER = "φ"
+# Before version 7 the kinds said where the text was, and a 2 in the place of that was for ticks.
+OLD_KINDS = {
+    14: (raw.LENGTH, BETWEEN),
+    15: (raw.LENGTH, BEFORE),
+    16: (raw.LENGTH, AFTER),
+    17: (raw.ANGLE, BETWEEN),
+    18: (raw.ANGLE, AFTER),
+    19: (raw.ARROW, BETWEEN),
+    20: (raw.ARROW, AFTER),
+}
 
 
 @dataclass(frozen=True)
 class Settings:
     """What's in the 32 bits of a dimension's settings."""
 
+    kind: int
     arrow: int
     gap: int
     place: int  # of the text
@@ -44,12 +54,16 @@ class Settings:
     @classmethod
     def of(cls, element, old):
         bits = element.settings
-        arrow = bits & 7
         level = bits >> 28
+        kind, arrow, place = element.kind, bits & 7, bits >> 19 & 3
+        if old:
+            arrow = TICK if place & 2 else FILLED
+            kind, place = OLD_KINDS.get(kind, (raw.ARROW, BETWEEN))
         return cls(
-            OLD_ARROWS.get(arrow, arrow) if old else arrow,
+            kind,
+            arrow,
             GAPS[bits >> 16 & 7],
-            bits >> 19 & 3,
+            place,
             bool(bits >> 21 & 1),
             bool(bits >> 22 & 1),
             bool(bits >> 23 & 1),
@@ -74,9 +88,9 @@ class Drawn:
 def drawn(element, old=False):
     settings = Settings.of(element, old)
     drawer = _Drawer(element, settings)
-    if element.kind == raw.ANGLE:
+    if settings.kind == raw.ANGLE:
         drawer.angle()
-    elif element.kind == raw.ARROW:
+    elif settings.kind == raw.ARROW:
         drawer.arrow()
     else:
         drawer.length()
@@ -102,7 +116,7 @@ class _Drawer:
         self.found = Drawn(size=TEXTS[settings.large])
         self.height = tables.size(self.found.size)
         self.said = element.text.strip()
-        self.wide = letters.length_of(self.said) * self.height if self.said else 0
+        self.wide = letters.length_of(self.said, element.font) * self.height if self.said else 0
 
     def head(self, tip, way):
         """What's on an end of the line, where the rest of the line goes that way."""
@@ -130,7 +144,7 @@ class _Drawer:
         said = self.said if said is None else said
         if not said:
             return
-        wide = letters.length_of(said) * self.height
+        wide = letters.length_of(said, self.element.font) * self.height
         up = -way[1], way[0]
         if clear is None:
             clear = -self.height / 2 if self.settings.inside else CLEAR
@@ -187,21 +201,22 @@ class _Drawer:
             sides.append(_add(end, up, side * PAST))
             if there and abs(far) + PAST > settings.gap:
                 self.found.lines.append([_add(point, up, side * settings.gap), sides[-1]])
-        if element.kind != raw.COORDINATE:
+        if settings.kind != raw.COORDINATE:
             self.line(*ends, way, min(settings.place, BEFORE))
             return
         out = _way(*ends)
         self.head(ends[1], (-out[0], -out[1]))
-        self.found.lines.append(list(ends))
+        self.found.lines.append([_add(ends[1], out, -HEAD), ends[1]])
         side = math.copysign(1, away or 1)
         # The numbers stand on the ends of the lines at the side, and are read along those.
         along = up if up[0] > 1e-6 or abs(up[0]) <= 1e-6 and up[1] > 0 else (-up[0], -up[1])
         said = [(sides[1], self.said)]
         if settings.last:
+            self.found.lines.append(list(ends))
             self.found.dots.append(ends[0])
             said.append((sides[0], "0"))
         for end, text in said:
-            wide = letters.length_of(text) * self.height
+            wide = letters.length_of(text, element.font) * self.height
             self.write(_add(end, up, side * (CLEAR + wide / 2)), along, -self.height / 2, text)
 
     def arrow(self):
@@ -238,4 +253,6 @@ class _Drawer:
         clear = CLEAR
         if way[0] < -1e-6:
             way, clear = (-way[0], -way[1]), -CLEAR - self.height
-        self.write(_add(corner, out, radius), way, clear)
+        # Its middle is that of the number alone, without the sign for degrees.
+        number = letters.length_of(self.said.rstrip("°"), self.element.font) * self.height
+        self.write(_add(_add(corner, out, radius), way, (self.wide - number) / 2), way, clear)

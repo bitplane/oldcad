@@ -28,6 +28,7 @@ DASHES = (), (DOT, 1), (3, 1), (7, 1), (7, 1, DOT, 1), (7, 1, DOT, 1, DOT, 1)
 SPECIAL = len(DASHES) + 1
 
 SIZES = 1.8, 2.5, 3.5, 5, 7, 10, 14, 20, 25, 30  # of texts, from 1
+OLD_GAP = 1  # beside some texts in old files
 SIZE = re.compile(r":(\d+)\\")  # in front of a text that has another one
 UNDERLINE = "_"  # anywhere in a text
 

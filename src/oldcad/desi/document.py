@@ -13,6 +13,7 @@ from oldcad.errors import FormatError
 MAGIC = b"DESI-III-BIN-V"
 SIZES = {b"03": 170, b"05": 180, b"07": 180, b"08": 180}  # of a record, in each version
 NEWEST = b"08"
+OLD = b"03", b"05"  # where dimensions and the gaps beside texts are different
 HEADERS = 12  # records
 
 LINE, TEXT, SYMBOL, POLYGON, SIDE_POLYGON, ARC, SECTOR, SEGMENT = range(1, 9)
@@ -91,7 +92,7 @@ class Element:
     start = up = _at("f", 50)
     sweep = _at("f", 54)
     ratio = _at("f", 58)
-    mirrors = _at("2h", 102)  # -1 for left to right, and for upside down
+    mirrors = _at("2h", 102)  # -1 for upside down, and for left to right
     settings = _at("I", 106)  # of a dimension
     closed = _at("h", 126)
     count = _at("h", 128)
