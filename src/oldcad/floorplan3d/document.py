@@ -62,6 +62,7 @@ SHAPES = struct.pack("<I28x", 9)  # what the sizes of a type start with if it ha
 LIBRARIES = 9, 11, 12, 13, 15, 21, 23  # furniture, kitchens, bathrooms, lamps and so on
 LIBRARY = 160  # where the shapes of those start
 CORNERS = {6: 3, 8: 4}
+FURTHEST = 1e9  # millimetres
 COLOUR, WORDS = 0x20, 0x40  # what each part of some imported lines does
 SHOWN_SIZE = 22 + 2 * FILTERS  # bytes that say what to show of each storey
 MODEL = struct.pack("<6I", 5, 3, 1, 5, 0x10001, FILTERS)  # how the window starts, after the next free number
@@ -575,7 +576,13 @@ def read_solids(reader):
             raise FormatError("There's a shape with corners that aren't there")
         each = [face[:3] for face in faces], [face[3] for face in faces], [face[4] for face in faces]
         found.append(Solid(points, *each))
-    return found
+    return in_reach(found)
+
+
+def in_reach(solids):
+    if not all(abs(value) < FURTHEST for solid in solids for point in solid.points for value in point):
+        raise FormatError("There's a shape of an impossible size")
+    return solids
 
 
 def read_library(reader):
@@ -602,7 +609,7 @@ def read_library(reader):
         solid.materials = [places[flat]] * len(solid.faces)
         places[flat] += 1
         found.append(solid)
-    return found
+    return in_reach(found)
 
 
 def read_list(reader, found):

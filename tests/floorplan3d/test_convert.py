@@ -6,6 +6,7 @@ import random
 import struct
 import tracemalloc
 import zlib
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -362,6 +363,16 @@ def test_counts_that_are_too_big():
         except FormatError:
             pass
         body[at : at + 4] = source.body[at : at + 4]
+
+
+def test_a_shape_with_corners_that_are_no_numbers():
+    source = Document.parse((OURS / "52-plain-box.bmf").read_bytes())
+    place = source.body.index(struct.pack("<3f", -300, -200, 0))
+    for value in (math.nan, math.inf, 1e30):
+        body = source.body[:place] + struct.pack("<f", value) + source.body[place + 4 :]
+        drawing = floorplan3d.read(source.with_body(body))
+        assert not [point for item in drawing.everything() for point in corners(item)]
+        floorplan3d.write(replace(drawing, source=None))
 
 
 def test_a_picture():
