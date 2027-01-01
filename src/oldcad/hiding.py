@@ -6,6 +6,9 @@ MOST_FACES = 30000  # to put in their exact order. More are sorted by their midd
 MOST_CUTS = 200000  # pieces to end up with
 NEAR = 1e-7  # how far from a plane still counts as on it, for a drawing about 1 across
 EDGE_ON = 1e-6  # how little a face can be turned towards you, before it's only a line
+LIGHT = (-0.35, 0.45, 0.82)  # which way it is to the light, from things that face you
+GLOSS = 0.18, 8  # how much of a shine is only near the brightest place, and how near
+SHADE = 0.43  # how much darker the inside of something with a shine is
 
 
 class Piece:
@@ -29,6 +32,20 @@ def normal_of(points):
         z += (ax - bx) * (ay + by)
     size = math.hypot(x, y, z)
     return (x / size, y / size, z / size) if size > 1e-14 else None
+
+
+def lit(rgb, shine, normal):
+    """The colour of a face that looks some way, given the shine of its fill."""
+    x, y, z = normal
+    if shine is None:
+        facing = 1 if z >= 0 else -1
+        light = 0.6 + 0.4 * max(0, facing * (x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2]))
+        return tuple(round(level * light) for level in rgb)
+    if z < 0:
+        return tuple(round(level * (1 + z * SHADE * (shine > 0))) for level in rgb)
+    share, power = GLOSS
+    paler = shine * z * (1 - share + share * z**power)
+    return tuple(round(level + (255 - level) * paler) for level in rgb)
 
 
 def _split(piece, normal, away):
