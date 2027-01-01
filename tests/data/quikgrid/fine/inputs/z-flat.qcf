@@ -1,0 +1,12 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template 0 10 40 0 10 30
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\z-flat.xyz
+Edit Contour Lines 10 1 3
+View with No Grid
+View with contours off
+File Save Grid QuikGrid file D:\out\z-flat.qg
+File Save Grid GRD file D:\out\z-flat.grd
+File Export DXF file D:\out\z-flat.dxf
+File Export DXF 3D Face file D:\out\z-flat.3df

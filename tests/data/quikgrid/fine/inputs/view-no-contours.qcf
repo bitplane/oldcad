@@ -1,0 +1,13 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template 0 10 40 0 10 30
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\view-no-contours.xyz
+Edit Contour Lines 10 1 3
+View with Transparent Grid
+View with contours off
+File Save Grid QuikGrid file D:\out\view-no-contours.qg
+File Save Grid GRD file D:\out\view-no-contours.grd
+File Export DXF file D:\out\view-no-contours.dxf
+File Export DXF 3D Face file D:\out\view-no-contours.3df
+File Export VRML file D:\out\view-no-contours.wrl
