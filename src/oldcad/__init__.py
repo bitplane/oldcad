@@ -39,6 +39,7 @@ from oldcad import (
     turbocad,
     versacadmac,
     visualcadd,
+    winrail,
     xcad,
 )
 from oldcad.errors import FormatError
@@ -74,6 +75,7 @@ FORMATS = (
     mcad,
     jwcad,
     visualcadd,
+    winrail,
     cadintosh,
     fastcad,
     designcad,

@@ -93,6 +93,7 @@ SAMPLES = {
     "turbocad": "turbocad-4",
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
+    "winrail": "winrail",
     "xcad": "xcad",
 }
 
