@@ -1,5 +1,7 @@
 """Turns a Rad CAD file into a general drawing."""
 
+import math
+
 from oldcad import drawing
 from oldcad.radcad import document as raw
 from oldcad.shapes import Colour, Line, Lines, Marker, Pen, Place
@@ -11,6 +13,7 @@ LAYER = 0
 SCREEN = 1  # the view that shows a drawing with 3D shapes in it
 KINDS = {raw.POINTS: "points", raw.LINE: "line", raw.OUTLINE: "outline", raw.SPUN: "3D shape"}
 OTHER = "other position"  # of the object before it. It's hidden, and the program goes to and fro between them
+NEAR = 0.01  # dots
 
 
 def convert(document):
@@ -52,8 +55,13 @@ def shapes(record, down):
     return [_line(points)], None
 
 
+def _meet(one, other):
+    """Whether an outline ends where it starts. The ends of a circle are worked out on their own."""
+    return math.dist(one, other) < NEAR
+
+
 def _line(points):
-    closed = len(points) > 3 and points[0] == points[-1]
+    closed = len(points) > 3 and _meet(points[0], points[-1])
     return Line(points[:-1] if closed else points, Pen(), closed)
 
 
@@ -63,7 +71,7 @@ def _spun(points, per):
         return _line(points)
     if per == 1:
         return Line(points, Pen(), True)
-    closed = per > 3 and all(points[start] == points[start + per - 1] for start in range(0, len(points), per))
+    closed = per > 3 and all(_meet(points[start], points[start + per - 1]) for start in range(0, len(points), per))
     if closed:
         points = [point for place, point in enumerate(points) if place % per < per - 1]
         per -= 1

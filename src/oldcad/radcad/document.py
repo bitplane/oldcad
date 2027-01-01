@@ -135,9 +135,7 @@ def _read(data):
             return None
         document.problem, document.count = str(error), count
     document.rest = data[place:]
-    if document.rest and not document.records:
-        return None
-    return document
+    return document if document.records else None  # as the program doesn't save an empty one
 
 
 def accepts(data):
