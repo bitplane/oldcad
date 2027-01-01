@@ -15,6 +15,7 @@ from oldcad.model.solids import SOLIDS, Mesh, mesh
 from oldcad.shared import curves, dimensions, geometry, looking, parts, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
+from oldcad.shared.order import in_order
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
 FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `distance`
@@ -90,6 +91,7 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     a place that turns it to be looked at, if that isn't the usual way.
     """
     original = in_space(original) if limits.models else original
+    original = original if same else in_order(original)
     original, count = textures.without(original, set(same), limits.textures)
     new = _Simplifier(original, limits, tolerance, set(same), facing).run()
     if count:
@@ -526,6 +528,12 @@ class _Simplifier:
                 if isinstance(shape, kinds.Dimension):
                     self.note("dimension-changed: A dimension became lines and text")
                 return item.picture
+            pen = None if isinstance(shape, kinds.Area) else getattr(shape, "pen", None)
+            named = pen and pen.name and not pen.dashes and not pen.dots
+            named = named and not (self.limits.keeps and self.limits.keeps(pen))
+            if item.drawn and (named or getattr(shape, "along", None)):
+                self.note("line-changed: A line or text with a style of its own came apart")
+                return item.drawn
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
                 self.note("fill-changed: Hatching became lines")
                 return item.drawn
@@ -987,6 +995,7 @@ class _Simplifier:
         return kinds.Pen(
             near,
             inside=pen.inside,
+            round=pen.round and bool(width),
             width=width,
             on_paper=bool(width) or bool(free and not real),
             dashes=style,
