@@ -17,6 +17,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
 | TurboDraw (EZCAD 2.0), DOS | `.drw` | yes | yes, with areas as lines. Choose the size of the sheet before you load one that isn't on A |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
+| NorthCAD-3D 4.2, DOS | `.n3d` | yes, but not the surfaces of version 8, as no file with any is known | yes, with everything as lines, 3000 at most |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
