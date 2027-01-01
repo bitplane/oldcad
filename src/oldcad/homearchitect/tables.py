@@ -66,6 +66,8 @@ USUAL_COLOURS = 13, 11, 9, 3, 3, 7, 5, 5, 15, 4  # which the program gives a new
 # What a new plan has in its settings, by where it goes: how the program draws, and the sizes that it offers for new
 # things. It's from an empty plan, without the colours.
 SETTINGS = {
+    0x010: "6c",
+    0x094: "000080bf",
     0x0CE: "14",
     0x0DA: "32",
     0x0E6: "3c",

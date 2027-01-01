@@ -28,8 +28,11 @@ MANY = 200  # things that get a symbol each, before several share one
 CLOSE = 0.01  # inches between the ends of two walls that meet
 STEP = math.radians(15)  # the program only has walls at these angles
 USUAL_HEIGHT, USUAL_DOOR = 96, 80  # of a wall, and of a door
+ROOMY = 1.05  # how much room a text has, for how long it is
+OTHER = {raw.FIXTURE: 0, raw.FURNITURE: 101}  # kinds of symbols that aren't anything special
 USUAL_LEAF = 0x16  # how thick a door is, in sixteenths
 EDGE = 0.5  # what a symbol with no size is given on each side
+WINDOW, USUAL_SCALE = (772, 372), 2.164  # in pixels, and how many of them an inch is
 ROUND = math.tau * (1 - 1e-9)
 USUAL_DEPTH, USUAL_TOP = 0x180, 0x240  # of furniture, in sixteenths
 LIMITS = Limits(
@@ -187,7 +190,7 @@ class _Writer:
     def __init__(self, new, source, before, kept, walls, fittings):
         self.new, self.source, self.before, self.kept, self.walls = new, source, before, kept, walls
         self.fittings = fittings
-        self.settings = bytearray(source.settings if source else new_settings())
+        self.settings = bytearray(source.settings if source else new_settings(new))
         self.records = []
         self.count = 0  # the objects so far
 
@@ -206,19 +209,33 @@ class _Writer:
         self.choose_colours(loose)
         self.add(loose)
         document.records = self.records
-        walls = [record.whole(raw.W_NUMBER) + 1 for record in self.records if record.kind == raw.WALL]
-        objects = [record.whole(raw.O_NUMBER) + 1 for record in self.records if record.kind == raw.OBJECT]
-        for place, number in (
-            (raw.WALLS, len(walls)),
-            (raw.LAST_WALL, max(walls, default=0)),
-            (raw.OBJECTS, max(objects, default=0)),
-        ):
-            if not self.source or struct.unpack_from("<H", self.settings, place)[0] < number or not number:
-                struct.pack_into("<H", self.settings, place, number)
+        self.count_up()
         if any(record.kind == raw.TEXT for record in self.records):
             self.settings[raw.SHOWN] |= raw.TEXTS
         document.settings = bytes(self.settings)
         return document.to_bytes()
+
+    def count_up(self):
+        """What the settings say about the numbers of things, which the program makes its tables from."""
+        corners = sum(record.kind == raw.CORNER for record in self.records)
+        struct.pack_into("<H", self.settings, raw.CORNERS, corners)
+        for kind, (place, many, slots, free, last) in raw.NUMBERED.items():
+            lists = [self.records, self.source.records if self.source else []]
+            used, before = ([record.data[place] for record in found if record.kind == kind] for found in lists)
+            if kind != raw.ROOM:
+                used, before = ([record.whole(place) for record in found if record.kind == kind] for found in lists)
+            if self.source and used == before:
+                continue
+            most = max(used, default=-1)
+            values = {
+                many: len(used),
+                slots: max(most + 1, struct.unpack_from("<H", self.settings, slots)[0]),
+                free: next(number for number in itertools.count() if number not in used),
+                last: most & 0xFFFF,
+            }
+            for where, value in values.items():
+                if where is not None:
+                    struct.pack_into("<H", self.settings, where, value)
 
     # What was in the file.
 
@@ -429,9 +446,10 @@ class _Writer:
         size = raw.S_PARTS + len(data) + 2
         symbol = Record(bytes(raw.S_PARTS) + data + b"\0\0", True).changed(
             (0, struct.pack("<H", size)),
-            (raw.S_ID, b"001"),
-            (raw.S_NAME, b"Drawing"),
+            (raw.S_ID, b"000"),
+            (raw.S_NAME, b"D%d" % (self.count % 10**6)),
             (raw.S_SIZE, struct.pack("<2f", deep, wide)),
+            (raw.S_KIND, bytes((OTHER[group],))),
             (raw.S_TITLE, words),
             (raw.S_HEIGHT + 2, bytes.fromhex("10420000803f0000803f0000803fffffffff")),
             (raw.S_LIBRARY, library),
@@ -459,8 +477,10 @@ class _Writer:
         height = text.height / tables.CAPITAL
         long = width(text.text) * height * tables.EM
         x, y = text.position[:2]
-        x += long * {"left": 0.5, "centre": 0, "right": -0.5}[text.align]
-        sizes = struct.pack("<3f", height, long, height * tables.TALL)
+        # The program starts at the left of a box, and makes two lines of what's any wider than that.
+        box = long * ROOMY
+        x += box / 2 - long * {"left": 0, "centre": 0.5, "right": 1}[text.align]
+        sizes = struct.pack("<3f", height, box, height * tables.TALL)
         more = (raw.T_COUNT, struct.pack("<H", len(words))), (raw.T_HEIGHT, sizes), (raw.T_LOOKS, b"\1\0\0\1\xfe\xff")
         place = raw.PLACE, struct.pack("<2d", x, y + tables.BASELINE * height)
         return [_record(raw.TEXT, place, *more, (raw.T_WORDS, words + b"\0"))]
@@ -519,8 +539,8 @@ def _from(kind, numbers, x, y):
     return [value - (y if place % 2 else x) if place < count else value for place, value in enumerate(numbers)]
 
 
-def new_settings():
-    """The start of a plan that the program hasn't made."""
+def new_settings(new):
+    """The start of a plan that the program hasn't made, which opens with everything in view."""
     settings = bytearray(raw.START)
     settings[: len(raw.MAGIC)] = raw.MAGIC
     for place, data in tables.SETTINGS.items():
@@ -529,4 +549,21 @@ def new_settings():
     for place, colour in enumerate(tables.USUAL_COLOURS):
         settings[raw.COLOURS + place] = colour
     struct.pack_into("<H", settings, raw.HEIGHT, USUAL_HEIGHT * SIXTEENTHS)
+    points = [point for found in new.walk() for point in _ends(found)] or [(0, 0)]
+    (left, right), (low, high) = ((min(axis), max(axis)) for axis in zip(*points, strict=True))
+    wide, tall = WINDOW
+    scale = min(USUAL_SCALE, wide * 0.8 / max(right - left, 1), tall * 0.8 / max(high - low, 1))
+    across, down = wide / 2 - scale * (left + right) / 2, tall / 2 + scale * (low + high) / 2
+    struct.pack_into("<H", settings, raw.VIEW_WIDE, wide)
+    struct.pack_into("<3d", settings, raw.VIEW_ACROSS, scale, 0, across)
+    struct.pack_into("<3d", settings, raw.VIEW_DOWN, 0, -scale, down)
+    struct.pack_into("<2d", settings, raw.VIEW_TURN, scale, -scale)
     return bytes(settings)
+
+
+def _ends(found):
+    """Where a shape goes to, roughly."""
+    points = [point[:2] for point in points_of(found.shape)]
+    if found.place:
+        points = [curves.moved(Line([point, point], None), found.place, 1).points[0][:2] for point in points]
+    return points

@@ -18,7 +18,8 @@ START = LIST + 30  # of the other records
 MOST_BYTES = 0xFFFF  # as the file has its own length, in two bytes
 
 # What's in the settings.
-LENGTH, WALLS, LAST_WALL, OBJECTS = 4, 6, 8, 10
+LENGTH, CORNERS = 4, 0xF0  # and how many of those there are
+VIEW_WIDE, VIEW_ACROSS, VIEW_DOWN, VIEW_TURN = 0x12, 0x30, 0x48, 0x84  # what's in the window, in pixels
 SHOWN, SHOWN_TOO = 0xF2, 0xF3  # what the program shows, a bit for each kind of thing
 MANUAL_SIZES, AUTOMATIC_SIZES, ROOM_NAMES, TEXTS = 1, 2, 4, 8
 DRAWN = 0x180
@@ -95,11 +96,21 @@ SPA = 6  # one of the kinds of fixtures
 LINE, ARC, BOX, CIRCLE = 0x1F, 0x20, 0x21, 0x23  # the parts of a symbol
 PART_SIZES = {LINE: 21, ARC: 33, BOX: 29, CIRCLE: 17}
 R_AREA, R_CEILING, USUAL_CEILING = 17, 59, 0x7FFE  # of a room
+R_NUMBER = 49
 M_MANUAL, M_COUNT, M_MARKS, MARK = 50, 58, 68, 14  # of a dimension
 T_COUNT, T_HEIGHT, T_WIDTH, T_TALL, T_LOOKS, T_TIP, T_WORDS = 26, 28, 32, 36, 40, 46, 46
 U_WIDE, U_TOP, U_BOTTOM, U_TREADS, U_DOWN = 54, 64, 66, 104, 106  # of stairs
 E_KIND, E_SIDE, E_PLACE, E_HEIGHT, E_WALL, E_FIRST = 6, 10, 12, 20, 22, 26  # of something electrical
 FIXTURE, FURNITURE, SIGN = 0, 1, 2  # the groups of symbols
+
+
+# For each kind of record with a number: where that is in it, and where the settings have how many there are, how many
+# numbers have been used, the first one that's free, and the last one that isn't, or 0xFFFF.
+NUMBERED = {
+    WALL: (W_NUMBER, 6, 8, 0xDC, 0xDE),
+    OBJECT: (O_NUMBER, 10, 12, 0xE8, 0xEA),
+    ROOM: (R_NUMBER, None, 14, 0xD0, 0xD2),
+}
 
 
 # What's anywhere on the plan, and not in a wall or joined to another.
