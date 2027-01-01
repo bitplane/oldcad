@@ -29,7 +29,7 @@ LEAST = 2  # inches that a drawing can be across before it's made bigger
 CLOSE = 1e-3
 NOWHERE = len(tables.RGB)  # the number for the colour of the paper, which isn't one of the program's
 WIDEST = 4 * tables.PRINTED  # units that a line can be across before it takes several to fill it
-OUT = "Something that's the colour of the paper was left out"
+OUT = "colour-lost: Something that's the colour of the paper was left out"
 LIKE_PAPER = 80  # how far from the colour of the paper that of an area can be, and not be seen
 THIN = 40  # units across that an area can be and still be solid. What's on a bigger one has to show
 SPARSE = 3  # rows of the screen from one line to the next in those
@@ -181,12 +181,16 @@ def _fitted(original, new, boxes):
         scale = _round_size(max(wide / room[0], high / room[1]))
     room = tables.SHEETS[number].room
     if scale != 1:
-        new.note(f"It's at 1:{scale:g} on the sheet" if scale > 1 else f"It's {1 / scale:g} times bigger on the sheet")
+        new.note(
+            f"scale-changed: It's at 1:{scale:g} on the sheet"
+            if scale > 1
+            else f"scale-changed: It's {1 / scale:g} times bigger on the sheet"
+        )
     inside = all(-CLOSE <= a and b <= c + CLOSE for a, b, c in zip((left, bottom), (right, top), room, strict=True))
     if scale == 1 and inside:
         return _Page(_header(number))
     move = tuple((c - (a + b) / scale) / 2 for a, b, c in zip((left, bottom), (right, top), room, strict=True))
-    new.note("It was moved to the middle of the sheet")
+    new.note("place-changed: It was moved to the middle of the sheet")
     return _Page(_header(number), 1 / scale, move)
 
 
@@ -245,11 +249,11 @@ class _Builder:
                 try:
                     made += self.shape(shape, item.layer if shape.layer is None else shape.layer)
                 except _TooFarError:
-                    self.note(f"Something that's too far away for {PROGRAM} was left out")
+                    self.note(f"object-lost: Something that's too far away for {PROGRAM} was left out")
             if made and names.get(item.id):
                 name = encoded(names[item.id].replace("\n", " "))
                 if len(name) > LONGEST_NAME:
-                    self.note(f"The name of an object was cut to {LONGEST_NAME} letters")
+                    self.note(f"name-lost: The name of an object was cut to {LONGEST_NAME} letters")
                 made.insert(0, Element.new(raw.NAME, letters=name[:LONGEST_NAME]))
             for place, element in enumerate(made):
                 element.first = not place
@@ -265,7 +269,7 @@ class _Builder:
             raise _TooFarError
         off = math.dist(exact, found)
         if off > CLOSE:
-            self.note("Things moved to the nearest 400th of an inch", off / self.page.long(1))
+            self.note("place-changed: Things moved to the nearest 400th of an inch", off / self.page.long(1))
         return found
 
     def colour(self, look, layer):
@@ -297,9 +301,9 @@ class _Builder:
         if pen.width:
             weight = max(1, min(3, round(self.page.long(pen.width) / tables.PRINTED)))
         if dots and weight > 1:
-            self.note("A wide line with dashes is thin")
+            self.note("width-changed: A wide line with dashes is thin")
         elif curve and weight > 1:
-            self.note("A curve is always thin")
+            self.note("width-changed: A curve is always thin")
         look = tables.LINES.index((1, dots)) if dots else 0 if curve else round(weight) - 1
         return number << 3 | look
 
@@ -402,12 +406,12 @@ class _Builder:
         off, place = min(sizes)
         code = encoded(said)
         if "?" in code.decode("cp437") and code.count(b"?") > said.count("?"):
-            self.note(f"{PROGRAM} doesn't have some of the letters")
+            self.note(f"text-lost: {PROGRAM} doesn't have some of the letters")
         if abs(math.remainder(shape.angle, math.tau)) > CLOSE or off > math.log(NEAR):
-            self.note("A text at an angle, or of a size that the program doesn't have, became lines")
+            self.note("text-changed: A text at an angle, or of a size that the program doesn't have, became lines")
             return self.stroked(replace(shape, text=said), number)
         if off > 0.02:
-            self.note("A text has the nearest size there is")
+            self.note("text-changed: A text has the nearest size there is")
         size = SIZES[place]
         x, y = self.page.at(shape.position)
         back = {"left": 0, "centre": 0.5, "right": 1}[shape.align]
@@ -470,7 +474,7 @@ class _Builder:
                 for part in getattr(edge, "parts", [edge]):
                     found += self.shape(replace(part, pen=pen), layer)
         if number == NOWHERE:
-            self.note("An area that's the colour of the paper doesn't hide what's behind it")
+            self.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
             return found
         unit = 1 / page.long(1)
         edges = [edge for edge in curves.boundaries(shape, unit) if len(edge) > 2]
@@ -490,7 +494,7 @@ class _Builder:
             spacing = 3 * tables.PRINTED if solid else SPARSE * tables.DOWN / max(0.3, cover)
             style += 2 if solid else 0
             lines = geometry.hatch_lines(edges, spacing * unit * self.spaced, 0, geometry.MOST_CORNERS)
-        self.note("A filled area became lines")
+        self.note("fill-changed: A filled area became lines")
         self.filled = self.filled or bool(lines)
         return found + [element for points in lines for element in self.line(points, style)]
 

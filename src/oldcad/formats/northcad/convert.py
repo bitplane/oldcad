@@ -38,17 +38,17 @@ def convert(document):
     for number, line in enumerate(document.lines, 1):
         ends = document.ends(line)
         if not ends:
-            new.note("A line goes to a point that isn't in the file, and was left out")
+            new.note("line-lost: A line goes to a point that isn't in the file, and was left out")
             continue
         if not 0 <= line.colour < raw.COLOURS:
-            new.note("A line has a colour that the program doesn't have")
+            new.note("colour-changed: A line has a colour that the program doesn't have")
         pen = Pen(colour=_colour(line.colour, palette))
         shapes = [Line([place_of(point) for point in ends], pen)]
         new.objects.append(drawing.Object(number, "line", 0, MAIN, shapes, visible=shown, source=line))
     if new.objects and not shown:
-        new.note("The file says that it's empty, so the program doesn't show the lines that are in it")
+        new.note("line-info: The file says that it's empty, so the program doesn't show the lines that are in it")
     if document.surfaces:
-        new.note("What comes after the points isn't known, and could be surfaces")
+        new.note("object-lost: What comes after the points isn't known, and could be surfaces")
     return new
 
 

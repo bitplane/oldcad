@@ -120,7 +120,7 @@ def write(original):
     same = {item.id for item in original.objects if were.get(item.id) == item}
     new = simplify(at_real_size(original), LIMITS, same=same)
     if len({item.layer for item in new.objects}) > 1:
-        new.note("Thinking2D doesn't have layers, so everything is on one")
+        new.note("layer-changed: Thinking2D doesn't have layers, so everything is on one")
     records = _Writer(new, _Sheet(new, bool(before)), same).run()
     if len(records) > MOST_RECORDS:
         raise FormatError(f"Thinking2D would need {len(records)} lines and shapes for this, which is too many")
@@ -145,9 +145,9 @@ class _Sheet:
         size = max(wide, high)
         bigger = next((step for step in steps[:MOST_STEPS] if size * step >= LEAST), 1) if size < TINY else 1
         if smaller > 1:
-            new.note(f"It's {smaller:g} times smaller, to fit on the sheet")
+            new.note(f"scale-changed: It's {smaller:g} times smaller, to fit on the sheet")
         elif bigger > 1:
-            new.note(f"It's {bigger:g} times bigger, as it would be tiny")
+            new.note(f"scale-changed: It's {bigger:g} times bigger, as it would be tiny")
         self.size = bigger / smaller
         self.left, self.top = MARGIN - left * self.size, -MARGIN - top * self.size
 
@@ -181,7 +181,7 @@ class _Writer:
                     self.draw(shape)
                 except _TooFar:
                     del self.found[before:]
-                    self.new.note("Something was too far away for the sheet, and was left out")
+                    self.new.note("object-lost: Something was too far away for the sheet, and was left out")
         return self.found
 
     def draw(self, shape):
@@ -194,7 +194,7 @@ class _Writer:
         elif isinstance(shape, Dimension):
             words = shape.text.encode("cp1252", "replace")
             if len(words) > MOST_LETTERS:
-                self.new.note(f"A text with more than {MOST_LETTERS} letters was cut")
+                self.new.note(f"text-lost: A text with more than {MOST_LETTERS} letters was cut")
             self.add(raw.MEASURE, map(self.sheet.at, shape.points), shape.pen.colour, (1,), words[:MOST_LETTERS])
         else:
             self.line(shape)
@@ -250,14 +250,14 @@ class _Writer:
                 self.dashes(shape, [length * size / self.sheet.size for length in pattern], width)
                 return
             if not 1 / NEAR < size < NEAR:
-                self.new.note("The dashes of a curve have another length")
+                self.new.note("dash-changed: The dashes of a curve have another length")
         self.solid(shape, width, style)
 
     def dashes(self, shape, pattern, width):
         lines = curves.strokes(shape, self.fine)
         length = sum(math.dist(a[:2], b[:2]) for points in lines for a, b in itertools.pairwise(points))
         if length / sum(pattern) * len(pattern) > MOST_DASHES:
-            self.new.note("A line with too many dashes doesn't have any")
+            self.new.note("dash-lost: A line with too many dashes doesn't have any")
             pieces = lines
         else:
             pieces = geometry.split_dashes(lines, pattern, MOST_DASHES)
@@ -379,14 +379,16 @@ class _Writer:
         if any(fill.dots):
             cover = sum(byte.bit_count() for byte in fill.dots) / (8 * len(fill.dots))
         if cover < 1 or fill.pattern:
-            self.new.note("A pattern became one colour, as the program has others")
+            self.new.note("fill-info: A pattern became one colour, as the program has others")
         back = self.rgb(fill.back) if fill.back else tables.WHITE
         mixed = (round(a * cover + b * (1 - cover)) for a, b in zip(colour.rgb, back, strict=True))
         return tables.FILLED, Colour(rgb=tuple(mixed))
 
     def polygon(self, shape, style, colour):
         """Lines all over an area that isn't one of the program's."""
-        self.new.note("An area was filled with lines, as the program can only fill boxes and round shapes")
+        self.new.note(
+            "fill-changed: An area was filled with lines, as the program can only fill boxes and round shapes"
+        )
         edges = [points for points in curves.boundaries(shape, self.fine) if len(points) > 2]
         if not edges:
             return
@@ -396,7 +398,7 @@ class _Writer:
                     self.add(raw.LINE, map(self.sheet.at, ends), colour, (1, tables.SOLID))
             return
         if style in tables.DOTS:
-            self.new.note("A pattern became one colour, as only boxes and round shapes can have it")
+            self.new.note("fill-changed: A pattern became one colour, as only boxes and round shapes can have it")
             bits = tables.DOTS[style]
             cover = sum(byte.bit_count() for byte in bits) / (8 * len(bits))
             level = tables.WHITE[0] * (1 - cover)
@@ -417,7 +419,7 @@ class _Writer:
         if shape.kind == "point":
             self.solid(Line(shape.points[:1] * 2, Pen()), 1, tables.SOLID)
         elif shape.kind != CENTRE:
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
 
     def text(self, shape):
         """A text as lines, unless it was one of the program's. It shows those at a size that nobody can know."""
@@ -432,9 +434,9 @@ class _Writer:
             place = self.sheet.at((x, y + tables.DROP / self.sheet.size))
             self.add(raw.TEXT, [place, place], shape.pen.colour, (), words)
             return
-        self.new.note("A text became lines, as the program doesn't keep the size of one")
+        self.new.note("text-changed: A text became lines, as the program doesn't keep the size of one")
         if _plain(shape.text) != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         for points in _letters(shape).lines:
             self.solid(Line(points, shape.pen), max(1, _int(shape.pen.weight)), tables.SOLID)
 

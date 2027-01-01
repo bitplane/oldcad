@@ -27,7 +27,7 @@ WEIGHTS = 18, 38, 24  # what points, edges and faces take up, apart from the cor
 ROOM = 5000  # for all of it. The program lets you ask for 5600, and then has too little memory left to draw that
 ROUGH = 300, 100, 30, 15  # times smaller than a drawing that the errors of its curves can be
 SPECK = 1e-12  # times the size of a drawing, for what's only left over from sums
-NO_FILLS = "Fills were left out, as faces only hide what's behind them"
+NO_FILLS = "fill-lost: Fills were left out, as faces only hide what's behind them"
 FURTHEST = 1e37  # that BASIC can have
 NAMES = [letter for letter in map(chr, range(33, 127)) if letter not in '",']  # which are between things in a file
 NAMES.sort(key=lambda letter: (not letter.islower(), not letter.isupper(), not letter.isdigit(), letter))
@@ -86,15 +86,15 @@ def write(original):
             break
     if not _fits(found) and _fits(replace(found, faces=[])) and found.edges:
         found.faces = []
-        new.note(f"The faces were left out, as {PROGRAM} only has room for the edges")
+        new.note(f"solid-lost: The faces were left out, as {PROGRAM} only has room for the edges")
     if not _fits(found):
         points, edges, *_ = found.counts
-        new.note(f"{PROGRAM} only has room for about 80 points and edges, and this has {points} and {edges}")
+        new.note(f"file-info: {PROGRAM} only has room for about 80 points and edges, and this has {points} and {edges}")
     found.maxima = _maxima(found, source.maxima if isinstance(source, raw.Document) else raw.MAXIMA)
     if isinstance(source, raw.Animation):
-        new.note("An animation that has changed is written as an object, with the pictures that show")
+        new.note("picture-changed: An animation that has changed is written as an object, with the pictures that show")
     if source and source.problem:
-        new.note("What couldn't be read in the file was left out")
+        new.note("file-lost: What couldn't be read in the file was left out")
     return found.to_bytes(), new.notes
 
 
@@ -162,7 +162,7 @@ class _Writer:
         if not self.found.points:
             raise FormatError(f"There's nothing to draw, and {PROGRAM} can't have an empty file")
         if self.flat:
-            self.new.note("It stands up, as the program looks at things from the front")
+            self.new.note("object-changed: It stands up, as the program looks at things from the front")
         return self.found
 
     def shape(self, shape, layer):
@@ -174,7 +174,7 @@ class _Writer:
         elif isinstance(shape, Area):
             self.area(shape)
         elif self.new.rgb(shape.pen.colour, layer) == PAPER:
-            self.new.note("Lines in the colour of the paper were left out")
+            self.new.note("colour-lost: Lines in the colour of the paper were left out")
         else:
             lines = shape.lines if isinstance(shape, Lines) else None
             if isinstance(shape, Text):
@@ -230,7 +230,7 @@ class _Writer:
             if len(edges) == 1:
                 self.face(corners)
         if len(edges) > 1:
-            self.new.note("An area with holes became its edges, as a face can't have any")
+            self.new.note("fill-changed: An area with holes became its edges, as a face can't have any")
         if shape.fill:
             self.new.note(NO_FILLS)
 
@@ -241,7 +241,7 @@ class _Writer:
     def face(self, corners):
         corners = [corner for place, corner in enumerate(corners) if corner != corners[place - 1]]
         if len(corners) > MOST_CORNERS:
-            self.new.note(f"A face with more than {MOST_CORNERS} corners became its edges")
+            self.new.note(f"solid-changed: A face with more than {MOST_CORNERS} corners became its edges")
         elif len(set(corners)) > 2:
             self.found.faces.append(corners)
 
@@ -250,9 +250,9 @@ class _Writer:
         plain = "".join(nearest(letter, known) for letter in shape.text)
         if not plain.strip() or not shape.height:
             return []
-        self.new.note(f"A text became lines, as {PROGRAM} has no others")
+        self.new.note(f"text-changed: A text became lines, as {PROGRAM} has no others")
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         return lettering.lines(replace(shape, text=plain, font=FONT)).lines
 
 

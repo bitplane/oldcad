@@ -90,7 +90,7 @@ class _Converter:
                 raise FormatError("One of the scales can't be right")
         number = document.sheet
         if number not in tables.SHEETS:
-            self.new.note("The size of the sheet isn't known, so it's taken to be A3")
+            self.new.note("scale-info: The size of the sheet isn't known, so it's taken to be A3")
             number = tables.USUAL_SHEET
         name, size = tables.SHEETS[number]
         self.dot = size[0] / document.dots
@@ -123,7 +123,7 @@ class _Converter:
             shown = document.figure or document.shown(number)
             new.layers[number] = drawing.Layer(number, colour, name, shown, shown, scale)
             if name.startswith(("#p", "#h", "#i", "#j")) and number in used:
-                new.note("What's only filled when it's printed is shown as its outline")
+                new.note("fill-changed: What's only filled when it's printed is shown as its outline")
         for group in range(GROUPS):
             if name := decode(document.group_name(group)):
                 new.layer_lists.setdefault(name, list(range(LAYERS * group, LAYERS * (group + 1))))

@@ -161,7 +161,7 @@ class _Writer:
         if kind == raw.DRAWING:
             left = self.names()
         elif any(layer.name for layer in self.new.layers.values()):
-            self.new.note("An associate doesn't have names for layers")
+            self.new.note("layer-lost: An associate doesn't have names for layers")
         places = {id(record): place for place, record in enumerate(self.source.records)} if self.source else {}
         for item in self.new.objects:
             if item.id in self.same:
@@ -216,7 +216,7 @@ class _Writer:
         layer = layer if layer is not None else min(self.new.layers)
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return None
             pen = None
             colour = self.new.layers[layer].colour
@@ -225,7 +225,7 @@ class _Writer:
             colour = self.new.layers[layer].colour if pen.colour.by else pen.colour
         colour = self.colour(colour)
         if colour is None:
-            self.new.note("Something that was the colour of the paper was left out")
+            self.new.note("colour-lost: Something that was the colour of the paper was left out")
             return None
         style = _style(pen) if pen else 0
         if isinstance(shape, Text):
@@ -256,7 +256,7 @@ class _Writer:
         length = shape.length or usual
         if usual > length * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             height *= length / usual
         place = labels.along(shape.position, shape.angle + math.pi / 2, height * tables.FONT)
         share = {"left": 0, "centre": 0.5, "right": 1}[shape.align]
@@ -266,7 +266,7 @@ class _Writer:
         at = {48: ("<f", length * raw.STEPS), 52: ("<d", math.degrees(shape.angle) % 360)}
         font = shape.font
         if self.original.program != PROGRAM and font not in FONTS:
-            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            self.new.note("text-changed: The letters are in another font, as Windows doesn't have theirs")
             font = FONTS[0]
         words = (value.encode("cp1252", "replace") for value in (shape.text, font))
         return Record(raw.TEXT, _data(raw.NUMBERS, numbers, at), colour, layer, 0, *words)
@@ -329,7 +329,7 @@ def _definition(original, before):
         for shape in (part for whole in child.shapes for part in _sides(whole)):
             colour = new.rgb(shape.pen.colour) or tables.PENS[tables.AQUA]
             if colour == tables.BLACK:
-                new.note("Something that was the colour of the paper was left out")
+                new.note("colour-lost: Something that was the colour of the paper was left out")
                 continue
             looks = tables.stored(colour), _style(shape.pen), name
             if original.source.kind == raw.LINES:

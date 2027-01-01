@@ -86,7 +86,7 @@ def wires(original, limits, same, needs, most, seen_across):
     else:
         raise FormatError(f"There's more in the drawing than {limits.program} has room for")
     if new.unit:
-        new.note("The file doesn't say what unit its numbers are in")
+        new.note("unit-info: The file doesn't say what unit its numbers are in")
     return found, new
 
 
@@ -118,7 +118,7 @@ class _Maker:
                     rgb = self.new.rgb(colour, layer if layer in self.new.layers else min(self.new.layers))
                     points = [tuple((*point, 0)[:3]) for point in points]
                     if rgb == self.new.paper:
-                        self.new.note("Something that's the colour of the paper was left out")
+                        self.new.note("colour-lost: Something that's the colour of the paper was left out")
                     elif points and all(math.isfinite(value) for point in points for value in point):
                         found.append(Wire(points, rgb, closed))
         return self.joined(found)
@@ -165,7 +165,7 @@ class _Maker:
             if shape.kind == "point":
                 colour = next(iter(self.new.layers.values())).colour
                 return [([point], colour, False) for point in shape.points]
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
             return []
         found = self.thin(shape.points, shape.pen, shape.closed)
         return [(points, shape.pen.colour, closed) for points, closed in found]
@@ -179,15 +179,15 @@ class _Maker:
         whole = [*points, points[0]] if closed else points
         edge = geometry.widen([point[:2] for point in whole], pen.width) if level and shows else []
         if not edge:
-            self.new.note("A wide line became a thin one")
+            self.new.note("width-changed: A wide line became a thin one")
             return [(points, closed)]
-        self.new.note("A wide line became its edges")
+        self.new.note("width-changed: A wide line became its edges")
         return [([(*point, *points[0][2:]) for point in edge], True)]
 
     def area(self, shape):
         pen = shape.pen
         colour = (pen or shape.fill).colour
-        self.new.note("An area isn't filled, and only has its edges")
+        self.new.note("fill-lost: An area isn't filled, and only has its edges")
         edges = [edge for edge in curves.boundaries(shape, 0) if edge]
         closed = not (pen and shape.open)
         found = [part for edge in edges for part in (self.thin(edge, pen, closed) if pen else [(edge, closed)])]
@@ -208,11 +208,11 @@ class _Maker:
         if not plain.strip() or not shape.height:
             return []
         if self.without_text:
-            self.new.note("A text was left out, as there's too much for the program")
+            self.new.note("text-lost: A text was left out, as there's too much for the program")
             return []
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
-        self.new.note("A text became lines, as the program has no others")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
+        self.new.note("text-changed: A text became lines, as the program has no others")
         width = shape.width or shape.height * _FONT.width / _FONT.height
         return lettering.lines(replace(shape, text=plain, font=LETTERS, width=width)).lines
 
@@ -277,11 +277,13 @@ def placed(found, new, room, furthest, eye=math.inf):
     if not size:
         raise FormatError("The drawing is too big for the program")
     if size != 1:
-        new.note(f"It's {max(size, 1 / size):g} times {'bigger' if size > 1 else 'smaller'}, to fit on the screen")
+        new.note(
+            f"scale-changed: It's {max(size, 1 / size):g} times {'bigger' if size > 1 else 'smaller'}, to fit on the screen"
+        )
     move = (0, 0, 0)
     if not stays(size):
         move = [-value * size for value in middle]
-        new.note("It was moved to the middle of the screen")
+        new.note("place-changed: It was moved to the middle of the screen")
     moved = [
         replace(wire, points=[tuple(a * size + b for a, b in zip(point, move, strict=True)) for point in wire.points])
         for wire in found

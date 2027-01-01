@@ -93,7 +93,7 @@ def write(original):
         plain.unit = paper.unit  # as a block doesn't have one, and nothing changes that
     new = simplify(plain, replace(LIMITS, unit=paper.unit), same=same)
     if coloured:
-        new.note("Its colours are black and white, as the Atari's screen was")
+        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
     names = before.layers if before else {}
     lost = [
         layer
@@ -101,15 +101,17 @@ def write(original):
         if layer.name not in ("", tables.NAMES.get(number)) and layer != names.get(number)
     ]
     if lost:
-        new.note("The names of the layers were left out, as MultiCAD keeps them in another file")
+        new.note("layer-lost: The names of the layers were left out, as MultiCAD keeps them in another file")
     items = _Items(new, paper, same).run()
     document = Document(paper.header(source, items), items)
     data = document.to_bytes()
     size = len(data) - raw.HEADER
     if size > MOST:
-        new.note(f"It takes up {size} bytes, and MultiCAD only has room for {MOST}, unless it's set to have more")
+        new.note(
+            f"file-info: It takes up {size} bytes, and MultiCAD only has room for {MOST}, unless it's set to have more"
+        )
     elif size > FREE:
-        new.note(f"It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}")
+        new.note(f"file-info: It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}")
     return data, new.notes
 
 
@@ -208,7 +210,7 @@ class _Items:
                 self.layer = min(self.new.layers) if layer is None else layer
                 self.shape(shape)
         if self.paper.offset != (0, 0) and self.paper.chosen:
-            self.new.note("It was moved, as the corner of the sheet is always at 0")
+            self.new.note("place-changed: It was moved, as the corner of the sheet is always at 0")
         return self.found
 
     def add(self, kind, numbers, look, text=b""):
@@ -242,7 +244,7 @@ class _Items:
             self.line(replace(shape, pen=replace(pen, width=0)))
             return
         if any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         for points in curves.strokes(replace(shape, pen=replace(pen, width=0, dots=())), self.paper.dot / 4):
             for start in range(0, max(1, len(points) - 1), MOST_POINTS // 2 - 2):
                 edge = geometry.widen(points[start : start + MOST_POINTS // 2 - 1], pen.width)
@@ -276,7 +278,7 @@ class _Items:
             return
         shape = parts.untilted(shape)
         if shape is None or isinstance(shape, Ellipse) and shape.angle:
-            self.new.note("A curve became short lines", self.paper.dot / 4)
+            self.new.note("curve-changed: A curve became short lines", self.paper.dot / 4)
             for points in curves.strokes(shape, self.paper.dot / 4):
                 for start in range(0, len(points) - 1, MOST_POINTS - 1):
                     self.line(Line(points[start : start + MOST_POINTS], pen))
@@ -324,7 +326,7 @@ class _Items:
         edge = edge if isinstance(edge, list) else parts.untilted(edge)
         whole = not isinstance(edge, list) and abs(edge.end - edge.start) >= math.tau * (1 - 1e-6)
         if not isinstance(edge, list) and (not whole or isinstance(edge, Ellipse) and edge.angle):
-            self.new.note("A curve became short lines", self.paper.dot / 4)
+            self.new.note("curve-changed: A curve became short lines", self.paper.dot / 4)
             edge = curves.flatten(edge, self.paper.dot / 4)
             edge = edge[:-1] if math.dist(edge[0], edge[-1]) < 1e-9 else edge
         if not isinstance(edge, list):
@@ -348,12 +350,12 @@ class _Items:
             return
         name = shape.font if shape.font in letters.FONTS else letters.LINE
         if set(shape.text) - {" "} - set(KNOWN[name].letters):
-            self.new.note("MultiCAD doesn't have some of the letters")
+            self.new.note("text-lost: MultiCAD doesn't have some of the letters")
         grid = shape.height / KNOWN[name].height
         usual = letters.length(shape.text, name) * grid
         if shape.length and usual > shape.length * LONGER:
             grid *= shape.length * LONGER / usual
-            self.new.note("Some texts are smaller, as MultiCAD's letters are wider")
+            self.new.note("text-changed: Some texts are smaller, as MultiCAD's letters are wider")
         size = grid * letters.STEPS.get(name, 15)
         up = letters.UNDER * size * (1 if shape.mirrored else -1)
         x, y = shape.position[0] - up * math.sin(shape.angle), shape.position[1] + up * math.cos(shape.angle)

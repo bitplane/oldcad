@@ -40,7 +40,7 @@ def convert(document):
         for item in new.objects:
             item.view = SCREEN
     if document.rest and not document.problem:
-        new.note("There's something after the last object, which the program doesn't show")
+        new.note("object-info: There's something after the last object, which the program doesn't show")
     return new
 
 

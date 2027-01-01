@@ -76,7 +76,7 @@ def write(original):
     files, notes = write_files(original)
     lost = [name for name in (CUSTOM, TEXT) if files[name]]
     if lost:
-        notes = [*notes, drawing.Note(f"The {' and '.join(lost)} files of the project have the rest of it")]
+        notes = [*notes, drawing.Note(f"file-info: The {' and '.join(lost)} files of the project have the rest of it")]
     return files[raw.COORDINATES], notes
 
 
@@ -115,7 +115,7 @@ def _missing(source):
     lost = {TEXT: source.labels is None and tables.LABEL in codes}
     lost[CUSTOM] = source.corners is None and not codes.isdisjoint(tables.FREE)
     return [
-        drawing.Note(f"The {name} file is empty, as that wasn't there when this was read")
+        drawing.Note(f"file-info: The {name} file is empty, as that wasn't there when this was read")
         for name, gone in lost.items()
         if gone
     ]
@@ -279,7 +279,7 @@ class _Writer:
         xs, ys = zip(*points, strict=True)
         self.move = CORNER - min(xs), -CORNER - max(ys)
         if max(max(xs) - min(xs), max(ys) - min(ys)) > WIDEST:
-            self.lose("The program can only show 900 feet at a time, and this is bigger")
+            self.lose("scale-info: The program can only show 900 feet at a time, and this is bigger")
 
     # Rows.
 
@@ -289,7 +289,7 @@ class _Writer:
         near = tuple(map(round, exact))
         error = math.dist(exact, near) / INCH
         if error > 1e-3:
-            self.lose("Everything is at the nearest sixtieth of an inch", error)
+            self.lose("unit-changed: Everything is at the nearest sixtieth of an inch", error)
         return near
 
     def record(self, code, start, end, size, host=AWAY, turn=0, low=0, high=0):
@@ -310,7 +310,7 @@ class _Writer:
                 return self.text(shape)
             case Dimension():
                 return self.dimension(shape)
-        self.lose(f"A {type(shape).__name__.lower()} was left out")
+        self.lose(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
     def rgb(self, colour):
@@ -326,10 +326,10 @@ class _Writer:
         if wall and len(points) > 1:
             return self.wall(wall, *points)
         if rgb == tables.WHITE:
-            self.lose("White lines were left out")
+            self.lose("line-lost: White lines were left out")
             return []
         if line.pen.dots or line.pen.dashes:
-            self.lose("Lines with dashes became plain ones")
+            self.lose("dash-changed: Lines with dashes became plain ones")
         if width >= THINNEST and rgb == tables.BLACK:
             return self.thick(points, width, line.closed)
         if width >= THINNEST:
@@ -354,7 +354,7 @@ class _Writer:
                 b = b[0] + way[0], b[1] + way[1]
             found.append(self.bar(a, b, width))
         if found:
-            self.lose("Thick black lines and areas are walls")
+            self.lose("building-changed: Thick black lines and areas are walls")
         return found
 
     def bar(self, a, b, width, low=0, high=5850):
@@ -394,7 +394,7 @@ class _Writer:
             self.next -= 1
             low = max(0, round(hole.sill * size * INCH))
             top = low + max(1, round(hole.height * size * INCH)) if hole.height else max(low + 1, high)
-            self.lose("The openings in walls hide the lines that are in them")
+            self.lose("building-changed: The openings in walls hide the lines that are in them")
             found.append(self.record(tables.CUT, bar.start, bar.end, bar.size, host.number, bar.turn, low, top))
         return found
 
@@ -418,24 +418,24 @@ class _Writer:
         box = _box(places)
         if rgb == tables.WHITE:
             if not box:
-                self.lose("White areas that aren't level boxes don't hide what's behind them")
+                self.lose("fill-info: White areas that aren't level boxes don't hide what's behind them")
                 return []
             # An opening clears whatever is behind it.
             left, top, right, bottom = box
             return [self.record(tables.CUT, (left, top), (right, top), bottom - top, AWAY, 0, 0, 1)]
         if rgb == tables.BLACK and fill.cover == 1 and len(edge) == 4 and (bar := self.as_bar(edge)):
-            self.lose("Thick black lines and areas are walls")
+            self.lose("building-changed: Thick black lines and areas are walls")
             return [bar]
         name = "floor" if rgb == tables.ORANGE else "pavement"
         if name == "pavement" and (rgb != tables.BLACK or fill.cover == 1):
-            self.lose("Areas that are black or grey are pavement, which is black dots")
+            self.lose("fill-changed: Areas that are black or grey are pavement, which is black dots")
         code, free = (200, 201) if name == "floor" else (600, 601)
         size, low, high = HEIGHTS[name]
         if box:
             return [self.record(code, box[:2], box[2:], size, AWAY, 0, low, high)]
         parts = geometry.cut_up(places, MOST_IN_ONE)
         if self.saving.bare or len(self.corners) + sum(map(len, parts)) > MOST_CORNERS:
-            self.lose("Some areas are only their edges, as there isn't room for more corners")
+            self.lose("fill-changed: Some areas are only their edges, as there isn't room for more corners")
             pairs = zip(places, [*places[1:], places[0]], strict=True)
             return [self.record(tables.LINE, a, b, *FLAT) for a, b in pairs]
         found = []
@@ -475,7 +475,7 @@ class _Writer:
         line = self.record(tables.DIMENSION_LINE, a, b, *FLAT)
         middle = (a[0] + b[0]) // 2, (a[1] + b[1]) // 2
         inches = round(measure_of(shape).value)
-        self.lose("Dimensions are lines with a length in feet and inches, without arrows")
+        self.lose("dimension-changed: Dimensions are lines with a length in feet and inches, without arrows")
         return [line, self.record(tables.DIMENSION, middle, middle, inches, line.number, 60)]
 
     def text(self, text):
@@ -483,9 +483,9 @@ class _Writer:
         if not words.strip() or not text.height:
             return []
         if abs(text.height / LETTER_HEIGHT - 1) > SAME_SIZE or abs(text.width / LETTER_WIDTH - 1) > SAME_SIZE:
-            self.lose("All the labels have letters of one size on the screen")
+            self.lose("text-changed: All the labels have letters of one size on the screen")
         if self.rgb(text.pen.colour) != tables.GREY:
-            self.lose("All the labels are grey")
+            self.lose("colour-changed: All the labels are grey")
         place = self.at((text.position[0] - DOT_WIDE / 2, text.position[1] - DOT_HIGH / 2))
         record = self.record(tables.LABEL, place, place, 100, AWAY, 60, 2, 12)
         self.labels.append(Label(record.number, words.encode("latin-1", "replace")))

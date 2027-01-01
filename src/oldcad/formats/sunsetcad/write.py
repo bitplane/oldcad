@@ -95,7 +95,7 @@ def write(original):
     for note in notes:
         new.note(note)
     if source and source.rest:
-        new.note("What couldn't be read in the file was left out")
+        new.note("file-lost: What couldn't be read in the file was left out")
     return _Writer(new, source, kept, page).run().to_bytes(), new.notes
 
 
@@ -178,7 +178,7 @@ def _fitted(page, plain, size):
     _, *biggest, _ = tables.PAPERS[-1]
     if not CLOSE < scale < 1 / CLOSE or max(wide, high) > scale * biggest[0] or min(wide, high) > scale * biggest[1]:
         if scales:
-            notes = ["The scale isn't the drawing's, as no paper is big enough for that"]
+            notes = ["scale-changed: The scale isn't the drawing's, as no paper is big enough for that"]
         a4 = tables.PAPERS[0 if page.unit == raw.INCHES else 5]
         long, short = (side * drawing.UNITS[a4[3]] for side in a4[1:3])
         scale = max(max(wide, high) / long, min(wide, high) / short)
@@ -278,7 +278,7 @@ class _Writer:
             raise FormatError(f"{PROGRAM} can't have more than {MOST_RECORDS} lines, and this drawing needs more")
         if string is not None:
             if (number := self.string(string)) is None:
-                self.new.note(f"{PROGRAM} has no room for some of the texts")
+                self.new.note(f"text-lost: {PROGRAM} has no room for some of the texts")
                 return
             records[0] = records[0].with_string(number)
             if len(self.parts.blocks[-1].items) + len(records) > raw.MOST_RECORDS:
@@ -298,7 +298,7 @@ class _Writer:
         if size <= MEMBERS and len(blocks[-1].items) + size > MEMBERS and len(blocks) < raw.FEW_BLOCKS:
             blocks.append(Block())
         if len(blocks[-1].items) + size > MEMBERS:
-            self.new.note("Some lines aren't in a group, as there are too many")
+            self.new.note("group-changed: Some lines aren't in a group, as there are too many")
             return 0
         self.parts.places.append((len(blocks) - 1, len(blocks[-1].items), size))
         return len(self.parts.places)
@@ -331,7 +331,7 @@ class _Writer:
             return self.others[number, style]
         free = next((other for other in range(raw.LAYERS) if other not in self.new.layers), None)
         if free is None:
-            self.new.note("There's no layer left for some of the line styles")
+            self.new.note("layer-changed: There's no layer left for some of the line styles")
             return number
         old = self.new.layers[number]
         names = {layer.name for layer in self.new.layers.values()}
@@ -339,7 +339,7 @@ class _Writer:
         tries = (old.name[: LIMITS.layer_name - len(ending)] + ending for ending in endings)
         name = next(one for one in tries if one not in names) if old.name else ""
         self.new.layers[free] = replace(old, number=free, name=name)
-        self.new.note("A layer was split, because each can only have one line style")
+        self.new.note("layer-changed: A layer was split, because each can only have one line style")
         self.styles[free] = style
         self.others[number, style] = free
         return free
@@ -352,7 +352,7 @@ class _Writer:
     def shape(self, shape, layer):
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return
             layer = self.layer(layer, self.dots_of(layer))
             for point in shape.points:
@@ -419,7 +419,7 @@ class _Writer:
         face, lines = tables.letters_of(name, family), shape.text.split("\n")
         height = abs(shape.height) / face.capital
         if len(lines) > 1 and not math.isclose(shape.line_spacing, 1 / face.capital, rel_tol=EVEN):
-            self.new.note("A text with several lines became several texts")
+            self.new.note("text-changed: A text with several lines became several texts")
             down = shape.line_spacing * shape.height
             for row, line in enumerate(lines):
                 length = shape.length and shape.length * LIMITS.length_of(line) / max(map(LIMITS.length_of, lines))
@@ -459,7 +459,7 @@ class _Writer:
         known = [*(font[0] for font in self.fonts), *FONTS, *OTHERS]
         found = next((one for one in known if one.lower() == name.lower()), None)
         if found is None or found not in [font[0] for font in self.fonts] and len(self.fonts) == raw.FONTS:
-            self.new.note("A text has another font")
+            self.new.note("text-changed: A text has another font")
             found = "Arial" if shape.proportional else "Courier New"
         return found
 

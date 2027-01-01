@@ -80,7 +80,7 @@ class _Converter:
             for point in points_of(found.shape):
                 away = [place + more for place, more in zip(point, start, strict=True)]
                 if not all(-1 <= place <= side + 1 for place, side in zip(away, size, strict=True)):
-                    self.new.note("The sheet was left out, as some of the drawing isn't on it")
+                    self.new.note("place-lost: The sheet was left out, as some of the drawing isn't on it")
                     return
         self.new.sheet = drawing.Sheet("", header.sheet, "mm")
         self.new.views[SHEET] = drawing.View(scale=1 / header.dot, ratio=1 / header.dot, origin=tuple(start))
@@ -157,7 +157,9 @@ class _Converter:
 
     def mode(self, mode):
         if mode == MIXED:
-            self.new.note("Something is drawn as if it covers what's behind it, and the program mixed them")
+            self.new.note(
+                "order-changed: Something is drawn as if it covers what's behind it, and the program mixed them"
+            )
         return mode
 
     def colour(self, number):

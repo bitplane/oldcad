@@ -237,7 +237,7 @@ def test_an_unknown_item_is_a_box():
     data = (OURS / "fine" / "boulder1.lnd").read_bytes().replace(b"0\tBoulder", b"0\tSundial")
     drawing = oldcad.read(data)
     assert isinstance(only(drawing).shapes[0], Line)
-    assert drawing.notes == [model.Note("An item that oldcad doesn't know is only a box")]
+    assert drawing.notes == [model.Note("object-lost: An item that oldcad doesn't know is only a box")]
 
 
 def test_other_files():

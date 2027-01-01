@@ -38,22 +38,22 @@ def write(original):
     faces, loose, others, holes = _faces(original)
     if not faces:
         raise FormatError("QuikGrid only has surfaces, and nothing in the drawing has any height to make one from")
-    note("Everything that isn't a surface was left out", others)
-    note("A hole in an area was filled in", holes)
+    note("solid-lost: Everything that isn't a surface was left out", others)
+    note("fill-changed: A hole in an area was filled in", holes)
     grid = _as_it_is(faces, loose)
     if not grid:
-        note("A point that isn't part of a surface was left out", len(loose))
+        note("solid-lost: A point that isn't part of a surface was left out", len(loose))
         grid = _as_it_is(faces, [])
     if not grid:
         grid = _from_above(faces)
         across, up = len(grid.across), len(grid.up)
-        note(f"It's now a grid of {across} by {up} heights, and only has what can be seen from above")
+        note(f"solid-changed: It's now a grid of {across} by {up} heights, and only has what can be seen from above")
     heights = [height for column in grid.columns for height in column if height is not None]
     if not heights:
         raise FormatError("There's nothing of the surface to see from above")
     grid = replace(grid, added=-min(heights), degrees=bool(source and source.degrees))
     if original.unit:
-        note("The file doesn't say what unit its numbers are in")
+        note("unit-lost: The file doesn't say what unit its numbers are in")
     return grid.to_bytes(), notes
 
 

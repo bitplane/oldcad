@@ -92,7 +92,7 @@ def write(original):
     limits = replace(LIMITS, unit="" if original.unit not in drawing.UNITS else "mm")
     new = simplify(plain, limits, same=same)
     if coloured:
-        new.note("Its colours are black and white, as the Atari's screen was")
+        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
     sheet = _Sheet(new, usual_factor(source) if before else None)
     records = _Records(new, sheet, {number: item.source for number, item in were.items()}, same).run()
     return Document(records).to_bytes(), new.notes
@@ -111,7 +111,11 @@ class _Sheet:
         scale = _scale(wide * UNITS, high * UNITS, (1, 2, 5) if has_text else (1,))
         if scale != 1:
             smaller = f"{scale:g} times smaller, to fit on the sheet"
-            new.note(f"It's {smaller}" if scale > 1 else f"It's {1 / scale:g} times bigger, as it would be tiny")
+            new.note(
+                f"scale-changed: It's {smaller}"
+                if scale > 1
+                else f"scale-changed: It's {1 / scale:g} times bigger, as it would be tiny"
+            )
         self.size = UNITS / scale
         self.factor = factor_for(wide * self.size, high * self.size)
         if wide or high or left or top:
@@ -192,7 +196,7 @@ class _Records:
     def name(self, item):
         name = bytes(encode(item.name or item.kind))
         if len(name) > raw.MOST_NAME:
-            self.new.note(f"The name of a group was cut to {raw.MOST_NAME} letters")
+            self.new.note(f"group-lost: The name of a group was cut to {raw.MOST_NAME} letters")
         return name[: raw.MOST_NAME]
 
     def number(self):
@@ -234,7 +238,7 @@ class _Records:
             else:
                 self.line(shape)
         except _TooFar:
-            self.new.note("Something was too far away for the sheet, and was left out")
+            self.new.note("object-lost: Something was too far away for the sheet, and was left out")
 
     def look(self, pen):
         style = _STYLES.get(pen.dots, 1) if pen.weight == 1 else 1
@@ -250,7 +254,7 @@ class _Records:
             self.line(replace(shape, pen=replace(thin, weight=weight)))
             return
         if any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         for points in curves.strokes(replace(shape, pen=replace(thin, dots=())), self.fine):
             edge = geometry.widen(points, pen.width)
             if edge:
@@ -306,7 +310,7 @@ class _Records:
         self.simple(middle, raw.ARC if isinstance(shape, Arc) else raw.ELLIPSE_ARC, look, own)
 
     def curve(self, shape):
-        self.new.note("A curve became short lines", self.fine)
+        self.new.note("curve-changed: A curve became short lines", self.fine)
         for points in curves.strokes(shape, self.fine):
             ends = (shape.ends, shape.end_sizes) if isinstance(shape, Arc) else (("", ""), (0, 0))
             self.line(Line(points, shape.pen, ends=ends[0], end_sizes=ends[1]))
@@ -317,7 +321,7 @@ class _Records:
         found = []
         for end, size in zip(shape.ends, shape.end_sizes, strict=True):
             if end == "arrow" and size and not 0.5 < size * self.sheet.size / usual < 2:
-                self.new.note("An arrow is the size that the program draws it")
+                self.new.note("line-changed: An arrow is the size that the program draws it")
             found.append(ARROW if end == "arrow" else 0)
         for part in parts.line_ends(shape, self.sheet.dot / self.sheet.size / 0.35):
             if isinstance(part.boundaries[0], Arc):
@@ -410,7 +414,9 @@ class _Records:
         edges = [[self.sheet.at(point) for point in edge] for edge in edges if len(edge) > 2]
         boxes = _boxes(edges, self.sheet.dot)
         if boxes:
-            self.new.note("An area was cut into boxes, as the program can only fill those and round shapes")
+            self.new.note(
+                "fill-changed: An area was cut into boxes, as the program can only fill those and round shapes"
+            )
         for left, top, right, bottom in boxes:
             self.simple((left, top), raw.BOX, look, (bottom, right))
 
@@ -421,14 +427,14 @@ class _Records:
             return
         said = encode(shape.text)
         if any(code == ord("?") != ord(letter) for code, letter in zip(said, shape.text, strict=True)):
-            self.new.note("STudent-CAD2 doesn't have some of the letters")
+            self.new.note("text-lost: STudent-CAD2 doesn't have some of the letters")
         white = not _ink(shape.pen.colour)
         style = BOLD * shape.bold | ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
         if self.was and self.was.type == raw.SIMPLE and self.was.kind == raw.TEXT:
             style |= self.was.text[2] & ~(BOLD | ITALIC | UNDERLINED)
         elif white:
             # There's paper round its letters, so nobody could see it.
-            self.new.note("A white text became black")
+            self.new.note("colour-changed: A white text became black")
             white = False
         size = self.sheet.size / self.sheet.dot
         high, long = shape.height * size, (shape.length or shape.width * LIMITS.length_of(shape.text)) * size
@@ -442,7 +448,7 @@ class _Records:
         option = min(letters.OFFERED, key=apart)
         font, times = letters.OFFERED[option]
         if not 1 / NEAR <= font.height * times / high <= NEAR:
-            self.new.note("A text has the nearest of the six sizes that the program has")
+            self.new.note("text-changed: A text has the nearest of the six sizes that the program has")
         angle = round(math.degrees(shape.angle) / 90) % 4 * 900
         own = raw.LETTERS.pack(bytes(said), angle, style, 0, option, 0)
         self.simple(self.sheet.at(shape.position), raw.TEXT, Look(0, 0, 0, 0, colour=int(not white)), own)

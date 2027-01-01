@@ -199,10 +199,10 @@ def _fit(new, inch):
         less = next((size for size in SIZES if needed / size <= MOST_STEP), None)
         if not less:
             raise FormatError(f"That's too big for {PROGRAM}")
-        size, notes = 1 / less, [f"It's {less} times smaller, as the biggest plan is 1547 by 1136 feet"]
+        size, notes = 1 / less, [f"scale-changed: It's {less} times smaller, as the biggest plan is 1547 by 1136 feet"]
     elif 0 < max(wide, high) < SMALL * inch and not any(isinstance(shape, Dimension) for shape in shapes):
         size = next((size for size in SIZES if max(wide, high) * size >= WANTED * inch), SIZES[-1])
-        notes = [f"It's {size} times bigger, as nothing can be smaller than an inch"]
+        notes = [f"scale-changed: It's {size} times bigger, as nothing can be smaller than an inch"]
     step = max(1, math.ceil(needed * size - CLOSE))
     dot = step * inch / size
     middle = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
@@ -264,7 +264,7 @@ class _Writer:
         near = tuple(map(round, exact))
         error = math.dist(exact, near)
         if error > 1e-3:
-            self.lose("Everything is at the nearest dot of the plan", error * self.sheet.dot)
+            self.lose("scale-changed: Everything is at the nearest dot of the plan", error * self.sheet.dot)
         return near
 
     def is_paper(self, colour):
@@ -280,7 +280,7 @@ class _Writer:
         weight = pen.width / self.sheet.dot if pen.width else pen.weight
         if weight >= (1 + THICK) / 2:
             if pen.dots:
-                self.lose("A wide line with dots is a plain one")
+                self.lose("width-changed: A wide line with dots is a plain one")
             return raw.THICK
         return raw.DOTTED if pen.dots else 0
 
@@ -307,7 +307,7 @@ class _Writer:
                 return [self.figure(shape)]
             case Dimension():
                 return [self.record(raw.DIMENSION, [value for point in shape.points for value in self.at(point)])]
-        self.lose(f"A {type(shape).__name__.lower()} was left out")
+        self.lose(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
     def line(self, points, pen, closed=False):
@@ -342,7 +342,7 @@ class _Writer:
                 found = self.arc(curve, centre, sizes[0], style)
             if found:
                 if curve.pen.dots:
-                    self.lose("Only straight lines can be dotted")
+                    self.lose("dash-changed: Only straight lines can be dotted")
                 return [found]
         return self.line(curves.flatten(curve, dot / 4), curve.pen)
 
@@ -357,7 +357,7 @@ class _Writer:
             error = math.dist(self.sheet.exact((x, y)), near)
             if error > ROUND:
                 return None
-            self.lose("Everything is at the nearest dot of the plan", error * self.sheet.dot)
+            self.lose("scale-changed: Everything is at the nearest dot of the plan", error * self.sheet.dot)
         start, end = degrees
         if start == end:
             return None
@@ -379,14 +379,16 @@ class _Writer:
             if left < right and top < bottom:
                 found.append(self.record(raw.BLANK, (left, top, right, bottom)))
         elif self.saving.bare:
-            self.lose("Areas aren't filled, as there's only room for so many lines")
+            self.lose("fill-lost: Areas aren't filled, as there's only room for so many lines")
         else:
             apart = self.saving.apart * round(1 / area.fill.cover)
             kind = raw.ERASED if white else raw.LINE
             found += [self.record(kind, (start, y, end, y)) for y, start, end in _rows(edges, apart)]
-            self.lose("A filled area became lines")
+            self.lose("fill-changed: A filled area became lines")
             if self.saving.apart > 1:
-                self.lose("The lines that fill an area are further apart, as there's only room for so many")
+                self.lose(
+                    "fill-changed: The lines that fill an area are further apart, as there's only room for so many"
+                )
         if area.pen:
             for edge in area.boundaries:
                 if isinstance(edge, list):
@@ -404,13 +406,13 @@ class _Writer:
         level = self.saving.plain or abs(math.remainder(text.angle, math.tau)) < CLOSE
         if level and not white and (size <= BIGGEST_LETTER or self.saving.plain):
             if abs(math.remainder(text.angle, math.tau)) >= CLOSE:
-                self.lose("A text was made level")
+                self.lose("text-changed: A text was made level")
             if abs(size - 1) > 0.02:
-                self.lose("The letters of a text are the only size there is")
+                self.lose("text-changed: The letters of a text are the only size there is")
             x, y = self.at(text.position)
             long = letters.width(words)
             return [self.record(raw.TEXT, (x, y - BASELINE, x + long, y - BASELINE + 6), words.encode("ascii"))]
-        self.lose("A text that's big or turned became lines")
+        self.lose("text-changed: A text that's big or turned became lines")
         bigger = max(1, SMALLEST_LETTER / (text.height / self.sheet.dot))
         sizes = {name: getattr(text, name) * bigger for name in ("height", "width", "length")}
         drawn = lettering.lines(replace(text, text=words, font=letters.FONT, **sizes))

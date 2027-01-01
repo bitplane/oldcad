@@ -120,10 +120,10 @@ class _Converter:
     def notes(self, new):
         if len(new.layers) > 1:
             new.note(
-                "The program shows 110 inches of the height at a time, so what's above or below is on hidden layers"
+                "unit-changed: The program shows 110 inches of the height at a time, so what's above or below is on hidden layers"
             )
         if self.parts:
-            new.note("The parts from the program's library are plain shapes of about the same size")
+            new.note("group-info: The parts from the program's library are plain shapes of about the same size")
         for text, count in self.lost.items():
             new.note(text, count=count)
 
@@ -193,7 +193,7 @@ class _Converter:
         elif code in tables.PARTS or code in tables.HINGED:
             self.part(item, record)
         else:
-            self.lose("A part that oldcad doesn't know is only a line")
+            self.lose("group-lost: A part that oldcad doesn't know is only a line")
             if record.start != record.end:
                 item.shapes = [Line([place_of(*record.start), place_of(*record.end)], tables.PEN)]
         self.heights(item, record)
@@ -231,7 +231,7 @@ class _Converter:
         edge = [point for place, point in enumerate(edge) if not place or point != edge[place - 1]]
         if len(edge) < 3:
             missing = "the .CUSTOM file, which isn't beside it" if self.document.corners is None else "its file"
-            self.lose(f"The corners of an area aren't in {missing}")
+            self.lose(f"fill-changed: The corners of an area aren't in {missing}")
             return []
         return [Area([self.edge(edge)], fill)]
 
@@ -325,7 +325,7 @@ class _Converter:
         label = self.labels.get(record.number)
         if label is None:
             missing = "in the .TEXT file, which isn't beside it" if self.document.labels is None else "in its file"
-            self.lose(f"The words of a label aren't {missing}")
+            self.lose(f"text-lost: The words of a label aren't {missing}")
             return
         words = words_of(label)
         if words.strip():

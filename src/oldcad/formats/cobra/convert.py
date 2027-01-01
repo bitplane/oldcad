@@ -28,7 +28,9 @@ def convert(document):
                 drawing.Object(number, "picture", LAYER, shapes=shapes, visible=number == 1, source=picture)
             )
         if len(document.pictures) > 1:
-            new.note(f"It's an animation with {len(document.pictures)} pictures, and only the first one shows")
+            new.note(
+                f"picture-lost: It's an animation with {len(document.pictures)} pictures, and only the first one shows"
+            )
         return new
     new.views[VIEW] = drawing.View("cavalière", turn=OBLIQUE)
     shapes = _shapes(document)

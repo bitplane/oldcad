@@ -32,8 +32,8 @@ KINDS = {
 }
 MOST_LINES = 100000  # to fill one area with
 GAP = 1.25  # how far apart the objects of a library are shown, in sizes of the biggest
-FONT_NOTE = "The file doesn't say which font its texts had, so they're in the program's usual one"
-UNITS_NOTE = "The file doesn't say how its dimensions are written, so they're in feet and inches"
+FONT_NOTE = "font-info: The file doesn't say which font its texts had, so they're in the program's usual one"
+UNITS_NOTE = "dimension-info: The file doesn't say how its dimensions are written, so they're in feet and inches"
 
 
 def convert(document):
@@ -61,7 +61,7 @@ class _Converter:
                 if placement.number in self.objects:
                     self.put(number, placement)
                 else:
-                    new.note("An object that isn't in the file was left out")
+                    new.note("object-lost: An object that isn't in the file was left out")
         placed = {placement.number for layer in document.layers for placement in layer.placements}
         for number, item in self.objects.items():
             if number not in placed and self.objects.get(item.number, item) is item and number in (item.number, 0):
@@ -91,8 +91,10 @@ class _Converter:
             self.new.objects.append(
                 drawing.Object(next(self.numbers), "object", shapes=[shape], name=symbol.name, worked_out=True)
             )
-        self.new.note("A library doesn't say how long its units are, so they're the program's usual 1/16 inch")
-        self.new.note("The objects of a library are shown side by side, as they aren't placed anywhere")
+        self.new.note(
+            "unit-info: A library doesn't say how long its units are, so they're the program's usual 1/16 inch"
+        )
+        self.new.note("symbol-info: The objects of a library are shown side by side, as they aren't placed anywhere")
 
     def at(self, point):
         return point[0] * self.scale, -point[1] * self.scale
@@ -139,7 +141,7 @@ class _Converter:
         elif element.kind == raw.PATTERN:
             self.pattern(element, made, placement)
         elif element.kind == raw.UNKNOWN:
-            self.new.note("There's a kind of element that nobody knows")
+            self.new.note("object-lost: There's a kind of element that nobody knows")
         elif element.kind == raw.TEXT:
             made.shapes = self.text(element)
         elif element.kind in raw.PATHS:
@@ -148,7 +150,7 @@ class _Converter:
             made.shapes = self.simple(element, self.pen(element, size))
 
     def once(self, text):
-        if text not in {note.text for note in self.new.notes}:
+        if drawing.Note(text).text not in {note.text for note in self.new.notes}:
             self.new.note(text)
 
     def simple(self, element, pen):
@@ -178,13 +180,15 @@ class _Converter:
     def path(self, element, made, pen):
         points = [self.at(point) for point in element.path]
         if len(points) < 2:
-            self.new.note("A line or curve has lost its points, as the program's text form leaves them out")
+            self.new.note("line-lost: A line or curve has lost its points, as the program's text form leaves them out")
         elif element.kind == raw.JOINED or len(points) == 2:
             made.shapes = [Line(points, pen)]
         elif curve := smooth(points):
             made.shapes = [Bezier(curve, pen)]
             if len(points) == 3:
-                self.new.note("A curve through three points isn't shown, as the program doesn't show those either")
+                self.new.note(
+                    "curve-lost: A curve through three points isn't shown, as the program doesn't show those either"
+                )
                 made.drawn = []
 
     def text(self, element):
@@ -212,9 +216,11 @@ class _Converter:
         made.shapes = [Area([[a, (b[0], a[1]), b, (a[0], b[1])]], fill)]
         made.drawn, made.worked_out = [], True
         if not tile:
-            self.new.note("The object that a pattern is made of isn't in the file")
+            self.new.note("symbol-lost: The object that a pattern is made of isn't in the file")
         elif placement.turn % 360:
-            self.new.note("A pattern in an object that's turned isn't shown, as the program doesn't show it either")
+            self.new.note(
+                "fill-lost: A pattern in an object that's turned isn't shown, as the program doesn't show it either"
+            )
         else:
             made.drawn = self.copies(element, tile, placement)
 
@@ -227,13 +233,13 @@ class _Converter:
         left, top, right, low = tile.box
         steps = abs(right - left) * scale, abs(low - top) * scale
         if not all(steps):
-            self.new.note("A pattern was left out, as the object that it's made of has no size")
+            self.new.note("fill-lost: A pattern was left out, as the object that it's made of has no size")
             return []
         lines, circles = {}, []
         for part in tile.elements:
             if part.kind in (raw.PATTERN, raw.TEXT, raw.POINT, raw.UNKNOWN, *raw.DIMENSIONS):
                 if part.kind != raw.POINT:
-                    self.new.note("A text, dimension or pattern in a pattern was left out")
+                    self.new.note("text-lost: A text, dimension or pattern in a pattern was left out")
                 continue
             holder = drawing.Object(0, "")
             self.element(part, holder, raw.Placement(0, 0, 1, 0, 0))
@@ -250,7 +256,7 @@ class _Converter:
         last = [math.floor((area[axis + 2] - box[axis]) / steps[axis]) for axis in (0, 1)]
         count = max(0, last[0] - first[0] + 1) * max(0, last[1] - first[1] + 1)
         if count * (len(circles) + sum(map(len, lines.values()))) > MOST_LINES:
-            self.new.note("A pattern was left out, as there's too much of it")
+            self.new.note("fill-lost: A pattern was left out, as there's too much of it")
             return []
         places = [
             (across * steps[0], up * steps[1])

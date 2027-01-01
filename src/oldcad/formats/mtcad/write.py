@@ -90,7 +90,7 @@ class _Writer:
             # Several layers can have the same name here.
             self.new.layers[number].name = original.layers[number].name
         if before and before.symbols != original.symbols:
-            self.note("What's in a linked drawing is in another file, so changes to it were left out")
+            self.note("object-lost: What's in a linked drawing is in another file, so changes to it were left out")
 
     def run(self):
         self.size_up()
@@ -127,7 +127,7 @@ class _Writer:
                 self.decimals -= 1
             self.step = 1 / 10**self.decimals
             if points and size and not self.fine(points, size) and size < 1000 * self.step:
-                self.note("It's very small, so its places are rough", self.step / 2)
+                self.note("scale-changed: It's very small, so its places are rough", self.step / 2)
         if reach > FURTHEST * self.step:
             raise FormatError("Something is too far away for MTcad")
         scales = Counter(found.scale or self.scale_of(found.layer) for found in self.new.walk(hidden=True))
@@ -197,14 +197,14 @@ class _Writer:
     def new_group(self):
         number = next(self.free, 0)
         if not number:
-            self.note("There were too many groups, so some came apart")
+            self.note("group-changed: There were too many groups, so some came apart")
         return number
 
     def shape(self, shape, colour, layer, group):
         if colour.by:
             colour = self.new.layers[layer].colour if layer in self.new.layers else Colour(len(tables.PENS) - 1)
         if not colour.number:
-            self.note("Something in the colour of the paper was left out")
+            self.note("colour-lost: Something in the colour of the paper was left out")
             return
         look = {"colour": colour.number, "layer": layer or 0, "group": group or 0}
         if isinstance(shape, Text):
@@ -212,13 +212,13 @@ class _Writer:
             return
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.note("A mark for the screen was left out")
+                self.note("marker-lost: A mark for the screen was left out")
                 return
             for point in shape.points:
                 self.items.append(Item(raw.CIRCLE, (*self.at(point), 0, 0, WHOLE), **look))
             return
         if shape.pen.width:
-            self.note("A line lost its width")
+            self.note("width-changed: A line lost its width")
         look["style"] = tables.STYLES.index(tuple(shape.pen.dots)) if tuple(shape.pen.dots) in tables.STYLES else 0
         if isinstance(shape, Arc):
             self.arc(shape, look)
@@ -228,13 +228,13 @@ class _Writer:
     def arc(self, arc, look):
         centre, radius = self.at(arc.centre), self.whole(abs(arc.radius))
         if not radius:
-            self.note("A tiny circle became a point")
+            self.note("curve-changed: A tiny circle became a point")
         start, end = sorted((arc.start, arc.end))
         angles = 0, WHOLE
         if end - start < math.tau - 1e-9:
             angles = tuple(round(math.degrees(angle % math.tau) * DEGREE) % WHOLE for angle in (start, end))
             if angles[0] == angles[1]:
-                self.note("A tiny arc was left out")
+                self.note("curve-lost: A tiny arc was left out")
                 return
         self.items.append(Item(raw.CIRCLE, (*centre, radius, *angles), **look))
 
@@ -256,7 +256,7 @@ class _Writer:
             self.upright(shape, rows, look)
             return
         if len(rows) > 1:
-            self.note("A text with several lines became several texts")
+            self.note("text-changed: A text with several lines became several texts")
             look = look | {"group": look["group"] or self.new_group()}
         for number, row in enumerate(rows):
             # The longest line has the length of the text.
@@ -342,7 +342,9 @@ class _Writer:
         larger = self.scale < 1
         near = max(1, min(FURTHEST, round(1 / self.scale if larger else self.scale)))
         if not math.isclose(near, 1 / self.scale if larger else self.scale, rel_tol=1e-6):
-            self.note(f"The scale became {f'{near}:1' if larger else f'1:{near}'}, as MTcad only has whole numbers")
+            self.note(
+                f"scale-changed: The scale became {f'{near}:1' if larger else f'1:{near}'}, as MTcad only has whole numbers"
+            )
         return -near if larger and near > 1 else near
 
     def window(self):
@@ -367,7 +369,7 @@ class _Writer:
         if self.lists == (self.before.layer_lists if self.before else {}):
             return bytes(names)
         if len(self.lists) > raw.LISTS:
-            self.note(f"MTcad only has {raw.LISTS} groups of layers, so some were left out")
+            self.note(f"group-lost: MTcad only has {raw.LISTS} groups of layers, so some were left out")
         names[raw.SWITCHES :] = bytes(raw.NAMES - raw.SWITCHES)
         for number, (name, layers) in enumerate(itertools.islice(self.lists.items(), raw.LISTS)):
             for layer in layers:
@@ -381,7 +383,7 @@ class _Writer:
         """A name in as many bytes as there's room for, without half a letter at its end."""
         letters, room = name.encode(SHIFT_JIS, "replace"), raw.NAME - 1
         if len(letters) > room:
-            self.note(f"A name was cut to {room} letters, or half as many Japanese ones")
+            self.note(f"name-lost: A name was cut to {room} letters, or half as many Japanese ones")
             letters = letters[:room].decode(SHIFT_JIS, "ignore").encode(SHIFT_JIS)
         return letters.ljust(raw.NAME, b"\0")
 

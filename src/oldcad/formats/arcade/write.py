@@ -120,7 +120,9 @@ class _Writer:
             size = tuple(round(length / UNIT) for length in before.sheet.size)
             sheets = {tables.USUAL: (before.sheet.name, size)}
             if size != tables.SHEETS[tables.USUAL][1]:
-                self.notes.append("The sheet isn't in the file, and ARCADE shows it on DIN A3 until you choose another")
+                self.notes.append(
+                    "place-changed: The sheet isn't in the file, and ARCADE shows it on DIN A3 until you choose another"
+                )
         if ours:
             were = {item.id: item for item in before.everything()}
             self.same = {item.id for item in original.everything() if were.get(item.id) == item}
@@ -133,13 +135,13 @@ class _Writer:
         for text in self.notes + self.paper.notes:
             self.new.note(text)
         if coloured:
-            self.new.note("Its colours are black and white, as the Atari's screen was")
+            self.new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
         if self.only_symbols:
             return self.library(), self.new.notes
         pencil = _Pencil(self.new, self.sources, self.paper.at, self.paper.long)
         records = [record for item in self.new.objects for record in pencil.item(item)]
         if self.source and self.source.kind == raw.DRAWING:
-            self.new.note("It's a layer, as an ARCADE drawing only has the names of other files")
+            self.new.note("layer-changed: It's a layer, as an ARCADE drawing only has the names of other files")
         old = self.source.layers[1] if self.source and self.source.kind == raw.LAYER else Layer()
         return Document(raw.LAYER, {1: Layer(records, old.check, old.spare)}).to_bytes(), self.new.notes
 
@@ -158,7 +160,7 @@ class _Writer:
             pencil = _Pencil(self.new, self.sources, lambda point: (point[0] / UNIT, -point[1] / UNIT), _long)
             inside = [record for child in item.children for record in pencil.item(child)]
             if not inside:
-                self.new.note("A symbol with nothing in it was left out")
+                self.new.note("symbol-lost: A symbol with nothing in it was left out")
                 continue
             left, top, right, low = _around(inside)
             inside = [_moved(record, -left, -top) for record in inside]
@@ -240,7 +242,7 @@ class _Pencil:
             return
         weight = self.width(weight)
         if weight > 1 and any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         look = {"style": _STYLES.get(pen.dots, 1) if weight == 1 else 1, "weight": weight}
         if isinstance(shape, Outline):
             for part in shape.parts:
@@ -250,7 +252,7 @@ class _Pencil:
             self.add(raw.ARC, places, **look)
             return
         if isinstance(shape, (Arc, Ellipse)):
-            self.new.note("A curve became short lines")
+            self.new.note("curve-changed: A curve became short lines")
         points = self.flat(shape)
         if getattr(shape, "closed", False) and _is_near(points):
             corners = _corners(points)
@@ -263,12 +265,12 @@ class _Pencil:
         runs = [points]
         if not _is_near(points):
             runs = geometry.clip_line(points, (-FURTHEST, -FURTHEST, FURTHEST, FURTHEST))
-            self.new.note("Lines that go far beyond the sheet were cut off")
+            self.new.note("line-lost: Lines that go far beyond the sheet were cut off")
         for run in runs:
             dashes = [DOT * length for length in tables.STYLES.get(look["style"], ())]
             if dashes and len(run) > 2 and min(itertools.starmap(math.dist, itertools.pairwise(run))) < sum(dashes):
                 # Each line starts its dashes again, so short ones wouldn't have any gaps.
-                self.new.note("The dashes of a curve became single lines")
+                self.new.note("dash-changed: The dashes of a curve became single lines")
                 for dash in geometry.split_dashes([run], dashes, geometry.MOST_CORNERS):
                     self.run(dash, weight=weight)
                 continue
@@ -277,7 +279,7 @@ class _Pencil:
     def width(self, weight):
         near = min(WIDTHS, key=lambda dots: abs(dots - weight))
         if near != weight:
-            self.new.note("A line has the nearest width there is")
+            self.new.note("width-changed: A line has the nearest width there is")
         return near
 
     def run(self, points, **look):
@@ -289,7 +291,7 @@ class _Pencil:
     def wide(self, shape, across):
         """A line as an area, for one that's wider than the program's are, or white."""
         if any(shape.pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         number = atari.NO_DOTS if shape.pen.colour == PAPER else atari.ALL_DOTS
         for points in curves.strokes(replace(shape, pen=Pen(colour=INK)), DOT / 4 / self.long(1)):
             if edge := geometry.widen([self.place(point) for point in points], across):
@@ -355,7 +357,7 @@ class _Pencil:
                 return
         points = [self.flat(edge) for edge in edges]
         if not all(map(_is_near, points)):
-            self.new.note("Areas that go far beyond the sheet were cut off")
+            self.new.note("fill-lost: Areas that go far beyond the sheet were cut off")
             points = [geometry.clip_area(edge, (-FURTHEST, -FURTHEST, FURTHEST, FURTHEST)) for edge in points]
         for group in geometry.separate(points) if len(points) > 1 else [points]:
             self.polygon(geometry.join_holes(group) if len(group) > 1 else group[0], **look)
@@ -383,22 +385,22 @@ class _Pencil:
         if not said.strip() or shape.height <= 0:
             return
         if shape.pen.colour == PAPER:
-            self.new.note("White words were left out, as ARCADE only has black ones")
+            self.new.note("text-lost: White words were left out, as ARCADE only has black ones")
             return
         height = self.long(shape.height) * letters.TALL / letters.KNOWN[letters.FONT].height
         if shape.length:
             room = self.long(shape.length) * LONGER * letters.TALL / letters.reach_of(said)
             if room < height:
-                self.new.note("A text has smaller letters, so that it isn't longer than it was")
+                self.new.note("text-changed: A text has smaller letters, so that it isn't longer than it was")
                 height = room
         height = max(1, _whole(height))
         place = self.place(shape.position)
         if not _is_near([place]) or height > FURTHEST:
-            self.new.note("Something too far from the sheet was left out")
+            self.new.note("object-lost: Something too far from the sheet was left out")
             return
         angle, slant = math.degrees(shape.angle), math.degrees(shape.slant)
         if abs(angle - round(angle)) > 0.05:
-            self.new.note("A text is turned by a whole number of degrees")
+            self.new.note("text-changed: A text is turned by a whole number of degrees")
         x, y = map(_whole, place)
         angle, slant = round(angle) % 360, max(-MOST_SLANT, min(MOST_SLANT, round(slant)))
         long, tall = letters.length_on_screen(said, height), _in_dots(0.75 * height)
@@ -438,7 +440,7 @@ def _group(records, new):
     """Some records as the members of a group."""
     words = sum(record.words for record in records) + raw.GROUP_SIZE
     if words > MOST_WORDS:
-        new.note("A group was too big, and came apart")
+        new.note("group-changed: A group was too big, and came apart")
         return records
     members, left = 0, 0
     for record in records:

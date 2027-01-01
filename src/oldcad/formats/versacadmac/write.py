@@ -158,7 +158,10 @@ class _Writer:
         pattern = old if old > 0 else sizes.most_common(1)[0][0] if sizes and not self.library else 1
         for size, count in sizes.items():
             if not math.isclose(size, pattern, rel_tol=1e-4):
-                self.new.note("Some dashes have another length, as a drawing only has one for each style", count=count)
+                self.new.note(
+                    "dash-changed: Some dashes have another length, as a drawing only has one for each style",
+                    count=count,
+                )
         return pattern
 
     def find_step(self):
@@ -186,11 +189,11 @@ class _Writer:
                     break
                 name = f"{plain[: GROUP_NAME - len(str(number))]}{number}"
             if name != group.name:
-                self.new.note(f"A group has another name, as there's only room for {GROUP_NAME} letters")
+                self.new.note(f"group-changed: A group has another name, as there's only room for {GROUP_NAME} letters")
             used.add(name)
             for number in group.members:
                 if number in found:
-                    self.new.note("An object can only be in one group")
+                    self.new.note("group-changed: An object can only be in one group")
                 found.setdefault(number, name)
         return found
 
@@ -266,7 +269,7 @@ class _Writer:
                 break
             found = f"{plain[: NAME - len(str(number))]}{number}"
         if found != name:
-            self.new.note(f"A symbol has another name, as there's only room for {NAME} letters")
+            self.new.note(f"symbol-changed: A symbol has another name, as there's only room for {NAME} letters")
         return found.encode("mac_roman").ljust(NAME + 1, b"\0")
 
     def again(self, record):
@@ -347,7 +350,7 @@ class _Writer:
             step = self.step * drawing.UNITS["in"] / drawing.UNITS[self.new.unit]
             width = 1 + max(1, min(MOST_WIDTH - 1, round(pen.width / step)))
             if abs((width - 1) * step - pen.width) > 0.1 * pen.width:
-                self.new.note("The width of a line is the nearest one there is, as they're all in steps")
+                self.new.note("width-changed: The width of a line is the nearest one there is, as they're all in steps")
         base = base[:4] + bytes((width, 1, 0, _style(pen.dashes) if pen else 1)) + base[8:]
         if isinstance(shape, Reference):
             return [self.copy(shape, base, corner)]
@@ -365,7 +368,7 @@ class _Writer:
         if isinstance(shape, Arc):
             radii, angle = (shape.radius, shape.radius), 0
             for end in parts.line_ends(shape, self.millimetre()) if any(shape.ends) else []:
-                self.new.note("The arrowhead on an arc became lines")
+                self.new.note("line-changed: The arrowhead on an arc became lines")
                 for edge in end.boundaries:
                     if isinstance(edge, list):
                         extra += self.line(Line(edge, replace(pen, dashes=()), True), make)
@@ -393,7 +396,7 @@ class _Writer:
         if shape.closed:
             points.append(points[0])
         if len(points) > 2:
-            self.new.note("A line with corners became separate lines")
+            self.new.note("line-changed: A line with corners became separate lines")
         pieces = [[*pair] for pair in itertools.pairwise(points)]
         begin, end = shape.ends
         if begin:
@@ -407,7 +410,7 @@ class _Writer:
             if name:
                 found[place] = found[place][:3] + bytes((found[place][3] | ARROW_END,)) + found[place][4:]
         if "bullet" in shape.ends:
-            self.new.note("The bullet on the end of a line became an arrowhead")
+            self.new.note("line-changed: The bullet on the end of a line became an arrowhead")
         return list(map(Record, found))
 
     def text(self, shape, make):
@@ -416,7 +419,7 @@ class _Writer:
         name = shape.font.removeprefix("VersaCAD ")
         font = tables.FONTS.index(name) + 1 if name in tables.FONTS else 1
         if name not in tables.FONTS:
-            self.new.note("A text has the program's plain font")
+            self.new.note("text-changed: A text has the program's plain font")
         gap = shape.letter_spacing
         wide = shape.width
         if not shape.length:
@@ -425,7 +428,7 @@ class _Writer:
         high = -shape.height if shape.mirrored else shape.height
         letters = shape.text.encode("mac_roman", "replace")
         if len(letters) > LETTERS:
-            self.new.note(f"A text with more than {LETTERS} letters was cut up")
+            self.new.note(f"text-changed: A text with more than {LETTERS} letters was cut up")
         place = Place.at(shape.position, angle=shape.angle)
         found = []
         for start in range(0, len(letters), LETTERS):
@@ -455,7 +458,7 @@ class _Writer:
         data = _put(base, 0x1C, "2d", x - corner[0], y - corner[1])
         level, colour, width, style = self.look(shape, base[2])
         if place.mirrored and target not in self.same and self.has_text(target):
-            self.new.note("The text in a mirrored copy of a symbol is the right way round")
+            self.new.note("text-changed: The text in a mirrored copy of a symbol is the right way round")
         data = data[:2] + bytes((level, 0, width, 0, 0, style)) + data[8:]
         data = _put(data, 0x3C, "d", angle)
         data = _put(data, 0x4E, "H", raw.PLACED << 12 | colour)
@@ -472,7 +475,7 @@ class _Writer:
             return level if own else 0, *look
         looks = {part.pen.colour.by for item in symbol.children for part in item.shapes if hasattr(part, "pen")}
         if len(looks) > 1 and any(looks):
-            self.new.note("Some of a symbol doesn't have the colour of its copy")
+            self.new.note("colour-changed: Some of a symbol doesn't have the colour of its copy")
         colour = 0
         if len(looks) == 1 and any(looks):
             colour = self.colour(BY_LAYER if "layer" in looks else shape.colour, level)
@@ -505,7 +508,9 @@ class _Writer:
             if not self.same:
                 head = _put(head, raw.SWITCHES, "H", switches & ~raw.UPRIGHT)
             elif switches & raw.UPRIGHT:
-                self.new.note("A text that was upside down is the other way up, as the drawing keeps them upright")
+                self.new.note(
+                    "text-changed: A text that was upside down is the other way up, as the drawing keeps them upright"
+                )
         levels = list(struct.unpack_from(">16H", head, raw.LEVELS))
         if levels[0] & raw.ALL_LEVELS and not all(layer.visible for layer in self.new.layers.values()):
             levels = [0xFFFF & ~raw.ALL_LEVELS, *[0xFFFF] * 15]

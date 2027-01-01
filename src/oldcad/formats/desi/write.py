@@ -262,7 +262,7 @@ class _Writer:
         """The pen of a colour, or 0 if it's the same as the paper."""
         rgb = self.new.rgb(colour, layer)
         if rgb == tables.PAPER:
-            self.new.note("Something in the colour of the paper was left out")
+            self.new.note("colour-lost: Something in the colour of the paper was left out")
             return 0
         return tables.COLOURS.index(rgb) + 1 if rgb in tables.COLOURS else len(tables.COLOURS)
 
@@ -390,9 +390,9 @@ class _Writer:
     def text(self, shape, layer, number):
         said = _plain(shape.text).strip("\n")
         if said != shape.text:
-            self.new.note("DESI-III doesn't have some of the letters")
+            self.new.note("text-lost: DESI-III doesn't have some of the letters")
         if any(start in said for start in letters.FRAMES):
-            self.new.note("Brackets become a frame around what's in them")
+            self.new.note("text-changed: Brackets become a frame around what's in them")
         if not said.strip():
             return []
         step = shape.height * self.frame.size / letters.HEIGHT
@@ -407,7 +407,7 @@ class _Writer:
         )
         height = tables.SIZES[size]
         if abs(height - wanted) > 1e-3 * height or not math.isclose(wanted, step * letters.STEPS):
-            self.new.note("A text has the nearest size there is")
+            self.new.note("text-changed: A text has the nearest size there is")
         step, lean = height / letters.STEPS, math.tan(letters.SLANT) if shape.slant else 0
         along = {"left": -1 - lean, "centre": (letters.STEPS / 2 - 1) * lean, "right": 1 + (letters.STEPS - 1) * lean}
         along, cos, sin = along[shape.align] * step, math.cos(shape.angle), math.sin(shape.angle)

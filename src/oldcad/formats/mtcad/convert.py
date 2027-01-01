@@ -120,7 +120,7 @@ class _Drawing:
     def room(self, more):
         """Whether there's room for more from other files."""
         if more > self.left:
-            self.new.note("There's too much in the linked files, so some of them aren't shown")
+            self.new.note("object-lost: There's too much in the linked files, so some of them aren't shown")
             return False
         self.left -= more
         return True
@@ -183,7 +183,7 @@ class _Objects:
             else:
                 raise FormatError(f"A record is of kind {item.kind}, and nobody knows what that is")
         except FormatError as error:
-            self.note(str(error))
+            self.note(f"object-lost: {error}")
         # In another drawing, the layer that counts is the one of its link.
         layer = None if self.deep else item.layer
         made = drawing.Object(number, kind or "unknown", layer, shapes=shapes, drawn=drawn, source=item)
@@ -197,7 +197,9 @@ class _Objects:
 
     def pen(self, item):
         if tables.OWN <= item.colour < tables.COLOURS:
-            self.note("Colours 8 to 15 are set in the program and not in the file, so they're what it starts with")
+            self.note(
+                "colour-info: Colours 8 to 15 are set in the program and not in the file, so they're what it starts with"
+            )
         return pen_of(item.colour, item.style if item.kind != TEXT else 0)
 
     def line(self, item):
@@ -292,12 +294,14 @@ class _Objects:
         if document:
             fit = self.document.scale / document.scale
             if fit != 1:
-                self.note("A linked drawing has another scale, and is made to fit, as the program does when it starts")
+                self.note(
+                    "scale-info: A linked drawing has another scale, and is made to fit, as the program does when it starts"
+                )
             size = self.size[0] * across * fit, self.size[1] * up * fit
             target = self.outer.symbol(name, document, size, self.deep + 1)
         if target is None:
             if not document:
-                self.note(f"The linked drawing {name} isn't there")
+                self.note(f"object-lost: The linked drawing {name} isn't there")
             return [Reference(name)], self.box(item, pen_of(RED))
         (x, y), angle, *_ = self.corner(item)
         left, low = self.at(*item.values[2:4])
@@ -307,7 +311,7 @@ class _Objects:
         """The lines of a text file."""
         name, data = item.text, self.outer.file(item.text)
         if data is None:
-            self.note(f"The linked text {name} isn't there")
+            self.note(f"text-lost: The linked text {name} isn't there")
             return [Reference(name)], self.box(item, pen_of(RED))
         gap, letters, tab = item.lines
         rows = _rows(data.decode(SHIFT_JIS, "replace"), letters, tab, min(item.about[7], MOST_LINES))
@@ -331,7 +335,7 @@ class _Objects:
         return found, None
 
     def bitmap(self, item):
-        self.note("A linked picture is only shown as its frame")
+        self.note("picture-lost: A linked picture is only shown as its frame")
         return [Reference(item.text)], self.box(item, self.pen(item), crossed=False)
 
     def copy(self, item):
@@ -365,10 +369,10 @@ class _Objects:
                     clear.append(own)
         for own, group, made in self.copies:
             if group not in self.firsts:
-                self.note("A copy has nothing that it's a copy of")
+                self.note("symbol-lost: A copy has nothing that it's a copy of")
                 made.drawn = []
             elif own and own not in done and group not in done:
-                self.note("A copy is part of what it's a copy of, so it was left out")
+                self.note("symbol-lost: A copy is part of what it's a copy of, so it was left out")
                 made.drawn = []
             else:
                 made.shapes[0].target = self.firsts[group]
@@ -380,7 +384,7 @@ class _Objects:
             document = self.outer.other(overlay.name)
             target = document and self.outer.symbol(overlay.name, document, self.size, OVERLAID)
             if not document:
-                self.note(f"The overlay {overlay.name} isn't there")
+                self.note(f"object-lost: The overlay {overlay.name} isn't there")
             reference = Reference(overlay.name, Place.at(self.at(*overlay.place)), target)
             made = drawing.Object(next(self.outer.numbers), "overlay", shapes=[reference], source=overlay)
             made.scale = self.document.scale

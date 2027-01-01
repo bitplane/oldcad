@@ -117,7 +117,7 @@ def _symbols(new, original, same):
             raise FormatError("There's too much for a set of symbols")
         name = symbol.name.encode("cp437", "replace")[:16].ljust(16)
         if len(symbol.name) > 16:
-            new.note("A symbol's name was cut to 16 letters")
+            new.note("symbol-lost: A symbol's name was cut to 16 letters")
         head = struct.pack("<4HIH16sH4f", size, 0, page, slot, raw.NOTHING, 1, name, 0, *_around(elements))
         entities.append(Entity(head, elements))
     entities.sort(key=lambda entity: (entity.page, entity.slot))
@@ -201,14 +201,14 @@ def _text(shape, element, new):
     height = shape.height
     if shape.width < height * (1 - 1e-6):
         height = shape.width
-        new.note("A text is smaller, as the letters are wider")
+        new.note("text-changed: A text is smaller, as the letters are wider")
     along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * length_of(shape.text) * height
     x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
     style = tables.UNDERLINED if shape.underlined else tables.ITALIC if shape.slant else tables.NORMAL
     if style == tables.NORMAL and shape.bold:
         style = tables.BOLD
     elif shape.bold or shape.underlined and shape.slant:
-        new.note("A text can only be one of bold, italic and underlined")
+        new.note("text-changed: A text can only be one of bold, italic and underlined")
     font = int(shape.font) if shape.font in ("0", "1") else 0
     data = shape.text.encode("cp437", "replace")
     start = bytes((font, 0, style, tables.ALIGNS.index(shape.align)))

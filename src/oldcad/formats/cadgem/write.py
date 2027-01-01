@@ -32,7 +32,7 @@ def write(original):
     if not before:
         found, _ = wires.placed(found, new, ROOM, DEEPEST, EYE[2])
     if any(wire.kept is None and wire.rgb != CYAN for wire in found):
-        new.note("Everything has the same colour, as CAD GEM has no others")
+        new.note("colour-changed: Everything has the same colour, as CAD GEM has no others")
     document = Document()
     for wire in found:
         if isinstance(wire.kept, Figure):
@@ -91,7 +91,7 @@ def _add(document, lines, name, new):
     """One more figure, whose lines share their points."""
     near = [line for line in lines if all(abs(value) <= FURTHEST for point in line for value in point)]
     if len(near) < len(lines):
-        new.note("Something was too far away for the program, and was left out")
+        new.note("object-lost: Something was too far away for the program, and was left out")
     known, start, made = {}, len(document.points), {}
     for line in near:
         ends = tuple(known.setdefault(point, start + len(known)) for point in line)

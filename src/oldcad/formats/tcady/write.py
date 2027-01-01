@@ -137,7 +137,7 @@ class _Writer:
             self.draw(shape, layer)
         picture.rows = list(map(bytes, self.canvas.rows))
         if picture.rows == empty:
-            self.new.note("There's nothing in it that can be seen")
+            self.new.note("object-info: There's nothing in it that can be seen")
         return picture.to_bytes(), self.new.notes
 
     # What's in each object, before it's made to fit.
@@ -162,7 +162,7 @@ class _Writer:
         if not plain.strip() or not shape.height:
             return None
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         width = shape.width or shape.height * _FONT.width / _FONT.height
         return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width))
 
@@ -181,7 +181,9 @@ class _Writer:
         if across is None:
             across = full or 1
             if full:
-                self.new.note("It was made to fit the sheet, so the sizes that T-CAD-Y shows aren't its own")
+                self.new.note(
+                    "scale-changed: It was made to fit the sheet, so the sizes that T-CAD-Y shows aren't its own"
+                )
         self.size = 1 / across
         middle = (left + right) / 2 * self.size, (low + top) / 2 * self.size / TALL
         if self.version == "part":
@@ -205,7 +207,7 @@ class _Writer:
             return None
         across, feet, metres = found
         name = f"{metres} (after mm)" if self.metric else feet
-        self.new.note(f"Its sizes are right if GRID is set to {name} before it's loaded")
+        self.new.note(f"file-info: Its sizes are right if GRID is set to {name} before it's loaded")
         return across
 
     def put(self, point):
@@ -233,7 +235,7 @@ class _Writer:
         rgb = self.new.rgb(pen.colour, layer)
         colour = WHITE if rgb == PALETTE[WHITE] else self.own(rgb) or BLACK
         if colour == BLACK and rgb not in (None, PALETTE[BLACK]):
-            self.new.note("A line became black")
+            self.new.note("colour-changed: A line became black")
         for line in lines:
             if line:
                 self.canvas.line([self.put(point) for point in line], colour, max(pen.weight, pen.width * self.size))
@@ -276,7 +278,7 @@ class _Writer:
             return lambda x, y: WHITE if inside(x, y) == BLACK else None
         dark = 1 if rgb is None else max(PALEST, 1 - (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255)
         if dark * cover < 1:
-            self.new.note("An area became a pattern of dots that's about as dark")
+            self.new.note("fill-changed: An area became a pattern of dots that's about as dark")
         return grey(dark * cover, WHITE if cover >= 1 else None)
 
     def ruled(self, edges, fill):

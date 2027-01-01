@@ -123,7 +123,7 @@ def _library(library, tolerant):
         middle = column * size - (left + right) / 2, -row * size - (bottom + top) / 2
         use = Reference(symbol.name, Place.at(middle), symbol.id)
         new.objects.append(drawing.Object(next(numbers), "symbol", shapes=[use]))
-    new.note("The symbols are only side by side here to be seen, as the file has no places for them")
+    new.note("symbol-info: The symbols are only side by side here to be seen, as the file has no places for them")
     return new
 
 

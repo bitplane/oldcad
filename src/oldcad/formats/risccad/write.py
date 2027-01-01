@@ -27,7 +27,10 @@ USUAL_SHEET = 1  # in the list above
 MARGIN = 0.8  # of the sheet to use
 TOLERANCE = 0.01  # millimetres on the paper that a curve can be off by
 DEEPEST = 50  # groups in groups
-SCALES = ("What's in a view is the size that it is on the sheet", "scales, and everything is at its real size now")
+SCALES = (
+    "What's in a view is the size that it is on the sheet",
+    "scales, and everything is at its real size now",
+)
 NUMBERS = {symbol.name: number for number, symbol in tables.SYMBOLS.items()}
 
 
@@ -179,11 +182,11 @@ class _Writer:
         if colour != head[raw.PAPER_COLOUR] & 15:
             head[raw.PAPER_COLOUR] = colour
         if tables.COLOURS[colour] != self.original.paper:
-            self.new.note("The paper has the nearest colour there is")
+            self.new.note("colour-changed: The paper has the nearest colour there is")
         unit = (self.view and self.view.unit) or self.original.unit
         self.unit = unit if unit in tables.MICROMETRES else "m" if unit in ("km", "mi") else "mm"
         if unit in drawing.UNITS and self.unit != unit:
-            self.new.note(f"RiscCAD doesn't have {unit}, so its lengths are shown in {self.unit}")
+            self.new.note(f"unit-changed: RiscCAD doesn't have {unit}, so its lengths are shown in {self.unit}")
         if self.source and self.original.unit == self.source_unit():
             # It can be one of the user's own, which the drawing has no name for.
             micrometres = self.source.unit
@@ -202,7 +205,7 @@ class _Writer:
             if scale.numerator >= 2**31:
                 raise FormatError("The scale is too small for RiscCAD")
             if not math.isclose(scale, self.scale, rel_tol=1e-6):
-                self.new.note("The scale is the nearest that has whole numbers")
+                self.new.note("scale-changed: The scale is the nearest that has whole numbers")
             struct.pack_into("<2I", head, raw.SCALE, scale.denominator, scale.numerator)
         real, on_sheet = drawing.UNITS.get(unit, 1), drawing.UNITS[sheet.unit]
         origin = [
@@ -212,7 +215,7 @@ class _Writer:
         if all(abs(value) < 2**31 for value in origin):
             struct.pack_into("<2i", head, raw.ORIGIN, *origin)
         else:
-            self.new.note("The origin is somewhere else, as it's too far away")
+            self.new.note("place-changed: The origin is somewhere else, as it's too far away")
         return head
 
     def source_unit(self):
@@ -240,14 +243,14 @@ class _Writer:
             if not all(
                 math.isclose(a, b, rel_tol=1e-3) for a, b in itertools.zip_longest(pen.dashes, near, fillvalue=0)
             ):
-                self.new.note("A line has the nearest style there is")
+                self.new.note("dash-changed: A line has the nearest style there is")
         found = self.old_layers.get(layer)
         if found:
             # With the styles or thicknesses turned off, what's in the layer still counts.
             thickness = found.thickness if not thickness and not self.head[raw.WEIGHTS_SHOWN] else thickness
             style = found.style if not style and not self.head[raw.STYLES_SHOWN] else style
         if thickness > THICKEST:
-            self.new.note("A line is thinner, as it can't be that thick")
+            self.new.note("width-changed: A line is thinner, as it can't be that thick")
         return colour.number or 0, min(thickness, THICKEST), style
 
     def share_layers(self):
@@ -284,9 +287,13 @@ class _Writer:
                 if not free:
                     near = min([number, *alike], key=lambda other: _looks_apart(self.looks[other], look))
                     self.places[number, look] = near
-                    self.new.note("There's no layer left for some of the colours, thicknesses and styles")
+                    self.new.note(
+                        "layer-changed: There's no layer left for some of the colours, thicknesses and styles"
+                    )
                     continue
-                self.new.note("A layer was split, because each can only have one colour, thickness and style")
+                self.new.note(
+                    "layer-changed: A layer was split, because each can only have one colour, thickness and style"
+                )
                 place = free.pop(0)
                 end = f"-{len(alike) + 1}"
                 self.names[place] = self.new.layers[number].name[: tables.LAYER_NAME - len(end)] + end, number
@@ -383,7 +390,7 @@ class _Writer:
         """An angle in whole degrees, as there's nothing between them."""
         exact = math.degrees(angle)
         if abs(exact - round(exact)) > 0.01:
-            self.new.note("An angle became a whole number of degrees")
+            self.new.note("curve-changed: An angle became a whole number of degrees")
         return round(exact) % 360
 
     def text(self, shape, layer, boxed):
@@ -393,16 +400,16 @@ class _Writer:
         if not letters.strip():
             return []
         if any(letter not in risccad.LETTERS for letter in letters if letter != " "):
-            self.new.note("RiscCAD leaves a gap for some of the letters")
+            self.new.note("text-changed: RiscCAD leaves a gap for some of the letters")
         size = shape.height
         # The letters are always half as wide as they're tall, so a narrower text has to be smaller to fit.
         wide = risccad.LETTER / risccad.GRID
         if shape.width and shape.width < size * wide * (1 - 1e-3):
             size = shape.width / wide
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
         tenths = max(1, round(size * 10))
         if abs(tenths / 10 - size) > 1e-6:
-            self.new.note("The size of a text was rounded to a tenth of a millimetre")
+            self.new.note("scale-changed: The size of a text was rounded to a tenth of a millimetre")
         size = tenths / 10
         along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * labels.length_of(letters, size)
         x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
@@ -421,7 +428,9 @@ class _Writer:
         degrees = math.degrees(place.angle)
         exact = exact and abs(degrees - round(degrees)) < 0.01
         if not exact or place.mirrored or not place.even:
-            self.new.note("A built-in symbol became lines, as it can't be turned or stretched like that")
+            self.new.note(
+                "symbol-changed: A built-in symbol became lines, as it can't be turned or stretched like that"
+            )
             found = []
             for part in symbol_shapes(number, place, None):
                 if isinstance(part, Area):
@@ -458,7 +467,7 @@ class _Writer:
             points, style = dimension_of(record)
             letters = labels.worded(points, style, self.scale, struct.unpack_from("<I", self.head, raw.UNIT)[0])
             if letters != shape.text:
-                self.new.note("A dimension shows another length, as it's measured again")
+                self.new.note("dimension-changed: A dimension shows another length, as it's measured again")
             shapes = labels.dimension(points, style, letters, None, risccad.FONT)
         record.box = _around([*map(_shape_box, shapes), *((*point, *point) for point in ends)])
         return record

@@ -136,7 +136,9 @@ class _Converter:
 
     def mode(self, mode):
         if mode == MIXED:
-            self.new.note("Something is drawn as if it covers what's behind it, and the program mixed them")
+            self.new.note(
+                "order-changed: Something is drawn as if it covers what's behind it, and the program mixed them"
+            )
         return mode
 
     def colour(self, number):

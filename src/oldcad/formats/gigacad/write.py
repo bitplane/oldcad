@@ -34,7 +34,7 @@ def write(original):
     if not before:
         found, _ = wires.placed(found, new, ROOM, DEEPEST)
     if any(wire.kept is None and wire.rgb != INK for wire in found):
-        new.note("Everything has the same colour, as Giga-CAD has no others")
+        new.note("colour-changed: Everything has the same colour, as Giga-CAD has no others")
     alone = before and source.number is not None
     document = Document(names=list(source.names) if before else [])
     if alone:
@@ -49,7 +49,7 @@ def write(original):
             continue
         for points in wires.polygons(wire, raw.MOST_CORNERS):
             if any(abs(value) > FURTHEST for point in points for value in point):
-                new.note("Something was too far away for the program, and was left out")
+                new.note("object-lost: Something was too far away for the program, and was left out")
                 continue
             # The program has no single points, so they're very short lines.
             points = points if len(points) > 1 else [points[0], (points[0][0] + 1 / raw.TENTHS, *points[0][1:])]
@@ -60,7 +60,7 @@ def write(original):
             )
             document.surfaces.append(surface)
     if lost > 1e-6:
-        new.note("Places are at the nearest tenths", lost)
+        new.note("place-changed: Places are at the nearest tenths", lost)
     if not document.surfaces:
         raise FormatError("There's nothing in the drawing that Giga-CAD can have, and it doesn't save an empty one")
     return document.to_bytes(), new.notes

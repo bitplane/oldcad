@@ -283,7 +283,7 @@ class _Writer(Writer):
     def new_group(self):
         number = max(self.parents, default=0) + 1
         if number > MOST_GROUPS:
-            self.new.note(f"{LIMITS.program} only has {MOST_GROUPS} groups, so some came apart")
+            self.new.note(f"group-changed: {LIMITS.program} only has {MOST_GROUPS} groups, so some came apart")
             return 0
         self.parents[number] = 0
         return number
@@ -299,7 +299,7 @@ class _Writer(Writer):
             if not members:
                 continue
             if len(outer) > 1:
-                self.new.note("Some groups share only part of what's in them, so one was left out")
+                self.new.note("group-lost: Some groups share only part of what's in them, so one was left out")
                 continue
             if number := self.new_group():
                 self.parents[number] = outer.pop()
@@ -320,7 +320,7 @@ class _Writer(Writer):
                 found.append(self.entity(kind, body, look))
                 continue
             if not isinstance(part, Line):
-                self.new.note("A wide curve became short lines")
+                self.new.note("width-changed: A wide curve became short lines")
             closed = strokes.is_closed(part)
             points = [point[:2] for point in strokes.flat([part])[0]]
             points = points[:-1] if closed and points[0] == points[-1] else points
@@ -359,7 +359,7 @@ class _Writer(Writer):
         line, length = self.pattern(pen.dashes)
         about, dots, arrow = 0, 0, ARROW
         if pen.width and line:
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
             line, length = 0, 1
         if fill:
             about, dots = fill
@@ -442,7 +442,7 @@ class _Writer(Writer):
         """The tables, with what's new in them."""
         paper = tables.PALETTE.index(self.paper())
         if self.paper() != tuple(self.new.paper):
-            self.new.note("The paper has the nearest colour there is")
+            self.new.note("colour-changed: The paper has the nearest colour there is")
         settings = bytearray(self.tables.get(raw.SETTINGS) or _settings())
         settings[20] = paper
         left, bottom, right, top = box or (0, 0, 10, 7.5)

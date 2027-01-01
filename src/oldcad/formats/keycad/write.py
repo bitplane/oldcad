@@ -119,7 +119,9 @@ def write(original):
             document.objects.insert(0, _frame(right, top))
         document.settings = _settings(new, paper, scale, (left, bottom, right, top))
     if any(_too_small(record) for record in document.records()):
-        new.note("The program shows dashes and hatches this small as plain lines, and lines close together")
+        new.note(
+            "dash-changed: The program shows dashes and hatches this small as plain lines, and lines close together"
+        )
     return document.to_bytes(), new.notes
 
 
@@ -203,10 +205,10 @@ class Shapes(DraftChoiceShapes):
         if fill and _is_clear(fill) and fill not in [known for known, _ in CLEAR]:
             number = next(number for most, number in INSTEAD if fill.cover <= most)
             fill = fill_of(number)
-            self.note("A pattern became a hatch, as they can only have black behind them")
+            self.note("fill-changed: A pattern became a hatch, as they can only have black behind them")
         look = super().look(layer, step, pen, fill)
         if fill and not pen and fill.spacing:
-            self.note("A hatched area got a line around it, because the hatch is drawn with the same pen")
+            self.note("fill-changed: A hatched area got a line around it, because the hatch is drawn with the same pen")
         elif fill and not pen:
             look.width = look.font = raw.NOTHING
         return look

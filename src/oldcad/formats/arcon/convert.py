@@ -40,11 +40,15 @@ NAMED, WITH_AREA = 1, 8  # what the label of a room shows
 TO_CEILING = 0.1  # how far what's as high as its storey is from the next one
 OLD_PREFIXES = ("Ke", "Er", "Ob", "Da")  # kinds of storey, in front of the names in the oldest projects
 
-LIBRARY_OPENINGS = "The doors and windows are only holes, as their shapes are in the program's own library"
-LIBRARY_OBJECTS = "Furniture and other objects only have their places marked, as they're in the program's own library: "
-TEXTURES = "Colours and textures were left out"
-UNKNOWN_SIZES = "Some doors and windows are only marked, as their sizes aren't known in files from older versions"
-LOOSE = "Some doors and windows aren't in a wall"
+LIBRARY_OPENINGS = (
+    "building-changed: The doors and windows are only holes, as their shapes are in the program's own library"
+)
+LIBRARY_OBJECTS = "building-lost: Furniture and other objects only have their places marked, as they're in the program's own library: "
+TEXTURES = "colour-lost: Colours and textures were left out"
+UNKNOWN_SIZES = (
+    "building-lost: Some doors and windows are only marked, as their sizes aren't known in files from older versions"
+)
+LOOSE = "building-lost: Some doors and windows aren't in a wall"
 
 
 @dataclass
@@ -101,7 +105,7 @@ class _Converter:
         self.around()
         kinds = {raw.STOREYS: "walls", raw.OPENINGS: "doors and windows", raw.DORMER_WINDOWS: "windows of dormers"}
         for kind in sorted(document.missing):
-            self.drawing.note(f"Some {kinds.get(kind) or NAMES.get(kind, 'parts')} couldn't be read")
+            self.drawing.note(f"file-lost: Some {kinds.get(kind) or NAMES.get(kind, 'parts')} couldn't be read")
 
     def number(self):
         self.next += 1
@@ -216,7 +220,7 @@ class _Converter:
             best, far = None, ON_WALL
             self.tests += len(lengths[id(floor)])
             if self.tests > MOST_TESTS:
-                self.drawing.note("There are too many doors and windows to show all of them")
+                self.drawing.note("building-lost: There are too many doors and windows to show all of them")
                 break
             for wall, scaled in lengths[id(floor)]:
                 if wall.virtual or not scaled:
@@ -338,10 +342,12 @@ class _Converter:
         try:
             found = steps_of(record)
         except Damaged:
-            self.drawing.note("Some stairs are only a line, as their kind isn't known")
+            self.drawing.note("building-changed: Some stairs are only a line, as their kind isn't known")
             self.add(floor, "stairs", [Line(outline_of(record), THIN)])
             return
-        self.drawing.note("Stairs have only their steps, as their rails and sides are worked out by the program")
+        self.drawing.note(
+            "building-changed: Stairs have only their steps, as their rails and sides are worked out by the program"
+        )
         solid = Solid()
         up = (0, 0, floor.level)
         for outline, low, top in found.treads:
@@ -411,10 +417,10 @@ class _Converter:
         try:
             found = roofs.roof(roofs.sides_of(settings, len(outline)), floor.level)
         except Damaged:
-            self.drawing.note("Some roofs are only an outline, as their settings aren't known")
+            self.drawing.note("building-changed: Some roofs are only an outline, as their settings aren't known")
             return [(floor, drawing.Object(self.number(), "roof", shapes=[Line(edge, PEN, True)], name=name))]
         if not found.faces:
-            self.drawing.note("Some roofs are only an outline, as they have too many corners")
+            self.drawing.note("building-changed: Some roofs are only an outline, as they have too many corners")
             return [(floor, drawing.Object(self.number(), "roof", shapes=[Line(found.edge, PEN, True)], name=name))]
         floor.roofs.append(found)
         solid = Solid()
@@ -466,7 +472,9 @@ class _Converter:
         floor.dormers.append((found.corners, found.wall))
         front = Line(found.plan or found.corners, PEN, len(found.plan) > 2)
         if not found.faces:
-            self.drawing.note("Some dormers are only a line along their front, as their shape isn't known")
+            self.drawing.note(
+                "building-changed: Some dormers are only a line along their front, as their shape isn't known"
+            )
             self.add(floor, "dormer", [front], name=found.kind)
             return
         solid, sides = Solid(), Solid()

@@ -96,7 +96,7 @@ class _Converter:
             item.attributes["text"] = drawing.Attribute(record.text)
         if not record.known:
             if record.kind != raw.NOTE:
-                self.new.note("Something of a kind that oldcad doesn't know was left out")
+                self.new.note("object-lost: Something of a kind that oldcad doesn't know was left out")
             return item
         item.name = record.values.get("name", "")
         if record.kind in raw.TRACKS:
@@ -116,13 +116,13 @@ class _Converter:
             item.attributes["ways"] = drawing.Attribute(ways)
         if not record["visible"]:
             item.attributes["hidden"] = drawing.Attribute(True)
-            self.new.note("A track that may be in a tunnel looks like the others")
+            self.new.note("line-changed: A track that may be in a tunnel looks like the others")
 
     def rails(self, item, record):
         """A track as it's on the screen, with both of its rails and a line across each end."""
         gauge = tables.GAUGES.get(record["scale"])
         if not gauge:
-            self.new.note("A track is only one line, as nobody knows how wide its scale is")
+            self.new.note("line-changed: A track is only one line, as nobody knows how wide its scale is")
             return
         plain = [part.kind in (raw.LINE, raw.ARC) for part in record.parts if part.kind in raw.STROKES]
         plain = plain or [record.kind == raw.TURNTABLE, False]

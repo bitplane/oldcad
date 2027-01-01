@@ -21,7 +21,9 @@ def convert(document):
         new.objects.append(drawing.Object(number + 1, "object", view=FRONT, shapes=shapes, source=faces))
     missing = {face.picture for face in document.faces if face.picture}
     if missing and not document.alone:
-        new.note("The pictures on the faces aren't in the file, so they have plain colours", count=len(missing))
+        new.note(
+            "picture-lost: The pictures on the faces aren't in the file, so they have plain colours", count=len(missing)
+        )
     return new
 
 

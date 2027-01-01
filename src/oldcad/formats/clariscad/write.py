@@ -137,7 +137,7 @@ def write(original):
             records += made
     order = [item.layer for item in new.objects if item.layer in new.layers]
     if order != sorted(order) and any(isinstance(shape, Area) for item in new.objects for shape in item.shapes):
-        new.note("Things are drawn one layer after another, so some may cover others")
+        new.note("order-changed: Things are drawn one layer after another, so some may cover others")
     return builder.finish(), new.notes
 
 
@@ -162,7 +162,7 @@ def _together(runs):
         new.objects += run.objects
         new.layers |= run.layers
         for note in run.notes:
-            new.note(note.text, note.error, note.count)
+            new.note(note)
     return new
 
 
@@ -185,7 +185,7 @@ class _Builder:
         self.lists, self.layers, self.names = {}, [], []
         self.libraries = original.groups if source else []
         if original.groups and not source:
-            new.note("The groups were left out")
+            new.note("group-lost: The groups were left out")
         if source:
             self.scale = next(iter(before.layers.values())).scale
             self.width, self.height = (length * 72 for length in before.sheet.size)
@@ -229,7 +229,7 @@ class _Builder:
         size = [length / tables.POINT for length in original.millimetres] if original.millimetres else page
         if max(corners[2] - corners[0], corners[3] - corners[1], *size) > FURTHEST - 2 * MARGIN:
             size = page
-            self.new.note("It was too big for the paper at its own scale, so it has another")
+            self.new.note("scale-changed: It was too big for the paper at its own scale, so it has another")
             self.fitted = True
         if self.fitted:
             left, bottom, right, top = _hull([box for _, box in boxes])
@@ -244,7 +244,7 @@ class _Builder:
             self.offset = [
                 (length - need) / 2 - corner for length, need, corner in zip(size, needed, corners, strict=False)
             ]
-            self.new.note("Everything was moved to be on the paper")
+            self.new.note("place-changed: Everything was moved to be on the paper")
         self.width, self.height = size
         self.tables[raw.RULERS][0] = tables.ruler_row(*self.ruler_for(self.scale), 2)
 
@@ -307,7 +307,7 @@ class _Builder:
             if len(known) == len(sizes) and all(abs(a - b) < 0.01 for a, b in zip(known, sizes, strict=True)):
                 return number
         if min(sizes) < LEAST_DASH:
-            self.new.note("A dash or a gap is longer, as the shortest is half a point")
+            self.new.note("dash-changed: A dash or a gap is longer, as the shortest is half a point")
         sizes = [round(max(LEAST_DASH, size) * 65536) for size in sizes]
         sizes[1] |= 1 << 31
         return self.row(raw.DASHES, struct.pack(">7I", 2, *sizes, *[0] * (6 - len(sizes))))
@@ -319,7 +319,7 @@ class _Builder:
             return self.colour(fill.colour)
         ink = self.layer_colour if fill.colour.by else fill.colour
         if ink.rgb != (0, 0, 0) or fill.back and fill.back.rgb != (255, 255, 255):
-            self.new.note("A pattern became black and white")
+            self.new.note("fill-changed: A pattern became black and white")
         return tables.DOTS.index(fill.dots) + 1
 
     # The records.
@@ -354,7 +354,7 @@ class _Builder:
         look, inside = self.pen(shape.pen), self.fill(fill)
         if isinstance(edge, Ellipse):
             if min(edge.radii) * self.unit < SMALLEST:
-                self.new.note("A curve too small to see was left out")
+                self.new.note("curve-lost: A curve too small to see was left out")
                 return []
             return [self.oval(edge, look, inside)]
         if isinstance(edge, Bezier):
@@ -467,7 +467,9 @@ class _Builder:
         for bad in (-math.pi / 2, -math.pi, math.pi):
             if abs(angle - bad) < LEAN:
                 angle = bad + (LEAN if bad < 0 else -LEAN)
-                self.new.note("A text leans by a thirtieth of a degree, as the program garbles it otherwise")
+                self.new.note(
+                    "text-changed: A text leans by a thirtieth of a degree, as the program garbles it otherwise"
+                )
         x += across
         middle = (flat[0] + flat[2]) / 2, (flat[1] + flat[3]) / 2
         # It turns about where it starts, and not its middle.
@@ -550,7 +552,7 @@ class _Builder:
                     names.append(old[which - 1])
                     places.setdefault(number, []).append((len(names), now))
         if {group.name for group in self.libraries} - set(names):
-            self.new.note("A group that wasn't in the library before, or has changed, was left out")
+            self.new.note("group-lost: A group that wasn't in the library before, or has changed, was left out")
         return names, places
 
     def kept(self, number):

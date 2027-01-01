@@ -69,7 +69,7 @@ def write(original):
     levels = {"layers": raw.LEVELS, "hides_layers": True} if original.program == PROGRAM else {}
     new = simplify(at_real_size(original), replace(LIMITS, **levels), same=kept)
     if not levels and len(new.layers) > 1:
-        new.note(f"{PROGRAM} only shows one level of a building, so all the layers are on that")
+        new.note(f"layer-changed: {PROGRAM} only shows one level of a building, so all the layers are on that")
     data = _Writer(original, new, source, kept).run()
     return data, new.notes
 
@@ -219,7 +219,7 @@ class _Writer:
                 return [self.dimension(shape)]
             case Reference():
                 return self.reference(shape)
-        self.new.note(f"A {type(shape).__name__.lower()} was left out")
+        self.new.note(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
     def number(self, colour):
@@ -260,12 +260,12 @@ class _Writer:
         font = text.font
         height = text.height / tables.CAPITAL
         if self.original.program != PROGRAM and font not in FONTS:
-            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            self.new.note("text-changed: The letters are in another font, as Windows doesn't have theirs")
             font = FONTS[0]
         across = width(text.text, text.bold) * tables.EM * tables.NARROWER.get(font, 1)
         if text.length and across * height > text.length * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             height = text.length / across
         cos, sin = math.cos(text.angle), math.sin(text.angle)
         back = {"left": 0, "centre": 0.5, "right": 1}[text.align] * across * height
@@ -309,7 +309,7 @@ class _Writer:
         loose = drawing.Drawing(PROGRAM, items, "in", **looks)
         flat = simplify(loose, LIMITS)
         for note in flat.notes:
-            self.new.note(note.text, note.error, note.count)
+            self.new.note(note)
         self.ink = Colour(colour, tables.PALETTE[colour])
         parts = [record for item in flat.objects for record in self.shapes(item)]
         self.layer, self.ink = layer, BY_LAYER
@@ -318,7 +318,7 @@ class _Writer:
         if not points:
             return []
         if len(parts) > raw.MOST_PARTS:
-            self.new.note("A symbol with too many parts became loose shapes")
+            self.new.note("symbol-changed: A symbol with too many parts became loose shapes")
             return parts
         xs, ys = zip(*points, strict=True)
         corners = (min(xs), max(ys)), (max(xs), max(ys)), (min(xs), min(ys))

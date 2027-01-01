@@ -154,7 +154,7 @@ class _Converter:
             return self.note(item, point, more[0] * self.size, more[1] / self.unit)
         if item.kind == raw.MARKER:
             if item.style >= len(tables.MARKERS):
-                self.new.note("There's a kind of marker that oldcad doesn't know")
+                self.new.note("marker-lost: There's a kind of marker that oldcad doesn't know")
                 return []
             return tables.marker(item.style, point, more[0] * self.size, more[1] / self.unit, self.pen(item))
         zoom, angle = more[0] / self.unit, more[1] / self.unit

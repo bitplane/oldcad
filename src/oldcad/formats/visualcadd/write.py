@@ -226,7 +226,7 @@ class _Writer:
             shapes = [shape for item in _tree(symbol.children) for shape in item.shapes]
             fixed = any(_colour(shape).by == "symbol" for shape in shapes)
             if fixed and len({colour.number for colour in self.colours.get(symbol.id, [])}) > 1:
-                self.new.note("Every copy of a symbol has the colour of the first one")
+                self.new.note("colour-changed: Every copy of a symbol has the colour of the first one")
 
     def inner_first(self):
         """The symbols, with the ones that are inside others before them."""
@@ -261,7 +261,7 @@ class _Writer:
             if shown:
                 name = shown.name.encode("cp1252", "replace")
                 if name.isdigit() and name != layer.name:
-                    self.new.note("Visual CADD doesn't keep the name of a layer if it's only a number")
+                    self.new.note("layer-lost: Visual CADD doesn't keep the name of a layer if it's only a number")
                 layer.name, layer.shown = name, int(shown.visible)
 
     def settings(self):
@@ -325,7 +325,7 @@ class _Writer:
             return self.insert(shape)
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             return [self.entity(raw.POINT, [point], self.look(Colour(0, tables.WHITE))) for point in shape.points]
         if isinstance(shape, Area):
@@ -394,7 +394,7 @@ class _Writer:
     def hatch(self, shapes):
         """One hatch, with a pattern of its own in the file. The program always draws a line around it."""
         first = shapes[0]
-        self.new.note("A hatch has a line around it, as it always does in Visual CADD")
+        self.new.note("fill-changed: A hatch has a line around it, as it always does in Visual CADD")
         strokes = []
         for shape in shapes:
             lengths = [length * self.size for length in shape.pen.dashes]
@@ -484,7 +484,7 @@ class _Writer:
         font = shape.font
         spacing = shape.letter_spacing * tables.LETTER
         if font.upper() not in tables.WIDTHS:
-            self.new.note("A text has another font")
+            self.new.note("text-changed: A text has another font")
             font, spacing = tables.USUAL_FONT, SPACING
         natural = max(tables.width(line, font, spacing, shape.proportional) for line in lines) * height
         length = shape.length * self.size

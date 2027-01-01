@@ -236,9 +236,9 @@ class _Converter:
         )
         new.symbols = list(self.symbols.values())
         if self.document.settings[raw.SHOWN_TOO] & raw.ROOM_SIZES and any(item.word == "room" for item in new.objects):
-            new.note("The sizes that the program writes in rooms aren't shown")
+            new.note("dimension-lost: The sizes that the program writes in rooms aren't shown")
         if self.lost:
-            new.note("Something with an impossible size or place isn't shown", count=self.lost)
+            new.note("object-lost: Something with an impossible size or place isn't shown", count=self.lost)
         return new
 
     def find_walls(self):

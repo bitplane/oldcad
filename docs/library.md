@@ -109,6 +109,18 @@ Old formats can't hold everything, so what they lack is swapped for the nearest 
 that they have, and the notes say what changed. A drawing that's saved in the format that
 it came from keeps whatever wasn't changed, byte for byte.
 
+Each note has a `text`, a `count` and a `code` such as `"text-lost"`, for scripts to go by. The first part is
+in `note.about`, and the second in `note.level`:
+
+- `info`: nothing changed, but it's good to know
+- `changed`: it's still there, but isn't the same
+- `lost`: it's gone, or isn't shown
+
+With `strict=True`, or `--strict` for the command, anything lost raises `CannotWrite` and nothing is saved.
+
+`write` takes an open file too, and `oldcad.dumps(drawing, "draftchoice")` gives the bytes. Those need the
+name of the format, unless the file has a name.
+
 The end of the name says which format to use, and some endings belong to several programs.
 Those need the name of the format too, as in `oldcad.write(drawing, "plan.dwg", format="powercadd")`
 or `oldcad plan.xdr plan.dwg --format powercadd`.
@@ -134,6 +146,9 @@ drawing stands up on a sheet of its paper.
 ```bash
 pip install oldcad[pillow]
 ```
+
+`oldcad.write(drawing, "plan.png", size=(1600, 1200))` draws a picture that fits in that many pixels. It can be
+any kind that Pillow saves. The formats also work as a Pillow plugin:
 
 ```python
 import oldcad.pillow  # registers the formats with Pillow
@@ -169,7 +184,7 @@ turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is,
 
 ## Limits
 
-- `Image.save()` can't write these, as they hold shapes and not pixels.
+- Pillow's `Image.save()` can't write these, as they hold shapes and not pixels.
 - X-CAD can save drawings without the lines that it drew. Those have their text in
   Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
   drawing. Whatever's affected is listed in `image.info["missing"]`.

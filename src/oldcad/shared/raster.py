@@ -286,7 +286,7 @@ class _Lens:
                     paint = kind, lists, self.colour(colour, layer, found), detail, edges
                     (done if in_order else flat).append(paint)
             if self.points > MOST_POINTS:
-                self.drawing.note("There's too much in the drawing to show all of it")
+                self.drawing.note("object-lost: There's too much in the drawing to show all of it")
                 break
         return [*done, *self.faces(pieces), *flat]
 

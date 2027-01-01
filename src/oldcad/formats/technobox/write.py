@@ -248,7 +248,7 @@ class _Writer:
         known = {font.name.decode("cp1252", "replace").lower(): font.number for font in self.fonts}
         known.pop("", None)
         if name.lower() not in known and self.original.program != PROGRAM and name.lower() not in tables.FONTS:
-            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            self.new.note("text-changed: The letters are in another font, as Windows doesn't have theirs")
             name = "Arial"
         if name.lower() not in known:
             number = next(number for number in itertools.count() if number not in known.values())
@@ -370,7 +370,7 @@ class _Writer:
     def name(self, name):
         found = name.encode("cp1252", "replace")
         if len(found) >= raw.NAME:
-            self.new.note(f"A symbol's name was cut to {raw.NAME - 1} letters")
+            self.new.note(f"symbol-lost: A symbol's name was cut to {raw.NAME - 1} letters")
         return found[: raw.NAME - 1]
 
     def record(self, kind, look, layer, box, body, **more):
@@ -408,7 +408,7 @@ class _Writer:
         layer = layer if layer is not None else min(self.new.layers)
         if isinstance(shape, Marker):
             if shape.kind != REFERENCE or len(shape.points) != 2:
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             return [self.placed(*(point[:2] for point in shape.points), layer)]
         look = self.look(shape.pen, item, layer)
@@ -470,7 +470,7 @@ class _Writer:
         usual = height * max(map(tables.width, rows))
         if shape.length and usual > WIDER * shape.length:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             height *= shape.length / usual
             usual = shape.length
         space = shape.line_spacing * shape.height - height
@@ -546,7 +546,7 @@ class _Writer:
     def pen(self, rgb, width):
         place = self.fitting(rgb, width)
         if place is None:
-            self.new.note(f"A line has the nearest pen, as there are only {PENS}")
+            self.new.note(f"line-changed: A line has the nearest pen, as there are only {PENS}")
 
             def apart(place):
                 other, thick = self.pens.settings[place]
@@ -564,7 +564,7 @@ class _Writer:
         if place is None:
             place = self.types.claim(dashes)
         if place is None:
-            self.new.note(f"A line has the nearest style, as there are only {LINE_TYPES}")
+            self.new.note(f"dash-changed: A line has the nearest style, as there are only {LINE_TYPES}")
             broken = range(1, LINE_TYPES)
             place = min(broken, key=lambda place: _unlike(self.types.settings[place], dashes))
         return place

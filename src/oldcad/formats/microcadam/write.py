@@ -172,9 +172,9 @@ class _Writer:
 
     def tell(self):
         if self.lost_letters:
-            self.new.note("Micro CADAM doesn't have some of the letters")
+            self.new.note("text-lost: Micro CADAM doesn't have some of the letters")
         if len({item.layer for item in self.new.everything() if item.shapes and item.id not in self.same}) > 1:
-            self.new.note("Micro CADAM doesn't have layers, so everything is together")
+            self.new.note("layer-changed: Micro CADAM doesn't have layers, so everything is together")
 
     # Everything below makes elements.
 
@@ -184,7 +184,7 @@ class _Writer:
             if self.fills(shape):
                 self.covered.setdefault(owner, []).append(box)
             elif any(_meet(box, other) for other in self.covered.get(owner, ())):
-                self.new.note("Micro CADAM shows areas over all lines and texts, so some of them are hidden")
+                self.new.note("fill-info: Micro CADAM shows areas over all lines and texts, so some of them are hidden")
             getattr(self, type(shape).__name__.lower())(shape, owner, item.layer, in_symbol)
 
     def children(self, number):
@@ -371,7 +371,9 @@ class _Writer:
     def reference(self, shape, owner, layer, in_symbol):
         place, colour = shape.place, self.colour(shape.colour, layer, in_symbol)
         if colour != WHITE and self.colours(shape.target):
-            self.new.note("What takes its colour from a copy of a symbol is white, as the rest has other colours")
+            self.new.note(
+                "colour-changed: What takes its colour from a copy of a symbol is white, as the rest has other colours"
+            )
             colour = WHITE
         numbers = *place.origin[:2], math.cos(place.angle), math.sin(place.angle), place.scale[0]
         data = struct.pack("<5f2H", *numbers, place.mirrored, self.details[shape.target])
@@ -397,7 +399,7 @@ class _Writer:
         elif shape.kind == "point":
             self.builder.add(raw.POINT, _floats(*shape.points[0][:2]), owner)
         else:
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
 
 
 class _Changer(_Writer):
@@ -455,7 +457,7 @@ class _Changer(_Writer):
             element.data = struct.pack(f"<{len(words)}H", *numbers, *[0] * (len(words) - len(numbers)))
         known = [(group.name, group.members) for group in self.before.groups]
         if known != wanted:
-            self.new.note("Changes to the groups were left out")
+            self.new.note("group-lost: Changes to the groups were left out")
         self.new.notes = [note for note in self.new.notes if note.text != "The groups were left out"]
 
     def symbol(self, symbol):

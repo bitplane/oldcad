@@ -68,11 +68,11 @@ def convert(document, tolerant=False):
         source=document,
     )
     if unknown:
-        new.note("A kind of shape that oldcad doesn't know was left out", count=unknown)
+        new.note("object-lost: A kind of shape that oldcad doesn't know was left out", count=unknown)
     if wide:
-        new.note("A line has a numbered width, whose size is only in the program's settings", count=wide)
+        new.note("width-info: A line has a numbered width, whose size is only in the program's settings", count=wide)
     if symbols:
-        new.note("The symbols are only side by side here to be seen, as the file has no places for them")
+        new.note("symbol-info: The symbols are only side by side here to be seen, as the file has no places for them")
     return new
 
 

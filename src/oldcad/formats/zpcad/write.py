@@ -240,7 +240,7 @@ class _Records:
     def add(self, kind, values, layer, look=0, **more):
         """One record in a list, or none if a number in it can't be written."""
         if not all(abs(value) < LARGEST for value in values):
-            self.new.note("Something was too far away for ZPCAD, and was left out")
+            self.new.note("object-lost: Something was too far away for ZPCAD, and was left out")
             return []
         return [Record(kind, pack(*values), layer, look=look, **more)]
 
@@ -252,10 +252,10 @@ class _Records:
                 dashes = tuple(length / self.millimetre for length in dashes)
             near = nearest_style(dashes, _STYLES, sized=True)
             if len(near) != len(dashes) or any(abs(a - b) > 0.01 for a, b in zip(near, dashes, strict=True)):
-                self.new.note("A line has the nearest style there is")
+                self.new.note("dash-changed: A line has the nearest style there is")
             style = _STYLES[near]
             if self.new.program != PROGRAM:
-                self.new.note("A dashed line only looks like one on a plotter, and not on the screen")
+                self.new.note("dash-changed: A dashed line only looks like one on a plotter, and not on the screen")
         return style << 4 | self.pen(pen.colour, layer)
 
     def pen(self, colour, layer):
@@ -274,7 +274,7 @@ class _Records:
         if isinstance(shape, Area):
             return self.area(shape, layer)
         if self.pen(shape.pen.colour, layer) is None:
-            self.new.note("Something white was left out")
+            self.new.note("colour-lost: Something white was left out")
             return []
         look = self.look(shape.pen, layer)
         if isinstance(shape, Text):
@@ -324,12 +324,12 @@ class _Records:
             fill = replace(fill, cover=1 - fill.cover, lines=(), marks=())
         white = ink is None
         if white:
-            self.new.note("White areas don't hide what's behind them")
+            self.new.note("fill-info: White areas don't hide what's behind them")
         else:
             fine = self.millimetre / 20
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, fine)]
             lines = self.filling(fill, [edge for edge in edges if len(edge) > 2])
-            self.new.note("A filled area became lines")
+            self.new.note("fill-changed: A filled area became lines")
             found = self.lines(lines, layer, ink)
         pen = shape.pen
         if not pen:
@@ -360,7 +360,7 @@ class _Records:
         font = FONTS[number]
         codes = bytes(encode(said))
         if any(code == ord("?") != ord(letter) for code, letter in zip(codes, said, strict=True)):
-            self.new.note("The Atari doesn't have some of the letters")
+            self.new.note("text-lost: The Atari doesn't have some of the letters")
         long = font.length(said)
         width = shape.length / long if shape.length and long else shape.width
         height = -shape.height if shape.mirrored else shape.height

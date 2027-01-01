@@ -67,7 +67,7 @@ class _Converter:
             source=document,
         )
         if not document.is_symbol and document.unit not in tables.UNITS:
-            new.note("The file doesn't say what unit it's in, so it's taken to be millimetres")
+            new.note("unit-info: The file doesn't say what unit it's in, so it's taken to be millimetres")
         self.link(new)
         return new
 
@@ -87,9 +87,9 @@ class _Converter:
                         left += [(part, symbol) for part in _parts(symbol)]
                 symbol = found[shape.name]
                 if not symbol:
-                    new.note(f"The symbol {shape.name} is in a file of its own, which wasn't found")
+                    new.note(f"symbol-lost: The symbol {shape.name} is in a file of its own, which wasn't found")
                 elif outer and _has(symbol, outer, new.symbols):
-                    new.note("A symbol that has itself in it was left out")
+                    new.note("symbol-lost: A symbol that has itself in it was left out")
                 else:
                     shape.target = symbol.id
 

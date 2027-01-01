@@ -66,7 +66,7 @@ def write(original):
     plain, coloured = in_black_and_white(at_real_size(original), same)
     new = simplify(plain, LIMITS, same=same)
     if coloured:
-        new.note("Its colours are black and white, as the Atari's screen was")
+        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
     kept = {number: were[number].source for number in same}
     records = _Writer(new, kept, on_screen=before is not None).run()
     return Document([*records, Record()]).to_bytes(), new.notes
@@ -108,7 +108,9 @@ class _Writer:
             if count <= MOST:
                 break
         if count < most:
-            self.new.note("Curves are rougher, as the program only has room for 800 things", fine / self.size)
+            self.new.note(
+                "curve-changed: Curves are rougher, as the program only has room for 800 things", fine / self.size
+            )
         return self.chosen(found)
 
     # What there is to draw.
@@ -133,11 +135,13 @@ class _Writer:
             if shape.text.strip():
                 yield shape
         elif not _is_ink(shape.pen.colour):
-            self.once("Something white was left out")
+            self.once("colour-lost: Something white was left out")
         elif isinstance(shape, Line):
             yield _Stroke(shape.points, shape.closed)
         else:
-            self.once("Round shapes became short lines, as the program opens its own with the wrong size")
+            self.once(
+                "curve-changed: Round shapes became short lines, as the program opens its own with the wrong size"
+            )
             yield _Stroke(curves.flatten(shape, fine))
 
     def area(self, shape, fine):
@@ -145,7 +149,7 @@ class _Writer:
         fill = shape.fill
         white = is_plain(fill) and not _is_ink(fill.colour)
         if white:
-            self.once("White areas don't hide what's behind them")
+            self.once("fill-info: White areas don't hide what's behind them")
         else:
             yield _Filling(replace(shape, boundaries=curves.boundaries(shape, fine)))
         if shape.pen and _is_ink(shape.pen.colour) or not shape.pen and not white:
@@ -155,7 +159,7 @@ class _Writer:
 
     def once(self, text):
         """A note that doesn't say how often, as everything is looked at more than once."""
-        if all(note.text != text for note in self.new.notes):
+        if all(note.text != drawing.Note(text).text for note in self.new.notes):
             self.new.note(text)
 
     # Where it goes.
@@ -186,7 +190,7 @@ class _Writer:
         if dot:
             power = 10.0 ** math.floor(math.log10(dot))
             dot = next(step * power for step in (*STEPS, 10, 12) if step * power >= dot * (1 - 1e-9))
-            self.new.note(f"Each dot of the screen is {dot:g} {self.new.unit or 'units'}")
+            self.new.note(f"unit-changed: Each dot of the screen is {dot:g} {self.new.unit or 'units'}")
             self.size = 1 / dot
         self.left = SCREEN[0] + MARGIN - left * self.size
         self.top = SCREEN[1] + MARGIN + top * self.size
@@ -215,10 +219,10 @@ class _Writer:
             return self.text(thing)
         points = [self.at(point) for point in thing.points]
         if self.outside(points):
-            self.once("Something was too far away for the screen, and was left out")
+            self.once("object-lost: Something was too far away for the screen, and was left out")
             return None
         if isinstance(thing, Marker):
-            self.once("The program has points, but doesn't show them when it opens a file")
+            self.once("marker-lost: The program has points, but doesn't show them when it opens a file")
             return [Record(raw.POINT, *point) for point in points]
         if thing.closed and parts.is_box(points) and points[0][0] != points[2][0] and points[0][1] != points[2][1]:
             return [Record(raw.FRAME, *points[0], x2=points[2][0], y2=points[2][1])]
@@ -249,16 +253,16 @@ class _Writer:
         said = shape.text
         codes = encode(said)
         if any(code == ord("?") != ord(letter) for code, letter in zip(codes, said, strict=True)):
-            self.once("ST CAD doesn't have some of the letters")
+            self.once("text-lost: ST CAD doesn't have some of the letters")
         if not _is_ink(shape.pen.colour):
-            self.once("A white text became black")
+            self.once("colour-changed: A white text became black")
         if not 1 / NEAR <= shape.height * self.size / TALL.height <= NEAR:
-            self.once("A text has another size, as the program only has one")
+            self.once("text-changed: A text has another size, as the program only has one")
         wide = len(said) * TALL.width
         corners = _corners(shape)
         if shape.angle:
             # It's level now, with its middle where that was.
-            self.once("A text was made level")
+            self.once("text-changed: A text was made level")
             xs, ys = zip(*corners, strict=True)
             place = self.at((sum(xs) / 4, sum(ys) / 4))
             place = place and (place[0] - wide // 2, place[1] + TALL.height // 2)
@@ -269,24 +273,24 @@ class _Writer:
             place = left and right and (left[0] + _whole(spare * share), left[1])
         place = place and (place[0], place[1] + BASE)
         if not place or not self.on_screen and self.outside([place]) and self.outside([self.at(corners[0])]):
-            self.once("Something was too far away for the screen, and was left out")
+            self.once("object-lost: Something was too far away for the screen, and was left out")
             return None
         x, y = place
         if not self.on_screen:
             inside = max(SCREEN[0], min(x, SCREEN[2] + 1 - wide)), max(SCREEN[1] + TALL.tall, min(y, SCREEN[3] + 1))
             if inside != place:
-                self.once("A text was moved to be on the screen")
+                self.once("text-changed: A text was moved to be on the screen")
             x, y = inside
             if wide > SCREEN[2]:
                 said = said[: (SCREEN[2] + 1) // TALL.width]
-                self.once("A text was cut, as it's longer than the screen")
+                self.once("text-lost: A text was cut, as it's longer than the screen")
         found = []
         for start in range(0, len(said), raw.MOST_LETTERS):
             piece = said[start : start + raw.MOST_LETTERS]
             if piece.strip():
                 found.append(Record(raw.TEXT, x + start * TALL.width, y, piece))
         if len(said) > raw.MOST_LETTERS:
-            self.once(f"A text with more than {raw.MOST_LETTERS} letters was cut up")
+            self.once(f"text-changed: A text with more than {raw.MOST_LETTERS} letters was cut up")
         if shape.underlined:
             low = y - BASE + UNDER
             found.append(Record(raw.LINE, x, low, x2=x + len(said) * TALL.width - 1, y2=low))
@@ -315,15 +319,17 @@ class _Writer:
             most = max(MOST, sum(old for _, _, old, _ in plain))
             lost = len(plain) - most
             if lost > 0:
-                self.new.note("The smallest things were left out, as the program only has room for 800", count=lost)
+                self.new.note(
+                    "building-lost: The smallest things were left out, as the program only has room for 800", count=lost
+                )
             plain = [plain[number] for number in sorted(order[:most])]
         chosen = [(place, record) for place, _, _, record in plain]
         for count, place, fresh in sorted(fillings, key=lambda one: one[:2]):
             if count > room:
-                self.new.note("An area isn't filled, as the program only has room for 800 things")
+                self.new.note("fill-lost: An area isn't filled, as the program only has room for 800 things")
                 continue
             if count:
-                self.once("A filled area became lines")
+                self.once("fill-changed: A filled area became lines")
             room -= count
             chosen += [(place, record) for record in fresh]
 

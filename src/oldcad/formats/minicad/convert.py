@@ -148,7 +148,7 @@ class Maker:
         for item in items:
             if item.word == "group" and item.source.box == (*lows, *highs):
                 item.word, item.visible = "rendering", False
-                self.drawing.note("The program's own rendering isn't shown, as the solids that it's of are")
+                self.drawing.note("solid-info: The program's own rendering isn't shown, as the solids that it's of are")
 
     def objects(self, records, layer=None):
         found = []
@@ -188,11 +188,11 @@ class Maker:
         elif record.kind == raw.MESH:
             item.shapes = [self.mesh(record)]
         elif record.kind == raw.PICTURE:
-            self.drawing.note("A picture from another program isn't shown")
+            self.drawing.note("picture-lost: A picture from another program isn't shown")
         elif record.kind in KINDS:
             item.shapes = self.flat(record)
         else:
-            self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
+            self.drawing.note(f"object-lost: Nobody knows what a {item.word} is, so it isn't shown")
         return item
 
     def is_solid(self, record, deep=0):
@@ -360,7 +360,7 @@ class Maker:
             pen=Pen(colour=tables.colour(record.data[22])),
         )
         if face & (tables.OUTLINE | tables.SHADOW):
-            self.drawing.note("A text with an outline or a shadow is shown without them")
+            self.drawing.note("text-lost: A text with an outline or a shadow is shown without them")
         box = [(left, top), (right, top), (right, bottom), (left, bottom)]
         return [Area([box], fill, None), words] if fill else [words]
 
@@ -370,7 +370,7 @@ class Maker:
             raise FormatError("a worksheet has more cells than there's room for")
         cells = worksheet.cells(record.data, columns, rows)
         if worksheet.is_cut_short(record.data, columns, rows):
-            self.drawing.note("Some of a worksheet's cells are missing")
+            self.drawing.note("place-changed: Some of a worksheet's cells are missing")
         left, bottom, right, top = self.reals(record.box)
         wide = worksheet.widths(record.data, columns)
         share = (right - left) / (sum(wide) or 1)

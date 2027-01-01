@@ -84,7 +84,7 @@ class _Converter:
             parent = parents[place]
             (self.new.objects if parent is None else made[parent].children).append(made[place])
         if self.sized and self.factor != 1:
-            what = "Letters, round corners and arrows have one size on the screen, so they're as at the zoom factor"
+            what = "text-changed: Letters, round corners and arrows have one size on the screen, so they're as at the zoom factor"
             self.new.note(f"{what} {self.factor:g}")
         return self.new
 
@@ -99,20 +99,20 @@ class _Converter:
         depths = {None: 0}
         for place, record in enumerate(records):
             if record.parent and inside[place] is None:
-                self.new.note("Something is in a macro that isn't in the file")
+                self.new.note("symbol-lost: Something is in a macro that isn't in the file")
             way = []
             while place not in depths and place not in way:
                 way.append(place)
                 place = inside[place]
             if place not in depths:
-                self.new.note("A macro that's inside itself was taken out")
+                self.new.note("symbol-changed: A macro that's inside itself was taken out")
                 inside[place] = None
                 way = way[: way.index(place) + 1]
                 depths[way.pop()] = 1
             for one in reversed(way):
                 depths[one] = depths[inside[one]] + 1
                 if depths[one] > DEEPEST:
-                    self.new.note(f"There are more than {DEEPEST} macros in each other")
+                    self.new.note(f"symbol-lost: There are more than {DEEPEST} macros in each other")
                     inside[one], depths[one] = None, 1
         return inside
 
@@ -126,7 +126,7 @@ class _Converter:
         elif kind in NAMES:
             self.shape(record, made)
         else:
-            self.new.note(f"There's an object of kind {kind}, which the program doesn't draw either")
+            self.new.note(f"object-info: There's an object of kind {kind}, which the program doesn't draw either")
         return made
 
     def at(self, x, y):

@@ -129,7 +129,7 @@ class _Converter:
         found = [record for record in symbol.records if record.shown]
         kept = [record for record in found if record.kind != raw.PLACED]
         if len(kept) < len(found):
-            self.new.note("A symbol inside another was left out, as the program doesn't show those")
+            self.new.note("symbol-lost: A symbol inside another was left out, as the program doesn't show those")
         return kept
 
     def version(self, record, place):
@@ -148,7 +148,7 @@ class _Converter:
         texts = [part.rotation for part in symbol.records if part.shown and part.kind == raw.TEXT]
         self.room -= len(texts)
         if self.room < 0:
-            self.new.note("Some copies of symbols have too many looks to show them")
+            self.new.note("symbol-lost: Some copies of symbols have too many looks to show them")
             return number
         turns = tuple(self.turns(angle, copy) for angle in texts)
         changed = bool(texts) and (any(copy[0]) or turns != tuple(self.turns(angle, plain) for angle in texts))
@@ -198,12 +198,12 @@ class _Converter:
             shapes = getattr(self, "_" + kind.replace(" ", "_"))(record)
         else:
             kind = f"kind {record.kind}"
-            self.new.note("There's a kind of object that oldcad doesn't know")
+            self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
         if record.kind == raw.POINT:
             drawn = self.spot(record)
         elif record.kind == raw.TEXT and not self.document.switches & raw.SHOW_WORDS:
             drawn = [line for shape in shapes for line in _where_it_is(shape)]
-            self.new.note("The program shows lines where the texts are")
+            self.new.note("text-info: The program shows lines where the texts are")
         item = drawing.Object(next(self.numbers), kind, record.data[2] or None, shapes=shapes, drawn=drawn)
         switches, marks = self.document.switches, record.data[3]
         if marks & 3 and record.kind != raw.POINT and switches & raw.SHOW_MARKS:

@@ -127,22 +127,22 @@ class _Converter(Converter):
             letters, elsewhere = raw.letters(entity.body)
             if elsewhere:
                 item.attributes["file"] = drawing.Attribute(letters.text)
-                self.new.note("A text is in another file, and isn't shown")
+                self.new.note("text-lost: A text is in another file, and isn't shown")
                 return
             self.text(item, letters, self.colour(entity))
             return
         if any(part.kind not in SHOWN for part in entity.items) and entity.kind == raw.SHAPE:
-            self.new.note("A text that's part of a shape isn't shown")
+            self.new.note("text-lost: A text that's part of a shape isn't shown")
         super().fill_in(item, entity, in_symbol)
 
     def dimension(self, entity, pen):
         (number,) = raw.numbers("H", entity.body)
         style = self.measures.get(number)
         if not style:
-            self.new.note("A dimension style isn't in the file")
+            self.new.note("dimension-changed: A dimension style isn't in the file")
             style = raw.DimensionStyle(number, 0, 3, 0, "", "", 0.25, 0.18, 0.0625, 0.18, 0.075, 0, False)
         if labels.is_moved(entity.was):
-            self.new.note("The text of a dimension may be in another place")
+            self.new.note("text-changed: The text of a dimension may be in another place")
         return labels.dimension(entity.was, style, self.fonts, pen)
 
     def weight(self, entity):

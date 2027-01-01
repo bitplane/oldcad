@@ -219,7 +219,7 @@ class _Writer:
                         record.slice = raw.NO_SIZES
                     made.append((rgb, record))
         if set(self.numbers) - {item.id for item in self.new.objects}:
-            self.new.note("Some of a group isn't in it any more")
+            self.new.note("group-changed: Some of a group isn't in it any more")
         records = self.coloured(made)
         if self.source:
             records = self.with_the_rest(records)
@@ -227,7 +227,7 @@ class _Writer:
             raise FormatError(f"{PROGRAM} can only have {MOST_RECORDS} objects, and this needs {len(records)}")
         records = self.lettered(records)
         if self.screen.furthest > CLOSE:
-            self.new.note("Things moved to the nearest dot", self.screen.furthest * self.screen.step)
+            self.new.note("place-changed: Things moved to the nearest dot", self.screen.furthest * self.screen.step)
         view = self.screen.view
         if view.current >= len(records) * raw.RECORD.size:
             view = replace(view, current=0)
@@ -272,7 +272,9 @@ class _Writer:
         found = next((way for way in itertools.chain(even, fine) if fits(way[1])), None)
         if found is None:
             found = raw.OFF, _round_size(size / USUAL)
-            self.new.note("It isn't at its real size, so that it fits on the screen and isn't too coarse")
+            self.new.note(
+                "scale-changed: It isn't at its real size, so that it fits on the screen and isn't too coarse"
+            )
         units, step = found
         if eye:
             looks["distance"] = min(FAR, max(0, round(math.log2(max(1, eye[2] / step / tables.EYE)))))
@@ -290,7 +292,7 @@ class _Writer:
         )
         if here is None or max(abs(point[2]) for point in points) > DEEPEST * step:
             move = tuple(-round(value / step) * step for value in middle)
-            self.new.note("It was moved to the middle of the screen")
+            self.new.note("place-changed: It was moved to the middle of the screen")
         else:
             zoom = here
         return _Screen(View(units=units, zoom=zoom, mixes=0, **looks), step, move)
@@ -305,7 +307,7 @@ class _Writer:
             if (other.x, other.y, other.z) == (turn.x, turn.y, turn.z):
                 return other, {"projection": projection}
         if not _only_turns(turn):
-            self.new.note("It's seen from another side")
+            self.new.note("place-changed: It's seen from another side")
             turn = three_quarter()
         tilt, roll, spin = _angles(turn)
         return replace(turn, origin=(0, 0, 0)), {"tilt": tilt, "roll": roll, "spin": spin, "distance": FAR}
@@ -325,7 +327,7 @@ class _Writer:
         for rgb in count:
             numbers[rgb] = min(range(len(known)), key=lambda place: math.dist(known[place], rgb))
             if known[numbers[rgb]] != rgb:
-                self.new.note(f"{PROGRAM} only has four colours, so some became the nearest one")
+                self.new.note(f"colour-changed: {PROGRAM} only has four colours, so some became the nearest one")
         for rgb, record in made:
             if rgb:
                 record.colour = numbers[rgb]
@@ -348,7 +350,7 @@ class _Writer:
                 end = old.index(0, record.end[2])
                 said = old[record.end[2] : end + 1]
             if len(self.letters) + len(said) > MOST_LETTERS:
-                self.new.note(f"Some text was left out, as there's only room for {MOST_LETTERS} letters")
+                self.new.note(f"text-lost: Some text was left out, as there's only room for {MOST_LETTERS} letters")
                 continue
             found.append(replace(record, end=(*record.end[:2], len(self.letters))))
             self.letters += said
@@ -372,7 +374,7 @@ class _Writer:
         """The records of a shape, each with its colour."""
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             layers = self.new.layers
             rgb = layers[layer].colour.rgb if layer in layers and self.original.program != PROGRAM else None
@@ -383,13 +385,13 @@ class _Writer:
         pen = shape.pen
         if isinstance(shape, Mesh):
             if shape.fill:
-                self.new.note(f"{PROGRAM} doesn't fill solids")
+                self.new.note(f"fill-lost: {PROGRAM} doesn't fill solids")
             look = pen or shape.fill
             if look is None:
                 return []
             return [(self.rgb(look, layer), record) for record in self.mesh(shape)]
         if pen.width and not isinstance(shape, Text):
-            self.new.note("Wide lines are thin")
+            self.new.note("width-changed: Wide lines are thin")
         rgb = self.rgb(pen, layer)
         if isinstance(shape, Text):
             return [(rgb, record) for record in self.text(shape)]
@@ -405,7 +407,7 @@ class _Writer:
         near = nearest_style(dots, tables.DASHES, sized=True)
         scale = sum(dots) / sum(near)
         if len(near) != len(dots) or any(abs(a - b * scale) > 0.1 * scale for a, b in zip(dots, near, strict=True)):
-            self.new.note("A line has the nearest style there is")
+            self.new.note("dash-changed: A line has the nearest style there is")
         return tables.DASHES.index(near) * 2 - 1
 
     def line(self, shape):
@@ -430,10 +432,10 @@ class _Writer:
         """Puts an arrow on a line, or gives the lines of one if it's at an angle."""
         tip, tail = (record.end, record.start) if last else (record.start, record.end)
         if name != "arrow":
-            self.new.note("The end of a line is a plain arrow")
+            self.new.note("line-changed: The end of a line is a plain arrow")
         across, down = tail[0] - tip[0], tail[1] - tip[1]
         if tip[2] != tail[2] or not (across or down):
-            self.new.note("An arrow was left out")
+            self.new.note("line-lost: An arrow was left out")
             return []
         if not across or not down:
             # The tip is at the right or the top if the rest is to the left or below.
@@ -474,12 +476,12 @@ class _Writer:
     def curve(self, shape):
         if isinstance(shape, (Arc, Ellipse)):
             if any(getattr(shape, "ends", ())):
-                self.new.note("An arrow was left out")
+                self.new.note("line-lost: An arrow was left out")
             if (part := self.round_part(shape)) and (record := self.oval(*part)):
                 if any(shape.pen.dashes):
-                    self.new.note("Circles and ellipses don't have dashes")
+                    self.new.note("dash-lost: Circles and ellipses don't have dashes")
                 return [record]
-        self.new.note("A curve became short lines", self.screen.dot / 2)
+        self.new.note("curve-changed: A curve became short lines", self.screen.dot / 2)
         return self.line(Line(curves.flatten(shape, self.screen.dot / 2), shape.pen))
 
     def mesh(self, shape):
@@ -492,7 +494,7 @@ class _Writer:
             low, high = zip(*ends, strict=True)
             return [Record(raw.BOX, start=low, end=high, mode=mode)]
         if len(points) > 4:
-            self.new.note("A solid became the lines of its edges")
+            self.new.note("solid-changed: A solid became the lines of its edges")
         return [Record(raw.LINE, start=a, end=b, mode=mode) for a, b in edges if a != b]
 
     def text(self, shape):
@@ -506,7 +508,7 @@ class _Writer:
         if not said.isascii():
             name = letters.LARGE
         if not math.isclose(tall[name], shape.height, rel_tol=0.1):
-            self.new.note("A text has the nearest size there is")
+            self.new.note("text-changed: A text has the nearest size there is")
         back = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * KNOWN[name].starts(said)[1] * dot
         (x, y), more = shape.position[:2], shape.position[2:]
         start = self.screen.put((x - back, y + UNDER * dot, *more))
@@ -531,7 +533,7 @@ class _Writer:
             exact = next((mode for rows, mode in found if tuple(rows) == tuple(fill.dots)), None)
             if exact is not None:
                 return exact
-        self.new.note("An area has the nearest pattern there is")
+        self.new.note("fill-changed: An area has the nearest pattern there is")
         cover = 0.5 if fill.shade else fill.cover
         shades = [pair for pair in found if pair[1] >> 3 in SHADES]
         return min(shades, key=lambda pair: abs(sum(row.bit_count() for row in pair[0]) / 64 - cover))[1]
@@ -542,7 +544,7 @@ class _Writer:
         edge = shape.boundaries[0] if len(shape.boundaries) == 1 else None
         hatched = bool(fill.lines or fill.marks)
         if fill.back:
-            self.new.note("What's behind a pattern was left out")
+            self.new.note("fill-lost: What's behind a pattern was left out")
         record, lined = None, False
         if edge is not None and not hatched:
             record = self.filled(edge)
@@ -551,7 +553,7 @@ class _Writer:
         record.mode = self.pattern(fill)
         view = self.screen.view
         if view.projection == raw.ISOMETRIC or view.tilt or view.roll or view.spin:
-            self.new.note("Areas aren't filled while the diagram is turned")
+            self.new.note("fill-lost: Areas aren't filled while the diagram is turned")
         if pen and record.kind == raw.RECTANGLE and self.rgb(pen, layer) == rgb and not any(pen.dashes):
             record.mode |= raw.OUTLINED
             lined = True
@@ -590,7 +592,7 @@ class _Writer:
         edges = [edge for edge in curves.boundaries(shape, dot / 2) if len(edge) > 2]
         heights = {point[2] if len(point) > 2 else 0 for edge in edges for point in edge}
         if len(heights) != 1:
-            self.new.note("A filled area is only its edge")
+            self.new.note("fill-changed: A filled area is only its edge")
             return found
         (height,) = heights
         ways = [(angle, spacing * self.millimetre) for angle, spacing in fill.lines]
@@ -604,7 +606,7 @@ class _Writer:
                 a, b = (self.screen.put((*point, height)) for point in line)
                 if a != b:
                     found.append((rgb, Record(raw.LINE, start=a, end=b)))
-        self.new.note("A filled area became lines")
+        self.new.note("fill-changed: A filled area became lines")
         return found
 
 

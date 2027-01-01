@@ -110,7 +110,7 @@ class _Reader:
             elif len(rgb) == 3 and "Face" in values[0]:
                 self.colours[tuple(self.segments)] = rgb
         elif kind not in IGNORED:
-            self.new.note("There's a kind of object that oldcad doesn't know")
+            self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
 
     def polygon(self, points):
         if any(not isinstance(point, tuple) or len(point) != 3 for point in points) or len(points) < 3:

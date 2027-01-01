@@ -146,7 +146,7 @@ class _Converter:
             return self.text(record, pen)
         if record.kind == raw.MARK:
             return self.mark(record, pen)
-        self.new.note("There's something that oldcad doesn't know")
+        self.new.note("object-lost: There's something that oldcad doesn't know")
         return None
 
     def mark(self, record, pen):
@@ -164,7 +164,7 @@ class _Converter:
             found = [Line(lines[0][:-1], pen, closed=True)]
         found += [Arc((x, y), radius, 0, math.tau, pen) for radius in radii]
         if not found:
-            self.new.note("There's a mark that oldcad doesn't know")
+            self.new.note("marker-lost: There's a mark that oldcad doesn't know")
         return found
 
     def text(self, record, pen):

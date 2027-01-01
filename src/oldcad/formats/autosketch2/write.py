@@ -107,7 +107,7 @@ def write(original):
     )
     new = simplify(thinner, LIMITS, same=same)
     if (thinner.objects, thinner.symbols) != (placed.objects, placed.symbols):
-        new.note("A line has the width of the plotter's pen")
+        new.note("width-changed: A line has the width of the plotter's pen")
     return _Writer(new, before if whole else None, set(same)).run().to_bytes(), new.notes
 
 
@@ -291,7 +291,7 @@ class _Writer:
     def shape(self, shape, layer):
         if isinstance(shape, Marker):
             if shape.kind in ("plot box", "clip box"):
-                self.new.note("A plot or clip box was left out")
+                self.new.note("object-lost: A plot or clip box was left out")
                 return []
             look = self.look(self.new.layers[layer].colour, layer)
             return [_record(raw.POINT, (*p[:2], *p[:2]), look, _floats(0, *p[:2])) for p in shape.points]
@@ -299,7 +299,7 @@ class _Writer:
             return self.area(shape, layer)
         colour = shape.pen.colour
         if self.is_paper(colour, layer):
-            self.new.note("Something that's the colour of the paper was left out")
+            self.new.note("colour-lost: Something that's the colour of the paper was left out")
             return []
         if isinstance(shape, Text):
             return self.text(shape, layer)
@@ -343,9 +343,9 @@ class _Writer:
     def area(self, shape, layer):
         found, pen = [], shape.pen
         if self.is_paper(shape.fill.colour, layer):
-            self.new.note("An area that's the colour of the paper doesn't hide what's behind it")
+            self.new.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
         elif self.number(shape.fill.colour, layer) in PALE:
-            self.new.note("A pale grey area was left out, as it could only be black")
+            self.new.note("colour-lost: A pale grey area was left out, as it could only be black")
         else:
             look = self.look(shape.fill.colour, layer)
             for corners in self.corners(shape):
@@ -359,7 +359,9 @@ class _Writer:
         """The corners of an area, as several lists if there are too many of them."""
         edge = shape.boundaries[0]
         if not isinstance(edge, list):
-            self.new.note("A filled curve has corners, as AutoSketch 2.0 only fills between straight lines")
+            self.new.note(
+                "fill-changed: A filled curve has corners, as AutoSketch 2.0 only fills between straight lines"
+            )
             xs, ys = zip(*(point[:2] for point in curves.flatten(edge, math.inf)), strict=True)
             size = max(max(xs) - min(xs), max(ys) - min(ys), getattr(edge, "radius", 0))
             edge = curves.boundaries(replace(shape, boundaries=[edge]), size / 1000)[0]
@@ -371,7 +373,7 @@ class _Writer:
         if few and not _meets_itself(points):
             return [points]
         if not few:
-            self.new.note(f"An area with more than {MOST_CORNERS} corners was cut up")
+            self.new.note(f"fill-changed: An area with more than {MOST_CORNERS} corners was cut up")
         # Halving one with dents or holes would leave slits, which are drawn as lines. The program can fill
         # something that meets itself, but only its edges are in the DXF that it writes.
         pieces = None if _is_convex(points) else triangles.pieces([points])
@@ -385,7 +387,7 @@ class _Writer:
         font = lettering.KNOWN.get(name)
         letters = tables.coded(shape.text, shape.underlined)
         if letters.count(b"?") > shape.text.count("?"):
-            self.new.note("AutoSketch 2.0 doesn't have some of the letters")
+            self.new.note("text-lost: AutoSketch 2.0 doesn't have some of the letters")
         height = abs(shape.height)
         own = font.starts(shape.text)[1] / font.height if font else len(shape.text) * tables.LETTER
         own *= height
@@ -425,7 +427,7 @@ class _Writer:
         if any(dashes):
             style, size = min(_styles(dashes), key=lambda pair: abs(pair[1] - self.size))
             if not math.isclose(size, self.size, rel_tol=0.01):
-                self.new.note("All the dashes in a drawing are at one scale")
+                self.new.note("dash-changed: All the dashes in a drawing are at one scale")
         return layer, number, style
 
     def style_size(self):

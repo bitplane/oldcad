@@ -40,6 +40,6 @@ def _pen(record, new):
     number = record.pen % len(tables.PENS)
     style = record.style
     if style >= len(tables.STYLES):
-        new.note("A line has a style that mCAD doesn't have")
+        new.note("dash-changed: A line has a style that mCAD doesn't have")
         style = 0
     return Pen(dots=tables.STYLES[style], colour=Colour(number, tables.PENS[number]))

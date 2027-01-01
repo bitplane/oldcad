@@ -70,24 +70,27 @@ def _in_kind(found, version, note):
     """The bytes of one of the three kinds of file."""
     if version == MAP:
         if any(link.kind != LINK for link in found.links) or any(node.kind != NODE for node in found.nodes):
-            note("A .map only has the places of things, and not the pipes between them")
+            note("place-lost: A .map only has the places of things, and not the pipes between them")
         return text.to_map(found)
     nodes, links = found.nodes, found.links
     if any(node.kind == NODE for node in nodes):
         nodes = [replace(node, kind=JUNCTION, values=values_for(JUNCTION)) for node in nodes]
-        note("A node from a .map is a junction now")
+        note("object-changed: A node from a .map is a junction now")
     if any(link.kind == LINK for link in links):
         links = [link for link in links if link.kind != LINK]
-        note("Bends of something without ends were left out")
+        note("object-lost: Bends of something without ends were left out")
     found = replace(found, nodes=nodes, links=links)
     if version == NET:
         return to_net(found)
     looks = [(label.font, label.size, label.bold, label.italic, label.meter) for label in found.labels]
     usual = USUAL.font, USUAL.size, USUAL.bold, USUAL.italic, USUAL.meter
     if any(look != usual for look in looks):
-        note("An .inp doesn't say how big its texts are, so they have the usual size", sum(x != usual for x in looks))
+        note(
+            "text-info: An .inp doesn't say how big its texts are, so they have the usual size",
+            sum(x != usual for x in looks),
+        )
     if any('"' in label.text for label in found.labels):
-        note("An .inp can't have double quotes in a text, so they're single ones")
+        note("text-changed: An .inp can't have double quotes in a text, so they're single ones")
     return text.to_inp(found)
 
 
@@ -122,11 +125,12 @@ class _Writer:
         self.new = None
 
     def note(self, words, count=1):
+        new = Note(words, count)
         for note in self.notes:
-            if note.text == words:
+            if note.text == new.text:
                 note.count += count
                 return
-        self.notes.append(Note(words, count))
+        self.notes.append(new)
 
     def run(self):
         original = self.original
@@ -152,7 +156,7 @@ class _Writer:
         names = {node.id for node in found.nodes}
         found.links = [link for link in links.values() if link.kind == LINK or {link.start, link.end} <= names]
         if len(found.links) < len(links):
-            self.note("A pipe went with the node at its end", len(links) - len(found.links))
+            self.note("object-changed: A pipe went with the node at its end", len(links) - len(found.links))
         self.more = [item for item in self.new.objects if item.id not in mine]
         self.texts = []
         lines = self.lines()
@@ -211,11 +215,11 @@ class _Writer:
     def changed(self, source, item, old):
         """A node or a link with what was written about it."""
         if item.name != old.name:
-            self.note("Something has its old name, as others know it by that")
+            self.note("name-changed: Something has its old name, as others know it by that")
         if item.attributes == old.attributes:
             return source
         if isinstance(source, Label):
-            self.note("What was written about a text was left out")
+            self.note("text-lost: What was written about a text was left out")
             return source
         values, odd = list(source.values), set(item.attributes) - set(old.attributes)
         for place, (name, _) in network.PROPERTIES[source.kind].items():
@@ -224,7 +228,7 @@ class _Writer:
             if new != was and place < len(values):
                 values[place] = _written(new.value) if new else ""
         if odd:
-            self.note("Things written about an object were left out")
+            self.note("object-lost: Things written about an object were left out")
         source = replace(source, values=values)
         if isinstance(source, Node) and source.demands and values[3:5] != old.source.values[3:5]:
             about = (*source.demands[0].split("\r"), "", "")[2]
@@ -256,7 +260,7 @@ class _Writer:
                 if isinstance(shape, Marker):
                     found += [[point[:2]] for point in shape.points[:1]]
                 elif not self.shows(shape, layer):
-                    self.note("Something with the colour of the paper was left out")
+                    self.note("colour-lost: Something with the colour of the paper was left out")
                 elif isinstance(shape, Text):
                     self.texts.append(shape)
                 else:
@@ -300,7 +304,7 @@ class _Writer:
             for piece in self.pieces(points):
                 self.pipe(piece)
         if len(self.found.nodes) > before:
-            self.note("Each end of a line has a junction now, as pipes only go between those")
+            self.note("line-changed: Each end of a line has a junction now, as pipes only go between those")
 
     def pieces(self, points):
         """A line in parts, each between two different nodes."""

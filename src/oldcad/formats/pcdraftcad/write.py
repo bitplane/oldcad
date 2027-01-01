@@ -109,7 +109,7 @@ def _written(original, same, before):
     plain, coloured = in_black_and_white(_with_widths(at_real_size(original), same), same)
     new = simplify(plain, LIMITS, same=same)
     if coloured:
-        new.note("Its colours are black and white, as PC-Draft-CAD's prints are")
+        new.note("colour-changed: Its colours are black and white, as PC-Draft-CAD's prints are")
     document = _Writer(new, same, before).run()
     return document.to_bytes(), new.notes
 
@@ -213,7 +213,7 @@ class _Writer:
         # The program fills a layer that has nothing on it with things that aren't in the drawing.
         filled = [layer for layer in layers.values() if layer.placements]
         if any(layer.name.strip(b"\0") for layer in layers.values() if not layer.placements):
-            new.note("Layers with nothing on them were left out")
+            new.note("layer-lost: Layers with nothing on them were left out")
         return Document(self.header, filled, objects)
 
     def kept(self, symbols, copies):
@@ -305,7 +305,7 @@ class _Writer:
             return []
         width = max(1, round(min(WIDEST + 1, pen.width / self.header.scale)))
         if width > WIDEST:
-            self.new.note("A line is narrower, as it was too wide for PC-Draft-CAD")
+            self.new.note("width-changed: A line is narrower, as it was too wide for PC-Draft-CAD")
             width = WIDEST
         style = _STYLES.get(pen.dots, 1), width
         if isinstance(shape, Lines):
@@ -329,7 +329,7 @@ class _Writer:
         least = 0 if grid is self.grid else -raw.FURTHEST
         if not all(least <= value <= raw.FURTHEST for value in (x, y, x - radius, x + radius, y - radius, y + radius)):
             # It's a small part of a circle that's too big.
-            self.new.note("A shallow arc became short lines")
+            self.new.note("curve-changed: A shallow arc became short lines")
             points = curves.flatten(shape, grid.scale / 2)
             pieces = [points[at : at + raw.MOST_POINTS] for at in range(0, len(points) - 1, raw.MOST_POINTS - 1)]
             return [part for piece in pieces for part in self.line(Line(piece, pen), grid, style)]
@@ -363,14 +363,14 @@ class _Writer:
         usual = letters.length_of(said) * size
         if shape.length and usual > shape.length * LONGER:
             size *= shape.length * LONGER / usual
-            self.new.note("Some texts are smaller, as PC-Draft-CAD's letters are wider")
+            self.new.note("text-changed: Some texts are smaller, as PC-Draft-CAD's letters are wider")
         thousandths = round(size / grid.scale * raw.UNITS_OF_TEXT)
         if not 1 <= thousandths <= LARGEST_TEXT * raw.UNITS_OF_TEXT:
-            self.new.note("A text has the nearest size there is")
+            self.new.note("text-changed: A text has the nearest size there is")
             thousandths = max(1, min(round(LARGEST_TEXT * raw.UNITS_OF_TEXT), thousandths))
         turn = math.degrees(shape.angle)
         if abs(turn - round(turn)) > 0.01:
-            self.new.note("A text is turned by whole degrees")
+            self.new.note("text-changed: A text is turned by whole degrees")
         on = letters.MIDDLE * thousandths / raw.UNITS_OF_TEXT * grid.scale
         x, y = shape.position[:2]
         x, y = grid.at((x + on * math.cos(shape.angle), y + on * math.sin(shape.angle)))

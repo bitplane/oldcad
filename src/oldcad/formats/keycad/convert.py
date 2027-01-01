@@ -57,7 +57,7 @@ def convert(document):
     )
     for item in new.everything():
         if item.word == UNKNOWN:
-            new.note("There's an object of a kind that oldcad doesn't know")
+            new.note("object-lost: There's an object of a kind that oldcad doesn't know")
     return new
 
 

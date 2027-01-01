@@ -137,7 +137,7 @@ class _Writer:
                 tolerance = self.across / COARSE or None
                 self.new = simplify(at_real_size(original), limits, tolerance, same, facing)
         if len({item.layer for item in self.new.objects}) > 1:
-            self.new.note("Rad CAD doesn't have layers")
+            self.new.note("layer-lost: Rad CAD doesn't have layers")
 
     def crowded(self, text):
         self.new.note(f"{text}, as there's too much for the program's memory")
@@ -164,7 +164,7 @@ class _Writer:
         self.left = (left + right) / 2 - (low_x + high_x) / 2 * self.size
         self.top = (top + bottom) / 2 + (low_y + high_y) / 2 * self.size
         if self.new.unit in drawing.UNITS:
-            self.new.note(f"Rad CAD has no units. Here, {self.size:.4g} dots are 1 {self.new.unit}")
+            self.new.note(f"unit-changed: Rad CAD has no units. Here, {self.size:.4g} dots are 1 {self.new.unit}")
 
     def at(self, point):
         """Where a point goes on the screen."""
@@ -183,9 +183,11 @@ class _Writer:
                 records.append(mine[0].beside(other[0]))
                 continue
             if other:
-                self.new.note("An object doesn't have its other position, as one of them became several objects")
+                self.new.note(
+                    "object-changed: An object doesn't have its other position, as one of them became several objects"
+                )
             if self.level and item.id not in self.same:
-                self.crowded("Lines that meet were joined")
+                self.crowded("line-changed: Lines that meet were joined")
                 loose += [record for record in mine if record.kind in (raw.LINE, raw.OUTLINE)]
                 mine = [record for record in mine if record.kind not in (raw.LINE, raw.OUTLINE)]
             records += [record.beside(None) for record in mine]
@@ -205,7 +207,7 @@ class _Writer:
         if isinstance(shape, Marker):
             points = [self.at(point) for point in shape.points]
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
             elif self.fits(points):
                 self.made += [Record.made(raw.POINTS, part) for part in _parts(points, MOST_POINTS)]
         elif isinstance(shape, Text):
@@ -223,16 +225,16 @@ class _Writer:
         layer = self.layer if self.layer in self.new.layers else min(self.new.layers)
         rgb = self.new.rgb(colour, layer) or WHITE
         if tuple(rgb) == BLACK:
-            self.new.note("Something that's the colour of the paper was left out")
+            self.new.note("colour-lost: Something that's the colour of the paper was left out")
             return False
         if tuple(rgb) != WHITE:
-            self.new.note("A colour became white, as Rad CAD has no others")
+            self.new.note("colour-changed: A colour became white, as Rad CAD has no others")
         return True
 
     def fits(self, points):
         if all(abs(value) < raw.FURTHEST for point in points for value in point):
             return True
-        self.new.note("Something was too far away for the screen, and was left out")
+        self.new.note("object-lost: Something was too far away for the screen, and was left out")
         return False
 
     def add(self, points):
@@ -242,7 +244,7 @@ class _Writer:
             return
         size = max(max(values) - min(values) for values in zip(*points, strict=True))
         if self.level > 2 and size < SMALL:
-            self.crowded("Something tiny was left out")
+            self.crowded("object-lost: Something tiny was left out")
             return
         if size < TINY:
             self.made.append(Record.made(raw.POINTS, points[:1]))
@@ -259,27 +261,27 @@ class _Writer:
         if shape.closed and points[0] != points[-1]:
             points.append(points[0])
         if pen.width * self.size > WIDE:
-            self.new.note("A wide line became its edges")
+            self.new.note("width-changed: A wide line became its edges")
             edge = geometry.widen([point[:2] for point in points], pen.width)
             if edge:
                 self.add(edge)
                 return
         elif pen.width:
-            self.new.note("A wide line became a thin one")
+            self.new.note("width-changed: A wide line became a thin one")
         for part in self.dashes([points], pen.dashes) if any(pen.dashes) else [points]:
             self.add(part)
 
     def dashes(self, lines, pattern):
         """Each dash as a line of its own, if they'd be long enough to see."""
         if self.level > 1:
-            self.crowded("A line with dashes became a whole one")
+            self.crowded("line-changed: A line with dashes became a whole one")
             return lines
         pattern = pattern * 2 if len(pattern) % 2 else pattern
         found = geometry.split_dashes(lines, pattern, MOST_DASHES)
         if sum(pattern) * self.size / (len(pattern) / 2) < CLOSEST or found is lines:
-            self.new.note("A line with small dashes became a whole one")
+            self.new.note("dash-changed: A line with small dashes became a whole one")
             return lines
-        self.new.note("The dashes of a line became lines of their own")
+        self.new.note("dash-changed: The dashes of a line became lines of their own")
         return found
 
     def area(self, shape):
@@ -292,10 +294,10 @@ class _Writer:
         for edge in edges:
             self.add(edge if shape.open and shape.pen else [*edge, edge[0]])
         if not fill.lines and not fill.marks:
-            self.new.note("A filled area became its edges")
+            self.new.note("fill-changed: A filled area became its edges")
             return
         if self.level > 1:
-            self.crowded("An area lost its hatching")
+            self.crowded("fill-lost: An area lost its hatching")
             return
         edges = [[point[:2] for point in edge] for edge in edges if not any(z for _, _, *up in edge for z in up)]
         lines, least = [], CLOSEST / self.size
@@ -303,13 +305,13 @@ class _Writer:
             for angle, spacing in fill.lines:
                 wanted = spacing * self.millimetre
                 if wanted < least:
-                    self.new.note("The lines of a hatch are further apart")
+                    self.new.note("fill-changed: The lines of a hatch are further apart")
                 lines += geometry.hatch_lines(edges, max(wanted, least), angle, geometry.MOST_CORNERS)
             if fill.marks:
                 size = max(self.millimetre, least / (fill.spacing or 1))
                 lines += geometry.repeated_marks(edges, fill.marks, size, geometry.MOST_CORNERS)
         if not 0 < len(lines) <= MOST_HATCHING:
-            self.new.note("An area lost its hatching")
+            self.new.note("fill-lost: An area lost its hatching")
             return
         for line in lines:
             self.add(line)
@@ -321,7 +323,7 @@ class _Writer:
     def solid(self, shape):
         """A 3D shape if it's an outline that was spun, or else the lines of its edges."""
         if shape.fill:
-            self.new.note("You can see through a solid")
+            self.new.note("solid-changed: You can see through a solid")
         found = _copies(shape)
         if found and len(found[0]) <= MOST_POINTS:
             points = [self.at(point) for point in found[0]]
@@ -330,7 +332,7 @@ class _Writer:
             return
         edges = shape.edges
         if self.level > 2:
-            self.crowded("The tiny lines of a solid were left out")
+            self.crowded("line-lost: The tiny lines of a solid were left out")
             edges = [ends for ends in edges if math.dist(*ends) * self.size > SMALL]
         for line in _joined(edges, 0):
             self.add(line)
@@ -341,11 +343,11 @@ class _Writer:
         if self.level > 2:
             self.crowded("A text was left out")
             return
-        self.new.note("A text became lines, as Rad CAD has no others")
+        self.new.note("text-changed: A text became lines, as Rad CAD has no others")
         if shape.height * self.size < READABLE:
-            self.new.note("A text is too small to read on the screen")
+            self.new.note("text-changed: A text is too small to read on the screen")
         if _plain(shape.text) != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         for points in _letters(shape):
             self.add(points)
 

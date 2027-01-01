@@ -43,7 +43,7 @@ _STYLES = {dots: number for number, dots in reversed(atari.DASHES.items())}
 _PATTERNS = {
     atari.dots_of(number): number for number in reversed(range(atari.COUNT)) if atari.dots_of(number) is not None
 }
-HIDES = "Some areas don't hide what's behind them"
+HIDES = "fill-info: Some areas don't hide what's behind them"
 EFFECTS = LIGHT | OUTLINED | SHADOWED  # of a text, which a drawing doesn't have a place for
 
 
@@ -99,7 +99,9 @@ def write(original):
         return source.to_bytes(), []
     data, notes = _Writer(original, source, before).run()
     if len(data) > MOST:
-        notes.append(drawing.Note(f"It takes up {len(data)} bytes, and SuperCAD can't open more than {MOST}"))
+        notes.append(
+            drawing.Note(f"file-info: It takes up {len(data)} bytes, and SuperCAD can't open more than {MOST}")
+        )
     return data, notes
 
 
@@ -134,7 +136,7 @@ class _Writer:
             for text in self.paper.notes:
                 self.new.note(text)
             if coloured:
-                self.new.note("Its colours are black and white, as the Atari's screen was")
+                self.new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
             self.symbols = _Symbols(self)
             homeless = self.symbols.run()
             if not homeless - self.refused:
@@ -169,7 +171,9 @@ class _Writer:
         for item in self.new.objects:
             number = item.layer or min(self.new.layers)
             if number < last and filled:
-                self.new.note("SuperCAD draws one layer after another, so other things can be in front now")
+                self.new.note(
+                    "order-changed: SuperCAD draws one layer after another, so other things can be in front now"
+                )
             last = max(last, number)
             items.setdefault(number, []).append(item)
         items = items or {1: []}
@@ -201,7 +205,7 @@ class _Writer:
         order = [name for name in (self.source.order if self.source else []) if name in names]
         order += [name for name in names if name not in order]
         if len(libraries) > 1:
-            self.new.note("SuperCAD can show a drawing with several files of symbols, but not save it")
+            self.new.note("file-info: SuperCAD can show a drawing with several files of symbols, but not save it")
         return Document(raw.DRAWING, layers, libraries, order)
 
 
@@ -288,7 +292,7 @@ class _Pencil:
     def line(self, shape):
         pen = shape.pen
         if pen.colour == PAPER:
-            self.new.note("White lines were left out")
+            self.new.note("line-lost: White lines were left out")
             return
         if pen.width:
             weight = self.long(pen.width) / DOT
@@ -298,7 +302,7 @@ class _Pencil:
             pen = replace(pen, width=0, weight=min(WIDTHS, key=lambda dots: abs(dots - weight)))
             shape = replace(shape, pen=pen)
         if pen.weight > 1 and any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
             pen = replace(pen, dots=())
             shape = replace(shape, pen=pen)
         ends = self.ends(shape)
@@ -315,7 +319,7 @@ class _Pencil:
         if isinstance(shape, (Arc, Ellipse)):
             if self.arc(shape, ends, look):
                 return
-            self.new.note("A curve became short lines")
+            self.new.note("curve-changed: A curve became short lines")
         points = self.flat(shape)
         if getattr(shape, "closed", False):
             corners = [tuple(map(_whole, point)) for point in points[:-1]]
@@ -328,7 +332,7 @@ class _Pencil:
         """Straight lines from point to point, which are in units."""
         runs = [points] if _is_near(points) else geometry.clip_line(points, (-FURTHEST, -FURTHEST, *[FURTHEST] * 2))
         if runs != [points]:
-            self.new.note("Lines that go far beyond the sheet were cut off")
+            self.new.note("line-lost: Lines that go far beyond the sheet were cut off")
             ends = 0, 0
         for run in runs:
             dashes = [DOT * length for length in atari.DASHES.get(look[0], ())]
@@ -336,7 +340,7 @@ class _Pencil:
                 # Each line starts its dashes again, so short ones wouldn't have any gaps.
                 for dash in geometry.split_dashes([run], dashes, geometry.MOST_CORNERS):
                     self.run(dash, (0, 0), (1, look[1]))
-                self.new.note("The dashes of a curve became single lines")
+                self.new.note("dash-changed: The dashes of a curve became single lines")
                 continue
             self.run(run, ends, look)
 
@@ -366,7 +370,7 @@ class _Pencil:
         """A line that's wider than the program's are, as an area."""
         pen = shape.pen
         if any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         for points in curves.strokes(replace(shape, pen=Pen(colour=pen.colour)), self.writer.paper.scale * UNIT):
             if edge := geometry.widen(points, pen.width):
                 self.area(Area([edge[:-1]], tables.fill(atari.ALL_DOTS), Pen(colour=INK)))
@@ -417,10 +421,10 @@ class _Pencil:
             self.add(record)
             plain = pen and pen.weight == 1 and not pen.width and not any(pen.dots)
             if not pen and number != atari.ALL_DOTS:
-                self.new.note("An area has a thin line round it, as it can't be without one")
+                self.new.note("fill-changed: An area has a thin line round it, as it can't be without one")
             elif pen and not plain:
                 if any(pen.dots):
-                    self.new.note("The dashes round an area have a thin line behind them")
+                    self.new.note("dash-changed: The dashes round an area have a thin line behind them")
                 self.edges(shape, pen)
             return
         if shape.fill.dots and not see_through and self.is_over_something(shape):
@@ -486,7 +490,7 @@ class _Pencil:
             if not closed:
                 thin = Pen(colour=INK)
                 if not pen and number != atari.ALL_DOTS:
-                    self.new.note("An area has a thin line round it, as it can't be without one")
+                    self.new.note("fill-changed: An area has a thin line round it, as it can't be without one")
                 for edge, points in zip(shape.boundaries, edges, strict=False):
                     # Lines that meet leave no gap for the fill to get out, and an arc might.
                     if len(shape.boundaries) == 1 and not isinstance(edge, (list, Outline)) and _is_solid(edge):
@@ -496,7 +500,7 @@ class _Pencil:
             if area:
                 self.fill(area, number)
         except TooMuch:
-            self.new.note("It has too much in it for some of its areas to be filled")
+            self.new.note("fill-lost: It has too much in it for some of its areas to be filled")
         if pen and (pen.weight > 1 or pen.width):
             self.edges(shape, pen)
 
@@ -575,7 +579,9 @@ class _Pencil:
         if number != atari.ALL_DOTS:
             self.records += records
             if SMALL * sum(map(int.bit_count, white.values())) > sum(map(int.bit_count, area.rows)):
-                self.new.note("A pattern is missing in some small parts of an area, as there are too many of them")
+                self.new.note(
+                    "fill-changed: A pattern is missing in some small parts of an area, as there are too many of them"
+                )
             return
         screen.rows = kept
         for y, row in _rows(area):
@@ -594,21 +600,21 @@ class _Pencil:
         style |= (ITALIC if shape.slant else 0) | (UNDERLINED if shape.underlined else 0)
         style |= BOLD if shape.bold else 0
         if "?" in said.decode("latin-1") and said.count(b"?") > shape.text.count("?"):
-            self.new.note("SuperCAD doesn't have some of the letters")
+            self.new.note("text-lost: SuperCAD doesn't have some of the letters")
         dots, room = self.long(shape.height) / DOT, self.long(shape.length) / DOT * LONGER if shape.length else math.inf
         capitals = {height: size.font.capital * size.zoom for height, size in letters.SIZES.items()}
         fits = [height for height in capitals if len(said) * letters.spacing(height, style) <= room]
         height = min(fits or [min(capitals)], key=lambda height: abs(math.log(capitals[height] / dots)))
         if abs(capitals[height] / dots - 1) > 0.02:
-            self.new.note("A text has the nearest size there is, as SuperCAD only has six")
+            self.new.note("text-changed: A text has the nearest size there is, as SuperCAD only has six")
         x, y = self.place(shape.position)
         if not _is_near([(x, y)]):
-            self.new.note("Something too far from the sheet was left out")
+            self.new.note("object-lost: Something too far from the sheet was left out")
             return
         turn = round(shape.angle / (math.pi / 2)) % 4 * 900
         record = Record(raw.TEXT, (_whole(x), _whole(y), style, height, turn), said + bytes(2 - len(said) % 2))
         if shape.pen.colour == PAPER and not self.is_on_black(record):
-            self.new.note("White words were left out, as there's nothing black behind them")
+            self.new.note("text-lost: White words were left out, as there's nothing black behind them")
             return
         self.add(record)
 
@@ -626,7 +632,7 @@ class _Pencil:
         slot, symbol, middle = found
         x, y = self.place(shape.place.point(middle))
         if not _is_near([(x, y)]):
-            self.new.note("Something too far from the sheet was left out")
+            self.new.note("object-lost: Something too far from the sheet was left out")
             return
         scale, quarters = round(shape.place.scale[0] * 10), round(shape.place.angle / (math.pi / 2)) % 4
         turn, mirror = quarters * 900, int(shape.place.mirrored)
@@ -668,7 +674,7 @@ class _Symbols:
             was = self.writer.sources.get(item.id)
             was = was if isinstance(was, Symbol) and id(was) in self.slots else None
             if not was and item.id not in used and not self.writer.only_symbols:
-                self.new.note("A symbol that isn't used was left out")
+                self.new.note("symbol-lost: A symbol that isn't used was left out")
                 continue
             if not self.make(item, was):
                 homeless.add(item.id)

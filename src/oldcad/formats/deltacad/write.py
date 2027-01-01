@@ -390,7 +390,7 @@ class _Writer:
             layer = next(iter(looks.values()), None)
             name = symbol.name.encode("cp1252", "replace")[:31]
             if len(name) < len(symbol.name):
-                self.new.note("A symbol's name was cut to 31 letters")
+                self.new.note("symbol-lost: A symbol's name was cut to 31 letters")
             self.by = list(looks)
             records = self.objects(symbol.children, layer)
             self.by = None
@@ -437,7 +437,7 @@ class _Writer:
         """The number of a colour in the palette."""
         if colour.by == "symbol":
             if self.by and len(self.by) > 1:
-                self.new.note("The copies of a symbol have the same colour now")
+                self.new.note("colour-changed: The copies of a symbol have the same colour now")
             colour = self.by[0] if self.by else BY_LAYER
         if colour.by:
             colour = self.new.layers[layer].colour
@@ -449,7 +449,7 @@ class _Writer:
         known = [abs(thickness) for thickness in self.settings.thickness]
         weight = min(range(len(known)), key=lambda number: abs(known[number] - width))
         if abs(known[weight] - width) > 0.05 * width:
-            self.new.note("A line has the nearest width of the three that there are")
+            self.new.note("width-changed: A line has the nearest width of the three that there are")
         return {"pattern": self.pattern(pen), "weight": weight, "colour": self.colour(pen.colour, layer)}
 
     def pattern(self, pen):
@@ -464,7 +464,7 @@ class _Writer:
         kinds = kinds.get(len(dashes)) or (tables.CENTRE if len(dashes) < 6 else tables.PHANTOM,)
         number = min(kinds, key=lambda kind: _far(styles[kind], wanted))
         if _far(styles[number], wanted) > 0.02 or len(dashes) not in (2, 4, 6):
-            self.new.note("A line has the nearest style there is")
+            self.new.note("dash-changed: A line has the nearest style there is")
         return number
 
     def shape(self, shape, layer):
@@ -500,13 +500,13 @@ class _Writer:
             return self.closed(points, layer, look)
         count = len(points) - 1
         if count >= CORNERS and not any(shape.ends) and look["pattern"] == tables.SOLID:
-            self.new.note("A line with many corners became a curve with straight sides")
+            self.new.note("line-changed: A line with many corners became a curve with straight sides")
             corners = [points[0]]
             for a, b in itertools.pairwise(points):
                 corners += [tuple(p + (q - p) * step / 3 for p, q in zip(a, b, strict=True)) for step in (1, 2)] + [b]
             return self.curve(corners, layer, look)
         if count > 1:
-            self.new.note("A line with corners became a line for each side")
+            self.new.note("line-changed: A line with corners became a line for each side")
         made, size = [], self.settings.arrow * self.inch
         # A line with the program's own arrowheads can't have dashes too.
         whole = look["pattern"] == tables.SOLID
@@ -520,7 +520,7 @@ class _Writer:
             mine and abs((length or size) - size) > 0.02 * size
             for mine, length in zip(own, shape.end_sizes, strict=True)
         ):
-            self.new.note("The arrowheads are all the same size")
+            self.new.note("line-changed: The arrowheads are all the same size")
         rest = tuple("" if mine else end for mine, end in zip(own, shape.ends, strict=True))
         if any(rest):
             pen = replace(shape.pen, dashes=(), name="")
@@ -556,7 +556,7 @@ class _Writer:
     def curve(self, points, layer, look):
         places = self.places(points)
         if look["pattern"] != tables.SOLID:
-            self.new.note("A curve lost its dashes")
+            self.new.note("dash-lost: A curve lost its dashes")
             look = {**look, "pattern": tables.SOLID}
         closed = CLOSED if places[0] == places[-1] else 0
         if len(set(places)) < 2:
@@ -575,7 +575,7 @@ class _Writer:
         whole = end - start >= math.tau * (1 - CLOSE)
         (x, y), far = arc.centre[:2], FURTHEST
         if max(abs(x), abs(y)) + size > far or min(self.steps(*radii)) == 0:
-            self.new.note("A curve became short lines", size / SMOOTH)
+            self.new.note("curve-changed: A curve became short lines", size / SMOOTH)
             return self.line(Line(curves.flatten(arc, size / SMOOTH), arc.pen), layer, look)
         near = math.isclose(*radii, rel_tol=CLOSE)
         if whole:
@@ -615,7 +615,7 @@ class _Writer:
             # Only a slice of a circle can be filled, and not a curve.
             left, top, right, bottom = _around([point[:2] for point in curves.flatten(edge, math.inf)])
             size = max(right - left, top - bottom) or 1
-            self.new.note("A curve became short lines", size / SMOOTH)
+            self.new.note("curve-changed: A curve became short lines", size / SMOOTH)
             made = self.closed(curves.flatten(edge, size / SMOOTH), layer, look)
         pen = area.pen
         if pen and (self.colour(pen.colour, layer) != look["colour"] or self.width(pen) > 2 * tables.DOT):
@@ -666,14 +666,14 @@ class _Writer:
             wide = shape.length
         elif shape.length and not 1 / LOOSE < shape.length / wide < LOOSE:
             if shape.length < SQUEEZED * wide:
-                self.new.note("A text is smaller, as the letters are wider")
+                self.new.note("text-changed: A text is smaller, as the letters are wider")
                 size *= shape.length / (SQUEEZED * wide)
                 usual *= shape.length / (SQUEEZED * wide)
             gap = (shape.length - usual) / (longest - 1)
             wide = shape.length
             if gap > 0 and len(lines) > 1:
                 # The program cuts these into more lines, however much room there is.
-                self.new.note("A text with several lines became several texts")
+                self.new.note("text-changed: A text with several lines became several texts")
                 made = []
                 for place, line in enumerate(lines):
                     down = place * shape.line_spacing * shape.height

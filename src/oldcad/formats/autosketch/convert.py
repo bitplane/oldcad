@@ -75,7 +75,7 @@ class _Converter:
             colour = self.numbered(layer.colour)
             self.new.layers.setdefault(number, drawing.Layer(number, colour, name, layer.state != HIDDEN))
         if any(layer.state == BACKGROUND for layer in document.layers):
-            self.new.note("AutoSketch draws the background layers in grey")
+            self.new.note("colour-changed: AutoSketch draws the background layers in grey")
         self.sheet()
         symbols = document.symbols or []
         self.symbols = {}
@@ -169,7 +169,9 @@ class _Converter:
             made.word = "grid"
         else:
             made.word = item.kind
-            self.new.note("Something from another program, or of a kind that oldcad doesn't know, was left out")
+            self.new.note(
+                "object-lost: Something from another program, or of a kind that oldcad doesn't know, was left out"
+            )
 
     def numbered(self, number):
         """A colour that only has its number."""
@@ -308,7 +310,7 @@ class _Converter:
         data.floats(3)
         number = data.number()
         if number > tables.LAST_MARKER:
-            self.new.note("There's a kind of marker that oldcad doesn't know")
+            self.new.note("marker-lost: There's a kind of marker that oldcad doesn't know")
             return []
         return tables.marker(number, point, (across * self.size, up * self.size), angle, self.pen(item))
 

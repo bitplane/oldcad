@@ -233,7 +233,7 @@ class _Writer:
         short = _plain(name)[: settings.CLASS_LETTERS]
         if short not in self.classes:
             if len(self.classes) >= settings.MOST_CLASSES:
-                self.note("There are too many classes, so some things have none")
+                self.note("group-changed: There are too many classes, so some things have none")
                 return 0
             self.classes.append(short)
         return self.classes.index(short)
@@ -244,7 +244,7 @@ class _Writer:
             return 0
         short = _plain(name)[: settings.NAME_LETTERS]
         if short != name:
-            self.note(f"A name was cut to {settings.NAME_LETTERS} letters")
+            self.note(f"name-lost: A name was cut to {settings.NAME_LETTERS} letters")
         number = 1
         while short in self.names:
             number += 1
@@ -285,7 +285,7 @@ class _Writer:
         if not item.children or len(layers) < 2:
             yield replace(item, layer=min(layers, default=item.layer))
             return
-        self.note("A group or part came apart")
+        self.note("group-changed: A group or part came apart")
         for child in item.children:
             yield from self.on_one_layer(replace(child, layer=item.layer if child.layer is None else child.layer))
 
@@ -295,7 +295,7 @@ class _Writer:
         # The program puts dashed lines right across the window through every point, so only a point of its own is one.
         shapes = [shape for shape in item.shapes if not isinstance(shape, Marker)]
         if shapes and len(shapes) < len(item.shapes):
-            self.note("A mark for the screen was left out")
+            self.note("marker-lost: A mark for the screen was left out")
         records = [record for shape in maker.together(shapes or item.shapes) for record in maker.shape(shape, item)]
         inner = [record for child in item.children for record in self.make(child, maker)]
         if not records and not inner:
@@ -398,7 +398,7 @@ class _New(_Writer):
             turns = [view.turn for view in original.views.values() if view.turn]
             self.turn = turns[0] if turns else way_to_face(original, seen) or Place()
             if any(turn != self.turn for turn in turns):
-                self.note("A file only has one way to look at what's solid, so another view was left out")
+                self.note("solid-lost: A file only has one way to look at what's solid, so another view was left out")
         self.solid = self.turn != Place()
         self.flat = set()  # the numbers of what isn't turned with the rest
         if self.solid and any(view.turn for view in original.views.values()):
@@ -415,7 +415,7 @@ class _New(_Writer):
         half = [length / 2 * maker.point for length in self.lengths(pages)]
         middle = [(box[side] + box[side + 2]) / 2 for side in (0, 1)] if box else (0, 0)
         if box and any(box[side] < -half[side] or box[side + 2] > half[side] for side in (0, 1)):
-            new.note("Everything was moved to the middle of the page")
+            new.note("place-changed: Everything was moved to the middle of the page")
             maker.shift = tuple(-value for value in middle)
         lists = {number: [] for number in new.layers}
         items = [part for item in new.objects for part in self.on_one_layer(item)]
@@ -429,9 +429,9 @@ class _New(_Writer):
         if order != sorted(order, key=list(new.layers).index) and any(
             isinstance(shape, Area) for item in new.everything() for shape in item.shapes
         ):
-            new.note("Things are drawn one layer after another, so some may cover others")
+            new.note("order-changed: Things are drawn one layer after another, so some may cover others")
         if not next(iter(new.layers.values())).visible:
-            new.note("The program always shows the first layer, which was hidden")
+            new.note("layer-changed: The program always shows the first layer, which was hidden")
         layers = [settings.symbol_layer(symbols)]
         for number, layer in new.layers.items():
             state = 0 if layer.visible else 0xFFFF
@@ -501,7 +501,7 @@ class _New(_Writer):
             ]
             if max(pages) <= MOST_PAGES:
                 return scale, pages
-            new.note("It was too big for the paper at its own scale, so it has another")
+            new.note("scale-changed: It was too big for the paper at its own scale, so it has another")
         least = max(length / (page - 2 * MARGIN) for length, page in zip((across, up), settings.PAGE, strict=True))
         series = FEET if unit == "in" else SCALES
         return 1 if 0.02 < least <= 1 or not least else next((one for one in series if one >= least), least), [1, 1]
@@ -616,7 +616,7 @@ class _Maker:
         if pen.width:
             weight = max(tables.THIN + 1, weight)
         if weight > 255:
-            self.writer.note("A line has the greatest width there is, which is a quarter of an inch")
+            self.writer.note("width-changed: A line has the greatest width there is, which is a quarter of an inch")
         pattern = -tables.STYLES.index(pen.dots) if any(pen.dots) else _pattern_of(pen.name) or tables.BLACK
         return pattern, min(255, weight), self.colour(pen.colour, item)
 
@@ -700,17 +700,17 @@ class _Maker:
         kinds = [end for end in ends if end]
         name = kinds[0] if kinds and kinds[0] in tables.ENDS else "arrow"
         if any(end != name for end in kinds):
-            self.writer.note("What's on the end of a line became something else")
+            self.writer.note("line-changed: What's on the end of a line became something else")
         size = max(sizes) / self.point or tables.ARROW
         points = min(max(round(size), 1), 255)
         if abs(points - size) > max(0.5, size / 100):
-            self.writer.note("What's on the end of a line has the nearest size there is")
+            self.writer.note("line-changed: What's on the end of a line has the nearest size there is")
         return bytes([points, bool(ends[0]) + 2 * bool(ends[1]) + 4 * tables.ENDS.index(name)])
 
     def with_arrows(self, shape, points, item):
         """A longer line as lines of their own, as only those can have arrows."""
         if len(points) > MOST_LINES:
-            self.writer.note("A long line lost its arrows")
+            self.writer.note("line-lost: A long line lost its arrows")
             return self.shape(replace(shape, ends=("", "")), item)
         last = len(points) - 2
         return [
@@ -785,7 +785,7 @@ class _Maker:
 
     def shape_seen(self, shape, item, fill):
         """Something that can only be flat, where it's seen."""
-        self.writer.note("A text that was turned in space was put on the flat")
+        self.writer.note("text-changed: A text that was turned in space was put on the flat")
         if isinstance(shape, Marker):
             points = [self.turn.point((*point, 0)[:3])[:2] for point in shape.points]
             return [self.locus(point, item) for point in points]
@@ -860,7 +860,7 @@ class _Maker:
             return []
         font, size, _, _, exact = self.size_of(shape)
         if abs(size - exact) > 0.1 * exact:
-            self.writer.note("A text has the nearest size there is")
+            self.writer.note("text-changed: A text has the nearest size there is")
         face = tables.BOLD * shape.bold | tables.ITALIC * bool(shape.slant)
         face |= tables.UNDERLINE * shape.underlined
         align = next(number for number, name in tables.ALIGNS.items() if name == shape.align)
@@ -887,7 +887,7 @@ class _Maker:
                 inside = self.without_points(record.children)
                 record = replace(record, children=inside) if inside else None
             elif record.kind == raw.LOCUS:
-                self.writer.note("A mark for the screen was left out")
+                self.writer.note("marker-lost: A mark for the screen was left out")
                 record = None
             found += [record] if record else []
         return found

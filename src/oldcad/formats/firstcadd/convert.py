@@ -126,15 +126,15 @@ class _Converter:
             _text(name), place, self.numbers.get(name), Colour(tables.pen(record.colour, 0).colour.number)
         )
         if name not in self.components:
-            self.new.note("A component that isn't in the file was left out")
+            self.new.note("symbol-lost: A component that isn't in the file was left out")
         elif inside is not None and inside in self.names_in(name):
-            self.new.note("A component that has itself in it was left out")
+            self.new.note("symbol-lost: A component that has itself in it was left out")
             shape.target = None
         elif self.differs(name, copy):
             drawn = self.drawn(record, Copy())
             if self.cost <= MOST:
                 return self.object(COMPONENT, [shape], record, drawn)
-            self.new.note("Some stretched copies may have the wrong curves, as there are so many")
+            self.new.note("scale-info: Some stretched copies may have the wrong curves, as there are so many")
         return self.object(COMPONENT, [shape], record)
 
     def text(self, row, inside):
@@ -159,11 +159,11 @@ class _Converter:
             length=abs(across) * (len(row) - 1) * tables.STEP + abs(width),
         )
         if all(record.name not in self.letters for record in row):
-            self.new.note("The letters of a text aren't in the file, so they're not the right ones")
+            self.new.note("text-changed: The letters of a text aren't in the file, so they're not the right ones")
             return self.object(LETTERS, [shape], row)
         drawn = _together([part for record in row for part in self.drawn(record, Copy())])
         if self.cost > MOST:
-            self.new.note("Some letters were left out, as there are so many")
+            self.new.note("text-lost: Some letters were left out, as there are so many")
         return self.object(LETTERS, [shape], row, drawn)
 
     def names_in(self, name):

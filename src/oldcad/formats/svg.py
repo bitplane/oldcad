@@ -455,7 +455,7 @@ class _Writer:
                 layer = found.layer if shape.layer is None else shape.layer
                 look = _Look(self, self.rgb(kinds.BY_LAYER, layer), False, found, layer)
                 if isinstance(shape, kinds.Reference):
-                    self.new.note("A symbol that isn't in the file was left out")
+                    self.new.note("symbol-lost: A symbol that isn't in the file was left out")
                     continue
                 if isinstance(shape, kinds.Text):
                     size = real if shape.on_paper else 1

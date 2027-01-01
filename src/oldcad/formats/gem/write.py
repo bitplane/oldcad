@@ -158,7 +158,7 @@ class _Paper:
             scale = known.pop()
             number, fits = self.least([length / scale for length in needed])
             if not fits:
-                self.notes.append(f"It's too big for Easy-Draw's paper at 1:{scale:g}, so it's smaller")
+                self.notes.append(f"scale-changed: It's too big for Easy-Draw's paper at 1:{scale:g}, so it's smaller")
                 scale = 0
         else:
             scale = 0
@@ -173,7 +173,7 @@ class _Paper:
             elif 0 < least < 0.1:
                 scale = next(10**-p for p in range(1, 7) if p == 6 or 10 ** -(p + 1) < least)
         if scale != 1:
-            self.notes.append(f"It's at 1:{scale:g} on the page")
+            self.notes.append(f"scale-changed: It's at 1:{scale:g} on the page")
         self.use(number)
         unit = UNITS.get(original.unit, 1)
         half = [length / 20 * scale for length in tables.PAGES[number][0]]
@@ -208,7 +208,7 @@ class _Paper:
         page = [length / 10 for length in tables.PAGES[number][0]]
         if not fits:
             self.shrunk = min(a / b for a, b in zip(page, wanted, strict=True))
-            self.notes.append("The sheet is smaller, as Easy-Draw doesn't have paper that big")
+            self.notes.append("place-changed: The sheet is smaller, as Easy-Draw doesn't have paper that big")
         self.offset = tuple((a - b * self.shrunk) / 2 for a, b in zip(page, wanted, strict=True))
 
     def use(self, number):
@@ -459,7 +459,7 @@ class _Builder:
         points = curves.flatten(edge, 0.01)
         if len(points) > MOST_POINTS - 1:
             points = curves.flatten(edge, 0.2)
-        self.new.note("A curve became short lines")
+        self.new.note("curve-changed: A curve became short lines")
         return points[:: math.ceil(len(points) / (MOST_POINTS - 1))]
 
     def round(self, arc, kind):
@@ -543,7 +543,7 @@ class _Builder:
         if not fill.back:
             self.extra(raw.CLEAR_FILL, 0)
         elif self.number(fill.back):
-            self.new.note("A pattern is on white, and not on its own colour")
+            self.new.note("fill-changed: A pattern is on white, and not on its own colour")
         self.set(raw.MODE, 1 if fill.back else 2)
         interior, style = _STYLES.get(bytes(fill.dots), (atari.OWN_PATTERN, None))
         self.set(raw.INTERIOR, interior)
@@ -608,7 +608,7 @@ class _Builder:
         font, look = self.font(shape)
         text = atari.decode(atari.encode(shape.text))
         if text != shape.text:
-            self.new.note("Easy-Draw doesn't have some of the letters")
+            self.new.note("text-lost: Easy-Draw doesn't have some of the letters")
         size = self.size(shape, text, font)
         point = self.paper.at(shape.position)
         length = self.paper.long(shape.length) if shape.length else 0
@@ -642,7 +642,7 @@ class _Builder:
         while longest and size > min(tables.SIZES) and tables.width(text, font) * size > longest:
             size = max(other for other in tables.SIZES if other < size)
         if abs(size - wanted) > 0.5:
-            self.new.note("A text has the nearest size there is")
+            self.new.note("text-changed: A text has the nearest size there is")
         return size
 
     def texts_in(self, block):

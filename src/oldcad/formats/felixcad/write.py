@@ -94,7 +94,7 @@ class _Writer:
     def run(self):
         new = simplify(self.original, self.limits())
         if new.unit and not self.feet:
-            new.note("The file doesn't say what unit its numbers are in")
+            new.note("unit-lost: The file doesn't say what unit its numbers are in")
         used = {"0"}
         layers = [raw.Layer("0", status=0)]
         for number, layer in new.layers.items():
@@ -147,7 +147,7 @@ class _Writer:
             found = f"{plain[: LIMITS.layer_name - 1 - len(str(number))]}-{number}"
         used.add(found)
         if found != name.upper():
-            new.note("A name has other letters, as only capitals, numbers, $, - and _ are allowed")
+            new.note("name-changed: A name has other letters, as only capitals, numbers, $, - and _ are allowed")
         return found
 
     def name_symbols(self, symbols, used, new):

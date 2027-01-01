@@ -63,7 +63,7 @@ class _Converter:
             elif element.type in KINDS:
                 made.shapes += self.shapes(element)
             else:
-                self.new.note(f"There's something of kind {element.type}, and nobody knows what that is")
+                self.new.note(f"object-lost: There's something of kind {element.type}, and nobody knows what that is")
         return made
 
     def at(self, x, y):
@@ -96,13 +96,13 @@ class _Converter:
 
     def text(self, element, pen):
         if element.look & 3 >= len(SIZES):
-            self.new.note("A text has a font that the program doesn't have")
+            self.new.note("text-changed: A text has a font that the program doesn't have")
             return []
         said = decoded(element.letters)
         size = SIZES[element.look & 3]
         font = KNOWN[size.name]
         if any(letter not in font.letters and letter not in " \n" for letter in said):
-            self.new.note("Some letters are pieces of the program's fill patterns, which aren't shown")
+            self.new.note("text-lost: Some letters are pieces of the program's fill patterns, which aren't shown")
         (x, y) = self.at(*element.points[0])
         across, down = tables.ACROSS / UNITS, tables.DOWN / UNITS
         longest = max((font.starts(row)[1] for row in said.splitlines() if row), default=0)

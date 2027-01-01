@@ -34,11 +34,11 @@ def convert(document):
         item.worked_out = drawn is not None
         new.objects.append(item)
         if record.kind == raw.ARC:
-            new.note("The angles of an arc aren't in the file, so it's the upper half")
+            new.note("curve-changed: The angles of an arc aren't in the file, so it's the upper half")
         elif record.kind == raw.TEXT and len(record.text) > raw.MOST_LETTERS:
-            new.note(f"A text was cut to {raw.MOST_LETTERS} letters, as the program does")
+            new.note(f"text-lost: A text was cut to {raw.MOST_LETTERS} letters, as the program does")
     if document.spare and document.spare.kind != raw.EMPTY:
-        new.note("The last record was left out, as it's what was taken back or from another drawing")
+        new.note("file-lost: The last record was left out, as it's what was taken back or from another drawing")
     return new
 
 

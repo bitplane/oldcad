@@ -80,7 +80,7 @@ class _Converter:
             if len(points) == 3:
                 made.shapes = [Bezier(points, pen, 2)]
             else:
-                self.new.note("A curve doesn't have three points")
+                self.new.note("curve-lost: A curve doesn't have three points")
         elif record.type == raw.SPLINE:
             points = turned_over(record.points)
             if len(points) > 3 and points[0] == points[-1]:
@@ -93,7 +93,7 @@ class _Converter:
         elif record.type == raw.PATCH:
             self.patch(made, pen)
         elif record.type not in raw.WITH_PARTS:
-            self.new.note(f"There's an object of type {record.type}, which oldcad doesn't know")
+            self.new.note(f"object-lost: There's an object of type {record.type}, which oldcad doesn't know")
 
     def text(self, record, made, pen):
         said = raw.words(record)
@@ -116,7 +116,7 @@ class _Converter:
         record = made.source
         grid = patches.surface([patches.along(part) for part in record.parts])
         if grid is None:
-            self.new.note("A patch only has its edges, as there aren't four that meet")
+            self.new.note("line-changed: A patch only has its edges, as there aren't four that meet")
             return
         made.layer, made.children = record.parts[0].layer, []
         made.shapes = mesh([point for row in grid for point in row], len(grid[0]), len(grid), pen)

@@ -78,7 +78,7 @@ def write(original):
         elements = _Writer(new, kept, taken).run()
     if _too_many(elements):
         new.note(
-            f"{PROGRAM} only opens about {MOST_ELEMENTS} lines and faces or {MOST_POINTS} points, "
+            f"file-info: {PROGRAM} only opens about {MOST_ELEMENTS} lines and faces or {MOST_POINTS} points, "
             f"and this has {len(elements)} and {_points(elements)}"
         )
     return raw.Document(elements).to_bytes(), new.notes
@@ -99,11 +99,11 @@ def _simpler(plain, limits, kept, source, tolerance=None):
     if any(
         getattr(shape, "pen", None) and _darkness(new.rgb(shape.pen.colour, item.layer)) < 1 for shape, item in changed
     ):
-        new.note("Every line is black")
+        new.note("colour-changed: Every line is black")
     if any(len(getattr(shape, "boundaries", ())) > 1 for item in plain.everything() for shape in item.shapes):
-        new.note("There's a line from the edge of an area to each hole in it")
+        new.note("fill-changed: There's a line from the edge of an area to each hole in it")
     if source and source.problem:
-        new.note("What couldn't be read in the file was left out")
+        new.note("file-lost: What couldn't be read in the file was left out")
     return new
 
 
@@ -118,7 +118,7 @@ def _printed(new, source, kept):
             for ends in itertools.pairwise(point[:2] for point in points):
                 found = _clipped(ends, [length * size for length in PAGE])
                 if found != ends:
-                    new.note("What isn't on the page was left out")
+                    new.note("object-lost: What isn't on the page was left out")
                 if found:
                     lines.append(
                         tuple(
@@ -177,9 +177,9 @@ def _letters(shape, new):
     plain = "".join(nearest(letter, known) for letter in shape.text)
     if not plain.strip() or not shape.height:
         return []
-    new.note("A text became lines, as Master CAD has no others")
+    new.note("text-changed: A text became lines, as Master CAD has no others")
     if plain != shape.text:
-        new.note("Some of the letters became the nearest ones that there are lines for")
+        new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
     return lettering.lines(replace(shape, text=plain, font=FONT)).lines
 
 
@@ -224,12 +224,12 @@ class _Writer:
         """A flat face in parts that the program can show."""
         if len(corners) < MOST_CORNERS:
             return [corners]
-        self.new.note(f"A face with more than {MOST_CORNERS} corners was cut up")
+        self.new.note(f"solid-changed: A face with more than {MOST_CORNERS} corners was cut up")
         return geometry.cut_up(corners, MOST_CORNERS - 1)
 
     def mesh(self, shape, item, number):
         if shape.pen is None or shape.smooth or shape.hidden:
-            self.new.note("Every side of a face has a line, as the program doesn't leave any out")
+            self.new.note("solid-changed: Every side of a face has a line, as the program doesn't leave any out")
         shade, found = self.shade(shape.fill, item), []
         for face in shape.faces:
             corners = [_deep(shape.points[place]) for place in face]
@@ -254,7 +254,7 @@ class _Writer:
                     return shade
         if fill == tables.FILLS[raw.NO_SHADE]:
             return raw.NO_SHADE
-        self.new.note("Fills became shades of grey, which only show in the 3-D part of the program")
+        self.new.note("fill-changed: Fills became shades of grey, which only show in the 3-D part of the program")
         cover = 0.5 if fill.shade else 0.25 if fill.lines or fill.marks else fill.cover
         dark = _darkness(self.new.rgb(fill.colour, item.layer))
         behind = _darkness(self.new.rgb(fill.back, item.layer)) if fill.back else 0
@@ -279,19 +279,25 @@ class _Writer:
             return 1, (0, 0, 0)
         middle = (0, 0, 0)
         if reach > FURTHEST and reach > across:
-            self.new.note(f"Everything was moved to the middle, as {PROGRAM} can't show things so far away")
+            self.new.note(
+                f"place-changed: Everything was moved to the middle, as {PROGRAM} can't show things so far away"
+            )
             middle = tuple((low + high) / 2 for low, high in ends)
             reach = across / 2
         size = 1
         while reach * size > FURTHEST:
             size /= 10
         if size < 1:
-            self.new.note(f"Everything is {round(1 / size)} times smaller, as {PROGRAM} can't show things so far away")
+            self.new.note(
+                f"scale-changed: Everything is {round(1 / size)} times smaller, as {PROGRAM} can't show things so far away"
+            )
         elif across:
             while across * size < SMALLEST and reach * size * 10 <= FURTHEST:
                 size *= 10
             if size > 1:
-                self.new.note(f"Everything is {size} times bigger, as {PROGRAM} only keeps half millimetres")
+                self.new.note(
+                    f"scale-changed: Everything is {size} times bigger, as {PROGRAM} only keeps half millimetres"
+                )
         return size, middle
 
     def in_steps(self, element, size, middle):

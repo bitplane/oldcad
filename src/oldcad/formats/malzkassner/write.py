@@ -646,7 +646,7 @@ class _Writer:
         # The paper is always white here, so what's that colour wouldn't show any more.
         found = WHITE if rgb == self.original.paper else BLACK if min(rgb) > PALE else rgb
         if found != rgb:
-            self.new.note("Something has another colour, because the paper does")
+            self.new.note("colour-changed: Something has another colour, because the paper does")
         return found
 
     def look(self, mode, fill, pen, layer):
@@ -844,7 +844,7 @@ class _Writer:
         rows = [row for edge in shape.boundaries for row in self.edge(edge)]
         if len(rows) <= MOST_PIECES:
             return [self.drawn("Surface", shape.pen, layer, rows, shape.fill)]
-        self.new.note("An area with too many corners was cut up")
+        self.new.note("fill-changed: An area with too many corners was cut up")
         edges = curves.boundaries(shape, 0.01 / self.size)
         groups = geometry.separate(edges)
         pieces = [part for group in groups for part in geometry.cut_up(geometry.join_holes(group), MOST_PIECES - 1)]
@@ -862,7 +862,7 @@ class _Writer:
     def add_marker(self, shape, layer):
         count = {"point": 1, **{name: many for name, (_, many) in GUIDES.items()}}.get(shape.kind)
         if count is None or len(shape.points) < count:
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
             return []
         if shape.kind == "point":
             return [
@@ -877,7 +877,7 @@ class _Writer:
     def add_reference(self, shape, layer):
         name = self.block(shape.target) if shape.target in self.symbols else None
         if name is None:
-            self.new.note("A symbol that isn't in the file was left out")
+            self.new.note("symbol-lost: A symbol that isn't in the file was left out")
             return []
         x, y = self.at(shape.place.origin)
         flags, colour = 0, "//"
@@ -886,7 +886,7 @@ class _Writer:
             flags = tables.OWN_FILL | tables.OWN_COLOUR if not (self.inside and _handed(wanted, layer)) else 0
             colour = colour_of(self.rgb(wanted, layer))
             if len(taken) > 1 and self.new.rgb(wanted, layer) != self.new.rgb(Colour(by="layer"), layer):
-                self.new.note("All of a symbol that hasn't a colour of its own has the one of the copy")
+                self.new.note("colour-changed: All of a symbol that hasn't a colour of its own has the one of the copy")
         across, up = (",".join(number(value) for value in axis[:2]) for axis in (shape.place.x, shape.place.y))
         text = LINE_END.join(
             (
@@ -907,7 +907,7 @@ class _Writer:
     def font(self, name, underlined=False, bold=False):
         """The rows for a font."""
         if self.original.program != PROGRAM and name.lower() not in tables.FONTS:
-            self.new.note("The letters are in another font, as Windows doesn't have theirs")
+            self.new.note("text-changed: The letters are in another font, as Windows doesn't have theirs")
             name = STROKED
         weight = tables.HEAVY if bold else tables.PLAIN
         return f"1,{number(tables.UNDERLINED * underlined)},{weight},{quoted(name[:31])},"
@@ -917,7 +917,7 @@ class _Writer:
             return []
         if raw.NEW_LINE in shape.text:
             # The program starts a new line there.
-            self.new.note(f"{PROGRAM} doesn't have some of the letters")
+            self.new.note(f"text-lost: {PROGRAM} doesn't have some of the letters")
         rows = shape.text.replace(raw.NEW_LINE, "?").split("\n")
         up = shape.height * self.size / tables.CAPITAL
         wide = shape.width * self.size / tables.LETTER
@@ -976,7 +976,7 @@ class _Writer:
         if style.long and not math.isclose(
             style.long * self.size, tables.HEAD * max(shape.pen.width, tables.THINNEST), rel_tol=0.1
         ):
-            self.new.note("The arrowheads of a dimension have the size that the program gives them")
+            self.new.note("line-changed: The arrowheads of a dimension have the size that the program gives them")
         if style.kind == dimensions.DISTANCE:
             a, b, on = points
             tagged = [(tables.START, a), (tables.END, b), (0, b), (0, on), (0, place), (0, place), (0, place)]

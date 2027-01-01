@@ -191,7 +191,9 @@ class _Writer:
         used = {record.name for record in itertools.chain(loose, *self.components.values())}
         letters = [found for name, found in self.letters.items() if self.only_shown or name in used]
         if len(letters) > DEFINITIONS:
-            new.note(f"First CADD 1.0 only has room for {DEFINITIONS} different letters, and leaves the rest out")
+            new.note(
+                f"text-lost: First CADD 1.0 only has room for {DEFINITIONS} different letters, and leaves the rest out"
+            )
         # The ones that were in the file already stay in the same order.
         definitions = sorted(
             (*self.components.values(), *letters), key=lambda found: self.order.get(_key(found), math.inf)
@@ -222,7 +224,9 @@ class _Writer:
             end = b"%d" % number
             short = plain[: raw.LONGEST_NAME - len(end)] + end
         if symbol.name and short.decode() != symbol.name:
-            self.new.note("The names of some symbols were changed, as they have up to 12 letters, all capitals")
+            self.new.note(
+                "symbol-changed: The names of some symbols were changed, as they have up to 12 letters, all capitals"
+            )
         return short
 
     def item(self, item):
@@ -278,7 +282,7 @@ class _Writer:
         if shape.closed and len(points) > 2:
             points.append(points[0])
         if len(points) > 2:
-            self.new.note("A line with corners became single lines")
+            self.new.note("line-changed: A line with corners became single lines")
         return [Record(raw.LINE, points=list(pair), **look) for pair in itertools.pairwise(points)]
 
     def old_curve(self, points, item):
@@ -299,7 +303,10 @@ class _Writer:
         """Curves that go through enough of the points of any other kind of curve."""
         tolerance = _size(curves.flatten(shape, math.inf)) / FINENESS or 1e-9
         points = curves.flatten(shape, tolerance / 4)
-        self.new.note("A curve goes through points of the old one, and the program bends it between them", tolerance)
+        self.new.note(
+            "curve-changed: A curve goes through points of the old one, and the program bends it between them",
+            tolerance,
+        )
         found = []
         for run in _runs(points):
             for start in range(0, len(run) - 1, CURVE_POINTS - 1):
@@ -313,7 +320,7 @@ class _Writer:
         codes = [ord(letter) for letter in shape.text]
         if not all(font + bytes([code]) in self.letters for code in codes):
             if font != OWN_FONT:
-                self.new.note("The letters of a text are in a font of oldcad's, which is in the file")
+                self.new.note("text-changed: The letters of a text are in a font of oldcad's, which is in the file")
             font = OWN_FONT
             for letter in shape.text:
                 self.define(letter)

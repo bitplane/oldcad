@@ -94,10 +94,10 @@ class _Converter:
             item.children = self.parts(chunk)
             new.objects.append(item)
         if len(new.objects) > 1:
-            new.note("Only the first object is shown, as each has a window of its own")
+            new.note("object-lost: Only the first object is shown, as each has a window of its own")
         for name in EDITORS:
             if count := len(document.every(name)):
-                new.note(f"A {name} was left out", count=count)
+                new.note(f"object-lost: A {name} was left out", count=count)
         return new
 
     def parts(self, chunk):
@@ -136,7 +136,7 @@ class _Converter:
     def enough(self, count):
         """Whether there's room for more faces, which are counted."""
         if self.faces + count > MOST_FACES:
-            self.new.note("There's too much in the file to show all of it")
+            self.new.note("object-lost: There's too much in the file to show all of it")
             return False
         self.faces += count
         return True
@@ -252,7 +252,7 @@ class _Converter:
             else:
                 lost += 1
         if lost:
-            self.new.note("A face that isn't right was left out", count=lost)
+            self.new.note("solid-lost: A face that isn't right was left out", count=lost)
         if not found or not self.enough(len(found)):
             return []
         if chunk.name == "subdivision":
@@ -283,7 +283,7 @@ class _Converter:
             for knot in line.every("knot"):
                 places = [value for value in knot.values if isinstance(value, list) and len(value) >= 3]
                 if not places or not all(_is_number(value) for place in places for value in place[:3]):
-                    self.new.note("Part of a line that isn't right was left out")
+                    self.new.note("group-lost: Part of a line that isn't right was left out")
                     continue
                 places = [tuple(place[:3]) for place in places[:3]]
                 places += [(0, 0, 0)] * (3 - len(places))
@@ -333,7 +333,7 @@ class _Converter:
         bend = BENDS.get(kind)
         amount = amounts.get({"bend": "angle"}.get(kind, kind), 0)
         if not bend or not length:
-            self.new.note(f"What's in a {kind or 'modifier'} modifier is as it was before that")
+            self.new.note(f"object-changed: What's in a {kind or 'modifier'} modifier is as it was before that")
             return
         here = place_of(chunk) or Place()
 

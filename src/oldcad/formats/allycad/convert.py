@@ -151,11 +151,12 @@ class Maker:
         return self.next - 1
 
     def note(self, text):
+        new = drawing.Note(text)
         for note in self.notes:
-            if note.text == text:
+            if note.text == new.text:
                 note.count += 1
                 return
-        self.notes.append(drawing.Note(text))
+        self.notes.append(new)
 
     def zoom(self, layer):
         """How much bigger than the rest of the drawing a layer is."""
@@ -348,7 +349,7 @@ class Maker:
         width = block.record.get("d", 104) * self.mm * self.stored_at(block) / raw.MILLIMETRE
         count = int((length - width) / step + 1 + 1e-9) if step > 0 and width < length else 0
         if count > MOST_COPIES:
-            self.note("A line made of symbols has too many of them to draw")
+            self.note("symbol-changed: A line made of symbols has too many of them to draw")
             count = 0
         angle = math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0])
         cos, sin = math.cos(angle), math.sin(angle)
@@ -442,7 +443,7 @@ class Maker:
         left, top = self.points(record, 1, 12)[0]
         across, down = record.all("2H", 28)
         wide, high = (abs(size) * self.mm * self.stored / raw.MILLIMETRE for size in record.all("2d", 32))
-        self.note(f"The picture {record.text(52, 260)} is in another file, so there's only a frame")
+        self.note(f"picture-lost: The picture {record.text(52, 260)} is in another file, so there's only a frame")
         right, bottom = left + across * wide, top - down * high
         return [Line([(left, top), (right, top), (right, bottom), (left, bottom)], Pen(), True)], None
 

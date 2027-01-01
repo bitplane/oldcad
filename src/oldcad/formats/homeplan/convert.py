@@ -152,12 +152,12 @@ class _Converter:
         new.symbols = [symbol for symbol in self.symbols.values() if symbol]
         new.problem = self.document.problem
         if any(item.word == "unknown" for item in objects):
-            new.note("Something of a kind that oldcad doesn't know isn't shown")
+            new.note("object-lost: Something of a kind that oldcad doesn't know isn't shown")
         if lost := {page for (page, _), symbol in self.symbols.items() if not symbol}:
             names = ", ".join(figures.file_of(page) for page in sorted(lost))
-            new.note(f"Some figures aren't shown, as they're in the program's own library: {names}")
+            new.note(f"symbol-lost: Some figures aren't shown, as they're in the program's own library: {names}")
         if self.cut:
-            new.note("Some patterns have too many lines to show")
+            new.note("fill-lost: Some patterns have too many lines to show")
         return new
 
     def openings(self, objects):

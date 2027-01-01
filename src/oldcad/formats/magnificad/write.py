@@ -144,13 +144,15 @@ class _Writer:
             for number, element in self.elements(item):
                 layers[number].elements.append(element)
         if any(_has_text(layer.elements) for layer in layers.values()):
-            new.note("MagnifiCAD 1.2 can't open its own drawings again if they have a text in them")
+            new.note("file-info: MagnifiCAD 1.2 can't open its own drawings again if they have a text in them")
         count = sum(len(layer.elements) for layer in layers.values())
         if source and source.is_symbol:
             end = source.end or [raw.END, b""]
             return Document(source.start, layers=list(layers.values()), end=end, is_symbol=True).to_bytes()
         if count > MOST:
-            new.note(f"There are {count} elements, and MagnifiCAD 1.2 only opens {MOST} if it isn't registered")
+            new.note(
+                f"file-info: There are {count} elements, and MagnifiCAD 1.2 only opens {MOST} if it isn't registered"
+            )
         if source:
             settings = list(source.settings)
             if not self.keeps_unit and len(settings) > raw.UNIT:
@@ -180,7 +182,7 @@ class _Writer:
         if len(found) < 2:
             return found
         if len({number for number, _ in found}) > 1:
-            self.new.note("A group with things on several layers came apart")
+            self.new.note("group-changed: A group with things on several layers came apart")
             return found
         return [(found[0][0], _group([element for _, element in found]))]
 
@@ -189,7 +191,9 @@ class _Writer:
             return self.text(shape, layer)
         if isinstance(shape, Reference):
             if shape.place.x != (1, 0, 0) or shape.place.y != (0, 1, 0):
-                self.new.note("A symbol is level and at its own size, as MagnifiCAD 1.2 can't turn or scale one")
+                self.new.note(
+                    "symbol-changed: A symbol is level and at its own size, as MagnifiCAD 1.2 can't turn or scale one"
+                )
             looks = {"colour": self.colour(shape.colour, layer), "text": _coded(shape.name)}
             return [Element(raw.INSERT, (1, 0), points=self.points([shape.place.origin]), **looks)]
         if isinstance(shape, Marker):
@@ -228,7 +232,9 @@ class _Writer:
         edge = shape.boundaries[0]
         corners = edge if isinstance(edge, list) else _corners(edge)
         if corners is not edge:
-            self.new.note("A filled curve has corners, as MagnifiCAD 1.2 only fills between straight lines")
+            self.new.note(
+                "fill-changed: A filled curve has corners, as MagnifiCAD 1.2 only fills between straight lines"
+            )
         fill = self.number(shape.fill)
         colour = self.colour(shape.fill.colour, layer)
         inside = {"colour": colour, "fill": fill, "dashes": tables.BARE}
@@ -237,7 +243,9 @@ class _Writer:
             return [self.polygon(corners, **{**look, "fill": fill})]
         pieces = [corners]
         if len(corners) > FILLED_CORNERS:
-            self.new.note(f"An area with more than {FILLED_CORNERS} corners was cut up, as it would be empty")
+            self.new.note(
+                f"fill-changed: An area with more than {FILLED_CORNERS} corners was cut up, as it would be empty"
+            )
             pieces = [piece for piece in geometry.cut_up(corners, FILLED_CORNERS) if len(piece) > 2]
         found = [self.polygon(piece, **inside) for piece in pieces]
         if look:
@@ -252,11 +260,11 @@ class _Writer:
         """A text as lines, since the program stops when it opens a drawing that has a real one."""
         if not shape.text.strip():
             return []
-        self.new.note("A text became lines, as MagnifiCAD 1.2 can't open a drawing with a text in it")
+        self.new.note("text-changed: A text became lines, as MagnifiCAD 1.2 can't open a drawing with a text in it")
         letters = lettering.KNOWN[FONT].letters
         text = "".join(nearest(letter, letters) for letter in shape.text)
         if text != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         lines = lettering.lines(replace(shape, text=text, font=FONT)).lines
         look = self.look(replace(shape.pen, weight=1, width=0, dots=()), layer)
         kinds = (raw.LINE if len(points) == 2 else raw.POLYLINE for points in lines)
@@ -270,7 +278,7 @@ class _Writer:
         near = {found: bits for bits, found in zip(tables.STYLES, tables.DASHES, strict=True)}
         weight = pen.weight
         if pen.width:
-            self.new.note("The widths of its lines became dots of the screen, from 1 to 4")
+            self.new.note("width-changed: The widths of its lines became dots of the screen, from 1 to 4")
             weight = pen.width / DOT
         weight = min(max(round(weight), tables.WEIGHTS[0]), tables.WEIGHTS[-1])
         return {"colour": self.colour(pen.colour, layer), "dashes": near[tuple(pen.dots)], "weight": weight}

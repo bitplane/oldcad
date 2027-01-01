@@ -119,9 +119,9 @@ class _Writer:
                 if item.id in self.were and isinstance(self.were[item.id].source, raw.Element):
                     lost = self.were[item.id].source
                     if lost.kind in raw.TRACKS:
-                        self.new.note("A track that was changed is only lines now")
+                        self.new.note("line-changed: A track that was changed is only lines now")
                     elif lost.solids:
-                        self.new.note("Something that was changed is flat now")
+                        self.new.note("solid-changed: Something that was changed is flat now")
                 self.add(item)
             elif item.word == GROUND:
                 ground = item.source
@@ -167,7 +167,9 @@ class _Writer:
             settings[byte] = settings[byte] | bit if layer.visible else settings[byte] & ~bit
         if self.fills:
             if self.source and not (settings[raw.FILLED] and settings[raw.DISPLAY] == raw.FULL):
-                self.new.note("Tracks have their beds and sleepers now, as the areas don't show without those")
+                self.new.note(
+                    "building-changed: Tracks have their beds and sleepers now, as the areas don't show without those"
+                )
             settings[raw.FILLED], settings[raw.DISPLAY] = 1, raw.FULL
         found.settings, found.names = bytes(settings), names
         return found
@@ -183,11 +185,13 @@ class _Writer:
         size = 1
         if long > LARGEST:
             smaller = next((step for step in STEPS if long <= LARGEST * step), STEPS[-1])
-            self.new.note(f"It's {smaller:g} times smaller, to fit on the board")
+            self.new.note(f"scale-changed: It's {smaller:g} times smaller, to fit on the board")
             size = 1 / smaller
         elif rough and 0 < long < COARSE:
             size = next((step for step in STEPS[:MOST_BIGGER] if long * step >= LEAST), STEPS[MOST_BIGGER])
-            self.new.note(f"It's {size:g} times bigger, as WinRail only has whole millimetres for some things")
+            self.new.note(
+                f"scale-changed: It's {size:g} times bigger, as WinRail only has whole millimetres for some things"
+            )
         place = Place.at((MARGIN - left * size, -MARGIN - top * size), (size, size))
         for item in self.new.objects:
             item.shapes = [curves.moved(shape, place, FINE) for shape in item.shapes]
@@ -217,7 +221,7 @@ class _Writer:
                 if shape.kind == "point":
                     self.line(Line(shape.points[:1] * 2, Pen()))
                 else:
-                    self.new.note("A mark for the screen was left out")
+                    self.new.note("marker-lost: A mark for the screen was left out")
             else:
                 self.line(shape)
         self.finish()
@@ -257,7 +261,7 @@ class _Writer:
             return lines
         length = sum(math.dist(a[:2], b[:2]) for points in lines for a, b in itertools.pairwise(points))
         if length / sum(pattern) * len(pattern) > MOST_DASHES:
-            self.new.note("A line with too many dashes doesn't have any")
+            self.new.note("dash-lost: A line with too many dashes doesn't have any")
             return lines
         return geometry.split_dashes(lines, pattern, MOST_DASHES)
 

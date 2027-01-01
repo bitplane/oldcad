@@ -211,7 +211,7 @@ class _Converter:
             own = ((flags, tuple(look[4:9])),) if flags else ()
             target = self.symbol(name, self.handed + own if len(self.handed) < DEEPEST else self.handed)
         else:
-            self.new.note("A symbol isn't in the file")
+            self.new.note("symbol-lost: A symbol isn't in the file")
         small = Place.at((0, 0), (self.size, self.size))
         place = small.inside(Place((x, y, 0), (a, b, 0), (c, d, 0))).inside(self.inside)
         return [Reference(name, place, target)]
@@ -229,7 +229,7 @@ class _Converter:
         elif make:
             made = make(parts, _Look(self, parts.look, parts.layer))
         else:
-            self.new.note("There's something that oldcad doesn't know")
+            self.new.note("object-lost: There's something that oldcad doesn't know")
             return []
         shapes, drawn = made if isinstance(made, tuple) else (made, None)
         if drawn is not None:

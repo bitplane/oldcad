@@ -78,11 +78,11 @@ class _Converter:
             source=document,
         )
         if self.unknown:
-            new.note("A kind of object that oldcad doesn't know was left out", count=self.unknown)
+            new.note("object-lost: A kind of object that oldcad doesn't know was left out", count=self.unknown)
         if document.unit not in self.units:
-            new.note(f"Its own unit of {document.unit / 1000:g} millimetres became millimetres")
+            new.note(f"unit-changed: Its own unit of {document.unit / 1000:g} millimetres became millimetres")
         if not self.layers:
-            new.note("The file doesn't have its layers, so their colours aren't known")
+            new.note("layer-info: The file doesn't have its layers, so their colours aren't known")
         return new
 
     def object(self, record, inside=False):

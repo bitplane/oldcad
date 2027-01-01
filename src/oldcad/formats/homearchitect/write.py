@@ -228,7 +228,7 @@ class _Writer:
         if is_shown(self.settings, layer) == visible:
             return
         if layer not in SHOWN:
-            self.new.note(f"{PROGRAM} can't hide {tables.LAYERS[layer].lower()}")
+            self.new.note(f"layer-changed: {PROGRAM} can't hide {tables.LAYERS[layer].lower()}")
             return
         place, bit = SHOWN[layer]
         self.settings[place] ^= bit
@@ -236,7 +236,7 @@ class _Writer:
     def show_with(self, layer):
         """Show one kind of thing, as there's a new one of it."""
         if self.source and not is_shown(self.settings, layer) and any(i.layer == layer for i in self.before.objects):
-            self.new.note("Something hidden shows now, as something new is of the same kind")
+            self.new.note("layer-changed: Something hidden shows now, as something new is of the same kind")
         self.show(layer)
 
     def count_up(self):
@@ -316,7 +316,7 @@ class _Writer:
         if 0 < height < 0x8000:
             struct.pack_into("<H", self.settings, raw.HEIGHT, height)
         if len(heights) > 1:
-            self.new.note("Every wall has the same height now")
+            self.new.note("building-changed: Every wall has the same height now")
         for number, (x, y) in enumerate(corners):
             self.records.append(_record(raw.CORNER, (raw.PLACE, struct.pack("<2dH", x, y, number))))
         for number, (name, wall) in enumerate(self.walls.items()):
@@ -399,7 +399,7 @@ class _Writer:
             shape for shape in item.shapes if self.new.rgb(shape.pen.colour, item.layer, BY_LAYER) != tables.WHITE
         ]
         if len(shapes) < len(item.shapes):
-            self.new.note("Something in the colour of the paper was left out")
+            self.new.note("colour-lost: Something in the colour of the paper was left out")
         return replace(item, shapes=shapes)
 
     def choose_colours(self, items):
@@ -420,7 +420,7 @@ class _Writer:
         *self.groups, self.ink = most
         lost = set(lines) - set(self.groups) or set(texts) - {self.ink}
         if lost:
-            self.new.note(f"{PROGRAM} has one colour for each kind of thing, so some are in another")
+            self.new.note(f"colour-changed: {PROGRAM} has one colour for each kind of thing, so some are in another")
 
     def group(self, colour):
         """The group of symbols that has the colour that's most like one."""

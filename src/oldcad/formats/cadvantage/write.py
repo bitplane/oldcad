@@ -76,7 +76,7 @@ def write(original):
     plain = at_real_size(original)
     new = simplify(plain, LIMITS, same=set(kept))
     if source and (source.lost or source.rest):
-        new.note("What couldn't be read in the file was left out")
+        new.note("file-lost: What couldn't be read in the file was left out")
     return _Writer(new, source, kept, _plot_scale(plain, new)).run(), new.notes
 
 
@@ -87,7 +87,7 @@ def _plot_scale(plain, new):
     else:
         size = millimetre(plain) * tables.INCH
     if not CLOSE < size < 1 / CLOSE:
-        new.note("The plot scale is one to one, as the drawing's is out of reach")
+        new.note("scale-changed: The plot scale is one to one, as the drawing's is out of reach")
         return 1.0
     return size
 
@@ -173,7 +173,7 @@ class _Writer:
         layer = item.layer if shape.layer is None else shape.layer
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             colour = tables.stored(self.new.layers[layer].colour.rgb or tables.BLACK) if layer in self.new.layers else 0
             size = MARK * self.millimetre
@@ -198,10 +198,10 @@ class _Writer:
         if not width and pen.weight > 1:
             width = pen.weight * DOT * self.millimetre
         if style and width:
-            self.new.note("A wide line with dashes is thin, as only solid ones can be wide")
+            self.new.note("width-changed: A wide line with dashes is thin, as only solid ones can be wide")
             return style, 0.0
         if pen.width and not pen.round and not pen.on_paper:
-            self.new.note("Wide lines have round ends")
+            self.new.note("width-changed: Wide lines have round ends")
         return style, float(width)
 
     def line(self, points, style, width, colour):
@@ -241,7 +241,7 @@ class _Writer:
         usual = face.width(shape.text, bold) * size
         if shape.length and usual > shape.length * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             size *= shape.length / usual
         align, angle, turned = ALIGNS[shape.align] | raw.BASELINE, shape.angle % math.tau, 0.0
         place = tuple(map(float, shape.position[:2]))
@@ -261,7 +261,7 @@ class _Writer:
         known = {name: font for name, font in known.items() if name not in tables.IN_DOTS}
         new = next((one for one in FONTS if one.lower() == name.lower()), None)
         if new is None and name.lower() not in known:
-            self.new.note("A text has another font")
+            self.new.note("text-changed: A text has another font")
             new = "Arial" if shape.proportional else "Courier New"
         name = new or known[name.lower()].face
         for font in self.fonts:

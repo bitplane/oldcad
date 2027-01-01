@@ -165,7 +165,7 @@ class _Writer:
         for name, numbers in self.original.layer_lists.items():
             first = min(numbers, default=0)
             if first % 16 or sorted(numbers) != list(range(first, first + 16)) or not 0 <= first < 256:
-                self.new.note("A list of layers was left out, as it isn't 16 in a row")
+                self.new.note("layer-lost: A list of layers was left out, as it isn't 16 in a row")
                 continue
             found[first // 16] = name.encode("cp437", "replace")[:31] + b"\0"
         return found
@@ -271,7 +271,7 @@ class _Writer:
         """The corners around an area, which can be a circle."""
         if isinstance(edge, list):
             return edge
-        self.new.note("A curve became short lines", edge.radius * ROUND)
+        self.new.note("curve-changed: A curve became short lines", edge.radius * ROUND)
         points = curves.flatten(edge, edge.radius * ROUND)
         return points[:-1] if math.dist(points[0], points[-1]) < edge.radius * ROUND else points
 
@@ -326,9 +326,9 @@ class _Writer:
             return 0
         rgb = tuple(rgb)
         if rgb not in self.pens:
-            self.new.note("Its colours became numbers of pens, which are all black on the Atari")
+            self.new.note("colour-changed: Its colours became numbers of pens, which are all black on the Atari")
             if len(self.pens) >= LAST_PEN - 1:
-                self.new.note(f"There are only {LAST_PEN} pens, so some colours have the same one")
+                self.new.note(f"colour-changed: There are only {LAST_PEN} pens, so some colours have the same one")
                 return min(self.pens.items(), key=lambda pair: math.dist(pair[0], rgb))[1]
             self.pens[rgb] = len(self.pens) + 2
         return self.pens[rgb]
@@ -348,18 +348,18 @@ class _Writer:
         # Any other letter draws a black block, and can stop the program.
         text = re.sub("[^ -~\n°]", "?", shape.text)
         if text != shape.text:
-            self.new.note("Drafix 1 doesn't have some of the letters")
+            self.new.note("text-lost: Drafix 1 doesn't have some of the letters")
         lines = text.split("\n")
         usual = max(tables.width(line, font) for line in lines) * shape.height
         height = shape.height
         if shape.length and usual > shape.length * (1 + 1e-6):
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             height *= shape.length / usual
         spacing = tables.LINE_SPACING * shape.height
         parts = [lines]
         if len(lines) > 1 and (len(text) > NOTE or height != shape.height):
-            self.new.note("A text with several lines became several texts")
+            self.new.note("text-changed: A text with several lines became several texts")
             parts = [[line] for line in lines]
         found = []
         cos, sin = math.cos(shape.angle), math.sin(shape.angle)

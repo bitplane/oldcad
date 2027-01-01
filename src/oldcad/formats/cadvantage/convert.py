@@ -48,7 +48,7 @@ class _Converter:
         self.new.problem = document.problem
         self.scale = scale_of(document.header)
         if self.scale is None:
-            self.new.note("The plot scale can't be right, so the size of the texts is a guess")
+            self.new.note("scale-info: The plot scale can't be right, so the size of the texts is a guess")
             self.scale = USUAL_SCALE
         # The program doesn't have layers, but one can say what scale everything is at. A unit counts as a millimetre.
         black = Colour(rgb=tables.BLACK)
@@ -60,7 +60,7 @@ class _Converter:
         item = drawing.Object(number, KINDS[element.kind], LAYER, source=element)
         numbers = element.x, element.y, *(value for value in element.values if isinstance(value, float))
         if not all(abs(value) <= FURTHEST for value in numbers):
-            self.new.note("Something has a number that can't be right, so it isn't shown")
+            self.new.note("object-lost: Something has a number that can't be right, so it isn't shown")
         elif element.kind == raw.TEXT:
             self.text(element, item)
         elif element.kind == raw.POINT:
@@ -107,7 +107,7 @@ class _Converter:
             return
         font = self.fonts.get(number)
         if font is None and number != raw.NO_FONT:
-            self.new.note("A text has a font that isn't in the file")
+            self.new.note("text-changed: A text has a font that isn't in the file")
         name = font.face if font else tables.SYSTEM
         bold = bool(font) and font.weight >= tables.BOLD
         face = typefaces.face_of(name, font.looks[-1] if font else 0)
@@ -151,7 +151,9 @@ class _Converter:
 
     def dots(self):
         """How high the letters of a font that's made of dots are, as they have one size on the screen."""
-        self.new.note("A text in a font without sizes is as big as it was on the screen, for the view that was saved")
+        self.new.note(
+            "text-changed: A text in a font without sizes is as big as it was on the screen, for the view that was saved"
+        )
         _, bottom, _, top = self.document.header.view
         high = abs(top - bottom)
         return high * tables.SYSTEM_DOTS / tables.WINDOW_DOTS if high <= FURTHEST else 0

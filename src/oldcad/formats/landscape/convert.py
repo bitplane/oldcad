@@ -72,9 +72,9 @@ class _Converter:
             objects.append(self.item(item))
         objects += [grid] if grid else []
         if self.document.settings[GROUND].number_of("FLAT", 1) != 1:
-            self.lose("The ground isn't flat, and that isn't drawn")
+            self.lose("building-lost: The ground isn't flat, and that isn't drawn")
         if self.document.items and self.shown & LABELS:
-            self.lose("The names beside the items aren't drawn")
+            self.lose("name-lost: The names beside the items aren't drawn")
         found = drawing.Drawing(
             PROGRAM,
             objects,
@@ -102,7 +102,7 @@ class _Converter:
             return None
         left, low, right, high = plot_of(self.document)
         if not step > 0 or (right - left + high - low) / step > MOST_LINES:
-            self.lose("The grid isn't drawn, as it's too fine")
+            self.lose("object-lost: The grid isn't drawn, as it's too fine")
             return None
         across = [left + step * count for count in range(1, math.ceil((right - left) / step - CLOSE))]
         up = [low + step * count for count in range(1, math.ceil((high - low) / step - CLOSE))]
@@ -116,7 +116,7 @@ class _Converter:
         try:
             shapes = self.shapes(item)
         except FormatError:
-            self.lose("An item whose numbers are damaged isn't drawn")
+            self.lose("object-lost: An item whose numbers are damaged isn't drawn")
             shapes = []
         mask = int(item.number_of("MASK")) & 0xFFFF
         found = drawing.Object(number, item.kind, LAYER, shapes=shapes, source=item)
@@ -150,7 +150,7 @@ class _Converter:
         """What an item's type looks like, or the usual one if nobody has seen it."""
         number = int(item.number_of("TYPE"))
         if number not in choices:
-            self.lose(f"A {item.kind.lower()} is drawn as the usual one, as its own look isn't known")
+            self.lose(f"object-changed: A {item.kind.lower()} is drawn as the usual one, as its own look isn't known")
         return choices.get(number, next(iter(choices.values())))
 
     # What the plan shows.
@@ -195,7 +195,7 @@ class _Converter:
         }
         if kind in drawn:
             return drawn[kind](item)
-        self.lose("An item that oldcad doesn't know is only a box")
+        self.lose("object-lost: An item that oldcad doesn't know is only a box")
         left, low, right, high = self.box(item)
         return [Line([(left, low), (right, low), (right, high), (left, high)], tables.LINE, True)]
 
@@ -214,7 +214,7 @@ class _Converter:
         xs, ys = (sorted(values) for values in zip(*points, strict=True))
         level = len(points) == 4 and xs[1] - xs[0] < CLOSE and xs[3] - xs[2] < CLOSE
         if not level or ys[1] - ys[0] > CLOSE or ys[3] - ys[2] > CLOSE:
-            self.lose("The ridges of a roof that isn't over a box aren't drawn")
+            self.lose("building-lost: The ridges of a roof that isn't over a box aren't drawn")
             return [Area([points], shade(tables.SUNLIT[1]), tables.LINE)]
         left, low, right, high = xs[0], ys[0], xs[3], ys[3]
         inset = min(right - left, high - low) / 2
@@ -249,7 +249,7 @@ class _Converter:
         long = sum(itertools.starmap(math.dist, itertools.pairwise(points)))
         fill, pen = tables.solid(tables.LEAVES), Pen(colour=tables.colour(tables.DARK_GREY))
         if not 0 < size <= FURTHEST or not step > 0 or long / step > MOST_PLANTS:
-            self.lose("A hedge is only a line, as its plants are too small or too many")
+            self.lose("building-changed: A hedge is only a line, as its plants are too small or too many")
             return [Line(points, Pen(colour=fill.colour))]
         places, along = [], 0
         for (x, y), (right, high) in itertools.pairwise(points):

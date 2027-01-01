@@ -22,7 +22,7 @@ def convert(document):
     found = {}
     for place, ends in enumerate(document.lines):
         if max(ends) >= len(points):
-            new.note("A line goes to a point that isn't in the file, and was left out")
+            new.note("line-lost: A line goes to a point that isn't in the file, and was left out")
             continue
         number = len(document.figures) + place + 1
         found[place] = _line(number, [points[end] for end in ends], view, ends)
@@ -35,7 +35,7 @@ def convert(document):
     used = {end for ends in document.lines for end in ends}
     loose = sum(place not in used for place in range(len(points)))
     if loose:
-        new.note("A point has no lines, so the program doesn't show it", count=loose)
+        new.note("line-lost: A point has no lines, so the program doesn't show it", count=loose)
     return new
 
 

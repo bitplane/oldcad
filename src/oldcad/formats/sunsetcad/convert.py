@@ -64,7 +64,9 @@ class _Converter:
             if is_sound(page):
                 self.scale, self.origin = page.scale, page.origin
             else:
-                self.new.note("The drawing's scale can't be right, so it's at the size that it is on paper")
+                self.new.note(
+                    "scale-changed: The drawing's scale can't be right, so it's at the size that it is on paper"
+                )
             if paper := paper_of(page):
                 self.new.sheet = drawing.Sheet(*paper, self.new.unit)
             self.new.views[VIEW] = drawing.View(scale=self.scale, corner=self.origin)
@@ -91,7 +93,7 @@ class _Converter:
                 if record.kind == raw.WORDS:
                     continue  # which is shown by the text before it, and not at all if that has gone
                 if record.kind not in KINDS or record.layer >= raw.LAYERS:
-                    self.new.note("Something that oldcad doesn't know was left out")
+                    self.new.note("object-lost: Something that oldcad doesn't know was left out")
                 elif record.kind == raw.TEXT:
                     words = following if following and following.kind == raw.WORDS else None
                     self.text(record, words)
@@ -122,7 +124,7 @@ class _Converter:
     def sound(self, *numbers):
         if all(abs(number) <= FURTHEST for number in numbers):
             return True
-        self.new.note("Something has a number that can't be right, so it isn't shown")
+        self.new.note("object-lost: Something has a number that can't be right, so it isn't shown")
         return False
 
     def joined(self, item):
@@ -172,7 +174,7 @@ class _Converter:
             return
         string = self.document.string(int(number))
         if string is None:
-            self.new.note("A text's letters aren't in the file")
+            self.new.note("text-changed: A text's letters aren't in the file")
             return
         item.source = replace(found, string=string)
         lines = string.decode("cp1252", "replace").replace("\r\n", "\n").split("\n")

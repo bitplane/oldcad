@@ -67,7 +67,7 @@ class Converter:
             sheets = [tables.SHEETS.get(layer.sheet) for layer in document.layers.values()]
             known = [sheet for sheet in sheets if sheet]
             if len({*sheets}) > 1 or not known:
-                self.new.note("Its layers don't agree on a sheet")
+                self.new.note("layer-changed: Its layers don't agree on a sheet")
             name, size = max(known or tables.SHEETS.values(), key=lambda sheet: math.prod(sheet[1]))
             self.new.sheet = drawing.Sheet(name, tuple(length * UNIT for length in size), "mm")
             self.new.views[1] = drawing.View()
@@ -138,7 +138,7 @@ class Converter:
                 continue
             inside = self.records.get(record.values[:2], ())
             if deep >= DEEPEST:
-                self.new.note("Symbols inside each other were left out")
+                self.new.note("symbol-lost: Symbols inside each other were left out")
                 continue
             for part in self.loose(inside, deep + 1):
                 self.shapes += 1
@@ -159,7 +159,7 @@ class Converter:
             made = drawing.Object(next(self.numbers), KINDS.get(record.kind, "unknown"), layer, view, source=record)
             found.append(made)
             if not record.known:
-                self.new.note("There's a kind of object that oldcad doesn't know")
+                self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
                 continue
             if record.kind == raw.PLACED:
                 self.copy(record, made, screen)
@@ -176,11 +176,11 @@ class Converter:
         place = Place.at(self.at((x, y)), *place_of(turn, mirror, scale))
         made.shapes = [Reference(made.name, place, target and target.id)]
         if not target:
-            self.new.note("A symbol isn't in the file, and SuperCAD doesn't show anything for it")
+            self.new.note("symbol-lost: A symbol isn't in the file, and SuperCAD doesn't show anything for it")
             made.drawn, made.worked_out = [], True
             return
         if turn % 900:
-            self.new.note("A symbol is turned by the nearest quarter")
+            self.new.note("symbol-changed: A symbol is turned by the nearest quarter")
         if not self.special(self.records[slot, number]) and turn % 900 == 0 and not screen:
             return
         shown = []
@@ -206,13 +206,13 @@ class Converter:
             pen = Pen(colour=INK)
             number = values[-1]
             if not 0 <= number < atari.COUNT:
-                self.new.note("A pattern has a number that oldcad doesn't know")
+                self.new.note("fill-lost: A pattern has a number that oldcad doesn't know")
                 number = atari.NO_DOTS
             fill = tables.fill(number)
         else:
             style, weight = values[-2:]
             if style not in atari.DASHES:
-                self.new.note("A type of line has a number that oldcad doesn't know")
+                self.new.note("dash-changed: A type of line has a number that oldcad doesn't know")
             weight = max(1, weight)
             pen = Pen(weight, atari.DASHES.get(style, ()) if weight == 1 else (), colour=INK)
         if kind == raw.LINE:
@@ -276,14 +276,14 @@ class Converter:
             self.too_much()
 
     def too_much(self):
-        self.new.note("There's too much in it to work out what its flood fills look like")
+        self.new.note("fill-lost: There's too much in it to work out what its flood fills look like")
 
     def seed(self, values, screen):
         """A flood fill, whose place is all that the file has."""
         x, y, number = values
         rows = {}
         if not 0 <= number < atari.COUNT:
-            self.new.note("A pattern has a number that oldcad doesn't know")
+            self.new.note("fill-lost: A pattern has a number that oldcad doesn't know")
         elif screen:
             pattern = atari.dots_of(number) or bytes((255 if number == atari.ALL_DOTS else 0,) * 8)
             try:
@@ -292,7 +292,9 @@ class Converter:
                 self.too_much()
         if not rows or number == atari.NO_DOTS:
             return []
-        self.new.note("A flood fill is as it is in the normal view, as the file only has the point where it starts")
+        self.new.note(
+            "fill-changed: A flood fill is as it is in the normal view, as the file only has the point where it starts"
+        )
         # The edge is on the lines around it, which are just outside.
         cells = {}
         for row, bits in rows.items():
@@ -313,7 +315,7 @@ class Converter:
             return [], None
         size = letters.size_of(height)
         if height not in letters.SIZES:
-            self.new.note("A text has a height that SuperCAD doesn't have")
+            self.new.note("text-changed: A text has a height that SuperCAD doesn't have")
         dots = letters.turned(letters.dots(record.text, height, style), turn)
         x, y = math.floor(x / DOT), math.floor(y / DOT)
         white = set()

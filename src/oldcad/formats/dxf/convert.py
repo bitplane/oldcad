@@ -91,7 +91,7 @@ class _Converter:
         drawing.unit = self.unit()
         drawing.problem = document.problem
         if document.odd_lines:
-            drawing.note("A line of the file was out of place", count=document.odd_lines)
+            drawing.note("line-changed: A line of the file was out of place", count=document.odd_lines)
         self.scale = self.setting("$LTSCALE", 1) or 1
         self.read_tables()
         blocks = {}
@@ -108,7 +108,7 @@ class _Converter:
             self.in_block = True
             symbol = Object(self.blocks[name], "block", name=block.text(2))
             if block.whole(70) & 4:
-                drawing.note("A drawing that this one is linked to isn't in the file")
+                drawing.note("object-lost: A drawing that this one is linked to isn't in the file")
             symbol.children = self.objects(block.parts)
             drawing.symbols.append(symbol)
         self.in_block = False
@@ -116,7 +116,7 @@ class _Converter:
         paper = [entity for entity in document.entities if entity.whole(67)]
         model = [entity for entity in document.entities if not entity.whole(67)]
         if paper and any(entity.kind not in SILENT for entity in model):
-            drawing.note("What's only on the paper layout was left out", count=len(paper))
+            drawing.note("place-lost: What's only on the paper layout was left out", count=len(paper))
         else:
             model = document.entities
         drawing.objects = self.objects(model)
@@ -210,7 +210,7 @@ class _Converter:
             return []
         make = getattr(self, "read_" + KINDS.get(entity.kind, entity.kind.lower()), None)
         if not make or not entity.kind.isascii():
-            self.drawing.note(f"{entity.kind[:40]} isn't something that oldcad reads, so it was left out")
+            self.drawing.note(f"object-lost: {entity.kind[:40]} isn't something that oldcad reads, so it was left out")
             return []
         layer = self.layer(entity.text(8, "0") or "0")
         item = Object(0, entity.kind.lower(), layer, visible=entity.whole(60) != 1)
@@ -222,7 +222,7 @@ class _Converter:
         except (IndexError, ValueError, ZeroDivisionError, OverflowError):
             shapes = None
         if not shapes or not _sound(shapes):
-            self.drawing.note(f"{entity.kind[:40]} with something wrong in it was left out")
+            self.drawing.note(f"object-lost: {entity.kind[:40]} with something wrong in it was left out")
             return []
         self.points += sum(len(getattr(shape, "points", ())) for shape in shapes)
         if self.points > MOST_POINTS:
@@ -445,7 +445,7 @@ class _Converter:
         else:
             shapes = self.mesh(points, faces, hidden, pen)
         if not shapes or not _sound(shapes):
-            self.drawing.note("3DFACE with something wrong in it was left out", count=len(entities))
+            self.drawing.note("solid-lost: 3DFACE with something wrong in it was left out", count=len(entities))
             return []
         inherits = self.in_block and (first.text(8) or "0") == "0"
         return [Object(self.number(), "3dface", None if inherits else layer, shapes=shapes)]
@@ -604,10 +604,10 @@ class _Converter:
         if tilt := _axes(entity.point(210, (0.0, 0.0, 1.0))):
             place = place.inside(tilt)
         if target is None:
-            self.drawing.note("A symbol isn't in the file")
+            self.drawing.note("symbol-lost: A symbol isn't in the file")
         columns, rows = (max(1, entity.whole(code, 1)) for code in (70, 71))
         if columns * rows > MOST_COPIES:
-            self.drawing.note("Some of the copies of a symbol were left out")
+            self.drawing.note("symbol-lost: Some of the copies of a symbol were left out")
             rows = max(1, MOST_COPIES // columns)
             columns = min(columns, MOST_COPIES)
         shapes = []
@@ -647,10 +647,10 @@ class _Converter:
             return [Area(edges, Fill(pen.colour))]
         if not lines:
             lines = [(math.radians(entity.number(52)) + math.pi / 4, 0.125 * (entity.number(41) or 1), ())]
-            self.drawing.note("A hatch without its pattern has plain lines")
+            self.drawing.note("fill-lost: A hatch without its pattern has plain lines")
         thin = replace(pen, dashes=())
         if any(dashes for _, _, dashes in lines):
-            self.drawing.note("The dashes of a hatch may start in other places")
+            self.drawing.note("dash-changed: The dashes of a hatch may start in other places")
         return [Hatch(edges, spacing, angle, replace(thin, dashes=dashes)) for angle, spacing, dashes in lines]
 
     def qcad_hatch(self, entity, pen):
@@ -661,7 +661,7 @@ class _Converter:
             return None
         lines, known = qcad.hatch(entity, edges, replace(pen, dashes=()))
         if not known:
-            self.drawing.note("A hatch without its pattern has plain lines")
+            self.drawing.note("fill-lost: A hatch without its pattern has plain lines")
         return [lines]
 
     def read_dimension(self, entity, item, pen):
@@ -683,7 +683,7 @@ class _Converter:
             size = self.setting("$DIMTXT", 0.18) * (self.setting("$DIMSCALE", 1) or 1) or 1
             middle = entity.point(11)[:2] if entity.has(11) else None
             item.drawn = dimensions.picture(measure, text, size, pen, middle) if measure else []
-            self.drawing.note("The picture of a dimension isn't in the file, so it was made")
+            self.drawing.note("dimension-changed: The picture of a dimension isn't in the file, so it was made")
             item.worked_out = True
         else:
             item.drawn = [Reference(name, Place(), block, pen.colour)]
@@ -751,7 +751,7 @@ class _Converter:
                         for shape in list(shapes):
                             if isinstance(shape, Reference) and shape.target in doing:
                                 shapes.remove(shape)
-                                self.drawing.note("A symbol that has itself in it was left out")
+                                self.drawing.note("symbol-lost: A symbol that has itself in it was left out")
                             elif isinstance(shape, Reference) and shape.target in known:
                                 stack.append((shape.target, None))
 

@@ -249,7 +249,7 @@ class _Writer:
         self.owner = self.records[MODEL]
         entities = self.objects(self.new.objects)
         if self.old and self.new.unit:
-            self.new.note(f"DXF R12 can't say what unit it's in, and the numbers are in {self.new.unit}")
+            self.new.note(f"unit-info: DXF R12 can't say what unit it's in, and the numbers are in {self.new.unit}")
         self.sizes = self.sizes or {TEXT_HEIGHT * self.millimetre: "STANDARD"}
         self.letters = next(iter(self.sizes))
         self.box = self.box or (0, 0, 0, 0)
@@ -290,7 +290,7 @@ class _Writer:
             used.add(short.casefold())
             found[number] = short
         if changed:
-            self.new.note(f"Some names were changed to ones that DXF {self.version.upper()} can have")
+            self.new.note(f"name-changed: Some names were changed to ones that DXF {self.version.upper()} can have")
         return found
 
     # What each thing looks like.
@@ -306,7 +306,7 @@ class _Writer:
         found = [(62, number)]
         if rgb and number != tables.WHITE and tables.COLOURS[number] != tuple(rgb):
             if self.old:
-                self.new.note("A colour became the nearest one there is")
+                self.new.note("colour-changed: A colour became the nearest one there is")
             else:
                 found.append((420, rgb[0] << 16 | rgb[1] << 8 | rgb[2]))
         return found
@@ -344,7 +344,7 @@ class _Writer:
         if len(dashes) % 2:
             dashes *= 2
         if len(dashes) > MOST_DASHES:
-            self.new.note("A line with a long pattern of dashes only has the start of it")
+            self.new.note("dash-changed: A line with a long pattern of dashes only has the start of it")
             dashes = dashes[:MOST_DASHES]
         key = tuple(float(f"{length:.6g}") for length in dashes)
         return self.lines.setdefault(key, f"DASHES{len(self.lines) + 1}")
@@ -397,7 +397,9 @@ class _Writer:
                 try:
                     found += self.shape(shape, layer)
                 except (ValueError, OverflowError, ZeroDivisionError):
-                    self.new.note(f"A {type(shape).__name__.lower()} without a sensible place or size was left out")
+                    self.new.note(
+                        f"object-lost: A {type(shape).__name__.lower()} without a sensible place or size was left out"
+                    )
         return found
 
     def shape(self, shape, layer):
@@ -430,7 +432,7 @@ class _Writer:
         heights = {point[2] if len(point) > 2 else 0 for point in points}
         if len(heights) > 1:
             if shape.pen.width:
-                self.new.note("A wide line that isn't level became a thin one")
+                self.new.note("width-changed: A wide line that isn't level became a thin one")
             return self.polyline_in_space(points, shape.closed, shape.pen, layer)
         return self.polyline([(point, 0) for point in points], shape.closed, shape.pen, layer)
 
@@ -666,10 +668,10 @@ class _Writer:
         rgb = self.new.rgb(fill.colour) if not fill.colour.by else None
         if cover >= 1:
             if rgb and tuple(rgb) == tuple(self.paper) and self.new.palette is not tables.COLOURS:
-                self.new.note("An area that's the colour of the paper doesn't hide what's behind it")
+                self.new.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
                 return None
             return fill.colour
-        self.new.note("A pattern became an even colour")
+        self.new.note("fill-changed: A pattern became an even colour")
         if rgb is None:
             if fill.colour.by:
                 return fill.colour
@@ -688,7 +690,7 @@ class _Writer:
             return self.solid(flat[0], layer, colour)
         pieces = triangles.pieces(flat)
         if pieces is None:
-            self.new.note("An area with too many corners wasn't filled")
+            self.new.note("fill-lost: An area with too many corners wasn't filled")
             return []
 
         def make():

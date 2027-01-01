@@ -154,7 +154,7 @@ class _Simplifier:
     def run(self):
         self.new.unit = self.limits.unit or self.old.unit
         if self.seen and self.new.unit and not self.limits.says_unit:
-            self.note(NO_UNIT)
+            self.note(f"unit-lost: {NO_UNIT}")
         self.across = self.extent()
         self.tolerance = self.tolerance or self.across / FINENESS or 1e-6
         known = self.old.views or any(layer.scale for layer in self.old.layers.values())
@@ -184,7 +184,7 @@ class _Simplifier:
         for number, view in self.old.views.items():
             if view.same_as is None or not view.open:
                 continue
-            self.note("What a window on the sheet cuts off is still there")
+            self.note("place-changed: What a window on the sheet cuts off is still there")
             for item in self.old.objects:
                 if item.view == view.same_as:
                     self.new.objects += self.inside(replace(item, id=self.number(), view=number), None, None)
@@ -258,7 +258,7 @@ class _Simplifier:
     def layers(self):
         limits = self.limits
         if self.old.unit not in drawing.UNITS and limits.unit:
-            self.note("Nobody knows what unit it's in, so it's taken to be millimetres")
+            self.note("unit-info: Nobody knows what unit it's in, so it's taken to be millimetres")
         used = {found.layer for found in self.old.walk(hidden=True)}
         kept = {number: layer for number, layer in self.old.layers.items() if number in used or not self.old.objects}
         first, last = limits.first_layer, limits.first_layer + limits.layers - 1
@@ -269,7 +269,7 @@ class _Simplifier:
                 continue
             if len(self.new.layers) >= limits.layers:
                 self.note(
-                    f"{limits.program} only has {limits.layers} layer{'s' * (limits.layers > 1)}, so some were put together"
+                    f"layer-changed: {limits.program} only has {limits.layers} layer{'s' * (limits.layers > 1)}, so some were put together"
                 )
                 self.numbers[number, None] = last
                 continue
@@ -277,7 +277,7 @@ class _Simplifier:
             new = number if first <= number <= last and number not in self.new.layers else free
             self.numbers[number, None] = new
             if layer.name and not limits.layer_name:
-                self.note(f"{limits.program} doesn't have names for layers")
+                self.note(f"layer-lost: {limits.program} doesn't have names for layers")
             name = self.name(layer.name, names) if limits.layer_name else ""
             self.new.layers[new] = replace(
                 layer,
@@ -290,7 +290,7 @@ class _Simplifier:
             self.new.layers[first] = drawing.Layer(first, self.clearest())
         scales = {layer.scale for number, layer in kept.items() if layer.scale}
         if len(scales) > 1:
-            self.note("Its layers have different scales, and everything is at its real size now")
+            self.note("layer-changed: Its layers have different scales, and everything is at its real size now")
         self.names = names
 
     def name(self, name, names):
@@ -299,7 +299,7 @@ class _Simplifier:
         plain = self.letters(name)
         short = plain[:most]
         if short != plain:
-            self.note(f"A layer's name was cut to {most} letters")
+            self.note(f"layer-lost: A layer's name was cut to {most} letters")
         number = 1
         while short and short in names:
             number += 1
@@ -311,7 +311,7 @@ class _Simplifier:
         """The text with a question mark for each letter that the format lacks."""
         found = text.encode(self.limits.letters, "replace").decode(self.limits.letters)
         if found != text:
-            self.note(f"{self.limits.program} doesn't have some of the letters")
+            self.note(f"text-lost: {self.limits.program} doesn't have some of the letters")
         return found
 
     def colour(self, colour):
@@ -324,7 +324,7 @@ class _Simplifier:
             # It can have any colour, but it still has to show.
             if not paper or paper == self.old.paper or rgb not in (paper, self.old.paper):
                 return colour
-            self.note("Something has another colour, because the paper does")
+            self.note("colour-changed: Something has another colour, because the paper does")
             return kinds.Colour(rgb=paper if rgb == self.old.paper else self.clearest().rgb)
         if rgb is None:
             return kinds.Colour(0, self.limits.palette[0])
@@ -336,14 +336,14 @@ class _Simplifier:
             number = colour.number
         if paper and paper != self.old.paper and (rgb == self.old.paper or paper in (rgb, self.limits.palette[number])):
             # What didn't show still doesn't, and what did isn't lost.
-            self.note("Something has another colour, because the paper does")
+            self.note("colour-changed: Something has another colour, because the paper does")
             if rgb != self.old.paper:
                 return self.clearest()
             # Not every palette has the paper's own colour.
             number = min(range(len(self.limits.palette)), key=lambda place: distance(self.limits.palette[place], paper))
             return kinds.Colour(number, self.limits.palette[number])
         if self.limits.palette[number] != rgb:
-            self.note("A colour became the nearest one there is")
+            self.note("colour-changed: A colour became the nearest one there is")
         return kinds.Colour(number, self.limits.palette[number])
 
     def line_colour(self, colour):
@@ -375,12 +375,12 @@ class _Simplifier:
             numbers = range(first, first + self.limits.layers)
             free = next((number for number in numbers if number not in self.new.layers), None)
             if free is None:
-                self.note("There's no layer left for some of the colours")
+                self.note("layer-changed: There's no layer left for some of the colours")
                 return plain
             name = self.name(f"{self.new.layers[plain].name[: self.limits.layer_name - 3]}-{near.number}", self.names)
             self.new.layers[free] = replace(self.new.layers[plain], number=free, name=name, colour=near)
             self.numbers[layer, near.number] = free
-            self.note("A layer was split, because each can only have one colour")
+            self.note("layer-changed: A layer was split, because each can only have one colour")
         return self.numbers[layer, near.number]
 
     def where(self, item, view):
@@ -401,7 +401,7 @@ class _Simplifier:
                 (start * zoom + corner) * to for start, corner in zip(found.origin, found.corner, strict=True)
             )
             if found.scale != 1:
-                self.note("What's in a view is the size that it is on the sheet")
+                self.note("scale-info: What's in a view is the size that it is on the sheet")
             return place.inside(kinds.Place.at(origin, (zoom * to, zoom * to)))
         return place.inside(kinds.Place((0, 0, 0), (size, 0, 0), (0, size, 0), (0, 0, size)))
 
@@ -414,7 +414,7 @@ class _Simplifier:
         view = view if item.view is None else item.view
         scale = scale or item.scale
         if not item.visible or view in self.old.views and not self.old.views[view].open:
-            self.note("Something hidden was left out")
+            self.note("object-lost: Something hidden was left out")
             return []
         if place is None:
             place = self.where(item, view)
@@ -436,7 +436,7 @@ class _Simplifier:
                 shape = kinds.Lines([_ring(edge, self.tolerance, shape.open) for edge in shape.boundaries], shape.pen)
             number = layer if shape.layer is None else shape.layer
             if not self.limits.hides_layers and number in self.old.layers and not self.old.layers[number].visible:
-                self.note("Something hidden was left out")
+                self.note("object-lost: Something hidden was left out")
                 continue
             for part in self.shape(shape, place, number, real, view, in_symbol):
                 # If only layers have colours, even something that isn't on any needs one.
@@ -463,7 +463,7 @@ class _Simplifier:
             return [drawing.Object(item.id, item.word, on, name=item.name, children=found + inner)]
         found += inner
         if item.children and not in_symbol and not copied:
-            self.note("A group or part came apart")
+            self.note("group-changed: A group or part came apart")
         return found
 
     def number(self):
@@ -487,10 +487,10 @@ class _Simplifier:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known and not self.built_in(shape)
             if isinstance(shape, odd) and not self.has(shape) or missing:
                 if isinstance(shape, kinds.Dimension):
-                    self.note("A dimension became lines and text")
+                    self.note("dimension-changed: A dimension became lines and text")
                 return item.picture
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
-                self.note("Hatching became lines")
+                self.note("fill-changed: Hatching became lines")
                 return item.drawn
         return item.shapes or item.picture if item.picture else []
 
@@ -518,12 +518,12 @@ class _Simplifier:
             yield self.solid(shape, place, real)
             return
         if isinstance(shape, SOLIDS):
-            self.note("A solid became the lines of its edges")
+            self.note("solid-changed: A solid became the lines of its edges")
             lines = mesh(shape, self.tolerance / (max(place.scale) or 1)).edges
             pen = shape.pen or kinds.Pen(colour=shape.fill.colour if shape.fill else kinds.BY_LAYER)
             shape = kinds.Lines(lines, pen)
         elif self.depth and not place.level and isinstance(shape, kinds.Text):
-            self.note("A text that was turned in space was put on the flat")
+            self.note("text-changed: A text that was turned in space was put on the flat")
         for part in self.simple(shape, real):
             moved = curves.moved(part, place, self.tolerance)
             if self.heights and not place.level and isinstance(moved, kinds.Text):
@@ -533,7 +533,7 @@ class _Simplifier:
     def solid(self, shape, place, real):
         """The faces of a solid, where it goes."""
         if not isinstance(shape, Mesh):
-            self.note("A solid became a mesh")
+            self.note("solid-changed: A solid became a mesh")
         found = curves.moved(mesh(shape, self.tolerance / (max(place.scale) or 1)), place, self.tolerance)
         fill = found.fill and self.fill(found.fill)
         pen = found.pen and self.pen(found.pen, (max(place.scale) or 1) * real)
@@ -559,7 +559,7 @@ class _Simplifier:
             yield replace(shape, place=where)
             return
         if target is None:
-            self.note("A symbol that isn't in the file was left out")
+            self.note("symbol-lost: A symbol that isn't in the file was left out")
             return
         colours = self.colours_in(target)
         kept = kinds.Reference in self.limits.shapes and (self.limits.nested or not in_symbol)
@@ -583,7 +583,7 @@ class _Simplifier:
                 colour = shape.colour if shape.colour.by else self.colour(shape.colour)
             yield replace(shape, place=there, colour=colour)
             return
-        self.note("A copy of a symbol became loose shapes")
+        self.note("symbol-changed: A copy of a symbol became loose shapes")
         self.deep += 1
         if self.deep < drawing.DEEPEST:
             for item in _every(self.inside(target, where, layer, in_symbol, view, copied=True)):
@@ -595,14 +595,14 @@ class _Simplifier:
     def simple(self, shape, real):
         """The shape in parts, if it's of a kind that's more than one thing."""
         if isinstance(shape, kinds.Table):
-            self.note("A table became lines and text")
+            self.note("line-changed: A table became lines and text")
             return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Dimension) and not (self.limits.keeps and self.limits.keeps(shape)):
             return [part for piece in parts.dimension(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
         if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:
-            self.note("Hatching became lines")
+            self.note("fill-changed: Hatching became lines")
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
         if isinstance(shape, kinds.Line) and shape.hidden:
             return [replace(part, hidden=[]) for part in _with_gaps(shape)]
@@ -610,7 +610,7 @@ class _Simplifier:
         if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends) and not ends:
             return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, real)]
         if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
-            self.note("A mark for the screen was left out")
+            self.note("marker-lost: A mark for the screen was left out")
             return []
         if isinstance(shape, kinds.Text):
             return self.text(shape, real)
@@ -622,29 +622,31 @@ class _Simplifier:
             sizes = shape.height * real, shape.width * real, shape.length * real
             shape = replace(shape, height=sizes[0], width=sizes[1], length=sizes[2], on_paper=False)
         if shape.angle and not limits.turned_text:
-            self.note("A text was made level")
+            self.note("text-changed: A text was made level")
             shape = replace(shape, angle=0)
         elif limits.turned_text is not True and shape.angle:
             turn = math.degrees(shape.angle) % 360
             near = min((*limits.turned_text, 360), key=lambda angle: abs(angle - turn))
             if abs(near - turn) > 0.01:
-                self.note("A text has the nearest angle there is")
+                self.note("text-changed: A text has the nearest angle there is")
                 shape = replace(shape, angle=math.radians(near % 360))
         if shape.along:
-            self.note("Text along a curve became single letters")
+            self.note("text-changed: Text along a curve became single letters")
             return parts.text_along(shape, self.tolerance)
         slant, mirrored = shape.slant, shape.mirrored and limits.mirrored_text
         if limits.slants is not True:
             slant = min(limits.slants, key=lambda slant: abs(slant - shape.slant))
         if abs(slant - shape.slant) > 1e-6 or mirrored != shape.mirrored:
-            self.note(f"A text {'has the nearest' if slant else 'lost its'} slant, or was the wrong way round")
+            self.note(
+                f"text-changed: A text {'has the nearest' if slant else 'lost its'} slant, or was the wrong way round"
+            )
         shape = replace(shape, slant=slant, mirrored=mirrored)
         found = []
         if shape.underlined and not limits.underlines:
             found = parts.underlines(shape)
             shape = replace(shape, underlined=False)
         if shape.bold and not limits.bold:
-            self.note("A bold text became an ordinary one")
+            self.note("text-changed: A bold text became an ordinary one")
             shape = replace(shape, bold=False)
         lines = shape.text.splitlines()
         if shape.length and limits.length_of:
@@ -657,7 +659,7 @@ class _Simplifier:
         if len(lines) > 1 and together and shape.align in limits.aligns and max(map(len, lines)) <= limits.text:
             return [*found, replace(shape, text="\n".join(map(self.letters, lines)))]
         if len(lines) > 1:
-            self.note("A text with several lines became several texts")
+            self.note("text-changed: A text with several lines became several texts")
         for number, line in enumerate(lines):
             line = self.letters(line)
             down = number * shape.line_spacing * shape.height * (-1 if shape.mirrored else 1)
@@ -666,7 +668,7 @@ class _Simplifier:
                 along = limits.length_of(line) * shape.width * (-0.5 if shape.align == "centre" else -1)
             pieces = [line[start : start + limits.text] for start in range(0, len(line), limits.text)]
             if len(pieces) > 1:
-                self.note(f"A text with more than {limits.text} letters was cut up")
+                self.note(f"text-changed: A text with more than {limits.text} letters was cut up")
             for piece in pieces:
                 cos, sin = math.cos(shape.angle), math.sin(shape.angle)
                 x, y = shape.position[:2]
@@ -701,7 +703,7 @@ class _Simplifier:
             edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
             thin = kinds.Pen(colour=pen.colour)
             if any(pen.dashes) or any(pen.dots):
-                self.note("A wide line lost its dashes")
+                self.note("dash-lost: A wide line lost its dashes")
             for edge in filter(None, edges):
                 if pen.filled:
                     yield from self.area(
@@ -743,10 +745,10 @@ class _Simplifier:
                     yield from self.line(kinds.Line(list(ends[::-1]), shape.pen, layer=shape.layer))
             return
         if isinstance(shape, curves.CURVES):
-            self.note("A curve became short lines", self.tolerance)
+            self.note("curve-changed: A curve became short lines", self.tolerance)
             yield from self.line(kinds.Line(curves.flatten(shape, self.tolerance), shape.pen, layer=shape.layer))
             return
-        self.note(f"A {type(shape).__name__.lower()} was left out")
+        self.note(f"object-lost: A {type(shape).__name__.lower()} was left out")
 
     def line(self, shape):
         points = shape.points
@@ -756,7 +758,7 @@ class _Simplifier:
         if len(points) + shape.closed <= most:
             yield shape
             return
-        self.note(f"A line with more than {most} points was cut up")
+        self.note(f"line-changed: A line with more than {most} points was cut up")
         points = curves.flatten(shape, self.tolerance)
         for start in range(0, len(points) - 1, most - 1):
             yield replace(shape, points=points[start : start + most], closed=False)
@@ -775,7 +777,7 @@ class _Simplifier:
             if fill.marks:
                 lines += geometry.repeated_marks(edges, fill.marks, dot, geometry.MOST_CORNERS)
         elif self.old.rgb(fill.colour) == self.old.paper:
-            self.note("An area that's the colour of the paper doesn't hide what's behind it")
+            self.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
         else:
             spacing = DOT * dot / (0.5 if fill.shade else fill.cover or 1)
             lines = geometry.hatch_lines(edges, spacing, 0, geometry.MOST_CORNERS)
@@ -784,7 +786,7 @@ class _Simplifier:
                 # Lines this thick don't have gaps between them.
                 thin = replace(thin, width=DOT, on_paper=True)
         if lines:
-            self.note("A filled area became lines")
+            self.note("fill-changed: A filled area became lines")
         for points in lines:
             yield kinds.Line(list(points), self.pen(thin, real * size), layer=area.layer)
         for edge in area.boundaries if pen else []:
@@ -818,7 +820,7 @@ class _Simplifier:
             boundaries = [self.edge(edge) for edge in boundaries]
         elif len(boundaries) > 1:
             if shape.rule == "windings":
-                self.note("An area with overlaps may have holes where they are")
+                self.note("fill-info: An area with overlaps may have holes where they are")
             if pen:
                 for boundary in boundaries:
                     if isinstance(boundary, list):
@@ -832,7 +834,7 @@ class _Simplifier:
         whole = self.limits.holes
         if any(isinstance(points, list) and len(points) + 1 > self.limits.points for points in boundaries):
             whole = False
-            self.note("An area with too many corners was cut up")
+            self.note("fill-changed: An area with too many corners was cut up")
             if pen:
                 for boundary in boundaries:
                     if isinstance(boundary, list):
@@ -847,7 +849,7 @@ class _Simplifier:
         if pen is None and not self.limits.bare:
             pen = kinds.Pen(self.limits.weights[0])
             if fill.cover < 1 or fill.spacing:
-                self.note("An area has a thin line round it, as it can't be without one")
+                self.note("fill-changed: An area has a thin line round it, as it can't be without one")
         boundaries = [edge for edge in boundaries if not isinstance(edge, list) or len(edge) > 2]
         for group in [boundaries] if whole and boundaries else [[edge] for edge in boundaries]:
             yield replace(shape, boundaries=group, fill=fill, pen=pen, rule="overlaps")
@@ -863,7 +865,7 @@ class _Simplifier:
             simple = simple and self.limits.turned_arcs
         if simple:
             return edge
-        self.note("A curve became short lines", self.tolerance)
+        self.note("curve-changed: A curve became short lines", self.tolerance)
         points = curves.flatten(edge, self.tolerance)
         return points[:-1] if math.dist(points[0], points[-1]) < 1e-12 else points
 
@@ -883,7 +885,7 @@ class _Simplifier:
             dashes = tuple(length * millimetre for length in dashes)
         near = min(limits.weights, key=lambda dots: abs(dots - weight))
         if near != weight:
-            self.note("A line has the nearest width there is")
+            self.note("width-changed: A line has the nearest width there is")
         width = pen.width if limits.wide_pens and pen.on_paper else 0
         if limits.in_dots:
             dots = self.dots(pen, dashes) if any(dashes) else ()
@@ -892,7 +894,7 @@ class _Simplifier:
             colour = pen.colour if plain else self.line_colour(pen.colour)
             kept = pen.name if limits.keeps and limits.keeps(pen) else ""
             if pen.name and not kept:
-                self.note(f"The line style {pen.name} isn't in the file")
+                self.note(f"dash-changed: The line style {pen.name} isn't in the file")
             return kinds.Pen(
                 near, dots=dots, width=width, on_paper=bool(width), inside=pen.inside, colour=colour, name=kept
             )
@@ -914,10 +916,10 @@ class _Simplifier:
                 math.isclose(a, b * short, abs_tol=1e-9 * short) for a, b in zip(dashes, style, strict=True)
             )
             if not exact:
-                self.note("A line has the nearest style there is")
+                self.note("dash-changed: A line has the nearest style there is")
             style = tuple(length * short for length in style) if not exact else dashes
         if pen.name and not (limits.keeps and limits.keeps(pen)):
-            self.note(f"The line style {pen.name} isn't in the file")
+            self.note(f"dash-changed: The line style {pen.name} isn't in the file")
         colour = pen.colour if limits.own_colours or not pen.colour.by else kinds.BY_LAYER
         if limits.own_colours and not colour.by:
             colour = self.line_colour(colour)
@@ -939,7 +941,7 @@ class _Simplifier:
             dots = tuple(length / size for length in dashes)
         near = nearest_style(dots, self.limits.styles, sized=True)
         if near != dots:
-            self.note("A line has the nearest style there is")
+            self.note("dash-changed: A line has the nearest style there is")
         return near
 
     def dot_size(self):
@@ -966,9 +968,9 @@ class _Simplifier:
         near, same = min(zip(fills, known, strict=True), key=lambda pair: _fill_apart(plain, pair[1]))
         near = near.spaced(wanted) if wanted else near
         if same != plain:
-            self.note("An area has the nearest fill there is")
+            self.note("fill-changed: An area has the nearest fill there is")
         elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
-            self.note("The background of a pattern has another colour")
+            self.note("colour-changed: The background of a pattern has another colour")
         if not self.limits.own_colours:
             return replace(near, colour=fill.colour)
         near = replace(near, colour=fill.colour if fill.colour.by else self.colour(fill.colour))
@@ -979,11 +981,11 @@ class _Simplifier:
     def leftovers(self):
         old = self.old
         lost = {
-            "Things written about an object were left out": any(item.attributes for item in self.changed),
-            "How an object was made was left out": any(item.recipe for item in self.changed),
-            "What an object belongs with was left out": any(item.relations for item in self.changed),
-            "The groups were left out": bool(old.groups),
-            "The order of the layers or colours was left out": bool(old.layer_order or old.colour_order),
+            "object-lost: Things written about an object were left out": any(item.attributes for item in self.changed),
+            "object-lost: How an object was made was left out": any(item.recipe for item in self.changed),
+            "object-lost: What an object belongs with was left out": any(item.relations for item in self.changed),
+            "group-lost: The groups were left out": bool(old.groups),
+            "layer-lost: The order of the layers or colours was left out": bool(old.layer_order or old.colour_order),
         }
         for text, happened in lost.items():
             if happened:

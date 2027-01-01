@@ -139,7 +139,7 @@ def write(original):
     )
     new = simplify(at_real_size(marked), limits, same=same)
     if late:
-        new.note("It's a file of an older version now, with only what that has")
+        new.note("file-info: It's a file of an older version now, with only what that has")
     sources = {item.id: item.source for item in original.everything()} if source else {}
     try:
         return Writer(new, source, same, sources).run(), new.notes
@@ -239,7 +239,7 @@ class Writer:
         if box:
             error = max(map(abs, box)) * ROUNDED
             if error > max(box[2] - box[0], box[3] - box[1]) / strokes.FINE > 0:
-                self.new.note("Its numbers are rounded, as they have only seven figures", error)
+                self.new.note("file-info: Its numbers are rounded, as they have only seven figures", error)
 
     def layer_numbers(self):
         """A number for each layer that the program would give it too."""
@@ -258,7 +258,7 @@ class Writer:
         size = drawing.UNITS.get(self.new.unit)
         self.inches = size / INCH if size else self.source.settings.inches if self.source else 1
         if not size and not self.source:
-            self.new.note("Nobody knows what unit it's in, so it's taken to be inches")
+            self.new.note("unit-info: Nobody knows what unit it's in, so it's taken to be inches")
 
     def name(self, name, taken):
         """A name for a symbol that no other has."""
@@ -366,7 +366,7 @@ class Writer:
             return self.copy(shape)
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             pen = Pen(colour=self.new_ink())
             return [self.entity(raw.POINT, self.pack(point[:2]), self.pen(pen)) for point in shape.points]
@@ -517,7 +517,7 @@ class Writer:
             wanted = tables.COURIER if not shape.proportional else "Arial"
             wanted = next((known for known in FONTS if known.lower() == name.lower()), wanted)
             if wanted.lower() != name.lower():
-                self.new.note("A text has another font")
+                self.new.note("text-changed: A text has another font")
             font = next((number for number, known in self.fonts.items() if known == wanted), None)
             font = self.add_font(wanted) if font is None else font
             name = wanted
@@ -568,7 +568,7 @@ class Writer:
         """The number of a colour. If it's not only to compare it, that becomes the one that was used last."""
         if colour.by == "symbol":
             if not only and self.last != BY_SYMBOL:
-                self.new.note("Something in a symbol may not have the colour of its copy")
+                self.new.note("colour-changed: Something in a symbol may not have the colour of its copy")
             return tables.SAME
         if colour.by:
             colour = self.new.layers[self.layer].colour if self.layer in self.new.layers else self.new_ink()
@@ -667,7 +667,7 @@ class Writer:
         """The tables, with what's new in them."""
         paper = min(range(len(tables.PALETTE)), key=lambda at: math.dist(tables.PALETTE[at], self.new.paper))
         if tables.PALETTE[paper] != tuple(self.new.paper):
-            self.new.note("The paper has the nearest colour there is")
+            self.new.note("colour-changed: The paper has the nearest colour there is")
         settings = bytearray(self.tables.get(raw.SETTINGS) or _settings())
         paper_was = self.source and tables.PALETTE[self.source.settings.paper] == tuple(self.new.paper)
         settings[28] = settings[28] if paper_was else paper

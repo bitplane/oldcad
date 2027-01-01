@@ -109,7 +109,7 @@ class _Writer:
                 self.count += 1
             else:
                 if item.id in self.were and self.were[item.id].source.kind in raw.TRACKS:
-                    self.new.note("A track that was changed is only lines now")
+                    self.new.note("line-changed: A track that was changed is only lines now")
                 self.add(item)
             if self.count > MOST:
                 raise FormatError(f"XTrkCad would need more than {MOST} objects for this")
@@ -137,7 +137,7 @@ class _Writer:
         layers = self.new.layers
         if self.source and not self.source.room:
             if any(not layer.visible for layer in layers.values()):
-                self.new.note("Every layer shows now, as an export doesn't say which are hidden")
+                self.new.note("layer-changed: Every layer shows now, as an export doesn't say which are hidden")
             return self.source.head
         mask = self.source.mask if self.source else -1
         for number, layer in layers.items():
@@ -164,13 +164,13 @@ class _Writer:
         size = 1
         if long > LARGEST:
             smaller = next((step for step in STEPS if long <= LARGEST * step), STEPS[-1])
-            self.new.note(f"It's {smaller:g} times smaller, to fit in a room")
+            self.new.note(f"scale-changed: It's {smaller:g} times smaller, to fit in a room")
             size = 1 / smaller
         elif 0 < least < LEAST_TEXT:
             bigger = [step for step in STEPS if long * step <= LARGEST]
             size = next((step for step in bigger if least * step >= LEAST_TEXT), max(bigger, default=1))
             if size > 1:
-                self.new.note(f"It's {size:g} times bigger, as the sizes of texts are whole numbers")
+                self.new.note(f"scale-changed: It's {size:g} times bigger, as the sizes of texts are whole numbers")
         self.size = size
         inside = min(left, bottom) * size >= 0 and max(right, top) * size <= LARGEST
         x, y = (0, 0) if inside else (MARGIN - left * size, MARGIN - bottom * size)
@@ -244,7 +244,7 @@ class _Writer:
             return lines
         length = sum(math.dist(a, b) for points in lines for a, b in itertools.pairwise(points))
         if length / sum(pattern) * len(pattern) > MOST_DASHES:
-            self.new.note("A line with too many dashes doesn't have any")
+            self.new.note("dash-lost: A line with too many dashes doesn't have any")
             return lines
         return geometry.split_dashes(lines, pattern, MOST_DASHES)
 
@@ -263,9 +263,9 @@ class _Writer:
         """The edges of an area, as there's nothing to fill one with."""
         fill = self.new.rgb(shape.fill.colour, self.layer)
         if not shape.pen and fill == tables.WHITE:
-            self.new.note("An area that's the colour of the paper was left out")
+            self.new.note("fill-lost: An area that's the colour of the paper was left out")
             return
-        self.new.note("A filled area is only its edges")
+        self.new.note("fill-changed: A filled area is only its edges")
         pen = shape.pen or Pen(colour=shape.fill.colour)
         for edge in shape.boundaries:
             closed = not (shape.pen and shape.open)
@@ -286,7 +286,7 @@ class _Writer:
         elif shape.kind == "point":
             self.line(Line(shape.points[:1] * 2, Pen()))
         else:
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
 
     def text(self, shape):
         if not shape.text.strip() or not shape.height:

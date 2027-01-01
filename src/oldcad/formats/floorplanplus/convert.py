@@ -138,9 +138,11 @@ class _Converter:
         )
         new.symbols = [symbol for _, symbol in self.symbols.values()]
         if len(layers) > 1:
-            new.note("Only the first level shows when the program opens a drawing, so the others are hidden layers")
+            new.note(
+                "layer-changed: Only the first level shows when the program opens a drawing, so the others are hidden layers"
+            )
         if lost:
-            new.note("Something with an impossible size or place isn't shown", count=lost)
+            new.note("object-lost: Something with an impossible size or place isn't shown", count=lost)
         return new
 
     def fill_in(self, item, record, walls):

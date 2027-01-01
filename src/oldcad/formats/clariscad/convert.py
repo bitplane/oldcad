@@ -84,7 +84,9 @@ class Maker:
             source=document,
         )
         if not known and document.file.header:
-            self.drawing.note("Some of the settings are missing, so the size of the sheet and its ruler are guesses")
+            self.drawing.note(
+                "scale-info: Some of the settings are missing, so the size of the sheet and its ruler are guesses"
+            )
         self.next = 1
         self.members = {}  # the numbers of the objects, by layer and place, for the library
         for number, layer in enumerate(document.layers, 1):
@@ -162,7 +164,7 @@ class Maker:
         if record.flags & raw.HAS_ID and record.number:
             item.attributes["ID"] = Attribute(record.number)
         if record.kind not in KINDS:
-            self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
+            self.drawing.note(f"object-lost: Nobody knows what a {item.word} is, so it isn't shown")
 
     def group(self, item, end, children):
         """A group, whose last number says if the program made it from something else."""
@@ -442,7 +444,7 @@ class Shapes:
         if not any(line.strip() for line in lines):
             return []
         if len({style for _, style in styles}) > 1:
-            self.maker.drawing.note("A text with several styles is all in the first of them")
+            self.maker.drawing.note("text-changed: A text with several styles is all in the first of them")
         number = styles[0][1] if styles else 0
         if number >= len(self.maker.styles):
             raise FormatError("the style of a text isn't there")

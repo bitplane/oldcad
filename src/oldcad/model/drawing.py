@@ -13,6 +13,9 @@ from oldcad.model.shapes import BY_LAYER, Colour, Place, Reference, Shape
 
 UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "yd": 914.4, "mi": 1609344}  # in millimetres
 MOST_SEEN = 500000  # shapes in a drawing, when every copy of a symbol is counted
+LEVELS = ("info", "changed", "lost")  # of notes
+ABOUT = ("building", "colour", "curve", "dash", "dimension", "file", "fill", "font", "group", "layer", "line", "marker",
+         "name", "object", "order", "picture", "place", "scale", "solid", "symbol", "text", "unit", "width")  # fmt: skip
 DEEPEST = 100  # symbols inside symbols
 
 
@@ -132,11 +135,34 @@ class View:
 
 @dataclass
 class Note:
-    """Something that isn't the same as it was in the program or the file."""
+    """Something to know about a drawing that was read or written, which is mostly what isn't the same as it was.
+
+    `code` is what it's about and what happened to that, such as "text-lost". It can be given in front of the text:
+    "text-lost: Some letters were left out". What happened is one of `LEVELS`:
+
+    - "info": nothing changed, but it's good to know
+    - "changed": it's still there, but isn't the same
+    - "lost": it's gone, or isn't shown
+    """
 
     text: str
     count: int = 1
     error: float = 0  # how far from its right place anything is, at most
+    code: str = ""
+
+    def __post_init__(self):
+        code, colon, text = self.text.partition(": ")
+        if colon and code.partition("-")[2] in LEVELS:
+            self.code, self.text = code, text
+
+    @property
+    def about(self):
+        """What it's about, which is one of `ABOUT`."""
+        return self.code.partition("-")[0]
+
+    @property
+    def level(self):
+        return self.code.partition("-")[2]
 
     def __str__(self):
         times = f" ({self.count} times)" if self.count > 1 else ""
@@ -243,13 +269,17 @@ class Drawing:
         return extent.corners(self)
 
     def note(self, text, error=0, count=1):
-        """Write down something that's not as it was. The same thing again is only counted."""
+        """Write down something that's not as it was. The same thing again is only counted.
+
+        The text starts with what it's about, as a `Note` says. Or it's a note from another drawing.
+        """
+        new = replace(text) if isinstance(text, Note) else Note(text, count, error)
         for note in self.notes:
-            if note.text == text:
-                note.count += count
-                note.error = max(note.error, error)
+            if note.text == new.text:
+                note.count += new.count
+                note.error = max(note.error, new.error)
                 return
-        self.notes.append(Note(text, count, error))
+        self.notes.append(new)
 
     def everything(self):
         """Every object once, including the ones in symbols and in other objects."""

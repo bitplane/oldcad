@@ -113,10 +113,10 @@ class _Converter:
         item.name = element.name.text.strip()
         self.attributes(item, element)
         if element.problem:
-            self.new.note("Something damaged was left out")
+            self.new.note("file-lost: Something damaged was left out")
             return item
         if element.kind not in KINDS:
-            self.new.note("Something of a kind that oldcad doesn't know only has its lines")
+            self.new.note("object-lost: Something of a kind that oldcad doesn't know only has its lines")
         self.at = element.at
         self.pen = Pen(width=element.width, colour=colour_of(element.colour))
         if element.kind == raw.TEXT:
@@ -125,7 +125,7 @@ class _Converter:
             self.dimension(item, element)
         elif element.kind == raw.PICTURE:
             item.shapes = [self.frame(element)]
-            self.new.note("A picture only has its edge here")
+            self.new.note("picture-lost: A picture only has its edge here")
         elif element.kind in raw.TRACKS:
             self.track(item, element, number - 1)
         else:

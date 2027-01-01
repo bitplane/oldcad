@@ -60,9 +60,11 @@ def write(original):
     new = simplify(original, LIMITS, same=same)
     layers = {item.layer if shape.layer is None else shape.layer for item in new.objects for shape in item.shapes}
     if len(layers) > 1:
-        new.note("TigerCad doesn't have layers")
+        new.note("layer-lost: TigerCad doesn't have layers")
     if not source:
-        new.note("A free trial of TigerCad only opens drawings that it made itself, so it won't open this one")
+        new.note(
+            "file-info: A free trial of TigerCad only opens drawings that it made itself, so it won't open this one"
+        )
     return _Writer(new, original.paper, source).document(same).to_bytes(), new.notes
 
 
@@ -102,7 +104,7 @@ class _Writer:
         if old <= 0 or found and not same and old not in found:
             size = found.most_common(1)[0][0] if found else _width(elements) * tables.USUAL_ARROW
         if any(not math.isclose(size, other, rel_tol=1e-6) for other in found):
-            self.new.note(f"Every {name} in a drawing has the same size")
+            self.new.note(f"scale-changed: Every {name} in a drawing has the same size")
         return size
 
     def elements(self, item):
@@ -128,7 +130,7 @@ class _Writer:
             return tables.NUMBERS[0]
         rgb = tuple(rgb)
         if rgb == tables.PAPER != self.paper:
-            self.new.note("Something has another colour, because the paper does")
+            self.new.note("colour-changed: Something has another colour, because the paper does")
             rgb = tables.BLACK
         elif rgb == self.paper:
             rgb = tables.PAPER
@@ -150,7 +152,7 @@ class _Writer:
             on = [ends[0] if not number else "", ends[1] if number == len(sides) - 1 else ""]
             for place, (end, size) in enumerate(zip(on, sizes, strict=True)):
                 if end and end not in tables.ENDS:
-                    self.new.note("A line has the nearest end there is")
+                    self.new.note("line-changed: A line has the nearest end there is")
                     on[place] = end = "arrow"
                 if end and size:
                     thick = end == "arrow" and weight == len(tables.WEIGHTS) - 1
@@ -173,7 +175,7 @@ class _Writer:
             pen = area.pen or Pen(colour=area.fill.colour)
             shown = sides if area.pen else sides[-1:]
             if not area.pen:
-                self.new.note("One of the lines around a hatched area shows")
+                self.new.note("fill-changed: One of the lines around a hatched area shows")
             for kind, values in shown:
                 part = Line([values[:2], values[2:]], pen)
                 if kind == raw.ARC:
@@ -196,7 +198,7 @@ class _Writer:
         height, usual = shape.height, tables.width_of(shape.height)
         if shape.width < usual * (1 - 1e-6):
             height *= shape.width / usual
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
         height /= tables.CAPITAL
         down = tables.BELOW * height
         x, y = shape.position[0] + math.sin(shape.angle) * down, shape.position[1] - math.cos(shape.angle) * down

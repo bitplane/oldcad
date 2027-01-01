@@ -117,14 +117,14 @@ def write(original):
     sheet = _Sheet(original, source.header if before else None)
     new = simplify(plain, replace(LIMITS, unit="mm"), same=same)
     if coloured:
-        new.note("Its colours are black and white, as the Atari's screen was")
+        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
     if sheet.moved:
-        new.note("It was moved to the middle of the sheet")
+        new.note("place-changed: It was moved to the middle of the sheet")
     if before and any(record.type not in raw.TYPES for record in source.records):
-        new.note("Some records that nobody knows were left out")
+        new.note("object-lost: Some records that nobody knows were left out")
     records = _Records(new, sheet, {number: item.source for number, item in were.items()}, same).run()
     if len(records) > MOST_RECORDS:
-        new.note(f"It has {len(records)} records, and the demo of CAD project only takes {MOST_RECORDS}")
+        new.note(f"file-info: It has {len(records)} records, and the demo of CAD project only takes {MOST_RECORDS}")
     header = replace(sheet.header, checksum=checksum(records))
     return Document(header, records).to_bytes(), new.notes
 
@@ -265,7 +265,7 @@ class _Records:
                 self.draw(shape)
             return
         if deep > DEEPEST:
-            self.new.note(f"There are more than {DEEPEST} groups in each other, and the rest came apart")
+            self.new.note(f"group-changed: There are more than {DEEPEST} groups in each other, and the rest came apart")
             for child in item.children:
                 self.object(child, deep)
             return
@@ -298,7 +298,7 @@ class _Records:
                 self.line(shape)
         except _TooFar:
             del self.found[before:]
-            self.new.note("Something was too far away for the sheet, and was left out")
+            self.new.note("object-lost: Something was too far away for the sheet, and was left out")
 
     @property
     def fine(self):
@@ -347,7 +347,7 @@ class _Records:
             # White dots on black are the black dots that cover about as much.
             share = 1 - fill.cover
             number = min(_FILLS.values(), key=lambda one: abs(patterns.pattern(one).cover - share))
-            self.new.note("A white pattern on black became a black one on white")
+            self.new.note("fill-changed: A white pattern on black became a black one on white")
             return patterns.PATTERN, number
         return patterns.BLACK if ink else patterns.WHITE, patterns.SOLID
 
@@ -360,7 +360,7 @@ class _Records:
             self.line(replace(shape, pen=replace(thin, weight=min(LIMITS.weights, key=lambda one: abs(one - dots)))))
             return
         if any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         for points in curves.strokes(replace(shape, pen=replace(thin, dots=())), self.fine):
             most = MOST_POINTS // 2 - 2
             for start in range(0, max(1, len(points) - 1), most):
@@ -382,7 +382,7 @@ class _Records:
             self.curve(shape)
 
     def curve(self, shape):
-        self.new.note("A curve became short lines", self.fine)
+        self.new.note("curve-changed: A curve became short lines", self.fine)
         ends = (shape.ends, shape.end_sizes) if isinstance(shape, Arc) else (("", ""), (0, 0))
         for points in curves.strokes(shape, self.fine):
             last = len(points) - 1
@@ -400,7 +400,7 @@ class _Records:
             bits |= bit * fits
             left.append("" if fits else end)
             if fits and size and not 0.5 < size / usual < 2:
-                self.new.note("An arrow is the size that the program draws it")
+                self.new.note("line-changed: An arrow is the size that the program draws it")
         for part in parts.line_ends(replace(shape, ends=tuple(left)), self.sheet.header.scale) if any(left) else ():
             self.area(replace(part, pen=None, fill=Fill(part.fill.colour)))
         return bits
@@ -458,13 +458,13 @@ class _Records:
             if whole and self.round(parts.untilted(edge), look, line):
                 return
         if not isinstance(edge, list):
-            self.new.note("A curve became short lines", self.fine)
+            self.new.note("curve-changed: A curve became short lines", self.fine)
             edge = curves.flatten(edge, self.fine)
             edge = edge[:-1] if math.dist(edge[0], edge[-1]) < 1e-9 else edge
         if len(edge) < 3:
             return
         if len(edge) >= MOST_POINTS:
-            self.new.note("An area with too many corners was cut up")
+            self.new.note("fill-changed: An area with too many corners was cut up")
             bare, line_too = self.look(None, shape.fill)
             for some in geometry.cut_up(edge, MOST_POINTS - 1):
                 self.path([*some, some[0]], bare, line_too)
@@ -482,7 +482,7 @@ class _Records:
         if not text.strip() or shape.height <= 0:
             return
         if any(code == ord("?") != ord(letter) for code, letter in zip(encode(text), text, strict=True)):
-            self.new.note("CAD project doesn't have some of the letters")
+            self.new.note("text-lost: CAD project doesn't have some of the letters")
         high, long = shape.height / self.sheet.dot, shape.length / self.sheet.dot
         style = ITALIC * bool(shape.slant) | BOLD * shape.bold
         if self.was and self.was[0].type in (raw.TEXT, raw.TURNED, raw.WORD):
@@ -491,13 +491,13 @@ class _Records:
         size = min(FONTS, key=lambda one: self.apart(text, one, high, long))
         font, (tall, under, after) = FONTS[size], BOXES[size]
         if not 1 / NEAR <= font.height / high <= NEAR:
-            self.new.note("A text has the nearer of the two sizes that the program has")
+            self.new.note("text-changed: A text has the nearer of the two sizes that the program has")
         step = font.width + 2 * bool(style & OUTLINED)
         last = letters.length(text, font, 1) - (len(text) - 1) * font.width
         if long > 0 and len(text) > 1:
             step *= max(NARROWER, min(WIDER, (long - last) / (len(text) - 1) / step))
             if not 1 / NEAR < ((len(text) - 1) * step + last) / long < NEAR:
-                self.new.note("A text is longer or shorter than it was")
+                self.new.note("text-changed: A text is longer or shorter than it was")
         turned = round(math.degrees(shape.angle) / 90) % 4 == 1
         look = (TURN if turned else 0) | UNDERLINE * shape.underlined | OUTLINES * bool(style & OUTLINED)
         look |= 0 if _ink(shape.pen.colour) else DARK

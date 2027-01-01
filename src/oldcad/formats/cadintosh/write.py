@@ -226,12 +226,14 @@ class _Writer:
 
     def notes(self):
         if self.original.layer_lists and not (self.before and self.before.layer_lists == self.original.layer_lists):
-            self.new.note("The choices of layers were left out")
+            self.new.note("layer-lost: The choices of layers were left out")
         solid = False
         for item in self.new.objects:
             for shape in item.shapes:
                 if solid and not isinstance(shape, Area):
-                    self.new.note("CADintosh draws areas after everything else, so one can hide what was over it")
+                    self.new.note(
+                        "fill-info: CADintosh draws areas after everything else, so one can hide what was over it"
+                    )
                     return
                 solid = solid or isinstance(shape, Area) and shape.fill.cover == 1 and not shape.fill.lines
 
@@ -280,11 +282,11 @@ class _Writer:
             number = int(group.name) if group.name.isdecimal() and len(group.name) < 6 else 0
             if not 0 < number < raw.LOWEST_SYMBOL or number in used:
                 number = next(number for number in range(1, raw.LOWEST_SYMBOL) if number not in used)
-                self.new.note("CADintosh only has numbers for groups")
+                self.new.note("group-changed: CADintosh only has numbers for groups")
             used.add(number)
             for member in group.members:
                 if member not in there or member in found:
-                    self.new.note("Something isn't in a group any more")
+                    self.new.note("group-changed: Something isn't in a group any more")
                     continue
                 found[member] = number
         return found
@@ -321,7 +323,7 @@ class _Writer:
         self.boxes[item.id] = box
         name = item.name.encode("mac_roman", "replace")
         if len(name) > raw.LONGEST_NAME:
-            self.new.note(f"The name of a symbol was cut to {raw.LONGEST_NAME} letters")
+            self.new.note(f"name-lost: The name of a symbol was cut to {raw.LONGEST_NAME} letters")
         record = Record.new(raw.SYMBOL, box=box, symbol=number, scale=self.main)
         name = name[: raw.LONGEST_NAME]
         data = bytearray(record.data)
@@ -384,7 +386,7 @@ class _Writer:
             rgb = (255, 255, 255) if dark else (0, 0, 0)
         if sum(self.original.paper) <= 382 and tuple(rgb) == (255, 255, 255):
             # The paper is always white.
-            self.new.note("What was white is black now, as the paper is white")
+            self.new.note("colour-changed: What was white is black now, as the paper is white")
             rgb = 0, 0, 0
         return tuple(value * 257 for value in rgb)
 
@@ -473,7 +475,7 @@ class _Writer:
 
     def marker(self, shape, layer):
         if shape.kind != "point":
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
             return []
         looks = {"layer": layer, "pen": 1, "width": tables.PENS[0], "style": tables.SOLID, "scale": self.main}
         return [self.new_curve(MARKERS, [self.point(point) for point in shape.points], looks)]
@@ -481,7 +483,7 @@ class _Writer:
     def hatch(self, shape, layer):
         looks = self.looks(shape.pen, layer, dashed=False)
         if shape.pen.dots:
-            self.new.note("The lines of a hatch are solid now")
+            self.new.note("dash-changed: The lines of a hatch are solid now")
         return self.filled(shape, looks, tables.LINES, shape.spacing * self.size, shape.angle)
 
     def area(self, shape, layer):
@@ -518,7 +520,7 @@ class _Writer:
             return []
         if sum(len(points) for points in corners if points) <= MOST_POINTS:
             return [_filled(edges, corners, values)]
-        self.new.note("An area with too many corners was cut up")
+        self.new.note("fill-changed: An area with too many corners was cut up")
         flat = [
             points or curves.flatten(Ellipse(*edge, 0, 0, math.tau, Pen()), 0.01)[:-1]
             for edge, points in zip(edges, corners, strict=True)
@@ -533,14 +535,14 @@ class _Writer:
             return []
         number, known = tables.font_number(shape.font)
         if not known:
-            self.new.note("The letters are in another font, as the Macintosh doesn't have theirs")
+            self.new.note("text-changed: The letters are in another font, as the Macintosh doesn't have theirs")
         font = tables.font_name(number)
         height = shape.height * self.size / tables.capital(font)
         length = height * tables.width(shape.text, font)
         wanted = shape.length * self.size
         if wanted and length > wanted * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.new.note("A text is smaller, as the letters are wider")
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
             height *= wanted / length
             length = wanted
         level = math.cos(shape.angle), math.sin(shape.angle)

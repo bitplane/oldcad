@@ -30,12 +30,12 @@ WIDER = 1.2  # times longer than it should be that a text can get before its let
 CLOSE = 30  # how far from one of its own colours another can be before there's a note
 LEAVES = raw.TEXT, raw.LABEL  # that nothing else knows of, like anything that's furniture
 
-COLOUR_NOTE = "Lines got the nearest of the seven colours that the program has for them"
-ACROSS = "The plan has lines across the faces of solids, as they had to be cut into triangles"
-ROUNDED = "The height of a turned text was rounded to whole millimetres"
-SHRUNK = "The letters of a text got smaller, so that it isn't much longer"
-HIDDEN = "Solids and turned texts on hidden layers went to the second floor, which is hidden"
-REDRAWN = "What was changed is more than texts, lines or furniture, so all of the plan became lines"
+COLOUR_NOTE = "colour-changed: Lines got the nearest of the seven colours that the program has for them"
+ACROSS = "building-changed: The plan has lines across the faces of solids, as they had to be cut into triangles"
+ROUNDED = "text-changed: The height of a turned text was rounded to whole millimetres"
+SHRUNK = "text-changed: The letters of a text got smaller, so that it isn't much longer"
+HIDDEN = "layer-changed: Solids and turned texts on hidden layers went to the second floor, which is hidden"
+REDRAWN = "object-changed: What was changed is more than texts, lines or furniture, so all of the plan became lines"
 
 LIMITS = Limits(
     program=PROGRAM,

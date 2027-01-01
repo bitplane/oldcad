@@ -125,15 +125,15 @@ class _Writer:
         limits = replace(LIMITS, heights=self.axes == 3)
         new = simplify(self.original, limits, same=self.same)
         if new.unit:
-            new.note("The file doesn't say what unit its numbers are in")
+            new.note("unit-lost: The file doesn't say what unit its numbers are in")
         for item in self.original.objects:
             if item.visible and item.shapes and not item.picture and item.id not in self.same:
-                new.note("Something that couldn't be drawn was left out")
+                new.note("object-lost: Something that couldn't be drawn was left out")
         self.new = new
         for number, group in enumerate(self.original.groups, 1):
             for member in group.members:
                 if member in self.groups:
-                    new.note("An object in two groups is only in one of them")
+                    new.note("group-changed: An object in two groups is only in one of them")
                 self.groups[member] = number
         written = set()
         kept = [record for item in new.objects if item.id in self.same for record in item.source]
@@ -239,7 +239,7 @@ class _Writer:
 
     def area(self, shape):
         """There's nothing solid but wide lines, so it's a hatch whose lines are close together."""
-        self.new.note("DesignCAD doesn't fill areas, so they have a very close hatch")
+        self.new.note("fill-lost: DesignCAD doesn't fill areas, so they have a very close hatch")
         pen = Pen(colour=shape.fill.colour)
         loops = curves.boundaries(shape, self.across / FILLED / 10)
         yield from self.hatched(loops, self.across / FILLED, 0, pen)

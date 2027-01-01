@@ -207,7 +207,9 @@ class _Writer:
         if len(self.items) > MOST_ITEMS:
             raise FormatError(f"{PROGRAM} can have about {MOST_ITEMS} objects, and this needs {len(self.items)}")
         if solids > MOST_SAVED:
-            self.new.note(f"The free version can open it but not save it, as it has more than {MOST_SAVED} objects")
+            self.new.note(
+                f"file-info: The free version can open it but not save it, as it has more than {MOST_SAVED} objects"
+            )
         if self.source:
             head, ending, version = list(self.source.head), self.source.ending, self.source.version
             known = self.source.phases
@@ -244,7 +246,7 @@ class _Writer:
             power = 10.0 ** math.floor(math.log10(reach))
             floor = next(size * power for size in ROUND if size * power >= reach * (1 - CLOSE))
         if floor > MOST_FLOOR * foot:
-            self.new.note("It's so big that the program might not show it")
+            self.new.note("file-info: It's so big that the program might not show it")
         small = floor < LEAST_FLOOR * foot
         floor = max(floor, LEAST_FLOOR * foot)
         sizes = {
@@ -373,7 +375,7 @@ class _Writer:
     def line_colour(self, pen, layer):
         rgb = self.new.rgb(pen.colour, layer) or BLACK
         if max(rgb) > LIGHTEST:
-            self.new.note("A light line is darker, as all the program's lines are")
+            self.new.note("colour-changed: A light line is darker, as all the program's lines are")
         return _stored(_doubled(rgb))
 
     def line(self, points, closed, phase, colour):
@@ -383,7 +385,7 @@ class _Writer:
             points.pop()
             closed = True
         if len(points) < 2:
-            self.new.note("A dot was left out, as it has no size")
+            self.new.note("marker-lost: A dot was left out, as it has no size")
             return []
         edges = list(itertools.pairwise(range(len(points))))
         if closed and len(points) > 2:
@@ -413,11 +415,11 @@ class _Writer:
         if shape.fill:
             colour = self.new.rgb(shape.fill.colour, layer) or BLACK
         else:
-            self.new.note("A solid that could be seen through isn't any more")
+            self.new.note("solid-changed: A solid that could be seen through isn't any more")
             rgb = shape.pen and self.new.rgb(shape.pen.colour, layer) or BLACK
             colour = WHITE if rgb == BLACK else rgb
         if shape.pen and shape.fill and self.new.rgb(shape.pen.colour, layer) not in (BLACK, colour):
-            self.new.note("The lines of a solid have its own colour, or are black")
+            self.new.note("colour-changed: The lines of a solid have its own colour, or are black")
         edges = {}
         for face, sides in zip(shape.faces, shape.sides(), strict=True):
             for a, b, side in zip(face, [*face[1:], *face[:1]], sides, strict=True):
@@ -435,7 +437,7 @@ class _Writer:
 
     def text(self, shape, phase, layer):
         """The lines of its letters, which the program has no others for."""
-        self.new.note("A text became lines")
+        self.new.note("text-changed: A text became lines")
         font = shape.font if shape.font in lettering.KNOWN else letters.FONT
         height = _deep(shape.position)[2]
         colour = self.line_colour(shape.pen, layer)

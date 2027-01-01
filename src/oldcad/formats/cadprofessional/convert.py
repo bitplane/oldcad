@@ -112,12 +112,12 @@ class _Converter:
             record = self.document.records[place]
             end = place + 1 + record.count
             if end > last:
-                self.new.note("Some of the parts of something are missing")
+                self.new.note("object-lost: Some of the parts of something are missing")
                 end = last
             inner = self.document.records[place + 1 : end]
             if record.type in (raw.GROUP, raw.SCREEN):
                 if deep > DEEPEST:
-                    self.new.note(f"There are more than {DEEPEST} groups in each other")
+                    self.new.note(f"group-changed: There are more than {DEEPEST} groups in each other")
                     place += 1
                     continue
                 item = drawing.Object(place + 1, NAMES[record.type], view=SHEET, source=(record,))
@@ -132,7 +132,7 @@ class _Converter:
                 self.shape(record, inner, item)
                 made.append(item)
             else:
-                self.new.note(f"There's a record of the unknown type {record.type}")
+                self.new.note(f"file-lost: There's a record of the unknown type {record.type}")
             place = end
         return made
 
@@ -168,7 +168,7 @@ class _Converter:
     def fill(self, record):
         filling, number = record.look >> 1 & 7, record.look >> 4 & 63
         if filling == patterns.PATTERN and number and number not in patterns.DOTS:
-            self.new.note(f"The pattern {number} isn't one that the program has")
+            self.new.note(f"fill-changed: The pattern {number} isn't one that the program has")
         return patterns.fill(filling, number, bool(record.look & SEE_THROUGH))
 
     def ends(self, record, pen):
@@ -239,7 +239,7 @@ class _Converter:
         part = around if whole else parts.wedge(Ellipse(centre, radii, 0, *angles, line))
         if record.line & RAYS and not whole:
             if arrows:
-                self.new.note("The arrows on part of a circle with lines to its middle were left out")
+                self.new.note("line-lost: The arrows on part of a circle with lines to its middle were left out")
             item.word = "sector"
             item.shapes = parts.closed(part, fill, pen)
             return

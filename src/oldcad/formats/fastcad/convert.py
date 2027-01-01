@@ -121,7 +121,7 @@ class Converter:
             problem=document.problem,
         )
         if not unit:
-            self.new.note(f"Its unit is {settings.inches:g} inches, which has no name here")
+            self.new.note(f"unit-changed: Its unit is {settings.inches:g} inches, which has no name here")
         for name, entity in self.definitions.items():
             self.definition(name, entity)
         for entity in document.entities:
@@ -187,13 +187,13 @@ class Converter:
             return
         if kind == raw.ASSEMBLY:
             item.name = raw.string(entity.body[2:34])
-            self.new.note("A layout for printing isn't shown")
+            self.new.note("object-lost: A layout for printing isn't shown")
             return
         if kind == raw.ACTION:
             self.action(item, entity)
             return
         if kind not in KINDS:
-            self.new.note("There's a kind of object that oldcad doesn't know")
+            self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
             return
         colour = self.colour(entity)
         if kind == raw.COPY:
@@ -216,7 +216,7 @@ class Converter:
             item.shapes, item.drawn = self.dress(entity, self.outline(entity), colour)
             item.worked_out = item.drawn is not None
             if kind in (raw.LINE_3D, raw.PATH_3D):
-                self.new.note(f"{self.program} keeps its 3D lines, but never shows them")
+                self.new.note(f"solid-lost: {self.program} keeps its 3D lines, but never shows them")
 
     def dimension(self, entity, pen):
         return labels.dimension(entity, self.fonts, pen)
@@ -260,7 +260,7 @@ class Converter:
         if kind in (raw.PATH, raw.PATH_3D):
             path = raw.path(body, 2 if kind == raw.PATH else 3)
             if path.type > raw.BEZIER:
-                self.new.note("There's a kind of curve that oldcad doesn't know")
+                self.new.note("curve-lost: There's a kind of curve that oldcad doesn't know")
             return strokes.curve(path, pen)
         if kind in (raw.CIRCLE, raw.ARC):
             x, y, radius = raw.numbers("3f", body)
@@ -282,7 +282,7 @@ class Converter:
             return [], None
         fill = self.fills.get(entity.fill)
         if entity.fill and not fill:
-            self.new.note("A fill isn't in the file")
+            self.new.note("fill-lost: A fill isn't in the file")
         width = abs(entity.width)
         whole = entity.kind == raw.SHAPE or len(outline) == 1 and strokes.is_closed(outline[0])
         deep = entity.kind in (raw.LINE_3D, raw.PATH_3D)
@@ -291,18 +291,18 @@ class Converter:
         style = self.styles.get(entity.style)
         dashes = strokes.in_turn(style) if style else ()
         if entity.style and not style:
-            self.new.note("A line style isn't in the file")
+            self.new.note("dash-changed: A line style isn't in the file")
         on_paper = bool(dashes and style.flags & raw.ON_PAPER)
         dashes = tuple(dash * INCH for dash in dashes) if on_paper else dashes
         pen = Pen(self.weight(entity), colour=colour, dashes=dashes, on_paper=on_paper)
         if width and on_paper:
             # A pen has its width and its dashes on the same scale.
             pen = replace(pen, dashes=(), on_paper=False)
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         if width:
             pen = replace(pen, width=width, filled=filled)
             if not filled and not hollow:
-                self.new.note("A wide line has a pattern that isn't shown")
+                self.new.note("width-lost: A wide line has a pattern that isn't shown")
         if width or not whole or hollow or deep:
             shapes, heads = [replace(shape, pen=pen) for shape in outline], self.heads(entity, outline, pen)
             drawn = self.stroke(outline, pen, style)
@@ -362,7 +362,7 @@ class Converter:
                 hatches.append(Hatch(edges, abs(spacing), math.radians(turn), inner))
                 found = strokes.hatch(corners, angle, abs(spacing), (x, y))
                 if found is None:
-                    self.new.note("A hatch has too many lines to draw")
+                    self.new.note("fill-lost: A hatch has too many lines to draw")
                 elif found:
                     lines.append(Lines(found, inner))
             return [*hatches, *shapes], [*lines, *border]
@@ -370,9 +370,9 @@ class Converter:
             pattern = self.pattern(fill, corners, pen.colour)
             return [*pattern, *shapes], [*pattern, *border] if dashes else None
         if fill.type == raw.PICTURE:
-            self.new.note("A picture that fills an area is in another file, and isn't shown")
+            self.new.note("picture-lost: A picture that fills an area is in another file, and isn't shown")
         else:
-            self.new.note("There's a kind of fill that oldcad doesn't know")
+            self.new.note("fill-lost: There's a kind of fill that oldcad doesn't know")
         return shapes, border if border != shapes else None
 
     def hatch_pen(self, number, pen):
@@ -387,7 +387,7 @@ class Converter:
         name = raw.string(fill.data[20:])
         symbol, box = self.definitions.get(name), raw.corners([point for points in corners for point in points])
         if not symbol or not all(steps) or not box:
-            self.new.note("A symbol that fills an area isn't in the file")
+            self.new.note("symbol-lost: A symbol that fills an area isn't in the file")
             return []
         steps = [abs(step) for step in steps]
         parts = self.expanded(symbol, Place.at((0, 0), (across, up), angle), colour)
@@ -395,13 +395,13 @@ class Converter:
                  for points in curves.strokes(part, (strokes.size_of([part]) or 1) / 100)]  # fmt: skip
         reach = raw.corners([point for points, _ in lines for point in points])
         if len(parts) > len([part for part in parts if isinstance(part, curves.STROKES)]):
-            self.new.note("Only the lines of a symbol that fills an area are shown")
+            self.new.note("fill-lost: Only the lines of a symbol that fills an area are shown")
         if not reach:
             return []
         counts = [(box[axis + 2] - reach[axis] - box[axis]) / steps[axis] + 0.5 for axis in (0, 1)]
         counts = [max(0, math.ceil(count)) for count in counts]
         if math.prod(counts) * len(lines) > MOST_COPIES:
-            self.new.note("A fill has too many copies of a symbol to draw")
+            self.new.note("fill-lost: A fill has too many copies of a symbol to draw")
             return []
         edges = [pair for points in corners for pair in zip(points, [*points[1:], points[0]], strict=True)]
         found = {}
@@ -418,7 +418,7 @@ class Converter:
         item.shapes = [Reference(name, place, self.symbols.get(name), colour)]
         symbol = self.definitions.get(name)
         if not symbol:
-            self.new.note(f"The symbol {name} isn't in the file")
+            self.new.note(f"symbol-lost: The symbol {name} isn't in the file")
         after = self.lasts.get(name, BY_SYMBOL)
         self.last = colour if after.by else after
         if symbol and not _is_moved(place) and self.stays(name) and not (colour.by or place.x[2] or place.y[2]):

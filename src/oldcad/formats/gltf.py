@@ -129,7 +129,9 @@ class _Writer:
         scales = Counter(scale for scale in map(self.scale_of, self.seen) if scale)
         self.scale = scales.most_common(1)[0][0] if scales and self.standing else 1
         if len(scales) > 1 and self.standing:
-            self.new.note(f"Things that aren't at 1:{self.scale:g} are as big as they look beside the ones that are")
+            self.new.note(
+                f"scale-info: Things that aren't at 1:{self.scale:g} are as big as they look beside the ones that are"
+            )
         if not self.standing:
             self.without_windows()
         self.box = self.around()
@@ -209,7 +211,7 @@ class _Writer:
             for _, group in itertools.groupby(self.seen, key=_copy_of):
                 self.add(root, list(group))
         except _Full:
-            self.new.note("There's too much in the drawing to keep all of it")
+            self.new.note("object-lost: There's too much in the drawing to keep all of it")
         self.lift = min(LIFT, MOST_LIFT / (self.levels.most or 1)) * self.size
         if self.standing and (paper := self.paper()):
             root.inside = {"paper": _Node("Paper", paper), **root.inside}
@@ -298,7 +300,7 @@ class _Writer:
         for one in _Shape(self, found, place, self.millimetre / big, fine).pieces(found.shape):
             one.corners = [(*point, 0)[:3] for point in one.corners]
             if any(not abs(value) < FURTHEST for point in one.corners for value in point):
-                self.new.note("Something that's too far away was left out")
+                self.new.note("object-lost: Something that's too far away was left out")
                 continue
             if window:
                 one = _clipped(one, window)
@@ -327,15 +329,15 @@ class _Writer:
     def say(self):
         """Notes on what a model hasn't got."""
         if self.old.unit not in UNITS:
-            self.new.note("Nobody knows what unit it's in, so it's taken to be millimetres")
+            self.new.note("unit-info: Nobody knows what unit it's in, so it's taken to be millimetres")
         off = [number for number, layer in self.old.layers.items() if not layer.visible]
         items = list(self.old.everything())
         if any(item.layer in off for item in items if item.layer is not None) or any(
             not item.visible for item in items
         ):
-            self.new.note("What was hidden was left out")
+            self.new.note("object-lost: What was hidden was left out")
         if not self.standing and tuple(self.old.paper) != (255, 255, 255):
-            self.new.note("The colour of the background was left out, as the viewer has its own")
+            self.new.note("colour-lost: The colour of the background was left out, as the viewer has its own")
 
     # The file
 
@@ -500,12 +502,12 @@ class _Shape:
             elif isinstance(one, kinds.Area):
                 yield from self.area(one)
             elif isinstance(one, kinds.Reference):
-                self.note("A symbol that isn't in the file was left out")
+                self.note("symbol-lost: A symbol that isn't in the file was left out")
             elif isinstance(one, kinds.Text):
                 yield from self.text(one)
             elif isinstance(one, curves.STROKES):
                 if isinstance(one, curves.CURVES):
-                    self.note("A curve became short lines")
+                    self.note("curve-changed: A curve became short lines")
                 yield from self.lines(curves.strokes(one, self.fine), one.pen)
 
     def simpler(self, shape):
@@ -514,7 +516,7 @@ class _Shape:
         if isinstance(shape, kinds.Text) and shape.along:
             return parts.text_along(shape, self.fine)
         if isinstance(shape, kinds.Dimension):
-            self.note("A dimension became a line between what it measures")
+            self.note("dimension-changed: A dimension became a line between what it measures")
             found = parts.dimension(shape, 2.5 * self.real)
             heights = [point[2] for point in shape.points if len(point) == 3]
             if any(heights):
@@ -556,7 +558,7 @@ class _Shape:
     def faces(self, shape, points):
         fill, pen, cover = shape.fill, shape.pen, 1
         if not fill:
-            self.note("A solid without a fill has a pale one")
+            self.note("fill-changed: A solid without a fill has a pale one")
             rgb = self.pale(pen)
         else:
             rgb, cover = self.rgb(fill.colour), self.cover(fill)
@@ -587,7 +589,7 @@ class _Shape:
             plane = triangles.Plane(edges[0], facing)
             flat = [[plane.down(point) for point in edge] for edge in edges]
             if fill.pattern:
-                self.note("The pattern of an area isn't in the file, so it's plain")
+                self.note("fill-lost: The pattern of an area isn't in the file, so it's plain")
             lines = []
             for angle, spacing in fill.lines:
                 lines += geometry.hatch_lines(flat, spacing * self.real, angle, geometry.MOST_CORNERS)
@@ -608,7 +610,7 @@ class _Shape:
             return back and _Paint(back, 1, lit)
         cover = self.cover(fill)
         if fill.dots:
-            self.note("A pattern of dots became an even mix of its colours")
+            self.note("fill-changed: A pattern of dots became an even mix of its colours")
             cover = round(sum(row.bit_count() for row in fill.dots) / (8 * len(fill.dots)), 3)
         rgb = self.rgb(fill.colour)
         if self.hides(rgb, pen):
@@ -624,7 +626,7 @@ class _Shape:
         else:
             found = triangles.area(flat)
             if found is None:
-                self.note("An area with too many corners lost its fill")
+                self.note("fill-lost: An area with too many corners lost its fill")
                 return
             found = [[plane.up(point) for point in triangle] for triangle in found]
         corners = self.put([point for triangle in found for point in triangle])
@@ -658,14 +660,14 @@ class _Shape:
             rgb = _mixed(rgb, self.writer.old.paper, pen.weight)
         paint = _Paint(rgb)
         if pen.weight > 1 and not across:
-            self.note("Lines are as thin as the viewer makes them, as glTF has no heavier ones")
+            self.note("width-changed: Lines are as thin as the viewer makes them, as glTF has no heavier ones")
         if across > DOT * real:
             heights = {point[2] if len(point) == 3 else 0 for line in lines for point in line}
             if len(heights) == 1:
                 yield from self.wide(lines, across, heights.pop(), pen, paint)
                 return
             if heights:
-                self.note("A wide line that isn't level became a thin one")
+                self.note("width-changed: A wide line that isn't level became a thin one")
         thin, dots = [], []
         for line in lines:
             line = self.put(line)
@@ -703,14 +705,14 @@ class _Shape:
         if shape.on_paper:
             sizes = {name: getattr(shape, name) * self.real for name in ("height", "width", "length")}
             shape = replace(shape, on_paper=False, **sizes)
-        self.note("A text became lines")
+        self.note("text-changed: A text became lines")
         if shape.font not in lettering.KNOWN:
             font = lettering.KNOWN[STAND_IN]
             lost = {letter for letter in shape.text if not letter.isspace() and letter not in font.letters}
             if lost:
-                self.note(f"Some letters were left out: {''.join(sorted(lost)[:20])}")
+                self.note(f"text-lost: Some letters were left out: {''.join(sorted(lost)[:20])}")
             elif shape.text.strip():
-                self.note("Texts have plain letters, as their font isn't in the file")
+                self.note("text-changed: Texts have plain letters, as their font isn't in the file")
             width = shape.width or shape.height * font.width / font.height
             shape = replace(shape, font=STAND_IN, width=width)
         if shape.height:

@@ -27,7 +27,9 @@ PRINTED = tuple(style for number, style in tables.STYLES.items() if number < tab
 # What it writes for letters that it doesn't have.
 SPELLED = str.maketrans({"²": "^u2", "³": "^u3", "¹": "^u1", "Ø": "φ", "ø": "φ", "⌀": "φ"})
 SEGMENT = 0x4B78  # of its memory, where it had the letters of the texts. Any would do
-REAL_SIZES = "What's in a view is the size that it is on the sheet"  # which isn't so, as a scale is only for looking
+REAL_SIZES = (
+    "scale-info: What's in a view is the size that it is on the sheet"  # which isn't so, as a scale is only for looking
+)
 POINT = "point"
 HELPER = "helper point"
 SAME = 1e-6
@@ -142,8 +144,8 @@ class _Writer:
     def simple(self, original, limits, same=()):
         new = simplify(original, limits, same=same)
         for note in new.notes:
-            if note.text != REAL_SIZES:
-                self.notes.note(note.text, note.error, note.count)
+            if note.code != "scale-info":
+                self.notes.note(note)
         for number in new.layers.keys() & original.layers.keys():
             # Several layers can have the same name here.
             new.layers[number] = replace(new.layers[number], name=original.layers[number].name)
@@ -186,7 +188,7 @@ class _Writer:
                 shapes = [replace(shape, layer=places.get(shape.layer)) for shape in item.shapes]
                 found.append((replace(item, layer=places[item.layer], shapes=shapes), scale / kept, (0, 0)))
             group += needed
-        self.note("Each scale has groups of layers of its own now")
+        self.note("scale-changed: Each scale has groups of layers of its own now")
         self.choose_sheet(*self.original.millimetres)
         return found
 
@@ -206,7 +208,7 @@ class _Writer:
         else:
             near = 1 / round(1 / near)
         if not math.isclose(near, scale, rel_tol=SAME):
-            self.note(f"The scale became {_ratio(near)}, as Jw_cad doesn't have {_ratio(scale)}")
+            self.note(f"scale-changed: The scale became {_ratio(near)}, as Jw_cad doesn't have {_ratio(scale)}")
             return near
         return near
 
@@ -218,7 +220,7 @@ class _Writer:
             by_size[-1],
         )
         if abs(size[0] - wide) > 1 or abs(size[1] - high) > 1:
-            self.note(f"The sheet is {name} now, as Jw_cad doesn't have its size")
+            self.note(f"place-changed: The sheet is {name} now, as Jw_cad doesn't have its size")
         self.sheet = number
 
     def fit(self, original, new):
@@ -244,7 +246,7 @@ class _Writer:
         if inside:
             return 1 / scale, (0, 0)
         middle = left + wide / 2, bottom + high / 2
-        self.note("It was moved to the middle of the sheet")
+        self.note("place-changed: It was moved to the middle of the sheet")
         return 1 / scale, tuple(length / 2 - place / scale for length, place in zip(size, middle, strict=True))
 
     # What's in the file
@@ -281,7 +283,7 @@ class _Writer:
             colour = self.layers[layer].colour
         if colour.number:
             return colour.number
-        self.note("Something in the colour of the paper was left out")
+        self.note("colour-lost: Something in the colour of the paper was left out")
         return None
 
     def style(self, pen):
@@ -296,7 +298,7 @@ class _Writer:
         if pen is None:
             return
         if shape.pen.width:
-            self.note("A line lost its width")
+            self.note("width-changed: A line lost its width")
         if isinstance(shape, Line):
             points = [self.place(point, size, move) for point in shape.points]
             points += points[:1] if shape.closed else []
@@ -313,7 +315,7 @@ class _Writer:
         if end - start < math.tau - SAME:
             angles = tuple(round(math.degrees(angle % math.tau) * ANGLE) for angle in (start, end))
             if angles[0] == angles[1]:
-                self.note("A tiny arc was left out")
+                self.note("curve-lost: A tiny arc was left out")
                 return
         flatness = max(1, round(radii[1] / radii[0] * tables.ROUND))
         turned = round(math.degrees(turn % math.tau) * ANGLE) if flatness != tables.ROUND else 0
@@ -337,7 +339,7 @@ class _Writer:
 
     def marker(self, item, shape, layer, size, move):
         if shape.kind != POINT:
-            self.note("A mark for the screen was left out")
+            self.note("marker-lost: A mark for the screen was left out")
             return
         for point in shape.points:
             place = self.place(point, size, move)
@@ -399,9 +401,9 @@ class _Writer:
             if slot is None:
                 slot = min(range(1, 11), key=lambda slot: (_unlike(table[slot], look), pens[slot] != pen))
                 if table[slot] != look:
-                    self.note("A text has the nearest of the 10 sizes of letters")
+                    self.note("text-changed: A text has the nearest of the 10 sizes of letters")
                 if pens[slot] != pen:
-                    self.note("A text has the colour of the others of its size")
+                    self.note("text-changed: A text has the colour of the others of its size")
             taken.add(slot)
             slots[look, pen] = slot
         for place, shape, layer, size, move, look, pen in texts:
@@ -431,7 +433,7 @@ class _Writer:
         for name, numbers in self.original.layer_lists.items():
             first = min(numbers, default=0)
             if first % LAYERS or sorted(numbers) != list(range(first, first + LAYERS)) or first >= GROUPS * LAYERS:
-                self.note("A list of layers was left out, as it isn't one of the groups of 16")
+                self.note("layer-lost: A list of layers was left out, as it isn't one of the groups of 16")
                 continue
             self.names[first // LAYERS] = name
 
@@ -468,7 +470,7 @@ class _Writer:
         found, texts, size = [], [], 0
         for text in self.texts:
             if size + len(text.letters) + 1 >= raw.MOST:
-                self.note(f"There are too many letters, as Jw_cad has room for {raw.MOST}")
+                self.note(f"text-changed: There are too many letters, as Jw_cad has room for {raw.MOST}")
                 continue
             texts.append(replace(text, place=(size, 0 if self.figure else SEGMENT)))
             found.append(text.letters + b"\0")
@@ -571,7 +573,7 @@ class _Writer:
         """A name in as many bytes as there's room for, without half a letter at its end."""
         letters = name.encode(LETTERS, "replace")
         if len(letters) > room:
-            self.note(f"A name was cut to {room} letters, or half as many Japanese ones")
+            self.note(f"name-lost: A name was cut to {room} letters, or half as many Japanese ones")
             letters = letters[:room].decode(LETTERS, "ignore").encode(LETTERS)
         return letters.ljust(room, b"\0")
 

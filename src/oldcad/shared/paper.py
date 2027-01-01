@@ -57,7 +57,7 @@ class Paper:
         )
         if not fits:
             share = shares[self.number]
-            self.notes.append(f"The sheet is smaller, as {self.program} doesn't have paper that big")
+            self.notes.append(f"place-changed: The sheet is smaller, as {self.program} doesn't have paper that big")
             self.scale /= share
             self.offset = tuple(value * share for value in self.offset)
             wanted = [length * share for length in wanted]
@@ -77,7 +77,9 @@ class Paper:
         if self.scale:
             self.number = self.least(needed, self.scale)
             if not self.number:
-                self.notes.append(f"It's too big for {self.program}'s paper at 1:{self.scale:g}, so it's smaller")
+                self.notes.append(
+                    f"scale-changed: It's too big for {self.program}'s paper at 1:{self.scale:g}, so it's smaller"
+                )
                 self.scale = 0
         if not self.scale:
             self.number = self.usual[0] if needed[1] >= needed[0] else self.usual[1]
@@ -89,13 +91,13 @@ class Paper:
             elif 0 < share < TINY:
                 self.scale = max(1e-6, 10.0 ** math.ceil(math.log10(share)))
         if self.scale != 1:
-            self.notes.append(f"It's at 1:{self.scale:g} on the sheet")
+            self.notes.append(f"scale-changed: It's at 1:{self.scale:g} on the sheet")
         middle = (left + right) / 2, (bottom + top) / 2
         size = self.size(self.number)
         edge = EDGE * self.scale
         far = [length * self.scale - edge for length in size]
         if seen and (left < edge or bottom < edge or right > far[0] or top > far[1]):
-            self.notes.append("It was moved to the middle of the sheet")
+            self.notes.append("place-changed: It was moved to the middle of the sheet")
             self.offset = tuple(length / 2 - place / self.scale for length, place in zip(size, middle, strict=True))
 
     def least(self, needed, scale):

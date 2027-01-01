@@ -6,7 +6,7 @@ import sys
 
 import oldcad
 
-PICTURES = {"oldcad.pillow", "oldcad.shared.raster"}
+PICTURES = {"oldcad.pillow", "oldcad.shared.pictures", "oldcad.shared.raster"}
 NO_PILLOW = "import sys; sys.modules['PIL'] = None; "
 
 

@@ -93,9 +93,9 @@ class _Converter:
         new.symbols = list(self.symbols.values())
         new.problem = self.document.problem
         if any(item.word == "unknown" for item in objects):
-            new.note("Something of a kind that oldcad doesn't know isn't shown")
+            new.note("object-lost: Something of a kind that oldcad doesn't know isn't shown")
         if self.left < 0:
-            new.note("Some framing has too many lines to show")
+            new.note("building-lost: Some framing has too many lines to show")
         return new
 
     def openings(self, objects):

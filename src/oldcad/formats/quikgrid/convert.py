@@ -18,7 +18,7 @@ def convert(document):
     """The drawing in a file: a surface with its contours, or a lot of points."""
     new = drawing.Drawing(PROGRAM, [], problem=document.problem, source=document)
     if document.degrees:
-        new.note("Its places are longitudes and latitudes, in degrees")
+        new.note("unit-info: Its places are longitudes and latitudes, in degrees")
     if document.kind == POINTS:
         for number, (place, comment) in enumerate(document.points, 1):
             new.objects.append(drawing.Object(number, POINT, shapes=[Marker("point", [place])], name=comment))
@@ -30,7 +30,7 @@ def convert(document):
     used = {(column + a, row + b) for column, row in found for a in (0, 1) for b in (0, 1)}
     loose = [point for node, point in nodes(document).items() if node not in used]
     if loose:
-        new.note("Some heights aren't drawn, as four next to each other have to be there", count=len(loose))
+        new.note("solid-lost: Some heights aren't drawn, as four next to each other have to be there", count=len(loose))
         item = drawing.Object(len(new.objects) + 1, POINT, view=ABOVE, shapes=[Marker("point", loose)])
         new.objects.append(item)
     if not found:

@@ -14,6 +14,7 @@ __all__ = [
     "Format",
     "FormatError",
     "UnknownFormat",
+    "dumps",
     "identify",
     "read",
     "write",
@@ -71,23 +72,63 @@ def writer(path, format=None):
     return next(iter(found.values()), None)
 
 
-def write(drawing, path, format=None, version=None):
-    """Save a drawing, and give a list of notes on what the format couldn't hold.
+def write(drawing, target, format=None, version=None, *, strict=False, size=None):
+    """Save a drawing to a path or a binary file, and give a list of notes on what the format couldn't hold.
+
+    Anything lost raises CannotWrite if it's `strict`, and nothing is saved then.
 
     The format is the one that the file's name says, or the one that's named, such as "draftchoice".
     Some formats have several versions, and `version` picks one, such as "2007" for a DXF. The
     end of the file's name does too, if there's a version called that.
 
     A few programs keep a drawing in several files that only have different endings. All of them are saved.
+
+    The name can also be of a picture, such as "plan.png", if there's Pillow. `size` is what to fit that in, in pixels.
     """
-    format, extension = writer(path, format), extension_of(path)
-    if not format:
-        raise UnknownFormat(f"There's nothing here that writes {extension or 'files without an extension'}")
-    if version is None and extension[1:] in format.versions:
-        version = extension[1:]
-    parts, notes = format.write_files(drawing, version)
-    _save(parts, Path(path))
+    path = _path_of(target)
+    parts, notes = _written(drawing, path, format, version, strict, size)
+    if not hasattr(target, "write"):
+        _save(parts, path)
+    else:
+        target.write(_only(parts))
     return notes
+
+
+def dumps(drawing, format, version=None, *, strict=False, size=None):
+    """The bytes of a file with a drawing in it. The format is the name of one, or of a kind of picture, such as "png"."""
+    return _only(_written(drawing, None, format, version, strict, size)[0])
+
+
+def _written(drawing, path, format, version, strict, size):
+    """What goes in each file, by what its name ends in, and notes."""
+    extension = extension_of(path) if path else ""
+    if isinstance(format, str) and format.lower() not in FORMATS:
+        extension = f".{format.lower()}"
+        found = None
+    else:
+        found = writer(path or "", format)
+    if found:
+        if version is None and extension[1:] in found.versions:
+            version = extension[1:]
+        parts, notes = found.write_files(drawing, version)
+    else:
+        from oldcad.shared import pictures
+
+        if extension not in pictures.extensions():
+            there = f"{extension} files" if extension else "a file without the name of its format"
+            raise UnknownFormat(f"There's nothing here that writes {there}")
+        data, notes = pictures.write(drawing, extension, size)
+        parts = {extension: data}
+    lost = [note for note in notes if note.level == "lost"]
+    if strict and lost:
+        raise CannotWrite(f"Something would be lost: {'. '.join(map(str, lost))}")
+    return parts, notes
+
+
+def _only(parts):
+    if len(parts) > 1:
+        raise CannotWrite(f"That's {len(parts)} files, and not one: {', '.join(parts)}")
+    return next(iter(parts.values()))
 
 
 def extension_of(path):
@@ -102,10 +143,15 @@ def _load(source):
     """What's in a file, and where it is if that's known."""
     if isinstance(source, (bytes, bytearray, memoryview)):
         return bytes(source), None
-    if not hasattr(source, "read"):
-        return Path(source).read_bytes(), Path(source)
-    name = getattr(source, "name", None)  # which is a number for some
-    return source.read(), Path(name) if isinstance(name, str) else None
+    return source.read() if hasattr(source, "read") else Path(source).read_bytes(), _path_of(source)
+
+
+def _path_of(file):
+    """Where a path or an open file is, or None if that isn't known."""
+    if hasattr(file, "read") or hasattr(file, "write"):
+        file = getattr(file, "name", None)
+        return Path(file) if isinstance(file, str) else None  # as it's a number for some
+    return Path(file)
 
 
 def _named(format, known):

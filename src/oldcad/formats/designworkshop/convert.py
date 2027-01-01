@@ -159,7 +159,7 @@ class _Converter:
     def run(self):
         new, document = self.new, self.document
         if not new.unit:
-            new.note("The unit isn't known")
+            new.note("unit-info: The unit isn't known")
         black = Colour(rgb=BLACK)
         for phase in document.phases:
             new.layers[phase.number] = drawing.Layer(phase.number, black, phase.name, phase.visible, phase.visible)
@@ -172,7 +172,7 @@ class _Converter:
                 # As much of a damaged file as there is.
                 if not document.problem:
                     raise FormatError("A group has more in it than there is before it")
-                new.note("A group has lost some of what was in it")
+                new.note("group-changed: A group has lost some of what was in it")
             inside = found[len(found) - item.count :] if item.count <= len(found) else found[:]
             deep = max((deep for _, deep in inside), default=0) + 1
             if deep > DEEPEST:

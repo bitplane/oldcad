@@ -189,12 +189,14 @@ class _Paper:
             least = max(need / inch / length for need, length in zip(needed, room, strict=True))
             self.use(self.nearest(1 if 0.02 < least <= 1 or not least else least))
         elif not math.isclose(self.scale.ratio, self.wanted, rel_tol=1e-6):
-            new.note(f"MacDraft doesn't have the scale 1:{self.wanted:g}, so it's at 1:{self.scale.ratio:g}")
+            new.note(
+                f"scale-changed: MacDraft doesn't have the scale 1:{self.wanted:g}, so it's at 1:{self.scale.ratio:g}"
+            )
         size = [length / 25.4 for length in original.millimetres] if original.millimetres else [0, 0]
         most = tables.MOST_PAPER / tables.PAGE_UNITS
         if max(needed) > (most - 2 * MARGIN) * self.inch:
             self.use(self.nearest(max(needed) / (most - 2 * MARGIN) * UNITS[self.unit] / UNITS["in"]))
-            new.note("It was too big for the paper at its own scale, so it has another")
+            new.note("scale-changed: It was too big for the paper at its own scale, so it has another")
             if max(needed) > most * self.inch:
                 raise FormatError("The drawing is too big for MacDraft")
         size = [min(length, most) for length in size]
@@ -215,7 +217,7 @@ class _Paper:
             sheet = [length / tables.PAGE_UNITS * self.inch / 2 for length in self.size]
             self.offset = tuple(half - place for half, place in zip(sheet, middle, strict=True))
             if original.millimetres:
-                new.note("Everything was moved to be on the paper")
+                new.note("place-changed: Everything was moved to be on the paper")
         height = self.size[1] / tables.PAGE_UNITS * self.inch
         if inside:
             # The window opens at the top of the sheet, which can be higher than before.
@@ -337,7 +339,7 @@ class _Builder:
         points = (pen.width or pen.weight * DOT) / tables.POINT
         weight = min(range(len(tables.WEIGHTS)), key=lambda number: abs(tables.WEIGHTS[number] - points))
         if abs(tables.WEIGHTS[weight] - points) > 0.5:
-            self.new.note("A line has the nearest width there is")
+            self.new.note("width-changed: A line has the nearest width there is")
         ink = tables.pattern_of(pen.name)
         if not ink:
             ink = tables.PLAIN_WHITE if pen.colour.rgb == tables.WHITE.rgb else tables.PLAIN_BLACK
@@ -416,7 +418,7 @@ class _Builder:
         rough = [math.radians(90 - angle) for angle in (first, last)]
         apart = max(abs(a - b) for a, b in zip(rough, (start, end), strict=True)) * arc.radius
         if first == last or apart > OFF * self.paper.point:
-            self.new.note("An arc became short lines, as the program only has whole degrees")
+            self.new.note("curve-changed: An arc became short lines, as the program only has whole degrees")
             points = curves.flatten(arc, self.paper.point / 20)
             return self.line([arc.centre[:2], *points] if fill else points, None if fill else arc.pen, fill, bool(fill))
         down, across = self.at(arc.centre)

@@ -202,7 +202,7 @@ class _Converter:
         shapes, drawn = self.shapes(entity, pen)
         kind = KINDS.get(entity.kind, "")
         if not kind:
-            self.new.note("There's a kind of object that oldcad doesn't know")
+            self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
         return drawing.Object(
             next(self.numbers), kind, layer, shapes=shapes, drawn=drawn, worked_out=drawn is not None, source=entity
         )
@@ -228,7 +228,7 @@ class _Converter:
         if kind == raw.HATCH:
             return self.hatch(entity, pen)
         if kind == raw.ATTRIBUTE:
-            self.new.note("An attribute isn't shown")
+            self.new.note("object-lost: An attribute isn't shown")
         return self.outline(entity, points, pen), None
 
     def outline(self, entity, points, pen):
@@ -361,7 +361,7 @@ class _Converter:
         drawn = [Line(edge, pen, True) if isinstance(edge, list) else replace(edge, pen=pen) for edge in edges]
         pattern = self.patterns.get(name.lower())
         if not pattern:
-            self.new.note(f"The pattern {name} of a hatch isn't in the file")
+            self.new.note(f"fill-lost: The pattern {name} of a hatch isn't in the file")
             return [Area(edges, Fill(pen.colour, cover=0.25), pen)], None
         shapes, lines, exact = [], [], True
         area = Area(edges, Fill())
@@ -402,7 +402,7 @@ class _Converter:
         heights = [y for points in turned for _, y in points]
         rows = sorted((min(heights) / across, max(heights) / across))
         if rows[1] - rows[0] > min(most, MOST_WORK / len(heights)):
-            self.new.note("A hatch has too many lines to draw")
+            self.new.note("fill-lost: A hatch has too many lines to draw")
             return []
         lengths = [length * scale for length in strokes.dashes]
         repeat = sum(map(abs, lengths))
@@ -413,7 +413,7 @@ class _Converter:
                 if not any(length < 0 for length in lengths) or not repeat:
                     pieces = [(start, end)]
                 elif (end - start) / repeat * len(lengths) > most - len(found):
-                    self.new.note("A hatch has too many lines to draw")
+                    self.new.note("fill-lost: A hatch has too many lines to draw")
                     return []
                 else:
                     pieces = _dashes(start, end, row * along, lengths, repeat, dot)

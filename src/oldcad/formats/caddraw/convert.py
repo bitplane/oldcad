@@ -148,7 +148,7 @@ class _Converter:
         look = _Look(record, record.layer + 1 in self.dyed)
         make = _MAKERS.get(record.kind)
         if not make:
-            self.new.note("There's something that oldcad doesn't know")
+            self.new.note("object-lost: There's something that oldcad doesn't know")
             return item
         made = make(record, look)
         shapes, drawn = made if isinstance(made, tuple) else (made, None)

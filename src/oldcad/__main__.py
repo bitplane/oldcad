@@ -7,6 +7,7 @@ drawn), and 4 if a file couldn't be opened or saved.
 
 import argparse
 import sys
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import oldcad
@@ -26,6 +27,8 @@ def main(arguments=None):
     parser.add_argument("--file-version", metavar="NAME", help="which version of it to save, such as 2007 for a DXF")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")
     parser.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"), help="in pixels, to fit it in")
+    parser.add_argument("--strict", action="store_true", help="don't save it if anything would be lost")
+    parser.add_argument("--version", action="version", version=f"oldcad {_version()}")
     options = parser.parse_args(arguments)
     if not options.out and not options.info:
         parser.error("it needs somewhere to save it, or --info")
@@ -44,28 +47,38 @@ def main(arguments=None):
         if options.drawing.stat().st_size > MOST_BYTES:
             raise FormatError("The file is too big to be a drawing")
         drawing = oldcad.read(options.drawing, tolerant=True)
-        if options.info:
-            print(about(drawing))
-        if writer:
-            for note in oldcad.write(drawing, options.out, options.format, options.file_version):
-                print(note, file=sys.stderr)
-        elif options.out:
-            missing = save(drawing, options.out, options.size)
-            for text in [*map(str, drawing.notes), *(f"Missing: {part}" for part in missing)]:
-                print(text, file=sys.stderr)
     except FormatError as error:
         print(f"{options.drawing}: {error}", file=sys.stderr)
         return UNREADABLE
-    except ImportError:
-        print("Pictures need Pillow, from: pip install oldcad[pillow]", file=sys.stderr)
-        return WRONG
     except OSError as error:
         print(error, file=sys.stderr)
         return NO_FILE
+    if options.info:
+        print(about(drawing))
+    if options.out:
+        try:
+            notes = oldcad.write(
+                drawing, options.out, options.format, options.file_version, strict=options.strict, size=options.size
+            )
+        except ImportError:
+            print("Pictures need Pillow, from: pip install oldcad[pillow]", file=sys.stderr)
+            return WRONG
+        except (FormatError, OSError) as error:
+            print(f"{options.out}: {error}", file=sys.stderr)
+            return NO_FILE
+        for note in notes if writer else [*drawing.notes, *notes]:
+            print(note, file=sys.stderr)
     if drawing.problem:
         print(f"{options.drawing}: {drawing.problem}", file=sys.stderr)
         return DAMAGED
     return FINE
+
+
+def _version():
+    try:
+        return version("oldcad")
+    except PackageNotFoundError:
+        return "that isn't installed"
 
 
 def about(drawing):
@@ -84,18 +97,6 @@ def about(drawing):
     if drawing.problem:
         lines.append(f"Problem: {drawing.problem}")
     return "\n".join(lines)
-
-
-def save(drawing, path, size=None):
-    """Save a picture, and give a list of what's missing from it."""
-    from oldcad.shared import raster
-
-    image, missing = raster.draw(drawing, size)
-    try:
-        image.save(path)
-    except ValueError as error:
-        raise OSError(f"{path}: {error}") from error
-    return missing
 
 
 if __name__ == "__main__":

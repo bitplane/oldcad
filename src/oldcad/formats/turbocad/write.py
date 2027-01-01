@@ -192,10 +192,10 @@ def write(original):
         for item in real.objects
         if item.word == "text" and item.id not in same
     ):
-        new.note("Letters that were drawn as outlines are filled")
+        new.note("text-changed: Letters that were drawn as outlines are filled")
     windings = (shape for item in real.everything() if item.id not in same for shape in item.shapes)
     if any(isinstance(shape, Area) and shape.rule == "windings" for shape in windings):
-        new.note("An area with overlaps may have holes where they are")
+        new.note("fill-info: An area with overlaps may have holes where they are")
     sheet = original.sheet and original.millimetres
     return _Writer(new, same, source, scale, sheet, before).run(), new.notes
 
@@ -209,7 +209,7 @@ def _without_windows(original, before):
     if original.views != before.views or original.sheet != before.sheet:
         if original.sheet:
             return original, []
-        notes = ["Changes to the views were left out"]
+        notes = ["object-lost: Changes to the views were left out"]
     else:
         notes = []
     main = before.views.get(MAIN)
@@ -705,7 +705,7 @@ class _Writer:
             pairs = zip(fill.colour.rgb, fill.back.rgb, strict=True)
             rgb = [round(a * fill.cover + b * (1 - fill.cover)) for a, b in pairs]
             look = {**solid, raw.FILL_COLOUR: (raw.LONG, _number_of(rgb))}
-            self.new.note("An area with dots has the colour that they look like")
+            self.new.note("fill-changed: An area with dots has the colour that they look like")
         else:
             look = solid
         wide = fill.lines and shape.pen and pen[raw.WIDTH][1]
@@ -779,7 +779,7 @@ class _Writer:
         cell = size * font.cell
         apart = shape.line_spacing * shape.height
         if len(lines) > 1 and abs(apart / cell - 1) > 0.02:
-            self.new.note("A text with several lines became several texts")
+            self.new.note("text-changed: A text with several lines became several texts")
             cos, sin, made = math.cos(shape.angle), math.sin(shape.angle), []
             longest = max(length_of(line, name) for line in lines) or 1
             for number, line in enumerate(lines):

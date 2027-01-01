@@ -121,11 +121,11 @@ class _Converter:
         version = raw.VERSIONS.get(document.layout)
         self.new = drawing.Drawing(f"TurboCAD {version or ''}".strip(), [], self.unit)
         if version is None:
-            self.new.note("The version isn't one that oldcad knows, so some things can be wrong")
+            self.new.note("file-info: The version isn't one that oldcad knows, so some things can be wrong")
         elif version not in ("3", "4"):
-            self.new.note(f"oldcad knows version 4 of TurboCAD best, and this is from version {version}")
+            self.new.note(f"file-info: oldcad knows version 4 of TurboCAD best, and this is from version {version}")
         if not self.unit:
-            self.new.note("The unit isn't one that oldcad knows")
+            self.new.note("unit-info: The unit isn't one that oldcad knows")
         self.layers = {}
         self.layer_styles = {}
         self.styles = {
@@ -193,7 +193,7 @@ class _Converter:
         if roots:
             sheets = [item for root in document.entries(raw.DRAWING) for item in root.children]
             if sheets:
-                new.note("What's only on the paper is left out", count=len(sheets))
+                new.note("place-lost: What's only on the paper is left out", count=len(sheets))
         for root in roots or document.entries(raw.DRAWING):
             new.objects += self.objects(root.children)
         self.show()
@@ -228,7 +228,7 @@ class _Converter:
         for item, name in self.windows:
             box = shown.get(name)
             if not isinstance(box, tuple) or len(box) < 4 or not (box[0] < box[1] and box[2] < box[3]):
-                new.note("A window has nothing in it, as the file doesn't say what it shows")
+                new.note("building-info: A window has nothing in it, as the file doesn't say what it shows")
                 continue
             xs, ys = zip(*(point[:2] for point in item.shapes[0].points), strict=True)
             wide, high = max(xs) - min(xs), max(ys) - min(ys)
@@ -299,7 +299,7 @@ class _Converter:
                 raw.WINDOW: self.window_object,
             }
             if kind not in makers:
-                self.new.note("Some objects are left out, as they're of kinds that oldcad doesn't know")
+                self.new.note("object-lost: Some objects are left out, as they're of kinds that oldcad doesn't know")
                 return None
             makers[kind](item, new)
             if kind != raw.LETTERS and new.word not in tables.DIMENSIONS.values() and note:
@@ -409,7 +409,7 @@ class _Converter:
         ]
         (ax, ay), (bx, by) = points[0][:2], points[1][:2]
         length = math.dist((ax, ay), (bx, by))
-        self.new.note("Guide lines have no ends, and are only drawn across the paper")
+        self.new.note("line-changed: Guide lines have no ends, and are only drawn across the paper")
         if not length or not pen:
             return []
         far = 2 * (sum(size) + abs(ax) + abs(ay)) / length
@@ -449,7 +449,7 @@ class _Converter:
         corners = [self.flattened(edge) for edge in edges]
         lines = hatching.strokes(corners, families, bool(item.get(raw.FILL_BITS, 0) & tables.WINDINGS))
         if lines is None:
-            self.new.note("A pattern is too fine to draw")
+            self.new.note("fill-lost: A pattern is too fine to draw")
             lines = []
         new.drawn = [Lines(lines, Pen(colour=self.fill_colour(item))), *outline] if lines else outline
         new.worked_out = True
@@ -479,7 +479,7 @@ class _Converter:
         if name == tables.NO_FILL or not name:
             return None
         if name != tables.SOLID and name not in self.patterns:
-            self.new.note("Some areas aren't filled, as their patterns aren't in the file")
+            self.new.note("fill-lost: Some areas aren't filled, as their patterns aren't in the file")
             return None
         ink, bits = self.fill_colour(item), item.get(raw.FILL_BITS, 0)
         more = {
@@ -500,7 +500,7 @@ class _Converter:
             )
             return [Area(loops, Fill(ink, lines=lines), pen, **more)], None
         if kind != tables.FAMILIES or not isinstance(value, list):
-            self.new.note("Some areas aren't filled, as they have a picture for a pattern")
+            self.new.note("fill-lost: Some areas aren't filled, as they have a picture for a pattern")
             return None
         families = self.families(item, value)
         shapes = [

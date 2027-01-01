@@ -101,7 +101,7 @@ class _Writer:
             faces += [replace(face, number=number) for face in group]
             records.append(self.record(group, len(faces) - len(group), number))
         if not faces:
-            self.new.note("There's nothing in it that can be seen")
+            self.new.note("object-info: There's nothing in it that can be seen")
         alone = bool(self.source and self.source.alone)
         return Document(faces, [] if alone else records, self.source.pictures if self.source else [], alone)
 
@@ -143,15 +143,15 @@ class _Writer:
         if not plain.strip() or not shape.height:
             return None
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
-        self.new.note("A text became thin strips in the shape of its letters")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
+        self.new.note("text-changed: A text became thin strips in the shape of its letters")
         width = shape.width or shape.height * _FONT.width / _FONT.height
         return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width))
 
     def mesh(self, shape):
         if shape.fill:
             if shape.pen:
-                self.new.note("A solid lost the lines along its edges, and only has its faces")
+                self.new.note("solid-changed: A solid lost the lines along its edges, and only has its faces")
             return shape
         return Lines(shape.edges, shape.pen) if shape.pen else None
 
@@ -168,7 +168,9 @@ class _Writer:
             bigger = full < 1
             times = _round_number(1 / full if bigger else full, up=not bigger)
             self.size = times if bigger else 1 / times
-            self.new.note(f"It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's views")
+            self.new.note(
+                f"scale-changed: It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's views"
+            )
         middle = [(max(side) + min(side)) / 2 * self.size for side in sides]
         self.move = tuple(a - b for a, b in zip(MIDDLE, middle, strict=True))
 
@@ -207,7 +209,7 @@ class _Writer:
             colour = tuple(self.rgb(shape, layer))
             if isinstance(shape, Mesh):
                 if shape.fill.pattern:
-                    self.new.note("The pictures on some faces were left out")
+                    self.new.note("picture-lost: The pictures on some faces were left out")
                 corners, smooth, light = self.solid(shape), bool(shape.smooth), _light(shape.fill)
             else:
                 corners = self.area(shape) if isinstance(shape, Area) else self.lines(shape)
@@ -253,7 +255,7 @@ class _Writer:
             return [_upwards(three) for three in _three_each(edges[0])]
         pieces = triangles.pieces([[point[:2] for point in edge] for edge in edges])
         if pieces is None:
-            self.new.note("An area that's too complicated was left out")
+            self.new.note("fill-lost: An area that's too complicated was left out")
             return []
         (height,) = heights
         pieces = [[(*point, height) for point in piece] for piece in pieces]
@@ -280,7 +282,9 @@ class _Writer:
                 found += _strip(points, width)
             if len(found) > MOST_FACES:
                 break
-        self.new.note("A line became a thin strip" if not self.deep else "A line became a thin rod")
+        self.new.note(
+            "width-changed: A line became a thin strip" if not self.deep else "width-changed: A line became a thin rod"
+        )
         return found
 
 

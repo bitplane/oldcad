@@ -371,7 +371,7 @@ class _Writer:
 
         number = min(DASHES, key=lambda number: apart(DASHES[number]))
         if apart(DASHES[number]) > 0.05:
-            self.new.note("A line has the nearest style there is")
+            self.new.note("dash-changed: A line has the nearest style there is")
         self.types.add(number)
         return number
 

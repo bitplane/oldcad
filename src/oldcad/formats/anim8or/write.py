@@ -213,7 +213,7 @@ class _Writer:
         deep = any(point[2] for point in points)
         self.upright = self.original.up == "y" or not deep
         if not points:
-            self.new.note("There's nothing in it that can be seen")
+            self.new.note("object-info: There's nothing in it that can be seen")
             return
         sides = list(zip(*map(self.put, points), strict=True))
         lengths = [max(side) - min(side) for side in sides]
@@ -222,14 +222,16 @@ class _Writer:
             bigger = full < 1
             times = _round_number(1 / full if bigger else full, up=not bigger)
             self.size = times if bigger else 1 / times
-            self.new.note(f"It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's view")
+            self.new.note(
+                f"scale-changed: It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's view"
+            )
         ends = [(min(side) * self.size, max(side) * self.size) for side in sides]
         self.move = tuple(
             0 if -room / 2 <= low and high <= room / 2 else -(low + high) / 2
             for (low, high), room in zip(ends, ROOM, strict=True)
         )
         if any(self.move):
-            self.new.note("It was moved to the middle of the program's view")
+            self.new.note("place-changed: It was moved to the middle of the program's view")
         if not deep:
             count = sum(isinstance(shape, Area) for item in self.new.everything() for shape in item.shapes)
             self.lift = min(LIFT, MOST_LIFT / (count or 1)) * across * self.size
@@ -365,7 +367,7 @@ class _Writer:
 
     def ink(self, pen, layer):
         if pen and any(self.new.rgb(pen.colour, layer) or (0, 0, 0)):
-            self.new.note("Lines and texts are black, as the program has no other colours for them")
+            self.new.note("colour-changed: Lines and texts are black, as the program has no other colours for them")
 
     def lines(self, lines, pen, layer, closed=False):
         self.ink(pen, layer)
@@ -398,14 +400,14 @@ class _Writer:
         self.ink(shape.pen, layer)
         size = max(1, round(shape.height * self.size / CAPITAL))
         if abs(size * CAPITAL / (shape.height * self.size) - 1) > 0.02:
-            self.new.note("A text isn't exactly as big as it was")
+            self.new.note("text-changed: A text isn't exactly as big as it was")
         font = shape.font
         if font in lettering.KNOWN or not font or _plain(font) != font:
             font = FONT
-            self.new.note("A text has another font")
+            self.new.note("text-changed: A text has another font")
         wide = length_of(shape.text, size, shape.bold)
         if shape.length and font == FONT and abs(wide / (shape.length * self.size) - 1) > 0.05:
-            self.new.note("A text is wider or narrower than it was, as its letters can't be stretched")
+            self.new.note("text-changed: A text is wider or narrower than it was, as its letters can't be stretched")
         place = self.way(Place.at((0, 0), angle=shape.angle))
         place = replace(place, origin=self.put(shape.position))
         styles = [Chunk(name) for name, on in (("bold", shape.bold), ("italic", shape.slant)) if on]
@@ -416,7 +418,7 @@ class _Writer:
         if not shape.fill:
             return self.lines(shape.edges, shape.pen, layer) if shape.pen else []
         if shape.pen:
-            self.new.note("A solid lost the lines along its edges, and only has its faces")
+            self.new.note("solid-changed: A solid lost the lines along its edges, and only has its faces")
         points = [self.put(point) for point in shape.points]
         faces, more = [], dict(zip(points, range(len(points)), strict=True))
         for face in shape.faces:
@@ -441,7 +443,7 @@ class _Writer:
             plane = triangles.Plane(edges[0], facing)
             cut = triangles.area([[plane.down(point) for point in edge] for edge in edges])
             if cut is None:
-                self.new.note("An area that's too complicated was left out")
+                self.new.note("fill-lost: An area that's too complicated was left out")
             else:
                 more = {}
                 faces = [[more.setdefault(plane.up(point), len(more)) for point in three] for three in cut]

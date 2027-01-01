@@ -183,7 +183,7 @@ class _Writer:
         across, down = (MARGIN * zoom - value if value < 0 else 0 for value in least)
         if not across and not down:
             return records
-        self.lose("Everything was moved to the start of the page")
+        self.lose("place-changed: Everything was moved to the start of the page")
         moved = []
         for record in records:
             (left, top), (right, bottom) = record.ends
@@ -227,7 +227,7 @@ class _Writer:
         error = math.dist(exact, near)
         if error > 1e-3:
             step = "millimetre" if self.steps == 1 else "32nd of an inch"
-            self.lose(f"Everything is at the nearest whole {step}", error / self.steps)
+            self.lose(f"scale-changed: Everything is at the nearest whole {step}", error / self.steps)
         return near
 
     def rgb(self, colour):
@@ -238,7 +238,7 @@ class _Writer:
         weight = max(1, round(pen.weight)) if pen else 1
         style = tables.DASHES.index(pen.dots) if pen and pen.dots in tables.DASHES else 0
         if style and weight > 1:
-            self.lose("A wide line with dashes is a thin one")
+            self.lose("width-changed: A wide line with dashes is a thin one")
             weight = 1
         places = [value for point in points for value in (point[0] - start[0], point[1] - start[1])]
         return Record(bytes((kind, *bytes(raw.SIZE - 1)))).changed(
@@ -278,7 +278,7 @@ class _Writer:
                 return [self.record(raw.DIMENSION, *map(self.at, shape.points), shape.pen, changes=changes)]
             case Reference():
                 return [self.reference(shape)]
-        self.lose(f"A {type(shape).__name__.lower()} was left out")
+        self.lose(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
     def polygon(self, kind, points, pen, **fields):
@@ -292,7 +292,7 @@ class _Writer:
             pairs = list(itertools.pairwise(points))
             pairs = [pair for pair in pairs if pair[0] != pair[1]]  # the program throws those away
             if not pairs:
-                self.lose("A line too short for the program was left out")
+                self.lose("line-lost: A line too short for the program was left out")
             return [self.record(raw.LINE, a, b, line.pen) for a, b in pairs]
         (left, top), (right, bottom) = points[0], points[2]
         if points == [(left, top), (right, top), (right, bottom), (left, bottom)]:
@@ -313,7 +313,7 @@ class _Writer:
         sizes = [max(1, round(radius * self.steps)) for radius in radii]
         turn = 0 if isinstance(curve, Arc) else round(-math.degrees(curve.angle)) % 360
         if turn and pen.dots:
-            self.lose("A turned ellipse lost its dashes")
+            self.lose("dash-lost: A turned ellipse lost its dashes")
         centre = self.at(curve.centre)
         corner = centre[0] + sizes[0], centre[1] + sizes[1]
         changes = [(raw.RADII, sizes[0]), (raw.RADII + 4, sizes[1]), (raw.TURN, turn), (raw.COUNT, b"\1")]
@@ -351,7 +351,7 @@ class _Writer:
             points = curves.flatten(edge, size)
             points = points[:-1] if math.dist(points[0], points[-1]) < CLOSE else points
             if len(points) <= raw.MOST_POINTS:
-                self.lose("The edge of an area became short lines", size)
+                self.lose("fill-changed: The edge of an area became short lines", size)
                 return points
             size *= 1.5
 
@@ -361,7 +361,7 @@ class _Writer:
         rgb = tuple(self.rgb(fill.colour))
         near = min(range(len(tables.PLAIN)), key=lambda place: math.dist(tables.PLAIN[place], rgb))
         if tables.PLAIN[near] != rgb:
-            self.lose("Hatching has the nearest colour that there is for it")
+            self.lose("fill-changed: Hatching has the nearest colour that there is for it")
         return tables.FIRST_HATCH + rows.index(angles) * len(tables.PLAIN) + near
 
     def text(self, text):
@@ -372,12 +372,12 @@ class _Writer:
         long, usual = (text.length or 0) / dot, width(text.text, text.bold) * height
         if long and usual > long * WIDER:
             # The letters can't be squeezed, so a narrower text has to be smaller to fit.
-            self.lose("A text is smaller, as the letters are wider")
+            self.lose("text-changed: A text is smaller, as the letters are wider")
             height *= long / usual
         points = max(1, round(height * 0.75))
         size = round(points * 96 / 72)
         if not math.isclose(size, height, rel_tol=0.02):
-            self.lose("The letters of a text are the nearest size there is")
+            self.lose("text-changed: The letters of a text are the nearest size there is")
         long = width(text.text, text.bold) * size
         share = {"left": 0, "centre": 0.5, "right": 1}[text.align]
         cos, sin = math.cos(text.angle), math.sin(text.angle)
@@ -387,7 +387,7 @@ class _Writer:
         end = left + round(long * self.dot), top - round(size * self.dot)
         font = text.font
         if self.original.program != PROGRAM and font not in FONTS:
-            self.lose("The letters are in another font, as Windows doesn't have theirs")
+            self.lose("text-changed: The letters are in another font, as Windows doesn't have theirs")
             font = FONTS[0]
         name = font.encode("cp1252", "replace")[: raw.MOST_FONT]
         colour, turn = self.rgb(text.pen.colour) + b"\0", round(math.degrees(text.angle) * 10) % 3600

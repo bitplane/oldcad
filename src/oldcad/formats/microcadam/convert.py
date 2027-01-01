@@ -131,7 +131,7 @@ class _Converter:
         self.shorten()
         found.groups = self.groups()
         for kind, count in sorted(self.odd.items()):
-            found.note(f"Something of a kind that nobody knows ({kind}) was left out", count=count)
+            found.note(f"object-lost: Something of a kind that nobody knows ({kind}) was left out", count=count)
         return found
 
     def window(self, elements):
@@ -636,7 +636,7 @@ class _Converter:
                     elif isinstance(shape, (Line, *CURVES)):
                         found.append(shape)
                 if len(found) > MOST_LOOPS:
-                    self.found.note("A detail with too much in it isn't filled")
+                    self.found.note("fill-lost: A detail with too much in it isn't filled")
                     found = []
                     break
             self.known[symbol.id] = found

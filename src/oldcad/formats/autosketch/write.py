@@ -510,7 +510,7 @@ class _Writer:
             else replace(pen or Pen(), colour=fill.colour, dots=(), dashes=(), name="", weight=1)
         )
         if pen is None and hatched:
-            self.new.note("A hatched area has a line round it, as it can't be without one")
+            self.new.note("fill-changed: A hatched area has a line round it, as it can't be without one")
         made = self.look(raw.POLY, look)
         if hatched:
             made.fill = raw.HATCH

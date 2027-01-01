@@ -93,7 +93,7 @@ class _Maker:
         for number in sorted(used - {*new.layers}):
             new.layers[number] = Layer(number, Colour(rgb=(0, 0, 0)))
         if not document.unit:
-            new.note("The file doesn't say how big a unit is, so its sizes are the numbers in it")
+            new.note("scale-info: The file doesn't say how big a unit is, so its sizes are the numbers in it")
         return new
 
     def number(self):
@@ -128,11 +128,11 @@ class _Maker:
                 getattr(self, "_" + {"double line": "wall"}.get(kind, kind))(item, first)
         except (IndexError, ZeroDivisionError):
             item.shapes, item.drawn = [], None
-            self.new.note(f"One {item.word} has too few points, so it isn't drawn")
+            self.new.note(f"object-lost: One {item.word} has too few points, so it isn't drawn")
         if not kind:
-            self.new.note(f"Nobody knows what an object of kind {first.kind} is, so it isn't drawn")
+            self.new.note(f"object-lost: Nobody knows what an object of kind {first.kind} is, so it isn't drawn")
         elif kind == "window":
-            self.new.note("A window on the paper isn't drawn")
+            self.new.note("building-lost: A window on the paper isn't drawn")
         if first.material and first.material != tables.GENERAL:
             known = first.material < len(tables.MATERIALS)
             name = tables.MATERIALS[first.material] if known else first.material
@@ -171,7 +171,9 @@ class _Maker:
                 known = record.style_name in tables.STYLE_NAMES
                 number = tables.STYLE_NAMES.index(record.style_name) if known else 0
                 if not known:
-                    self.new.note(f"The line style {record.style_name} isn't in the file, so its lines are plain")
+                    self.new.note(
+                        f"dash-changed: The line style {record.style_name} isn't in the file, so its lines are plain"
+                    )
             if 0 < number < len(tables.STYLES) and record.scale > 0:
                 style = tables.STYLES[number]
                 size = record.scale / self.unit / sum(style)
@@ -217,7 +219,7 @@ class _Maker:
         centre, start, end = points[:3]
         radius = math.dist(centre, start)
         if len(centre) == 3 and max(abs(p[2] - centre[2]) for p in points[:4]) > radius * FLATTEST + CLOSE:
-            self.new.note("A circle that isn't level is made of short lines")
+            self.new.note("curve-changed: A circle that isn't level is made of short lines")
             return Line(_leaning(centre, start, end, points[3], radius / FINENESS), pen)
         first = math.atan2(start[1] - centre[1], start[0] - centre[0])
         last = math.atan2(end[1] - centre[1], end[0] - centre[0])
@@ -331,9 +333,9 @@ class _Maker:
             height = last[2:]
             item.drawn.append(Lines([[(*point, *height) for point in line] for line in found], pen))
         elif not families:
-            self.new.note(f"The lines of the hatch {name} aren't in the file, so they aren't drawn")
+            self.new.note(f"fill-lost: The lines of the hatch {name} aren't in the file, so they aren't drawn")
         elif found is None:
-            self.new.note("A hatch is too fine to draw")
+            self.new.note("fill-lost: A hatch is too fine to draw")
 
     def _arrow(self, item, record):
         *points, tip, across = self.points(record)
@@ -349,7 +351,7 @@ class _Maker:
     def head(self, number, tip, angle, size, pen):
         head = tables.HEADS.get(number)
         if head is None:
-            self.new.note(f"Arrowhead {number} isn't known, so it's a plain one")
+            self.new.note(f"line-changed: Arrowhead {number} isn't known, so it's a plain one")
             head = tables.HEADS[tables.ARROW]
         if head.radius:
             circle = Arc(tip, head.radius * size, 0, math.tau, pen)
@@ -380,7 +382,7 @@ class _Maker:
         info = self.document.symbols.get(record.text)
         origin, across, up = (self.point(point) for point in record.points[:3])
         if info is None or len(info.corners) < 2:
-            self.new.note("A symbol isn't in the file, so it isn't drawn")
+            self.new.note("symbol-lost: A symbol isn't in the file, so it isn't drawn")
             item.shapes.append(Reference(record.text, Place(_deep(origin))))
             return
         # The three points are where three corners of the symbol go. If it only has two, the last is square to them.

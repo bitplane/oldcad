@@ -95,9 +95,9 @@ def write(original):
         # Only curves get any coarser.
         tolerance = COARSER * (tolerance or _across(original, limits.unit) / 5000)
     if sum(1 for record in records for _ in record.everything()) > MOST_OBJECTS:
-        new.note(f"ProtoCAD 3D only has room for {MOST_OBJECTS} objects, so it may not open this")
+        new.note(f"file-info: ProtoCAD 3D only has room for {MOST_OBJECTS} objects, so it may not open this")
     elif sum(map(_count, records)) > MOST_POINTS:
-        new.note(f"ProtoCAD 3D only has room for {MOST_POINTS} points, so it may not open this")
+        new.note(f"file-info: ProtoCAD 3D only has room for {MOST_POINTS} points, so it may not open this")
     settings = _settings(new, records, source)
     data = b"".join(map(raw.pack_record, [*settings, Record(raw.END, b""), *records]))
     return raw.MAGIC + data, new.notes
@@ -196,7 +196,7 @@ class _Records:
 
     def area(self, shape, layer):
         """Faces, whose edges are all that there is to see until the program shades them."""
-        self.new.note("ProtoCAD 3D only fills an area when it shades the drawing")
+        self.new.note("fill-info: ProtoCAD 3D only fills an area when it shades the drawing")
         fine = max((_size(loop) for loop in shape.boundaries if isinstance(loop, list)), default=1) / 1000 or 1
         loops = [loop for loop in curves.boundaries(shape, fine) if len(loop) > 2]
         found = []
@@ -226,7 +226,7 @@ class _Records:
     def mesh(self, shape, layer):
         """Rows of points where the faces make those, and the other faces one by one."""
         if shape.hidden or shape.smooth:
-            self.new.note("Every side of a solid's faces shows")
+            self.new.note("solid-changed: Every side of a solid's faces shows")
         grids, faces = _grids(shape.faces)
         found = []
         for rows in grids:

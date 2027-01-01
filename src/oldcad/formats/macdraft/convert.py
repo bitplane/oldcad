@@ -91,7 +91,7 @@ class Maker:
                 self.objects(record.members, item.children, None, inside)
                 continue
             if record.kind not in KINDS:
-                self.drawing.note(f"Nobody knows what a {item.word} is, so it isn't shown")
+                self.drawing.note(f"object-lost: Nobody knows what a {item.word} is, so it isn't shown")
                 continue
             self.attempt(lambda item, record: Shapes(self, record, place).put_in(item), item, record)
             last = item if record.flags & raw.MEASURED else None

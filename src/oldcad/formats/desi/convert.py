@@ -34,7 +34,7 @@ MOST_SIDES = 1000
 MOST_STEPS = 1000
 CLOSE = 1e-3  # millimetres on the paper between ends that meet
 DEEPEST_NUMBER = 1e6  # that a place can be from the corner of the sheet, in millimetres
-SPECIAL_NOTE = "The shapes along a special line aren't drawn, so it's plain"
+SPECIAL_NOTE = "dash-lost: The shapes along a special line aren't drawn, so it's plain"
 
 
 def convert(document):
@@ -89,7 +89,7 @@ class _Converter:
         for number, sheet in enumerate(mains):
             self.sheet(number, sheet)
         if len(mains) > 1:
-            new.note("The file has several drawings, and only the first is open")
+            new.note("file-lost: The file has several drawings, and only the first is open")
         return new
 
     def sheet(self, number, sheet):
@@ -159,10 +159,10 @@ class _Converter:
         if kind not in ("curve", "area", "chain") and element.kind in KINDS:
             numbers = numbers[4:] if element.kind in (raw.LINE, raw.SYMBOL) else numbers[-2:]
         if any(not abs(number) < DEEPEST_NUMBER for number in numbers) and kind not in ("curve", "area", "chain"):
-            self.new.note("Something without a real place was left out")
+            self.new.note("object-lost: Something without a real place was left out")
             return item
         if kind == "unknown":
-            self.new.note(f"An object of a kind that isn't known was left out: {element.kind}")
+            self.new.note(f"object-lost: An object of a kind that isn't known was left out: {element.kind}")
         elif kind == "dimension":
             self.dimension(item, element)
         elif kind == "symbol":
@@ -193,7 +193,7 @@ class _Converter:
         colour = tables.pen(element.hatch_width)
         distance, mode = short(element.distance), element.hatch // 1000
         if not distance > 0 or not 0 <= mode < 2 * len(tables.RUNS) or not math.isfinite(distance):
-            self.new.note("Hatching that isn't known was left out")
+            self.new.note("fill-lost: Hatching that isn't known was left out")
             item.shapes = [edge]
             return
         if distance <= tables.width(element.hatch_width):
@@ -252,7 +252,7 @@ class _Converter:
         element, pen = group[0], self.pen(group[0])
         edge = self.edge(group, pen)
         if edge is None:
-            self.new.note("An object without a size was left out")
+            self.new.note("object-lost: An object without a size was left out")
             return
         if element.hatched and (element.kind != raw.CURVE or element.closed):
             self.hatching(item, element, edge, pen)
@@ -321,7 +321,7 @@ class _Converter:
         element = group[0]
         points = [point for part in group for point in part.points][: max(0, element.count)]
         if len(points) < element.count:
-            self.new.note("Some points of a curve aren't in the file")
+            self.new.note("curve-changed: Some points of a curve aren't in the file")
         if any(not abs(value) < DEEPEST_NUMBER for point in points for value in point) or len(points) < 2:
             return None
         points, closed = [self.frame.at(point) for point in points], bool(element.closed) and len(points) > 2
@@ -355,7 +355,7 @@ class _Converter:
         """Hatching between lines that are in the drawing themselves too."""
         found = self.joined(group) if len(group) > 1 else []
         if not found or group[-1].kind != raw.AREA_END:
-            self.new.note("Hatching without an edge was left out")
+            self.new.note("fill-lost: Hatching without an edge was left out")
             return
         edge = Outline([part for part, _, _ in found], self.pen(group[0]), True)
         self.hatching(item, group[0], edge, None)
@@ -380,14 +380,14 @@ class _Converter:
         target = self.symbol(name)
         scale = short(size) * self.main.size / self.frame.size
         if not 0 < abs(scale) < DEEPEST_NUMBER or not math.isfinite(turn):
-            self.new.note("An object without a size was left out")
+            self.new.note("object-lost: An object without a size was left out")
             return
         place = Place.at(self.frame.at(element.third), (math.copysign(scale, across), math.copysign(scale, up)), turn)
         item.name = name
         item.shapes = [Reference(name, place, target, tables.pen(element.width))]
         if target is None:
             item.drawn = []
-            self.new.note("A symbol that isn't in the file was left out")
+            self.new.note("symbol-lost: A symbol that isn't in the file was left out")
 
     def text(self, item, element):
         said, size, underlined = letters.parsed(element.text, element.text_size)

@@ -98,16 +98,16 @@ def write(original):
     plain, hidden = _with_guides(plain)
     new = simplify(plain, replace(LIMITS, unit="" if original.unit not in drawing.UNITS else "mm"), same=same)
     if coloured:
-        new.note("Its colours are black and white, as the Atari's screen was")
+        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
     if len({found.layer for found in original.walk(hidden=True)}) > 1 + hidden:
-        new.note("The layers were put together, as MiniDraft only has guides")
+        new.note("layer-changed: The layers were put together, as MiniDraft only has guides")
     if hidden and not source:
-        new.note("What was on hidden layers became guides, which MiniDraft doesn't show or print")
+        new.note("layer-changed: What was on hidden layers became guides, which MiniDraft doesn't show or print")
     paper = _Paper(new, source)
     records = _Records(new, paper, same).run()
     data = Document(paper.header, records).to_bytes()
     if len(data) - raw.HEADER > MOST:
-        new.note(f"It takes up {len(data) - raw.HEADER} bytes, and MiniDraft only has room for about {MOST}")
+        new.note(f"file-info: It takes up {len(data) - raw.HEADER} bytes, and MiniDraft only has room for about {MOST}")
     return data, new.notes
 
 
@@ -171,10 +171,12 @@ class _Paper:
         if new.program != PROGRAM or not self.fits(wide, high, room):
             self.scale = self.best(wide, high, room)
         if new.unit:
-            new.note(f"MiniDraft doesn't have units, and one of its dots is {1 / self.scale:g} mm here")
+            new.note(f"unit-changed: MiniDraft doesn't have units, and one of its dots is {1 / self.scale:g} mm here")
         elif self.scale != 1:
             new.note(
-                f"It's {self.scale:g} times bigger" if self.scale > 1 else f"It's {1 / self.scale:g} times smaller"
+                f"scale-changed: It's {self.scale:g} times bigger"
+                if self.scale > 1
+                else f"scale-changed: It's {1 / self.scale:g} times smaller"
             )
         middle = (left + right) / 2, (bottom + top) / 2
         self.away = tuple(
@@ -240,7 +242,7 @@ class _Records:
                 try:
                     self.shape(shape)
                 except _TooFar:
-                    self.new.note("Something was too far away for MiniDraft, and was left out")
+                    self.new.note("object-lost: Something was too far away for MiniDraft, and was left out")
         return self.found
 
     def add(self, kind, numbers, look, text=b""):
@@ -264,7 +266,7 @@ class _Records:
         elif not hasattr(shape, "text"):
             self.stroke(shape)
         elif self.guide:
-            self.new.note("A hidden text was left out, as MiniDraft can't have one as a guide")
+            self.new.note("text-lost: A hidden text was left out, as MiniDraft can't have one as a guide")
         else:
             self.text(shape)
 
@@ -283,12 +285,12 @@ class _Records:
         if not any(dashes):
             return width, 1
         if width > 1:
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
             return width, 1
         dashes = _once(dashes)
         near = nearest_style(dashes, _STYLES, sized=True)
         if near != dashes:
-            self.new.note("A line has the nearest style there is")
+            self.new.note("dash-changed: A line has the nearest style there is")
         return width, _STYLES[near]
 
     def stroke(self, shape):
@@ -316,7 +318,7 @@ class _Records:
     def wide(self, shape):
         pen = shape.pen
         if any(pen.dashes) or any(pen.dots):
-            self.new.note("A wide line lost its dashes")
+            self.new.note("dash-lost: A wide line lost its dashes")
         width = pen.width or pen.weight / self.paper.scale
         thin = replace(pen, width=0, weight=1, dashes=(), dots=())
         for points in curves.strokes(replace(shape, pen=thin), self.fine):
@@ -344,7 +346,7 @@ class _Records:
         size = max(map(abs, radii)) * self.paper.scale
         rough = not whole and (size * math.radians(0.05) > ROUGH or abs(turn) < math.radians(0.5))
         if rough or size > FURTHEST or isinstance(shape, Ellipse) and shape.angle:
-            self.new.note("A curve became short lines", self.fine)
+            self.new.note("curve-changed: A curve became short lines", self.fine)
             for points in curves.strokes(shape, self.fine):
                 for start in range(0, len(points) - 1, MOST_POINTS - 1):
                     some = points[start : start + MOST_POINTS]
@@ -396,7 +398,7 @@ class _Records:
             if whole and not getattr(edge, "angle", 0) and size * self.paper.scale <= FURTHEST:
                 self.round(edge, look)
                 return
-            self.new.note("A curve became short lines", self.fine)
+            self.new.note("curve-changed: A curve became short lines", self.fine)
             edge = curves.flatten(edge, self.fine)
             edge = edge[:-1] if math.dist(edge[0], edge[-1]) < 1e-9 else edge
         for points in geometry.cut_up(edge, MOST_POINTS - 1) if len(edge) >= MOST_POINTS else [edge]:
@@ -418,16 +420,16 @@ class _Records:
             for line in parts.underlines(shape):
                 self.stroke(line)
         if shape.slant:
-            self.new.note("A text lost its slant")
+            self.new.note("text-changed: A text lost its slant")
         if shape.bold:
-            self.new.note("A bold text became an ordinary one")
+            self.new.note("text-changed: A bold text became an ordinary one")
         was = self.was if self.was and self.was.kind == raw.TEXT else None
         # The letters that are only lines have the brackets the wrong way round.
         name = shape.font if shape.font in (letters.FILLED, letters.LINE) else letters.LINE
         if not was and set(shape.text) & set("()"):
             name = letters.FILLED
         if set(shape.text) - {" "} - set(KNOWN[name].letters):
-            self.new.note("MiniDraft doesn't have some of the letters")
+            self.new.note("text-lost: MiniDraft doesn't have some of the letters")
             shape = replace(shape, text="".join(_plain(letter, KNOWN[name].letters) for letter in shape.text))
             said = bytes(encode(shape.text))
         grid = shape.height / KNOWN[name].height
@@ -435,7 +437,7 @@ class _Records:
         if shape.length and usual > shape.length * LONGER:
             grid *= shape.length * LONGER / usual
             if usual > shape.length * LONGER**2:
-                self.new.note("Some texts are smaller, as MiniDraft's letters are wider")
+                self.new.note("text-changed: Some texts are smaller, as MiniDraft's letters are wider")
         size = min(FURTHEST, max(1, _whole(grid * self.paper.scale * 100)))
         up = letters.UNDER * size / 100 / self.paper.scale * (-1 if shape.mirrored else 1)
         x, y = shape.position[0] + up * math.sin(shape.angle), shape.position[1] - up * math.cos(shape.angle)

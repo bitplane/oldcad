@@ -44,18 +44,18 @@ def write(original):
         shown = [c64.COLOURS[number] for number in numbers[1:]]
         colour = shown.index(_nearest(wire.rgb, shown)) + 1
         if shown[colour - 1] != wire.rgb:
-            new.note(f"There are only {USED} colours, so some became the nearest of those")
+            new.note(f"colour-changed: There are only {USED} colours, so some became the nearest of those")
         for points in wires.polygons(wire, raw.MOST_POINTS):
             whole = [tuple(round(value) for value in point) for point in points]
             if any(abs(value) > raw.WORLD for point in whole for value in point):
-                new.note("Something was too far away for the program, and was left out")
+                new.note("object-lost: Something was too far away for the program, and was left out")
                 continue
             lost = max(
                 lost, *(abs(a - b) for p, q in zip(points, whole, strict=True) for a, b in zip(p, q, strict=True))
             )
             document.polygons.append(Polygon.made(whole, colour))
     if lost > 1e-6:
-        new.note("Places are at the nearest whole numbers")
+        new.note("scale-changed: Places are at the nearest whole numbers")
     return document.to_bytes(), new.notes
 
 

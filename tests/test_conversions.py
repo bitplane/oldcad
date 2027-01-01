@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, ImageChops, ImageFilter
 
 import oldcad
-from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.drawing import ABOUT, LEVELS, Drawing, Layer, Object
 from oldcad.model.shapes import (
     Arc,
     Area,
@@ -87,6 +87,7 @@ def test_a_unit_is_kept_or_missed(format):
     if format.name == "quikgrid":
         pytest.skip("It only has surfaces")
     data, notes = format.write(example(BLACK, WHITE))
+    assert all(note.about in ABOUT and note.level in LEVELS for note in notes)
     said = ("unit", "dot", "size")  # a few say how big a dot of the screen is, or that it was made to fit
     assert format.read(data).unit or any(word in str(note) for note in notes for word in said)
 

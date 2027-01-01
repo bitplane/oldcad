@@ -131,7 +131,7 @@ def _library(original, before):
         item.children or any(not isinstance(shape, Reference) or shape.target not in known for shape in item.shapes)
         for item in original.objects
     ):
-        notes.append(drawing.Note("A library only has symbols, so other things were left out"))
+        notes.append(drawing.Note("symbol-lost: A library only has symbols, so other things were left out"))
     return replace(source, symbols=found).to_bytes(), notes
 
 
@@ -246,7 +246,7 @@ class _Writer:
         for group in self.original.groups:
             number = int(group.name) if group.name.isdecimal() and len(group.name) < 6 else 0
             if not number and group.name:
-                self.notes["The names of the groups were left out"] = True
+                self.notes["group-lost: The names of the groups were left out"] = True
             if not 0 < number < NUMBER or number in self.used:
                 number = self.free_number(group.name for group in self.original.groups)
             self.used.add(number)
@@ -271,7 +271,7 @@ class _Writer:
             # A copy of a symbol can have any size, and what a dimension says goes with that.
             right = flat and not item.place and len(shapes) == 1 and self.said(shapes[0]) is not None
             if not right:
-                self.notes["A dimension became lines and text"] = True
+                self.notes["dimension-changed: A dimension became lines and text"] = True
                 shapes = item.picture if drawn else [part for shape in shapes for part in self.lines_of(shape, item)]
             drawn = None
         elif drawn and self.original.program == PROGRAM and item.word == KINDS[raw.ZIGZAG]:
@@ -296,16 +296,16 @@ class _Writer:
     def split(self, shape, item):
         """The shapes to use for one with a look or letters that this format doesn't have."""
         if isinstance(shape, Text) and shape.font in lettering.KNOWN and not shape.on_paper and not shape.along:
-            self.notes["A text became lines"] = True
+            self.notes["text-changed: A text became lines"] = True
             lines = lettering.lines(shape)
             return [replace(lines, lines=[_twice(line) for line in lines.lines])] if lines.lines else []
         if isinstance(shape, Text):
-            self.notes["A text became lines"] = True
+            self.notes["text-changed: A text became lines"] = True
             text = "".join(
                 letter if letter == "\n" or letters.has(letter) else "?" for letter in shape.text.translate(LIKE)
             )
             if text.count("?") > shape.text.count("?"):
-                self.notes[f"{PROGRAM} doesn't have some of the letters"] = True
+                self.notes[f"text-lost: {PROGRAM} doesn't have some of the letters"] = True
             return [replace(shape, text=text, font=letters.FONT)]
         if not isinstance(shape, Area):
             return [shape]
@@ -321,7 +321,7 @@ class _Writer:
         if None in rgb:
             return [shape]
         mixed = tuple(round(a * cover + b * (1 - cover)) for a, b in zip(*rgb, strict=True))
-        self.notes["An area with dots has the colour that they look like"] = True
+        self.notes["fill-changed: An area with dots has the colour that they look like"] = True
         return [replace(shape, fill=Fill(Colour(rgb=mixed)))]
 
     def rgb(self, colour, item, shape):
@@ -380,7 +380,7 @@ class _Writer:
         at = self.place
         if isinstance(shape, Marker):
             if shape.kind != "point":
-                self.new.note("A mark for the screen was left out")
+                self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             return [self.record(raw.MARK, [at(point)], layer, Pen()) for point in shape.points]
         if isinstance(shape, Area):
@@ -389,7 +389,7 @@ class _Writer:
             return [self.dimension(replace(shape, pen=self.solid(shape.pen or Pen())), layer)]
         if isinstance(shape, Text):
             if shape.font != letters.FONT:  # as it was only made now, for something else
-                self.new.note("A text became lines")
+                self.new.note("text-changed: A text became lines")
                 shape = replace(shape, font=letters.FONT)
             lines = [_twice(line) for line in lettering.lines(shape).lines]
             return self.lines(lines, replace(shape.pen, width=0, dashes=()), layer)
@@ -474,7 +474,7 @@ class _Writer:
         if sum(_cost(edge) for edge in edges) <= MOST:
             return [self.closed(edges, layer, pen, mode, shape.fill)]
         # It has to be cut up, and then the line round it can't be part of it.
-        self.new.note("An area with too many corners was cut up")
+        self.new.note("fill-changed: An area with too many corners was cut up")
         tolerance = 0.02 / self.place.scale
         pieces = []
         for group in geometry.separate(curves.boundaries(shape, tolerance)):
@@ -604,7 +604,7 @@ class _Writer:
 
     def cut_up(self, shape, layer):
         """A line whose dashes the program doesn't have, as short lines that are all one thing."""
-        self.new.note("A line became short ones, as there's no style with its dashes")
+        self.new.note("dash-changed: A line became short ones, as there's no style with its dashes")
         lines = curves.strokes(shape, 0.02 / self.place.scale)
         dashes = tuple(length / self.place.scale for length in shape.pen.dashes)
         found = geometry.split_dashes(lines, dashes, MOST_DASHES)

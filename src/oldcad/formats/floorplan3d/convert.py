@@ -39,15 +39,15 @@ MOST_CORNERS = 2000000  # of everything that's put down, as many things can be o
 SIZES = {(1, 9): 4, (1, 11): 8, (3, 11): 8, (4, 11): 8, (6, 11): 4}  # where the height, width and depth of boxes are
 RAIL = 50.8  # millimetres across one of a balcony
 DECK_POST = 70  # bytes before the end that the size of its posts is
-LIBRARY = "Some things only have their places marked, as oldcad doesn't know the shapes of their types"
-BOXES = "Cookers, fridges and other machines are only boxes"
-OTHERS = "The program shows other storeys in grey, and here they're on hidden layers"
-UNKNOWN = "Some things that oldcad doesn't know were left out"
-IMPOSSIBLE = "Something with an impossible size or place isn't shown"
-BAYS = "Bay and bow windows are shown flat"
-IN_ROOFS = "Skylights and dormers were left out"
-TEXTURES = "Colours are shown without their textures"
-TOO_MANY = "There are too many things with a lot of detail to show all of them"
+LIBRARY = "building-lost: Some things only have their places marked, as oldcad doesn't know the shapes of their types"
+BOXES = "building-changed: Cookers, fridges and other machines are only boxes"
+OTHERS = "building-info: The program shows other storeys in grey, and here they're on hidden layers"
+UNKNOWN = "object-lost: Some things that oldcad doesn't know were left out"
+IMPOSSIBLE = "object-lost: Something with an impossible size or place isn't shown"
+BAYS = "building-changed: Bay and bow windows are shown flat"
+IN_ROOFS = "building-lost: Skylights and dormers were left out"
+TEXTURES = "colour-lost: Colours are shown without their textures"
+TOO_MANY = "object-lost: There are too many things with a lot of detail to show all of them"
 
 
 @dataclass

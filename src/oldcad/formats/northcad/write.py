@@ -113,7 +113,7 @@ class _Writer:
             names = self.before.source.names
             document.names = [*names, *document.names[len(names) :]]
             if self.before.source.surfaces:
-                self.new.note("What comes after the points isn't known, and was left out")
+                self.new.note("object-lost: What comes after the points isn't known, and was left out")
         return document.to_bytes(), self.new.notes
 
     # What there is, as lines.
@@ -133,7 +133,7 @@ class _Writer:
             self.new = simplify(plain, limits, size / parts, self.same, way)
             strokes = self.strokes()
         if self.new.unit:
-            self.new.note("The file doesn't say what unit its numbers are in")
+            self.new.note("unit-lost: The file doesn't say what unit its numbers are in")
         return strokes
 
     def strokes(self):
@@ -175,7 +175,7 @@ class _Writer:
         if isinstance(shape, Marker):
             if shape.kind == "point":
                 return [([point], BY_LAYER) for point in shape.points]
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
             return []
         return [(points, shape.pen.colour) for points in self.thin(curves.flatten(shape, 0), shape.pen)]
 
@@ -186,9 +186,9 @@ class _Writer:
         level = len({(*point, 0)[2] for point in points}) == 1
         edge = geometry.widen([point[:2] for point in points], pen.width) if level and self.shows(pen.width) else []
         if not edge:
-            self.new.note("A wide line became a thin one")
+            self.new.note("width-changed: A wide line became a thin one")
             return [points]
-        self.new.note("A wide line became its edges")
+        self.new.note("width-changed: A wide line became its edges")
         return [[(*point, *points[0][2:]) for point in edge]]
 
     def shows(self, width):
@@ -198,9 +198,9 @@ class _Writer:
     def area(self, shape):
         pen = shape.pen
         if not pen and self.new.rgb(shape.fill.colour) == self.new.paper:
-            self.new.note("An area that's the colour of the paper doesn't hide what's behind it")
+            self.new.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
             return []
-        self.new.note("An area isn't filled, and only has its edges")
+        self.new.note("fill-lost: An area isn't filled, and only has its edges")
         found = []
         for points in curves.strokes(shape if pen else replace(shape, open=False), 0):
             found += self.thin(points, pen) if pen else [points]
@@ -209,7 +209,7 @@ class _Writer:
     def solid(self, shape):
         look = shape.pen or shape.fill
         if shape.fill:
-            self.new.note("A solid only has its edges, and doesn't hide what's behind it")
+            self.new.note("fill-info: A solid only has its edges, and doesn't hide what's behind it")
         # Something that's round all over has no edges, so it gets the ones between its flat sides.
         edges = shape.edges or replace(shape, smooth=0, hidden=[]).edges
         return [(edge, look.colour) for edge in edges] if look else []
@@ -219,8 +219,8 @@ class _Writer:
         if not plain.strip() or not shape.height:
             return []
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are lines for")
-        self.new.note("A text became lines, as the program has no others")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
+        self.new.note("text-changed: A text became lines, as the program has no others")
         width = shape.width or shape.height * _FONT.width / _FONT.height
         return lettering.lines(replace(shape, text=plain, font=LETTERS, width=width)).lines
 
@@ -236,11 +236,11 @@ class _Writer:
             turn = None  # as what's written is the sheet
         turn = turn or (None if self.flat or self.original.sheet else way_to_face(self.original, self.seen)) or Place()
         if turn.eye:
-            self.new.note("The program doesn't have perspective")
+            self.new.note("solid-changed: The program doesn't have perspective")
         rotation, tip = _angles(turn)
         there = facing(rotation, tip)
         if any(math.dist(_way(a), b) > TURNED for a, b in zip(_axes(turn), _axes(there), strict=True)):
-            self.new.note("It's seen from another side")
+            self.new.note("place-changed: It's seen from another side")
         plane = raw.TOP_BOTTOM if tip % 180 == 90 else raw.FRONT_BACK
         return replace(settings, rotation=rotation, tip=tip, plane=plane)
 
@@ -260,13 +260,15 @@ class _Writer:
         if size == 1 and _size([points]):
             size = next((one for one in reversed(sizes) if _fits(around, turn, one)), 1)
         if size > 1:
-            self.new.note(f"It's {size:g} times bigger, as the program only has whole numbers")
+            self.new.note(f"scale-changed: It's {size:g} times bigger, as the program only has whole numbers")
         elif size < 1:
-            self.new.note(f"It's {1 / size:g} times smaller, to fit on the screen")
+            self.new.note(f"scale-changed: It's {1 / size:g} times smaller, to fit on the screen")
         move = (0, 0, 0)
         if not _fits(points, turn, size):
             move = tuple(-round(value * size) for value in middle)
-            self.new.note("It was moved to the middle, as the program can't have anything far from there")
+            self.new.note(
+                "place-changed: It was moved to the middle, as the program can't have anything far from there"
+            )
         self.scale = size
         return [
             replace(
@@ -286,7 +288,7 @@ class _Writer:
                 found.append(stroke)
                 continue
             if any(abs(value) >= raw.FURTHEST + 0.5 for point in stroke.ends for value in point):
-                self.new.note("Something was too far away for the program, and was left out")
+                self.new.note("object-lost: Something was too far away for the program, and was left out")
                 continue
             ends = tuple(tuple(math.floor(value + 0.5) for value in point) for point in stroke.ends)
             error = max(error, *(math.dist(a, b) for a, b in zip(ends, stroke.ends, strict=True)))
@@ -300,7 +302,7 @@ class _Writer:
         there = {(point, stroke.rgb) for stroke in found for point in stroke.ends}
         found += [stroke for stroke in tiny if (stroke.ends[0], stroke.rgb) not in there]
         if error > 1e-6:
-            self.new.note("Places are at the nearest whole numbers", error / self.scale)
+            self.new.note("scale-changed: Places are at the nearest whole numbers", error / self.scale)
         return found
 
     # Colours.
@@ -332,7 +334,9 @@ class _Writer:
                 # Nothing that could be seen gets the colour of the paper.
                 others = [number for number in range(raw.COLOURS) if rgb == paper or palette[number] != paper]
                 free = min(others, key=lambda number: distance(palette[number], rgb))
-                self.new.note(f"There are only {raw.COLOURS} colours, so some became the nearest of those")
+                self.new.note(
+                    f"colour-changed: There are only {raw.COLOURS} colours, so some became the nearest of those"
+                )
             else:
                 palette[free] = rgb
                 taken.add(free)

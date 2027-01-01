@@ -73,16 +73,18 @@ class Converter:
         wide, high = settings.own_sheet
         if settings.sheet in tables.OWN and wide and high:
             return "", (wide, high) if settings.sheet == tables.OWN[1] else (high, wide)
-        self.new.note("The sheet has a number that oldcad doesn't know")
+        self.new.note("place-lost: The sheet has a number that oldcad doesn't know")
         return tables.SHEETS[tables.USUAL]
 
     def look_at(self, number, link, settings):
         """Say if a layer is missing, or if it's another one than the drawing was saved with."""
         layer = self.document.layers.get(number)
         if not layer:
-            self.new.note(f"The layer {link.title} is in another file, which wasn't found")
+            self.new.note(f"layer-lost: The layer {link.title} is in another file, which wasn't found")
         elif len(layer.to_bytes()) // 2 != settings.lengths[number - 1]:
-            self.new.note(f"The layer {link.title} isn't as long as the drawing says, so ARCADE won't open it")
+            self.new.note(
+                f"file-info: The layer {link.title} isn't as long as the drawing says, so ARCADE won't open it"
+            )
         if layer and layer.problem:
             self.new.problem = self.new.problem or f"{link.title}: {layer.problem}"
 
@@ -123,7 +125,7 @@ class Converter:
             for group in groups:
                 group[1] -= record.words
             if not record.known:
-                self.new.note("There's a kind of object that oldcad doesn't know")
+                self.new.note("object-lost: There's a kind of object that oldcad doesn't know")
             elif record.kind == raw.GROUP:
                 if len(groups) < DEEPEST:
                     groups.append([made, record.inside - record.words])
@@ -143,16 +145,18 @@ class Converter:
         _, pattern, style, weight, _, paint, mode, *_ = record.values
         places = record.values[raw.LOOK :]
         if mode not in range(tables.NORMAL, tables.REVERSED + 1):
-            self.new.note("Something goes over what's behind it in a way that oldcad doesn't know")
+            self.new.note("fill-info: Something goes over what's behind it in a way that oldcad doesn't know")
             mode = tables.NORMAL
         if mode == tables.FLIPPED:
-            self.new.note("Something that turns black and white round where it is only lets that show through")
+            self.new.note(
+                "fill-info: Something that turns black and white round where it is only lets that show through"
+            )
         fill = None
         if paint & FILLED and record.kind != raw.LINE:
             if tables.is_pattern(pattern):
                 fill = tables.fill(pattern, mode)
             else:
-                self.new.note("A pattern has a number that oldcad doesn't know")
+                self.new.note("fill-lost: A pattern has a number that oldcad doesn't know")
         pen, seen = self.pen(style, weight, mode), bool(paint & OUTLINED)
         if not pen:
             pen, seen = Pen(max(1, weight), colour=INK), False
@@ -174,7 +178,7 @@ class Converter:
     def pen(self, style, weight, mode):
         """How a line looks, or None if there's nothing of it. Only the thinnest has dashes."""
         if style not in tables.STYLES:
-            self.new.note("A type of line has a number that oldcad doesn't know")
+            self.new.note("dash-changed: A type of line has a number that oldcad doesn't know")
         dots = tables.STYLES.get(style, ()) if weight <= 1 else ()
         if mode == tables.REVERSED:
             if not dots:
@@ -210,7 +214,7 @@ class Converter:
         if not said.strip() or height <= 0:
             return [], None
         if not all(map(letters.is_shown, said)):
-            self.new.note("ARCADE doesn't show some of the letters")
+            self.new.note("text-changed: ARCADE doesn't show some of the letters")
         step = height / letters.TALL * UNIT
         shape = Text(
             self.at((x, y)),

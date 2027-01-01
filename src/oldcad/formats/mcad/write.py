@@ -88,7 +88,7 @@ class _Writer:
         records = []
         for item in self.new.objects:
             if any(child.children for child in item.children):
-                self.new.note("A group inside another one is part of that now")
+                self.new.note("group-changed: A group inside another one is part of that now")
             found = self.records(item, item.layer)
             for place, record in enumerate(found):
                 joined = place < len(found) - 1
@@ -122,7 +122,7 @@ class _Writer:
             # They can't be seen, so only the program's own are any use.
             if self.original.program == PROGRAM and shape.kind == "point":
                 return [Record([point[:2]]) for point in shape.points]
-            self.new.note("A mark for the screen was left out")
+            self.new.note("marker-lost: A mark for the screen was left out")
             return []
         if isinstance(shape, Text):
             return self.text(shape, layer)
@@ -135,9 +135,9 @@ class _Writer:
             return [shape]
         pen = replace(shape.pen, width=0)
         if width <= self.across * WIDEST:
-            self.new.note("A wide line became a thin one")
+            self.new.note("width-changed: A wide line became a thin one")
             return [replace(shape, pen=pen)]
-        self.new.note("A wide line became its edges")
+        self.new.note("width-changed: A wide line became its edges")
         edges = [geometry.widen(points, width) for points in curves.strokes(shape, 0)]
         return [
             replace(shape, points=points[start : start + MOST_POINTS], closed=False, pen=pen)
@@ -164,8 +164,8 @@ class _Writer:
         if not plain.strip() or not shape.height:
             return []
         if plain != shape.text:
-            self.new.note("Some of the letters became the nearest ones that there are")
-        self.new.note("A text became lines, as mCAD has no others")
+            self.new.note("text-changed: Some of the letters became the nearest ones that there are")
+        self.new.note("text-changed: A text became lines, as mCAD has no others")
         lines = lettering.lines(replace(shape, text=plain, font=mcad.FONT)).lines
         return [self.line(Line(points, replace(shape.pen, dots=())), layer) for points in lines]
 
@@ -173,12 +173,14 @@ class _Writer:
         """What the program can't take, or not as exactly as it is."""
         points = [point for record in records for point in record.points]
         if not points:
-            self.new.note("mCAD can save an empty drawing, but it stops when it opens one")
+            self.new.note("file-info: mCAD can save an empty drawing, but it stops when it opens one")
             return
         furthest = max(abs(value) for point in points for value in point)
         error = max(furthest * FINEST, 5e-6)
         if self.across and error > self.across / 2000 and not self.same:
-            self.new.note("The program's numbers aren't exact enough for something so small or far away", error)
+            self.new.note(
+                "place-info: The program's numbers aren't exact enough for something so small or far away", error
+            )
         xs, ys = zip(*points, strict=True)
         if max(xs) - min(xs) > 2 * error:
             return
@@ -188,7 +190,9 @@ class _Writer:
         x, y = long.points[-1]
         where = records.index(long)
         records[where] = replace(long, points=[*long.points[:-1], (x + move, y)], rows=b"")
-        self.new.note("A line leans a little, as mCAD stops when it opens a drawing without any width", move)
+        self.new.note(
+            "line-changed: A line leans a little, as mCAD stops when it opens a drawing without any width", move
+        )
 
 
 def _ended(rows):

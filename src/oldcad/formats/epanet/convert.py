@@ -77,7 +77,7 @@ class _Converter:
                 self.new.problem = self.new.problem or DAMAGED
             self.new.objects.append(item)
         if found.backdrop:
-            self.new.note("The picture behind the map is in another file, and isn't here")
+            self.new.note("picture-lost: The picture behind the map is in another file, and isn't here")
         return self.new
 
     def attributes(self, item):
@@ -114,7 +114,7 @@ class _Converter:
 
     def node(self, node):
         if not node.placed:
-            self.new.note("Something isn't on the map, so it has no place here")
+            self.new.note("place-lost: Something isn't on the map, so it has no place here")
             return []
         x, y, size = node.x, node.y, self.size
         if node.kind == RESERVOIR:
@@ -162,11 +162,13 @@ class _Converter:
     def link(self, link, places):
         bends = [point for point in link.bends if all(map(math.isfinite, point))]
         if link.kind == network.LINK:
-            self.new.note("This kind of file doesn't say which nodes a link is between, so it only has its bends")
+            self.new.note(
+                "object-info: This kind of file doesn't say which nodes a link is between, so it only has its bends"
+            )
             return [Line(bends, self.pen)] if len(bends) > 1 else []
         ends = places.get(link.start), places.get(link.end)
         if None in ends:
-            self.new.note("Something between nodes that aren't on the map has no place here")
+            self.new.note("place-lost: Something between nodes that aren't on the map has no place here")
             return []
         points = [ends[0], *bends, ends[1]]
         (x, y), angle = middle_of(points)

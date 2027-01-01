@@ -25,7 +25,7 @@ def convert(document):
         if 0 < surface.macro <= len(macros):
             macros[surface.macro - 1].append(number)
         elif surface.macro:
-            new.note("A surface is in a macro that isn't in the file")
+            new.note("symbol-lost: A surface is in a macro that isn't in the file")
     if document.number is not None:
         macros = [[item.id for item in new.objects]]
     names = [name.decode("latin-1") for name in document.names]

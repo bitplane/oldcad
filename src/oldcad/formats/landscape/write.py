@@ -223,7 +223,7 @@ class _Writer:
             if least < 0 or least > size:
                 move[axis] = free - least
         if any(move):
-            self.new.note("Everything was moved to the corner of a plot")
+            self.new.note("place-changed: Everything was moved to the corner of a plot")
         self.move = tuple(move)
         self.box = [
             0,
@@ -255,7 +255,7 @@ class _Writer:
                 return self.area(shape, kind)
             case Text():
                 return self.text(shape)
-        self.new.note(f"A {type(shape).__name__.lower()} was left out")
+        self.new.note(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
     def rgb(self, colour):
@@ -268,14 +268,14 @@ class _Writer:
             point for place, point in enumerate(points) if not place or math.dist(point, points[place - 1]) > CLOSE
         ]
         if len(points) < 2:
-            self.new.note("A line too short for the program was left out")
+            self.new.note("line-lost: A line too short for the program was left out")
             return []
         wall = self.walls.get(int(kind.removeprefix(WALL))) if kind.startswith(WALL) else None
         if wall:
-            self.new.note("The walls are garden walls")
+            self.new.note("building-changed: The walls are garden walls")
             name, height, type_number = "Garden Wall", wall.height * UNITS.get(self.original.unit, 1) / UNITS["ft"], 0
         else:
-            self.new.note("Lines are edging, which has one colour")
+            self.new.note("colour-changed: Lines are edging, which has one colour")
             name, height, type_number = "Edging", 0.25, 2
         wide = line.pen.width or min(DOT, self.size / THIN) * max(1, line.pen.weight)
         middles = _with_middles(points, False)
@@ -289,7 +289,7 @@ class _Writer:
         return [_item(name, self.layer, _around(middles, wide), own)]
 
     def bubble(self, curve):
-        self.new.note("Circles and ellipses are bubbles, which have one colour")
+        self.new.note("colour-changed: Circles and ellipses are bubbles, which have one colour")
         radii = (curve.radius, curve.radius) if isinstance(curve, Arc) else curve.radii
         if isinstance(curve, Ellipse) and abs(math.sin(curve.angle)) > 0.5:
             radii = radii[::-1]
@@ -300,7 +300,7 @@ class _Writer:
     def area(self, area, kind):
         (edge,) = area.boundaries
         if self.rgb(area.fill.colour) == tables.WHITE:
-            self.new.note("White areas don't hide what's behind them")
+            self.new.note("fill-info: White areas don't hide what's behind them")
             around = Line(edge, area.pen, not area.open) if area.pen and isinstance(edge, list) else edge
             return self.shape(around, kind) if area.pen else []
         if not isinstance(edge, list):
@@ -308,7 +308,7 @@ class _Writer:
         points = _with_middles([self.at(point) for point in edge], True)
         rgb = self.rgb(area.fill.colour)
         near = min(tables.GROUND, key=lambda name: math.dist(tables.GROUND[name], rgb))
-        self.new.note("Areas are the kind of ground with the nearest colour, and its own line round it")
+        self.new.note("fill-changed: Areas are the kind of ground with the nearest colour, and its own line round it")
         own = [("POLYGON", points_text(points)), ("HEIGHT", "0" if near in tables.WET else "0.01001")]
         return [_item(near, self.layer, points, own)]
 
@@ -316,7 +316,7 @@ class _Writer:
         words = text.text.replace("\t", " ").strip()
         if not words or not text.height:
             return []
-        self.new.note("Texts are notes, which are black and bold and have one size on the screen")
+        self.new.note("text-changed: Texts are notes, which are black and bold and have one size on the screen")
         tall = NOTE
         x, y = self.at(text.position)
         top = y + BASELINE * tall

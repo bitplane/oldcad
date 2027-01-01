@@ -85,7 +85,7 @@ class _Converter:
         left, bottom, right, top = header[10:14]
         calls = [record.call for record in self.document.records[: len(UPSIDE_DOWN)]]
         if calls == UPSIDE_DOWN and top > bottom:
-            self.new.note("The page is upside down in the file, and was turned over")
+            self.new.note("place-changed: The page is upside down in the file, and was turned over")
             bottom, top = top, bottom
         if wide > 0 and high > 0 and left != right and bottom != top:
             self.new.unit = unit
@@ -209,7 +209,9 @@ class _Converter:
         """What areas are filled with, or None if it's nothing."""
         mode, interior = self.value(raw.MODE), self.value(raw.INTERIOR, atari.HOLLOW)
         if mode not in (REPLACE, SEE_THROUGH):
-            self.new.note("Something is drawn as if it only covers what's behind it, and the program mixed them")
+            self.new.note(
+                "order-changed: Something is drawn as if it only covers what's behind it, and the program mixed them"
+            )
         back = self.colour(0) if mode == REPLACE else None
         if interior == atari.HOLLOW:
             return back and Fill(back)
@@ -294,7 +296,7 @@ class _Converter:
             self.spaced(record)
             return
         if kind not in KINDS:
-            self.new.note("There's a kind of shape that nobody knows, so it isn't shown")
+            self.new.note("object-lost: There's a kind of shape that nobody knows, so it isn't shown")
             return
         if kind == raw.BAR:
             self.box(record)
@@ -421,7 +423,7 @@ class _Converter:
         self.shapes.append(Reference(name, Place((x, y, 0), (right - x, 0, 0), (0, top - y, 0))))
 
     def cells(self, record):
-        self.new.note("A picture made of dots isn't shown")
+        self.new.note("picture-lost: A picture made of dots isn't shown")
 
     # The ends of lines.
 

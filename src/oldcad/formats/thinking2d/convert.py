@@ -96,7 +96,9 @@ class _Converter:
             item.shapes = [Marker("fill", [point(record.points[0])])]
             style, colour = record.numbers
             item.attributes = {"fill style": drawing.Attribute(style), "colour": drawing.Attribute(tables.rgb(colour))}
-            self.new.note("What a click with the fill brush filled isn't there, as that depends on the screen")
+            self.new.note(
+                "fill-lost: What a click with the fill brush filled isn't there, as that depends on the screen"
+            )
         elif kind in FILLED:
             self.filled(item, record, pen)
         else:
@@ -114,7 +116,7 @@ class _Converter:
             cross = 0
             item.attributes = {"third point": drawing.Attribute(point(record.points[2]))}
             if way != BASE_ONLY:
-                self.new.note("A polygon is of a kind that oldcad doesn't know, and only has its base line")
+                self.new.note("line-lost: A polygon is of a kind that oldcad doesn't know, and only has its base line")
         else:
             width, cross, style = record.numbers
         thin = width <= 1
@@ -177,7 +179,7 @@ class _Converter:
             under = Fill(Colour(rgb=tables.GREY), back=fill.back, dots=tables.GREYS[style])
             item.drawn = [Area([edge], under), Area([edge], replace(fill, back=None), pen)]
         if style != tables.FILLED and style not in tables.RULED and style not in tables.DOTS:
-            self.new.note("An area has a fill that the program doesn't have, and is white there")
+            self.new.note("fill-lost: An area has a fill that the program doesn't have, and is white there")
         self.cross(item, cross)
 
     def thread(self, record, pen):
@@ -193,7 +195,7 @@ class _Converter:
             return []
         count = max(1, math.ceil((last - first) / size / (math.tau / PIECES)))
         if count > self.pieces:
-            self.new.note("A thread has too many waves to draw, and was left out")
+            self.new.note("object-lost: A thread has too many waves to draw, and was left out")
             return []
         self.pieces -= count
         step = (last - first) / count
@@ -220,9 +222,13 @@ class _Converter:
         words = self.words(record)
         if not words.strip():
             return []
-        self.new.note("The file doesn't have the font or size of a text, and the program may show another one")
+        self.new.note(
+            "font-changed: The file doesn't have the font or size of a text, and the program may show another one"
+        )
         if len(record.text) > tables.MOST_LETTERS:
-            self.new.note(f"What's after the first {tables.MOST_LETTERS} letters of a text may only be noise")
+            self.new.note(
+                f"text-info: What's after the first {tables.MOST_LETTERS} letters of a text may only be noise"
+            )
         x, y = point(record.points[0])
         place = x, y - tables.DROP
         shape = Text(place, words, tables.FONT, tables.HEIGHT, tables.WIDTH, pen=pen, proportional=False)
