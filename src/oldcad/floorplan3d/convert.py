@@ -36,7 +36,9 @@ FRONT, SPLASH = 25.4, 12.7  # of a worktop, over what's under it, and the edge a
 MOST_TURNS = 400  # steps of some stairs
 MOST_CORNERS = 2000000  # of everything that's put down, as many things can be of one big type
 SIZES = {(1, 9): 4, (1, 11): 8, (3, 11): 8, (4, 11): 8, (6, 11): 4}  # where the height, width and depth of boxes are
-
+RAIL = 50.8  # millimetres across one of a balcony
+DECK_POST = 70  # bytes before the end that the size of its posts is
+DRIVEWAY = "The program doesn't show driveways on the plan, so they're only in 3D"
 LIBRARY = "Some things only have their places marked, as oldcad doesn't know the shapes of their types"
 BOXES = "Cookers, fridges and other machines are only boxes"
 OTHERS = "The program shows other storeys in grey, and here they're on hidden layers"
@@ -50,7 +52,10 @@ TOO_MANY = "There are too many things with a lot of detail to show all of them"
 
 @dataclass
 class _Floor:
-    """A storey while it's being converted."""
+    """A storey while it's being converted.
+
+    The heights of walls, doors, windows, slabs and roofs are from 0, and those of all that's put down from the storey.
+    """
 
     storey: raw.Storey
     object: drawing.Object
@@ -183,8 +188,7 @@ class _Converter:
                 gaps.append(walls.Gap(*ends, part.place[2], part.place[2] + shape.height))
         colours = self.colours(record)
         drawn = [Lines(walls.lines_of(record, sides, gaps, floor.ends), PEN)]
-        level = floor.level
-        solid = walls.solid_of(record, sides, gaps, level, colours[min(1, len(colours) - 1)], FAINT)
+        solid = walls.solid_of(record, sides, gaps, colours[min(1, len(colours) - 1)], FAINT)
         start, end = walls.length_of(record)
         line = Builder(record.place, record.angle)
         bottom = min((piece.bottom for piece in record.pieces), default=0)
@@ -206,7 +210,7 @@ class _Converter:
         kind = self.document.types.get(part.type)
         name = kind.name if kind else ""
         place = Builder(wall.place, wall.angle).at(*part.place[:2])
-        level = floor.level + part.place[2]
+        level = part.place[2]
         builder = Builder(place, wall.angle + math.radians(part.angle), level)
         if not shape:
             self.drawing.note(LIBRARY)
@@ -284,9 +288,10 @@ class _Converter:
         outline = [corner[:2] for corner in record.corners]
         if len(outline) < 3:
             return
-        room = buildings.Room(record.name, outline)
+        # What's round some rooms, or a slab, is like a room without an area.
+        room = buildings.Room(record.name, outline) if record.area else None
         line = Line([(*point, floor.level) for point in outline], FAINT, True)
-        item = self.add(floor, "room", [line], [], name=record.name, trade=room, source=record)
+        item = self.add(floor, "room" if room else "outline", [line], [], name=record.name, trade=room, source=record)
         for part in record.parts:
             if part.kind == raw.LABEL:
                 self.safely_in(item, self.text, floor, part)
@@ -309,9 +314,17 @@ class _Converter:
         kinds = [None, *raw.SURFACES]
         if kinds.index(record.kind) == 1:
             # The floor and the ceiling of a room, which only show in 3D.
-            level = floor.level + record.height
-            mesh = Mesh([(*point, level) for point in outline], [list(range(len(outline)))], FAINT, Fill(colours[0]))
-            self.add(floor, "ceiling" if record.height else "floor", [mesh], [], parent=parent, source=record)
+            mesh = Mesh(
+                [(*point, record.height) for point in outline], [list(range(len(outline)))], FAINT, Fill(colours[0])
+            )
+            self.add(
+                floor,
+                "ceiling" if record.height > floor.level + 1 else "floor",
+                [mesh],
+                [],
+                parent=parent,
+                source=record,
+            )
             for part in record.parts:
                 self.safely(floor, part)
             return
@@ -319,10 +332,10 @@ class _Converter:
         # It's from the floor to the height in the file.
         drawn = [Line(outline, Pen(colour=colours[0]), True)]
         builder = Builder(level=floor.level)
-        builder.prism(outline, 0, record.height)
+        builder.prism(outline, 0, record.height - floor.level)
         shapes = [builder.mesh(colours[0], FAINT)]
         if name != "slab":
-            more, rails = self.rails(record, outline, name, floor.level + record.height)
+            more, rails = self.rails(record, outline, name, record.height)
             drawn += more
             shapes += rails
         self.add(floor, name, shapes, drawn, parent=parent, name=record.name, source=record)
@@ -379,7 +392,7 @@ class _Converter:
                 self.drawing.note(IMPOSSIBLE)
                 continue
             skipped |= bool(face.children)
-            points = [(x, y, z + floor.level) for x, y, z in face.corners]
+            points = [(x, y, z) for x, y, z in face.corners]
             shapes.append(Mesh(points, [list(range(len(points)))], FAINT, Fill(colours[0])))
             drawn.append(Line([point[:2] for point in points], pen, True))
         if skipped:
@@ -612,6 +625,8 @@ class _Converter:
     def lot(self, floor, record):
         """A piece of land, with the lines that nothing can be built past."""
         kind = self.type(record)
+        if not kind:
+            raise FormatError
         builder = Builder(record.place, math.radians(record.angle))
         count = struct.unpack_from("<I", kind.data, 52)[0]
         if not 2 < count <= (len(kind.data) - 56) // 144:
@@ -693,11 +708,6 @@ class _Converter:
                     length=width_of(words) * SMALL)  # fmt: skip
         shape = Dimension("aligned", [start, end, line], pen=PEN, roles=("first", "second", "line"))
         self.add(floor, "dimension", [shape], [Lines(lines, PEN), text])
-
-
-RAIL = 50.8  # millimetres across one of a balcony
-DECK_POST = 70  # bytes before the end that the size of its posts is
-DRIVEWAY = "The program doesn't show driveways on the plan, so they're only in 3D"
 
 
 def _opening(record):

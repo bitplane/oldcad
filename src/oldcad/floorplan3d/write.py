@@ -35,7 +35,7 @@ ACROSS = "The plan has lines across the faces of solids, as they had to be cut i
 ROUNDED = "The height of a turned text was rounded to whole millimetres"
 SHRUNK = "The letters of a text got smaller, so that it isn't much longer"
 HIDDEN = "Solids and turned texts on hidden layers went to the second floor, which is hidden"
-REDRAWN = "What was changed is more than a text or furniture, so all of the plan is lines and furniture now"
+REDRAWN = "What was changed is more than texts, lines or furniture, so all of the plan became lines"
 
 LIMITS = Limits(
     program=PROGRAM,
@@ -54,8 +54,9 @@ LIMITS = Limits(
     several=True,
     furthest=1e8,
 )
-# A model has solids of any colour, and areas in it can be solids too.
-DEEP = replace(LIMITS, shapes=(Area, Line, Text, Mesh), fills=(Fill(),), holes=True)
+# A model has solids of any colour, also white ones, and areas in it can be solids too.
+DEEP = replace(LIMITS, shapes=(Area, Line, Text, Mesh), fills=(Fill(),), holes=True, paper=None)
+PALE = 190  # how bright all of a colour is if it's hard to see on the plan
 
 
 def write(original):
@@ -97,7 +98,7 @@ def _changes(source, before, original):
         if was.source.kind == raw.IMPORTED:
             # It has all of its lines in one record, so that's made again.
             gone.add(was.source.number)
-            objects.append(item)
+            objects += [replace(child, layer=item.layer) for child in item.children]
             continue
         for old in was.children:
             if left.get(old.id) == old:
@@ -107,8 +108,7 @@ def _changes(source, before, original):
             if old.children or record is None or old.kind != "furniture" and record.kind not in LEAVES:
                 return None
             gone.add(record.number)
-        if left:
-            objects.append(replace(item, children=list(left.values())))
+        objects += [replace(child, layer=item.layer) for child in left.values()]
     return gone, [*objects, *storeys.values()]
 
 
@@ -255,7 +255,7 @@ class _Writer:
         for shape in item.shapes:
             layer = item.layer
             if isinstance(shape, Mesh) and shape.fill:
-                colour = self.new.rgb(shape.fill.colour, layer) or (0, 0, 0)
+                colour = self.solid_colour(shape.fill, layer)
                 shown = shape.sides() if shape.pen else [[False] * len(face) for face in shape.faces]
                 points = [_deep(point) for point in shape.points]
                 if shape.pen and any(len(face) > 3 for face in shape.faces):
@@ -265,7 +265,7 @@ class _Writer:
             elif isinstance(shape, Mesh):
                 lines += [(self.colour(shape.pen, layer), list(edge)) for edge in shape.edges]
             elif isinstance(shape, Area):
-                colour = self.new.rgb(shape.fill.colour, layer) or (0, 0, 0)
+                colour = self.solid_colour(shape.fill, layer)
                 faces.setdefault(colour, []).extend(_cut(shape.boundaries))
                 if shape.pen:
                     lines += [(self.colour(shape.pen, layer), [*edge, edge[0]]) for edge in shape.boundaries if edge]
@@ -278,8 +278,17 @@ class _Writer:
         if faces:
             self.furniture(item, floor, faces)
 
-    def colour(self, pen, layer):
+    def solid_colour(self, fill, layer):
+        rgb = self.new.rgb(fill.colour, layer) or (0, 0, 0)
+        # The plan has the sides in the same colour.
+        return tuple(level - CLOSE for level in PAPER) if math.dist(rgb, PAPER) < CLOSE / 2 else rgb
+
+    def rgb(self, pen, layer):
         rgb = self.new.rgb(pen.colour, layer) or (0, 0, 0)
+        return rgb if min(rgb) < PALE else (0, 0, 0)
+
+    def colour(self, pen, layer):
+        rgb = self.rgb(pen, layer)
         if rgb not in self.nearest:
             self.nearest[rgb], found = min(PALETTE, key=lambda colour: math.dist(colour[1], rgb))
             if math.dist(found, rgb) > CLOSE:
@@ -299,7 +308,7 @@ class _Writer:
         if turn[0] > 1 - 1e-9 and not shape.bold and not shape.slant:
             texts.append((self.colour(shape.pen, layer), (x, y + CAPITAL * high, z), high, shape.text))
             return
-        red, green, blue = self.new.rgb(shape.pen.colour, layer) or (0, 0, 0)
+        red, green, blue = self.rgb(shape.pen, layer)
         colour, style = red | green << 8 | blue << 16, bool(shape.slant) + 2 * shape.bold
         whole = min(max(1, round(high)), MOST_TEXT)
         if abs(whole - high) > high / 50:

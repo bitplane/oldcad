@@ -55,9 +55,9 @@ def lines_of(wall, sides, gaps, ends):
     return found
 
 
-def solid_of(wall, sides, gaps, level, colour, pen):
+def solid_of(wall, sides, gaps, colour, pen):
     """The wall itself, with holes in it."""
-    builder = Builder(wall.place, wall.angle, level)
+    builder = Builder(wall.place, wall.angle)
     left, right = sides[0], -sides[1]
     for piece in wall.pieces:
         low, high = min(piece.starts), max(piece.ends)
