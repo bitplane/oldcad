@@ -37,6 +37,7 @@ from oldcad import (
     risccad,
     stcad,
     studentcad,
+    sunsetcad,
     supercad,
     svg,
     technobox,
@@ -91,6 +92,7 @@ FORMATS = (
     cadvantage,
     pcdraftcad,
     supercad,
+    sunsetcad,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
