@@ -407,7 +407,8 @@ class _Simplifier:
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
                 self.note("Hatching became lines")
                 return item.drawn
-        return item.shapes if item.picture else []
+        # Some only have what the program drew.
+        return (item.shapes or item.drawn) if item.picture else []
 
     def only_named(self, fill):
         """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""
