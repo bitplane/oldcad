@@ -10,18 +10,21 @@ from dataclasses import replace
 
 from oldcad import curves, geometry, lettering
 from oldcad.errors import FormatError
+from oldcad.extent import points_of
 from oldcad.mastercad import document as raw
 from oldcad.mastercad import tables
 from oldcad.mastercad.convert import PAGE, PROGRAM, SOLID, convert
 from oldcad.risccad.tables import FONT
 from oldcad.shapes import Area, Line, Lines, Text
-from oldcad.simplify import Limits, at_real_size, simplify
+from oldcad.simplify import FINENESS, Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
 MOST_CORNERS = 120
-MOST_ELEMENTS = 20000
+MOST_ELEMENTS = 2900  # the program stops reading a little after this many, without a word, on a computer with 4 MB
+MOST_POINTS = 9900  # and after this many points
 FURTHEST = 1600  # metres from 0, as the program stops at anything that's further off its screen than that
 SMALLEST = 1  # metre across a drawing, so that it has enough steps to look right
+ROUGH = 300  # times smaller than a drawing that the errors of its curves are, if it has too many lines otherwise
 CLOSE = 1e-9
 
 
@@ -42,13 +45,11 @@ LIMITS = Limits(
     hides_layers=False,
     letters="latin-1",
     length_of=_length,
-    points=MOST_CORNERS,
     slants=True,
     mirrored_text=True,
     heights=True,
     several=True,
     groups=True,
-    keeps=lambda shape: isinstance(shape, Line),  # as it can have any number of them one after the other
 )
 PRINTED = replace(LIMITS, shapes=(Line, Lines, Text), heights=False)
 
@@ -63,20 +64,47 @@ def write(original):
     if before and before.unit == original.unit and before.layers == original.layers and before.views == original.views:
         were = {item.id: item for item in before.objects}
         kept = {item.id: item.source for item in original.objects if were.get(item.id) == item}
-    printed = isinstance(source, raw.PrintFile)
-    new = simplify(at_real_size(original), PRINTED if printed else LIMITS, same=kept)
-    looks = [getattr(shape, "pen", None) for item in new.objects if item.id not in kept for shape in _shapes(item)]
-    if any(pen and new.rgb(pen.colour, next(iter(new.layers))) not in (None, tables.INK) for pen in looks):
-        new.note("Every line is black")
+    plain = at_real_size(original)
+    if isinstance(source, raw.PrintFile):
+        new = _simpler(plain, PRINTED, kept, source)
+        return _printed(new, source, kept), new.notes
+    taken = {item.id: item for item in before.objects} if before else {}
+    new = _simpler(plain, LIMITS, kept, source)
+    elements = _Writer(new, kept, taken).run()
+    if _too_many(elements) and any(note.error for note in new.notes):
+        # Rounder curves than the program can open are no use.
+        size = _size([point for item in new.objects for shape in _shapes(item) for point in points_of(shape)])
+        new = _simpler(plain, LIMITS, kept, source, size / ROUGH or None)
+        elements = _Writer(new, kept, taken).run()
+    if _too_many(elements):
+        new.note(
+            f"{PROGRAM} only opens about {MOST_ELEMENTS} lines and faces or {MOST_POINTS} points, "
+            f"and this has {len(elements)} and {_points(elements)}"
+        )
+    return raw.Document(elements).to_bytes(), new.notes
+
+
+def _points(elements):
+    return sum(len(element.points) for element in elements)
+
+
+def _too_many(elements):
+    return len(elements) > MOST_ELEMENTS or _points(elements) > MOST_POINTS
+
+
+def _simpler(plain, limits, kept, source, tolerance=None):
+    """The drawing with only what the program has, apart from what came from its own file."""
+    new = simplify(plain, limits, tolerance, same=kept)
+    changed = [(shape, item) for item in new.objects if item.id not in kept for shape in _shapes(item)]
     if any(
-        isinstance(shape, Area) and len(shape.boundaries) > 1 for item in original.everything() for shape in item.shapes
+        getattr(shape, "pen", None) and _darkness(new.rgb(shape.pen.colour, item.layer)) < 1 for shape, item in changed
     ):
+        new.note("Every line is black")
+    if any(len(getattr(shape, "boundaries", ())) > 1 for item in plain.everything() for shape in item.shapes):
         new.note("There's a line from the edge of an area to each hole in it")
     if source and source.problem:
         new.note("What couldn't be read in the file was left out")
-    if printed:
-        return _printed(new, source, kept), new.notes
-    return _Writer(new, kept, {item.id for item in before.objects} if before else set()).run(), new.notes
+    return new
 
 
 def _printed(new, source, kept):
@@ -163,7 +191,8 @@ def _nearest(letter, known):
 
 class _Writer:
     def __init__(self, new, kept, taken):
-        self.new, self.kept, self.taken = new, kept, taken
+        self.new, self.kept = new, kept
+        self.taken = taken  # the objects that were in the file
 
     def run(self):
         self.found = []  # elements with their points in metres
@@ -180,13 +209,8 @@ class _Writer:
                 own, number = number, number + 1
             for shape in _shapes(item):
                 self.found += self.elements(shape, item, own)
-        if len(self.found) > MOST_ELEMENTS:
-            raise FormatError(
-                f"{PROGRAM} can only have {MOST_ELEMENTS} lines and faces, and this needs {len(self.found)}"
-            )
         place = self.fitted([element for element in self.found if id(element) not in same], bool(same))
-        found = [element if id(element) in same else self.in_steps(element, *place) for element in self.found]
-        return raw.Document(found).to_bytes()
+        return [element if id(element) in same else self.in_steps(element, *place) for element in self.found]
 
     # Shapes.
 
@@ -194,17 +218,20 @@ class _Writer:
         if isinstance(shape, Mesh):
             return self.mesh(shape, item, number)
         if isinstance(shape, Area):
-            shade = self.shade(shape.fill, item)
-            edges = [[_deep(point) for point in edge] for edge in curves.boundaries(shape, self.fineness(shape))]
-            return [raw.Element(_closed(edge), raw.FLAT, shade, number) for edge in edges if len(edge) > 2]
+            shade, size = self.shade(shape.fill, item), _size(points_of(shape))
+            edges = curves.boundaries(shape, size / FINENESS or 1)
+            pieces = [piece for edge in edges for piece in self.cut_up([_deep(point) for point in edge])]
+            return [raw.Element(_closed(piece), raw.FLAT, shade, number) for piece in pieces if len(piece) > 2]
         lines = _letters(shape, self.new) if isinstance(shape, Text) else _lines(shape)
         pairs = ([_deep(a), _deep(b)] for points in lines for a, b in itertools.pairwise(points))
         return [raw.Element(pair, raw.FLAT, raw.NO_SHADE, number) for pair in pairs]
 
-    def fineness(self, shape):
-        points = [point for edge in shape.boundaries if isinstance(edge, list) for point in edge]
-        sizes = [max(values) - min(values) for values in zip(*(point[:2] for point in points), strict=True)]
-        return max(sizes, default=1) / FURTHEST or 1
+    def cut_up(self, corners):
+        """A flat face in parts that the program can show."""
+        if len(corners) < MOST_CORNERS:
+            return [corners]
+        self.new.note(f"A face with more than {MOST_CORNERS} corners was cut up")
+        return geometry.cut_up(corners, MOST_CORNERS - 1)
 
     def mesh(self, shape, item, number):
         if shape.pen is None or shape.smooth or shape.hidden:
@@ -214,14 +241,10 @@ class _Writer:
             corners = [_deep(shape.points[place]) for place in face]
             if len(corners) < 3:
                 continue
-            pieces = [corners]
-            if len(corners) >= MOST_CORNERS:
-                self.new.note(f"A face with more than {MOST_CORNERS} corners was cut up")
-                pieces = geometry.cut_up(corners, MOST_CORNERS - 1)
-            for piece in pieces:
+            for piece in self.cut_up(corners):
                 wall = _wall(piece)
                 if wall:
-                    kind = raw.FLAT if item.kind == SOLID and item.id in self.taken else raw.WALL
+                    kind = raw.FLAT if item.id in self.taken and item.kind == SOLID else raw.WALL
                     found.append(raw.Element(wall, kind, shade, number))
                 else:
                     found.append(raw.Element(piece if len(piece) < 5 else _closed(piece), raw.FLAT, shade, number))
@@ -231,8 +254,8 @@ class _Writer:
         """The nearest of the eight shades, or none if nothing is known about it."""
         if fill is None:
             return raw.NO_SHADE
-        if item.id in self.taken and item.source:
-            for shade in {element.shade for element in item.source}:
+        if item.id in self.taken:
+            for shade in {element.shade for element in self.taken[item.id].source}:
                 if tables.FILLS[shade] == fill:
                     return shade
         if fill == tables.FILLS[raw.NO_SHADE]:
@@ -285,6 +308,10 @@ class _Writer:
         return replace(element, points=points)
 
 
+def _size(points):
+    return max((max(values) - min(values) for values in zip(*(point[:2] for point in points), strict=True)), default=0)
+
+
 def _deep(point):
     return tuple(map(float, point if len(point) == 3 else (*point, 0)))
 
@@ -298,8 +325,9 @@ def _wall(points):
     """A face between two upright sides, from the top of one of them as the program has it. Or None if it isn't one."""
     if len(points) != 4:
         return None
-    for turn in range(4):
-        a, b, c, d = found = points[turn:] + points[:turn]
+    for turn in range(8):
+        way = points[::-1] if turn % 2 else points
+        a, b, c, d = found = way[turn // 2 :] + way[: turn // 2]
         if a[:2] == d[:2] and b[:2] == c[:2] and a[:2] != b[:2] and a[2] > d[2] and b[2] > c[2]:
             return found
     return None
