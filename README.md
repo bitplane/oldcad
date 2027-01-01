@@ -59,6 +59,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | ProtoCAD 3D 2.0, DOS | `.pcf` | yes, but not the surface of a patch that doesn't have four edges | yes, with areas as outlines and no letters beyond ASCII |
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
 | Master CAD 1.00, Atari ST | `.obj`, `.prf` | yes, but not Wavefront's `.obj`. Its texts and dimensions are only lines | `.obj`, with texts and curves as lines, and changes to a `.prf` |
+| 3D Studio by Cobra Soft, Amstrad CPC | `.obj`, `.ani` | yes, but not Wavefront's `.obj`. An animation shows its first picture, and the others are hidden | `.obj`, with curves and texts as lines, and no more than 99 points and 99 edges |
 | WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
 | Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
