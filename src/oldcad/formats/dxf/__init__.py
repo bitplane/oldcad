@@ -3,6 +3,7 @@
 from oldcad.formats.dxf.convert import convert
 from oldcad.formats.dxf.document import Document, accepts
 from oldcad.formats.dxf.write import DEFAULT, VERSIONS, write
+from oldcad.shared.beside import nothing
 
 __all__ = [
     "DEFAULT",
@@ -14,6 +15,11 @@ __all__ = [
 ]
 
 
-def read(data, tolerant=False):
-    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file."""
-    return convert(Document.parse(data, tolerant))
+def read(data, tolerant=False, beside=nothing):
+    """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file.
+
+    Its pictures are in other files.
+    """
+    document = Document.parse(data, tolerant)
+    document.beside = beside
+    return convert(document)

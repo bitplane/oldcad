@@ -19,6 +19,7 @@ SHOWN = {
     "flex-left": (10, 10),
     "flex-right": (15, 40),
     "flex-straight": (5, 0),
+    "graphic-bmp": (2, 2),
     "group-tracks": (0, 0),
     "line-diagonal": (0, 0),
     "line-layer1-hidden": (0, 0),

@@ -13,11 +13,12 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import mtcad
 from oldcad.formats.mtcad import document as raw
-from oldcad.formats.mtcad import links, tables
+from oldcad.formats.mtcad import tables
 from oldcad.formats.mtcad.document import Document, Item
 from oldcad.model.shapes import Arc, Area, Colour, Line, Marker, Reference, Text
 from oldcad.shared import curves, raster
 from oldcad.shared.beside import beside
+from oldcad.shared.beside import linked as found_by
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "mtcad"
@@ -245,9 +246,9 @@ def test_only_files_beside_it_are_read(tmp_path):
     (tmp_path / "out.dra").write_bytes(b"secret")
     (tmp_path / "in" / "near.dra").write_bytes(b"near")
     near = beside(tmp_path / "in" / "drawing.dra")
-    assert links.load(near, "NEAR.DRA") == b"near"
-    assert links.load(near, "../out.dra") is None
-    assert links.load(near, str(tmp_path / "out.dra")) is None
+    assert found_by(near, "NEAR.DRA") == b"near"
+    assert found_by(near, "../out.dra") is None
+    assert found_by(near, str(tmp_path / "out.dra")) is None
 
 
 def test_drawings_shown_over_it():

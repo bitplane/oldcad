@@ -14,8 +14,8 @@ NEAR = 7  # pixels across that a line can be off in, as each has its own way to 
 SCREENS = sorted((OURS / "screen").glob("*.png")) + sorted((OURS / "fine").glob("*.png"))
 
 
-# A hint is over the first of these, and the others only have pictures and figures, which are in files that aren't here.
-SCREENS = [path for path in SCREENS if path.stem not in ("layers", "picture", "figures", "pages")]
+# A hint is over the first of these, and the others only have figures, which are in files that aren't here.
+SCREENS = [path for path in SCREENS if path.stem not in ("layers", "figures", "pages")]
 USUAL = 25, 15
 # How many pixels in a thousand have nothing like them near by, ours first, as our letters are another font.
 # Two of these have figures, which are crosses in ours.

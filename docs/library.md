@@ -98,6 +98,28 @@ bolt = drawing.symbol("Bolt", Arc((0, 0), 1))
 drawing.copy(bolt, (10, 10), scale=2)
 ```
 
+### Pictures in a drawing
+
+A `Picture` has a file such as a PNG, JPEG or BMP in its `data`, and a place that says where it goes. That's its bottom
+left corner, its size, its angle and whether it's mirrored:
+
+```python
+from pathlib import Path
+
+from oldcad.model.shapes import Picture, Place
+
+photo = Picture(Place.at((10, 20), (40, 30), angle=0.1), Path("site.jpg").read_bytes(), "site.jpg")
+drawing.add(photo)
+```
+
+`name` is the file that it's from, just as the drawing has it, which can be a whole path on an old computer. Some programs
+only kept that. `read` looks for those files beside the drawing and in folders there, and `data` is empty if there's
+none. Then only a frame is drawn, and the same goes for kinds that Pillow can't open. Formats that can't hold
+pictures get a frame too, with the note `picture-lost`. Home Plan Pro and DXF 2007 get the name of the file without
+its pixels, so copy that file to where the drawing goes.
+
+To get the pixels, use `Image.open(io.BytesIO(photo.data))` with Pillow.
+
 ## Saving
 
 ```python

@@ -3,7 +3,7 @@
 import math
 from dataclasses import replace
 
-from oldcad.model.shapes import Place, Shape
+from oldcad.model.shapes import Picture, Place, Shape
 from oldcad.model.solids import SOLIDS, Extrusion
 
 
@@ -30,6 +30,8 @@ def is_deep(shape):
 
 def _corners(shape):
     """Some of the points of a flat shape, which show if it has any depth."""
+    if isinstance(shape, Picture):
+        yield from shape.corners
     for name in ("points", "lines", "boundaries", "parts"):
         for point in getattr(shape, name, ()):
             if isinstance(point, Shape):

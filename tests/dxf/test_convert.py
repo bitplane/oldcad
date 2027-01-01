@@ -157,3 +157,14 @@ def test_lines_only():
     drawing = read(0, "LINE", 10, 0, 20, 0, 30, 5, 11, 1, 21, 1, 31, 6)
     assert isinstance(drawing.objects[0].shapes[0], Line)
     assert drawing.objects[0].shapes[0].points == [(0, 0, 5), (1, 1, 6)]
+
+
+def test_a_picture():
+    """A9CAD made it, from a picture of 64 by 64 dots."""
+    folder = DATA / "a9cad"
+    drawing = oldcad.read(folder / "image.dxf")
+    (picture,) = drawing.objects[0].shapes
+    assert [pytest.approx(point, abs=1e-9) for point in ((0, 0), (2, 0), (2, 2), (0, 2))] == [
+        point[:2] for point in picture.corners
+    ]
+    assert (picture.name, picture.data) == ("C:\\t\\check.bmp", (folder / "check.bmp").read_bytes())

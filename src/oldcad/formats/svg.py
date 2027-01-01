@@ -1,5 +1,6 @@
 """Writes any drawing as an SVG picture, at its real size in millimetres."""
 
+import base64
 import itertools
 import math
 import re
@@ -8,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Seen
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, parts
+from oldcad.shared import curves, dimensions, geometry, parts, pixels
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
@@ -49,7 +50,7 @@ def _keeps(shape):
 LIMITS = Limits(
     program="SVG",
     unit="mm",
-    shapes=(kinds.Line, kinds.Arc, kinds.Ellipse, kinds.Area, kinds.Text, kinds.Reference),
+    shapes=(kinds.Line, kinds.Arc, kinds.Ellipse, kinds.Area, kinds.Text, kinds.Reference, kinds.Picture),
     styles=None,
     weights=tuple(range(1, 21)),
     layers=100000,
@@ -153,6 +154,7 @@ class _Writer:
         self.defs = {}  # elements by what they're made from, which can be used many times
         self.symbols = {}  # the marks of each, by its number and the colour of the layer that it's on
         self.names = {}
+        self.pictures = {}  # links to what's in them, by that
         seen = list(original.walk())
         tilted = any(view.open and view.turn and not view.turn.flat for view in original.views.values())
         self.solid = tilted or any(map(has_depth, seen))
@@ -300,6 +302,8 @@ class _Writer:
             return self.text(shape, look)
         if isinstance(shape, kinds.Area):
             return self.area(shape, look)
+        if isinstance(shape, kinds.Picture):
+            return self.picture(shape)
         path = _path(shape)
         if not path:
             return None
@@ -311,6 +315,31 @@ class _Writer:
         else:
             text = _tag("path", d=path, **looks)
         return _Mark(text, _Box.around(points), _Box.around(points) if shape.pen.width else _Box())
+
+    def picture(self, shape):
+        """A picture that's in the file too, or a frame if there are no pixels to put there."""
+        box = _Box.around(shape.corners)
+        if shape.data not in self.pictures:
+            found = pixels.as_one_of(shape.data, ("png", "jpeg", "gif"))
+            self.pictures[shape.data] = found and f"data:image/{found[1]};base64,{base64.b64encode(found[0]).decode()}"
+        if not (link := self.pictures[shape.data]):
+            self.new.note("picture-lost: There's only a frame for a picture that isn't here or can't be read")
+            return self.drawn(shape.frame, _Look(self, self.rgb(kinds.Colour(), None), False))
+        # Its first row is at the top, and it's 1 by 1 until it's put in its place.
+        low, _, right, left = shape.corners
+        across, down = ([b - a for a, b in zip(left[:2], end[:2], strict=True)] for end in (right, low))
+        matrix = across[0], -across[1], down[0], -down[1], left[0], -left[1]
+        text = _tag(
+            "image",
+            width=1,
+            height=1,
+            preserveAspectRatio="none",
+            transform=f"matrix({' '.join(map(_number, matrix))})",
+            # Old pictures don't have enough pixels to be made smooth.
+            image_rendering="pixelated",
+            xlink__href=link,
+        )
+        return _Mark(text, box, box)
 
     def stroke(self, pen, look):
         """The attributes for a line."""
@@ -491,6 +520,10 @@ class _Writer:
         big = max(place.scale) or 1
         pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
         ink = None
+        if isinstance(shape, kinds.Picture):
+            moved = curves.moved(shape, place, self.fine)
+            points = [(*point, 0)[:3] for point in moved.corners]
+            return [Piece(points, [False] * 4, (moved, None, layer))]
         if pen:
             pen = (
                 pen
@@ -534,7 +567,9 @@ class _Writer:
             paint, ink, layer = piece.look
             points = [(x * size, y * size) for x, y, _ in piece.points]
             box, text = _Box.around(points), ""
-            if paint:
+            if isinstance(paint, kinds.Picture):
+                text = self.part_of(paint, points)
+            elif paint:
                 colour = _colour(lit(*paint, piece.normal))
                 # A thin line of its own colour hides the crack between it and the next face.
                 thin = DOT * self.millimetre / 4
@@ -546,6 +581,13 @@ class _Writer:
                     text += _tag("path", d=lines, **ink)
             if text:
                 yield layer, _Mark(text, box, box if paint else _Box())
+
+    def part_of(self, picture, points):
+        """A picture, without what's outside of some corners."""
+        key = "part", tuple(points)
+        self.names[key] = name = f"part{len(self.names) + 1}"
+        self.defs[key] = _tag("clipPath", _tag("path", d=_corners(points) + "Z"), id=name)
+        return _tag("g", self.picture(picture).text, clip_path=f"url(#{name})")
 
     def wires(self, pieces):
         """Lines with nothing to hide them, joined up again."""

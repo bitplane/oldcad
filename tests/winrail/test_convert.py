@@ -286,3 +286,11 @@ def test_damaged(name):
             winrail.write(drawing)
         except oldcad.FormatError:
             pass
+
+
+def test_a_picture():
+    (item,) = (item for item in read("fine/graphic-bmp.ral").objects if item.word == "picture")
+    (picture,) = item.shapes
+    assert picture.corners == [(501, -1518), (2140, -1518), (2140, -397), (501, -397)]
+    assert picture.name == "C:\\DRAW\\mixed.BMP"
+    assert picture.data.startswith(b"BM")

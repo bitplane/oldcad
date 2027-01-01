@@ -18,9 +18,10 @@ __all__ = [
 def read(data, tolerant=False, beside=nothing):
     """Read a drawing from bytes. A tolerant one gives whatever can be read of a damaged file.
 
-    Its figures are in the program's own files.
+    Its figures are in the program's own files, and its pictures in others.
     """
     document = Document.parse(data, tolerant)
     pages = {record.number(PAGE) for record in document.records if record.kind == FIGURE}
     document.figures = figures.load(beside, pages)
+    document.beside = beside
     return convert(document)

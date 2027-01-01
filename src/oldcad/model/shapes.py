@@ -341,6 +341,30 @@ class Table(Shape):
 
 
 @dataclass
+class Picture(Shape):
+    """A flat picture made of dots, such as a photo or a map to draw over.
+
+    The place is where a square that's 1 by 1 goes, with the picture's bottom left corner at its origin. So
+    `Place.at(corner, (width, height), angle, mirrored)` is all that most of them need. What's behind it shows
+    where the data has see-through dots, as a PNG can.
+    """
+
+    place: Place
+    data: bytes = field(default=b"", repr=False)  # a whole file, such as a PNG or a BMP, or empty if it isn't there
+    name: str = ""  # of the file that it's from, just as the drawing has it, which can be a whole path
+
+    @property
+    def corners(self):
+        """Where its bottom left, bottom right, top right and top left corners go."""
+        return [self.place.point(corner) for corner in ((0, 0), (1, 0), (1, 1), (0, 1))]
+
+    @property
+    def frame(self):
+        """A line round it, to show where it goes."""
+        return Line(self.corners, closed=True, layer=self.layer)
+
+
+@dataclass
 class Reference(Shape):
     """A copy of a symbol or an object, which stays where it is in the tree. A symbol may not be in the file."""
 

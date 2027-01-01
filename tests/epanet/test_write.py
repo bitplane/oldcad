@@ -258,3 +258,14 @@ def test_the_program_kept_it(name):
             for point, place in zip(points_of(shape), points_of(same), strict=True):
                 assert point == near(place, abs=0.02)
     assert ours.unit == theirs.unit
+
+
+def test_the_backdrop_stays():
+    path = MINE / "fine" / "backdrop.net"
+    drawing = oldcad.read(path)
+    drawing.objects[1].attributes.clear()
+    again, _ = written(drawing)
+    assert again.source.network.backdrop == drawing.source.network.backdrop
+    del drawing.objects[0]
+    again, _ = written(drawing)
+    assert again.source.network.backdrop == ""

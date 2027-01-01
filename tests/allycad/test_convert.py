@@ -13,6 +13,7 @@ from oldcad.formats.allycad import labels, patterns, tables
 from oldcad.formats.allycad.convert import unit_of
 from oldcad.model import shapes
 from oldcad.shared import curves, raster
+from oldcad.shared.beside import beside
 
 DATA = Path(__file__).parents[1] / "data" / "allycad"
 FINE = DATA / "fine"
@@ -345,3 +346,16 @@ def test_settings():
     assert sizes.style.font == "Arial"
     assert len(tables.PENS) == 256
     assert patterns.marks(0) == ()
+
+
+def test_a_picture():
+    """It's 32 by 24 dots, with 1 millimetre for each, from its top left corner."""
+    path = FINE / "bitmap.drg"
+    alone = oldcad.read(path)
+    (picture,) = alone.objects[0].shapes
+    assert picture.corners == [pytest.approx(point) for point in ((10, 36), (42, 36), (42, 60), (10, 60))]
+    assert (picture.name, picture.data) == ("C:\\in\\tiles.bmp", b"")
+    assert raster.missing_parts(alone) == ["picture C:\\in\\tiles.bmp"]
+    assert [note.code for note in alone.notes] == ["picture-lost"]
+    drawing = oldcad.read(path.read_bytes(), beside=beside(FINE / "picture-in" / "bitmap.drg"))
+    assert drawing.objects[0].shapes[0].data == (FINE / "picture-in" / "tiles.bmp").read_bytes()

@@ -20,9 +20,11 @@ from oldcad.model.shapes import (
     Marker,
     Outline,
     Pen,
+    Picture,
     Place,
     Reference,
 )
+from oldcad.shared.beside import NOT_HERE, linked
 
 HATCH, OWN_PEN = 0x0F, 0x10000  # the top byte of a fill that's a pattern, and that it has pens of its own
 BY_THREES, BY_FOURS, CLOSED = 2, 4, 16  # how a polyline goes through its points
@@ -439,13 +441,15 @@ class Maker:
         return [Area([shape.points if isinstance(shape, Line) else shape], fill, pen, open=not closed)]
 
     def bitmap(self, record):
-        """Only where the picture goes, as it's in another file."""
+        """A picture, which is in another file."""
         left, top = self.points(record, 1, 12)[0]
         across, down = record.all("2H", 28)
         wide, high = (abs(size) * self.mm * self.stored / raw.MILLIMETRE for size in record.all("2d", 32))
-        self.note(f"picture-lost: The picture {record.text(52, 260)} is in another file, so there's only a frame")
-        right, bottom = left + across * wide, top - down * high
-        return [Line([(left, top), (right, top), (right, bottom), (left, bottom)], Pen(), True)], None
+        name, size = record.text(52, 260), (across * wide, down * high)
+        data = linked(self.document.beside, name) or b""
+        if not data:
+            self.note(NOT_HERE)
+        return [Picture(Place.at((left, top - size[1]), size), data, name)], None
 
     def dimension(self, record):
         kind, mm, sizes = record.kind, self.mm, self.sizes

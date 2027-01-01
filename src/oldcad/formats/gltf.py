@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, lettering, parts, triangles
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
@@ -37,6 +37,7 @@ FLOAT, WHOLE = 5126, 5125
 VERTICES, INDICES = 34962, 34963
 UNLIT = "KHR_materials_unlit"
 NOWHERE = kinds.Place()
+NEAREST, EDGE = 9728, 33071  # how pictures are shown: with sharp pixels, and only once
 
 
 def write(original, version="glb"):
@@ -50,6 +51,7 @@ class _Paint:
     rgb: tuple
     cover: float = 1
     lit: bool = False
+    picture: tuple = ()  # a whole file and what kind it is
 
 
 @dataclass
@@ -61,6 +63,7 @@ class _Piece:
     corners: list
     normals: list = ()  # one for each corner, for triangles
     level: int = 0  # how many flat things it's above
+    spots: list = ()  # where each corner is on a picture, across and down from its top left, if it has one
 
 
 @dataclass
@@ -391,7 +394,7 @@ class _Writer:
         for piece in part.pieces:
             up = piece.level * self.lift if self.flat else 0
             corners = [(x, y, z + up) for x, y, z in piece.corners]
-            normals = piece.normals
+            normals, spots = piece.normals, piece.spots
             if back:
                 corners = [tuple(length * size for length in back.point(point)) for point in corners]
                 axes = part.place.x, part.place.y, part.place.z
@@ -399,30 +402,31 @@ class _Writer:
             corners = [tuple(length / 1000 for length in self.turned(point)) for point in corners]
             normals = [self.turned(way) for way in normals]
             if over and piece.mode == TRIANGLES:
-                corners, normals = _turned_over(corners), _turned_over(normals)
-            points, ways = groups.setdefault((piece.mode, piece.paint), ([], []))
+                corners, normals, spots = map(_turned_over, (corners, normals, spots))
+            points, ways, places = groups.setdefault((piece.mode, piece.paint), ([], [], []))
             points += corners
             ways += normals
-        every = [point for points, _ in groups.values() for point in points]
+            places += spots
+        every = [point for points, *_ in groups.values() for point in points]
         low, high = ([pick(values) for values in zip(*every, strict=True)] for pick in (min, max))
         middle = (0, 0, 0)
         if max(map(abs, (*low, *high))) > FAR * max(b - a for a, b in zip(low, high, strict=True)):
             middle = tuple((a + b) / 2 for a, b in zip(low, high, strict=True))
         primitives = []
-        for (mode, paint), (points, ways) in groups.items():
-            if primitive := self.primitive(mode, points, ways, middle):
+        for (mode, paint), (points, ways, places) in groups.items():
+            if primitive := self.primitive(mode, points, ways, middle, places):
                 primitives.append(primitive | {"mode": mode, "material": self.material(paint)})
         if not primitives:
             return None, middle
         self.meshes.append({"name": name, "primitives": primitives})
         return len(self.meshes) - 1, middle
 
-    def primitive(self, mode, points, ways, middle):
+    def primitive(self, mode, points, ways, middle, spots=()):
         """Write the corners of some triangles, lines or points, each of them once."""
         moved = array("f", (a - b for point in points for a, b in zip(point, middle, strict=True)))
         corners = list(zip(moved[::3], moved[1::3], moved[2::3], strict=True))
         if mode == TRIANGLES:
-            corners = list(zip(corners, ways, strict=True))
+            corners = list(zip(corners, ways, spots or [None] * len(corners), strict=True))
         each = {POINTS: 1, LINES: 2, TRIANGLES: 3}[mode]
         known, indices = {}, array("I")
         for group in zip(*[iter(corners)] * each, strict=True):
@@ -437,9 +441,11 @@ class _Writer:
         lists = {"POSITION": [corner[0] for corner in known] if mode == TRIANGLES else list(known)}
         if mode == TRIANGLES:
             lists["NORMAL"] = [corner[1] for corner in known]
+        if spots:
+            lists["TEXCOORD_0"] = [(*corner[2], 0) for corner in known]
         for name, vectors in lists.items():
             about = {"bufferView": 0, "byteOffset": 4 * len(self.vectors), "componentType": FLOAT}
-            about |= {"count": len(vectors), "type": "VEC3"}
+            about |= {"count": len(vectors), "type": "VEC2" if name == "TEXCOORD_0" else "VEC3"}
             if name == "POSITION":
                 about["min"], about["max"] = ([pick(v) for v in zip(*vectors, strict=True)] for pick in (min, max))
             self.vectors.extend(value for vector in vectors for value in vector)
@@ -465,16 +471,27 @@ class _Writer:
         if self.meshes:
             vectors, numbers = _little(self.vectors), _little(self.numbers)
             data = vectors + numbers
+            pictures = list(dict.fromkeys(paint.picture for paint in self.materials if paint.picture))
             found |= {
                 "meshes": self.meshes,
-                "materials": [_material(paint) for paint in self.materials],
+                "materials": [_material(paint, pictures) for paint in self.materials],
                 "accessors": self.accessors,
                 "bufferViews": [
                     {"buffer": 0, "byteLength": len(vectors), "byteStride": 12, "target": VERTICES},
                     {"buffer": 0, "byteOffset": len(vectors), "byteLength": len(numbers), "target": INDICES},
                 ],
-                "buffers": [{"byteLength": len(data)}],
             }
+            for picture, kind in pictures:
+                found["bufferViews"].append({"buffer": 0, "byteOffset": len(data), "byteLength": len(picture)})
+                data += picture + bytes(-len(picture) % 4)
+            if pictures:
+                places = range(len(pictures))
+                found["images"] = [
+                    {"bufferView": 2 + place, "mimeType": f"image/{pictures[place][1]}"} for place in places
+                ]
+                found["samplers"] = [{"magFilter": NEAREST, "wrapS": EDGE, "wrapT": EDGE}]
+                found["textures"] = [{"source": place, "sampler": 0} for place in places]
+            found["buffers"] = [{"byteLength": len(data)}]
             if not all(paint.lit for paint in self.materials):
                 found["extensionsUsed"] = [UNLIT]
         if version == "gltf":
@@ -506,10 +523,30 @@ class _Shape:
                 self.note("symbol-lost: A symbol that isn't in the file was left out")
             elif isinstance(one, kinds.Text):
                 yield from self.text(one)
+            elif isinstance(one, kinds.Picture):
+                yield from self.picture(one)
             elif isinstance(one, curves.STROKES):
                 if isinstance(one, curves.CURVES):
                     self.note("curve-changed: A curve became short lines")
                 yield from self.lines(curves.strokes(one, self.fine), one.pen)
+
+    def picture(self, shape):
+        """Two triangles with a picture on them, or a frame."""
+        found = pixels.as_one_of(shape.data, ("png", "jpeg"))
+        if not found:
+            self.note("picture-lost: There's only a frame for a picture that isn't here or can't be read")
+            yield from self.lines([[*shape.corners, shape.corners[0]]], shape.frame.pen)
+            return
+        corners = list(zip(self.put(shape.corners), ((0, 1), (1, 1), (1, 0), (0, 0)), strict=True))
+        corners = [corners[number] for number in (0, 1, 2, 0, 2, 3)]
+        way = triangles.normal([point for point, _ in corners[:3]])
+        if not way:
+            return
+        if self.writer.flat and way[2] < 0:
+            corners, way = corners[::-1], tuple(-length for length in way)
+        points, spots = map(list, zip(*corners, strict=True))
+        paint = _Paint((255, 255, 255), 1, not self.writer.flat, found)
+        yield _Piece(TRIANGLES, paint, points, [way] * 6, spots=spots)
 
     def simpler(self, shape):
         if isinstance(shape, kinds.Table):
@@ -766,7 +803,7 @@ def _turned_over(corners):
 
 def _clipped(piece, window):
     """The part of something flat that's in a view."""
-    corners = []
+    corners, spots = [], []
     if piece.mode == POINTS:
         corners = [p for p in piece.corners if window[0] <= p[0] <= window[2] and window[1] <= p[1] <= window[3]]
     elif piece.mode == LINES:
@@ -774,11 +811,25 @@ def _clipped(piece, window):
             for line in geometry.clip_line([point[:2] for point in pair], window):
                 corners += [(*point, 0) for point in line]
     else:
-        for triangle in zip(*[iter(piece.corners)] * 3, strict=True):
+        for number, triangle in enumerate(zip(*[iter(piece.corners)] * 3, strict=True)):
             left = geometry.clip_area([point[:2] for point in triangle], window)
             for a, b in itertools.pairwise(left[1:]):
                 corners += [(*left[0], 0), (*a, 0), (*b, 0)]
-    return replace(piece, corners=corners, normals=[(0, 0, 1)] * len(corners) if piece.mode == TRIANGLES else ())
+                if piece.spots:
+                    own = piece.spots[number * 3 : number * 3 + 3]
+                    spots += [_spot(point, triangle, own) for point in (left[0], a, b)]
+    return replace(
+        piece, corners=corners, spots=spots, normals=[(0, 0, 1)] * len(corners) if piece.mode == TRIANGLES else ()
+    )
+
+
+def _spot(point, triangle, spots):
+    """Where a point in a triangle is on a picture, from where the corners are on it."""
+    (ax, ay), (bx, by), (cx, cy) = (corner[:2] for corner in triangle)
+    size = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+    b = ((point[0] - ax) * (cy - ay) - (cx - ax) * (point[1] - ay)) / size
+    c = ((bx - ax) * (point[1] - ay) - (point[0] - ax) * (by - ay)) / size
+    return tuple(p + (q - p) * b + (r - p) * c for p, q, r in zip(*spots, strict=True))
 
 
 def _mixed(rgb, other, share):
@@ -791,11 +842,16 @@ def _linear(level):
     return round(level / 12.92 if level <= 0.04045 else ((level + 0.055) / 1.055) ** 2.4, 6)
 
 
-def _material(paint):
+def _material(paint, pictures):
     look = {"baseColorFactor": [*map(_linear, paint.rgb), paint.cover], "metallicFactor": 0}
     look["roughnessFactor"] = 0.9
     found = {"name": "#" + "".join(f"{level:02x}" for level in paint.rgb), "pbrMetallicRoughness": look}
     found["doubleSided"] = True
+    if paint.picture:
+        found["name"] = "Picture"
+        look["baseColorTexture"] = {"index": pictures.index(paint.picture)}
+        if paint.picture[1] == "png":
+            found["alphaMode"] = "MASK"  # as it can have see-through pixels
     if paint.cover < 1:
         found["alphaMode"] = "BLEND"
     if not paint.lit:

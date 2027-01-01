@@ -5,6 +5,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
+from oldcad.shared.beside import nothing
 
 START = b"\xac\x01\0\0\x01\0"  # the first record, which is always as long
 BLOCK_END, ABOUT, OBJECT, LINE, ARC, TEXT = 0, 1, 2, 3, 4, 6
@@ -160,6 +161,7 @@ class Document:
     records: list = field(default_factory=list)
     rest: bytes = b""  # what couldn't be read, at the end
     problem: str = ""
+    beside: object = field(default=nothing, repr=False, compare=False)  # finds the files of its pictures
 
     @classmethod
     def parse(cls, data, tolerant=False):

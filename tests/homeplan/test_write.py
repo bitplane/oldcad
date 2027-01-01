@@ -16,7 +16,7 @@ from oldcad.formats.homeplan import document as raw
 from oldcad.formats.homeplan.convert import zoom_of
 from oldcad.formats.homeplan.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Picture, Place, Text
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 PEN = Pen()
@@ -161,11 +161,16 @@ def test_a_figure_of_the_programs_own():
 
 
 def test_a_picture():
-    after, _ = written(made(Reference("C:\\a.bmp", Place.at((10, -40), (20, 30)))))
+    after, notes = written(made(Picture(Place.at((10, -40), (20, 30)), b"", "C:\\a.bmp")))
     (record,) = after.records
     assert record.kind == raw.PICTURE
     assert record.ends == ((320, 320), (960, 1280))
     assert record.words(raw.WORDS, raw.MOST_WORDS) == b"C:\\a.bmp"
+    assert notes == ["The pictures are in files of their own, which the drawing only has the names of"]
+    for odd in (Picture(Place.at((10, -40), (20, 30), 0.1), b"", "C:\\a.bmp"), Picture(Place.at((0, 0)), b"", "a.txt")):
+        after, notes = written(made(odd))
+        assert after.records[0].kind != raw.PICTURE
+        assert notes[0] == "A picture became only a frame"
 
 
 def test_limits():

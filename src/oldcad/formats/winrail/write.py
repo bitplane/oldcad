@@ -14,8 +14,8 @@ from oldcad.formats.winrail import document as raw
 from oldcad.formats.winrail import tables
 from oldcad.formats.winrail.convert import GROUND, Style, convert
 from oldcad.formats.winrail.document import Builder, Document, Ground
-from oldcad.model.shapes import BY_LAYER, Arc, Area, Dimension, Fill, Line, Lines, Marker, Pen, Place, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.model.shapes import BY_LAYER, Arc, Area, Dimension, Fill, Line, Lines, Marker, Pen, Picture, Place, Text
+from oldcad.shared import curves, geometry, parts, pixels
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -32,6 +32,14 @@ STEPS = [step * 10**power for power in range(30) for step in (1, 2, 5)]
 MOST_BIGGER = 15  # of those steps
 FURTHEST = 1 << 30  # that a whole number can be
 LAYER_AT = 16  # where an element has its layer
+
+
+def keeps(thing):
+    """Whether something odd can stay: a picture, or one of the program's own dimensions."""
+    if isinstance(thing, Picture):
+        return pixels.is_upright(thing) and pixels.as_one_of(thing.data, ("bmp",)) is not None
+    return isinstance(thing, Dimension) and isinstance(thing.style, Style) and len(thing.points) == 2
+
 
 LIMITS = Limits(
     program="WinRail",
@@ -54,7 +62,7 @@ LIMITS = Limits(
     bold=True,
     wide_lines=True,
     several=True,
-    keeps=lambda thing: isinstance(thing, Dimension) and isinstance(thing.style, Style) and len(thing.points) == 2,
+    keeps=keeps,
 )
 
 
@@ -181,7 +189,7 @@ class _Writer:
             return
         left, bottom, right, top = around(replace(self.new, objects=[_with_boxes(item) for item in self.new.objects]))
         long = max(right - left, top - bottom)
-        rough = any(isinstance(shape, (Area, Text)) for item in self.new.objects for shape in item.shapes)
+        rough = any(isinstance(shape, (Area, Picture, Text)) for item in self.new.objects for shape in item.shapes)
         size = 1
         if long > LARGEST:
             smaller = next((step for step in STEPS if long <= LARGEST * step), STEPS[-1])
@@ -217,6 +225,9 @@ class _Writer:
             elif isinstance(shape, Dimension):
                 self.finish()
                 self.dimension(shape)
+            elif isinstance(shape, Picture):
+                self.finish()
+                self.picture(shape)
             elif isinstance(shape, Marker):
                 if shape.kind == "point":
                     self.line(Line(shape.points[:1] * 2, Pen()))
@@ -310,6 +321,19 @@ class _Writer:
 
     def element(self, kind, at, colour=0, width=0):
         return _Element(self, kind, at, colour, width)
+
+    def picture(self, shape):
+        if pixels.has_gaps(shape.data):
+            self.new.note("picture-changed: What was see-through in a picture is white")
+        data, _ = pixels.as_one_of(shape.data, ("bmp",))
+        name = (shape.name or "picture.bmp").encode("cp1252", "replace")
+        size = [max(1, _whole(length)) for length in shape.place.scale]
+        low, left = shape.place.origin[1], shape.place.origin[0]
+        with self.element(raw.PICTURE, (left, low + size[1])) as made:
+            made.add("2i3B", size[0], -size[1], 1, 1, 1)
+            for part in (name, data):
+                made.add("I", len(part))
+                made.data += part
 
     def text(self, shape):
         if not shape.text.strip() or not shape.height:
