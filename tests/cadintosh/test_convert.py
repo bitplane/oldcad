@@ -411,3 +411,8 @@ def test_numbers_that_cannot_be_right():
         broken = data[:place] + struct.pack(">d", value) + data[place + 8 :]
         with pytest.raises(FormatError):
             oldcad.read(broken)
+
+
+def test_a_few_bytes_that_start_the_same():
+    """One of Cyber Sculpt's files does, and has 14."""
+    assert not cadintosh.accepts((DATA / "cyber-sculpt-atari/fine/TLINE.TMP").read_bytes())

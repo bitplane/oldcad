@@ -364,7 +364,7 @@ class _Reader:
 
 
 def accepts(content):
-    """Whether it could be one, from as much of the start of it as there is."""
+    """Whether it could be one. Less than what comes before its layers isn't enough to say."""
     if content.startswith(LIBRARY_MARK):
         return len(content) <= macfile.HEADER or _is_library(content)
     if not macfile.accepts(content, (MAC_TYPE, LIBRARY_TYPE), (*STARTS, LIBRARY_MARK)):
@@ -374,7 +374,7 @@ def accepts(content):
     data = MacFile.parse(content, (MAC_TYPE, LIBRARY_TYPE)).data if len(content) > macfile.HEADER else content
     if data.startswith(LIBRARY_MARK):
         return _is_library(data)
-    return len(data) < SHOWN or struct.unpack_from(">I", data, SHOWN - 4)[0] == LAYERS // 8
+    return len(data) >= SHOWN and struct.unpack_from(">I", data, SHOWN - 4)[0] == LAYERS // 8
 
 
 def _is_library(data):
