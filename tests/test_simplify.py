@@ -10,8 +10,10 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.model import solids
+from oldcad.model.buildings import Room
 from oldcad.model.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.model.shapes import (
+    BY_LAYER,
     Arc,
     Area,
     Bezier,
@@ -633,3 +635,25 @@ def test_the_edges_of_a_solid_are_flat():
     for name in ("malzkassner", "gem"):
         found = oldcad.read(oldcad.FORMATS[name].write(drawing)[0], format=name)
         assert len(raster.draw(found, (200, 150))[0].convert("RGB").getcolors()) > 1
+
+
+def test_the_outline_of_a_wide_line_has_a_colour_from_the_palette():
+    line = Line([(0, 0), (90, 0)], Pen(width=5, filled=False, colour=Colour(rgb=(250, 10, 10))))
+    (found,), _, _ = cut(replace(FEW, points=9, own_colours=True), line)
+    assert found.pen.colour.rgb == RED
+
+
+def test_a_layer_of_lines_shows_on_the_paper():
+    limits = replace(FEW, palette=((255, 255, 255), (0, 0, 0)), paper=(255, 255, 255))
+    layers = {1: Layer(1, Colour(rgb=(255, 255, 0)))}
+    _, _, new = cut(limits, Line([(0, 0), (9, 9)], Pen(colour=BY_LAYER)), layers=layers)
+    assert new.layers[1].colour.rgb == (0, 0, 0)
+
+
+def test_a_room_is_what_is_drawn_of_it_at_any_height():
+    for level in (0, 20):
+        edge = Line([(0, 0, level), (9, 0, level), (9, 9, level)], closed=True)
+        name = Text((4, 4), "Hall", "", 1)
+        room = Object(1, "room", 1, shapes=[edge], drawn=[name], trade=Room("Hall", edge.points))
+        new = simplify(Drawing("", [room], "mm", layers={1: Layer(1, Colour(rgb=RED))}), SOME)
+        assert [shape.text for item in new.objects for shape in item.shapes] == ["Hall"], level

@@ -8,6 +8,7 @@ from oldcad.formats.homeplandos import figures, labels, letters
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Reference, Text
+from oldcad.shared.walls import swing_to
 
 PROGRAM = "Home Plan"
 PAPER, INK = (243, 243, 243), (0, 0, 162)  # as the program comes. They can be changed, and aren't in the file
@@ -105,15 +106,16 @@ class _Converter:
         if len(walls) * len(doors) > MOST_TESTS:
             return
         for item in doors:
-            ends = self.points(_doorway(item.source)[:2])
+            ends = self.points(_doorway(item.source)[:3])
             for wall in walls:
                 long = wall.length
                 across = tuple((b - a) / long for a, b in zip(wall.start, wall.end, strict=True))
                 away = [(x - wall.start[0], y - wall.start[1]) for x, y in ends]
-                along = sorted(x * across[0] + y * across[1] for x, y in away)
-                aside = max(abs(y * across[0] - x * across[1]) for x, y in away)
+                along = sorted(x * across[0] + y * across[1] for x, y in away[:2])
+                aside = max(abs(y * across[0] - x * across[1]) for x, y in away[:2])
                 if aside <= wall.thickness * 0.51 and -self.dot < along[0] < along[1] < long + self.dot:
-                    wall.openings.append(Opening("door", along[0], along[1] - along[0], 0))
+                    swing = swing_to(wall, *ends)
+                    wall.openings.append(Opening("door", along[0], along[1] - along[0], 0, 0, "hinged", swing))
                     break
 
     def point(self, place):

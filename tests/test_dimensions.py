@@ -52,6 +52,7 @@ HALF = "it was drawn at half its size, and the numbers were typed by hand"
 RAISED = "the last figures are raised, and a text of their own"
 RETYPED = "one of its numbers was typed by hand, and has another below it"
 PREFIX = "one has Custom1 in front of its number"
+STAYED = "it was made twice as large, and the program left the number as it was"
 OTHERS = {
     "07-dimension.cyc": RAISED,
     "08-room.cyc": RAISED,
@@ -92,6 +93,9 @@ OTHERS = {
     "piesafe.2d": HALF,
     "plate.2d": HUNDREDTHS,
     "units_arc,de9": "one was made in millimetres, and the drawing was changed to inches later",
+    "BUSHX2.PRT": STAYED,
+    "SCALED2.PRT": STAYED,
+    "TYPED2.PRT": "about 40 was typed by hand before it was stretched to 60",
 }
 
 NUMBER = re.compile(
@@ -404,7 +408,7 @@ def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
     assert {"1000.00", "500.00", "721.11"} <= said
 
 
-@pytest.mark.parametrize("name", ["designcad", "draftchoice", "easycad", "keycad", "tsquare"])
+@pytest.mark.parametrize("name", ["designcad", "draftchoice", "easycad", "keycad", "megacad", "tsquare"])
 def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(name):
     data, notes = oldcad.FORMATS[name].write(oldcad.read(DATA / SCALED))
     assert "A dimension became lines and text" in [note.text for note in notes]

@@ -81,6 +81,37 @@ doors = [item for item in drawing.everything() if item.kind == "door"]
 program itself calls it is in `word`. `source` is the record from the program's own file. It's there if
 you need it, but it isn't the same from one version of oldcad to the next.
 
+### Walls and doors
+
+What a program knows about a wall, a room, a storey or a roof is in the object's `trade`. A wall has its doors and
+windows in `openings`:
+
+```python
+from oldcad.model.buildings import Wall
+
+for item in drawing.everything():
+    if isinstance(item.trade, Wall):
+        for hole in item.trade.openings:
+            print(hole.kind, hole.along, hole.width, hole.opens, hole.swing)
+```
+
+`opens` is "hinged", "sliding", "folding" or "garage" for a door. `swing` says which way it goes. Left, right and the
+ends are those of the wall, seen from its start, so `Swing(right=True, hinges=(False,))` opens to the right and has its
+hinge at the end that's nearer to the start. A door with two leaves has `hinges=(False, True)`. `opened` is how far it's
+open, in radians. `opens` is empty, and `swing` and `opened` are `None`, where nobody knows.
+
+To make a wall with a door in it:
+
+```python
+from oldcad.model.buildings import Opening, Swing, Wall, wall
+
+door = Opening("door", along=1000, width=900, height=2050, opens="hinged", swing=Swing(right=True, hinges=(False,)))
+drawing.objects.append(wall(1, Wall((0, 0), (5000, 0), thickness=200, height=2400, openings=[door])))
+```
+
+`reversed` is the same wall from its other end, and `moved(place)` is the wall somewhere else, turned or mirrored. Both
+keep its doors opening to the right place. The number that `wall` gets is the object's `id`, which has to be its own.
+
 ## Making a drawing
 
 ```python

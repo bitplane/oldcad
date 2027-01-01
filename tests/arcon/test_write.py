@@ -265,7 +265,7 @@ def test_doors_are_read_with_their_hinge_and_side():
     storeys = [replace(item, source=None) for item in drawing.objects]
     found, notes = again(Drawing(unit="cm", objects=storeys, layers=drawing.layers))
     assert [door[2:] for door in opens(found)] == was
-    assert "Doors that aren't drawn with one open leaf have the program's usual hinge" not in notes
+    assert "Doors without one leaf that's known to open some way have the program's usual hinge" not in notes
 
 
 def test_the_inside_of_walls():
@@ -289,7 +289,7 @@ def test_doorways_and_doors_without_a_leaf():
     assert sorted(hole.kind for hole in every(found, "wall")[0].trade.openings) == ["cutout", "cutout", "door"]
     assert [door[2:] for door in opens(found)] == [(False, False)]
     assert "Doors and windows that are too small for the program are only holes" in notes
-    assert "Doors that aren't drawn with one open leaf have the program's usual hinge" in notes
+    assert "Doors without one leaf that's known to open some way have the program's usual hinge" in notes
 
 
 def test_a_turned_wall_keeps_its_door():

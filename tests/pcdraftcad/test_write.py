@@ -222,3 +222,12 @@ def test_other_programs_drawings(name):
     path = next((DATA / name.split("/")[0]).rglob(name.split("/")[1]))
     document, _ = written(oldcad.read(path))
     assert dark(pcdraftcad.read(document.to_bytes())) > 0.01
+
+
+def test_something_hidden_and_far_away():
+    lines = [Line([(0, 0), (100, 100)], Pen()), Line([(0, 0), (500, 300)], Pen())]
+    items = [model.Object(number, "", number, shapes=[line]) for number, line in enumerate(lines, 1)]
+    layers = {1: model.Layer(1, Colour(rgb=(0, 0, 0))), 2: model.Layer(2, Colour(rgb=(0, 0, 0)), visible=False)}
+    found = oldcad.read(oldcad.dumps(model.Drawing("", items, "in", layers=layers), "pcdraftcad"))
+    sizes = [round(math.dist(*item.shape.points)) for item in found.walk(hidden=True)]
+    assert sorted(sizes) == [141, 583]

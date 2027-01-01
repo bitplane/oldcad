@@ -29,6 +29,7 @@ from oldcad.model.shapes import (
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.beside import NOT_HERE, linked
 from oldcad.shared.curves import moved
+from oldcad.shared.walls import swing_to
 
 PROGRAM = "Home Plan Pro"
 KINDS = {
@@ -183,7 +184,10 @@ class _Converter:
                 along = sorted(x * across[0] + y * across[1] for x, y in away)
                 aside = max(abs(y * across[0] - x * across[1]) for x, y in away)
                 if aside <= wall.thickness * 0.51 and -0.01 * long <= along[0] < along[1] <= 1.01 * long:
-                    wall.openings.append(Opening(item.word, along[0], along[1] - along[0], 0))
+                    hole = Opening(item.word, along[0], along[1] - along[0], 0)
+                    if item.word == "door" and len(item.source.points) > 2:
+                        hole.opens, hole.swing = "hinged", swing_to(wall, *self.points(item.source.points[:3]))
+                    wall.openings.append(hole)
                     break
 
     # Places and looks.

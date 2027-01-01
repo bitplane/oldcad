@@ -51,4 +51,5 @@ The drawings in `written/` are from oldcad too. CYCAS opened each one and saved 
 
 - `KINDS`: lines, curves, texts, areas, hatches and dimensions of every kind.
 - `HOUSE`: walls with doors and windows, a room, a roof, and solids. It shows the layer `House`, and the roof is on the next one.
+- `DOORS`: 36 doors in six walls at three angles, each drawn in both directions. Every wall has a door for each side with its hinge at each end, and a double one for each side.
 - `ADDED`: the pump shed with a line, a text and a filled square.
