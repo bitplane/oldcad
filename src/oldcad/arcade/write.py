@@ -233,7 +233,8 @@ class _Pencil:
         pen = shape.pen
         weight = self.long(pen.width) / DOT if pen.width else pen.weight
         if pen.colour == PAPER or pen.width and weight > THIN:
-            self.wide(shape, max(1, weight) * DOT)
+            # The program doesn't show all of an area that's thinner.
+            self.wide(shape, max(THIN, weight) * DOT)
             return
         weight = self.width(weight)
         if weight > 1 and any(pen.dots):
