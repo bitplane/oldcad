@@ -1,0 +1,7 @@
+== vport.xdr: version 100 count 4 size 712 (file 728)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  view 'PLAN' size 1 x 0.7 units m at sheet (20,20) scale 10
+  no 1 line layer 0 in viewport 1
+     @652 03.00[32] points (0,0) (0.5,0.5)

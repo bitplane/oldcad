@@ -37,10 +37,12 @@ It has no layers, no dimensions, no groups, no hatching and no DXF.
   high, with 0, 0 in the middle.
 - The place of the pointer is shown at the bottom right. Places can't be typed in. Watch the
   numbers while you drag.
-- New points jump to old ones that are within 0.3. Settings > Match points switches this
-  off *(not tried)*.
+- New points jump to old ones that are within 0.3. A circle dragged shorter than that gets a
+  radius of 0. Settings > Drawing Parameters, "Identify points at distance", changes the
+  distance. Settings > Match points switches this off *(not tried)*.
 - Settings > Drawing Sheet changes the size, the units, the origin, and whether the axes and
-  their numbers show. The width has to be 440 dots or more.
+  their numbers show. The width has to be 440 dots or more, and a unit 10 to 16000 dots.
+  What you set here stays after File > New, until you close the program.
 
 ## Drawing
 
@@ -55,6 +57,10 @@ Most tools want a drag, not two clicks.
 | Regular polygon | drag from the middle to a corner. Settings > Drawing Parameters has the number of sides |
 | Point | click. With Shift it goes onto the nearest shape, with Ctrl to the nearest crossing |
 | Text | drag a box and type. Long lines are wrapped |
+
+A text box that you type nothing into isn't empty: it holds the words `<Enter text here.>`.
+Under Drawing > Circular Arcs, Arc-H-Line and Arc-H-Segment draw the straight lines of the
+hyperbolic half-plane: half circles standing on the x axis.
 
 The arrow tool selects. Shift adds another shape. Double click shows an object's data: places,
 lengths, radius, area.
@@ -75,7 +81,9 @@ Dashed lines only work at a width of 1. Arcs and angles are never filled.
 | Something at right angles, or parallel | in Segments or Lines. Click the first, then drag |
 | Equal parts | Settings > Drawing Parameters for the number, then the last command in Segments, and click a segment or a circle. On a circle the points start where you clicked |
 | Where two things cross | select both, then Edit > Intersection |
-| A turned, mirrored or scaled copy | Edit. The angle and the scale are in Drawing Parameters |
+| A turned or scaled copy | select, then Edit > Rotate or Homothety. The angle and the scale are in Drawing Parameters |
+| A mirrored copy | Edit > Reflexion, click the mirror line, then the shape |
+| A shape inverted in a circle | Edit > Inversion, click the circle, then the shape |
 
 A message that begins "Pardon me" means that the two don't cross. If you ask for a tangent
 from a point inside a circle, nothing happens at all.

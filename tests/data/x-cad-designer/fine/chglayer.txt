@@ -1,0 +1,6 @@
+== chglayer.xdr: version 100 count 3 size 560 (file 576)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 5
+     @500 03.00[32] points (20,50) (100,50)

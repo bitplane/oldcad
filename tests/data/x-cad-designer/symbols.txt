@@ -1,0 +1,57 @@
+== symbols.xdr: version 100 count 22 size 3640 (file 3656)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (20,180) (120,180)
+     @542 04.01[2] pen weight 1 style 1
+  no 2 line layer 0
+     @618 03.00[32] points (20,165) (120,165)
+     @660 04.01[2] pen weight 1 style 2
+  no 3 line layer 0
+     @736 03.00[32] points (20,150) (120,150)
+     @778 04.01[2] pen weight 1 style 3
+  no 4 line layer 0
+     @854 03.00[32] points (20,135) (120,135)
+     @896 04.01[2] pen weight 1 style 4
+  no 5 line layer 0
+     @972 03.00[32] points (20,120) (120,120)
+     @1014 04.01[2] pen weight 1 style 7
+  no 6 line layer 0
+     @1090 03.00[32] points (20,105) (120,105)
+     @1132 04.01[2] pen weight 3 style 0
+  no 7 line layer 0
+     @1208 03.00[32] points (20,90) (120,90)
+     @1250 04.01[2] pen weight 5 style 0
+  no 8 line layer 0
+     @1326 03.00[32] points (20,70) (120,70)
+     @1368 04.03[104] pen weight 1 style 0 width 4
+  no 9 line layer 0
+     @1564 03.00[32] points (20,55) (120,55)
+     @1606 04.03[104] pen weight 1 style 0 width 4 filled
+  no 10 circle/arc layer 0
+     @1804 03.00[16] points (200,60)
+     @1830 05.00[24] radius 10 start 0 end 360 deg
+  no 11 line layer 0
+     @2074 03.00[32] points (185,45) (185,75)
+  no 12 line layer 0
+     @2180 03.00[32] points (185,75) (215,75)
+  no 13 line layer 0
+     @2286 03.00[32] points (215,75) (215,45)
+  no 14 line layer 0
+     @2392 03.00[32] points (215,45) (185,45)
+  no 15 symbol layer 0
+     @2498 03.00[16] points (60,30)
+     @2524 10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     @2560 0c.00[12] string 'symbols:peg'
+  no 17 circle/arc layer 0
+     @2972 03.00[16] points (150,60)
+     @2998 05.00[24] radius 15 start 30 end 390 deg
+  no 18 line layer 0
+     @3262 03.00[32] points (119.264,68.2356) (141.764,29.2644)
+  no 19 line layer 0
+     @3368 03.00[32] points (141.764,29.2644) (180.736,51.7644)
+  no 20 line layer 0
+     @3474 03.00[32] points (180.736,51.7644) (158.236,90.7356)
+  no 21 line layer 0
+     @3580 03.00[32] points (158.236,90.7356) (119.264,68.2356)

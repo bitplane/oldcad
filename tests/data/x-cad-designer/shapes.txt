@@ -1,0 +1,29 @@
+== shapes.xdr: version 100 count 13 size 2440 (file 2456)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (20,20) (120,20)
+  no 2 line layer 0
+     @606 03.00[32] points (20,40) (20,80)
+  no 3 line layer 0
+     @712 03.00[32] points (20,80) (80,80)
+  no 4 line layer 0
+     @818 03.00[32] points (80,80) (80,40)
+  no 5 line layer 0
+     @924 03.00[32] points (80,40) (20,40)
+  no 6 circle/arc layer 0
+     @1030 03.00[16] points (150,60)
+     @1056 05.00[24] radius 20 start 0 end 360 deg
+  no 7 circle/arc layer 0
+     @1336 03.00[16] points (200,40)
+     @1362 05.00[24] radius 20 start 0 end 90 deg
+  no 8 ellipse layer 0
+     @1506 03.00[16] points (150,100)
+     @1532 06.00[40] semi-axes 25 12 turned 0 start 0 end 360 deg
+  no 9 polygon layer 0
+     @1840 03.02[64] closed ring (200,80) (230,80) (215,110) (200,80)
+  no 10 spline layer 0
+     @1992 03.00[80] points (20,150) (40,170) (60,145) (80,170) (100,150)
+  no 11 string layer 0
+     @2340 03.00[64] points (20,100) (40,130) (60,100) (80,130)

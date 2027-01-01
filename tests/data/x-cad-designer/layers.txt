@@ -1,0 +1,13 @@
+== layers.xdr: version 100 count 5 size 1444 (file 1460)
+  layers not default (0x80 = shown, colour 0): {1: '82', 2: '83'}
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 circle/arc layer 1
+     @500 03.00[16] points (60,150)
+     @526 05.00[24] radius 30 start 0 end 360 deg
+  no 2 circle/arc layer 2
+     @830 03.00[16] points (100,150)
+     @856 05.00[24] radius 30 start 0 end 360 deg
+  no 3 circle/arc layer 0
+     @1160 03.00[16] points (140,150)
+     @1186 05.00[24] radius 30 start 0 end 360 deg

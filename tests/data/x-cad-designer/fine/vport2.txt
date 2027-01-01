@@ -1,0 +1,11 @@
+== vport2.xdr: version 100 count 6 size 1170 (file 1186)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  view 'PLAN' size 1 x 0.7 units m at sheet (20,20) scale 10
+  view 'SIDE' size 6 x 3.5 units m at sheet (150,20) scale 50
+  no 1 line layer 0 in viewport 1
+     @804 03.00[32] points (0,0) (0.5,0.5)
+  no 2 circle/arc layer 0 in viewport 2
+     @910 03.00[16] points (2,1.5)
+     @936 05.00[24] radius 1 start 0 end 360 deg

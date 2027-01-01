@@ -1,0 +1,7 @@
+== nest.sym: symbol, size 156, 2 entities, handle (100,100) (file 284)
+  no 1 symbol layer 0
+     03.00[16] points (100,100)
+     10.00[26] placed scale 1 1 turned 0 deg flags 0040
+     0c.00[14] string 'symbols:mark'
+  no 2 line layer 0
+     03.00[32] points (100,100) (140,100)

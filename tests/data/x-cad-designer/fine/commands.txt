@@ -1,0 +1,444 @@
+# X-CAD Designer 1.0. Each drawing: these lines in s:XcadDesigner-startup (or typed), then close drawing name drawings:NAME
+== line01
+define sheet iso a4
+draw line:x 20 50 x 100 50 
+== line02
+define sheet iso a4
+draw line:x 20 50 x 120 50 
+== line03
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+== lines2
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 20 80 x 100 80 
+== layer5
+define sheet iso a4
+draw line layer 5:x 20 50 x 100 50 
+== colred
+define sheet iso a4
+select laycolour colour 2 layer 0
+draw line:x 20 50 x 100 50 
+== colblue
+define sheet iso a4
+select laycolour colour 3 layer 0
+draw line:x 20 50 x 100 50 
+== layers2
+define sheet iso a4
+select laycolour colour 2 layer 1
+select laycolour colour 3 layer 2
+draw line layer 1:x 20 50 x 100 50 
+draw line layer 2:x 20 80 x 100 80 
+== style3
+define sheet iso a4
+draw line font style 3:x 20 50 x 100 50 
+== style7
+define sheet iso a4
+draw line font style 7:x 20 50 x 100 50 
+== weight3
+define sheet iso a4
+draw line font weight 3:x 20 50 x 100 50 
+== width4
+define sheet iso a4
+draw line font width 4:x 20 50 x 100 50 
+== width4f
+define sheet iso a4
+draw line font width 4 filled:x 20 50 x 100 50 
+== dash52
+define sheet iso a4
+draw line font spacing 5,2:x 20 50 x 100 50 
+== chglayer
+define sheet iso a4
+draw line:x 20 50 x 100 50 
+change layer layer 5:x 60 50 
+
+== chgstyle
+define sheet iso a4
+draw line:x 20 50 x 100 50 
+change font style 3 weight 3:x 60 50 
+
+== string
+define sheet iso a4
+draw string:x 20 50 x 60 100 x 100 50 
+== strclose
+define sheet iso a4
+draw string closed:x 20 50 x 60 100 x 100 50 
+== strrect
+define sheet iso a4
+draw string rectangle:x 20 50 x 100 90 
+== rect
+define sheet iso a4
+draw line rectangle:x 20 50 x 100 90 
+== polygon
+define sheet iso a4
+draw polygon:x 20 50 x 100 50 x 100 90 
+== polyhole
+define sheet iso a4
+draw polygon:x 20 50 x 100 50 x 100 100 x 20 100 :x 40 60 x 80 60 x 80 90 x 40 90 
+== spline
+define sheet iso a4
+draw spline:x 20 50 x 40 90 x 60 50 x 80 90 
+== splclose
+define sheet iso a4
+draw spline closed:x 20 50 x 40 90 x 60 50 x 80 90 
+== circle25
+define sheet iso a4
+draw circle radius 25:x 100 100 
+== circle40
+define sheet iso a4
+draw circle radius 40:x 100 100 
+== arc90
+define sheet iso a4
+draw arc radius 25 startang 0 endang 90:x 100 100 
+== arc270
+define sheet iso a4
+draw arc radius 25 startang 90 endang 0:x 100 100 
+== arcover0
+define sheet iso a4
+draw arc radius 25 startang 330 endang 30:x 100 100 
+== ellipse
+define sheet iso a4
+draw ellipse majordiam 80 minordiam 40:x 100 100 
+== ellrot
+define sheet iso a4
+draw ellipse majordiam 80 minordiam 40 rotate 30:x 100 100 
+== ellpart
+define sheet iso a4
+draw ellipse majordiam 80 minordiam 40 startang 0 endang 90:x 100 100 
+== fillet
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 20 50 x 20 110 
+draw fillet radius 20:x 70 50 x 20 90 
+== fillet2
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 20 50 x 20 110 
+draw fillet radius 20:x 20 90 x 70 50 
+== filletnt
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 20 50 x 20 110 
+draw fillet radius 20 notrim:x 20 90 x 70 50 
+== cpoint
+define sheet iso a4
+draw cpoint:x 100 100 
+== arrow
+define sheet iso a4
+draw arrow arrowhead filled extension:x 20 50 x 100 50 
+== arrowhd
+define sheet iso a4
+draw arrow arrowhead filled:x 20 50 x 100 50 
+== arrowop
+define sheet iso a4
+draw arrow arrowhead open length 10 ratio 2:x 20 50 x 100 50 
+== hatch45
+define sheet iso a4
+draw xhatch distance 5 angle 45:x 20 50 x 100 50 x 100 100 x 20 100 
+== hatch135
+define sheet iso a4
+draw xhatch distance 5 angle 135:x 20 50 x 100 50 x 100 100 x 20 100 
+== hatch10
+define sheet iso a4
+draw xhatch distance 10 angle 45:x 20 50 x 100 50 x 100 100 x 20 100 
+== hatchole
+define sheet iso a4
+draw xhatch distance 5 angle 45:x 20 50 x 100 50 x 100 100 x 20 100 :x 40 60 x 80 60 x 80 90 x 40 90 
+== moved
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+move entity:x 60 80 :x 0 0 x 10 20 
+
+== copied
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+move entity copy:x 60 80 :x 0 0 x 10 20 
+
+== rotated
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+rotate entity angle 30:x 60 80 :x 20 50 
+
+== mirrored
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+mirror entity copy:x 60 80 :x 120 0 x 120 100 
+
+== scaled
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+scale entity scale 2:x 60 80 :x 20 50 
+
+== stretch
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+stretch window:x 90 100 x 110 120 x 100 110 x 130 110 
+
+== broken
+define sheet iso a4
+draw line:x 20 50 x 100 110 
+break entity:x 60 80 x 40 65 
+
+== cross
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 60 20 x 60 80 
+== trimmed
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 60 20 x 60 80 
+trim entity against:x 60 70 x 80 50 
+
+== deleted
+define sheet iso a4
+draw line:x 20 50 x 100 50 :x 20 80 x 100 80 
+delete entity:x 60 80 
+
+== textab
+define sheet iso a4
+draw text text "AB":x 100 100 
+== textcd
+define sheet iso a4
+draw text text "CD":x 100 100 
+== textht10
+define sheet iso a4
+draw text parameters height 10 text "AB":x 100 100 
+== textwid9
+define sheet iso a4
+draw text parameters width 9 text "AB":x 100 100 
+== textang
+define sheet iso a4
+draw text parameters angle 30 text "AB":x 100 100 
+== textslnt
+define sheet iso a4
+draw text parameters slant 20 text "AB":x 100 100 
+== textctr
+define sheet iso a4
+draw text parameters justify centre text "AB":x 100 100 
+== textrt
+define sheet iso a4
+draw text parameters justify right text "AB":x 100 100 
+== textpen1
+define sheet iso a4
+draw text parameters font style 1 text "AB":x 100 100 
+== textwt3
+define sheet iso a4
+draw text parameters font weight 3 text "AB":x 100 100 
+== textuni
+define sheet iso a4
+draw text parameters spacing uniform text "AB":x 100 100 
+== text2ln
+define sheet iso a4
+draw text text "AB
+CD":x 100 100 
+== textls3
+define sheet iso a4
+draw text parameters linespacing 3 text "AB
+CD":x 100 100 
+== textacc
+define sheet iso a4
+draw text text "ιθόρΕί£°±":x 100 100 
+== textlong
+define sheet iso a4
+draw text parameters width 3 text "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789":x 10 100 
+== textbox
+define sheet iso a4
+draw text text "AB" rectangle:x 20 50 x 100 90 
+== textchg
+define sheet iso a4
+draw text text "AB":x 100 100 
+change text height 10:x 100 100 
+
+== label
+define sheet iso a4
+draw label arrowhead filled text "Hole":x 50 50 x 80 80 x 100 80 
+== dimhor
+define sheet iso a4
+draw dimension type horizontal:x 20 50 x 100 50 x 60 70 
+== dimhor0
+define sheet iso a4
+draw dimension type horizontal dimparams text precision 0:x 20 50 x 100 50 x 60 70 
+== dimtrail
+define sheet iso a4
+draw dimension type horizontal dimparams text trailzero off:x 20 50 x 100 50 x 60 70 
+== dimfill
+define sheet iso a4
+draw dimension type horizontal dimparams arrowhead filled:x 20 50 x 100 50 x 60 70 
+== dimopen
+define sheet iso a4
+draw dimension type horizontal dimparams arrowhead open length 8 ratio 0.5:x 20 50 x 100 50 x 60 70 
+== dimdash
+define sheet iso a4
+draw dimension type horizontal dimparams arrowhead dash:x 20 50 x 100 50 x 60 70 
+== dimnoarr
+define sheet iso a4
+draw dimension type horizontal dimparams arrowhead none:x 20 50 x 100 50 x 60 70 
+== dimsup1
+define sheet iso a4
+draw dimension type horizontal dimparams suppresslead first:x 20 50 x 100 50 x 60 70 
+== dimsup2
+define sheet iso a4
+draw dimension type horizontal dimparams suppresslead both:x 20 50 x 100 50 x 60 70 
+== dimgap6
+define sheet iso a4
+draw dimension type horizontal dimparams leadgap 6:x 20 50 x 100 50 x 60 70 
+== dimext10
+define sheet iso a4
+draw dimension type horizontal dimparams leadext 10:x 20 50 x 100 50 x 60 70 
+== dimtxt8
+define sheet iso a4
+draw dimension type horizontal textparams height 8:x 20 50 x 100 50 x 60 70 
+== dimver
+define sheet iso a4
+draw dimension type vertical:x 20 50 x 20 100 x 40 75 
+== dimverh
+define sheet iso a4
+draw dimension type vertical dimparams text position horizontal:x 20 50 x 20 100 x 40 75 
+== dimlin
+define sheet iso a4
+draw dimension type linear:x 20 50 x 80 130 x 40 100 
+== dimang
+define sheet iso a4
+draw dimension type angular:x 20 50 x 100 50 x 80 110 x 80 70 
+== dimdia
+define sheet iso a4
+draw circle radius 25:x 100 100 
+draw dimension type diametric:x 125 100 x 150 130 
+== dimrad
+define sheet iso a4
+draw circle radius 25:x 100 100 
+draw dimension type radial:x 125 100 x 150 130 
+== dimexp
+define sheet iso a4
+draw dimension type horizontal:x 20 50 x 100 50 x 60 70 
+explode dimension:x 60 70 
+
+== symdef
+define sheet iso a4
+draw circle radius 10:x 30 100 
+draw line:x 30 100 x 50 120 
+define symbol name symbols:mark :x 40 100 x 50 120 :x 30 100 
+== sym1
+define sheet iso a4
+draw symbol name symbols:mark :x 100 100 
+== symsc2
+define sheet iso a4
+draw symbol name symbols:mark parameters scale 2 :x 100 100 
+== symang45
+define sheet iso a4
+draw symbol name symbols:mark parameters angle 45 :x 100 100 
+== symmirx
+define sheet iso a4
+draw symbol name symbols:mark parameters mirrorx :x 100 100 
+== symmiry
+define sheet iso a4
+draw symbol name symbols:mark parameters mirrory :x 100 100 
+== sym2
+define sheet iso a4
+draw symbol name symbols:mark :x 60 100 x 140 100 
+== symexp
+define sheet iso a4
+draw symbol name symbols:mark :x 100 100 
+explode symbol:x 100 100 
+
+== symchg
+define sheet iso a4
+draw symbol name symbols:mark :x 100 100 
+change symbol scale 0.5:x 100 100 
+
+== symnest
+define sheet iso a4
+draw symbol name symbols:mark :x 100 100 
+draw line:x 100 100 x 140 100 
+define symbol name symbols:nest :window x 60 60 x 180 140 :x 100 100 
+== symnest1
+define sheet iso a4
+draw symbol name symbols:nest :x 60 60 
+== vport
+define sheet iso a4
+define viewport name PLAN scale 10 units metres:x 20 20 x 120 90 
+select viewport viewport PLAN
+draw line:x 0 0 x 0.5 0.5 
+== vport2
+define sheet iso a4
+define viewport name PLAN scale 10 units metres:x 20 20 x 120 90 
+define viewport name SIDE scale 50 units metres:x 150 20 x 270 90 
+select viewport viewport PLAN
+draw line:x 0 0 x 0.5 0.5 
+select viewport viewport SIDE
+draw circle radius 1:x 2 1.5 
+== vneg
+define sheet iso a4
+define viewport name NEG scale 1 units millimetres:x 20 20 x 220 170 x 120 95 
+select viewport viewport NEG
+draw line:x -50 -30 x 50 30 
+== sheeta3
+define sheet iso a3
+draw line:x 20 50 x 100 50 
+== uinch
+define sheet custom width 11 height 8 units inches
+draw line:x 1 2 x 5 2 
+== umetre
+define sheet custom width 11 height 8 units metres
+draw line:x 1 2 x 5 2 
+== frac
+define sheet iso a4
+draw line:x 20.123 50.456 x 100.789 50.987 
+== bignum
+define sheet custom width 100000 height 70000 units millimetres
+draw line:x 1 2 x 99999 69999 
+== empty
+define sheet iso a4
+== grid10
+define sheet iso a4
+select grid size 10
+draw line:x 20 50 x 100 50 
+== lname
+define sheet iso a4
+define layer name WALLS active 5
+draw line layer 5:x 20 50 x 100 50 
+== loff
+define sheet iso a4
+draw line layer 5:x 20 50 x 100 50 :x 20 80 x 100 80 
+echo layer excluding layer 5
+== many
+define sheet iso a4
+draw line layer 0:x 10 10 x 18 16 :x 23 10 x 31 16 :x 36 10 x 44 16 :x 49 10 x 57 16 :x 62 10 x 70 16 :x 75 10 x 83 16 :x 88 10 x 96 16 :x 101 10 x 109 16 :x 114 10 x 122 16 :x 127 10 x 135 16 
+draw line layer 1:x 10 19 x 18 25 :x 23 19 x 31 25 :x 36 19 x 44 25 :x 49 19 x 57 25 :x 62 19 x 70 25 :x 75 19 x 83 25 :x 88 19 x 96 25 :x 101 19 x 109 25 :x 114 19 x 122 25 :x 127 19 x 135 25 
+draw line layer 2:x 10 28 x 18 34 :x 23 28 x 31 34 :x 36 28 x 44 34 :x 49 28 x 57 34 :x 62 28 x 70 34 :x 75 28 x 83 34 :x 88 28 x 96 34 :x 101 28 x 109 34 :x 114 28 x 122 34 :x 127 28 x 135 34 
+draw line layer 3:x 10 37 x 18 43 :x 23 37 x 31 43 :x 36 37 x 44 43 :x 49 37 x 57 43 :x 62 37 x 70 43 :x 75 37 x 83 43 :x 88 37 x 96 43 :x 101 37 x 109 43 :x 114 37 x 122 43 :x 127 37 x 135 43 
+draw line layer 0:x 10 46 x 18 52 :x 23 46 x 31 52 :x 36 46 x 44 52 :x 49 46 x 57 52 :x 62 46 x 70 52 :x 75 46 x 83 52 :x 88 46 x 96 52 :x 101 46 x 109 52 :x 114 46 x 122 52 :x 127 46 x 135 52 
+draw line layer 1:x 10 55 x 18 61 :x 23 55 x 31 61 :x 36 55 x 44 61 :x 49 55 x 57 61 :x 62 55 x 70 61 :x 75 55 x 83 61 :x 88 55 x 96 61 :x 101 55 x 109 61 :x 114 55 x 122 61 :x 127 55 x 135 61 
+draw line layer 2:x 10 64 x 18 70 :x 23 64 x 31 70 :x 36 64 x 44 70 :x 49 64 x 57 70 :x 62 64 x 70 70 :x 75 64 x 83 70 :x 88 64 x 96 70 :x 101 64 x 109 70 :x 114 64 x 122 70 :x 127 64 x 135 70 
+draw line layer 3:x 10 73 x 18 79 :x 23 73 x 31 79 :x 36 73 x 44 79 :x 49 73 x 57 79 :x 62 73 x 70 79 :x 75 73 x 83 79 :x 88 73 x 96 79 :x 101 73 x 109 79 :x 114 73 x 122 79 :x 127 73 x 135 79 
+draw line layer 0:x 10 82 x 18 88 :x 23 82 x 31 88 :x 36 82 x 44 88 :x 49 82 x 57 88 :x 62 82 x 70 88 :x 75 82 x 83 88 :x 88 82 x 96 88 :x 101 82 x 109 88 :x 114 82 x 122 88 :x 127 82 x 135 88 
+draw line layer 1:x 10 91 x 18 97 :x 23 91 x 31 97 :x 36 91 x 44 97 :x 49 91 x 57 97 :x 62 91 x 70 97 :x 75 91 x 83 97 :x 88 91 x 96 97 :x 101 91 x 109 97 :x 114 91 x 122 97 :x 127 91 x 135 97 
+draw line layer 2:x 10 100 x 18 106 :x 23 100 x 31 106 :x 36 100 x 44 106 :x 49 100 x 57 106 :x 62 100 x 70 106 :x 75 100 x 83 106 :x 88 100 x 96 106 :x 101 100 x 109 106 :x 114 100 x 122 106 :x 127 100 x 135 106 
+draw line layer 3:x 10 109 x 18 115 :x 23 109 x 31 115 :x 36 109 x 44 115 :x 49 109 x 57 115 :x 62 109 x 70 115 :x 75 109 x 83 115 :x 88 109 x 96 115 :x 101 109 x 109 115 :x 114 109 x 122 115 :x 127 109 x 135 115 
+draw line layer 0:x 10 118 x 18 124 :x 23 118 x 31 124 :x 36 118 x 44 124 :x 49 118 x 57 124 :x 62 118 x 70 124 :x 75 118 x 83 124 :x 88 118 x 96 124 :x 101 118 x 109 124 :x 114 118 x 122 124 :x 127 118 x 135 124 
+draw line layer 1:x 10 127 x 18 133 :x 23 127 x 31 133 :x 36 127 x 44 133 :x 49 127 x 57 133 :x 62 127 x 70 133 :x 75 127 x 83 133 :x 88 127 x 96 133 :x 101 127 x 109 133 :x 114 127 x 122 133 :x 127 127 x 135 133 
+draw line layer 2:x 10 136 x 18 142 :x 23 136 x 31 142 :x 36 136 x 44 142 :x 49 136 x 57 142 :x 62 136 x 70 142 :x 75 136 x 83 142 :x 88 136 x 96 142 :x 101 136 x 109 142 :x 114 136 x 122 142 :x 127 136 x 135 142 
+draw line layer 3:x 10 145 x 18 151 :x 23 145 x 31 151 :x 36 145 x 44 151 :x 49 145 x 57 151 :x 62 145 x 70 151 :x 75 145 x 83 151 :x 88 145 x 96 151 :x 101 145 x 109 151 :x 114 145 x 122 151 :x 127 145 x 135 151 
+draw line layer 0:x 10 154 x 18 160 :x 23 154 x 31 160 :x 36 154 x 44 160 :x 49 154 x 57 160 :x 62 154 x 70 160 :x 75 154 x 83 160 :x 88 154 x 96 160 :x 101 154 x 109 160 :x 114 154 x 122 160 :x 127 154 x 135 160 
+draw line layer 1:x 10 163 x 18 169 :x 23 163 x 31 169 :x 36 163 x 44 169 :x 49 163 x 57 169 :x 62 163 x 70 169 :x 75 163 x 83 169 :x 88 163 x 96 169 :x 101 163 x 109 169 :x 114 163 x 122 169 :x 127 163 x 135 169 
+draw line layer 2:x 10 172 x 18 178 :x 23 172 x 31 178 :x 36 172 x 44 178 :x 49 172 x 57 178 :x 62 172 x 70 178 :x 75 172 x 83 178 :x 88 172 x 96 178 :x 101 172 x 109 178 :x 114 172 x 122 178 :x 127 172 x 135 178 
+draw line layer 3:x 10 181 x 18 187 :x 23 181 x 31 187 :x 36 181 x 44 187 :x 49 181 x 57 187 :x 62 181 x 70 187 :x 75 181 x 83 187 :x 88 181 x 96 187 :x 101 181 x 109 187 :x 114 181 x 122 187 :x 127 181 x 135 187 
+draw circle radius 2:x 150 12 x 164 12 x 178 12 x 192 12 x 206 12 x 220 12 x 234 12 x 248 12 x 262 12 x 276 12 
+draw circle radius 2:x 150 30 x 164 30 x 178 30 x 192 30 x 206 30 x 220 30 x 234 30 x 248 30 x 262 30 x 276 30 
+draw circle radius 2:x 150 48 x 164 48 x 178 48 x 192 48 x 206 48 x 220 48 x 234 48 x 248 48 x 262 48 x 276 48 
+draw circle radius 2:x 150 66 x 164 66 x 178 66 x 192 66 x 206 66 x 220 66 x 234 66 x 248 66 x 262 66 x 276 66 
+draw circle radius 2:x 150 84 x 164 84 x 178 84 x 192 84 x 206 84 x 220 84 x 234 84 x 248 84 x 262 84 x 276 84 
+draw circle radius 2:x 150 102 x 164 102 x 178 102 x 192 102 x 206 102 x 220 102 x 234 102 x 248 102 x 262 102 x 276 102 
+draw circle radius 2:x 150 120 x 164 120 x 178 120 x 192 120 x 206 120 x 220 120 x 234 120 x 248 120 x 262 120 x 276 120 
+draw circle radius 2:x 150 138 x 164 138 x 178 138 x 192 138 x 206 138 x 220 138 x 234 138 x 248 138 x 262 138 x 276 138 
+draw circle radius 2:x 150 156 x 164 156 x 178 156 x 192 156 x 206 156 x 220 156 x 234 156 x 248 156 x 262 156 x 276 156 
+draw circle radius 2:x 150 174 x 164 174 x 178 174 x 192 174 x 206 174 x 220 174 x 234 174 x 248 174 x 262 174 x 276 174 
+== everything
+define sheet iso a4
+draw line rectangle:x 10 10 x 287 200 
+draw circle radius 20:x 50 160 
+draw arc radius 20 startang 0 endang 180:x 100 160 
+draw ellipse majordiam 50 minordiam 24:x 160 160 
+draw spline:x 200 150 x 215 180 x 235 150 x 250 180 
+draw polygon:x 30 60 x 70 60 x 50 100 
+draw xhatch distance 5 angle 45:x 90 60 x 130 60 x 130 100 x 90 100 
+draw string:x 150 60 x 165 100 x 180 60 x 195 100 
+draw cpoint:x 220 80 
+draw text text "OLD CAD" parameters height 10:x 30 30 
+draw label arrowhead filled text "Hole":x 50 140 x 70 125 x 90 125 
+draw dimension type horizontal:x 90 60 x 130 60 x 110 45 
+draw symbol name symbols:mark :x 240 100 

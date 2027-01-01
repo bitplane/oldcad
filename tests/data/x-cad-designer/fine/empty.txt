@@ -1,0 +1,4 @@
+== empty.xdr: version 100 count 2 size 454 (file 470)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm

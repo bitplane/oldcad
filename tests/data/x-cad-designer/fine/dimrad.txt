@@ -1,0 +1,11 @@
+== dimrad.xdr: version 100 count 4 size 1552 (file 1568)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 circle/arc layer 0
+     @500 03.00[16] points (100,100)
+     @526 05.00[24] radius 25 start 0 end 360 deg
+  no 2 dimension layer 0
+     @818 11.00[40] dimension settings fractions 0 flags 0020 gap 2 ext 4 arrow length 5 ratio 2.5 scale 1 denominator 0 precision 3
+     @868 13.00[92] dimension kind 6 doubles 150 130 0 0 100 100 0 0 25 0 25
+     @970 0b.00[36] textstyle STANDARD height 6 width 4 angle 30.9638 spacing 0.3 slant 0 deg justify -1 proportional linespacing 1.5

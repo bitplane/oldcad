@@ -1,0 +1,15 @@
+== plotbase.xdr: version 100 count 7 size 1184 (file 1200)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (10,10) (10,60)
+  no 2 line layer 0
+     @606 03.00[32] points (10,60) (110,60)
+  no 3 line layer 0
+     @712 03.00[32] points (110,60) (110,10)
+  no 4 line layer 0
+     @818 03.00[32] points (110,10) (10,10)
+  no 5 circle/arc layer 0
+     @924 03.00[16] points (60,35)
+     @950 05.00[24] radius 20 start 0 end 360 deg

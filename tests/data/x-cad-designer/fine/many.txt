@@ -1,0 +1,704 @@
+== many.xdr: version 100 count 302 size 43054 (file 43070)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (10,10) (18,16)
+  no 2 line layer 0
+     @606 03.00[32] points (23,10) (31,16)
+  no 3 line layer 0
+     @712 03.00[32] points (36,10) (44,16)
+  no 4 line layer 0
+     @818 03.00[32] points (49,10) (57,16)
+  no 5 line layer 0
+     @924 03.00[32] points (62,10) (70,16)
+  no 6 line layer 0
+     @1030 03.00[32] points (75,10) (83,16)
+  no 7 line layer 0
+     @1136 03.00[32] points (88,10) (96,16)
+  no 8 line layer 0
+     @1242 03.00[32] points (101,10) (109,16)
+  no 9 line layer 0
+     @1348 03.00[32] points (114,10) (122,16)
+  no 10 line layer 0
+     @1454 03.00[32] points (127,10) (135,16)
+  no 11 line layer 1
+     @1560 03.00[32] points (10,19) (18,25)
+  no 12 line layer 1
+     @1666 03.00[32] points (23,19) (31,25)
+  no 13 line layer 1
+     @1772 03.00[32] points (36,19) (44,25)
+  no 14 line layer 1
+     @1878 03.00[32] points (49,19) (57,25)
+  no 15 line layer 1
+     @1984 03.00[32] points (62,19) (70,25)
+  no 16 line layer 1
+     @2090 03.00[32] points (75,19) (83,25)
+  no 17 line layer 1
+     @2196 03.00[32] points (88,19) (96,25)
+  no 18 line layer 1
+     @2302 03.00[32] points (101,19) (109,25)
+  no 19 line layer 1
+     @2408 03.00[32] points (114,19) (122,25)
+  no 20 line layer 1
+     @2514 03.00[32] points (127,19) (135,25)
+  no 21 line layer 2
+     @2620 03.00[32] points (10,28) (18,34)
+  no 22 line layer 2
+     @2726 03.00[32] points (23,28) (31,34)
+  no 23 line layer 2
+     @2832 03.00[32] points (36,28) (44,34)
+  no 24 line layer 2
+     @2938 03.00[32] points (49,28) (57,34)
+  no 25 line layer 2
+     @3044 03.00[32] points (62,28) (70,34)
+  no 26 line layer 2
+     @3150 03.00[32] points (75,28) (83,34)
+  no 27 line layer 2
+     @3256 03.00[32] points (88,28) (96,34)
+  no 28 line layer 2
+     @3362 03.00[32] points (101,28) (109,34)
+  no 29 line layer 2
+     @3468 03.00[32] points (114,28) (122,34)
+  no 30 line layer 2
+     @3574 03.00[32] points (127,28) (135,34)
+  no 31 line layer 3
+     @3680 03.00[32] points (10,37) (18,43)
+  no 32 line layer 3
+     @3786 03.00[32] points (23,37) (31,43)
+  no 33 line layer 3
+     @3892 03.00[32] points (36,37) (44,43)
+  no 34 line layer 3
+     @3998 03.00[32] points (49,37) (57,43)
+  no 35 line layer 3
+     @4104 03.00[32] points (62,37) (70,43)
+  no 36 line layer 3
+     @4210 03.00[32] points (75,37) (83,43)
+  no 37 line layer 3
+     @4316 03.00[32] points (88,37) (96,43)
+  no 38 line layer 3
+     @4422 03.00[32] points (101,37) (109,43)
+  no 39 line layer 3
+     @4528 03.00[32] points (114,37) (122,43)
+  no 40 line layer 3
+     @4634 03.00[32] points (127,37) (135,43)
+  no 41 line layer 0
+     @4740 03.00[32] points (10,46) (18,52)
+  no 42 line layer 0
+     @4846 03.00[32] points (23,46) (31,52)
+  no 43 line layer 0
+     @4952 03.00[32] points (36,46) (44,52)
+  no 44 line layer 0
+     @5058 03.00[32] points (49,46) (57,52)
+  no 45 line layer 0
+     @5164 03.00[32] points (62,46) (70,52)
+  no 46 line layer 0
+     @5270 03.00[32] points (75,46) (83,52)
+  no 47 line layer 0
+     @5376 03.00[32] points (88,46) (96,52)
+  no 48 line layer 0
+     @5482 03.00[32] points (101,46) (109,52)
+  no 49 line layer 0
+     @5588 03.00[32] points (114,46) (122,52)
+  no 50 line layer 0
+     @5694 03.00[32] points (127,46) (135,52)
+  no 51 line layer 1
+     @5800 03.00[32] points (10,55) (18,61)
+  no 52 line layer 1
+     @5906 03.00[32] points (23,55) (31,61)
+  no 53 line layer 1
+     @6012 03.00[32] points (36,55) (44,61)
+  no 54 line layer 1
+     @6118 03.00[32] points (49,55) (57,61)
+  no 55 line layer 1
+     @6224 03.00[32] points (62,55) (70,61)
+  no 56 line layer 1
+     @6330 03.00[32] points (75,55) (83,61)
+  no 57 line layer 1
+     @6436 03.00[32] points (88,55) (96,61)
+  no 58 line layer 1
+     @6542 03.00[32] points (101,55) (109,61)
+  no 59 line layer 1
+     @6648 03.00[32] points (114,55) (122,61)
+  no 60 line layer 1
+     @6754 03.00[32] points (127,55) (135,61)
+  no 61 line layer 2
+     @6860 03.00[32] points (10,64) (18,70)
+  no 62 line layer 2
+     @6966 03.00[32] points (23,64) (31,70)
+  no 63 line layer 2
+     @7072 03.00[32] points (36,64) (44,70)
+  no 64 line layer 2
+     @7178 03.00[32] points (49,64) (57,70)
+  no 65 line layer 2
+     @7284 03.00[32] points (62,64) (70,70)
+  no 66 line layer 2
+     @7390 03.00[32] points (75,64) (83,70)
+  no 67 line layer 2
+     @7496 03.00[32] points (88,64) (96,70)
+  no 68 line layer 2
+     @7602 03.00[32] points (101,64) (109,70)
+  no 69 line layer 2
+     @7708 03.00[32] points (114,64) (122,70)
+  no 70 line layer 2
+     @7814 03.00[32] points (127,64) (135,70)
+  no 71 line layer 3
+     @7920 03.00[32] points (10,73) (18,79)
+  no 72 line layer 3
+     @8026 03.00[32] points (23,73) (31,79)
+  no 73 line layer 3
+     @8132 03.00[32] points (36,73) (44,79)
+  no 74 line layer 3
+     @8238 03.00[32] points (49,73) (57,79)
+  no 75 line layer 3
+     @8344 03.00[32] points (62,73) (70,79)
+  no 76 line layer 3
+     @8450 03.00[32] points (75,73) (83,79)
+  no 77 line layer 3
+     @8556 03.00[32] points (88,73) (96,79)
+  no 78 line layer 3
+     @8662 03.00[32] points (101,73) (109,79)
+  no 79 line layer 3
+     @8768 03.00[32] points (114,73) (122,79)
+  no 80 line layer 3
+     @8874 03.00[32] points (127,73) (135,79)
+  no 81 line layer 0
+     @8980 03.00[32] points (10,82) (18,88)
+  no 82 line layer 0
+     @9086 03.00[32] points (23,82) (31,88)
+  no 83 line layer 0
+     @9192 03.00[32] points (36,82) (44,88)
+  no 84 line layer 0
+     @9298 03.00[32] points (49,82) (57,88)
+  no 85 line layer 0
+     @9404 03.00[32] points (62,82) (70,88)
+  no 86 line layer 0
+     @9510 03.00[32] points (75,82) (83,88)
+  no 87 line layer 0
+     @9616 03.00[32] points (88,82) (96,88)
+  no 88 line layer 0
+     @9722 03.00[32] points (101,82) (109,88)
+  no 89 line layer 0
+     @9828 03.00[32] points (114,82) (122,88)
+  no 90 line layer 0
+     @9934 03.00[32] points (127,82) (135,88)
+  no 91 line layer 1
+     @10040 03.00[32] points (10,91) (18,97)
+  no 92 line layer 1
+     @10146 03.00[32] points (23,91) (31,97)
+  no 93 line layer 1
+     @10252 03.00[32] points (36,91) (44,97)
+  no 94 line layer 1
+     @10358 03.00[32] points (49,91) (57,97)
+  no 95 line layer 1
+     @10464 03.00[32] points (62,91) (70,97)
+  no 96 line layer 1
+     @10570 03.00[32] points (75,91) (83,97)
+  no 97 line layer 1
+     @10676 03.00[32] points (88,91) (96,97)
+  no 98 line layer 1
+     @10782 03.00[32] points (101,91) (109,97)
+  no 99 line layer 1
+     @10888 03.00[32] points (114,91) (122,97)
+  no 100 line layer 1
+     @10994 03.00[32] points (127,91) (135,97)
+  no 101 line layer 2
+     @11100 03.00[32] points (10,100) (18,106)
+  no 102 line layer 2
+     @11206 03.00[32] points (23,100) (31,106)
+  no 103 line layer 2
+     @11312 03.00[32] points (36,100) (44,106)
+  no 104 line layer 2
+     @11418 03.00[32] points (49,100) (57,106)
+  no 105 line layer 2
+     @11524 03.00[32] points (62,100) (70,106)
+  no 106 line layer 2
+     @11630 03.00[32] points (75,100) (83,106)
+  no 107 line layer 2
+     @11736 03.00[32] points (88,100) (96,106)
+  no 108 line layer 2
+     @11842 03.00[32] points (101,100) (109,106)
+  no 109 line layer 2
+     @11948 03.00[32] points (114,100) (122,106)
+  no 110 line layer 2
+     @12054 03.00[32] points (127,100) (135,106)
+  no 111 line layer 3
+     @12160 03.00[32] points (10,109) (18,115)
+  no 112 line layer 3
+     @12266 03.00[32] points (23,109) (31,115)
+  no 113 line layer 3
+     @12372 03.00[32] points (36,109) (44,115)
+  no 114 line layer 3
+     @12478 03.00[32] points (49,109) (57,115)
+  no 115 line layer 3
+     @12584 03.00[32] points (62,109) (70,115)
+  no 116 line layer 3
+     @12690 03.00[32] points (75,109) (83,115)
+  no 117 line layer 3
+     @12796 03.00[32] points (88,109) (96,115)
+  no 118 line layer 3
+     @12902 03.00[32] points (101,109) (109,115)
+  no 119 line layer 3
+     @13008 03.00[32] points (114,109) (122,115)
+  no 120 line layer 3
+     @13114 03.00[32] points (127,109) (135,115)
+  no 121 line layer 0
+     @13220 03.00[32] points (10,118) (18,124)
+  no 122 line layer 0
+     @13326 03.00[32] points (23,118) (31,124)
+  no 123 line layer 0
+     @13432 03.00[32] points (36,118) (44,124)
+  no 124 line layer 0
+     @13538 03.00[32] points (49,118) (57,124)
+  no 125 line layer 0
+     @13644 03.00[32] points (62,118) (70,124)
+  no 126 line layer 0
+     @13750 03.00[32] points (75,118) (83,124)
+  no 127 line layer 0
+     @13856 03.00[32] points (88,118) (96,124)
+  no 128 line layer 0
+     @13962 03.00[32] points (101,118) (109,124)
+  no 129 line layer 0
+     @14068 03.00[32] points (114,118) (122,124)
+  no 130 line layer 0
+     @14174 03.00[32] points (127,118) (135,124)
+  no 131 line layer 1
+     @14280 03.00[32] points (10,127) (18,133)
+  no 132 line layer 1
+     @14386 03.00[32] points (23,127) (31,133)
+  no 133 line layer 1
+     @14492 03.00[32] points (36,127) (44,133)
+  no 134 line layer 1
+     @14598 03.00[32] points (49,127) (57,133)
+  no 135 line layer 1
+     @14704 03.00[32] points (62,127) (70,133)
+  no 136 line layer 1
+     @14810 03.00[32] points (75,127) (83,133)
+  no 137 line layer 1
+     @14916 03.00[32] points (88,127) (96,133)
+  no 138 line layer 1
+     @15022 03.00[32] points (101,127) (109,133)
+  no 139 line layer 1
+     @15128 03.00[32] points (114,127) (122,133)
+  no 140 line layer 1
+     @15234 03.00[32] points (127,127) (135,133)
+  no 141 line layer 2
+     @15340 03.00[32] points (10,136) (18,142)
+  no 142 line layer 2
+     @15446 03.00[32] points (23,136) (31,142)
+  no 143 line layer 2
+     @15552 03.00[32] points (36,136) (44,142)
+  no 144 line layer 2
+     @15658 03.00[32] points (49,136) (57,142)
+  no 145 line layer 2
+     @15764 03.00[32] points (62,136) (70,142)
+  no 146 line layer 2
+     @15870 03.00[32] points (75,136) (83,142)
+  no 147 line layer 2
+     @15976 03.00[32] points (88,136) (96,142)
+  no 148 line layer 2
+     @16082 03.00[32] points (101,136) (109,142)
+  no 149 line layer 2
+     @16188 03.00[32] points (114,136) (122,142)
+  no 150 line layer 2
+     @16294 03.00[32] points (127,136) (135,142)
+  no 151 line layer 3
+     @16400 03.00[32] points (10,145) (18,151)
+  no 152 line layer 3
+     @16506 03.00[32] points (23,145) (31,151)
+  no 153 line layer 3
+     @16612 03.00[32] points (36,145) (44,151)
+  no 154 line layer 3
+     @16718 03.00[32] points (49,145) (57,151)
+  no 155 line layer 3
+     @16824 03.00[32] points (62,145) (70,151)
+  no 156 line layer 3
+     @16930 03.00[32] points (75,145) (83,151)
+  no 157 line layer 3
+     @17036 03.00[32] points (88,145) (96,151)
+  no 158 line layer 3
+     @17142 03.00[32] points (101,145) (109,151)
+  no 159 line layer 3
+     @17248 03.00[32] points (114,145) (122,151)
+  no 160 line layer 3
+     @17354 03.00[32] points (127,145) (135,151)
+  no 161 line layer 0
+     @17460 03.00[32] points (10,154) (18,160)
+  no 162 line layer 0
+     @17566 03.00[32] points (23,154) (31,160)
+  no 163 line layer 0
+     @17672 03.00[32] points (36,154) (44,160)
+  no 164 line layer 0
+     @17778 03.00[32] points (49,154) (57,160)
+  no 165 line layer 0
+     @17884 03.00[32] points (62,154) (70,160)
+  no 166 line layer 0
+     @17990 03.00[32] points (75,154) (83,160)
+  no 167 line layer 0
+     @18096 03.00[32] points (88,154) (96,160)
+  no 168 line layer 0
+     @18202 03.00[32] points (101,154) (109,160)
+  no 169 line layer 0
+     @18308 03.00[32] points (114,154) (122,160)
+  no 170 line layer 0
+     @18414 03.00[32] points (127,154) (135,160)
+  no 171 line layer 1
+     @18520 03.00[32] points (10,163) (18,169)
+  no 172 line layer 1
+     @18626 03.00[32] points (23,163) (31,169)
+  no 173 line layer 1
+     @18732 03.00[32] points (36,163) (44,169)
+  no 174 line layer 1
+     @18838 03.00[32] points (49,163) (57,169)
+  no 175 line layer 1
+     @18944 03.00[32] points (62,163) (70,169)
+  no 176 line layer 1
+     @19050 03.00[32] points (75,163) (83,169)
+  no 177 line layer 1
+     @19156 03.00[32] points (88,163) (96,169)
+  no 178 line layer 1
+     @19262 03.00[32] points (101,163) (109,169)
+  no 179 line layer 1
+     @19368 03.00[32] points (114,163) (122,169)
+  no 180 line layer 1
+     @19474 03.00[32] points (127,163) (135,169)
+  no 181 line layer 2
+     @19580 03.00[32] points (10,172) (18,178)
+  no 182 line layer 2
+     @19686 03.00[32] points (23,172) (31,178)
+  no 183 line layer 2
+     @19792 03.00[32] points (36,172) (44,178)
+  no 184 line layer 2
+     @19898 03.00[32] points (49,172) (57,178)
+  no 185 line layer 2
+     @20004 03.00[32] points (62,172) (70,178)
+  no 186 line layer 2
+     @20110 03.00[32] points (75,172) (83,178)
+  no 187 line layer 2
+     @20216 03.00[32] points (88,172) (96,178)
+  no 188 line layer 2
+     @20322 03.00[32] points (101,172) (109,178)
+  no 189 line layer 2
+     @20428 03.00[32] points (114,172) (122,178)
+  no 190 line layer 2
+     @20534 03.00[32] points (127,172) (135,178)
+  no 191 line layer 3
+     @20640 03.00[32] points (10,181) (18,187)
+  no 192 line layer 3
+     @20746 03.00[32] points (23,181) (31,187)
+  no 193 line layer 3
+     @20852 03.00[32] points (36,181) (44,187)
+  no 194 line layer 3
+     @20958 03.00[32] points (49,181) (57,187)
+  no 195 line layer 3
+     @21064 03.00[32] points (62,181) (70,187)
+  no 196 line layer 3
+     @21170 03.00[32] points (75,181) (83,187)
+  no 197 line layer 3
+     @21276 03.00[32] points (88,181) (96,187)
+  no 198 line layer 3
+     @21382 03.00[32] points (101,181) (109,187)
+  no 199 line layer 3
+     @21488 03.00[32] points (114,181) (122,187)
+  no 200 line layer 3
+     @21594 03.00[32] points (127,181) (135,187)
+  no 201 circle/arc layer 0
+     @21700 03.00[16] points (150,12)
+     @21726 05.00[24] radius 2 start 0 end 360 deg
+  no 202 circle/arc layer 0
+     @21914 03.00[16] points (164,12)
+     @21940 05.00[24] radius 2 start 0 end 360 deg
+  no 203 circle/arc layer 0
+     @22128 03.00[16] points (178,12)
+     @22154 05.00[24] radius 2 start 0 end 360 deg
+  no 204 circle/arc layer 0
+     @22342 03.00[16] points (192,12)
+     @22368 05.00[24] radius 2 start 0 end 360 deg
+  no 205 circle/arc layer 0
+     @22556 03.00[16] points (206,12)
+     @22582 05.00[24] radius 2 start 0 end 360 deg
+  no 206 circle/arc layer 0
+     @22770 03.00[16] points (220,12)
+     @22796 05.00[24] radius 2 start 0 end 360 deg
+  no 207 circle/arc layer 0
+     @22984 03.00[16] points (234,12)
+     @23010 05.00[24] radius 2 start 0 end 360 deg
+  no 208 circle/arc layer 0
+     @23198 03.00[16] points (248,12)
+     @23224 05.00[24] radius 2 start 0 end 360 deg
+  no 209 circle/arc layer 0
+     @23412 03.00[16] points (262,12)
+     @23438 05.00[24] radius 2 start 0 end 360 deg
+  no 210 circle/arc layer 0
+     @23626 03.00[16] points (276,12)
+     @23652 05.00[24] radius 2 start 0 end 360 deg
+  no 211 circle/arc layer 0
+     @23840 03.00[16] points (150,30)
+     @23866 05.00[24] radius 2 start 0 end 360 deg
+  no 212 circle/arc layer 0
+     @24054 03.00[16] points (164,30)
+     @24080 05.00[24] radius 2 start 0 end 360 deg
+  no 213 circle/arc layer 0
+     @24268 03.00[16] points (178,30)
+     @24294 05.00[24] radius 2 start 0 end 360 deg
+  no 214 circle/arc layer 0
+     @24482 03.00[16] points (192,30)
+     @24508 05.00[24] radius 2 start 0 end 360 deg
+  no 215 circle/arc layer 0
+     @24696 03.00[16] points (206,30)
+     @24722 05.00[24] radius 2 start 0 end 360 deg
+  no 216 circle/arc layer 0
+     @24910 03.00[16] points (220,30)
+     @24936 05.00[24] radius 2 start 0 end 360 deg
+  no 217 circle/arc layer 0
+     @25124 03.00[16] points (234,30)
+     @25150 05.00[24] radius 2 start 0 end 360 deg
+  no 218 circle/arc layer 0
+     @25338 03.00[16] points (248,30)
+     @25364 05.00[24] radius 2 start 0 end 360 deg
+  no 219 circle/arc layer 0
+     @25552 03.00[16] points (262,30)
+     @25578 05.00[24] radius 2 start 0 end 360 deg
+  no 220 circle/arc layer 0
+     @25766 03.00[16] points (276,30)
+     @25792 05.00[24] radius 2 start 0 end 360 deg
+  no 221 circle/arc layer 0
+     @25980 03.00[16] points (150,48)
+     @26006 05.00[24] radius 2 start 0 end 360 deg
+  no 222 circle/arc layer 0
+     @26194 03.00[16] points (164,48)
+     @26220 05.00[24] radius 2 start 0 end 360 deg
+  no 223 circle/arc layer 0
+     @26408 03.00[16] points (178,48)
+     @26434 05.00[24] radius 2 start 0 end 360 deg
+  no 224 circle/arc layer 0
+     @26622 03.00[16] points (192,48)
+     @26648 05.00[24] radius 2 start 0 end 360 deg
+  no 225 circle/arc layer 0
+     @26836 03.00[16] points (206,48)
+     @26862 05.00[24] radius 2 start 0 end 360 deg
+  no 226 circle/arc layer 0
+     @27050 03.00[16] points (220,48)
+     @27076 05.00[24] radius 2 start 0 end 360 deg
+  no 227 circle/arc layer 0
+     @27264 03.00[16] points (234,48)
+     @27290 05.00[24] radius 2 start 0 end 360 deg
+  no 228 circle/arc layer 0
+     @27478 03.00[16] points (248,48)
+     @27504 05.00[24] radius 2 start 0 end 360 deg
+  no 229 circle/arc layer 0
+     @27692 03.00[16] points (262,48)
+     @27718 05.00[24] radius 2 start 0 end 360 deg
+  no 230 circle/arc layer 0
+     @27906 03.00[16] points (276,48)
+     @27932 05.00[24] radius 2 start 0 end 360 deg
+  no 231 circle/arc layer 0
+     @28120 03.00[16] points (150,66)
+     @28146 05.00[24] radius 2 start 0 end 360 deg
+  no 232 circle/arc layer 0
+     @28334 03.00[16] points (164,66)
+     @28360 05.00[24] radius 2 start 0 end 360 deg
+  no 233 circle/arc layer 0
+     @28548 03.00[16] points (178,66)
+     @28574 05.00[24] radius 2 start 0 end 360 deg
+  no 234 circle/arc layer 0
+     @28762 03.00[16] points (192,66)
+     @28788 05.00[24] radius 2 start 0 end 360 deg
+  no 235 circle/arc layer 0
+     @28976 03.00[16] points (206,66)
+     @29002 05.00[24] radius 2 start 0 end 360 deg
+  no 236 circle/arc layer 0
+     @29190 03.00[16] points (220,66)
+     @29216 05.00[24] radius 2 start 0 end 360 deg
+  no 237 circle/arc layer 0
+     @29404 03.00[16] points (234,66)
+     @29430 05.00[24] radius 2 start 0 end 360 deg
+  no 238 circle/arc layer 0
+     @29618 03.00[16] points (248,66)
+     @29644 05.00[24] radius 2 start 0 end 360 deg
+  no 239 circle/arc layer 0
+     @29832 03.00[16] points (262,66)
+     @29858 05.00[24] radius 2 start 0 end 360 deg
+  no 240 circle/arc layer 0
+     @30046 03.00[16] points (276,66)
+     @30072 05.00[24] radius 2 start 0 end 360 deg
+  no 241 circle/arc layer 0
+     @30260 03.00[16] points (150,84)
+     @30286 05.00[24] radius 2 start 0 end 360 deg
+  no 242 circle/arc layer 0
+     @30474 03.00[16] points (164,84)
+     @30500 05.00[24] radius 2 start 0 end 360 deg
+  no 243 circle/arc layer 0
+     @30688 03.00[16] points (178,84)
+     @30714 05.00[24] radius 2 start 0 end 360 deg
+  no 244 circle/arc layer 0
+     @30902 03.00[16] points (192,84)
+     @30928 05.00[24] radius 2 start 0 end 360 deg
+  no 245 circle/arc layer 0
+     @31116 03.00[16] points (206,84)
+     @31142 05.00[24] radius 2 start 0 end 360 deg
+  no 246 circle/arc layer 0
+     @31330 03.00[16] points (220,84)
+     @31356 05.00[24] radius 2 start 0 end 360 deg
+  no 247 circle/arc layer 0
+     @31544 03.00[16] points (234,84)
+     @31570 05.00[24] radius 2 start 0 end 360 deg
+  no 248 circle/arc layer 0
+     @31758 03.00[16] points (248,84)
+     @31784 05.00[24] radius 2 start 0 end 360 deg
+  no 249 circle/arc layer 0
+     @31972 03.00[16] points (262,84)
+     @31998 05.00[24] radius 2 start 0 end 360 deg
+  no 250 circle/arc layer 0
+     @32186 03.00[16] points (276,84)
+     @32212 05.00[24] radius 2 start 0 end 360 deg
+  no 251 circle/arc layer 0
+     @32400 03.00[16] points (150,102)
+     @32426 05.00[24] radius 2 start 0 end 360 deg
+  no 252 circle/arc layer 0
+     @32614 03.00[16] points (164,102)
+     @32640 05.00[24] radius 2 start 0 end 360 deg
+  no 253 circle/arc layer 0
+     @32828 03.00[16] points (178,102)
+     @32854 05.00[24] radius 2 start 0 end 360 deg
+  no 254 circle/arc layer 0
+     @33042 03.00[16] points (192,102)
+     @33068 05.00[24] radius 2 start 0 end 360 deg
+  no 255 circle/arc layer 0
+     @33256 03.00[16] points (206,102)
+     @33282 05.00[24] radius 2 start 0 end 360 deg
+  no 256 circle/arc layer 0
+     @33470 03.00[16] points (220,102)
+     @33496 05.00[24] radius 2 start 0 end 360 deg
+  no 257 circle/arc layer 0
+     @33684 03.00[16] points (234,102)
+     @33710 05.00[24] radius 2 start 0 end 360 deg
+  no 258 circle/arc layer 0
+     @33898 03.00[16] points (248,102)
+     @33924 05.00[24] radius 2 start 0 end 360 deg
+  no 259 circle/arc layer 0
+     @34112 03.00[16] points (262,102)
+     @34138 05.00[24] radius 2 start 0 end 360 deg
+  no 260 circle/arc layer 0
+     @34326 03.00[16] points (276,102)
+     @34352 05.00[24] radius 2 start 0 end 360 deg
+  no 261 circle/arc layer 0
+     @34540 03.00[16] points (150,120)
+     @34566 05.00[24] radius 2 start 0 end 360 deg
+  no 262 circle/arc layer 0
+     @34754 03.00[16] points (164,120)
+     @34780 05.00[24] radius 2 start 0 end 360 deg
+  no 263 circle/arc layer 0
+     @34968 03.00[16] points (178,120)
+     @34994 05.00[24] radius 2 start 0 end 360 deg
+  no 264 circle/arc layer 0
+     @35182 03.00[16] points (192,120)
+     @35208 05.00[24] radius 2 start 0 end 360 deg
+  no 265 circle/arc layer 0
+     @35396 03.00[16] points (206,120)
+     @35422 05.00[24] radius 2 start 0 end 360 deg
+  no 266 circle/arc layer 0
+     @35610 03.00[16] points (220,120)
+     @35636 05.00[24] radius 2 start 0 end 360 deg
+  no 267 circle/arc layer 0
+     @35824 03.00[16] points (234,120)
+     @35850 05.00[24] radius 2 start 0 end 360 deg
+  no 268 circle/arc layer 0
+     @36038 03.00[16] points (248,120)
+     @36064 05.00[24] radius 2 start 0 end 360 deg
+  no 269 circle/arc layer 0
+     @36252 03.00[16] points (262,120)
+     @36278 05.00[24] radius 2 start 0 end 360 deg
+  no 270 circle/arc layer 0
+     @36466 03.00[16] points (276,120)
+     @36492 05.00[24] radius 2 start 0 end 360 deg
+  no 271 circle/arc layer 0
+     @36680 03.00[16] points (150,138)
+     @36706 05.00[24] radius 2 start 0 end 360 deg
+  no 272 circle/arc layer 0
+     @36894 03.00[16] points (164,138)
+     @36920 05.00[24] radius 2 start 0 end 360 deg
+  no 273 circle/arc layer 0
+     @37108 03.00[16] points (178,138)
+     @37134 05.00[24] radius 2 start 0 end 360 deg
+  no 274 circle/arc layer 0
+     @37322 03.00[16] points (192,138)
+     @37348 05.00[24] radius 2 start 0 end 360 deg
+  no 275 circle/arc layer 0
+     @37536 03.00[16] points (206,138)
+     @37562 05.00[24] radius 2 start 0 end 360 deg
+  no 276 circle/arc layer 0
+     @37750 03.00[16] points (220,138)
+     @37776 05.00[24] radius 2 start 0 end 360 deg
+  no 277 circle/arc layer 0
+     @37964 03.00[16] points (234,138)
+     @37990 05.00[24] radius 2 start 0 end 360 deg
+  no 278 circle/arc layer 0
+     @38178 03.00[16] points (248,138)
+     @38204 05.00[24] radius 2 start 0 end 360 deg
+  no 279 circle/arc layer 0
+     @38392 03.00[16] points (262,138)
+     @38418 05.00[24] radius 2 start 0 end 360 deg
+  no 280 circle/arc layer 0
+     @38606 03.00[16] points (276,138)
+     @38632 05.00[24] radius 2 start 0 end 360 deg
+  no 281 circle/arc layer 0
+     @38820 03.00[16] points (150,156)
+     @38846 05.00[24] radius 2 start 0 end 360 deg
+  no 282 circle/arc layer 0
+     @39034 03.00[16] points (164,156)
+     @39060 05.00[24] radius 2 start 0 end 360 deg
+  no 283 circle/arc layer 0
+     @39248 03.00[16] points (178,156)
+     @39274 05.00[24] radius 2 start 0 end 360 deg
+  no 284 circle/arc layer 0
+     @39462 03.00[16] points (192,156)
+     @39488 05.00[24] radius 2 start 0 end 360 deg
+  no 285 circle/arc layer 0
+     @39676 03.00[16] points (206,156)
+     @39702 05.00[24] radius 2 start 0 end 360 deg
+  no 286 circle/arc layer 0
+     @39890 03.00[16] points (220,156)
+     @39916 05.00[24] radius 2 start 0 end 360 deg
+  no 287 circle/arc layer 0
+     @40104 03.00[16] points (234,156)
+     @40130 05.00[24] radius 2 start 0 end 360 deg
+  no 288 circle/arc layer 0
+     @40318 03.00[16] points (248,156)
+     @40344 05.00[24] radius 2 start 0 end 360 deg
+  no 289 circle/arc layer 0
+     @40532 03.00[16] points (262,156)
+     @40558 05.00[24] radius 2 start 0 end 360 deg
+  no 290 circle/arc layer 0
+     @40746 03.00[16] points (276,156)
+     @40772 05.00[24] radius 2 start 0 end 360 deg
+  no 291 circle/arc layer 0
+     @40960 03.00[16] points (150,174)
+     @40986 05.00[24] radius 2 start 0 end 360 deg
+  no 292 circle/arc layer 0
+     @41174 03.00[16] points (164,174)
+     @41200 05.00[24] radius 2 start 0 end 360 deg
+  no 293 circle/arc layer 0
+     @41388 03.00[16] points (178,174)
+     @41414 05.00[24] radius 2 start 0 end 360 deg
+  no 294 circle/arc layer 0
+     @41602 03.00[16] points (192,174)
+     @41628 05.00[24] radius 2 start 0 end 360 deg
+  no 295 circle/arc layer 0
+     @41816 03.00[16] points (206,174)
+     @41842 05.00[24] radius 2 start 0 end 360 deg
+  no 296 circle/arc layer 0
+     @42030 03.00[16] points (220,174)
+     @42056 05.00[24] radius 2 start 0 end 360 deg
+  no 297 circle/arc layer 0
+     @42244 03.00[16] points (234,174)
+     @42270 05.00[24] radius 2 start 0 end 360 deg
+  no 298 circle/arc layer 0
+     @42458 03.00[16] points (248,174)
+     @42484 05.00[24] radius 2 start 0 end 360 deg
+  no 299 circle/arc layer 0
+     @42672 03.00[16] points (262,174)
+     @42698 05.00[24] radius 2 start 0 end 360 deg
+  no 300 circle/arc layer 0
+     @42886 03.00[16] points (276,174)
+     @42912 05.00[24] radius 2 start 0 end 360 deg

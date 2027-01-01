@@ -1,0 +1,7 @@
+== polyhole.xdr: version 100 count 3 size 740 (file 756)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 polygon layer 0
+     @500 03.02[80] closed ring (20,50) (100,50) (100,100) (20,100) (20,50)
+     @590 03.03[80] closed ring (40,60) (80,60) (80,90) (40,90) (40,60)

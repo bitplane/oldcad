@@ -1,0 +1,8 @@
+== symang45.xdr: version 100 count 3 size 816 (file 832)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 symbol layer 0
+     @500 03.00[16] points (100,100)
+     @526 10.00[26] placed scale 1 1 turned 45 deg flags 0040
+     @562 0c.00[14] string 'symbols:mark'

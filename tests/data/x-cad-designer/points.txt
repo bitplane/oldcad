@@ -1,0 +1,46 @@
+== points.xdr: version 100 count 23 size 2160 (file 2176)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 cpoint layer 0
+     @500 03.00[16] points (10,20)
+  no 2 cpoint layer 0
+     @580 03.00[16] points (80,90)
+  no 3 cpoint layer 0
+     @660 03.00[16] points (5,120)
+  no 4 cpoint layer 0
+     @740 03.00[16] points (5,130)
+  no 5 cpoint layer 0
+     @820 03.00[16] points (10,10)
+  no 6 cpoint layer 0
+     @900 03.00[16] points (10,10)
+  no 7 cpoint layer 0
+     @980 03.00[16] points (83.561,50)
+  no 8 cpoint layer 0
+     @1060 03.00[16] points (166.569,50)
+  no 9 cpoint layer 0
+     @1140 03.00[16] points (30,112.874)
+  no 10 cpoint layer 0
+     @1220 03.00[16] points (200,50)
+  no 11 cpoint layer 0
+     @1300 03.00[16] points (148.205,143.301)
+  no 12 cpoint layer 0
+     @1380 03.00[16] points (252.958,112.874)
+  no 13 cpoint layer 0
+     @1460 03.00[16] points (205,155)
+  no 14 cpoint layer 0
+     @1540 03.00[16] points (107,107)
+  no 15 cpoint layer 0
+     @1620 03.00[16] points (150,100)
+  no 16 cpoint layer 0
+     @1700 03.00[16] points (100,150)
+  no 17 line layer 0
+     @1780 03.00[32] points (160,60) (240,60)
+  no 18 cpoint layer 0
+     @1886 03.00[16] points (160,60)
+  no 19 cpoint layer 0
+     @1966 03.00[16] points (240,60)
+  no 20 cpoint layer 0
+     @2046 03.00[16] points (160,60)
+  no 21 cpoint layer 0
+     @2126 03.00[16] points (240,60)

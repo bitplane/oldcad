@@ -162,9 +162,14 @@ DAE is meant for 3D programs, but the drawing in it is flat, and has no layers o
 - The layer in use can't be hidden. Change to another one first.
 - Undo is grey after saving.
 - Exporting marks the drawing as changed, so the program asks about saving it again.
+- In 3.7.9, a DXF exported while objects are selected can be an empty file, with no message. Use
+  Unselect > All first, and look at the file's size.
 - Text with a typed angle can stay out of sight until the next zoom.
 - An ellipse is really a polyline with many corners, so its size can't be changed later like a
   circle's.
+
+In 3.6.4, Alt+F then E leaves the program. Export is Alt+F then X. Picking the B-Spline tool there
+also changes the line type to User Defined Width and puts the cursor in the width box.
 
 ## What it's good at
 

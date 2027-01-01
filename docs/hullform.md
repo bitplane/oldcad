@@ -93,6 +93,8 @@ Under Edit section parameters directly, type the number in brackets and the new 
 
 `0.0` is the position of the section.
 
+Add a new hull line stays in its menu until you answer 0, or until there are 6 lines.
+
 ### In the picture
 
 Edit section graphically shows half the section, with its curvature at the right. These are single
@@ -137,7 +139,7 @@ the new transom.
 
 | To | Under Change hull lines |
 |---|---|
-| Stretch or shrink it | Rescale hull dimensions, then a factor for widths, or for heights or length *(not tried)* |
+| Stretch or shrink it | Rescale hull dimensions, then 1 for heights, 2 for widths or 3 for length, and a factor. Widths leave the stem alone; length takes the stem's forward distances with it |
 | Turn metres into feet, or back | Rescale hull dimensions, 4 |
 | Remove a section or a line | Delete a section, Delete a hull line |
 | Make a catamaran | five lines, with 3 as the keel. Then set the stem to line 3 with Alter line to which stem fits |
@@ -180,10 +182,21 @@ A box of 4 x 1 m that's 0.2 m deep in the water gave 0.8 m³ and 820 kg, as it s
 | Write half widths at several depths | Hull data, 4. Press Return once more after the last question, then give the name |
 | Save a plot as HPGL | in the configuration, choose 9, Hewlett-Packard, and 11 for a file name. Then draw. Change back to VGA afterwards |
 
+For HPGL it first says "Pause for paper setup": press a key.
 Epson, IBM and C. Itoh printers and the Tektronix 4010 work in the same way. There's no DXF.
 
 ## Traps
 
+- A flat front made with a stem at -0.001 is fine for the drawings and the floating figures, but
+  Re-section hull and the waterline offsets then go wild between sections. Our 1 m wide box came out
+  more than 100 m wide. Save before re-sectioning, and look at the numbers.
+- A very small hull crashes the program to DOS: a box of 4 x 1 cm gave "run-time error M6103: MATH,
+  divide by 0" on drawing or plotting the three views. The side view by itself, without
+  sections, worked. Anything unsaved is lost.
+- Add hull lines before re-sectioning to many sections, not after. Doing it after, at 60 sections,
+  saved `*********` in the last one, and that section was gone when the file was opened.
+- The water isn't at height 0 when you open a hull. It is set about halfway up a middle section.
+  Set it with option 6 of the calculations before using option 8.
 - Return at the main menu means exit. It asks first, but doesn't tell you that the hull isn't saved.
 - Heel and pitch stay when you open another hull. Set them back to 0 before floating it,
   and before a drawing or a plot, or the water is drawn at a slant. They change nothing in the hull or

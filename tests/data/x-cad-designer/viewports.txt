@@ -1,0 +1,20 @@
+== viewports.xdr: version 100 count 9 size 2036 (file 2052)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 420 x 297 units mm
+  view 'PLAN' size 10 x 8 units m at sheet (20,20) scale 50
+  no 1 line layer 0 in viewport 1
+     @652 03.00[32] points (1,1) (1,6)
+  no 2 line layer 0 in viewport 1
+     @758 03.00[32] points (1,6) (8,6)
+  no 3 line layer 0 in viewport 1
+     @864 03.00[32] points (8,6) (8,1)
+  no 4 line layer 0 in viewport 1
+     @970 03.00[32] points (8,1) (1,1)
+  no 5 circle/arc layer 0 in viewport 1
+     @1076 03.00[16] points (4,3.5)
+     @1102 05.00[24] radius 1 start 0 end 360 deg
+  no 6 dimension layer 0 in viewport 1
+     @1362 11.00[40] 0000 0020 3b03 126f 3b83 126f 3ba3 d70a 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @1412 13.00[92] dimension kind 0 doubles 1 1 8 1 4.5 0.4 0 0 0 0 1.39152e-309
+     @1514 0b.00[36] textstyle STANDARD height 0.006 width 0.004 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5

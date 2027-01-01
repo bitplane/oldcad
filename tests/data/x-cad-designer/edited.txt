@@ -1,0 +1,102 @@
+== edited.xdr: version 100 count 39 size 12094 (file 12110)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 line layer 0
+     @500 03.00[32] points (30,100) (120,100)
+     @542 04.01[2] pen weight 3 style 3
+  no 2 line layer 0
+     @618 03.00[32] points (20,110) (20,150)
+  no 3 circle/arc layer 0
+     @724 03.00[16] points (35,85)
+     @750 05.00[24] radius 15 start 0 end 360 deg
+  no 4 line layer 0
+     @1014 03.00[32] points (60,125) (100,125)
+  no 5 line layer 0
+     @1120 03.00[32] points (140,100) (191.962,130)
+  no 6 line layer 0
+     @1226 03.00[32] points (180,100) (180,160)
+  no 7 circle/arc layer 0
+     @1332 03.00[16] points (30,110)
+     @1358 05.00[24] radius 10 start 180 end 270 deg
+  no 8 cpoint layer 0
+     @1494 03.00[16] points (150,180)
+  no 9 cpoint layer 0
+     @1574 03.00[16] points (170,180)
+  no 10 line layer 0
+     @1654 03.00[32] points (180,20) (180,70)
+  no 11 line layer 0
+     @1760 03.00[32] points (180,70) (260,70)
+  no 12 line layer 0
+     @1866 03.00[32] points (260,70) (260,20)
+  no 13 line layer 0
+     @1972 03.00[32] points (260,20) (180,20)
+  no 14 circle/arc layer 0
+     @2078 03.00[16] points (220,45)
+     @2104 05.00[24] radius 12 start 0 end 360 deg
+  no 15 hatch layer 0
+     @2356 03.02[720] closed ring (180,20) (180,70) (260,70) (260,20) (180,20) (232,45) (231.836,46.9751) (231.35,48.8964) (230.554,50.7114) (229.47,52.3706) (228.127,53.8287) (226.563,55.046) (224.82,55.9893) (222.946,56.6328) (220.991,56.959) (219.009,56.959) (217.054,56.6328) (215.18,55.9893) (213.437,55.046) (211.873,53.8287) (210.53,52.3706) (209.446,50.7114) (208.65,48.8964) (208.164,46.9751
+     @3086 08.00[16] hatch spacing 10 angle 135 deg
+  no 16 circle/arc layer 0
+     @3624 03.00[16] points (35,85)
+     @3650 05.00[24] radius 20 start 0 end 360 deg
+  no 17 text layer 0
+     @3930 03.00[16] points (100,180)
+     @3956 0b.00[36] textstyle STANDARD height 14 width 9.33333 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+     @4002 0c.00[10] string 'NEW HELLO'
+  no 18 text layer 0
+     @4550 03.00[16] points (20,160)
+     @4576 0c.00[10] string 'Wide text'
+     @4596 0b.00[36] textstyle STANDARD height 7 width 8 angle 20 spacing 0.3 slant 15 deg justify -1 linespacing 1.5
+  no 19 polygon layer 0
+     @5248 03.02[64] closed ring (222.623,61.3724) (220,57) (224.103,60.027) (222.623,61.3724)
+  no 20 string layer 0
+     @5400 03.00[48] points (220,57) (250,90) (270,90)
+  no 21 text layer 0
+     @5526 03.00[16] points (272,87)
+     @5552 0c.00[6] string 'Hole'
+     @5568 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 22 string layer 0
+     @5918 03.00[64] points (155,151) (150,150) (155,149) (155,151)
+  no 23 dimension layer 0
+     @6064 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @6114 13.00[92] dimension kind 0 doubles 180 20 260 20 220 10 0 0 0 0 1.39154e-309
+     @6216 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 24 dimension layer 0
+     @6926 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @6976 13.00[92] dimension kind 1 doubles 260 20 260 70 278 45 0 0 0 0 1.39154e-309
+     @7078 0b.00[36] textstyle STANDARD height 6 width 4 angle 90 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 25 dimension layer 0
+     @7746 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @7796 13.00[92] dimension kind 2 doubles 140 100 191.96 130 160 130 0 0 0 0 1.39154e-309
+     @7898 0b.00[36] textstyle STANDARD height 6 width 4 angle 30.0007 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 26 dimension layer 0
+     @8638 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @8688 13.00[92] dimension kind 5 doubles 250 45 0 0 220 45 0 0 12 0 12
+     @8790 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 27 dimension layer 0
+     @9456 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @9506 13.00[92] dimension kind 6 doubles 80 70 0 0 35 85 0 0 20 0 20
+     @9608 0b.00[36] textstyle STANDARD height 6 width 4 angle 341.565 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 28 dimension layer 0
+     @10226 11.00[40] 0000 0020 4000 0000 4080 0000 40a0 0000 4020 0000 3ff0 0000 0000 0000 0000 03ff 0000 0000 0000 0000
+     @10276 13.00[92] dimension kind 4 doubles 140 100 180 100 170 117.32 190 112 0 0 1.39154e-309
+     @10378 0b.00[36] textstyle STANDARD height 6 width 4 angle -75.0004 spacing 0.3 slant 0 deg justify -1 linespacing 1.5
+  no 29 line layer 0
+     @11186 03.00[32] points (60,140) (100,140)
+  no 30 line layer 0
+     @11292 03.00[32] points (220,160) (209.282,140)
+  no 31 line layer 0
+     @11398 03.00[32] points (60,125) (94.641,145)
+  no 32 line layer 0
+     @11504 03.00[32] points (60,125) (80,159.641)
+  no 33 line layer 0
+     @11610 03.00[32] points (60,125) (60,165)
+  no 34 line layer 0
+     @11716 03.00[32] points (10,40) (50,40)
+  no 35 line layer 0
+     @11822 03.00[32] points (50,15) (50,65)
+  no 36 line layer 0
+     @11928 03.00[32] points (130,40) (160,40)
+  no 37 line layer 0
+     @12034 03.00[32] points (130,15) (130,40)

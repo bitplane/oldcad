@@ -24,9 +24,13 @@ The demo draws everything, but keeps most of it to itself:
 - It doesn't write DXF, CADL, STL or IGES, and it doesn't plot. The file that it leaves behind
   is empty.
 - It doesn't keep tool paths.
+- In SURFCAM Utilities, everything under DSN Translators > Write (CSF, DES, FST, IGES, VDA, old-format DSN)
+  and DSN Utilities > Gear Profiles says "Software Interface Module is not responding": they want the dongle.
 
 It opens `.DSN` and `.DEM` files, and reads DXF and CADL. Its utilities turn IGES files into
-`.DSN`.
+`.DSN`. That reader keeps geometry, colour and layer. It drops line style and width, hidden entities'
+hidden mark, the unit, colour definitions, text, dimensions and leaders. A `.DSN` that you open shows
+in the title bar with the ending `.DEM`, which is what it will be saved as.
 
 ## Starting it
 
@@ -71,6 +75,8 @@ These are all under Create.
 | To | Choose |
 |---|---|
 | Line, rectangle | Line > Endpoints, or Rectangle |
+| A run of lines, or one polyline | Line > String, then choose Lines or Polyline. Points, then `D` |
+| Round or bevel a corner | Create > Fillet or Chamfer, click both lines. The size is in the prompt line |
 | Circle | Circle > Center/Rad, radius, centre |
 | Arc | Arc > Center/Rad, radius, start and end angle, centre |
 | Curve through points | Spline > Points > Points, with Option on Interpolate. Points, then Done |
@@ -78,6 +84,11 @@ These are all under Create.
 | Ellipse, spiral or helix | Spline > Ellipse, or Sprl Helix |
 | Lay a curve on a surface | Spline > Project, the surface, the curve |
 | Dimension | Text/Dim > Linear, end, end, place for the figure |
+| Radius, diameter or angle | Text/Dim > Radius or Diameter, click the arc, place. Angular: two lines, place |
+| Text | Text/Dim > Text, up to four lines a page (Tab goes on), Height and Angle, Return, then the place |
+| Note with an arrow | Text/Dim > Leader, the note, Return, the arrow's point, then click where the note goes |
+
+The text font, romans.shx, showed accented letters, °, ± and ½ as boxes.
 
 An upright circle needs cview 2, 3, 5 or 6.
 
@@ -120,7 +131,7 @@ Composite cuts a surface along a curve that lies on it:
 | To | Choose |
 |---|---|
 | Delete, and get back | Delete. It has undelete for the last or all |
-| Copy or move | Transform > Distance, Rotate or Mirror. Pick, or Visible for all |
+| Copy or move | Transform > Distance, Rotate or Mirror. Pick, or Visible for all. Copies may not show until you redraw or Fit |
 | Turn or mirror it in another plane | set cview first. For a mirror copy, give two points on the mirror line as seen in that plane |
 | Cut or join lines | Edit > Trim/break, Join *(not tried)* |
 | Measure | Analyze > Distance, or Elements for one object |
@@ -174,8 +185,8 @@ The other kinds, such as pockets, lathes and wire, weren't tried.
   on Chain. Press `S` for Single.
 - With cview at 0, changing the view also changes the plane that you draw in.
 - Visible picks everything and goes straight on.
-- Some number fields, such as Scallop value, add what you type to what's there. Clear them first,
-  or double-click.
+- Some number fields, such as Scallop value and the Height and Angle of text, add what you type to
+  what's there. Clear them first (End, then Backspace). A double-click may select only one character.
 - The cutter's path stays on the screen, even after Redraw. Opening the part again clears it.
 - Clicks near a crossing often take the wrong thing. Click where only one line is.
 - F1 does nothing. Help > Contents works.

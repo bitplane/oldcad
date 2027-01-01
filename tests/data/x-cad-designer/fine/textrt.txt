@@ -1,0 +1,8 @@
+== textrt.xdr: version 100 count 3 size 740 (file 756)
+  layers not default (0x80 = shown, colour 0): none
+  palette 000 fff a00 08e 99a e0e e88 080 f00
+  view 'SHEET' size 297 x 210 units mm
+  no 1 text layer 0
+     @500 03.00[16] points (100,100)
+     @526 0c.00[4] string 'AB'
+     @540 0b.00[36] textstyle STANDARD height 6 width 4 angle 0 spacing 0.3 slant 0 deg justify 1 proportional linespacing 1.5
