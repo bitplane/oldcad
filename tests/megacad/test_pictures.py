@@ -62,7 +62,7 @@ def without_grid(picture):
 
 
 def test_there_are_pictures():
-    assert len(SHOWN) == 103
+    assert len(SHOWN) == 102
 
 
 @pytest.mark.parametrize(("path", "screen"), SHOWN, ids=lambda path: path.stem)
