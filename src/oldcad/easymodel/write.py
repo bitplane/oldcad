@@ -23,13 +23,13 @@ from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.solids import Mesh
 
 MIDDLE = 450, -370, 370  # of the program's views
-ROOM = 400, 300, 300  # that's in all of them
-SMALL = 0.2  # of the room, for a drawing that has to be made bigger
-STEPS = 1, 2, 5, 10  # times a power of ten, for how much bigger
-LAYER = 0.25  # how much nearer each thing on the flat is than what it covers
-THICKEST = 10  # for all of those together
+ROOM = 400, 270, 270  # that's in all of them
+SMALL = 0.25  # of the room, for a drawing that has to be made bigger
+STEPS = 1, 1.5, 2, 3, 4, 5, 6, 8, 10  # times a power of ten, for how much bigger or smaller
+LAYER = 1  # how much nearer a flat thing is than what it covers, as the program only looks at whole units
+CELL = 4  # units across each square that's looked at, to know what covers what
 MOST_DASHES = 20000
-MOST_FACES = 100000
+MOST_FACES = 100000  # which is about what the program was tried with
 FURTHEST = 1e6
 _FONT = lettering.KNOWN[tables.FONT]
 
@@ -79,23 +79,19 @@ class _Writer:
         self.sources = {item.id: item.source for item in original.objects} if source else {}
         self.size, self.move = 1, (0, 0, 0)
         self.deep = False
-        self.level = 0  # how much nearer the next flat thing is
-        self.last = None  # the colour of the one before
+        self.tops = {}  # how near the nearest flat thing in each square is, and its colour
 
     def run(self):
         items = [(item, [] if item.id in self.same else self.parts(item, item.layer)) for item in self.new.objects]
         shapes = [shape for _, parts in items for shape, _ in parts]
         self.fit([point for shape in shapes for point in _corners(shape)])
-        colours = [self.rgb(shape, layer) for _, parts in items for shape, layer in parts]
-        levels = sum(a != b for a, b in itertools.pairwise(colours))
-        self.step = 0 if self.deep else min(LAYER, THICKEST / (levels or 1))
         groups = []
         for item, parts in items:
             faces = item.source if item.id in self.same else self.again(item) or self.faces(parts)
             if faces:
                 groups.append(faces)
         if sum(map(len, groups)) > MOST_FACES:
-            raise FormatError(f"Easymodel is too slow with more than {MOST_FACES} triangles, and this needs more")
+            raise FormatError(f"Easymodel was only tried with {MOST_FACES} triangles, and this needs more")
         return self.document(groups).to_bytes(), self.new.notes
 
     def document(self, groups):
@@ -169,20 +165,16 @@ class _Writer:
         across = [max(side) - min(side) for side in sides]
         full = max(length / room for length, room in zip(across, ROOM, strict=True))
         if full and not SMALL <= full <= 1:
-            power = 10.0 ** math.floor(-math.log10(full))
-            self.size = max(step * power for step in STEPS if step * power * full <= 1 + 1e-9)
-            bigger = self.size > 1
-            times = self.size if bigger else 1 / self.size
+            bigger = full < 1
+            times = _round_number(1 / full if bigger else full, up=not bigger)
+            self.size = times if bigger else 1 / times
             self.new.note(f"It's {times:.10g} times {'bigger' if bigger else 'smaller'}, to fit in the program's views")
         middle = [(max(side) + min(side)) / 2 * self.size for side in sides]
         self.move = tuple(a - b for a, b in zip(MIDDLE, middle, strict=True))
 
-    def put(self, point, up=0):
+    def put(self, point):
         """Where a point goes, still with Y going up."""
-        return tuple(
-            value * self.size + move + more
-            for value, move, more in zip((*point, 0)[:3], self.move, (0, 0, up), strict=True)
-        )
+        return tuple(value * self.size + move for value, move in zip((*point, 0)[:3], self.move, strict=True))
 
     # The triangles of each shape.
 
@@ -213,15 +205,13 @@ class _Writer:
         found = []
         for shape, layer in parts:
             colour = tuple(self.rgb(shape, layer))
-            if self.last not in (None, colour):
-                self.level += self.step
-            self.last = colour
             if isinstance(shape, Mesh):
                 if shape.fill.pattern:
                     self.new.note("The pictures on some faces were left out")
                 corners, smooth, light = self.solid(shape), bool(shape.smooth), _light(shape.fill)
             else:
                 corners = self.area(shape) if isinstance(shape, Area) else self.lines(shape)
+                corners = corners if self.deep else self.over(corners, colour)
                 smooth, light = False, raw.NO_LIGHT
             for three in corners:
                 if normal_of(three):
@@ -229,6 +219,21 @@ class _Writer:
                 if len(found) > MOST_FACES:
                     return found
         return found
+
+    def over(self, faces, colour):
+        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
+        squares = set()
+        for three in faces:
+            (left, right), (low, high) = (
+                (math.floor(min(side) / CELL), math.floor(max(side) / CELL))
+                for side in list(zip(*three, strict=True))[:2]
+            )
+            squares.update(itertools.product(range(left, right + 1), range(low, high + 1)))
+        below = [self.tops[square] for square in squares if square in self.tops]
+        up = max((height + LAYER * (other != colour) for height, other in below), default=0)
+        for square in squares:
+            self.tops[square] = up, colour
+        return [[(x, y, z + up) for x, y, z in three] for three in faces]
 
     def solid(self, shape):
         points = [self.put(point) for point in shape.points]
@@ -240,7 +245,7 @@ class _Writer:
         edges = [edge for edge in curves.boundaries(shape, 0) if len(edge) > 2]
         if not edges:
             return []
-        edges = [[self.put(point, self.level) for point in edge] for edge in edges]
+        edges = [[self.put(point) for point in edge] for edge in edges]
         heights = {point[2] for edge in edges for point in edge}
         if len(heights) > 1:
             return _three_each(geometry.join_holes(edges))
@@ -264,7 +269,7 @@ class _Writer:
         width = max(1, pen.width * self.size or pen.weight)
         found = []
         for line in lines:
-            points = [self.put(point, self.level) for point in line]
+            points = [self.put(point) for point in line]
             points = [a for a, b in zip(points, [None, *points], strict=False) if a != b]
             if len(points) < 2:
                 x, y, z = points[0] if points else self.put((0, 0))
@@ -277,6 +282,14 @@ class _Writer:
                 break
         self.new.note("A line became a thin strip" if not self.deep else "A line became a thin rod")
         return found
+
+
+def _round_number(value, up):
+    """The nearest of the steps that isn't less than a number, or isn't more."""
+    power = 10.0 ** math.floor(math.log10(value))
+    if up:
+        return next((step for step in STEPS if step * power >= value * (1 - 1e-9)), STEPS[-1]) * power
+    return max(step for step in STEPS if step == 1 or step * power <= value * (1 + 1e-9)) * power
 
 
 def _light(fill):

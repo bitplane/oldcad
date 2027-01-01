@@ -91,25 +91,26 @@ def test_a_box_is_like_the_programs_own():
     """Its faces look outwards too, whichever way they were."""
     theirs = Document.parse((DATA / "fine" / "BLUEBOX.emd").read_bytes())
     for height in (40, -40):
-        box = Extrusion(Line(square(0, 0, 80)[:2] + [(80, 60), (0, 60)], Pen(), True), (0, 0, height), None, Fill(BLUE))
+        outline = Line([(0, 0), (160, 0), (160, 60), (0, 60)], Pen(), True)
+        box = Extrusion(outline, (0, 0, height), None, Fill(BLUE))
         after, notes = written(made(box))
         assert notes == ["A solid became a mesh"]
         (record,) = after.records
         assert (record.first, record.last, record.words[:18]) == (0, 11, theirs.records[0].words[:18])
-        assert [b - a for a, b in zip(record.least, record.most, strict=True)] == near([80, 60, 40])
-        assert covered([face for face in after.faces if {corner[2] for corner in face.corners} == {390}]) == near(4800)
+        assert [b - a for a, b in zip(record.least, record.most, strict=True)] == near([160, 60, 40])
+        assert covered([face for face in after.faces if {corner[2] for corner in face.corners} == {390}]) == near(9600)
         assert after.faces[0].colour == (0, 0, 255)
 
 
 def test_flat_things():
-    """Each is a little nearer than the one before, and the light doesn't change their colours."""
+    """Each is nearer than what it covers, and the light doesn't change their colours."""
     hole = Area([square(0, 0, 100), square(20, 20, 30)], Fill(BLUE))
-    disc = Area([Arc((200, 50), 40, 0, math.tau, Pen())], Fill(RED))
+    disc = Area([Arc((120, 50), 40, 0, math.tau, Pen())], Fill(RED))
     after, notes = written(made(hole, disc, Line([(0, 120), (200, 120)], Pen(colour=BLUE, width=6))))
     groups = [after.faces[one.first : one.last + 1] for one in after.records]
     assert [covered(group) for group in groups] == near([10000 - 900, math.pi * 1600, 1200], rel=2e-3)
     heights = [{corner[2] for face in group for corner in face.corners} for group in groups]
-    assert heights == [{370}, {370.25}, {370.5}]
+    assert heights == [{370}, {371}, {370}]
     assert {face.light for face in after.faces} == {NO_LIGHT}
     assert notes == ["A curve became short lines", "A line became a thin strip"]
 
@@ -127,8 +128,8 @@ def test_an_area_that_crosses_itself():
 
 
 def test_lines():
-    dashed = Line([(0, 0), (90, 0)], Pen(dashes=(20, 10), colour=RED))
-    assert covered(written(made(dashed))[0].faces) == near(60)
+    dashed = Line([(0, 0), (120, 0)], Pen(dashes=(20, 10), colour=RED))
+    assert covered(written(made(dashed))[0].faces) == near(80)
     closed = Line(square(0, 0, 100), Pen(3), True)
     assert covered(written(made(closed))[0].faces) == near(4 * 100 * 3)
     dot = Line([(5, 5), (5, 5)], Pen())
@@ -147,7 +148,7 @@ def test_wires_in_space():
     )
 
 
-@pytest.mark.parametrize(("size", "note"), [(4, "50 times bigger"), (300, ""), (70000, "500 times smaller")])
+@pytest.mark.parametrize(("size", "note"), [(4, "60 times bigger"), (270, ""), (100, ""), (70000, "300 times smaller")])
 def test_it_fits_in_the_views(size, note):
     after, notes = written(made(Area([square(1e5, 1e5, size)], Fill(RED))))
     (record,) = after.records
@@ -157,7 +158,7 @@ def test_it_fits_in_the_views(size, note):
 
 
 def test_a_white_line_on_black_paper():
-    line = Line([(0, 0), (100, 50)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    line = Line([(0, 0), (100, 50)], Pen(3, colour=Colour(rgb=(255, 255, 255))))
     data, _ = easymodel.write(made(line, paper=(0, 0, 0)))
     picture, _ = raster.draw(easymodel.read(data), size=(200, 200))
     assert picture.getpixel((0, 0)) == PAPER
@@ -192,7 +193,7 @@ def test_faces_with_many_corners():
 def test_too_much(monkeypatch):
     monkeypatch.setattr(sys.modules["oldcad.easymodel.write"], "MOST_FACES", 3)
     areas = [Area([square(number * 50, 0, 20)], Fill(RED)) for number in range(2)]
-    with pytest.raises(FormatError, match="more than 3 triangles"):
+    with pytest.raises(FormatError, match="tried with 3 triangles"):
         easymodel.write(made(*areas))
 
 
