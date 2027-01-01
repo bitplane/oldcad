@@ -9,7 +9,7 @@ from oldcad.copies import copies_as_groups
 from oldcad.extent import around
 from oldcad.gem.ends import ARROW, FLAT, arrow_size
 from oldcad.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
-from oldcad.gem.tables import DOTS, ITALIC, UNDERLINED, encode
+from oldcad.gem.tables import BOLD, DOTS, ITALIC, UNDERLINED, encode
 from oldcad.multicad import tables
 from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
 from oldcad.simplify import Limits, at_real_size, simplify
@@ -59,6 +59,7 @@ LIMITS = Limits(
     turned_text=(0, 90, 180, 270),
     slants=(0, letters.LEAN),
     underlines=True,
+    bold=True,
     wide_lines=True,
     ends=True,
     groups=True,
@@ -420,9 +421,9 @@ class _Records:
         if any(code == ord("?") != ord(letter) for code, letter in zip(said, shape.text, strict=True)):
             self.new.note("STudent-CAD2 doesn't have some of the letters")
         white = not _ink(shape.pen.colour)
-        style = ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
+        style = BOLD * shape.bold | ITALIC * bool(shape.slant) | UNDERLINED * shape.underlined
         if self.was and self.was.type == raw.SIMPLE and self.was.kind == raw.TEXT:
-            style |= self.was.text[2] & ~(ITALIC | UNDERLINED)
+            style |= self.was.text[2] & ~(BOLD | ITALIC | UNDERLINED)
         elif white:
             # There's paper round its letters, so nobody could see it.
             self.new.note("A white text became black")

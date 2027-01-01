@@ -29,6 +29,7 @@ from oldcad.solids import Mesh
 from oldcad.turbocad.hatching import Family, strokes
 
 CLOSE = 1e-6  # of the file's units, which are eight to one of the drawing's or so
+BOLD = 600  # how heavy a bold font is, at least
 ROUND = 2  # points that a closed curve goes on for
 FINENESS = 2000  # how many times smaller than a curve the errors of its lines are
 KINDS = {
@@ -265,6 +266,7 @@ class _Maker:
             math.remainder(angle, math.tau),
             math.radians(12) if look[3:4] == "1" else 0,
             align,
+            bold=look[:3].isdigit() and int(look[:3]) >= BOLD,
             pen=pen,
             length=length,
         )

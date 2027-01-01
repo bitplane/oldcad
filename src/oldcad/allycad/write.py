@@ -136,6 +136,7 @@ LIMITS = Limits(
     dashes=10,
     holes=True,
     slants=True,
+    bold=True,
 )
 
 
@@ -513,7 +514,7 @@ class _Writer:
         left = {"left": 0, "centre": -0.5, "right": -1}[shape.align]
         long = self.on_paper(length) / height
         places = *at(-off, UP), *at(left * long, 0.35), *at((left + 1) * long, 0.35)
-        flags = 0x4000 | raw.BOLD * ("bold" in font) | raw.ITALIC * (shape.slant > 0)
+        flags = 0x4000 | raw.BOLD * shape.bold | raw.ITALIC * (shape.slant > 0)
         turn = round(math.degrees(shape.angle) * 10) % 3600
         style = Style(pen, origin, turn, height, width, 1, name, flags)
         text = shape.text.encode("cp1252", "replace") + b"\0"

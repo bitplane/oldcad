@@ -53,7 +53,7 @@ def one_of_each():
     yield Bezier([(240, 120), (250, 150), (260, 90), (275, 140)], INK)
     for row, align in enumerate(("left", "centre", "right")):
         yield Text((50, 95 - 10 * row), f"{align} Ag", "Arial", 5, 4, align=align, pen=INK)
-    yield Text((90, 95), "Bold", "Arial Bold", 5, 4, pen=INK)
+    yield Text((90, 95), "Bold", "Arial", 5, 4, bold=True, pen=INK)
     yield Text((90, 85), "Slanted", "Times New Roman", 5, 4, slant=0.21, pen=INK)
     yield Text((90, 75), "Under", "Courier New", 5, 3, underlined=True, pen=Pen(colour=RED))
     for turn in range(8):

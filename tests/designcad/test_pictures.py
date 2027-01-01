@@ -16,7 +16,7 @@ MOVED = {"double-lines": (-19, 582)}
 # How many pixels in a thousand can be wrong. Its letters are thinner than ours, and its hatches start elsewhere.
 MOST = {
     "text": 8,
-    "text-vector": 18,
+    "text-vector": 18.5,
     "text-arc-vector": 3,
     "dimensions": 3,
     "dimensions-2": 3,

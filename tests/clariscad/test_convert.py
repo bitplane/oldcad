@@ -215,7 +215,7 @@ def test_text():
     found = {name: fine(name).objects[0].shapes[0] for name in ("text-abc", "text-abd", "txt-24pt", "txt-times")}
     assert [text.text for text in found.values()] == ["ABC", "ABD", "ABC", "ABC"]
     assert [text.font for text in found.values()] == ["Geneva 12", "Geneva 12", "Geneva 24", "Times 12"]
-    assert fine("txt-bold").objects[0].shapes[0].font == "Geneva 12 bold"
+    assert [fine(name).objects[0].shapes[0].bold for name in ("txt-bold", "txt-ital")] == [True, False]
     assert fine("txt-ital").objects[0].shapes[0].slant
     assert fine("text-2line").objects[0].shapes[0].text == "ABC\nDEF"
     words = fine("text-para").objects[0].shapes[0].text.split()
@@ -381,7 +381,7 @@ def test_a_new_file_has_every_kind_of_shape():
     red = Colour(2, (0xDD, 8, 6))
     turned = Ellipse((2, 8), (1.5, 0.7), 0.4, 0, math.tau, black(0.35))
     arc = Ellipse((6, 6), (1, 0.5), 0, 3, -1, PEN)
-    text = Text((3, 2), "Turned", "Times 24 bold", 0.25, 0.15, angle=0.5, pen=Pen(colour=red))
+    text = Text((3, 2), "Turned", "Times 24", 0.25, 0.15, angle=0.5, bold=True, pen=Pen(colour=red))
     area = Area([[(5, 4), (7, 4), (6, 5)]], Fill(red), PEN)
     line = Line([(5, 3.8), (1, 3)], PEN, ends=("arrow", "arrow"))
     found, notes = written(new(turned, arc, text, area, line, Marker("point", [(1, 1)])))
@@ -393,7 +393,7 @@ def test_a_new_file_has_every_kind_of_shape():
     assert ellipse.pen.width == pytest.approx(0.35, abs=1e-3)
     assert part.centre == pytest.approx((6, 6), abs=1e-3)
     assert (part.start, part.end) == pytest.approx((3, -1), abs=1e-3)
-    assert (words.text, words.font, words.pen.colour) == ("Turned", "Times 24 bold", red)
+    assert (words.text, words.font, words.bold, words.pen.colour) == ("Turned", "Times 24", True, red)
     assert words.position == pytest.approx((3, 2), abs=1e-2)
     assert words.angle == pytest.approx(0.5, abs=1e-4)
     assert filled.fill == Fill(red)

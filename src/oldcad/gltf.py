@@ -717,8 +717,8 @@ class _Shape:
             width = shape.width or shape.height * font.width / font.height
             shape = replace(shape, font=STAND_IN, width=width)
         if shape.height:
-            pen = replace(shape.pen, dashes=(), dots=())
-            yield from self.lines(lettering.lines(shape).lines, pen)
+            drawn = lettering.lines(shape)
+            yield from self.lines(drawn.lines, replace(drawn.pen, dashes=(), dots=()))
 
 
 def _copy_of(found):

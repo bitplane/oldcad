@@ -170,7 +170,8 @@ def test_texts():
     assert math.degrees(only("fine/TEXT-ANGLE-45").angle) == near(45)
     assert math.degrees(only("fine/TEXT-ANGLE-NEGATIVE").angle) == near(270)
     assert only("fine/TEXT-ACCENTS").text.startswith("caf\u00e9")
-    assert only("fine/TEXT-FONT-SANS-BOLD").font == "DejaVu Sans Bold"
+    assert only("fine/TEXT-FONT-SANS-BOLD").font == "DejaVu Sans"
+    assert only("fine/TEXT-FONT-SANS-BOLD").bold and not only("fine/TEXT-FONT-SANS-BOOK").bold
     lines = only("fine/TEXT-MULTILINE-CENTER")
     assert lines.text == "FIRST LINE\nSECOND LINE\nTHIRD" and lines.align == "centre"
     assert lines.position[0] == near(1)  # the middle of a box that's 2 across
