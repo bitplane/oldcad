@@ -38,15 +38,17 @@ WALLS, COLUMNS, ROOFS, STAIRS, CABINETS, BALUSTRADES, WINDOWS, DOORS, ROOMS, DRI
     27,
     32,
 )
+HOLE = 12, 0  # in a floor or ceiling, for stairs
 WALL, NODE, ROOM, ROOF, ROOF_FACE, FLIGHT, SPIRAL = (2, 1), (4, 1), (1, 20), (2, 6), (3, 6), (1, 8), (3, 8)
-WALL_TYPE, SLAB_TYPE, BALCONY_TYPE, DECK_TYPE, COLUMN_TYPE = (1, 1), (5, 1), (6, 1), (7, 1), (1, 4)
+WALL_TYPE, SLAB_TYPE, BALCONY_TYPE, DECK_TYPE = (1, 1), (5, 1), (6, 1), (7, 1)
 OPEN_TYPES = SLAB_TYPE, BALCONY_TYPE, DECK_TYPE  # whose walls are only the edges of something
 SURFACES = {(2, 20): 0, (4, 20): 1, (6, 20): 2, (10, 20): 3}  # of rooms, with how many more sorts each says it is
-STOREY, GRAPH, OPENING, TEXT, IMPORTED, IMPORT, LABEL, SITE = (
+STOREY, GRAPH, OPENING, TEXT, LOT, IMPORTED, IMPORT, LABEL, SITE = (
     (7, 0),
     (11, 0),
     (12, 0),
     (10, 0),
+    (18, 0),
     (21, 0),
     (22, 0),
     (25, 0),
@@ -56,6 +58,7 @@ MATERIAL = 107  # bytes for each
 NAME = 63  # bytes that there's room for in the name of a type
 FILTERS = 36  # what each storey can show or hide, and which of them is the dimensions
 DIMENSIONS = 24
+OWN_WINDOWS = 82  # the family of those with a 3DS file
 SHAPES = struct.pack("<I28x", 9)  # what the sizes of a type start with if it has its own shapes
 LIBRARIES = 9, 11, 12, 13, 15, 21, 23  # furniture, kitchens, bathrooms, lamps and so on
 LIBRARY = 160  # where the shapes of those start
@@ -132,6 +135,7 @@ class Record:
     pieces: list = field(default_factory=list)  # of a wall
     name: str = ""  # or the words of a text
     font: str = ""
+    hidden: bool = False
     height: float = 0
     parent: int = 0  # the room that this one is in
     children: list = field(default_factory=list)  # and the numbers of the ones in it
@@ -325,6 +329,7 @@ class Document:
     storeys_start: int = 0
     storeys_end: int = 0  # where the last settings start
     current: int = 0  # the number of the storey that the program shows
+    shown: list = field(default_factory=list)  # and of others that it shows with it
     problem: str = ""
     original: bytes = b""
 
@@ -371,6 +376,7 @@ class Document:
             self.read_storey(reader, number)
         self.storeys_end = reader.place - 4
         self.current = reader.whole() if reader.place < len(self.body) else 0
+        self.shown = self.shown_with(self.current)
 
     def find_types(self, reader):
         """Where the types start, which is after settings and views that have no fixed length."""
@@ -431,6 +437,22 @@ class Document:
             return not after.at_mark()
         return after.kind() in (STOREY, SITE, IMPORTED, *[ROOM] * (kind == SITE))
 
+    def shown_with(self, number):
+        """The other storeys that the plan of one shows too."""
+        place = self.body.find(struct.pack("<IHHII", number, *STOREY, 4, 5), 0, self.settings)
+        if place < 0:
+            return []
+        found = []
+        try:
+            reader = Reader(self.body, place=place + 24 + 2 * FILTERS + 1)
+            for _ in range(reader.size(reader.whole(), 22 + 2 * FILTERS)):
+                reader.raw(6)
+                found.append(reader.whole())
+                reader.raw(12 + 2 * FILTERS)
+        except FormatError:
+            return []
+        return found
+
     def shows_dimensions(self, number):
         """What the views say about a storey, if they say what to show of it."""
         words, place = struct.pack("<IHHI", number, *STOREY, FILTERS), 0
@@ -489,7 +511,7 @@ def read_type(reader, number):
             inner.raw(38)
             for _ in range(2):
                 inner.words()  # what the library says about it
-            inner.raw(8 if sort in (WALL_TYPE, COLUMN_TYPE) else 12)
+            inner.raw(12)
             found.materials = materials(inner)
         found.data = reader.data[inner.place : stop]
         if found.data[:32] == SHAPES:
@@ -621,7 +643,10 @@ def read_wall(reader, record, _):
         starts, stops = ends[0][:2], ends[1][1::-1]
         record.pieces.append(Piece(number, rooms, slopes, tuple(nodes), starts, stops, bottom, top, own))
         number = more = following
-    for _ in range(reader.whole()):
+    openings = reader.size(reader.whole(), 8)
+    for _ in range(openings):
+        reader.reference()
+    for _ in range(openings):
         record.parts.append(read_opening(reader))
     read_list(reader, record.parts)
 
@@ -629,7 +654,6 @@ def read_wall(reader, record, _):
 def read_opening(reader):
     """A door or a window, which is somewhere along a wall."""
     reader.counted()
-    reader.reference()  # to itself
     found = Record(reader.whole(), reader.kind(), reader.place - 8)
     end = reader.open()
     reader.raw(6)
@@ -680,7 +704,9 @@ def read_node(reader, record, _):
 
 
 def read_text(reader, record, _):
-    reader.raw(13)
+    reader.whole()
+    record.hidden = bool(reader.whole()) and record.kind == LABEL
+    reader.raw(5)
     *place, record.angle = reader.take("4d")
     record.place = tuple(place)
     record.height = reader.whole()
