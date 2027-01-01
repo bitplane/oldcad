@@ -263,4 +263,5 @@ The drawings in `written/` are from oldcad. CYCAS opened each one and saved it a
 
 - `KINDS`: lines, curves, texts, areas, hatches and dimensions of every kind.
 - `HOUSE`: walls with doors and windows, a room, a roof, and solids.
+- `DOORS`: 36 doors in six walls at three angles, each drawn in both directions. Every wall has a door for each side with its hinge at each end, and a double one for each side.
 - `ADDED`: `300-workshop` with the inside wall half a metre further left, and a text and a dashed circle. On the screen the circle has no dashes, but it does in an EPS.
