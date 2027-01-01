@@ -1,0 +1,190 @@
+"""Turns a network of water pipes into a general drawing."""
+
+import math
+
+from oldcad import drawing
+from oldcad.epanet import network, tables
+from oldcad.epanet.document import DAMAGED
+from oldcad.epanet.network import PUMP, RESERVOIR, TANK, VALVE
+from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
+
+PROGRAM = "EPANET 2"
+LABEL = "label"
+LEAST = 1e-9  # of a dot, if the map has no size
+MOST_SIZE = 100  # dots that a sign can be
+
+
+def convert(document):
+    return _Converter(document).run()
+
+
+def dot_of(size):
+    """How long a dot of the screen is on the map, when all of that is in the usual window."""
+    left, bottom, right, top = size
+    wide, high = tables.WINDOW
+    found = max(abs(right - left) / wide, abs(top - bottom) / high)
+    return found if math.isfinite(found) and found > LEAST else 1
+
+
+def middle_of(points):
+    """The middle of the middle part of a link, and which way that goes."""
+    first = (len(points) - 1) // 2
+    (ax, ay), (bx, by) = points[first : first + 2]
+    return ((ax + bx) / 2, (ay + by) / 2), math.atan2(by - ay, bx - ax)
+
+
+def sensible(text):
+    """A number if it's one."""
+    try:
+        value = float(text)
+    except ValueError:
+        return text.strip()
+    return value if math.isfinite(value) else text.strip()
+
+
+class _Converter:
+    def __init__(self, document):
+        self.document, self.network = document, document.network
+        self.dot = dot_of(self.network.size)
+        node, link, back = document.sizes
+        self.size = (node if 0 < node <= MOST_SIZE else 3) * self.dot
+        self.paper = tables.PAPERS[back] if 0 <= back < len(tables.PAPERS) else tables.WHITE
+        self.ink = Colour(rgb=tables.WHITE if self.paper == tables.BLACK else tables.BLACK)
+        self.pen = Pen(max(1, min(link, MOST_SIZE)), colour=self.ink)
+        self.names = document.names
+
+    def run(self):
+        found = self.network
+        units = found.map_units
+        unit = network.UNIT_OF[units] if 0 <= units < len(network.UNIT_OF) else ""
+        self.new = drawing.Drawing(PROGRAM, [], unit, self.paper, source=self.document)
+        self.new.problem = self.document.problem
+        places = {node.id: (node.x, node.y) for node in found.nodes if node.placed}
+        things = [
+            *((link.kind, link.id, link, lambda link=link: self.link(link, places)) for link in found.links),
+            *((node.kind, node.id, node, lambda node=node: self.node(node)) for node in found.nodes),
+            *((LABEL, "", label, lambda label=label: self.label(label)) for label in found.labels),
+        ]
+        for number, (kind, name, source, shapes) in enumerate(things, 1):
+            item = drawing.Object(number, kind, name=name, source=source)
+            self.attributes(item)
+            try:
+                item.shapes = shapes()
+            except OverflowError:
+                self.new.problem = self.new.problem or DAMAGED
+            self.new.objects.append(item)
+        if found.backdrop:
+            self.new.note("The picture behind the map is in another file, and isn't here")
+        return self.new
+
+    def attributes(self, item):
+        source = item.source
+        if item.kind == LABEL:
+            given = {"anchor": source.anchor, "meter": source.meter_id}
+            item.attributes = {name: drawing.Attribute(value) for name, value in given.items() if value}
+            return
+        metric = self.network.metric
+        units = {"long": "m" if metric else "ft", "wide": "mm" if metric else "in"}
+        units["flow"] = self.network.options[network.FLOW].strip()
+        for place, (name, measure) in network.PROPERTIES[item.kind].items():
+            value = source.values[place].strip() if place < len(source.values) else ""
+            if not value or name == "source type" and value == network.UNUSED:
+                continue
+            value = value if name in ("description", "tag") or "pattern" in name or "curve" in name else sensible(value)
+            kind = "length" if measure in ("long", "wide") else ""
+            item.attributes[name] = drawing.Attribute(value, kind, units.get(measure, ""))
+        if isinstance(source, network.Link):
+            for name, value in (("from", source.start), ("to", source.end)):
+                if value:
+                    item.attributes[name] = drawing.Attribute(value)
+
+    # Nodes.
+
+    def area(self, *points):
+        return Area([list(points)], Fill(self.ink), self.pen)
+
+    def box(self, x, y, corners):
+        (left, bottom), (right, top) = corners
+        left, right = (x + value * self.size for value in (left, right))
+        bottom, top = (y + value * self.size for value in (bottom, top))
+        return self.area((left, bottom), (right, bottom), (right, top), (left, top))
+
+    def node(self, node):
+        if not node.placed:
+            self.new.note("Something isn't on the map, so it has no place here")
+            return []
+        x, y, size = node.x, node.y, self.size
+        if node.kind == RESERVOIR:
+            (left, bottom), (right, _) = tables.RESERVOIR
+            top = y + tables.WALLS * size
+            sides = [x + left * size, x + right * size]
+            walls = [Line([(side, top), (side, y + bottom * size)], self.pen) for side in sides]
+            shapes = [self.box(x, y, tables.RESERVOIR), *walls]
+        elif node.kind == TANK:
+            shapes = [self.box(x, y, tables.TANK), self.box(x, y, tables.STEM)]
+        else:
+            shapes = [Area([Arc((x, y), size, 0, math.tau, self.pen)], Fill(self.ink))]
+        if self.names[0]:
+            shapes.append(self.name(node.id, x, y + size + tables.NODE_NAME * self.dot))
+        return shapes
+
+    def name(self, text, x, top):
+        """The name of something, from its top left corner."""
+        return self.words(text, x, top, tables.NAME * self.dot, "Arial")
+
+    def words(self, text, x, top, size, font, bold=False, italic=False):
+        font = font + " Bold" * bold + " Italic" * italic
+        return Text(
+            (x, top - size * tables.ABOVE),
+            text,
+            font,
+            size * tables.CAPITAL,
+            size * tables.LETTER,
+            pen=Pen(colour=self.ink),
+            length=tables.width(text, bold) * size,
+        )
+
+    def label(self, label):
+        if not label.text.strip() or not (math.isfinite(label.x) and math.isfinite(label.y)):
+            return []
+        size = abs(round(label.size * tables.POINT)) * self.dot
+        return [self.words(label.text, label.x, label.y, size, label.font, label.bold, label.italic)] if size else []
+
+    # Links.
+
+    def link(self, link, places):
+        bends = [point for point in link.bends if all(map(math.isfinite, point))]
+        if link.kind == network.LINK:
+            self.new.note("This kind of file doesn't say which nodes a link is between, so it only has its bends")
+            return [Line(bends, self.pen)] if len(bends) > 1 else []
+        ends = places.get(link.start), places.get(link.end)
+        if None in ends:
+            self.new.note("Something between nodes that aren't on the map has no place here")
+            return []
+        points = [ends[0], *bends, ends[1]]
+        (x, y), angle = middle_of(points)
+        shapes = [Line(points, self.pen)]
+        if link.kind == PUMP:
+            shapes += self.pump(x, y, angle)
+        elif link.kind == VALVE:
+            shapes += self.valve(x, y, angle)
+        if self.names[1]:
+            left = x - tables.width(link.id) * tables.NAME * self.dot / 2
+            shapes.append(self.name(link.id, left, y + tables.LINK_NAME * self.dot))
+        return shapes
+
+    def turned(self, x, y, angle, points):
+        cos, sin = math.cos(angle) * self.dot, math.sin(angle) * self.dot
+        return [(x + along * cos - up * sin, y + along * sin + up * cos) for along, up in points]
+
+    def pump(self, x, y, angle):
+        long, high = tables.SPOUT
+        spout = self.turned(x, y, angle, [(0, 0), (long, 0), (long, high), (0, high)])
+        edge = Arc((x, y), tables.PUMP * self.dot, 0, math.tau, self.pen)
+        return [self.area(*spout), Area([edge], Fill(self.ink))]
+
+    def valve(self, x, y, angle):
+        far = tables.VALVE
+        return [
+            self.area(*self.turned(x, y, angle, [(0, 0), (side * far, far), (side * far, -far)])) for side in (1, -1)
+        ]
