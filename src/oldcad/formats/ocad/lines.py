@@ -84,7 +84,7 @@ def pieces_of(points):
     pieces, marks = [], []
     place, count = 0, len(points)
     while place < count - 1:
-        x, y, mark = points[place]
+        mark = points[place][2]
         curved = (
             place + 3 < count and points[place + 1][2] & raw.FIRST_HANDLE and points[place + 2][2] & raw.SECOND_HANDLE
         )
@@ -318,9 +318,14 @@ def _pattern(line, length, first, last, symbols):
         else:
             small = shrinks[0]
             if first and last:
-                sizes = lambda part: 1 - (1 - small) * abs(2 * part - 1)  # noqa: E731
+
+                def sizes(part):
+                    return 1 - (1 - small) * abs(2 * part - 1)
             elif first or last:
-                sizes = lambda part: small + (1 - small) * (part if first else 1 - part)  # noqa: E731
+
+                def sizes(part):
+                    return small + (1 - small) * (part if first else 1 - part)
+
     middling = (1 + line["last"] / 100) / 2 if sizes else 1
     wanted = round((length / middling - 2 * end + main) / (main + gap))
     count = max(wanted, line["least"] + 1)

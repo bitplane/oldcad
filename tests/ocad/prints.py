@@ -3,8 +3,8 @@
 import re
 from dataclasses import dataclass, field
 
-from oldcad.shared import curves
 from oldcad.model.shapes import Bezier
+from oldcad.shared import curves
 
 MIDDLE = 5000
 NUMBER = re.compile(r"-?\d+(\.\d+)?$")

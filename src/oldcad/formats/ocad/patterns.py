@@ -4,6 +4,7 @@ Both are set out from the point 0,0 of the map, so they go on from one area to t
 of a millimetre.
 """
 
+import itertools
 import math
 
 from oldcad.formats.ocad.lines import Copy
@@ -57,7 +58,7 @@ def inside(line, edges):
     """The parts of a line that are in an area."""
     sides = [side for ring in edges for side in zip(ring, [*ring[1:], ring[0]], strict=True)]
     found = []
-    for (ax, ay), (bx, by) in zip(line, line[1:], strict=False):
+    for (ax, ay), (bx, by) in itertools.pairwise(line):
         cuts = [0, 1]
         for (px, py), (qx, qy) in sides:
             turn = (bx - ax) * (qy - py) - (by - ay) * (qx - px)
@@ -67,7 +68,7 @@ def inside(line, edges):
                 if 0 < part < 1 and 0 <= across <= 1:
                     cuts.append(part)
         cuts.sort()
-        for one, two in zip(cuts, cuts[1:], strict=False):
+        for one, two in itertools.pairwise(cuts):
             middle = (one + two) / 2
             if two > one and geometry.within((ax + (bx - ax) * middle, ay + (by - ay) * middle), sides):
                 start, end = ((ax + (bx - ax) * part, ay + (by - ay) * part) for part in (one, two))

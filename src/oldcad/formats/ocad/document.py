@@ -29,6 +29,7 @@ STROKE, FILLING, CIRCLE, DOT = range(1, 5)  # the parts of a symbol
 FLAT, ROUND, POINTED = range(3)  # the ends of a line
 LEFT, MIDDLE, RIGHT, JUSTIFIED = range(4)
 SCALE = 24  # where that is in the settings
+ZOOM = 924
 FURTHEST = (1 << 23) - 1  # hundredths of a millimetre
 MOST_POINTS = 32767
 MOST_BYTES = 65535  # in an object
@@ -193,14 +194,64 @@ class Symbol:
         return self._numbers(364, "h")[0], _string(self.data, 366, 3)
 
 
-LINE_NAMES = (
-    "colour width ends from_start to_end main end gap second_gap end_gap least symbols apart double filled fill "
-    "left right double_width left_width right_width dash dash_gap spare1 spare2 spare3 shrinks last spare4 "
-    "frame_colour frame_width frame_ends main_size second_size corner_size start_size end_size spare5"
-).split()
-AREA_NAMES = (
-    "spare1 filled fill hatched hatch_colour hatch_width clear angle crossing spare2 pattern wide high turn spare3 size"
-).split()
+LINE_NAMES = [
+    "colour",
+    "width",
+    "ends",
+    "from_start",
+    "to_end",
+    "main",
+    "end",
+    "gap",
+    "second_gap",
+    "end_gap",
+    "least",
+    "symbols",
+    "apart",
+    "double",
+    "filled",
+    "fill",
+    "left",
+    "right",
+    "double_width",
+    "left_width",
+    "right_width",
+    "dash",
+    "dash_gap",
+    "spare1",
+    "spare2",
+    "spare3",
+    "shrinks",
+    "last",
+    "spare4",
+    "frame_colour",
+    "frame_width",
+    "frame_ends",
+    "main_size",
+    "second_size",
+    "corner_size",
+    "start_size",
+    "end_size",
+    "spare5",
+]
+AREA_NAMES = [
+    "spare1",
+    "filled",
+    "fill",
+    "hatched",
+    "hatch_colour",
+    "hatch_width",
+    "clear",
+    "angle",
+    "crossing",
+    "spare2",
+    "pattern",
+    "wide",
+    "high",
+    "turn",
+    "spare3",
+    "size",
+]
 
 
 @dataclass(frozen=True)

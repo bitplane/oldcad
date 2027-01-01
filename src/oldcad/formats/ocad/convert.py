@@ -20,7 +20,6 @@ from oldcad.model.shapes import (
     Hatch,
     Line,
     Lines,
-    Mark,
     Outline,
     Pen,
     Place,
@@ -39,7 +38,7 @@ STEP = 1  # hundredths of a millimetre that a curve can be off, where it has to 
 
 
 def convert(document):
-    return _Maker(document).run()
+    return Maker(document).run()
 
 
 def rgb_of(colour):
@@ -59,7 +58,7 @@ def unit_of(document):
     return ("m", scale / 100000, scale) if scale else ("mm", 0.01, None)
 
 
-class _Maker:
+class Maker:
     def __init__(self, document):
         self.document = document
         self.unit, self.size, self.scale = unit_of(document)
@@ -154,6 +153,9 @@ class _Maker:
 
     # Each of these gives the program's word for an object, what it is, and what to draw if that's something else.
 
+    def main_part(self, symbol):
+        return self.colour(symbol.parts[0].colour)
+
     def copy(self, item, symbol):
         copy = self.copies[symbol.number]
         place = Place.at(self.point(item.points[0]), (1, 1), math.radians(item.angle / 10))
@@ -245,7 +247,7 @@ class _Maker:
         found = lines.finished(symbol, points)
         if line["width"] > 0:
             pen = self.pen(line["colour"], line["width"], round=line["ends"] == raw.ROUND)
-            if line["gap"] > 0 and line["main"] > 0:
+            if line["gap"] > 0 and line["main"] > 0 and _is_even(line, symbol):
                 pen = replace(pen, dashes=(line["main"] / 100, line["gap"] / 100))
         elif line["double"]:
             edges = [line["left_width"], line["right_width"]]
@@ -258,9 +260,12 @@ class _Maker:
         if found is None:
             self.new.note("line-changed: A line with too many dashes became a whole one")
             return "line", [shape], None
-        if len(found) == 1 and isinstance(found[0], lines.Stroke) and not (line["double"] or line["gap"] > 0):
-            if found[0].round == pen.round and not (line["from_start"] or line["to_end"]):
-                return "line", [shape], None
+        plain = not any(line[name] for name in ("double", "gap", "from_start", "to_end"))
+        if plain and len(found) == 1 and isinstance(found[0], lines.Stroke) and found[0].round == pen.round:
+            return "line", [shape], None
+        if not pen.dashes:
+            # No other program has this style, but it's in the map's symbols.
+            shape.pen = replace(pen, name=layer_name(symbol))
         drawn = []
         for one in found:
             if isinstance(one, lines.Stroke):
@@ -298,7 +303,7 @@ class _Maker:
             drawn.append(Lines([[self.point(end) for end in stroke] for stroke in strokes], pen))
         if area["pattern"] and symbol.parts and min(area["wide"], area["high"]) > 0:
             exact = False
-            shapes += self.marked(area, symbol, edges, turn)
+            shapes.append(Area(edges, Fill(self.main_part(symbol), symbol.name or layer_name(symbol))))
             flat = flat or [_flat(ring) for ring in _rings(item.points)]
             copies = patterns.copies(area, symbol.parts, flat, turn)
             if copies is None:
@@ -312,20 +317,6 @@ class _Maker:
         if not shapes:
             shapes = [Area(edges, Fill(self.main_colour(symbol), cover=0))]
         return "area", shapes, None if exact and area["filled"] else drawn
-
-    def marked(self, area, symbol, edges, turn):
-        """An area with small symbols as a fill with marks, which only has straight lines and dots."""
-        wide, high, turn = area["wide"] / 100, area["high"] / 100, math.radians(area["turn"] / 10) + turn
-        cos, sin = math.cos(turn), math.sin(turn)
-        across = 0.5 if area["pattern"] == 2 else 0
-        step = wide * cos, wide * sin
-        row = across * step[0] - high * sin, across * step[1] + high * cos
-        looks = {}
-        for part in symbol.parts:
-            points = [(x / 100, y / 100) for x, y, _ in part.points]
-            pairs = itertools.pairwise(points if len(points) > 1 else points * 2)
-            looks.setdefault(part.colour, []).extend(Mark(a, b, step, row) for a, b in pairs)
-        return [Area(edges, Fill(self.colour(colour), marks=tuple(marks))) for colour, marks in looks.items()]
 
     def cut(self, part, copy, edges):
         """What's in an area of a small symbol that's on its edge."""
@@ -356,19 +347,21 @@ class _Maker:
             return self.point((x + across * cos - (up + down) * sin, y + across * sin + (up + down) * cos))
 
         rows, ends = words.rows(symbol, text, wide)
-        first = self.texts(symbol.font, rows, at, angle, symbol, text, wide)
-        drawn = []
+        found = []
         if symbol.second:
             font, (right, up) = symbol.second
-            there = lambda across, height: at(across + right, height + up)  # noqa: E731
-            drawn += self.texts(font, rows, there, angle, symbol, text, wide)
-        drawn += first
+
+            def there(across, height):
+                return at(across + right, height + up)
+
+            found += self.texts(font, rows, there, angle, symbol, text, wide)
+        found += self.texts(symbol.font, rows, at, angle, symbol, text, wide)
         if symbol.underline:
             colour, width, below = symbol.underline
             for start, end, height in ends:
                 height -= below + width / 2
-                drawn.append(Line([at(start, height), at(end, height)], self.pen(colour, width)))
-        return "text", first, drawn if len(drawn) > len(first) else None
+                found.append(Line([at(start, height), at(end, height)], self.pen(colour, width)))
+        return "text", found, None
 
     def texts(self, font, rows, at, angle, symbol, text, wide):
         """A text for all of it if that looks the same, or else one for each row or word.
@@ -454,7 +447,7 @@ class _Maker:
         grid = self.grid(symbol, at, wide, high, math.atan2(right[1], right[0]))
         if grid is None:
             self.new.note("line-lost: A grid has too many cells, so only its frame is left")
-        return "rectangle", [frame], [frame, *grid] if grid else None
+        return "rectangle", [frame, *(grid or [])], None
 
     def rounded(self, at, wide, high, radius, pen):
         near = radius * (1 - ROUND)
@@ -493,6 +486,12 @@ class _Maker:
                 place = at(column * cell_wide + NUMBER_LEFT * size, row * cell_high - NUMBER_DOWN * size)
                 found.append(self.lettered(look, place, text, angle, look.length(text)))
         return found
+
+
+def _is_even(line, symbol):
+    """Whether a line has dashes and gaps of one length, and nothing else."""
+    odd = ("double", "second_gap", "end_gap", "from_start", "to_end")
+    return not any(line[name] for name in odd) and line["end"] == line["main"] and not any(symbol.parts)
 
 
 def _rings(points):
