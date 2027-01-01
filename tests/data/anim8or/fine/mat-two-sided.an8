@@ -1,0 +1,54 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  material { "twoside"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 255 0 0 }
+      lockambiantdiffuse { }
+      ambiant {
+        rgb { 255 0 0 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 255 0 0 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+    backsurface {
+      /* RGB chunk no longer used */
+      rgb { 0 0 255 }
+      lockambiantdiffuse { }
+      ambiant {
+        rgb { 0 0 255 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 0 0 255 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  cube {
+    name { "cube01" }
+    material { "twoside" }
+    scale { 40 20 10 }
+    divisions { 1 1 1 }
+  }
+}
