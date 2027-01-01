@@ -1,0 +1,13 @@
+@3(OPTRA
+
+ 4 faces
+acb  abd  adc  bcd  
+
+ 6 aretes
+ac  cb  ba  bd  da  dc  
+
+ 4 points
+a(-1.25 , 2.5 , 10 )                   b( 0.75 , 2.5 , 10 )
+c(-1.25 , 5.5 , 10 )                   d(-1.25 , 2.5 , 14 )
+
+

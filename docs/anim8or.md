@@ -61,7 +61,7 @@ At the top is the menu bar and under it a toolbar. The tool buttons run down the
 - Double-click a thing to open its dialog of numbers. In the object editor this works while the Select (arrow) tool is on.
 - To give up on a drag, carry on until the mouse is outside the view and release there.
 
-**Top toolbar**, left to right: Undo (Ctrl+Z), Redo (Ctrl+Y), Cut (Ctrl+X), Wireframe (Ctrl+W), Flat shading (Ctrl+F), Smooth shading (Ctrl+S), Material bar (Ctrl+M), Arc Rotate (Ctrl+R), Snap to Grid (Ctrl+G), List of items (Ctrl+L).
+**Top toolbar**, left to right: Undo (Ctrl+Z), Redo (Ctrl+Y), Cut (Ctrl+X), Wireframe (Ctrl+W), Flat shading (Ctrl+F), Smooth shading (Ctrl+S), Material bar (Ctrl+M), Arc Rotate (Ctrl+R), Snap to Grid (Ctrl+G), List of items (Ctrl+L). Ctrl+F, Ctrl+S, Ctrl+R, Ctrl+G and Ctrl+L are given by the manual.
 
 Note that Ctrl+S is *smooth shading*, not Save.
 
@@ -86,7 +86,7 @@ Each editor shows one view (Front at the start) or four. **View** menu:
 | Top, Bottom | numeric pad 8, 2 |
 | Ortho, Perspective | numeric pad 9, 3 |
 | Camera (scene editor) | numeric pad 1 |
-| previous view; switch 1/4 views | numeric pad 0 and. |
+| previous view; switch 1/4 views | numeric pad 0 and . |
 | Frame (fit everything), Frame Selected | f, F |
 | Reset, Reset All | |
 | Wire, Full (solid) | Ctrl+W, Ctrl+F |
@@ -95,11 +95,11 @@ The View menu of the scene editor also has *Stereo* and *Other* (a list of the c
 
 In **Viewpoint mode** (eye button) you pan, turn and zoom a view with the mouse. **Arc Rotate** lays a green guide over the view: the left button turns it (centre: about X and Y; outer ring: about Z; the small squares: one axis only), the right button pans (outer ring: into and out of the screen), the middle button or Alt + right zooms.
 
-**View > Preferences** (Viewport Editor): for the working views choose Lines, Flat or Smooth, and Textures, AntiAliased, MipMaps, Shadows, Transparency, Fog, Backside; a second set of the same boxes governs file output; Frame Rate 24, 25, 30 or other (24 to start with; AVI files get this rate), and *Limit playback*.
+**View > Preferences** (Viewport Editor): for the working views choose Lines, Flat or Smooth, and Textures, AntiAliased, MipMaps, Shadows, Transparency, Fog, Backside; a second set of the same boxes governs file output; Frame Rate 24, 25, 30 or other (24 to start with; AVI files get this rate), and *Limit playback* **(manual for the meaning)**.
 
 **Options**: *Materials* (Ctrl+M), *Backside* (draw the backs of faces), *Grid*, *Info*, *Tool Tips*, *Debug* (the author's diagnostic switches; you can leave them alone). **Options > Grid** sets the spacing (Auto or Fixed, separately for objects and scenes), Show Grid, Black Lines, Show Wireframe Axis, and Snap to Grid with its spacing.
 
-**File > Configure GUI**: Show Grid, Fast Focus (the first click in another view already acts), Show Labels, Show Creases, Show Axis, Transparent Faces and Bounding Boxes in wireframe, outlines and points over flat or smooth views, Show Progress while previewing.
+**File > Configure GUI**: Show Grid, Fast Focus (the first click in another view already acts), Show Labels, Show Creases, Show Axis, Transparent Faces and Bounding Boxes in wireframe, outlines and points over flat or smooth views, Show Progress while previewing **(manual for the meanings)**.
 
 ## Files
 
@@ -108,7 +108,7 @@ In **Viewpoint mode** (eye button) you pan, turn and zoom a view with the mouse.
 | New | a new, empty project. The one you had stays open; switch with the **Window** menu. |
 | Open | dialog "Pick a File:", type Anim8or (*.an8) |
 | Close, Save, Save As, Save All | Save As asks "File already exists. Do you want to replace it?" before overwriting |
-| Browse | look through files |
+| Browse | look through files (the Object Browser) |
 | Configure | the Project, Texture, Import and Images directories; *Start in Previous* (reload the last project); *Associate .3DS*; *Undo Buffer (MB)* |
 | Configure GUI | see above |
 | Render Preview | a software-rendered picture of the current view, which can be saved as .jpg or .bmp or printed |
@@ -163,7 +163,7 @@ A parametric shape shows yellow outlines; a mesh shows white. Only meshes can be
 - The List button (Ctrl+L) lists the components by name.
 - Move, rotate and scale act around each object's **pivot**, shown as red-green-blue axes in wireframe. Move the pivot itself in pivot mode.
 - **Edit > Rotate**: X 90, Y 90, Z 90, Custom (three angles), None. **Edit > Scale**: by 2, by 0.5, Custom (a factor). **Edit > Locate**: Stand on Ground, Stand on Origin, Center about Origin.
-- **Edit**: Cut, Copy, Paste, Undo, Redo, Hide (h), Show All (H), Delete Object, Check for Missing.
+- **Edit**: Cut, Copy, Paste, Undo, Redo, Hide (h), Show All (H), Delete Object, Check for Missing. Hiding is not saved in the file: a reopened project shows everything.
 
 ### Splines, and solids made from them
 
@@ -182,7 +182,7 @@ To start a spline, deselect everything, choose the line or curve tool and drag t
 | Build | |
 |---|---|
 | Group (g), Ungroup (u) | a group moves as one and has its own origin |
-| Convert to Mesh | see above |
+| Convert to Mesh | see above. It does nothing to text; Extrude does turn text into meshes, one per letter. |
 | Convert to Subdivided | a mesh that is shown smoothed while you edit its coarse cage. Its dialog: Divisions **Working** (2, on screen) and **Final** (3, in renders), Smooth Angle (45), Name, Material, Location |
 | Join Solids | makes one mesh of several, without adding faces |
 | Mirror | a reflected copy across X, Y or Z, with a name |
@@ -244,7 +244,7 @@ In edge mode the colour of a selected edge tells how many faces share it: red no
 | command | key | what it does |
 |---|---|---|
 | Select > Invert Selection, Grow Face Selection, Select Connected | i, G, c | |
-| Select > Select by Material, Select Face Edges |, t | |
+| Select > Select by Material, Select Face Edges | , t | |
 | Select > Quad Loop Select, Quad Ring Select | q, Q | follow a chain of four-sided faces from the selected edge |
 | Flip Normals, Fix Normals | N, X | turn faces over; make them all face outwards |
 | Merge Points | L | joins selected points closer than a distance you give |
@@ -299,7 +299,7 @@ A project stores a texture's **full path**, not the picture. On opening, the pro
 
 A figure is a tree of bones starting at **root**, with shapes hung on the bones. **Figure > New** makes another; Figure > Import / Export move figures between files.
 
-Tools: arrow, drag select; move, rotate, scale (these three act on **attached objects**, not bones); **rotate bone** (R: sets the joint's zero position), **bone length** (L: drag the tip, or double-click and type), **new bone** (N: click the tip of a bone, drag out the child; if the bone was not selected the first click only selects it), **skin** (S); and buttons showing axes and joint limits (X), bones (B), objects (O) **.
+Tools: arrow, drag select; move, rotate, scale (these three act on **attached objects**, not bones); **rotate bone** (R: sets the joint's zero position), **bone length** (L: drag the tip, or double-click and type), **new bone** (N: click the tip of a bone, drag out the child; if the bone was not selected the first click only selects it), **skin** (S); and buttons showing axes and joint limits (X), bones (B), objects (O) **(manual for the keys and dragging)**.
 
 | Build command | what it does |
 |---|---|
@@ -332,7 +332,7 @@ A sequence is a short movement of one figure (a walk cycle) as **key poses**; th
 
 With the key button **off**, a change applies to the whole sequence; **on**, only to the current frame. Which mouse button turns which axis: left turns X (or Z if the joint has no X), right turns Y (move left-right), middle turns Z. If a joint has both X and Z and you have no middle button, lock X in the Bone Editor.
 
-Toolbar: arrow, rotate joint, IK (greyed: it was never finished); play, stop, rewind, pause, fast forward; show axes, bones, objects, ghosts; key. Keys: Enter play, Space pause or continue, Esc stop, a select, R rotate, X B O G show, K key. Left and right arrows step through frames.
+Toolbar: arrow, rotate joint, IK (greyed: the manual says it was not finished); play, stop, rewind, pause, fast forward; show axes, bones, objects, ghosts; key. Keys: Enter play, Space pause or continue, Esc stop, a select, R rotate, X B O G show, K key. Left and right arrows step through frames.
 
 **Bones > Key Selected Bones** and **Key All Bones** (Edit menu) make keys without moving anything. **Edit > Frames**: Insert, Insert Selected, Delete, Delete Selected; drag along the ruler to select a range. **Edit > Delete Sequence**.
 
@@ -372,7 +372,7 @@ Double-click an element (or select it and use **Settings > Element**). All have 
 - **Light:** colour; **Infinite** (parallel, like the sun), **Local** (a lamp) or **Spot** (a cone); *Advanced*.
 - **Target:** Visible.
 
-**Advanced Light Parameters:** for local and spot lights an inner and outer radius (fading); for spots inner and outer angle; **Casts Shadows** with **Volume** (fast, hard edges) or **Ray Trace**; Percent Dark; for ray-traced shadows *Soft*, Size, Ordered or Monte Carlo sampling, minimum and maximum samples.
+**Advanced Light Parameters:** for local and spot lights an inner and outer radius (fading); for spots inner and outer angle; **Casts Shadows** with **Volume** (fast, hard edges) or **Ray Trace**; Percent Dark; for ray-traced shadows *Soft*, Size, Ordered or Monte Carlo sampling, minimum and maximum samples **(manual for the meanings)**.
 
 **Shadows** appear only in rendered pictures and need all of: a light of your own with Casts Shadows; *casts* on the elements that throw them and *receives* on those that show them. Soft shadows need Antialiased.
 
@@ -457,3 +457,4 @@ Plain text: `name { values ... }` blocks. In order: `header` (version "0.9", bui
 - Textures are kept by path, not inside the project.
 - OBJ export loses materials.
 - Undo history is per editor and limited in memory: save often under new names.
+

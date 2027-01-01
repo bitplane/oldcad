@@ -1,0 +1,13 @@
+@3(CORNER
+
+ 0 face
+  
+
+ 3 aretes
+ab  bc  cd  
+
+ 4 points
+a( 0 , 0 , 0 )                         b( 3 , 0 , 0 )
+c( 3 , 2 , 0 )                         d( 3 , 2 , 1 )
+
+
