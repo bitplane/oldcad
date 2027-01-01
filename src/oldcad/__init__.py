@@ -4,6 +4,7 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    anim8or,
     arcade,
     arcon,
     autosketch,
@@ -33,6 +34,7 @@ from oldcad import (
     justcad,
     jwcad,
     keycad,
+    landscape,
     macdraft,
     magnificad,
     malzkassner,
@@ -102,6 +104,7 @@ FORMATS = (
     studentcad,
     cadprofessional,
     stcad,
+    anim8or,
     thinking2d,
     northcad,
     mcad,
@@ -118,6 +121,7 @@ FORMATS = (
     firstcadd,
     caddraw,
     floorplanplus,
+    landscape,
     cadvantage,
     pcdraftcad,
     arcade,
