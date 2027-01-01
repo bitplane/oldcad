@@ -8,12 +8,36 @@ from oldcad import curves, geometry
 from oldcad.dxf import dimensions, tables
 from oldcad.dxf.document import real
 from oldcad.parts import LETTER
-from oldcad.shapes import Arc, Hatch, Lines, Mark, Pen
+from oldcad.shapes import BY_LAYER, Arc, Colour, Hatch, Lines, Mark, Pen
 
+PAPER = 255, 255, 255
+# Its own list, which isn't AutoCAD's. It saves the last one, white, as 0.
+COLOURS = (
+    (0, 0, 0), (0, 0, 128), (0, 128, 0), (0, 128, 128), (128, 0, 0), (128, 0, 128), (128, 128, 0), (192, 192, 192),
+    (128, 128, 128), (0, 0, 255), (0, 255, 0), (0, 255, 255), (255, 0, 0), (255, 0, 255), (255, 255, 0),
+)  # fmt: skip
+# The dashes and gaps of its styles on the screen, in dots for a thin line and in widths for a wide one.
+# They aren't in the file, and are the same size however near the drawing is.
+THIN = {"DASH": (18, 6), "DOT": (3, 3), "DASHDOT": (9, 6, 3, 6), "DASHDOTDOT": (9, 3, 3, 3, 3, 3)}
+WIDE = {"DASH": (3, 1), "DOT": (1, 1), "DASHDOT": (3, 1, 1, 1), "DASHDOTDOT": (3, 1, 1, 1, 1, 1)}
+MOST_WIDE = 8  # dots
 GLYPH = 0.45  # how wide most letters are without the gap after them, in heights
 LINES = {"0": (0, 2), "45": (45, math.sqrt(2)), "90": (90, 2), "135": (135, math.sqrt(2))}  # angles and spacings
 HEXAGON = 4.83  # the side of one in a honeycomb
 SMALL = 0.5  # how tall a tolerance is, in heights of the number before it
+
+
+def colour(number):
+    return Colour(number, COLOURS[number]) if 0 <= number < len(COLOURS) else BY_LAYER
+
+
+def pen(entity):
+    """How something is drawn. Its width is in dots, where any other program has how far it stands up."""
+    weight = min(max(1, entity.whole(39)), MOST_WIDE)
+    style, dots = entity.text(6).upper(), ()
+    if entity.kind in ("LINE", "ARC", "CIRCLE"):
+        dots = THIN.get(style, ()) if weight == 1 else tuple(weight * part for part in WIDE.get(style, ()))
+    return Pen(weight, dots, colour=colour(entity.whole(62, -1)))
 
 
 def wording(value, measure, rounding, angle_places):

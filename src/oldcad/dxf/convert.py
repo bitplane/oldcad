@@ -86,6 +86,8 @@ class _Converter:
 
     def run(self):
         document, drawing = self.document, self.drawing
+        if document.from_qcad:
+            drawing.paper, drawing.palette = qcad.PAPER, qcad.COLOURS
         drawing.unit = self.unit()
         drawing.problem = document.problem
         if document.odd_lines:
@@ -150,6 +152,8 @@ class _Converter:
             colour = entity.whole(62, tables.WHITE)
             layer.visible = layer.was_visible = colour >= 0 and not entity.whole(70) & 1
             layer.colour = self.colour(entity, abs(colour) if 0 < abs(colour) < 256 else tables.WHITE)
+            if self.document.from_qcad:
+                layer.colour = qcad.colour(colour if 0 <= colour < len(qcad.COLOURS) else 0)
             self.layer_lines[number] = self.lines.get(entity.text(6).upper(), ())
             self.layer_weights[number] = entity.whole(370, -3)
 
@@ -159,6 +163,7 @@ class _Converter:
         if key not in self.numbers:
             number = self.numbers[key] = len(self.numbers) + 1
             colour = Colour(tables.WHITE, tables.COLOURS[tables.WHITE])
+            colour = qcad.colour(0) if self.document.from_qcad else colour
             self.drawing.layers[number] = Layer(number, colour, lettering.letters(name))
         return self.numbers[key]
 
@@ -172,6 +177,8 @@ class _Converter:
         return Colour(number, tables.COLOURS[number]) if 0 < number < 256 else BY_LAYER
 
     def pen(self, entity, layer):
+        if self.document.from_qcad:
+            return qcad.pen(entity)
         name = entity.text(6).upper()
         dashes = self.layer_lines.get(layer, ()) if name in ("", "BYLAYER") else self.lines.get(name, ())
         size = self.scale * (entity.number(48, 1) or 1)
@@ -228,9 +235,13 @@ class _Converter:
     def tilt(self, entity, item):
         item.place = _axes(entity.point(210, (0.0, 0.0, 1.0)))
 
+    def height(self, entity):
+        """How far something stands up from the paper."""
+        return 0 if self.document.from_qcad else entity.number(39)
+
     def thick(self, entity, shapes):
         """Lines that stand up from the paper."""
-        height = entity.number(39)
+        height = self.height(entity)
         if not height:
             return shapes
         return [Extrusion(shape, (0, 0, height), shape.pen, self.see_none()) for shape in shapes]
@@ -245,7 +256,7 @@ class _Converter:
     def read_line(self, entity, item, pen):
         points = _flat([entity.point(10), entity.point(11, entity.point(10))])
         line = Line(points, pen)
-        if height := entity.number(39):
+        if height := self.height(entity):
             normal = entity.point(210, (0.0, 0.0, 1.0))
             size = math.hypot(*normal) or 1
             return [Extrusion(line, tuple(value / size * height for value in normal), pen, self.see_none())]
