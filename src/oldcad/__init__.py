@@ -48,6 +48,7 @@ from oldcad import (
     studentcad,
     supercad,
     svg,
+    tcady,
     technobox,
     thinking2d,
     tigercad,
@@ -113,6 +114,7 @@ FORMATS = (
     pcdraftcad,
     supercad,
     easymodel,
+    tcady,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
