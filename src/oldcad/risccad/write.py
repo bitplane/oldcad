@@ -15,7 +15,7 @@ from oldcad.risccad import labels, tables
 from oldcad.risccad.convert import convert, dimension_of, pointer_of, symbol_shapes
 from oldcad.risccad.document import Document, Record
 from oldcad.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
-from oldcad.simplify import Limits, nearest_style, simplify
+from oldcad.simplify import Limits, nearest_style, simplify, with_a_view
 
 FURTHEST = 2.1e6  # millimetres, where the numbers in the file end
 THICKEST = 255  # tenths of a millimetre
@@ -78,6 +78,7 @@ def write(original):
         if as_it_was and set(original.layers) <= set(range(tables.LAYERS)):
             were = {item.id: item for item in before.everything()}
             same = [item.id for item in original.everything() if were.get(item.id) == item]
+    original = original if before else with_a_view(original)
     placed = original if original.sheet else _on_a_sheet(original)
     view = _only_view(placed)
     new = simplify(placed, LIMITS, TOLERANCE, same=same)

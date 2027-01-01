@@ -80,6 +80,22 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     return _Simplifier(original, limits, tolerance, set(same), facing).run()
 
 
+def with_a_view(original):
+    """A drawing on a sheet whose layers have the scale, with a view of that scale in the place of it.
+
+    That's the same drawing, for programs that have one scale for the whole sheet.
+    """
+    scales = {layer.scale or 1 for layer in original.layers.values()}
+    if not original.sheet or original.views or len(scales) != 1 or scales == {1}:
+        return original
+    if any(item.layer is None for item in original.objects):
+        return original
+    (scale,) = scales
+    layers = {key: replace(layer, scale=None) for key, layer in original.layers.items()}
+    objects = [replace(item, view=1) for item in original.objects]
+    return replace(original, views={1: drawing.View(scale=scale)}, layers=layers, objects=objects)
+
+
 def at_real_size(original):
     """A drawing whose sheet only has one flat view, of all there is, without that sheet. Its layers have the scale."""
     if not original.sheet or len(original.views) != 1:
@@ -407,8 +423,7 @@ class _Simplifier:
             if item.drawn and isinstance(shape, kinds.Area) and self.only_named(shape.fill):
                 self.note("Hatching became lines")
                 return item.drawn
-        # Some only have what the program drew.
-        return (item.shapes or item.drawn) if item.picture else []
+        return item.shapes or item.picture if item.picture else []
 
     def only_named(self, fill):
         """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""

@@ -164,6 +164,7 @@ Each folder has its own README, with what is in every file:
 - `st-cad-kidron`: 9 small drawings from ST CAD 1.2 by Yaron Kidron for the Atari ST, a different
   program from ST-CAD. Plain text, one value per line. The program draws circles in the wrong size
   after loading, so there's a picture of each drawing as drawn and as reopened.
+  `fine` has 44 more with one thing each, and `written` has files from oldcad that the program opened.
 - `cadstd-lite`: a bicycle, its wheel and smaller drawings, from CadStd Lite 3.6.4 and 3.7.9 for
   Windows. With DXF copies, and a DAE.
 - `xtrkcad`: 35 track plans for model railways from XTrkCad 1.1.2 for Windows 3.1, with their exports, printed

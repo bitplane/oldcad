@@ -13,7 +13,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Professional Power CADD 6.5, DOS | `.dwg`, `.prt`, `.sym` | yes, but not AutoCAD's `.dwg` | `.dwg`, and changes to a `.sym` |
 | FelixCAD 2.1, 3.0 and 5, Windows | `.flx` | yes | `.flx`, as version 3.0 if it's new |
 | FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
-| FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
+| EasyCAD 4.50, Windows | `.ecw` | yes, and files of version 4.07 | yes, and it opens in 4.50 |
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
 | NorthCAD-3D 4.2, DOS | `.n3d` | yes, but not the surfaces of version 8, as no file with any is known | yes, with everything as lines, 3000 at most |
@@ -23,8 +23,12 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | First CADD 1.0, Atari ST | `.dwg`, `.cmp`, `.fnt` | yes, and what its converter makes for the PC | `.dwg`, and changes to the others |
 | AutoSketch 2.0, Acorn Archimedes | `,de9` | yes, but not from AutoSketch for DOS | yes |
 | AutoSketch 5, Windows | `.skf`, `.skt` | yes | `.skf` |
+| MiniDraft 1.10, Atari ST | `.dbd`, `.blk` | yes, but shapes that are mixed with what is behind them are drawn plain | `.dbd`, and changes to a `.blk` |
 | MultiCAD 1.30, Atari ST | `.mdf`, `.blk` | yes, with the names of the layers if the `.INF` is beside it or in `INFFILES` | `.mdf`, and changes to a `.blk` |
+| PC-Draft-CAD 3.06g, DOS | `.dwg`, `.lib`, `.cav` | yes, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines | `.dwg` |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
+| ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
+| SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
