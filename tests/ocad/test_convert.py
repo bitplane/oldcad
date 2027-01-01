@@ -1,5 +1,6 @@
 """What's read from OCAD's maps, against the numbers that they were drawn with and the EPS files that it printed."""
 
+import itertools
 import math
 import random
 from pathlib import Path
@@ -138,7 +139,7 @@ def _along(pieces):
 def _off(point, line):
     """How far a point is from a line."""
     best = math.inf
-    for (ax, ay), (bx, by) in zip(line, line[1:], strict=False):
+    for (ax, ay), (bx, by) in itertools.pairwise(line):
         dx, dy = bx - ax, by - ay
         long = dx * dx + dy * dy
         part = max(0, min(1, ((point[0] - ax) * dx + (point[1] - ay) * dy) / long)) if long else 0
