@@ -66,7 +66,7 @@ def writer(path, format=None):
     if format is not None:
         return _named(format, writers)
     extension = extension_of(path)
-    found = {name: format for name, format in writers.items() if extension in format.writes}
+    found = {name: format for name, format in writers.items() if extension and extension in format.writes}
     if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
         raise UnknownFormat(f"Several programs use {extension}, so it needs the name of the format: {listed(found)}")
     return next(iter(found.values()), None)

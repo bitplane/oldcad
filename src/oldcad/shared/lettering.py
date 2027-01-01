@@ -63,12 +63,17 @@ def lines(text: Text):
     font = KNOWN[text.font]
     rows = text.text.splitlines()
     longest = max((font.starts(row)[1] for row in rows), default=0)
-    wide = text.length / longest if text.length and longest else text.width / font.width
+    wide = text.length / longest if text.length and longest and not text.letter_spacing else text.width / font.width
+    gaps = [text.letter_spacing * font.width] * len(rows)
+    if text.length and text.letter_spacing:
+        gaps = [(text.length / wide - font.starts(row)[1]) / max(1, len(row) - 1) for row in rows]
     tall = text.height / font.height
     cos, sin, lean = math.cos(text.angle), math.sin(text.angle), math.tan(text.slant)
     found = []
     for number, row in enumerate(rows):
         starts, length = font.starts(row)
+        starts = [start + gaps[number] * place for place, start in enumerate(starts)]
+        length += gaps[number] * max(0, len(row) - 1)
         start = {"left": 0, "centre": -length / 2, "right": -length}[text.align]
         strokes = [
             [(x + place, y, lean) for x, y in stroke]

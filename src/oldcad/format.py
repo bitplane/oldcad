@@ -16,7 +16,7 @@ class Format:
     name: str  # the short one, such as "draftchoice", which is what its module is called too
     title: str
     description: str
-    extensions: tuple  # the one for new files is first
+    extensions: tuple  # the one for new files is first, and it's "" if they have none
     writes: tuple = FIRST  # the extensions of new files, or nothing if it can't make any
     versions: tuple = ()  # the names of the ones that a new file can be
     reads: bool = True

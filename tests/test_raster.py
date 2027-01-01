@@ -348,6 +348,14 @@ def test_a_wide_line_keeps_its_dashes():
     assert solid * 0.4 < dashed < solid * 0.6
 
 
+def test_a_wide_line_that_goes_nowhere_is_a_dot():
+    for round_ends in (False, True):
+        pen = Pen(width=20, round=round_ends, colour=Colour(rgb=(0, 0, 0)))
+        image, _ = raster.draw(drawing(Line([(0, 0), (100, 0)], Pen()), Line([(50, 50), (50, 50)], pen)), (400, 400))
+        dark = sum(image.convert("L").crop((0, 0, 400, 250)).histogram()[:128])
+        assert dark > 100
+
+
 def test_a_wide_line_can_have_round_ends():
     """They go half its width further, but not into the corners."""
     line = [(0, 0), (100, 0)]

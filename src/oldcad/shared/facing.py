@@ -1,6 +1,7 @@
 """Which way to look at a drawing that isn't flat."""
 
 import math
+from dataclasses import replace
 
 from oldcad.model.shapes import Place, Shape
 from oldcad.model.solids import SOLIDS, Extrusion
@@ -40,6 +41,24 @@ def _corners(shape):
     for name in ("centre", "position", "start", "corner"):
         if isinstance(point := getattr(shape, name, None), tuple):
             yield point
+
+
+def in_space(original):
+    """The same drawing with the solids that things are, where what's drawn for them is only their plan."""
+    objects = [_in_space(item) for item in original.objects]
+    symbols = [_in_space(item) for item in original.symbols]
+    before = [*original.objects, *original.symbols]
+    if all(new is old for new, old in zip([*objects, *symbols], before, strict=True)):
+        return original
+    return replace(original, objects=objects, symbols=symbols)
+
+
+def _in_space(item):
+    children = [_in_space(child) for child in item.children]
+    solid = bool(item.drawn) and not item.exact and any(map(is_deep, item.shapes)) and not any(map(is_deep, item.drawn))
+    if not solid and all(new is old for new, old in zip(children, item.children, strict=True)):
+        return item
+    return replace(item, children=children, drawn=None if solid else item.drawn)
 
 
 def way_to_face(drawing, seen):

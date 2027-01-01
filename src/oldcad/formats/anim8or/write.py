@@ -45,6 +45,7 @@ LIMITS = Limits(
     slants=(0, arial.SLANT),
     bold=True,
     heights=True,
+    models=True,
     several=True,
     groups=True,
     holes=True,

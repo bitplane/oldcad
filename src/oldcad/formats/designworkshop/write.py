@@ -111,6 +111,7 @@ LIMITS = Limits(
     underlines=True,
     points=MOST_CORNERS,
     heights=True,
+    models=True,
     several=True,
     groups=True,
     furthest=FURTHEST,

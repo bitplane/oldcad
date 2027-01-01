@@ -82,7 +82,7 @@ def register(reader):
     plugin = type(f"{reader.pillow}ImageFile", (DrawingImageFile,), about)
     # Pillow would only show it the first 16 bytes, and most of these programs' files need more of a look than that.
     Image.register_open(plugin.format, plugin)
-    Image.register_extensions(plugin.format, reader.extensions)
+    Image.register_extensions(plugin.format, list(filter(None, reader.extensions)))
 
 
 Image.preinit()  # so that Pillow tries the commonest pictures before any of ours

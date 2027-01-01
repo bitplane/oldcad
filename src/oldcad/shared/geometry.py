@@ -301,14 +301,38 @@ def offset(points, distance):
     return moved
 
 
-def widen(points, width):
-    """The boundary of a wide line, with square ends. They aren't joined if they meet, as X-CAD's aren't."""
+def widen(points, width, round_to=0):
+    """The boundary of a wide line, or of a dot if it goes nowhere. They aren't joined if they meet, as X-CAD's aren't.
+
+    Its ends are square, or round if there's a tolerance for the short lines that they're made of.
+    """
     points = [tuple(point[:2]) for point in points]  # as the width is on the paper, whatever the height
     points = [p for p, q in zip(points, [None, *points]) if p != q]
-    if len(points) < 2:
+    if len(points) == 1:
+        # It's only a dot.
+        (x, y), half = points[0], width / 2
+        square = [(x - half, y - half), (x + half, y - half), (x + half, y + half), (x - half, y + half)]
+        return disc(points[0], half, round_to) if round_to else [*square, square[0]]
+    if not points:
         return []
     left, right = offset(points, width / 2), offset(points, -width / 2)
+    if round_to and not _meets(points, width):
+        left += _cap(points[-1], points[-2], width / 2, round_to)
+        right = [*_cap(points[0], points[1], width / 2, round_to)[::-1], *right]
     return [*left, *reversed(right), left[0]]
+
+
+def _meets(points, width):
+    """Whether a wide line's ends come together, where round ones would be on top of each other."""
+    return math.dist(points[0], points[-1]) < width and sum(map(math.dist, points, points[1:])) > 3 * width
+
+
+def _cap(end, before, radius, tolerance):
+    """The points between the two sides of a round end, going clockwise."""
+    steps = max(4, math.ceil(math.pi / 2 / math.acos(max(0, 1 - tolerance / radius)))) if radius else 1
+    way = math.atan2(end[1] - before[1], end[0] - before[0])
+    angles = [way + math.pi / 2 - math.pi * step / steps for step in range(1, steps)]
+    return [(end[0] + radius * math.cos(angle), end[1] + radius * math.sin(angle)) for angle in angles]
 
 
 def _cross(a, b, axis, edge):

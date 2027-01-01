@@ -405,7 +405,8 @@ class _Lens:
         dots = [count * self.dot / self.pixels(found) for count in pen.dots]
         if across and pen.filled:
             lines = geometry.split_dashes(lines, dots, MOST_DASHES) if dots else lines
-            edges = [geometry.widen(line, across) for line in lines]
+            long = [line for line in lines if not pen.round or len({tuple(point[:2]) for point in line}) > 1]
+            edges = [geometry.widen(line, across) for line in long]
             if pen.round:
                 ends = {tuple(end[:2]) for line in lines if line for end in (line[0], line[-1])}
                 edges += [geometry.disc(end, across / 2, self.flat(found)) for end in sorted(ends)]

@@ -21,6 +21,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [3D Home Architect 1.1, Windows 3.1](3d-home-architect.md) | `homearchitect` | `.pl1`, and `.pl0` to `.pl4` for the other floors | yes | yes |
 | [3D Landscape 1.0, Windows 3.1](landscape-3d-btw.md) | `landscape` | `.lnd` | yes | yes |
 | [bCAD 1.00, DOS](bcad.md) | `bcad` | `.bdf`, `.mcr` | yes | yes |
+| [CYCAS 2.08, Linux](cycas.md) | `cycas` | no ending | yes | yes |
 | [Sierra LandDesigner 3D 7.0, Windows 95](sierra-landdesigner.md) | `landdesigner` | `.3dl` | yes | yes |
 | [SolveSpace 2.0, Windows](solvespace-2.md) | `solvespace` | `.slvs` | yes | yes |
 | [AllyCAD 3](allycad.md) | `allycad` | `.drg` | yes | `.drg` |
@@ -57,6 +58,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 
 - **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, doors, windows and texts. Lines and arcs are furniture, in two colours, with areas as their edges.
 - **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
+- **CYCAS 2.08, Linux.** Reads plans and models, but not the textures of its materials, which are only names in the file. Walls keep their doors and windows when they're written, and roofs become solids. There are eight pens and eight types of line, so other lines get the nearest, and materials do too.
 - **Sierra LandDesigner 3D 7.0, Windows 95.** Reads the Top view, with plants and accessories as plain shapes, as their pictures come with the program, and without the slope of the ground. Writes it with lines as marker lines, walls as stone walls, areas as the paving or pool with the nearest colour, and texts as notes. Circles become lines with many sides.
 - **SolveSpace 2.0, Windows.** Reads sketches, comments, lengths, diameters and angles, and the finished solid, whose curves have as many corners as the program gave them. Other constraints, such as parallel lines, are only in `source`. Things added to a file go into a new group, and the rest stays as it was. If anything else changes, what held it together is gone. Solids become the lines along their edges, dimensions become lines and text, and texts are in Arial, Times New Roman or Courier New.
 - **AllyCAD 3.** Reads it, but not from AllyCAD for DOS.

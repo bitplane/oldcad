@@ -29,6 +29,7 @@ LINES = {
     "oblique": "nothing here writes the slope of the lines that go up to it",
     "ordinate": "the points that these programs keep haven't been matched to DXF's",
     "coordinate": "it's a place and not a length",
+    "height": "it's how high one place is",
     **dict.fromkeys(("balloon", "bubble", "centre", "label", "leader", "pointer"), "it only has a text"),
 }
 # Drawings where a number isn't what's between the points, and why.
@@ -36,8 +37,15 @@ HALVED = "the program shows half of a length in feet at this scale"
 AT_LEAST = "the program never shows less than 0.1"
 HUNDREDTHS = "the program shows hundredths of a millimetre"
 HALF = "it was drawn at half its size, and the numbers were typed by hand"
+RAISED = "the last figures are raised, and a text of their own"
+RETYPED = "one of its numbers was typed by hand, and has another below it"
 PREFIX = "one has Custom1 in front of its number"
 OTHERS = {
+    "71-dim-angle": RAISED,
+    "76-dims-altered": RETYPED,
+    "80-dim-styles": RAISED,
+    "81-dim-figure-moved": RAISED,
+    "83-dim-original": RETYPED,
     "DIMS/MC010037.XXX": "it shows the limits of a tolerance",
     "DSTY.ECW": "mm was typed to go after the number, and the drawing is in inches",
     "decimal-ft-1-1-2in.mdft": HALVED,

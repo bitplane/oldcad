@@ -50,6 +50,7 @@ LIMITS = Limits(
     mirrored_text=True,
     wide_lines=True,
     heights=True,
+    models=True,
     several=True,
     groups=True,
     holes=True,

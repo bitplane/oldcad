@@ -15,7 +15,7 @@ from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
 from oldcad.shared import curves, dimensions, geometry, lettering, parts, triangles
 from oldcad.shared.extent import points_of
-from oldcad.shared.facing import has_depth
+from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
 from oldcad.shared.simplify import DOT, PAGE
 
@@ -118,6 +118,7 @@ class _Full(Exception):
 
 class _Writer:
     def __init__(self, original):
+        original = in_space(original)
         self.old = original
         self.new = replace(original, notes=list(original.notes))
         self.seen = [found for found in original.walk() if not isinstance(found.shape, kinds.Marker)]

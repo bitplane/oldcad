@@ -80,12 +80,28 @@ def test_wide_lines():
     assert (11, -1) in rounded(corner)
     # Turning back doesn't leave a long spike.
     assert max(x for x, _ in geometry.widen([(0, 0), (10, 0), (0, 0.1)], 2)) < 12
-    assert geometry.widen([(3, 3), (3, 3)], 2) == []
+    # A line that goes nowhere is a dot.
+    assert geometry.widen([(3, 3), (3, 3)], 2) == [(2, 2), (4, 2), (4, 4), (2, 4), (2, 2)]
+    assert geometry.widen([], 2) == []
 
 
 def test_wide_line_above_the_paper():
     assert geometry.widen([(0, 0, 5), (10, 0, 7)], 2) == geometry.widen([(0, 0), (10, 0)], 2)
-    assert geometry.widen([(3, 3, 0), (3, 3, 9)], 2) == []
+    assert geometry.widen([(3, 3, 0), (3, 3, 9)], 2) == geometry.widen([(3, 3)], 2)
+
+
+def test_wide_lines_with_round_ends():
+    edge = geometry.widen([(0, 0), (10, 0)], 2, 0.01)
+    assert min(x for x, _ in edge) == pytest.approx(-1, abs=0.02) and max(x for x, _ in edge) == pytest.approx(
+        11, abs=0.02
+    )
+    for x, y in edge:
+        assert math.dist((x, y), (min(10, max(0, x)), 0)) == pytest.approx(1)
+    dot = geometry.widen([(3, 3)], 2, 0.01)
+    assert len(dot) > 8 and all(math.dist(point, (3, 3)) == pytest.approx(1) for point in dot)
+    # Ends that meet have none, as they'd be on top of each other.
+    ring = [*SQUARE, SQUARE[0]]
+    assert geometry.widen(ring, 1, 0.01) == geometry.widen(ring, 1)
 
 
 def test_clipping():

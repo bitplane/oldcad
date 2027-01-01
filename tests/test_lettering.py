@@ -1,6 +1,7 @@
 """Letters that are made of lines."""
 
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -34,6 +35,16 @@ def test_ends_and_rows_and_mirrors():
     assert lettering.lines(right).lines == [[(-2, 0), (-2, 8)], [(-2, -16), (-2, -8)]]
     fitted = Text((0, 0), "I", "Sticks", 8, 4, length=8, mirrored=True)
     assert lettering.lines(fitted).lines == [[(4, 0), (4, -8)]]
+
+
+def test_space_between_letters():
+    wide = Text((0, 0), "XI", "Sticks", 8, 6, letter_spacing=0.5)
+    close = [x for line in lettering.lines(replace(wide, letter_spacing=0)).lines for x, _ in line]
+    far = [x for line in lettering.lines(wide).lines for x, _ in line]
+    assert far[:4] == close[:4] and far[4] - close[4] == pytest.approx(3)
+    # The letters stay as wide as they are when it has to fill a length, and only the space grows.
+    filled = [x for line in lettering.lines(replace(wide, length=40)).lines for x, _ in line]
+    assert filled[:4] == close[:4] and filled[4] > far[4]
 
 
 def test_the_picture_has_them_and_misses_nothing():

@@ -55,7 +55,7 @@ Unless it says otherwise, pen 0 and line type 0, walls 0.30 thick and 2.50 high,
 |---|---|
 | `10-wall` | a wall by its middle line, 0,0 to 5,0 |
 | `11-wall-thin` | = `10-wall`, 0.20 thick |
-| `12-wall-high` | = `10-wall`, 3.00 high |
+| `12-wall-high` | = `10-wall`, 2.80 high |
 | `13-wall-raised` | = `10-wall`, base 0.50 |
 | `14-wall-backwards` | = `10-wall`, drawn from 5,0 to 0,0 |
 | `15-wall-corners` | the same wall, by its two opposite corners |
@@ -256,3 +256,11 @@ In `porch-roof` there are also:
 - Level dimensions: 2.40 at y -2, from 4.2,-1.2 to 6.6,-1.2, and 2.40 at y -2, from -1.2,-0.9 to 1.2,-0.9
 - Upright dimensions: 2.10 at x 3.85, from 3.85,-1.2 to 4.56,0.9. 0.60, written as 60, at x 3.85, from 4.2,1.15 to 6.6,1.75. 2.95 at x 7.6, from 6.6,-1.2 to 6.6,1.75. 3.10 at x 8.4, from 6.6,-1.2 to 6.6,1.9
 - A camera at 4.5,-4.8,1.65 to -0.2,0.9,1.85 with 60 degrees
+
+## Written by oldcad
+
+The drawings in `written/` are from oldcad. CYCAS opened each one and saved it again, as `-kept`. It keeps every value, and only some leftover bytes after names differ.
+
+- `KINDS`: lines, curves, texts, areas, hatches and dimensions of every kind.
+- `HOUSE`: walls with doors and windows, a room, a roof, and solids.
+- `ADDED`: `300-workshop` with the inside wall half a metre further left, and a text and a dashed circle. On the screen the circle has no dashes, but it does in an EPS.

@@ -73,6 +73,7 @@ SAMPLES = {
     "cadvantage": "cad-vantage",
     "clariscad": "claris-cad",
     "cobra": "cpc-cobra-3d-studio",
+    "cycas": "cycas",
     "deltacad": "deltacad",
     "designcad": "designcad",
     "desi": "desi-iii",

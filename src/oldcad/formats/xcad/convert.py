@@ -141,6 +141,8 @@ class _Maker:
         drawn = None
         if self.has_strokes:
             drawn = [self.drawn(entity, strokes, viewport) for strokes in entity.strokes if strokes.lists and viewport]
+        elif entity.kind == xcad.LINE and shapes and shapes[0].pen.width and len(set(shapes[0].points)) == 1:
+            drawn = []  # as a wide line that goes nowhere doesn't show
         return drawing.Object(
             id=entity.index,
             word=xcad.KINDS.get(entity.kind, f"unknown {entity.kind}"),

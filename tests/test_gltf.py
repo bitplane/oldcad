@@ -240,6 +240,22 @@ def test_texts_are_lines():
     assert "left out: 図" in notes(drawing(Text((0, 0), "図A", "", 10, 8)))
 
 
+def test_a_building_has_its_walls_and_not_their_plan():
+    """What's drawn for a wall is flat, so a model has the solid."""
+    wall = buildings.Wall((0, 0), (5, 0), 0.3, 2.5, [buildings.Opening("door", 1, 1, 2)])
+    item = buildings.wall(1, wall, Pen(colour=RED), Fill(RED), layer=1)
+    item.drawn = [Line([(0, -0.15), (5, -0.15), (5, 0.15), (0, 0.15)], item.shapes[0].pen, True)]
+    original = Drawing("House", [item], "m")
+    found = made(original)
+    left, low, back, right, high, front = box_of(found)
+    assert (right - left, high - low, front - back) == pytest.approx((5, 2.5, 0.3))
+    assert volume_of(found) == pytest.approx((5 * 2.5 - 2) * 0.3)
+    # Something flat is still drawn as it's seen.
+    flat = Object(1, "sign", shapes=[Line([(0, 0), (9, 0)])], drawn=[Line([(0, 0), (4, 0)])])
+    left, _, _, right, _, _ = box_of(made(Drawing("Flat", [flat], "m")))
+    assert right - left == pytest.approx(4)
+
+
 def test_something_far_from_the_middle_is_still_exact():
     box = [(x + 5e8, y, z) for x, y, z in CORNERS]
     shown = made(drawing(Mesh(box, BOX, None, Fill(RED))))

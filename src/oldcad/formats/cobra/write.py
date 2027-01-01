@@ -56,6 +56,7 @@ LIMITS = Limits(
     slants=True,
     mirrored_text=True,
     heights=True,
+    models=True,
     several=True,
     groups=True,
     holes=True,

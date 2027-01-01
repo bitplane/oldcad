@@ -14,7 +14,7 @@ from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
 from oldcad.shared import curves, dimensions, geometry, parts
 from oldcad.shared.colours import distance
-from oldcad.shared.facing import has_depth, is_deep, way_to_face
+from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
 FAINT = 40000  # how far from the paper a colour is that can hardly be seen, by `distance`
@@ -60,6 +60,7 @@ class Limits:
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
+    models: bool = False  # it's for solids, so they're better than the plan that a building has of them
     symbol_colours: bool = True  # what's in a symbol can have other colours than the rest of its layer
     even: bool = False  # a copy of a symbol can't be stretched more one way than the other
     nested: bool = True  # a symbol can have copies of others in it
@@ -85,6 +86,7 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     The objects with the numbers in `same` are left alone, as they came from that format. `facing` is
     a place that turns it to be looked at, if that isn't the usual way.
     """
+    original = in_space(original) if limits.models else original
     return _Simplifier(original, limits, tolerance, set(same), facing).run()
 
 
@@ -708,7 +710,8 @@ class _Simplifier:
         wide = pen and pen.width and not on_paper
         if wide and not isinstance(shape, kinds.Text):
             across = pen.width * (real * size if pen.on_paper else 1)
-            edges = [geometry.widen(points, across) for points in curves.strokes(shape, self.tolerance)]
+            round_to = self.tolerance if pen.round else 0
+            edges = [geometry.widen(points, across, round_to) for points in curves.strokes(shape, self.tolerance)]
             thin = kinds.Pen(colour=pen.colour)
             if any(pen.dashes) or any(pen.dots):
                 self.note("dash-lost: A wide line lost its dashes")
