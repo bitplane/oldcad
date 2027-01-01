@@ -1,0 +1,18 @@
+[COORDINATES]
+;Node            	X-Coord         	Y-Coord
+ J1              	2000.00         	5000.00         
+ J2              	8000.00         	5000.00         
+
+[VERTICES]
+;Link            	X-Coord         	Y-Coord
+
+[LABELS]
+;X-Coord           Y-Coord          Label & Anchor Node
+ 5000.00          7000.00          "Label one" J1              
+
+[BACKDROP]
+ DIMENSIONS     	0.00            	0.00            	10000.00        	10000.00        
+ UNITS          	None
+ FILE           	
+ OFFSET         	0.00            	0.00            
+

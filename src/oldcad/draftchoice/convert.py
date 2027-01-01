@@ -227,8 +227,12 @@ class Maker:
             return self.picture(record, reals(5), start + 30), None
         return self.label(record, look, Pen(), reals)
 
+    def unit_for(self, number):
+        """What a label needs to write a length, which other programs can have their own sizes for."""
+        return number
+
     def label(self, record, look, pen, reals):
-        kind = record.kind
+        kind, unit = record.kind, self.unit_for(look.style)
         x, y, *rest = reals(5 if kind == raw.LEADER else 6)
         start, step = (x, y), rest[:2]
         end = x + step[0], y + step[1]
@@ -237,13 +241,13 @@ class Maker:
             height, width = rest[2:]
             style = {"unit": look.style, "decimals": look.details & 15, "arrow": look.details >> 6}
             shape = Dimension(DIMENSIONS[look.details >> 4 & 3], [start, end], pen=pen, style=style)
-            drawn = labels.dimension(start, step, height, width, look, look.style, pen)
+            drawn = labels.dimension(start, step, height, width, look, unit, pen)
         elif kind == raw.RADIUS:
             width, height = rest[2:]
             style = {"unit": look.style, "decimals": look.details & 15}
             shape = Dimension("radius", [start, end], math.hypot(*step), pen=pen, style=style)
             shape.kind = "diameter" if look.details & 0x40 else "radius"
-            drawn = labels.radius(start, step, width, height, look, look.style, pen)
+            drawn = labels.radius(start, step, width, height, look, unit, pen)
         elif kind == raw.ANGLE:
             arc = self.arc((x, y, *rest), pen)
             ends = [_on(arc, arc.start), _on(arc, arc.end)]
@@ -251,7 +255,7 @@ class Maker:
             drawn = labels.angle(arc, self.document.text_size, self.decimals, pen)
         elif kind == raw.COORDINATE:
             width, height, cos, sin = rest
-            numbers = (labels.measure(value, self.unit, self.decimals, padded=False) for value in start)
+            numbers = (labels.measure(value, self.unit_for(self.unit), self.decimals, padded=False) for value in start)
             shape = Dimension("coordinate", [start], pen=pen, style=style)
             drawn = [labels.written(start, f"({','.join(numbers)})", height, width, math.atan2(sin, cos), pen)]
         elif kind == raw.LEADER:
