@@ -22,6 +22,7 @@ NODE_NAME = 11  # from the edge of a node to the top of its name
 LINK_NAME = 11  # from the middle of a link to the top of its name
 
 CAPITAL, LETTER = arial.CAPITAL, arial.LETTER  # in sizes of the font
+SLANT = arial.SLANT  # of an italic letter
 ABOVE = 0.905  # from the line that letters stand on to the top of their box
 
 

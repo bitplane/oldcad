@@ -210,11 +210,9 @@ class _Converter:
         x, y = corner[0] - math.sin(angle) * up, corner[1] + math.cos(angle) * up
         self.checked([(x, y), (height, angle)])
         sizes = height * tables.CAPITAL, height * tables.LETTER
-        looks = {"slant": tables.SLANT if italic else 0, "underlined": underlined, "pen": pen}
+        looks = {"slant": tables.SLANT if italic else 0, "underlined": underlined, "bold": bold, "pen": pen}
         long = width(words, bold) * height * tables.EM * tables.NARROWER.get(font, 1)
-        return Text(
-            (x, y), words, (font or tables.USUAL_FONT) + tables.BOLD * bold, *sizes, angle, length=long, **looks
-        )
+        return Text((x, y), words, font or tables.USUAL_FONT, *sizes, angle, length=long, **looks)
 
     def text(self, record):
         words = record.words(raw.T_WORDS, raw.MOST_WORDS)

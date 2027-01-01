@@ -147,6 +147,7 @@ class Seen:
     place: Place | None = None  # where to move the shape to, if it isn't there already
     scale: float | None = None  # from the object or what it's in
     colour: Colour = BY_LAYER  # for anything that takes its symbol's colour
+    path: tuple = ()  # the objects and references that it's in, from the outside to its own object
 
 
 @dataclass
@@ -155,6 +156,7 @@ class Drawing:
     objects: list  # in the order to draw them
     unit: str = ""  # of every place and size that isn't on paper. It's empty if nobody knows
     paper: tuple = (255, 255, 255)  # its colour
+    up: str = "z"  # which way is up in a model: "y" if the program starts with it seen from the front
     sheet: Sheet | None = None
     layers: dict = field(default_factory=dict)
     layer_lists: dict = field(default_factory=dict)  # names for choices of layers, with their numbers
@@ -230,16 +232,19 @@ class Drawing:
     def _walk(self, hidden, window=None):
         """Every shape, or only the ones that a window shows because another view has them."""
         known = {item.id: item for item in self.everything()}
-        left = [(item, None, None, None, None, BY_LAYER, 0) for item in reversed(self.objects)]
+        left = [(item, None, None, None, None, BY_LAYER, 0, ()) for item in reversed(self.objects)]
         count = 0
         while left:
-            item, outer, layer, view, scale, colour, deep = left.pop()
+            item, outer, layer, view, scale, colour, deep, path = left.pop()
+            path = (*path, item)
             layer = layer if item.layer is None else item.layer
             view = view if item.view is None else item.view
             if window is not None:
                 if view != self.views[window].same_as and view != window:
                     left += [
-                        (child, outer, layer, view, scale, colour, deep) for child in item.children if view is None
+                        (child, outer, layer, view, scale, colour, deep, path)
+                        for child in item.children
+                        if view is None
                     ]
                     continue
                 view = window
@@ -260,7 +265,7 @@ class Drawing:
                     raise FormatError("The drawing has too many copies of its symbols")
                 target = known.get(shape.target) if isinstance(shape, Reference) else None
                 if target is None or deep >= DEEPEST:
-                    yield Seen(shape, item, number, view, place, scale, colour)
+                    yield Seen(shape, item, number, view, place, scale, colour, path)
                     continue
                 where = shape.place.inside(place) if place else shape.place
                 own = colour if shape.colour.by == "symbol" else shape.colour
@@ -268,6 +273,6 @@ class Drawing:
                     own = self.layers[number].colour
                 # An object that's already somewhere is copied from where its shapes are, before it's moved.
                 copy = replace(target, place=None, visible=True, view=None)
-                inside.append((copy, where, number, view, scale, own, deep + 1))
-            left += [(child, place, layer, view, scale, colour, deep) for child in reversed(item.children)]
+                inside.append((copy, where, number, view, scale, own, deep + 1, (*path, shape)))
+            left += [(child, place, layer, view, scale, colour, deep, path) for child in reversed(item.children)]
             left += reversed(inside)

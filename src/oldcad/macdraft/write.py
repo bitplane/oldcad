@@ -86,6 +86,7 @@ LIMITS = Limits(
     slants=(0, tables.SLANT),
     mirrored_text=True,
     underlines=True,
+    bold=True,
     wide_pens=True,
     ends=True,
     groups=True,
@@ -477,7 +478,7 @@ class _Builder:
         style = sum(
             bit for bit, word in tables.STYLES.items() if word in words and word not in ("italic", "underlined")
         )
-        style |= raw.ITALIC * bool(shape.slant) | raw.UNDERLINED * shape.underlined
+        style |= raw.BOLD * shape.bold | raw.ITALIC * bool(shape.slant) | raw.UNDERLINED * shape.underlined
         rows = shape.text.split("\n")
         wide = (shape.length or shape.width * max(map(len, rows))) / point
         room = size * max(tables.room_for(row, style & 1) for row in rows)

@@ -1,6 +1,7 @@
 """Turns what's in a Professional Power CADD file into a general drawing."""
 
 import math
+from dataclasses import replace
 
 from oldcad import drawing
 from oldcad.errors import FormatError
@@ -46,7 +47,12 @@ def convert(document, tolerant=False):
                 shape.layer = None
         kind = "symbol" if document.is_set else kinds.pop() if len(entity.elements) == len(kinds) == 1 else "group"
         name = entity.name if document.is_set else ""
-        objects.append(drawing.Object(number, kind, layer, shapes=shapes, name=name, source=entity))
+        item = drawing.Object(number, kind, layer, shapes=shapes, name=name, source=entity)
+        if any(isinstance(shape, Text) and shape.bold for shape in shapes):
+            # The program's own letters look the same on the screen when they're bold.
+            item.drawn = [replace(shape, bold=False) if isinstance(shape, Text) else shape for shape in shapes]
+            item.worked_out = True
+        objects.append(item)
     symbols = objects if document.is_set else []
     layers = {element.layer for entity in document.entities for element in entity.elements}
     layers.update(range(1, tables.LAYERS + 1))
@@ -118,7 +124,7 @@ def text_of(element, pen):
     align = tables.ALIGNS[align] if align < len(tables.ALIGNS) else "left"
     along = {"left": 0, "centre": 0.5, "right": 1}[align] * length_of(text) * height
     pen.dots = ()
-    pen.weight = 2 if style == tables.BOLD else 1
+    pen.weight = 1
     return Text(
         (x + math.cos(angle) * along, y + math.sin(angle) * along),
         text,
@@ -132,6 +138,7 @@ def text_of(element, pen):
         pen=pen,
         length=length_of(text) * height,
         underlined=style == tables.UNDERLINED,
+        bold=style == tables.BOLD,
     )
 
 

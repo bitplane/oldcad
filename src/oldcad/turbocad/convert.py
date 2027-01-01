@@ -659,7 +659,7 @@ class _Converter:
             return
         name = words(item.get(raw.FONT, b"Times New Roman")) or "Times New Roman"
         font = tables.font(name)
-        name += " Bold" * bool(bits & tables.BOLD) + " Italic" * bool(bits & tables.ITALIC)
+        name += " Italic" * bool(bits & tables.ITALIC)
         align = tables.ALIGNS[item.get(raw.ALIGN, 0) & 3 if item.get(raw.ALIGN, 0) & 3 < 3 else 0]
         shift = tables.ALIGNS.index(align) / 2 * wide
         size = height / font.cell
@@ -678,6 +678,7 @@ class _Converter:
             align=align,
             line_spacing=font.cell / font.capital,
             underlined=bool(bits & tables.UNDERLINED),
+            bold=bool(bits & tables.BOLD),
             pen=pen,
             length=wide,
         )

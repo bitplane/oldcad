@@ -126,14 +126,18 @@ def test_areas():
 
 
 def test_texts():
-    text = Text((100, -500), "Größe", "Arial Bold", 71.6, 50, math.radians(30), pen=Pen(colour=RED))
+    text = Text((100, -500), "Größe", "Arial", 71.6, 50, math.radians(30), bold=True, pen=Pen(colour=RED))
     document, notes = written(FRAME, text)
     element = document.elements[1]
     assert not notes and element.text == "Größe" and element.text_colour == 255
     font = element.font
     assert (font.name, font.height, font.angle, font.weight) == ("Arial", -100, 3300, 700)
     again = winrail.read(document.to_bytes()).objects[1].shapes[0]
-    assert again.position == near((200, -600)) and again.height == near(71.6) and again.font == "Arial Bold"
+    assert (
+        again.position == near((200, -600))
+        and again.height == near(71.6)
+        and (again.font, again.bold) == ("Arial", True)
+    )
 
 
 def test_dimensions():

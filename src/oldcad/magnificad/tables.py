@@ -109,7 +109,7 @@ FILLS = tuple(
     )
 )
 
-ITALIC, UNDERLINED = 4, 1  # bits of a style
+ITALIC, BOLD, UNDERLINED = 4, 2, 1  # bits of a style
 SLANT = math.atan(0.5)
 CAPITAL = 7 / 8  # of the height of a font
 LETTER = 6 / 8

@@ -258,6 +258,7 @@ def test_texts():
     turns = [round(math.degrees(texts[word].angle)) % 360 for word in ("Right", "Up", "Upside", "Down")]
     assert turns == [0, 90, 180, 270]
     assert texts["Right"].font == "Arial"
+    assert {name for name, text in texts.items() if text.bold} == {"Bold", "Bold big"}
     assert texts["Bold big"].height / texts["Right"].height == near(40 / 24, rel=0.03)
 
 

@@ -42,6 +42,8 @@ LIMITS = Limits(
     aligns=("left",),
     length_of=lambda words: tables.width(words) / tables.LETTER,
     turned_text=(0,),
+    bold=True,
+    slants=(0, tables.SLANT),
     several=True,
     furthest=text.FURTHEST,
 )
@@ -346,14 +348,13 @@ class _Writer:
     def label(self, shape):
         if not shape.text.strip():
             return
-        font = shape.font
-        bold, italic = " Bold" in font, " Italic" in font or bool(shape.slant)
-        font = font.replace(" Bold", "").replace(" Italic", "").strip() or USUAL.font
+        italic = " Italic" in shape.font or bool(shape.slant)
+        font = shape.font.replace(" Italic", "").strip() or USUAL.font
         dots = shape.height / tables.CAPITAL / dot_of(self.found.size)
         size = max(1, round(dots / tables.POINT))
         x, y = shape.position[:2]
         up = round(size * tables.POINT) * dot_of(self.found.size) * tables.ABOVE
-        self.found.labels.append(Label(shape.text, x, y + up, "", font, size, bold, italic))
+        self.found.labels.append(Label(shape.text, x, y + up, "", font, size, shape.bold, italic))
 
 
 def _written(value):

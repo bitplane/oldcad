@@ -28,7 +28,7 @@ def dot_of(size):
 
 def middle_of(points):
     """The middle of the middle part of a link, and which way that goes."""
-    first = (len(points) - 1) // 2
+    first = (len(points) - 2) // 2
     (ax, ay), (bx, by) = points[first : first + 2]
     return ((ax + bx) / 2, (ay + by) / 2), math.atan2(by - ay, bx - ax)
 
@@ -133,13 +133,14 @@ class _Converter:
         return self.words(text, x, top, tables.NAME * self.dot, "Arial")
 
     def words(self, text, x, top, size, font, bold=False, italic=False):
-        font = font + " Bold" * bold + " Italic" * italic
         return Text(
             (x, top - size * tables.ABOVE),
             text,
             font,
             size * tables.CAPITAL,
             size * tables.LETTER,
+            slant=tables.SLANT if italic else 0,
+            bold=bold,
             pen=Pen(colour=self.ink),
             length=tables.width(text, bold) * size,
         )

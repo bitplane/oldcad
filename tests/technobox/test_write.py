@@ -185,7 +185,7 @@ def test_texts():
     after, notes = written(
         made(
             Text((10, 10), "One\nTwo", "Arial", line_spacing=1.5, **looks),
-            Text((10, 10), "é°", "Courier New Bold", align="right", underlined=True, **looks),
+            Text((10, 10), "é°", "Courier New", align="right", underlined=True, bold=True, **looks),
             Text((10, 10), "Up", "ROMANS", angle=math.pi / 2, **looks),
             Text((10, 10), "squeezed", "Arial", length=5, **looks),
         )

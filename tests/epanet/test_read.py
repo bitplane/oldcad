@@ -227,7 +227,7 @@ def test_what_is_not_on_the_map():
 
 def test_fonts_and_names():
     (label,) = read("label-font.net").objects[-1].shapes
-    assert label.font == "Tahoma Bold Italic"
+    assert (label.font, label.bold, label.slant > 0) == ("Tahoma", True, True)
     drawing = read("map-options.net")
     assert drawing.paper == (192, 192, 192)
     words = [found.shape.text for found in drawing.walk() if isinstance(found.shape, Text)]

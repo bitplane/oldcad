@@ -1,0 +1,13 @@
+@3(SQUARE
+
+ 1 face
+abcd  
+
+ 4 aretes
+ab  bc  cd  da  
+
+ 4 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 1 , 1 , 0 )                         d( 0 , 1 , 0 )
+
+

@@ -4,6 +4,8 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    arcade,
+    arcon,
     autosketch,
     autosketch2,
     caddraw,
@@ -25,6 +27,7 @@ from oldcad import (
     firstcadd,
     floorplanplus,
     gem,
+    gltf,
     homeplan,
     justcad,
     jwcad,
@@ -32,6 +35,7 @@ from oldcad import (
     macdraft,
     magnificad,
     malzkassner,
+    mastercad,
     mcad,
     microcad,
     microcadam,
@@ -47,6 +51,7 @@ from oldcad import (
     risccad,
     stcad,
     studentcad,
+    sunsetcad,
     supercad,
     svg,
     technobox,
@@ -112,13 +117,17 @@ FORMATS = (
     floorplanplus,
     cadvantage,
     pcdraftcad,
+    arcade,
     supercad,
+    mastercad,
+    sunsetcad,
+    arcon,
     easymodel,
     epanet,
     dxf,
 )
 # Each of these belongs to many programs, whose files have nothing else in common.
-SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".pln")
+SHARED_EXTENSIONS = (".cad", ".drw", ".dwg", ".mpg", ".obj", ".pln")
 
 __all__ = ["FORMATS", "FormatError", "identify", "name_of", "read", "write", "writer"]
 
@@ -167,23 +176,24 @@ def name_of(format):
 def writer(path, name=None):
     """The module that writes a format, given its name or the name of a file, or None if nothing writes files like that.
 
-    A file's name has the first of the format's extensions, or one that's also the name of a version. If other programs use that one too, it can't
+    A file's name has the first of the format's extensions. If other programs use that one too, it can't
     be told which of them is meant, so it raises FormatError until it's given the format's name.
     """
-    writers = {name_of(format): format for format in (*FORMATS, svg) if hasattr(format, "write")}
+    writers = {name_of(format): format for format in (*FORMATS, svg, gltf) if hasattr(format, "write")}
     if name is not None:
         if name.lower() not in writers:
             raise FormatError(f"There's no format called {name} to write. There's {_listed(writers)}")
         return writers[name.lower()]
     extension = extension_of(path)
-    found = {
-        name: format
-        for name, format in writers.items()
-        if format.EXTENSIONS[0] == extension or _version_for(format, extension)
-    }
+    found = {name: format for name, format in writers.items() if extension in _written(format)}
     if len(found) > 1 or found and extension in SHARED_EXTENSIONS:
         raise FormatError(f"Several programs use {extension}, so it needs the name of the format: {_listed(found)}")
     return next(iter(found.values()), None)
+
+
+def _written(format):
+    """The extensions that a format's new files can have, which is only the first unless it says."""
+    return getattr(format, "WRITES", format.EXTENSIONS[:1])
 
 
 def extension_of(path):
@@ -192,12 +202,6 @@ def extension_of(path):
     if name and len(kind) == 3 and set(kind) <= set("0123456789abcdef"):
         return comma + kind
     return Path(path).suffix.lower()
-
-
-def _version_for(format, extension):
-    """The version that's called the same as an extension, for a program with several kinds of file."""
-    name = extension[1:]
-    return name if extension in format.EXTENSIONS and name in getattr(format, "VERSIONS", {}) else None
 
 
 def _listed(names):
@@ -209,7 +213,8 @@ def write(drawing, path, format=None, version=None):
     """Save a drawing, and give a list of notes on what the format couldn't hold.
 
     The format is the one that the file's name says, or the one that's named, such as "draftchoice".
-    Some formats have several versions, and `version` picks one, such as "2007" for a DXF.
+    Some formats have several versions, and `version` picks one, such as "2007" for a DXF. The
+    end of the file's name does too, if there's a version called that.
     """
     module = writer(path, format)
     if not module:
@@ -218,7 +223,8 @@ def write(drawing, path, format=None, version=None):
     if version is not None and version.lower() not in versions:
         there = f" There's {_listed(versions)}" if versions else ""
         raise FormatError(f"{module.NAME} files don't have a version called {version} to write.{there}")
-    version = version or _version_for(module, extension_of(path))
+    if version is None and extension_of(path)[1:] in versions:
+        version = extension_of(path)[1:]
     data, notes = module.write(drawing, version.lower()) if version else module.write(drawing)
     Path(path).write_bytes(data)
     return notes

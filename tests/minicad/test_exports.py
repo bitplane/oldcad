@@ -120,7 +120,7 @@ def same_numbers(item, kind, numbers, look, near):
         assert shape.align == {"1": "left", "2": "centre", "3": "right"}[look["TextJust"]]
         face = look.get("TextFace", "").title()
         assert (bool(shape.slant), shape.underlined) == ("Italic" in face, "Underline" in face)
-        assert (shape.pen.weight > 1) == ("Bold" in face)
+        assert shape.bold == ("Bold" in face)
     elif kind == "Symbol":
         assert item.shapes[0].name == numbers[0]
         assert item.shapes[0].place.origin[:2] == pytest.approx(tuple(numbers[1:3]), abs=near)

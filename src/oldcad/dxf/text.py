@@ -74,6 +74,7 @@ class Paragraphs:
     underlined: bool = False
     height: float = 0  # if it's set inside
     font: str = ""
+    bold: bool = False  # with that font from its start
 
 
 def paragraphs(value):
@@ -112,7 +113,8 @@ def paragraphs(value):
             elif code == "H" and not found:
                 result.height = _number(inside)
             elif code in "fF" and not result.font:
-                result.font = inside.partition("|")[0]
+                result.font, *looks = inside.split("|")
+                result.bold = "b1" in looks and not found
         else:
             found.append(code)
     lines = "".join(found).split("\n")

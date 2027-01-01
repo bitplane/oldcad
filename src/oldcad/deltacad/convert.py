@@ -81,9 +81,12 @@ def text_of(data):
 
 
 def font_name(font):
-    """The name of a font with its style, as Windows writes that."""
-    looks = " Bold" * (font.weight >= 600) + " Italic" * bool(font.italic)
-    return text_of(font.name) + looks
+    """The name of a font, which says if it's an italic one."""
+    return text_of(font.name) + " Italic" * bool(font.italic)
+
+
+def is_bold(font):
+    return font.weight >= 600
 
 
 def measures(font):
@@ -250,7 +253,9 @@ class _Converter:
 
     def labelled(self, points, style, text, pen, size=1):
         """The lines and the text of a dimension that's this many times bigger."""
-        return labels.Drawer(self.settings, self.inch * size, self.above[style.font], pen).draw(points, style, text)
+        return labels.Drawer(self.settings, self.inch * size, self.above[style.font, style.bold], pen).draw(
+            points, style, text
+        )
 
     def shapes(self, record):
         """What it is, and what's drawn for it if that isn't the same."""
@@ -373,14 +378,14 @@ class _Converter:
         return math.atan2(sin, cos)
 
     def font(self, number):
-        """The name of a font, and how far its letters go above and below and lines are apart, in sizes."""
+        """The name of a font, whether it's bold, and how far its letters go above and below and lines are apart, in sizes."""
         fonts = self.document.fonts
         font = fonts[number] if 0 <= number < len(fonts) else raw.Font(*tables.ARIAL, tables.PLAIN, 0, 0, 0, b"Arial")
-        return font_name(font), *measures(font)
+        return font_name(font), is_bold(font), *measures(font)
 
     def text(self, record):
         _, font, width, _, x, y, space, more, angle, points, bits = record.numbers
-        name, above, below, step = self.font(font)
+        name, bold, above, below, step = self.font(font)
         size = points / 1000 / tables.POINT * self.inch
         if size <= 0:
             raise FormatError("A text has no size")
@@ -403,7 +408,6 @@ class _Converter:
         longest = wide
         if bits & SEVERAL:
             # The file has the width that the lines are cut at.
-            bold = "Bold" in name
             longest = max(tables.width(line, bold) * size + space * max(0, len(line) - 1) for line in lines)
         return labels.text_shape(
             (x + across * cos - up * sin, y + across * sin + up * cos),
@@ -416,6 +420,7 @@ class _Converter:
             letter_spacing=space / (size * tables.LETTER),
             line_spacing=step / (size * tables.CAPITAL),
             length=longest,
+            bold=bold,
         )
 
     def dimension(self, record):
@@ -423,7 +428,7 @@ class _Converter:
         points = [self.point(point) for point in zip(numbers[4:10:2], numbers[5:11:2], strict=True)]
         if record.pattern >= len(labels.KINDS):
             raise FormatError("There's a kind of dimension that oldcad doesn't know")
-        name, above, _, _ = self.font(numbers[1])
+        name, bold, above, _, _ = self.font(numbers[1])
         style = labels.Style(
             record.pattern,
             record.weight,
@@ -434,12 +439,13 @@ class _Converter:
             numbers[2] * self.size,
             name,
             text_of(record.text),
+            bold,
         )
         if style.size <= 0:
             raise FormatError("A text has no size")
         pen = Pen(round(abs(self.settings.thickness[tables.THIN]) / tables.DOT, 6) or 1, colour=self.colour(record))
         text = labels.plain(style.text)
-        self.above[name] = above
+        self.above[name, bold] = above
         drawn = self.labelled(points, style, text, pen)
         more, roles = labels.measured(points, style)
         shape = Dimension(labels.KINDS[record.pattern], [*points, *more], text=text, pen=pen, style=style, roles=roles)
