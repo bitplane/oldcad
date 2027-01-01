@@ -11,6 +11,8 @@ BLOCK_HEAD, BLOCK_EDGE, OUTLINE, CORNERS = 399, 29, 82, 104  # the last two are 
 BLOCK_SURFACES = 60, 107, 154, 201, 248
 CLEAR = 0.2  # metres of a storey's height that the window says isn't open, for its floor and ceiling
 WINDOW, MARK = 40, 80  # where its record is, and its settings
+DOOR_SWING, DOOR_LABEL, DOOR_NAMES = 92, 166, 418
+DOOR_FILES = b"aztr01.aco", b"azt01.aco"  # the frame and the leaf of a plain one in the program's library
 LABEL_ANGLE = 8  # in the record of a font
 GABLE, LEAN_TO, HIP = 0, 1, 2
 ROOF_OUTLINE, ROOF = 116, 148
@@ -84,6 +86,15 @@ def window(number, storey, middle, angle, width, sill, height, thickness, high):
         middle[1] + along * math.sin(angle) - down * math.cos(angle),
     )
     return bytes(record.put(font + LABEL_ANGLE, "i", round(math.degrees(angle) * 10)).put(font + 68, "2f", *place))
+
+
+def door(number, storey, middle, angle, width, sill, height, outwards=False, turned=False):
+    """One with a single leaf, which the program gets from its library by name."""
+    record = Record(template.DOOR).put(20, "I", storey).put(24, "2f", *middle).put(84, "2f", width, height)
+    record.put(DOOR_SWING, "2B", outwards, turned).put(98, "I", number).put(154, "f", sill)
+    record.put(DOOR_LABEL, "i", round(math.degrees(math.remainder(angle, math.pi)) * 10)).put(226, "2f", *middle)
+    record.put(DOOR_NAMES, "2I", *(len(name) + 1 for name in DOOR_FILES))
+    return bytes(record.data) + b"\0".join(DOOR_FILES) + bytes(2)
 
 
 def moved(record, kind, number, middle):

@@ -397,6 +397,7 @@ class _Converter:
         item.layer = tables.DOORS
         run, half, at = self.frame(record, wall)
         kind = record.whole(raw.D_KIND)
+        item.name = "doorway" if kind == raw.DOORWAY else ""
         side = -1 if record.whole(raw.D_RIGHT) else 1  # that it opens to
         way = -1 if record.whole(raw.D_FAR) else 1  # from its hinge, along the wall
         thick, leaf = run.half, record.data[raw.D_LEAF] / SIXTEENTHS

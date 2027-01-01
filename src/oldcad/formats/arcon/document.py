@@ -174,6 +174,7 @@ class Hole:
     sill: float = 0
     height: float = 0
     right: tuple | None = None  # the sill and height of its other end, if they aren't the same
+    swing: tuple = (False, False)  # if a door opens outwards, and if its hinge is at the other side from usual
     label: Font | None = None
     library: str = ""  # the first of the program's own shapes that it's made with
     at: int = 0  # where its record is in the file
@@ -395,6 +396,7 @@ def _door(record):
     if size == FULL_DOOR:
         hole.width, hole.height = record.lengths(72, 2)
         hole.sill = record.length(142)
+        hole.swing = record.byte(80) != 0, record.byte(81) != 0
     return hole
 
 
