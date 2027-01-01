@@ -70,7 +70,7 @@ class _Converter:
         settings = document.settings
         self.display = settings[raw.DISPLAY]
         self.full = self.display == raw.FULL
-        self.fills = bool(settings[raw.FILLED])
+        self.fills = self.full and bool(settings[raw.FILLED])
 
     def run(self):
         document = self.document
@@ -159,7 +159,7 @@ class _Converter:
             pads = [self.disc(place, element.pad, self.pen.colour) for place in ends]
         patches = [self.patch(patch) for patch in element.patches]
         item.shapes = [*patches, *edges, *pads]
-        shown = [*(patches if self.fills and element.filled else ()), *edges, *pads]
+        shown = [*(patches if self.fills and element.filled and edges else ()), *edges, *pads]
         solids = rounds.solids(element.solids, (*self.at, element.height))
         if solids or len(shown) != len(item.shapes):
             item.shapes += solids
@@ -212,7 +212,7 @@ class _Converter:
         drawn = self.strokes(plain, pen)
         wide = element.wide or tables.WIDE
         wides = [stroke.wide or wide for stroke in ways]
-        if self.full and self.fills and element.filled and element.bed is not None:
+        if self.fills and element.filled and element.bed is not None:
             fill = Fill(colour_of(element.bed))
             drawn += [Area([self.bed(stroke, across)], fill) for stroke, across in zip(ways, wides, strict=True)]
             if course:

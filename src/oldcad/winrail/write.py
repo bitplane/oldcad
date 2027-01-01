@@ -8,7 +8,7 @@ import math
 import struct
 from dataclasses import replace
 
-from oldcad import curves, parts
+from oldcad import curves, geometry, parts
 from oldcad.errors import FormatError
 from oldcad.extent import around
 from oldcad.shapes import BY_LAYER, Arc, Area, Dimension, Fill, Line, Lines, Marker, Pen, Place, Text
@@ -25,6 +25,7 @@ COARSE = 500  # one with areas or texts that's smaller is made bigger, as those 
 LEAST = 1000  # and this is how big
 FINE = 0.5  # millimetres that short lines can be from a curve
 MOST_ELEMENTS = 100000
+MOST_DASHES = 20000  # in one line
 MOST_STROKES = 1000  # in one element
 STEPS = [step * 10**power for power in range(30) for step in (1, 2, 5)]
 MOST_BIGGER = 15  # of those steps
@@ -35,6 +36,7 @@ LIMITS = Limits(
     program="WinRail",
     unit="mm",
     shapes=(Arc, Area, Line, Lines, Marker, Text),
+    styles=None,
     weights=tuple(range(1, 101)),
     fills=(Fill(BY_LAYER),),
     paper=tables.WHITE,
@@ -81,6 +83,21 @@ def _whole(value):
     if not abs(value) < FURTHEST:
         raise FormatError("Something is too far away for WinRail")
     return math.floor(value + 0.5)
+
+
+def _with_boxes(item):
+    """An object with lines round its texts, as the letters have to be on the board too."""
+    boxes = []
+    for shape in item.shapes:
+        if isinstance(shape, Text):
+            size = shape.height / tables.CAPITAL
+            rows = shape.text.split("\n")
+            long = size * max(map(tables.width, rows))
+            low = -(len(rows) - 1) * shape.line_spacing * shape.height - 0.25 * size
+            place = Place.at(shape.position[:2], angle=shape.angle)
+            corners = [(0, low), (long, low), (long, size), (0, size)]
+            boxes.append(Line([place.point(corner) for corner in corners], Pen()))
+    return replace(item, shapes=[*item.shapes, *boxes]) if boxes else item
 
 
 class _Writer:
@@ -146,8 +163,10 @@ class _Writer:
                 names[number] = layer.name.encode("cp1252", "replace")
             byte, bit = raw.SHOWN + number // 8, 1 << number % 8
             settings[byte] = settings[byte] | bit if layer.visible else settings[byte] & ~bit
-        if self.fills and not settings[raw.FILLED]:
-            settings[raw.FILLED] = 1
+        if self.fills:
+            if self.source and not (settings[raw.FILLED] and settings[raw.DISPLAY] == raw.FULL):
+                self.new.note("Tracks have their beds and sleepers now, as the areas don't show without those")
+            settings[raw.FILLED], settings[raw.DISPLAY] = 1, raw.FULL
         found.settings, found.names = bytes(settings), names
         return found
 
@@ -156,7 +175,7 @@ class _Writer:
         self.board = BOARD
         if not self.new.objects:
             return
-        left, bottom, right, top = around(self.new)
+        left, bottom, right, top = around(replace(self.new, objects=[_with_boxes(item) for item in self.new.objects]))
         long = max(right - left, top - bottom)
         rough = any(isinstance(shape, (Area, Text)) for item in self.new.objects for shape in item.shapes)
         size = 1
@@ -216,10 +235,10 @@ class _Writer:
         if look != self.look and self.strokes:
             self.finish()
         self.look = look
-        if isinstance(shape, Arc):
+        if isinstance(shape, Arc) and not any(shape.pen.dashes):
             self.arc(parts.untilted(shape))
             return
-        for points in curves.strokes(shape, FINE):
+        for points in self.dashes(curves.strokes(shape, FINE), shape.pen.dashes):
             places = [point[:2] for point in points]
             if len(places) == 1:
                 places *= 2
@@ -230,19 +249,28 @@ class _Writer:
                     self.finish()
                     self.look = look
 
+    def dashes(self, lines, pattern):
+        """The lines themselves, or all their dashes, as the program doesn't have any."""
+        if not any(pattern):
+            return lines
+        length = sum(math.dist(a[:2], b[:2]) for points in lines for a, b in zip(points, points[1:], strict=False))
+        if length / sum(pattern) * len(pattern) > MOST_DASHES:
+            self.new.note("A line with too many dashes doesn't have any")
+            return lines
+        return geometry.split_dashes(lines, pattern, MOST_DASHES)
+
     def arc(self, shape):
         x, y = shape.centre[:2]
-        sweep = shape.end - shape.start
-        if not shape.radius > 0 or not sweep:
+        # The program doesn't draw one that goes clockwise as it should.
+        start, end = sorted((shape.start, shape.end))
+        sweep = end - start
+        if not (shape.radius > 0 and sweep):
             return
         if abs(sweep) >= math.tau * (1 - 1e-9):
             self.strokes.append((raw.CIRCLE, (x, y), (0, 0), 0, shape.radius, 0))
             return
-        ends = [
-            (x + shape.radius * math.cos(angle), y + shape.radius * math.sin(angle))
-            for angle in (shape.start, shape.end)
-        ]
-        heading = math.remainder(shape.start + math.copysign(math.pi / 2, sweep), math.tau)
+        ends = [(x + shape.radius * math.cos(angle), y + shape.radius * math.sin(angle)) for angle in (start, end)]
+        heading = math.remainder(start + math.pi / 2, math.tau)
         self.strokes.append((raw.ARC, *ends, sweep, shape.radius, heading))
 
     def area(self, shape):
@@ -255,10 +283,12 @@ class _Writer:
                 if len(points) > 2:
                     self.patches.append((raw.POLYGON, colour, [point[:2] for point in points], 0))
         self.fills = self.fills or bool(self.patches)
-        if shape.pen:
-            for edge in shape.boundaries:
-                edge = Line(edge, shape.pen, not shape.open) if isinstance(edge, list) else replace(edge, pen=shape.pen)
-                self.line(edge)
+        # The program only shows an area if its element has lines too, which say how big that is.
+        pen = shape.pen or Pen(colour=shape.fill.colour)
+        for edge in shape.boundaries:
+            closed = not (shape.pen and shape.open)
+            self.line(Line(edge, pen, closed) if isinstance(edge, list) else replace(edge, pen=pen))
+        self.finish()
 
     def finish(self):
         """Make an element of the lines and areas there are so far."""
