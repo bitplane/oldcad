@@ -30,6 +30,8 @@ SETTINGS = {12: 5, 20: 5, 28: 1.570796327}  # the height, width and lean of text
 MOST_LETTERS = 200  # in a text
 MOST_LINES = 65535  # in a hatching
 LARGEST = 1e30
+GREY = 40  # how far apart its red, green and blue can be
+FAINTEST = 0.03  # how dark one has to be to count
 _STYLES = {dashes: number for number, dashes in STYLES.items() if dashes}
 
 LIMITS = Limits(
@@ -102,30 +104,49 @@ def _plain(item):
 
 
 def _with_pens(original, same):
-    """The drawing with real layers and pens, as the screen's are all black and only some layers have names."""
-    layers = {number: replace(layer, name="") for number, layer in original.layers.items()}
-    if original.program != PROGRAM:
-        return replace(original, layers=layers if _only_numbers(original) else original.layers)
+    """The drawing with the plotter's colours, as the screen's are all black, and without the names of its own layers."""
+    layers = original.layers
+    if original.program == PROGRAM or all(layer.name in ("", str(number)) for number, layer in layers.items()):
+        layers = {number: replace(layer, name="") for number, layer in layers.items()}
 
-    def coloured(shape):
+    def coloured(shape, layer):
+        if getattr(shape, "fill", None):
+            layer = layer if shape.layer is None else shape.layer
+            shape = replace(shape, fill=_filled(original, shape.fill, layer))
         pen = getattr(shape, "pen", None)
         number = pen and pen.colour.number
-        if not number or number >= PENS or pen.colour.rgb != BLACK:
+        if original.program != PROGRAM or not number or number >= PENS or pen.colour.rgb != BLACK:
             return shape
         return replace(shape, pen=replace(pen, colour=Colour(number, PALETTE[number])))
 
-    def inside(item):
+    def inside(item, layer=None):
         if item.id in same:
             return item
-        drawn = item.drawn and [coloured(shape) for shape in item.drawn]
-        children = [inside(child) for child in item.children]
-        return replace(item, shapes=[coloured(shape) for shape in item.shapes], drawn=drawn, children=children)
+        layer = layer if item.layer is None else item.layer
+        drawn = item.drawn and [coloured(shape, layer) for shape in item.drawn]
+        children = [inside(child, layer) for child in item.children]
+        return replace(item, shapes=[coloured(shape, layer) for shape in item.shapes], drawn=drawn, children=children)
 
-    return replace(original, layers=layers, objects=[inside(item) for item in original.objects])
+    objects, symbols = ([inside(item) for item in some] for some in (original.objects, original.symbols))
+    return replace(original, layers=layers, objects=objects, symbols=symbols)
 
 
-def _only_numbers(original):
-    return all(layer.name in ("", str(number)) for number, layer in original.layers.items())
+def _filled(original, fill, layer):
+    """A fill with one of the plotter's colours, or none for the paper's. A grey is fewer black lines."""
+
+    def near(colour):
+        rgb = original.rgb(colour, layer) or BLACK
+        if tuple(rgb) == tuple(original.paper):
+            return WHITE
+        return BLACK if tuple(rgb) == WHITE else tuple(rgb)
+
+    rgb, back = near(fill.colour), fill.back and near(fill.back)
+    if max(rgb) - min(rgb) < GREY:
+        cover = 1 - sum(rgb) / (3 * 255)
+        fill, rgb = replace(fill, cover=fill.cover * (cover or 1)), BLACK if cover > FAINTEST else WHITE
+    colours = [pen for pen in PALETTE if pen != WHITE or rgb == WHITE]
+    best = min(colours, key=lambda pen: math.dist(pen, rgb))
+    return replace(fill, colour=Colour(PALETTE.index(best), best), back=back and Colour(rgb=back))
 
 
 def _settings(new, source):
@@ -155,7 +176,7 @@ def _area(new):
     wide, high = right - left, top - bottom
     x, y, height = AREA
     inside = x <= left and right <= x + SCREEN * height and y <= bottom and top <= y + height
-    if not max(wide, high) or inside and max(wide / SCREEN, high) > height / 4:
+    if not max(wide, high) or inside and max(wide / SCREEN, high) > height * 0.6:
         return AREA
     height = max(wide / SCREEN, high) * ROOM[0]
     # A round number that has room for it.
@@ -298,7 +319,7 @@ class _Records:
         ink = self.pen(fill.colour, layer)
         if ink is None and not is_plain(fill):
             # White dots on something else are the other way round.
-            ink = self.pen(fill.back, layer) if fill.back else None
+            ink = 0 if fill.back and fill.back.rgb != WHITE else None
             fill = replace(fill, cover=1 - fill.cover, lines=(), marks=())
         white = ink is None
         if white:

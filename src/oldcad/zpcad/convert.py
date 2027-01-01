@@ -120,7 +120,7 @@ class _Converter:
         # It's the angle from the line that it stands on, and the letters are as tall whatever that is.
         slope = math.cos(lean) / math.sin(lean) if abs(math.sin(lean)) > 1e-6 else 0
         slant = math.atan(slope if height > 0 else -slope)
-        slant = 0 if abs(slant) < 1e-9 else slant
+        slant = 0 if abs(slant) < 1e-6 else slant  # as 90 degrees was typed with a few digits
         font = FONTS[record.font] if record.font < len(FONTS) else FONTS[0]
         shape = Text((x, y), said, font.name, abs(height), abs(width), angle, slant)
         shape.pen, shape.mirrored = pen, height < 0
