@@ -72,6 +72,7 @@ SAMPLES = {
     "drafix": "drafix-atari",
     "draftchoice": "draftchoice",
     "dxf": "qcad-1",
+    "epanet": "epanet-2",
     "fastcad": "fastcad-32",
     "easycad": "easycad",
     "easymodel": "easymodel",

@@ -46,6 +46,7 @@ STATES = {"OPEN": "Open", "CLOSED": "Closed", "CV": "CV"}
 CURVES = "PUMP", "EFFICIENCY", "VOLUME", "HEADLOSS"
 MIXED = {"MIXED": "Mixed", "2COMP": "2COMP", "FIFO": "FIFO", "LIFO": "LIFO"}
 FURTHEST = 1e30
+SHORTEST = 4  # letters of a name that has been cut short
 MOST_DIGITS = 9  # after the point
 
 # What each line of a setting is called, in the order of the program, and its place among the options.
@@ -106,15 +107,15 @@ def decoded(data):
 def section_of(line):
     """The section that a line starts, "" if it's a strange one, or None if it isn't the start of one.
 
-    The program only looks at the first letters of a name, and so do the people who write these by hand.
+    The program knows one by its first few letters, and some people only write those.
     """
     name = re.match(r"\s*\[([^\]\r\n]*)\]?\s*(;.*)?$", line)
     if not name:
         return None
     name = name[1].strip().upper()
-    if len(name) < 3:
+    if len(name) < SHORTEST and name not in SECTIONS:
         return ""
-    return next((section for section in SECTIONS if section.startswith(name) or name.startswith(section)), "")
+    return next((section for section in SECTIONS if section.startswith(name)), "")
 
 
 def kind_of(data):
