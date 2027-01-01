@@ -3,9 +3,11 @@
 import itertools
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
+import oldcad
 from oldcad.errors import FormatError
 from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Group, Layer, Object, Sheet, View
@@ -19,6 +21,7 @@ from oldcad.model.shapes import (
     Ellipse,
     Fill,
     Line,
+    Lines,
     Marker,
     Pen,
     Place,
@@ -26,7 +29,7 @@ from oldcad.model.shapes import (
     Table,
     Text,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, raster
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 
@@ -619,3 +622,14 @@ def test_dashes_in_the_unit_of_the_drawing():
     found, notes, _ = cut(replace(SOME, dashes=4, real_dashes=True), *lines)
     assert not notes
     assert [(line.pen.dashes, line.pen.on_paper) for line in found] == [((3, 1), False), ((3, 1), True)]
+
+
+def test_the_edges_of_a_solid_are_flat():
+    """If they weren't, a writer would measure them as something that's seen from a corner, and miss its sheet."""
+    drawing = oldcad.read(Path(__file__).parent / "data" / "easymodel" / "box.emd")
+    new = simplify(drawing, Limits("test", unit="mm", shapes=(Line, Lines)))
+    points = [point for item in new.objects for shape in item.shapes for line in shape.lines for point in line]
+    assert points and all(len(point) == 2 for point in points)
+    for name in ("malzkassner", "gem"):
+        found = oldcad.read(oldcad.FORMATS[name].write(drawing)[0], format=name)
+        assert len(raster.draw(found, (200, 150))[0].convert("RGB").getcolors()) > 1

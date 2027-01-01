@@ -1080,6 +1080,8 @@ def _flat(shape):
             changes[name] = value[:2]
     if hasattr(shape, "points"):
         changes["points"] = _flat(shape.points)
+    if isinstance(shape, kinds.Lines):
+        changes["lines"] = [_flat(line) for line in shape.lines]
     if hasattr(shape, "boundaries"):
         changes["boundaries"] = [_flat(boundary) for boundary in shape.boundaries]
     if hasattr(shape, "parts"):
