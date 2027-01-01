@@ -10,6 +10,7 @@ import oldcad
 from oldcad import curves, epanet, raster
 from oldcad import drawing as model
 from oldcad.epanet.document import Document
+from oldcad.extent import points_of
 from oldcad.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
 
 DATA = Path(__file__).parents[1] / "data"
@@ -232,3 +233,18 @@ def test_refuses():
     drawing = replace(oldcad.read(MINE / "demo.net"), unit="mm")
     again, _ = written(drawing)
     assert set(kinds(again)) == {"pipe", "junction", "label"}
+
+
+@pytest.mark.parametrize("name", ["barn", "changed"])
+def test_the_program_kept_it(name):
+    """It opened our `.inp` and saved a `.net`, which has the same things in the same places."""
+    ours, theirs = (
+        epanet.read((MINE / "written" / file).read_bytes()) for file in (f"{name}.inp", f"{name}-inp-saved.net")
+    )
+    assert len(ours.objects) == len(theirs.objects)
+    for one, other in zip(ours.objects, theirs.objects, strict=True):
+        assert (one.kind, one.name, one.attributes) == (other.kind, other.name, other.attributes)
+        for shape, same in zip(one.shapes, other.shapes, strict=True):
+            for point, place in zip(points_of(shape), points_of(same), strict=True):
+                assert point == near(place, abs=0.02)
+    assert ours.unit == theirs.unit

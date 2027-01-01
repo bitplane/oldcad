@@ -5,7 +5,7 @@ from oldcad.epanet.document import Document, accepts
 from oldcad.epanet.write import LIMITS, VERSIONS, write
 
 NAME = "EPANET 2"
-EXTENSIONS = (".net", ".inp", ".map")
+EXTENSIONS = WRITES = (".net", ".inp", ".map")
 DESCRIPTION = "EPANET 2 map of water pipes"
 PILLOW_NAME = "EPANET"
 
@@ -16,6 +16,7 @@ __all__ = [
     "NAME",
     "PILLOW_NAME",
     "VERSIONS",
+    "WRITES",
     "Document",
     "accepts",
     "read",

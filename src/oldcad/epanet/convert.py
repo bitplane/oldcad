@@ -1,6 +1,7 @@
 """Turns a network of water pipes into a general drawing."""
 
 import math
+from dataclasses import replace
 
 from oldcad import drawing
 from oldcad.epanet import network, tables
@@ -11,6 +12,7 @@ from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Text
 PROGRAM = "EPANET 2"
 LABEL = "label"
 LEAST = 1e-9  # of a dot, if the map has no size
+FLAT = 1e-9  # the slope of a level link
 MOST_SIZE = 100  # dots that a sign can be
 
 
@@ -49,8 +51,9 @@ class _Converter:
         node, link, back = document.sizes
         self.size = (node if 0 < node <= MOST_SIZE else 3) * self.dot
         self.paper = tables.PAPERS[back] if 0 <= back < len(tables.PAPERS) else tables.WHITE
-        self.ink = Colour(rgb=tables.WHITE if self.paper == tables.BLACK else tables.BLACK)
-        self.pen = Pen(max(1, min(link, MOST_SIZE)), colour=self.ink)
+        self.ink = Colour(rgb=tables.GREY if self.paper == tables.BLACK else tables.BLACK)
+        self.wide = link if 0 < link <= MOST_SIZE else 1
+        self.pen = Pen(colour=self.ink)
         self.names = document.names
 
     def run(self):
@@ -132,7 +135,7 @@ class _Converter:
         """The name of something, from its top left corner."""
         return self.words(text, x, top, tables.NAME * self.dot, "Arial")
 
-    def words(self, text, x, top, size, font, bold=False, italic=False):
+    def words(self, text, x, top, size, font, bold=False, italic=False, ink=None):
         return Text(
             (x, top - size * tables.ABOVE),
             text,
@@ -141,7 +144,7 @@ class _Converter:
             size * tables.LETTER,
             slant=tables.SLANT if italic else 0,
             bold=bold,
-            pen=Pen(colour=self.ink),
+            pen=Pen(colour=ink or self.ink),
             length=tables.width(text, bold) * size,
         )
 
@@ -149,7 +152,10 @@ class _Converter:
         if not label.text.strip() or not (math.isfinite(label.x) and math.isfinite(label.y)):
             return []
         size = abs(round(label.size * tables.POINT)) * self.dot
-        return [self.words(label.text, label.x, label.y, size, label.font, label.bold, label.italic)] if size else []
+        if not size:
+            return []
+        ink = Colour(rgb=tables.WHITE) if self.paper == tables.BLACK else self.ink
+        return [self.words(label.text, label.x, label.y, size, label.font, label.bold, label.italic, ink)]
 
     # Links.
 
@@ -164,28 +170,43 @@ class _Converter:
             return []
         points = [ends[0], *bends, ends[1]]
         (x, y), angle = middle_of(points)
-        shapes = [Line(points, self.pen)]
+        shapes = [Line(points, replace(self.pen, weight=self.wide))]
+        gap = self.wide
         if link.kind == PUMP:
             shapes += self.pump(x, y, angle)
+            gap += tables.AROUND
         elif link.kind == VALVE:
             shapes += self.valve(x, y, angle)
+            gap += tables.AROUND
         if self.names[1]:
-            left = x - tables.width(link.id) * tables.NAME * self.dot / 2
-            shapes.append(self.name(link.id, left, y + tables.LINK_NAME * self.dot))
+            shapes.append(self.link_name(link.id, x, y, angle, gap))
         return shapes
+
+    def link_name(self, name, x, y, angle, gap):
+        """The name of a link, which is above a level one and on the left of any other."""
+        long = tables.width(name) * tables.NAME
+        cos, sin = math.cos(angle), math.sin(angle)
+        along, up = -gap - long, gap + tables.LINK_NAME
+        if abs(sin) < FLAT:
+            along = -long / 2
+        elif sin < 0 and cos > FLAT:
+            up = -gap  # it goes down to the right, so there's room below it
+        return self.name(name, x + along * self.dot, y + up * self.dot)
 
     def turned(self, x, y, angle, points):
         cos, sin = math.cos(angle) * self.dot, math.sin(angle) * self.dot
         return [(x + along * cos - up * sin, y + along * sin + up * cos) for along, up in points]
 
     def pump(self, x, y, angle):
-        long, high = tables.SPOUT
+        high = self.wide + tables.AROUND
+        long = high * tables.SPOUT
+        high, size = -high if math.cos(angle) < -FLAT else high, high - tables.PUMP  # so that's always on top
         spout = self.turned(x, y, angle, [(0, 0), (long, 0), (long, high), (0, high)])
-        edge = Arc((x, y), tables.PUMP * self.dot, 0, math.tau, self.pen)
+        edge = Arc((x, y), size * self.dot, 0, math.tau, self.pen)
         return [self.area(*spout), Area([edge], Fill(self.ink))]
 
     def valve(self, x, y, angle):
-        far = tables.VALVE
+        far = self.wide + tables.AROUND
         return [
-            self.area(*self.turned(x, y, angle, [(0, 0), (side * far, far), (side * far, -far)])) for side in (1, -1)
+            self.area(*self.turned(x, y, angle, [(0, 0), (side * far, far), (side * far, -far)])) for side in (-1, 1)
         ]
