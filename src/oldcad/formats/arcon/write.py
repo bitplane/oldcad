@@ -637,9 +637,10 @@ class _Writer:
             # The program sees an outer wall from the end that has the inside on its left.
             other = any(first <= along <= last for first, last in turned_round.get(id(wall), ()))
             right, far = (swing.right, swing.hinges == (True,)) if swing else (other, other)
+            opened = swing.opened if swing else None
             number = self.project.number()
             ways = right != other, far != right
-            record = records.door(number, floor.number, middle, angle, *sizes, *ways)
+            record = records.door(number, floor.number, middle, angle, *sizes, *ways, opened)
             self.project.add(raw.OPENINGS, floor, record)
 
     def is_same(self, was, hole):

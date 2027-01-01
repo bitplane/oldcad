@@ -15,7 +15,7 @@ from typing import ClassVar
 from oldcad.formats.cycas import labels, letters, settings, solids
 from oldcad.formats.cycas.convert import CROSSED, PAINTED, PAPER, RULED, convert, rgb
 from oldcad.formats.cycas.document import END, GUIDE, MOST, Chunk, Document
-from oldcad.formats.cycas.signs import DOOR, HOLE, WINDOW
+from oldcad.formats.cycas.signs import DOOR, HOLE, OTHER_SIDE, OUTWARDS, WINDOW
 from oldcad.model.buildings import Room, Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Hatch, Line, Pen, Place, Text
@@ -26,6 +26,7 @@ from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS, ROTATED, THREE_P
 from oldcad.shared.facing import has_depth
 from oldcad.shared.lettering import KNOWN, nearest
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.shared.walls import with_doors
 
 PROGRAM = "CYCAS 2"
 PENS, LINES = 8, 8
@@ -36,6 +37,7 @@ MOST_POINTS = 4000  # in a pattern
 NAME = 79
 SIGNS = {"door": (DOOR, 1, 3), "window": (WINDOW, 2, 0)}  # the kind, sign and leaf
 EMPTY = HOLE, 1, 0
+OTHERS = "sliding", "folding", "garage"  # ways to open that it has no signs for
 PAINT_LINE = 101  # the type of line that a colour filling has
 SHEET = 0.19, 0.27  # metres of an A4 sheet that a drawing without a scale can take up
 SCALES = tuple(size * 10.0**power for power in range(-6, 6) for size in (1, 2, 2.5, 5))
@@ -100,7 +102,8 @@ def written(original, writer, convert):
     if before and before == original:
         return source.to_bytes(), []
     kept = _kept(before, original) if before else {}
-    flat = at_real_size(replace(original, groups=[]))
+    flat = with_doors(original, lambda item: item.id not in kept and _is_wall(item))
+    flat = at_real_size(replace(flat, groups=[]))
     if not source:
         flat = _from_nothing(flat)
     scale = _scale(flat)
@@ -114,8 +117,14 @@ def written(original, writer, convert):
         )
     standing = original.up == "y" and not laid_out and any(map(has_depth, flat.walk()))
     new = simplify(flat, writer.limits, same=kept, facing=STANDING if standing else None)
+    if any(hole.opens in OTHERS for trade, *_ in trades.values() for hole in _holes(trade)):
+        new.note("building-changed: Sliding, folding and garage doors are hinged ones")
     groups = {number: group.name for group in original.groups for number in group.members}
     return writer(new, source if kept else None, kept, scale, trades, groups).run(), new.notes
+
+
+def _holes(trade):
+    return trade.openings if isinstance(trade, Wall) else ()
 
 
 def _from_nothing(original):
@@ -170,13 +179,18 @@ def _style(shape):
     return shape.style if isinstance(shape.style, dict) else {}
 
 
+def _is_wall(item):
+    wall = item.trade
+    return isinstance(wall, Wall) and item.shapes and wall.length and wall.thickness > 0 and wall.height > 0
+
+
 def _ours(item, unit, scale, kept, trades, measures):
     """An object whose walls, rooms and dimensions can be found again after everything else has become simpler."""
     if item.id in kept:
         return item
     children = [_ours(child, unit, scale, kept, trades, measures) for child in item.children]
     trade = item.trade
-    if isinstance(trade, Wall) and item.shapes and trade.length and trade.thickness > 0 and trade.height > 0:
+    if _is_wall(item):
         fill = next((shape.fill for shape in item.shapes if getattr(shape, "fill", None)), None)
         trades[item.id] = trade, fill, _signs(item)
         pens = [shape.pen for shape in (*(item.drawn or ()), *item.shapes) if getattr(shape, "pen", None)]
@@ -191,16 +205,28 @@ def _ours(item, unit, scale, kept, trades, measures):
     return replace(item, word=word, shapes=shapes, children=children)
 
 
+def _sign_of(hole):
+    """The kind, sign and leaf of a new opening, which goes back along the wall, and into it to the right."""
+    kind, sign, leaf = SIGNS.get(hole.kind, EMPTY)
+    if kind == DOOR and hole.swing:
+        sign = 2 if len(hole.swing.hinges) > 1 else 1
+        leaf = (0 if hole.swing.hinges == (True,) else OTHER_SIDE) | (0 if hole.swing.right else OUTWARDS)
+    return kind, sign, leaf, 1, -1
+
+
 def _signs(item):
     """The signs of the openings in a wall, which are the ones it had before if it's from the program."""
-    plain = [SIGNS.get(hole.kind, EMPTY) for hole in item.trade.openings]
+    plain = [_sign_of(hole) for hole in item.trade.openings]
     values = item.source.values if isinstance(item.source, Chunk) and item.source.tag == "WALL" else {}
     before = solids.trade(values) if values else None
     if not before or [hole.kind for hole in before.openings] != [hole.kind for hole in item.trade.openings]:
-        return [(*sign, 1, -1) for sign in plain]
+        return plain
     way = [(b - a) / before.length for a, b in zip(before.start[:2], before.end[:2], strict=True)]
     found = []
-    for opening in values["openings"]:
+    for opening, was, hole, sign in zip(values["openings"], before.openings, item.trade.openings, plain, strict=True):
+        if (was.opens, was.swing) != (hole.opens, hole.swing):
+            found.append(sign)
+            continue
         # Which way along the wall it goes, and the side of the wall that it's on.
         a, b = opening["lower"][:2]
         along = (b[0] - a[0]) * way[0] + (b[1] - a[1]) * way[1]

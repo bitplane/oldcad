@@ -59,7 +59,8 @@ class Planned:
     level: float  # of its bottom
     colour: tuple | None
     layer: int | None
-    doorways: set = field(default_factory=set)  # the places of the ones without a door in them
+    doorways: set = field(default_factory=set)  # the places of the openings without a door in them
+    signs: dict = field(default_factory=dict)  # the ids of the objects for doors, by the places of their openings
 
 
 @dataclass
@@ -104,11 +105,34 @@ def find(original, note):
         if planned or not sign.points:
             taken.add(name)
         for place in places if sign.word == "door" else ():
+            planned.signs[place] = name
             if sign.name == DOORWAY:
                 planned.doorways.add(place)
             else:
                 planned.wall.openings[place] = hung(planned.wall, planned.wall.openings[place], sign.strokes, size)
     return found, taken
+
+
+def with_doors(original, wanted):
+    """A drawing whose walls say how their doors open, as they're seen on the plan, without the signs of those doors.
+
+    It's for writers that have both in one record, and `wanted` tells them which objects will be walls.
+    """
+    found, gone = find(original, lambda note: None)[0], set()
+
+    def changed(item):
+        planned = found.get(item.id)
+        if planned and wanted(item) and len(planned.wall.openings) == len(item.trade.openings):
+            mine = []
+            for place, (hole, seen) in enumerate(zip(item.trade.openings, planned.wall.openings, strict=True)):
+                mine.append(replace(hole, opens=seen.opens, swing=seen.swing))
+                if seen.swing and seen.opens == "hinged" and place in planned.signs:
+                    gone.add(planned.signs[place])
+            item = replace(item, trade=replace(item.trade, openings=mine))
+        return replace(item, children=[changed(child) for child in item.children]) if item.children else item
+
+    objects = [changed(item) for item in original.objects]
+    return replace(original, objects=without(objects, gone))
 
 
 def hung(wall, hole, strokes, size=1):

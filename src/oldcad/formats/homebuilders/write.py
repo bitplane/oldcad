@@ -20,6 +20,7 @@ from oldcad.model.shapes import Area, Dimension, Fill, Line, Pen, Place, Text
 from oldcad.shared import curves, geometry
 from oldcad.shared.dimensions import ALIGNED, ROTATED, measure_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.walls import with_doors
 
 MOST = 450  # records. The program writes over its own memory if there are more
 MOST_CORNERS = 200  # of areas that aren't level boxes, in all of a project. It leaves out the rest
@@ -90,6 +91,7 @@ def write_files(original):
         source = before = None
     kept = _kept(before, original) if before else {}
     same = {*kept, *(symbol.id for symbol in (before.symbols if before else ()) if symbol in original.symbols)}
+    original = with_doors(original, lambda item: item.id not in kept and _is_wall(item))
     size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS["in"]
     flat = at_real_size(original)
     walls = {item.id: item.trade for item in original.everything() if _is_wall(item) and item.id not in kept}
@@ -396,6 +398,31 @@ class _Writer:
             top = low + max(1, round(hole.height * size * INCH)) if hole.height else max(low + 1, high)
             self.lose("building-changed: The openings in walls hide the lines that are in them")
             found.append(self.record(tables.CUT, bar.start, bar.end, bar.size, host.number, bar.turn, low, top))
+            if hole.opens in ("sliding", "folding", "garage"):
+                self.lose("building-changed: Sliding, folding and garage doors are only openings")
+            elif hole.kind == "door" and hole.swing and hole.swing.hinges:
+                found += self.leaves(hole.swing, *ends, wall.thickness * scale, host.number, low, top)
+        return found
+
+    def leaves(self, swing, near, far, thick, host, low, top):
+        """The leaves of a door, each half open from a corner of its doorway, as the program has them."""
+        wide = math.dist(near, far)
+        way = [(b - a) / wide for a, b in zip(near, far, strict=True)]
+        out = (way[1], -way[0]) if swing.right else (-way[1], way[0])
+        long = wide / len(swing.hinges)
+        code = min(tables.DOOR_WIDTHS, key=lambda code: abs(tables.DOOR_WIDTHS[code] - long))
+        found = []
+        for last in swing.hinges:
+            corner, back = (far, -1) if last else (near, 1)
+            hinge = [at + side * thick / 2 for at, side in zip(corner, out, strict=True)]
+            tip = [
+                at + (along * back + side) * long * math.sqrt(0.5)
+                for at, along, side in zip(hinge, way, out, strict=True)
+            ]
+            (ax, ay), (bx, by) = sorted((hinge, tip), key=lambda point: (round(point[0] * INCH), point[1]))
+            start, end = self.at((ax, ay)), self.at((bx, by))
+            turn = round(math.degrees(math.atan2(start[1] - end[1], end[0] - start[0]))) % 360
+            found.append(self.record(code, start, end, tables.LEAF, host, turn, low, top))
         return found
 
     def area(self, area):

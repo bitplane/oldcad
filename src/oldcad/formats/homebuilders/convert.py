@@ -136,6 +136,9 @@ class _Converter:
         while place < len(records):
             record, after = records[place], records[place + 1] if place + 1 < len(records) else None
             count = 2 if after and self.is_pair(record, after) else 1
+            other = records[place + 2] if count == 2 and place + 2 < len(records) else None
+            if other and record.code == tables.CUT and after.code in tables.HINGED and other.code in tables.HINGED:
+                count = 3  # a doorway with two leaves
             found.append(tuple(records[place : place + count]))
             place += count
         return found

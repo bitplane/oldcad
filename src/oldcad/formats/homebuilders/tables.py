@@ -112,6 +112,9 @@ HINGED = {
     30011: "2' 8\" French door",
     30012: "3' French door",
 }
+# The plain ones among them, and how wide they are in inches.
+DOOR_WIDTHS = {30001: 30, 30002: 32, 30003: 36, 30004: 42, 30008: 24}
+LEAF = 105  # how thick one is, in the units of the file
 
 
 @dataclass(frozen=True)
