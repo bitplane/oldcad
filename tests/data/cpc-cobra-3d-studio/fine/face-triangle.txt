@@ -1,0 +1,12 @@
+@3(TRIANGLE
+
+ 1 face
+abc  
+
+ 3 aretes
+ab  bc  ca  
+
+ 3 points
+a( 0 , 0 , 0 )                         b( 1 , 0 , 0 )
+c( 0 , 1 , 0 )
+

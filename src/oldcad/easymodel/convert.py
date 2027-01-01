@@ -14,7 +14,7 @@ FRONT = 1  # the view that it starts with, and makes its own pictures of
 
 def convert(document):
     """The drawing in a file. Each object is a mesh for each of its looks."""
-    new = drawing.Drawing(PROGRAM, [], paper=PAPER, problem=document.problem, source=document)
+    new = drawing.Drawing(PROGRAM, [], paper=PAPER, up="y", problem=document.problem, source=document)
     new.views[FRONT] = drawing.View("Front", turn=Place())
     for number, faces in objects(document).items():
         shapes = [_mesh(document, [faces[place] for place in places]) for places in looks(faces)]

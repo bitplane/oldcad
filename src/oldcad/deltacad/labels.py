@@ -31,6 +31,7 @@ class Style:
     width: float  # of its text, the same way
     font: str
     text: str  # with its codes for fractions
+    bold: bool = False
 
 
 def plain(text):
@@ -131,7 +132,9 @@ class Drawer:
         down = self.above * self.high / 2
         start = _along(middle, angle - math.pi / 2, down)
         looks = self.style.font, self.high, self.pen, angle
-        self.found.append(text_shape(start, self.text, *looks, align="centre", length=self.style.width))
+        self.found.append(
+            text_shape(start, self.text, *looks, align="centre", length=self.style.width, bold=self.style.bold)
+        )
 
     def beside(self, point, angle):
         """A text that starts at a point, or that ends there if this is the way to the left."""

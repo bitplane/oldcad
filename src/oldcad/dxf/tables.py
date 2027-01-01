@@ -3,6 +3,10 @@
 import colorsys
 
 BY_BLOCK, WHITE, BY_LAYER = 0, 7, 256
+# What AutoCAD adds to a text style for a Windows font: its name, and a number with these bits in it.
+AUTOCAD = "ACAD"
+BOLD, SWISS = 0x2000000, 0x22
+BOLD_FONT = "Arial"  # for a bold text that doesn't say which
 FIRST = ((0, 0, 0), (255, 0, 0), (255, 255, 0), (0, 255, 0), (0, 255, 255), (0, 0, 255), (255, 0, 255))
 GREYS = 51, 91, 132, 173, 214, 255
 LEVELS = 255, 165, 127, 76, 38  # how bright each pair of the other colours is

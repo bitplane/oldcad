@@ -90,6 +90,7 @@ def test_text(form):
     assert texts["Italic"].slant and not texts["Plain"].slant
     assert texts["Bold red"].pen.colour.rgb == (255, 0, 0)
     assert texts["Bold italic Times"].font == "Times New Roman"
+    assert {name for name, text in texts.items() if text.bold} == {"Bold red", "Bold italic Times"}
 
 
 @pytest.mark.parametrize("form", FORMS[:3])

@@ -1,0 +1,33 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  mesh {
+    name { "mesh01" }
+    base {
+      origin { (-1.0395 -4.3659 0) }
+    }
+    material { " -- default --" }
+    smoothangle { 45 }
+    /* 10 points, 4 faces, 0 uvCoords */
+    materiallist {
+      materialname { " -- default --" }
+    }
+    points {
+      (-20.79 -20.79 0) (20.79 -20.79 0) (20.79 20.79 0) (-20.79 20.79 0) 
+      (-20.79 -20.79 0) (-20.79 -20.79 20) (20.79 -20.79 20) (20.79 20.79 20) 
+      (-20.79 20.79 20) (-20.79 -20.79 20)
+    }
+    faces {
+      4 1 0 -1 ( (6) (1) (0) (5) )
+      4 1 0 -1 ( (7) (2) (1) (6) )
+      4 1 0 -1 ( (8) (3) (2) (7) )
+      4 1 0 -1 ( (9) (4) (3) (8) )
+    }
+  }
+}

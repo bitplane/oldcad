@@ -7,7 +7,7 @@ from dataclasses import replace
 from oldcad import drawing, parts
 from oldcad.extent import points_of
 from oldcad.gem.ends import with_ends
-from oldcad.gem.tables import DOTS, HOLLOW, ITALIC, UNDERLINED, decode
+from oldcad.gem.tables import BOLD, DOTS, HOLLOW, ITALIC, UNDERLINED, decode
 from oldcad.minidraft import document as raw
 from oldcad.minidraft import letters
 from oldcad.multicad import tables
@@ -194,7 +194,7 @@ class _Converter:
         whole = int(times) if times in (1, BIGGEST) else 1
         zoom = times / whole
         shape.length, shape.underlined = system.length(text, font, whole, style) * zoom, bool(style & UNDERLINED)
-        shape.slant = system.LEAN if style & ITALIC else 0
+        shape.slant, shape.bold = system.LEAN if style & ITALIC else 0, bool(style & BOLD)
 
         def at(point):
             x, y = point[0] * zoom - 0.5, point[1] * zoom - 0.5

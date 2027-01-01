@@ -51,6 +51,7 @@ LIMITS = Limits(
     line_spacing=tables.STEP / tables.CAPITAL,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     wide_lines=True,
     several=True,
     keeps=lambda thing: isinstance(thing, Dimension) and isinstance(thing.style, Style) and len(thing.points) == 2,
@@ -314,13 +315,13 @@ class _Writer:
         up = size * tables.ABOVE
         at = shape.position[0] - math.sin(angle) * up, shape.position[1] + math.cos(angle) * up
         name = shape.font
-        bold, italic = " Bold" in name, " Italic" in name or bool(shape.slant)
-        name = name.replace(" Bold", "").replace(" Italic", "").strip() or "Arial"
+        italic = " Italic" in name or bool(shape.slant)
+        name = name.replace(" Italic", "").strip() or "Arial"
         name = name.encode("cp1252", "replace")[:31]
         turn = round(-math.degrees(angle) * 10) % 3600
         words = shape.text.replace("\n", "\r\n").encode("cp1252", "replace")
         with self.element(raw.TEXT, at) as made:
-            weight = 700 if bold else 400
+            weight = 700 if shape.bold else 400
             made.add("5i2B6x32s", -size, 0, turn, 0, weight, italic, shape.underlined, name)
             made.add("2I", self.rgb(shape.pen.colour), len(words))
             made.data += words

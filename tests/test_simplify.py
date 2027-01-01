@@ -71,6 +71,14 @@ def test_colours_become_layers():
     assert len(notes) == 2
 
 
+def test_colours_of_things_without_a_layer_become_layers():
+    lines = [
+        Object(n, "line", shapes=[Line([(0, n), (9, n)], Pen(colour=Colour(rgb=c)))]) for n, c in ((1, RED), (2, BLUE))
+    ]
+    new = simplify(Drawing("Test", lines), FEW)
+    assert [new.layers[item.layer].colour.rgb for item in new.objects] == [RED, BLUE]
+
+
 def test_layers_that_are_too_many_or_too_long():
     layers = {n: Layer(n, Colour(rgb=RED), f"LAYER {n}") for n in range(1, 6)}
     items = [Object(n, "", n, shapes=[Line([(0, 0), (n, 0)], PEN)]) for n in layers]
@@ -209,6 +217,14 @@ def test_paper_of_another_colour_without_a_palette():
     lines, notes, _ = cut(limits, *(Line([(0, 0), (9, 9)], Pen(colour=colour)) for colour in colours))
     assert [line.pen.colour.rgb for line in lines] == [(255, 255, 255), RED, (0, 0, 0)]
     assert "Something has another colour, because the paper does (2 times)" in notes
+
+
+def test_paper_of_another_colour_with_colours_from_layers():
+    """The colour is only changed for the paper once."""
+    line = Object(1, "line", 1, shapes=[Line([(0, 0), (9, 9)], Pen(colour=Colour(rgb=(0, 0, 0))))])
+    for in_dots in (False, True):
+        new = simplify(Drawing("Test", [line]), replace(INK, own_colours=False, in_dots=in_dots))
+        assert new.layers[new.objects[0].layer].colour.rgb == (255, 255, 255)
 
 
 def test_a_line_that_shows_does_not_become_the_paper():

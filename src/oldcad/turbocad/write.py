@@ -142,6 +142,7 @@ LIMITS = Limits(
     degree=3,
     slants=(0, 0.2126),
     underlines=True,
+    bold=True,
     wide_lines=True,
     spacing=True,
     groups=True,
@@ -771,8 +772,8 @@ class _Writer:
     def text(self, shape, layer):
         lines = shape.text.split("\n")
         name = shape.font
-        bold, italic = (f" {look}" in name for look in ("Bold", "Italic"))
-        name = name.replace(" Bold", "").replace(" Italic", "").strip() or "Arial"
+        italic = " Italic" in name
+        name = name.replace(" Italic", "").strip() or "Arial"
         font = tables.font(name)
         size = shape.height / font.capital
         cell = size * font.cell
@@ -803,7 +804,11 @@ class _Writer:
         corners = [at(along, top), at(along, low), at(along + wide, low), at(along + wide, top), at(along, top)]
         points = [(2, corners[0]), (0x52, corners[0]), *((0x53, corner) for corner in corners[1:])]
         text = shape.text.replace("\0", "").encode("cp1252", "replace").replace(b"\n", b"\r\n")
-        bits = tables.BOLD * bold + tables.ITALIC * (italic or bool(shape.slant)) + tables.UNDERLINED * shape.underlined
+        bits = (
+            tables.BOLD * shape.bold
+            + tables.ITALIC * (italic or bool(shape.slant))
+            + tables.UNDERLINED * shape.underlined
+        )
         look = {
             **self.pen(Pen(colour=shape.pen.colour)),
             raw.TOOL: (raw.STRING, raw.TEXT_TOOL),

@@ -1,0 +1,18 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  textcom {
+    name { "text01" }
+    string { 
+      L"The quick brown fox jumps over the lazy dog 0123456789 The quick brown fox jumps over the lazy dog 0123456789 The quick brown fox jumps over the lazy dog 0123456789 "
+      }
+    typeface { "Arial" }
+    size { 100 }
+  }
+}

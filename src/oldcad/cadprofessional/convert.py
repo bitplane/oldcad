@@ -302,7 +302,7 @@ class _Converter:
         shown = whole.rstrip()
         long = starts[len(shown) - 1] - starts[0] + letters.length(shown[-1], font, 1)
         shape = Text(place, shown, font.name, font.height * self.dot, font.width * self.dot, math.pi / 2 * turned)
-        shape.slant = letters.LEAN if style & ITALIC else 0
+        shape.slant, shape.bold = letters.LEAN if style & ITALIC else 0, bool(style & BOLD)
         shape.length, shape.underlined, shape.pen = long * self.dot, bool(style & UNDERLINED), pen
         item.shapes, item.worked_out, item.drawn = [shape], True, []
 
