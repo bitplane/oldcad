@@ -57,7 +57,7 @@ def write(original, version=None):
         raise FormatError(f"There's no kind of EPANET file called {version}")
     before = convert(source) if source else None
     same = before and before == original
-    if same and version == source.kind:
+    if same and version == source.kind and not source.problem:
         return source.data, []
     if before and before.unit != original.unit:
         source = before = None

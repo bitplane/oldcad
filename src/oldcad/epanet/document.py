@@ -74,6 +74,8 @@ class Document:
             raise FormatError("Not an EPANET 2 file")
         if kind != NET:
             found, problem = text.parse(data)
+            if problem and not tolerant:
+                raise FormatError(problem)
             return cls(data, kind, found, problem)
         reader, problem = _Reader(data), ""
         try:
@@ -150,6 +152,12 @@ class _Reader:
     def strings(self):
         return [self.string() for _ in range(self.int())]
 
+    def values(self):
+        found = self.strings()
+        if len(found) < network.VALUES:
+            raise FormatError(DAMAGED)
+        return found
+
     def each(self):
         """Once for each of a number of things. Every one needs some bytes, so a wrong number ends with the file."""
         return range(self.int())
@@ -172,7 +180,7 @@ class _Reader:
             found.curves.append(Curve(self.string(), self.string(), self.string(), self.list(), self.list()))
         for kind in network.NODES:
             for _ in self.each():
-                node = Node(kind, self.string(), self.real(), self.real(), self.strings())
+                node = Node(kind, self.string(), self.real(), self.real(), self.values())
                 if kind == network.JUNCTION:
                     node.demands = self.list()
                 found.nodes.append(node)
@@ -180,7 +188,7 @@ class _Reader:
             for _ in self.each():
                 link = Link(kind, self.string(), self.string(), self.string())
                 link.bends = [(self.real(), self.real()) for _ in self.each()]
-                link.values = self.strings()
+                link.values = self.values()
                 found.links.append(link)
         found.controls, found.rules = self.list(), self.list()
         for _ in self.each():

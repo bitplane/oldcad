@@ -288,7 +288,9 @@ def test_by_hand():
  c 1 1
  a x y
 """
-    drawing = epanet.read(data)
+    with pytest.raises(oldcad.FormatError, match="couldn't be read"):
+        epanet.read(data)
+    drawing = epanet.read(data, tolerant=True)
     assert [item.name for item in drawing.objects] == ["main", "back", "a", "b"]
     assert one(drawing, "main").shapes[0].points == [(0, 0), (30, 40)]
     assert values(one(drawing, "back"))["status"] == "Closed"

@@ -465,7 +465,9 @@ def digits_for(found):
     """How many to write after the point. The program always has 2, which isn't enough for a small map."""
     left, bottom, right, top = found.size
     size = max(abs(right - left), abs(top - bottom))
-    return 2 if size >= 100 or not size else min(MOST_DIGITS, 4 - math.floor(math.log10(size)))
+    return (
+        2 if size >= 100 or not size or not math.isfinite(size) else min(MOST_DIGITS, 4 - math.floor(math.log10(size)))
+    )
 
 
 def to_inp(found, digits=None):

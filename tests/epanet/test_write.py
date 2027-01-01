@@ -227,6 +227,15 @@ def test_a_changed_map_of_places():
     assert notes == ["A node from a .map is a junction now"]
 
 
+def test_what_is_left_of_a_damaged_file():
+    data = (MINE / "demo.net").read_bytes()
+    for size in range(200, len(data), 150):
+        for version in ("net", "inp", "map"):
+            found = epanet.read(data[:size], tolerant=True)
+            again = epanet.read(epanet.write(found, version)[0]) if len(found.objects) > 12 else None
+            assert not again or not again.problem
+
+
 def test_refuses():
     with pytest.raises(oldcad.FormatError, match="no kind"):
         epanet.write(made(), "dxf")
