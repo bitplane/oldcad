@@ -211,6 +211,19 @@ class Document:
             symbol.description, symbol.category = body.text(), body.text()
             body.end()
 
+    @property
+    def scenes(self):
+        """The names and boxes of the saved views, as far as they make sense."""
+        data, found = Bytes(self.parts.get(SCENES, b"")), []
+        try:
+            data.version(1)
+            while name := data.text():
+                _, *box, _ = data.unpack("I4dI")
+                found.append((name, tuple(box)))
+        except FormatError:
+            pass
+        return found
+
     def settings(self):
         """The drawing's settings, as pairs of where each one is in its part of the file and its value."""
         data = Bytes(self.parts.get(SETTINGS, b""))

@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, dimensions, geometry, lettering, parts, pixels, textures
+from oldcad.shared import accents, curves, dimensions, geometry, lettering, looking, parts, pixels, textures
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -68,14 +68,18 @@ class Frame:
         return right - left, top - bottom
 
 
-def frame(drawing):
-    """A good way to show a drawing: its sheet if it has one, or everything in it."""
+def frame(drawing, aim=None):
+    """A good way to show a drawing: its sheet if it has one, or everything in it. Or what an `Aim` says to show."""
+    if aim and aim.box:
+        whole = frame(drawing, looking.Aim(replace(aim.view, box=None)))
+        return replace(whole, box=looking.on_paper(drawing, aim.view), strays=0)
     seen = list(drawing.walk())
     tilted = any(view.open and view.turn and not view.turn.flat for view in drawing.views.values())
+    tilted = tilted or bool(aim and aim.turn and not aim.turn.flat)
     solid = tilted or any(map(has_depth, seen))
-    turn = way_to_face(drawing, seen) if solid else None
-    if drawing.sheet and not solid:
-        return Frame((0, 0, *drawing.millimetres))
+    turn = aim and aim.turn or (way_to_face(drawing, seen) if solid else None)
+    if drawing.sheet and (aim.sheet if aim else not solid):
+        return Frame((0, 0, *drawing.millimetres), turn, solid)
     lens = _Lens(drawing, Frame(EMPTY, turn, solid), (1, 1), 0)
     boxes = []
     for found in seen:
@@ -105,9 +109,13 @@ def usual_dpi(millimetres):
     return min(max(DEFAULT_DPI, SMALLEST / longest), LARGEST / longest)
 
 
-def draw(drawing, size=None, dpi=None):
-    """A picture of a drawing, which fits in a size in pixels if it's given one, and notes on what it lacks."""
-    view = frame(drawing)
+def draw(drawing, size=None, dpi=None, show=None):
+    """A picture of a drawing, which fits in a size in pixels if it's given one, and notes on what it lacks.
+
+    `show` is what to show of it, as `oldcad.write` says.
+    """
+    drawing, aim = looking.at(drawing, show)
+    view = frame(drawing, aim)
     lengths = view.millimetres
     fits = size and not dpi
     dpi = dpi or (min(pixels * 25.4 / length for pixels, length in zip(size, lengths, strict=True)) if size else None)

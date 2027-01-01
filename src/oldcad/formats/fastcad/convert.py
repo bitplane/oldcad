@@ -26,7 +26,7 @@ from oldcad.model.shapes import (
     Text,
     Texture,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, looking
 from oldcad.shared.beside import linked
 from oldcad.shared.textures import WHITE
 
@@ -131,6 +131,8 @@ class Converter:
             if entity.kind != raw.SYMBOL:
                 self.new.objects.append(self.object(entity))
         self.layers()
+        for name, box, last in document.views:
+            looking.add(self.new, name, box, last)
         return self.new
 
     def layers(self):

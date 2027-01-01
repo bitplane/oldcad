@@ -4,23 +4,27 @@ import itertools
 import math
 import re
 import struct
+from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.felixcad import document as raw
 from oldcad.formats.felixcad import settings, tables
-from oldcad.formats.felixcad.convert import LAYOUT, convert, facing
+from oldcad.formats.felixcad.convert import LAYOUT, convert
 from oldcad.formats.felixcad.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Fill, Line, Marker, Outline, Pen, Reference, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves
-from oldcad.shared.simplify import Limits, simplify
+from oldcad.shared import curves, dimensions
+from oldcad.shared.facing import from_direction
+from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 SCREEN = 4 / 3  # how many times wider than high the window is, more or less
 MOST_CORNERS = 32767  # that a face of a mesh can point to
 MOST_LEVELS = 5000  # corners of an area that's cut into faces
 MOST_FACES = 50000  # in one area. Only a tangle of lines needs more
 ODD_LETTERS = re.compile(r"[^0-9A-Z$_-]")
+LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
+STRAIGHT = dimensions.ROTATED, dimensions.ALIGNED
 FONTS = "TXT", "SIMPLEX", "COMPLEX", "ISO"
 
 
@@ -76,6 +80,8 @@ class _Writer:
         self.layers = {}  # by the number in the general drawing
         self.names = {}  # of the parts, by the symbol's number
         self.scale = 1
+        self.pictures = {}  # of dimensions, by the symbol's number
+        self.sizes = Counter()  # how tall the texts of dimensions are
 
     def limits(self):
         return replace(
@@ -92,7 +98,7 @@ class _Writer:
         return self.original.unit in ("in", "ft")
 
     def run(self):
-        new = simplify(self.original, self.limits())
+        new = simplify(dimensions.with_symbols(at_real_size(self.original), LETTERS), self.limits())
         if new.unit and not self.feet:
             new.note("unit-lost: The file doesn't say what unit its numbers are in")
         used = {"0"}
@@ -113,6 +119,11 @@ class _Writer:
             "LUPREC": 4 if self.feet else 2,
         }
         values |= self.look(new)
+        if self.sizes:
+            size = self.sizes.most_common(1)[0][0]
+            # For when the program draws one again, as somebody stretches it.
+            values |= {"DIMTXT": size, "DIMASZ": size, "DIMEXO": size / 4, "DIMEXE": size / 2, "DIMGAP": size / 4}
+            values |= {"DIMTAD": 1, "DIMTIH": 0, "DIMTOH": 0}
         screen = raw.Screen(values["VIEWCTR"], values["VIEWDIR"], height=values["VIEWSIZE"], name="*ACTIVE")
         head = bytearray(raw.THUMBNAIL)
         head[:9] = b"\0\4FCAD 97"
@@ -151,7 +162,12 @@ class _Writer:
         return found
 
     def name_symbols(self, symbols, used, new):
+        free = (name for name in map("*D{}".format, itertools.count()) if name not in used)
         for symbol in symbols:
+            if symbol.word == "dimension":
+                self.names[symbol.id] = next(free)
+                self.pictures[symbol.id] = [shape for item in symbol.children for shape in item.shapes]
+                continue
             self.names[symbol.id] = self.name(symbol.name or f"PART{symbol.id}", used, new)
 
     def look(self, new):
@@ -162,7 +178,7 @@ class _Writer:
             views = [view.turn for view in self.original.views.values() if view.open and view.turn]
             place = views[0] if views else None
             values["VIEWDIR"] = (place.x[2], place.y[2], place.z[2]) if place else (-1.0, -1.0, 1.0)
-            turn = facing(values["VIEWDIR"])
+            turn = from_direction(values["VIEWDIR"])
         points = []
         for found in new.walk():
             for point in _corners(found.shape):
@@ -430,6 +446,40 @@ class _Writer:
         copy.values |= values | {"angle": math.degrees(place.angle) % 360}
         return [copy]
 
+    def measured(self, shape, looks):
+        """A dimension, whose picture is in a part of its own. The program only draws it again if somebody changes it."""
+        made, place = shape.dimension, shape.place
+        measure = dimensions.measure_of(made)
+        size = self.original.unit == "ft" and 12 or 1  # as the points are as they were
+        points = {code: _deep(place.point([value * size for value in at])) for code, at in measure.points.items()}
+        nowhere = (0.0, 0.0, 0.0)
+        for text in self.pictures.get(shape.target, ()):
+            if isinstance(text, Text):
+                self.sizes[float(f"{text.height * max(place.scale):.4g}")] += 1
+        angle = math.degrees(measure.angle + place.angle) % 360 if measure.type in STRAIGHT else 0.0
+        values = {
+            "typed": int(bool(made.text)),
+            "address": (raw.SOMEWHERE, raw.SOMEWHERE),
+            "line at": points.get(10, nowhere),
+            "text at": points.get(11, points.get(10, nowhere)),
+            "moved": nowhere,
+            "first": points.get(13, nowhere),
+            "second": points.get(14, nowhere),
+            "third": points.get(15, nowhere),
+            "arc at": points.get(16, nowhere),
+            **dict.fromkeys(("leader", "angle", "level", "slant", "text angle"), 0.0),
+            "address 2": (0, 0),
+            "type": measure.type | 64 * bool(measure.across),
+            "part": self.names[shape.target],
+            "style": "*UNNAMED",
+        }
+        values["angle"] = angle
+        if made.text:
+            values["text"] = made.text.replace("\n", " ")[: LIMITS.text]
+        entity = self.entity(raw.DIMENSION, {name: value for name, value in looks.items() if name != "line type"})
+        entity.values |= values
+        return [entity]
+
 
 class _Changer(_Writer):
     """Puts the changes into a copy of the file that it came from."""
@@ -468,7 +518,8 @@ class _Changer(_Writer):
                 continue
             flat = [item if item.id in same else replace(item, view=None) for item in items]
             limits = self.limits()
-            new = simplify(replace(original, objects=flat, views={}, sheet=None), limits, same=same)
+            plain = dimensions.with_symbols(replace(original, objects=flat), LETTERS, same)
+            new = simplify(replace(plain, views={}, sheet=None), limits, same=same)
             if not paper:
                 layers = self.change_layers(new)
                 self.name_symbols([one for one in new.symbols if one.id not in same], self.used(), new)

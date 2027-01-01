@@ -18,6 +18,40 @@ def three_quarter():
     )
 
 
+def seen_from(eye, look, parallel=False):
+    """How to turn the model so that somebody at the eye sees it, with the look point in the middle."""
+    away = tuple(a - b for a, b in zip(eye, look, strict=True))
+    far = math.hypot(*away)
+    if not far:
+        return None
+    back = tuple(value / far for value in away)
+    level = math.hypot(*back[:2])
+    right = (-back[1] / level, back[0] / level, 0) if level > 1e-9 else (1, 0, 0)
+    up = tuple(back[a] * right[b] - back[b] * right[a] for a, b in ((1, 2), (2, 0), (0, 1)))
+    axes = list(zip(right, up, back, strict=True))
+    origin = tuple(-sum(a * b for a, b in zip(way, look, strict=True)) for way in (right, up, back))
+    return Place(origin, *axes, eye=None if parallel else (0, 0, far))
+
+
+def from_direction(direction, twist=0, target=(0, 0, 0)):
+    """How to turn a drawing to look at it from a direction."""
+    x, y, z = direction
+    size = math.hypot(x, y, z) or 1
+    x, y, z = x / size, y / size, z / size
+    level = math.hypot(x, y)
+    right = (-y / level, x / level, 0) if level > 1e-9 else (1, 0, 0)
+    up = y * right[2] - z * right[1], z * right[0] - x * right[2], x * right[1] - y * right[0]
+    if level <= 1e-9:
+        up = (0, 1 if z >= 0 else -1, 0)
+    cos, sin = math.cos(twist), math.sin(twist)
+    right, up = (
+        tuple(cos * a - sin * b for a, b in zip(right, up, strict=True)),
+        tuple(sin * a + cos * b for a, b in zip(right, up, strict=True)),
+    )
+    turn = Place((0, 0, 0), *zip(right, up, (x, y, z), strict=True))
+    return Place(tuple(-length for length in turn.point(tuple(target))), turn.x, turn.y, turn.z)
+
+
 def has_depth(found):
     """Whether something that's seen isn't flat on the paper."""
     return is_deep(found.shape) or bool(found.place and not found.place.flat)

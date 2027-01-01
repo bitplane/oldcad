@@ -191,3 +191,7 @@ LETTER_WIDTH = 0.6  # how much of a text's width a letter takes
 def length_of(text):
     """How long a text is, in its widths."""
     return sum(LETTERS.get(letter, OTHER_LETTERS) for letter in text)
+
+
+# Dots of the usual screen that the drawing is shown in, going by drawings that were saved with all of it in view.
+WINDOW = 585, 405

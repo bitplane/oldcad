@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from oldcad.errors import FormatError, UnknownFormat
 
 BANNER = b"\x12DRAFT CHOICE 2.15\x1a"
+NAMED_VIEW = 12
 END, WINDOW, SIZES, SYMBOL, OLD_LAYERS, OLD_WINDOW, LAYER, NEW_SIZES, CHOICES = 1, 2, 4, 6, 8, 9, 11, 13, 14
 LINE, ARROW, CIRCLE, TEXT, BOX, BEZIER, ARC, POLYGON, USE = range(17, 26)
 DIMENSION, PICTURE, POLYLINE, MARK, SPLINE, COORDINATE, ANGLE = 28, 29, 30, 31, 33, 34, 35
@@ -178,6 +179,19 @@ class Document:
         """Which program made it. The oldest two only say so in the settings."""
         window = self.one(WINDOW)
         return self.version or (round(window.reals(12, 1)[0]) if window else 131)
+
+    @property
+    def views(self):
+        """The left, bottom and two scales of what the window shows, if it says, and a list of the named views."""
+        window, named = self.one(WINDOW), []
+        for record in self.records:
+            if record.kind == NAMED_VIEW and len(record.data) >= 33:
+                name = record.data[1 : 1 + min(8, record.data[0])].decode("cp437").rstrip()
+                named.append((name, *record.reals(9, 4)))
+        if not window:
+            return None, named
+        left, bottom, _, scale = window.reals(0, 4)
+        return (left, bottom, scale, scale), named
 
     @property
     def layers(self):

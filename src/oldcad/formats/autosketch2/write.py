@@ -12,8 +12,19 @@ from oldcad.formats.autosketch2.convert import DEGREE, Style, convert, open_knot
 from oldcad.formats.autosketch2.document import Document, Record, sealed
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text
-from oldcad.shared import curves, geometry, lettering, triangles
-from oldcad.shared.dimensions import ALIGNED, ANGULAR, ROTATED, THREE_POINT, measure_of, reaches, remade, written
+from oldcad.shared import curves, extent, geometry, lettering, triangles
+from oldcad.shared.dimensions import (
+    ALIGNED,
+    ANGULAR,
+    ROTATED,
+    THREE_POINT,
+    along_itself,
+    measure_of,
+    picture,
+    reaches,
+    remade,
+    written,
+)
 from oldcad.shared.fonts import autosketch
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
@@ -26,6 +37,7 @@ PAPER = 12, 9  # the size of a new drawing
 TEXT = 0.3  # the height of its letters
 STYLE_SIZE = 0.5  # the scale of its dashes
 SCREEN = 640, 464  # dots that the drawing is shown on
+LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 WIDEST_PEN = 0.7  # millimetres
 WHITE = (255, 255, 255)
 # There's no white or grey, so what's nearest to one of these is black, or isn't there if it's the paper.
@@ -99,7 +111,8 @@ def write(original):
         ]
     placed = at_real_size(original)
     if not placed.sheet:
-        placed = remade(placed, same, _with_dimension, placed=False)
+        usual = LETTERS * extent.millimetre(placed)
+        placed = remade(placed, same, lambda item: _with_dimension(item, usual), placed=False)
     thinner = replace(
         placed,
         objects=[_thinner(item, set(same)) for item in placed.objects],
@@ -127,14 +140,29 @@ def _thinner(item, same):
     return replace(item, shapes=[thin(shape) for shape in item.shapes], drawn=drawn, children=children)
 
 
-def _with_dimension(item):
-    """A dimension of this program's for one from another, if it'd look about the same."""
+def _with_dimension(item, usual):
+    """A dimension of this program's for one from another, if it'd look about the same. `usual` is how tall letters are
+    if there's no picture to say."""
+    measure = measure_of(item.shapes[0])
+    if not measure:
+        return None
+    if item.drawn is None:
+        item = replace(item, drawn=picture(measure, item.shapes[0].text, usual, item.shapes[0].pen))
     texts = [shape for shape in item.drawn or () if isinstance(shape, Text) and not shape.on_paper]
     if not texts or texts[0].height <= 0:
         return None
+    if measure.type == ROTATED and min(map(abs, _turned(measure.angle))) > 1e-6:
+        # It has level and upright ones, and others only go along what they measure.
+        item, left = along_itself(item)
+    else:
+        left = []
     found = _as_ours(item.shapes[0], texts[0])
     fits = found and _keeps(found) and _looks_like(found, texts[0], item.drawn)
-    return replace(item, shapes=[found], drawn=None) if fits else None
+    return replace(item, shapes=[found, *left], drawn=None) if fits else None
+
+
+def _turned(angle):
+    return math.cos(angle), math.sin(angle)
 
 
 def _as_ours(shape, text):
@@ -148,10 +176,7 @@ def _as_ours(shape, text):
     if measure.type == ALIGNED:
         kind, points = "aligned", [points[code] for code in (13, 14, 10)]
     elif measure.type == ROTATED:
-        # One that's at another angle isn't there.
-        level, upright = abs(math.sin(measure.angle)) < 1e-6, abs(math.cos(measure.angle)) < 1e-6
-        if not (level or upright):
-            return None
+        level = abs(math.sin(measure.angle)) < 1e-6
         kind, points = "horizontal" if level else "vertical", [points[code] for code in (13, 14, 10)]
     elif measure.type in (ANGULAR, THREE_POINT):
         centre, start, end = measure.arc

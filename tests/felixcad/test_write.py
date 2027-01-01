@@ -8,6 +8,7 @@ import pytest
 
 import oldcad
 from oldcad.formats import felixcad
+from oldcad.formats.felixcad import document as raw
 from oldcad.formats.felixcad import tables
 from oldcad.formats.felixcad.document import Document
 from oldcad.formats.felixcad.write import faces
@@ -17,6 +18,7 @@ from oldcad.model.shapes import (
     Arc,
     Area,
     Colour,
+    Dimension,
     Ellipse,
     Fill,
     Line,
@@ -28,6 +30,8 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import Extrusion, Mesh, Turned
+from oldcad.shared.dimensions import measure_of
+from tests.dimension_sheet import sheet
 
 DATA = Path(__file__).parents[1] / "data"
 FELIX = DATA / "felixcad-31b"
@@ -222,3 +226,40 @@ def test_a_solid_without_lines_still_shows():
     data, _ = felixcad.write(Drawing("New", [Object(1, "solid", shapes=[box])], "mm"))
     (found,) = felixcad.read(data).objects
     assert len(found.shapes[0].edges) == 6
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = oldcad.FORMATS["felixcad"].write(sheet(drawn=drawn))
+    made = [entity for entity in oldcad.FORMATS["felixcad"].read(data).source.entities if entity.kind == raw.DIMENSION]
+    assert [(one["type"], one.get("text", "")) for one in made] == [
+        (0, ""), (0, ""), (1, ""), (0, ""), (4, ""), (3, ""), (5, ""), (0, "about 100"), (0, "see note")
+    ]  # fmt: skip
+    assert [one["part"] for one in made] == [f"*D{number}" for number in range(9)]
+    assert "A dimension became lines and text" not in [note.text for note in notes]
+
+
+def test_the_picture_of_a_dimension_is_in_its_part():
+    data, _ = oldcad.FORMATS["felixcad"].write(sheet("level"))
+    (part,) = oldcad.FORMATS["felixcad"].read(data).source.parts
+    assert part.name == "*D0"
+    assert [entity["text"] for entity in part.entities if entity.kind == raw.TEXT] == ["100"]
+
+
+def test_a_dimension_goes_into_an_old_file():
+    drawing = oldcad.read(DATA / "felixcad" / "fine" / "dim-hor.flx")
+    (new,) = (item for item in sheet("upright").objects if isinstance(item.shapes[0], Dimension))
+    new.id = max(item.id for item in drawing.everything()) + 1
+    new.layer = next(iter(drawing.layers))
+    drawing.objects.append(new)
+    data, _ = oldcad.FORMATS["felixcad"].write(drawing)
+    source = oldcad.FORMATS["felixcad"].read(data).source
+    assert [one["part"] for one in source.entities if one.kind == raw.DIMENSION] == ["*D0", "*D1"]
+    assert source.parts[0].entities == drawing.source.parts[0].entities
+
+
+def test_a_dimension_on_a_sheet_with_a_scale_has_its_real_length():
+    drawing = oldcad.read(DATA / "risccad-8" / "fine" / "dim-scale-1-50,020")
+    again = oldcad.FORMATS["felixcad"].read(oldcad.FORMATS["felixcad"].write(drawing)[0])
+    (shape,) = (shape for item in again.objects for shape in item.shapes if isinstance(shape, Dimension))
+    assert measure_of(shape).value == pytest.approx(3000)

@@ -294,7 +294,7 @@ def test_dimensions_of_other_programs_become_lines():
 
 
 def test_other_formats_get_arrows_and_dimensions_as_lines():
-    data, notes = oldcad.formats.draftchoice.write(sample("dim-large-angle"))
+    data, notes = oldcad.formats.cadvantage.write(sample("dim-large-angle"))
     assert "A dimension became lines and text" in [note.text for note in notes]
     assert len(oldcad.read(data).objects) >= 5
 

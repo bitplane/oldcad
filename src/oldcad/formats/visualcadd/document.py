@@ -35,6 +35,7 @@ POINTS = {
     DIAMETER: 4,
     ELLIPTIC: 7,
 }
+VIEW = 26  # the property of the drawing with which part of it is on the screen, and which layers are hidden
 MARK = 0xAAAA  # in every property
 NAME = 33  # bytes for the name of a symbol or a pattern
 MOST_LENGTHS = 16  # dashes and gaps in a line type

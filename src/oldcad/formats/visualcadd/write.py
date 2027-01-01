@@ -7,8 +7,8 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.errors import FormatError
+from oldcad.formats.visualcadd import dimensions, tables
 from oldcad.formats.visualcadd import document as raw
-from oldcad.formats.visualcadd import tables
 from oldcad.formats.visualcadd.convert import (
     CLOSED,
     INCH,
@@ -22,13 +22,25 @@ from oldcad.formats.visualcadd.convert import (
     string,
 )
 from oldcad.formats.visualcadd.document import Document, Entity, Layer, LineType, Pattern, Property, Strokes, Symbol
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Hatch, Line, Marker, Outline, Reference, Text
-from oldcad.shared import curves
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Hatch,
+    Line,
+    Marker,
+    Outline,
+    Reference,
+    Text,
+)
+from oldcad.shared import curves, extent
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = b"2.0.4\0Visual CADD Drawing V \0\0\0\0"
 SOLID = 17  # a property that every filled area has
-VIEW = 26  # the property of the drawing with which part of it is on the screen, and which layers are hidden
 ON_PAPER = 3  # the kind of a line type whose dashes are
 LAYERS = 1024
 MASK = LAYERS // 8  # bytes
@@ -47,7 +59,9 @@ NEXT = 20  # where that is
 
 
 def _keeps(shape):
-    """Whether a curve can stay as it is."""
+    """Whether a curve can stay as it is, or a dimension that's one of the program's."""
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Outline):
         return all(isinstance(part, Line) or _keeps(part) for part in shape.parts)
     if isinstance(shape, Bezier):
@@ -100,7 +114,9 @@ def write(original):
         limits = replace(limits, shapes=kinds, dashes=0)
     same = _unchanged(before, original) if source else []
     unit = original.unit if original.unit in tables.INCHES else "in"
-    new = simplify(at_real_size(original), replace(limits, unit=unit), same=same)
+    real = at_real_size(original)
+    plain = dimensions.remade(real, same, extent.millimetre(real))
+    new = simplify(plain, replace(limits, unit=unit), same=same)
     return _Writer(new, source, same).run(), new.notes
 
 
@@ -274,9 +290,9 @@ class _Writer:
             view = struct.pack("<2H4h4dH", 1, 42 + MASK, 0, 0, 1200, 800, *self.view(), 1)
             document.settings = [
                 Property(MEASURES, 3, bytes(units)),
-                Property(VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK)),
+                Property(raw.VIEW, 1, struct.pack("<2H", 1, 128), view + bytes(MASK)),
             ]
-        found = document.setting(VIEW)
+        found = document.setting(raw.VIEW)
         if found and len(found.extra) >= MASK:
             mask = bytearray(b"\xff" * MASK)
             for number, layer in enumerate(document.layers[:LAYERS]):
@@ -323,6 +339,10 @@ class _Writer:
             return self.text(shape)
         if isinstance(shape, Reference):
             return self.insert(shape)
+        if isinstance(shape, Dimension):
+            look = self.look(shape.pen.colour)
+            kind, points, found = dimensions.entity(shape, self.size, look[0])
+            return [self.entity(kind, points, look, *found)]
         if isinstance(shape, Marker):
             if shape.kind != "point":
                 self.new.note("marker-lost: A mark for the screen was left out")

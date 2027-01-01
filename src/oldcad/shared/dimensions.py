@@ -5,7 +5,7 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad.model.drawing import UNITS
+from oldcad.model.drawing import UNITS, Object, Place
 from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Lines, Pen, Reference, Text
 from oldcad.shared import curves, facing, parts
 
@@ -363,25 +363,230 @@ class _Remade:
             drawn = _without_symbols(self.original, item)
         if any(isinstance(shape, Text) and shape.on_paper for shape in drawn or ()):
             drawn = [self.real_text(shape, *where) for shape in drawn]
-        return drawn
+        return [part for shape in drawn for part in self.with_ends(shape, *where)] if drawn else drawn
+
+    def with_ends(self, shape, *where):
+        """A line, and the arrows that are only named as its ends."""
+        if not any(getattr(shape, "ends", ())):
+            return [shape]
+        return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, self.real(*where))]
+
+    def real(self, layer, view, scale):
+        """How long a millimetre on paper is for something."""
+        layer, view = self.original.layers.get(layer), self.original.views.get(view)
+        scale = scale or layer and layer.scale or view and view.scale
+        if scale:
+            return scale / UNITS.get(view and view.unit or self.original.unit, 1)
+        self.usual = self.usual or _millimetre(self.original)
+        return self.usual
 
     def real_text(self, shape, layer, view, scale):
         if not isinstance(shape, Text) or not shape.on_paper:
             return shape
-        layer, view = self.original.layers.get(layer), self.original.views.get(view)
-        scale = scale or layer and layer.scale or view and view.scale
-        if scale:
-            real = scale / UNITS.get(view and view.unit or self.original.unit, 1)
-        else:
-            self.usual = real = self.usual or _millimetre(self.original)
+        real = self.real(layer, view, scale)
         sizes = {name: getattr(shape, name) * real for name in ("height", "width", "length")}
         return replace(shape, on_paper=False, **sizes)
+
+
+@dataclass
+class Measured(Reference):
+    """A dimension, and the symbol that's its picture."""
+
+    dimension: Dimension | None = None
+
+
+def with_symbols(original, height, same=()):
+    """The same drawing, with the picture of each dimension as a symbol, for programs that save both.
+
+    `height` is how tall the text is on paper if a dimension doesn't say. What's in `same` stays as it is.
+    """
+    several = {item.id for item in original.everything() if _is_chain(item)}
+    if several:
+        rest = {item.id for item in original.everything() if not several & {one.id for one in _tree(item)}}
+        original = remade(original, rest | set(same), lambda item: item if measure_of(item.shapes[0]) else None)
+    number = max((item.id for item in original.everything()), default=0)
+    pictures = {}
+    size = height * _millimetre(original)
+    own = {symbol.id: symbol for symbol in original.symbols if symbol.name.upper().startswith("*D")}
+
+    def change(item, on=None, scale=None):
+        nonlocal number
+        on = on if item.layer is None else item.layer
+        scale = scale or item.scale
+        children = [change(child, on, scale) for child in item.children]
+        if any(new is not old for new, old in zip(children, item.children, strict=True)):
+            item = replace(item, children=children)
+        if len(item.shapes) != 1 or not isinstance(shape := item.shapes[0], Dimension):
+            return item
+        measure = measure_of(shape)
+        if measure is None or item.drawn is not None and not item.drawn:
+            return item
+        text = shape.text
+        if item.drawn and not text:
+            text = _wording(_inside(item.drawn, own), measure)
+        drawn = item.drawn or picture(measure, text, size, shape.pen)
+        target = own.get(drawn[0].target) if len(drawn) == 1 and isinstance(drawn[0], Reference) else None
+        if target and drawn[0].place == Place():
+            # It has a symbol already.
+            pictures[target.id] = replace(target, word="dimension")
+            symbol = target.id
+        else:
+            number += 1
+            layer = original.layers.get(on if shape.layer is None else shape.layer)
+            scale = scale or layer and layer.scale
+            pictures[number] = Object(number, "dimension", shapes=drawn, scale=scale)
+            symbol = number
+        shape = replace(
+            shape,
+            text=text,
+            style={"measure": measure, "height": getattr(shape.text_style, "height", 0)},
+            points=[*measure.points.values()],
+        )
+        found = Measured("*D", Place(), symbol, shape.pen.colour, layer=shape.layer, dimension=shape)
+        return replace(item, shapes=[found], drawn=None)
+
+    objects = [item if item.id in same else change(item) for item in original.objects]
+    symbols = [item if item.id in same else change(item) for item in original.symbols]
+    symbols = [item for item in symbols if item.id not in pictures]
+    return replace(original, objects=objects, symbols=[*symbols, *pictures.values()], notes=list(original.notes))
+
+
+def _is_chain(item):
+    """Whether an object is several dimensions, which each need a picture of their own."""
+    return len(item.shapes) > 1 and all(isinstance(shape, Dimension) for shape in item.shapes)
+
+
+def _tree(item):
+    """An object and everything in it."""
+    return [item, *(found for child in item.children for found in _tree(child))]
+
+
+def _inside(shapes, symbols):
+    """The shapes of a dimension's picture, which can be in a symbol."""
+    if shapes and len(shapes) == 1 and isinstance(shapes[0], Reference) and shapes[0].target in symbols:
+        return [shape for item in symbols[shapes[0].target].children for shape in item.shapes]
+    return shapes
+
+
+def _wording(shapes, measure):
+    """What the picture of a dimension says, if it isn't only what it measures."""
+    text = wording(shapes)
+    return "" if text == written(measure) else text
 
 
 def _millimetre(original):
     from oldcad.shared import extent
 
     return extent.millimetre(original)
+
+
+@dataclass
+class Look:
+    """What's drawn for a dimension, to make a program's own look like it."""
+
+    measure: Measure
+    text: str  # what it says, with no "<>" in it
+    height: float  # of its letters, and where the middle of them is, and how they're turned
+    middle: tuple
+    angle: float
+    font: str
+    colour: object
+    heads: list  # what `head_at` finds at each end. A radius only has the second
+    extensions: list  # what `extension` finds for each end, which only something straight has
+
+    @property
+    def straight(self):
+        return self.measure.type in (ROTATED, ALIGNED)
+
+    @property
+    def head(self):
+        """The size of its arrows, or 0 if it has anything else."""
+        heads = self.heads[1:] if self.measure.type == RADIUS else self.heads
+        return max(size for _, size in heads) if all(kind in ("arrow", "open") for kind, _ in heads) else 0
+
+    @property
+    def gap(self):
+        return max((found[0] for found in self.extensions if found), default=0)
+
+    @property
+    def past(self):
+        return max((found[1] for found in self.extensions if found), default=0)
+
+    @property
+    def whole(self):
+        """Whether there's a line from each thing that's measured."""
+        return None not in self.extensions
+
+
+def look_of(item, usual):
+    """How a dimension was drawn, or None if it doesn't measure anything or its line or text isn't there. `usual` is how
+    tall the letters are if nothing was drawn."""
+    shape = item.shapes[0]
+    measure = measure_of(shape)
+    if not measure or measure.type == ORDINATE:
+        return None
+    drawn = picture(measure, shape.text, usual, shape.pen) if item.drawn is None else item.drawn
+    texts = [part for part in drawn if isinstance(part, Text) and not part.along and part.text.strip()]
+    if not texts or texts[0].height <= 0:
+        return None
+    text, tips = texts[0], measure.tips
+    near = text.height / 5
+    if not reaches(drawn, tips[measure.type == RADIUS :], near):
+        return None
+    heads = [head_at(drawn, tip, measure, near) for tip in tips]
+    ends = []
+    if measure.type in (ROTATED, ALIGNED):
+        ends = [extension(drawn, measure.points[code][:2], tip, near) for code, tip in zip((13, 14), tips, strict=True)]
+    said = (shape.text or wording(drawn)).replace("<>", written(measure))
+    place = middle_of(text)
+    return Look(measure, said, text.height, place, text.angle, text.font, text.pen.colour, heads, ends)
+
+
+def along_itself(item):
+    """An object with a level, upright or turned dimension, for a program whose own only go along what they measure.
+
+    The point that's further from the dimension line is moved up to be beside the other one. What was drawn from there
+    to where it is now is left over, and comes second.
+    """
+    shape, measure = item.shapes[0], measure_of(item.shapes[0])
+    if measure.type != ROTATED:
+        return item, []
+    points, tips = [measure.points[code][:2] for code in (13, 14)], measure.tips
+    if abs(math.sin(_way(*points) - measure.angle)) < STRAIGHTEST:
+        return item, []
+    up = -math.sin(measure.angle), math.cos(measure.angle)
+    far = [(tip[0] - x) * up[0] + (tip[1] - y) * up[1] for (x, y), tip in zip(points, tips, strict=True)]
+    least = min(far, key=abs) if far[0] * far[1] > 0 else 0
+    moved = [(x - least * up[0], y - least * up[1]) for x, y in tips]
+    near, kept, left = math.dist(*tips) * 1e-4, [], []
+    drawn = item.drawn or [Line(pair, shape.pen) for pair in zip(points, tips, strict=True) if math.dist(*pair) > near]
+    for part in drawn:
+        for one in (
+            [Line(line, part.pen, layer=part.layer) for line in part.lines] if isinstance(part, Lines) else [part]
+        ):
+            pieces = [one], []
+            if isinstance(one, Line) and len(one.points) == 2:
+                for point, place, tip, long in zip(points, moved, tips, far, strict=True):
+                    if abs(long - least) > near and _is_on_way(one, point, tip, near):
+                        pieces = _cut(one, place, tip, point, near) if least else ([], [one])
+            kept += pieces[0]
+            left += pieces[1]
+    made = replace(shape, kind="aligned", points=[*moved, tips[0]], roles=("first", "second", "line"))
+    return replace(item, shapes=[made], drawn=kept if item.drawn else None), left
+
+
+def _is_on_way(line, point, tip, near):
+    """Whether a line goes from about what's measured to an end of a dimension line."""
+    cos, sin = math.cos(_way(point, tip)), math.sin(_way(point, tip))
+    return all(abs((y - point[1]) * cos - (x - point[0]) * sin) < near for x, y in (end[:2] for end in line.points))
+
+
+def _cut(line, place, tip, point, near):
+    """A line from what's measured, as what goes on from a place and what's before that."""
+    first, last = sorted((end[:2] for end in line.points), key=lambda end: math.dist(end, point))
+    if math.dist(last, tip) > math.dist(first, tip) or math.dist(first, tip) <= math.dist(place, tip) + near:
+        return [line], []
+    return [replace(line, points=[place, last])], [replace(line, points=[first, place])]
 
 
 def _shared(shapes, drawn):
@@ -514,25 +719,28 @@ def head_at(shapes, tip, measure, near):
                     return "arrow", max(far)
                 if max(far) - min(far) < near and max(far) < most:
                     return "dot", 2 * max(far)
-    if measure.type in (ROTATED, ALIGNED, DIAMETER, RADIUS):
-        turns = [_way(*measure.tips)]
-    else:
-        turns = [_way(measure.arc[0], tip) + math.pi / 2]
-    if measure.type in (ROTATED, ALIGNED):
-        turns += [_way(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
-        turns.append(turns[0] + math.pi / 2)
-    else:
-        turns.append(turns[0] + math.pi / 2)
     slash = opened = 0
     for a, b in _segments(shapes):
         long = math.dist(a, b)
-        if long > most * 1.5 or any(abs(math.sin(_way(a, b) - turn)) < 0.02 for turn in turns):
+        if long > most * 1.5 or is_along(measure, tip, a, b):
             continue
         if long < most and math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), tip) < near:
             slash = max(slash, long / 2)
         elif min(math.dist(a, tip), math.dist(b, tip)) < near:
             opened = max(opened, long)
     return ("slash", slash) if slash else ("open", opened) if opened else ("", 0)
+
+
+def is_along(measure, tip, a, b):
+    """Whether a line goes the way of a dimension line where that ends, or of the ones that go up to it."""
+    if measure.type in (ROTATED, ALIGNED, DIAMETER, RADIUS):
+        turns = [_way(*measure.tips)]
+    else:
+        turns = [_way(measure.arc[0], tip) + math.pi / 2]
+    turns.append(turns[0] + math.pi / 2)
+    if measure.type in (ROTATED, ALIGNED):
+        turns += [_way(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
+    return any(abs(math.sin(_way(a, b) - turn)) < 0.02 for turn in turns)
 
 
 def extension(shapes, point, tip, near):

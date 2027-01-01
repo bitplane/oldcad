@@ -2,6 +2,7 @@
 
 import itertools
 import math
+import struct
 from dataclasses import replace
 
 from oldcad.errors import FormatError
@@ -10,7 +11,7 @@ from oldcad.formats.versacadmac import tables
 from oldcad.formats.versacadmac.document import letters
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Bezier, Colour, Ellipse, Line, Lines, Marker, Pen, Place, Reference, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, looking
 
 USUAL_GROUPS = "", "neu", "new"  # that everything is in, until somebody names another
 MOST_SIDES = 1000
@@ -73,6 +74,9 @@ class _Converter:
             self.new.layers[number] = drawing.Layer(number, black, visible=not document.hides(number))
         self.new.groups = [drawing.Group(name, members) for name, members in self.groups.items()]
         self.new.problem = self.problem
+        if not document.library and len(document.head) >= raw.WINDOW_NOW + 32:
+            left, right, bottom, top = struct.unpack_from(">4d", document.head, raw.WINDOW_NOW)
+            looking.add(self.new, "", (left, bottom, right, top), last=True)
         return self.new
 
     def damaged(self, error):

@@ -6,13 +6,27 @@ import struct
 import zlib
 from dataclasses import dataclass, field, replace
 
+from oldcad.formats.allycad import dimensions, patterns, tables
 from oldcad.formats.allycad import document as raw
-from oldcad.formats.allycad import patterns, tables
 from oldcad.formats.allycad.convert import HATCH, convert
 from oldcad.formats.allycad.document import Document, Item, Record, Style, record
 from oldcad.model import drawing
-from oldcad.model.shapes import BY_LAYER, Arc, Area, Bezier, Ellipse, Fill, Line, Marker, Outline, Pen, Reference, Text
-from oldcad.shared import curves, typefaces
+from oldcad.model.shapes import (
+    BY_LAYER,
+    Arc,
+    Area,
+    Bezier,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Reference,
+    Text,
+)
+from oldcad.shared import curves, extent, typefaces
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 250
@@ -46,7 +60,9 @@ Dr>}1OQ*hMQ#
 
 
 def fits(shape):
-    """Whether it's something that a polyline of AllyCAD's can be."""
+    """Whether it's something that a polyline of AllyCAD's can be, or one of its own dimensions."""
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Bezier):
         return shape.degree == 3 and len(shape.points) > 3 and len(shape.points) % 3 == 1
     if not isinstance(shape, Outline):
@@ -142,14 +158,18 @@ def write(original):
     original = at_real_size(original)
     unit = original.sheet.unit if original.sheet else original.unit
     limits = replace(LIMITS, unit=unit if unit in drawing.UNITS else "mm")
-    new = simplify(original, limits, same=same)
-    if same and len(new.layers) == len(original.layers):
-        return _Writer(new, source, same, list(original.layers)).run(source.scale), new.notes
+    millimetre = drawing.UNITS.get(original.unit, 1)
     if same:
-        new = simplify(original, limits)
+        size = source.scale / millimetre
+        with_own, _ = dimensions.remade(original, same, size, dimensions.settings_in(source, size))
+        new = simplify(with_own, limits, same=same)
+        if len(new.layers) == len(original.layers):
+            return _Writer(new, source, same, list(original.layers)).run(source.scale), new.notes
+    with_own, sizes = dimensions.remade(original, [], extent.millimetre(original))
+    new = simplify(with_own, limits)
     scales = {layer.scale for layer in original.layers.values() if layer.scale}
     scale = 1 if original.sheet else scales.pop() if len(scales) == 1 else 0
-    return _Writer(new).run(scale), new.notes
+    return _Writer(new, sizes_of_dimensions=sizes.times(millimetre / drawing.UNITS[new.unit])).run(scale), new.notes
 
 
 def _unchanged(before, original):
@@ -173,6 +193,7 @@ class _Writer:
     old_layers: list = field(
         default_factory=list
     )  # the numbers of the layers in the drawing that things are the same as
+    sizes_of_dimensions: dimensions.Settings | None = None
 
     def run(self, scale):
         self.millimetre = drawing.UNITS[self.new.unit]
@@ -250,6 +271,8 @@ class _Writer:
                 one = one.changed("d", 386, self.millimetre * raw.MILLIMETRE)
             if one.kind == raw.PAPER and not self.source:
                 one = self.paper(one)
+            if one.kind == raw.DIMENSION_STYLE and self.sizes_of_dimensions:
+                one = self.sizes_of_dimensions.record(one, self.on_paper)
             if one.kind == raw.SCREEN and not self.source:
                 one = one.changed("4B", 62, *self.new.paper, SOLID)
             if one.kind == raw.LAYERS:
@@ -381,6 +404,8 @@ class _Writer:
             return self.text(shape, self.plain_pen(shape.pen.colour, layer))
         if isinstance(shape, Reference):
             return self.insert(shape)
+        if isinstance(shape, Dimension):
+            return [dimensions.record(shape, self.plain_pen(shape.pen.colour, layer), self.point)]
         pen = self.pen(shape.pen)
         if isinstance(shape, (Arc, Ellipse)):
             return [self.arc(shape, pen)] if _is_round(shape) else []
@@ -451,6 +476,8 @@ class _Writer:
             return [*parts, _line(self.point(points[-1]), self.point(points[0]), *pen)] if points else parts
         if isinstance(edge, Bezier):
             edge = curves.flatten(edge, (max(_size([edge])) or 1) / 1000)
+        if isinstance(edge, Line):
+            edge = edge.points
         if isinstance(edge, list):
             points = [point for place, point in enumerate(edge) if point != edge[place - 1]]
             pairs = zip(points, [*points[1:], *points[:1]], strict=True)

@@ -28,6 +28,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "visual-cadd" / "fine"
@@ -332,3 +333,48 @@ def test_other_formats(name):
         "A hatch has a line around it, as it always does in Visual CADD",
         "Visual CADD doesn't keep the name of a layer if it's only a number",
     }
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = visualcadd.write(sheet(drawn=drawn))
+    dimensions = found(visualcadd.read(data))
+    assert [text for _, text in dimensions] == [
+        "100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"
+    ]  # fmt: skip
+    assert "A dimension became lines and text" not in [note.text for note in notes]
+
+
+@pytest.mark.parametrize("name, kind", [("level", raw.LINEAR), ("radius", raw.RADIAL), ("diameter", raw.DIAMETER)])
+def test_a_dimension_has_its_settings_in_the_order_of_the_program(name, kind):
+    """It fails as it draws a round one if they're in another."""
+    own = {raw.LINEAR: "DIMHORS", raw.RADIAL: "DIMRAD", raw.DIAMETER: "DIMDIA"}[kind]
+    data, _ = visualcadd.write(sheet(name))
+    made, real = (
+        next(entity for entity in Document.parse(file).entities if entity.kind == kind)
+        for file in (data, (FINE / f"{own}.VCD").read_bytes())
+    )
+    assert [(one.tag, len(one.data)) for one in made.properties] == [
+        (one.tag, len(one.data)) for one in real.properties
+    ]
+
+
+def test_the_text_of_a_radius_is_inside_its_circle():
+    data, _ = visualcadd.write(sheet("radius"))
+    centre, edge, place, _ = next(one for one in Document.parse(data).entities if one.kind == raw.RADIAL).points
+    assert math.dist(centre, place) == near(math.dist(centre, edge) / 2)
+
+
+def test_a_dimension_without_a_unit_is_in_millimetres():
+    drawing = sheet("level")
+    drawing.unit = ""
+    data, _ = visualcadd.write(drawing)
+    assert found(visualcadd.read(data))[0][1] == "100"
+
+
+def test_a_hatch_with_a_curved_edge():
+    """The edges of this one have B-splines, which the program doesn't have."""
+    drawing = oldcad.read(DATA / "cocreate-drafting" / "bell.dxf")
+    data, notes = visualcadd.write(drawing)
+    assert any(one.kind == raw.HATCH for one in Document.parse(data).entities)
+    assert "curve-changed" in {note.code for note in notes}

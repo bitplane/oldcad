@@ -15,7 +15,7 @@ UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "yd":
 MOST_SEEN = 500000  # shapes in a drawing, when every copy of a symbol is counted
 LEVELS = ("info", "changed", "lost")  # of notes
 ABOUT = ("building", "colour", "curve", "dash", "dimension", "file", "fill", "font", "group", "layer", "line", "marker",
-         "name", "object", "order", "picture", "place", "scale", "solid", "symbol", "text", "unit", "width")  # fmt: skip
+         "name", "object", "order", "picture", "place", "scale", "solid", "symbol", "text", "unit", "view", "width")  # fmt: skip
 DEEPEST = 100  # symbols inside symbols
 
 
@@ -134,6 +134,17 @@ class View:
 
 
 @dataclass
+class SavedView:
+    """Somewhere to look at a drawing from, which the file has but which isn't a part of the drawing."""
+
+    name: str = ""
+    box: tuple | None = None  # the left, bottom, right and top of what shows, after it's turned. None is everything
+    turn: Place | None = None  # which way to look, if it isn't the way that its `View` does or the plan
+    view: int | None = None  # the number of the `View` whose places the box is in, or None for the drawing's own
+    on_sheet: bool = False  # the box is in the sheet's unit, from its bottom left corner
+
+
+@dataclass
 class Note:
     """Something to know about a drawing that was read or written, which is mostly what isn't the same as it was.
 
@@ -194,6 +205,8 @@ class Drawing:
     layers: dict = field(default_factory=dict)
     layer_lists: dict = field(default_factory=dict)  # names for choices of layers, with their numbers
     views: dict = field(default_factory=dict)
+    saved_views: list = field(default_factory=list)  # each a `SavedView` with a name
+    last_view: SavedView | None = None  # what was on the screen when it was saved
     symbols: list = field(default_factory=list)  # objects that are only seen where a reference puts them
     groups: list = field(default_factory=list)
     palette: tuple = ()

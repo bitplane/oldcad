@@ -97,6 +97,7 @@ class _Converter(Converter):
             settings=settings,
             entities=[_like(entity) for entity in document.entities],
             problem=document.problem,
+            views=document.views,
         )
         super().__init__(as_other, tolerant)
         self.looks = {style.number: style for style in document.styles}

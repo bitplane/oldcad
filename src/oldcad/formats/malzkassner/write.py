@@ -40,6 +40,7 @@ from oldcad.shared.dimensions import (
     RADIUS,
     ROTATED,
     THREE_POINT,
+    along_itself,
     measure_of,
     remade,
     written,
@@ -190,8 +191,11 @@ def _unchanged(before, original):
 
 def _with_dimension(item):
     """A dimension of this program's for one from another, if it'd look about the same."""
+    if not measure_of(item.shapes[0]):
+        return None
+    item, left = along_itself(item)
     found = _as_ours(item.shapes[0], item.drawn or ())
-    return found and replace(item, shapes=[found], drawn=None)
+    return found and replace(item, shapes=[found, *left], drawn=None)
 
 
 def _as_ours(shape, drawn):
@@ -212,9 +216,6 @@ def _as_ours(shape, drawn):
         places = [centre, *(found.starts if found else sides), on]
     elif kind == dimensions.DISTANCE:
         a, b = points[13], points[14]
-        way = math.atan2(b[1] - a[1], b[0] - a[0])
-        if measure.type == ROTATED and abs(math.sin(way - measure.angle)) > 1e-6:
-            return None  # as the program's always go along what they measure
         ends = measure.tips
         places, roles = [a, b, ends[0]], ("first", "second", "line")
         middle = _middle(*ends)

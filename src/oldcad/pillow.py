@@ -6,7 +6,7 @@ from PIL import Image, ImageFile
 
 import oldcad
 from oldcad.errors import FormatError, UnknownFormat
-from oldcad.shared import raster
+from oldcad.shared import looking, raster
 from oldcad.shared.beside import beside
 
 
@@ -23,6 +23,7 @@ class DrawingImageFile(ImageFile.ImageFile):
             self.drawing = self.reader.read(
                 data, ImageFile.LOAD_TRUNCATED_IMAGES, beside(self.filename) if self.filename else None
             )
+            self._shown = self.drawing
             self._frame = raster.frame(self.drawing)
             missing = raster.missing_parts(self.drawing, self._frame)
         except FormatError as error:
@@ -42,12 +43,20 @@ class DrawingImageFile(ImageFile.ImageFile):
         if missing:
             self.info["missing"] = missing
 
-    def load(self, *, size=None, dpi=None):
-        """Draw it, given a size in pixels or a DPI for the size that the paper is."""
+    def load(self, *, size=None, dpi=None, show=None):
+        """Draw it, given a size in pixels or a DPI for the size that the paper is.
+
+        `show` is what to draw of it, as `oldcad.write` says. It stays that way until it's given another.
+        """
         if size is not None and dpi is not None:
             raise ValueError("Specify size or dpi, not both")
+        if show is not None:
+            self._shown, aim = looking.at(self.drawing, show)
+            self._frame = raster.frame(self._shown, aim)
+            usual = raster.usual_dpi(self._frame.millimetres)
+            self._dpi, self._dot = (usual, usual), 25.4 / usual
         if size is None and dpi is None:
-            if self._drawn:
+            if self._drawn and show is None:
                 return Image.Image.load(self)
             dpi = self._dpi
         lengths = self._frame.millimetres
@@ -66,7 +75,7 @@ class DrawingImageFile(ImageFile.ImageFile):
             pixels / length if dpi is None else density / 25.4
             for pixels, length, density in zip(size, lengths, dpi or size, strict=True)
         )
-        self.im = raster.render(self.drawing, size, scale, self._dot, self._frame).im
+        self.im = raster.render(self._shown, size, scale, self._dot, self._frame).im
         self._drawn = True
         self._size = size
         if dpi is None:

@@ -24,7 +24,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, looking
 
 CLOSED, SPLINE, FITTED, WIDE = 1, 8, 0x10, 0x20  # bits of a poly
 SHEET = 1  # the number of the one view
@@ -95,6 +95,9 @@ class _Converter:
             if group.name == MAIN:
                 self.new.objects += self.objects(group.items, SHEET if self.new.views else None)
         self.new.problem = self.problem
+        view = SHEET if self.new.views else None
+        for name, box in document.scenes:
+            looking.add(self.new, name.decode("cp1252", "replace"), box, view=view)
         return self.new
 
     def checked(self):

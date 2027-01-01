@@ -24,7 +24,7 @@ from oldcad.model.shapes import (
     Spline,
     Text,
 )
-from oldcad.shared import curves, dimensions, geometry
+from oldcad.shared import curves, dimensions, geometry, looking
 from oldcad.shared.beside import linked, nothing
 
 UNITS = ("mm", "cm", "m", "km", "in", "ft", "mi")
@@ -63,7 +63,7 @@ def convert(document, beside=nothing):
     objects = [
         maker.object(entity) for entity in document.entities if entity.index >= 34 and entity.kind > xcad.ATTRIBUTE
     ]
-    return drawing.Drawing(
+    new = drawing.Drawing(
         program="X-CAD",
         paper=palette[1 if document.revision >= LIGHT_PAPER else 0],
         layers=_layers(document, palette),
@@ -77,6 +77,22 @@ def convert(document, beside=nothing):
         problem=document.problem,
         source=document,
     )
+    for block in document.settings:
+        if (block.kind, block.sub) == (2, 5):
+            zoom = block.value
+            box = zoom.x_min, zoom.y_min, zoom.x_max, zoom.y_max
+            looking.add(new, zoom.name, _on_sheet(document.sheet, box), on_sheet=True)
+    sheet = document.sheet
+    shown = sheet.clip_x_min, sheet.clip_y_min, sheet.clip_x_max, sheet.clip_y_max
+    looking.add(new, "", _on_sheet(sheet, shown), last=True, on_sheet=True)
+    return new
+
+
+def _on_sheet(sheet, box):
+    """A box in display units, which go down from the top, in the sheet's own."""
+    left, top, right, bottom = (length / sheet.scale for length in box)
+    high = sheet.y_max / sheet.scale
+    return left, high - bottom, right, high - top
 
 
 def _dimension(shape):

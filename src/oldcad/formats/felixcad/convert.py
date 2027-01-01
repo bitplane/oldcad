@@ -27,8 +27,8 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import Extrusion, Mesh
-from oldcad.shared import curves, geometry
-from oldcad.shared.facing import has_depth
+from oldcad.shared import curves, geometry, looking
+from oldcad.shared.facing import from_direction, has_depth
 
 DIMENSIONS = ("turned", "aligned", "angle", "diameter", "radius", "angle", "ordinate")
 MODEL, LAYOUT = 1, 2  # the numbers of the views. Each window on the layout has one after them
@@ -55,25 +55,6 @@ def tilted(direction):
     size = math.hypot(*across)
     a, b, c = (length / size for length in across)
     return Place((0, 0, 0), (a, b, c), (y * c - z * b, z * a - x * c, x * b - y * a), (x, y, z))
-
-
-def facing(direction, twist=0, target=(0, 0, 0)):
-    """How to turn a drawing to look at it from a direction."""
-    x, y, z = direction
-    size = math.hypot(x, y, z) or 1
-    x, y, z = x / size, y / size, z / size
-    level = math.hypot(x, y)
-    right = (-y / level, x / level, 0) if level > 1e-9 else (1, 0, 0)
-    up = y * right[2] - z * right[1], z * right[0] - x * right[2], x * right[1] - y * right[0]
-    if level <= 1e-9:
-        up = (0, 1 if z >= 0 else -1, 0)
-    cos, sin = math.cos(twist), math.sin(twist)
-    right, up = (
-        tuple(cos * a - sin * b for a, b in zip(right, up, strict=True)),
-        tuple(sin * a + cos * b for a, b in zip(right, up, strict=True)),
-    )
-    turn = Place((0, 0, 0), *zip(right, up, (x, y, z), strict=True))
-    return Place(tuple(-length for length in turn.point(tuple(target))), turn.x, turn.y, turn.z)
 
 
 def flat(point):
@@ -170,7 +151,20 @@ class _Maker:
             source=document,
         )
         self.views(made)
+        self.look_at(made)
         return made
+
+    def look_at(self, made):
+        """The saved views, and what the window showed if that's known."""
+        model = MODEL if MODEL in made.views else None
+        for saved in self.document.named:
+            turn = from_direction(saved.direction, math.radians(saved.twist), saved.target)
+            turn = None if turn == Place() else turn
+            looking.add(made, saved.name, looking.round_middle(saved.centre, saved.size), turn=turn, view=model)
+        screen = self.document.screen
+        if screen and (model is None or made.views[MODEL].open):
+            size = screen.height * screen.ratio, screen.height
+            looking.add(made, "", looking.round_middle(screen.centre, size), last=True, view=model)
 
     def number(self):
         self.next += 1
@@ -203,7 +197,7 @@ class _Maker:
         paper = any(entity.get("paper") for entity in self.document.entities)
         on_layout = paper and not self.settings.get("TILEMODE", 1)
         screen = self.document.screen or raw.Screen()
-        turn = facing(screen.direction, math.radians(screen.twist))
+        turn = from_direction(screen.direction, math.radians(screen.twist))
         level = turn == Place()
         if level and not paper and not any(map(has_depth, made.walk())):
             return
@@ -233,7 +227,7 @@ class _Maker:
                 origin=(wide * scale / 2 - middle[0], high * scale / 2 - middle[1]),
                 corner=(window["centre"][0] - wide / 2 - left, window["centre"][1] - high / 2 - bottom),
                 ratio=scale,
-                turn=facing(window["direction of view"], math.radians(window["twist"]), window["target"]),
+                turn=from_direction(window["direction of view"], math.radians(window["twist"]), window["target"]),
                 same_as=MODEL,
             )
 

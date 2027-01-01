@@ -182,6 +182,8 @@ BY_PEN = 0xD59  # a setting: things have the colours and widths of their pens, a
 
 VIEW = 0x906  # settings: the left and bottom of what the window shows, and the length of a dot, in millimetres on paper
 WINDOW = 776, 524  # dots, for a new drawing
+PLACE = 0x709  # settings: the top, left, bottom and right of the window, with its bars
+BARS = 16, 32  # dots of those that are beside and above or below the drawing
 
 # The settings of a new drawing, by where they are. Everything else in them is 0.
 SETTINGS = {
