@@ -4,8 +4,8 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
-    arcon,
     arcade,
+    arcon,
     autosketch,
     autosketch2,
     caddraw,
