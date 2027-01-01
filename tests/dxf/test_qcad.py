@@ -1,15 +1,18 @@
 """The DXF files of QCad 1.4.7, which are its own drawings and have a few things that no other program writes."""
 
+import itertools
 import math
 import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 import oldcad
 from oldcad import curves, raster
 from oldcad.dxf import Document
-from oldcad.shapes import Hatch, Lines, Text
+from oldcad.shapes import Arc, Hatch, Line, Lines, Text
+from oldcad.solids import Extrusion
 
 DATA = Path(__file__).parent.parent / "data"
 QCAD = DATA / "qcad-1"
@@ -145,3 +148,90 @@ def test_a_honeycomb():
 def test_a_pattern_that_is_not_known_has_a_note():
     drawing = oldcad.read((FINE / "hatch-honeycomb.dxf").read_bytes().replace(b"honeycomb", b"sand"))
     assert any("without its pattern" in str(note) for note in drawing.notes)
+
+
+def on_screen(name):
+    """The screen of a drawing of level lines, without what's round the paper, and the rows that its lines are on."""
+    picture = Image.open(QCAD / f"{name}.png").convert("RGB").crop((217, 280, 388, 595))
+    empty = picture.getpixel((1, 1))
+    counts = [sum(picture.getpixel((x, y)) != empty for x in range(picture.width)) for y in range(picture.height)]
+    return picture, [y for y, count in enumerate(counts) if count > picture.width * 0.4][::-1]
+
+
+def test_the_colours_are_those_on_its_screen():
+    drawing = oldcad.read(QCAD / "colours.dxf")
+    found = [drawing.rgb(line.pen.colour) for line in shapes(QCAD / "colours.dxf", Line)]
+    picture, rows = on_screen("colours")
+    assert len(found) == len(rows) == 16
+    assert found == [picture.getpixel((80, row)) for row in rows]
+
+
+def test_black_lines_are_on_white_paper():
+    drawing = oldcad.read(FINE / "line.dxf")
+    picture = raster.draw(drawing)[0]
+    assert drawing.paper == (255, 255, 255)
+    assert {colour for _, colour in picture.getcolors()} >= {(0, 0, 0), (255, 255, 255)}
+
+
+def test_the_dashes_are_those_on_its_screen():
+    picture, rows = on_screen("attributes")
+    lines = shapes(QCAD / "attributes.dxf", Line)
+    assert lines[0].pen.dots == ()
+    for line, row in zip(lines[1:5], rows[1:5], strict=True):
+        ink = [sum(picture.getpixel((x, row))) < 150 for x in range(picture.width)]
+        runs = [len(list(run)) for _, run in itertools.groupby(ink)]
+        assert line.pen.dots == tuple(runs[: len(line.pen.dots)])
+        assert runs[len(line.pen.dots)] == runs[0]
+
+
+def test_the_dashes_of_a_wide_line_go_by_its_width():
+    found = {tuple(line.pen.dots) for line in shapes(QCAD / "layers.dxf", Line)}
+    assert found == {(6, 2, 2, 2), (6, 2, 2, 2, 2, 2)}  # as they are in layers.png
+
+
+def test_a_width_is_in_dots_and_nothing_stands_up():
+    lines = shapes(QCAD / "attributes.dxf", Line)
+    assert [line.pen.weight for line in lines] == [1, 1, 1, 1, 1, 1, 4, 8, 1, 1, 1, 1]
+    for path in QCAD.rglob("*.dxf"):
+        assert not shapes(path, Extrusion), path.name
+    assert {round_.pen.weight for round_ in shapes(QCAD / "tongs.dxf", Arc)} >= {1, 2}
+
+
+def test_the_colour_of_a_layer():
+    drawing = oldcad.read(FINE / "layer-styled.dxf")
+    colours = {layer.name: drawing.rgb(layer.colour) for layer in drawing.layers.values()}
+    assert colours["walls"] == (255, 0, 0)
+
+
+def test_odd_colours_widths_and_styles():
+    data = (FINE / "layer-styled.dxf").read_bytes()
+    for code, values in ((39, (-1, 99999999, "x")), (62, (-5, 15, 99999, "x")), (6, ("", "WAVY"))):
+        for value in values:
+            changed = re.sub(rf"(?m)^( *{code}\n).*$".encode(), rf"\g<1>{value}".encode(), data)
+            assert changed != data
+            raster.draw(oldcad.read(changed))
+
+
+@pytest.mark.parametrize("name", ["dim-textheight10", "dim-label"])
+def test_the_lines_and_arrows_of_a_dimension_are_where_qcad_prints_them(name):
+    (item,) = (item for item in oldcad.read(FINE / f"{name}.dxf").objects if item.drawn)
+    lines = [shape.points for shape in item.drawn if isinstance(shape, Line)]
+    ours = [pair for points in lines for pair in itertools.pairwise(points)]
+    theirs = [sorted(line) for line in printed(name)]
+    assert len(ours) == 7
+    for line in ours:
+        assert any(
+            max(map(math.dist, sorted(line), other)) < 0.15 for other in theirs
+        ), line  # fmt: skip
+
+
+def test_the_line_of_a_radius_goes_on_to_its_text():
+    (item,) = (item for item in oldcad.read(QCAD / "dim-radius.dxf").objects if item.drawn)
+    assert item.drawn[0].points == [(60, 100), pytest.approx((49.938053, 130.364602))]
+    text = item.drawn[-1]
+    assert 20 < math.dist(text.position, (60, 100)) < math.dist(*item.drawn[0].points)
+
+
+def test_the_size_of_an_arrow():
+    (arrow,) = shapes(FINE / "arrow.dxf", Line)
+    assert (arrow.ends, arrow.end_sizes) == (("", "arrow"), (0, 3))
