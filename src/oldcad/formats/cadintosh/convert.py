@@ -97,12 +97,12 @@ class _Converter:
         self.document = document
         self.numbers = itertools.count(1)
         records = [*document.records, *(record for symbol in document.symbols or [] for record in symbol.records)]
+        scaled = [record for record in records if record.kind not in (raw.SYMBOL, raw.TEXT, raw.DIMENSION)]
         scales = Counter(
             record.get("scale")
-            for record in records
-            if record.kind not in (raw.SYMBOL, raw.TEXT, raw.DIMENSION) and sound_scale(record.get("scale"))
-            and record.get("group") <= raw.LOWEST_SYMBOL
-        )  # fmt: skip
+            for record in scaled or [record for record in records if record.kind == raw.DIMENSION]
+            if sound_scale(record.get("scale")) and record.get("group") <= raw.LOWEST_SYMBOL
+        )
         self.main = scales.most_common(1)[0][0] if scales else 1.0
         self.main = 1.0 if document.symbols is not None else self.main
         self.ratio = self.real = round(1 / self.main, 9)  # from what's stored to real sizes
@@ -335,6 +335,8 @@ class _Converter:
             labels.REFERENCE: [first, second, third, labels.level_with(third, first, box)],
         }.get(kind, [first, second, labels.along(box[0], labels.way(box[3], box[0]), style.under)])
         radius = abs(record.get("radius")) * self.ratio if kind not in labels.LINEAR else 0
+        if kind == labels.ANGLE:
+            style, radius = replace(style, side=radius), math.dist(first, third)
         text = record.text.decode("mac_roman")
         shape = Dimension(labels.KINDS[kind], points, radius, text, pen, style, roles=labels.ROLES[kind])
         item.shapes, item.drawn, item.worked_out = [shape], labels.dimension(shape), True

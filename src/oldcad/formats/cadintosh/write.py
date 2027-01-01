@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.cadintosh import document as raw
-from oldcad.formats.cadintosh import labels, tables
+from oldcad.formats.cadintosh import labels, own, tables
 from oldcad.formats.cadintosh.convert import (  # fmt: skip
     ALIGNS,
     CURVED,
@@ -21,6 +21,7 @@ from oldcad.formats.cadintosh.convert import (  # fmt: skip
     ROUNDED,
     SPLINE,
     START_SHIFT,
+    SETTINGS,
     USUAL_POINT,
     convert,
     even_knots,
@@ -44,6 +45,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Text,
 )
 from oldcad.shared import curves, geometry, parts
+from oldcad.shared.extent import millimetre
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import PAGE, Limits, at_real_size, simplify
 
@@ -71,7 +73,7 @@ def keeps(thing):
         return thing.degree == 2 and len(thing.points) == 3 or held(thing) is not None
     if isinstance(thing, Outline):
         return corner_of(thing) is not None
-    return isinstance(thing, Dimension) and isinstance(thing.style, labels.Style)
+    return isinstance(thing, Dimension) and isinstance(thing.style, (labels.Style, own.Ours))
 
 
 def held(curve):
@@ -130,7 +132,8 @@ def write(original):
     moved = original.unit != "mm"
     plain.objects = [item if item.id in same else _loose(item, moved) for item in original.objects]
     plain.symbols = [item if item.id in same else _loose(item, moved) for item in original.symbols]
-    new = simplify(at_real_size(plain), LIMITS, same=same)
+    real = at_real_size(plain)
+    new = simplify(own.remade(real, same, millimetre(real)), LIMITS, same=same)
     return _Writer(original, new, source, before, same).run(), new.notes
 
 
@@ -153,13 +156,17 @@ def _unchanged(before, original):
 
 
 def _loose(item, moved):
-    """An object whose dimensions are lines and text, if it's been moved, as those have to be drawn again."""
+    """An object whose dimensions have no settings, if it's been moved, as those are for where it was."""
     moved = moved or item.place is not None
     if item.children:
         item = replace(item, children=[_loose(child, moved) for child in item.children])
     if moved and item.drawn is not None and any(isinstance(shape, Dimension) for shape in item.shapes):
-        item = replace(item, shapes=item.drawn, drawn=None)
+        item = replace(item, shapes=[_unsettled(shape) for shape in item.shapes])
     return item
+
+
+def _unsettled(shape):
+    return replace(shape, style=None) if isinstance(getattr(shape, "style", None), labels.Style) else shape
 
 
 def _whole(curve):
@@ -191,6 +198,7 @@ class _Writer:
         self.symbols = {}  # their numbers, by the objects' own
         self.boxes = {}  # and how far they reach
         self.layer = min(new.layers)
+        self.settings = source.settings if source and source.settings else tables.new_settings(raw.SETTINGS)
 
     def scale(self):
         """How many times bigger things are on paper than they really are."""
@@ -209,8 +217,9 @@ class _Writer:
         if source and source.symbols is not None:
             source = self.source = None
         self.notes()
-        inside, records = self.all_symbols(), []
         document = self.blank() if source is None else replace(source, problem="")
+        self.settings = document.settings
+        inside, records = self.all_symbols(), []
         groups = self.groups()
         for item in self.new.objects:
             if item.id in self.same:
@@ -252,6 +261,9 @@ class _Writer:
             size = tables.DOT * 2 ** max(math.ceil(math.log2(need)) if need else 0, CLOSEST)
             corner = (left + right - wide * size) / 2, (bottom + top - high * size) / 2
             struct.pack_into(">3d", settings, tables.VIEW, *corner, size)
+        ours = [shape for item in self.new.everything() for shape in item.shapes if isinstance(shape, Dimension)]
+        for name, size in own.settings(ours).items():
+            struct.pack_into(">d", settings, SETTINGS[name], round(size * self.main, 3))
         settings = bytes(settings)
         file = MacFile.new("Drawing.CAD", raw.MAC_TYPE, raw.CREATOR, b"")
         return Document(settings, middle=raw.MIDDLE_BYTES, end=bytes(4), file=file,
@@ -559,6 +571,9 @@ class _Writer:
         return [Record.new(raw.TEXT, tail, **values, **self.looks(shape.pen, layer, dashed=False))]
 
     def dimension(self, shape, layer):
+        if isinstance(shape.style, own.Ours):
+            sizes = {name: struct.unpack_from(">d", self.settings, place)[0] for name, place in SETTINGS.items()}
+            shape = own.ready(shape, {name: size / self.size for name, size in sizes.items()})
         style = shape.style
         points = [self.point(point) for point in shape.points]
         box = tuple(value for point in style.box for value in self.point(point))
@@ -572,8 +587,9 @@ class _Writer:
         elif style.kind == labels.ALONG:
             third = second
         letters = shape.text.encode("mac_roman", "replace")[:255]
+        radius = style.side if style.kind == labels.ANGLE else shape.radius
         values = {
-            "first": first, "second": second, "third": third, "radius": shape.radius * self.size, "box": box,
+            "first": first, "second": second, "third": third, "radius": radius * self.size, "box": box,
             "places": style.places, "kind": style.kind, "height": style.height * self.size, "flags": raw.USUAL_FLAGS,
         }  # fmt: skip
         tail = bytes([len(letters)]) + letters

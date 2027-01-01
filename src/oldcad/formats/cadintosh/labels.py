@@ -50,6 +50,7 @@ class Style:
     under: float = 1.0  # from the text down to the line
     over: float = 1.0  # how far the lines at its sides go past the line
     gap: float = 1.0  # and how far from what's measured they start
+    side: float = 0.0  # from the corner of an angle to what's measured
 
 
 def along(point, way, length):
@@ -150,13 +151,19 @@ class _Dimension:
         self.line(along(on, ahead, min(low, start - tail)), along(on, ahead, max(high, end + tail)))
 
     def radial(self, tip):
-        box = self.style.box
-        far = max(box[:2], key=lambda corner: math.dist(corner, tip))
-        self.line(tip, far)
-        self.head(tip, way(tip, far))
+        ends = self.style.box[:2]
         if self.style.kind == DIAMETER:
             edge = self.shape.points[1]
+            ahead = way(tip, edge)
+            # The line goes from one side to the other, and on to the text if that's further.
+            places = sorted((tip, edge, *ends), key=lambda point: dot(point, ahead))
+            self.line(places[0], places[-1])
+            self.head(tip, ahead)
             self.head(edge, way(edge, tip))
+            return
+        far = max(ends, key=lambda corner: math.dist(corner, tip))
+        self.line(tip, far)
+        self.head(tip, way(tip, far))
 
     def angle(self, first, second, corner):
         style, radius = self.style, math.dist(first, corner)
@@ -164,7 +171,7 @@ class _Dimension:
         end = start + ((end - start) % math.tau or math.tau)
         for angle, point in ((start, first), (end, second)):
             out = math.cos(angle), math.sin(angle)
-            from_ = along(corner, out, self.shape.radius)
+            from_ = along(corner, out, style.side)
             self.side(from_, point)
         inside = (end - start) * radius >= ROOM * style.arrow
         for angle, point, turn in ((start, first, 1), (end, second, -1)):
