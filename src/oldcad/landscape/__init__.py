@@ -4,7 +4,6 @@ from oldcad.landscape.convert import convert
 from oldcad.landscape.document import Document, accepts
 from oldcad.landscape.write import LIMITS, write
 
-
 NAME = "3D Landscape 1.0"
 EXTENSIONS = (".lnd",)
 DESCRIPTION = "3D Landscape 1.0 garden"
