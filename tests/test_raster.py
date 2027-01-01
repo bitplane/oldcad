@@ -230,6 +230,17 @@ def test_wide_letters_take_two_places(monkeypatch):
     raster._wide_font.cache_clear()
 
 
+def test_letters_that_all_take_two_places():
+    """Some programs give every letter the place of a wide one, which the length of the text says."""
+    for length, apart in ((40, 10), (80, 20)):
+        words = Text((0, 0), "HHHH", "", 10, 10, proportional=False, length=length)
+        image, _ = raster.draw(drawing(words, Line([(-10, -5), (90, -5)], PEN)), (424, 100))
+        letters = image.crop((0, 0, 424, 70))
+        last = max(x for x in range(424) if ink(letters.crop((x, 0, x + 1, 70))))
+        first = ink(letters)[0]
+        assert last - first == pytest.approx((3 * apart + 8) * 4, abs=10)
+
+
 def test_underlined_text():
     text = Text((0, 0), "HH\nHH", "", 10, 10, length=50, underlined=True, line_spacing=2)
     plain, _ = raster.draw(drawing(replace(text, underlined=False)), (640, 640))
