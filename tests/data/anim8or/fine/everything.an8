@@ -1,0 +1,109 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+object { "object01"
+  material { "green"
+    surface {
+      /* RGB chunk no longer used */
+      rgb { 0 255 0 }
+      lockambiantdiffuse { }
+      ambiant {
+        rgb { 0 255 0 }
+        factor { 0.30000 }
+      }
+      diffuse {
+        rgb { 0 255 0 }
+        factor { 0.70000 }
+      }
+      specular {
+        rgb { 255 255 255 }
+        factor { 0.20000 }
+      }
+      phongsize { 32 }
+    }
+  }
+  cube {
+    name { "cube01" }
+    material { "green" }
+    scale { 40 20 10 }
+    divisions { 1 1 1 }
+  }
+  sphere {
+    name { "sphere01" }
+    base {
+      origin { (-63.41 45.53 0) }
+    }
+    material { " -- default --" }
+    diameter { 58.803 }
+    longlat { 12 8 }
+  }
+  cylinder {
+    name { "cylinder01" }
+    base {
+      origin { (48.857 16.424 0) }
+    }
+    material { " -- default --" }
+    length { 33.264 }
+    diameter { 6.6528 }
+    topdiameter { 6.6528 }
+    longlat { 12 8 }
+    capend { }
+    capstart { }
+  }
+  pathcom {
+    name { "path01" }
+    extendable { }
+    bezier {
+      knot { (-63.41 -54.262 0) (13.86 0 0) (-13.86 0 0) 
+        corner { }
+      }
+      knot { (-21.83 -54.262 0) (13.86 0 0) (-13.86 0 0) 
+        corner { }
+      }
+    }
+  }
+  textcom {
+    name { "text01" }
+    base {
+      origin { (23.909 -37.63 0) }
+    }
+    string { L"ALL" }
+    typeface { "Arial" }
+    size { 100 }
+  }
+}
+object { "object02"
+  sphere {
+    name { "sphere01" }
+    base {
+      origin { (32.225 -25.156 0) }
+    }
+    material { " -- default --" }
+    diameter { 58.803 }
+    longlat { 12 8 }
+  }
+}
+scene { "scene01"
+  frames { 72 }
+  groundgrid { 1 }
+  shadowbias { 0.00100 }
+  background { 153 153 153 }
+  camera { "camera01"
+    loc { (150 100 200) }
+    orientation { (-0.04877 0.93733 -0.14632 -0.31244) }
+    fov { 60 }
+    number { 1 } 
+  }
+  light { "light01"
+    loc { (0 200 0) }
+    orientation { (0.70711 0 0 0.70711) }
+    color { (204 204 204) }
+    infinite { }
+    percentshadow { 70 }
+  }
+}

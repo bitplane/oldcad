@@ -1,0 +1,16 @@
+[COORDINATES]
+;Node            	X-Coord         	Y-Coord
+ J1              	123456789.25    	987654321.50    
+
+[VERTICES]
+;Link            	X-Coord         	Y-Coord
+
+[LABELS]
+;X-Coord           Y-Coord          Label & Anchor Node
+
+[BACKDROP]
+ DIMENSIONS     	123451789.25    	987649321.50    	123461789.25    	987659321.50    
+ UNITS          	None
+ FILE           	
+ OFFSET         	0.00            	0.00            
+

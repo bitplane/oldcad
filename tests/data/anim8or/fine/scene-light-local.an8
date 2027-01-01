@@ -1,0 +1,29 @@
+header {
+  version { "0.9" }
+  build { "2005.01.29" }
+}
+environment {
+  grid { 1 10 50 50 }
+  framerate { 24 }
+}
+scene { "scene01"
+  frames { 72 }
+  groundgrid { 1 }
+  shadowbias { 0.00100 }
+  background { 153 153 153 }
+  camera { "camera01"
+    loc { (150 100 200) }
+    orientation { (-0.04877 0.93733 -0.14632 -0.31244) }
+    fov { 60 }
+    number { 1 } 
+  }
+  light { "light01"
+    loc { (0 200 0) }
+    orientation { (0.70711 0 0 0.70711) }
+    color { (204 204 204) }
+    local { }
+    inradius { 500 }
+    outradius { 5000 }
+    percentshadow { 70 }
+  }
+}

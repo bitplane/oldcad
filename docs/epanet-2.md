@@ -7,12 +7,10 @@ pumps and valves on a map, give them sizes and demands, and it computes flows, p
 levels and water quality over a period of time. It was written for the U.S. Environmental
 Protection Agency's National Risk Management Research Laboratory (Water Supply and Water
 Resources Division, Cincinnati), by Lewis A. Rossman. Version 2.0 dates from 2000; this build,
-2.00.12, is from February 2008 (the program's change log).
+2.00.12, is from February 2008.
 
 It is a drawing program only in a limited sense: the map is a diagram of a network. There are no
 free lines, circles or dimensions, and every line is a pipe, pump or valve between two nodes.
-
-This page is mostly about the Windows interface.
 
 There's a [film of drawing a farm's water pipes](https://youtu.be/z13M36YOmKA) in it.
 
@@ -31,7 +29,7 @@ On Windows, run the installer and accept the defaults. It installs `Epanet2w.exe
 `TUTORIAL.HLP`, `ReadMe.txt`, `Updates.txt` and an `Examples` folder with `Net1.net`,
 `Net2.net`, `Net3.net` and a calibration data file, `Net2-FL.dat`.
 
-It runs under **Wine** (version 11.0 works):
+It runs under **Wine** (11.0, for one):
 
     wine en2setup_0.exe
     cd "$HOME/.wine/drive_c/Program Files (x86)/EPANET2"
@@ -136,6 +134,14 @@ its values come back. Results are not stored, so run it again, and choose the ma
   Renaming it asks "Replace all references to Pattern 1 with ...?"; Yes makes the new name the
   Default Pattern too, so those junctions go on following it.
 - **Export > Scenario starts with nothing ticked.** Clicking OK like that writes an empty file.
+- **A round trip through `.inp` loses curve types.** The export writes `;EFFICIENCY: description` above a curve,
+  but on opening the file again every curve has Curve Type PUMP, and its description is now "EFFICIENCY: description".
+  Set the types again in the Curve Editor (the list there is VOLUME, PUMP, EFFICIENCY, HEADLOSS) and remove the prefix.
+- **Text exports round coordinates.** `.inp` and `.map` keep two decimals, so 0.001234 becomes 0.00. Use a map unit in
+  which two decimals are enough. DXF coordinates have only about seven significant digits.
+- **Clicking a label on the map can move it** by a fraction of a screen pixel (X 5000 became 4992.21 after a
+  double-click under Wine). To keep an exact position, type X and Y in the Label Editor, or select the label in
+  the Browser and click Edit.
 - **Import > Map draws nothing new.** It only moves nodes that already exist (matched by ID) and
   adds labels.
 - **A table's Copy To copies only the selected cells.** Select the block you want first.
@@ -154,7 +160,7 @@ its values come back. Results are not stored, so run it again, and choose the ma
 | Project | Summary, Defaults, Calibration Data, Analysis Options, Run Analysis |
 | Report | Status, Energy, Calibration, Reaction, Full; Graph, Table; Options |
 | Window | Arrange, Close All, list of open windows |
-| Help | Help Topics, Units, What's New, Tutorial, About *(F1 gives help on the current item)* |
+| Help | Help Topics, Units, What's New, Tutorial, About (F1 gives help on the current item) |
 
 ## Drawing and editing
 
@@ -384,8 +390,7 @@ Down edit the list; a profile's list can be saved and loaded.
 **Report > Options** (or right-click a graph) sets panel and background colours, 3D, titles and
 fonts; axis minimum, maximum, increment and grid lines; the legend; and each series' lines,
 markers, patterns and labels. Ctrl-drag left to right zooms in, right to left zooms out, and
-Ctrl with the right button pans. Contour plots have filled or line style, level and line settings
-.
+Ctrl with the right button pans. Contour plots have filled or line style, level and line settings.
 
 ### Reports
 - **Status:** run times, warnings and, if Status Report is set, changes of link status.
@@ -449,13 +454,16 @@ asks "Save changes made to current project?" when needed.
 
 **`.net`** holds what the `.inp` holds plus legend colours and ranges, map display settings, the
 names of calibration files and printing options. It starts with the bytes `06 09` and the
-text `<EPANET2>`. It is a stream of typed Delphi values; properties are stored as the text typed.
+text `<EPANET2>`. It is a stream of typed Delphi values; properties are stored as the text typed, coordinates as
+80-bit numbers. Text with accents or other non-ASCII characters is stored as UTF-8 (in `.inp` it is Windows-1252).
+The choice of what colours the map (Browser, Map tab) is not saved.
 
 **`.inp`** is plain text in bracketed sections: `[TITLE] [JUNCTIONS] [RESERVOIRS] [TANKS] [PIPES]
 [PUMPS] [VALVES] [TAGS] [DEMANDS] [STATUS] [PATTERNS] [CURVES] [CONTROLS] [RULES] [ENERGY]
 [EMITTERS] [QUALITY] [SOURCES] [REACTIONS] [MIXING] [TIMES] [REPORT] [OPTIONS] [COORDINATES]
 [VERTICES] [LABELS] [BACKDROP] [END]`. Lines are limited to 255 characters; `;` starts a comment.
-It is the best archive format. You can edit it in a text editor and open it again.
+You can edit it in a text editor and open it again. Keep the `.net` as well: the export rounds coordinates to two
+decimals, and opening it turns every curve into a Pump curve (see Traps).
 
 **Importing a layout made elsewhere**: a text file with just `[TITLE]`, `[JUNCTIONS]`
 (IDs), `[PIPES]` (ID, start, end), `[COORDINATES]` (node, X, Y) and `[VERTICES]` (pipe, X, Y, one

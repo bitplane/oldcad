@@ -10,7 +10,7 @@ from oldcad import shapes as kinds
 from oldcad.drawing import UNITS, Seen
 from oldcad.extent import millimetre, points_of
 from oldcad.facing import has_depth, way_to_face
-from oldcad.hiding import Piece, back_to_front
+from oldcad.hiding import Piece, back_to_front, lit
 from oldcad.simplify import DOT, Limits, simplify
 from oldcad.solids import SOLIDS, mesh
 
@@ -23,7 +23,6 @@ EMPTY = 0, 0, 100, 100  # what to show of nothing, in millimetres
 FINENESS = 5000  # how many times smaller than the drawing something is before nobody sees it
 FURTHEST = 1e15  # millimetres
 MOST_MARKS = geometry.MOST_CORNERS
-LIGHT = (-0.35, 0.45, 0.82)  # which way it is to the light, from things that face you
 CAPITAL = 0.716  # how tall a capital is in most fonts, in sizes of the font
 # How wide the letters from a space to a ~ are, in thousandths of the font's size, for one like Helvetica.
 WIDTHS = [
@@ -501,7 +500,7 @@ class _Writer:
                 else replace(pen, width=pen.width * big, dashes=tuple(dash * big for dash in pen.dashes))
             )
             ink = self.stroke(pen, look)
-        paint = look.rgb(fill.colour) if fill else None
+        paint = (look.rgb(fill.colour), fill.shine) if fill else None
         if isinstance(shape, SOLIDS):
             shape = mesh(shape, self.fine / big)
             corners = [place.point(point) for point in shape.points]
@@ -538,9 +537,7 @@ class _Writer:
             points = [(x * size, y * size) for x, y, _ in piece.points]
             box, text = _Box.around(points), ""
             if paint:
-                x, y, z = piece.normal if piece.normal[2] >= 0 else (-value for value in piece.normal)
-                light = 0.6 + 0.4 * max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2])
-                colour = _colour(tuple(round(level * light) for level in paint))
+                colour = _colour(lit(*paint, piece.normal))
                 # A thin line of its own colour hides the crack between it and the next face.
                 thin = DOT * self.millimetre / 4
                 text = _tag("path", d=_corners(points) + "Z", fill=colour, stroke=colour, stroke_width=thin)
