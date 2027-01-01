@@ -68,7 +68,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, and changes to a `.tvl`.
-- **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
+- **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`. New dimensions become its own if their arrows are as long as most of the others', as a drawing has one size for all.
 - **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it.
 - **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50. New dimensions become its own if they say what they measure, with words before and after it. Others are lines and text.

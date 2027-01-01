@@ -752,12 +752,13 @@ def reaches(shapes, points, near):
         elif isinstance(shape, Area):
             ends += [point for edge in shape.boundaries if isinstance(edge, list) for point in edge]
             ends += [edge.centre for edge in shape.boundaries if isinstance(edge, Arc)]
-    for a, b in _segments(shapes):
+    for a, b in segments(shapes):
         ends += [a, b, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)]
     return all(any(math.dist(point, end[:2]) < near for end in ends) for point in points)
 
 
-def _segments(shapes):
+def segments(shapes):
+    """Each straight bit of some lines, as its two ends."""
     for shape in shapes:
         for line in shape.lines if isinstance(shape, Lines) else [shape.points] if isinstance(shape, Line) else ():
             points = [point[:2] for point in line]
@@ -785,7 +786,7 @@ def head_at(shapes, tip, measure, near):
                 if max(far) - min(far) < near and max(far) < most:
                     return "dot", 2 * max(far)
     slash, opened = 0, []
-    for a, b in _segments(shapes):
+    for a, b in segments(shapes):
         long = math.dist(a, b)
         if long > most * 1.5 or is_along(measure, tip, a, b):
             continue
@@ -836,7 +837,7 @@ def extension(shapes, point, tip, near):
         return 0, 0
     cos, sin = (tip[0] - point[0]) / long, (tip[1] - point[1]) / long
     ends = []
-    for pair in _segments(shapes):
+    for pair in segments(shapes):
         ways = [(x - point[0], y - point[1]) for x, y in pair]
         if all(abs(y * cos - x * sin) < near / 4 for x, y in ways):
             ends += [x * cos + y * sin for x, y in ways]
