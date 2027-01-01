@@ -59,3 +59,15 @@ black: the plate (front, about (65,11.5)-(75,16.5); its edge from the side, x 28
 ground, dragged, earth pattern, (8,60)-(100,63). A line at y=14 from x=31 to 51, a line with arrow heads at x=48 from y=60 to 14,
 and the texts `46 IN.`, `FERRY LANDING`, `1 IN. = 1 FT.`. Dragged points fall on whole screen dots (5.64 per inch).
 `FERRY.reopened.png` is the screen after opening it in a freshly started program with the same sheet settings.
+
+## Opened and saved again: `written/`
+
+oldcad wrote these, and the program opened them and saved them under another name. `written/screen/` has its normal view of each.
+What it saved is the same, byte for byte, except one bit in three records of MADE that changes nothing to see.
+
+| File | Contents |
+|---|---|
+| MADE | One of each thing that a writer can say. Left to right from the top, in mm from the lower left: the line styles from (20,195) to (70,195), 4 apart. Lines 3, 5, 9 and 15 dots wide. Two lines with arrows. An arc with an arrow, a circle with centre (200,185) and radius 8, an ellipse and part of one. A zigzag pattern with a see-through one over it, black with white over it, a triangle with a grid, a black box with a hole, a circle with dots. Texts: plain with umlauts, underlined, slanted, a long word, small, two that go up, white on black |
+| WHITE | A white line (30,30)-(200,150) and a white text on black paper in the drawing that it came from. Black on white here |
+| FERRY2 | FERRY with its text FERRY LANDING changed to FERRY CHANGED and a line more, outside the picture |
+| GARTEN | `../student-cad2/garten.zei` from STudent-CAD2 |

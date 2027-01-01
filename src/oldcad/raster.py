@@ -12,7 +12,7 @@ from oldcad import accents, curves, geometry, lettering, parts
 from oldcad import shapes as kinds
 from oldcad.drawing import UNITS
 from oldcad.facing import has_depth, way_to_face
-from oldcad.hiding import Piece, back_to_front
+from oldcad.hiding import Piece, back_to_front, lit
 from oldcad.solids import SOLIDS, mesh
 
 DEFAULT_DPI = 72
@@ -49,7 +49,6 @@ WIDE_FONTS = (
     "Hiragino Sans GB.ttc",
 )
 SYMBOL_DOTS = 5  # half the size of the cross for a symbol that isn't in the file
-LIGHT = (-0.35, 0.45, 0.82)  # which way it is to the light, from things that face you
 
 
 @dataclass
@@ -128,7 +127,7 @@ def missing_parts(drawing, view=None):
             missing.add(f"symbol {shape.name}")
         elif isinstance(shape, kinds.Dimension):
             missing.add("dimensions")
-        elif isinstance(shape, kinds.Area) and shape.fill.pattern:
+        elif isinstance(shape, (kinds.Area, *SOLIDS)) and shape.fill and shape.fill.pattern:
             missing.add(f"pattern {shape.fill.pattern}")
         elif isinstance(shape, curves.STROKES) and pen.name:
             missing.add(f"line style {pen.name}")
@@ -325,9 +324,9 @@ class _Lens:
                     for face, sides in zip(shape.faces, shape.sides(), strict=True)
                 ]
                 self.points += sum(map(len, shape.faces))
-                paint = self.colour(fill.colour, layer, found)
+                paint = self.colour(fill.colour, layer, found), fill.shine
                 return [Piece(points, sides, (paint, ink, weight)) for points, sides in lists if len(points) > 2]
-            look = self.colour(fill.colour, layer, found), ink, weight, fill.dots
+            look = (self.colour(fill.colour, layer, found), fill.shine), ink, weight, fill.dots
             return [Piece([put(p) for p in points], sides, look) for points, sides in lists]
         pieces = []
         for kind, lines, colour, width in self.shape(shape, found):
@@ -356,12 +355,9 @@ class _Lens:
             points = [(x * size, -y * size) for x, y, _ in piece.points]
             if paint and any(dots):
                 # A pattern is flat colours, which the light doesn't change.
-                paints.append(("dots", [points], paint, (dots[0], max(1, round(self.dot))), everywhere))
+                paints.append(("dots", [points], paint[0], (dots[0], max(1, round(self.dot))), everywhere))
             elif paint:
-                x, y, z = piece.normal if piece.normal[2] >= 0 else (-value for value in piece.normal)
-                light = 0.6 + 0.4 * max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2])
-                paint = tuple(round(level * light) for level in paint)
-                paints.append(("area", [points], paint, 1, everywhere))
+                paints.append(("area", [points], lit(*paint, piece.normal), 1, everywhere))
             if ink:
                 around = [*points, points[0]] if paint else points
                 lines = [[a, b] for a, b, side in zip(around, around[1:], piece.sides) if side]

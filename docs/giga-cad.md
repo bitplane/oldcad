@@ -4,9 +4,8 @@
 
 Giga-CAD is a German 3D modelling and rendering program for the Commodore 64 by **Stefan Vilsmeier and Stefan Lippstreu**. You build solids from flat polygons or bodies of revolution with a joystick, look at them as wire frame, with hidden lines removed or shaded, save pictures, compute 24-frame films and print at up to 1000 × 640 dots. It was published as type-in listings in the magazine 64'er, Sonderheft (special issue) 6/86. Its successor, GIGA-CAD Plus, is a different program with different files; this page is about version 1.0.
 
-The program's manual is the magazine article "Auf zu neuen Grafikdimensionen mit Giga-CAD" (64'er Sonderheft 6/86, online at <https://www.64er-magazin.de/SH8606/gigacad.html>).
-
 There's a [film of drawing a rain-gauge funnel](https://youtu.be/glrmtEqBr3U) in it.
+The magazine article "Auf zu neuen Grafikdimensionen mit Giga-CAD" in 64'er explains the program in German: https://www.64er-magazin.de/SH8606/gigacad.html
 
 ## What you need and how to start it
 
@@ -90,7 +89,7 @@ Turns, moves or stretches the **whole object**. The nine symbols appear over the
 | Key | Entry | Notes |
 |---|---|---|
 | A | Objekt laden (load object) | `Objekt - Name`: type the name **without** `ob.`. It **replaces** what is in memory without asking. |
-| B | Objekt speichern (save object) | Saves everything, macros included, as `ob.NAME`. No message on success. An existing name is not overwritten: `Diskettenfehler: 63 ,file exists`; press a key, then delete the old file (C) or use a new name. |
+| B | Objekt speichern (save object) | Saves everything, macros included, as `ob.NAME`. No message on success. An existing name is not overwritten: `Diskettenfehler : 63 ,file exists`; press a key, then delete the old file (C) or use a new name. |
 | C | Diskettenkommando senden (send a disk command) | A quotation mark is already typed at `Kommando`, so commas and colons are accepted. `S:OB.NAME` deletes a saved object. |
 | D | Directory anzeigen (show directory) | A key returns to the menu. |
 | E | Grafik laden (load picture) | `Grafik - Name`: without `pi.`. Opens the picture viewer. |
@@ -177,7 +176,7 @@ Press a letter to switch an entry between `aus` (off) and `an` (on). `←` leave
 
 A, B and C show `an` or `aus`; press the letter again to cancel. Several can be combined. A full film is **24 frames**; a turn goes once round (15 degrees per frame).
 
-To compute, press `H`, `J`, and at `File - Name` **you may first put in a film disk**, then type the name and `RETURN`. The disk must have **192 free blocks** (384 for the two-screen modes) plus a few for working data, and must stay in the drive. The files are `fi.NAME 1` … `fi.NAME 24`, 8 blocks each, and `cad.main.datas`. A bar at the right edge shows progress. A wire-frame film is quick; with hidden lines or shading every frame takes as long as a picture, so expect hours. For these, the renderer is loaded from the program disk before the name is asked, so swap disks only at the name prompt. **Put the program disk back afterwards**, or the next part fails with `Diskettenfehler: 62 ,file not found`.
+To compute, press `H`, `J`, and at `File - Name` **you may first put in a film disk**, then type the name and `RETURN`. The disk must have **192 free blocks** (384 for the two-screen modes) plus a few for working data, and must stay in the drive. The files are `fi.NAME 1` … `fi.NAME 24`, 8 blocks each, and `cad.main.datas`. A bar at the right edge shows progress. A wire-frame film is quick; with hidden lines or shading every frame takes as long as a picture, so expect hours. For these, the renderer is loaded from the program disk before the name is asked, so swap disks only at the name prompt. **Put the program disk back afterwards**, or the next part fails with `Diskettenfehler : 62 ,file not found`.
 
 **Film ergaenzen** computes one frame from the object as it is now, ignoring the film settings. Type the name **with the frame number after a space**, for instance `dreh 7`. Use it to repair a lost frame or to string your own movements together.
 
@@ -194,7 +193,9 @@ The top bar has **Fläche, Rotation, Form, Makro, Zeichnen, Löschen, Exit**. Th
 
 A **double frame round the symbols means the editor is ready for keys**. It disappears while the program calculates or redraws; keys pressed then are of no use and may be taken as the next command.
 
-**Coordinates.** One unit is one dot of the drawing screen (320 × 200); the grid dots are 10 units apart; the cross in the middle is the origin. About −160 to +160 is visible. Coordinates may run from −3276.8 to 3276.7 and parts outside the screen are kept, but wildly large values can crash the program. Capacity is **421 surfaces and 1322 points**; anything beyond is silently ignored.
+**Coordinates.** One unit is one dot of the drawing screen (320 × 200); the grid dots are 10 units apart; the cross in the middle is the origin. About −160 to +160 is visible. Coordinates may run from −3276.8 to 3276.7 and parts outside the screen are kept, but wildly large values can crash the program. Moving a square right by 3300 ended the program with `?illegal quantity error in 8621`: the screen still shows the editor, nothing works, and the object is lost. A move by 3000 was fine. Capacity is **421 surfaces and 1322 points**; anything beyond is silently ignored. A body of revolution that would not fit is refused: after its prompts the program asks `Anzahl der Facetten ?` again (tried with 384 surfaces; 288 surfaces with 1152 points worked).
+
+Stored coordinates are **cut down to tenths**, not rounded: moving -30 by 12.36 gives -17.7.
 
 ### Fläche (surface)
 
@@ -259,7 +260,7 @@ The same nine symbols and `0`, applied to **everything** in memory.
 
 ### Verbindungsvorschrift (connection rule, for shading)
 
-Every surface carries a rule 0, 1 or 2 which controls how the shading runs across neighbouring faces: **0** keeps every face flat (buildings, boxes); **1** often suits bodies of revolution; **2** is meant for spheres. It is set in the Rotation prompts, for new single surfaces in Löschen `E`, and for existing ones with `V` while leafing through them.
+Every surface carries a rule 0, 1 or 2 which controls how the shading runs across neighbouring faces: **0** keeps every face flat (buildings, boxes); **1** often suits bodies of revolution; **2** is meant for spheres. It is set in the Rotation prompts and, for existing surfaces, with `V` while leafing through them (Löschen `A`). The menu entry Löschen `E` is meant for new single surfaces but had no effect when tried. The Rotation prompt also takes `3`; what 3 does to shading is not known.
 
 ### Zeichnen (draw directly in 3D)
 
@@ -271,7 +272,7 @@ A cross cursor blinks in all three views over dot grids:
 - `+` finishes this surface and starts the next.
 - `C` draws a help circle.
 - `F` switches to Fläche mode: the surface is taken out of its place, blinks, and can be positioned with the symbols.
-- `←` keeps the surface (at least three corners) and leaves.
+- `←` keeps the surface (64'er: at least three corners) and leaves. With only two corners it is kept too and saved as a single line (tried twice).
 
 The surface is already in its place; nothing has to be moved afterwards. The dot grid of the top view is also a handy ruler for choosing a cut-plane depth: count dots from the cross, 10 units each.
 
@@ -300,9 +301,9 @@ A macro is a group of surfaces with a name, which can be placed again and again 
 | B | Makros durchblaettern | the same, macro by macro |
 | C | Bekanntes Makro loeschen | give the name; the macro blinks; `L` deletes it |
 | D | Alles loeschen | `Sind Sie sicher ?` – `J` erases the whole object, without undo |
-| E | Verbindungsvorschrift | set the rule, 0–2, for surfaces drawn from now on (not rotation bodies) |
+| E | Verbindungsvorschrift | set the rule, 0–2, for surfaces drawn from now on (not rotation bodies) (listing, menu text). **It had no effect when tried:** surfaces drawn afterwards with Fläche or Zeichnen were saved with rule 0. Use `V` while leafing (`A`) instead; that works. |
 
-While leafing: `+` next surface and `-` previous, in the order of construction, round and round; `L` delete the blinking one; `V` change its rule (type 0, 1 or 2 at `Verbindungsvorschrift ?` and `RETURN`; no other key works until you do). `↑`: take the surface back into Fläche mode to move it; `F1` delete several and redraw once; `←` leave.
+While leafing: `+` next surface and `-` previous, in the order of construction, round and round; `L` delete the blinking one; `V` change its rule (type 0, 1 or 2 at `Verbindungsvorschrift ?` and `RETURN`; no other key works until you do). From the article: `↑` take the surface back into Fläche mode to move it; `F1` delete several and redraw once; `←` leave.
 
 ### Exit
 
@@ -323,11 +324,11 @@ The player is a separate program. **Reset or switch off the computer first**, th
 | G | Farben aendern (change colours); for multicolour films `6,14,0,15,15` is advised |
 | H | Film ansehen (play). Joystick left = slower, right = faster, up to 24 frames a second |
 
-The menu starts with `Ablauf: zyklisch` and `Modus: Hires`. Frames are a quarter of the screen's area (160 × 96 dots), shown in the middle.
+The menu starts with `Ablauf : zyklisch` and `Modus : Hires`. Frames are a quarter of the screen's area (160 × 96 dots), shown in the middle.
 
 ## Printing: CAD.HARDCOPY
 
-A second separate program: `LOAD"CAD.HARDCOPY",8`, `RUN` (reset first). Its menu shows the printer it is set up for (`Druckertyp: Epson fX 80`). To print a picture: `A`, type the name, `RETURN`, then `B`; printing starts at once. **Names longer than 10 characters are not accepted**: the `Name ?` prompt just comes back. With the Epson set-up the printer gets `ESC A 8` and then, row by row, 320 bytes of single-density graphics (`ESC K`). In VICE, enable printer device 4 with the `raw` driver and text output to catch this in a file. It drives printers with 8-pin bit-image graphics, set up for Epson and compatibles. For Commodore MPS 801 and MPS 802 the disk has the drivers `cad.hard.mps801` and `cad.hard.mps802`. "Hardcopy - Hauptmenue":
+A second separate program: `LOAD"CAD.HARDCOPY",8`, `RUN` (reset first). Its menu shows the printer it is set up for (`Druckertyp : Epson fX 80`). To print a picture: `A`, type the name, `RETURN`, then `B`; printing starts at once. **Names longer than 10 characters are not accepted**: the `Name ?` prompt just comes back. With the Epson set-up the printer gets `ESC A 8` and then, row by row, 320 bytes of single-density graphics (`ESC K`). In VICE, enable printer device 4 with the `raw` driver and text output to catch this in a file. It drives printers with 8-pin bit-image graphics, set up for Epson and compatibles. For Commodore MPS 801 and MPS 802 the disk has the drivers `cad.hard.mps801` and `cad.hard.mps802`. "Hardcopy - Hauptmenue":
 
 | Key | Entry |
 |---|---|
@@ -358,7 +359,7 @@ Interface notes: Data Becker and Wiesemann interfaces need secondary address 1, 
 
 The program disk comes with sample files: an oil drilling rig (`ob.bohrinsel`, `pi.bohrinsel`) and possibly a wing (`ob.fluegel`).
 
-**Object format**, for anyone converting old files: three decimal numbers as text, each ending in a carriage return (surface entries + 1, points, macro names); then 3 bytes per surface entry (first point as 16-bit little-endian, then a byte with the connection rule in bits 6–7 and the macro number in bits 0–5); then 6 bytes per point, three 16-bit little-endian values in the order depth, right, down, each `value = (number − 32768) / 10`; point 0 and surface entry 0 are dummies; then the macro names, each ending in a carriage return (a file without macros may carry some filler bytes here). GIGA-CAD Plus uses another number format; its `giga.converter` reads these files.
+**Object format**, for anyone converting old files: three decimal numbers as text, each ending in a carriage return (surface entries + 1, points, macro names); then 3 bytes per surface entry (first point as 16-bit little-endian, then a byte with the connection rule in bits 6–7 and the macro number in bits 0–5); then 6 bytes per point, three 16-bit little-endian values in the order depth, right, down, each `value = (number − 32768) / 10`; point 0 and surface entry 0 are dummies; then the macro names, each ending in a carriage return (a file without macros carries one unused name here, filler bytes and a carriage return). A macro file `ma.NAME` is: a number and CR, the name and CR, then for each surface one byte with the rule, one byte with the number of points and the points (6 bytes each, as above), and a final byte 255. GIGA-CAD Plus uses another number format; its `giga.converter` reads these files.
 
 ## Traps
 

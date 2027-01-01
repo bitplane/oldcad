@@ -271,11 +271,11 @@ def _inside(a, b, edges):
     return [
         [start, end]
         for start, end in itertools.pairwise(places)
-        if start != end and _within(((start[0] + end[0]) / 2, (start[1] + end[1]) / 2), edges)
+        if start != end and within(((start[0] + end[0]) / 2, (start[1] + end[1]) / 2), edges)
     ]
 
 
-def _within(point, edges):
+def within(point, edges):
     """Whether a point is in an area, by the edges to the right of it."""
     x, y = point
     inside = False

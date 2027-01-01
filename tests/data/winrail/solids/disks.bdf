@@ -1,0 +1,25 @@
+Header
+  Name=Lib1
+  Currency=$
+  Version=1
+EndHeader
+
+Haus "ROUND01" "Round solids"
+  Rechteck 0 0 400 400
+  3DDisk 60 20 16 2 1
+    Center 101 102 3 RGB 1 2 3
+    Rotation 10 20 30
+  End3D
+  3DEllipse 71 41 21 17 1 2
+    Center 301 102 4 RGB 4 5 6
+    Rotation 11 21 31
+  End3D
+  3DPartialDisk 61 22 12 15 95 1 1
+    Center 101 302 5 RGB 7 8 9
+    Rotation 12 22 32
+  End3D
+  3DPartialEllipse 72 42 23 13 16 96 1
+    Center 301 302 6 RGB 10 11 12
+    Rotation 13 23 33
+  End3D
+EndHaus

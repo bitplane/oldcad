@@ -414,6 +414,9 @@ class _Simplifier:
 
     def best(self, item):
         """What an object is if the format has that, or what the program drew for it."""
+        if item.drawn is not None and not self.depth and any(isinstance(shape, SOLIDS) for shape in item.shapes):
+            # It's on a plan, and how it looks from the side isn't.
+            return item.drawn
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
         for shape in item.shapes:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known and not self.built_in(shape)
@@ -1049,8 +1052,8 @@ def nearest_style(dashes, styles, sized=False):
 
 
 def _plain_fill(fill):
-    """A fill without its own colours."""
-    return replace(fill, colour=kinds.BY_LAYER, back=kinds.BY_LAYER if fill.back else None)
+    """A fill without its own colours, or how it takes the light."""
+    return replace(fill, shine=None, colour=kinds.BY_LAYER, back=kinds.BY_LAYER if fill.back else None)
 
 
 def _fill_apart(one, other):

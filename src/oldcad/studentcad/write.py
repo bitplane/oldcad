@@ -5,13 +5,13 @@ import math
 from dataclasses import replace
 
 from oldcad import curves, drawing, geometry, parts
-from oldcad.drawing import DEEPEST, Object
+from oldcad.copies import copies_as_groups
 from oldcad.extent import around
 from oldcad.gem.ends import ARROW, FLAT, arrow_size
 from oldcad.gem.ink import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.gem.tables import BOLD, DOTS, ITALIC, UNDERLINED, encode
 from oldcad.multicad import tables
-from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Reference, Text
+from oldcad.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
 from oldcad.simplify import Limits, at_real_size, simplify
 from oldcad.studentcad import document as raw
 from oldcad.studentcad import letters
@@ -22,7 +22,6 @@ ROOM = 24000, 12400  # units that can all be seen at once
 MARGIN = 300  # units from the corner of the sheet to a new drawing
 LEAST = 1000  # units that a new drawing has across or up, if it isn't tiny on purpose
 FURTHEST = 32767
-MOST_COPIES = 20000  # objects that the copies of symbols can become before they're left to come apart
 MOST_STRIPS = 400  # that one area is cut into, from top to bottom
 FIRST, STEP = 0x40000, 0x80  # the numbers of new objects, which look like places in the program's memory
 BLACK = 8  # the pattern that's all dots
@@ -87,7 +86,7 @@ def write(original):
         before = None
     were = {item.id: item for item in before.everything()} if before else {}
     same = {item.id for item in original.everything() if item.id in were and were[item.id] == item}
-    plain, coloured = in_black_and_white(_with_copies(at_real_size(original)), same)
+    plain, coloured = in_black_and_white(copies_as_groups(at_real_size(original)), same)
     limits = replace(LIMITS, unit="" if original.unit not in drawing.UNITS else "mm")
     new = simplify(plain, limits, same=same)
     if coloured:
@@ -95,43 +94,6 @@ def write(original):
     sheet = _Sheet(new, usual_factor(source) if before else None)
     records = _Records(new, sheet, {number: item.source for number, item in were.items()}, same).run()
     return Document(records).to_bytes(), new.notes
-
-
-def _with_copies(original):
-    """The drawing with groups in the place of copies of symbols, as the program has nothing else."""
-    symbols = {item.id: item for item in original.everything()}
-    numbers = itertools.count(max(symbols, default=0) + 1)
-    room = MOST_COPIES
-
-    def copied(item, deep):
-        nonlocal room
-        room -= 1
-        return inside(replace(item, id=next(numbers), visible=True, view=None, place=None), deep + 1)
-
-    def inside(item, deep=0):
-        children = [copied(child, deep) if deep else inside(child) for child in item.children]
-        loose, copies = [], []
-        for shape in item.picture:
-            target = symbols.get(shape.target) if isinstance(shape, Reference) else None
-            if target is None or room <= 0 or deep > DEEPEST:
-                loose.append(shape)
-                continue
-            inner = copied(target, deep)
-            inner = inner.children if inner.children and not inner.shapes else [inner]
-            layer = item.layer if shape.layer is None else shape.layer
-            copies.append(Object(next(numbers), "symbol", layer, name=shape.name, children=inner, place=shape.place))
-        if not copies:
-            same = all(new is old for new, old in zip(children, item.children, strict=True))
-            return item if same else replace(item, children=children)
-        if len(copies) == 1 and not loose and not children:
-            (copy,) = copies
-            place = copy.place.inside(item.place) if item.place else copy.place
-            return replace(
-                item, name=copy.name, layer=copy.layer, shapes=[], drawn=None, children=copy.children, place=place
-            )
-        return replace(item, shapes=loose, drawn=None, children=[*children, *copies])
-
-    return replace(original, objects=[inside(item) for item in original.objects])
 
 
 class _Sheet:
