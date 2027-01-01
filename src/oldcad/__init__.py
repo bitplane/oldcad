@@ -5,6 +5,7 @@ from pathlib import Path
 from oldcad import (
     allycad,
     arcon,
+    arcade,
     autosketch,
     autosketch2,
     caddraw,
@@ -115,6 +116,7 @@ FORMATS = (
     floorplanplus,
     cadvantage,
     pcdraftcad,
+    arcade,
     supercad,
     mastercad,
     sunsetcad,
