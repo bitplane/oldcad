@@ -2,6 +2,8 @@
 
 We drew all of these for this purpose, in MegaCAD Lt 1.5 PL for Windows 95, from 1997. There are no names in them. The letters in them are text, and not strokes, except in the `.PLT`.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 - `.PRT` is the drawing, all of the kind `MegaCad11`.
 - `.MAC` is a symbol.
 - `.DXF` was made from the same drawing by the converter that comes with the program. Dimensions are loose lines and a text there.

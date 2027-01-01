@@ -1,0 +1,10 @@
+1/1/2027,     7:21:58 PM
+
+Vibration Results: ,,Dynamic with node numbers that differ from their places
+
+
+Frequencies(cps),,           6.752,
+
+Mass Node,    Degree
+
+ 100          ,Y   ,         1.0000,

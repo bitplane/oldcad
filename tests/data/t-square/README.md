@@ -2,6 +2,8 @@
 
 We drew all of these for this purpose, in the shareware version of T-Square, 2.3 SS from December 1990. There are no names in them. Nearly all positions were typed, so the numbers here are exact.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 `.drw` is T-Square's own drawing and `.seg` its symbol file, version 2.3 SS. `.dxf` and `.plt` (HPGL) were exported by the program from the same drawing. In those, symbols, hatches, arrows and dimensions are broken into lines, and sizes are mm on the paper even at 1:50. The `.plt` files draw all lettering as strokes. `direct.dat` is the program's index of the folder.
 
 T-Square gives drawings numbers, so to open one again it must be called `2.DRW` and so on, and have its line in `DIRECT.DAT`. Here they have the names from that index. Record n of `direct.dat` belongs to `n.DRW`: 2 empty, 3 lines, 4 pens, 5 circles, 6 text, 7 dims, 8 hatch, 9 labels, 10 curves, 11 symbols, 12 nested, 13 exploded, 14 copies, 15 scale50, 16 fillets, 17 tangents, 18 sheeta1, 19 origin, 20 settings, 21 nodes, 22 levels, 23 edited, 24 moredims, 25 fromdxf (called SPARE there), 27 belt. Number 26 was a second copy of 25 and is left out. The drawings with symbols need `gate.seg` and `pair.seg`, since a drawing holds only the name, place and box of a symbol.

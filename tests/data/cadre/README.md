@@ -2,6 +2,8 @@
 
 All made for these tests, by typing the numbers into the program. They are made up to show what the program does. None of them is a design, so don't build anything from them.
 
+`fine/` has a second set with smaller drawings, many of them in pairs that differ in one thing; see its README.
+
 - `*.FEM`: the models, as the program saved them. All of them were opened in it again.
 - `*.DTA`: what the program calculated for each: how far the joints move, or how the frame vibrates.
 - `*.SIC`: a file that the program makes for itself before it works out a vibration.

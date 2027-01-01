@@ -1,0 +1,27 @@
+1/1/2027,     7:10:05 PM
+
+Results: ,Base with a support that is moved
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+002.000,       2.500E+00,    -3.750E+00,     0.000E+00,     0.000E+00,     0.000E+00,     1.000E-02,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, -2.500E+05,   3.150E+03,    0.000E+00,    0.000E+00,    0.000E+00,    1.275E+06, 
+            ,Global Axis,  2.500E+05,    -3.150E+03,   0.000E+00,    0.000E+00,    0.000E+00,    1.875E+06, 
+            ,Local  Origin,-2.500E+05,   3.150E+03,    0.000E+00,    0.000E+00,    0.000E+00,    1.275E+06, 
+            ,Local  Axis,  2.500E+05,    -3.150E+03,   0.000E+00,    0.000E+00,    0.000E+00,    1.875E+06,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          -2.500E+05,    3.150E+03,     0.000E+00,     0.000E+00,     0.000E+00,     1.275E+06,
+ 2 ,          2.500E+05,     -3.150E+03,    0.000E+00,     0.000E+00,     0.000E+00,     1.875E+06,

@@ -1,0 +1,26 @@
+1/1/2027,     7:12:19 PM
+
+Results: ,Base with loads on two nodes
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+002.000,       0.000E+00,    -1.111E+00,     0.000E+00,     0.000E+00,     0.000E+00,    -1.667E-03,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, 0.000E+00,    1.000E+02,    0.000E+00,    0.000E+00,    0.000E+00,    1.000E+05, 
+            ,Global Axis,  0.000E+00,    -1.000E+02,   0.000E+00,    0.000E+00,    0.000E+00,    1.322E-11, 
+            ,Local  Origin,0.000E+00,    1.000E+02,    0.000E+00,    0.000E+00,    0.000E+00,    1.000E+05, 
+            ,Local  Axis,  0.000E+00,    -1.000E+02,   0.000E+00,    0.000E+00,    0.000E+00,    1.322E-11,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          -5.000E+00,    1.000E+02,     0.000E+00,     0.000E+00,     0.000E+00,     1.000E+05,

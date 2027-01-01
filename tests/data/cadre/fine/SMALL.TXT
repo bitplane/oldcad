@@ -1,0 +1,47 @@
+1/1/2027      7:01:45 PM
+
+Very small numbers
+
+Basic Data:
+
+Structrual Nodes,,            2 
+Reference Nodes,,             1 
+Number of elements,,          1 
+Properties per Element,,      4 
+Number of bounds,,            1 
+Number of Loaded Nodes,,      1 
+
+Nodal Coordinates:
+
+Ident,        X,             Y,             Z
+
+ 1 ,          0000.0000,     0000.0000,     0000.0000,
+ 2 ,          0000.0012,     0000.0000,     0000.0000,
+
+ 99 ,         0000.0000,     0000.0010,     0000.0000,
+
+Element Definition Data: (Connections)
+
+Ident,        Type,          Origin,        Axis,          Ref. Node,     Library
+
+0001.0002,    S,              1 ,            2 ,            99 ,          Bar A,
+
+Element Definition Data: (Properties)
+
+Ident, Type,  AE,            EIy,           EIz,           JG
+
+
+0001.0002,  S, 7.500E-04,     2.500E-07,     3.500E-07,     4.500E-08,
+
+Boundary Conditions:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz
+
+ 1 ,          Fixed,         Fixed,         Fixed,         Fixed,         Fixed,         Fixed,
+
+External Nodal Loads:
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+ 2 ,          0.000E+00,     -1.500E-05,    0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+

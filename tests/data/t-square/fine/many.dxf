@@ -1,0 +1,3891 @@
+0
+SECTION
+2
+HEADER
+9
+$ACADVER
+1
+AC1002
+9
+$INSBASE
+10
+0
+20
+0
+9
+$EXTMIN
+10
+0
+20
+0
+9
+$EXTMAX
+10
+450.0000
+20
+300.0000
+9
+$LIMMIN
+10
+0
+20
+0
+9
+$LIMMAX
+10
+450.0000
+20
+300.0000
+9
+$SNAPUNIT
+10
+5.0000
+20
+5.0000
+9
+$SNAPBASE
+10
+0
+20
+0
+9
+$GRIDUNIT
+10
+5.0000
+20
+5.0000
+9
+$LTSCALE
+40
+5
+9
+$TEXTSIZE
+40
+5.0000
+9
+$DIMTXT
+40
+5.0000
+9
+$DIMTAD
+70
+1
+0
+ENDSEC
+0
+SECTION
+2
+TABLES
+0
+TABLE
+2
+LTYPE
+70
+9
+0
+LTYPE
+2
+CONTINUOUS
+70
+64
+3
+Solid line
+72
+65
+73
+0
+40
+0
+0
+LTYPE
+2
+DASHED
+70
+64
+3
+-- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+72
+65
+73
+2
+40
+0.7500
+49
+0.5000
+49
+-0.2500
+0
+LTYPE
+2
+HIDDEN
+70
+64
+3
+- - - - - - - - - - - - - - - - - - - - - - -
+72
+65
+73
+2
+40
+0.3750
+49
+0.2500
+49
+-0.1250
+0
+LTYPE
+2
+CENTER
+70
+64
+3
+---- - ---- - ---- - ---- - ---- - ---- - ----
+72
+65
+73
+4
+40
+21
+49
+1.2500
+49
+-0.2500
+49
+0.2500
+49
+-0.2500
+0
+LTYPE
+2
+PHANTOM
+70
+64
+3
+----- - - ----- - - ----- - - ----- - - -----
+72
+65
+73
+6
+40
+2.5000
+49
+1.2500
+49
+-0.2500
+49
+0.2500
+49
+-0.2500
+49
+0.2500
+49
+-0.2500
+0
+LTYPE
+2
+DOT
+70
+64
+3
+...............................................
+72
+65
+73
+2
+40
+0.2500
+49
+0
+49
+-0.2500
+0
+LTYPE
+2
+DASHDOT
+70
+64
+3
+-- . -- . -- . -- . -- . -- . -- . -- . -- . --
+72
+65
+73
+4
+40
+1
+49
+0.5000
+49
+-0.2500
+49
+0
+49
+-0.2500
+0
+LTYPE
+2
+BORDER
+70
+64
+3
+-- -- . -- -- . -- -- . -- -- . -- -- . -- -- .
+72
+65
+73
+6
+40
+1.7500
+49
+0.5000
+49
+-0.2500
+49
+0.5000
+49
+-0.2500
+49
+0
+49
+-0.2500
+0
+LTYPE
+2
+DIVIDE
+70
+64
+3
+-- . . -- . . -- . . -- . . -- . . -- . . -- . .
+72
+65
+73
+6
+40
+1.2500
+49
+0.5000
+49
+-0.2500
+49
+0
+49
+-0.2500
+49
+0
+49
+-0.2500
+0
+ENDTAB
+0
+TABLE
+2
+LAYER
+70
+8
+0
+LAYER
+2
+CONTINUOUS
+70
+0
+62
+1
+6
+CONTINUOUS
+0
+LAYER
+2
+DOT
+70
+0
+62
+2
+6
+DOT
+0
+LAYER
+2
+DASHED
+70
+0
+62
+3
+6
+DASHED
+0
+LAYER
+2
+HIDDEN
+70
+0
+62
+4
+6
+HIDDEN
+0
+LAYER
+2
+CENTER
+70
+0
+62
+5
+6
+CENTER
+0
+LAYER
+2
+PHANTOM
+70
+0
+62
+6
+6
+PHANTOM
+0
+LAYER
+2
+DASHDOT
+70
+0
+62
+7
+6
+DASHDOT
+0
+ENDTAB
+0
+ENDSEC
+0
+SECTION
+2
+BLOCKS
+0
+ENDSEC
+0
+SECTION
+2
+ENTITIES
+0
+LINE
+  8
+CONTINUOUS
+ 10
+ 15 
+ 20
+ 32 
+ 11
+ 25 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 35 
+ 20
+ 32 
+ 11
+ 45 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 55 
+ 20
+ 32 
+ 11
+ 65 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 75 
+ 20
+ 32 
+ 11
+ 85 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 95 
+ 20
+ 32 
+ 11
+ 105 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 32 
+ 11
+ 125 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 32 
+ 11
+ 145 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 32 
+ 11
+ 165 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 32 
+ 11
+ 185 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 32 
+ 11
+ 205 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 32 
+ 11
+ 225 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 32 
+ 11
+ 245 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 32 
+ 11
+ 265 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 32 
+ 11
+ 285 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 32 
+ 11
+ 305 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 32 
+ 11
+ 325 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 32 
+ 11
+ 345 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 32 
+ 11
+ 365 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 32 
+ 11
+ 385 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 32 
+ 11
+ 405 
+ 21
+ 32 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99999 
+ 20
+ 64 
+ 11
+ 24.99999 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99999 
+ 20
+ 96 
+ 11
+ 24.99999 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99998 
+ 20
+ 128 
+ 11
+ 24.99998 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99998 
+ 20
+ 160 
+ 11
+ 24.99998 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99997 
+ 20
+ 192 
+ 11
+ 24.99997 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99996 
+ 20
+ 224 
+ 11
+ 24.99996 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 14.99996 
+ 20
+ 256 
+ 11
+ 24.99996 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99999 
+ 20
+ 64 
+ 11
+ 44.99999 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99999 
+ 20
+ 96 
+ 11
+ 44.99999 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99999 
+ 20
+ 128 
+ 11
+ 44.99999 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99998 
+ 20
+ 160 
+ 11
+ 44.99998 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99997 
+ 20
+ 192 
+ 11
+ 44.99997 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99996 
+ 20
+ 224 
+ 11
+ 44.99996 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 34.99996 
+ 20
+ 256 
+ 11
+ 44.99996 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99999 
+ 20
+ 64 
+ 11
+ 64.99999 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99999 
+ 20
+ 96 
+ 11
+ 64.99999 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99999 
+ 20
+ 128 
+ 11
+ 64.99999 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99998 
+ 20
+ 160 
+ 11
+ 64.99998 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99997 
+ 20
+ 192 
+ 11
+ 64.99997 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99996 
+ 20
+ 224 
+ 11
+ 64.99996 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 54.99996 
+ 20
+ 256 
+ 11
+ 64.99995 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99999 
+ 20
+ 64 
+ 11
+ 84.99999 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99999 
+ 20
+ 96 
+ 11
+ 84.99999 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99999 
+ 20
+ 128 
+ 11
+ 84.99999 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99998 
+ 20
+ 160 
+ 11
+ 84.99998 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99997 
+ 20
+ 192 
+ 11
+ 84.99997 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99996 
+ 20
+ 224 
+ 11
+ 84.99996 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 74.99995 
+ 20
+ 256 
+ 11
+ 84.99995 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99999 
+ 20
+ 64 
+ 11
+ 105 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99999 
+ 20
+ 96 
+ 11
+ 105 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99999 
+ 20
+ 128 
+ 11
+ 105 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99998 
+ 20
+ 160 
+ 11
+ 105 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99997 
+ 20
+ 192 
+ 11
+ 105 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99996 
+ 20
+ 224 
+ 11
+ 105 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 94.99995 
+ 20
+ 256 
+ 11
+ 105 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 64 
+ 11
+ 125 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 96 
+ 11
+ 125 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 128 
+ 11
+ 125 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 160 
+ 11
+ 125 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 192 
+ 11
+ 125 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 224 
+ 11
+ 125 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 115 
+ 20
+ 256 
+ 11
+ 125 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 64 
+ 11
+ 145 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 96 
+ 11
+ 145 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 128 
+ 11
+ 145 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 160 
+ 11
+ 145 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 192 
+ 11
+ 145 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 224 
+ 11
+ 145 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 135 
+ 20
+ 256 
+ 11
+ 145 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 64 
+ 11
+ 165 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 96 
+ 11
+ 165 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 128 
+ 11
+ 165 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 160 
+ 11
+ 165 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 192 
+ 11
+ 165 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 224 
+ 11
+ 165 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 155 
+ 20
+ 256 
+ 11
+ 165 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 64 
+ 11
+ 185 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 96 
+ 11
+ 185 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 128 
+ 11
+ 185 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 160 
+ 11
+ 185 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 192 
+ 11
+ 185 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 224 
+ 11
+ 185 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 175 
+ 20
+ 256 
+ 11
+ 185 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 64 
+ 11
+ 205 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 96 
+ 11
+ 205 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 128 
+ 11
+ 205 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 160 
+ 11
+ 205 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 192 
+ 11
+ 205 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 224 
+ 11
+ 205 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 195 
+ 20
+ 256 
+ 11
+ 205 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 64 
+ 11
+ 225 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 96 
+ 11
+ 225 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 128 
+ 11
+ 225 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 160 
+ 11
+ 225 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 192 
+ 11
+ 225 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 224 
+ 11
+ 225 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 215 
+ 20
+ 256 
+ 11
+ 225 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 64 
+ 11
+ 245 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 96 
+ 11
+ 245 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 128 
+ 11
+ 245 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 160 
+ 11
+ 245 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 192 
+ 11
+ 245 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 224 
+ 11
+ 245 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 235 
+ 20
+ 256 
+ 11
+ 245 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 64 
+ 11
+ 265 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 96 
+ 11
+ 265 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 128 
+ 11
+ 265 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 160 
+ 11
+ 265 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 192 
+ 11
+ 265 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 224 
+ 11
+ 265 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 255 
+ 20
+ 256 
+ 11
+ 265 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 64 
+ 11
+ 285 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 96 
+ 11
+ 285 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 128 
+ 11
+ 285 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 160 
+ 11
+ 285 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 192 
+ 11
+ 285 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 224 
+ 11
+ 285 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 275 
+ 20
+ 256 
+ 11
+ 285 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 64 
+ 11
+ 305 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 96 
+ 11
+ 305 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 128 
+ 11
+ 305 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 160 
+ 11
+ 305 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 192 
+ 11
+ 305 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 224 
+ 11
+ 305 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 295 
+ 20
+ 256 
+ 11
+ 305 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 64 
+ 11
+ 325 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 96 
+ 11
+ 325 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 128 
+ 11
+ 325 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 160 
+ 11
+ 325 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 192 
+ 11
+ 325 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 224 
+ 11
+ 325 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 315 
+ 20
+ 256 
+ 11
+ 325 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 64 
+ 11
+ 345 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 96 
+ 11
+ 345 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 128 
+ 11
+ 345 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 160 
+ 11
+ 345 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 192 
+ 11
+ 345 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 224 
+ 11
+ 345 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 335 
+ 20
+ 256 
+ 11
+ 345 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 64 
+ 11
+ 365 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 96 
+ 11
+ 365 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 128 
+ 11
+ 365 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 160 
+ 11
+ 365 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 192 
+ 11
+ 365 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 224 
+ 11
+ 365 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 355 
+ 20
+ 256 
+ 11
+ 365 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 64 
+ 11
+ 385 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 96 
+ 11
+ 385 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 128 
+ 11
+ 385 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 160 
+ 11
+ 385 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 192 
+ 11
+ 385 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 224 
+ 11
+ 385 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 375 
+ 20
+ 256 
+ 11
+ 385 
+ 21
+ 256 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 64 
+ 11
+ 405 
+ 21
+ 64 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 96 
+ 11
+ 405 
+ 21
+ 96 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 128 
+ 11
+ 405 
+ 21
+ 128 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 160 
+ 11
+ 405 
+ 21
+ 160 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 192 
+ 11
+ 405 
+ 21
+ 192 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 224 
+ 11
+ 405 
+ 21
+ 224 
+  0
+LINE
+  8
+CONTINUOUS
+ 10
+ 395 
+ 20
+ 256 
+ 11
+ 405 
+ 21
+ 256 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 20 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 40 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 60 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 80 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 100 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 20 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99999 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99999 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99998 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99998 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99997 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99996 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 19.99996 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99999 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99999 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99999 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99998 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99997 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99996 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 39.99996 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99999 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99999 
+ 20
+ 84 
+ 40
+ 4.999996 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99999 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99998 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99997 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99996 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 59.99996 
+ 20
+ 244 
+ 40
+ 4.999996 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99999 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99999 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99999 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99998 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99997 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99996 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 79.99995 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99999 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99999 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99999 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99998 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99997 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99996 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 99.99995 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 120 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 140 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 160 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 180 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 200 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 220 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 240 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 260 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 280 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 300 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 320 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 340 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 360 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 380 
+ 20
+ 244 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 52 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 84 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 116 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 148 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 180 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 212 
+ 40
+ 5 
+  0
+CIRCLE
+  8
+CONTINUOUS
+ 10
+ 400 
+ 20
+ 244 
+ 40
+ 5 
+  0
+ENDSEC
+  0
+EOF
+

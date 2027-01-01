@@ -1,0 +1,26 @@
+1/1/2027,     7:02:08 PM
+
+Results: ,Very small numbers
+
+Nodal Displacements:
+
+Node,         X,             Y,             Z,             Rx,            Ry,            Rz,
+
+001.000,       0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,     0.000E+00,
+002.000,       0.000E+00,    -2.790E-08,     0.000E+00,     0.000E+00,     0.000E+00,    -3.348E-05,
+
+Element Nodal Forces - Global/Local Coordinates:
+
+Element,,     X,             Y,             Z,             Mx,            My,            Mz
+
+0001.0002,  Global Origin, 0.000E+00,    1.500E-05,    0.000E+00,    0.000E+00,    0.000E+00,    1.875E-08, 
+            ,Global Axis,  0.000E+00,    -1.500E-05,   0.000E+00,    0.000E+00,    0.000E+00,    2.394E-24, 
+            ,Local  Origin,0.000E+00,    1.500E-05,    0.000E+00,    0.000E+00,    0.000E+00,    1.875E-08, 
+            ,Local  Axis,  0.000E+00,    -1.500E-05,   0.000E+00,    0.000E+00,    0.000E+00,    2.394E-24,
+
+Reaction Loads
+
+Node,         Fx,            Fy,            Fz,            Mx,            My,            Mz
+
+
+ 1 ,          0.000E+00,     1.500E-05,     0.000E+00,     0.000E+00,     0.000E+00,     1.875E-08,
