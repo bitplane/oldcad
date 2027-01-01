@@ -83,7 +83,10 @@ class _Converter:
                 self.new.note("A curve doesn't have three points")
         elif record.type == raw.SPLINE:
             points = turned_over(record.points)
-            if len(points) > 1:
+            if len(points) > 3 and points[0] == points[-1]:
+                # It has no corner where it closes, so it goes around evenly.
+                made.shapes = [BSpline([*points, points[1]], pen, 2)]
+            elif len(points) > 1:
                 made.shapes = [BSpline([points[0], *points, points[-1]], pen, 2)]
         elif record.type == raw.MESH:
             made.shapes = mesh(record.points, *record.grid, pen)
