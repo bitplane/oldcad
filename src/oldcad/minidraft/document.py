@@ -183,7 +183,7 @@ def _usual(record):
         angles = numbers[-2:] if record.kind in (ARC, ELLIPSE_ARC) else ()
         usual = 0 < width < 128 and colour < 2 and 0 < style < 8 and start < 3 and end < 3 and 0 < mode < 5
         usual = usual and all(0 <= angle <= 3600 for angle in angles)
-        return usual and (record.kind != POLYLINE or len(numbers) > 2)
+        return usual and (record.kind != POLYLINE or len(numbers) > 1)
     if record.kind in AREAS:
         interior, colour, style, edge, mode = look[:5]
         usual = interior < 4 and colour < 2 and style < 25 and edge < 2 and 0 < mode < 5

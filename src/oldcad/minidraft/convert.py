@@ -24,6 +24,7 @@ LEFTWARDS, OVER = 0x40, 0x80  # looks of those letters: right to left, and upsid
 FILLED = 1  # the font whose letters are areas
 FONTS = {13: system.TALL, 6: system.MIDDLE, 4: system.SMALL}  # the Atari's letters, by the height that each is made for
 BIGGEST = 2  # times that the Atari makes them bigger, at most
+WIDEST = 39  # dots, for the Atari's lines
 KINDS = {
     raw.LINE: "line",
     raw.CIRCLE: "circle",
@@ -159,13 +160,15 @@ class _Converter:
 
     def pen(self, width, colour, style, mode):
         """How a line looks, or None if there's nothing of it to see. Its weight is the width in units."""
-        weight = weight_of(width)
+        weight = weight_of(min(width, WIDEST))
         # Wide lines never have gaps.
         dashes = tables.dashes(style if weight == 1 else 1, self.mode(mode) == OPPOSITE)
         return None if dashes is None else Pen(weight, dashes=dashes, colour=self.colour(colour))
 
     def fill(self, interior, colour, style, mode):
         see_through = self.mode(mode) in (SEE_THROUGH, MIXED, OPPOSITE)
+        if not colour and not see_through:
+            interior = HOLLOW  # as its dots don't show
         style = style if interior == HOLLOW or (interior, style) in DOTS else 1
         return tables.fill(interior, style, min(colour, 1), not see_through, mode == OPPOSITE)
 
@@ -194,9 +197,10 @@ class _Converter:
             return place[0] + x * cos - y * sin, place[1] + x * sin + y * cos
 
         made.drawn, made.worked_out = [], True
-        covers = [(system.cell, tables.PAPER)] if self.mode(mode) == REPLACE else []
-        for dots, ink in (*covers, (system.dots, pen.colour)):
-            around = [[at(point) for point in edge] for edge in edges(dots(text, font, whole, style))]
+        cell, dots = (find(text, font, whole, style) for find in (system.cell, system.dots))
+        layers = [(cell, tables.PAPER)] if self.mode(mode) == REPLACE else []
+        for some, ink in (*layers, (cell - dots if mode == OPPOSITE else dots, pen.colour)):
+            around = [[at(point) for point in edge] for edge in edges(some)]
             made.drawn += [Area(around, Fill(ink))] if around else []
         return [shape]
 
