@@ -93,7 +93,10 @@ def write(original):
     left, bottom, right, top = around(new)
     framed = bool(new.objects) and new.objects[0].kind == FRAME
     scales = [layer.scale for layer in new.layers.values() if layer.scale]
-    paper, scale = _sheet(right, top, min(scales, default=None))
+    edge = right, top
+    if framed and new.objects[0].shapes:
+        edge = [max(way) for way in zip(*(point[:2] for point in new.objects[0].shapes[0].points), strict=True)]
+    paper, scale = _sheet(*edge, min(scales, default=None))
     if framed and same:
         paper, scale = None, scales[0] if scales else scale
     steps = {number: (layer.scale or scale) * STEP / 1000 for number, layer in new.layers.items()}

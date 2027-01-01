@@ -176,6 +176,7 @@ class Maker(DraftChoiceMaker):
             numbers = reals(6)
             numbers[3] = 1  # how much wider than high it is, which an angle can't be
             shape, (arc, *_) = super().label(record, look, pen, lambda count: numbers)
+            shape.roles = "corner", "end", "start"  # as it goes clockwise, and can go more than half way round
             return shape, labels.angle(arc, self.document.text_size, self.decimals, pen, left=-1e-9)
         elif record.kind == raw.COORDINATE:
             shape, (text,) = super().label(record, look, pen, reals)
