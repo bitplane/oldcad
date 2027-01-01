@@ -376,7 +376,9 @@ class _Simplifier:
                 self.note("Something hidden was left out")
                 continue
             for part in self.shape(shape, place, number, real, view, in_symbol):
-                on = None if number is None else self.layer_for(number, _colour_of(part))
+                # If only layers have colours, even something that isn't on any needs one.
+                bare = number is None and self.limits.own_colours
+                on = None if bare else self.layer_for(number, _colour_of(part))
                 if isinstance(shape, kinds.Reference) and not isinstance(part, kinds.Reference):
                     on = part.layer  # which has been worked out already
                 part = replace(part, layer=None)

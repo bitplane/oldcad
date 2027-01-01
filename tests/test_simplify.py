@@ -71,6 +71,14 @@ def test_colours_become_layers():
     assert len(notes) == 2
 
 
+def test_colours_of_things_without_a_layer_become_layers():
+    lines = [
+        Object(n, "line", shapes=[Line([(0, n), (9, n)], Pen(colour=Colour(rgb=c)))]) for n, c in ((1, RED), (2, BLUE))
+    ]
+    new = simplify(Drawing("Test", lines), FEW)
+    assert [new.layers[item.layer].colour.rgb for item in new.objects] == [RED, BLUE]
+
+
 def test_layers_that_are_too_many_or_too_long():
     layers = {n: Layer(n, Colour(rgb=RED), f"LAYER {n}") for n in range(1, 6)}
     items = [Object(n, "", n, shapes=[Line([(0, 0), (n, 0)], PEN)]) for n in layers]
