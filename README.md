@@ -35,6 +35,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
 | FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
+| MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
@@ -47,6 +48,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
+| Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
 
