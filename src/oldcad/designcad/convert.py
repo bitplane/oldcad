@@ -8,6 +8,7 @@ from oldcad import geometry
 from oldcad.designcad import dimensions, tables, walls
 from oldcad.designcad import document as raw
 from oldcad.drawing import Attribute, Drawing, Group, Layer, Object
+from oldcad.errors import FormatError
 from oldcad.parts import LETTER
 from oldcad.shapes import (
     Arc,
@@ -211,6 +212,8 @@ class _Maker:
 
     def circle(self, points, pen):
         """An arc, anticlockwise from one point to another. In the old files the rest is a box round it."""
+        if len(points) < (4 if len(points[0]) == 3 else 3):
+            raise FormatError("An arc has too few points")
         centre, start, end = points[:3]
         radius = math.dist(centre, start)
         if len(centre) == 3 and max(abs(p[2] - centre[2]) for p in points[:4]) > radius * FLATTEST + CLOSE:

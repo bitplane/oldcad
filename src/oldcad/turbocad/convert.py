@@ -42,8 +42,12 @@ MAIN = 1  # the view that everything is in, if there are any
 
 
 def convert(document, tolerant=False):
-    converter = _Converter(document, tolerant)
-    new = converter.drawing()
+    try:
+        converter = _Converter(document, tolerant)
+        new = converter.drawing()
+    except (AttributeError, IndexError, TypeError) as error:
+        # The file says what type each value is, and these only happen with a wrong one.
+        raise FormatError("A value is of the wrong type") from error
     new.problem = document.problem or converter.problem
     new.source = document
     return new

@@ -68,6 +68,8 @@ class Maker:
         if not rulers:
             raise FormatError("The drawing has no rulers, so nobody knows what its numbers are in")
         self.rulers = [None, *(self.ruler(row) for row in rulers)]
+        if len(self.colours) < 2:
+            raise FormatError("The drawing has too few colours")
         self.ruler_used = (number < len(self.rulers) and self.rulers[number]) or self.rulers[1]
         if self.ruler_used is None:
             raise FormatError("The ruler of the drawing can't be right")

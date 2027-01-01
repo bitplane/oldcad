@@ -250,6 +250,8 @@ class Maker:
             drawn = labels.radius(start, step, width, height, look, unit, pen)
         elif kind == raw.ANGLE:
             arc = self.arc((x, y, *rest), pen)
+            if not isinstance(arc, Arc):
+                raise FormatError("The arc of an angle isn't round")
             ends = [_on(arc, arc.start), _on(arc, arc.end)]
             shape = Dimension("angle", [start, *ends], arc.radius, pen=pen, style=style)
             drawn = labels.angle(arc, self.document.text_size, self.decimals, pen)

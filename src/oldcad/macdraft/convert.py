@@ -217,7 +217,7 @@ class Shapes:
         [stroke] = [shape for shape in shapes if getattr(shape, "pen", None)]
         lines = curves.strokes(stroke, FLATNESS * self.maker.point)
         for points in lines:
-            if points[0] == points[-1]:
+            if len(points) > 1 and points[0] == points[-1]:
                 # It starts halfway along a side, as the ends of a line don't make a corner.
                 half = tuple((a + b) / 2 for a, b in zip(*points[:2], strict=True))
                 points[:] = [half, *points[1:], half]
