@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 
 from oldcad import curves, drawing, geometry, parts
 from oldcad import shapes as kinds
-from oldcad.facing import has_depth, way_to_face
+from oldcad.facing import has_depth, is_deep, way_to_face
 from oldcad.solids import SOLIDS, Mesh, mesh
 
 DOT = 0.35  # millimetres on paper, for a line that's measured in dots
@@ -51,6 +51,7 @@ class Limits:
     slants: tuple | bool = (0,)  # that a text can have, or True if it can have any
     mirrored_text: bool = False  # it can be the wrong way round
     underlines: bool = False  # a text can be underlined
+    bold: bool = False  # a text can be bold
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
@@ -376,7 +377,9 @@ class _Simplifier:
                 self.note("Something hidden was left out")
                 continue
             for part in self.shape(shape, place, number, real, view, in_symbol):
-                on = None if number is None else self.layer_for(number, _colour_of(part))
+                # If only layers have colours, even something that isn't on any needs one.
+                bare = number is None and self.limits.own_colours
+                on = None if bare else self.layer_for(number, _colour_of(part))
                 if isinstance(shape, kinds.Reference) and not isinstance(part, kinds.Reference):
                     on = part.layer  # which has been worked out already
                 part = replace(part, layer=None)
@@ -413,7 +416,7 @@ class _Simplifier:
 
     def best(self, item):
         """What an object is if the format has that, or what the program drew for it."""
-        if item.drawn is not None and not self.depth and any(isinstance(shape, SOLIDS) for shape in item.shapes):
+        if item.drawn is not None and not self.depth and any(map(is_deep, item.shapes)):
             # It's on a plan, and how it looks from the side isn't.
             return item.drawn
         odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
@@ -577,6 +580,9 @@ class _Simplifier:
         if shape.underlined and not limits.underlines:
             found = parts.underlines(shape)
             shape = replace(shape, underlined=False)
+        if shape.bold and not limits.bold:
+            self.note("A bold text became an ordinary one")
+            shape = replace(shape, bold=False)
         lines = shape.text.splitlines()
         if shape.length and limits.length_of:
             # The letters of the format have other widths.
@@ -818,7 +824,9 @@ class _Simplifier:
         width = pen.width if limits.wide_pens and pen.on_paper else 0
         if limits.in_dots:
             dots = self.dots(pen, dashes) if any(dashes) else ()
-            colour = pen.colour if pen.colour.by else self.line_colour(pen.colour)
+            # Without colours of its own, it still needs this one to find its layer.
+            plain = pen.colour.by or not limits.own_colours
+            colour = pen.colour if plain else self.line_colour(pen.colour)
             kept = pen.name if limits.keeps and limits.keeps(pen) else ""
             if pen.name and not kept:
                 self.note(f"The line style {pen.name} isn't in the file")

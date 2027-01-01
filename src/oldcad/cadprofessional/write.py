@@ -90,6 +90,7 @@ LIMITS = Limits(
     turned_text=(0, 90),
     slants=(0, letters.LEAN),
     underlines=True,
+    bold=True,
     wide_lines=True,
     ends=True,
     groups=True,
@@ -482,9 +483,9 @@ class _Records:
         if any(code == ord("?") != ord(letter) for code, letter in zip(encode(text), text, strict=True)):
             self.new.note("CAD project doesn't have some of the letters")
         high, long = shape.height / self.sheet.dot, shape.length / self.sheet.dot
-        style = ITALIC * bool(shape.slant)
+        style = ITALIC * bool(shape.slant) | BOLD * shape.bold
         if self.was and self.was[0].type in (raw.TEXT, raw.TURNED, raw.WORD):
-            style |= sum(number for bit, number in STYLES if self.was[0].line & bit and number in (BOLD, LIGHT))
+            style |= sum(number for bit, number in STYLES if self.was[0].line & bit and number == LIGHT)
             style |= OUTLINED * bool(self.was[0].look & OUTLINES)
         size = min(FONTS, key=lambda one: self.apart(text, one, high, long))
         font, (tall, under, after) = FONTS[size], BOXES[size]

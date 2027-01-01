@@ -179,7 +179,7 @@ def test_texts():
     assert [math.degrees(only(f"text-{angle}deg").angle) for angle in (45, 90)] == near([45, 90])
     assert only("text-times").font == "Times New Roman"
     looks = only("text-bold-italic-underline")
-    assert (looks.font, looks.slant > 0, looks.underlined) == ("Arial Bold", True, True)
+    assert (looks.font, looks.bold, looks.slant > 0, looks.underlined) == ("Arial", True, True, True)
     assert only("text-accents").text == "Café Über 45° ±2"
     assert only("text-long").text == "ABCDEFGHIJ" * 6
 

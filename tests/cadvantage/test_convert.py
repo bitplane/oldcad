@@ -100,7 +100,7 @@ def test_texts():
     (middle,) = shapes("fine/txcb")
     assert (middle.align, middle.position) == ("centre", near((60, 50)))
     assert shapes("fine/txang30")[0].angle == near(math.radians(30))
-    assert shapes("fine/txbold")[0].font == "Arial Bold"
+    assert shapes("fine/txbold")[0].bold and not plain.bold
     assert shapes("fine/txital")[0].slant and shapes("fine/txunder")[0].underlined
     struck, line = shapes("fine/txstrike")
     assert struck.position[1] < line.points[0][1] < struck.position[1] + struck.height

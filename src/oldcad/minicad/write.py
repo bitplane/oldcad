@@ -127,6 +127,7 @@ LIMITS = Limits(
     mirrored_text=True,
     turned_text=(0, 90, 180, 270),
     underlines=True,
+    bold=True,
     wide_pens=True,
     ends=True,
     in_dots=True,
@@ -859,7 +860,7 @@ class _Maker:
         font, size, _, _, exact = self.size_of(shape)
         if abs(size - exact) > 0.1 * exact:
             self.writer.note("A text has the nearest size there is")
-        face = tables.BOLD * (shape.pen.weight > 1) | tables.ITALIC * bool(shape.slant)
+        face = tables.BOLD * shape.bold | tables.ITALIC * bool(shape.slant)
         face |= tables.UNDERLINE * shape.underlined
         align = next(number for number, name in tables.ALIGNS.items() if name == shape.align)
         turn = round(math.degrees(shape.angle)) % 360

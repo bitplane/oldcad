@@ -98,7 +98,8 @@ def test_texts():
     assert right.position[0] == near(left.position[0], abs=0.1251)
     assert math.degrees(only("TROT30.DWG").angle) == near(30)
     assert (only("TFONT1.DWG").font, only("TITAL.DWG").slant > 0) == ("1", True)
-    assert (only("TBOLD.DWG").pen.weight, only("TUNDL.DWG").underlined) == (2, True)
+    assert only("TBOLD.DWG").bold and only("TUNDL.DWG").underlined
+    assert not any(found.shape.bold for found in sample("TBOLD.DWG").walk())  # as the screen doesn't show it
 
 
 def test_what_is_in_one_entity():

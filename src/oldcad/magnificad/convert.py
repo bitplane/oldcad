@@ -161,6 +161,7 @@ class _Converter:
             height * tables.LETTER,
             slant=tables.SLANT if element.style & tables.ITALIC else 0,
             underlined=bool(element.style & tables.UNDERLINED),
+            bold=bool(element.style & tables.BOLD),
             pen=Pen(colour=tables.colour(element.colour)),
             length=tables.length(letters, element.font, height),
         )

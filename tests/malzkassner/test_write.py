@@ -248,7 +248,7 @@ def test_texts():
     size = {"height": 5 * tables.CAPITAL, "width": 5 * tables.LETTER, "pen": Pen(colour=RED)}
     after, notes = written(
         made(
-            Text((105, 148.5), 'a;b|"c"\\,€\nd', "Arial Bold", **size, align="right", underlined=True),
+            Text((105, 148.5), 'a;b|"c"\\,€\nd', "Arial", **size, align="right", underlined=True, bold=True),
             Text((105, 148.5), "x", "Arial", **size, angle=math.pi / 2, mirrored=True),
             Text((105, 148.5), "wide", "Arial", 5, 5, underlined=True),
         )

@@ -369,7 +369,8 @@ class Maker:
             mirrored=mirrored,
             underlined=bool(face & tables.UNDERLINE),
             length=wide,
-            pen=Pen(2 if face & tables.BOLD else 1, colour=tables.colour(record.data[22])),
+            bold=bool(face & tables.BOLD),
+            pen=Pen(colour=tables.colour(record.data[22])),
         )
         if face & (tables.OUTLINE | tables.SHADOW):
             self.drawing.note("A text with an outline or a shadow is shown without them")

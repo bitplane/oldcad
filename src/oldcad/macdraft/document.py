@@ -34,7 +34,7 @@ WITH_POINTS = POLYGON, SMOOTHED, FREEHAND, LEVEL, UPRIGHT
 ARROW_AT_END, ARROW_AT_START, MEASURED, DASHED = 0x08, 0x10, 0x20, 0x40  # in byte 11
 LOCKED = 0x80  # in byte 12
 MIRRORED, METRIC_UNIT, FIRST_METRIC_UNIT = 0x200, 0xC00, 0x400  # in the word at 14
-ITALIC, UNDERLINED = 2, 4
+BOLD, ITALIC, UNDERLINED = 1, 2, 4
 
 HAS_LABEL = b"\x01\0\0\0"  # at 28 for a line that's measured, and the program adds an address to it
 

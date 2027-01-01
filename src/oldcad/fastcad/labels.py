@@ -65,14 +65,13 @@ def text(letters, fonts, pen):
     x, y = letters.position
     cos, sin = math.cos(letters.angle), math.sin(letters.angle)
     length = max(tables.length_of(row, font) for row in rows) * height * stretch
-    bold = letters.style & raw.BOLD
     fixed = font == tables.COURIER
     capital = tables.COURIER_CAPITAL if fixed else tables.CAPITAL
     wide = tables.STEP * (1 - tables.BETWEEN) if fixed else tables.LETTER
     return Text(
         (x - up * sin, y + up * cos),
         "\n".join(rows),
-        font + " Bold" * bool(bold),
+        font,
         capital * height,
         wide * height * stretch,
         letters.angle,
@@ -82,6 +81,7 @@ def text(letters, fonts, pen):
         spacing / capital,
         not fixed,
         underlined=bool(letters.style & raw.UNDERLINED),
+        bold=bool(letters.style & raw.BOLD),
         pen=pen,
         length=length,
     )

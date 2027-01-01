@@ -11,7 +11,6 @@ DASHES = (), (18, 6), (3, 3), (9, 6, 3, 6), (9, 3, 3, 3, 3, 3)
 INVISIBLE = 5  # a line type that Windows has, though the program never offers it
 BOLD = 600  # how heavy the letters of a bold font are, at least
 PLAIN_WEIGHT, BOLD_WEIGHT = 400, 700
-BOLD_NAME = " Bold"  # after the name of a font
 SLANT = 0.2126  # radians, of an italic letter
 STRUCK = 0.36  # how far up a capital the line through a text is
 SYSTEM = "System"  # what a text without a font is in

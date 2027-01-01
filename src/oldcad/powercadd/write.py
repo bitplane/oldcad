@@ -40,6 +40,7 @@ LIMITS = Limits(
     length_of=length_of,
     slants=(0, tables.SLANT),
     underlines=True,
+    bold=True,
     several=True,
     furthest=FURTHEST,
     keeps=_keeps,
@@ -204,9 +205,9 @@ def _text(shape, element, new):
     along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * length_of(shape.text) * height
     x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
     style = tables.UNDERLINED if shape.underlined else tables.ITALIC if shape.slant else tables.NORMAL
-    if style == tables.NORMAL and shape.pen.weight > 1:
+    if style == tables.NORMAL and shape.bold:
         style = tables.BOLD
-    elif shape.pen.weight > 1 or shape.underlined and shape.slant:
+    elif shape.bold or shape.underlined and shape.slant:
         new.note("A text can only be one of bold, italic and underlined")
     font = int(shape.font) if shape.font in ("0", "1") else 0
     data = shape.text.encode("cp437", "replace")

@@ -7,7 +7,7 @@ from dataclasses import replace
 from oldcad import curves, drawing, parts
 from oldcad.gem.ends import with_ends
 from oldcad.gem.ink import INK, PALETTE, PAPER
-from oldcad.gem.tables import ITALIC, UNDERLINED, WHITE, decode
+from oldcad.gem.tables import BOLD, ITALIC, UNDERLINED, WHITE, decode
 from oldcad.shapes import Arc, Area, Ellipse, Line, Pen, Place, Reference, Text
 from oldcad.supercad import document as raw
 from oldcad.supercad import letters, tables
@@ -333,6 +333,7 @@ class Converter:
             math.radians(turn // 900 % 4 * 90),
             letters.LEAN if style & ITALIC else 0,
             underlined=bool(style & UNDERLINED),
+            bold=bool(style & BOLD),
             pen=Pen(colour=colour),
             length=len(text) * step,
         )
