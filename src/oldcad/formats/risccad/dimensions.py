@@ -78,7 +78,9 @@ def _ours(item, paper, shown, micrometres):
         return None
     _, code, points, align = best
     style = Ours(code, height, arrow, align=align, **said, reach=math.dist(*points[1:]))
-    made = Dimension(labels.KINDS[code], points, 0, look.text, shape.pen, style, layer=shape.layer)
+    made = Dimension(
+        labels.KINDS[code], points, 0, look.text, replace(shape.pen, dashes=(), dots=()), style, layer=shape.layer
+    )
     made.roles = labels.roles_of(style)
     if code in labels.ROUND:
         made.radius = style.reach
