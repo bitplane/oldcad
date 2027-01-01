@@ -48,6 +48,7 @@ ON_ROOFS = "dormer", "skylight", "solar panel", "window"
 POSTS = {"support": raw.SUPPORTS, "pillar": raw.SUPPORTS, "chimney": raw.CHIMNEYS}
 ROOFS = {"lean-to": records.LEAN_TO, "gable": records.GABLE, "hip": records.HIP}
 NOT_NEEDED = raw.GUIDELINES, raw.DIMENSIONS, raw.TEXTS, raw.SECTIONS  # sections that aren't there if they're empty
+ADDED = {raw.STOREYS, raw.TEXTS, raw.DIMENSIONS, raw.ROOMS, raw.BLOCKS, raw.OPENINGS, raw.WALL_CUTOUTS, raw.ROOFS}
 NUMBERS = 56 << 16  # the section with the last number that something has
 
 LINES = "object-changed: Lines are blocks without any width, as the program has nothing that's only a line"
@@ -191,7 +192,7 @@ def _counter(kind, data, start):
 
 def _changes(source, before, original):
     """The project with its storeys, without what's gone and with what's new, if the rest of it can stay."""
-    if source.problem or source.missing or original.sheet or original.unit != before.unit:
+    if source.problem or source.missing & ADDED or original.sheet or original.unit != before.unit:
         return None
     layers = {number: layer for number, layer in original.layers.items() if number in before.layers}
     rest = {"objects": [], "layers": {}, "notes": [], "source": None}
@@ -235,7 +236,9 @@ def _changes(source, before, original):
                     return None
             floor.items = list(now.values())
             walls = [*floor.items, *(child for child in old.children if child not in new.children)]
-            if records_of.is_old(storey) and any(isinstance(item.trade, Wall) for item in _all(walls)):
+            if records_of.is_old(storey) and any(
+                isinstance(item.trade, Wall) or item.word.endswith("wall") for item in _all(walls)
+            ):
                 return None
             if any(child.word == "roof" and child not in new.children for child in old.children) and any(
                 child.word in ON_ROOFS and child in new.children for child in old.children
@@ -255,6 +258,7 @@ class _Records:
     def __init__(self, source, project):
         self.project, self.source = project, source
         self.buildings, self.ends = {}, {}  # by the number of a storey, and the section and ends by the start of each
+        self.storeys = {}  # the bytes of each, by its number
         self.walls = {}  # the same for walls, with the place of the storey in the section
         starts = {}
         for number, start in _places(source.data):
@@ -265,6 +269,7 @@ class _Records:
             listed = (raw.STOREYS << 16) + building.place
             for index, storey in enumerate(building.storeys):
                 self.buildings[storey.number] = building.place
+                self.storeys[storey.number] = project.sections[listed][index]
                 for wall in storey.walls:
                     self.walls[wall.at] = listed, index
         several = len(source.buildings)
@@ -332,8 +337,16 @@ class _Records:
 
     def is_old(self, storey):
         """Whether the walls of a storey are like those of older versions, so they can't be changed."""
-        sizes = {struct.unpack_from("<I", self.source.data, wall.at)[0] for wall in storey.walls if not wall.virtual}
-        return bool(sizes - {len(template.WALL)})
+        data = raw.Bytes(self.storeys[storey.number])
+        place = data.number(0)
+        if data.number(place) < 20:
+            return True
+        place, end = place + data.number(place), place + data.number(place) + data.number(place + 12)
+        while place < end:
+            if data.number(place) not in (len(template.WALL), raw.SIDE):
+                return True
+            place += data.number(place)
+        return False
 
 
 def _places(data):
