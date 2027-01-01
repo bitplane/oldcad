@@ -22,6 +22,7 @@ KINDS = {
     raw.DRAW: "line",
     raw.TEXT: "text",
     raw.NOTE: "note",
+    raw.EDGE: "table edge",
 }
 FINE = 0.002  # inches that short lines can be from a curve
 TRACK = Pen(colour=Colour(rgb=tables.BLACK))
@@ -169,6 +170,9 @@ class _Converter:
                 centre = place.point((part["x"], part["y"]))
                 found.append(arc(centre, part["radius"], part["start"] + record["angle"], part["sweep"], pen_of(part)))
         return found
+
+    def tableedge(self, record):
+        return [Line([(record["x"], record["y"]), (record["x2"], record["y2"])], TRACK)]
 
     def text(self, record):
         size = record["size"] / tables.POINTS

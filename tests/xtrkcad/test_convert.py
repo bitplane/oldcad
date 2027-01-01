@@ -202,15 +202,21 @@ def test_newer():
 
 def test_what_is_unknown():
     """It stays in the file, with a note."""
-    data = PLAN.replace(b"LAYERS -1 1\r\n", b"LAYERS -1 1\r\nTABLEEDGE 90 0 0 0 0 1.0 2.0 3.0 4.0\r\n")
-    data = data.replace(b"LAYERS -1 0\r\n", b"LAYERS -1 0\r\nTABLEEDGE 90 0 0 0 0 1.0 2.0 3.0 4.0\r\n")
+    data = PLAN.replace(b"\r\nTURNOUT", b"\r\nHELIX 90 0 1.0\r\n\tX 5\r\n\tEND\r\nTURNOUT", 1)
     assert data != PLAN
     drawing = oldcad.read(data)
     assert [note.text for note in drawing.notes] == ["Something of a kind that oldcad doesn't know was left out"]
     assert len(drawing.objects) == len(oldcad.read(PLAN).objects) + 1
     assert oldcad.xtrkcad.write(drawing) == (data, [])
     drawing.objects.pop()
-    assert b"TABLEEDGE 90 0 0 0 0 1.0 2.0 3.0 4.0\r\n" in oldcad.xtrkcad.write(drawing)[0]
+    assert b"\r\nHELIX 90 0 1.0\r\n\tX 5\r\n\tEND\r\n" in oldcad.xtrkcad.write(drawing)[0]
+
+
+def test_table_edge():
+    """Only the registered program draws them, but some of its samples have them."""
+    data = PLAN.replace(b"\r\nTURNOUT", b"\r\nTABLEEDGE 90 3 0 0 0 1.0 2.0 3.0 4.0\r\nTURNOUT", 1)
+    (edge,) = (item for item in oldcad.read(data).objects if item.kind == "table edge")
+    assert (edge.id, edge.layer, edge.shapes[0].points) == (90, 3, [(1, 2), (3, 4)])
 
 
 def test_notes():

@@ -18,7 +18,7 @@ FURTHEST = 1e7  # inches that something can be from 0
 MOST = 1 << 31  # that a whole number can be
 
 STRAIGHT, CURVE, JOINT, TURNTABLE, TURNOUT = "STRAIGHT", "CURVE", "JOINT", "TURNTABLE", "TURNOUT"
-STRUCTURE, DRAW, TEXT, NOTE = "STRUCTURE", "DRAW", "TEXT", "NOTE"
+STRUCTURE, DRAW, TEXT, NOTE, EDGE = "STRUCTURE", "DRAW", "TEXT", "NOTE", "TABLEEDGE"
 TRACKS = STRAIGHT, CURVE, JOINT, TURNTABLE, TURNOUT
 HEADER = "VERSION", "TITLE1", "TITLE2", "ROOMSIZE", "SCALE", "LAYERS"
 
@@ -33,6 +33,7 @@ RECORDS = {
     STRUCTURE: "i:id i:layer i:- i:- i:- i:visible f:x f:y f:angle s:name",
     DRAW: "i:id i:layer i:- i:- i:- f:x f:y f:angle",
     TEXT: "i:id i:layer i:- i:- i:- f:x f:y s:text i:size",
+    EDGE: "i:id i:layer i:- i:- i:- f:x f:y f:x2 f:y2",
     NOTE: "i:id i:layer i:- i:- f:x f:y i:length",
 }
 # And in the lines below it.
@@ -232,7 +233,7 @@ class _Parser:
             found.known, found.values = False, {}
         if kind == NOTE:
             self.note(found, rest)
-        elif kind != TEXT:
+        elif kind not in (TEXT, EDGE):
             self.parts(found)
         found.lines = self.lines[first : self.at]
         return found
