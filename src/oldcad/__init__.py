@@ -4,6 +4,7 @@ from pathlib import Path
 
 from oldcad import (
     allycad,
+    arcade,
     autosketch,
     autosketch2,
     caddraw,
@@ -90,6 +91,7 @@ FORMATS = (
     caddraw,
     cadvantage,
     pcdraftcad,
+    arcade,
     supercad,
     dxf,
 )
