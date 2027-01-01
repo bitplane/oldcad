@@ -11,7 +11,7 @@ from oldcad.formats import homearchitect
 from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.buildings import Opening, Wall
+from oldcad.model.buildings import Opening, Storey, Swing, Wall
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
 from oldcad.shared import raster
 
@@ -271,3 +271,33 @@ def test_the_same_changes_make_the_same_file():
     """What's written now is what the program opened."""
     drawing = oldcad.read(DATA / "floorplan-plus" / "fine" / "everything.fp2")
     assert homearchitect.write(drawing)[0] == (WRITTEN / "house.PL1").read_bytes()
+
+
+def test_walls_and_doors_in_storeys():
+    """Other programs have them inside the storeys of a building, and here there's only one floor."""
+    new = again(oldcad.read(DATA / "arcon" / "12-buildings.acp"))
+    assert [item.word for item in new.objects].count("wall") == 8  # of a house and a garage that's a bit higher
+    texts = [shape.text for item in new.objects for shape in item.picture if isinstance(shape, Text)]
+    assert texts == ["Room 1", "Room 1"]
+    new = again(oldcad.read(DATA / "arcon" / "bakery.acp"))
+    walls = [item.trade for item in new.objects if isinstance(item.trade, Wall)]
+    assert len(walls) == 7  # all those of the storey that shows, where three are off by 0.007 degrees
+    assert sum(hole.kind == "door" and hole.opens == "hinged" for wall in walls for hole in wall.openings) == 3
+
+
+def test_a_storey_that_was_moved():
+    wall = model.Object(2, "wall", None, shapes=[Line([(0, 0), (100, 0)], PEN)], trade=Wall((0, 0), (100, 0), 4, 90))
+    door = model.Object(3, "door", None, shapes=[Line([(20, 0), (20, 30)], PEN)])
+    wall.trade.openings = [Opening("door", 20, 30, 80, opens="hinged", swing=Swing(False, (False,)))]
+    wall.children = [door]
+    upright = Place((7, 8, 0), (0, 1, 0), (-1, 0, 0))
+    upstairs = model.Object(5, "wall", None, shapes=[Line([(0, 9), (50, 9)], PEN)], trade=Wall((0, 9), (50, 9), 4, 90))
+    storeys = [
+        model.Object(1, "storey", 1, children=[wall], trade=Storey("Ground", 0, 96), place=upright),
+        model.Object(4, "storey", 1, children=[upstairs], trade=Storey("Above", 100, 96)),
+    ]
+    new = again(model.Drawing("test", storeys, "in", layers={1: model.Layer(1, Colour(1, (0, 0, 0)))}))
+    [found] = [item.trade for item in new.objects if isinstance(item.trade, Wall)]
+    assert (*found.start[:2], *found.end[:2]) == near((7, 8, 7, 108))
+    assert [(hole.along, hole.swing.right) for hole in found.openings] == [(20, False)]
+    assert [item.word for item in new.objects if item.word == "furniture"] == ["furniture"]  # the one upstairs

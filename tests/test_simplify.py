@@ -10,6 +10,7 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.model import solids
+from oldcad.model.buildings import Room
 from oldcad.model.drawing import Drawing, Group, Layer, Object, Sheet, View
 from oldcad.model.shapes import (
     BY_LAYER,
@@ -647,3 +648,12 @@ def test_a_layer_of_lines_shows_on_the_paper():
     layers = {1: Layer(1, Colour(rgb=(255, 255, 0)))}
     _, _, new = cut(limits, Line([(0, 0), (9, 9)], Pen(colour=BY_LAYER)), layers=layers)
     assert new.layers[1].colour.rgb == (0, 0, 0)
+
+
+def test_a_room_is_what_is_drawn_of_it_at_any_height():
+    for level in (0, 20):
+        edge = Line([(0, 0, level), (9, 0, level), (9, 9, level)], closed=True)
+        name = Text((4, 4), "Hall", "", 1)
+        room = Object(1, "room", 1, shapes=[edge], drawn=[name], trade=Room("Hall", edge.points))
+        new = simplify(Drawing("", [room], "mm", layers={1: Layer(1, Colour(rgb=RED))}), SOME)
+        assert [shape.text for item in new.objects for shape in item.shapes] == ["Hall"], level

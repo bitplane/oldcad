@@ -15,7 +15,7 @@ from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect import tables
 from oldcad.formats.homearchitect.convert import PROGRAM, SHOWN, SIXTEENTHS, convert, is_shown
 from oldcad.formats.homearchitect.document import Document, Record
-from oldcad.model.buildings import Wall
+from oldcad.model.buildings import Storey, Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import BY_LAYER, Arc, Line, Lines, Place, Text
 from oldcad.shared import curves
@@ -29,6 +29,8 @@ MOST_PARTS = 1000  # bytes in one symbol, which is about as many as there are in
 MANY = 200  # things that get a symbol each, before several share one
 CLOSE = 0.01  # inches between the ends of two walls that meet
 STEP = math.radians(15)  # the program only has walls at these angles
+DRIFT = 0.1  # inches that the end of a wall can be away from such an angle
+SAME_FLOOR = 48  # inches between the levels of two buildings on one plan
 USUAL_HEIGHT, USUAL_DOOR = 96, 80  # of a wall, and of a door
 ROOMY = 1.05  # how much room a text has, for how long it is
 OTHER = {raw.FIXTURE: 0, raw.FURNITURE: 101}  # kinds of symbols that aren't anything special
@@ -66,8 +68,11 @@ def write(original):
         source = before = None
     kept = _kept(before, original) if before else {}
     real = at_real_size(original)
-    walls = {} if source else _walls(real)
-    fittings = _fittings(real, walls)
+    levels = {}
+    if not source:
+        real = replace(real, objects=_level(real.objects, levels))
+    walls = {} if source else _walls(real, levels)
+    fittings = _fittings(real, walls, levels)
     seen = {number: layer.visible for number, layer in real.layers.items()}
     # The layers that it has by itself don't lose anything.
     real = replace(real, layers={number: _plain(layer) for number, layer in real.layers.items()})
@@ -118,21 +123,61 @@ def _records(item):
     return item.source if isinstance(item.source, tuple) else (item.source,)
 
 
-def _walls(original):
-    """The walls of a drawing that can be the program's own, in inches."""
+def _level(items, levels, above=None, floor=None):
+    """Objects where walls and what's in them aren't inside anything, as a plan is one list of things.
+
+    The level of the storey that each was in goes in `levels`, by the number of the object.
+    """
+    found = []
+    for item in items:
+        if above is not None:
+            place = item.place.inside(above.place) if item.place and above.place else item.place or above.place
+            layer = above.layer if item.layer is None else item.layer
+            item = replace(item, place=place, layer=layer, visible=item.visible and above.visible)
+        on = item.trade.level if isinstance(item.trade, Storey) else floor
+        levels[item.id] = on
+        if _has_walls(item):
+            if item.shapes or not item.children:
+                found.append(replace(item, children=[]))
+            found += _level(item.children, levels, item, on)
+        else:
+            found.append(item)
+    return found
+
+
+def _has_walls(item):
+    return isinstance(item.trade, Wall) or any(map(_has_walls, item.children))
+
+
+def _walls(original, levels):
+    """The walls of a drawing that can be the program's own, in inches. They're all on one floor, as a file is."""
     size = UNITS.get(original.unit, 1) / UNITS["in"]
     found, inches = {}, Place(x=(size, 0, 0), y=(0, size, 0), z=(0, 0, size))
     for item in original.objects:
         wall = item.trade
-        if not isinstance(wall, Wall) or item.place not in (None, Place()) or not wall.length:
-            continue
-        wall = wall.moved(inches)
         layer = original.layers.get(item.layer)
-        if layer and not layer.visible:
+        if not isinstance(wall, Wall) or not wall.length or not item.visible or layer and not layer.visible:
             continue
+        try:
+            wall = wall.moved(item.place.inside(inches) if item.place else inches)
+        except ValueError:
+            continue  # it leans, or it's stretched
         angle = math.atan2(wall.end[1] - wall.start[1], wall.end[0] - wall.start[0])
-        if wall.length > 1 and abs(math.remainder(angle, STEP)) < 1e-4 and 0 < wall.thickness * SIXTEENTHS < 0x8000:
+        off = math.remainder(angle, STEP)
+        if wall.length > 1 and abs(off) * wall.length < DRIFT and 0 < wall.thickness * SIXTEENTHS < 0x8000:
+            if abs(off) > 1e-4:
+                x, y = wall.start[:2]
+                end = x + wall.length * math.cos(angle - off), y + wall.length * math.sin(angle - off)
+                wall = replace(wall, end=(*end, *wall.end[2:]))
             found[item.id] = wall
+    floors = {levels.get(name) for name in found} - {None}
+    if floors:
+        main = min(floors, key=abs)
+        found = {
+            name: wall
+            for name, wall in found.items()
+            if levels.get(name) is None or abs(levels[name] - main) * size < SAME_FLOOR
+        }
     return joined(found, CLOSE)
 
 
@@ -140,14 +185,18 @@ def _points(shape):
     return curves.flatten(shape, 1) if isinstance(shape, Arc) else points_of(shape)
 
 
-def _fittings(original, walls):
+def _fittings(original, walls, levels):
     """The doors and windows that are the ones in those walls: the wall and its opening, and how a door opens."""
     found, taken, size = {}, set(), UNITS.get(original.unit, 1) / UNITS["in"]
     for item in original.objects:
-        if item.word not in ("door", "window") or item.place not in (None, Place()) or item.trade:
+        if item.word not in ("door", "window") or item.trade:
             continue
-        points = [(x * size, y * size) for shape in item.shapes for x, y, *_ in _points(shape)]
+        points = [point for shape in item.shapes for point in _points(shape)]
+        points = [item.place.point(point) for point in points] if item.place else points
+        points = [(x * size, y * size) for x, y, *_ in points]
         for name, wall in walls.items():
+            if levels.get(name) != levels.get(item.id):
+                continue
             (x, y), way = wall.start, [(b - a) / wall.length for a, b in zip(wall.start, wall.end, strict=True)]
             at = [((u - x) * way[0] + (v - y) * way[1], (v - y) * way[0] - (u - x) * way[1]) for u, v in points]
             for place, hole in enumerate(wall.openings):
