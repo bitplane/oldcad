@@ -30,7 +30,8 @@ NAMES = {"Cube": "block", "Extrusion": "extrusion", "Polyhedron": "polyhedron", 
 MOST = 65535  # of a colour
 MAIN = 1  # the number of the view that the program opens with
 GRID = 50  # feet across the floor in a new model
-LOOK, AWAY = (0, 0, 5), (29.9014, -51.7907, 27.6138)  # where that view looks with such a floor, and from how far off
+LOOK = 5  # feet up, which is where that view looks at in the middle of any floor
+AWAY = 29.9014, -51.7907, 27.6138  # and how far off that it's seen from, with such a floor
 NEAREST = 0.75  # how much of the way to the eye something can be, before the eye is put further away
 ROOM = 1.5
 UPRIGHT = 1e-6
@@ -228,15 +229,21 @@ class _Converter:
     def opening(self, points):
         """How a model looks when it's opened. The eye is further away if it would be in the middle of it."""
         size = floor_of(self.document) / GRID
-        look, away = (tuple(value * size for value in point) for point in (LOOK, AWAY))
+        look = 0, 0, LOOK * drawing.UNITS["ft"] / drawing.UNITS.get(self.new.unit, drawing.UNITS["ft"])
+        away = tuple(value * size for value in AWAY)
         far = math.hypot(*away)
         turn = seen_from(tuple(a + b for a, b in zip(look, away, strict=True)), look)
         if max(replace(turn, eye=None).point(point)[2] for point in points) < NEAREST * far:
             return turn
-        low, high = ([way(values) for values in zip(*points, strict=True)] for way in (min, max))
-        look = tuple((a + b) / 2 for a, b in zip(low, high, strict=True))
-        more = ROOM * math.dist(low, high) / far
-        return seen_from(tuple(a + b * more for a, b in zip(look, away, strict=True)), look)
+        return seen_from(*all_of(points))
+
+
+def all_of(points, least=0):
+    """Where to look at some points from, at least so far away, and the middle of them."""
+    low, high = ([way(values) for values in zip(*points, strict=True)] for way in (min, max))
+    look = tuple((a + b) / 2 for a, b in zip(low, high, strict=True))
+    far = max(least, ROOM * math.dist(low, high)) / math.hypot(*AWAY)
+    return tuple(a + b * far for a, b in zip(look, AWAY, strict=True)), look
 
 
 def _round(edges, count):

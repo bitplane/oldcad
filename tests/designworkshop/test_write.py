@@ -232,9 +232,23 @@ def test_units(unit, known, size):
 
 
 def test_the_floor_is_as_big_as_the_model():
-    for reach, floor in ((0.3, "0.6"), (1000, "2000"), (20, "50")):
+    for reach, floor in ((0.3, "5"), (1000, "2000"), (20, "50")):
         new = again(drawing(Line([(0, 0), (reach, 0)], Pen(colour=BLACK)), unit="ft"))[0]
         assert new.source.settings["BackgroundGridSizeAndSpacing"].split(",")[0] == floor
+
+
+def test_something_small_has_a_view_of_its_own():
+    """The program doesn't show a floor that's only a few inches across."""
+    new = again(drawing(Line([(0, 0), (50, 20, 10)], Pen(colour=BLACK)), unit="mm"))[0]
+    (view,) = new.source.views
+    assert (view.name, view.kind) == ("Close", "Perspective")
+    assert view.look == (25, -10, 5)
+    assert math.dist(view.eye, view.look) == pytest.approx(304.8)
+
+
+def test_something_too_big():
+    notes = again(drawing(Line([(0, 0), (4, 2)], Pen(colour=BLACK)), unit="km"))[1]
+    assert notes == ["It's so big that the program might not show it"]
 
 
 @pytest.mark.parametrize(

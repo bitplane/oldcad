@@ -20,6 +20,7 @@ from oldcad.designworkshop.convert import (
     PROGRAM,
     UNITS,
     WHITE,
+    all_of,
     convert,
     face_of,
     flipped,
@@ -35,13 +36,15 @@ from oldcad.solids import Mesh
 FURTHEST = 1e9
 MOST_CORNERS = 5000  # in a line
 MOST_ITEMS = 50000
-MOST_SAVED = 100  # solids, in the free version
+MOST_SAVED = 100  # solids and lines, in the free version
+LEAST_FLOOR, MOST_FLOOR = 5, 8000  # feet across, outside which the program shows nothing
 CLOSE = 1e-6
 LIGHTEST = 127  # that a line can be
 DECIMALS = {"ft": ".3", "in": ".2", "mi": ".3", "km": ".3", "m": ".3", "cm": ".1", "mm": ".0"}
 LENGTHS = {
     UNITS[name]: name for name in ("Feet", "Inches", "Miles", "Kilometers", "Meters", "Centimeters", "Millimeters")
 }
+NEAREST = 1  # feet from the eye, as the program leaves out anything that's much closer
 ROUND = 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10  # the sizes that a floor can have, times a power of ten
 WAYS = {  # the saved views that don't need an eye, by which way they look
     (0, 0, 1): "Plan",
@@ -199,11 +202,11 @@ class _Writer:
         phases = self.phases()
         for item in self.new.objects:
             self.add(item)
-        solids = sum(isinstance(item, Solid) and bool(item.faces) for item in self.items)
+        solids = sum(isinstance(item, Solid) for item in self.items)
         if len(self.items) > MOST_ITEMS:
             raise FormatError(f"{PROGRAM} can have about {MOST_ITEMS} objects, and this needs {len(self.items)}")
         if solids > MOST_SAVED:
-            self.new.note(f"The free version can open it but not save it, as it has more than {MOST_SAVED} solids")
+            self.new.note(f"The free version can open it but not save it, as it has more than {MOST_SAVED} objects")
         if self.source:
             head, ending, version = list(self.source.head), self.source.ending, self.source.version
             known = self.source.phases
@@ -239,6 +242,10 @@ class _Writer:
         if reach > floor or 0 < reach < floor / 4:
             power = 10.0 ** math.floor(math.log10(reach))
             floor = next(size * power for size in ROUND if size * power >= reach * (1 - CLOSE))
+        if floor > MOST_FLOOR * foot:
+            self.new.note("It's so big that the program might not show it")
+        small = floor < LEAST_FLOOR * foot
+        floor = max(floor, LEAST_FLOOR * foot)
         sizes = {
             "floor": floor,
             "spacing": floor / 10,
@@ -255,7 +262,12 @@ class _Writer:
             **{name: number(size) for name, size in sizes.items()},
         )
         lines = text.split("\n")
-        for place, view in enumerate(self.views(), 1):
+        views = list(self.views())
+        if small:
+            # The program opens it with the eye much too far away.
+            eye, look = all_of([_deep(point) for point in points], NEAREST * foot)
+            views.append(View(0, "Close", "Perspective", flipped(eye), flipped(look)))
+        for place, view in enumerate(views, 1):
             lines += [f"View: {view.name}", str(place), f"ViewType: {view.kind}"]
             lines += [
                 f"{word}: {' '.join(map(number, at))}"

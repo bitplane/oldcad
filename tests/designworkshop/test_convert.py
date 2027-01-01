@@ -1,5 +1,6 @@
 """Compares models with the sizes that were typed in, and with the program's own DXF files."""
 
+import itertools
 import math
 from collections import defaultdict
 from pathlib import Path
@@ -66,7 +67,7 @@ def faces(drawing):
             corners[name].update(tuple(round(value) + 0 for value in point) for point in ring)
             areas[name] += area(ring) if whole or shape.closed else 0
             if not whole and not shape.closed:
-                lengths[name] += sum(math.dist(a, b) for a, b in zip(ring, ring[1:], strict=False))
+                lengths[name] += sum(math.dist(a, b) for a, b in itertools.pairwise(ring))
     return corners, areas, lengths
 
 
@@ -201,7 +202,8 @@ def test_the_blind():
 
 def test_saved_views():
     views = read("11-views").views
-    assert [view.name for view in views.values()][1:] == "Front Plan North South East West Axo Shaded".split()
+    names = ["Front", "Plan", "North", "South", "East", "West", "Axo", "Shaded"]
+    assert [view.name for view in views.values()][1:] == names
     assert [view.open for view in views.values()] == [True] + [False] * 8
     # A point 1 east, 2 north and 3 up, as it's seen on the screen from each side.
     sides = {"Plan": (1, 2), "North": (-1, 3), "South": (1, 3), "East": (2, 3), "West": (-2, 3)}
