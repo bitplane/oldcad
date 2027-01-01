@@ -781,9 +781,9 @@ class _Converter:
         size = record.whole(raw.T_COUNT)
         words = record.data[-size - 1 : -1].decode("cp1252", "replace") if size < len(record.data) - raw.T_WORDS else ""
         item.name = words if room else ""
-        lines = [
-            line for part in words.split("\r\n") for line in labels.wrapped(part, wide / height / tables.EM * LOOSE)
-        ]
+        lines = words.split("\r\n")
+        if tall / height > tables.TALL + (len(lines) - 0.5) * tables.LINE:
+            lines = [line for part in lines for line in labels.wrapped(part, wide / height / tables.EM * LOOSE)]
         for count, line in enumerate(lines):
             down = y - (tables.BASELINE + count * tables.LINE) * height
             if line.strip():
