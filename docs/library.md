@@ -1,0 +1,107 @@
+# Using oldcad
+
+```bash
+pip install oldcad
+```
+
+## Reading
+
+```python
+import oldcad
+
+drawing = oldcad.read("plan.xdr")
+print(drawing.sheet.size, drawing.sheet.unit)
+for item in drawing.objects:
+    print(item.kind, drawing.layers[item.layer].name, item.shapes)
+```
+
+Curves stay as curves, text stays as text, and everything has its real coordinates,
+in the units that it was drawn in. The shapes are described in `oldcad.model.shapes`, and the
+ones with some depth in `oldcad.model.solids`. The tree of objects that they're in is described
+in `oldcad.model.drawing`, and `drawing.walk()` follows it and gives every shape that there is
+to see, with the copies of symbols where they belong. `item.source` has the program's own
+version of an object, for anything that they leave out.
+
+X-CAD also keeps the lines that it drew for each object, which are in `item.drawn`.
+That's how text and symbols look right without X-CAD's fonts and symbol files. Use
+`item.picture` for whichever is best to draw from: the real shapes when they give the
+same picture as those lines, and the lines when they don't.
+
+## Saving
+
+```python
+for note in oldcad.write(drawing, "plan.dch"):
+    print(note)
+```
+
+Old formats can't hold everything, so what they lack is swapped for the nearest thing
+that they have, and the notes say what changed. A drawing that's saved in the format that
+it came from keeps whatever wasn't changed, byte for byte.
+
+The end of the name says which format to use, and some endings belong to several programs.
+Those need the name of the format too, as in `oldcad.write(drawing, "plan.dwg", format="powercadd")`
+or `oldcad plan.xdr plan.dwg --format powercadd`.
+
+A DXF is the way into a modern CAD program. It's written as R12, which old and new programs
+can open. Ask for 2007 to keep curves, hatches, line weights and exact colours as they are, with
+`oldcad.write(drawing, "plan.dxf", version="2007")` or `oldcad plan.xdr plan.dxf --file-version 2007`.
+R12 can't say what unit it's in, so its numbers are always millimetres, or inches if the drawing
+was in feet or inches.
+
+An SVG is as big as the real thing, or as the sheet if there is one. Each layer is a group with
+its name, and text can still be edited. Solids are drawn from the same side as in a picture, with
+what's behind them hidden.
+
+A glTF is for looking at models in today's 3D viewers, from `oldcad.write(drawing, "model.glb")` or
+`oldcad model.n3d model.glb`. A `.gltf` is the same as text, also in one file. Everything is at its real
+size in metres. Solids and filled areas become triangles, and lines, curves and the letters of texts become
+thin lines. Layers, symbols and objects keep their names, and copies of a symbol share one mesh. A flat
+drawing stands up on a sheet of its paper.
+
+## Pictures
+
+```bash
+pip install oldcad[pillow]
+```
+
+```python
+import oldcad.pillow  # registers the formats with Pillow
+from PIL import Image
+
+with Image.open("plan.xdr") as image:
+    image.load(size=(1600, 1200))
+    image.save("plan.png")
+```
+
+Leave out `load()` to draw at 72 DPI, or use `load(dpi=300)`. Sheets can be anything
+from a few millimetres to a few miles, so ones that would be tiny or huge at 72 DPI
+open with a longest side of 640 or 2048 pixels. The drawing is in `image.drawing`, and
+`image.info["missing"]` lists what isn't in the file, such as fonts and symbols, which have
+something plain in their place.
+
+### X-CAD
+
+X-CAD's drawings look like they do in X-CAD 2000, without the marks that it doesn't print:
+
+- Every layer is shown, as X-CAD shows them all again when it opens a drawing.
+  `drawing.layers[1].was_visible` says if one was showing when it was saved.
+- A line's weight is in dots, whatever size the drawing is. Here, a dot is a pixel at
+  the size that the drawing opens at, and it grows from there.
+- Drawings from X-CAD Professional use the first of their colours as the background,
+  which is usually black. X-CAD 2000 uses the second for every drawing, and that hides
+  some of the lines in these.
+
+## The command
+
+`oldcad plan.xdr plan.png` draws a file, `oldcad plan.xdr plan.dch`
+turns it into another kind of drawing, `oldcad --info plan.xdr` says what it is, and `oldcad --help` has its exit codes for use in a script.
+
+## Limits
+
+- `Image.save()` can't write these, as they hold shapes and not pixels.
+- X-CAD can save drawings without the lines that it drew. Those have their text in
+  Pillow's font, and no symbols or dimensions. Patterned areas are plain in any
+  drawing. Whatever's affected is listed in `image.info["missing"]`.
+- Damaged drawings raise `oldcad.FormatError`. To see what can be read of one that's
+  cut short, use `oldcad.read(path, tolerant=True)`, or set Pillow's
+  `ImageFile.LOAD_TRUNCATED_IMAGES`.

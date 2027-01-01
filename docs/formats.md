@@ -1,0 +1,199 @@
+# The formats that oldcad reads and writes
+
+The name in the second column is what `--format` and `format=` take, for endings that several programs share.
+What doesn't make it through is under each table. [The manuals](programs.md) say how to use the programs.
+
+## Files of today
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| DXF | `dxf` | `.dxf` | yes | as R12 or 2007 |
+| glTF | `gltf` | `.glb`, `.gltf` | no | yes |
+| SVG | `svg` | `.svg` | no | yes |
+
+- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more.
+
+## Windows
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [3D Home Architect 1.1, Windows 3.1](3d-home-architect.md) | `homearchitect` | `.pl1`, and `.pl0` to `.pl4` for the other floors | yes | yes |
+| [3D Landscape 1.0, Windows 3.1](landscape-3d-btw.md) | `landscape` | `.lnd` | yes | yes |
+| [AllyCAD 3](allycad.md) | `allycad` | `.drg` | yes | `.drg` |
+| [Anim8or 0.9](anim8or.md) | `anim8or` | `.an8` | yes | yes |
+| [ArCon+ 5.0](arcon.md) | `arcon` | `.acp` | yes | no |
+| [AutoSketch 5](autosketch.md) | `autosketch` | `.skf`, `.skt` | yes | `.skf` |
+| [CAD Vantage 1.00, Windows 3.1](cad-vantage.md) | `cadvantage` | `.dwg` | yes | yes |
+| [CAD/DRAW 1.11](cad-draw.md) | `caddraw` | `.mpg`, `.tvl` | yes | `.mpg` |
+| [DeltaCad 2.4](deltacad.md) | `deltacad` | `.dc`, `.sym` | yes | `.dc` |
+| [DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS](designcad.md) | `designcad` | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes | `.dc3` and `.dc2` |
+| [DesignWorkshop Lite 1.8, Windows and Macintosh](designworkshop.md) | `designworkshop` | `.dw` | yes | yes |
+| [EasyCAD 4.50](easycad.md) | `easycad` | `.ecw` | yes | yes |
+| [Easymodel 2.1](easymodel.md) | `easymodel` | `.emd`, `.obq` | yes | `.emd` |
+| [EPANET 2.00.12, for water pipes](epanet-2.md) | `epanet` | `.net`, `.inp`, `.map` | yes | `.net` and `.inp` |
+| [FastCAD 32 5.16](fastcad-32.md) | `fastcad` | `.fcw`, `.fsc`, `.fct` | yes | yes |
+| [FelixCAD 2.1, 3.0 and 5](felixcad.md) | `felixcad` | `.flx` | yes | `.flx` |
+| [FloorPlan 3D 7](floorplan-3d.md) | `floorplan3d` | `.bmf` | yes | yes |
+| [FloorPlan Plus 2.0, Windows 3.1](floorplan-plus.md) | `floorplanplus` | `.fp2` | yes | yes |
+| [Home Plan Pro 5](home-plan-pro.md) | `homeplan` | `.pln`, `.clp` | yes | `.pln` |
+| [JustCad 4.00](justcad.md) | `justcad` | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd` |
+| [Malz++Kassner CAD 4.5](malz-kassner-cad-45.md) | `malzkassner` | `.t4g`, `.t4l` | yes | `.t4g` |
+| [MTcad 2.22](mtcad.md) | `mtcad` | `.dra`, `.par` | yes | `.dra` |
+| [QuikGrid 3.1 and 5.4, for contour maps](quikgrid.md) | `quikgrid` | `.qg`, `.grd` | yes | `.qg` |
+| [SunsetCAD 1.00, Windows 3.1](sunsetcad.md) | `sunsetcad` | `.ssd` | yes | yes |
+| [Technobox CAD4 4.1](technobox-cad4-win.md) | `technobox` | `.tcd`, `.tcb` | yes | `.tcd` |
+| [Thinking2D 3.0](thinking2d.md) | `thinking2d` | `.2d` | yes | yes |
+| [TigerCad 1.004](tigercad.md) | `tigercad` | `.tgc` | yes | yes |
+| [TurboCAD 4](turbocad-4.md) | `turbocad` | `.tcw`, `.tct` | yes | yes |
+| [Visual CADD 2.04 and earlier](visual-cadd.md) | `visualcadd` | `.vcd`, `.vcs` | yes | yes |
+| [WinRail 5.0, for model railways](winrail.md) | `winrail` | `.ral` | yes | yes |
+| [XTrkCad 1.1.2, Windows 3.1, for model railways](xtrkcad.md) | `xtrkcad` | `.xtc`, `.xti` | yes | yes |
+
+- **3D Home Architect 1.1, Windows 3.1.** Reads it as its plan view shows it, but not the sizes that it can write in rooms. Writes it with walls, doors, windows and texts. Lines and arcs are furniture, in two colours, with areas as their edges.
+- **3D Landscape 1.0, Windows 3.1.** Reads it with plants as circles, as their pictures come with the program, and without the shape of the ground. Writes it with lines as edging, areas as the ground with the nearest colour, and texts as notes.
+- **AllyCAD 3.** Reads it, but not from AllyCAD for DOS.
+- **Anim8or 0.9.** Reads the objects in it, but not its figures, sequences and scenes, nor what a skew or curvature modifier does. Writes it with solids and areas as meshes, and lines and texts all in black.
+- **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Doesn't write it, as too little of a project is known to make one.
+- **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it with areas as lines side by side.
+- **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl`.
+- **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
+- **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file.
+- **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it with texts as lines.
+- **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50.
+- **Easymodel 2.1.** Reads it with plain colours in place of the pictures on its faces, which aren't in the file. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
+- **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, but not the picture behind a map. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
+- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6. Writes it, and it opens in 5.16.
+- **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new.
+- **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it, but a new plan has lines and solids, and no walls.
+- **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
+- **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing. Writes `.pln`, and changes to a `.clp`.
+- **JustCad 4.00.** Writes `.jcd`, and changes to the others.
+- **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`.
+- **MTcad 2.22.** Reads it with what's linked to it if that's in the same folder, but linked pictures are only frames. Writes `.dra`, and changes to a `.par`.
+- **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with, but not the numbers on them. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
+- **SunsetCAD 1.00, Windows 3.1.** Writes it with areas as lines side by side, other than round dots.
+- **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`.
+- **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.
+- **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings.
+- **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save.
+- **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04.
+- **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D, but not the pictures in it. Writes it with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones.
+- **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, but not its `.xtp` libraries. Writes it with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the file, and there are no new ones.
+
+## DOS
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [DESI-III 6.03](desi-iii.md) | `desi` | `.din` | yes | `.din` |
+| [DraftChoice](draftchoice.md) | `draftchoice` | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
+| [Home Plan 3.1](home-plan-dos.md) | `homeplandos` | `.pln` | yes | yes |
+| [Jw_cad 2](jw-cad.md) | `jwcad` | `.jwc`, `.jwk` | yes | `.jwc` |
+| [Key CAD Complete 6.0](keycad.md) | `keycad` | `.kcf`, `.lib` | yes | `.kcf` |
+| [Micro CADAM Cornerstone 1.3C](micro-cadam.md) | `microcadam` | `MC0nnnnn.XXX` | yes | yes |
+| [MicroCAD 2.0](micro-cad.md) | `microcad` | `DIAGRAM#.001` and other numbers | yes | yes |
+| [NorthCAD-3D 4.2](northcad-3d.md) | `northcad` | `.n3d` | yes | yes |
+| [PC-Draft-CAD 3.06g](pc-draft-cad.md) | `pcdraftcad` | `.dwg`, `.lib`, `.cav` | yes | `.dwg` |
+| [Professional Power CADD 6.5](power-cadd.md) | `powercadd` | `.dwg`, `.prt`, `.sym` | yes | `.dwg` |
+| [ProtoCAD 3D 2.0](protocad-3d.md) | `protocad` | `.pcf` | yes | yes |
+| [Rad CAD 1.01](rad-cad.md) | `radcad` | `.cad` | yes | yes |
+| [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
+
+- **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with new dimensions as lines and text, and new copies of symbols as loose shapes.
+- **Home Plan 3.1.** Writes it with areas as lines, letters in one size and everything at the nearest inch or more. 999 elements at most.
+- **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
+- **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
+- **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it with everything as lines, 3000 at most.
+- **PC-Draft-CAD 3.06g.** Reads it, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines.
+- **Professional Power CADD 6.5.** Reads it, but not AutoCAD's `.dwg`. Writes `.dwg`, and changes to a `.sym`.
+- **ProtoCAD 3D 2.0.** Reads it, but not the surface of a patch that doesn't have four edges. Writes it with areas as outlines and no letters beyond ASCII.
+- **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with areas as their edges and texts as lines.
+- **TurboDraw (EZCAD 2.0).** Writes it with areas as lines. Choose the size of the sheet before you load one that isn't on A.
+
+## Atari ST
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [ARCADE 1.2](arcade-atari.md) | `arcade` | `.zng`, `.bid`, `.smd` | yes | `.bid` |
+| [CAD project 1.3](cad-professional-atari.md) | `cadprofessional` | `.cad` | yes | yes |
+| [Drafix 1](drafix-atari.md) | `drafix` | `.dwg`, `.sym` | yes | `.dwg` |
+| [Easy-Draw 2.26, and others that save GEM metafiles](easy-draw-atari.md) | `gem` | `.gem` | yes | yes |
+| [First CADD 1.0](first-cadd-atari.md) | `firstcadd` | `.dwg`, `.cmp`, `.fnt` | yes | `.dwg` |
+| [Master CAD 1.00](master-cad.md) | `mastercad` | `.obj`, `.prf` | yes | `.obj` |
+| [MiniDraft 1.10](minidraft-atari.md) | `minidraft` | `.dbd`, `.blk` | yes | `.dbd` |
+| [MultiCAD 1.30](multicad-atari.md) | `multicad` | `.mdf`, `.blk` | yes | `.mdf` |
+| [ST CAD 1.2 by Yaron Kidron](st-cad-kidron.md) | `stcad` | `.cad` | yes | yes |
+| [STudent-CAD2 3.5](student-cad2.md) | `studentcad` | `.zei` | yes | yes |
+| [SuperCAD](supercad.md) | `supercad` | `.zng`, `.bid`, `.smd` | yes | `.zng` |
+| [T-CAD-Y](t-cad-y-atari.md) | `tcady` | `.tex`, `.pex`, `.pol`, `.mat` | yes | `.tex` |
+| [ZPCAD 1.00](zpcad-atari.md) | `zpcad` | `.zng` | yes | yes |
+
+- **ARCADE 1.2.** Reads it with the layers of a `.zng` from the files beside it or the folder that it names. What's drawn in XOR mode is only see-through. Writes `.bid`, as all the shapes are in those, and changes to a `.smd`.
+- **CAD project 1.3.** Writes it in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records.
+- **Drafix 1.** Writes `.dwg`, and changes to a `.sym`.
+- **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.
+- **First CADD 1.0.** Reads it, and what its converter makes for the PC. Writes `.dwg`, and changes to the others.
+- **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, with texts and curves as lines, and changes to a `.prf`.
+- **MiniDraft 1.10.** Reads it, but shapes that are mixed with what is behind them are drawn plain. Writes `.dbd`, and changes to a `.blk`.
+- **MultiCAD 1.30.** Reads it with the names of the layers if the `.INF` is beside it or in `INFFILES`. Writes `.mdf`, and changes to a `.blk`.
+- **ST CAD 1.2 by Yaron Kidron.** Reads it, but every arc is an upper half, as the angles aren't in the file. Writes it with short lines in place of round shapes, which the program opens with the wrong size.
+- **STudent-CAD2 3.5.** Reads it, but not its own fill picture, which isn't in the file. Writes it with areas that aren't boxes or round as many thin boxes.
+- **SuperCAD.** Reads it with flood fills as they are in its normal view. Writes `.zng`, and changes to the others.
+- **T-CAD-Y.** Reads it as the shapes of what's black, since its drawings are pictures without lines, texts or a scale. TeX's `.tex` is something else. Writes `.tex`, in black and white, `.pex` as its version "part", and changes to a `.pol`.
+- **ZPCAD 1.00.** Reads it with what's in its details, as its plots have. Writes it with filled areas as hatching.
+
+## Amiga
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [Home Builders CAD 2.0](home-builders-cad.md) | `homebuilders` | `.COORDINATES`, and the `.TEXT`, `.CUSTOM` and `.TYPES` beside it | yes | yes |
+| [MagnifiCAD 1.2](magnificad.md) | `magnificad` | `.cd2`, `.symbol` | yes | `.cd2` |
+| [mCAD 1.2.5](mcad-amiga.md) | `mcad` | `.cad`, and parts without an ending | yes | yes |
+| [X-CAD Designer, Professional and 2000](x-cad.md) | `xcad` | `.xdr` | yes | no |
+
+- **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots.
+- **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, and changes to a `.symbol`.
+- **mCAD 1.2.5.** Reads it, and the text files that IntroCAD's converter makes, which are the same. Writes it with everything as lines.
+- **X-CAD Designer, Professional and 2000.** Reads it, but not models from its 3D programs.
+
+## Macintosh
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [CADintosh 6.1.1](cadintosh-classic.md) | `cadintosh` | `.cad`, `.bib`, bare or in MacBinary | yes | `.cad` |
+| [Claris CAD 2](claris-cad.md) | `clariscad` | `CAD2` and stationery, bare or in MacBinary | yes | yes |
+| [MacDraft 1.2](macdraft-1.md) | `macdraft` | `DRWG`, bare or in MacBinary | yes | yes |
+| [MiniCAD+ 1.0](minicad-mac-1.md) | `minicad` | `.mcd`, or in MacBinary | yes | yes |
+| [VersaCAD 2.1](versacad-mac.md) | `versacadmac` | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | `2D` |
+
+- **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`.
+- **VersaCAD 2.1.** Writes 2D drawings, and changes to a library.
+
+## Acorn
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [AutoSketch 2.0](autosketch-acorn.md) | `autosketch2` | `,de9` | yes | yes |
+| [RiscCAD 8.01](risccad-8.md) | `risccad` | `,020` | yes | yes |
+
+- **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS.
+- **RiscCAD 8.01.** Reads it, and files from before version 8.
+
+## Commodore 64
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [CAD GEM](cad-gem-c64.md) | `cadgem` | `.seq` | yes | yes |
+| [CAD-M](cad-m-c64.md) | `cadm` | `.seq`, as all three of these are when they're copied from a disk | yes | yes |
+| [Giga-CAD 1.0](giga-cad.md) | `gigacad` | `.seq`, for `ob.` objects and `ma.` macros, but not those of GIGA-CAD Plus | yes | objects |
+
+- **CAD GEM.** Reads it in 3D. Writes it with everything as lines in one colour, and it opens in the program if its name on the disk starts with byte 1.
+- **CAD-M.** Reads it in 3D. Writes it with everything as polygons in 3 colours, 252 at most, and it opens in the program.
+- **Giga-CAD 1.0.** Reads it in 3D. Writes objects, with everything as surfaces in one colour, and changes to a macro. It opens in the program.
+
+## Amstrad CPC
+
+| program | name | files | reads | writes |
+|---|---|---|---|---|
+| [3D Studio by Cobra Soft](cpc-cobra-3d-studio.md) | `cobra` | `.obj`, `.ani` | yes | `.obj` |
+
+- **3D Studio by Cobra Soft.** Reads it, but not Wavefront's `.obj`. An animation shows its first picture, and the others are hidden. Writes `.obj`, with curves and texts as lines. The program has room for about 80 points and edges.
