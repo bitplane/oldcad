@@ -99,7 +99,8 @@ fit
 JIL2D calls a polyline a **line**. Each point extends the current line until
 you end it with **S** or `newln`. Use `add-pt 1 2` for one exact point or
 `add` for up to three parenthesized XY pairs per command. Repeat the first
-coordinate to close an outline explicitly. X increases to the right, Y
+coordinate to close an outline explicitly. A fourth pair in one `add` is
+ignored without a message. X increases to the right, Y
 upwards, and a 0° direction points right. The Geometry and Drawing pads also
 offer point entry by X offset, Y offset, XY offset and angle plus distance.
 A point by itself is valid database geometry. `fit` needs a nonzero extent
@@ -189,7 +190,9 @@ and **style** apply to the current and selected lines and set the working
 values. For exact assignments use `set-layer current 19` and
 `set-style current 3` for the current line, or use `selected` instead.
 Styles 1–7 have different stroke patterns and weights. The final Help page
-shows them. The Layers menu can hide or reveal layers, move or copy geometry
+shows them. **Hidden lines are not saved:** a drawing written while a layer is
+hidden does not contain that layer's lines, so unhide everything before
+saving. The Layers menu can hide or reveal layers, move or copy geometry
 to another layer, and give numbered layers session names. Check hidden
 layers before judging whether a load or a change worked.
 
@@ -308,7 +311,12 @@ figures `typea` through `typee`.
 The File pad can read and write `.LIB` files. **File2 > read figure**
 expects a `.FIG` and a name for its definition. The tested 1b program
 rejected its own newly saved standalone FIG at this step with **bad version
-number**. The same FIG reopened as geometry using `.read-binary`.
+number**, because figure import reads only file version 1 and 1b writes
+version 15. In a copy of the FIG, changing bytes 3 and 4 from `00 0f` to
+`00 01` made it import, and `.writefiglib` then saved it in a library. The
+same FIG reopened as geometry using `.read-binary`. A figure definition keeps
+only lines. Figure instances in an imported file are placed loose in the
+current drawing instead.
 A library supplied with the program loaded and its named figures placed
 normally. The architectural and electrical icon pages expect separate
 figure files and libraries. The configuration looks for `ARCHFIGS.LIB` and
@@ -441,7 +449,9 @@ The calculator accepts expressions. Try **What > calc**, then
 `2*{3+4}`. From Insert, `= 2*{3+4}` gives **14**. Use braces to
 group arithmetic inside the expression. Geometry interfaces often
 accept expressions and fractional values. For repeated sizes, set a named
-buffer and use it in an expression or pass it to a command. The supplied
+buffer and use it in an expression or pass it to a command. Write numeric
+settings with an equals sign, `set PX = 3.5`. In testing, `set PX 3.5` stored
+text that counted as 0 inside an expression such as `[= PX/2]`. The supplied
 startup script is an example of using variables to set the grid, cursor,
 format, scale and options. Numeric vectors such as `@v1` can hold
 coordinates. `@c0` is the current point, and adjacent current-line points

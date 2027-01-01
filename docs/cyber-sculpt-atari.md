@@ -120,7 +120,7 @@ this has not been done.
 | Entry | What it does |
 |---|---|
 | View | Box "View Objects:" with a button for each object's name, plus All, None, OK, Cancel. Names shown in reverse are the ones that are displayed. |
-| Kill | Box "Kill Objects:" with the object names, All, None, OK, Cancel: choose what to remove for good. The program warns "Once an object is killed, it is gone forever! Are you sure you want to do this?". |
+| Kill | Box "Kill Objects:" with the object names, All, None, OK, Cancel: choose what to remove for good. The program warns "Once an object is killed, it is gone forever! Are you sure you want to do this?" (from its texts). |
 | Status | Box "Cyber Sculpt Status": maximum vertices and faces, number of objects, vertices and faces in use; then, for one object at a time, its number, vertex and face count and its **name, which you can change here**, with [-] and [+] to step through the objects, [Kill] and [OK]. |
 
 View and Kill are greyed until there is an object.
@@ -279,11 +279,11 @@ A box with a drawing square on the left. On the right:
 | Load, Save, Reset | Path files (`*.PTH`). **Reset** empties the path without asking. |
 | Fixed, Contour | Whether the template keeps one direction (Fixed) or follows the curve of the path (Contour, on at start). "WARNING: A fixed template alignment with the current path will result in an odd object!" |
 | X: Y: and the stepper below | The current point's position in this view; the stepper sets the **third** coordinate, the one you cannot see. |
-| Template Scale % | Size of the template on the path (100). |
+| Template Scale % | Size of the template at the **current point** of the path (100). Each point keeps its own, so the object can taper. |
 | Exit | Back to the panel. **Return** also presses it. |
 
-Click in the square to add points one after another; an arrowhead and a box mark the last. To make a path climb, draw it in **Top** view, then
-change to **Left** and set each point's height with the stepper. Turn **Use Path** on (single click) and set several segments before making the
+Click in the square to add points one after another; an arrowhead and a box mark the last. To make a path climb, draw it in **Top** view and,
+still in Top view, set the height of the current point with the stepper (in Left view the stepper moves that point across, not up). Turn **Use Path** on (single click) and set several segments before making the
 object. "No path defined!" means Use Path is on with nothing drawn.
 
 ## The Variable Twist graph (double-click "Variable Twist")
@@ -365,11 +365,11 @@ The sizes of a move are exact whole units; use Coords to see where you are.
 | Del-Fc | Removes only faces whose three corners are all selected; the vertices stay. |
 | Flip | "Make Faces Point:" [Toward Viewer] [Away From Viewer] [Opposite of Current Direction] [Cancel]. A face that points the wrong way is invisible in CAD-3D's solid views; this turns it. |
 | 2-Way | Adds to each selected face a second one facing the other way, so it shows from both sides. |
-| Color | Box "Face Color" with grey swatches (in monochrome); "<" marks the present one. Click one, **OK**. Applies to the selected faces. |
+| Color | Box "Face Color" with 15 grey swatches (in monochrome), lightest (a new face) at the top; the "<" mark stayed at the top for faces of darker shades, so it does not show a face's shade. Click one, **OK**. Applies to the selected faces. |
 | Split | With a line selected (Line + CONTROL click): puts a new vertex in its middle and divides the faces on it. |
 | Edge / Const. | Make the selected lines **edges** (drawn solid) or **construction lines** (drawn dashed). CAD-3D can outline edges when it draws solid views and leaves construction lines out. |
-| 1-Line | Needs two selected line segments that share one vertex: "You must pick two line segments with one vertex in common!" By its name it replaces them with a single line. |
-| Glue | Needs two separate selected lines: "Select two separate lines for that operation!" It joins them with faces (judged from its name and this message). |
+| 1-Line | Needs two selected line segments that share one vertex: "You must pick two line segments with one vertex in common!" It replaces them with a single line: the shared point goes and the faces on it are merged. |
+| Glue | Needs two separate selected lines: "Select two separate lines for that operation!" It joins them with two faces. A way to select the two lines: in Vertex selection, CONTROL + drag a box round their four ends. |
 | Attach | Box "Attach objects:" listing the objects, with "Create:" for the name of the combined object, [OK] [Cancel]. |
 | Detach | Box "Detach Selected Faces", "Create Object:" name, [Detach] [Cancel]: the selected faces become an object of their own. |
 
@@ -381,7 +381,9 @@ active object!", "Lines on two separate objects!", "Already 80 objects in memory
 - **Vertex:** each left click adds a **new, loose** vertex. It does not move one; to move vertices, select them and use Drag. The depth of the new
   vertex is set by the **Y-Axis / Z-Axis** stepper, whose arrows step by 1 (the box "Setting ?-Axis Position" [OK] belongs to it; from the program's dialogs).
 - **Face:** click three vertices in turn to put a triangle between them ("You have already used that vertex in this face!").
-- The program also has a "New Vertex Position" box with X, Y and Z fields and [Enter] [Done], for typing coordinates (from its dialogs).
+- **Typing coordinates:** **double-click Vertex**. The "New Vertex Position" box has X, Y and Z fields; [Enter] (or Return) adds a vertex and
+  the box stays for the next one, [Done] closes it. Each number must be from -5600 to 5600 ("Parameters out of allowable range!").
+- **An object from nothing:** press **Active**, type a name in "Create:", **OK**. Then add vertices and make faces between them.
 
 ### View
 
@@ -398,7 +400,7 @@ active object!", "Lines on two separate objects!", "Already 80 objects in memory
 |---|---|---|
 | `.3D2` | File > Save 3D File | All objects in memory, with names, faces, colours and edge marks. It is the CAD-3D 2.0 ("The Cyber Studio") format, so CAD-3D 2.0 and programs that read it can open it. |
 | `.TMP` | Save in a template editor | One template's points and polygons. |
-| `.PTH` | Save in the 3D Path Editor | A 3D path. |
+| `.PTH` | Save in the 3D Path Editor | A 3D path, with the template scale of each point. |
 | `.CS1` | Save in the Sectional box | A cross-section definition with its outlines. |
 
 The disk comes with samples: `TUTOR1.3D2`, `TUTOR2A.PTH`, `TUTOR2B.PTH`, `WINEGLAS.TMP` (try **Load** on the Spin template editor with
@@ -419,6 +421,11 @@ file!", "File too large to merge!", "Can't create that file!", "Write error on f
 must provide a name for this object!", "Bad numeric value! Try again.", "Invalid corner selection!", "Must have at least two points!", "Run-time
 error # SS1 / SS2 / ST1", "Can't find resource files!" (the two `.RSC` files are not beside the program), "Can't allocate RAM!", "WARNING:
 Configuration file corrupted!", "Your printer is not ready to receive data."
+
+## What is saved
+
+Hidden vertices and objects switched off in **Object > View** are saved like any others; only **Kill** and **Delete** remove things. An open
+line extruded comes out as a wall with faces on both sides.
 
 ## Traps
 

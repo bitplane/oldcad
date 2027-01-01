@@ -1,0 +1,9 @@
+1,1,798,57,Face Rail(s),Oak-19
+2,1,798,38,Face Rail(s),Oak-19
+4,2,775,51,Stile(s),Oak-19
+5,1,895,900,Back,Oak ply-6
+6,1,903,613,Top,Oak ply-19
+7,1,875,584,Bottom,Oak ply-19
+9,2,876,584,Side(s),Oak ply-19
+10,1,900,117,Toekick,Oak ply-19
+12,2,875,51,Nailer(s),Oak ply-19

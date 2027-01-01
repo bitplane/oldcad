@@ -506,7 +506,7 @@ though the ruler counts downward.
 | Draw | hold the button and draw freehand; you get a node every few dots. A single click leaves a lone node |
 | Line | drag from one end to the other. Starting on a node does not join the two lines |
 | Delete | click a node. In the middle of a line, its neighbours are joined |
-| Pan | drag to move the view. Double-click to center the drawing |
+| Pan | drag to move the view. Double-click to center the drawing. In an empty drawing, dragging does nothing |
 | Add Node | click on a line. Zoom in if it misses |
 | Separate | click on a line to break it into two there |
 | Rotate | first select the nodes; press Rotate; click the point to turn about; then drag. **Down turns clockwise, up counter-clockwise**, one degree for each screen dot, and the total shows under Measure. The pop-up and status line say the reverse; the Help is right |

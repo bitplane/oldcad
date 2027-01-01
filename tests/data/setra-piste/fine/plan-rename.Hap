@@ -1,0 +1,6 @@
+REM Fichier historique crée le  1/ 1/2027
+POI P1 100 200
+POI P2 500 200
+POI P3 850 550
+REN P3 P30
+FIN01/01/2027 07:14

@@ -2,9 +2,10 @@
 
 [![The surface of a gravel stockpile as triangles](pictures/terramodel.png)](https://youtu.be/YqhNl0lU4b4)
 
-Terramodel is a surveying, terrain-modelling and road-design program for Windows from Trimble Navigation Limited (copyright 1988-2008; the About box also credits Snowbound Software, Decision Graphics, Inc. and Arthur D. Applegate). This manual covers the program as it runs with the **Field Data** module, which is what you have when no hardware key or licence for the other modules is present, and tells you what the other modules add.
 
 There's a [film of drawing a gravel stockpile](https://youtu.be/YqhNl0lU4b4) in it.
+
+Terramodel is a surveying, terrain-modelling and road-design program for Windows from Trimble Navigation Limited (copyright 1988-2008; the About box also credits Snowbound Software, Decision Graphics, Inc. and Arthur D. Applegate). This manual covers the program as it runs with the **Field Data** module, which is what you have when no hardware key or licence for the other modules is present, and tells you what the other modules add, going by the program's own help.
 
 ## Contents
 Running it today · The screen and the command line · A first survey · Selecting objects · File · Edit · View · Draw · Draft · DTM · Reports · Modify · Settings · Cogo · Roads · Window and Help · Keys and aliases · Files · What needs another module · Traps
@@ -120,7 +121,7 @@ Formats in **File > Export/Upload**: Export script manager; 3300; 3600 and 5600 
 | Edit object (`ed`) | click in **Obj**, click the object, **Edit**. For a polyline the bar offers Move (a list of operations), Cp (control point), Loc, OK, Undo, CAD, Close: you edit its vertices |
 | Break (`br`) | **Set or pline**: click the line; **Break**: click the place; OK. `Pline broken at element 1.` Repeat keeps the command going |
 | Delete line segment | click the segment (the box shows something like `3:3`), OK |
-| Clip | Mode (Inside), **Bound**: select the closed line or text, **Objs**: select the lines to be cut, OK (breaks lines at closed boundaries or text) |
+| Clip | Mode (Inside), **Bound**: select the closed line or text, **Objs**: select the lines to be cut, OK |
 | Connect | **1st line**: click near the end to be joined; **2nd line**: the same; OK. A new segment joins the two ends and they become one line |
 | Convert | **Lines**: select; **To** Set or Pline; Del old; Dup pts ok; Lay (layer); OK. Makes sets from polylines and the reverse. Without Del old the original stays underneath |
 | Copy (`co`) | 3d, Lay, **Objs**: select; **From**: click or type a base point; **To**: the destination; OK. `Copied 1 object(s).` |
@@ -154,18 +155,18 @@ New view (`vnew`), Close view (Ctrl+F4), Restore, Maximize and Minimize view man
 | Arc > Fillet (`f`) | Seg1, Seg2, Radius, Trim |
 | Arc > Set curve | pick a set point, type the Radius: puts a curve in a set |
 | Arc > Curve | Start, End, Radius, Type: a curve in a polyline |
-| Pline > Line (`pl`) | **Loc** for each vertex, Enter or **Create**; Curve, Undo, **Close pline**, New |
+| Pline > Line (`pl`) | **Loc** for each vertex, Enter or **Create**; Curve, Undo, **Close pline**, New. A polyline has one elevation for the whole line (Modify > Elevation): an elevation typed with a vertex is not kept. Use a Set for a 3D line |
 | Pline > Box | click two opposite corners |
 | Pline > Circle (`ci`) | **Center loc**, Enter or Tab, **Radius**, Enter. `New circle - Center: 1060.00,1030.00 with Radius: 20.00`. A circle is stored as a polyline with rounded corners (reports call it PLINE, 6 elements) |
 | Pline > Arc | Start, End, Radius, Type |
 | Pline > Building | Origin, then bearing (Brg) and distance (Dist) side by side |
 | Pline > Splined leader line | Beg cp, Next cp, Add Cp, Settings |
 | Pline > Plot box | Loc, Brg, Ht, Wid: a rectangle in plotting units |
-| Pline > Parabola | Origin, A, B, Exp (`y = A - x ^ EXP / B`) |
+| Pline > Parabola | press **Settings** first (ranges of x and y, number of increments, bearing), or it answers `Missing parabola settings`; then Origin, A, B, Exp (`y = A - x ^ EXP / B`). Move between the boxes with Tab: Enter creates at once |
 | Pline > Polygon | No. Sides, Distance, Center |
 | Pline > Xlines | cross-section lines along a Horizontal alignment |
 | Pline > VAL from 3D set | Set, Pline, Curr Lay |
-| Block | groups objects into a named block: Create list, Select, Origin, Name; internal blocks or external ones usable by any project |
+| Block (`block`) | the list at the left of the bar holds Create, Settings, Edit, Insert, List, Save, Modify, Multiple, Purge. **Create**: select objects, give **Origin**, press **Name**, then **Create** (the originals stay). **Insert**: choose the block name, **Insert**, then Loc, one Scale and Rot (degrees, clockwise), and **Insert**. For unequal scales or a mirror image use Modify > Scale on the inserted block (X 2, Y 0.5; X -1). External blocks |
 | Insert unit block | dialog: 1, 2 or 3 point insertion, rotate, scale |
 | Hatch enclosed area (`hat`) | pattern (from `tmodel.pat`), Scale, Obj or Loc inside the boundary |
 | Mark vertices | select a Line: marks its vertices |
@@ -182,11 +183,11 @@ While a point box is active, **right-click** for one-off snap modes: BrgBrg, Brg
 | Label points with text... | Pts, Settings, Label: "Quick point labels" |
 | Label coord. tables | Points, Origin, Settings |
 | Label profiles | Select Profiles, Settings |
-| Dimensioning | Segment or two points, Loc, Props, Dim |
+| Dimensioning (`dim`) | works with Field data, although other text commands do not. Choose **Segment** (click the line in **Seg**) or **Pt - Pt** (two points), then give **Loc**, where the dimension line goes: it is drawn at once, with its length as text (`200.00'`: a line running 100 north and 200 east, dimensioned above it, reads its east length). Pressing **Dim** afterwards draws a second copy on top. The text and its four lines are ordinary objects in a group |
 | Label angle-right; Label PI's; Label station values | Set; Hal, Offset; Hal, Offset, Station |
 | Crowfoot toggle | Seg. label |
 
-The text-writing commands (`stext`, `text`, labelling of contours, grids, sets and segments) belong to another module.
+The text-writing commands (`stext`, `text`, labelling of contours, grids, sets and segments) belong to another module; **Dimensioning** is not one of them.
 
 ## DTM
 Each layer is a terrain model of its own 3D points, sets and breaklines. Objects with no elevation take no part.
@@ -209,7 +210,7 @@ Surface commands of other modules, typed: `contour` (contour lines; DTM layer, S
 |---|---|
 | Identify object (Ctrl+I) | click an object: `PLINE 4  North 1050.00  East 1250.00 / Layer LINES, Color 15, Obj 6, Ref Obj 0,Group 0, Linetype SOLID`; buttons Edit, Delete, Id, Close |
 | Area/Perimeter | Mode Line, click a closed line: `Area: 60000.00 SQ FT (1.38 ACRES)  Perimeter: 1200.00 ft`. `Unable to get record's area.` means nothing closed was picked |
-| Distance (`d`) | From, To, Accumulate: `64.03 ft (1.28 in @ 1: 600)` |
+| Distance (`d`) | From, To, Accumulate: `64.03 ft (1.28 in @ 1 : 600)` |
 | List (`li`) | **Layers** (at once), **Objs**, **Points** (select, then Options and List), **Upts**, **Sets**, **Plines**, **Lots** |
 | Identify station | Alignment, Point: station and offset |
 | Identify angle | 2 lines or 3 points (Pvt, Ahd, Defl) |
@@ -237,7 +238,7 @@ All take an **Objs** selection and OK.
 | Rotate (`ro`) | **Around**, **Angle**; positive is clockwise |
 | Scale (`sc`) | **Loc** (base point), X, Y |
 | Spline/Despline | Plines: None, B Spline or Overhauser. `1 plines splined.` |
-| Set smooth | Sets: Soft, Hard, Sharp or Dead: how the surface is smoothed across the set (smoothness attribute) |
+| Set smooth | Sets: Soft, Hard, Sharp or Dead: how the surface is smoothed across the set |
 | Object On (`on`) | a hidden object cannot be clicked: right-click, Layer, press Space, pick its layer in "Select by layer(s)", OK, OK |
 | Object Off (`of`) | hides the selected objects; this is saved in the file |
 
@@ -295,7 +296,7 @@ Aliases, from the file `alias.ini`: 2p twopl, 3p threepc, a all, bb bbear, bd bd
 ## What needs another module
 Field data gives most of the drawing, editing, import, export and reporting described here. It does not give: **plotting** (`plot`, `plotset`, `carousel`), **text** (`stext`, `text`, `textalong`, `textscale`, `styleset`), **contours and surface tools** (`contour`, `contouratelev`, `labelcontours`, `spot`, `dtmgrid`, `dtmarea`, `dtmshot`, `profile`, `design`, `merge`, `pad`), `autoset`, `gridmake`, `filter`, `stream`, `hatch`, `dynaview`, `mirror`, labelling (`labelsets`, `labelgrid`, `labelseg`, `labelhal`, `draftset`, `ddist`), and the design-criteria VAL editor. These answer `This command requires another module!` (buttons OK, Products); `planset` says `This TML required an additional module`. There are no Hydro, Pipe or Tunnels menus. Some commands that do run: `matrix`, `closefig`, `varioff`, `drape`, `avgend`, `match`, `active`, `gridset`.
 
-The program's full range also covers plan sheet assembly (`planset`, `pssheet` and the rest), hydrology (basins, hydrographs, ponds), pipe design, tunnels, roadway design with templates and superelevation, and construction staking reports.
+The program's full range, from the help, also covers plan sheet assembly (`planset`, `pssheet` and the rest), hydrology (basins, hydrographs, ponds), pipe design, tunnels, roadway design with templates and superelevation, and construction staking reports.
 
 ## Traps
 - A surface on layer 0 gives no volume: use a named layer.
@@ -310,4 +311,5 @@ The program's full range also covers plan sheet assembly (`planset`, `pssheet` a
 - Object Off is not undone by Undo.
 - In the Raw Data Editor's assertion box press Continue.
 - Clear the Name box between points, or names repeat.
+- After the program has been ended from outside, the next start shows `AutoSave Recovery`: **Open the AutoSave files now** or **Discard the AutoSave files**.
 - Some command bars are wider than the space beside the message pane, so their last buttons are cut off: Enter runs the default button.

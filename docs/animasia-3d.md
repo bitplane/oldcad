@@ -57,14 +57,14 @@ Selected points show as green dots and a selected surface is outlined. Shift+Opt
 1. **File > New** (Command-N). A black window "Untitled" opens.
 2. Click the **Polygon** tool (right column, fifth row). Click six corners of half a cup's outline, then press Return. Watch `h:` and `v:` at the top of the window to place them:
 
- | Point | h | v |
+   | Point | h | v |
    |---|---|---|
- | 1, bottom of the axis | -22 | -50 |
- | 2, the foot | 48 | -50 |
- | 3, outer lip | 78 | 77 |
- | 4, inner lip | 62 | 77 |
- | 5, inside of the bottom | 34 | -31 |
- | 6, on the axis again | -22 | -31 |
+   | 1, bottom of the axis | -22 | -50 |
+   | 2, the foot | 48 | -50 |
+   | 3, outer lip | 78 | 77 |
+   | 4, inner lip | 62 | 77 |
+   | 5, inside of the bottom | 34 | -31 |
+   | 6, on the axis again | -22 | -31 |
 
    The first and sixth points are the axis of the cup.
 3. Click the **Pointer** tool. Option-click the first point, then Shift+Option-click the sixth. Both get green dots.
@@ -145,7 +145,7 @@ Camera menu, or the keys: **Main** Command-0, **Front** Command-1, **Right** Com
 | Command | What it does |
 |---|---|
 | Make Object Current | looks through any object; a linked object cannot be used |
-| Move In / Move Out (Command-+ / Command--) | moves the camera closer or away |
+| Move In / Move Out (Command-+ / Command--) | moves the camera closer or away. The steps are large: in a new world, whose Main camera is 100 units in front of the ground's middle (Z = -100), one Move In took it to Z = 0, where shapes drawn at Z = 0 can no longer be seen; one Move Out took it to Z = -200 |
 | Point at Objects | aims the camera at the middle of the selection |
 | Untilt to Ground (Command-\) | levels the camera |
 | Perspective (Command-Y) | switches perspective, on by default |
@@ -189,7 +189,7 @@ Appearance menu:
 
 - **Centers** and **Names** show each object's centre (the point it turns and sizes about) and name. **Recenter** (Command-R) puts the centre in the middle of the object, or of its selected points and surfaces. **Rename...** (Command-").
 - **Put in Current Group** (Command-G).
-- **Subdivide Surfaces**, **Convert Surfaces to Paths**, **Convert Paths to Surfaces**. A path cannot be extruded until it is converted.
+- **Subdivide Surfaces**, **Convert Surfaces to Paths**, **Convert Paths to Surfaces**. A path cannot be extruded until it is converted. Subdivide Surfaces works on **selected surfaces** (Command-click a surface): with only the object selected it does nothing and says nothing. A rectangle's one surface becomes four triangles that meet at a new point in the middle.
 - **Flip...**; **Fix** freezes the current size and turn as the new 100 %; **Fuse** joins objects into one, keeping the attributes of the one whose centre is selected, else of the one with most points.
 
 ## Groups
@@ -294,6 +294,8 @@ The **Ground** is the floor grid and the **Anchor** a movable reference point.
 - BackSpace deletes the selected objects when you are not typing in a box.
 - Lathe on an open path does nothing and says nothing. Lathe wants two points, Ring and Spiral one, Path Extrude a selected surface.
 - New lights cannot be seen until the Lights group is made visible.
+- Everything is slow on an unaccelerated IIGS: wait for one step to finish before the next. Box appearance and hidden groups help.
+- With Auto-Tweening on, moving something at a later time animates the whole stretch since its last key moment. Mark the attribute first if it should stay still until then. Turn Auto-Tweening off before repositioning cameras you do not want to move gradually.
 - A click inside the outline of a large object picks that object, even over a smaller one inside it. Make a surrounding object (a case, a room) last, or pick by name.
 - When turning or moving with key moments set, hold the button still for a moment at both ends of the drag: a quick drag can be lost. Control-drag with Rotate turns about 1 degree per pixel.
 - Everything is slow on an unaccelerated IIGS: wait for one step to finish before the next. Box appearance and hidden groups help.

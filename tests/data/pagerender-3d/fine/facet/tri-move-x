@@ -1,0 +1,5 @@
+facet   cart   Results:tri-move-x
+center  5.000  0.000  0.000 
+axis  theta 0.000   phi 0.000
+
+f00   5 0 0   5 10 0   15 0 0

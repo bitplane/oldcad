@@ -122,7 +122,7 @@ The author advises giving the same place the same point number. Two points at on
 
 ### Object numbers
 
-They need not be unique. Faces with the same number can be looked at together with **Edit > Show Objekt**.
+They are 16-bit integers (a larger number such as 40000 is saved as a negative one). They need not be unique. Faces with the same number can be looked at together with **Edit > Show Objekt**.
 
 ### A mistake hangs the program
 
@@ -136,6 +136,10 @@ The program does not check the file and has no error message. In each of these c
 You must then reset the Atari and start the program again. Check these four things first.
 
 Files from version 0.9 of the program cannot be read; only their point table can be reused.
+
+### Size
+
+A model of 400 points and 300 faces works. One of 800 points and 600 faces crashed the program back to the desktop. Large models take a while to draw; the mouse pointer is hidden until it is done, and keys are best left alone until it is back.
 
 ## First session
 
@@ -190,7 +194,7 @@ The `.PER` you save holds the present Standort, Blickpunkt and Mittelpunkt and t
 | β | the Y axis | +X to +Z (up) |
 | δ | the X axis | +Y to +Z (up) |
 
-Click **Let's Fetz!** to carry it out or **Abbruch** to cancel. These commands change the point coordinates themselves, so the result is saved by Sichern. Expect tiny rounding errors (3.500003 for 3.5). To get the old model back, load the file again. A shift moves the model only; Blickpunkt and Mittelpunkt stay where they were, so a large shift takes the model out of the picture.
+Click **Let's Fetz!** to carry it out or **Abbruch** to cancel. When several are given at once they are done in the order α, β, δ, then the shift. These commands change the point coordinates themselves, so the result is saved by Sichern. Expect tiny rounding errors (3.500003 for 3.5). To get the old model back, load the file again. A shift moves the model only; Blickpunkt and Mittelpunkt stay where they were, so a large shift takes the model out of the picture.
 
 ### Sicht (View)
 
@@ -221,7 +225,7 @@ A tick marks what is on. At start Guck and Horizont are on.
 |---|---|---|
 | Sicht | `S` | can be ticked; it makes no visible difference in an ordinary view |
 | Guck | `G` | the × at the Blickpunkt |
-| Punkt | `P` | draws the points only, as dots |
+| Punkt | `P` (press p without Shift) | draws the points only, as single dots; only points that belong to a face. Exports still contain the lines |
 | Horizont | `H` | the horizon line |
 | Nummern | `N` | (point numbers) greyed out: not available |
 | Hidden | ^H | removes hidden lines |
@@ -253,7 +257,7 @@ Return closes them.
 
 ## Joining models
 
-**Zuladen** adds the points and faces of a second file. Its Standort, Blickpunkt and Mittelpunkt replace yours. The program takes the point numbers as they are ("die Punkte ohne Rücksicht reingezogen"), so if both files use the same numbers, faces get the wrong corners and the picture is garbled.
+**Zuladen** adds the points and faces of a second file. Its Standort, Blickpunkt and Mittelpunkt replace yours. The program takes the point numbers as they are ("die Punkte ohne Rücksicht reingezogen"), so if both files use the same numbers, faces get the wrong corners and the picture is garbled. Don't save such a model: the file holds each number twice and may look different again when reopened.
 
 To avoid that:
 
@@ -268,10 +272,10 @@ A second model is placed where its coordinates say. To put a copy somewhere else
 
 ## Exports
 
-Both formats hold **only the flat picture as lines**, in the present view: no 3D and no faces. With Hidden on you get only the visible pieces. In the wire-frame an edge shared by two faces is written for each of them.
+Both formats hold **only the flat picture as lines**, in the present view: no 3D and no faces. With Hidden on you get only the visible pieces. In the wire-frame an edge shared by two faces is written for each of them, and a single line (a face of two points) is written twice. Lines that run off the screen, after zooming or moving the picture, are written in full with coordinates outside the screen area. Each press of `<` or `>` changes the size by a factor of 1.2.
 
 - **`.CAD` is for TechnoBox's CAD program for the Atari** (the menu calls it Campus; the Infos page "TechnoBox-CAD"). It is binary: a 64-byte header, then 20 bytes per line: a 4-byte mark and x1, y1, x2, y2 as Motorola Fast Floating Point numbers. They are millimetres with y upwards; the 640 × 400 screen covers about 320 × 200 mm.
-- **`.AOB` is for Arabesque**, the Atari drawing program (its vector object file; the program also calls it "ABM"). It is binary: an 18-byte header starting `tC`, then 26 bytes per line, with coordinates as 16-bit integers equal to the screen position × 22.5, y downwards.
+- **`.AOB` is for Arabesque**, the Atari drawing program (its vector object file; the program also calls it "ABM"). It is binary: an 18-byte header starting `tC`, then 26 bytes per line, with coordinates as signed 16-bit integers of about the screen position × 22.47, y downwards.
 
 To export a measurable plan, press `V` first, then export.
 
@@ -295,6 +299,7 @@ To export a measurable plan, press `V` first, then export.
 | Faces vanish with Hidden on | wound anticlockwise; reverse the point order |
 | A door or window vanishes | it lies in the wall; move it slightly outwards |
 | Just after loading with Hidden on, something is missing (seen after a model with a vanished face) | press ^H twice to redraw |
+| A line that ends behind the viewpoint is missing | it is left out whole, not cut off (seen with one line); move the Standort further back |
 | Much of the picture is missing from some viewpoints | the author names this as a weakness: some borderline cases are not handled. Move the Standort a little |
 | You can see into an object from behind | a face has no back; add faces wound the other way |
 | Empty window after using the arrow keys | press the opposite arrows; reloading does not help |

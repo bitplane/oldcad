@@ -11,9 +11,10 @@ Richpeace Garment CAD (富怡服装CAD) is made by Richpeace Group Co., Ltd. of 
 
 The folder also holds `RP-PDS.exe` and `PlotCenter.exe` (the plotter output centre), which this guide does not cover.
 
-The maker's manual is in two Windows Help files in Chinese, `RP-DGS.HLP` and `RP-GMS.HLP`, in the program folder. The English program's Help menu only has About, so open the `.HLP` files with a WinHelp viewer.
 
 There's a [film of drawing a canvas tool roll](https://youtu.be/YRqFE9Aa7fU) in it.
+
+The maker's manual is in two Windows Help files in Chinese, `RP-DGS.HLP` and `RP-GMS.HLP`, in the program folder. The English program's Help menu only has About, so open the `.HLP` files with a WinHelp viewer.
 
 ## Installing and running
 
@@ -36,7 +37,7 @@ Mouse and keys:
 
 - Tools with a small triangle hide others: hold the button for a moment, then click the one you want.
 - A tool's **right-click** usually means "selection finished", "next step" or "done". On empty canvas, after some tools, it shows a small pop-up with Modify, Intelligent pen, Undo and Esc.
-- Typing a number and pressing Enter replaces many dialogs: with the rectangle, click the first corner, type the width, Enter, the height, Enter.
+- Typing a number and pressing Enter replaces many dialogs: with the rectangle, click the first corner, type the width, Enter, the height, Enter. The rectangle grows from the first corner towards the side where the pointer is at that moment.
 - **Space bar** held: zoom tool; the mouse wheel zooms at the pointer (rolled forward it zoomed out), and right-click shows everything. Space tapped over a piece: the piece follows the pointer, click to drop it. Numeric keypad + and − zoom; arrow keys pan (the drawing moves opposite to the arrow).
 
 | Key | Action | Key | Action |
@@ -163,7 +164,7 @@ When **Set curve colour and type** is active two more boxes appear: curve shape 
 
 **The intelligent pen.** It draws and also edits.
 
-- Click, click draws a line. After the first point **right-click switches between T-square mode** (horizontal, vertical, 45°; box "Length") **and free mode** (box "Length and angle"); the choice stays for the next line. Shift switches between straight segments and curve. For a curve through three points: first point, right-click to free mode, second, third, right-click to finish.
+- Click, click draws a line. After the first point **right-click switches between T-square mode** (horizontal, vertical, 45°; box "Length") **and free mode** (box "Length and angle"); the choice stays for the next line. Through several points you get a curve; **hold Shift down** while clicking them for straight segments. For a curve through three points: first point, right-click to free mode, second, third, right-click to finish.
 - Drag on empty canvas: a rectangle. Right-click a line: Modify. Shift+right-click a line: box "Adjust Curve" (Old length, New length, Inc.or dec.). Box lines, press Delete: erased. Box a line, click another line: it is extended to that line (two boxed lines, or trimming). Drag a line: a parallel line, with its distance shown. Drag from a key point to a line: compasses (to a second point: double compasses).
 - Also: box two lines, right-click: join them in a corner; box four: dart hill. Right-button box round a line: snip or join. Shift with a box: move/copy, dart transfer or shrink dart.
 
@@ -222,7 +223,7 @@ Further tools of the manual: parallel adjust, proportional adjust (move selected
 
 ## RP-DGS: sizes and grading
 
-**Size table** (Ctrl+E, "Edit size table"): header cells are size names, the first column can hold measurement names, each size has a colour box. Buttons: **Open** and **Save** (reuse a table), **Delete**, **Insert**, **Base size**, **Calculate**, **Import**, **Clear empty** (drops blank columns), **Group** (size groups); a unit box (cm). The radio button marks the base size.
+**Size table** (Ctrl+E, "Edit size table"): header cells are size names, the first column can hold measurement names, each size has a colour box. Buttons: **Open** and **Save** (reuse a table), **Delete**, **Insert**, **Base size**, **Calculate**, **Import**, **Clear empty** (drops blank columns), **Group** (size groups); a unit box (cm). The radio button marks the base size. Do not press Enter after typing a name or value: Enter presses **Ok** and closes the table; click the next cell instead. A name typed into the blank first column inserts the size there and shifts the others one column right. On a piece already graded, sizes added at either end of S, M, L came up graded by the same step (XS −2 cm, XL +2 cm where S and L were −1 and +1).
 
 **Point grading** with the Grade table (a list of sizes with dX and dY, shown as "Absolute" figures): select one or more points with Select pattern control point; type dX and dY for sizes other than the base (in a grouped table also for another group's base), then press **X equal**, **Y equal** or **XY equal** to spread one size's step over the others. X is positive to the right, Y positive upward. The box in front of each size name shows or hides that size in the nested drawing (untick S and its outline goes). The table also: copies a point's grading and pastes it (XY, X only, Y only), reverses its sign (X, Y or both), switches between relative and absolute figures.
 
@@ -248,11 +249,13 @@ Further tools of the manual: parallel adjust, proportional adjust (move selected
 | Print Measure Table > Print, Preview | The size table |
 | Print pattern Info... | Piece sheets: name, comment, fabric, quantity, all or visible pieces |
 | Print Style info... | Summary of all pieces, all or one size and fabric |
-| Print pattern..., Printer setup... | Print on a Windows printer |
+| Print pattern... , Printer setup... | Print on a Windows printer |
 | Degitizer setup... | (so spelled) digitizer type, size, port, button layout, accuracy |
 | Exit | |
 
 **Edit**: Cut pattern (Ctrl+X), Copy pattern (Ctrl+C), Paste pattern (Ctrl+V, also into another file); Assist curve control point to grading / to nongrading; Auto arrange patterns (with a gap and the paper width); Save patterns position and Load patterns position; Copy bitmap (copy the Pic Lib selection as a picture for other programs).
+
+**Pattern > Make pattern** (rectangle: the first box is the height, the second the width; or circle by radius) puts the new piece in the pattern list but not in the work area: press Ctrl+F12 to bring it down. **Text characters**: the program stores text in the Windows ANSI code page; on an English system, characters outside it turn into `?`, and on a Chinese (code page 936) system Chinese text is stored as GBK.
 
 **Pattern**: Style info (style name, notes, customer, order number, style picture, fabric names; can be printed along the grainline and passed to the marker); Pattern Info (name, comment, fabric, copies, left/right); Global data (area and perimeter by fabric and piece); Delete select patterns (Ctrl+D); Delete all pattern in working area; Clear select patterns (back to the list, not deleted); Clear pattern grading (Ctrl+G); Clear assist curve grading; Clear corner notch; Clear text of patterns; Delete all assist cuves (sic) / temp assist curve in pattern; All patterns hang up (F12); All patterns down (Ctrl+F12); Redef Grainline...; Assist curve auto grading with outline; Disjoin border and assist curve; Make pattern (ready-made rectangle or circle piece); Create, Delete, Show/hide shadow (keep the old outline visible while you revise); Move pattern to design pos; Create design lines by pattern; Guideline Parallel. The explanations in brackets in this paragraph, apart from Clear pattern grading, come from the manual.
 

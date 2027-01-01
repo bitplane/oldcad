@@ -70,7 +70,7 @@ Commands act on the selection. With nothing selected, Export, Print and Print Pr
 * **Select Model, Select Group, Select Item** — what a pick in the viewer selects; Item is the default.
 * **Select All**, **Unselect All**.
 * **Advanced Selection** — a dialog that picks by *Name*, by *Type* or by a *Fitness* range (*From*/*To*), with *By Name*, *By Type* and *Fitness* boxes to say which tests apply.
-* **Group** / **Ungroup** — gather the selected items into a group, or break it up. A selected group is outlined in orange, single items in red.
+* **Group** / **Ungroup** — gather the selected items into a group, or break it up. A selected group is outlined in orange, single items in red. To ungroup, choose **Select Group** and click the object so that it turns orange (Select All in Item mode does not select the group as such). Groups did not nest: grouping a group together with another object gave one group of all the items (and left an empty group in the file).
 
 Right-clicking in the viewer opens a menu with **Select** (a submenu running from the whole model, through any groups, down to the item under the pointer), **Selection Mode** (Models, Groups, Items), Cut, Copy, Paste, Duplicate, Delete, Import, Export, View > Home and Properties; these act on what is under the pointer. The Project Browser has a similar menu with Select, New and View added; its View shows just that model, or every model of a set in its own viewport. A left click in the browser only highlights an entry, it does not select the object.
 
@@ -121,7 +121,7 @@ All except Undo need a selection; Paste needs something on the clipboard.
 
 ### Insert Simple Shape
 
-A list, a preview, and a *Surface Triangulation* slider from Coarse to Fine. The shapes: **Cone** (InventorCone, Cone1–3, Trunc_Cone1–3), **Cube** (InventorCube, Cube1–3), **Cylinder** (InventorCylinder, Cylinder1–3), **Ellipsoid** (1, 1_1, 1_2, 2, 2_1, 2_2, 3, 3_1, 3_2), **Sphere** (InventorSphere, Sphere1–2), **Torus** (1, 1_1, 1_2 to 3_2) and **Tube** (1–6). The shape is added to the current model. Cube1 runs from 0 to 1 on each axis; a sphere is centred on the origin. A coarse Cube1 has 48 triangles, the default one 432.
+A list, a preview, and a *Surface Triangulation* slider from Coarse to Fine. The shapes: **Cone** (InventorCone, Cone1–3, Trunc_Cone1–3), **Cube** (InventorCube, Cube1–3), **Cylinder** (InventorCylinder, Cylinder1–3), **Ellipsoid** (1, 1_1, 1_2, 2, 2_1, 2_2, 3, 3_1, 3_2), **Sphere** (InventorSphere, Sphere1–2), **Torus** (1, 1_1, 1_2 to 3_2) and **Tube** (1–6). The shape is added to the current model. A model or model set made with **Project > New** does not become the current one by itself: a shape inserted straight afterwards still went into the first model. Cube1 runs from 0 to 1 on each axis; a sphere is centred on the origin. A coarse Cube1 has 48 triangles, the default one 432.
 
 ### Move, Rotate, Scale
 
@@ -129,6 +129,8 @@ Select, then choose the tool. A bar with number fields appears above the viewer,
 
 * **Type it:** double-click a box, type, press Tab.
 * **Drag a handle:** three **very small** coloured handles sit at the centre of the selection, red for X, green for Y, blue for Z, round a yellow one (arrows for Move and Scale, balls for Rotate). Hold the left button on one, move slowly and let go; the number boxes and the status bar follow ("Move: X: 0.430 Y: 0.000 Z: 0.000 METERS"). The handles are drawn in the model's space, so they grow when the view zooms in. Dragging the object itself does nothing. A Rotate drag on the red ball turned the object about all three axes at once (X 19.7, Y 4.6, Z 7.4 degrees); type the angles when you want one axis only.
+
+**A negative Scale factor does not mirror:** typing -1 gave a factor of 0.001, which leaves a flat slab. Use Mirroring.
 
 The **green arrow** accepts; **Enter** also accepts, but not while the cursor is in a number box. **Esc** cancels.
 
@@ -211,7 +213,7 @@ The usual pattern: select the **target** (the thing to change), choose the tool,
 * **Glue** — joins the selected objects into one.
 * **Polymesh Manipulation** (Ctrl+Y) — click the operation button you want first, even if it looks pressed already; for moving, the status bar then says "Select vertex to move !" (under Wine a click on a vertex of a wireframe cube did not pick it). It edits the mesh itself: move a vertex, move vertices symmetrically, delete a vertex, bisect an edge, divide a polygon, divide all polygons, quadruple a polygon, quadruple all; a *restricted manipulation area* can limit the effect.
 * **Simplify Polymesh** — reduces the number of polygons. It is slow: at the *coarse* end a cube of 11,532 triangles came down to 9,250 after a couple of minutes, with "Simplifying ..." and a percentage in the status bar. Wait for it to finish.
-* **Smooth** — smooths the surface; a slider from *rough* to *smooth* appears with a round green button. It moves the points and keeps the number of triangles, and it shrinks the shape: at the *smooth* end a 1 m cube of 48 triangles collapsed to a speck 2 cm across, which looks like an empty view.
+* **Smooth** — smooths the surface; a slider from *rough* to *smooth* appears with a round green button. It moves the points and keeps the number of triangles, and it changes the size: a few steps from *rough* a 1 m cube of 48 triangles bulged to 1.06 m, and at the *smooth* end a 1 m cube of 48 triangles collapsed to a speck 2 cm across, which looks like an empty view.
 
 ## Display menu
 
@@ -260,7 +262,7 @@ With the default settings (Polymesh only), units are whatever you modelled in, a
 | 3D-Studio `*.3ds` | mesh, object name and a material |
 | TrueSpace Caligari `*.cob` | binary; mesh, name and a material. **Position and size are lost:** the model is centred on the origin and scaled evenly so that its longest side is 6 |
 | Pov-Ray `*.pov` | text scene with camera, two lights, textures and the mesh |
-| AutoCad `*.dxf` | `3DFACE` triangles on a layer named after the object, one colour number (1 for a red object); no header settings |
+| AutoCad `*.dxf` | `3DFACE` triangles on a layer named after the object, one colour number (1 for a red object, 5 for a blue one, 250 for the default grey); no header settings. In layer names spaces and accented letters become `_`, and long names are cut to 127 characters |
 | Stereolitography `*.stl` | text STL: triangles only |
 | Alias\|Wavefront `*.obj` | points and faces only, no material file |
 | Haines NFF `*.nff` | text; points and faces with the object name |
@@ -301,7 +303,7 @@ General:
 * *Default Directory* — where the file dialogs start; installed as `..\..\..\samples`.
 * *Use Milestones* — on.
 * *Size of grid units* — 1.
-* *Unit of Mesurement* (spelled so) — METERS. Also millimetre, centimetre, kilometre, inch, foot, yard, mile, point and nautical mile. Changing it does not resize anything: the model stays in metres inside, and the number boxes and status bar **convert** to the unit chosen (a 1 m ball reads 39.370 with INCHES, and values typed are inches). The choice is kept from one run to the next.
+* *Unit of Mesurement* (spelled so) — METERS. The list holds KILOMETERS, METERS, CENTIMETERS, MILLIMETERS, MICROMETERS, NANOMETERS, MILES, YARDS, FEET, INCHES, POINTS, NAUTICAL_MILES, ANGSTROMS and MICRONS. Changing it does not resize anything: the model stays in metres inside, and the number boxes and status bar **convert** to the unit chosen (a 1 m ball reads 39.370 with INCHES, and values typed are inches). The choice is kept from one run to the next.
 * *Surface* slider, Coarse to Fine — only how surfaces are shaded: coarse shows each flat polygon, fine shades smoothly. The mesh is not altered.
 
 Color: *Background* and *Default Material* (used for imported objects without a colour); selection colours for *Model*, *Group* and *Item*; feature line colours for *Detected Edges*, *Defined*, *Selected*, *in Progress* and *Matched* lines.
@@ -312,6 +314,9 @@ Color: *Background* and *Default Material* (used for imported objects without a 
 
 * **Save after Mirroring can keep the old shape** — see the warning under *Project menu*.
 * **Everything is grey:** select something first.
+* **Wrong colours after Open:** a project with objects of several colours can be drawn all grey. Choose **Viewing > Views > Front**, then **Isometric**; the file is not changed.
+* **Very long names:** with an object name of 300 characters the project saves and opens, but exporting it to VRML 1 or DXF ends in a program error.
+* **Preferences will not close:** after a file has been saved or exported in another folder, **OK** can answer "Invalid directory or directory not found!", because the installed *Default Directory* is a relative path. Type a full path there.
 * **Clicks do nothing** (Wine): see *Getting it running*.
 * **Enter does not accept** Move, Rotate or Scale while the cursor is in a number box: use the green arrow.
 * **Dragging turns the view instead of drawing or picking:** press Tab over the viewer.

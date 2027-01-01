@@ -41,9 +41,9 @@ Start the program (above). You have an empty window titled `Untitled` with ruler
 the rulers: "4, 2" means 4 ft across and 2 ft down. A menu is used by pressing on its title, moving to the item and
 releasing.
 
-1. **Scale.** Choose Options > Scale.... `Feet-Inches` and `1/4" = 1'` should be marked, as they are in a new drawing.
+1. **Scale.** Choose Options > Scale... . `Feet-Inches` and `1/4" = 1'` should be marked, as they are in a new drawing.
    Click `Ok`.
-2. **Grid.** Options > Grid...: click `1'`, tick `Show Grid` and `Snap To Grid`, click `Ok`. Dots appear 1 ft apart.
+2. **Grid.** Options > Grid... : click `1'`, tick `Show Grid` and `Snap To Grid`, click `Ok`. Dots appear 1 ft apart.
 3. **Readout.** Options > Show Measurements puts a `Length:` and `Angle:` bar under the window title, which follows
    what you draw.
 4. **Walls.** Click the wall tool (third from the top, a double slanting line). In the line widths under the tools
@@ -108,7 +108,7 @@ the other. A new object takes the current line width, colour and pattern.
 | Freehand (the loop-shaped icon, ninth) | a free-hand closed shape | press, move along the outline, release; the shape is closed back to where you started |
 | Stud (drawn as `000`) | a row of wall studs or beams, seen end on | drag |
 | Dimension | a dimension arrow labelled with its length, such as `8'0"` | drag along the thing to measure |
-| Text | a line of text | click where it starts, type, then pick the arrow tool |
+| Text | a line of text | click where it starts, type, then pick the arrow tool. Return starts a second line, which is a separate object |
 
 Traps:
 
@@ -121,7 +121,7 @@ Traps:
 ### Selecting, moving, colouring
 
 With the arrow, click an object to select it. Drag it to move it. Hold Apple and click to add more unlocked objects to
-the selection; Edit > Select All (Apple-A) takes everything. With a selection, clicking a colour
+the selection **; Edit > Select All (Apple-A) takes everything. With a selection, clicking a colour
 or pattern gives it to the selected objects. **Trn** makes the selected object's fill transparent, so that only its
 outline is drawn and what lies under it shows.
 
@@ -131,7 +131,7 @@ outline is drawn and what lies under it shows.
 `Other:` number), `Board Size` (`2` inch side x `4` inch top x `8.00` ft length) and eight `Orientation` pictures.
 Set it before drawing. Selecting a run of studs and choosing Edit > Info
 reports it; the program has wording for Coverage Area, Linear Feet, On Center Spacing, Board Size, Number of Boards
-and the view (End, Side or Top).
+and the view (End, Side or Top) **.
 
 ## Colours, patterns and blends
 
@@ -149,10 +149,10 @@ changes with it.
   Blue sliders for the current colour; the box at its top left closes it.
 
 Black and white, at the two ends, are reserved for the screen and cannot be changed. You cannot place a colour on
-itself or blend two neighbours, and these buttons work with colours only, not patterns.
+itself or blend two neighbours, and these buttons work with colours only, not patterns **.
 
 The changed palette **stays after File > New**. **Options > Default Colors** restores it, and **Default Patterns**
-does the same for patterns. A saved drawing carries its palette, so opening a
+does the same for patterns **. A saved drawing carries its palette, so opening a
 file can change the colours on the screen.
 
 **Options > Patterns...** opens a pattern editor: an 8 x 8 grid that you paint with the colours, with Ok, Cancel,
@@ -165,17 +165,20 @@ Save and Load. Pattern sets are files of their own; disk 1 has a `PATTERNS` fold
 |---|---|---|
 | New | Apple-N | an empty drawing. A changed drawing is asked about first: `Save changes to "name" before ...?` Yes, No, Cancel |
 | Open... | Apple-O | the `Open which file?` box; see Files and disks |
-| Close | Apple-K | closes the drawing, asking about unsaved changes |
+| Close | Apple-K | closes the drawing, asking about unsaved changes ** |
 | Save | Apple-S | saves; a new drawing gets the Save box |
 | Save As... | | saves under another name |
 | Revert | | asks `Revert to the last version of "Shed" saved?` with OK and Cancel, and brings back the saved drawing. Dim until a saved or opened drawing has changes |
-| Scan... | | wants a drawing open first: `Scan: Open any file to begin.` |
-| Overlay... | | asks `Overlay which file?`, to lay another file into this drawing |
-| Save Paint Files... | | saves the drawing for a paint program |
-| Delete... | | deletes a file from disk |
+| Scan... | | wants a drawing open first: `Scan: Open any file to begin.` ** |
+| Overlay... | | asks `Overlay which file?`, to lay another file into this drawing ** |
+| Save Paint Files... | | saves the drawing for a paint program: a Save box, then a 32K super hi-res picture (ProDOS type $C1), named with `.1` added (`Paint.Rect.1`) |
+| Delete... | | deletes a file from disk ** |
 | Choose Printer... | | the system's printer choice |
 | Page Setup..., Print... | Apple-P | see Printing |
 | Quit | Apple-Q | asks `Are you sure you want to quit?` |
+
+**Save, Save As, Close, Print and Save Paint Files are dim while the drawing has no object**, even after you have
+cleared everything from a saved drawing: an empty drawing cannot be saved.
 
 ## Edit menu
 
@@ -184,7 +187,7 @@ Save and Load. Pattern sets are files of their own; disk 1 has a `PATTERNS` fold
 | Undo | Apple-Z | takes back the latest change; same as the Undo button. Dim after a save |
 | Cut | Apple-X | removes the selection to the clipboard |
 | Copy | Apple-C | copies the selection |
-| Paste | Apple-V | puts the clipboard back, selected, on top, a little up and left of the original |
+| Paste | Apple-V | puts the clipboard back, selected, on top, in the middle of the window (not where you copied it from) |
 | Clear | | removes the selection without the clipboard |
 | Select All | Apple-A | selects every object |
 | Lock | Apple-L | protects an object: it cannot be dragged, its handle shows a small ring, Info adds `Locked` |
@@ -238,15 +241,37 @@ rotate and recolour it, and UnGroup splits it into its lines and shapes.
 
 As an example of the sizes, the plan swing door at the start of the third row of Doors is 3'1" wide and 3'2" high.
 
+### Letter keys place pieces
+
+With no text being typed, pressing a letter puts a ready-made piece in the middle of the window, selected. It is quick,
+but it also means that a name typed when the Save box is not open fills the drawing with pieces (Apple-Z takes back
+the last one).
+
+| key | piece | key | piece |
+|---|---|---|---|
+| A | long bathtub | N | circle with cross-hairs, half filled |
+| B | square fitting with a rounded inner outline | O | small socket symbol |
+| C | oval bath | P | circle with a filled triangle |
+| D | swing door, in plan | Q | line with a zigzag break |
+| E | panelled door, seen from the front | R | diamond with a cross |
+| F | small socket symbol | S | rectangle with an X |
+| G | narrow two-panel door, seen from the front | T | toilet |
+| H | wide box with two slots along its back | U | toilet at an angle |
+| I | quarter-circle winding stair | V | line with a half-round bump |
+| J | fan-shaped winding stair | W | wash basin |
+| K | short straight stair | X | wash basin at an angle |
+| L | straight stair with more treads | Y | heavy double line |
+| M | short line with tick marks | Z | window of two by two lights |
+
 ### Your own symbols (Custom)
 
 | item | what it does |
 |---|---|
 | Custom... (Apple-0) | the sheet of your own symbols |
 | Save To | adds the selected **grouped** object to them |
-| Clear Some... | removes single ones |
+| Clear Some... | removes single ones ** |
 | Clear All | asks `Are you sure you want to delete all custom objects?` |
-| Load From Disk... | a box headed `Load Custom Objects:`. If you already have some it asks `Clear current custom objects or append to them?` |
+| Load From Disk... | a box headed `Load Custom Objects:`. If you already have some it asks `Clear current custom objects or append to them?` ** |
 | Save To Disk... | a box with `Save Custom As:` |
 
 To make one: draw it, select its parts, Edit > Group, keep the group selected and choose Objects > Save To. The program
@@ -263,7 +288,7 @@ has a file of them, `CUSTOM.OBJS`.
 | Show Measurements | Apple-M | a bar under the title, `Length: 0  Angle: 0`, that follows what you draw |
 | Measure In ft-dec / ft-in | | feet with decimals, or feet and inches, in that bar; needs Show Measurements first |
 | Snap To Grid | Apple-Y | makes points fall on the grid; ticked when on. Not kept with the drawing |
-| Auto Scroll | | ticked at the start; scrolls the window as you drag past its edge |
+| Auto Scroll | | ticked at the start; scrolls the window as you drag past its edge ** |
 | Scale... | | see Scale and units |
 | Grid... | | spacing 6", 1', 1'6", 2', 2'6" or 3' (look which one is marked: a new drawing has come up with 6" and with 1'); with snap on, sizes are rounded to it, so a 4'6" bed on a 1' grid comes out 4'; check boxes Show Grid and Snap To Grid |
 | Drawing Size... | | a box **Set Drawing Size**: `Pages Wide (1-8)`, `Pages High (1-8)` (type a number; Tab goes to the other) and `Pages Used`. At 1/4" = 1', 3 by 2 pages gives a sheet three times as wide and twice as high |
@@ -325,11 +350,14 @@ Page Setup and Print show the boxes of the printer driver on the startup disk. W
 - **Print:** Quality (Better Text, Better Color, Draft), Page range (All, or From and To), Copies, Paper Feed
   (Automatic, Manual), a `Color` box.
 
-With nothing drawn: `There is nothing to print.`
+With nothing drawn: `There is nothing to print.` **
 
 ## Traps
 
 - Disk 1 does not boot.
+- Disk 1's top folder has room for only a few dozen new files: after that a save says `Directory full - error 73`. Save
+  to another disk, or make a folder with **New Folder** in the Save box.
+- Pressing a letter while you are not typing text places a ready-made piece (see the Objects menu).
 - The colour box starts at white: text typed then is invisible.
 - After black text, shapes are filled black until you choose another colour.
 - A symbol from the Objects menu appears in the middle of the window, not where you click next.
@@ -339,4 +367,4 @@ With nothing drawn: `There is nothing to print.`
 - Dupe, Swap, Blend and Mix change the palette, and so every object in that colour.
 - Custom symbols are lost unless you use Save To Disk.
 - Dim menu items can still be chosen; the box that appears says what is missing.
-- `You are running out of free memory!` asks you to save and to reduce your RAM disk.
+- `You are running out of free memory!` asks you to save and to reduce your RAM disk **.

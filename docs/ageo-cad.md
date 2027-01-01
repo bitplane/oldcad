@@ -6,8 +6,6 @@ AGeo-CAD ("GeoTechnical CAD") is an Amiga program by João Pedro Falcão Ralha, 
 
 It is an unfinished beta, and the author says so. Several menu items answer "Not Implemented yet", one export ends the program, and another loses data. Each is noted below where you meet it. **Save often.**
 
-The program comes with an AmigaGuide file, `ageo-cad.guide` (written by Kamil Niecioruk from the author's notes). It describes a somewhat older version, so menu names differ a little.
-
 There's a [film of drawing a knob for a wind charger](https://youtu.be/_PgCzorsvKo) in it.
 
 ## Running it
@@ -42,7 +40,7 @@ Choose a screen mode when asked (PAL 640×512 interlaced with 16 colours works w
 | Row | Left column | Right column |
 |---|---|---|
 | 1 | GEO CAD (program logo) | Catalog |
-| 2 | Load (disk) | Theme (altitude) chart |
+| 2 | Load | Theme (altitude) chart |
 | 3 | Add point | Print |
 | 4 | Groups | Marker |
 | 5 | Erase point | Project settings |
@@ -84,7 +82,7 @@ The file holds the points and settings only. **Run Interpolation again** after l
 | Export > ... | | See "Exporting". |
 | Print | Amiga+] | See "Printing". |
 | About | Amiga+A | Version, author, processor, chipset, OS version and free memory. |
-| Quit | Amiga+Q | Closes the project, frees memory and discards the height grid and clipboard. |
+| Quit | Amiga+Q | Closes the project, frees memory and discards the height grid and clipboard (program's guide). |
 
 Amiga+N and Amiga+M are also the Amiga's own screen keys. If they flip to Workbench, use the menu.
 
@@ -96,17 +94,21 @@ The program's guide says Save also writes a `.gdem` file beside the `.Taq` when 
 
 **Erase a point:** Tools > Erasor (Amiga+E), then click the point. The program's help says the click may be up to 2 pixels off.
 
-**Change a height:** Tools > Edit Point (Amiga+Z), click the point, type the new height, Return, close. The box does **not** show the point's present height; it shows the last value used, or 0. To read a height, look at the label or use Edit > Select Point.
+**Change a height:** Tools > Edit Point (Amiga+Z), click the point, type the new height, Return, close. The box does **not** show the point's present height; it shows the last value used, or 0. To read a height, look at the label or use Edit > Select Point. Clicking a **drill hole** with Edit Point opens its log again.
+
+**Limits on heights:** a height above Max Height is cut to Max Height (5000 became 200). For heights below zero, first set **Min Height** below zero in Settings > Project: with Min Height 0, typing -5 gave -1.
 
 **Move a point:** Tools > Move Point, then **drag** the point to its new place with the left button held. Clicking the point and then clicking the new place does nothing.
 
 **UNDO:** the button at the bottom right of the Tools window. There is no menu item or redo. **It removes the point that was added last, whatever you did last.** After moving or trying to erase something, it does not put that back; it deletes your newest point. Use it only straight after adding.
 
-**Markers** (named places without a height): choose Tools > Add Marker and click the map. A small **Marker** window shows the marker's number and **Marker Name** (standard `Marco #1`, `Marco #2`, ...). Click the name box, clear it (Amiga+X), type the name and press Return; the window closes and a cross with the name is left on the map. The tool stays on, so the next click on the map places another marker. Markers are saved in the `.Taq` file and come back on loading. (The program's help calls markers "still in early development".) The Marker window does not always open; the marker then keeps its standard name.
+**Markers** (named places without a height): choose Tools > Add Marker and click the map. A small **Marker** window shows the marker's number and **Marker Name** (standard `Marco #1`, `Marco #2`, ...). Click the name box, clear it (Amiga+X), type the name (12 characters at most) and press Return; the window closes and a cross with the name is left on the map. The tool stays on, so the next click on the map places another marker. Markers are saved in the `.Taq` file and come back on loading. The Marker window does not always open; the marker then keeps its standard name.
 
 **Drill holes:** choose Tools > Add Drill hole (Well) and click the map. A window **Underground layers LOG** (with the X and Y of the hole) opens, partly in Portuguese: **Cota** (ground height) with **Get Height**, **Nomenc.** (the hole's name, standard `S-00`), **Adicionar** (add a sample), **Editar** (edit), **Apagar** (delete), and columns for number, depth, symbol, description of the ground, geotechnical parameters, tests and water level.
 
-Adicionar opens the sample window: **Descricao** (description), **Profundidade** (depth in cm; 150 is listed as 1.5), **Tipo** (starts as Solo, soil), **Alteracao** W1-W5 (weathering), **Fraturacao** F1-F5 (fracturing), boxes for soil test values (W, e, Cc, gamma, cohesion, LL, LP, IP, sieves #10 and #40), **Simbologia**, and **OK!** / **CANCEL**. After OK!, close the log window with its close gadget: the hole is a small square on the map. The hole and its sample are saved in the `.Taq` file.
+Adicionar opens the sample window: **Descricao** (description), **Profundidade** (depth in cm; 150 is listed as 1.5), **Tipo** (starts as Solo, soil), **Alteracao** W1-W5 (weathering), **Fraturacao** F1-F5 (fracturing), boxes for soil test values (W, e, Cc, gamma, cohesion, LL, LP, IP, sieves #10 and #40), **Simbologia**, and **OK!** / **CANCEL**. After OK!, close the log window with its close gadget: the hole is a small square on the map. The hole, its name, Cota and each sample's depth and description are saved in the `.Taq` file, and come back when you open the log again with **Edit Point**. **Tipo, Alteracao and Fraturacao are not saved:** setting them changes nothing in the file.
+
+Check the **Cota** decimal box: after a point had been edited to 75.5, drill holes given a Cota of 65 and 28 came out as 65.5 and 28.5. A new hole may also be offered the name typed for the hole before.
 
 ## Groups and lines
 
@@ -170,7 +172,7 @@ The program's guide warns that previews can run out of chip memory.
 
 ## Topo.Profile (cross-section)
 
-1. Edit > Select area, and drag a rectangle across the part to be cut. The section runs along the rectangle's longer axis.
+1. Edit > Select area, and drag a rectangle across the part to be cut. The section runs along the rectangle's longer axis (program's guide).
 2. Operations > Topo.Profile (Amiga+#).
 3. In "Drawing Aspect" set what you want, and click OK.
 
@@ -186,11 +188,14 @@ The result, "Topograpic profile preview", shows the height line over distance, w
 
 - **Place, Survey by, Comment:** free text, saved in the file.
 - **Begin X, Begin Y, Dist. X, Dist. Y:** the area (standard 0, 0, 400, 300).
-- **Grid Div.:** spacing of the screen grid (20).
+- **Grid Div.:** spacing of the screen grid (20). It is not saved with the project.
 - **Taq.pts.:** most points allowed (50). Raise it for a larger survey.
 - **Cols, Rows:** size of the height grid (40, 30).
 - **Max Height, Min Height:** 200 and 0. They set the range of the colour chart: for low ground lower Max Height (60 for a hill of 58), or the chart is nearly black.
-- **Orientation**, **Scale 1:**, **Units** (the guide lists km, m, cm, miles, feet, inches or none).
+- **Orientation:** in 0.78b this button opens the **Item Colours** window.
+- **Scale 1:** the rulers show positions multiplied by this figure (at 1:150 the 400 m map reads 60000 across). The stored points do not change. Saved with the project.
+- **Units** (the program's guide lists km, m, cm, miles, feet, inches or none; the step after Mts is Cmts). Saved with the project.
+- **Begin X / Y** may be negative. Points are stored relative to them, so changing Begin moves the ruler figures and leaves the points where they are on the map. The Dist. boxes did not take a figure as large as 60000.
 - **Show:** what is written beside a point: point number, height, both or nothing.
 
 **Statistics** (Amiga+Shift+S): "Not Implemented yet".
@@ -201,7 +206,7 @@ The result, "Topograpic profile preview", shows the height line over distance, w
 
 **Scale** (Amiga+[): "Scale Settings", with a sample scale bar and two sliders with number boxes, **Pixels** and **Measure** (1 to 100): so many pixels stand for so many map units (guide). Close this window before going back to the menus.
 
-**Item Colours:** a row of **Colours available**, and buttons for **BackGround, Points, Markers, Ghosted, Selected, Grid, Scale**, each with its present colour beside it. Click an item's button, then a colour in the row. Four ready-made sets: **AGeo-CAD def.**, **B/W default**, **AutoCAD def.** (black background) and **Cycas def.** Close the window with its gadget; the map takes the new colours when it is next redrawn (switching Rullers in the Windows menu does it).
+**Item Colours:** a row of **Colours available**, and buttons for **BackGround, Points, Markers, Ghosted, Selected, Grid, Scale**, each with its present colour beside it. Click an item's button, then a colour in the row. Four ready-made sets: **AGeo-CAD def.**, **B/W default**, **AutoCAD def.** (black background) and **Cycas def.** Close the window with its gadget; the map takes the new colours when it is next redrawn (switching Rullers in the Windows menu does it). The colours are not saved with the project, and neither are the zoom or whether the grid is shown.
 
 ## Windows menu
 
@@ -259,7 +264,9 @@ Settings > Printer, "Printing Options": 100, 200, 300 or 400 DPI; **Width** and 
 
 ## The project file (`.Taq`)
 
-Text lines ending in line feed, then one binary record for each point, marker and drill hole. Among the lines (counting from 0): 0 the version (` AGeo-CAD v0.78 B`), 2 the background picture's path, 6 Place, 7 Survey by, 8 Comment, 11 the most points allowed, 13 the number of records (points, markers and drill holes together), 14 Rows, 15 Cols, 17 Max Height, 20 Dist. X, 22 Dist. Y. Each record is 44 bytes: `FF 00` (point or drill hole) or `00 00` (marker), then X, Y and height as big-endian 16.16 fixed point; the last 8 bytes are memory addresses, so two saves of the same project differ. A marker's record is followed by 34 bytes holding its name. A drill hole has a non-zero address in bytes 24-27 and is followed by its log (184 bytes with one sample: hole name at byte 26, depth in cm as a 32-bit number at 56, description from 60). The height grid and the groups are not stored.
+Text lines ending in line feed, then binary records, all big-endian. Lines, counting from 0: 0 the version (` AGeo-CAD v0.78 B`); 1 is -1 when there is a background picture, else 0; 2 the picture's path (it stays in memory after New, so trust line 1); 3 the scale; 6 Place; 7 Survey by; 8 Comment; 9 Units (1 Mts, 2 Cmts); 10 Show (1 to 3); 11 the most points allowed; 13 the number of records (points, markers and drill holes together); 14 Rows; 15 Cols; 17 Max Height; 18 Min Height; 19 Begin X; 20 Dist. X; 21 Begin Y; 22 Dist. Y.
+
+Each record is 44 bytes: `FF 00` (point or drill hole) or `00 00` (marker), then X, Y and height as signed 16.16 fixed point, X and Y counted from Begin X and Begin Y. The last 8 bytes are memory addresses, so two saves of the same project differ. Read only as many records as line 13 says: a project with none still has 44 bytes after the text. A marker's record is followed by 34 bytes, the first 16 holding its name. A drill hole has a non-zero address in bytes 24-27 and is followed by its log: 58 bytes (Cota: whole part in bytes 0-1, thousandths in bytes 4-5; hole name from byte 26), then 126 bytes for each sample (depth in cm in bytes 0-1, description from byte 2, address of the next sample in bytes 122-125, 0 for the last). Bytes 10-13 of the log are 0 when it has no sample. The height grid and the groups are not stored.
 
 The sample projects in the `PROJECTS` drawer load and show their points. The quick start in the program's guide uses `Encosta`: load it, open the isometric view, choose Colour, and click OK twice.
 
@@ -272,7 +279,10 @@ The sample projects in the `PROJECTS` drawer load and show their points. The qui
 - Groups are neither drawn nor saved; no lines join your points.
 - ADD Point stays on: a stray click adds a point.
 - UNDO deletes the newest point, even after a move.
-- Close the Z-value window before clicking the next point.
+- Close the Z-value window before clicking the next point: with it open, a click on the map adds another point.
+- Opening a project can end the program with a box "Unable to Free Memory" (seen once, opening a 100-point project after another one with drill holes). Restart and open it first.
+- Choosing Add Element after New, when drill holes had been made, ended the program twice ("Uninitialized Window").
+- Interpolation time grows with the points: about 15 seconds for a few points and 6 minutes for 200.
 - A colour chart with changed angle, size and contour settings can end the program.
 - Don't cancel the screen mode requester in Program settings without cancelling the whole window after it.
 - "Save failed" has occurred once when saving right after an interpolation; saving again under another name worked.

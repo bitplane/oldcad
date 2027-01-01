@@ -105,6 +105,10 @@ To change a text, click it and use the properties panel: Text String, Text Heigh
 
 **Turning text:** click the Rotation Angle value, select all of it, type the angle in radians and press Enter. 45° is `0.785398163397`, 90° is `1.570796326795`. (Typing `45` there means 45 radians, which looks like about 58°.)
 
+**Pen Width** (a screen line thickness in drawing units, in the properties panel) is kept for lines, but a rectangle or polyline comes back with Pen Width 0 when the file is opened again, although the number is in the file. Use Lineweight if it has to last.
+
+**Horizontal Justify: "Center" and "Right" are the wrong way round** in the properties panel. Choose "Center" and the text ends at its point (right-justified, and saved so); choose "Right" and it is centred on the point. "Left", "Aligned" and "Fit" do what they say. Vertical Justify offers Baseline, Bottom, Top and Center. A text whose Text String you delete is not saved at all.
+
 The **Text Style Editor** has: Current Text Style with a **Current** button; the list of styles with **New...**, **Rename...**, **Delete**; Font: Font Name, Height (0), Bold, Italic; **Apply**, **OK**, **Cancel**. A style Height other than 0 sets the height of new text, in place of the drawing's Text Height setting.
 
 ## Selecting and changing objects
@@ -126,7 +130,7 @@ Two ways of working, depending on the command:
 | Mirror | Select, choose Mirror. `Specify first point of mirror line:`, `Specify second point of mirror line:`, `Delete source objects? [Yes/No] <N>:` (`n` keeps the original). |
 | Explode | Choose Explode **first** (an earlier selection is ignored, whatever the help says). At `Select entities: :` click the object with the mouse (a typed point does not pick it), then right click. A polyline or rectangle becomes lines; a dimension becomes lines, a text and two arrowhead blocks. A message "Not entities has been selected!" may appear even though it worked. |
 | Trim | `Select entities:` click the cutting edge, right click. `Select entity to trim:` click the part to remove, right click. |
-| Extend | `Select entities:` click the boundary, right click. `Select entity to extend:` click the line, right click. The last right click may print `Error in [Extend]: Wrong paramateres!`; the extension stays. |
+| Extend | `Select entities:` click the boundary, right click. `Select entity to extend:` click the line, right click. The last right click may print `Error in [Extend] : Wrong paramateres!`; the extension stays. |
 | Fillet | `Select 1st Line :`, `Select 2nd Line :`, then `Enter the Fillet radius :`. The radius comes **last**. The arc is added and both lines are cut or extended to meet it. |
 | Offset | `Select entity to offset:`, `Offset distance:`, `Side to offset:` (click on the side you want). Makes a parallel line or a concentric circle. |
 | Break | `Select entity:`, `First point:`, `Second point:`. Removes the part between the two points. |
@@ -137,7 +141,7 @@ Two ways of working, depending on the command:
 - **Undo** Ctrl+Z, **Redo** Ctrl+Y (or the arrow icons). Zoom commands appear to count as steps, so after zooming you may have to undo more than once.
 - **Cut** Ctrl+X: removes the selected objects at once and keeps them for pasting.
 - **Copy** Ctrl+C: at `Select entities:` click the objects, then right click.
-- **Paste** Ctrl+V: at `Insertion point :` click where they should go; a preview follows the pointer. With nothing copied you get `Error in [Clipboard Paste]: Invalid Entity!`
+- **Paste** Ctrl+V: at `Insertion point :` click where they should go; a preview follows the pointer. What is pasted arrives as **one block**, not as separate objects (saved as a block named `VDRAWCLIP` and a number, with an insertion of it). It moves, rotates, scales and mirrors as one thing; Modify > Explode turns it back into ordinary objects. This is the only way to make a block in 2.2.1. With nothing copied you get `Error in [Clipboard Paste] : Invalid Entity!`
 
 ## Snaps, grid and ortho
 
@@ -204,14 +208,14 @@ Click an object. The panel lists its values, sorted Alphabetic or Categorized. C
 | Polyline, rectangle | Vertex (which one), Vertex X, Vertex Y, the colour and fill rows, Layer Name, Linetype, Lineweight, Pen Width, Length, Area |
 | Text | Text String, Text Height, Text Style, Rotation Angle, Horizontal Justify, Vertical Justify, X, Y, Color, Layer Name, Linetype, Lineweight, Pen Width |
 
-- **Color:** the "..." button opens Select Color: a colour number box, BYLAYER, BYBLOCK, the standard colours, greys and the full palette.
+- **Color:** the "..." button opens Select Color: a colour number box, BYLAYER, BYBLOCK, the standard colours, greys and the full palette. In 2.2.1 the **BYBLOCK** button of this box may not work: it puts 256 in the number box, and OK leaves the colour as it was. The BYLAYER button (which shows 0) works.
 - **Linetype:** BYLAYER, BYBLOCK, CONTINUOUS, APIDASH, APIDOT, APIDASHDOT, APIDOTDOT, CENTER, DASHDOT, DASHED, HIDDEN, HIDDEN2, BORDER, BORDER2 and more.
 - **Lineweight:** ByLayer, ByBlock, Default, 0.00 mm, 0.05, 0.09, 0.13, 0.15, 0.18, 0.20, 0.25, 0.30 and more.
-- **Fill Mode** (hatching a closed shape): None, Solid, Hatch BDiagonal, Hatch Cross, Hatch DiagCross, Hatch FDiagonal and more. In the saved file a fill is a separate HATCH object beside the shape.
+- **Fill Mode** (hatching a closed shape): None, Solid, Hatch BDiagonal, Hatch Cross, Hatch DiagCross, Hatch FDiagonal, Hatch Horizontal, Hatch Vertical. Fill Bk Color paints the background of the shape; only A9CAD sees it, as other programs find nothing of it in the HATCH. Hatch lines are drawn a fixed distance apart on screen, and the spacing saved in the file is whatever that came to at the zoom in force when saving, so zoom to the scale you want before you save. In the saved file a fill is a separate HATCH object beside the shape.
 
 ## Settings
 
-**File > General Settings**: Cross Size (20, the arms of the crosshair; 100 makes them long), Grip Size (5), Pick Size (10, the pick box), Background Color (Black); OK, Cancel (the help speaks of an Apply button; there is none). Changes apply to the open drawing at once.
+**File > General Settings** (for the program): Cross Size (20, the arms of the crosshair; 100 makes them long), Grip Size (5), Pick Size (10, the pick box), Background Color (Black); OK, Cancel (the help speaks of an Apply button; there is none). Changes apply to the open drawing at once.
 
 **Draw > Active Document Settings** (for the current drawing); Apply, OK, Cancel:
 
@@ -219,9 +223,11 @@ Click an object. The panel lists its values, sorted Alphabetic or Categorized. C
 |---|---|
 | Line | Color, Lineweight, Linetype (BYLAYER, each with Change...), Linestyle Scale (1), Pen Width (0) |
 | Geometry | General Origin X and Y; Snap Space X, Y (1, 1); Grid Space X, Y (1, 1); grid limits Lower X, Y (-30, -20) and Upper X, Y (30, 20) |
-| Hatch, Point and Dim | Fill Color and Fill Bk Color (BYLAYER), Fill Mode (None), Point Style (Dot), Point Size (0), Dimension Style (STANDARD, with Edit...) |
+| Hatch, Point and Dim | Fill Color and Fill Bk Color (BYLAYER), Fill Mode (None), Point Style (Dot, Dot Square, Cross Square; Cross Square draws a cross with a circle), Point Size (0), Dimension Style (STANDARD, with Edit...) |
 | File Properties | File Name (full path) |
 | Text | Text Style (STANDARD, with Edit...), Text Height (1), Horizontal Justify (Left), Vertical Justify (Bottom) |
+
+**Pressing OK in this box changes what new objects look like, even if you changed nothing.** Afterwards they get colour BYBLOCK (number 0), linetype Continuous and lineweight 0.00 instead of BYLAYER, so they no longer follow their layer. Close it with Cancel if you only looked. To repair objects, click them and set Color, Linetype and Lineweight back to BYLAYER in the properties panel.
 
 There is no separate units or drawing-limits box. The number format of dimensions is in the Dim Style Editor.
 

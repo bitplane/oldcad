@@ -7,8 +7,6 @@ Mindware International of Barrie, Ontario. A model is a set of flat coloured fac
 measured in centimetres. You see it in perspective on a "page", as shaded, hatched, wire or ray-traced drawing,
 and can save the object, the settings, the picture or an animation.
 
-The printed manual is not on the disks. The ReadMe on disk 1 lists corrections to it.
-
 There's a [film of drawing a concrete flower urn](https://youtu.be/upxJvNvE5YE) in it.
 
 ## Starting it
@@ -22,7 +20,8 @@ There's a [film of drawing a concrete flower urn](https://youtu.be/upxJvNvE5YE) 
       Page3D
 
 - No hardware key or manual word is asked for.
-- Disk 1's Startup-Sequence sets a US keyboard map (`usa1`). For another keyboard change the `SetMap` line.
+- Disk 1's Startup-Sequence sets a US keyboard map (`usa1`). For another keyboard change the `SetMap` line
+.
 - Disk 2 has `Page3D_68881` for a 68020 with 68881 maths chip. Without both, it crashes the machine.
 
 **Today, in an emulator:** FS-UAE set to an A1200 with Kickstart 3.1 and 8 MB of fast memory runs it. Put the
@@ -137,7 +136,8 @@ may come back as `89.999`).
 Plain text: a first line `setup     filename: NAME` (indented), then a table of names and values for the settings
 in the Setup menu and more (drawing modes, light, page size, distances, observer position, array spacing,
 icons, centres, printer columns and so on). `load NAME` restores them all. To change one, set it in the program
-and save again. After loading a setup the screen colours may look wrong until the next redraw (`draw`).
+and save again. The background colour is stored but did not change the screen when loaded (`paint bg` does).
+After loading a setup the screen colours may look wrong until the next redraw (`draw`).
 
 ## Making shapes
 
@@ -146,6 +146,10 @@ and save again. After loading a setup the screen colours may look wrong until th
 Click the corners with the left button and finish by clicking on the first point (`Outline Shape`). The right
 button undoes lines. You may outline further shapes; click the stop button when done, then type
 the depth in cm. With a depth you get a closed slab (four corners give six facets); with `0`, flat facets.
+An outline of more than six corners is split (eight corners become a six-cornered and a four-cornered facet).
+A second outline drawn inside the first is a separate facet, not a hole. Shapes drawn before anything had been
+painted were black (`000`). The closing click is sometimes missed: wait for `Make other shapes or Hit Stop Gadget`
+before pressing the stop button, or the outline is dropped.
 
 ### Turned shapes: Object > Create Object > Cylindrical
 
@@ -171,7 +175,7 @@ brings it to the origin, where it looks much smaller because it is now far from 
 
 The same from the command line: `load lib star`, `load lib fig5`. The library drawer also holds shapes that are
 not in the menus, such as `chiclets`, `cyl2`, `cyltube`, `hexbar`, `hexmat`, `hextube`, `hshoe`, `pent`, `trimat`
-and `tube` (ReadMe on disk 1). Library objects are centred on the origin with a vertical axis.
+and `tube`. Library objects are centred on the origin with a vertical axis.
 
 ## The menus
 
@@ -215,7 +219,7 @@ and `tube` (ReadMe on disk 1). Library objects are centred on the origin with a 
 | Display > Hires, Interlace, Ham Mode | `hires on`, `lace on`, `ham on`. Ham needs 6 bitplanes and excludes Hires. |
 | Display > DualScreen | Two screens to draw unseen and swap; not with interlace or Ham. |
 | Display > BitPlanes 1-6 | 5 at first (`bitplanes 3`). Low resolution up to 5, hires up to 4, Ham 6. |
-| Page Size > Pixels Width, Height | 320 x 256 at first (`page width 400`, `page height 400`). |
+| Page Size > Pixels Width, Height | 320 x 256 at first (`page width 400`, `page height 400`). Changing the width also changes the page size in cm and DistOPP (width 200: 15.62 cm, 23.72). |
 | Page Size > Overscan Full, Half, Quarter, Eight | Page sizes as overscan screen or fractions (`page full`, `page half`). PAL overscan is 768x580. |
 | Page > Dimensions Width, Height | Size of the page in cm, 25.0 x 18.8 at first (`page dimension width 25`). |
 | Page > Positions X Pos, Y Pos | Shifts the view on the page (`page position x .5`), used for poster tiles. |
@@ -262,8 +266,9 @@ The buttons are replaced by an editing panel:
 - Five picture buttons subdivide **one facet**: Triangle, Into Tri, Angles, Lines, Long. Choose one, then click
   a facet (`Select FACET to Subdivide`).
 - **SubDv FCT / SubDv OBJ** chooses whether a facet or the whole object is subdivided.
-- **Move Pt** with **x y z** and the slider: moves points by the distance shown along that axis (in one try it answered `OKAY` and the saved shape was unchanged)
-  (`Select Points to Move`). Click on a facet near the corner; `Not a facet. Try Again.` means you missed.
+- **Move Pt** with **x y z** and the slider: set the amount and the axis, then click on a facet near the corner
+  (`Select Points to Move`). The corner moves at once, in every facet that shares it. `Not a facet. Try Again.`
+  means you missed.
 - **CSys Cart / Spher / Cyl**: the coordinate system for moving points.
 - **UD** undoes, **D** redraws.
 
@@ -290,7 +295,7 @@ direction (arrow buttons) or an axis (x y z) and the slider, or type the rest an
 
 | Item | What it does |
 | --- | --- |
-| Record To > file, printer | Writes each command that follows into a script file (`record to NAME`); or records to the printer. |
+| Record To > file, printer | Writes each command that follows into a script file (`record to NAME`), button and mouse actions too (`erase (3)`). Recording to an existing file adds to its end. Or records to the printer. |
 | Record Off | Ends recording (`record off`). |
 | Read | Runs a script (`read NAME`). |
 | Edit, Delete | Edit a script in `ED`, or delete it. |
@@ -310,7 +315,7 @@ amount give you the slider: drag it and let go, and the number is added and the 
 | Arrow from corner to corner | `stretch ` |
 | Arrows pointing inwards | `cyclic ` |
 | Divided square with arrows | `mirror ` |
-| Two boxes | `repro`, run at once: a copy of the object is added in the same place |
+| Two boxes | `repro`, run at once: makes a copy of the object in the same place, as a new object which becomes the work object |
 | **Wk** | Pick the work object: click a facet of it, or the stop button to give up |
 | Slanting brush line | Opens the paint panel |
 | **Er** | Opens the erase panel: **Object** (erases the work object at once), **Pick Object**, **Pick Facet**, **UD**, **Exit** |
@@ -361,7 +366,8 @@ on (`Can't ray trace in stereo`).
 
 ## The command line
 
-Commands are words followed by values; `;` separates several on a line. In scripts many have short forms:
+Commands are words followed by values; `;` separates several on a line. On the command line put a space on both
+sides of it: `move x 1 ; move y 2` works, `move x 1; move y 2` answers `Incorrect argument format`. In scripts many have short forms:
 `m` move, `r` rotate, `e` erase, `d` draw, `l` load, `w` work, `nn` newname.
 
 **Files**
@@ -386,8 +392,9 @@ Commands are words followed by values; `;` separates several on a line. In scrip
 | `rotate x|y|z DEG`, `rotate DEG` | turn about an axis, or about the object's own axis |
 | `rotation axis THETA PHI` | set that axis |
 | `stretch x F`, `stretch yz F` | scale by a factor along one or more axes |
-| `mirror x` | add a mirrored copy |
-| `repro` | add a copy in place |
+| `mirror x` | add a mirrored copy (same object) |
+| `ffo off` | the same as switching off Draw Modes > FrontFacetsOnly |
+| `repro` | copy the object in place; the copy is a separate object and is now the work object (`merge all` joins them) |
 | `cyclic z N` | N copies spaced round the z axis |
 | `array ...`, `arch`, `crevice`, `dome`, `funnel`, `wave`, `cone`, `cylinder`, `sphere`, `subdivide ...`, `extrude`, `twist` | as in the Object menu |
 | `paint RGB` | colour |
@@ -446,7 +453,7 @@ looping and frame timing.
 - **Genlock** is for putting the picture over video.
 - **Printing** uses the Amiga's printer driver from Preferences and needs a graphics printer.
   `printer cols` and `printer rows` set the size in dots. For a poster, print several pages while shifting
-  `page position` (ReadMe, `PagePosition.Script`).
+  `page position`.
 
 ## Keys
 
@@ -461,6 +468,7 @@ looping and frame timing.
 ## Traps
 
 - **A name without a path goes to `RAM:`** and is gone after switching off.
+- `stretch x -1` mirrors the corners but keeps their order, so the faces point the other way and vanish.
 - **A facet with its corners the wrong way round is invisible**, though the file loads and counts it.
 - **Seven or more corners** on one line, a tab, a comma or a CR LF line end refuses the whole facet file.
 - One object per file. `merge all` before saving if you keep several.
