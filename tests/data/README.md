@@ -50,6 +50,7 @@ was used to check how it treats files like them.
 Each folder has its own README, with what is in every file:
 
 - `northcad-3d`: a sailing boat and 13 smaller wire models, from NorthCAD-3D 4.2 for DOS.
+  `written` has two that oldcad made and the program saved.
 - `felixcad-31b`: drawings (`.FLX` 3.0 and 2.1) with DXF and DWG exports from FelixCAD 3.1b
 - `felixcad`: a trough cover in two halves and 15 smaller drawings from FelixCAD 5 LT for Windows: lines, arcs, polylines,
   hatches, layers, parts, 3D shapes, dimensions and a sheet with views. It can't save anything but its own
@@ -146,7 +147,7 @@ Each folder has its own README, with what is in every file:
 - `3d-zeichnen-atari`: 3D line drawings (`.crd`) and viewing positions from 3D-Zeichnen
 - `athena-ii`: drawings (`.AII`), a part and a printout from Athena II
 - `cadja-atari`: hand-written `.ASC` drawings, each loaded in CADja
-- `cad-professional-atari`: drawings (`.CAD`) from CAD project 1.3
+- `cad-professional-atari`: drawings (`.CAD`) from CAD project 1.3, and some that oldcad wrote and the program saved again
 - `perspektive-pd-atari`: 3D models (`.PER`, `.CAD`, `.AOB`) for Perspektive
 - `macdraft-1`: 33 drawings from MacDraft 1.2b for the Macintosh, among them a parade wagon to scale: lines, arcs,
   polygons, text, dimensions, fills, scales. `.bin` is MacBinary; one PICT export each of a box and the
@@ -172,7 +173,8 @@ Each folder has its own README, with what is in every file:
   grids with and without holes, outlines, contours, and every grid, DXF and VRML file it writes.
 - `winrail`: a railway bridge over a farm lane and about 15 smaller layouts from the demo of WinRail 5.0 for Windows:
   joined and raised track, an easement, insulated joints, ground with heights, a shed with its parts library,
-  prices and stock, and one layout in seven picture and drawing formats.
+  prices and stock, and one layout in seven picture and drawing formats. `solids` has every shape that a part can have,
+  and `written` has files from oldcad that the program opened.
 - `metalman`: the reports and screen pictures of a chute for a seed cleaner and a small bent and punched part, from the
   MetalMan 2.0 evaluation for Windows, which can't save.
 - `visual-cadd`: the dial of a grain mill in six formats and 10 smaller drawings from Corel Visual CADD 2.04 for
@@ -262,7 +264,8 @@ Each folder has its own README, with what is in every file:
   and two parts, from IntroCAD 2.0 for the Amiga. With its exports for Aegis Draw, HPGL plots and
   pictures of the prints.
 - `rad-cad`: two hand pumps whose handles move and 25 smaller drawings, some of them moving or spun into 3D
-  shapes, from Rad CAD 1.01 for DOS. With a screen picture of each.
+  shapes, from Rad CAD 1.01 for DOS. With a screen picture of each. Four in `written` were made by oldcad and opened
+  in the program.
 - `versacad`: 2D drawings, 3D scenes and objects, a symbol library, exports (DXF, IGES, TWGES, plots) and a bill of
   materials from VersaCAD Design 5.3, with pictures
 - `power-cadd`: drawings (`.DWG`, not AutoCAD's), a part, a symbol set and HP-GL and DMPL plots from Professional Power

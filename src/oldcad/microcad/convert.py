@@ -82,7 +82,7 @@ class _Converter:
         document, view = self.document, self.view
         colours = [self.colours[view.registers[plane]] for plane in tables.PLANES]
         paper = self.colours[view.registers[tables.PAPER]]
-        self.new = drawing.Drawing(PROGRAM, [], self.unit, paper, palette=tuple(colours), source=document)
+        self.new = drawing.Drawing(PROGRAM, [], self.unit, paper, up="y", palette=tuple(colours), source=document)
         self.new.problem = document.problem
         if not view.mixes:
             self.new.colour_order = list(range(raw.COLOURS))

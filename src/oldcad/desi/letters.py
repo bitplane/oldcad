@@ -15,7 +15,6 @@ UNDER = 6  # how far under a text its line is
 SLANT = math.radians(15)
 # A text between two of these gets a frame, whose ends need some room and may have round corners.
 FRAMES = {"(": (")", 15, 15), "{": ("}", 6, 6), "[": ("]", 6, 0)}
-MARKS = ">^\\_"  # the program does something else with these
 
 # How far it is from each letter to the next, and the lines in it.
 # fmt: off
@@ -205,11 +204,6 @@ _LINES = {
 _STEPS = {letter: step for letter, (step, _) in _LETTERS.items()}
 
 KNOWN[FONT] = Lettering(_LINES, HEIGHT, WIDTH, WIDTH + SPACE, UNDER, 0, _STEPS)
-
-
-def plain(letter):
-    """Whether it's a letter that the program just draws."""
-    return letter in _LETTERS and not any(letter in (start, end) for start, (end, *_) in FRAMES.items())
 
 
 def length_of(text, font=0):

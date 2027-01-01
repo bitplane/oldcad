@@ -1,0 +1,12 @@
+@3(EXPON
+
+ 0 face
+  
+
+ 2 aretes
+ab  bc  
+
+ 3 points
+a( 1E+20 , 0 , 0 )                     b( 0 , 0 , 0 )
+c( 0 , 0 ,-2.5E+10 )
+

@@ -21,7 +21,7 @@ def main(arguments=None):
         prog="oldcad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("drawing", type=Path)
-    parser.add_argument("out", type=Path, nargs="?", help="where to save it, such as plan.png or plan.dch")
+    parser.add_argument("out", type=Path, nargs="?", help="where to save it, such as plan.png, plan.dch or model.glb")
     parser.add_argument("--format", metavar="NAME", help="which program's kind of drawing to save, such as draftchoice")
     parser.add_argument("--file-version", metavar="NAME", help="which version of it to save, such as 2007 for a DXF")
     parser.add_argument("--info", action="store_true", help="say what the drawing is, and what's missing from it")

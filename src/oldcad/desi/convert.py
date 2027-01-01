@@ -44,7 +44,6 @@ KINDS = {
 ENDS = {raw.AREA: raw.AREA_END, raw.CHAIN: raw.CHAIN_END}
 MOST_SIDES = 1000
 MOST_STEPS = 1000
-MOST_LINES = 200000  # to hatch one shape with
 CLOSE = 1e-3  # millimetres on the paper between ends that meet
 DEEPEST_NUMBER = 1e6  # that a place can be from the corner of the sheet, in millimetres
 SPECIAL_NOTE = "The shapes along a special line aren't drawn, so it's plain"

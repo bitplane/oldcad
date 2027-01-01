@@ -15,7 +15,9 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | FastCAD 32 5.16, Windows | `.fcw`, `.fsc`, `.fct` | yes, and files of versions 5.06 and 6 | yes, and it opens in 5.16 |
 | EasyCAD 4.50, Windows | `.ecw` | yes, and files of version 4.07 | yes, and it opens in 4.50 |
 | MicroCAD 2.0, DOS | `DIAGRAM#.001` and other numbers | yes | yes |
+| TurboDraw (EZCAD 2.0), DOS | `.drw` | yes | yes, with areas as lines. Choose the size of the sheet before you load one that isn't on A |
 | Micro CADAM Cornerstone 1.3C, DOS | `MC0nnnnn.XXX` | yes | yes, and `microcadam.group.add` puts it in a group, where the program can find it |
+| NorthCAD-3D 4.2, DOS | `.n3d` | yes, but not the surfaces of version 8, as no file with any is known | yes, with everything as lines, 3000 at most |
 | RiscCAD 8.01, RISC OS | `,020` | yes, and files from before version 8 | yes |
 | TigerCad 1.004, Windows | `.tgc` | yes | yes, but its free trial only opens changes to its own drawings |
 | Drafix 1, Atari ST | `.dwg`, `.sym` | yes | `.dwg`, and changes to a `.sym` |
@@ -27,27 +29,37 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | PC-Draft-CAD 3.06g, DOS | `.dwg`, `.lib`, `.cav` | yes, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines | `.dwg` |
 | DESI-III 6.03, DOS | `.din` | yes, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers | `.din`, with new dimensions as lines and text |
 | STudent-CAD2 3.5, Atari ST | `.zei` | yes, but not its own fill picture, which isn't in the file | yes, with areas that aren't boxes or round as many thin boxes |
+| CAD project 1.3, Atari ST | `.cad` | yes | yes, in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records |
 | ST CAD 1.2 by Yaron Kidron, Atari ST | `.cad` | yes, but every arc is an upper half, as the angles aren't in the file | yes, with short lines in place of round shapes, which the program opens with the wrong size |
 | SuperCAD, Atari ST | `.zng`, `.bid`, `.smd` | yes, with flood fills as they are in its normal view | `.zng`, and changes to the others |
 | Easy-Draw 2.26, Atari ST, and others that save GEM metafiles | `.gem` | yes | yes, for Easy-Draw |
 | DeltaCad 2.4, Windows | `.dc`, `.sym` | yes | `.dc`, and changes to a `.sym` |
+| Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
+| FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
 | Jw_cad 2, DOS | `.jwc`, `.jwk` | yes | `.jwc`, and changes to a `.jwk` |
+| MTcad 2.22, Windows | `.dra`, `.par` | yes, with what's linked to it if that's in the same folder, but linked pictures are only frames | `.dra`, and changes to a `.par` |
 | mCAD 1.2.5, Amiga | `.cad`, and parts without an ending | yes, and the text files that IntroCAD's converter makes, which are the same | yes, with everything as lines |
 | MagnifiCAD 1.2, Amiga | `.cd2`, `.symbol` | yes | `.cd2`, with its texts as lines, and changes to a `.symbol` |
 | CADintosh 6.1.1, Macintosh | `.cad`, `.bib`, bare or in MacBinary | yes, but not the oldest ones | `.cad`, and changes to a `.bib` |
 | VersaCAD 2.1, Macintosh | `2D` drawings, `2DL` libraries and `3D` models, bare or in MacBinary | yes | drawings, and changes to a library |
 | TurboCAD 4, Windows | `.tcw`, `.tct` | yes, and much of what versions 3 to 7 save | yes |
 | CAD/DRAW 1.11, Windows | `.mpg`, `.tvl` | yes, with the sheet, the unit and the layers if the `.mpi` is beside it | `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl` |
+| Easymodel 2.1, Windows | `.emd`, `.obq` | yes, with plain colours in place of the pictures on its faces, which aren't in the file | `.emd`, with lines and texts as thin strips, and changes to an `.obq` |
+| DesignWorkshop Lite 1.8, Windows and Macintosh | `.dw` | yes, in 3D, with its saved views. Its materials are only names | yes, with texts as lines |
 | CAD Vantage 1.00, Windows 3.1 | `.dwg` | yes, but not AutoCAD's `.dwg` | yes, with areas as lines side by side |
 | Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |
 | DesignCAD 97 to 3D MAX 12, Windows, and DesignCAD for DOS | `.dcd`, `.dc`, `.dc3`, `.dc2` | yes, but not its paper space, nor most hatches, whose lines aren't in the file | `.dc3` and `.dc2` |
+| ProtoCAD 3D 2.0, DOS | `.pcf` | yes, but not the surface of a patch that doesn't have four edges | yes, with areas as outlines and no letters beyond ASCII |
 | Thinking2D 3.0, Windows | `.2d` | yes, but not what its fill brush filled, nor the size of texts, which aren't in the file | yes, with texts, and areas that aren't boxes or round, as lines |
+| WinRail 5.0, Windows, for model railways | `.ral` | yes, with structures and the ground in 3D, but not the pictures in it | yes, with lines, areas and texts. Tracks stay if they were in the file, and there are no new ones |
+| Rad CAD 1.01, DOS | `.cad` | yes, with the other position of whatever moves | yes, all in white, with areas as their edges and texts as lines |
 | most CAD programs, old and new | `.dxf` | yes, text and binary | as R12 or 2007 |
 | web browsers and drawing programs | `.svg` | no | yes |
+| 3D viewers and editors | `.glb`, `.gltf` | no | yes |
 
 ```python
 import oldcad
@@ -94,6 +106,12 @@ was in feet or inches.
 An SVG is as big as the real thing, or as the sheet if there is one. Each layer is a group with
 its name, and text can still be edited. Solids are drawn from the same side as in a picture, with
 what's behind them hidden.
+
+A glTF is for looking at models in today's 3D viewers, from `oldcad.write(drawing, "model.glb")` or
+`oldcad model.n3d model.glb`. A `.gltf` is the same as text, also in one file. Everything is at its real
+size in metres. Solids and filled areas become triangles, and lines, curves and the letters of texts become
+thin lines. Layers, symbols and objects keep their names, and copies of a symbol share one mesh. A flat
+drawing stands up on a sheet of its paper.
 
 ## Pictures
 
