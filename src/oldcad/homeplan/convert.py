@@ -304,7 +304,13 @@ class _Converter:
         x, y = corner[0] + math.sin(angle) * down, corner[1] + math.cos(angle) * down
         slant = tables.SLANT if looks.get("italic") else 0
         height, letter = size * tables.CAPITAL * to, size * tables.LETTER * to
-        fields = {"slant": slant, "underlined": looks.get("underlined", False), "pen": pen, "length": long * to}
+        fields = {
+            "slant": slant,
+            "underlined": looks.get("underlined", False),
+            "bold": bold,
+            "pen": pen,
+            "length": long * to,
+        }
         return Text(self.point((x, y)), words, font, height, letter, angle, on_paper=not real, **fields)
 
     def text(self, record, corner, in_figure):

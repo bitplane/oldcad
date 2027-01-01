@@ -2,9 +2,11 @@
 
 import itertools
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from oldcad.shapes import Lines, Text
+
+BOLD = 0.16  # how wide the lines of bold letters are, in heights of a capital
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,10 @@ def lines(text: Text):
                 place = text.position[0] + along * cos - up * sin, text.position[1] + along * sin + up * cos
                 points.append((*place, *text.position[2:]))
             found.append(points)
-    return Lines(found, text.pen, layer=text.layer)
+    pen = text.pen
+    if text.bold and pen.width < BOLD * text.height:
+        pen = replace(pen, weight=1, width=BOLD * text.height, round=True, on_paper=False)
+    return Lines(found, pen, layer=text.layer)
 
 
 def strokes(code):

@@ -31,6 +31,7 @@ MOST_LETTERS = 1000  # in a line of text
 INSET = 0.37  # how much of a shape a line that's all inside it can take up
 FURTHEST = 1e30  # that anything can be from the middle
 STAND_IN_SIZE = 100
+BOLDER = 2  # pixels of that to add round bold letters
 STAND_IN_WIDTH = 1.7  # how much Pillow's letters are stretched to be as wide as X-CAD's usually are
 # Fonts with Chinese, Japanese and Korean letters, which Pillow's own doesn't have. The first that's installed is used.
 WIDE_FONTS = (
@@ -463,6 +464,7 @@ class _Lens:
         wide = tall * STAND_IN_WIDTH * shape.width / shape.height if shape.height else 0
         cos, sin, lean = math.cos(shape.angle), math.sin(shape.angle), math.tan(shape.slant)
         flip = -1 if shape.mirrored else 1
+        more = BOLDER * shape.bold
         paints = []
         if shape.length:
             longest = max((font.getlength(line) for line, _ in rows), default=0)
@@ -512,12 +514,14 @@ class _Lens:
                 xs, ys = zip(*itertools.chain(*strokes), strict=True)
                 left, top = min(left, math.floor(min(xs)) - room), min(top, math.floor(min(ys)) - room)
                 right, bottom = max(right, math.ceil(max(xs)) + room), max(bottom, math.ceil(max(ys)) + room)
+            # A bold letter is the usual one with a line round it, and takes up no more of the row.
+            left, top, right, bottom = left - more, top - more, right + more, bottom + more
             picture = Image.new("L", (right - left, bottom - top))
             pencil = ImageDraw.Draw(picture)
             for at, letters in places:
-                pencil.text((at - left, -top), letters, 255, font, anchor="ls")
+                pencil.text((at - left, -top), letters, 255, font, anchor="ls", stroke_width=more)
             for stroke in strokes:
-                pencil.line([(x - left, y - top) for x, y in stroke], 255, STAND_IN_SIZE // 12, "curve")
+                pencil.line([(x - left, y - top) for x, y in stroke], 255, STAND_IN_SIZE // 12 + 2 * more, "curve")
             corners = []
             for x, y in ((left, top), (right, top), (left, bottom)):
                 up = -y * tall - number * shape.line_spacing * shape.height

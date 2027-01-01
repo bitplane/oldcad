@@ -233,8 +233,8 @@ def test_text(name, text, angle):
 
 def test_how_text_looks():
     looks = [only(f"text-{name}")[0] for name in ("bold", "italic", "times", "lines-right")]
-    assert (looks[0].font, looks[2].font, looks[3].align) == ("Arial Bold", "Times New Roman", "right")
-    assert looks[1].slant > 0
+    assert (looks[0].font, looks[2].font, looks[3].align) == ("Arial", "Times New Roman", "right")
+    assert looks[1].slant > 0 and [text.bold for text in looks] == [True, False, False, False]
     assert len(sample("text-underline").objects[0].shapes) == 2
 
 

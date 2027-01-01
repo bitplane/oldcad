@@ -173,11 +173,10 @@ class _Converter:
         text = "\n".join(record.text.decode("cp1252", "replace").splitlines())
         if not text.strip() or not height > 0:
             return None
-        name = self.fonts.get(font, "") + (tables.BOLD if flags & raw.BOLD else "")
         return Text(
             (x, y),
             text,
-            name,
+            self.fonts.get(font, ""),
             height * tables.CAPITAL,
             height * tables.LETTER,
             math.radians(angle),
@@ -185,6 +184,7 @@ class _Converter:
             ALIGNS.get(flags >> 4 & 7, "left"),
             line_spacing=(height + space) / (height * tables.CAPITAL),
             underlined=bool(flags & raw.UNDERLINED),
+            bold=bool(flags & raw.BOLD),
             pen=Pen(colour=pen.colour),
             length=abs(length),
         )

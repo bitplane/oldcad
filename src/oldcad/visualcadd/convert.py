@@ -272,7 +272,6 @@ class _Converter:
             line_spacing /= tables.CAPITAL
             height *= tables.CAPITAL
             slant = slant or math.radians(12) * bool(italic)
-            font += " Bold" * (weight >= BOLD)
         return [
             Text(
                 point,
@@ -287,6 +286,7 @@ class _Converter:
                 line_spacing=line_spacing,
                 proportional=bool(proportional),
                 underlined=bool(underlined) and not own,  # its own letters never are on the screen
+                bold=weight >= BOLD and not own,
                 pen=pen,
                 length=length,
             )

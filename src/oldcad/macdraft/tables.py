@@ -24,7 +24,7 @@ FONTS = {
     22: "Courier",
     23: "Symbol",
 }
-STYLES = {1: "bold", 2: "italic", 4: "underlined", 8: "outlined", 16: "shadowed"}
+STYLES = {2: "italic", 4: "underlined", 8: "outlined", 16: "shadowed"}
 ALIGNS = {0: "left", 1: "centre", 255: "right"}
 SPACINGS = 1, 1.5, 2
 AS_TYPED, UPPERCASE, LOWERCASE, TITLE = range(4)

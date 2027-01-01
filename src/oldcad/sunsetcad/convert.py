@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from oldcad import drawing
-from oldcad.cadvantage.tables import BOLD_NAME, GREEK
+from oldcad.cadvantage.tables import GREEK
 from oldcad.shapes import Arc, Area, Colour, Fill, Line, Lines, Pen, Text
 from oldcad.sunsetcad import document as raw
 from oldcad.sunsetcad import tables
@@ -189,7 +189,7 @@ class _Converter:
         shape = Text(
             self.at(*place),
             "\n".join(lines),
-            name + BOLD_NAME * bold,
+            name,
             face.capital * size,
             tables.length_of("0", width, name, family, bold) * self.scale,
             angle,
@@ -198,6 +198,7 @@ class _Converter:
             line_spacing=1 / face.capital,
             proportional=not face.fixed,
             underlined=bool(style & raw.UNDERLINED),
+            bold=bold,
             length=max(wide),
         )
         texts = [shape]

@@ -46,6 +46,7 @@ LIMITS = Limits(
     line_spacing=True,
     slants=(0, LEAN),
     underlines=True,
+    bold=True,
     wide_pens=True,
     dashes=MOST_DASHES,
     several=True,
@@ -473,15 +474,14 @@ class _Writer:
             height *= shape.length / usual
             usual = shape.length
         space = shape.line_spacing * shape.height - height
-        name = shape.font.removesuffix(tables.BOLD)
         align = next(bits for bits, name in ALIGNS.items() if name == shape.align) << 4
-        flags = align | raw.UNDERLINED * shape.underlined | raw.BOLD * shape.font.endswith(tables.BOLD)
+        flags = align | raw.UNDERLINED * shape.underlined | raw.BOLD * shape.bold
         # A line type means nothing for letters, but without one they wouldn't show.
         look = look & ~7 | 1
         x, y = shape.position[:2]
         length = shape.length if shape.length and self.original.program == PROGRAM else usual
         body = struct.pack("<6d", x, y, math.degrees(shape.angle) % 360, space, length, height)
-        body += raw.LEAN.pack(tables.ITALIC if shape.slant else tables.UPRIGHT, flags, self.font(name))
+        body += raw.LEAN.pack(tables.ITALIC if shape.slant else tables.UPRIGHT, flags, self.font(shape.font))
         letters = "\r\n".join(rows).encode("cp1252", "replace") + b"\0"
         body += letters + b"\0" * (len(letters) % 2)
         left = {"left": 0, "centre": -length / 2, "right": -length}[shape.align]

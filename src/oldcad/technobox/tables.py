@@ -10,7 +10,6 @@ FONT = 1.3736
 CAPITAL = 0.716 * FONT  # how high one is
 LETTER = 0.556 * FONT  # how wide a figure is
 UPRIGHT, ITALIC = 90, 75  # degrees that the letters lean at
-BOLD = " Bold"  # after the name of a font
 
 # The lines in each kind of mark, from its middle, or its tip if it's an arrow. They're as long as its two sizes,
 # and then turned.

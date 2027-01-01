@@ -19,7 +19,7 @@ SHOWN = {
     "circle-d-slant": 0,
     "dim-slant": 20,
     "dim-upright": 3,
-    "everything": 950,
+    "everything": 1050,  # its bold title has wider letters here
     "group-rotated": 0,
     "ink-none": 0,
     "line-w4": 10,

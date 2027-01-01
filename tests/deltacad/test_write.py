@@ -186,7 +186,7 @@ def test_a_text_says_which_quarter_it_goes_to(degrees, way):
 
 
 def test_texts():
-    text = Text((10, 20), "caf\u00e9 \u2192", "Helvetica Bold", 5, 4, align="right")
+    text = Text((10, 20), "caf\u00e9 \u2192", "Helvetica", 5, 4, align="right", bold=True)
     after, notes = written(made(text))
     [record] = after.records
     assert record.text == b"caf\xe9 ?\0" and "DeltaCad 2.4 doesn't have some of the letters" in notes

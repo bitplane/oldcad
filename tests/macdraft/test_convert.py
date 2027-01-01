@@ -98,7 +98,8 @@ def test_texts():
     shown = [only(f"text-{name}").shapes[0].text for name in ("upper", "lower", "title")]
     assert shown == ["SAMPLE TEXT", "sample text", "Sample Text"]
     assert only("text-accents").shapes[0].text.startswith("éüñ")
-    assert only("text-bold-italic").shapes[0].font == "Geneva 12 bold italic"
+    assert only("text-bold-italic").shapes[0].font == "Geneva 12 italic"
+    assert only("text-bold-italic").shapes[0].bold and not only("text-underline").shapes[0].bold
     assert only("text-bold-italic").shapes[0].slant and only("text-underline").shapes[0].underlined
     # One stays its size on paper.
     assert only("text-unscaled").shapes[0].on_paper and not only("text-scaled").shapes[0].on_paper

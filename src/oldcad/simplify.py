@@ -51,6 +51,7 @@ class Limits:
     slants: tuple | bool = (0,)  # that a text can have, or True if it can have any
     mirrored_text: bool = False  # it can be the wrong way round
     underlines: bool = False  # a text can be underlined
+    bold: bool = False  # a text can be bold
     wide_pens: bool = False  # a line can have any width on paper
     wide_lines: bool = False  # a line can have any width in the drawing
     heights: bool = False  # every point can have a height, and solids can be meshes
@@ -579,6 +580,9 @@ class _Simplifier:
         if shape.underlined and not limits.underlines:
             found = parts.underlines(shape)
             shape = replace(shape, underlined=False)
+        if shape.bold and not limits.bold:
+            self.note("A bold text became an ordinary one")
+            shape = replace(shape, bold=False)
         lines = shape.text.splitlines()
         if shape.length and limits.length_of:
             # The letters of the format have other widths.

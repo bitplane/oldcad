@@ -350,6 +350,7 @@ class Shapes:
             slant=tables.SLANT if style & raw.ITALIC else 0,
             align=align,
             underlined=bool(style & raw.UNDERLINED),
+            bold=bool(style & raw.BOLD),
             line_spacing=step / (size * tables.CAPITALS),
             pen=Pen(colour=tables.BLACK),
             length=length,
