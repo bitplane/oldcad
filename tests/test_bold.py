@@ -102,3 +102,12 @@ def test_a_dxf_has_a_style_for_each_look():
     for version in dxf.VERSIONS:
         found = [(text.font, text.bold) for text in texts(oldcad.read(dxf.write(original, version)[0]))]
         assert found == [("", False), ("Arial", True), ("TAHOMA", True), ("TAHOMA", False)]
+
+
+@pytest.mark.parametrize("name", ["cadvantage", "fastcad", "easycad"])
+def test_a_font_can_say_that_it_is_italic(name):
+    text = Text((10, 10), "Gate", "Arial Italic", 5, 4, bold=True, pen=Pen(colour=BLACK))
+    data, notes = WRITERS[name].write(drawing(text))
+    [found] = texts(oldcad.read(data))
+    assert (found.font, found.bold, found.slant > 0) == ("Arial", True, True)
+    assert "A text has another font" not in [note.text for note in notes]

@@ -506,6 +506,8 @@ class Writer:
         rows = shape.text.split("\n")
         name = shape.font
         style = self.is_struck(was) * raw.STRUCK if was and was.kind == raw.TEXT else 0
+        if name.endswith(" Italic"):
+            name, style = name.removesuffix(" Italic"), style | raw.ITALIC
         style |= raw.BOLD if shape.bold else 0
         style |= raw.ITALIC if shape.slant > 0 else 0
         style |= raw.UNDERLINED if shape.underlined else 0

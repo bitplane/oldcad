@@ -252,7 +252,8 @@ class _Writer:
 
     def font(self, shape):
         """The entry for a font, which is a new one if there isn't one like it."""
-        name, italic = shape.font, bool(shape.slant)
+        name = shape.font.removesuffix(" Italic")
+        italic = bool(shape.slant) or name != shape.font
         weight = tables.BOLD_WEIGHT if shape.bold else tables.PLAIN_WEIGHT
         known = {font.face.lower(): font for font in reversed(self.fonts)}
         known = {name: font for name, font in known.items() if name not in tables.IN_DOTS}
