@@ -17,8 +17,27 @@ BLACK = Colour(0, (0, 0, 0))
 # For a format that only has bold letters in a font of its own, which are 12 dots high.
 OWN = {"minidraft": {"font": "Atari 8x16", "height": 1.2, "width": 0.8}}
 WRITERS = {oldcad.name_of(format): format for format in oldcad.FORMATS if hasattr(format, "write")}
-BOLD = """allycad cadvantage clariscad deltacad designcad dxf easycad fastcad gem homeplan macdraft malzkassner minicad
-minidraft powercadd studentcad supercad technobox turbocad""".split()
+BOLD = [
+    "allycad",
+    "cadvantage",
+    "clariscad",
+    "deltacad",
+    "designcad",
+    "dxf",
+    "easycad",
+    "fastcad",
+    "gem",
+    "homeplan",
+    "macdraft",
+    "malzkassner",
+    "minicad",
+    "minidraft",
+    "powercadd",
+    "studentcad",
+    "supercad",
+    "technobox",
+    "turbocad",
+]
 
 
 def drawing(text):
