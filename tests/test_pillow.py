@@ -92,6 +92,7 @@ SAMPLES = {
     "risccad": "risccad-8",
     "stcad": "st-cad-kidron",
     "studentcad": "student-cad2",
+    "sunsetcad": "sunsetcad",
     "supercad": "supercad",
     "technobox": "technobox-cad4-win",
     "thinking2d": "thinking2d",

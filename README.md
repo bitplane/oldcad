@@ -40,6 +40,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | TurboCAD 4, Windows | `.tcw`, `.tct` | yes, and much of what versions 3 to 7 save | yes |
 | CAD/DRAW 1.11, Windows | `.mpg`, `.tvl` | yes, with the sheet, the unit and the layers if the `.mpi` is beside it | `.mpg` for its default A4 sheet, with texts as lines, and changes to a `.tvl` |
 | CAD Vantage 1.00, Windows 3.1 | `.dwg` | yes, but not AutoCAD's `.dwg` | yes, with areas as lines side by side |
+| SunsetCAD 1.00, Windows 3.1 | `.ssd` | yes | yes, with areas as lines side by side, other than round dots |
 | Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |

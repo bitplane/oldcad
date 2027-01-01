@@ -164,6 +164,16 @@ def test_other_data_is_not_taken():
         assert sunsetcad not in oldcad.identify(other)
 
 
+def test_other_programs_files_are_not_taken():
+    others = (path for folder in MINE.parent.iterdir() if folder != MINE for path in folder.rglob("*"))
+    taken = []
+    for path in others:
+        if path.is_file():
+            with path.open("rb") as file:
+                taken += [path] * raw.accepts(file.read(10000))
+    assert not taken
+
+
 def test_whole_arcs():
     arc = only("fine/ARC270").shapes[0]
     assert isinstance(arc, Arc) and math.degrees(arc.end - arc.start) == near(270, abs=1e-3)
