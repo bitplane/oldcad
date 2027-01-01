@@ -101,6 +101,14 @@ FORMATS = {
             "homearchitect", "3D Home Architect", "3D Home Architect plan", (".pl1", ".pl0", ".pl2", ".pl3", ".pl4")
         ),
         Format("tcady", "T-CAD-Y", "T-CAD-Y sheet", (".tex", ".pex", ".pol", ".mat"), versions=("sheet", "part")),
+        Format(
+            "sailcut",
+            "Sailcut CAD 1.2",
+            "Sailcut CAD sail, panels or rig",
+            (".sail3d", ".sailrig", ".saildef", ".sp4", ".txt"),
+            writes=(".sail3d", ".sailrig"),
+            versions=("sail3d", "sailrig"),
+        ),
         Format("quikgrid", "QuikGrid 3.1 and 5.4", "QuikGrid surface", (".qg", ".grd")),
         Format(
             "homebuilders", "Home Builders CAD 2.0", "Home Builders CAD project", (".coordinates",), uses_others=True

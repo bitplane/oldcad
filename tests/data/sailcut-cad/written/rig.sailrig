@@ -1,0 +1,2211 @@
+<!DOCTYPE Sailcut>
+<CSailDoc>
+ <CRigDef name="rigdef">
+  <vector size="3" name="rigsail">
+   <CRigSail name="0">
+    <string value="main.saildef" name="filename"/>
+    <enumRigSailType value="SAILDEF" name="type"/>
+    <CPoint3d name="origin">
+     <real value="0" name="x"/>
+     <real value="0" name="y"/>
+     <real value="0" name="z"/>
+    </CPoint3d>
+    <CSail name="sail">
+     <string value="Small crosscut main (3D)" name="sailID"/>
+     <vector size="3" name="panel">
+      <CPanel name="0">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1150" name="x"/>
+          <real value="350" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1149.4" name="x"/>
+          <real value="433.326" name="y"/>
+          <real value="5.59445e-10" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1148.89" name="x"/>
+          <real value="516.697" name="y"/>
+          <real value="1.42905e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1148.47" name="x"/>
+          <real value="600.112" name="y"/>
+          <real value="2.53767e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1148.14" name="x"/>
+          <real value="683.573" name="y"/>
+          <real value="3.80453e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1147.9" name="x"/>
+          <real value="767.078" name="y"/>
+          <real value="5.14073e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1199.88" name="x"/>
+          <real value="876.375" name="y"/>
+          <real value="17.7056" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1252" name="x"/>
+          <real value="902.121" name="y"/>
+          <real value="34.2755" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1304.11" name="x"/>
+          <real value="927.868" name="y"/>
+          <real value="49.3856" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1356.24" name="x"/>
+          <real value="953.614" name="y"/>
+          <real value="62.7942" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1408.39" name="x"/>
+          <real value="979.361" name="y"/>
+          <real value="74.2858" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1460.57" name="x"/>
+          <real value="1005.11" name="y"/>
+          <real value="83.7087" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1512.8" name="x"/>
+          <real value="1030.85" name="y"/>
+          <real value="90.9184" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1565.09" name="x"/>
+          <real value="1056.6" name="y"/>
+          <real value="95.9831" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1617.43" name="x"/>
+          <real value="1082.35" name="y"/>
+          <real value="98.9217" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1669.85" name="x"/>
+          <real value="1108.09" name="y"/>
+          <real value="99.8029" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1722.32" name="x"/>
+          <real value="1133.84" name="y"/>
+          <real value="98.8775" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1774.87" name="x"/>
+          <real value="1159.59" name="y"/>
+          <real value="96.3441" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1827.47" name="x"/>
+          <real value="1185.33" name="y"/>
+          <real value="92.4608" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1880.13" name="x"/>
+          <real value="1211.08" name="y"/>
+          <real value="87.4645" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1932.84" name="x"/>
+          <real value="1236.83" name="y"/>
+          <real value="81.6941" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1985.6" name="x"/>
+          <real value="1262.57" name="y"/>
+          <real value="75.372" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="2038.39" name="x"/>
+          <real value="1288.32" name="y"/>
+          <real value="68.7043" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="2091.21" name="x"/>
+          <real value="1314.07" name="y"/>
+          <real value="61.8282" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="2144.06" name="x"/>
+          <real value="1339.81" name="y"/>
+          <real value="54.8591" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="2649.23" name="x"/>
+          <real value="398.123" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="2575.06" name="x"/>
+          <real value="559.891" name="y"/>
+          <real value="10.8736" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="2500.4" name="x"/>
+          <real value="721.447" name="y"/>
+          <real value="20.6063" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="2425.23" name="x"/>
+          <real value="882.792" name="y"/>
+          <real value="29.182" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="2349.59" name="x"/>
+          <real value="1043.93" name="y"/>
+          <real value="36.5851" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="2273.49" name="x"/>
+          <real value="1204.85" name="y"/>
+          <real value="42.8001" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1150" name="x"/>
+          <real value="350" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1224.96" name="x"/>
+          <real value="349.558" name="y"/>
+          <real value="5.69707" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1299.92" name="x"/>
+          <real value="349.415" name="y"/>
+          <real value="10.7944" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1374.88" name="x"/>
+          <real value="349.571" name="y"/>
+          <real value="15.2921" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1449.85" name="x"/>
+          <real value="350.027" name="y"/>
+          <real value="19.193" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1524.81" name="x"/>
+          <real value="350.782" name="y"/>
+          <real value="22.5834" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1599.77" name="x"/>
+          <real value="351.837" name="y"/>
+          <real value="25.4339" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1674.73" name="x"/>
+          <real value="353.191" name="y"/>
+          <real value="27.7434" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1749.69" name="x"/>
+          <real value="354.845" name="y"/>
+          <real value="29.5055" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1824.65" name="x"/>
+          <real value="356.799" name="y"/>
+          <real value="30.708" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1899.61" name="x"/>
+          <real value="359.054" name="y"/>
+          <real value="31.3332" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1974.58" name="x"/>
+          <real value="361.608" name="y"/>
+          <real value="31.3587" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="2049.54" name="x"/>
+          <real value="364.463" name="y"/>
+          <real value="30.7578" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="2124.5" name="x"/>
+          <real value="367.617" name="y"/>
+          <real value="29.5008" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="2199.46" name="x"/>
+          <real value="371.073" name="y"/>
+          <real value="27.5559" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="2274.42" name="x"/>
+          <real value="374.829" name="y"/>
+          <real value="24.8911" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="2349.38" name="x"/>
+          <real value="378.886" name="y"/>
+          <real value="21.476" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="2424.34" name="x"/>
+          <real value="383.243" name="y"/>
+          <real value="17.2851" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="2499.31" name="x"/>
+          <real value="387.902" name="y"/>
+          <real value="12.3021" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="2574.27" name="x"/>
+          <real value="392.862" name="y"/>
+          <real value="6.52755" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="2649.23" name="x"/>
+          <real value="398.123" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+      <CPanel name="1">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1158.44" name="x"/>
+          <real value="2256.82" name="y"/>
+          <real value="1.63818e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1161.65" name="x"/>
+          <real value="2459.95" name="y"/>
+          <real value="2.39565e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1165.22" name="x"/>
+          <real value="2663.26" name="y"/>
+          <real value="3.16434e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1169.17" name="x"/>
+          <real value="2866.76" name="y"/>
+          <real value="3.87988e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1173.48" name="x"/>
+          <real value="3070.43" name="y"/>
+          <real value="4.46071e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.56" name="x"/>
+          <real value="3275.54" name="y"/>
+          <real value="1.42328" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1182.98" name="x"/>
+          <real value="3276.8" name="y"/>
+          <real value="2.56547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1185.44" name="x"/>
+          <real value="3278.05" name="y"/>
+          <real value="3.47246" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1187.93" name="x"/>
+          <real value="3279.31" name="y"/>
+          <real value="4.18537" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1190.43" name="x"/>
+          <real value="3280.56" name="y"/>
+          <real value="4.74061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1192.96" name="x"/>
+          <real value="3281.82" name="y"/>
+          <real value="5.16996" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1195.49" name="x"/>
+          <real value="3283.07" name="y"/>
+          <real value="5.50073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1198.04" name="x"/>
+          <real value="3284.33" name="y"/>
+          <real value="5.75596" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1200.6" name="x"/>
+          <real value="3285.58" name="y"/>
+          <real value="5.95466" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1203.16" name="x"/>
+          <real value="3286.83" name="y"/>
+          <real value="6.11212" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1205.72" name="x"/>
+          <real value="3288.09" name="y"/>
+          <real value="6.24027" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1208.29" name="x"/>
+          <real value="3289.34" name="y"/>
+          <real value="6.34804" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1210.86" name="x"/>
+          <real value="3290.6" name="y"/>
+          <real value="6.44179" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1213.43" name="x"/>
+          <real value="3291.85" name="y"/>
+          <real value="6.52573" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1216" name="x"/>
+          <real value="3293.11" name="y"/>
+          <real value="6.60236" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1218.57" name="x"/>
+          <real value="3294.36" name="y"/>
+          <real value="6.6729" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1221.15" name="x"/>
+          <real value="3295.62" name="y"/>
+          <real value="6.73764" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1223.72" name="x"/>
+          <real value="3296.87" name="y"/>
+          <real value="6.7963" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1226.3" name="x"/>
+          <real value="3298.13" name="y"/>
+          <real value="6.84824" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1643.07" name="x"/>
+          <real value="2495.58" name="y"/>
+          <real value="47.6794" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1561.29" name="x"/>
+          <real value="2657" name="y"/>
+          <real value="42.3316" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1478.97" name="x"/>
+          <real value="2818.08" name="y"/>
+          <real value="35.5935" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1396.11" name="x"/>
+          <real value="2978.84" name="y"/>
+          <real value="27.4504" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1312.74" name="x"/>
+          <real value="3139.27" name="y"/>
+          <real value="17.8881" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1182.83" name="x"/>
+          <real value="2067.86" name="y"/>
+          <real value="17.7865" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1210.31" name="x"/>
+          <real value="2081.86" name="y"/>
+          <real value="32.2172" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1238.02" name="x"/>
+          <real value="2095.86" name="y"/>
+          <real value="43.6682" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1265.93" name="x"/>
+          <real value="2109.86" name="y"/>
+          <real value="52.5066" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1294.01" name="x"/>
+          <real value="2123.86" name="y"/>
+          <real value="59.0857" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1322.25" name="x"/>
+          <real value="2137.86" name="y"/>
+          <real value="63.7138" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1350.61" name="x"/>
+          <real value="2151.86" name="y"/>
+          <real value="66.7592" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1379.08" name="x"/>
+          <real value="2165.86" name="y"/>
+          <real value="68.4882" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1407.65" name="x"/>
+          <real value="2179.85" name="y"/>
+          <real value="69.1638" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1436.28" name="x"/>
+          <real value="2193.85" name="y"/>
+          <real value="69.0195" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1464.97" name="x"/>
+          <real value="2207.85" name="y"/>
+          <real value="68.2566" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1493.71" name="x"/>
+          <real value="2221.85" name="y"/>
+          <real value="67.0442" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1522.48" name="x"/>
+          <real value="2235.85" name="y"/>
+          <real value="65.5186" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1551.27" name="x"/>
+          <real value="2249.85" name="y"/>
+          <real value="63.7847" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1580.07" name="x"/>
+          <real value="2263.85" name="y"/>
+          <real value="61.9181" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1608.9" name="x"/>
+          <real value="2277.85" name="y"/>
+          <real value="59.968" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1637.73" name="x"/>
+          <real value="2291.85" name="y"/>
+          <real value="57.9617" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1666.57" name="x"/>
+          <real value="2305.85" name="y"/>
+          <real value="55.9094" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1695.43" name="x"/>
+          <real value="2319.85" name="y"/>
+          <real value="53.8089" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+      <CPanel name="2">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1178.47" name="x"/>
+          <real value="3286.88" name="y"/>
+          <real value="4.81027e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1178.77" name="x"/>
+          <real value="3299.47" name="y"/>
+          <real value="4.8195e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1179.08" name="x"/>
+          <real value="3312.07" name="y"/>
+          <real value="4.82732e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1179.38" name="x"/>
+          <real value="3324.66" name="y"/>
+          <real value="4.83367e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1179.69" name="x"/>
+          <real value="3337.25" name="y"/>
+          <real value="4.83855e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1180" name="x"/>
+          <real value="3349.85" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1180" name="x"/>
+          <real value="3349.85" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.82" name="x"/>
+          <real value="3350.42" name="y"/>
+          <real value="0.114383" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1181.63" name="x"/>
+          <real value="3350.98" name="y"/>
+          <real value="0.22881" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1182.45" name="x"/>
+          <real value="3351.55" name="y"/>
+          <real value="0.343281" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1183.27" name="x"/>
+          <real value="3352.11" name="y"/>
+          <real value="0.457795" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1184.08" name="x"/>
+          <real value="3352.68" name="y"/>
+          <real value="0.572352" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1184.9" name="x"/>
+          <real value="3353.24" name="y"/>
+          <real value="0.686953" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1185.72" name="x"/>
+          <real value="3353.81" name="y"/>
+          <real value="0.801598" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1186.53" name="x"/>
+          <real value="3354.37" name="y"/>
+          <real value="0.916286" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1187.35" name="x"/>
+          <real value="3354.94" name="y"/>
+          <real value="1.03102" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1188.17" name="x"/>
+          <real value="3355.5" name="y"/>
+          <real value="1.14579" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1188.99" name="x"/>
+          <real value="3356.07" name="y"/>
+          <real value="1.26061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1189.8" name="x"/>
+          <real value="3356.63" name="y"/>
+          <real value="1.37547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1190.62" name="x"/>
+          <real value="3357.2" name="y"/>
+          <real value="1.49038" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1191.44" name="x"/>
+          <real value="3357.76" name="y"/>
+          <real value="1.60533" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1192.25" name="x"/>
+          <real value="3358.33" name="y"/>
+          <real value="1.72032" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1193.07" name="x"/>
+          <real value="3358.9" name="y"/>
+          <real value="1.83536" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1193.89" name="x"/>
+          <real value="3359.46" name="y"/>
+          <real value="1.95044" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1194.7" name="x"/>
+          <real value="3360.03" name="y"/>
+          <real value="2.06556" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1195.52" name="x"/>
+          <real value="3360.59" name="y"/>
+          <real value="2.18073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1196.34" name="x"/>
+          <real value="3361.16" name="y"/>
+          <real value="2.29593" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1223.46" name="x"/>
+          <real value="3309.68" name="y"/>
+          <real value="6.13511" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1218.04" name="x"/>
+          <real value="3319.98" name="y"/>
+          <real value="5.37155" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1212.62" name="x"/>
+          <real value="3330.27" name="y"/>
+          <real value="4.60199" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1207.19" name="x"/>
+          <real value="3340.57" name="y"/>
+          <real value="3.82642" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1201.77" name="x"/>
+          <real value="3350.86" name="y"/>
+          <real value="3.04828" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1196.34" name="x"/>
+          <real value="3361.16" name="y"/>
+          <real value="2.29593" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.56" name="x"/>
+          <real value="3275.54" name="y"/>
+          <real value="1.42328" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1182.98" name="x"/>
+          <real value="3276.8" name="y"/>
+          <real value="2.56547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1185.44" name="x"/>
+          <real value="3278.05" name="y"/>
+          <real value="3.47246" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1187.93" name="x"/>
+          <real value="3279.31" name="y"/>
+          <real value="4.18537" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1190.43" name="x"/>
+          <real value="3280.56" name="y"/>
+          <real value="4.74061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1192.96" name="x"/>
+          <real value="3281.82" name="y"/>
+          <real value="5.16996" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1195.49" name="x"/>
+          <real value="3283.07" name="y"/>
+          <real value="5.50073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1198.04" name="x"/>
+          <real value="3284.33" name="y"/>
+          <real value="5.75596" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1200.6" name="x"/>
+          <real value="3285.58" name="y"/>
+          <real value="5.95466" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1203.16" name="x"/>
+          <real value="3286.83" name="y"/>
+          <real value="6.11212" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1205.72" name="x"/>
+          <real value="3288.09" name="y"/>
+          <real value="6.24027" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1208.29" name="x"/>
+          <real value="3289.34" name="y"/>
+          <real value="6.34804" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1210.86" name="x"/>
+          <real value="3290.6" name="y"/>
+          <real value="6.44179" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1213.43" name="x"/>
+          <real value="3291.85" name="y"/>
+          <real value="6.52573" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1216" name="x"/>
+          <real value="3293.11" name="y"/>
+          <real value="6.60236" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1218.57" name="x"/>
+          <real value="3294.36" name="y"/>
+          <real value="6.6729" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1221.15" name="x"/>
+          <real value="3295.62" name="y"/>
+          <real value="6.73764" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1223.72" name="x"/>
+          <real value="3296.87" name="y"/>
+          <real value="6.7963" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1226.3" name="x"/>
+          <real value="3298.13" name="y"/>
+          <real value="6.84824" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+     </vector>
+    </CSail>
+   </CRigSail>
+   <CRigSail name="1">
+    <string value="main-3d.sail3d" name="filename"/>
+    <enumRigSailType value="SAIL3D" name="type"/>
+    <CPoint3d name="origin">
+     <real value="2500" name="x"/>
+     <real value="300" name="y"/>
+     <real value="400" name="z"/>
+    </CPoint3d>
+    <CSail name="sail">
+     <string value="Moved &quot;copy&quot; &lt;&amp; more>" name="sailID"/>
+     <vector size="4" name="panel">
+      <CPanel name="0">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1150" name="x"/>
+          <real value="350" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1149.4" name="x"/>
+          <real value="433.326" name="y"/>
+          <real value="5.59445e-10" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1148.89" name="x"/>
+          <real value="516.697" name="y"/>
+          <real value="1.42905e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1148.47" name="x"/>
+          <real value="600.112" name="y"/>
+          <real value="2.53767e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1148.14" name="x"/>
+          <real value="683.573" name="y"/>
+          <real value="3.80453e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1147.9" name="x"/>
+          <real value="767.078" name="y"/>
+          <real value="5.14073e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1199.88" name="x"/>
+          <real value="876.375" name="y"/>
+          <real value="17.7056" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1252" name="x"/>
+          <real value="902.121" name="y"/>
+          <real value="34.2755" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1304.11" name="x"/>
+          <real value="927.868" name="y"/>
+          <real value="49.3856" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1356.24" name="x"/>
+          <real value="953.614" name="y"/>
+          <real value="62.7942" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1408.39" name="x"/>
+          <real value="979.361" name="y"/>
+          <real value="74.2858" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1460.57" name="x"/>
+          <real value="1005.11" name="y"/>
+          <real value="83.7087" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1512.8" name="x"/>
+          <real value="1030.85" name="y"/>
+          <real value="90.9184" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1565.09" name="x"/>
+          <real value="1056.6" name="y"/>
+          <real value="95.9831" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1617.43" name="x"/>
+          <real value="1082.35" name="y"/>
+          <real value="98.9217" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1669.85" name="x"/>
+          <real value="1108.09" name="y"/>
+          <real value="99.8029" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1722.32" name="x"/>
+          <real value="1133.84" name="y"/>
+          <real value="98.8775" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1774.87" name="x"/>
+          <real value="1159.59" name="y"/>
+          <real value="96.3441" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1827.47" name="x"/>
+          <real value="1185.33" name="y"/>
+          <real value="92.4608" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1880.13" name="x"/>
+          <real value="1211.08" name="y"/>
+          <real value="87.4645" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1932.84" name="x"/>
+          <real value="1236.83" name="y"/>
+          <real value="81.6941" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1985.6" name="x"/>
+          <real value="1262.57" name="y"/>
+          <real value="75.372" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="2038.39" name="x"/>
+          <real value="1288.32" name="y"/>
+          <real value="68.7043" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="2091.21" name="x"/>
+          <real value="1314.07" name="y"/>
+          <real value="61.8282" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="2144.06" name="x"/>
+          <real value="1339.81" name="y"/>
+          <real value="54.8591" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="2649.23" name="x"/>
+          <real value="398.123" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="2575.06" name="x"/>
+          <real value="559.891" name="y"/>
+          <real value="10.8736" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="2500.4" name="x"/>
+          <real value="721.447" name="y"/>
+          <real value="20.6063" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="2425.23" name="x"/>
+          <real value="882.792" name="y"/>
+          <real value="29.182" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="2349.59" name="x"/>
+          <real value="1043.93" name="y"/>
+          <real value="36.5851" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="2273.49" name="x"/>
+          <real value="1204.85" name="y"/>
+          <real value="42.8001" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1150" name="x"/>
+          <real value="350" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1224.96" name="x"/>
+          <real value="349.558" name="y"/>
+          <real value="5.69707" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1299.92" name="x"/>
+          <real value="349.415" name="y"/>
+          <real value="10.7944" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1374.88" name="x"/>
+          <real value="349.571" name="y"/>
+          <real value="15.2921" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1449.85" name="x"/>
+          <real value="350.027" name="y"/>
+          <real value="19.193" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1524.81" name="x"/>
+          <real value="350.782" name="y"/>
+          <real value="22.5834" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1599.77" name="x"/>
+          <real value="351.837" name="y"/>
+          <real value="25.4339" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1674.73" name="x"/>
+          <real value="353.191" name="y"/>
+          <real value="27.7434" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1749.69" name="x"/>
+          <real value="354.845" name="y"/>
+          <real value="29.5055" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1824.65" name="x"/>
+          <real value="356.799" name="y"/>
+          <real value="30.708" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1899.61" name="x"/>
+          <real value="359.054" name="y"/>
+          <real value="31.3332" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1974.58" name="x"/>
+          <real value="361.608" name="y"/>
+          <real value="31.3587" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="2049.54" name="x"/>
+          <real value="364.463" name="y"/>
+          <real value="30.7578" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="2124.5" name="x"/>
+          <real value="367.617" name="y"/>
+          <real value="29.5008" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="2199.46" name="x"/>
+          <real value="371.073" name="y"/>
+          <real value="27.5559" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="2274.42" name="x"/>
+          <real value="374.829" name="y"/>
+          <real value="24.8911" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="2349.38" name="x"/>
+          <real value="378.886" name="y"/>
+          <real value="21.476" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="2424.34" name="x"/>
+          <real value="383.243" name="y"/>
+          <real value="17.2851" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="2499.31" name="x"/>
+          <real value="387.902" name="y"/>
+          <real value="12.3021" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="2574.27" name="x"/>
+          <real value="392.862" name="y"/>
+          <real value="6.52755" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="2649.23" name="x"/>
+          <real value="398.123" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+      <CPanel name="1">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1147.78" name="x"/>
+          <real value="1050.54" name="y"/>
+          <real value="8.93539e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1148.34" name="x"/>
+          <real value="1250.71" name="y"/>
+          <real value="9.54452e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1149.42" name="x"/>
+          <real value="1451.14" name="y"/>
+          <real value="7.33368e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1151.03" name="x"/>
+          <real value="1651.83" name="y"/>
+          <real value="1.79484e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1153.13" name="x"/>
+          <real value="1852.76" name="y"/>
+          <real value="3.62131e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1182.83" name="x"/>
+          <real value="2067.86" name="y"/>
+          <real value="17.7865" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1210.31" name="x"/>
+          <real value="2081.86" name="y"/>
+          <real value="32.2172" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1238.02" name="x"/>
+          <real value="2095.86" name="y"/>
+          <real value="43.6682" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1265.93" name="x"/>
+          <real value="2109.86" name="y"/>
+          <real value="52.5066" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1294.01" name="x"/>
+          <real value="2123.86" name="y"/>
+          <real value="59.0857" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1322.25" name="x"/>
+          <real value="2137.86" name="y"/>
+          <real value="63.7138" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1350.61" name="x"/>
+          <real value="2151.86" name="y"/>
+          <real value="66.7592" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1379.08" name="x"/>
+          <real value="2165.86" name="y"/>
+          <real value="68.4882" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1407.65" name="x"/>
+          <real value="2179.85" name="y"/>
+          <real value="69.1638" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1436.28" name="x"/>
+          <real value="2193.85" name="y"/>
+          <real value="69.0195" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1464.97" name="x"/>
+          <real value="2207.85" name="y"/>
+          <real value="68.2566" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1493.71" name="x"/>
+          <real value="2221.85" name="y"/>
+          <real value="67.0442" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1522.48" name="x"/>
+          <real value="2235.85" name="y"/>
+          <real value="65.5186" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1551.27" name="x"/>
+          <real value="2249.85" name="y"/>
+          <real value="63.7847" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1580.07" name="x"/>
+          <real value="2263.85" name="y"/>
+          <real value="61.9181" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1608.9" name="x"/>
+          <real value="2277.85" name="y"/>
+          <real value="59.968" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1637.73" name="x"/>
+          <real value="2291.85" name="y"/>
+          <real value="57.9617" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1666.57" name="x"/>
+          <real value="2305.85" name="y"/>
+          <real value="55.9094" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1695.43" name="x"/>
+          <real value="2319.85" name="y"/>
+          <real value="53.8089" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="2119.25" name="x"/>
+          <real value="1527.51" name="y"/>
+          <real value="51.6334" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="2041.13" name="x"/>
+          <real value="1689.24" name="y"/>
+          <real value="54.1993" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1962.59" name="x"/>
+          <real value="1850.76" name="y"/>
+          <real value="55.4979" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1883.66" name="x"/>
+          <real value="2012.06" name="y"/>
+          <real value="55.5203" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1804.27" name="x"/>
+          <real value="2173.11" name="y"/>
+          <real value="54.2473" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1147.76" name="x"/>
+          <real value="850.628" name="y"/>
+          <real value="6.4507e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1199.88" name="x"/>
+          <real value="876.375" name="y"/>
+          <real value="17.7056" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1252" name="x"/>
+          <real value="902.121" name="y"/>
+          <real value="34.2755" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1304.11" name="x"/>
+          <real value="927.868" name="y"/>
+          <real value="49.3856" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1356.24" name="x"/>
+          <real value="953.614" name="y"/>
+          <real value="62.7942" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1408.39" name="x"/>
+          <real value="979.361" name="y"/>
+          <real value="74.2858" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1460.57" name="x"/>
+          <real value="1005.11" name="y"/>
+          <real value="83.7087" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1512.8" name="x"/>
+          <real value="1030.85" name="y"/>
+          <real value="90.9184" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1565.09" name="x"/>
+          <real value="1056.6" name="y"/>
+          <real value="95.9831" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1617.43" name="x"/>
+          <real value="1082.35" name="y"/>
+          <real value="98.9217" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1669.85" name="x"/>
+          <real value="1108.09" name="y"/>
+          <real value="99.8029" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1722.32" name="x"/>
+          <real value="1133.84" name="y"/>
+          <real value="98.8775" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1774.87" name="x"/>
+          <real value="1159.59" name="y"/>
+          <real value="96.3441" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1827.47" name="x"/>
+          <real value="1185.33" name="y"/>
+          <real value="92.4608" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1880.13" name="x"/>
+          <real value="1211.08" name="y"/>
+          <real value="87.4645" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1932.84" name="x"/>
+          <real value="1236.83" name="y"/>
+          <real value="81.6941" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1985.6" name="x"/>
+          <real value="1262.57" name="y"/>
+          <real value="75.372" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="2038.39" name="x"/>
+          <real value="1288.32" name="y"/>
+          <real value="68.7043" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="2091.21" name="x"/>
+          <real value="1314.07" name="y"/>
+          <real value="61.8282" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="2144.06" name="x"/>
+          <real value="1339.81" name="y"/>
+          <real value="54.8591" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="2196.94" name="x"/>
+          <real value="1365.56" name="y"/>
+          <real value="47.8116" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+      <CPanel name="2">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1158.44" name="x"/>
+          <real value="2256.82" name="y"/>
+          <real value="1.63818e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1161.65" name="x"/>
+          <real value="2459.95" name="y"/>
+          <real value="2.39565e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1165.22" name="x"/>
+          <real value="2663.26" name="y"/>
+          <real value="3.16434e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1169.17" name="x"/>
+          <real value="2866.76" name="y"/>
+          <real value="3.87988e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1173.48" name="x"/>
+          <real value="3070.43" name="y"/>
+          <real value="4.46071e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.56" name="x"/>
+          <real value="3275.54" name="y"/>
+          <real value="1.42328" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1182.98" name="x"/>
+          <real value="3276.8" name="y"/>
+          <real value="2.56547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1185.44" name="x"/>
+          <real value="3278.05" name="y"/>
+          <real value="3.47246" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1187.93" name="x"/>
+          <real value="3279.31" name="y"/>
+          <real value="4.18537" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1190.43" name="x"/>
+          <real value="3280.56" name="y"/>
+          <real value="4.74061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1192.96" name="x"/>
+          <real value="3281.82" name="y"/>
+          <real value="5.16996" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1195.49" name="x"/>
+          <real value="3283.07" name="y"/>
+          <real value="5.50073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1198.04" name="x"/>
+          <real value="3284.33" name="y"/>
+          <real value="5.75596" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1200.6" name="x"/>
+          <real value="3285.58" name="y"/>
+          <real value="5.95466" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1203.16" name="x"/>
+          <real value="3286.83" name="y"/>
+          <real value="6.11212" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1205.72" name="x"/>
+          <real value="3288.09" name="y"/>
+          <real value="6.24027" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1208.29" name="x"/>
+          <real value="3289.34" name="y"/>
+          <real value="6.34804" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1210.86" name="x"/>
+          <real value="3290.6" name="y"/>
+          <real value="6.44179" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1213.43" name="x"/>
+          <real value="3291.85" name="y"/>
+          <real value="6.52573" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1216" name="x"/>
+          <real value="3293.11" name="y"/>
+          <real value="6.60236" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1218.57" name="x"/>
+          <real value="3294.36" name="y"/>
+          <real value="6.6729" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1221.15" name="x"/>
+          <real value="3295.62" name="y"/>
+          <real value="6.73764" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1223.72" name="x"/>
+          <real value="3296.87" name="y"/>
+          <real value="6.7963" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1226.3" name="x"/>
+          <real value="3298.13" name="y"/>
+          <real value="6.84824" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1643.07" name="x"/>
+          <real value="2495.58" name="y"/>
+          <real value="47.6794" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1561.29" name="x"/>
+          <real value="2657" name="y"/>
+          <real value="42.3316" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1478.97" name="x"/>
+          <real value="2818.08" name="y"/>
+          <real value="35.5935" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1396.11" name="x"/>
+          <real value="2978.84" name="y"/>
+          <real value="27.4504" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1312.74" name="x"/>
+          <real value="3139.27" name="y"/>
+          <real value="17.8881" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1155.59" name="x"/>
+          <real value="2053.86" name="y"/>
+          <real value="9.47196e-09" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1182.83" name="x"/>
+          <real value="2067.86" name="y"/>
+          <real value="17.7865" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1210.31" name="x"/>
+          <real value="2081.86" name="y"/>
+          <real value="32.2172" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1238.02" name="x"/>
+          <real value="2095.86" name="y"/>
+          <real value="43.6682" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1265.93" name="x"/>
+          <real value="2109.86" name="y"/>
+          <real value="52.5066" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1294.01" name="x"/>
+          <real value="2123.86" name="y"/>
+          <real value="59.0857" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1322.25" name="x"/>
+          <real value="2137.86" name="y"/>
+          <real value="63.7138" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1350.61" name="x"/>
+          <real value="2151.86" name="y"/>
+          <real value="66.7592" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1379.08" name="x"/>
+          <real value="2165.86" name="y"/>
+          <real value="68.4882" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1407.65" name="x"/>
+          <real value="2179.85" name="y"/>
+          <real value="69.1638" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1436.28" name="x"/>
+          <real value="2193.85" name="y"/>
+          <real value="69.0195" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1464.97" name="x"/>
+          <real value="2207.85" name="y"/>
+          <real value="68.2566" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1493.71" name="x"/>
+          <real value="2221.85" name="y"/>
+          <real value="67.0442" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1522.48" name="x"/>
+          <real value="2235.85" name="y"/>
+          <real value="65.5186" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1551.27" name="x"/>
+          <real value="2249.85" name="y"/>
+          <real value="63.7847" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1580.07" name="x"/>
+          <real value="2263.85" name="y"/>
+          <real value="61.9181" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1608.9" name="x"/>
+          <real value="2277.85" name="y"/>
+          <real value="59.968" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1637.73" name="x"/>
+          <real value="2291.85" name="y"/>
+          <real value="57.9617" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1666.57" name="x"/>
+          <real value="2305.85" name="y"/>
+          <real value="55.9094" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1695.43" name="x"/>
+          <real value="2319.85" name="y"/>
+          <real value="53.8089" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1724.29" name="x"/>
+          <real value="2333.84" name="y"/>
+          <real value="51.6515" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+      <CPanel name="3">
+       <CSide name="left">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1178.47" name="x"/>
+          <real value="3286.88" name="y"/>
+          <real value="4.81027e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1178.77" name="x"/>
+          <real value="3299.47" name="y"/>
+          <real value="4.8195e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1179.08" name="x"/>
+          <real value="3312.07" name="y"/>
+          <real value="4.82732e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1179.38" name="x"/>
+          <real value="3324.66" name="y"/>
+          <real value="4.83367e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1179.69" name="x"/>
+          <real value="3337.25" name="y"/>
+          <real value="4.83855e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1180" name="x"/>
+          <real value="3349.85" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1180" name="x"/>
+          <real value="3349.85" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.82" name="x"/>
+          <real value="3350.42" name="y"/>
+          <real value="0.114383" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1181.63" name="x"/>
+          <real value="3350.98" name="y"/>
+          <real value="0.22881" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1182.45" name="x"/>
+          <real value="3351.55" name="y"/>
+          <real value="0.343281" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1183.27" name="x"/>
+          <real value="3352.11" name="y"/>
+          <real value="0.457795" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1184.08" name="x"/>
+          <real value="3352.68" name="y"/>
+          <real value="0.572352" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1184.9" name="x"/>
+          <real value="3353.24" name="y"/>
+          <real value="0.686953" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1185.72" name="x"/>
+          <real value="3353.81" name="y"/>
+          <real value="0.801598" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1186.53" name="x"/>
+          <real value="3354.37" name="y"/>
+          <real value="0.916286" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1187.35" name="x"/>
+          <real value="3354.94" name="y"/>
+          <real value="1.03102" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1188.17" name="x"/>
+          <real value="3355.5" name="y"/>
+          <real value="1.14579" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1188.99" name="x"/>
+          <real value="3356.07" name="y"/>
+          <real value="1.26061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1189.8" name="x"/>
+          <real value="3356.63" name="y"/>
+          <real value="1.37547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1190.62" name="x"/>
+          <real value="3357.2" name="y"/>
+          <real value="1.49038" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1191.44" name="x"/>
+          <real value="3357.76" name="y"/>
+          <real value="1.60533" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1192.25" name="x"/>
+          <real value="3358.33" name="y"/>
+          <real value="1.72032" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1193.07" name="x"/>
+          <real value="3358.9" name="y"/>
+          <real value="1.83536" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1193.89" name="x"/>
+          <real value="3359.46" name="y"/>
+          <real value="1.95044" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1194.7" name="x"/>
+          <real value="3360.03" name="y"/>
+          <real value="2.06556" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1195.52" name="x"/>
+          <real value="3360.59" name="y"/>
+          <real value="2.18073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1196.34" name="x"/>
+          <real value="3361.16" name="y"/>
+          <real value="2.29593" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="7" name="point">
+         <CPoint3d name="0">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1223.46" name="x"/>
+          <real value="3309.68" name="y"/>
+          <real value="6.13511" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1218.04" name="x"/>
+          <real value="3319.98" name="y"/>
+          <real value="5.37155" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1212.62" name="x"/>
+          <real value="3330.27" name="y"/>
+          <real value="4.60199" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1207.19" name="x"/>
+          <real value="3340.57" name="y"/>
+          <real value="3.82642" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1201.77" name="x"/>
+          <real value="3350.86" name="y"/>
+          <real value="3.04828" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1196.34" name="x"/>
+          <real value="3361.16" name="y"/>
+          <real value="2.29593" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="21" name="point">
+         <CPoint3d name="0">
+          <real value="1178.17" name="x"/>
+          <real value="3274.29" name="y"/>
+          <real value="4.79964e-08" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="1180.56" name="x"/>
+          <real value="3275.54" name="y"/>
+          <real value="1.42328" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="1182.98" name="x"/>
+          <real value="3276.8" name="y"/>
+          <real value="2.56547" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="3">
+          <real value="1185.44" name="x"/>
+          <real value="3278.05" name="y"/>
+          <real value="3.47246" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="4">
+          <real value="1187.93" name="x"/>
+          <real value="3279.31" name="y"/>
+          <real value="4.18537" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="5">
+          <real value="1190.43" name="x"/>
+          <real value="3280.56" name="y"/>
+          <real value="4.74061" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="6">
+          <real value="1192.96" name="x"/>
+          <real value="3281.82" name="y"/>
+          <real value="5.16996" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="7">
+          <real value="1195.49" name="x"/>
+          <real value="3283.07" name="y"/>
+          <real value="5.50073" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="8">
+          <real value="1198.04" name="x"/>
+          <real value="3284.33" name="y"/>
+          <real value="5.75596" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="9">
+          <real value="1200.6" name="x"/>
+          <real value="3285.58" name="y"/>
+          <real value="5.95466" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="10">
+          <real value="1203.16" name="x"/>
+          <real value="3286.83" name="y"/>
+          <real value="6.11212" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="11">
+          <real value="1205.72" name="x"/>
+          <real value="3288.09" name="y"/>
+          <real value="6.24027" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="12">
+          <real value="1208.29" name="x"/>
+          <real value="3289.34" name="y"/>
+          <real value="6.34804" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="13">
+          <real value="1210.86" name="x"/>
+          <real value="3290.6" name="y"/>
+          <real value="6.44179" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="14">
+          <real value="1213.43" name="x"/>
+          <real value="3291.85" name="y"/>
+          <real value="6.52573" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="15">
+          <real value="1216" name="x"/>
+          <real value="3293.11" name="y"/>
+          <real value="6.60236" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="16">
+          <real value="1218.57" name="x"/>
+          <real value="3294.36" name="y"/>
+          <real value="6.6729" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="17">
+          <real value="1221.15" name="x"/>
+          <real value="3295.62" name="y"/>
+          <real value="6.73764" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="18">
+          <real value="1223.72" name="x"/>
+          <real value="3296.87" name="y"/>
+          <real value="6.7963" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="19">
+          <real value="1226.3" name="x"/>
+          <real value="3298.13" name="y"/>
+          <real value="6.84824" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="20">
+          <real value="1228.87" name="x"/>
+          <real value="3299.38" name="y"/>
+          <real value="6.89266" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+     </vector>
+    </CSail>
+   </CRigSail>
+   <CRigSail name="2">
+    <string value="drawing.sail3d" name="filename"/>
+    <enumRigSailType value="SAIL3D" name="type"/>
+    <CPoint3d name="origin">
+     <real value="0" name="x"/>
+     <real value="0" name="y"/>
+     <real value="0" name="z"/>
+    </CPoint3d>
+    <CSail name="sail">
+     <string value="Sailcut CAD" name="sailID"/>
+     <vector size="1" name="panel">
+      <CPanel name="0">
+       <CSide name="left">
+        <vector size="2" name="point">
+         <CPoint3d name="0">
+          <real value="0" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="0" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="top">
+        <vector size="3" name="point">
+         <CPoint3d name="0">
+          <real value="0" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="500" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="right">
+        <vector size="2" name="point">
+         <CPoint3d name="0">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="500" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="500" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <CSide name="bottom">
+        <vector size="3" name="point">
+         <CPoint3d name="0">
+          <real value="0" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="1">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="0" name="z"/>
+         </CPoint3d>
+         <CPoint3d name="2">
+          <real value="4000" name="x"/>
+          <real value="0" name="y"/>
+          <real value="500" name="z"/>
+         </CPoint3d>
+        </vector>
+       </CSide>
+       <int value="0" name="hasHems"/>
+      </CPanel>
+     </vector>
+    </CSail>
+   </CRigSail>
+  </vector>
+ </CRigDef>
+</CSailDoc>

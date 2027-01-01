@@ -32,3 +32,10 @@ The rig was made in the Rig viewer with the base definition and its sampled 3D X
 | `main-narrow-development.pdf` | Five landscape A4 pages from **Print → development** on the 720 mm variant, with contour drawings and coordinates. Reopened by Poppler. | All pages |
 
 The program can reopen the definitions, rig and panel XML. Its own menus do not read DXF, TXT, SP4 or print files. The images in those rows render the saved files using the included reader or the named document renderer.
+
+## Written by oldcad
+
+`written/lines.sailrig` is a sheet with a box, a line, a circle and a text, as panels with no width.
+`written/rig.sailrig` is `main-rig.sailrig` without the second panel of its first sail, with its second sail moved and given
+another name, and with two lines for a deck. Sailcut CAD opened both in **View > Rig** and saved them with **File > Save As**
+as `lines-kept.sailrig` and `rig-kept.sailrig`, with the same bytes.

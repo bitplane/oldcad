@@ -453,3 +453,44 @@ def without_strays(boxes):
         if size > 0 and bigger > size * STRAY:
             return kept, strays
     return around[-1], 0
+
+
+def join_lines(lines, near=0, most=math.inf):
+    """The same lines, with the ones that meet at their ends made into one, up to some number of points."""
+    size = 1 / near if near else 0
+
+    def key(point):
+        return tuple(round(value * size) for value in point) if size else point
+
+    ends = {}
+    for number, line in enumerate(lines):
+        for point in (line[0], line[-1]):
+            ends.setdefault(key(point), []).append(number)
+    left = set(range(len(lines)))
+
+    def after(point):
+        """A line that starts or ends at a point, going away from it."""
+        there = ends[key(point)]
+        while there:
+            number = there.pop()
+            if number in left:
+                left.remove(number)
+                line = lines[number]
+                return line if key(line[0]) == key(point) else line[::-1]
+        return None
+
+    found = []
+    # A line that starts where an odd number of them meet has to end there anyway.
+    odd = {point for point, there in ends.items() if len(there) % 2}
+    for number in sorted(
+        range(len(lines)), key=lambda number: not {key(lines[number][0]), key(lines[number][-1])} & odd
+    ):
+        if number not in left:
+            continue
+        left.remove(number)
+        line = lines[number]
+        joined = list(line if key(line[0]) in odd or key(line[-1]) not in odd else line[::-1])
+        while len(joined) < most and (more := after(joined[-1])):
+            joined += more[1:]
+        found.append(joined)
+    return found

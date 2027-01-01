@@ -378,44 +378,9 @@ def _copies(mesh):
 
 
 def _joined(lines, near=SAME):
-    """The same lines, with the ones that meet at their ends made into one. They're lists of points."""
-    size = 1 / near if near else 0
-
-    def key(point):
-        return tuple(round(value * size) for value in point) if size else point
-
-    ends = {}
-    for number, line in enumerate(lines):
-        for point in (line[0], line[-1]):
-            ends.setdefault(key(point), []).append(number)
-    left = set(range(len(lines)))
-
-    def after(point):
-        """A line that starts or ends at a point, going away from it."""
-        there = ends[key(point)]
-        while there:
-            number = there.pop()
-            if number in left:
-                left.remove(number)
-                line = lines[number]
-                return line if key(line[0]) == key(point) else line[::-1]
-        return None
-
-    found = []
-    # A line that starts where an odd number of them meet has to end there anyway.
-    odd = {point for point, there in ends.items() if len(there) % 2}
-    for number in sorted(
-        range(len(lines)), key=lambda number: not {key(lines[number][0]), key(lines[number][-1])} & odd
-    ):
-        if number not in left:
-            continue
-        left.remove(number)
-        line = lines[number]
-        joined = list(line if key(line[0]) in odd or key(line[-1]) not in odd else line[::-1])
-        while len(joined) < MOST_POINTS and (more := after(joined[-1])):
-            joined += more[1:]
-        found += _parts(joined, MOST_POINTS, 1)
-    return found
+    """The same lines with the ones that meet made into one, and none of them too long for an object."""
+    joined = geometry.join_lines(lines, near, MOST_POINTS)
+    return [part for line in joined for part in _parts(line, MOST_POINTS, 1)]
 
 
 def _letters(shape):

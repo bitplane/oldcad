@@ -41,6 +41,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 | [Malz++Kassner CAD 4.5](malz-kassner-cad-45.md) | `malzkassner` | `.t4g`, `.t4l` | yes | `.t4g` |
 | [MTcad 2.22](mtcad.md) | `mtcad` | `.dra`, `.par` | yes | `.dra` |
 | [QuikGrid 3.1 and 5.4, for contour maps](quikgrid.md) | `quikgrid` | `.qg`, `.grd` | yes | `.qg` |
+| [Sailcut CAD 1.2, for sails](sailcut-cad.md) | `sailcut` | `.saildef`, `.sail3d`, `.sailrig`, `.txt`, `.sp4` | yes | `.sail3d`, `.sailrig` |
 | [SunsetCAD 1.00, Windows 3.1](sunsetcad.md) | `sunsetcad` | `.ssd` | yes | yes |
 | [Technobox CAD4 4.1](technobox-cad4-win.md) | `technobox` | `.tcd`, `.tcb` | yes | `.tcd` |
 | [Thinking2D 3.0](thinking2d.md) | `thinking2d` | `.2d` | yes | yes |
@@ -73,6 +74,7 @@ What doesn't make it through is under each table. [The manuals](programs.md) say
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`.
 - **MTcad 2.22.** Reads it with what's linked to it if that's in the same folder, but linked pictures are only frames. Writes `.dra`, and changes to a `.par`.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with, but not the numbers on them. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
+- **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
 - **SunsetCAD 1.00, Windows 3.1.** Writes it with areas as lines side by side, other than round dots.
 - **Technobox CAD4 4.1.** Writes `.tcd`, and changes to a `.tcb`.
 - **Thinking2D 3.0.** Reads it, but not what its fill brush filled, nor the size of texts, which aren't in the file. Writes it with texts, and areas that aren't boxes or round, as lines.

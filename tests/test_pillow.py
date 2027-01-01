@@ -118,6 +118,7 @@ SAMPLES = {
     "risccad": "risccad-8",
     "stcad": "st-cad-kidron",
     "studentcad": "student-cad2",
+    "sailcut": "sailcut-cad",
     "sunsetcad": "sunsetcad",
     "supercad": "supercad",
     "tcady": "t-cad-y-atari",
