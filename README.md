@@ -39,6 +39,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Key CAD Complete 6.0, DOS | `.kcf`, `.lib` | yes | `.kcf` |
 | JustCad 4.00, Windows | `.jcd`, `.jca`, `.jch`, `.jcm` | yes | `.jcd`, and changes to the others |
 | Home Plan Pro 5, Windows | `.pln`, `.clp` | yes, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing | `.pln`, and changes to a `.clp` |
+| Home Plan 3.1, DOS | `.pln` | yes | yes, with areas as lines, letters in one size and everything at the nearest inch or more. 999 elements at most |
 | ArCon+ 5.0, Windows | `.acp` | yes, with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions | no, as too little of a project is known to make one |
 | FloorPlan Plus 2.0, Windows 3.1 | `.fp2` | yes, but not from the 1992 version, which are `.fpw` | yes, but a new file has no list of walls, doors and floors to draw more with |
 | 3D Landscape 1.0, Windows 3.1 | `.lnd` | yes, with plants as circles, as their pictures come with the program, and without the shape of the ground | yes, with lines as edging, areas as the ground with the nearest colour, and texts as notes |

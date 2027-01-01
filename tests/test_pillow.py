@@ -84,6 +84,7 @@ SAMPLES = {
     "floorplanplus": "floorplan-plus",
     "gem": "easy-draw-atari",
     "homeplan": "home-plan-pro",
+    "homeplandos": "home-plan-dos",
     "justcad": "justcad",
     "macdraft": "macdraft-1",
     "jwcad": "jw-cad",
