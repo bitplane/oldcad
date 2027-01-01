@@ -92,6 +92,7 @@ SAMPLES = {
     "homeplandos": "home-plan-dos",
     "justcad": "justcad",
     "macdraft": "macdraft-1",
+    "homearchitect": "3d-home-architect",
     "jwcad": "jw-cad",
     "keycad": "keycad",
     "landscape": "landscape-3d-btw",

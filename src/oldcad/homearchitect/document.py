@@ -18,7 +18,7 @@ START = LIST + 30  # of the other records
 MOST_BYTES = 0xFFFF  # as the file has its own length, in two bytes
 
 # What's in the settings.
-LENGTH, CORNERS, WALLS, OBJECTS = 4, 6, 8, 10
+LENGTH, WALLS, LAST_WALL, OBJECTS = 4, 6, 8, 10
 SHOWN, SHOWN_TOO = 0xF2, 0xF3  # what the program shows, a bit for each kind of thing
 MANUAL_SIZES, AUTOMATIC_SIZES, ROOM_NAMES, TEXTS = 1, 2, 4, 8
 HIDDEN_WALLS, BEAMS = 4, 8
@@ -93,10 +93,14 @@ LINE, ARC, BOX, CIRCLE = 0x1F, 0x20, 0x21, 0x23  # the parts of a symbol
 PART_SIZES = {LINE: 21, ARC: 33, BOX: 29, CIRCLE: 17}
 R_AREA, R_CEILING, USUAL_CEILING = 17, 59, 0x7FFE  # of a room
 M_MANUAL, M_COUNT, M_MARKS, MARK = 50, 58, 68, 14  # of a dimension
-T_COUNT, T_HEIGHT, T_WIDTH, T_TALL, T_TIP, T_WORDS = 26, 28, 32, 36, 46, 46
+T_COUNT, T_HEIGHT, T_WIDTH, T_TALL, T_LOOKS, T_TIP, T_WORDS = 26, 28, 32, 36, 40, 46, 46
 U_WIDE, U_TOP, U_BOTTOM, U_TREADS, U_DOWN = 54, 64, 66, 104, 106  # of stairs
 E_KIND, E_SIDE, E_PLACE, E_HEIGHT, E_WALL, E_FIRST = 6, 10, 12, 20, 22, 26  # of something electrical
 FIXTURE, FURNITURE, SIGN = 0, 1, 2  # the groups of symbols
+
+
+# What's anywhere on the plan, and not in a wall or joined to another.
+MOVABLE = HEARTH, OBJECT, TEXT, ARROW_TEXT, STAIRS
 
 
 @dataclass(frozen=True)
@@ -146,6 +150,15 @@ class Record:
             found.append((kind, self.floats(place + 5, (size - 5) // 4)))
             place += size
         return found
+
+    def moved(self, x, y):
+        """A copy of something that's on its own, in another place."""
+        left, bottom = self.reals(PLACE)
+        places = [(PLACE, struct.pack("<2d", left + x, bottom + y))]
+        if self.kind == ARROW_TEXT:
+            left, bottom, across, up = self.floats(T_TIP, 4)
+            places.append((T_TIP, struct.pack("<4f", left + x, bottom + y, across + x, up + y)))
+        return self.changed(*places)
 
     def changed(self, *changes):
         """A copy with other bytes in some places."""

@@ -176,8 +176,9 @@ class _Converter:
         }
 
     def colour(self, layer):
-        place = raw.COLOURS + tables.COLOUR_PLACES[layer]
-        return tables.colour(self.document.settings[place])
+        if layer in tables.SAME_COLOURS:
+            return tables.colour(tables.SAME_COLOURS[layer])
+        return tables.colour(self.document.settings[raw.COLOURS + tables.COLOUR_PLACES[layer]])
 
     def drawing(self):
         self.find_walls()
@@ -327,7 +328,7 @@ class _Converter:
         height = self.document.number(raw.HEIGHT) / SIXTEENTHS
         holes = self.holes[number]
         item.trade = Wall(run.at(0), run.at(run.long), 2 * run.half, height, holes)
-        pen = self.pen(flags & (raw.INVISIBLE | raw.BEAM))
+        pen = self.pen(flags & raw.INVISIBLE)
         lines = run.faces([(hole.along, hole.along + hole.width) for hole in holes]) + run.caps
         item.shapes = [Lines(lines, pen)] if lines else []
         if footing := self.footings.get(number):
@@ -590,8 +591,7 @@ class _Converter:
                 GROUPS.get(symbol.data[raw.S_GROUP], "symbol"),
                 symbol.words(raw.S_TITLE, raw.S_TITLED).replace("@", " "),
             )
-            if item.kind == "furniture":
-                item.layer = tables.FURNITURE
+            item.layer = tables.FURNITURE if item.kind == "furniture" else tables.FIXTURES
             back = deep - symbol.floats(raw.S_SIZE)[0]
             kind = symbol.data[raw.S_KIND]
             if kind == raw.SPA:
@@ -602,9 +602,9 @@ class _Converter:
             item.shapes = [Reference(symbol.words(raw.S_NAME, 8), place, self.symbol(symbol))]
             if item.kind == "furniture" or not _is_built_in(symbol):
                 return
-        item.shapes += self.cabinet(record)
+        item.shapes += self.cabinet(record, item.layer != tables.CABINETS)
 
-    def cabinet(self, record):
+    def cabinet(self, record, under=False):
         """The edges of a cabinet, apart from where there's a wall or another cabinet beside it."""
         corners = _corners(record, False)
         *links, past = (record.whole(place) for place in raw.O_BESIDE)
@@ -628,7 +628,10 @@ class _Converter:
             hidden.add(2 * end)
         above = record.whole(raw.O_BOTTOM) > COUNTER * SIXTEENTHS
         lines = [line for count, side in enumerate(sides) if count not in hidden for line in _without(side, edges)]
-        return [Lines(lines, self.pen(above))] if lines else []
+        pen = self.pen(above)
+        if under:
+            pen = replace(pen, colour=self.looks[tables.CABINETS].colour)
+        return [Lines(lines, pen)] if lines else []
 
     def turns(self, record):
         """Which ends of a cabinet go on to the next one, and where they meet it at the front and at the back."""
@@ -769,7 +772,7 @@ class _Converter:
         """A line with one or more measurements on it."""
         item.layer = tables.MANUAL if record.whole(raw.M_MANUAL) else tables.AUTOMATIC
         item.worked_out, item.drawn = True, []
-        if not record.real(raw.LONG):
+        if not any(record.reals(raw.WAY)):
             return  # which the program leaves in the file when what it measured is gone
         line = run_of(record)
         marks, height = [], self.document.number(raw.NUMBER_HEIGHT)
