@@ -21,7 +21,7 @@ SIDES = {
 FRONT = Place(x=(1, 0, 0), y=(0, 0, -1), z=(0, 1, 0))
 PICTURES = [
     path
-    for path in sorted([*DATA.glob("*.png"), *(DATA / "fine" / "pictures").glob("*.png")])
+    for path in sorted([*DATA.glob("*.png"), *DATA.glob("written/*.png"), *(DATA / "fine" / "pictures").glob("*.png")])
     # The program draws LINEBIG wrong, as two lines.
     if not path.stem.endswith("-shaded") and path.stem not in ("TOOLS.PRF", "LINEBIG")
 ]
@@ -46,9 +46,9 @@ def shown(path):
 def test_matches_the_screen(path):
     name, _, side = path.stem.partition("-")
     turn = SIDES.get(name, FRONT) if side or name == "FERRY" else None
-    folder = DATA / "fine" if path.parent.name == "pictures" else DATA
+    folder = DATA / "fine" if path.parent.name == "pictures" else path.parent
     ours = screen(folder / f"{name}.OBJ", turn)
-    assert name == "EMPTY" or ours.getextrema()[0] < 100
+    assert name in ("EMPTY", "FAR") or ours.getextrema()[0] < 100
     # The grid isn't in the file.
     grid = shown(DATA / "fine" / "pictures" / "EMPTY.png")
     assert wrong_pixels(ImageChops.darker(ours, grid), shown(path)) <= 0.25

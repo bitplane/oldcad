@@ -22,7 +22,7 @@ from oldcad.solids import Mesh
 MOST_CORNERS = 120
 MOST_ELEMENTS = 2900  # the program stops reading a little after this many, without a word, on a computer with 4 MB
 MOST_POINTS = 9900  # and after this many points
-FURTHEST = 1600  # metres from 0, as the program stops at anything that's further off its screen than that
+FURTHEST = 1500  # metres from 0, as the program can stop at things that are much further off its screen
 SMALLEST = 1  # metre across a drawing, so that it has enough steps to look right
 ROUGH = 300  # times smaller than a drawing that the errors of its curves are, if it has too many lines otherwise
 CLOSE = 1e-9
