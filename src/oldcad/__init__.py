@@ -48,6 +48,7 @@ from oldcad import (
     risccad,
     stcad,
     studentcad,
+    sunsetcad,
     supercad,
     svg,
     technobox,
@@ -115,6 +116,7 @@ FORMATS = (
     pcdraftcad,
     supercad,
     mastercad,
+    sunsetcad,
     easymodel,
     dxf,
 )

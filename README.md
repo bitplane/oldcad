@@ -48,6 +48,7 @@ A Python library that reads drawings from old CAD programs, and writes some of t
 | Easymodel 2.1, Windows | `.emd`, `.obq` | yes, with plain colours in place of the pictures on its faces, which aren't in the file | `.emd`, with lines and texts as thin strips, and changes to an `.obq` |
 | DesignWorkshop Lite 1.8, Windows and Macintosh | `.dw` | yes, in 3D, with its saved views. Its materials are only names | yes, with texts as lines |
 | CAD Vantage 1.00, Windows 3.1 | `.dwg` | yes, but not AutoCAD's `.dwg` | yes, with areas as lines side by side |
+| SunsetCAD 1.00, Windows 3.1 | `.ssd` | yes | yes, with areas as lines side by side, other than round dots |
 | Malz++Kassner CAD 4.5, Windows | `.t4g`, `.t4l` | yes | `.t4g`, and changes to a `.t4l` |
 | Technobox CAD4 4.1, Windows | `.tcd`, `.tcb` | yes | `.tcd`, and changes to a `.tcb` |
 | Visual CADD 2.04 and earlier, Windows | `.vcd`, `.vcs` | yes | yes, and it opens in 2.04 |

@@ -211,6 +211,14 @@ def test_paper_of_another_colour_without_a_palette():
     assert "Something has another colour, because the paper does (2 times)" in notes
 
 
+def test_paper_of_another_colour_with_colours_from_layers():
+    """The colour is only changed for the paper once."""
+    line = Object(1, "line", 1, shapes=[Line([(0, 0), (9, 9)], Pen(colour=Colour(rgb=(0, 0, 0))))])
+    for in_dots in (False, True):
+        new = simplify(Drawing("Test", [line]), replace(INK, own_colours=False, in_dots=in_dots))
+        assert new.layers[new.objects[0].layer].colour.rgb == (255, 255, 255)
+
+
 def test_a_line_that_shows_does_not_become_the_paper():
     limits = Limits("Mono", "", (Line,), palette=((255, 255, 255), (0, 0, 0)))
     colours = [Colour(rgb=rgb) for rgb in ((255, 128, 64), (250, 250, 250), (255, 255, 255))]

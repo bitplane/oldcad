@@ -189,7 +189,8 @@ Each folder has its own README, with what is in every file:
 - `justcad`: a winder for a mason's line and 27 smaller drawings from JustCad 4.00 for Windows, with reusable parts
   (`.jca`), hatch tiles (`.jch`), multiple lines (`.jcm`) and some DXF. A picture shows each one opened again.
 - `sunsetcad`: the drain board of a cider press and 35 smaller drawings from SunsetCAD 1.00 for Windows 3.1: every drawing
-  tool, most edits, layers, copies in rows and rings, and paper sizes. A picture shows each one opened again.
+  tool, most edits, layers, copies in rows and rings, and paper sizes. A picture shows each one opened again. `fine` has
+  25 more for arcs, text, colours and styles, and `written` has files that oldcad made.
 - `easycad`: a cistern gasket and 13 smaller drawings from EasyCAD 4.50 for Windows 3.1: holes in rows, rounded and cut
   corners, curves, fills, symbols and parts. Some also as DXF, WMF and PostScript. `replay` has the commands
   that draw them.
