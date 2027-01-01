@@ -122,6 +122,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
 - **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
 - **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it, with 3000 lines at most.
+- **MicroCAD 2.0.** It writes how long a line is beside it. So new dimensions become its own if they're straight, say the length in whole units, tenths, feet and inches or sixteenths, and the drawing fits at its real size. Others are lines and text.
 - **PC-Draft-CAD 3.06g.** Reads it, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines.
 - **Professional Power CADD 6.5.** Reads it, but not AutoCAD's `.dwg`. Writes `.dwg`, and changes to a `.sym`.
 - **ProtoCAD 3D 2.0.** Reads it, but not the surface of a patch that doesn't have four edges. Writes it with areas as outlines and no letters beyond ASCII.

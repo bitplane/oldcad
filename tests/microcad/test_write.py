@@ -14,9 +14,12 @@ from oldcad.formats.microcad.convert import turning
 from oldcad.formats.microcad.document import Document
 from oldcad.formats.microcad.write import _angles
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
+from oldcad.shared import curves
 from oldcad.shared.simplify import NO_UNIT
+from tests.dimension_sheet import found as dimensions_in
+from tests.dimension_sheet import sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "micro-cad"
@@ -278,3 +281,29 @@ def test_the_settings_for_a_turn(angles):
     again = turning(*_angles(turn))
     for axis in "xyz":
         assert getattr(again, axis) == near(getattr(turn, axis), abs=1e-9)
+
+
+def test_dimensions():
+    """It writes how many dots a line is long, or tenths of that, and has no other kinds."""
+    data, notes = microcad.write(sheet())
+    drawing = microcad.read(data)
+    texts = [item.drawn[0].text for item in drawing.everything() if item.word == "dimension"]
+    assert texts == ["100", "80", "100"] and len(dimensions_in(drawing)) == 3
+    assert "A dimension became lines and text" in [note.text for note in notes]
+    # Nothing else says how long it is.
+    records = [record for record in Document.parse(data).records if record.kind == raw.LINE]
+    assert sum(record.slice != raw.NO_SIZES for record in records) == 3
+
+
+def test_a_dimension_that_would_say_something_else():
+    drawing = sheet("level", "worded")
+    for item in drawing.objects:
+        item.shapes = [curves.moved(shape, Place((0, 0, 0), (0.01, 0, 0), (0, 0.01, 0)), 0.01) for shape in item.shapes]
+        item.drawn = None
+    assert not dimensions_in(microcad.read(microcad.write(drawing)[0]))
+
+
+def test_both_arrows_of_a_leaning_line():
+    after, _ = written(made(Line([(0, 0), (100, 50)], PEN, ends=("arrow", "arrow"), end_sizes=(6, 6))))
+    line, *heads = after.records
+    assert [head.start for head in heads] == [line.start, line.start, line.end, line.end]
