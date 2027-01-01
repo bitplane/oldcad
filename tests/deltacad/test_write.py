@@ -26,6 +26,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 OWN = DATA / "deltacad"
@@ -39,6 +40,11 @@ def made(*shapes, unit="mm", symbols=(), **more):
     objects = [model.Object(number, "", 0, shapes=[shape]) for number, shape in enumerate(shapes, 1)]
     layers = more.pop("layers", {0: model.Layer(0, Colour(0, (0, 0, 0)), "0", scale=1)})
     return model.Drawing("test", objects, unit, layers=layers, symbols=list(symbols), paper=tables.WHITE, **more)
+
+
+def again(drawing):
+    data, notes = deltacad.write(drawing)
+    return deltacad.read(data), [note.text for note in notes]
 
 
 def written(drawing):
@@ -350,9 +356,64 @@ def test_dimensions_can_be_moved_and_turned():
     assert written(drawing)[0].records[0].text == b"ABOUT 3'\0"
 
 
-def test_a_dimension_from_elsewhere_becomes_lines():
-    after, notes = written(made(Dimension("linear", [(0, 0), (50, 0), (25, 10)], pen=PEN)))
-    assert raw.DIMENSION not in {record.kind for record in after.records}
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    after, notes = again(sheet(drawn=drawn))
+    texts = ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"]
+    assert [text for _, text in found(after)] == texts
+    assert "A dimension became lines and text" not in notes
+
+
+@pytest.mark.parametrize(
+    "path",
+    [OWN / f"{name}.DC" for name in ("DIM", "DIMANGLE", "DIMPOLAR", "DIMSLOPE", "DIMVERT", "PLATE", "SHUTTLE")],
+    ids=lambda path: path.stem,
+)
+def test_dimensions_are_made_again_as_they_were(path):
+    """Without what only this program has, so that it's all from the points and the picture."""
+    original = oldcad.read(path)
+    original.source = None
+    styles = []
+    for item in original.objects:
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                styles.append(shape.style)
+                shape.style = None
+    after, _ = again(original)
+    new = [shape.style for item in after.objects for shape in item.shapes if isinstance(shape, Dimension)]
+    assert len(new) == len(styles)
+    for style, old in zip(new, styles, strict=True):
+        assert (style.text, style.flags) == (old.text, old.flags)
+        assert style.size == near(old.size, rel=1e-3)
+        assert style.angles == near(old.angles, abs=0.1)
+        assert style.points[2] == near(old.points[2], abs=0.02)
+
+
+def test_the_lengths_of_dimensions_are_those_that_most_have():
+    settings = written(sheet(size=6))[0].settings
+    inch = settings.scale
+    assert (settings.arrow * inch, settings.after * inch, settings.ratio) == near((6, 3, 2.5), abs=0.01)
+
+
+def test_a_dimension_with_other_arrows_becomes_lines():
+    drawing = sheet("level", "upright", "aligned")
+    big = sheet("turned", size=18)
+    for item in big.objects:
+        drawing.add(*item.shapes, layer=0, drawn=item.drawn)
+    after, notes = again(drawing)
+    assert [text for _, text in found(after)] == ["100", "80", "100"]
+    assert "A dimension became lines and text" in notes
+
+
+def test_dimensions_in_a_view_with_a_scale():
+    settings = written(oldcad.read(DATA / "x-cad-designer" / "written" / "everything.xdr"))[0].settings
+    assert settings.arrow * 25.4 == near(28.5714 / 20, abs=0.01)
+
+
+def test_a_dimension_with_nowhere_for_its_text_becomes_lines():
+    drawing = sheet("level", drawn=False)
+    drawing.objects[1].shapes[0].text = "a text that is longer than all of its line and has no room there"
+    _, notes = again(drawing)
     assert "A dimension became lines and text" in notes
 
 

@@ -38,6 +38,7 @@ NO_FIRST, NO_SECOND = 0x10000, 0x20000  # lines from what's measured
 ROOM = 0.75  # above and below the middle of a text, in heights
 AWAY = 1.125  # how far a text is from the line that it's above or below, in heights
 NOTHING = 1e-9
+GONS = 5  # the unit of an angle that's in those, and not in degrees
 
 
 @dataclass
@@ -166,7 +167,7 @@ class _Maker:
         )
         for point, end, flag in ((first, a, NO_FIRST), (second, b, NO_SECOND)):
             there = _towards(point, end)
-            if math.dist(point, end) > settings.gap and not self.has(flag):
+            if there and math.dist(point, end) > settings.gap and not self.has(flag):
                 self.line(_along(point, there, settings.gap), _along(end, there, settings.beyond))
         way = _towards(a, b) or (1, 0)
         size = math.dist(a, b)
@@ -238,7 +239,8 @@ class _Maker:
             near = max(_dot(_from(corner, point), way) for point in pair)
             if radius > near + NOTHING and not self.has((NO_FIRST, NO_SECOND)[number]):
                 self.line(_along(corner, way, near + settings.gap), _along(corner, way, radius + settings.beyond))
-        text, wide = self.written(f"{math.degrees(size):.{settings.digits}f}" + ("°" if self.has(SIGN) else ""))
+        whole, sign = (400, " g") if settings.unit == GONS else (360, "°")
+        text, wide = self.written(f"{size / math.tau * whole:.{settings.digits}f}" + (sign if self.has(SIGN) else ""))
         middle = start + size / 2
         half = self.placed(_way(middle + math.pi / 2), wide)[1] / radius
         tail = settings.tail / radius

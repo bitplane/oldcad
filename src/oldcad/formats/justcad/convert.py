@@ -150,8 +150,8 @@ class _Converter:
             # The place for its line style has the kind of arrow in it.
             arrow, line, height = record.style, 0, arrow / raw.STEPS
             angle = record.doubles(68)[0]
-            places = [*places[:3], places[4]]
             radius = abs(record.numbers(1, raw.RADIUS)[0]) / raw.STEPS
+            places[3] = labels.on_arc(places, radius)
         angle = math.radians(angle) if kind in (raw.LINEAR, raw.ANGULAR) and abs(angle) <= raw.FURTHEST else 0
         height = abs(height) if raw.STEPS / raw.FURTHEST < abs(height) < raw.FURTHEST else size
         arrow = round(arrow) if arrow in (raw.CLOSED, raw.OPEN, raw.SLASH) else raw.CLOSED

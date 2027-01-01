@@ -68,18 +68,18 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **ArCon+ 5.0.** Reads it with the steps and roofs worked out, but not the program's own doors, windows and furniture, or the roofs of older versions. Writes it with storeys, walls, windows, rooms, simple roofs and dimensions as its own. Windows are all of one plain kind, and doors are only holes, as its doors are in its library. It has nothing that's only a line, so lines are blocks without any width, which look like black lines on the plan, and solids that don't go straight up are only their edges. Texts are level.
 - **CAD Vantage 1.00, Windows 3.1.** Reads it, but not AutoCAD's `.dwg`. Writes it.
 - **CAD/DRAW 1.11.** Reads it with the sheet, the unit and the layers if the `.mpi` is beside it. Writes `.mpg` for its default A4 sheet, and changes to a `.tvl`.
-- **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`.
+- **DeltaCad 2.4.** Writes `.dc`, and changes to a `.sym`. New dimensions become its own if their arrows are as long as most of the others', as a drawing has one size for all.
 - **DesignCAD 97 to 3D MAX 12, and DesignCAD for DOS.** Reads it, but not its paper space, nor most hatches, whose lines aren't in the file. New dimensions become its own if they say what was measured, as it always works out the number. Others are lines and text.
 - **DesignWorkshop Lite 1.8, Windows and Macintosh.** Reads it in 3D, with its saved views. Its materials are only names. Writes it.
-- **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50.
+- **EasyCAD 4.50.** Reads it, and files of version 4.07. Writes it, and it opens in 4.50. New dimensions become its own if they say what they measure, with words before and after it. Others are lines and text.
 - **Easymodel 2.1.** Reads it with the pictures on its faces. Writes `.emd`, with lines and texts as thin strips, and changes to an `.obq`.
 - **EPANET 2.00.12, for water pipes.** Reads it with what's written about each pipe, pump and tank, and the picture behind a map if that's in the same folder. Writes `.net` and `.inp`, with lines as pipes between junctions, and texts as labels. All in one colour, with areas as their edges.
-- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16.
+- **FastCAD 32 5.16.** Reads it, and files of versions 5.06 and 6, with the pictures that fill areas. The program only finds those by their whole path, or in the folder that it's working in. Writes it, and it opens in 5.16. New dimensions become its own if there's a number in them, and that's always in the middle of the line.
 - **FelixCAD 2.1, 3.0 and 5.** Writes `.flx`, as version 3.0 if it's new. New dimensions become its own and keep their looks, until the program draws one again because somebody changed it.
 - **FloorPlan 3D 7.** Reads it, but not the shapes of cookers, skylights and dormers, or the textures. Writes it with walls, doors and windows, which are plain ones in the right sizes. Rooms have no floors or ceilings of their own, and everything else is lines and solids.
 - **FloorPlan Plus 2.0, Windows 3.1.** Reads it, but not from the 1992 version, which are `.fpw`. Writes it, but a new file has no list of walls, doors and floors to draw more with.
 - **Home Plan Pro 5.** Reads it, and plans from its older versions. The figures need the `.fg` files of the program beside the drawing, and pictures need theirs. Writes `.pln`, with only the names of pictures, and changes to a `.clp`.
-- **JustCad 4.00.** Writes `.jcd`, and changes to the others.
+- **JustCad 4.00.** Writes `.jcd`, and changes to the others. New dimensions become its own, but it has none for a diameter, and it doesn't leave a gap for a text in its line.
 - **Malz++Kassner CAD 4.5.** Writes `.t4g`, and changes to a `.t4l`. New dimensions become its own.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Reads the pictures on things, but not the ones that say how see-through or bumpy something is. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
@@ -193,6 +193,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [RiscCAD 8.01](risccad-8.md) | `risccad` | `,020` | yes | yes |
 
 - **AutoSketch 2.0.** Reads it, but not from AutoSketch for DOS. New dimensions become its own, but it has none for a radius or diameter.
+- **AutoSketch 5.** Writes `.skf`. New dimensions become its own, but not those of a place across or up from another, and of angles over 180°.
 - **RiscCAD 8.01.** Reads it, and files from before version 8.
 
 ## Commodore 64

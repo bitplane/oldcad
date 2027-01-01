@@ -51,7 +51,11 @@ def remade(original, same, millimetre, angles=None):
         dimensions.remade(original, same, see)
         height, decimals = Counter(looks).most_common(1)[0][0] if looks else (0, 0)
         angles = decimals, height
-    return dimensions.remade(original, same, lambda item: _ours(item, usual, unit, angles)), angles
+
+    def make(item):
+        return None if dimensions.has_another_size(original, item) else _ours(item, usual, unit, angles)
+
+    return dimensions.remade(original, same, make), angles
 
 
 def _number(look, unit):

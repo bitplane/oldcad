@@ -307,7 +307,7 @@ def test_arrows_outside_a_narrow_place_are_found():
     measure = measure_of(Dimension("linear", [(0, 0), (10, 0), (0, 5), (1, 5)], roles=STRAIGHT))
     outside = [Line([(0, 5), (-5, 4.35), (-5, 5.65)][1:2] + [(0, 5), (-5, 5.65)])]
     name, size = head_at(outside, measure.tips[0], measure, 0.4)
-    assert name == "open" and size == pytest.approx(5.04, abs=0.01)
+    assert name == "open" and size == pytest.approx(5)
 
 
 def test_the_line_from_what_is_measured():
@@ -373,3 +373,27 @@ def test_each_dimension_of_a_chain_gets_its_own_picture(name):
     made = [item for item in again.everything() if item.shapes and isinstance(item.shapes[0], Dimension)]
     assert chains and len(made) >= sum(len(item.shapes) for item in chains)
     assert all(len(item.shapes) == 1 and item.drawn for item in made)
+
+
+SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
+
+
+@pytest.mark.parametrize(
+    "name", ["allycad", "autosketch", "deltacad", "fastcad", "malzkassner", "technobox", "turbocad", "visualcadd"]
+)
+def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
+    drawing = oldcad.read(DATA / SCALED)
+    after = oldcad.FORMATS[name].read(oldcad.FORMATS[name].write(drawing)[0])
+    said = {
+        wording(item.drawn) for item in after.everything() if any(isinstance(shape, Dimension) for shape in item.shapes)
+    }
+    assert {"1000.00", "500.00", "721.11"} <= said
+
+
+@pytest.mark.parametrize("name", ["designcad", "draftchoice", "easycad"])
+def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(name):
+    data, notes = oldcad.FORMATS[name].write(oldcad.read(DATA / SCALED))
+    assert "A dimension became lines and text" in [note.text for note in notes]
+    assert not any(
+        isinstance(shape, Dimension) for item in oldcad.FORMATS[name].read(data).everything() for shape in item.shapes
+    )

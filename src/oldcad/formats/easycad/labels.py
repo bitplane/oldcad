@@ -9,6 +9,7 @@ from oldcad.model.shapes import Arc, Dimension, Line
 
 START, END = 1, 2  # flags: which of the lines from what's measured are drawn
 DIAMETER = 0x10
+OUTSIDE = 1  # a flag of a radius or diameter: its text is at the end of a line that goes on from the edge
 SLANTED = 4
 OVER, UNDER, ALONG = 1, 2, 0x10  # how the text of a style goes
 STEPS = 64
@@ -129,19 +130,24 @@ def _radius(self, body, style):
     x, y, radius, angle, length = raw.numbers("5f", body, 4)
     whole = bool(flags & DIAMETER)
     centre, edge = (x, y), towards((x, y), angle, radius)
-    tip = towards(edge, angle, length)
-    side = 1 if math.cos(angle) >= -1e-6 else -1
-    tail = tip[0] + side * style.arrow_length, tip[1]
-    found = []
-    if style.inside:
-        far = towards(centre, angle, -radius) if whole else centre
-        found += self.line(far, edge) + self.head(edge, angle + math.pi)
-        found += self.head(far, angle) if whole else []
-    else:
-        found += self.head(edge, angle if length >= 0 else angle + math.pi)
-    found.append(Line([edge, tip, tail], self.pen))
     words = self.words(radius * 2 if whole else radius, before="Ø" if whole else "R")
-    text = self.text(words, (tail[0] + side * MARGIN * style.height, tail[1]), 3 if side > 0 else 5)
+    far = towards(centre, angle, -radius) if whole else centre
+    found, tip = [], towards(edge, angle, length)
+    if flags & OUTSIDE:
+        side = 1 if (math.cos(angle) >= -1e-6) == (length >= 0) else -1
+        tail = tip[0] + side * style.arrow_length, tip[1]
+        if style.inside:
+            found += self.line(far, edge)
+        found.append(Line([edge, tip, tail], self.pen))
+        text = self.text(words, (tail[0] + side * MARGIN * style.height, tail[1]), 3 if side > 0 else 5)
+    else:
+        tip, middle = edge, middle_of(far, edge)
+        turn = math.remainder(angle, math.pi) if style.flags & ALONG else 0
+        text = self.text(words, middle, angle=turn)
+        found += [Line(part, self.pen) for part in outside([far, edge], self.around(text, middle))]
+    across = style.inside or not flags & OUTSIDE
+    found += self.head(edge, angle + math.pi if across or length < 0 else angle)
+    found += self.head(far, angle) if whole and across else []
     kind = "diameter" if whole else "radius"
     shape = Dimension(kind, [centre, edge, tip], radius, pen=self.pen, roles=("centre", "edge", ""))
     return shape, [*found, *filter(None, [text])]

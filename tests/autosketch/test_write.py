@@ -2,16 +2,20 @@
 
 import math
 import struct
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 import oldcad
 from oldcad.formats import autosketch
+from oldcad.formats.autosketch import dimensions as drawing_of
 from oldcad.formats.autosketch import document as raw
 from oldcad.formats.autosketch import tables
 from oldcad.model import drawing as model
 from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Place, Reference, Text
+from oldcad.shared import dimensions
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "autosketch" / "fine"
@@ -241,3 +245,67 @@ def test_a_drawing_without_a_unit_is_in_the_same_place_on_the_sheet():
     new = oldcad.read(oldcad.dumps(old, "autosketch"))
     (was,), (now,) = old.views.values(), new.views.values()
     assert now.origin == pytest.approx([start / 25.4 for start in was.origin], rel=1e-4)
+
+
+def again(drawing):
+    data, notes = autosketch.write(drawing)
+    return autosketch.read(data), [note.text for note in notes]
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    after, notes = again(sheet(drawn=drawn))
+    texts = ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"]
+    assert [text for _, text in found(after)] == texts
+    assert "A dimension became lines and text" not in notes
+    # The number is the program's own, so that it changes with what's measured.
+    styles = [shape.style.text for item in after.objects for shape in item.shapes if item.word == "dimension"]
+    assert styles == ["<>", "<>", "<>", "<>", "R<>", "Ø<>", "<>", "about <>", "see note"]
+
+
+NAMES = "aligned", "angular", "diameter", "radius", "rotated", "vertical"
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_dimensions_are_made_again_as_they_were(name):
+    original = oldcad.read(DATA / "autosketch" / "fine" / f"dim-{name}.skf")
+    original.source = None
+    (new,), (old,) = (
+        [item for item in one.objects if item.word == "dimension"] for one in (again(original)[0], original)
+    )
+    assert (new.shapes[0].kind, len(new.drawn)) == (old.shapes[0].kind, len(old.drawn))
+    (after,), (before,) = ([shape for shape in item.drawn if isinstance(shape, Text)] for item in (new, old))
+    assert (after.text, after.height) == (before.text, pytest.approx(before.height))
+    assert dimensions.middle_of(after) == pytest.approx(dimensions.middle_of(before), abs=0.05)
+
+
+@pytest.mark.parametrize(
+    "unit, value, text", [("in", 30.5, "2' 6.50\""), ("in", 2.375, '2-3/8"'), ("mm", 254, '10.0"')]
+)
+def test_a_dimension_in_another_unit_than_the_drawing(unit, value, text):
+    drawing = sheet("level", drawn=False)
+    drawing.unit = unit
+    drawing.objects[1].shapes[0].points = [(0, 0), (value, 0), (0, 50), (1, 50)]
+    drawing.objects[1].shapes[0].text = text
+    (dimension,) = (item for item in again(drawing)[0].objects if item.word == "dimension")
+    assert (dimension.shapes[0].style.text, dimensions.wording(dimension.drawn)) == ("<>", text)
+
+
+def test_an_angle_over_half_a_turn_becomes_lines():
+    drawing = sheet("angle", drawn=False)
+    drawing.objects[1].shapes[0].points[3] = (-50, -35)
+    drawing.objects[1].shapes[0].text = "300°"
+    after, notes = again(drawing)
+    assert not found(after) and "A dimension became lines and text" in notes
+
+
+def test_an_angle_in_gons():
+    drawing = again(sheet("angle"))[0]
+    (item,) = (item for item in drawing.objects if item.word == "dimension")
+    shape = item.shapes[0]
+    parts = drawing_of.drawn(drawing_of.ANGULAR, shape.points, [], replace(shape.style, unit=5), shape.pen)
+    assert dimensions.wording(parts) == "66.9501 g"
+
+
+def test_a_wide_arc_that_goes_nowhere():
+    autosketch.write(oldcad.read(DATA / "cycas" / "73-dims-round"))
