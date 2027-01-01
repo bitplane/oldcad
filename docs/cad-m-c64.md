@@ -153,7 +153,7 @@ The polygon you just entered is already selected. For another one:
 
 ### Making polygons
 
-**By points.** Move the cursor (`CURSOR` or `COORDS`), `PUT PNT`, repeat, then `ENTER`. After typing coordinates, look at the readout: a key pressed too briefly while the program is busy is missed, and the numbers come out wrong. Until `ENTER` the closing line is not drawn; `ENCLOS` draws it without entering.
+**By points.** Move the cursor (`CURSOR` or `COORDS`), `PUT PNT`, repeat, then `ENTER`. A polygon holds **at most 16 points**: the 17th point starts a new polygon (the first 16 are entered for you), and the new one does not take over the last point of the old one. `ADDPNT` on a 16-point circle does the same. After typing coordinates, look at the readout: a key pressed too briefly while the program is busy is missed, and the numbers come out wrong. Until `ENTER` the closing line is not drawn; `ENCLOS` draws it without entering.
 
 **`BOX`** — a rectangle. Put the `+` on one corner and choose `BOX`. `BOX` shows over the cursor and `HOROZ` / `VERT` show the size. Move the opposite corner with `CURSOR` or `COORDS`, then `ENTER`. The box lies parallel to a side of the world box; use `TIP` to set it at an angle. From -2000,-2000 to 2000,2000 both sizes read 4000.
 
@@ -184,7 +184,7 @@ Choose the command, do the change, then `ENTER` to put the polygon back and end 
 - `COLCHG` gives the flashing polygon the active colour: choose `COL 2`, then `COLCHG`.
 - `1 FACE` makes the flashing polygon face you as you see it now: solid from here, dotted from behind. To fix a face that is wrong, turn to the side it should face, select it and choose `1 FACE`.
 - `ABFACE` ("about face") reverses it.
-- `2 FACE` makes it face both ways: it is drawn solid from either side. On a polygon that faces you it may make no change; if the back is still dotted, give `ABFACE` first and then `2 FACE`.
+- `2 FACE` makes it face both ways: it is drawn solid from either side. It works on a polygon that faces you as well as on one that faces away.
 
 Which way a new polygon faces depends on the side you were looking from when you made it.
 
@@ -230,7 +230,7 @@ LOAD    SCRATCH    RETURN   MERGE   DIRECTY
 SAVE    SAV&REP                     NEWDISC
 ```
 
-- **`SAVE`**: type a name, RETURN. `SAVING` appears and the word stays after the save is done; RETURN leaves. If a file of that name exists, use `SAV&REP`.
+- **`SAVE`**: type a name (16 characters fit), RETURN. While a polygon is still being made, `SAVE` answers `UNENTERED POLYGON` and saves nothing: `ENTER` it first. `SAVING` appears and the word stays after the save is done; RETURN leaves. If a file of that name exists, use `SAV&REP`.
 - **`SAV&REP`**: saves over an existing file.
 - **`LOAD`**: replaces the drawing with the file. Name, notes, colours, decimal point and range come with it; the view is the front view. Use `DIRECTY` first to check the spelling.
 - **`MERGE`**: adds the polygons of a file to the drawing in memory, at their own coordinates. No more than 252 polygons in all.
@@ -257,7 +257,6 @@ This loads the drawing `first`, sets the strongest perspective and turns it a qu
     30 XX
 
 Choose `EXIT`, type it in, and `RUN`. Afterwards `CAD` takes you back to the menus.
-
 
 | commands | meaning |
 |---|---|
@@ -289,17 +288,17 @@ A drawing is a `SEQ` file with no extension; CAD-M writes nothing else. It is sm
 | 1 | 16 | name, stored **backwards** |
 | 17 | 80 | notes, stored backwards, as C64 screen codes with bit 7 set |
 | 97 | 4 | colours: colour 3, colour 2, colour 1, background |
-| 101 | 1 | decimal point (6 = `XXXXX.`, 4 = `XXX.XX`) |
-| 102 | 1 | range (0 = 8448, 3 = 67584) |
-| 103 | 3 | 80 80 80 |
+| 101 | 1 | decimal point: 6 minus the number of decimal places (6 = `XXXXX.`, 4 = `XXX.XX`, 1 = `.XXXXX`) |
+| 102 | 1 | range (0 = 8448, 1 = 16896, 2 = 33792, 3 = 67584) |
+| 103 | 3 | usually 80 80 80 (meaning unknown) |
 | 106 | 1 | number of polygons + 3 |
 | 107 | | the polygons |
 
-Each polygon is 6 bytes for each point (in the order Z, X, **minus** Y), then 12 bytes (two points that give the direction of its face), then one flag byte: bits 7-6 the colour (1-3), 0x20 face turned round, 0x10 two-faced, low four bits the number of points modulo 16. A polygon of n points takes 13 + 6n bytes. The view, perspective, true/false setting and false origin are not saved.
+Each polygon is 6 bytes for each point (in the order Z, X, **minus** Y), then 12 bytes (two points that give the direction of its face), then one flag byte: bits 7-6 the colour (1-3), 0x20 face turned round, 0x10 two-faced, low four bits the number of points (0 means 16, the most there can be). A polygon of n points takes 13 + 6n bytes. A polygon that was selected and entered again (after `DRAG`, `MOVE 1` and the like) goes to the end of the file, with the point it was selected by stored last. The view, perspective, true/false setting and false origin are not saved.
 
 ## Limits
 
-- At most 252 polygons.
+- At most 16 points in a polygon; at most 252 polygons.
 - About 12,800 bytes of memory; each polygon needs 13 bytes and 6 per point.
 - The world box: -8448 to +8448 on each axis.
 - A disk drive that uses only addresses $D000-$DFFF; the manual asks for a 1541.

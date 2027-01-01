@@ -1,0 +1,12 @@
+Edit Vertical Scale Factor 0
+Edit Grid Template -73.5 0.1 -73.1 45 0.1 45.3
+Edit Grid Generation Distance 900
+Edit Grid Generation Edge 5
+File Input Metric D:\in\lonlat-numeric.xyz
+Edit Contour Lines 10 1 3
+View with Hidden Coloured Grid
+File Save Grid QuikGrid file D:\out\lonlat-numeric.qg
+File Save Grid GRD file D:\out\lonlat-numeric.grd
+File Export DXF file D:\out\lonlat-numeric.dxf
+File Export DXF 3D Face file D:\out\lonlat-numeric.3df
+File Export VRML file D:\out\lonlat-numeric.wrl

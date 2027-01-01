@@ -1,0 +1,478 @@
+999
+DXF output created by QuikGrid.
+  0
+SECTION
+  2
+ENTITIES
+  0
+POINT
+  8
+SCATDATA
+ 10
+0
+ 20
+0
+ 30 
+-25
+  0
+POINT
+  8
+SCATDATA
+ 10
+0
+ 20
+10
+ 30 
+-24
+  0
+POINT
+  8
+SCATDATA
+ 10
+0
+ 20
+20
+ 30 
+-23
+  0
+POINT
+  8
+SCATDATA
+ 10
+0
+ 20
+30
+ 30 
+-22
+  0
+POINT
+  8
+SCATDATA
+ 10
+10
+ 20
+0
+ 30 
+-15
+  0
+POINT
+  8
+SCATDATA
+ 10
+10
+ 20
+10
+ 30 
+-14
+  0
+POINT
+  8
+SCATDATA
+ 10
+10
+ 20
+20
+ 30 
+-13
+  0
+POINT
+  8
+SCATDATA
+ 10
+10
+ 20
+30
+ 30 
+-12
+  0
+POINT
+  8
+SCATDATA
+ 10
+20
+ 20
+0
+ 30 
+-5
+  0
+POINT
+  8
+SCATDATA
+ 10
+20
+ 20
+20
+ 30 
+-3
+  0
+POINT
+  8
+SCATDATA
+ 10
+20
+ 20
+30
+ 30 
+-2
+  0
+POINT
+  8
+SCATDATA
+ 10
+30
+ 20
+0
+ 30 
+5
+  0
+POINT
+  8
+SCATDATA
+ 10
+30
+ 20
+10
+ 30 
+6
+  0
+POINT
+  8
+SCATDATA
+ 10
+30
+ 20
+20
+ 30 
+7
+  0
+POINT
+  8
+SCATDATA
+ 10
+30
+ 20
+30
+ 30 
+8
+  0
+POINT
+  8
+SCATDATA
+ 10
+40
+ 20
+0
+ 30 
+15
+  0
+POINT
+  8
+SCATDATA
+ 10
+40
+ 20
+10
+ 30 
+16
+  0
+POINT
+  8
+SCATDATA
+ 10
+40
+ 20
+20
+ 30 
+17
+  0
+POINT
+  8
+SCATDATA
+ 10
+40
+ 20
+30
+ 30 
+18
+  0
+POLYLINE
+  8
+CONTOUR0
+ 66
+     1
+ 70
+     8
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+25
+ 20
+0
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+25
+ 20
+0
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+SEQEND
+  8
+CONTOUR0
+  0
+POLYLINE
+  8
+CONTOUR0
+ 66
+     1
+ 70
+     8
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+23
+ 20
+20
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+22.7272720337
+ 20
+22.7272720337
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+SEQEND
+  8
+CONTOUR0
+  0
+TEXT
+  8
+CONTOUR0
+ 10
+20.6747468114
+ 20
+24.9525253475
+ 30
+0
+ 40
+0.599999964237
+  1
+"zero"
+  0
+POLYLINE
+  8
+CONTOUR0
+ 66
+     1
+ 70
+     8
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+22.2222213745
+ 20
+27.7777786255
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+22.2222213745
+ 20
+27.7777786255
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+VERTEX
+  8
+CONTOUR0
+ 10
+22
+ 20
+30
+ 30
+0
+ 70
+    32
+ 39
+0.03
+ 40
+0.03
+ 41
+0.03
+  0
+SEQEND
+  8
+CONTOUR0
+  0
+POLYLINE
+  8
+OUTLINE
+ 66
+     1
+ 70
+     8
+  0
+VERTEX
+  8
+OUTLINE
+ 10
+5
+ 20
+5
+ 30
+25
+ 70
+    32
+  0
+VERTEX
+  8
+OUTLINE
+ 10
+35
+ 20
+5
+ 30
+35
+ 70
+    32
+  0
+VERTEX
+  8
+OUTLINE
+ 10
+35
+ 20
+25
+ 30
+45
+ 70
+    32
+  0
+SEQEND
+  8
+OUTLINE
+  0
+POLYLINE
+  8
+OUTLINE
+ 66
+     1
+ 70
+     8
+  0
+VERTEX
+  8
+OUTLINE
+ 10
+10
+ 20
+15
+ 30
+-30
+ 70
+    32
+  0
+VERTEX
+  8
+OUTLINE
+ 10
+20
+ 20
+22
+ 30
+-24.5
+ 70
+    32
+  0
+SEQEND
+  8
+OUTLINE
+  0
+ENDSEC
+  0
+EOF
