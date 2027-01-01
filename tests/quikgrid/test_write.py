@@ -110,7 +110,7 @@ def test_a_height_on_its_own_stays():
     assert notes == []
     assert found.columns == [near(column) if None not in column else column for column in before]
 
-    original.objects[1].shapes[0].points[0] = (11.3, 20, 5)
+    original.objects[1].shapes[0].points[0] = (17.3, 30, 5)
     assert written(original)[1] == ["A point that isn't part of a surface was left out"]
 
 
