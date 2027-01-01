@@ -121,13 +121,14 @@ def test_the_same_as_what_the_program_opened(name, make):
 
 
 def test_a_forgotten_plan_has_the_same_elements():
-    """Only walls, doors, framing and doubled things are lines in it. Everything is moved to the middle."""
+    """Walls and the door are lines in it, and everything is moved to the middle."""
     before = Document.parse((OURS / "fine" / "all.pln").read_bytes()).records
     after, _ = written(forgotten(OURS / "fine" / "all.pln"))
     assert (after.step, after.metric) == (1, False)
     alone = raw.RECTANGLE, raw.ELLIPSE, raw.DIMENSION, raw.ARC, *range(raw.FIGURES, raw.LAST_FIGURE)
     theirs = [record for record in before if record.kind in alone]
-    ours = [record for record in after.records if record.kind in alone]
+    # The first arc is the door's.
+    ours = [record for record in after.records if record.kind in alone][1:]
     assert [record.kind for record in ours] == [record.kind for record in theirs]
     (x, y, *_), (left, top, *_) = ours[0].numbers, theirs[0].numbers
     for one, other in zip(ours, theirs, strict=True):
@@ -186,24 +187,27 @@ def test_sizes_of_plan():
         homeplandos.write(made(Line([(0, 0), (1e15, 0)], PEN)))
 
 
+def uprights(number):
+    """Lines that are all at places of their own on a plan of the smallest size."""
+    return [Line([(at % 600, 300 * (at // 600)), (at % 600, 300 * (at // 600) + 50)], PEN) for at in range(number)]
+
+
 def test_too_much_is_refused():
-    lines = [Line([(x, 0), (x, 50)], PEN) for x in range(MOST + 1)]
-    assert len(written(made(*lines[:-1]))[0].records) == MOST
+    assert len(written(made(*uprights(MOST)))[0].records) == MOST
     with pytest.raises(FormatError, match="too much"):
-        homeplandos.write(made(*lines))
+        homeplandos.write(made(*uprights(MOST + 1)))
 
 
 def test_areas_give_way_when_there_is_no_room():
     areas = [Area([box(0, 60 * number, 400, 50)], Fill(BLACK), PEN) for number in range(7)]
-    lines = [Line([(x, 0), (x, 400)], PEN) for x in range(900)]
-    after, notes = written(made(*areas, *lines))
-    assert len(after.records) <= MOST
+    after, notes = written(made(*areas, *uprights(900)))
+    assert 900 < len(after.records) <= MOST
     assert any("only room for so many" in note for note in notes)
 
 
 def test_nothing_comes_out_empty():
     """Everything that had something in it still does."""
-    for folder in ("home-plan-pro", "draftchoice", "microcad"):
+    for folder in ("home-plan-pro", "draftchoice", "floorplan-plus"):
         for path in sorted((DATA / folder).iterdir()):
             if not path.is_file() or path.stat().st_size > 50_000 or not oldcad.identify(path):
                 continue

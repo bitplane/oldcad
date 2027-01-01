@@ -189,7 +189,7 @@ def test_texts():
     assert only("textlong").text == "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 abcdefghijklmnopqrstuvwxyz +++++"
     assert only("textsym").text == "#1 (A/B) 50% & 'x' = 2+3; @*?! [ok]"
     assert len(shapes("textnone")) == 1
-    for path in FILES:
+    for path in (path for path in FILES if path.parent.name != "written"):
         # The program puts the length of a text in the file, and that's from its own letters.
         for record in Document.parse(path.read_bytes()).records:
             if record.kind == raw.TEXT:

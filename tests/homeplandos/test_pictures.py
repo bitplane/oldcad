@@ -15,6 +15,7 @@ NAMES |= {path.stem: path.parent / "pictures" / f"{path.stem}.png" for path in (
 NAMES |= {f"written-{path.stem}": path.with_suffix(".png") for path in (OURS / "written").glob("*.pln")}
 NAMES["metrdim"] = None  # it's in feet there, as the program was set to those
 SHOWN = 640, 465  # dots of the screen, without the line at the bottom
+CROSS = 320, 240
 DPI = 72 / 25.4
 MOST = 0.11  # pixels in a thousand. Nearly all of them are the program's arrow
 
@@ -44,6 +45,11 @@ def test_matches_the_screen(name):
     path = next(OURS.glob(f"**/{name.replace('written-', 'written/')}.pln"))
     with Image.open(NAMES[name]) as screen:
         theirs = ink(screen.convert("RGB").crop((0, 0, *SHOWN)))
-    share = wrong_pixels(ink(ours(path)), theirs)
+    mine = ink(ours(path))
+    if name.startswith("written-"):
+        # The red lines that follow the arrow are over whatever is there.
+        for across in ((CROSS[0], 0, CROSS[0] + 1, SHOWN[1]), (0, CROSS[1], SHOWN[0], CROSS[1] + 1)):
+            theirs.paste(mine.crop(across), across)
+    share = wrong_pixels(mine, theirs)
     print(f"{name}: {share:.2f} wrong in a thousand")
     assert share <= MOST
