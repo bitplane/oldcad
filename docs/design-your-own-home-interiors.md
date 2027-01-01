@@ -65,7 +65,7 @@ The names are descriptions of what each piece looks like; the program does not n
 
 **Moving and changing**: click a piece to select it (black corner handles) and drag it. In the room itself the handles only mark the piece; with the finishing tools on, dragging a corner handle of a shape resizes it. Open-Apple-click selects several.
 
-- **Adjust**: Move To Top (Open-Apple-T), Move To Bottom (-B), Rotate Left, Rotate Right, Flip Horizontal, Flip Vertical; with the finishing tools also Align.
+- **Adjust**: Move To Top (Open-Apple-T), Move To Bottom (-B), Rotate Left, Rotate Right, Flip Horizontal, Flip Vertical; Align items are there for the finishing tools.
 - **Edit**: Undo (-Z), Cut (-X), Copy (-C), Paste (-V), Clear, Select All (-A), Lock (-L), Unlock (-U), Group (-G), UnGroup (-H), Change Room. Select All then Clear removes all the furniture and keeps the walls. A locked piece shows a small padlock at its top left corner and does not move until unlocked.
 - **Height**: the **Hgt** column shows how far the selected piece is off the floor. Each click of its arrows moves it 1 inch; or drag the slider.
 
@@ -117,3 +117,5 @@ The Apple menu has **About** and **Getting Started**, which says: the program st
 - The program disk is full.
 - Never judge that the program has hung before a minute has passed: it reads the disk often.
 - Pieces always appear in the middle of the room; several in a row pile up.
+- A disk's top folder takes 51 files; after that saving gives "Directory full - error 73". Use another disk or a folder.
+- After **Adjust > Move To Top** and saving, all the furniture can come back a little up and left of where it had stood, the walls not. Open the saved file again to check before relying on it.
