@@ -1,0 +1,230 @@
+"""Drawings that oldcad made or changed, saved for 3D Home Architect."""
+
+import math
+from pathlib import Path
+
+import pytest
+
+import oldcad
+from oldcad import drawing as model
+from oldcad import homearchitect, raster
+from oldcad.buildings import Opening, Wall
+from oldcad.errors import FormatError
+from oldcad.homearchitect import document as raw
+from oldcad.homearchitect.document import Document
+from oldcad.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+
+DATA = Path(__file__).parents[1] / "data"
+FINE = DATA / "3d-home-architect" / "fine"
+PEN = Pen()
+near = pytest.approx
+
+
+def made(*shapes, unit="in", **more):
+    objects = [model.Object(number, "", 1, shapes=[shape]) for number, shape in enumerate(shapes, 1)]
+    return model.Drawing("test", objects, unit, **more)
+
+
+def written(drawing):
+    data, notes = homearchitect.write(drawing)
+    assert oldcad.identify(data) == [homearchitect]
+    return Document.parse(data), [note.text for note in notes]
+
+
+def read(name):
+    return oldcad.read(FINE / f"{name}.PL1")
+
+
+def again(drawing):
+    return oldcad.read(homearchitect.write(drawing)[0])
+
+
+def box_of(drawing):
+    return raster.frame(drawing).box
+
+
+def colours(drawing):
+    return {drawing.layers[item.layer].colour.rgb for item in drawing.objects}
+
+
+def test_walls_are_the_same_records():
+    """What was read is written from the walls alone, and compared with what the program saved."""
+    for name in ("W", "W2W", "WANGLE", "WVERT", "W12", "WIN", "D", "DHU", "DHD", "WINH48"):
+        drawing, before = read(name), Document.parse((FINE / f"{name}.PL1").read_bytes())
+        drawing.source = None
+        for item in drawing.everything():
+            item.source = None
+        after, notes = written(drawing)
+        assert notes == [], name
+        kinds = raw.WALL, raw.DOOR, raw.WINDOW
+        ours, theirs = ([record for record in one.records if record.kind in kinds] for one in (after, before))
+        assert [record.kind for record in ours] == [record.kind for record in theirs]
+        for mine, its in zip(ours, theirs, strict=True):
+            assert mine.reals(raw.ALONG) == near(its.reals(raw.ALONG), abs=0.02)
+            if mine.kind == raw.WALL:
+                assert mine.reals(raw.WAY, 3) == near(its.reals(raw.WAY, 3), abs=1e-6)
+                assert mine.signed(raw.LONG + 8) == its.signed(raw.LONG + 8)
+                assert mine.whole(raw.W_THICKNESS) == its.whole(raw.W_THICKNESS)
+                assert len(mine.corners) == len(its.corners)
+                continue
+            places = [raw.D_HEIGHT, raw.D_KIND, raw.D_RIGHT] if mine.kind == raw.DOOR else [raw.D_HEIGHT, raw.I_SILL]
+            assert [mine.whole(place) for place in places] == [its.whole(place) for place in places]
+
+
+def test_walls_of_another_program_meet():
+    """In FloorPlan Plus walls only touch, and in this one their middles have to meet for there to be a corner."""
+    drawing = oldcad.read(DATA / "floorplan-plus" / "fine" / "everything.fp2")
+    after, _ = written(drawing)
+    corners = [corner for record in after.records if record.kind == raw.WALL for corner in record.corners]
+    assert sorted(corners) == [1, 1, 2, 2, 3, 3, 4, 4]
+    assert [record.kind for record in after.records].count(raw.DOOR) == 1
+    assert [record.kind for record in after.records].count(raw.WINDOW) == 1
+    new = oldcad.read(after.to_bytes())
+    walls = [item.trade for item in new.objects if isinstance(item.trade, Wall)]
+    assert sorted(round(wall.length) for wall in walls) == [198, 198, 342, 342]
+    (left, low, right, high), (west, south, east, north) = box_of(drawing), box_of(new)
+    assert (west, east, south, north) == near((left, right, low, high), abs=8)
+
+
+def test_a_wall_at_another_angle_is_lines():
+    for angle, count in ((30, 1), (37, 0)):
+        end = 100 * math.cos(math.radians(angle)), 100 * math.sin(math.radians(angle))
+        item = model.Object(1, "wall", 1, shapes=[Line([(0, 0), end], PEN)], trade=Wall((0, 0), end, 4, 96))
+        after, _ = written(model.Drawing("test", [item], "in"))
+        kinds = [record.kind for record in after.records]
+        assert (kinds.count(raw.WALL), kinds.count(raw.OBJECT)) == (count, 1 - count)
+
+
+def test_a_door_without_anything_to_show_is_a_doorway():
+    wall = Wall((0, 0), (200, 0), 4, 90, [Opening("door", 50, 30, 0), Opening("window", 120, 24, 30, 40)])
+    item = model.Object(1, "wall", 1, shapes=[Line([(0, 0), (200, 0)], PEN)], trade=wall)
+    new = again(model.Drawing("test", [item], "in"))
+    (door, window) = new.objects[0].trade.openings
+    assert (door.along, door.width, door.height, door.sill) == (50, 30, 80, 0)
+    assert (window.along, window.width, window.height, window.sill) == (120, 24, 30, 40)
+    assert new.objects[0].trade.height == 90
+
+
+def test_shapes_stay_where_they_are():
+    shapes = [
+        Line([(10, 20), (110, 20), (110, 80)], PEN),
+        Arc((200, 50), 25, 0, math.tau, PEN),
+        Arc((300, 50), 25, 0, math.pi / 2, PEN),
+    ]
+    before = made(*shapes)
+    after = again(before)
+    assert len(after.symbols) == 3
+    assert box_of(after) == near(box_of(before), abs=0.01)
+    kinds = [type(found.shape) for found in after.walk()]
+    assert kinds.count(Arc) == 2
+
+
+def test_texts():
+    texts = [Text((0, 30 * place), "Caf\xe9 \xbd", "Arial", 8, 6, align=align) for place, align in enumerate(ALIGNS)]
+    after = again(made(*texts))
+    found = [shape for item in after.objects for shape in item.shapes]
+    assert [text.text for text in found] == ["Caf\xe9 \xbd"] * 3
+    assert all(text.height == near(8) for text in found)
+    middles = [text.position[0] + text.length / 2 for text in found]
+    assert middles == near([texts_length(found) / 2, 0, -texts_length(found) / 2], abs=0.01)
+    assert [text.position[1] for text in found] == near([0, 30, 60], abs=0.01)
+
+
+ALIGNS = "left", "centre", "right"
+
+
+def texts_length(found):
+    return found[0].length
+
+
+def test_a_white_line_on_black_paper_shows():
+    line = Line([(0, 0), (100, 50)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    data, _ = homearchitect.write(made(line, paper=(0, 0, 0)))
+    picture = raster.draw(oldcad.read(data), (200, 200))[0].convert("L")
+    assert picture.getpixel((0, 0)) == 255 and picture.getextrema()[0] < 100
+
+
+def test_two_colours_of_shapes():
+    def line(y, rgb):
+        return Line([(0, y), (100, y)], Pen(colour=Colour(rgb=rgb)))
+
+    red, blue, green = (255, 0, 0), (0, 0, 255), (0, 255, 0)
+    drawing = made(line(0, red), line(10, blue), line(20, red), line(30, blue))
+    data, notes = homearchitect.write(drawing)
+    assert colours(oldcad.read(data)) == {red, blue} and notes == []
+    data, notes = homearchitect.write(
+        made(line(0, red), line(10, blue), line(20, red), line(30, blue), line(40, green))
+    )
+    assert colours(oldcad.read(data)) == {red, blue}
+    assert any("one colour for each kind" in note.text for note in notes)
+
+
+def test_a_filled_area_is_its_edge():
+    area = Area([[(0, 0), (60, 0), (30, 40)]], Fill(colour=Colour(rgb=(255, 0, 0))), None)
+    data, notes = homearchitect.write(made(area))
+    assert box_of(oldcad.read(data)) and any("became lines" in note.text for note in notes)
+
+
+def test_changes_keep_the_other_records():
+    drawing, before = read("ALL"), Document.parse((FINE / "ALL.PL1").read_bytes())
+    sofa = next(item for item in drawing.objects if item.kind == "furniture")
+    sofa.place = Place((12, -6, 0))
+    light = next(item for item in drawing.objects if item.kind == "text" and item.layer == 14)
+    drawing.objects.remove(light)
+    after, notes = written(drawing)
+    assert notes == []
+    assert after.settings[raw.SHOWN + 2 :] == before.settings[raw.SHOWN + 2 :]
+    expected = [record for record in before.records if record != light.source]
+    assert len(after.records) == len(expected)
+    for mine, its in zip(after.records, expected, strict=True):
+        if its == sofa.source:
+            assert mine.reals(raw.PLACE) == near((its.reals(raw.PLACE)[0] + 12, its.reals(raw.PLACE)[1] - 6))
+        elif not its.is_symbol:
+            assert mine == its
+    assert after.electrical == before.electrical
+
+
+def test_a_wall_goes_with_what_is_in_it():
+    drawing = read("ALL")
+    wall = next(item for item in drawing.objects if item.trade and item.trade.openings)
+    drawing.objects.remove(wall)
+    kinds = [record.kind for record in written(drawing)[0].records]
+    assert kinds.count(raw.WALL) == 3
+    oldcad.read(homearchitect.write(drawing)[0])
+
+
+def test_something_new_in_a_plan():
+    drawing = read("ALL")
+    drawing.objects.append(model.Object(9999, "", 1, shapes=[Line([(0, 0), (50, 50)], PEN)]))
+    before, after = Document.parse((FINE / "ALL.PL1").read_bytes()), written(drawing)[0]
+    assert after.records[: len(before.records)][0] == before.records[0]
+    assert len(after.records) == len(before.records) + 2
+    numbers = [record.whole(raw.O_NUMBER) for record in after.records if record.kind == raw.OBJECT]
+    assert len(set(numbers)) == len(numbers)
+
+
+def test_other_units():
+    metres = made(Line([(0, 0), (1, 0), (1, 2)], PEN), unit="m")
+    assert box_of(again(metres)) == near(box_of(metres), abs=0.1)
+
+
+def test_what_does_not_show():
+    line = Line([(0, 0), (100, 50)], Pen(colour=Colour(rgb=(255, 255, 255))))
+    after, notes = written(made(line))
+    assert after.records == [] and any("left out" in note for note in notes)
+
+
+def test_the_same_drawing_makes_the_same_file():
+    drawing = oldcad.read(DATA / "floorplan-plus" / "fine" / "everything.fp2")
+    assert homearchitect.write(drawing)[0] == homearchitect.write(drawing)[0]
+
+
+def test_an_empty_drawing():
+    after, _ = written(made())
+    assert after.records == [] and after.settings[raw.HEIGHT : raw.HEIGHT + 2] == b"\0\6"
+
+
+def test_too_much():
+    lines = [Line([(x, 0), (x, 10 + place)], PEN) for place, x in enumerate(range(6000))]
+    with pytest.raises(FormatError, match="too much"):
+        homearchitect.write(made(*lines))

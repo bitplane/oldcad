@@ -36,7 +36,7 @@ LIMITS = Limits(
     program=PROGRAM,
     unit="in",
     shapes=(Arc, Line, Lines, Text),
-    palette=COLOURS,
+    palette=(*COLOURS, tables.WHITE),  # as what has the colour of the paper doesn't show
     paper=tables.WHITE,
     layers=0x10000,
     layer_name=0,
@@ -63,8 +63,17 @@ def write(original):
     real = at_real_size(original)
     walls = {} if source else _walls(real)
     fittings = _fittings(real, walls)
+    # The layers that it has by itself don't lose anything.
+    real = replace(real, layers={number: _plain(layer) for number, layer in real.layers.items()})
     new = simplify(real, LIMITS, same=[*kept, *walls, *fittings])
     return _Writer(new, source, before, kept, walls, fittings).run(), new.notes
+
+
+def _plain(layer):
+    if layer.name != tables.LAYERS.get(layer.number):
+        return layer
+    usual = tables.colour(3) if layer.number in tables.SAME_COLOURS else layer.colour
+    return replace(layer, name="", colour=usual)
 
 
 def _kept(before, original):
@@ -193,6 +202,7 @@ class _Writer:
             self.add_walls()
         own = {*self.kept, *self.walls, *self.fittings}
         loose = [item for item in self.new.objects if item.id not in own]
+        loose = [item for item in map(self.seen, loose) if item.shapes]
         self.choose_colours(loose)
         self.add(loose)
         document.records = self.records
@@ -339,6 +349,15 @@ class _Writer:
         """The place of a colour in the palette."""
         rgb = self.new.rgb(colour, layer, BY_LAYER) or tables.BLACK
         return 3 + min(range(len(COLOURS)), key=lambda place: math.dist(COLOURS[place], rgb))
+
+    def seen(self, item):
+        """What shows on white paper, as none of the colours is white."""
+        shapes = [
+            shape for shape in item.shapes if self.new.rgb(shape.pen.colour, item.layer, BY_LAYER) != tables.WHITE
+        ]
+        if len(shapes) < len(item.shapes):
+            self.new.note("Something in the colour of the paper was left out")
+        return replace(item, shapes=shapes)
 
     def choose_colours(self, items):
         """Which of the two groups of symbols has each colour, as everything in one of them has the same."""

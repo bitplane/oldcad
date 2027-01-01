@@ -241,7 +241,8 @@ class _Converter:
                     self.cabinets[raw.BESIDE_FIRST + 1 + record.whole(raw.O_NUMBER)] = record
                     if record.data[raw.O_SHAPE] or record.whole(raw.O_LEG):
                         continue
-                    if not raw.has_symbol(record) or _is_built_in(self.document.records[place]):
+                    following = self.document.records[place : place + 1]  # which a damaged file can be without
+                    if not raw.has_symbol(record) or following and _is_built_in(following[0]):
                         self.boxes.append(record)
             if record.kind == raw.WALL:
                 number = place

@@ -186,6 +186,8 @@ class Document:
             raise FormatError("Not a 3D Home Architect plan")
         document = cls(data[:START].ljust(START, b"\0"))
         try:
+            if len(data) > MOST_BYTES:
+                raise FormatError("There's too much in the file")
             document.read_lists(data)
         except FormatError as error:
             if not tolerant:
@@ -214,6 +216,8 @@ class Document:
         while size := _size(data, place):
             record = Record(data[place : place + size])
             _check(record)
+            if record.kind != ELECTRICAL:
+                raise FormatError("There's a damaged record")
             self.electrical.append(record)
             place += size
         if place + 2 != len(data) or len(data) != struct.unpack_from("<H", data, LENGTH)[0]:
