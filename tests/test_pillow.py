@@ -134,6 +134,7 @@ SAMPLES = {
     "campus": "campus-cad-12es",
     "aegisdraw": "aegis-draw-plus",
     "gfadraft": "gfa-draft",
+    "jil2d": "jil2d",
     "dynacadd": "dynacadd-atari",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",

@@ -32,6 +32,7 @@ PLACES = {
         ),
         "oldcad.formats.campus.letters": ("Campus CAD",),
         "oldcad.formats.gfadraft.letters": ("GFA-Draft", "GFA-Draft plus 3"),
+        "oldcad.formats.jil2d.letters": ("JIL2D",),
         "oldcad.formats.cycas.letters": ("RundProp",),
         "oldcad.formats.cadstd.letters": ("CadStd", "CadStd with slashed zeros"),
         "oldcad.formats.cadkey.letters": ("CADKEY BOX", "CADKEY BOLD"),
