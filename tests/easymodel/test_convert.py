@@ -11,9 +11,9 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import easymodel
 from oldcad.formats.easymodel.document import FACE, Document
-from oldcad.formats.easymodel.write import _volume
 from oldcad.model.solids import SMOOTH
 from oldcad.shared import raster
+from oldcad.shared.strips import volume
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"
 FINE = DATA / "fine"
@@ -124,7 +124,7 @@ def test_colours_are_the_ones_in_the_programs_dxf(name):
 
 def test_faces_look_outwards():
     for name, side in (("box", 1), ("sphere-deg15", 1), ("fine/TURN1", -1), ("fine/TURN2", 1), ("fine/MIRRBOX", -1)):
-        assert _volume(triangles(oldcad.read(DATA / f"{name}.emd"))) * side > 1000, name
+        assert volume(triangles(oldcad.read(DATA / f"{name}.emd"))) * side > 1000, name
 
 
 def test_looks():

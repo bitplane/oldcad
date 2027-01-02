@@ -15,7 +15,7 @@ from oldcad.formats.easymodel.convert import PAPER, PROGRAM, SHINES, convert, lo
 from oldcad.formats.easymodel.document import Document, Face, Record
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, lettering, pixels, textures, triangles
+from oldcad.shared import curves, geometry, lettering, pixels, strips, textures
 from oldcad.shared.fonts import mcad
 from oldcad.shared.hiding import normal_of
 from oldcad.shared.lettering import nearest
@@ -82,7 +82,7 @@ class _Writer:
         self.size, self.move = 1, (0, 0, 0)
         self.deep = False
         self.pictures = list(source.pictures) if source else []  # the names of their files
-        self.tops = {}  # how near the nearest flat thing in each square is, and its colour
+        self.layers = strips.Layers(CELL, LAYER)
 
     def run(self):
         items = [(item, [] if item.id in self.same else self.parts(item, item.layer)) for item in self.new.objects]
@@ -224,7 +224,7 @@ class _Writer:
             else:
                 picture, spots = 0, None
                 corners = self.area(shape) if isinstance(shape, Area) else self.lines(shape)
-                corners = corners if self.deep else self.over(corners, colour)
+                corners = corners if self.deep else self.layers.over(corners, colour)
                 smooth, light = False, raw.NO_LIGHT
             size = pixels.size_of(shape.fill.texture.data) if picture else None
             for number, three in enumerate(corners):
@@ -237,21 +237,6 @@ class _Writer:
                 if len(found) > MOST_FACES:
                     return found
         return found
-
-    def over(self, faces, colour):
-        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
-        squares = set()
-        for three in faces:
-            (left, right), (low, high) = (
-                (math.floor(min(side) / CELL), math.floor(max(side) / CELL))
-                for side in list(zip(*three, strict=True))[:2]
-            )
-            squares.update(itertools.product(range(left, right + 1), range(low, high + 1)))
-        below = [self.tops[square] for square in squares if square in self.tops]
-        up = max((height + LAYER * (other != colour) for height, other in below), default=0)
-        for square in squares:
-            self.tops[square] = up, colour
-        return [[(x, y, z + up) for x, y, z in three] for three in faces]
 
     def picture(self, texture):
         """The number of a picture, which is 0 if it can't have one."""
@@ -271,11 +256,11 @@ class _Writer:
             corners = [points[place] for place in face]
             own = shape.on_texture[number] if number < len(shape.on_texture) else []
             spot = textures.spot_finder(corners, own) if own else None
-            threes = _three_each(corners)
+            threes = strips.three_each(corners)
             found += threes
             spots += [list(map(spot, three)) if spot else [] for three in threes]
         # It's dark if its faces look inwards.
-        way = -1 if _volume(found) < 0 else 1
+        way = -1 if strips.volume(found) < 0 else 1
         return [three[::way] for three in found], [own[::way] for own in spots]
 
     def area(self, shape):
@@ -283,18 +268,10 @@ class _Writer:
         if not edges:
             return []
         edges = [[self.put(point) for point in edge] for edge in edges]
-        heights = {point[2] for edge in edges for point in edge}
-        if len(heights) > 1:
-            return _three_each(geometry.join_holes(edges))
-        if len(edges) == 1 and _is_convex(edges[0]):
-            return [_upwards(three) for three in _three_each(edges[0])]
-        pieces = triangles.pieces([[point[:2] for point in edge] for edge in edges])
-        if pieces is None:
+        found = strips.flat(edges)
+        if found is None:
             self.new.note("fill-lost: An area that's too complicated was left out")
-            return []
-        (height,) = heights
-        pieces = [[(*point, height) for point in piece] for piece in pieces]
-        return [_upwards(three) for piece in pieces for three in _three_each(piece)]
+        return found or []
 
     def lines(self, shape):
         pen = shape.pen
@@ -312,9 +289,9 @@ class _Writer:
                 x, y, z = points[0] if points else self.put((0, 0))
                 points = [(x - width / 2, y, z), (x + width / 2, y, z)] if points else []
             if self.deep:
-                found += [three for a, b in itertools.pairwise(points) for three in _rod(a, b, width)]
+                found += [three for a, b in itertools.pairwise(points) for three in strips.rod(a, b, width)]
             elif points:
-                found += _strip(points, width)
+                found += strips.strip(points, width)
             if len(found) > MOST_FACES:
                 break
         self.new.note(
@@ -349,89 +326,3 @@ def _corners(shape):
 def _down(point):
     """A point with Y the way that it goes in the file."""
     return point[0], 0 - point[1], point[2]
-
-
-def _three_each(points):
-    """The triangles in a face with any number of corners."""
-    found = []
-    for corners, _ in triangles.fan(points, normal_of(points) or (0, 0, 1)):
-        corners = [points[place] for place in corners]
-        found += [[corners[0], a, b] for a, b in itertools.pairwise(corners[1:])]
-    return found
-
-
-def _upwards(three):
-    """A flat triangle that can be seen from above."""
-    a, b, c = three
-    return three if (b[0] - a[0]) * (c[1] - a[1]) >= (b[1] - a[1]) * (c[0] - a[0]) else three[::-1]
-
-
-def _volume(faces):
-    """What's inside some triangles, which is less than nothing if they look inwards."""
-    if not faces:
-        return 0
-    middle = [sum(values) / len(faces) for values in zip(*(three[0] for three in faces), strict=True)]
-    total = 0
-    for three in faces:
-        a, b, c = ([p - q for p, q in zip(point, middle, strict=True)] for point in three)
-        total += a[0] * (b[1] * c[2] - b[2] * c[1])
-        total += a[1] * (b[2] * c[0] - b[0] * c[2])
-        total += a[2] * (b[0] * c[1] - b[1] * c[0])
-    return total
-
-
-def _is_convex(points):
-    around = zip(points, [*points[1:], points[0]], [*points[2:], *points[:2]], strict=True)
-    turns = [(b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) for a, b, c in around]
-    if min(turns) < 0 < max(turns):
-        return False
-    # A star turns the same way at every corner too, but it goes round more than once.
-    ways = [a[0] < b[0] for a, b in zip(points, [*points[1:], points[0]], strict=True) if a[0] != b[0]]
-    return sum(a != b for a, b in zip(ways, [*ways[1:], *ways[:1]], strict=True)) <= 2
-
-
-def _strip(points, width):
-    """A flat line with a width, as triangles that can be seen from above."""
-    height = points[0][2]
-    flat = [point[:2] for point in points]
-    closed = len(flat) > 3 and flat[0] == flat[-1]
-    around = [flat[-2], *flat, flat[1]] if closed else flat
-    left, right = (geometry.offset(around, way * width / 2) for way in (1, -1))
-    if closed:
-        left, right = left[1:-1], right[1:-1]
-    sides = [[(*point, height) for point in side] for side in (left, right)]
-    found = []
-    for (a, b), (d, c) in zip(itertools.pairwise(sides[0]), itertools.pairwise(sides[1]), strict=True):
-        found += [_upwards([a, d, c]), _upwards([a, c, b])]
-    return found
-
-
-def _rod(a, b, width):
-    """A line in space as three long sides, which look outwards."""
-    length = math.dist(a, b)
-    way = [(q - p) / length for p, q in zip(a, b, strict=True)]
-    # The side that it's closest to being level with gives the best start for what's square to it.
-    least = min(range(3), key=lambda axis: abs(way[axis]))
-    across = [(axis == least) - way[least] * value for axis, value in enumerate(way)]
-    size = math.hypot(*across)
-    across = [value / size for value in across]
-    up = (
-        way[1] * across[2] - way[2] * across[1],
-        way[2] * across[0] - way[0] * across[2],
-        way[0] * across[1] - way[1] * across[0],
-    )
-    rings = []
-    for end in (a, b):
-        turns = [(math.cos(turn), math.sin(turn)) for turn in (0, math.tau / 3, 2 * math.tau / 3)]
-        rings.append(
-            [
-                tuple(p + width / 2 * (cos * q + sin * r) for p, q, r in zip(end, across, up, strict=True))
-                for cos, sin in turns
-            ]
-        )
-    found = []
-    for side in range(3):
-        after = (side + 1) % 3
-        corners = rings[0][side], rings[0][after], rings[1][after], rings[1][side]
-        found += [[corners[0], corners[1], corners[2]], [corners[0], corners[2], corners[3]]]
-    return found
