@@ -13,7 +13,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.desi import dimensions as ours
 from oldcad.formats.desi import document as raw
 from oldcad.formats.desi import letters, tables
-from oldcad.model.shapes import Arc, Dimension
+from oldcad.model.shapes import Dimension
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS
 
@@ -128,31 +128,13 @@ def _choices(look, drawn, zoom):
         centre, *angles = measure.arc
         radius = math.dist(centre, measure.on)
         arms = dimensions.arms(drawn, measure, look.height / 5)
-        outside = look.head and _past(drawn, centre, radius, angles, look.head)
+        outside = look.head and dimensions.goes_past(drawn, centre, radius, angles, look.head)
         bits = ours.LEVEL << 24 | (ours.BETWEEN if outside else ours.BEFORE) << 19
         bits |= (arms[0] is not None) << 26 | (arms[1] is not None) << 27
         gaps = [arm[0] * zoom for arm in arms if arm]
         gap = min(ours.GAPS, key=lambda gap: abs(gap - max(gaps, default=0)))
         points = [centre, *(dimensions.towards(centre, angle, radius) for angle in angles)]
         yield raw.ANGLE, points, bits | ours.GAPS.index(gap) << 16
-
-
-def _past(drawn, centre, radius, angles, long):
-    """Whether the arc of an angle goes on past both its ends, for arrows outside. That can be in short lines too."""
-    start, end = angles
-    ends = [
-        (dimensions.towards(centre, way, radius), way + turn)
-        for way, turn in ((start, -math.pi / 2), (end, math.pi / 2))
-    ]
-    if dimensions.goes_on(drawn, *ends, long):
-        return True
-    arcs = [item for item in drawn if isinstance(item, Arc) and math.dist(item.centre, centre) < long / 10]
-    arcs = [arc for arc in arcs if abs(arc.radius - radius) < long / 10]
-    step = long * 1.05 / radius
-    return all(
-        any((way - min(arc.start, arc.end)) % math.tau < abs(arc.end - arc.start) for arc in arcs)
-        for way in (start - step, end + step)
-    )
 
 
 def _places(look, outside, zoom):

@@ -30,6 +30,7 @@ PLACES = {
         "oldcad.formats.cycas.fonts": ("Simpel", "Freihand", "Rund", "SimpelProp", "Outline"),
         "oldcad.formats.desi.letters": ("DESI-III",),
         "oldcad.shared.fonts.mcad": ("mCAD",),
+        "oldcad.formats.genericcadd.letters": ("Generic CADD ENGINEER", "Generic CADD ENGINEER monospaced"),
         "oldcad.formats.homebuilders.letters": ("Topaz 8",),
         "oldcad.formats.homeplandos.letters": ("Home Plan",),
         "oldcad.formats.keycad.letters": ("Key CAD Complete",),

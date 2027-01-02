@@ -107,6 +107,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [CADKEY Light 7](cadkey.md) | `cadkey` | `.prt`, `.ptn` | yes | `.prt` |
 | [DESI-III 6.03](desi-iii.md) | `desi` | `.din` | yes | `.din` |
 | [DraftChoice](draftchoice.md) | `draftchoice` | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
+| [Generic CADD 6.0](generic-cadd.md) | `genericcadd` | `.gcd`, `.cmp`, `.fnt`, `.atb`, `.dwg` | yes | `.gcd` |
 | [Home Plan 3.1](home-plan-dos.md) | `homeplandos` | `.pln` | yes | yes |
 | [Jw_cad 2](jw-cad.md) | `jwcad` | `.jwc`, `.jwk` | yes | `.jwc` |
 | [Key CAD Complete 6.0](keycad.md) | `keycad` | `.kcf`, `.lib` | yes | `.kcf` |
@@ -123,6 +124,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **CADKEY Light 7.** Reads it in 3D. Writes it with the 15 colours that the program has for lines, and up to 240 more for areas, which are in pieces with 8 corners at most. Solids become their edges. Anything round or written that slopes gets a view of its own, and the program only shows a text to somebody who looks straight at it. New lengths, radiuses, diameters and angles become its own dimensions, also at a scale.
 - **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with dimensions of any drawing as its own, but one that's measured at an angle of its own, or whose letters are much smaller than its smallest, as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
+- **Generic CADD 6.0.** Reads it, and what Landscape by Autodesk saves, as that's a later version of it. An old `.dwg` has texts as single letters, which are put together. Writes `.gcd`, with the letters of new texts in a font of ours that's in the file, up to 255 components, and dimensions as its own, without the sign for a diameter. Names of components and views have up to 8 letters.
 - **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most. New dimensions become its own if they're level or upright, and as long as some whole number of dots on the plan.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`. Dimensions are loose lines and texts in its files, so they are here too.

@@ -11,11 +11,12 @@ from dataclasses import dataclass
 from oldcad.formats.firstcadd import document as raw
 from oldcad.formats.firstcadd.tables import SIGN
 from oldcad.model.shapes import Arc, Ellipse, Line, Lines
+from oldcad.shared import geometry
 
 TURN = 100  # pieces of a curve in a whole turn
 LEAST = 5  # pieces between two points of a curve
 PARALLEL = 0.001  # it draws a straight line if two directions are closer to each other than this
-
+SHARP = math.radians(30)  # a turn that makes a corner and not a curve
 STRAIGHT = 1e-7  # an arc is a line if it bends less than this
 
 
@@ -108,15 +109,17 @@ def _arc(points, pen):
     return Arc(centre, radius, first, first + (last - first) % math.tau, pen)
 
 
-def curve(points):
+def curve(points, turn=TURN, least=LEAST):
     """The corners of the short lines that the program draws for a curve.
 
     Between each two points it goes round the place that both of them face, and gets nearer to it or further away.
-    At a point it's level with the ones on both sides of it, and at an end it heads straight for the next.
+    At a point it's level with the ones on both sides of it, and at an end it heads straight for the next. It has so
+    many pieces in a whole turn, and at least a few between two points.
     """
     found = [points[0]]
     for number in range(len(points) - 1):
-        found += _bend(*points[number : number + 2], _direction(points, number), _direction(points, number + 1))
+        ways = _direction(points, number), _direction(points, number + 1)
+        found += _bend(*points[number : number + 2], *ways, turn, least)
     return found
 
 
@@ -137,7 +140,7 @@ def _direction(points, number):
     return points[after][0] - points[before][0], points[after][1] - points[before][1]
 
 
-def _bend(start, end, leaving, arriving):
+def _bend(start, end, leaving, arriving, whole=TURN, least=LEAST):
     """The corners between two points of a curve, with the second point."""
     (ax, ay), (bx, by) = leaving, arriving
     cross = ax * by - bx * ay
@@ -153,7 +156,7 @@ def _bend(start, end, leaving, arriving):
     turn = last - first
     if abs(turn) > math.pi:
         turn -= math.copysign(math.tau, turn)
-    pieces = max(LEAST, int(abs(turn) * TURN / math.tau))
+    pieces = max(least, int(abs(turn) * whole / math.tau))
     power = math.log(0.5) / math.log(0.5 + 0.8 * (far / (near + far) - 0.5))
     found = []
     for number in range(1, pieces):
@@ -162,3 +165,29 @@ def _bend(start, end, leaving, arriving):
         angle = first + turn * share
         found.append((centre[0] + radius * math.cos(angle), centre[1] + radius * math.sin(angle)))
     return [*found, end]
+
+
+def runs(points):
+    """The parts of a line between its corners, as a curve would round them off."""
+    run = points[:1]
+    for number, point in enumerate(points[1:], 1):
+        if point[:2] == run[-1][:2]:
+            continue
+        if len(run) > 1:
+            (ax, ay), (bx, by), (cx, cy) = run[-2][:2], run[-1][:2], point[:2]
+            turn = math.atan2(cy - by, cx - bx) - math.atan2(by - ay, bx - ax)
+            if abs(math.remainder(turn, math.tau)) > SHARP:
+                yield run
+                run = run[-1:]
+        run.append(point[:2])
+    if len(run) > 1:
+        yield run
+
+
+def fewest(points, tolerance, turn=TURN, least=LEAST):
+    """As few of the points as it takes for the program's curve to be close enough to them all."""
+    for step in (32, 16, 8, 4, 2):
+        chosen = points[:-1:step] + points[-1:]
+        if step < len(points) and geometry.follows(points, curve(chosen, turn, least), tolerance):
+            return chosen
+    return points
