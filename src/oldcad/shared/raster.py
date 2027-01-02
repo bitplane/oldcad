@@ -174,6 +174,9 @@ def _whole(found, lens):
     """A shape where it's seen, in simpler parts if it has to be."""
     shape = found.shape
     if found.place:
+        if isinstance(shape, kinds.Text) and not (found.place.level or shape.on_paper or shape.along):
+            # Its lines can be turned in space, and not only on the flat.
+            shape = lettering.lines(shape) if shape.font in lettering.KNOWN else shape
         size = max(found.place.scale) or 1
         shape = curves.moved(shape, found.place, lens.flat(found) * min(1, size))
     if isinstance(shape, kinds.Table):
