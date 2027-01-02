@@ -270,6 +270,10 @@ class _Writer:
         if measured:
             # A copy of a symbol can have any size, and what a dimension says goes with that.
             right = flat and not item.place and len(shapes) == 1 and self.said(shapes[0]) is not None
+            if right:
+                # The program always measures from one point to the other.
+                made, left = measures.along_itself(item)
+                shapes = [*made.shapes, *left]
             if not right:
                 self.notes["dimension-changed: A dimension became lines and text"] = True
                 shapes = item.picture if drawn else [part for shape in shapes for part in self.lines_of(shape, item)]
@@ -335,7 +339,7 @@ class _Writer:
         if not measure or measure.type == measures.ORDINATE or measure.type == measures.ANGULAR:
             return None
         if measure.type == measures.THREE_POINT:
-            number, sign = _number(math.degrees(measure.value)), "°"
+            number, sign, unit = _number(math.degrees(measure.value)), "°", 1
             own = number + sign
         else:
             if self.place.scale != 1 or self.place.on_sheet:
@@ -344,14 +348,13 @@ class _Writer:
             number, sign = _number(measure.value * unit), ""
             own = SIGNS.get(measure.type, "") + number if unit == 1 else measures.written(measure)
         text = (shape.text or "<>").replace("<>", own)
-        before, found, after = text.partition(number)
+        said = measures.reading(text, measure) if unit == 1 else None
+        if said:
+            before, found, after = said.before, said.number, said.after
+        else:
+            before, found, after = text.partition(number)
         if not found or (" " + before)[-1] in DIGITS or (after + " ")[0] in DIGITS or sign and sign != after[:1]:
             return None
-        if measure.type == measures.ROTATED:
-            # The program always measures from one point to the other.
-            a, b = (measure.points[code][:2] for code in (13, 14))
-            if abs(math.dist(a, b) - measure.value) > CLOSE * measure.value:
-                return None
         most = raw.WORDS - 1
         fits = len(before) <= most and len(after) <= most and "\n" not in text
         fits = fits and text.encode("cp1252", "replace") == text.encode("cp1252", "ignore")

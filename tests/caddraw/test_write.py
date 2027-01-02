@@ -328,7 +328,6 @@ def test_dimensions():
     [
         (Dimension("aligned", [(0, 0), (50, 0), (20, 10)], 0, "48", PEN), {}),
         (Dimension("aligned", [(0, 0), (50, 0), (20, 10)], 0, "150", PEN), {}),
-        (Dimension("horizontal", [(0, 0), (50, 20), (20, 30)], 0, "50", PEN), {}),
         (Dimension("aligned", [(0, 0), (50, 0), (20, 10)], 0, "50", PEN), {"unit": "cm"}),
         (Dimension("aligned", [(0, 0), (50, 0), (20, 10)], 0, "5" * 16 + " 50", PEN), {}),
     ],
@@ -339,6 +338,18 @@ def test_a_dimension_that_the_program_would_change_becomes_lines(shape, more):
     assert "A dimension became lines and text" in notes
     assert not {record.kind for record in after.records} & set(raw.DIMENSIONS)
     assert len(after.records) > 4
+
+
+def test_a_level_dimension_between_points_that_are_not_level():
+    """The program measures from one point to the other, so the further one gets a line of its own."""
+    dimension = Dimension("horizontal", [(0, 0), (50, 20), (20, 30)], 0, "50.0 mm", PEN)
+    after, notes = written(made(dimension, **A4))
+    found, line = after.records
+    assert not notes
+    assert (found.kind, *found.texts[:3], line.kind) == (raw.LENGTH, "", "50", " mm", raw.LINE)
+    (ax, ay), (bx, by) = found.points[:2]
+    assert (bx - ax, by - ay) == near((50, 0))
+    assert math.dist(*line.points) == near(20)
 
 
 def test_texts_become_lines_that_belong_together():
