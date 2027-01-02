@@ -136,6 +136,9 @@ def _without_view(item, number):
     return replace(item, view=None if item.view == number else item.view, children=children)
 
 
+NOT_STROKES = kinds.Text, kinds.Dimension  # what has a pen, but isn't a line that can be wider
+
+
 class _Simplifier:
     def __init__(self, original, limits, tolerance, same, facing):
         self.same = same
@@ -748,7 +751,7 @@ class _Simplifier:
             and pen
             and pen.width
             and (pen.filled or limits.hollow_lines)
-            and not isinstance(shape, kinds.Text)
+            and not isinstance(shape, NOT_STROKES)
         ):
             across = pen.width * (real * size if pen.on_paper else 1)
             shape = replace(
@@ -764,7 +767,7 @@ class _Simplifier:
                 yield from self.line(kinds.Line(points, shape.pen, layer=shape.layer))
             return
         wide = pen and pen.width and not on_paper
-        if wide and not isinstance(shape, kinds.Text):
+        if wide and not isinstance(shape, NOT_STROKES):
             across = pen.width * (real * size if pen.on_paper else 1)
             round_to = self.tolerance if pen.round else 0
             edges = [geometry.widen(points, across, round_to) for points in curves.strokes(shape, self.tolerance)]

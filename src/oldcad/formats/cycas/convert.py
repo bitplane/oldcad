@@ -222,16 +222,19 @@ class Converter:
                 item.drawn.append(Lines(lines, line))
 
     def dots(self, edges, values):
-        """A square grid of points, as lines that go nowhere."""
+        """A square grid of points, as lines that go nowhere. Edges on the left and below have points, and the others don't."""
         spacing, (x, y) = values["spacing"], values["origin"]
         if spacing <= 0:
             return []
         cos, sin = math.cos(values["angle"]), math.sin(values["angle"])
+        near = SAME * spacing
+        back = near * (cos - sin), near * (sin + cos)
+        edges = [[(p[0] - back[0], p[1] - back[1]) for p in edge] for edge in edges]
         rows = hatching.strokes(edges, [hatching.Family(values["angle"], values["origin"], (0, spacing))]) or []
         found = []
         for start, end in rows:
             first, last = (((p[0] - x) * cos + (p[1] - y) * sin) / spacing for p in (start, end))
-            for step in range(math.ceil(first - SAME), math.floor(last + SAME) + 1):
+            for step in range(math.ceil(first), math.floor(last) + 1):
                 far = (step - first) * spacing
                 place = start[0] + far * cos, start[1] + far * sin
                 found.append([place, place])

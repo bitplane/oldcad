@@ -10,9 +10,10 @@ from pathlib import Path
 import pytest
 
 import oldcad
+from oldcad.errors import FormatError
 from oldcad.formats import dxf
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Area, Dimension, Line, Place, Reference, Text
+from oldcad.model.shapes import Area, Colour, Dimension, Line, Pen, Place, Reference, Text
 from oldcad.shared import curves
 from oldcad.shared.dimensions import (
     ANGULAR,
@@ -431,3 +432,16 @@ def test_one_in_a_turned_symbol_stays_lines_if_the_program_cant_turn_it(name):
     data, notes = oldcad.FORMATS[name].write(drawing)
     assert not found(oldcad.FORMATS[name].read(data))
     assert "A dimension became lines and text" in [note.text for note in notes]
+
+
+@pytest.mark.parametrize("name", [name for name, format in oldcad.FORMATS.items() if format.writes])
+def test_a_dimension_with_a_wide_line(name):
+    drawing = sheet()
+    for item in drawing.objects:
+        pen = Pen(width=2, colour=Colour(rgb=(0, 0, 0)))
+        item.shapes = [replace(shape, pen=pen) if isinstance(shape, Dimension) else shape for shape in item.shapes]
+    try:
+        data, _ = oldcad.FORMATS[name].write(drawing)
+        assert data
+    except FormatError as error:
+        assert re.search("room|height|nothing|too ", str(error)), error
