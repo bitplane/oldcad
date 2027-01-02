@@ -12,7 +12,7 @@ from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.buildings import Opening, Storey, Swing, Wall
-from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
 from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
@@ -85,7 +85,7 @@ def test_walls_of_another_program_meet():
     walls = [item.trade for item in new.objects if isinstance(item.trade, Wall)]
     assert sorted(round(wall.length) for wall in walls) == [198, 198, 342, 342]
     (left, low, right, high), (west, south, east, north) = box_of(drawing), box_of(new)
-    assert (west, east, south, north) == near((left, right, low, high), abs=8)
+    assert (west, east, south, north) == near((left, right, low, high), abs=50)  # which is a dot of the picture
 
 
 def test_a_wall_at_another_angle_is_lines():
@@ -210,9 +210,11 @@ def test_a_wall_goes_with_what_is_in_it():
     walls = {record.whole(raw.W_NUMBER) + 1 for record in after.records if record.kind == raw.WALL}
     for record in after.records:
         if record.kind == raw.DIMENSION:
-            assert {record.whole(raw.M_MARKS + raw.M_TO), record.whole(raw.M_MARKS + raw.MARK + raw.M_TO)} <= walls
-    shown = {shape.text for item in again(drawing).objects for shape in item.shapes if isinstance(shape, Text)}
-    assert "4'10" in shown  # as the dimension is still there, in lines
+            to = {record.whole(raw.M_MARKS + raw.MARK * place + raw.M_TO) for place in (0, 1)}
+            assert to <= walls or to == {0}
+    sizes = [item for item in again(drawing).objects if item.word == "dimension"]
+    shown = {shape.text for item in sizes for shape in item.picture if isinstance(shape, Text)}
+    assert "4'10" in shown  # as the dimension is still there, without a wall
 
 
 def test_something_new_in_a_plan():
@@ -301,3 +303,80 @@ def test_a_storey_that_was_moved():
     assert (*found.start[:2], *found.end[:2]) == near((7, 8, 7, 108))
     assert [(hole.along, hole.swing.right) for hole in found.openings] == [(20, False)]
     assert [item.word for item in new.objects if item.word == "furniture"] == ["furniture"]  # the one upstairs
+
+
+def measured(unit, end, words="", size=0.25, away=4):
+    """A dimension from another program, which starts at 0,0."""
+    (x, y), long = end, math.hypot(*end)
+    line = [(-y / long * size * away, x / long * size * away)]
+    line.append((x + line[0][0], y + line[0][1]))
+    middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
+    roles = "first", "second", "line", "line", "text"
+    drawing = made(unit=unit)
+    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    return drawing
+
+
+def sizes_of(document):
+    return [record for record in document.records if record.kind == raw.DIMENSION]
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("ft", (11, 0), "11'"),
+        ("ft", (0, -8.5), "8'6"),
+        ("in", (50, 50 * math.sqrt(3)), "8'4"),
+        ("in", (-33.125, 0), "2'9 1/8"),
+    ],
+)
+def test_new_dimensions_are_its_own(unit, end, words):
+    document, notes = written(measured(unit, end))
+    assert not [text for text in notes if "imension" in text]
+    (record,) = sizes_of(document)
+    assert [record.whole(raw.M_MARKS + raw.MARK * place + raw.M_TO) for place in (0, 1)] == [0, 0]
+    (found,) = (item for item in oldcad.read(document.to_bytes()).objects if item.word == "dimension")
+    assert [shape.text for shape in found.drawn if isinstance(shape, Text)] == [words]
+    size = 12 if unit == "ft" else 1
+    assert found.shapes[0].points[3] == near(
+        tuple(a + b for a, b in zip(found.shapes[0].points[2], (end[0] * size, end[1] * size), strict=True)), abs=0.01
+    )
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("mm", (800, 0), ""),
+        ("in", (33.03, 0), ""),
+        ("in", (30, 40), ""),  # which isn't an angle that it has
+        ("ft", (11, 0), "about 11"),
+        ("ft", (11, 0), "12"),
+    ],
+)
+def test_dimensions_that_would_say_something_else_are_lines(unit, end, words):
+    document, notes = written(measured(unit, end, words))
+    assert not sizes_of(document)
+    assert "A dimension became lines and text" in notes
+
+
+def test_what_a_new_dimension_measures():
+    """It has lines to that if it's whole inches away, and otherwise they're loose ones."""
+    for end in ((120, 0), (0, 120), (-120, 0)):
+        document, _ = written(measured("in", end, away=80))
+        (found,) = (item for item in oldcad.read(document.to_bytes()).objects if item.word == "dimension")
+        assert found.shapes[0].points[:2] == [near((0, 0), abs=1e-6), near(end, abs=1e-6)]
+        assert [record.kind for record in document.records] == [raw.DIMENSION]
+    document, _ = written(measured("in", (120, 0), away=81))
+    assert raw.OBJECT in [record.kind for record in document.records]
+
+
+def test_the_numbers_have_the_height_of_most():
+    drawing = measured("in", (120, 0))
+    for letters in (6, 6, 40):
+        line, text = Line([(0, 24), (120, 24)], PEN), Text((50, 21), "10'", "x", letters, 4, pen=PEN)
+        drawing.add(Dimension("aligned", [(0, 0), (120, 0), (0, 24)], pen=PEN, roles=("first", "second", "line")))
+        drawing.objects[-1].drawn = [line, text]
+    del drawing.objects[0]
+    document, _ = written(drawing)
+    assert document.number(raw.NUMBER_HEIGHT) == 6
+    assert len(sizes_of(document)) == 3

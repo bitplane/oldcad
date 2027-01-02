@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.homebuilders import document as raw
-from oldcad.formats.homebuilders import letters, tables
+from oldcad.formats.homebuilders import letters, own, tables
 from oldcad.formats.homebuilders.convert import DOT_HIGH, DOT_WIDE, LETTER_HEIGHT, LETTER_WIDTH, PROGRAM, convert
 from oldcad.formats.homebuilders.document import CUSTOM, INCH, TEXT, Document, Label, Record
 from oldcad.model import drawing
@@ -93,10 +93,10 @@ def write_files(original):
     same = {*kept, *(symbol.id for symbol in (before.symbols if before else ()) if symbol in original.symbols)}
     original = with_doors(original, lambda item: item.id not in kept and _is_wall(item))
     size = drawing.UNITS.get(original.unit, 1) / drawing.UNITS["in"]
-    flat = at_real_size(original)
     walls = {item.id: item.trade for item in original.everything() if _is_wall(item) and item.id not in kept}
     off = 0.5 if original.program == PROGRAM else WHOLE
-    flat = replace(flat, objects=[_ours(item, walls, size, off) for item in flat.objects])
+    flat = own.remade(at_real_size(original), kept, lambda shape: _is_ours(shape, size, off), OURS)
+    flat = replace(flat, objects=[_ours(item, walls) for item in flat.objects])
     new = simplify(flat, LIMITS, same=same)
     fine = _size(new) / 5000
     for saving in SAVINGS:
@@ -167,20 +167,19 @@ def _is_wall(item):
     return isinstance(item.trade, Wall) and bool(item.shapes) and item.trade.length > 0 and item.trade.thickness > 0
 
 
-def _ours(item, walls, size, off):
-    """An object with what the program has for a house: walls as single wide lines, and dimensions in whole inches."""
-    children = [_ours(child, walls, size, off) for child in item.children]
+def _ours(item, walls):
+    """An object whose walls are single wide lines, as the program has them."""
+    children = [_ours(child, walls) for child in item.children]
     wall = walls.get(item.id)
     if wall:
         line = Line([wall.start[:2], wall.end[:2]], Pen(width=wall.thickness, colour=tables.INK))
         return replace(item, word=f"{WALL}{item.id}", shapes=[line], drawn=None, children=children)
-    shapes = [replace(shape, style=OURS) if _is_ours(shape, size, off) else shape for shape in item.shapes]
-    return replace(item, shapes=shapes, children=children)
+    return replace(item, children=children)
 
 
 def _is_ours(shape, size, off):
     """Whether a dimension is a length that the program would show with the same number."""
-    measure = measure_of(shape) if isinstance(shape, Dimension) and not shape.text else None
+    measure = measure_of(shape)
     if not measure or measure.type not in (ALIGNED, ROTATED):
         return False
     inches = measure.value * size
