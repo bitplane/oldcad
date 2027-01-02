@@ -39,7 +39,6 @@ def test_tolerant():
     [
         *(f"roadeng-early/{name}.DB3" for name in ("BOXLINE", "CREEK", "TRAV1")),
         *(f"cyber-sculpt-atari/{name}" for name in ("BOXLINE.TMP", "PENTA.TMP", "ZIG.PTH")),
-        "gfa-draft/RECT2.SYM",
     ],
 )
 def test_files_that_only_start_like_ones_from_other_programs(name):

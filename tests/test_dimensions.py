@@ -54,6 +54,7 @@ RAISED = "the last figures are raised, and a text of their own"
 RETYPED = "one of its numbers was typed by hand, and has another below it"
 PREFIX = "one has Custom1 in front of its number"
 STAYED = "it was made twice as large, and the program left the number as it was"
+NO_SCALE = "the file doesn't say that the sheet has a scale, or that the numbers are in inches"
 OTHERS = {
     "07-dimension.cyc": RAISED,
     "08-room.cyc": RAISED,
@@ -96,6 +97,8 @@ OTHERS = {
     "cadkey/STAND.PRT": "it shows the limits of a tolerance",
     "cadkey/TOLS.PRT": "it shows the limits of a tolerance",
     "written/everything.prt": "the drawing is at 1:20, and each dimension has a factor of 20",
+    "BARROW.000": NO_SCALE,
+    "DIMINCH": NO_SCALE,
     "TOLB.CAD": "100 was typed by hand",
     "DIMTOL.CAD": "100 was typed by hand",
     "DIMTOL.PLT": "100 was typed by hand",
