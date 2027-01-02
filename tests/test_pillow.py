@@ -131,6 +131,7 @@ SAMPLES = {
     "stcadkrutz": "st-cad",
     "cad3d": "cad-3d",
     "campus": "campus-cad-12es",
+    "dynacadd": "dynacadd-atari",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",
     "sunsetcad": "sunsetcad",

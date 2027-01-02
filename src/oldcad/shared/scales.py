@@ -74,6 +74,11 @@ def _find_scale(original, wide, high, real, letters, sheet):
             return scale
     if 0.1 < fits <= 1 or not fits:
         return 1
+    return at_least(fits)
+
+
+def at_least(fits):
+    """The nearest of the usual scales that makes things small enough."""
     return next(step for step in _scales() if step >= fits)
 
 

@@ -2,7 +2,8 @@
 
 Whatever finds them is called with a name, and gives the bytes in that file, or None if there isn't one. It doesn't
 matter what capitals a name has. It can be in a folder, as in `Figures/ROOF.FG`, or in the one that the drawing's folder
-is in, as in `../Figures/ROOF.FG`. And `*.mpi` is whatever the drawing itself is called, but ending in `.mpi`.
+is in, as in `../Figures/ROOF.FG`. And `*.mpi` is whatever the drawing itself is called, but ending in `.mpi`. In
+`../*.prt` it's what the drawing's folder is called.
 """
 
 from pathlib import Path
@@ -22,7 +23,8 @@ def beside(path):
         if not all(parts) or {".", ".."} & {*parts}:
             return None
         *folders, last = parts
-        last = drawing.stem + last[1:] if last.startswith("*.") else last
+        called = drawing.parent.name if up == ".." else drawing.stem
+        last = called + last[1:] if last.startswith("*.") else last
         try:
             for folder in folders:
                 place = next((other for other in _called(place, folder) if other.is_dir()), None)

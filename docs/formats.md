@@ -150,6 +150,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Campus CAD 1.2](campus-cad-12es.md), [Campus Draft](campus-draft-atari.md) and [Technobox Drafter light 2.0](technobox-drafter-atari.md) | `campus` | `.cad`, `.dra`, `.tdr`, `.tpl`, `.plt`, `.sym`, `.tsy` | yes | `.cad`, `.dra` and `.tdr` |
 | [CAD project 1.3](cad-professional-atari.md) | `cadprofessional` | `.cad` | yes | yes |
 | [Drafix 1](drafix-atari.md) | `drafix` | `.dwg`, `.sym` | yes | `.dwg` |
+| [DynaCADD 2 for the Atari](dynacadd-atari.md) and [the Amiga](dynacadd-amiga.md) | `dynacadd` | `.def`, `.dpt`, `.prt`, `.fig`, `.dwg` | yes | `.def`, `.dpt` with its `.dwg`, `.prt` and `.fig` |
 | [Easy-Draw 2.26, and others that save GEM metafiles](easy-draw-atari.md) | `gem` | `.gem` | yes | yes |
 | [First CADD 1.0](first-cadd-atari.md) | `firstcadd` | `.dwg`, `.cmp`, `.fnt` | yes | `.dwg` |
 | [Master CAD 1.00](master-cad.md) | `mastercad` | `.obj`, `.prf` | yes | `.obj` |
@@ -168,6 +169,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Campus CAD 1.2, Campus Draft and Technobox Drafter light 2.0.** They share one format. Reads their drawings, plot files and libraries. Writes drawings in black with texts in the program's own letters, filled areas as close lines and groups as symbols, or loose for Campus Draft. Colours and widths become the numbers of pens.
 - **CAD project 1.3.** Writes it in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records.
 - **Drafix 1.** Writes `.dwg`, and changes to a `.sym`.
+- **DynaCADD 2.** Reads parts of version 2, and not those of 1.5 or the DOS program. A `.DPT` is a sheet, and gets its model from the `.PRT` beside its folder. Letters are its own for `LEROY_R` and another font for most others. Writes an exchange file, which is a whole drawing, or a part's files one by one: `.PRT` for the model and `.DPT` for the sheet, in a folder with the part's name. Dimensions and hatches become groups of lines, as that's all it has. A model gets four views if it has no sheet, and filled areas in it are only their edges. There are 15 colours, and lines are up to three dots wide.
 - **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.
 - **First CADD 1.0.** Reads it, and what its converter makes for the PC. Writes `.dwg`, and changes to the others.
 - **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, and changes to a `.prf`.

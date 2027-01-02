@@ -35,6 +35,7 @@ PLACES = {
         "oldcad.formats.cadkey.letters": ("CADKEY BOX", "CADKEY BOLD"),
         "oldcad.formats.cycas.fonts": ("Simpel", "Freihand", "Rund", "SimpelProp", "Outline"),
         "oldcad.formats.desi.letters": ("DESI-III",),
+        "oldcad.formats.dynacadd.letters": ("DynaCADD", "DynaCADD proportional"),
         "oldcad.shared.fonts.mcad": ("mCAD",),
         "oldcad.formats.genericcadd.letters": ("Generic CADD ENGINEER", "Generic CADD ENGINEER monospaced"),
         "oldcad.formats.homebuilders.letters": ("Topaz 8",),
