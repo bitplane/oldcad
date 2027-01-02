@@ -9,8 +9,10 @@ import oldcad
 from oldcad.formats import solvespace
 from oldcad.formats.solvespace.document import Document
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.model.solids import Mesh
+from tests.dimension_sheet import BLACK, STRAIGHT, sheet
+from tests.dimension_sheet import found as dimensions_in
 
 OURS = Path(__file__).parents[1] / "data" / "solvespace-2"
 FILES = sorted(OURS.rglob("*.slvs"))
@@ -145,3 +147,50 @@ def test_a_big_drawing_has_groups_that_it_can_solve():
 
 def test_an_empty_drawing():
     assert not again(drawing.Drawing("test", []))[0].objects
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_dimensions(drawn):
+    data, notes = solvespace.write(sheet(drawn=drawn))
+    found = [size for size, _ in dimensions_in(solvespace.read(data))]
+    assert found == ["100", "80", "100", "85.29", "Ø100", "60.26°"]
+    # It has none for a radius, and can't say other words.
+    assert [note.count for note in notes if "dimension became" in note.text] == [3]
+    document = Document.parse(data)
+    assert all(constraint.link("group") == document.groups[-1].handle for constraint in document.constraints)
+    assert not any(constraint.flag("reference") for constraint in document.constraints)
+
+
+def test_dimensions_in_feet():
+    found = Dimension("linear", [(0, 0), (126, 0), (0, 20), (1, 20)], text="10'-6\"", pen=BLACK, roles=STRAIGHT)
+    data, _ = solvespace.write(made(found, unit="in"))
+    assert [size for size, _ in dimensions_in(solvespace.read(data))] == ["3200.4"]
+
+
+def test_what_is_given_twice_is_only_measured():
+    """Or the program says that it can't solve the sketch."""
+
+    def length(a, b, line):
+        return Dimension("aligned", [a, b, line], pen=BLACK, roles=STRAIGHT[:3])
+
+    corners = [(0, 0), (100, 0), (100, 80)]
+    new = made(Line(corners, BLACK, closed=True))
+    new.add(length(corners[0], corners[1], (50, -20)))
+    new.add(length(corners[1], corners[2], (120, 40)))
+    new.add(length(corners[0], corners[1], (50, -40)))
+    new.add(length(corners[0], corners[2], (30, 50)))
+    data, _ = solvespace.write(new)
+    document = Document.parse(data)
+    assert [constraint.flag("reference") for constraint in document.constraints] == [False, False, True, True]
+    lines = [request for request in document.requests if request.type == 200]
+    assert len(lines) == 3  # so they hold on to what's there
+
+
+def test_dimensions_can_be_added_to_a_file():
+    path = Path(__file__).parents[1] / "data" / "solvespace-2" / "line_dist50.slvs"
+    before = solvespace.read(path.read_bytes())
+    before.add(Dimension("aligned", [(0, 0), (40, 0), (20, 9)], pen=BLACK, roles=STRAIGHT[:3]))
+    data, _ = solvespace.write(before)
+    was, now = Document.parse(path.read_bytes()), Document.parse(data)
+    assert now.constraints[: len(was.constraints)] == was.constraints
+    assert [constraint.number("valA") for constraint in now.constraints[len(was.constraints) :]] == [40]

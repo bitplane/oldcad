@@ -12,11 +12,15 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 
 from oldcad.errors import FormatError
+from oldcad.formats.solvespace import own
 from oldcad.formats.solvespace.convert import (
+    ANGLE,
     DERIVED,
+    DIAMETER,
     DOTS,
     FIRST_STYLE,
     FLAT_SKETCH,
+    LENGTH,
     LETTERS,
     PAPER,
     PROGRAM,
@@ -26,9 +30,9 @@ from oldcad.formats.solvespace.convert import (
     convert,
 )
 from oldcad.formats.solvespace.document import MAGIC, Document
-from oldcad.model.shapes import Arc, Area, Bezier, Fill, Line, Lines, Marker, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Fill, Line, Lines, Marker, Outline, Pen, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import arial, curves, geometry, lettering
+from oldcad.shared import arial, curves, dimensions, geometry, lettering
 from oldcad.shared.fonts import mcad
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -38,6 +42,7 @@ MOST_NUMBERS = 900  # in a group, as it can't solve for many more than 1000
 MOST_LETTERS = 63
 ROUGH = 0.01  # how far lines can be from a curve that has heights
 SAME = 1e-9
+CLOSE = 1e-4  # millimetres from what a dimension measures to what's there
 FONTS = {"arial": "arial.ttf", "times new roman": "times.ttf", "courier new": "cour.ttf"}
 FONT = "arial"
 UNNAMED = "sketch"
@@ -61,7 +66,14 @@ LIMITS = Limits(
     holes=True,
     several=True,
     groups=True,
-    keeps=lambda shape: isinstance(shape, Arc) or isinstance(shape, Bezier) and shape.degree == 3,
+    keeps=lambda shape: (
+        isinstance(shape, Arc)
+        or isinstance(shape, Bezier)
+        and shape.degree == 3
+        or isinstance(shape, Dimension)
+        and isinstance(shape.style, own.Ours)
+        and shape.style.fits(shape.points)
+    ),
 )
 # The three planes that every drawing has, by which way they face.
 PLANES = (1, 0, 0, 0), (0.5, 0.5, 0.5, 0.5), (0.5, -0.5, -0.5, -0.5)
@@ -77,7 +89,8 @@ def write(original):
     if before == original:
         return source.data, []
     added = _added(original, before) if before and not source.problem else None
-    new = simplify(at_real_size(original if added is None else replace(original, objects=added)), LIMITS)
+    real = at_real_size(original if added is None else replace(original, objects=added))
+    new = simplify(own.remade(real), LIMITS)
     if source and added is None:
         new.note(
             "object-changed: What held it together, such as lengths and angles, is gone, and only its lines are left"
@@ -107,6 +120,59 @@ class _Group:
     numbers: int = 0
 
 
+class _Held:
+    """What the dimensions of a group hold on to. If they hold something twice, the program can't solve for it, so the
+    second one has to be one that only measures."""
+
+    def __init__(self, group):
+        self.group, self.seen, self.points, self.joined = group, 0, {}, {}
+
+    def update(self):
+        for part in range(self.seen, len(self.group.parts)):
+            kind, points, _ = self.group.parts[part]
+            for place, point in enumerate(points):
+                self.points.setdefault(_rounded(point), (part, place))
+            if kind == ARC:  # whose ends are as far from its middle already
+                self.joins([(part, 0), (part, 1)])
+                self.joins([(part, 0), (part, 2)])
+        self.seen = len(self.group.parts)
+
+    def point(self, point):
+        return self.points.get(_rounded(point))
+
+    def circle(self, centre, radius):
+        for part, (kind, points, settings) in enumerate(self.group.parts):
+            if kind in (CIRCLE, ARC) and math.dist(points[0], centre) < CLOSE:
+                size = settings["radius"] if kind == CIRCLE else math.dist(points[0], points[1])
+                if abs(size - radius) < CLOSE:
+                    return part, 0
+        return None
+
+    def side(self, corner, end):
+        """A line that's along a side of an angle."""
+        for part, (kind, points, _) in enumerate(self.group.parts):
+            if kind == LINE and all(abs(dimensions.beside(point, corner, end)[1]) < CLOSE for point in points):
+                return part, 0
+        return None
+
+    def joins(self, ends):
+        """Whether two things were held together before, which they are from now on."""
+        first, second = map(self.root, ends)
+        if first == second and ends[0] != ends[1]:
+            return True
+        if ends[0] == ends[1]:
+            whole = "size", ends[0]
+            again, self.joined[whole] = whole in self.joined, whole
+            return again
+        self.joined[first] = second
+        return False
+
+    def root(self, end):
+        while end in self.joined:
+            end = self.joined[end]
+        return end
+
+
 class _Writer:
     def __init__(self, new, source=None):
         self.new, self.source = new, source
@@ -114,7 +180,8 @@ class _Writer:
         self.styles = {}  # the numbers of them, by how they look
         self.planes = []  # the entities for the planes of the groups, which come after the others
         self.used = {}  # the points of the areas in each
-        self.text = {kind: [] for kind in ("Group", "Param", "Request", "Entity", "Style")}
+        self.measured = []  # each dimension, with its layer and whether it's visible
+        self.text = {kind: [] for kind in ("Group", "Param", "Request", "Entity", "Constraint", "Style")}
         self.first_group = max((group.handle for group in source.groups), default=1) + 1 if source else 2
         self.first_order = int(max(group.number("order") for group in source.groups)) + 1 if source else 1
         self.first_request = max((request.handle for request in source.requests), default=3) + 1 if source else 4
@@ -123,6 +190,14 @@ class _Writer:
     def run(self):
         for item in self.new.objects:
             self.add(item, item.visible)
+        measures = self.measures()
+        # The program only shows the dimensions of one group at a time, which is the last one in a new file.
+        counts = {id(group): sum(other is group for other, _ in measures) for group in self.groups}
+        self.groups.sort(key=lambda group: counts[id(group)])
+        if sum(map(bool, counts.values())) > 1:
+            self.new.note(
+                "dimension-info: SolveSpace shows the dimensions of one group at a time, and these are in several"
+            )
         if not self.groups and not self.source:
             self.groups.append(_Group(UNNAMED, True, False, False))
         if self.first_group + len(self.groups) > MOST_GROUPS:
@@ -131,12 +206,17 @@ class _Writer:
             raise FormatError(f"SolveSpace can have {MOST_REQUESTS} lines and other shapes, and this needs more")
         # A line with no style is only white in the last group.
         plain = self.numbered((WHITE, WIDTH, False, None, 0)) if len(self.groups) > 1 else 0
-        number = self.first_request
+        number, firsts = self.first_request, {}
+        self.parts_of = dict(enumerate((group.parts for group in self.groups), self.first_group))
         for handle, group in enumerate(self.groups, self.first_group):
             self.write_group(handle, group)
+            firsts[id(group)] = handle, number
             for part in group.parts:
                 self.write_request(number, handle, group.solid, plain, *part)
                 number += 1
+        last = max((constraint.handle for constraint in self.source.constraints), default=0) if self.source else 0
+        for constraint, (group, measure) in enumerate(measures, last + 1):
+            self.write_constraint(constraint, *firsts[id(group)], measure)
         for look, style in self.styles.items():
             self.write_style(style, *look)
         return self.joined()
@@ -154,7 +234,7 @@ class _Writer:
             if made and kind in ("Param", "Entity"):
                 at = made.start()
             else:
-                known = [kind, "Constraint", "Entity"] if kind == "Style" else [kind]
+                known = {"Style": [kind, "Constraint", "Entity"], "Constraint": [kind, "Entity"]}.get(kind, [kind])
                 last = next(at for at in (text.rfind(f"\nAdd{one}\n") for one in known) if at >= 0)
                 at = text.find("\n\n", last + 1) + 2
             text = text[:at] + _latin(added) + text[at:]
@@ -183,6 +263,9 @@ class _Writer:
             self.add(child, visible and child.visible)
 
     def shape(self, shape, layer, visible):
+        if isinstance(shape, Dimension):
+            self.measured.append((shape, layer, visible))
+            return
         if isinstance(shape, Mesh):
             self.new.note("solid-changed: A solid became the lines along its edges")
             pen = shape.pen or Pen(colour=shape.fill.colour)
@@ -302,6 +385,49 @@ class _Writer:
     def numbered(self, look):
         return self.styles.setdefault(look, self.first_style + len(self.styles))
 
+    def measures(self):
+        """What goes into the file for each dimension, and its group. What it measures is what's there already, or else
+        points and lines of its own."""
+        held = {}
+        return [self.measure(held, *measured) for measured in self.measured]
+
+    def measure(self, held, shape, layer, visible):
+        *points, label = [point[:2] for point in shape.points]
+        group = self.group(layer, False, False, 2 * (len(points) + 1), visible)
+        known = held.setdefault(id(group), _Held(group))
+        known.update()
+        kind = shape.style.kind
+        if kind == own.LENGTH:
+            ends = [known.point(point) or self.own(known, POINT, [point]) for point in points]
+            places = [group.parts[part][1][place] for part, place in ends]
+            middle = tuple((a + b) / 2 for a, b in zip(*places, strict=True))
+            value, links = math.dist(*places), [("ptA", ends[0]), ("ptB", ends[1])]
+            return group, (LENGTH, value, links, _less(label, middle), False, known.joins(ends))
+        if kind == own.DIAMETER:
+            radius = math.dist(*points)
+            circle = known.circle(points[0], radius) or self.own(known, CIRCLE, points[:1], radius=radius)
+            offset, links = _less(label, points[0]), [("entityA", circle)]
+            return group, (DIAMETER, 2 * radius, links, offset, False, known.joins([circle, circle]))
+        sides, turns = [], 1
+        for point in points[1:]:
+            side = known.side(points[0], point) or self.own(known, LINE, [points[0], point])
+            a, b = group.parts[side[0]][1]
+            way = (b[0] - a[0]) * (point[0] - points[0][0]) + (b[1] - a[1]) * (point[1] - points[0][1])
+            turns *= 1 if way > 0 else -1
+            sides.append(side)
+        ways = [[q - p for p, q in zip(*group.parts[part][1], strict=True)] for part, _ in sides]
+        value = math.degrees(math.acos(max(-1, min(1, turns * math.cos(_between(*ways))))))
+        links = [("entityA", sides[0]), ("entityB", sides[1])]
+        offset = _less(label, points[0])
+        return group, (ANGLE, value, links, offset, turns < 0, known.joins(sides))
+
+    def own(self, known, kind, points, **settings):
+        """Something that's only there to be measured."""
+        known.group.parts.append((kind, points, {**settings, "style": 0, "construction": 1}))
+        known.group.numbers += 2 * len(points)
+        known.update()
+        return len(known.group.parts) - 1, 0
+
     # The text of each kind of thing.
 
     def record(self, kind, *values):
@@ -370,7 +496,7 @@ class _Writer:
             ("type", kind),
             ("workplane.v", plane),
             ("group.v", group),
-            ("construction", 0),
+            ("construction", settings.get("construction", 0)),
             ("style", style),
             ("str", settings.get("str")),
             ("font", settings.get("font")),
@@ -412,6 +538,27 @@ class _Writer:
             ("actVisible", int(shown)),
         )
 
+    def write_constraint(self, number, group, first, measure):
+        kind, value, links, offset, other, reference = measure
+        handles = []
+        for name, (part, place) in links:
+            at = first + part << 16
+            lone = self.parts_of[group][part][0] == POINT
+            handles.append((f"{name}.v", at if lone or name.startswith("entity") else at + POINTS + place))
+        self.record(
+            "Constraint",
+            ("h.v", number),
+            ("type", kind),
+            ("group.v", group),
+            ("workplane.v", DERIVED | group << 16),
+            ("valA", float(value)),
+            *handles,
+            ("other", int(other)),
+            ("other2", 0),
+            ("reference", int(reference)),
+            *((f"disp.offset.{axis}", _some(far)) for axis, far in zip("xy", offset, strict=True)),
+        )
+
     def write_style(self, number, rgb, width, real, inside, which):
         name = "line-{:02x}{:02x}{:02x}".format(*rgb) if inside is None else "fill-{:02x}{:02x}{:02x}".format(*inside)
         self.record(
@@ -430,7 +577,7 @@ class _Writer:
 
 
 def _written(name, value):
-    if isinstance(value, int) and (name.endswith((".v", ".v.")) or name == "style"):
+    if isinstance(value, int) and name.endswith((".v", ".v.", "style")):
         return f"{value:08x}"
     if isinstance(value, float):
         return f"{Decimal(f'{value:.16e}'):.20f}"  # as it only writes 17 figures, and then zeros
@@ -440,6 +587,18 @@ def _written(name, value):
 def _latin(texts):
     """The bytes of some texts, as letters with the same numbers."""
     return "".join(texts).encode("cp1252", "replace").decode("latin-1")
+
+
+def _rounded(point):
+    return tuple(round(value, 4) for value in point)
+
+
+def _less(a, b):
+    return a[0] - b[0], a[1] - b[1]
+
+
+def _between(one, two):
+    return math.atan2(two[1], two[0]) - math.atan2(one[1], one[0])
 
 
 def _colour(rgb):
