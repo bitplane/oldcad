@@ -9,7 +9,7 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import beckercad
-from oldcad.formats.beckercad import tables
+from oldcad.formats.beckercad import figures, tables
 from oldcad.model.shapes import Dimension, Lines, Text
 
 HERE = Path(__file__).parents[1] / "data" / "beckercad-st"
@@ -90,20 +90,30 @@ def test_dimensions(name):
 
 
 @pytest.mark.parametrize(
-    "unit, metre, said",
+    "unit, metre, off, said",
     [
-        (" inches", "39.37", '4 21/64"'),
-        (" feet", "3.2786", "23/64'"),
-        (" yard", "1.094", "1/8 yard"),
-        (" m", "1", "0.11 m"),
+        (" inches", "39.37", "1", '4 169/512"'),
+        (" inches", "39.3701", "0", "4.331 inches"),
+        (" feet", "3.2786", "0", "185/512'"),
+        (" yard", "1.094", "0", "61/512 yard"),
+        (" yard", "1.094", "1", "61/512"),
+        (" m", "1", "0", "0.11 m"),
     ],
 )
-def test_units(unit, metre, said):
-    """The program shows fractions of these, as they were on its screen for other lengths."""
-    made = changed("dim-auto", UNIT=f'"{unit}"', PER_METRE=metre, NO_UNIT="0", PRECISION="1000")
+def test_units(unit, metre, off, said):
+    """The program shows fractions if a unit is as long as it thinks, with a sign after inches and feet."""
+    made = changed("dim-auto", UNIT=f'"{unit}"', PER_METRE=metre, NO_UNIT=off, PRECISION="1000")
     (shape,) = [shape for item in made.objects for shape in item.shapes if isinstance(shape, Dimension)]
     assert shape.text == said
     assert math.dist(*shape.points[:2]) == near(0.11 * float(metre))
+
+
+def test_how_fine_fractions_are():
+    """A number has as many decimals as it's set to before it becomes a fraction."""
+    setting = figures.Setting(precision=1000, fractions=True)
+    assert [figures.number(value, setting, True) for value in (0.9993, 1.8, 3)] == ["511/512", "1 205/256", "3"]
+    setting = figures.Setting(precision=100, fractions=True)
+    assert figures.number(0.828, setting, True) == "53/64"
 
 
 def test_a_scale():

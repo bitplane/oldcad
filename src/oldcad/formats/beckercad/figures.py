@@ -5,6 +5,7 @@ Everything's in millimetres on the paper here, with y going up.
 
 import math
 from dataclasses import dataclass
+from fractions import Fraction
 
 from oldcad.formats.beckercad import tables
 from oldcad.formats.beckercad.letters import HEIGHT, STANDARD, STEP, WIDTH
@@ -23,7 +24,6 @@ UNDER_ARC, OVER_ARC = 7.25, 3  # from the arc of an angle to the line that they 
 ARROW, HALF = 2.8, 0.42  # how long an arrow is, and half of how wide
 SLASH, RADIUS_OF_RING = 1, 1.25
 SPACE = 10  # that's needed beside the text, or the arrows go outside
-FINEST = 64  # parts of an inch
 SIGNS = {"inches": '"', "feet": "'"}  # the program has the one for inches after feet too
 OUTSIDE = 5  # how long the lines to those are
 SHELF = 10  # the level line of a leader, before its text
@@ -42,8 +42,12 @@ class Setting:
 
 def rounded(value, setting, fractions=False):
     """What a number is when the program has written it."""
-    steps = FINEST if fractions else setting.precision if setting.precision > 0 else 1
-    return math.floor(value * steps + 0.5) / steps
+    steps = setting.precision if setting.precision > 0 else 1
+    value = math.floor(value * steps + 0.5) / steps
+    if not fractions:
+        return value
+    parts = 2 ** (int(steps).bit_length() - 1)  # as many as it can without having more than that
+    return math.floor(value * parts + 0.5) / parts
 
 
 def number(value, setting, fractions=False):
@@ -51,9 +55,9 @@ def number(value, setting, fractions=False):
     value = rounded(value, setting, fractions)
     if not fractions:
         return f"{value:.3f}".rstrip("0").rstrip(".")
-    whole, part = divmod(round(value * FINEST), FINEST)
-    shared = math.gcd(part, FINEST)
-    parts = ([str(whole)] if whole or not part else []) + ([f"{part // shared}/{FINEST // shared}"] if part else [])
+    whole, rest = divmod(Fraction(value), 1)
+    parts = [str(whole)] if whole or not rest else []
+    parts += [str(rest)] if rest else []
     return " ".join(parts)
 
 

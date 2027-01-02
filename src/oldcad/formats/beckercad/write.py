@@ -195,10 +195,13 @@ class _Writer:
         return Document(lines, rows, [0] * 12)
 
     def unit(self):
-        """The program's name for the drawing's unit, and how many of those there are in a metre."""
-        for name, (_, ours, times) in tables.UNITS.items():
+        """The program's name for the drawing's unit, and how many of those there are in a metre.
+
+        If that's what it would write itself, its dimensions have fractions, and decimals if it's closer.
+        """
+        for name, (known, ours, times) in tables.UNITS.items():
             if ours == self.new.unit and times == 1:
-                return name, float(f"{1000 / UNITS[ours]:.6g}")
+                return name, known if self.setting.fractions else float(f"{1000 / UNITS[ours]:.6g}")
         return "mm", 1000
 
     # What's in it.

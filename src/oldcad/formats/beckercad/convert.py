@@ -70,14 +70,18 @@ def setting_of(document, scale):
     """How the numbers and ends of all the dimensions are."""
     if document.is_symbol:
         return figures.Setting()
-    sign = document.word(raw.UNIT) if document.number(raw.NO_UNIT, 1) == 0 else ""
+    unit, per_metre = document.word(raw.UNIT), document.number(raw.PER_METRE)
+    # The program goes by this number, and only knows its own.
+    fractions = scale.unit in tables.FRACTIONS and per_metre == tables.UNITS[unit.strip()][0]
+    marked = fractions and unit.strip() in figures.SIGNS
+    sign = unit if marked or document.number(raw.NO_UNIT, 1) == 0 else ""
     a_millimetre = scale.size * tables.MILLIMETRES * scale.times
     return figures.Setting(
         a_millimetre,
         document.number(raw.PRECISION, 1),
         sign,
         int(document.number(raw.ENDS)),
-        scale.unit in tables.FRACTIONS,
+        fractions,
     )
 
 

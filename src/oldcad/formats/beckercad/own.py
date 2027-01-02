@@ -55,9 +55,10 @@ def _setting(found, size, unit):
         size,
         unit=" " + name if signs[True] > signs[False] else "",
         ends=ends.most_common(1)[0][0] if ends else tables.ARROW,
-        fractions=unit in tables.FRACTIONS,
     )
     choices = [replace(plain, precision=precision) for precision in PRECISIONS]
+    if unit == "in" and (plain.unit or not found):  # its feet and yards are too far off for that
+        choices.insert(0, replace(plain, unit=" " + name, precision=PRECISIONS[-1], fractions=True))
     return max(choices, key=lambda one: sum(_says(*each, one) for each in found))
 
 
