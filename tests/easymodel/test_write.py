@@ -15,7 +15,7 @@ from oldcad.formats.easymodel.document import NO_LIGHT, NORMAL, Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
 from oldcad.model.solids import Extrusion, Mesh, Turned
-from oldcad.shared import raster
+from oldcad.shared import raster, strips
 from oldcad.shared.simplify import NO_UNIT
 
 DATA = Path(__file__).parents[1] / "data" / "easymodel"
@@ -102,6 +102,24 @@ def test_a_box_is_like_the_programs_own():
         assert [b - a for a, b in zip(record.least, record.most, strict=True)] == near([160, 60, 40])
         assert covered([face for face in after.faces if {corner[2] for corner in face.corners} == {390}]) == near(9600)
         assert after.faces[0].colour == (0, 0, 255)
+
+
+@pytest.mark.parametrize("other", range(6))
+@pytest.mark.parametrize("way", [1, -1])
+def test_a_side_in_another_colour_looks_outwards(way, other):
+    corners = [(x, y, z) for z in (0, 10) for y in (0, 10) for x in (0, 10)]
+    sides = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]]
+    sides = [side[::way] for side in sides]
+    rest = [side for number, side in enumerate(sides) if number != other]
+    drawing = made()
+    drawing.objects = [
+        model.Object(
+            1, "", shapes=[Mesh(corners, rest, fill=Fill(RED)), Mesh(corners, [sides[other]], fill=Fill(BLUE))]
+        )
+    ]
+    (plain, _), (after, _) = written(made(Mesh(corners, sides, fill=Fill(RED)))), written(drawing)
+    found = [strips.volume([face.corners for face in document.faces]) for document in (plain, after)]
+    assert len({face.colour for face in after.faces}) == 2 and found[0] and found[1] == near(found[0])
 
 
 def test_flat_things():

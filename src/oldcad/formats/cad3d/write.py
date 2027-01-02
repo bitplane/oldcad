@@ -6,7 +6,6 @@ keeps its place. Everything else is made to fit in the camera's window, and a fl
 
 import itertools
 import math
-from collections import Counter
 from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
@@ -302,7 +301,7 @@ class _Writer:
             for three in strips.three_each([points[place] for place in face]):
                 sides = [ends.get(pair, ends.get(pair[::-1], False)) for pair in _pairs(three)]
                 found.append((three, sum(bit for bit, side in zip(SIDES, sides, strict=True) if side)))
-        if _is_closed(shape.faces):
+        if strips.is_closed(shape.faces):
             inwards = volume([three for three, _ in found]) < 0
         if self.source or not inwards:
             return found
@@ -366,12 +365,6 @@ def _corners(shape):
     if isinstance(shape, Lines):
         return [point for line in shape.lines for point in line]
     return shape.points
-
-
-def _is_closed(faces):
-    """Whether every side of a face is another one's too, the other way round."""
-    sides = Counter((a, b) for face in faces for a, b in zip(face, [*face[1:], face[0]], strict=True))
-    return all(sides[b, a] == count for (a, b), count in sides.items())
 
 
 def _pairs(three):
