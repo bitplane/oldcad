@@ -143,6 +143,7 @@ def number(text):
 
 def shown(text, unit):
     """The lengths that a text can stand for in a drawing's unit, each with its rounding, or none if it has no number."""
+    text = re.sub(r"(\d)\.(\d+/\d)", r"\1 \2", text)  # VersaCAD's 6.5/16
     found = list(NUMBER.finditer(re.sub(r"(\d),(\d)", r"\1.\2", text)))
     if not found:
         return []

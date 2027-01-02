@@ -139,6 +139,7 @@ SAMPLES = {
     "tsquare": "t-square",
     "turbocad": "turbocad-4",
     "turbodraw": "turbodraw",
+    "versacad": "versacad",
     "versacadmac": "versacad-mac",
     "visualcadd": "visual-cadd",
     "winrail": "winrail",

@@ -41,6 +41,7 @@ FORMATS = {
             "VersaCAD 2.1 drawing, library or model for the Macintosh",
             (".vcad", ".vcadlib", ".3d"),
         ),
+        Format("versacad", "VersaCAD Design 5.3", "VersaCAD drawing or library for DOS", (".2d", ".2dl")),
         Format("microcad", "MicroCAD 2.0", "MicroCAD 2.0 diagram", (".001",)),
         Format("justcad", "JustCad 4.00", "JustCad 4.00 drawing", (".jcd", ".jca", ".jch", ".jcm")),
         Format("keycad", "Key CAD Complete 6.0", "Key CAD Complete drawing", (".kcf", ".lib")),

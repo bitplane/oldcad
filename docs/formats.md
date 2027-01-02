@@ -120,6 +120,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Rad CAD 1.01](rad-cad.md) | `radcad` | `.cad` | yes | yes |
 | [T-Square 2.3](t-square.md) | `tsquare` | `.drw`, `.seg` | yes | `.drw` |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
+| [VersaCAD Design 5.3](versacad.md) | `versacad` | `.2d`, `.2dl` | yes | `.2d` |
 
 - **CADKEY Light 7.** Reads it in 3D. Writes it with the 15 colours that the program has for lines, and up to 240 more for areas, which are in pieces with 8 corners at most. Solids become their edges. Anything round or written that slopes gets a view of its own, and the program only shows a text to somebody who looks straight at it. New lengths, radiuses, diameters and angles become its own dimensions, also at a scale.
 - **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with dimensions of any drawing as its own, but one that's measured at an angle of its own, or whose letters are much smaller than its smallest, as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
@@ -137,6 +138,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with the edges of areas.
 - **T-Square 2.3.** Reads it with its symbols if their files are beside it, or in `SEGMENTS` next to its folder. Writes `.drw`, and changes to a `.seg`. The program only opens drawings with a number for a name that are in its list, so save an empty one there and put the file in its place. Straight dimensions become its own, with its own sizes of arrow. It has 8 colours and no letters beyond ASCII, filled areas are close lines, and symbols from other programs become loose shapes.
 - **TurboDraw (EZCAD 2.0).** Writes it. Choose the size of the sheet before you load one that isn't on A.
+- **VersaCAD Design 5.3.** Reads its 2D drawings and libraries, but not the 3D ones. Writes `.2d`, and changes to a `.2dl`. New lengths and angles become its own dimensions, whatever they say, and those of circles are lines and text. It has 15 colours and no letters beyond ASCII. It opens 4000 objects and 100 symbols as it comes, and its setup has larger numbers for those.
 
 ## Atari ST
 

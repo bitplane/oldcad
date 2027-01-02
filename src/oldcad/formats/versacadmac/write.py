@@ -1,11 +1,9 @@
 """Turns a general drawing into a file for VersaCAD on the Macintosh."""
 
-import base64
 import itertools
 import math
 import re
 import struct
-import zlib
 from collections import Counter
 from dataclasses import replace
 
@@ -31,7 +29,6 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves, extent, parts
-from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
 LETTERS = 124  # in a text
@@ -44,11 +41,6 @@ ARROW_END = 4
 HEIGHTS = "top", "bottom"
 MOST_HEIGHT = 1e30  # as they're in fewer bytes
 GRIDS = 0x102, 0x114, 0x126  # lengths that go with the size of the window
-_HEADER = """
-c-muNWH4i3XBarZ1Y<Z99YB$A$g~LSWS-4UtUQ^3*+B)uu>Yy}JH$m-f`Jt#0tc-
-2AE0VpLe#+dACOdWFfgL<fuJ;np#3bB>Hi4;xT%Z`KkSb{Z9aJ4ZBfRpiEx)pfYMK(G&Hd6H=xlMp!5-#-+-
-q62Vw+dKvM~$Z=lk7sioA2e>Rx;aC@O)40K5fCj*8oI{(4JAPe2%RCIBo0XwpvaRCPjC@rAEm!s{{M7`t>0O=}ObN
-"""
 
 
 def _keeps(shape):
@@ -66,7 +58,7 @@ LIMITS = Limits(
     layers=250,
     layer_name=0,
     text=raw.MOST_OBJECTS,
-    letters="mac_roman",
+    letters=tables.CODEC,
     paper=(255, 255, 255),
     aligns=("left",),
     length_of=tables.width,
@@ -80,19 +72,19 @@ LIMITS = Limits(
 )
 
 
-def write(original):
+def write(original, form=Document, limits=LIMITS):
     """The bytes of a file, and notes on what it couldn't hold.
 
     Whatever was read from a file like this and hasn't changed is written just as it was. A library
     stays one, and anything else becomes a drawing.
     """
-    source = original.source if isinstance(original.source, Document) and original.source.head else None
+    source = original.source if type(original.source) is form and original.source.head else None
     before = convert(source, tolerant=True) if source else None
     if before and before == original and not source.problem:
         return source.file.to_bytes(), []
     same = _unchanged(before, original) if before and before.unit == original.unit else []
-    unit = original.unit if original.unit in tables.CODES else "mm"
-    limits = replace(LIMITS, unit=unit)
+    unit = original.unit if original.unit in form.tables.CODES else "mm"
+    limits = replace(limits, unit=unit)
     if source and source.library:
         # What shows of a library is only its symbols, in rows.
         original = replace(original, objects=[item for item in original.objects if item.id not in same])
@@ -100,7 +92,7 @@ def write(original):
     plain = _without_heights(replace(original, groups=[]), {*heights} - {*same})
     plain = at_real_size(plain)
     new = simplify(own.remade(plain, same, extent.millimetre(plain)), limits, same=same)
-    return _Writer(original, new, before, source, same, heights).run(), new.notes
+    return _Writer(original, new, before, source, same, heights, form).run(), new.notes
 
 
 def _unchanged(before, original):
@@ -120,7 +112,8 @@ def _unchanged(before, original):
 
 
 class _Writer:
-    def __init__(self, original, new, before, source, same, heights):
+    def __init__(self, original, new, before, source, same, heights, form):
+        self.form, self.tables = form, form.tables
         self.heights = heights
         self.original = original
         self.new = new
@@ -128,13 +121,14 @@ class _Writer:
         self.source = source
         self.same = set(same)
         self.library = bool(source and source.library)
-        self.unit = tables.CODES[new.unit]
+        self.unit = self.tables.CODES[new.unit]
         if source and before.unit == new.unit:
             self.unit = source.unit or self.unit
         self.known = {symbol.id: symbol for symbol in new.symbols}
         self.numbers = {}  # of the records for the symbols
         self.boxes = {}
         self.kept_symbols = [symbol for symbol in new.symbols if symbol.id in same]
+        self.width_unit = self.tables.width_unit(drawing.UNITS["in"] / drawing.UNITS[new.unit])
         self.pattern = self.find_pattern()
         self.step = self.find_step()
         self.groups = self.find_groups()
@@ -147,9 +141,15 @@ class _Writer:
         for symbol in symbols:
             if not self.library:
                 symbol.data = _put(symbol.data, 0x3C, "H", min(uses[symbol.number], raw.MOST_OBJECTS))
-        file = self.source.file if self.source else MacFile.new("Drawing", raw.MAC_DRAWING, raw.MAC_CREATOR, b"")
-        document = Document(file, self.header(symbols), items, symbols, self.slots)
+        room = len(items), len(symbols), sum(len(symbol.records) for symbol in symbols)
+        if not self.library and any(count > most for count, most in zip(room, self.tables.ROOM, strict=True)):
+            self.new.note("file-info: The program has to be set up for more objects or symbols to open it")
+        file = self.source.file if self.source else self.tables.new_file()
+        document = self.form(file, self.header(symbols), items, symbols, self.slots)
         return replace(file, data=document.to_bytes()).to_bytes()
+
+    def record(self, data, note=b""):
+        return Record(data, note, self.tables.CODEC)
 
     def find_pattern(self):
         """How long a whole pattern of dashes is, which is the same for every line in a drawing."""
@@ -158,7 +158,7 @@ class _Writer:
             for shape in item.shapes:
                 dashes = getattr(getattr(shape, "pen", None), "dashes", ())
                 if any(dashes) and item.id not in self.same:
-                    sizes[float(f"{sum(dashes) / sum(tables.STYLES[_style(dashes) - 1]):.6g}")] += 1
+                    sizes[float(f"{sum(dashes) / sum(self.tables.STYLES[self.style(dashes) - 1]):.6g}")] += 1
         kept = [item for item in self.new.everything() if item.id in self.same and item.source]
         old = 0
         if kept and self.source and not self.library:
@@ -176,21 +176,20 @@ class _Writer:
         """How much wider each step of width is, in inches in the drawing."""
         if self.library:
             return 1 / 64
-        old = struct.unpack_from(">d", self.source.head if self.source else _header(), raw.WIDTH_STEP)[0]
+        old = struct.unpack_from(">d", self.source.head if self.source else self.tables.header(), raw.WIDTH_STEP)[0]
         if self.same and old > 0:
             return old
         shapes = [shape for item in self.new.everything() for shape in item.shapes if not isinstance(shape, Text)]
         widths = [shape.pen.width for shape in shapes if getattr(shape, "pen", None) and shape.pen.width > 0]
         if not widths:
             return old if old > 0 else 1 / 64
-        inch = drawing.UNITS["in"] / drawing.UNITS[self.new.unit]
-        return max(min(widths), max(widths) / (MOST_WIDTH - 1)) / inch
+        return max(min(widths), max(widths) / (MOST_WIDTH - 1)) / self.width_unit
 
     def find_groups(self):
         """The name of the group that each object is in."""
         found, used = {}, {*USUAL_GROUPS}
         for group in self.original.groups:
-            plain = group.name.encode("mac_roman", "replace").decode("mac_roman")[:GROUP_NAME] or "group"
+            plain = group.name.encode(self.tables.CODEC, "replace").decode(self.tables.CODEC)[:GROUP_NAME] or "group"
             name = plain
             for number in itertools.count(2):
                 if name not in used:
@@ -251,11 +250,11 @@ class _Writer:
                 records = [record for item in symbol.children for record in self.records(item, symbol.id)]
                 if records:
                     first = records[0]
-                    records[0] = Record(_put(first.data, 0, "H", first.flags | raw.FIRST), first.note)
+                    records[0] = self.record(_put(first.data, 0, "H", first.flags | raw.FIRST), first.note)
             if not old or old.name != symbol.name:
                 data = data[:11] + self.symbol_name(symbol.name, names) + data[20:]
-            names.add(raw.letters(data[11:20]).lower())
-            found.append(Symbol(data, number, records))
+            names.add(raw.letters(data[11:20], self.tables.CODEC).lower())
+            found.append(Symbol(data, number, records, codec=self.tables.CODEC))
         return found
 
     @property
@@ -265,12 +264,15 @@ class _Writer:
         return first.library if first else SHELF
 
     def blank_symbol(self, cell):
-        shelf = self.shelf.encode("mac_roman")[:NAME].ljust(NAME + 1, b"\0")
+        shelf = self.shelf.encode(self.tables.CODEC)[:NAME].ljust(NAME + 1, b"\0")
         data = (bytes((0, raw.SYMBOL)) + shelf).ljust(raw.SIZE, b"\0")
         return _put(_put(data, 0x14, "H", cell), 0x3E, "4Hd", 1, 1, self.unit, 1, 1)
 
     def symbol_name(self, name, names):
-        plain = re.sub(r"[\x00-\x1f]", "", name).encode("mac_roman", "replace").decode("mac_roman")[:NAME] or "symbol"
+        plain = (
+            re.sub(r"[\x00-\x1f]", "", name).encode(self.tables.CODEC, "replace").decode(self.tables.CODEC)[:NAME]
+            or "symbol"
+        )
         found = plain
         for number in itertools.count(2):
             if found.lower() not in names:
@@ -278,7 +280,7 @@ class _Writer:
             found = f"{plain[: NAME - len(str(number))]}{number}"
         if found != name:
             self.new.note(f"symbol-changed: A symbol has another name, as there's only room for {NAME} letters")
-        return found.encode("mac_roman").ljust(NAME + 1, b"\0")
+        return found.encode(self.tables.CODEC).ljust(NAME + 1, b"\0")
 
     def again(self, record):
         """A record from the file that this was read from, with the new number of any symbol."""
@@ -286,7 +288,7 @@ class _Writer:
             number = next(
                 (self.numbers[one.id] for one in self.kept_symbols if one.source.number == record.number(0x7C)), 0
             )
-            return Record(_put(record.data, 0x7C, "H", number))
+            return self.record(_put(record.data, 0x7C, "H", number))
         return record
 
     def box(self, number, deep=0):
@@ -314,7 +316,7 @@ class _Writer:
             corners = [(left, bottom), (right, bottom), (right, top), (left, top)]
             return [shape.place.point(corner)[:2] for corner in corners]
         if isinstance(shape, Text):
-            wide = tables.width(shape.text) * shape.width
+            wide = self.tables.width(shape.text) * shape.width
             place = Place.at(shape.position[:2], angle=shape.angle)
             return [place.point(corner) for corner in ((0, 0), (wide, 0), (wide, shape.height), (0, shape.height))]
         if isinstance(shape, (Dimension, Line, Marker)):
@@ -331,7 +333,7 @@ class _Writer:
         base = bytearray(raw.SIZE)
         inside = raw.IN_SYMBOL if symbol is not None else 0
         struct.pack_into(">H", base, 0, raw.OBJECT | raw.VALID | inside)
-        group = self.groups.get(item.id, USUAL_GROUPS[-1]).encode("mac_roman")
+        group = self.groups.get(item.id, USUAL_GROUPS[-1]).encode(self.tables.CODEC)
         base[0x44 : 0x44 + len(group)] = group
         base[2] = item.layer or 1
         base[3] = 0x10
@@ -355,24 +357,24 @@ class _Writer:
         colour = self.colour(pen.colour if pen else None, base[2])
         width = 1
         if pen and pen.width and not isinstance(shape, Text):
-            step = self.step * drawing.UNITS["in"] / drawing.UNITS[self.new.unit]
+            step = self.step * self.width_unit
             width = 1 + max(1, min(MOST_WIDTH - 1, round(pen.width / step)))
             if abs((width - 1) * step - pen.width) > 0.1 * pen.width:
                 self.new.note("width-changed: The width of a line is the nearest one there is, as they're all in steps")
-        base = base[:4] + bytes((width, 1, 0, _style(pen.dashes) if pen else 1)) + base[8:]
+        base = base[:4] + bytes((width, 1, 0, self.style(pen.dashes or pen.dots) if pen else 1)) + base[8:]
         if isinstance(shape, Reference):
             return [self.copy(shape, base, corner)]
         if isinstance(shape, Text):
             return self.text(shape, make)
         if isinstance(shape, Dimension):
             kind, place, angle, form, values = own.values(shape)
-            return [Record(make(kind, place, form, *values, angle=angle))]
+            return [self.record(make(kind, place, form, *values, angle=angle))]
         if isinstance(shape, Marker):
-            return [Record(make(raw.POINT, point)) for point in shape.points]
+            return [self.record(make(raw.POINT, point)) for point in shape.points]
         if isinstance(shape, Bezier):
             (x, y), *points = (point[:2] for point in shape.points)
             moves = [value for across, up in points for value in (across - x, up - y)]
-            return [Record(make(raw.BEZIER, (x, y), "6d", *moves))]
+            return [self.record(make(raw.BEZIER, (x, y), "6d", *moves))]
         if isinstance(shape, Line):
             return self.line(shape, make)
         extra = []
@@ -382,7 +384,7 @@ class _Writer:
                 self.new.note("line-changed: The arrowhead on an arc became lines")
                 for edge in end.boundaries:
                     if isinstance(edge, list):
-                        extra += self.line(Line(edge, replace(pen, dashes=()), True), make)
+                        extra += self.line(Line(edge, replace(pen, dashes=(), dots=()), True), make)
                     else:
                         extra += self.shape(edge, base, corner)
         else:
@@ -390,7 +392,7 @@ class _Writer:
         turn = shape.end - shape.start
         ends = (0, 0) if abs(turn) >= math.tau - 1e-9 else (shape.start % math.tau, shape.end % math.tau)
         way = raw.CLOCKWISE if turn < 0 or ends == (0, 0) else 0
-        return [Record(make(raw.ROUND, shape.centre, "4d2H", *radii, *ends, 0, way, angle=angle)), *extra]
+        return [self.record(make(raw.ROUND, shape.centre, "4d2H", *radii, *ends, 0, way, angle=angle)), *extra]
 
     def millimetre(self):
         return 1 / drawing.UNITS[self.new.unit]
@@ -399,11 +401,11 @@ class _Writer:
         points = [point[:2] for point in shape.points]
         if shape.closed and len(points) == 4 and (found := _rectangle(points)):
             place, wide, high, angle = found
-            return [Record(make(raw.RECTANGLE, place, "2d", wide, high, angle=angle))]
+            return [self.record(make(raw.RECTANGLE, place, "2d", wide, high, angle=angle))]
         if shape.closed and (found := _polygon(points)):
             place, radius, angle = found
             values = radius, radius, 0, 0, len(points), raw.POLYGON
-            return [Record(make(raw.ROUND, place, "4d2H", *values, angle=angle))]
+            return [self.record(make(raw.ROUND, place, "4d2H", *values, angle=angle))]
         if shape.closed:
             points.append(points[0])
         if len(points) > 2:
@@ -422,22 +424,25 @@ class _Writer:
                 found[place] = found[place][:3] + bytes((found[place][3] | ARROW_END,)) + found[place][4:]
         if "bullet" in shape.ends:
             self.new.note("line-changed: The bullet on the end of a line became an arrowhead")
-        return list(map(Record, found))
+        return list(map(self.record, found))
 
     def text(self, shape, make):
         if not shape.text.strip() or not shape.height or not shape.width:
             return []
         name = shape.font.removeprefix("VersaCAD ")
-        font = tables.FONTS.index(name) + 1 if name in tables.FONTS else 1
-        if name not in tables.FONTS:
+        font = self.tables.FONTS.index(name) + 1 if name in self.tables.FONTS else 1
+        if name not in self.tables.FONTS:
             self.new.note("text-changed: A text has the program's plain font")
         gap = shape.letter_spacing
         wide = shape.width
         if not shape.length:
             # Letters are always as far apart as this.
-            wide *= (1 + gap) / (1 + tables.LETTER_GAP) if gap else 1
+            wide *= (1 + gap) / (1 + self.tables.LETTER_GAP) if gap else 1
         high = -shape.height if shape.mirrored else shape.height
-        letters = shape.text.encode("mac_roman", "replace")
+        form, sizes = "2d", (wide, high)
+        if self.source and self.source.small_sizes:
+            form, sizes = "4f", (wide, wide, high, 0)
+        letters = shape.text.encode(self.tables.CODEC, "replace")
         if len(letters) > LETTERS:
             self.new.note(f"text-changed: A text with more than {LETTERS} letters was cut up")
         place = Place.at(shape.position, angle=shape.angle)
@@ -445,14 +450,14 @@ class _Writer:
         for start in range(0, len(letters), LETTERS):
             part = letters[start : start + LETTERS]
             linked = len(part) > SHORT
-            values = wide, high, font, len(part) << 1 | linked
-            corner = place.point((start * wide * (1 + tables.LETTER_GAP), 0))[:2]
-            data = make(raw.TEXT, corner, "2d2B", *values, angle=shape.angle)
+            values = font, len(part) << 1 | linked
+            corner = place.point((start * wide * (1 + self.tables.LETTER_GAP), 0))[:2]
+            data = make(raw.TEXT, corner, form + "2B", *sizes, *values, angle=shape.angle)
             if linked:
                 note = struct.pack(">H", raw.NOTE | raw.VALID) + part
-                found.append(Record(data, note.ljust(raw.SIZE, b"\0")))
+                found.append(self.record(data, note.ljust(raw.SIZE, b"\0")))
             else:
-                found.append(Record(data[:0x62] + part + data[0x62 + len(part) :]))
+                found.append(self.record(data[:0x62] + part + data[0x62 + len(part) :]))
         return found
 
     def copy(self, shape, base, corner):
@@ -475,8 +480,13 @@ class _Writer:
         data = _put(data, 0x4E, "H", raw.PLACED << 12 | colour)
         olds = {symbol.id: symbol.source for symbol in self.before.symbols} if self.before else {}
         name, cell = olds[target].library if target in olds else self.shelf, self.cells[target]
-        data = data[:0x50] + name.encode("mac_roman").ljust(9, b"\0") + struct.pack(">H", 0x8000 | cell) + data[0x5B:]
-        return Record(_put(data, 0x5C, "4dH", wide, high, across, up, self.numbers[target]))
+        data = (
+            data[:0x50]
+            + name.encode(self.tables.CODEC).ljust(9, b"\0")
+            + struct.pack(">H", 0x8000 | cell)
+            + data[0x5B:]
+        )
+        return self.record(_put(data, 0x5C, "4dH", wide, high, across, up, self.numbers[target]))
 
     def look(self, shape, level):
         """The level, colour, width and style that a copy gives to all of its symbol, or 0 for what's there."""
@@ -495,21 +505,28 @@ class _Writer:
     def has_text(self, number):
         return any(isinstance(shape, Text) for item in self.known[number].children for shape in item.shapes)
 
+    def style(self, dashes):
+        """The number of the style with these dashes, however long they are."""
+        styles = self.tables.STYLES
+        if self.tables.DOTS and any(dashes):
+            return styles.index(tuple(length / self.tables.DOTS for length in dashes)) + 1
+        return styles.index(nearest_style(dashes, styles)) + 1 if any(dashes) else 1
+
     def colour(self, colour, layer):
         if colour is None:
-            return tables.LAST_COLOUR
+            return self.tables.INK
         if colour.by == "layer":
             colour = self.new.layers[layer].colour if layer in self.new.layers else colour
-        if colour.number in range(tables.LAST_COLOUR + 1):
+        if colour.number in range(len(self.tables.COLOURS)):
             return colour.number
-        return tables.LAST_COLOUR
+        return self.tables.INK
 
     def header(self, symbols):
         """The settings, which stay as they were in the file that this was read from."""
         if self.library:
             return self.source.head
         source = self.source and self.before.unit == self.new.unit
-        head = self.source.head if self.source else _header()
+        head = self.source.head if self.source else self.tables.header()
         head = _put(head, raw.UNIT, "H", self.unit)
         head = _put(_put(head, raw.DASHES, "d", self.pattern), raw.WIDTH_STEP, "d", self.step)
         if not source:
@@ -537,7 +554,7 @@ class _Writer:
         """Whether there's something new that the program would turn by half, to keep it upright."""
         items = [item for item in self.new.everything() if item.id not in self.same]
         shapes = [shape for item in items for shape in item.shapes]
-        return any(isinstance(shape, Text) and tables.upside_down(shape.angle) for shape in shapes)
+        return any(isinstance(shape, Text) and self.tables.upside_down(shape.angle) for shape in shapes)
 
     def window(self, head):
         """A new window with room for everything."""
@@ -583,13 +600,6 @@ def _put(data, place, form, *values):
     return data[:place] + packed + data[place + len(packed) :]
 
 
-def _style(dashes):
-    """The number of the style with these dashes, however long they are."""
-    if not any(dashes):
-        return 1
-    return tables.STYLES.index(nearest_style(dashes, tables.STYLES)) + 1
-
-
 def _rectangle(points):
     """Its first corner, width, height and angle, if four corners are one."""
     a, b, c, d = points
@@ -616,8 +626,3 @@ def _polygon(points):
         if all(math.dist(*pair) <= 1e-9 * radius for pair in zip(points, corners, strict=True)):
             return centre, radius, angle
     return None
-
-
-def _header():
-    """The settings of an empty drawing in millimetres, from the program."""
-    return zlib.decompress(base64.b85decode("".join(_HEADER.split())))

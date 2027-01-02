@@ -33,11 +33,11 @@ USUAL = {
 # for the font that a program without the right one is likely to use.
 NARROW, WIDE = "il!|.:;,'`ijI", "mwMW@%"
 LETTER = 0.8  # how wide a letter is, in heights
-# A length in feet, or feet and inches.
-FEET = re.compile(r"(\d+)\s*'[\s-]*(\d+(?:\.\d+)?)?(?:[\s-]*(\d+)/(\d+))?\s*\"?")
+# A length in feet, or feet and inches. VersaCAD has a dot before a fraction, as in 1'-6.5/16".
+FEET = re.compile(r"(\d+)\s*'[\s-]*(\d+(?:\.\d+)?)?(?:[\s.-]*(\d+)/(\d+))?\s*\"?")
 FINEST = 64  # parts of an inch that anybody writes
 ENDINGS = {"mm": ("mm",), "cm": ("cm",), "m": ("m",), "in": ('"', "in"), "ft": ("'", "ft")}  # of a length
-NUMBER = re.compile(r"\d+ \d+/\d+|\d+/\d+|\d*[.,]\d+|\d+")
+NUMBER = re.compile(r"\d+[ .]\d+/\d+|\d+/\d+|\d*[.,]\d+|\d+")
 
 
 def length_of(text):
@@ -695,7 +695,7 @@ def reading(text, measure):
     for found in NUMBER.finditer(text):
         number, whole = found[0], 0
         if "/" in number:
-            *wholes, part = number.split()
+            *wholes, part = number.replace(".", " ").split()
             above, below = map(int, part.split("/"))
             whole, step = sum(map(int, wholes)) + above / (below or 1), 1 / (below or 1)
         else:
@@ -721,7 +721,7 @@ def only_value(look, unit):
     if not found or found.before.strip() or found.after.strip().lower() not in ("", *ENDINGS.get(unit, ("mm",))):
         return None
     if "/" in found.number:
-        *wholes, part = found.number.split()
+        *wholes, part = found.number.replace(".", " ").split()
         above, below = map(int, part.split("/"))
         return sum(map(int, wholes)) + above / (below or 1)
     return float(found.number.replace(",", "."))
