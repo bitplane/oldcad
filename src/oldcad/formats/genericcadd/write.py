@@ -10,6 +10,7 @@ from oldcad.formats.genericcadd import document as raw
 from oldcad.formats.genericcadd import letters, own, tables
 from oldcad.formats.genericcadd.convert import FINE, PROGRAM, SHOWN, convert, unit_of
 from oldcad.formats.genericcadd.document import Document, Record, record, row
+from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
     Arc,
     Area,
@@ -29,7 +30,7 @@ from oldcad.model.shapes import (
     Spline,
     Text,
 )
-from oldcad.shared import curves, extent, geometry, lettering, raster
+from oldcad.shared import curves, extent, geometry, lettering
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 CURVES = Spline, BSpline, Conic
@@ -155,9 +156,35 @@ def _has_copy(item):
 
 def _extents(new):
     """How far everything goes, in millimetres, as the program doesn't look for itself before it shows it all."""
-    left, bottom, right, top = raster.frame(new).box
-    edge = max(right - left, top - bottom) * raster.BORDER / (1 + 2 * raster.BORDER)
-    return left + edge, bottom + edge, right - edge, top - edge
+    symbols, known = {symbol.id: symbol for symbol in new.symbols}, {}
+
+    def around(items):
+        points = [point[:2] for item in items for shape in item.picture for point in reach(shape)]
+        if not points:
+            return []
+        xs, ys = zip(*points, strict=True)
+        return [(x, y) for x in (min(xs), max(xs)) for y in (min(ys), max(ys))]
+
+    def reach(shape):
+        if isinstance(shape, Reference):
+            if shape.target not in known:
+                known[shape.target] = ()  # if it's in itself
+                known[shape.target] = around(symbols[shape.target].children) if shape.target in symbols else ()
+            return [shape.place.point(corner) for corner in known[shape.target]]
+        if isinstance(shape, (Arc, Ellipse)):
+            return curves.flatten(shape, math.inf)
+        if isinstance(shape, Dimension) and isinstance(shape.style, own.Ours):
+            _, rows = own.packed(shape, 1)
+            return [struct.unpack_from("<2f", row, 2) for row in rows[4:6]]  # the corners of all of it
+        points = extent.points_of(shape)
+        if isinstance(shape, Text):
+            up = -math.sin(shape.angle) * shape.height, math.cos(shape.angle) * shape.height
+            points = [*points, *((x + up[0], y + up[1]) for x, y in points)]
+        return points
+
+    corners = around(new.objects)
+    unit = UNITS.get(new.unit, 1)
+    return tuple(value * unit for value in (*corners[0], *corners[-1])) if corners else None
 
 
 class _Writer:
@@ -274,7 +301,7 @@ class _Writer:
             head[raw.SIGN : raw.SIGN + 1 + len(sign)] = bytes([len(sign)]) + sign
             struct.pack_into("<f", head, raw.LINE_SCALE, self.line_scale / self.size)
         struct.pack_into("<I", head, raw.COUNT, sum(len(one.rows) + 1 for one in records) + 1)
-        box = _extents(self.new) if self.new.objects else (0, 0, 1, 1)
+        box = _extents(self.new) or (0, 0, 1, 1)
         inches = 1 / 25.4
         left, bottom, right, top = (value * inches for value in box)
         struct.pack_into("<4f", head, raw.BOX, left, right, bottom, top)
