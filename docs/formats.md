@@ -151,6 +151,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [MiniDraft 1.10](minidraft-atari.md) | `minidraft` | `.dbd`, `.blk` | yes | `.dbd` |
 | [MultiCAD 1.30](multicad-atari.md) | `multicad` | `.mdf`, `.blk` | yes | `.mdf` |
 | [ST CAD 1.2 by Yaron Kidron](st-cad-kidron.md) | `stcad` | `.cad` | yes | yes |
+| [ST-CAD 1.63 by Matthias Krutz](st-cad.md) | `stcadkrutz` | `.dvg`, `.ptp`, `.sym` | yes | `.dvg` |
 | [STudent-CAD2 3.5](student-cad2.md) | `studentcad` | `.zei` | yes | yes |
 | [SuperCAD](supercad.md) | `supercad` | `.zng`, `.bid`, `.smd` | yes | `.zng` |
 | [T-CAD-Y](t-cad-y-atari.md) | `tcady` | `.tex`, `.pex`, `.pol`, `.mat` | yes | `.tex` |
@@ -165,6 +166,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **MiniDraft 1.10.** Reads it, but shapes that are mixed with what is behind them are drawn plain. Writes `.dbd`, and changes to a `.blk`.
 - **MultiCAD 1.30.** Reads it with the names of the layers if the `.INF` is beside it or in `INFFILES`. Writes `.mdf`, and changes to a `.blk`.
 - **ST CAD 1.2 by Yaron Kidron.** Reads it, but every arc is an upper half, as the angles aren't in the file. Writes it with short lines in place of round shapes, which the program opens with the wrong size.
+- **ST-CAD 1.63 by Matthias Krutz.** Reads files from version 0095 of the format on. A line with corners and an area with more than four become groups, and dashes have the program's own lengths. Without a registration the program only opens drawings with up to 200 objects. Changes to a symbol library become a `.dvg`.
 - **STudent-CAD2 3.5.** Reads it, but not its own fill picture, which isn't in the file. Writes it with areas that aren't boxes or round as many thin boxes.
 - **SuperCAD.** Reads it with flood fills as they are in its normal view. Writes `.zng`, and changes to the others.
 - **T-CAD-Y.** Reads it as the shapes of what's black, since its drawings are pictures without lines, texts or a scale. TeX's `.tex` is something else. Writes `.tex`, in black and white, `.pex` as its version "part", and changes to a `.pol`.
