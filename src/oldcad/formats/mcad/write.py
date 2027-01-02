@@ -14,7 +14,8 @@ from oldcad.model.shapes import Line, Marker, Text
 from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.fonts import mcad
 from oldcad.shared.lettering import nearest
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits
+from oldcad.shared.writer import Writer
 
 MOST_POINTS = 255  # in one object. The program cuts up a longer one, with a gap, and the first part loses its colour
 MOST_RECORDS = 10000  # which is what the program was tried with
@@ -55,41 +56,51 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
-    same = _unchanged(before.objects, original.objects) if before else set()
-    limits = replace(LIMITS, palette=tables.PENS) if original.program == PROGRAM else LIMITS
-    new = simplify(at_real_size(original), limits, same=same)
-    return _Writer(original, new, same).run()
+    return _Writer(original).run()
 
 
 def _unchanged(before, objects):
-    """The numbers of the objects that are as they were in the file, and of any in a group that's only lost some."""
+    """What's in the file for the objects that are as they were, and for any in a group that's only lost some."""
     were = {item.id: item for item in before}
-    same = set()
+    same = {}
     for item in objects:
         old = were.get(item.id)
         if old == item:
-            same.add(item.id)
+            same |= {part.id: part.source for part in _all_of(item)}
         elif old and replace(old, children=[]) == replace(item, children=[]):
             same |= _unchanged(old.children, item.children)
     return same
 
 
-class _Writer:
-    def __init__(self, original, new, same):
-        self.original, self.new, self.same = original, new, same
-        self.across = 0
+def _all_of(item):
+    yield item
+    for child in item.children:
+        yield from _all_of(child)
 
-    def run(self):
+
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def convert(self, source):
+        return convert(source)
+
+    def begin(self):
+        if self.original.program == PROGRAM:
+            self.limits = replace(LIMITS, palette=tables.PENS)
+
+    def unchanged(self):
+        return _unchanged(self.before.objects, self.original.objects)
+
+    def can_keep(self, item):
+        return not item.children
+
+    def file(self):
         self.across = self.size()
         records = []
         for item in self.new.objects:
             if any(child.children for child in item.children):
                 self.new.note("group-changed: A group inside another one is part of that now")
-            found = self.records(item, item.layer)
+            found = self.made([item])
             for place, record in enumerate(found):
                 joined = place < len(found) - 1
                 # What's the same keeps its rows, unless it's joined to something else or nothing ends it.
@@ -99,7 +110,7 @@ class _Writer:
         if len(records) > MOST_RECORDS:
             raise FormatError(f"mCAD can only have {MOST_RECORDS} objects, and this needs {len(records)}")
         self.check(records)
-        return Document(records).to_bytes(), self.new.notes
+        return Document(records).to_bytes()
 
     def size(self):
         points = [point for item in self.new.everything() for shape in item.shapes for point in _places(shape)]
@@ -107,26 +118,16 @@ class _Writer:
             return 0
         return max(max(values) - min(values) for values in zip(*(point[:2] for point in points), strict=True))
 
-    def records(self, item, layer, same=False):
-        """The records for an object and everything in it."""
-        layer = layer if item.layer is None else item.layer
-        same = same or item.id in self.same
-        if same and not item.children:
-            return [item.source]
-        found = [record for shape in item.shapes for record in self.shape(shape, layer)]
-        return found + [record for child in item.children for record in self.records(child, layer, same)]
-
-    def shape(self, shape, layer):
-        layer = layer if shape.layer is None else shape.layer
-        if isinstance(shape, Marker):
-            # They can't be seen, so only the program's own are any use.
-            if self.original.program == PROGRAM and shape.kind == "point":
-                return [Record([point[:2]]) for point in shape.places]
+    def marker(self, shape, layer):
+        # They can't be seen, so only the program's own are any use.
+        if self.original.program == PROGRAM and shape.kind == "point":
+            self.found += [Record([point[:2]]) for point in shape.places]
+        else:
             self.new.note("marker-lost: A mark for the screen was left out")
-            return []
-        if isinstance(shape, Text):
-            return self.text(shape, layer)
-        return [self.line(part, layer) for part in self.thin(shape)]
+
+    def path(self, shape, layer):
+        for part in self.thin(shape):
+            super().path(part, layer)
 
     def thin(self, shape):
         """A line without a width, or both edges of one that's so wide that they'd show."""
@@ -146,28 +147,24 @@ class _Writer:
             for start in range(0, len(points) - 1, MOST_POINTS - 1)
         ]
 
-    def line(self, shape, layer):
-        points = [point[:2] for point in shape.places]
-        if shape.closed and points[0] != points[-1]:
-            points.append(points[0])
-        colour = shape.pen.colour
+    def line(self, points, pen, layer):
+        points, colour = [point[:2] for point in points], pen.colour
         if colour.by:
             colour = self.new.layers[layer if layer in self.new.layers else min(self.new.layers)].colour
-        style = tables.STYLES.index(shape.pen.dots) if shape.pen.dots in tables.STYLES else raw.SOLID
-        pen = raw.USUAL_PEN if colour.number is None else colour.number
-        return Record(points, style, pen)
+        style = tables.STYLES.index(pen.dots) if pen.dots in tables.STYLES else raw.SOLID
+        self.found.append(Record(points, style, raw.USUAL_PEN if colour.number is None else colour.number))
 
     def text(self, shape, layer):
         """A text as the lines of its letters, which is all that the program makes of one too."""
         letters = lettering.KNOWN[mcad.FONT].letters
         plain = "".join(nearest(letter, letters) for letter in shape.text)
-        if not plain.strip() or not shape.height:
-            return []
+        if not plain.strip():
+            return
         if plain != shape.text:
             self.new.note("text-changed: Some of the letters became the nearest ones that there are")
         self.new.note("text-changed: A text became lines, as mCAD has no others")
-        lines = lettering.lines(replace(shape, text=plain, font=mcad.FONT)).lines
-        return [self.line(Line(points, replace(shape.pen, dots=())), layer) for points in lines]
+        for points in lettering.lines(replace(shape, text=plain, font=mcad.FONT)).lines:
+            self.line(points, replace(shape.pen, dots=()), layer)
 
     def check(self, records):
         """What the program can't take, or not as exactly as it is."""

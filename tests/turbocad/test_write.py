@@ -76,7 +76,7 @@ def test_an_unchanged_file_is_the_same(path):
 # These have something that the model can't hold: where a pattern starts, what its dashes are, or letters as outlines.
 # The views on a sheet are left out as well, as what's in them gets the size that it has on paper.
 OTHER = {"brushes", "fills", "brushset", "staralternate", "starwinding", "points", "tree-bench", "workshop"}
-OTHER |= {"textmodes", "textmodes2", "textmodes3", "viewport1", "viewport2"}
+OTHER |= {"textmodes", "textmodes2", "textmodes3", "viewport1", "viewport2", "paper-viewport", "model-only-viewport"}
 # The numbers of these dimensions were made wider than the program makes them when it opens the file again.
 OTHER |= {"dimh", "dimhe", "dimp", "dimv", "dim-more"}
 PLAIN = [path for path in FILES if path.stem not in OTHER and "hatch-" not in path.stem and "boxh" not in path.stem]

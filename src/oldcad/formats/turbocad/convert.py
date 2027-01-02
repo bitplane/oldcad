@@ -40,7 +40,8 @@ SMALL = 1e-9
 FINENESS = 2000  # how many times smaller than a curve the errors of its lines are, for a pattern in it
 BLACK = Colour(0, (0, 0, 0))
 MAIN = 1  # the view that everything is in, if there are any
-FRAMES = 2  # the one for the edges of windows
+FRAMES = 2  # the one for the edges of windows, and for what's only on the paper
+IN_MODEL = 0x40000000  # in the flags of something that windows can show
 
 USUAL_VIEW = "View_0"
 
@@ -229,7 +230,8 @@ class _Converter:
         new.views[FRAMES] = drawing.View("", unit=self.unit, scale=scale, ratio=scale, turn=turn)
         frames = {id(item) for item, _ in self.windows}
         for item in new.objects:
-            item.view = FRAMES if id(item) in frames else MAIN  # as a window doesn't show the others
+            on_paper = not item.source.get(raw.FLAGS, IN_MODEL) & IN_MODEL
+            item.view = FRAMES if on_paper or id(item) in frames else MAIN  # as a window doesn't show the others
         shown = {}
         for entry in self.document.entries(raw.VIEWS):
             shown[self.plain(raw.VIEWS, entry[0])] = entry[1][2]

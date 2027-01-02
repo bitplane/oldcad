@@ -23,7 +23,8 @@ from oldcad.formats.bcad.document import ARC, CIRCLE, FILLED, GROUP, NAME, POLYL
 from oldcad.model.shapes import Arc, Area, Fill, Line, Lines, Text
 from oldcad.shared import curves, geometry, triangles
 from oldcad.shared.lettering import KNOWN, nearest
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits
+from oldcad.shared.writer import Writer
 
 STEPS = 36  # in a circle
 ROUND = 0.0005  # how far off the edge of a round area can be, in its size
@@ -61,107 +62,89 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what was lost."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before == original:
-        return source.data, []
-    kept, rest = [], original.objects
-    if before and before.unit == original.unit:
-        were = {item.id: item for item in before.objects}
-        rest = [item for item in original.objects if item.source is None or were.get(item.id) != item]
-        changed = set(map(id, rest))
-        kept = [item for item in original.objects if id(item) not in changed]
-    new = simplify(at_real_size(replace(original, objects=rest)), LIMITS)
-    if not rest:
-        new.layers = {}
-    return _Writer(new, original, source).run(kept).to_bytes(), new.notes
+    return _Writer(original).run()
 
 
-class _Writer:
-    def __init__(self, new, original, source):
-        self.new, self.original, self.source = new, original, source
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def convert(self, source):
+        return convert(source)
+
+    def as_it_was(self):
+        return self.source.data
+
+    def unchanged(self):
+        return super().unchanged() if self.before.unit == self.original.unit else {}
+
+    def file(self):
         self.layers = {}
-
-    def run(self, kept):
-        if self.source:
-            for number, layer in enumerate(self.source.layers, 1):
-                if number in self.original.layers:
-                    name = self.original.layers[number].name
-                    same = name.encode("cp866", "replace") == layer.name
-                    self.layers[number] = replace(layer, records=[]) if same else Layer(_name(name))
-        for item in kept:
-            self.layer(item.layer, self.original).records.append(item.source)
+        for number, layer in enumerate(self.source.layers if self.source else [], 1):
+            if number in self.original.layers:
+                name = _name(self.original.layers[number].name)
+                self.layers[number] = replace(layer, records=[]) if name == layer.name else Layer(name)
         for item in self.new.objects:
-            records = list(self.records(item, item.layer))
-            if len(records) > 1:
-                records = [Record(GROUP, parts=records)]
-            self.layer(item.layer, self.new).records.extend(records)
+            self.layer(item.layer).records.extend(self.made([item]))
         layers = list(self.layers.values())
         if self.source and self.source.base:
-            return Document([Layer(records=[record for layer in layers for record in layer.records])], self.source.base)
-        return Document(layers or [Layer(b"default")])
+            together = Layer(records=[record for layer in layers for record in layer.records])
+            return Document([together], self.source.base).to_bytes()
+        return Document(layers or [Layer(b"default")]).to_bytes()
 
-    def layer(self, number, drawing):
+    def layer(self, number):
         if number not in self.layers:
-            layer = drawing.layers.get(number)
+            layer = self.new.layers.get(number)
             self.layers[number] = Layer(_name((layer.name if layer else "") or f"layer {number}"))
         return self.layers[number]
 
-    def records(self, item, layer):
-        """The records for an object and all that's in it, as groups can't be in others."""
-        for shape in item.shapes:
-            yield from self.shape(shape, layer if shape.layer is None else shape.layer)
-        for child in item.children:
-            yield from self.records(child, layer if child.layer is None else child.layer)
+    def whole(self, item, made):
+        """Groups can't be in others, so there's one for an object and all that's in it."""
+        return [Record(GROUP, parts=made)] if self.deep == 0 and len(made) > 1 else made
 
     def colour(self, colour, layer):
         return NUMBERS.get(tuple(self.new.rgb(colour, layer) or ()), LIGHT)
 
-    def shape(self, shape, layer):
-        if isinstance(shape, Area):
-            colour = tuple(self.new.rgb(shape.fill.colour, layer) or ())
-            if colour == PAPER:
-                self.new.note("fill-lost: Areas as dark as the paper were left out, as bCAD has no black")
-                if shape.pen:
-                    for edge in self.edges(shape):
-                        yield from self.shape(Line(edge, shape.pen, True), layer)
-                return
+    def area(self, shape, layer):
+        colour = tuple(self.new.rgb(shape.fill.colour, layer) or ())
+        edges = [[point[:2] for point in points] for points in self.edges(shape)]
+        outline = shape.pen
+        if colour == PAPER:
+            self.new.note("fill-lost: Areas as dark as the paper were left out, as bCAD has no black")
+        else:
             # It goes wrong with anything that bends both ways, so that's in parts.
-            edges = [[point[:2] for point in points] for points in self.edges(shape)]
             whole = len(edges) == 1 and triangles.is_convex(edges[0])
             for edge in edges if whole else triangles.pieces(edges) or edges:
                 points = [_deep(point) for point in edge]
-                yield Record(POLYLINE, points, shape=FILLED, colour=self.colour(shape.fill.colour, layer))
-            if shape.pen and self.new.rgb(shape.pen.colour, layer) != self.new.rgb(shape.fill.colour, layer):
-                for edge in edges:
-                    yield from self.shape(Line(edge, shape.pen, True), layer)
-            return
-        pen = shape.pen
-        look = {"colour": self.colour(pen.colour, layer)}
-        if isinstance(shape, Text):
-            yield from self.text(shape, look)
-            return
-        look["line"] = TYPES.get(len(pen.dashes), DASHED) if any(pen.dashes) else THICK if pen.weight >= HEAVY else 0
-        if isinstance(shape, Arc):
-            if shape.radius and shape.start != shape.end:
-                yield _arc(shape, pen.dashes, look)
-            return
-        for line in shape.lines if isinstance(shape, Lines) else [shape.places]:
-            points = [*line, line[0]] if isinstance(shape, Line) and shape.closed else line
-            if len(points) > 1:
-                pieces = _pieces(points, pen.dashes) if pen.dashes else []
-                yield Record(POLYLINE, [_deep(point) for point in points[::-1]], pieces, **look)
+                record = Record(POLYLINE, points, shape=FILLED, colour=self.colour(shape.fill.colour, layer))
+                self.found.append(record)
+            if outline and tuple(self.new.rgb(outline.colour, layer) or ()) == colour:
+                outline = None
+        for edge in edges if outline else ():
+            self.path(Line(edge, outline, True), layer)
+
+    def look(self, pen, layer):
+        line = TYPES.get(len(pen.dashes), DASHED) if any(pen.dashes) else THICK if pen.weight >= HEAVY else 0
+        return {"colour": self.colour(pen.colour, layer), "line": line}
+
+    def line(self, points, pen, layer):
+        if len(points) > 1:
+            pieces = _pieces(points, pen.dashes) if pen.dashes else []
+            points = [_deep(point) for point in points[::-1]]
+            self.found.append(Record(POLYLINE, points, pieces, **self.look(pen, layer)))
+
+    def arc(self, shape, layer):
+        self.found.append(_arc(shape, shape.pen.dashes, self.look(shape.pen, layer)))
 
     def edges(self, area):
         """The corners of an area, where a curve has many."""
         sizes = [edge.radius for edge in area.boundaries if isinstance(edge, Arc)]
         return curves.boundaries(area, max(sizes, default=1) * ROUND)
 
-    def text(self, shape, look):
+    def text(self, shape, layer):
         text = "".join(nearest(letter, letters.LETTERS) for letter in shape.text)
         if text != shape.text:
             self.new.note("text-changed: Some of the letters became the nearest ones that bCAD has")
-        if not text.strip() or not shape.height:
+        if not text.strip():
             return
         longest = KNOWN[letters.FONT].starts(text)[1]
         step = shape.length / longest if shape.length else shape.width / letters.WIDTH
@@ -177,7 +160,7 @@ class _Writer:
         for sign, code in letters.SIGNS.items():
             text = text.replace(sign, code)
         angle, slant = shape.angle % math.tau, shape.slant % math.tau
-        yield Record(
+        record = Record(
             TEXT,
             [put(0, 0)],
             pieces[::-1],
@@ -185,8 +168,9 @@ class _Writer:
             size=(width, height),
             angle=angle,
             slant=slant,
-            **look,
+            colour=self.colour(shape.pen.colour, layer),
         )
+        self.found.append(record)
 
 
 def _arc(shape, dashes, look):

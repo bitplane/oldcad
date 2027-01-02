@@ -265,3 +265,12 @@ def test_a_fine_pattern_is_not_drawn_line_by_line():
     _, most = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     assert most < 1e8 and [note.text for note in drawing.notes] == ["A pattern is too fine to draw"]
+
+
+def test_a_window_only_shows_what_is_in_the_model():
+    drawing = oldcad.read(found("paper-viewport"))
+    line, text, *model, frame = drawing.objects
+    assert isinstance(text.shapes[0], Text) and {line.view, text.view} == {frame.view}
+    assert {item.view for item in model} == {1}
+    everything = oldcad.read(found("model-only-viewport")).objects
+    assert [item.view for item in everything] == [1, 1, 1, 1, frame.view]

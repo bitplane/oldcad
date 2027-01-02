@@ -13,11 +13,11 @@ from oldcad.formats.risccad import document as raw
 from oldcad.formats.risccad.convert import convert, dimension_of, pointer_of, symbol_shapes
 from oldcad.formats.risccad.document import Document, Record
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
-from oldcad.shared import native
+from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Pen, Reference, Text
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.fonts import risccad
-from oldcad.shared.simplify import Limits, nearest_style, simplify, with_a_view
+from oldcad.shared.simplify import Limits, nearest_style, with_a_view
+from oldcad.shared.writer import Writer
 
 FURTHEST = 2.1e6  # millimetres, where the numbers in the file end
 THICKEST = 255  # tenths of a millimetre
@@ -73,27 +73,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
-    original = native.given_back(original, Document)
-    source, same, before = original.source, [], None
-    if isinstance(source, Document):
-        before = convert(source, tolerant=True)
-        if before == original:
-            return source.to_bytes(), []
-        settings = ("unit", "sheets", "views")
-        as_it_was = source.is_whole and all(getattr(before, name) == getattr(original, name) for name in settings)
-        if as_it_was and set(original.layers) <= set(range(tables.LAYERS)):
-            were = {item.id: item for item in before.everything()}
-            same = [item.id for item in original.everything() if were.get(item.id) == item]
-    original = original if before else with_a_view(original)
-    placed = original if original.front else _on_a_sheet(original)
-    view = _only_view(placed)
-    unit = source.unit if before and before.unit == original.unit else tables.MICROMETRES[_unit_of(original, view)]
-    placed = dimensions.remade(placed, same, millimetre(placed), unit)
-    new = simplify(placed, LIMITS, TOLERANCE, same=same)
-    if view:
-        new.notes = [note for note in new.notes if not note.text.endswith(SCALES)]
-    writer = _Writer(placed, new, view, before if before and source.is_whole else None, same)
-    return writer.run().to_bytes(), new.notes
+    return _Writer(original).run()
 
 
 def _on_a_sheet(original):
@@ -148,27 +128,49 @@ def _only_view(placed):
     return found[0]
 
 
-class _Writer:
-    def __init__(self, original, new, view, before, same):
-        self.original, self.new, self.view, self.same = original, new, view, set(same)
-        self.source = before.source if before else None
-        self.old_layers = self.source.layers if before else {}
+class _Writer(Writer):
+    limits, document, everywhere, tolerance = LIMITS, Document, True, TOLERANCE
+
+    def convert(self, source):
+        return convert(source, tolerant=True)
+
+    def begin(self):
+        original = self.original if self.before else with_a_view(self.original)
+        self.original = original if original.front else _on_a_sheet(original)
+        self.view = _only_view(self.original)
+        if self.before and self.before.unit == self.original.unit:
+            self.micrometres = self.source.unit
+        else:
+            self.micrometres = tables.MICROMETRES[_unit_of(self.original, self.view)]
+        if self.source and not self.source.is_whole:
+            self.source = self.before = None
+
+    def unchanged(self):
+        settings = ("unit", "sheets", "views")
+        as_it_was = all(getattr(self.before, name) == getattr(self.original, name) for name in settings)
+        return super().unchanged() if as_it_was and set(self.original.layers) <= set(range(tables.LAYERS)) else {}
+
+    def prepared(self):
+        return dimensions.remade(self.original, self.same, millimetre(self.original), self.micrometres)
+
+    def file(self):
+        if self.view:
+            self.new.notes = [note for note in self.new.notes if not note.text.endswith(SCALES)]
+        self.old_layers = self.source.layers if self.source else {}
         self.scale, self.unit = 1, "mm"
         # A reference has no pen, but what's drawn for it does.
         self.symbol_pens = {
             item.id: next((part.pen for part in item.picture if getattr(part, "pen", None)), None)
-            for item in original.everything()
+            for item in self.original.everything()
             if any(isinstance(shape, Reference) for shape in item.shapes)
         }
         self.head = self.header()
-
-    def run(self):
         self.share_layers()
-        records = [record for item in self.new.objects for record in self.records(item)]
+        records = self.made(self.new.objects)
         self.write_layers()
         tail = self.source.tail if self.source and self.source.tail else None
         current = self.head[raw.CURRENT_LAYER]
-        return Document(raw.DRAWING, bytes(self.head), records, tail or bytes((raw.END, current, 0, 0)))
+        return Document(raw.DRAWING, bytes(self.head), records, tail or bytes((raw.END, current, 0, 0))).to_bytes()
 
     # The header
 
@@ -343,35 +345,26 @@ class _Writer:
 
     # The objects
 
-    def records(self, item, deep=0):
-        """What to store for an object, which is a group if that's more than one thing."""
-        if item.id in self.same:
-            return [item.source]
-        shapes = _without_boxes(item.shapes)
-        found = [record for shape, boxed in shapes for record in self.shape(shape, self.layer_for(shape, item), boxed)]
-        found += [record for child in item.children for record in self.records(child, deep + 1)]
-        if len(found) < 2 and item.word != "group" or not found or deep > DEEPEST:
-            return found
-        return [Record(raw.GROUP, found[0].layer, 0, _around(record.box for record in found), members=found)]
+    def parts(self, item, layer):
+        for shape, self.boxed in _without_boxes(item.shapes):
+            self.shape(shape, self.layer_for(shape, item))
 
-    def shape(self, shape, layer, boxed=False):
-        if isinstance(shape, Marker):
-            return [self.point(point, layer) for point in shape.places]
-        if isinstance(shape, Text):
-            return self.text(shape, layer, boxed)
-        if isinstance(shape, Dimension):
-            return [self.dimension(shape, layer)]
-        if isinstance(shape, Reference):
-            return self.symbol(shape, layer)
-        if isinstance(shape, Arc):
-            return self.arc(shape, layer)
-        points = [_micrometres(point) for point in shape.places]
-        points += points[:1] if shape.closed else []
-        return [_record(raw.LINE, layer, _around([(*a, *a), (*b, *b)]), *a, *b) for a, b in itertools.pairwise(points)]
+    def whole(self, item, made):
+        """A group, if it's more than one thing."""
+        if len(made) < 2 and item.word != "group" or not made or self.deep > DEEPEST:
+            return made
+        return [Record(raw.GROUP, made[0].layer, 0, _around(record.box for record in made), members=made)]
 
-    def point(self, point, layer):
-        x, y = _micrometres(point)
-        return _record(raw.POINT, layer, (x - 1000, y - 1000, x + 1000, y + 1000), x, y, 0, 0)
+    def add(self, kind, layer, box, *values):
+        self.found.append(Record(kind, layer, 0, tuple(box), struct.pack(f"<{len(values)}i", *values)))
+
+    def marker(self, shape, layer):
+        for x, y in map(_micrometres, shape.places):
+            self.add(raw.POINT, layer, (x - 1000, y - 1000, x + 1000, y + 1000), x, y, 0, 0)
+
+    def line(self, points, pen, layer):
+        for a, b in itertools.pairwise(map(_micrometres, points)):
+            self.add(raw.LINE, layer, _around([(*a, *a), (*b, *b)]), *a, *b)
 
     def arc(self, shape, layer):
         start, end = min(shape.start, shape.end), max(shape.start, shape.end)
@@ -384,11 +377,15 @@ class _Writer:
                 for angle in (start, end)
             ]
             if ends[0] != ends[1]:
-                return [_record(raw.ARC, layer, box, *ends[1], *centre, *ends[0])]
+                self.add(raw.ARC, layer, box, *ends[1], *centre, *ends[0])
+                return
             if end - start < math.pi:
                 # It would come back as a whole circle.
-                return [_record(raw.LINE, layer, box, *ends[0], *ends[1])]
-        return [_record(raw.CIRCLE, layer, box, x + _whole(radius), y, x, y)]
+                self.add(raw.LINE, layer, box, *ends[0], *ends[1])
+                return
+        self.add(raw.CIRCLE, layer, box, x + _whole(radius), y, x, y)
+
+    round = arc  # which can have no size at all
 
     def degrees(self, angle):
         """An angle in whole degrees, as there's nothing between them."""
@@ -397,12 +394,12 @@ class _Writer:
             self.new.note("curve-changed: An angle became a whole number of degrees")
         return round(exact) % 360
 
-    def text(self, shape, layer, boxed):
+    def text(self, shape, layer):
         letters = shape.text
         if shape.font not in (risccad.FONT, risccad.PLAIN_ZERO):
             letters = "".join(max(letter, " ") for letter in letters).replace("`", "'")
         if not letters.strip():
-            return []
+            return
         if any(letter not in risccad.LETTERS for letter in letters if letter != " "):
             self.new.note("text-changed: RiscCAD leaves a gap for some of the letters")
         size = shape.height
@@ -417,15 +414,15 @@ class _Writer:
         size = tenths / 10
         along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * labels.length_of(letters, size)
         x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
-        flags = raw.ITALIC * bool(shape.slant) | raw.UNDERLINED * shape.underlined | raw.BOXED * boxed
+        flags = raw.ITALIC * bool(shape.slant) | raw.UNDERLINED * shape.underlined | raw.BOXED * self.boxed
         angle = self.degrees(shape.angle)
         data = letters.encode("latin-1", "replace") + b"\r"
         data += bytes(-len(data) % 4)
         x, y = _micrometres((x, y))
         box = _text_box(x / 1000, y / 1000, letters, size, angle, flags)
-        return [Record(raw.TEXT, layer, flags, box, struct.pack("<4i", x, y, angle, tenths) + data)]
+        self.found.append(Record(raw.TEXT, layer, flags, box, struct.pack("<4i", x, y, angle, tenths) + data))
 
-    def symbol(self, shape, layer):
+    def reference(self, shape, layer):
         place, number = shape.place, NUMBERS[shape.name]
         tenths = place.scale[0] * risccad.GRID * 10
         exact = abs(tenths - round(tenths)) < 1e-6 and round(tenths) > 0
@@ -435,17 +432,15 @@ class _Writer:
             self.new.note(
                 "symbol-changed: A built-in symbol became lines, as it can't be turned or stretched like that"
             )
-            found = []
-            for part in symbol_shapes(number, place, None):
+            for part in symbol_shapes(number, place, Pen()):
                 if isinstance(part, Area):
                     [part] = part.boundaries
-                part = Line(part, None, True) if isinstance(part, list) else part
-                found += self.shape(part, layer)
-            return found
+                self.shape(Line(part, Pen(), True) if isinstance(part, list) else part, layer)
+            return
         x, y = _micrometres(place.origin)
         shapes = symbol_shapes(number, place, None)
         box = _around(_shape_box(shape) for shape in shapes)
-        return [_record(raw.SYMBOL, layer, box, x, y, round(degrees) % 360, round(tenths), number)]
+        self.add(raw.SYMBOL, layer, box, x, y, round(degrees) % 360, round(tenths), number)
 
     def dimension(self, shape, layer):
         style = shape.style.on_paper(shape.places) if isinstance(shape.style, dimensions.Ours) else shape.style
@@ -474,7 +469,7 @@ class _Writer:
             style = dimension_of(record)[1]
             shapes = labels.dimension(points, style, letters, None, risccad.FONT)
         record.box = _around([*map(_shape_box, shapes), *((*point, *point) for point in ends)])
-        return record
+        self.found.append(record)
 
     def measured(self, style, values, layer):
         """A dimension that isn't a pointer, its points, and what it says."""
@@ -547,10 +542,6 @@ def _whole(length):
 
 def _micrometres(point):
     return _whole(point[0]), _whole(point[1])
-
-
-def _record(kind, layer, box, *values):
-    return Record(kind, layer, 0, tuple(box), struct.pack(f"<{len(values)}i", *values))
 
 
 def _around(boxes):

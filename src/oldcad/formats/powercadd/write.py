@@ -12,7 +12,8 @@ from oldcad.formats.powercadd.convert import convert, length_of, shape_of
 from oldcad.formats.powercadd.document import Document, Element, Entity
 from oldcad.model.shapes import Arc, Bezier, Ellipse, Line, Marker, Text
 from oldcad.shared import curves
-from oldcad.shared.simplify import Limits, simplify
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 BIGGEST = 0x4000  # bytes in an entity. The program's own go up to 6434
 SPARE = b"\x00" + b"\xff" * 4
@@ -53,37 +54,7 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. A set of
     symbols stays one, and anything else becomes a drawing.
     """
-    source, same = original.source if isinstance(original.source, Document) else None, []
-    if source:
-        before = convert(source, tolerant=True)
-        if before == original:
-            return source.to_bytes(), []
-        if before.unit == original.unit and before.paper == original.paper:
-            were = {item.id: item for item in before.everything()}
-            same = [item.id for item in original.everything() if were.get(item.id) == item]
-    metric = original.unit in ("mm", "cm", "m", "km")
-    limits = replace(LIMITS, unit="cm" if metric else "in")
-    if source and source.is_set:
-        return _symbols(simplify(replace(original, objects=[]), limits, same=same), original, same)
-    new = simplify(original, limits, same=same)
-    head = bytearray(source.head if source else _head())
-    if not source or new.unit != source.unit:
-        head[raw.UNIT] = tables.CENTIMETRES if metric else tables.FEET_AND_INCHES
-    document = Document(bytes(head), tail=source.tail if source and source.tail else raw.END)
-    for item in new.objects:
-        if item.id in same:
-            document.entities.append(item.source)
-            continue
-        elements, size = [], 0
-        for element in _elements(item, new):
-            if size + len(element.data) > BIGGEST:
-                document.entities.append(_entity(elements))
-                elements, size = [], 0
-            elements.append(element)
-            size += len(element.data)
-        if elements:
-            document.entities.append(_entity(elements))
-    return document.to_bytes(), new.notes
+    return _Writer(original).run()
 
 
 def _head():
@@ -92,127 +63,166 @@ def _head():
     return bytearray((bytes([raw.MAGIC]) + names).ljust(raw.UNIT - 1, b"\0") + b"\3").ljust(raw.DRAWING, b"\0")
 
 
-def _symbols(new, original, same):
-    """A set of symbols. The ones that were in it keep their pages and slots, and the others get the next free ones."""
-    used, places = set(), {}
-    for symbol in original.symbols:
-        if isinstance(symbol.source, Entity):
-            places[symbol.id] = symbol.source.page, symbol.source.slot
-            used.add(places[symbol.id])
-    free = (
-        (page, slot)
-        for page in range(1, raw.PAGE_COUNT + 1)
-        for slot in range(1, raw.SLOTS + 1)
-        if (page, slot) not in used
-    )
-    entities = []
-    for symbol in new.symbols:
-        if symbol.id in same:
-            entities.append(symbol.source)
+class _Writer(Writer):
+    document, everywhere = Document, True
+
+    def convert(self, source):
+        return convert(source, tolerant=True)
+
+    def begin(self):
+        self.metric = self.original.unit in ("mm", "cm", "m", "km")
+        self.limits = replace(LIMITS, unit="cm" if self.metric else "in")
+
+    def unchanged(self):
+        before, now = self.before, self.original
+        return super().unchanged() if (before.unit, before.paper) == (now.unit, now.paper) else {}
+
+    def prepared(self):
+        """A set only has its symbols."""
+        original = replace(self.original, objects=[]) if self.source and self.source.is_set else self.original
+        return at_real_size(original)
+
+    def can_keep(self, item):
+        return isinstance(self.same[item.id], Entity)
+
+    def file(self):
+        source = self.source
+        if source and source.is_set:
+            return self.symbols()
+        head = bytearray(source.head if source else _head())
+        if not source or self.new.unit != source.unit:
+            head[raw.UNIT] = tables.CENTIMETRES if self.metric else tables.FEET_AND_INCHES
+        entities = [entity for item in self.new.objects for entity in _entities(self.made([item]))]
+        return Document(bytes(head), entities, source.tail if source and source.tail else raw.END).to_bytes()
+
+    def symbols(self):
+        """A set of symbols. Those that were in it keep their pages and slots, and the others get the next free ones."""
+        used, places = set(), {}
+        for symbol in self.original.symbols:
+            if isinstance(symbol.source, Entity):
+                places[symbol.id] = symbol.source.page, symbol.source.slot
+                used.add(places[symbol.id])
+        free = (
+            (page, slot)
+            for page in range(1, raw.PAGE_COUNT + 1)
+            for slot in range(1, raw.SLOTS + 1)
+            if (page, slot) not in used
+        )
+        entities = []
+        for symbol in self.new.symbols:
+            if symbol.id in self.same:
+                entities.append(symbol.source)
+                continue
+            elements = self.made(symbol.children)
+            page, slot = places.get(symbol.id) or next(free, (0, 0))
+            size = raw.SYMBOL_HEAD + sum(len(element.data) for element in elements)
+            if not slot or size > 0xFFFF:
+                raise FormatError("There's too much for a set of symbols")
+            name = symbol.name.encode("cp437", "replace")[:16].ljust(16)
+            if len(symbol.name) > 16:
+                self.new.note("symbol-lost: A symbol's name was cut to 16 letters")
+            head = struct.pack("<4HIH16sH4f", size, 0, page, slot, raw.NOTHING, 1, name, 0, *_around(elements))
+            entities.append(Entity(head, elements))
+        entities.sort(key=lambda entity: (entity.page, entity.slot))
+        # Each page starts somewhere, and then every symbol says where the next one on its page is.
+        pages, place = [raw.NOTHING] * raw.PAGE_COUNT, raw.SYMBOLS
+        for number, entity in enumerate(entities):
+            if not 1 <= entity.page <= raw.PAGE_COUNT:
+                raise FormatError("A symbol is on a page that there isn't")
+            if pages[entity.page - 1] == raw.NOTHING:
+                pages[entity.page - 1] = place
+            place += len(entity.to_bytes())
+            more = number + 1 < len(entities) and entities[number + 1].page == entity.page
+            after = struct.pack("<I", place if more else raw.NOTHING)
+            entities[number] = Entity(entity.head[:8] + after + entity.head[12:], entity.elements)
+        head = self.source.head[: raw.PAGES] + struct.pack(f"<{raw.PAGE_COUNT}I", *pages)
+        return Document(head, entities).to_bytes()
+
+    def add(self, kind, layer, pen, *values, start=b"", after=b""):
+        layer = layer if layer is not None else 1
+        colour, style, width = tables.WHITE, 0, 1
+        if pen:
+            layers = self.new.layers
+            colour = layers[layer].colour if pen.colour.by and layer in layers else pen.colour
+            colour = tables.WHITE if colour.number is None else colour.number
+            style = tables.STYLES.index(pen.dots) if pen.dots in tables.STYLES else 0
+            width = 1 if kind == raw.TEXT else pen.weight
+        data = start + struct.pack(f"<{len(values)}f", *values) + after
+        size = struct.pack("<H", raw.ELEMENT_HEAD + len(data))
+        self.found.append(Element(bytes((kind, layer, colour, style, width)) + SPARE + size + data))
+
+    def marker(self, shape, layer):
+        for point in shape.places:
+            self.add(raw.PORT, layer, None, *point[:2])
+
+    def line(self, points, pen, layer):
+        for a, b in itertools.pairwise(points):
+            self.add(raw.LINE, layer, pen, *a[:2], *b[:2])
+
+    def arc(self, shape, layer):
+        radius = shape.radius
+        self.add(raw.ARC, layer, shape.pen, *_ends(shape, radius, radius), *shape.centre, radius)
+
+    def path(self, shape, layer):
+        if isinstance(shape, Bezier):
+            points, *angles = splines.through(shape.places)
+            start = struct.pack("<H2f", len(points), *angles)
+            self.add(raw.SPLINE, layer, shape.pen, *itertools.chain(*points), start=start)
+        elif isinstance(shape, Ellipse):
+            # The ends are where they'd be if it wasn't turned.
+            ends, turned = _ends(shape, *shape.radii), (math.sin(shape.angle), math.cos(shape.angle))
+            if all(shape.radii):
+                self.add(raw.ELLIPSE, layer, shape.pen, *ends, *shape.centre, *shape.radii, *turned)
+        else:
+            super().path(shape, layer)
+
+    def text(self, shape, layer):
+        # The program's letters are all as wide as they're tall, so a narrower text has to be smaller to fit.
+        height = shape.height
+        if shape.width < height * (1 - 1e-6):
+            height = shape.width
+            self.new.note("text-changed: A text is smaller, as the letters are wider")
+        along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * length_of(shape.text) * height
+        x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
+        style = tables.UNDERLINED if shape.underlined else tables.ITALIC if shape.slant else tables.NORMAL
+        if style == tables.NORMAL and shape.bold:
+            style = tables.BOLD
+        elif shape.bold or shape.underlined and shape.slant:
+            self.new.note("text-changed: A text can only be one of bold, italic and underlined")
+        font = int(shape.font) if shape.font in ("0", "1") else 0
+        data = shape.text.encode("cp437", "replace")
+        start = bytes((font, 0, style, tables.ALIGNS.index(shape.align)))
+        after = struct.pack("<H", len(data)) + data
+        self.add(raw.TEXT, layer, shape.pen, x, y, height, shape.angle, start=start, after=after)
+
+
+def _ends(shape, across, up):
+    """Where an arc starts and ends, which is the same place for a whole one."""
+    start, end = min(shape.start, shape.end), max(shape.start, shape.end)
+    x, y = shape.centre
+    angles = start, start if end - start >= math.tau * (1 - 1e-9) else end
+    return [value for angle in angles for value in (x + across * math.cos(angle), y + up * math.sin(angle))]
+
+
+def _entities(made):
+    """What goes in the drawing for an object, which is more than one thing if it's too big for that."""
+    found, elements, size = [], [], 0
+    for one in made:
+        if isinstance(one, Entity):
+            found.append(one)
             continue
-        elements = [element for item in symbol.children for element in _elements(item, new)]
-        page, slot = places.get(symbol.id) or next(free, (0, 0))
-        size = raw.SYMBOL_HEAD + sum(len(element.data) for element in elements)
-        if not slot or size > 0xFFFF:
-            raise FormatError("There's too much for a set of symbols")
-        name = symbol.name.encode("cp437", "replace")[:16].ljust(16)
-        if len(symbol.name) > 16:
-            new.note("symbol-lost: A symbol's name was cut to 16 letters")
-        head = struct.pack("<4HIH16sH4f", size, 0, page, slot, raw.NOTHING, 1, name, 0, *_around(elements))
-        entities.append(Entity(head, elements))
-    entities.sort(key=lambda entity: (entity.page, entity.slot))
-    # Each page starts somewhere, and then every symbol says where the next one on its page is.
-    pages, place = [raw.NOTHING] * raw.PAGE_COUNT, raw.SYMBOLS
-    for number, entity in enumerate(entities):
-        if not 1 <= entity.page <= raw.PAGE_COUNT:
-            raise FormatError("A symbol is on a page that there isn't")
-        if pages[entity.page - 1] == raw.NOTHING:
-            pages[entity.page - 1] = place
-        place += len(entity.to_bytes())
-        more = number + 1 < len(entities) and entities[number + 1].page == entity.page
-        after = struct.pack("<I", place if more else raw.NOTHING)
-        entities[number] = Entity(entity.head[:8] + after + entity.head[12:], entity.elements)
-    head = original.source.head[: raw.PAGES] + struct.pack(f"<{raw.PAGE_COUNT}I", *pages)
-    return Document(head, entities).to_bytes(), new.notes
+        if size + len(one.data) > BIGGEST:
+            found.append(_entity(elements))
+            elements, size = [], 0
+        elements.append(one)
+        size += len(one.data)
+    return [*found, _entity(elements)] if elements else found
 
 
 def _entity(elements):
     size = raw.ENTITY_HEAD + sum(len(element.data) for element in elements)
     ports = any(element.kind == raw.PORT for element in elements)
     return Entity(struct.pack("<3H4f", size, 0, ports, *_around(elements)), elements)
-
-
-def _elements(item, new):
-    """The elements for an object that's been cut down to the shapes that there are."""
-    for shape in item.shapes:
-        layer = item.layer if shape.layer is None else shape.layer
-        yield from _shape(shape, layer if layer is not None else 1, new)
-
-
-def _shape(shape, layer, new):
-    pen = getattr(shape, "pen", None)
-    colour, style, width = tables.WHITE, 0, 1
-    if pen:
-        colour = new.layers[layer].colour if pen.colour.by and layer in new.layers else pen.colour
-        colour = tables.WHITE if colour.number is None else colour.number
-        style = tables.STYLES.index(pen.dots) if pen.dots in tables.STYLES else 0
-        width = pen.weight
-
-    def element(kind, *values, start=b"", after=b""):
-        data = start + struct.pack(f"<{len(values)}f", *values) + after
-        size = raw.ELEMENT_HEAD + len(data)
-        look = bytes((kind, layer, colour, style, 1 if kind in (raw.TEXT, raw.PORT) else width))
-        return Element(look + SPARE + struct.pack("<H", size) + data)
-
-    if isinstance(shape, Marker):
-        return [element(raw.PORT, *point[:2]) for point in shape.places]
-    if isinstance(shape, Text):
-        return _text(shape, element, new)
-    if isinstance(shape, Line):
-        points = [*shape.places, shape.places[0]] if shape.closed else shape.places
-        return [element(raw.LINE, *a, *b) for a, b in itertools.pairwise(points)]
-    if isinstance(shape, Bezier):
-        points, *angles = splines.through(shape.places)
-        start = struct.pack("<H2f", len(points), *angles)
-        return [element(raw.SPLINE, *itertools.chain(*points), start=start)]
-    centre, start, end = shape.centre, min(shape.start, shape.end), max(shape.start, shape.end)
-    whole = end - start >= math.tau * (1 - 1e-9)
-    if isinstance(shape, Arc):
-        ends = [
-            (centre[0] + shape.radius * math.cos(angle), centre[1] + shape.radius * math.sin(angle))
-            for angle in (start, start if whole else end)
-        ]
-        return [element(raw.ARC, *ends[0], *ends[1], *centre, shape.radius)] if shape.radius else []
-    (across, up), sin, cos = shape.radii, math.sin(shape.angle), math.cos(shape.angle)
-    if not across or not up:
-        return []
-    # The ends are where they'd be if it wasn't turned.
-    ends = [
-        (centre[0] + across * math.cos(angle), centre[1] + up * math.sin(angle))
-        for angle in (start, start if whole else end)
-    ]
-    return [element(raw.ELLIPSE, *ends[0], *ends[1], *centre, across, up, sin, cos)]
-
-
-def _text(shape, element, new):
-    if not shape.text.strip():
-        return []
-    # The program's letters are all as wide as they're tall, so a narrower text has to be smaller to fit.
-    height = shape.height
-    if shape.width < height * (1 - 1e-6):
-        height = shape.width
-        new.note("text-changed: A text is smaller, as the letters are wider")
-    along = {"left": 0, "centre": 0.5, "right": 1}[shape.align] * length_of(shape.text) * height
-    x, y = shape.position[0] - along * math.cos(shape.angle), shape.position[1] - along * math.sin(shape.angle)
-    style = tables.UNDERLINED if shape.underlined else tables.ITALIC if shape.slant else tables.NORMAL
-    if style == tables.NORMAL and shape.bold:
-        style = tables.BOLD
-    elif shape.bold or shape.underlined and shape.slant:
-        new.note("text-changed: A text can only be one of bold, italic and underlined")
-    font = int(shape.font) if shape.font in ("0", "1") else 0
-    data = shape.text.encode("cp437", "replace")
-    start = bytes((font, 0, style, tables.ALIGNS.index(shape.align)))
-    return [element(raw.TEXT, x, y, height, shape.angle, start=start, after=struct.pack("<H", len(data)) + data)]
 
 
 def _around(elements):

@@ -316,11 +316,11 @@ class _Definition(Writer):
         return convert(source, tolerant=True)
 
     def begin(self):
-        (self.whole,) = self.original.objects
-        self.name = self.whole.name.encode("cp1252", "replace")
+        (self.definition,) = self.original.objects
+        self.name = self.definition.name.encode("cp1252", "replace")
 
     def unchanged(self):
-        (old,), item = self.before.objects, self.whole
+        (old,), item = self.before.objects, self.definition
         kept = (item.name, item.attributes) == (old.name, old.attributes)
         same = _unchanged(old.children, item.children) if kept else set()
         return {child.id: child.source for child in item.children if child.id in same}
@@ -331,12 +331,12 @@ class _Definition(Writer):
             child
             if child.id in self.same
             else replace(child, attributes={}, shapes=child.shapes or child.drawn, drawn=None)
-            for child in self.whole.children
+            for child in self.definition.children
         ]
         return replace(self.original, objects=bare)
 
     def file(self):
-        self.offsets = {child.id: child.attributes.get(OFFSET) for child in self.whole.children}
+        self.offsets = {child.id: child.attributes.get(OFFSET) for child in self.definition.children}
         records = self.made(self.new.objects)
         if not records:
             raise FormatError("There's nothing left to put in the file")
@@ -356,7 +356,7 @@ class _Definition(Writer):
             if self.source.kind == raw.LINES:
                 self.found.append(Strand(_data(raw.STRAND, [-self.offset.value * raw.STEPS]), *looks))
                 continue
-            sizes = [self.whole.attributes[size].value * raw.STEPS for size in (WIDE, TALL)]
+            sizes = [self.definition.attributes[size].value * raw.STEPS for size in (WIDE, TALL)]
             kind, data = _plain_shape(part, raw.TILE, 4 * raw.TILE_RADIUS, 44)
             self.found.append(Tile(kind, data[:32] + _data(8, sizes) + data[40:], *looks))
 

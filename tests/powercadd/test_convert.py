@@ -305,3 +305,19 @@ def test_damaged_files_do_not_crash(name):
             powercadd.write(from_nothing(drawing))
         except oldcad.FormatError:
             pass
+
+
+def test_a_drawing_at_a_scale_gets_its_real_size():
+    """The view shows it ten times smaller, and there's only one size in a file."""
+    line = model.Object(1, shapes=[Line([(0, 0), (100, 50)], Pen())], view=1)
+    plan = model.Drawing(unit="mm", objects=[line], views={1: model.View("", unit="mm", scale=10)})
+    plan.sheets = [model.Sheet("", (210, 297), "mm")]
+    new = powercadd.read(powercadd.write(plan)[0])
+    assert new.unit == "cm" and new.objects[0].shapes[0].places[1][:2] == near((10, 5))
+
+
+def test_a_closed_line_that_ends_where_it_starts():
+    corners = [(0, 0), (4, 0), (4, 3), (0, 0)]
+    plan = model.Drawing(unit="in", objects=[model.Object(1, shapes=[Line(corners, Pen(), closed=True)])])
+    [item] = powercadd.read(powercadd.write(plan)[0]).objects
+    assert sum(len(shape.places) - 1 for shape in item.shapes) == 3

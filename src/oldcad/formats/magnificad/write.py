@@ -11,7 +11,8 @@ from oldcad.model.shapes import BY_LAYER, Arc, Area, BSpline, Ellipse, Line, Mar
 from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.fonts.risccad import FONT
 from oldcad.shared.lettering import nearest
-from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.shared.simplify import DOT, Limits
+from oldcad.shared.writer import Writer
 
 LAYERS = 10000  # that there's room for on the screen
 CREATED = 567993600  # the start of 1996, in seconds since that of 1978
@@ -54,25 +55,7 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. A symbol
     file stays one, and anything else becomes a drawing.
     """
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source, tolerant=True) if source else None
-    if source:
-        original = _without_files(original)
-        # What there is to say about it depends on which files were found.
-        if replace(before, notes=original.notes) == original:
-            return source.to_bytes(), []
-    limits = replace(LIMITS, unit=original.unit if original.unit in _codes() else "mm")
-    same = []
-    if source:
-        symbols = {shape.name for item in before.everything() for shape in item.shapes if isinstance(shape, Reference)}
-        limits.keeps = lambda shape: _is_ours(shape, symbols) or LIMITS.keeps(shape)
-        if source.is_symbol and not original.unit:
-            limits.unit = ""
-        if before.unit == original.unit:
-            were = {item.id: item for item in before.objects}
-            same = [item.id for item in original.objects if were.get(item.id) == item and item.layer in range(LAYERS)]
-    new = simplify(at_real_size(original), limits, same=same)
-    return _Writer(new, source, before, set(same)).run(), new.notes
+    return _Writer(original).run()
 
 
 def _without_files(original):
@@ -123,26 +106,50 @@ def _length(text):
     return max(0, (len(text) - 1) * font.step + font.width) / font.width
 
 
-class _Writer:
-    def __init__(self, new, source, before, same):
-        self.new, self.source, self.before, self.same = new, source, before, same
-        name, self.size = tables.UNITS.get(source.unit, ("", 1)) if source else ("", 1)
-        self.keeps_unit = name == new.unit
-        self.size = 1 / self.size if self.keeps_unit else 1
+class _Writer(Writer):
+    """Each thing that it puts in the file goes with the number of its layer."""
 
-    def run(self):
+    document = Document
+
+    def __init__(self, original):
+        super().__init__(original)
+        if isinstance(self.original.source, Document):
+            self.original = _without_files(self.original)
+
+    def convert(self, source):
+        # What there is to say about it depends on which files were found.
+        return replace(convert(source, tolerant=True), notes=self.original.notes)
+
+    def begin(self):
+        unit, source = self.original.unit, self.source
+        self.limits = replace(LIMITS, unit=unit if unit in _codes() else "mm")
+        if source:
+            items = self.before.everything()
+            symbols = {shape.name for item in items for shape in item.shapes if isinstance(shape, Reference)}
+            self.limits.keeps = lambda shape: _is_ours(shape, symbols) or LIMITS.keeps(shape)
+            if source.is_symbol and not unit:
+                self.limits.unit = ""
+
+    def unchanged(self):
+        if self.before.unit != self.original.unit:
+            return {}
+        known = {item.id for item in self.original.objects if item.layer in range(LAYERS)}
+        return {number: element for number, element in super().unchanged().items() if number in known}
+
+    def file(self):
         new, source = self.new, self.source
+        name, size = tables.UNITS.get(source.unit, ("", 1)) if source else ("", 1)
+        keeps_unit = name == new.unit
+        self.size = 1 / size if keeps_unit else 1
         layers = {number: Layer(number, _coded(layer.name)) for number, layer in sorted(new.layers.items())}
         for number, layer in new.layers.items():
             layers[number].state = int(layer.visible)
-        if source:
-            for old in source.layers:
-                mine = layers.get(old.number)
-                if mine and mine.name == old.name and bool(mine.state) == bool(old.state):
-                    mine.state, mine.lines = old.state, old.lines
-        for item in new.objects:
-            for number, element in self.elements(item):
-                layers[number].elements.append(element)
+        for old in source.layers if source else []:
+            mine = layers.get(old.number)
+            if mine and mine.name == old.name and bool(mine.state) == bool(old.state):
+                mine.state, mine.lines = old.state, old.lines
+        for number, element in self.made(new.objects):
+            layers[number].elements.append(element)
         if any(_has_text(layer.elements) for layer in layers.values()):
             new.note("file-info: MagnifiCAD 1.2 can't open its own drawings again if they have a text in them")
         count = sum(len(layer.elements) for layer in layers.values())
@@ -155,7 +162,7 @@ class _Writer:
             )
         if source:
             settings = list(source.settings)
-            if not self.keeps_unit and len(settings) > raw.UNIT:
+            if not keeps_unit and len(settings) > raw.UNIT:
                 settings[raw.UNIT] = b"%d" % _codes()[new.unit]
             end = source.end or [raw.END, b""]
             return Document(source.start, settings, source.views, list(layers.values()), end).to_bytes()
@@ -165,58 +172,63 @@ class _Writer:
         start = [*raw.DRAWING, b"%d" % CREATED, b"None", *edges, b"PREFS"]
         return Document(start, settings, [], list(layers.values())).to_bytes()
 
-    def elements(self, item):
-        """Pairs of a layer and an element, for an object that's been cut down to what there is."""
-        if item.id in self.same:
-            return [(item.layer, item.source)]
-        layer = item.layer if item.layer is not None else min(self.new.layers)
-        found = [
-            (number, element)
-            for shape in item.shapes
-            for number in [layer if shape.layer is None else shape.layer]
-            for element in self.shape(shape, number)
-        ]
-        for child in item.children:
-            child.layer = layer if child.layer is None else child.layer
-            found += self.elements(child)
-        if len(found) < 2:
-            return found
-        if len({number for number, _ in found}) > 1:
-            self.new.note("group-changed: A group with things on several layers came apart")
-            return found
-        return [(found[0][0], _group([element for _, element in found]))]
+    def keep(self, item, layer):
+        self.found.append((item.layer, self.same[item.id]))
 
-    def shape(self, shape, layer):
-        if isinstance(shape, Text):
-            return self.text(shape, layer)
-        if isinstance(shape, Reference):
-            if shape.place.x != (1, 0, 0) or shape.place.y != (0, 1, 0):
-                self.new.note(
-                    "symbol-changed: A symbol is level and at its own size, as MagnifiCAD 1.2 can't turn or scale one"
-                )
-            looks = {"colour": self.colour(shape.colour, layer), "text": _coded(shape.name)}
-            return [Element(raw.INSERT, (1, 0), points=self.points([shape.place.origin]), **looks)]
-        if isinstance(shape, Marker):
-            colour = self.colour(self.new.layers[layer].colour, layer)
-            return [Element(raw.POINT, colour=colour, points=self.points([point])) for point in shape.places]
-        if isinstance(shape, Area):
-            return self.area(shape, layer)
+    def put(self, item, layer=None):
+        super().put(item, min(self.new.layers) if layer is None else layer)
+
+    def whole(self, item, made):
+        """A group, if it's more than one thing."""
+        if len(made) < 2:
+            return made
+        if len({number for number, _ in made}) > 1:
+            self.new.note("group-changed: A group with things on several layers came apart")
+            return made
+        return [(made[0][0], _group([element for _, element in made]))]
+
+    def add(self, layer, *elements):
+        """Puts elements on a layer, in a group if they're more than one."""
+        if elements:
+            self.found.append((layer, _group(list(elements)) if len(elements) > 1 else elements[0]))
+
+    def reference(self, shape, layer):
+        if shape.place.x != (1, 0, 0) or shape.place.y != (0, 1, 0):
+            self.new.note(
+                "symbol-changed: A symbol is level and at its own size, as MagnifiCAD 1.2 can't turn or scale one"
+            )
+        looks = {"colour": self.colour(shape.colour, layer), "text": _coded(shape.name)}
+        self.add(layer, Element(raw.INSERT, (1, 0), points=self.points([shape.place.origin]), **looks))
+
+    def marker(self, shape, layer):
+        colour = self.colour(self.new.layers[layer].colour, layer)
+        for point in shape.places:
+            self.add(layer, Element(raw.POINT, colour=colour, points=self.points([point])))
+
+    def path(self, shape, layer):
+        self.add(layer, self.drawn(shape, layer))
+
+    round = path
+
+    def drawn(self, shape, layer):
+        """The element for a line or a curve."""
         look = self.look(shape.pen, layer)
         if isinstance(shape, Ellipse):
             radii = shape.radii[::-1] if abs(math.sin(shape.angle)) > 0.5 else shape.radii
             x, y = shape.centre[:2]
             corner = x + radii[0], y + radii[1]
             sizes = tuple(abs(radius) * self.size for radius in radii)
-            return [Element(raw.ELLIPSE, sizes, points=self.points([(x, y), corner]), **look)]
+            return Element(raw.ELLIPSE, sizes, points=self.points([(x, y), corner]), **look)
         if isinstance(shape, Arc):
-            return [self.arc(shape, look)]
+            return self.part(shape, look)
         if isinstance(shape, BSpline):
-            return [Element(raw.CURVE, points=self.points(shape.places[1:-1]), **look)]
+            return Element(raw.CURVE, points=self.points(shape.places[1:-1]), **look)
         if len(shape.places) == 2:
-            return [Element(raw.LINE, points=self.points(shape.places), **look)]
-        return [Element(raw.POLYLINE, (int(shape.closed), 0), points=self.points(shape.places), **look)]
+            return Element(raw.LINE, points=self.points(shape.places), **look)
+        return Element(raw.POLYLINE, (int(shape.closed), 0), points=self.points(shape.places), **look)
 
-    def arc(self, shape, look):
+    def part(self, shape, look):
+        """A circle, or a part of one."""
         start, end = sorted((shape.start, shape.end))
         x, y = shape.centre[:2]
         first, last = (
@@ -240,7 +252,8 @@ class _Writer:
         inside = {"colour": colour, "fill": fill, "dashes": tables.BARE}
         look = self.look(shape.pen, layer) if shape.pen else None
         if look and look["colour"] == colour and corners is edge and len(corners) <= FILLED_CORNERS and not shape.open:
-            return [self.polygon(corners, **{**look, "fill": fill})]
+            self.add(layer, self.polygon(corners, **{**look, "fill": fill}))
+            return
         pieces = [corners]
         if len(corners) > FILLED_CORNERS:
             self.new.note(
@@ -250,16 +263,14 @@ class _Writer:
         found = [self.polygon(piece, **inside) for piece in pieces]
         if look:
             line = Line(edge, shape.pen, not shape.open) if isinstance(edge, list) else replace(edge, pen=shape.pen)
-            found += self.shape(line, layer)
-        return [_group(found)] if len(found) > 1 else found
+            found.append(self.drawn(line, layer))
+        self.add(layer, *found)
 
     def polygon(self, corners, **look):
         return Element(raw.POLYLINE, (1, 0), points=self.points(corners), **look)
 
     def text(self, shape, layer):
         """A text as lines, since the program stops when it opens a drawing that has a real one."""
-        if not shape.text.strip():
-            return []
         self.new.note("text-changed: A text became lines, as MagnifiCAD 1.2 can't open a drawing with a text in it")
         letters = lettering.KNOWN[FONT].letters
         text = "".join(nearest(letter, letters) for letter in shape.text)
@@ -268,8 +279,10 @@ class _Writer:
         lines = lettering.lines(replace(shape, text=text, font=FONT)).lines
         look = self.look(replace(shape.pen, weight=1, width=0, dots=()), layer)
         kinds = (raw.LINE if len(points) == 2 else raw.POLYLINE for points in lines)
-        found = [Element(kind, points=self.points(points), **look) for kind, points in zip(kinds, lines, strict=True)]
-        return [_group(found)] if len(found) > 1 else found
+        self.add(
+            layer,
+            *(Element(kind, points=self.points(points), **look) for kind, points in zip(kinds, lines, strict=True)),
+        )
 
     def points(self, points):
         return [(point[0] * self.size, point[1] * self.size) for point in points]

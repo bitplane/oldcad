@@ -45,6 +45,7 @@ class Writer:
         self.original = native.given_back(original, self.document)
         self.source = self.before = None
         self.same, self.notes, self.found = {}, [], []
+        self.deep = 0  # how many others the object that's being put in the file is in
 
     def run(self):
         """The bytes of a file, and notes on what it couldn't hold. One that nobody changed is just as it was."""
@@ -104,6 +105,10 @@ class Writer:
         """Puts something in the file that's still as it was."""
         self.found.append(self.same[item.id])
 
+    def whole(self, item, made):
+        """What an object is in the file, from what was made for everything in it. A format with groups can make one."""
+        return made
+
     def line(self, points, pen, layer):
         raise NotImplementedError
 
@@ -153,10 +158,19 @@ class Writer:
         if item.id in self.same and self.can_keep(item):
             self.keep(item, layer)
             return
-        for shape in item.shapes:
-            self.shape(shape, layer if shape.layer is None else shape.layer)
+        outside, self.found = self.found, []
+        self.deep += 1
+        self.parts(item, layer)
         for child in item.children:
             self.put(child, layer)
+        self.deep -= 1
+        made, self.found = self.found, outside
+        self.found += self.whole(item, made)
+
+    def parts(self, item, layer):
+        """Puts the shapes of an object in the file."""
+        for shape in item.shapes:
+            self.shape(shape, layer if shape.layer is None else shape.layer)
 
     def made(self, items):
         """What goes in the file for some objects, apart from what was there already."""
@@ -197,7 +211,9 @@ class Writer:
     def path(self, shape, layer):
         """A line with any number of corners, with what's on its ends."""
         self.ends(shape, layer)
-        points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+        points = shape.points
+        if shape.closed and len(points) > 2 and points[0] != points[-1]:
+            points = [*points, points[0]]
         self.stroke(points, shape.pen, layer)
 
     def stroke(self, points, pen, layer):
