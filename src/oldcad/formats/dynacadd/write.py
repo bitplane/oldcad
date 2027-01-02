@@ -620,7 +620,7 @@ class _Writer:
                     Note("object-lost: A .PRT only has what's in space, and the rest goes in a .DPT", len(flat))
                 )
             return {".prt": raw.Objects(layout, head, solid).to_bytes(inch)}, notes
-        if solid:
+        if solid and not (native and solid == self.source.solid):
             notes.append(Note("object-lost: A .DPT only has what's flat, and the rest goes in a .PRT", len(solid)))
         found = {f".{self.kind}": raw.Objects(layout, head, flat).to_bytes(inch)}
         if self.kind == files.FLAT:

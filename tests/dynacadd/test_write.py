@@ -238,3 +238,10 @@ def test_an_arc_past_the_right_ends_over_a_whole_turn():
         (entity,) = again(made(shape)).source.flat
         start, end = entity.numbers[-2:]
         assert 0 <= start < math.tau < end and end - start == near(2)
+
+
+def test_a_sheet_says_if_its_model_changed_too():
+    for place, lost in ((-1, False), (0, True)):
+        drawing = oldcad.read(ATARI / "ferry-bell" / "BELL" / "SHEET.DPT")
+        drawing.objects.pop(place)
+        assert ("object-lost" in {note.code for note in dynacadd.write(drawing)[1]}) is lost
