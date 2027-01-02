@@ -472,8 +472,8 @@ class _Writer:
             return
         whole = end - start >= math.tau * (1 - 1e-9)
         kind = (raw.ELLIPSE if whole else raw.ELLIPSE_ARC) if oval else raw.CIRCLE if whole else raw.ARC
+        # The program would swap two angles that go down, so the end of one that goes past the right is over 360 degrees.
         start, end = (0, math.tau) if whole else (start % math.tau, start % math.tau + end - start)
-        end = end if whole or end <= math.tau else end - math.tau
         numbers = [*self.at(shape.centre), long, short, shape.angle if oval else 0, start, end, *self.plane()]
         self.add(kind, numbers, layer, shape.pen, self.style(shape.pen))
 

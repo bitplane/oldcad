@@ -230,3 +230,11 @@ def test_a_drawing_that_moves_to_another_file_keeps_its_sheet():
     drawing.objects[0] = replace(drawing.objects[0], layer=3)
     after = again(drawing)
     assert after.objects[0].layer == 3 and after.views == drawing.views
+
+
+def test_an_arc_past_the_right_ends_over_a_whole_turn():
+    """As the program swaps angles that go down, and then it's the other part of the circle."""
+    for shape in (Arc((50, 50), 20, 5, 7), Ellipse((50, 50), (20, 10), 0, -1, 1)):
+        (entity,) = again(made(shape)).source.flat
+        start, end = entity.numbers[-2:]
+        assert 0 <= start < math.tau < end and end - start == near(2)
