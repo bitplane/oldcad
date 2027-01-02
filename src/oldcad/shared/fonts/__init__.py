@@ -24,6 +24,11 @@ PLACES = {
             "RiscCAD with a plain zero",
         ),
         "oldcad.formats.bcad.letters": ("bCAD",),
+        "oldcad.formats.beckercad.letters": tuple(
+            f"BeckerCAD {name}{kind}"
+            for name in ("Standard", "Antiqua", "Draft", "Script", "Greek")
+            for kind in ("", " Proportional")
+        ),
         "oldcad.formats.cycas.letters": ("RundProp",),
         "oldcad.formats.cadstd.letters": ("CadStd", "CadStd with slashed zeros"),
         "oldcad.formats.cadkey.letters": ("CADKEY BOX", "CADKEY BOLD"),

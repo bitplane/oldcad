@@ -72,6 +72,7 @@ SAMPLES = {
     "cadintosh": "cadintosh-classic",
     "cadm": "cad-m-c64",
     "cadprofessional": "cad-professional-atari",
+    "beckercad": "beckercad-st",
     "cadvantage": "cad-vantage",
     "clariscad": "claris-cad",
     "cobra": "cpc-cobra-3d-studio",
