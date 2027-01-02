@@ -212,12 +212,14 @@ class _Writer:
 
     def faces(self, parts):
         found = []
+        threes = [three for shape, _ in parts if isinstance(shape, Mesh) for three in self.threes(shape)]
+        inwards = strips.volume(threes) < 0
         for shape, layer in parts:
             colour = tuple(self.rgb(shape, layer))
             if isinstance(shape, Mesh):
                 smooth, light = bool(shape.smooth), _light(shape.fill)
                 picture = self.picture(shape.fill.texture) if shape.fill.texture else 0
-                corners, spots = self.solid(shape)
+                corners, spots = self.solid(shape, inwards)
                 if picture and colour != textures.WHITE.rgb:
                     self.new.note("colour-changed: A picture that had a colour over it has only its own")
                 colour = textures.tinted(shape.fill, colour)
@@ -249,7 +251,15 @@ class _Writer:
             self.pictures.append(name)
         return self.pictures.index(name) + 1
 
-    def solid(self, shape):
+    def threes(self, shape):
+        points = [self.put(point) for point in shape.points]
+        return [three for face in shape.faces for three in strips.three_each([points[place] for place in face])]
+
+    def solid(self, shape, inwards):
+        """The triangles of each face, and where their corners are on its picture.
+
+        It's dark if they look inwards. A part of an object with other colours has a hole in it, so that goes by the rest.
+        """
         points = [self.put(point) for point in shape.points]
         found, spots = [], []
         for number, face in enumerate(shape.faces):
@@ -259,8 +269,9 @@ class _Writer:
             threes = strips.three_each(corners)
             found += threes
             spots += [list(map(spot, three)) if spot else [] for three in threes]
-        # It's dark if its faces look inwards.
-        way = -1 if strips.volume(found) < 0 else 1
+        if strips.is_closed(shape.faces):
+            inwards = strips.volume(found) < 0
+        way = -1 if inwards else 1
         return [three[::way] for three in found], [own[::way] for own in spots]
 
     def area(self, shape):

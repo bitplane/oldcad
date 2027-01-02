@@ -145,6 +145,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | program | name | files | reads | writes |
 |---|---|---|---|---|
 | [ARCADE 1.2](arcade-atari.md) | `arcade` | `.zng`, `.bid`, `.smd` | yes | `.bid` |
+| [CAD-3D 1.0](cad-3d.md) | `cad3d` | `.3d`, `.ani` | yes | `.3d` |
 | [CAD project 1.3](cad-professional-atari.md) | `cadprofessional` | `.cad` | yes | yes |
 | [Drafix 1](drafix-atari.md) | `drafix` | `.dwg`, `.sym` | yes | `.dwg` |
 | [Easy-Draw 2.26, and others that save GEM metafiles](easy-draw-atari.md) | `gem` | `.gem` | yes | yes |
@@ -160,6 +161,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [ZPCAD 1.00](zpcad-atari.md) | `zpcad` | `.zng` | yes | yes |
 
 - **ARCADE 1.2.** Reads it with the layers of a `.zng` from the files beside it or the folder that it names. What's drawn in XOR mode is only see-through. Writes `.bid`, as all the shapes are in those, and changes to a `.smd`.
+- **CAD-3D 1.0.** Reads it as the camera shows it at first, on white and in the red and blue that the program starts with, as the file doesn't say which two colours they are. An animation only shows its first picture. Writes up to 20 objects made of triangles in 7 shades of each colour, with lines and texts as thin strips. Flat drawings stand up to face the camera.
 - **CAD project 1.3.** Writes it in black and white with texts in its two sizes, and it opens in the demo of 1.3, which takes up to 1500 records.
 - **Drafix 1.** Writes `.dwg`, and changes to a `.sym`.
 - **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.

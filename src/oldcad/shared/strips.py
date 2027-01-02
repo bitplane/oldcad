@@ -2,9 +2,12 @@
 
 import itertools
 import math
+from collections import Counter
 
 from oldcad.shared import geometry, triangles
 from oldcad.shared.hiding import normal_of
+
+SHARP = -0.3  # the cosine of the turn at a corner that's too sharp to go round in one piece
 
 
 def three_each(points):
@@ -20,6 +23,12 @@ def upwards(three):
     """A flat triangle that can be seen from above."""
     a, b, c = three
     return three if (b[0] - a[0]) * (c[1] - a[1]) >= (b[1] - a[1]) * (c[0] - a[0]) else three[::-1]
+
+
+def is_closed(faces):
+    """Whether every side of a face is another one's too, the other way round."""
+    sides = Counter((a, b) for face in faces for a, b in zip(face, [*face[1:], face[0]], strict=True))
+    return all(sides[b, a] == count for (a, b), count in sides.items())
 
 
 def volume(faces):
@@ -44,6 +53,23 @@ def is_convex(points):
     # A star turns the same way at every corner too, but it goes round more than once.
     ways = [a[0] < b[0] for a, b in zip(points, [*points[1:], points[0]], strict=True) if a[0] != b[0]]
     return sum(a != b for a, b in zip(ways, [*ways[1:], *ways[:1]], strict=True)) <= 2
+
+
+def sharp_parts(points):
+    """A line in parts that end where it turns back, as a strip would have a long spike there."""
+    parts = [points[:1]]
+    for place, point in enumerate(points[1:], 1):
+        parts[-1].append(point)
+        if place + 1 < len(points) and _is_sharp(*points[place - 1 : place + 2]):
+            parts.append([point])
+    return parts
+
+
+def _is_sharp(a, b, c):
+    """Whether a line turns back at a corner, which would be a long spike."""
+    before, after = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+    along = before[0] * after[0] + before[1] * after[1]
+    return along < SHARP * math.hypot(*before) * math.hypot(*after)
 
 
 def strip(points, width):
@@ -115,8 +141,7 @@ class Layers:
         self.cell, self.step = cell, step  # the size of each square that's looked at, to know what covers what
         self.tops = {}  # how near the nearest thing in each square is, and its colour
 
-    def over(self, faces, colour):
-        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
+    def _squares(self, faces):
         squares = set()
         for three in faces:
             (left, right), (low, high) = (
@@ -124,6 +149,15 @@ class Layers:
                 for side in list(zip(*three, strict=True))[:2]
             )
             squares.update(itertools.product(range(left, right + 1), range(low, high + 1)))
+        return squares
+
+    def covers(self, faces):
+        """Whether there's anything yet where some flat triangles go."""
+        return any(square in self.tops for square in self._squares(faces))
+
+    def over(self, faces, colour):
+        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
+        squares = self._squares(faces)
         below = [self.tops[square] for square in squares if square in self.tops]
         up = max((height + self.step * (other != colour) for height, other in below), default=0)
         for square in squares:

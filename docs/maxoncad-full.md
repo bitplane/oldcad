@@ -113,7 +113,7 @@ The table uses the German submenu and item names. For a choice that offers sever
 | Kreis > Tangential | `k4` | Pick the tangent element, then locate the centre and radius. |
 | Kreis > Tangential 2 | `k5` | Give the radius and select two tangent elements. |
 | Kreis > Einpassen | `k6` | Starts by asking for a circle or arc. Follow the contact prompts for the fitted circle. |
-| Kreisbogen > Mitte &#124; 2 Punkte | `b1` | Centre, start, end. Reorder start and end to get the other sweep. |
+| Kreisbogen > Mitte &#124; 2 Punkte | `b1` | Centre, start, end. The sweep follows the way the pointer travels from start to end. With typed points you get the shorter arc, whichever end you enter first. |
 | Kreisbogen > 2 Punkte &#124; Mitte | `b2` | Endpoints first, then the centre location. |
 | Kreisbogen > 3 Punkte | `b3` | Start, point on the arc, end. |
 | Kreisbogen > Tangential | `b4` | Pick the tangent element, then set radius and arc angle. |
@@ -138,7 +138,7 @@ Use **Zeichnen > Text > Linksbündig** (`tl`), **Mittig** (`tm`) or **Rechtsbün
 | Unterstreichen / Kursiv | `tu` / `ti` | Turn underlining or italic lettering on or off. |
 | Hochstellen / Tiefstellen | `th` / `tt` | Superscript or subscript. |
 
-These keys give the special characters. In an emulator they depend on the key mapping.
+These keys give the special characters. In an emulator they depend on the key mapping. Use a German keymap. With a US keymap, Alt+O gives ø, Alt+4 gives ¢ and Alt+Y gives ¤.
 
 | Character | Amiga keys |
 |---|---|
@@ -238,7 +238,7 @@ Use **Element ändern** to transform the source, or **Element kopieren** to leav
 ## Ebene menu
 
 1. Choose **Neue Ebene…** (`en`) and name the layer.
-2. Open **Ebenenaktivität…** (`ea`). **S** controls visibility and **B** controls whether a layer can be edited. Click the layer name to make it the active drawing layer. Check the window title before starting a new object. Creating a layer alone can leave the previous one active.
+2. Open **Ebenenaktivität…** (`ea`). **S** controls visibility and **B** controls whether a layer can be edited. Switching **S** off also switches **B** off. Click the layer name to make it the active drawing layer. Check the window title before starting a new object. Creating a layer alone can leave the previous one active.
 3. Use **Ebene umbenennen…** (`eu`), **Ebene kopieren…** (`ek`), **Ebene einfärben…** (`ef`) and **Ebene löschen…** (`eö`) for layer-wide changes. Confirm the target in the layer list. To transfer specific geometry, use **Bearbeiten > El. auf aktive Ebene** instead.
 4. Save with **alle Ebenen** to preserve hidden layers. Use **aktive Ebene** or **sichtbare Ebenen** in Save As to produce a subset for exchange.
 
@@ -289,6 +289,8 @@ The drawing stores the library's name and location. A missing library can leave 
 | MaxonCAD 2.0 | Standard native drawing for 2.5. Conventional suffix `.mcdraw`. Retains native groups, curves, point marks and library references. |
 | MaxonCAD 1.x | Older MaxonCAD binary. Use a distinct filename such as `plate.v1`. 2.5 opens these too. Point marks are lost. |
 | DXF-Format | Text DXF with coordinates in millimetres. Use `.dxf`. Layer names become uppercase. Point marks disappear, symbols and hatch geometry expand, and elliptical curves and freehand can become polylines. Check the file reopened in the recipient program. |
+
+The older formats lose more than that. A **MaxonCAD 1.x** file brings text back in the standard font. A **DXF** file also loses the font, italic, underline, line width, the hidden state of a layer and slash ends on dimensions.
 
 Files with no extension are common on the Amiga. If you see **Die Zeichnung wurde mit einer neueren Version von MaxonCAD erstellt**, use a newer MaxonCAD version. The included **Rahmen/DINA4-Q** frame and **Beispiele/Bauteil** example are 2.0 drawings without extensions. Open them with **Zeichnung laden**. If MaxonCAD reports **Ein Font zum Nachladen wurde nicht gefunden**, restore the font to `CADFonts:` or use the standard font when offered. Substitution can change the lettering shape or spacing. DXF output has fewer native object types, so a visually similar DXF can have different counts in **Statistik**.
 
