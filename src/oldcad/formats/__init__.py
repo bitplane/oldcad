@@ -81,6 +81,7 @@ FORMATS = {
         Format("designworkshop", "DesignWorkshop 1.8", "DesignWorkshop model", (".dw",)),
         Format("radcad", "Rad CAD 1.01", "Rad CAD 1.01 drawing", (".cad",)),
         Format("firstcadd", "First CADD 1.0", "First CADD 1.0 drawing, component or font", (".dwg", ".cmp", ".fnt")),
+        Format("genericcadd", "Generic CADD 6", "Generic CADD drawing, component or font", (".gcd", ".cmp", ".fnt")),
         Format("caddraw", "CAD/DRAW 1", "CAD/DRAW drawing", (".mpg", ".tvl"), uses_others=True),
         Format("floorplan3d", "FloorPlan 3D", "FloorPlan 3D plan", (".bmf",)),
         Format("floorplanplus", "FloorPlan Plus 2.0", "FloorPlan Plus 2.0 drawing", (".fp2",)),

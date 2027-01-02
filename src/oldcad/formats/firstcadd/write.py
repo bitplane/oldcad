@@ -9,7 +9,7 @@ from oldcad.formats.firstcadd import places, tables
 from oldcad.formats.firstcadd.convert import SHOWN, convert
 from oldcad.formats.firstcadd.document import Document, Record
 from oldcad.model.shapes import Arc, Bezier, BSpline, Conic, Ellipse, Line, Marker, Reference, Spline, Text
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, lettering
 from oldcad.shared.fonts.risccad import FONT
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -18,7 +18,6 @@ OWN_FONT = b"OLDCAD"  # the name of the one that new letters are in
 DEFINITIONS = 255  # that the program has room for, of components and also of letters
 CURVE_POINTS = 100  # in one curve that's written here. It's fine with 300, and got stuck with 1000
 FINENESS = 2000  # how many times smaller than a curve its errors have to be
-SHARP = math.radians(30)  # a turn that makes a corner and not a curve
 SAME = 1e-6  # how far off a number can be and still be the same, as a part of the biggest
 
 LIMITS = Limits(
@@ -308,9 +307,9 @@ class _Writer:
             tolerance,
         )
         found = []
-        for run in _runs(points):
+        for run in places.runs(points):
             for start in range(0, len(run) - 1, CURVE_POINTS - 1):
-                part = _fewest(run[start : start + CURVE_POINTS], tolerance)
+                part = places.fewest(run[start : start + CURVE_POINTS], tolerance)
                 found.append(Record(raw.LINE if len(part) == 2 else raw.CURVE, points=part, **look))
         return found
 
@@ -409,29 +408,3 @@ def _polygon(points, look):
 
 def _size(points):
     return max((math.dist(points[0], point) for point in points), default=0)
-
-
-def _runs(points):
-    """The parts of a line between its corners, as a curve would round them off."""
-    run = points[:1]
-    for number, point in enumerate(points[1:], 1):
-        if point[:2] == run[-1][:2]:
-            continue
-        if len(run) > 1:
-            (ax, ay), (bx, by), (cx, cy) = run[-2][:2], run[-1][:2], point[:2]
-            turn = math.atan2(cy - by, cx - bx) - math.atan2(by - ay, bx - ax)
-            if abs(math.remainder(turn, math.tau)) > SHARP:
-                yield run
-                run = run[-1:]
-        run.append(point[:2])
-    if len(run) > 1:
-        yield run
-
-
-def _fewest(points, tolerance):
-    """As few of the points as it takes for the program's curve to be close enough to them all."""
-    for step in (32, 16, 8, 4, 2):
-        chosen = points[:-1:step] + points[-1:]
-        if step < len(points) and geometry.follows(points, places.curve(chosen), tolerance):
-            return chosen
-    return points

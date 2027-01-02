@@ -941,6 +941,21 @@ def goes_on(drawn, *ends):
     return True
 
 
+def goes_past(drawn, centre, radius, angles, long):
+    """Whether the arc of an angle goes on past both its ends, for arrows outside. That can be in short lines too."""
+    start, end = angles
+    ends = [(towards(centre, way, radius), way + turn) for way, turn in ((start, -math.pi / 2), (end, math.pi / 2))]
+    if goes_on(drawn, *ends, long):
+        return True
+    arcs = [item for item in drawn if isinstance(item, Arc) and math.dist(item.centre, centre) < long / 10]
+    arcs = [arc for arc in arcs if abs(arc.radius - radius) < long / 10]
+    step = long * 1.05 / radius
+    return all(
+        any((way - min(arc.start, arc.end)) % math.tau < abs(arc.end - arc.start) for arc in arcs)
+        for way in (start - step, end + step)
+    )
+
+
 def crosses(drawn, a, b, near):
     """Whether there's a line from one point to another, or past that."""
     if not drawn:
