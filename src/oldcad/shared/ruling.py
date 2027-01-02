@@ -1,5 +1,6 @@
 """Draws the lines that an area is hatched with, for any way that a program says them."""
 
+import itertools
 import math
 from dataclasses import replace
 from functools import lru_cache
@@ -8,6 +9,7 @@ from oldcad.model.shapes import Hatch, Line, Mark, Pen, Rule
 from oldcad.shared import geometry
 
 MOST_STEPS = 60  # to look for a mark again along its own line
+FIGURES = 12  # after the decimal point, that are more than noise
 NEAR = 1e-6  # of the distance between two marks
 
 
@@ -54,12 +56,14 @@ def rule_of(mark):
     if not best:
         return None
     spacing, shift = turn / best, None
-    for i in range(-MOST_STEPS, MOST_STEPS + 1):
-        for j in range(-MOST_STEPS, MOST_STEPS + 1):
-            x, y = i * step[0] + j * row[0], i * step[1] + j * row[1]
-            if abs(y * way[0] - x * way[1] - spacing) < NEAR * size:
-                found = (x * way[0] + y * way[1]) % best
-                shift = found if shift is None else min(shift, found)
+    # The nearest of them is the one with the least noise in its last figures.
+    for i, j in sorted(
+        itertools.product(range(-MOST_STEPS, MOST_STEPS + 1), repeat=2), key=lambda ij: (abs(ij[0]) + abs(ij[1]), ij)
+    ):
+        x, y = i * step[0] + j * row[0], i * step[1] + j * row[1]
+        if abs(y * way[0] - x * way[1] - spacing) < NEAR * size:
+            shift = round((x * way[0] + y * way[1]) % best, FIGURES)
+            break
     if shift is None:
         return None
     shift = 0 if min(shift, best - shift) < NEAR * size else shift
@@ -114,7 +118,13 @@ def lines(boundaries, rule, millimetre, most=geometry.MOST_CORNERS):
             ends = ((x + far * cos, y + far * sin) for far in (along, along + dash))
             marks.append(Mark(*ends, (step * cos, step * sin), row))
         along += dash
-    return geometry.repeated_marks(boundaries, marks, size, most)
+    return geometry.repeated_marks(boundaries, [_clean(mark) for mark in marks], size, most)
+
+
+def _clean(mark):
+    """A mark without the noise in its last figures, which would put some of them in the next dot of a picture."""
+    ends = mark.start, mark.end, mark.step, mark.row
+    return Mark(*(tuple(round(value, FIGURES) + 0.0 for value in pair) for pair in ends))
 
 
 def _unbroken(boundaries, rule, size, corner, most):
