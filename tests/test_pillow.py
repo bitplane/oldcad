@@ -127,6 +127,7 @@ SAMPLES = {
     "solvespace": "solvespace-2",
     "stcad": "st-cad-kidron",
     "stcadkrutz": "st-cad",
+    "cad3d": "cad-3d",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",
     "sunsetcad": "sunsetcad",

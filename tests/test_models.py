@@ -8,7 +8,7 @@ from oldcad.model.drawing import Drawing
 from oldcad.model.shapes import Colour, Fill, Line, Pen
 from oldcad.shared.facing import has_depth, in_space
 
-MODELS = ["anim8or", "cobra", "cycas", "cycasamiga", "designworkshop", "easymodel", "metasequoia"]
+MODELS = ["anim8or", "cad3d", "cobra", "cycas", "cycasamiga", "designworkshop", "easymodel", "metasequoia"]
 RED = Colour(rgb=(200, 0, 0))
 
 
