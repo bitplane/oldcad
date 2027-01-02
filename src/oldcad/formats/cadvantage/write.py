@@ -17,7 +17,8 @@ from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Line, Lines, Marker, Text
 from oldcad.shared import typefaces
 from oldcad.shared.extent import around, millimetre
-from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.shared.simplify import DOT, Limits
+from oldcad.shared.writer import Writer
 
 FURTHEST = 1e9
 LETTERS = 127  # in a text. A much longer one ends the program
@@ -68,16 +69,7 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
-    kept = _kept(before, original) if before and original.unit == before.unit else {}
-    plain = at_real_size(original)
-    new = simplify(plain, LIMITS, same=set(kept))
-    if source and (source.lost or source.rest):
-        new.note("file-lost: What couldn't be read in the file was left out")
-    return _Writer(new, source, kept, _plot_scale(plain, new)).run(), new.notes
+    return _Writer(original).run()
 
 
 def _plot_scale(plain, new):
@@ -134,28 +126,32 @@ def _encoded(text):
     return text.replace("\0", " ").encode("cp1252", "replace")
 
 
-class _Writer:
-    def __init__(self, new, source, kept, scale):
-        self.new, self.source, self.kept = new, source, kept
-        self.scale = scale
-        if source and scale_of(source.header) and math.isclose(scale, source.header.scale, rel_tol=CLOSE):
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def convert(self, source):
+        return convert(source)
+
+    def unchanged(self):
+        return _kept(self.before, self.original) if self.original.unit == self.before.unit else {}
+
+    def prepared(self):
+        self.plain = super().prepared()
+        return self.plain
+
+    def file(self):
+        source = self.source
+        if source and (source.lost or source.rest):
+            self.new.note("file-lost: What couldn't be read in the file was left out")
+        self.scale = _plot_scale(self.plain, self.new)
+        if source and scale_of(source.header) and math.isclose(self.scale, source.header.scale, rel_tol=CLOSE):
             self.scale = source.header.scale
         self.millimetre = self.scale / tables.INCH  # of the paper, in the drawing
         self.fonts = list(source.fonts) if source else []
-
-    def run(self):
-        elements = []
-        for item in self.new.objects:
-            if item.id in self.kept:
-                elements.append(self.kept[item.id])
-                continue
-            for shape in item.shapes:
-                elements += self.elements(shape, item)
+        elements = self.made(self.new.objects)
         if len(elements) > MOST_ELEMENTS:
             raise FormatError(f"CAD Vantage can only have {MOST_ELEMENTS} objects, and this needs {len(elements)}")
-        header = (
-            replace(self.source.header, scale=self.scale) if self.source else Header(scale=self.scale, view=self.view())
-        )
+        header = replace(source.header, scale=self.scale) if source else Header(scale=self.scale, view=self.view())
         return Document(header, elements, self.fonts).to_bytes()
 
     def view(self):
@@ -169,27 +165,40 @@ class _Writer:
         x, y = (left + right) / 2, (bottom + top) / 2
         return x - wide * size / 2, y - high * size / 2, x + wide * size / 2, y + high * size / 2
 
-    def elements(self, shape, item):
-        layer = item.layer if shape.layer is None else shape.layer
-        if isinstance(shape, Marker):
-            if shape.kind != "point":
-                self.new.note("marker-lost: A mark for the screen was left out")
-                return []
-            colour = tables.stored(self.new.layers[layer].colour.rgb or tables.BLACK) if layer in self.new.layers else 0
-            size = MARK * self.millimetre
-            return [Element(raw.POINT, *map(float, place[:2]), (raw.PLUS, size), colour) for place in shape.places]
-        colour = tables.stored(self.new.rgb(shape.pen.colour, layer) or tables.BLACK)
-        if isinstance(shape, Text):
-            return self.text(shape, colour)
+    def parts(self, item, layer):
+        self.item = item
+        super().parts(item, layer)
+
+    def add(self, kind, place, values, colour, **more):
+        self.found.append(Element(kind, *place, values, colour, **more))
+
+    def colour(self, pen, layer):
+        return tables.stored(self.new.rgb(pen.colour, layer) or tables.BLACK)
+
+    def marker(self, shape, layer):
+        if shape.kind != "point":
+            self.new.note("marker-lost: A mark for the screen was left out")
+            return
+        colour = tables.stored(self.new.layers[layer].colour.rgb or tables.BLACK) if layer in self.new.layers else 0
+        for place in shape.places:
+            self.add(raw.POINT, map(float, place[:2]), (raw.PLUS, MARK * self.millimetre), colour)
+
+    def path(self, shape, layer):
+        """A line, arc or several lines, which can also be how a point looks."""
+        colour = self.colour(shape.pen, layer)
         style, width = self.look(shape.pen)
-        if item.word == KINDS[raw.POINT] and not style and not width and (mark := _mark(shape)):
-            return [Element(raw.POINT, *mark[1], (mark[0], mark[2]), colour)]
-        if isinstance(shape, Arc):
-            return [self.arc(shape, style, width, colour)]
-        lines = shape.lines if isinstance(shape, Lines) else [shape.places]
-        if isinstance(shape, Line) and shape.closed and len(shape.places) > 2:
-            lines = [[*shape.places, shape.places[0]]]
-        return [found for points in lines for found in self.line(points, style, width, colour)]
+        if self.item.word == KINDS[raw.POINT] and not style and not width and (mark := _mark(shape)):
+            self.add(raw.POINT, mark[1], (mark[0], mark[2]), colour)
+        elif isinstance(shape, Arc):
+            self.bend(shape, style, width, colour)
+        else:
+            lines = shape.lines if isinstance(shape, Lines) else [shape.places]
+            if isinstance(shape, Line) and shape.closed and len(shape.places) > 2:
+                lines = [[*shape.places, shape.places[0]]]
+            for points in lines:
+                self.straight(points, style, width, colour)
+
+    round = lines = path
 
     def look(self, pen):
         """The line type and the width."""
@@ -204,37 +213,35 @@ class _Writer:
             self.new.note("width-changed: Wide lines have round ends")
         return style, float(width)
 
-    def line(self, points, style, width, colour):
+    def straight(self, points, style, width, colour):
         points = [tuple(map(float, point[:2])) for point in points]
-        found = [
-            Element(raw.LINE, *start, (style, width, *end), colour)
-            for start, end in itertools.pairwise(points)
-            if start != end
-        ]
-        return found or [self.dot(points[0], width, colour)]
+        pairs = [(start, end) for start, end in itertools.pairwise(points) if start != end]
+        for start, end in pairs:
+            self.add(raw.LINE, start, (style, width, *end), colour)
+        if not pairs:
+            self.dot(points[0], width, colour)
 
     def dot(self, place, width, colour):
         """A small filled circle. The program refuses a line or circle without a size."""
         width = width or DOT * self.millimetre
-        return Element(raw.CIRCLE, *place, (0, width / 2, width / 4), colour)
+        self.add(raw.CIRCLE, place, (0, width / 2, width / 4), colour)
 
-    def arc(self, shape, style, width, colour):
+    def bend(self, shape, style, width, colour):
         centre, radius = tuple(map(float, shape.centre[:2])), abs(float(shape.radius))
-        if not radius:
-            return self.dot(centre, width, colour)
-        if abs(shape.end - shape.start) >= math.tau - CLOSE:
-            return Element(raw.CIRCLE, *centre, (style, width, radius), colour)
         start, end = sorted((shape.start, shape.end))
-        if start == end:
-            return self.dot(along(centre, start, radius), width, colour)
-        return Element(raw.ARC, *centre, (style, width, start % math.tau, end % math.tau, radius), colour)
+        if not radius:
+            self.dot(centre, width, colour)
+        elif end - start >= math.tau - CLOSE:
+            self.add(raw.CIRCLE, centre, (style, width, radius), colour)
+        elif start == end:
+            self.dot(along(centre, start, radius), width, colour)
+        else:
+            self.add(raw.ARC, centre, (style, width, start % math.tau, end % math.tau, radius), colour)
 
     # Text.
 
-    def text(self, shape, colour):
+    def text(self, shape, layer):
         words = _encoded(shape.text)
-        if not shape.text.strip() or not shape.height:
-            return []
         font = self.font(shape)
         face, bold = typefaces.face_of(font.face, font.looks[-1]), font.weight >= tables.BOLD
         size = shape.height / face.capital
@@ -250,7 +257,7 @@ class _Writer:
             align, turned = ALIGNS[shape.align] | raw.TOP, -angle % math.tau
             place = along(place, angle, 0, face.rise * size)
         values = font.number, size / self.scale, angle, turned, align, len(words) + 1
-        return [Element(raw.TEXT, *place, values, colour, words + b"\0")]
+        self.add(raw.TEXT, place, values, self.colour(shape.pen, layer), text=words + b"\0")
 
     def font(self, shape):
         """The entry for a font, which is a new one if there isn't one like it."""

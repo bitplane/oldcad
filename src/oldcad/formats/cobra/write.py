@@ -18,7 +18,8 @@ from oldcad.shared.extent import points_of
 from oldcad.shared.facing import is_deep
 from oldcad.shared.fonts.risccad import FONT
 from oldcad.shared.lettering import nearest
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, simplify
+from oldcad.shared.writer import Writer
 
 MOST = 99  # points, edges or faces
 MOST_CORNERS = 28  # of a face
@@ -66,37 +67,7 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of an object, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, (raw.Document, raw.Animation)) else None
-    before = convert(source) if source else None
-    if before and before == original and source.original:
-        return source.original, []
-    kept = {}
-    if isinstance(source, raw.Document) and before.views == original.views and before.up == original.up:
-        were = {item.id: item for item in before.objects}
-        kept = {item.id: item.source for item in original.objects if were.get(item.id) == item}
-    plain = at_real_size(original)
-    own = isinstance(source, raw.Document) or any(view.turn not in (None, Place()) for view in original.views.values())
-    size = None
-    for rough in (None, *ROUGH):
-        new = simplify(plain, LIMITS, size / rough if rough and size else None, same=kept)
-        if size is None:
-            size = _size(new)
-        writer = _Writer(new, kept, own)
-        found = writer.run()
-        if _fits(found):
-            break
-    if not _fits(found) and _fits(replace(found, faces=[])) and found.edges:
-        found.faces = []
-        new.note(f"solid-lost: The faces were left out, as {PROGRAM} only has room for the edges")
-    if not _fits(found):
-        points, edges, *_ = found.counts
-        new.note(f"file-info: {PROGRAM} only has room for about 80 points and edges, and this has {points} and {edges}")
-    found.maxima = _maxima(found, source.maxima if isinstance(source, raw.Document) else raw.MAXIMA)
-    if isinstance(source, raw.Animation):
-        new.note("picture-changed: An animation that has changed is written as an object, with the pictures that show")
-    if source and source.problem:
-        new.note("file-lost: What couldn't be read in the file was left out")
-    return found.to_bytes(), new.notes
+    return _Writer(original).run()
 
 
 def _room(counts):
@@ -132,58 +103,98 @@ def _deep(point):
     return tuple(map(float, point if len(point) == 3 else (*point, 0)))
 
 
-class _Writer:
-    def __init__(self, new, kept, own):
+class _Writer(Writer):
+    limits, document = LIMITS, (raw.Document, raw.Animation)
+
+    def convert(self, source):
+        return convert(source)
+
+    def stays(self):
+        return bool(self.source.original)
+
+    def as_it_was(self):
+        return self.source.original
+
+    def begin(self):
         """Something of the program's own, or that says where it's seen from, stays as it lies."""
-        self.new, self.kept = new, kept
-        self.found = raw.Document()
+        self.was = self.source if isinstance(self.source, raw.Document) else None
+        views = self.original.views.values()
+        self.own = bool(self.was) or any(view.turn not in (None, Place()) for view in views)
+
+    def unchanged(self):
+        before, original = self.before, self.original
+        alike = self.was and before.views == original.views and before.up == original.up
+        return super().unchanged() if alike else {}
+
+    def simplified(self):
+        plain, size = self.prepared(), None
+        for rough in (None, *ROUGH):
+            self.new = simplify(plain, self.limits, size / rough if rough and size else None, same=self.same)
+            if size is None:
+                size = _size(self.new)
+            self.draw()
+            if _fits(self.object):
+                break
+        return self.new
+
+    def file(self):
+        new, found = self.new, self.object
+        if not _fits(found) and _fits(replace(found, faces=[])) and found.edges:
+            found.faces = []
+            new.note(f"solid-lost: The faces were left out, as {PROGRAM} only has room for the edges")
+        if not _fits(found):
+            points, edges, *_ = found.counts
+            new.note(
+                f"file-info: {PROGRAM} only has room for about 80 points and edges, and this has {points} and {edges}"
+            )
+        found.maxima = _maxima(found, self.was.maxima if self.was else raw.MAXIMA)
+        if self.source and not self.was:
+            new.note(
+                "picture-changed: An animation that has changed is written as an object, with the pictures that show"
+            )
+        if self.source and self.source.problem:
+            new.note("file-lost: What couldn't be read in the file was left out")
+        return found.to_bytes()
+
+    def draw(self):
+        """Makes the object, which has what stays first."""
+        new = self.new
+        self.object = raw.Document()
         self.places = {}  # the number of the point at each place
         self.edges = set()
         self.names = iter(NAMES)
         self.used = set()
-        shapes = [shape for item in _every(new.objects) if item.id not in kept for shape in item.shapes]
+        shapes = [shape for item in _every(new.objects) if item.id not in self.same for shape in item.shapes]
         # Something flat would lie on the ground, where the program only shows it from the side.
-        self.flat = not own and not kept and not any(map(is_deep, shapes))
-        self.standing = self.flat or new.up == "y"
+        flat = not self.own and not self.same and not any(map(is_deep, shapes))
+        self.standing = flat or new.up == "y"
         self.speck = _size(new) * SPECK
-
-    def run(self):
-        for source in self.kept.values():
-            self.found.points += source.points
-            self.found.edges += source.edges
-            self.found.faces += source.faces
+        for source in self.same.values():
+            self.object.points += source.points
+            self.object.edges += source.edges
+            self.object.faces += source.faces
             self.edges |= set(map(frozenset, source.edges))
             self.used |= {point.name for point in source.points}
             for number, point in enumerate(source.points, 1):
                 self.places.setdefault(_rounded(point.place), number)
-        for item in _every(self.new.objects):
-            if item.id not in self.kept:
-                for shape in item.shapes:
-                    self.shape(shape, item.layer if shape.layer is None else shape.layer)
-        if not self.found.points:
+        self.made(new.objects)
+        if not self.object.points:
             raise FormatError(f"There's nothing to draw, and {PROGRAM} can't have an empty file")
-        if self.flat:
-            self.new.note("object-changed: It stands up, as the program looks at things from the front")
-        return self.found
+        if flat:
+            new.note("object-changed: It stands up, as the program looks at things from the front")
 
-    def shape(self, shape, layer):
-        if isinstance(shape, Mesh):
-            self.mesh(shape, layer)
-        elif isinstance(shape, Marker):
-            for point in shape.places:
-                self.point(point)
-        elif isinstance(shape, Area):
-            self.area(shape)
-        elif self.new.rgb(shape.pen.colour, layer) == PAPER:
-            self.new.note("colour-lost: Lines in the colour of the paper were left out")
-        else:
-            lines = shape.lines if isinstance(shape, Lines) else None
-            if isinstance(shape, Text):
-                lines = self.letters(shape)
-            elif lines is None:
-                lines = [[*shape.places, shape.places[0]] if shape.closed else shape.places]
-            for points in lines:
-                self.line([self.point(point) for point in points])
+    def keep(self, item, layer):
+        """It's there already."""
+
+    def unseen(self, colour, layer):
+        if self.new.rgb(colour, layer) != PAPER:
+            return False
+        self.new.note("colour-lost: Lines in the colour of the paper were left out")
+        return True
+
+    def marker(self, shape, layer):
+        for point in shape.places:
+            self.point(point)
 
     def point(self, point):
         place = _deep(point)
@@ -194,8 +205,8 @@ class _Writer:
             place = z, x, y
         place = _rounded(0 if abs(value) < self.speck else value for value in place)
         if place not in self.places:
-            self.found.points.append(raw.Point(self.name(), place))
-            self.places[place] = len(self.found.points)
+            self.object.points.append(raw.Point(self.name(), place))
+            self.places[place] = len(self.object.points)
         return self.places[place]
 
     def name(self):
@@ -204,11 +215,20 @@ class _Writer:
         self.used.add(name)
         return name
 
-    def line(self, numbers):
+    def line(self, points, pen, layer):
+        self.join([self.point(point) for point in points])
+
+    def join(self, numbers):
         for ends in itertools.pairwise(numbers):
             if ends[0] != ends[1] and frozenset(ends) not in self.edges:
                 self.edges.add(frozenset(ends))
-                self.found.edges.append(ends)
+                self.object.edges.append(ends)
+
+    def path(self, shape, layer):
+        if isinstance(shape, Mesh):
+            self.mesh(shape, layer)
+        else:
+            super().path(shape, layer)
 
     def mesh(self, shape, layer):
         numbers = [self.point(shape.places[place]) for face in shape.faces for place in face]
@@ -218,16 +238,16 @@ class _Writer:
             corners = [next(numbers) for _ in face]
             for ends, side in zip(zip(corners, [*corners[1:], corners[0]], strict=True), sides, strict=True):
                 if side or bare:
-                    self.line(ends)
+                    self.join(ends)
             self.face(corners)
         if shape.fill and self.new.rgb(shape.fill.colour, layer) != PAPER:
             self.new.note(NO_FILLS)
 
-    def area(self, shape):
+    def area(self, shape, layer):
         edges = curves.boundaries(shape, self.new_size(shape))
         for edge in edges:
             corners = [self.point(point) for point in edge]
-            self.line([*corners, corners[0]])
+            self.join([*corners, corners[0]])
             if len(edges) == 1:
                 self.face(corners)
         if len(edges) > 1:
@@ -244,17 +264,17 @@ class _Writer:
         if len(corners) > MOST_CORNERS:
             self.new.note(f"solid-changed: A face with more than {MOST_CORNERS} corners became its edges")
         elif len(set(corners)) > 2:
-            self.found.faces.append(corners)
+            self.object.faces.append(corners)
 
-    def letters(self, shape):
+    def text(self, shape, layer):
         known = lettering.KNOWN[FONT].letters
         plain = "".join(nearest(letter, known) for letter in shape.text)
-        if not plain.strip() or not shape.height:
-            return []
+        if not plain.strip():
+            return
         self.new.note(f"text-changed: A text became lines, as {PROGRAM} has no others")
         if plain != shape.text:
             self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
-        return lettering.lines(replace(shape, text=plain, font=FONT)).lines
+        self.lines(lettering.lines(replace(shape, text=plain, font=FONT)), layer)
 
 
 def _rounded(place):

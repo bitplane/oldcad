@@ -14,7 +14,8 @@ from oldcad.shared import curves, geometry, lettering
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.fonts.autosketch import FONTS
 from oldcad.shared.lettering import nearest
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, simplify
+from oldcad.shared.writer import Writer
 
 UPRIGHT = Place(y=(0, 0, -1), z=(0, 1, 0))  # for a model that has z going up
 COARSER = 1000, 300, 100  # how many times smaller than the drawing the errors of a curve can be, if it has to be so
@@ -62,34 +63,6 @@ class Wire:
     kept: object = None  # what it was in the file, if it's from there and hasn't changed
 
 
-def unchanged(original, before):
-    """The objects of a drawing that are still as they were in the file, by their numbers."""
-    were = {item.id: item for item in before.objects} if before and before.unit == original.unit else {}
-    return {item.id: item.source for item in original.objects if item.visible and were.get(item.id) == item}
-
-
-def wires(original, limits, same, needs, most, seen_across):
-    """Every line and face, and the drawing with the notes on what was lost.
-
-    `same` has what's kept from the file. Curves get coarser while `needs` says that it takes more than `most`, and
-    then texts are left out. `seen_across` is how many dots of the screen a new drawing gets, or 0 if it stays as big.
-    """
-    plain = at_real_size(original)
-    way, size = _way(plain), None
-    for level, parts in enumerate((None, *COARSER, COARSER[-1])):
-        new = simplify(plain, limits, size / parts if size and parts else None, same, way)
-        maker = _Maker(new, same, seen_across, level > len(COARSER))
-        found = maker.run()
-        size = maker.across
-        if needs(found) <= most:
-            break
-    else:
-        raise FormatError(f"There's more in the drawing than {limits.program} has room for")
-    if new.unit:
-        new.note("unit-info: The file doesn't say what unit its numbers are in")
-    return found, new
-
-
 def _way(original):
     """How to turn a drawing so that it's upright when it's seen from the front."""
     if original.front and original.views:
@@ -101,27 +74,58 @@ def _way(original):
     return Place() if plan and way_to_face(original, seen) in (None, Place()) else UPRIGHT
 
 
-class _Maker:
-    def __init__(self, new, same, dots, without_text):
-        self.new, self.same, self.dots, self.without_text = new, same, dots, without_text
-        self.across = _size([point for item in new.objects for shape in item.shapes for point in _points(shape)])
+class WireWriter(Writer):
+    """Puts a drawing in a file for one of these programs, as the `wires` that it became.
 
-    def run(self):
-        found = []
-        for item in self.new.objects:
-            if item.id in self.same:
-                found.append(Wire([], None, kept=self.same[item.id]))
-                continue
-            for shape in item.shapes:
-                layer = item.layer if shape.layer is None else shape.layer
-                for points, colour, closed in self.lines(shape):
-                    rgb = self.new.rgb(colour, layer if layer in self.new.layers else min(self.new.layers))
-                    points = [tuple((*point, 0)[:3]) for point in points]
-                    if rgb == self.new.paper:
-                        self.new.note("colour-lost: Something that's the colour of the paper was left out")
-                    elif points and all(math.isfinite(value) for point in points for value in point):
-                        found.append(Wire(points, rgb, closed))
-        return self.joined(found)
+    `most` is how much there can be of what it `needs`. Curves get coarser while there's more, and then texts are left
+    out. A new drawing gets as many `dots` of the screen, and goes in a `room` that says how far to the right and up from
+    the middle there is to see. `deepest` is what a number can be, and `eye` how far away the program looks from.
+    """
+
+    most, dots, room, deepest, eye = 1, 0, (0, 0), math.inf, math.inf
+
+    def begin(self):
+        if self.before and self.before.unit != self.original.unit:
+            self.source = self.before = None
+
+    def unchanged(self):
+        seen = {item.id for item in self.original.objects if item.visible}
+        return {number: kept for number, kept in super().unchanged().items() if number in seen}
+
+    def needs(self, found):
+        """How much of the room there is some wires take."""
+        raise NotImplementedError
+
+    def simplified(self):
+        plain = self.prepared()
+        way, size = _way(plain), None
+        for level, parts in enumerate((None, *COARSER, COARSER[-1])):
+            self.new = new = simplify(plain, self.limits, size / parts if size and parts else None, self.same, way)
+            self.across = _size([point for item in new.objects for shape in item.shapes for point in _points(shape)])
+            self.without_text = level > len(COARSER)
+            self.wires = self.joined(self.made(new.objects))
+            size = self.across
+            if self.needs(self.wires) <= self.most:
+                break
+        else:
+            raise FormatError(f"There's more in the drawing than {self.limits.program} has room for")
+        if new.unit:
+            new.note("unit-info: The file doesn't say what unit its numbers are in")
+        if not self.before:
+            self.wires = placed(self.wires, new, self.room, self.deepest, self.eye)
+        return new
+
+    def keep(self, item, layer):
+        self.found.append(Wire([], None, kept=self.same[item.id]))
+
+    def add(self, points, colour, closed, layer):
+        """One wire, unless it can't be seen."""
+        rgb = self.new.rgb(colour, layer if layer in self.new.layers else min(self.new.layers))
+        points = [tuple((*point, 0)[:3]) for point in points]
+        if rgb == self.new.paper:
+            self.new.note("colour-lost: Something that's the colour of the paper was left out")
+        elif points and all(math.isfinite(value) for point in points for value in point):
+            self.found.append(Wire(points, rgb, closed))
 
     def joined(self, found):
         """Lines that meet made into one, and each only once."""
@@ -153,29 +157,29 @@ class _Maker:
                 others.append(Wire(points[:-1] if closed else points, rgb, closed))
         return others
 
-    def lines(self, shape):
-        """The points along each line of a shape, its colour, and whether it's closed."""
-        if isinstance(shape, Text):
-            return [(points, shape.pen.colour, False) for points in self.text(shape)]
-        if isinstance(shape, Mesh):
-            return self.solid(shape)
-        if isinstance(shape, Area):
-            return self.area(shape)
-        if isinstance(shape, Marker):
-            if shape.kind == "point":
-                colour = next(iter(self.new.layers.values())).colour
-                return [([point], colour, False) for point in shape.points]
+    def marker(self, shape, layer):
+        if shape.kind != "point":
             self.new.note("marker-lost: A mark for the screen was left out")
-            return []
-        found = self.thin(shape.points, shape.pen, shape.closed)
-        return [(points, shape.pen.colour, closed) for points, closed in found]
+            return
+        for point in shape.points:
+            self.add([point], next(iter(self.new.layers.values())).colour, False, layer)
+
+    def path(self, shape, layer):
+        if isinstance(shape, Mesh):
+            self.solid(shape, layer)
+        else:
+            self.edge(shape.points, shape.pen, shape.closed, layer)
+
+    def edge(self, points, pen, closed, layer):
+        for part, whole in self.thin(points, pen, closed):
+            self.add(part, pen.colour, whole, layer)
 
     def thin(self, points, pen, closed):
         """A line without a width, or both edges of one that's so wide that they'd show."""
         if not pen.width:
             return [(points, closed)]
         level = len({(*point, 0)[2] for point in points}) == 1
-        shows = pen.width * (self.dots / (self.across or 1) if self.dots else 1) > 3
+        shows = pen.width * (1 if self.before else self.dots / (self.across or 1)) > 3
         whole = [*points, points[0]] if closed else points
         edge = geometry.widen([point[:2] for point in whole], pen.width) if level and shows else []
         if not edge:
@@ -184,37 +188,39 @@ class _Maker:
         self.new.note("width-changed: A wide line became its edges")
         return [([(*point, *points[0][2:]) for point in edge], True)]
 
-    def area(self, shape):
-        pen = shape.pen
-        colour = (pen or shape.fill).colour
+    def area(self, shape, layer):
         self.new.note("fill-lost: An area isn't filled, and only has its edges")
-        edges = [edge for edge in curves.boundaries(shape, 0) if edge]
-        closed = not (pen and shape.open)
-        found = [part for edge in edges for part in (self.thin(edge, pen, closed) if pen else [(edge, closed)])]
-        return [(points, colour, closed) for points, closed in found]
+        for edge in filter(None, curves.boundaries(shape, 0)):
+            if shape.pen:
+                self.edge(edge, shape.pen, not shape.open, layer)
+            else:
+                self.add(edge, shape.fill.colour, True, layer)
 
-    def solid(self, shape):
+    def solid(self, shape, layer):
         look = shape.pen or shape.fill
         if not look:
-            return []
+            return
         if not shape.smooth and not shape.hidden:
-            return [([shape.points[place] for place in face], look.colour, True) for face in shape.faces]
+            for face in shape.faces:
+                self.add([shape.points[place] for place in face], look.colour, True, layer)
+            return
         # Something that's round all over has no edges, so it gets the ones between its flat sides.
-        edges = shape.edges or replace(shape, smooth=0, hidden=[]).edges
-        return [(edge, look.colour, False) for edge in edges]
+        for edge in shape.edges or replace(shape, smooth=0, hidden=[]).edges:
+            self.add(edge, look.colour, False, layer)
 
-    def text(self, shape):
+    def text(self, shape, layer):
         plain = "".join(nearest(letter, _FONT.letters) for letter in shape.text.translate(ALIKE))
-        if not plain.strip() or not shape.height:
-            return []
+        if not plain.strip():
+            return
         if self.without_text:
             self.new.note("text-lost: A text was left out, as there's too much for the program")
-            return []
+            return
         if plain != shape.text:
             self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         self.new.note("text-changed: A text became lines, as the program has no others")
         width = shape.width or shape.height * _FONT.width / _FONT.height
-        return lettering.lines(replace(shape, text=plain, font=LETTERS, width=width)).lines
+        for points in lettering.lines(replace(shape, text=plain, font=LETTERS, width=width)).lines:
+            self.add(points, shape.pen.colour, False, layer)
 
 
 def _chains(lines, key):
@@ -249,14 +255,14 @@ def _chains(lines, key):
 
 
 def placed(found, new, room, furthest, eye=math.inf):
-    """The same wires at a size that fits, moved to the middle if they have to be, and how much bigger that is.
+    """The same wires at a size that fits, moved to the middle if they have to be.
 
     `room` is how far to the right and up from the middle there is to see, `furthest` what a number can be, and
     `eye` how far away the program looks from.
     """
     points = [point for wire in found for point in wire.points]
     if not points:
-        return found, 1
+        return found
     ends = [(min(values), max(values)) for values in zip(*points, strict=True)]
     middle = [(low + high) / 2 for low, high in ends]
     half = [(high - low) / 2 for low, high in ends]
@@ -271,7 +277,7 @@ def placed(found, new, room, furthest, eye=math.inf):
 
     big = not fits([value * SMALL for value in half], half[2] * SMALL)
     if stays(1) and (big or not any(half)):
-        return found, 1
+        return found
     sizes = (step * 10.0**power for power in range(SPREAD, -SPREAD, -1) for step in reversed(STEPS))
     size = next((one for one in sizes if fits([value * one for value in half], half[2] * one)), 0) if any(half) else 1
     if not size:
@@ -284,11 +290,10 @@ def placed(found, new, room, furthest, eye=math.inf):
     if not stays(size):
         move = [-value * size for value in middle]
         new.note("place-changed: It was moved to the middle of the screen")
-    moved = [
+    return [
         replace(wire, points=[tuple(a * size + b for a, b in zip(point, move, strict=True)) for point in wire.points])
         for wire in found
     ]
-    return moved, size
 
 
 def polygons(wire, most):

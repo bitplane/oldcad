@@ -12,10 +12,10 @@ from oldcad.errors import FormatError
 from oldcad.formats.quikgrid.convert import CONTOUR, PROGRAM, convert
 from oldcad.formats.quikgrid.document import GRID, Document
 from oldcad.model import solids
-from oldcad.model.drawing import Note
 from oldcad.model.shapes import Area, Marker
 from oldcad.shared import curves
 from oldcad.shared.triangles import face as triangles
+from oldcad.shared.writer import Writer
 
 NODES = 101  # along the longer side of a new grid. The older version of the program has room for 125
 SMOOTH = 0.002  # of the size of the drawing, that a curve can be away from its flat sides
@@ -26,35 +26,50 @@ MOST_FACES = 250000
 
 def write(original):
     """The bytes of a `.qg`, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    if source and convert(source) == original:
-        return source.data, []
-    notes = []
+    return _Writer(original).run()
 
-    def note(text, count=1):
-        if count:
-            notes.append(Note(text, count))
 
-    faces, loose, others, holes = _faces(original)
-    if not faces:
-        raise FormatError("QuikGrid only has surfaces, and nothing in the drawing has any height to make one from")
-    note("solid-lost: Everything that isn't a surface was left out", others)
-    note("fill-changed: A hole in an area was filled in", holes)
-    grid = _as_it_is(faces, loose)
-    if not grid:
-        note("solid-lost: A point that isn't part of a surface was left out", len(loose))
-        grid = _as_it_is(faces, [])
-    if not grid:
-        grid = _from_above(faces)
-        across, up = len(grid.across), len(grid.up)
-        note(f"solid-changed: It's now a grid of {across} by {up} heights, and only has what can be seen from above")
-    heights = [height for column in grid.columns for height in column if height is not None]
-    if not heights:
-        raise FormatError("There's nothing of the surface to see from above")
-    grid = replace(grid, added=-min(heights), degrees=bool(source and source.degrees))
-    if original.unit:
-        note("unit-lost: The file doesn't say what unit its numbers are in")
-    return grid.to_bytes(), notes
+class _Writer(Writer):
+    """Makes one grid of everything, so there aren't any objects to put in a file one by one."""
+
+    document = Document
+
+    def convert(self, source):
+        return convert(source)
+
+    def as_it_was(self):
+        return self.source.data
+
+    def simplified(self):
+        return replace(self.original, notes=[])  # as solids and curves are as good as what they'd become
+
+    def file(self):
+        def note(text, count=1):
+            if count:
+                self.new.note(text, count=count)
+
+        faces, loose, others, holes = _faces(self.new)
+        if not faces:
+            raise FormatError("QuikGrid only has surfaces, and nothing in the drawing has any height to make one from")
+        note("solid-lost: Everything that isn't a surface was left out", others)
+        note("fill-changed: A hole in an area was filled in", holes)
+        grid = _as_it_is(faces, loose)
+        if not grid:
+            note("solid-lost: A point that isn't part of a surface was left out", len(loose))
+            grid = _as_it_is(faces, [])
+        if not grid:
+            grid = _from_above(faces)
+            across, up = len(grid.across), len(grid.up)
+            note(
+                f"solid-changed: It's now a grid of {across} by {up} heights, and only has what can be seen from above"
+            )
+        heights = [height for column in grid.columns for height in column if height is not None]
+        if not heights:
+            raise FormatError("There's nothing of the surface to see from above")
+        grid = replace(grid, added=-min(heights), degrees=bool(self.source and self.source.degrees))
+        if self.new.unit:
+            note("unit-lost: The file doesn't say what unit its numbers are in")
+        return grid.to_bytes()
 
 
 def _faces(original):

@@ -18,7 +18,8 @@ from oldcad.formats.xtrkcad.document import Document
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Fill, Line, Lines, Marker, Pen, Place, Text
 from oldcad.shared import curves, geometry, parts
 from oldcad.shared.extent import around
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits
+from oldcad.shared.writer import Writer
 
 ROOM = 96, 48  # inches, for a new plan
 MARGIN = 2  # from its corner to a drawing that has to be moved
@@ -58,19 +59,7 @@ HEAD = b"#XTrkCad Version: 1.1.2, Date: Sat Feb 01 12:00:00 1997", b"", b"VERSIO
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    if source and source.library:  # which only gives a plan, as that's the kind of file this makes
-        source = None
-    before = convert(source) if source else None
-    if before and before == original and not source.problem:
-        return source.data, []
-    if before and before.unit != original.unit:
-        source = before = None
-    were = {item.id: item for item in before.objects} if before else {}
-    # Something that's only on another layer is the same too.
-    same = {item.id for item in original.objects if item.id in were and _as_it_was(item, were[item.id])}
-    new = simplify(at_real_size(original), LIMITS, same=same)
-    return _Writer(new, source, were, same).run(), new.notes
+    return _Writer(original).run()
 
 
 def _as_it_was(item, old):
@@ -92,33 +81,47 @@ def _line(*values):
     return " ".join(words).encode(raw.LETTERS, "replace") + b"\r\n"
 
 
-class _Writer:
-    def __init__(self, new, source, were, same):
-        self.new, self.source, self.were, self.same = new, source, were, same
-        self.lines = []
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def convert(self, source):
+        return convert(source)
+
+    def is_known(self, source):
+        return not source.library  # as this only makes plans
+
+    def stays(self):
+        return not self.source.problem
+
+    def as_it_was(self):
+        return self.source.data
+
+    def begin(self):
+        if self.before and self.before.unit != self.original.unit:
+            self.source = self.before = None
+        self.were = {item.id: item for item in self.before.objects} if self.before else {}
+
+    def unchanged(self):
+        """Something that's only on another layer is the same too."""
+        objects = [item for item in self.original.objects if item.id in self.were]
+        return {item.id: item.source for item in objects if _as_it_was(item, self.were[item.id])}
+
+    def file(self):
+        self.strokes = []  # the lines of the file for the object that's being made
         self.count = 0
         self.size = 1
         # The program knows a track by this number, and so do the ones that it's joined to.
-        self.kept = {item.id for item in new.objects if item.id in same}
+        self.kept = {item.id for item in self.new.objects if item.id in self.same}
         self.numbers = (number for number in itertools.count(1) if number not in self.kept)
         self.room = ROOM
-
-    def run(self):
         if not self.source:
             self.fit()
-        for item in self.new.objects:
-            if item.id in self.same:
-                self.lines += self.as_it_was(item)
-                self.count += 1
-            else:
-                if item.id in self.were and self.were[item.id].source.kind in raw.TRACKS:
-                    self.new.note("line-changed: A track that was changed is only lines now")
-                self.add(item)
-            if self.count > MOST:
-                raise FormatError(f"XTrkCad would need more than {MOST} objects for this")
-        return Document(head=self.head(), records=[raw.Record("", self.lines)]).to_bytes()
+        lines = self.made(self.new.objects)
+        if self.count > MOST:
+            raise FormatError(f"XTrkCad would need more than {MOST} objects for this")
+        return Document(head=self.head(), records=[raw.Record("", lines)]).to_bytes()
 
-    def as_it_was(self, item):
+    def keep(self, item, layer):
         """The lines of something from the file, whose neighbours and layer may have changed."""
         first, *rest = item.source.lines
         if item.source.known:
@@ -127,7 +130,8 @@ class _Writer:
             )
         if item.source.kind in raw.TRACKS:
             rest = [self.end(line) for line in rest]
-        return [first, *rest]
+        self.found += [first, *rest]
+        self.count += 1
 
     def end(self, line):
         """The end of a track, which isn't joined to anything if that has gone or is only lines now."""
@@ -190,30 +194,25 @@ class _Writer:
 
     # What goes in it.
 
-    def add(self, item):
+    def parts(self, item, layer):
         """The objects for one of the drawing's. All its lines are in one if they're on the same layer."""
-        self.strokes = []
+        if item.id in self.were and self.were[item.id].source.kind in raw.TRACKS:
+            self.new.note("line-changed: A track that was changed is only lines now")
+        self.item = item
         for shape in item.shapes:
-            layer = item.layer if shape.layer is None else shape.layer
-            layer = min(self.new.layers, default=0) if layer is None else layer
-            if self.strokes and layer != self.layer or isinstance(shape, (Text, Marker)):
+            on = layer if shape.layer is None else shape.layer
+            on = min(self.new.layers, default=0) if on is None else on
+            if self.strokes and on != self.layer or isinstance(shape, (Text, Marker)):
                 self.finish()
-            self.layer = layer
-            if isinstance(shape, Text):
-                self.text(shape)
-            elif isinstance(shape, Area):
-                self.area(shape)
-            elif isinstance(shape, Marker):
-                self.marker(item, shape)
-            else:
-                self.line(shape)
+            self.layer = on
+            self.shape(shape, on)
         self.finish()
 
     def finish(self):
         """Make an object of the lines there are so far."""
         if self.strokes:
             first = _line(raw.DRAW, next(self.numbers), self.layer, 0, 0, 0, 0.0, 0.0, 0.0)
-            self.lines += [first, *self.strokes, b"\tEND\r\n"]
+            self.found += [first, *self.strokes, b"\tEND\r\n"]
             self.count += 1
         self.strokes = []
 
@@ -233,20 +232,22 @@ class _Writer:
         if len(self.strokes) >= MOST_STROKES:
             self.finish()
 
-    def line(self, shape):
+    def path(self, shape, layer):
         look = self.rgb(shape.pen.colour), self.width(shape.pen)
         if isinstance(shape, Arc) and not any(shape.pen.dashes):
-            self.arc(parts.untilted(shape), look)
+            self.bend(parts.untilted(shape), look)
             return
         lines = [[point[:2] for point in points] for points in curves.strokes(shape, FINE)]
-        for points in self.dashes(lines, shape.pen.dashes):
+        for points in self.dashed(lines, shape.pen.dashes):
             if len(points) == 1:
                 points = points * 2
             for a, b in itertools.pairwise(points):
                 if a != b or len(points) == 2:
                     self.drawn(raw.LINE, *look, *map(float, (*a, *b)))
 
-    def dashes(self, lines, pattern):
+    round = lines = path
+
+    def dashed(self, lines, pattern):
         """The lines themselves, or all their dashes, as the program doesn't have any."""
         if not any(pattern):
             return lines
@@ -256,7 +257,7 @@ class _Writer:
             return lines
         return geometry.split_dashes(lines, pattern, MOST_DASHES)
 
-    def arc(self, shape, look):
+    def bend(self, shape, look):
         # It always goes clockwise, from a bearing.
         start, sweep = max(shape.start, shape.end), abs(shape.end - shape.start)
         if not (shape.radius > 0 and sweep):
@@ -267,7 +268,7 @@ class _Writer:
             raw.ARC, *look, *map(float, (shape.radius, *shape.centre[:2], start, 360 if whole else math.degrees(sweep)))
         )
 
-    def area(self, shape):
+    def area(self, shape, layer):
         """The edges of an area, as there's nothing to fill one with."""
         fill = self.new.rgb(shape.fill.colour, self.layer)
         if not shape.pen and fill == tables.WHITE:
@@ -277,33 +278,31 @@ class _Writer:
         pen = shape.pen or Pen(colour=shape.fill.colour)
         for edge in shape.boundaries:
             closed = not (shape.pen and shape.open)
-            self.line(Line(edge, pen, closed) if isinstance(edge, list) else replace(edge, pen=pen))
+            self.path(Line(edge, pen, closed) if isinstance(edge, list) else replace(edge, pen=pen), layer)
 
-    def marker(self, item, shape):
+    def marker(self, shape, layer):
         if shape.kind == "note":
-            note = item.attributes.get("text")
+            note = self.item.attributes.get("text")
             words = str(note.value).split("\n") if note else []
             count = sum(len(line) + 1 for line in words)
             x, y = shape.places[0][:2]
-            self.lines += [
+            self.found += [
                 _line(raw.NOTE, next(self.numbers), self.layer, 0, 0, float(x), float(y), count),
                 *(line.encode(raw.LETTERS, "replace") + b"\r\n" for line in words),
                 b"    END\r\n",
             ]
             self.count += 1
         elif shape.kind == "point":
-            self.line(Line(shape.places[:1] * 2, Pen()))
+            self.path(Line(shape.places[:1] * 2, Pen()), layer)
         else:
             self.new.note("marker-lost: A mark for the screen was left out")
 
-    def text(self, shape):
-        if not shape.text.strip() or not shape.height:
-            return
+    def text(self, shape, layer):
         size = shape.height / tables.CAPITAL
         x, y = shape.position[:2]
         number = min(WIDEST, max(1, math.floor(size * tables.POINTS + 0.5)))
         place = float(x), float(y - size * tables.LIFT)
-        self.lines.append(
+        self.found.append(
             _line(raw.TEXT, next(self.numbers), self.layer, 0, 0, 0, *place, raw.quoted(shape.text), number)
         )
         self.count += 1

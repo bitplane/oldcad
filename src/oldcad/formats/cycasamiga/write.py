@@ -11,7 +11,7 @@ from dataclasses import replace
 from oldcad.formats.cycas import labels, solids
 from oldcad.formats.cycas.convert import PAINTED, RULED
 from oldcad.formats.cycas.document import END, GUIDE, Chunk
-from oldcad.formats.cycas.write import LIMITS, Writer, written
+from oldcad.formats.cycas.write import LIMITS, CycasWriter
 from oldcad.formats.cycasamiga.convert import FONTS, LINES, LOOKS, PAPER, POINT, convert
 from oldcad.formats.cycasamiga.document import GUIDE_PEN, PENS, Document, layer, made, settings
 from oldcad.model.shapes import Colour, Pen
@@ -36,10 +36,10 @@ TAGS = {"PAT2": "PATT"}
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    return written(original, AmigaWriter, convert)
+    return AmigaWriter(original).run()
 
 
-class AmigaWriter(Writer):
+class AmigaWriter(CycasWriter):
     document = Document
     limits = replace(LIMITS, program="CYCAS 1.78", layers=255, layer_name=NAME)
     measures = ROTATED, ALIGNED
@@ -55,11 +55,14 @@ class AmigaWriter(Writer):
     given_pens = tuple((colour, round(width, 4)) for _, width, colour in LOOKS)
     given_lines = tuple(tuple(round(length * POINT, 4) for length in dashes) for dashes in LINES)
 
+    def convert(self, source):
+        return convert(source)
+
     def regrouped(self, chunk, group):
         data = chunk.data[:8] + struct.pack(">H", group) + chunk.data[10:]
         return Chunk(chunk.tag, chunk.values | {"group": group}, data)
 
-    def file(self, elements):
+    def packed(self, elements):
         old = {one.values["number"]: one for one in self.source.layers} if self.source else {}
         layers = [
             old[number]

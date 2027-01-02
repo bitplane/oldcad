@@ -13,7 +13,8 @@ from oldcad.model.shapes import Line, Lines, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import geometry, lettering
 from oldcad.shared.fonts import mcad
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 MOST_PANELS = 20000
 EXTENSIONS = {SAIL: "sail3d", RIG: "sailrig"}
@@ -38,26 +39,68 @@ LIMITS = Limits(
 
 def write(original, version=None):
     """The bytes of a `.sail3d`, or of a `.sailrig` if it was one or the version is that, and notes on what was lost."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    was = EXTENSIONS.get(source.kind) if source else None
-    if before and before == original and version in (None, was):
-        return source.data, []
-    sails, rest = _kept(original, before) if source and source.sails else ([], original.objects)
-    new = simplify(at_real_size(replace(original, objects=rest)), LIMITS)
-    lines = [line for item in new.objects for line in _lines(item, new)]
-    panels = [_along(points) for points in lines if len(points) > 1]
-    if sum(len(sail.panels) for sail in sails) + len(panels) > MOST_PANELS:
-        raise FormatError(f"Sailcut CAD was only tried with {MOST_PANELS} panels, and this needs more")
-    if (version or was) == EXTENSIONS[RIG]:
-        if panels:
-            sails.append(Sail(PROGRAM, panels, "drawing.sail3d"))
-        return Document(RIG, sails).to_bytes(), new.notes
-    name = _plain(next((sail.name for sail in sails), ""))
-    found = [replace(panel, sides=_moved(panel, sail.origin)) for sail in sails for panel in sail.panels]
-    if not found and not panels:
-        new.note("object-info: There's nothing in it that can be seen")
-    return Document(SAIL, [Sail(name or PROGRAM, found + panels)]).to_bytes(), new.notes
+    return _Writer(original, version).run()
+
+
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def __init__(self, original, version):
+        super().__init__(original)
+        self.version = version
+
+    def convert(self, source):
+        return convert(source)
+
+    def stays(self):
+        return self.version in (None, EXTENSIONS.get(self.source.kind))
+
+    def as_it_was(self):
+        return self.source.data
+
+    def begin(self):
+        self.sails, self.rest = [], self.original.objects
+        if self.source and self.source.sails:
+            self.sails, self.rest = _kept(self.original, self.before)
+
+    def unchanged(self):
+        return {}  # as only the panels of a sail stay, and not what else is in it
+
+    def prepared(self):
+        return at_real_size(replace(self.original, objects=self.rest))
+
+    def file(self):
+        sails, panels = self.sails, self.made(self.new.objects)
+        if sum(len(sail.panels) for sail in sails) + len(panels) > MOST_PANELS:
+            raise FormatError(f"Sailcut CAD was only tried with {MOST_PANELS} panels, and this needs more")
+        if (self.version or self.source and EXTENSIONS.get(self.source.kind)) == EXTENSIONS[RIG]:
+            if panels:
+                sails.append(Sail(PROGRAM, panels, "drawing.sail3d"))
+            return Document(RIG, sails).to_bytes()
+        name = _plain(next((sail.name for sail in sails), ""))
+        found = [replace(panel, sides=_moved(panel, sail.origin)) for sail in sails for panel in sail.panels]
+        if not found and not panels:
+            self.new.note("object-info: There's nothing in it that can be seen")
+        return Document(SAIL, [Sail(name or PROGRAM, found + panels)]).to_bytes()
+
+    def line(self, points, pen, layer):
+        """A panel with no width along a line, whose top goes there and whose bottom comes back."""
+        points = [(*point, 0)[:3] for point in points]
+        if len(points) > 1:
+            sides = [points[0]] * 2, points, [points[-1]] * 2, points
+            self.found.append(Panel(dict(zip(SIDES, sides, strict=True))))
+
+    def path(self, shape, layer):
+        if isinstance(shape, Mesh):
+            self.new.note("solid-changed: A solid became the lines along its edges")
+            for points in geometry.join_lines(shape.edges):
+                self.line(points, shape.pen, layer)
+        else:
+            super().path(shape, layer)
+
+    def text(self, shape, layer):
+        if letters := lettering.drawn(shape, mcad.FONT, self.new.note):
+            self.lines(letters, layer)
 
 
 def _kept(original, before):
@@ -110,26 +153,3 @@ def _moved(panel, move):
 def _plain(name):
     """A name without what XML can't have in it."""
     return "".join(letter for letter in name if letter.isprintable())
-
-
-def _lines(item, new):
-    """The lines of an object, each as a list of points."""
-    found = []
-    for shape in item.shapes:
-        if isinstance(shape, Mesh):
-            new.note("solid-changed: A solid became the lines along its edges")
-            found += geometry.join_lines(shape.edges)
-        elif isinstance(shape, Text):
-            letters = lettering.drawn(shape, mcad.FONT, new.note)
-            found += letters.lines if letters else []
-        elif isinstance(shape, Lines):
-            found += shape.lines
-        else:
-            found.append([*shape.places, shape.places[0]] if shape.closed else shape.places)
-    found = [[(*point, 0)[:3] for point in points] for points in found]
-    return found + [line for child in item.children for line in _lines(child, new)]
-
-
-def _along(points):
-    """A panel with no width along a line, whose top goes there and whose bottom comes back."""
-    return Panel(dict(zip(SIDES, ([points[0]] * 2, points, [points[-1]] * 2, points), strict=True)))

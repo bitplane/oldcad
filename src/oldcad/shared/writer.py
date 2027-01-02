@@ -207,8 +207,9 @@ class Writer:
 
     def lines(self, shape, layer):
         """Any number of lines that are one shape."""
-        for points in shape.lines:
-            self.stroke(points, shape.pen, layer)
+        if not self.unseen(shape.pen.colour, layer):
+            for points in shape.lines:
+                self.line(points, shape.pen, layer)
 
     def round(self, shape, layer):
         """An arc, with what's on its ends."""

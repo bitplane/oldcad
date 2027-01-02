@@ -21,45 +21,46 @@ LIMITS = wires.limits(PROGRAM, paper=RED)
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
-    if before and before.unit != original.unit:
-        before = None
-    same = wires.unchanged(original, before)
-    found, new = wires.wires(original, LIMITS, same, _needs, MOST, 0 if before else 2 * ROOM[0])
-    if not before:
-        found, _ = wires.placed(found, new, ROOM, DEEPEST, EYE[2])
-    if any(wire.kept is None and wire.rgb != CYAN for wire in found):
-        new.note("colour-changed: Everything has the same colour, as CAD GEM has no others")
-    document = Document()
-    for wire in found:
-        if isinstance(wire.kept, Figure):
-            _keep(document, source, wire.kept)
-    loose = [line for wire in found if not isinstance(wire.kept, Figure) for line in _lines(wire, source)]
-    if loose:
-        kept = {wire.kept.name for wire in found if isinstance(wire.kept, Figure)}
-        names = [figure.name for figure in source.figures if figure.name not in kept] if before else []
-        _add(document, loose, names[0] if names else NAME, new)
-    if not document.lines:
-        raise FormatError("There's nothing in the drawing that CAD GEM can have, and it doesn't save an empty one")
-    return document.to_bytes(), new.notes
+    return _Writer(original).run()
 
 
-def _needs(found):
-    """How many points or lines there are, whichever is more."""
-    lines = points = 0
-    for wire in found:
-        if isinstance(wire.kept, Figure):
-            first, last = wire.kept.points
-            start, end = wire.kept.lines
-            points, lines = points + last - first + 1, lines + end - start + 1
-        elif wire.kept is None:
-            points, lines = points + len(wire.points), lines + len(wire.points) - 1 + wire.closed
-        else:
-            points, lines = points + 2, lines + 1
-    return max(points, lines)
+class _Writer(wires.WireWriter):
+    limits, document = LIMITS, Document
+    most, dots, room, deepest, eye = MOST, 2 * ROOM[0], ROOM, DEEPEST, EYE[2]
+
+    def convert(self, source):
+        return convert(source)
+
+    def needs(self, found):
+        """How many points or lines there are, whichever is more."""
+        lines = points = 0
+        for wire in found:
+            if isinstance(wire.kept, Figure):
+                first, last = wire.kept.points
+                start, end = wire.kept.lines
+                points, lines = points + last - first + 1, lines + end - start + 1
+            elif wire.kept is None:
+                points, lines = points + len(wire.points), lines + len(wire.points) - 1 + wire.closed
+            else:
+                points, lines = points + 2, lines + 1
+        return max(points, lines)
+
+    def file(self):
+        new, source = self.new, self.source
+        if any(wire.kept is None and wire.rgb != CYAN for wire in self.wires):
+            new.note("colour-changed: Everything has the same colour, as CAD GEM has no others")
+        document = Document()
+        figures = [wire.kept for wire in self.wires if isinstance(wire.kept, Figure)]
+        for figure in figures:
+            _keep(document, source, figure)
+        loose = [line for wire in self.wires if not isinstance(wire.kept, Figure) for line in _lines(wire, source)]
+        if loose:
+            kept = {figure.name for figure in figures}
+            names = [figure.name for figure in source.figures if figure.name not in kept] if source else []
+            _add(document, loose, names[0] if names else NAME, new)
+        if not document.lines:
+            raise FormatError("There's nothing in the drawing that CAD GEM can have, and it doesn't save an empty one")
+        return document.to_bytes()
 
 
 def _keep(document, source, figure):

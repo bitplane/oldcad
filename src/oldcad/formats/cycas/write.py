@@ -10,7 +10,6 @@ import re
 import struct
 from collections import Counter
 from dataclasses import dataclass, field, replace
-from typing import ClassVar
 
 from oldcad.formats.cycas import labels, letters, settings, solids
 from oldcad.formats.cycas.convert import CROSSED, PAINTED, PAPER, RULED, convert, rgb
@@ -18,9 +17,9 @@ from oldcad.formats.cycas.document import END, GUIDE, MOST, Chunk, Document
 from oldcad.formats.cycas.signs import DOOR, HOLE, OTHER_SIDE, OUTWARDS, WINDOW
 from oldcad.model.buildings import Room, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Lines, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, native, ruling, triangles
+from oldcad.shared import curves, ruling, triangles
 from oldcad.shared.colours import distance
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS, ROTATED, THREE_POINT, line_of, measure_of
 from oldcad.shared.facing import has_depth
@@ -28,6 +27,7 @@ from oldcad.shared.lettering import KNOWN, nearest
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 from oldcad.shared.walls import with_doors
+from oldcad.shared.writer import Writer
 
 PROGRAM = "CYCAS 2"
 PENS, LINES = 8, 8
@@ -93,37 +93,7 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    return written(original, Writer, convert)
-
-
-def written(original, writer, convert):
-    """The same for a version of the program, given what writes and reads its files."""
-    source = original.source if isinstance(original.source, writer.document) else None
-    before = convert(source) if source else None
-    original = native.given_back(original, writer.document)
-    if before and before == original:
-        return source.to_bytes(), []
-    kept = _kept(before, original) if before else {}
-    flat = with_doors(original, lambda item: item.id not in kept and _is_wall(item))
-    flat = at_real_size(replace(flat, groups=[]))
-    if not source:
-        flat = _from_nothing(flat)
-    scale = _scale(flat)
-    laid_out = bool(flat.front and flat.views)
-    if not laid_out and not any(layer.scale for layer in flat.layers.values()):
-        flat = replace(flat, objects=[replace(item, scale=item.scale or scale) for item in flat.objects])
-    trades = {}
-    if not laid_out:
-        flat = replace(
-            flat, objects=[_ours(item, flat.unit, scale, kept, trades, writer.measures) for item in flat.objects]
-        )
-    standing = original.up == "y" and not laid_out and any(map(has_depth, flat.walk()))
-    new = simplify(flat, writer.limits, same=kept, facing=STANDING if standing else None)
-    walls = [found[0] for found in trades.values() if isinstance(found, tuple)]
-    if any(hole.opens in OTHERS for wall in walls for hole in wall.openings):
-        new.note("building-changed: Sliding, folding and garage doors are hinged ones")
-    groups = {number: group.name for group in original.groups for number in group.members}
-    return writer(new, source if kept else None, kept, scale, trades, groups).run(), new.notes
+    return CycasWriter(original).run()
 
 
 def _from_nothing(original):
@@ -282,55 +252,86 @@ class _Part:
     others: dict = field(default_factory=dict)  # the same for its other pens, by what their values are called
 
 
-@dataclass
-class Writer:
-    new: object
-    source: object
-    kept: dict  # what's in the file for the objects that stay
-    scale: float
-    trades: dict
-    groups: dict  # the name of each object's group
-    found: list = field(default_factory=list)  # a chunk, or the parts of an object with its layer and group
+class CycasWriter(Writer):
+    """Puts in `found` what stays as chunks, and anything else as parts with the layer and the group of each."""
 
-    document: ClassVar = Document
-    limits: ClassVar = LIMITS
-    measures: ClassVar = (ROTATED, ALIGNED, RADIUS, DIAMETER, THREE_POINT)  # the kinds of dimension that it has
-    fonts: ClassVar = FONTS
-    no_letters: ClassVar = ""  # that its fonts don't have, where another version's do
-    materials: ClassVar = solids.MATERIALS
-    wall_material: ClassVar = "Wall_white"
-    most_points: ClassVar = MOST_POINTS
-    point_size: ClassVar = 24  # bytes of a corner of a solid
-    pens_change: ClassVar = True  # a file has its own pens and types of line
-    rooms_have_pens: ClassVar = True
-    few: ClassVar = "eight"
-    given_pens: ClassVar = tuple((rgb(colour), width) for width, colour in settings.PENS)
-    given_lines: ClassVar = tuple(dashes for _, dashes in settings.LINES)
+    document = Document
+    limits = LIMITS
+    measures = (ROTATED, ALIGNED, RADIUS, DIAMETER, THREE_POINT)  # the kinds of dimension that it has
+    fonts = FONTS
+    no_letters = ""  # that its fonts don't have, where another version's do
+    materials = solids.MATERIALS
+    wall_material = "Wall_white"
+    most_points = MOST_POINTS
+    point_size = 24  # bytes of a corner of a solid
+    pens_change = True  # a file has its own pens and types of line
+    rooms_have_pens = True
+    few = "eight"
+    given_pens = tuple((rgb(colour), width) for width, colour in settings.PENS)
+    given_lines = tuple(dashes for _, dashes in settings.LINES)
 
-    def run(self):
+    def convert(self, source):
+        return convert(source)
+
+    def unchanged(self):
+        return _kept(self.before, self.original)
+
+    def prepared(self):
+        original, same = self.original, self.same
+        flat = with_doors(original, lambda item: item.id not in same and _is_wall(item))
+        flat = at_real_size(replace(flat, groups=[]))
+        if not self.source:
+            flat = _from_nothing(flat)
+        self.scale = scale = _scale(flat)
+        self.trades = {}
+        laid_out = bool(flat.front and flat.views)
+        if not laid_out:
+            if not any(layer.scale for layer in flat.layers.values()):
+                flat = replace(flat, objects=[replace(item, scale=item.scale or scale) for item in flat.objects])
+            ours = [_ours(item, flat.unit, scale, same, self.trades, self.measures) for item in flat.objects]
+            flat = replace(flat, objects=ours)
+        self.standing = original.up == "y" and not laid_out and any(map(has_depth, flat.walk()))
+        return flat
+
+    def simplified(self):
+        flat = self.prepared()
+        return simplify(flat, self.limits, same=self.same, facing=STANDING if self.standing else None)
+
+    def file(self):
+        walls = [found[0] for found in self.trades.values() if isinstance(found, tuple)]
+        if any(hole.opens in OTHERS for wall in walls for hole in wall.openings):
+            self.new.note("building-changed: Sliding, folding and garage doors are hinged ones")
+        if not self.same:
+            self.source = None
         self.millimetre = self.scale / 1000
+        self.rough = self.millimetre / 20
+        self.guide = False  # whether what's put in the file is a guide line
         self.names = {}  # of pens
+        self.groups = {number: group.name for group in self.original.groups for number in group.members}
         self.numbers = self.group_numbers()
-        for item in self.new.objects:
-            group = self.numbers.get(self.groups.get(item.id), 0)
-            if item.id in self.kept:
-                chunk = self.kept[item.id]
-                self.found.append(chunk if group == chunk.values["group"] else self.regrouped(chunk, group))
-                continue
-            self.parts = []  # with the layer of each
-            self.item(item, item.layer)
-            if len(self.parts) > 1 and not group:
-                group = self.next_group()
-            self.found += [(part, layer, group) for part, layer in self.parts]
+        self.found = self.made(self.new.objects)
         self.looks()
         elements = [found if isinstance(found, Chunk) else self.chunk(*found) for found in self.found]
-        return self.file(elements).to_bytes()
+        return self.packed(elements).to_bytes()
+
+    def keep(self, item, layer):
+        chunk, group = self.same[item.id], self.numbers.get(self.groups.get(item.id), 0)
+        self.found.append(chunk if group == chunk.values["group"] else self.regrouped(chunk, group))
+
+    def whole(self, item, made):
+        """Everything that an object is made of, in one group."""
+        if self.deep:
+            return made
+        group = self.numbers.get(self.groups.get(item.id), 0)
+        if len(made) > 1 and not group:
+            group = self.next_group()
+        return [(part, layer, group) for part, layer in made]
 
     def regrouped(self, chunk, group):
         data = chunk.data[:2] + struct.pack(">H", group) + chunk.data[4:]
         return Chunk(chunk.tag, chunk.values | {"group": group}, data)
 
-    def file(self, elements):
+    def packed(self, elements):
         return Document(self.settings(), elements)
 
     def group_numbers(self):
@@ -352,8 +353,7 @@ class Writer:
 
     # What's in the drawing.
 
-    def item(self, item, layer):
-        layer = layer if item.layer is None else item.layer
+    def parts(self, item, layer):
         kind, _, number = item.word.partition(":")
         trade = self.trades.get(int(number)) if number.isdecimal() and item.shapes else None
         if trade and f"{kind}:" == WALL:
@@ -361,20 +361,21 @@ class Writer:
         elif trade:
             self.room(item, trade, layer)
         else:
-            guide = item.word.startswith("guide ")
+            self.guide = item.word.startswith("guide ")
             dimensions = [shape for shape in item.shapes if isinstance(shape, Dimension)]
             for shape in item.shapes:
                 if not isinstance(shape, Dimension):
-                    self.shape(shape, layer if shape.layer is None else shape.layer, guide)
+                    self.shape(shape, layer if shape.layer is None else shape.layer)
+            self.guide = False
             self.dimensions(dimensions, layer)
-        for child in item.children:
-            self.item(child, layer)
 
     def add(self, tag, look, layer, others=None, **values):
-        self.parts.append((_Part(tag, values, look, others or {}), layer))
+        self.found.append((_Part(tag, values, look, others or {}), layer))
 
     def look(self, pen, layer):
         """The colour, width and dashes of a line."""
+        if self.guide:
+            return GUIDE
         colour = self.new.rgb(pen.colour, layer) or self.readable()
         width = pen.width if pen.on_paper and pen.width else THIN if pen.weight <= 1 else pen.weight * DOT
         dashes = pen.dashes * (1 + len(pen.dashes) % 2)
@@ -385,50 +386,42 @@ class Writer:
     def readable(self):
         return (255, 255, 255) if self.new.paper and sum(self.new.paper) < 384 else (0, 0, 0)
 
-    def shape(self, shape, layer, guide=False):
-        look = GUIDE if guide else self.look(shape.pen or Pen(), layer)
-        if isinstance(shape, Line):
-            points = [*shape.places, *(shape.places[:1] if shape.closed else ())]
-            self.lines([points], look, layer)
-        elif isinstance(shape, Mesh):
-            self.mesh(shape, look, layer)
-        elif isinstance(shape, Area):
-            self.area(shape, look, layer)
-        elif isinstance(shape, Hatch):
-            self.hatch(shape, look, layer)
-        elif isinstance(shape, Text):
-            self.text(shape, look, layer)
+    def line(self, points, pen, layer):
+        look = self.look(pen, layer)
+        for pair in itertools.pairwise(points):
+            if any(map(_height_of, pair)):
+                self.add("LIN3", look, layer, points=[(*point[:2], _height_of(point)) for point in pair])
+            else:
+                self.add("LINE", look, layer, points=[point[:2] for point in pair])
+
+    def path(self, shape, layer):
+        if isinstance(shape, Mesh):
+            self.mesh(shape, layer)
+        elif isinstance(shape, Ellipse):
+            self.round(shape, layer)
         elif isinstance(shape, Bezier):
-            points = shape.places
-            if any(_height_of(point) for point in points) or len(points) % 3 != 1:
-                self.lines(curves.strokes(shape, self.tolerance), look, layer)
-                return
-            for at in range(0, len(points) - 1, 3):
-                self.add("SPLI", look, layer, points=[point[:2] for point in points[at : at + 4]])
+            self.bezier(shape, layer)
         else:
-            self.round(shape, look, layer)
+            super().path(shape, layer)
 
-    @property
-    def tolerance(self):
-        return self.millimetre / 20
+    def bezier(self, shape, layer):
+        points = shape.places
+        if any(_height_of(point) for point in points) or len(points) % 3 != 1:
+            for line in curves.strokes(shape, self.rough):
+                self.line(line, shape.pen, layer)
+            return
+        for at in range(0, len(points) - 1, 3):
+            self.add("SPLI", self.look(shape.pen, layer), layer, points=[point[:2] for point in points[at : at + 4]])
 
-    def lines(self, lines, look, layer):
-        for points in lines:
-            for pair in itertools.pairwise(points):
-                if any(map(_height_of, pair)):
-                    self.add("LIN3", look, layer, points=[(*point[:2], _height_of(point)) for point in pair])
-                else:
-                    self.add("LINE", look, layer, points=[point[:2] for point in pair])
-
-    def round(self, shape, look, layer):
+    def round(self, shape, layer):
         if high := _height_of(shape.centre):
-            lines = curves.strokes(shape, self.tolerance)
-            self.lines([[(*point[:2], high) for point in points] for points in lines], look, layer)
+            for points in curves.strokes(shape, self.rough):
+                self.line([(*point[:2], high) for point in points], shape.pen, layer)
             return
         start, end = sorted((shape.start, shape.end))
         plain = isinstance(shape, Arc)
         self.add(
-            *("CIRC", look, layer),
+            *("CIRC", self.look(shape.pen, layer), layer),
             centre=shape.centre[:2],
             radii=(shape.radius, shape.radius) if plain else shape.radii,
             sweep=min(math.tau, end - start),
@@ -436,14 +429,14 @@ class Writer:
             turned=0 if plain else shape.angle,
         )
 
-    def text(self, shape, look, layer):
-        text = shape.text
+    def text(self, shape, layer):
+        text, look = shape.text, self.look(shape.pen, layer)
         font = shape.font if shape.font in self.fonts else letters.FONT
         if font in KNOWN:
             text = "".join(nearest(letter, KNOWN[font].steps.keys() - {*self.no_letters}) for letter in text)
             if text != shape.text:
                 self.new.note("text-changed: Some of the letters became the nearest ones that CYCAS has")
-        if not text.strip() or not shape.height:
+        if not text.strip():
             return
         if _height_of(shape.position):
             self.new.note("text-changed: A text that was higher up is on the ground")
@@ -467,16 +460,16 @@ class Writer:
             text=text,
         )
 
-    def area(self, shape, look, layer):
+    def area(self, shape, layer):
         """A colour filling or a pattern, and the line round it. One in space is a flat solid."""
-        edges = [edge for edge in curves.boundaries(shape, self.tolerance) if len(edge) > 2]
+        edges = [edge for edge in curves.boundaries(shape, self.rough) if len(edge) > 2]
         if not edges:
             return
         fill = shape.fill
         if any(_height_of(point) for edge in edges for point in edge):
             self.face(edges, fill, layer)
             if shape.pen:
-                self.lines([[*edge, edge[0]] for edge in edges], look, layer)
+                self.lines(Lines([[*edge, edge[0]] for edge in edges], shape.pen), layer)
             return
         points = self.outlines(edges)
         if fill.back or not ruling.pairs(fill):
@@ -485,7 +478,7 @@ class Writer:
             sets = [(angle, gap * self.millimetre, (0, 0)) for angle, gap in ruling.pairs(fill)[:2]]
             self.pattern(CROSSED if len(sets) > 1 else RULED, points, Pen(colour=fill.colour), layer, sets)
         if shape.pen:
-            self.lines([[*edge, edge[0]] for edge in edges], look, layer)
+            self.lines(Lines([[*edge, edge[0]] for edge in edges], shape.pen), layer)
 
     def painted(self, fill, layer):
         """One colour that's as dark as a fill is from further away."""
@@ -502,15 +495,15 @@ class Writer:
         colour = self.new.rgb(fill.colour, layer) or self.readable()
         return tuple((part * cover + other * (1 - cover)) / 255 for part, other in zip(colour, behind, strict=True))
 
-    def hatch(self, shape, look, layer):
-        edges = [edge for edge in curves.boundaries(shape, self.tolerance) if len(edge) > 2]
-        if not edges or not shape.spacing > 0:
+    def rule(self, boundaries, ways, pen, layer):
+        edges = self.edges(boundaries)
+        ((angle, spacing),) = ways
+        if not edges or not spacing > 0:
             return
         # The first line goes through the lowest corner.
-        cos, sin = math.cos(shape.angle), math.sin(shape.angle)
-        low = min(y * cos - x * sin for edge in edges for x, y, *_ in edge)
-        sets = [(shape.angle, shape.spacing, (-low * sin, low * cos))]
-        self.pattern(RULED, self.outlines(edges), shape.pen or Pen(), layer, sets)
+        cos, sin = math.cos(angle), math.sin(angle)
+        low = min(y * cos - x * sin for edge in edges for x, y in edge)
+        self.pattern(RULED, self.outlines(edges), pen, layer, [(angle, spacing, (-low * sin, low * cos))])
 
     def outlines(self, edges):
         most = self.most_points - len(edges)
@@ -551,13 +544,14 @@ class Writer:
             faces = [[plane.up(point) for point in piece] for piece in pieces]
         self.solid([side for face in faces for side in (face, face[::-1])], fill, self.look(Pen(), layer), layer, True)
 
-    def mesh(self, shape, look, layer):
+    def mesh(self, shape, layer):
+        pen = shape.pen or Pen()
         if not shape.fill:
-            self.lines(shape.edges, look, layer)
+            self.lines(Lines(shape.edges, pen), layer)
             return
         points = [(*point[:2], _height_of(point)) for point in shape.places]
         faces = [[points[corner] for corner in face[::-1]] for face in shape.faces if len(face) > 2]
-        self.solid(faces, shape.fill, look, layer)
+        self.solid(faces, shape.fill, self.look(pen, layer), layer)
 
     def solid(self, faces, fill, look, layer, flat=False):
         """Faces with their corners clockwise, seen from outside. Too many for one solid make another."""

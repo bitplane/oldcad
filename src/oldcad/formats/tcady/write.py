@@ -9,13 +9,14 @@ from dataclasses import replace
 
 from oldcad.formats.tcady.canvas import Canvas, dotted, grey, is_thin
 from oldcad.formats.tcady.convert import BLACK, EDGE, ORIGIN, PALETTE, PROGRAM, TALL, WHITE, convert, point_of
-from oldcad.formats.tcady.document import MOST_POINTS, SHEET, Picture, Polygon, blank
+from oldcad.formats.tcady.document import MOST_POINTS, SHEET, Materials, Picture, Polygon, blank
 from oldcad.model import drawing
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
 from oldcad.shared import curves, geometry, lettering, ruling
 from oldcad.shared.fonts import mcad
 from oldcad.shared.lettering import nearest
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits
+from oldcad.shared.writer import Writer
 
 VERSIONS = {"sheet": "sheet", "part": "part"}
 MARGIN = 8  # pixels from the edge of the sheet, for a drawing that's made to fit
@@ -65,16 +66,7 @@ LIMITS = Limits(
 
 def write(original, version=None):
     """The bytes of a file, and notes on what it couldn't hold. A "part" is only as big as what's in it."""
-    source = original.source if isinstance(original.source, (Picture, Polygon)) else None
-    before = convert(original.source) if original.program == PROGRAM and original.source else None
-    if before and before == original and version in (None, _version(original.source)):
-        return original.source.to_bytes(), []
-    if isinstance(source, Polygon) and version is None:
-        polygon = _polygon(original, source)
-        if polygon:
-            return polygon.to_bytes(), []
-    picture = source if isinstance(source, Picture) else None
-    return _Writer(original, before if picture else None, picture, version or _version(source)).run()
+    return _Writer(original, version).run()
 
 
 def _version(source):
@@ -105,23 +97,51 @@ def _polygon(original, source):
     return Polygon(len(corners) + 1, [corners[0], *corners, corners[-1], (0, 0)])
 
 
-class _Writer:
-    def __init__(self, original, before, source, version):
-        known = original.unit in drawing.UNITS or original.front and original.views
-        self.original, self.source, self.version = original, source, version
-        self.metric = original.unit in ("mm", "cm", "m", "km")
-        self.real = known and not source
-        self.same = {}
-        if before and (before.front, before.views, before.layers) == (original.front, original.views, original.layers):
-            were = {item.id: item for item in before.objects}
-            self.same = {item.id for item in original.objects if were.get(item.id) == item}
-        limits = replace(LIMITS, unit="in") if self.real else LIMITS
-        self.new = simplify(at_real_size(original), limits, same=self.same)
-        self.size, self.left, self.top = 1, 0, 0  # pixels to each of the drawing's units, and where the corner is
+class _Writer(Writer):
+    """Everything is drawn again, and what hasn't changed has the shapes of its own pixels."""
 
-    def run(self):
-        parts = [part for item in self.new.objects for part in self.parts(item, item.layer)]
-        size = self.place([point for shape, _ in parts for point in _points(shape)])
+    document = Picture, Polygon, Materials
+
+    def __init__(self, original, version):
+        super().__init__(original)
+        self.version = version
+
+    def convert(self, source):
+        return convert(source)
+
+    def stays(self):
+        return self.version in (None, _version(self.source))
+
+    def begin(self):
+        original, source = self.original, self.source
+        alone = isinstance(source, Polygon) and self.version is None
+        self.polygon = _polygon(original, source) if alone else None
+        self.version = self.version or _version(source)
+        if not isinstance(source, Picture):
+            self.source = self.before = None
+        known = original.unit in drawing.UNITS or original.front and original.views
+        self.metric = original.unit in ("mm", "cm", "m", "km")
+        self.real = known and not self.source
+        self.limits = replace(LIMITS, unit="in") if self.real else LIMITS
+
+    def unchanged(self):
+        before, original = self.before, self.original
+        about = "front", "views", "layers"
+        alike = all(getattr(before, name) == getattr(original, name) for name in about)
+        return super().unchanged() if alike else {}
+
+    def simplified(self):
+        return replace(self.original, notes=[]) if self.polygon else super().simplified()
+
+    def can_keep(self, item):
+        return False
+
+    def file(self):
+        if self.polygon:
+            return self.polygon.to_bytes()
+        self.size, self.left, self.top = 1, 0, 0  # pixels to each of the drawing's units, and where the corner is
+        shapes = self.made(self.new.objects)  # with the layer of each
+        size = self.place([point for shape, _ in shapes for point in _points(shape)])
         picture = blank(*size)
         if self.source:
             # What's after the end of each row isn't part of the picture, but it's kept.
@@ -133,38 +153,36 @@ class _Writer:
             for x, y in EDGE:
                 self.canvas.dot(x, y, BLACK)
         empty = list(map(bytes, self.canvas.rows))
-        for shape, layer in parts:
+        for shape, layer in shapes:
             self.draw(shape, layer)
         picture.rows = list(map(bytes, self.canvas.rows))
         if picture.rows == empty:
             self.new.note("object-info: There's nothing in it that can be seen")
-        return picture.to_bytes(), self.new.notes
+        return picture.to_bytes()
 
     # What's in each object, before it's made to fit.
 
-    def parts(self, item, layer):
-        layer = layer if item.layer is None else item.layer
-        found = []
-        for shape in item.shapes:
-            on = layer if shape.layer is None else shape.layer
-            if isinstance(shape, Text):
-                shape = self.text(shape)
-            if isinstance(shape, Area) and shape.pen:
-                edges = curves.strokes(shape, 0)
-                edges = [edge if shape.open else [*edge, edge[0]] for edge in edges if edge]
-                found += [(replace(shape, pen=None), on), (Lines(edges, shape.pen), on)]
-            elif shape:
-                found.append((shape, on))
-        return found + [part for child in item.children for part in self.parts(child, layer)]
+    def path(self, shape, layer):
+        self.found.append((shape, layer))
 
-    def text(self, shape):
+    round = lines = path
+
+    def area(self, shape, layer):
+        if shape.pen:
+            edges = curves.strokes(shape, 0)
+            edges = [edge if shape.open else [*edge, edge[0]] for edge in edges if edge]
+            self.found += [(replace(shape, pen=None), layer), (Lines(edges, shape.pen), layer)]
+        else:
+            self.found.append((shape, layer))
+
+    def text(self, shape, layer):
         plain = "".join(map(_nearest, shape.text))
-        if not plain.strip() or not shape.height:
-            return None
+        if not plain.strip():
+            return
         if plain != shape.text:
             self.new.note("text-changed: Some of the letters became the nearest ones that there are lines for")
         width = shape.width or shape.height * _FONT.width / _FONT.height
-        return lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width))
+        self.found.append((lettering.lines(replace(shape, text=plain, font=mcad.FONT, width=width)), layer))
 
     def place(self, points):
         """Work out where everything goes, and give the size of the picture in pixels."""
@@ -210,7 +228,7 @@ class _Writer:
         self.new.note(f"file-info: Its sizes are right if GRID is set to {name} before it's loaded")
         return across
 
-    def put(self, point):
+    def spot(self, point):
         """Where a point goes, in pixels from the top left."""
         x, y = (max(-FURTHEST, min(FURTHEST, value * self.size)) for value in point[:2])
         return x + self.left, self.top - y / TALL
@@ -219,7 +237,7 @@ class _Writer:
 
     def draw(self, shape, layer):
         if isinstance(shape, Area):
-            self.area(shape, layer)
+            self.fill(shape, layer)
             return
         pen = shape.pen
         lines = shape.lines if isinstance(shape, Lines) else curves.strokes(shape, 0)
@@ -238,7 +256,7 @@ class _Writer:
             self.new.note("colour-changed: A line became black")
         for line in lines:
             if line:
-                self.canvas.line([self.put(point) for point in line], colour, max(pen.weight, pen.width * self.size))
+                self.canvas.line([self.spot(point) for point in line], colour, max(pen.weight, pen.width * self.size))
 
     def own(self, rgb):
         """The number of a colour that's already in the file, or None. The program itself only draws in black."""
@@ -246,8 +264,8 @@ class _Writer:
             return PALETTE.index(rgb)
         return None
 
-    def area(self, shape, layer):
-        edges = [[self.put(point) for point in edge] for edge in curves.boundaries(shape, 0) if len(edge) > 2]
+    def fill(self, shape, layer):
+        edges = [[self.spot(point) for point in edge] for edge in curves.boundaries(shape, 0) if len(edge) > 2]
         if not edges:
             return
         fill = shape.fill
