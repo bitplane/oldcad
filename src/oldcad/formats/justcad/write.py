@@ -15,9 +15,9 @@ from oldcad.formats.justcad import document as raw
 from oldcad.formats.justcad.convert import ALIGNS, OFFSET, PROGRAM, TALL, WIDE, convert
 from oldcad.formats.justcad.document import Document, Record, Settings, Strand, Tile
 from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Marker, Text
-from oldcad.shared import native
 from oldcad.shared.extent import millimetre
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 LETTERS = 900  # in a text. The program stops at 99 when one is typed, but this many can be loaded and saved
 MOST_RECORDS = 50000  # which is what the program was tried with. It stops at 60000
@@ -28,6 +28,7 @@ HEIGHT = 4.0  # inches, of a text or an arrow, unless something says otherwise
 LAYERS_IN_LIST = 256
 METRIC = b"br"
 FONTS = "Arial", "Courier New", "MS Sans Serif", "MS Serif", "Palatino Linotype", "Tahoma", "Times New Roman", "Verdana"
+DEFINITIONS = raw.HATCH, raw.LINES  # the kinds of files that are one thing to draw with
 POINTS = {raw.LINEAR: 5, raw.RADIAL: 5, raw.LEADER: 4, raw.ANGULAR: 5}
 
 
@@ -68,21 +69,10 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source, tolerant=True) if source else None
-    original = native.given_back(original, Document)
-    if before and before == original:
-        return source.to_bytes(), []
-    if source and source.kind in (raw.HATCH, raw.LINES):
-        if _still_definition(original, source.kind):
-            return _definition(original, before)
-        source = before = None
-    same = _unchanged(before.objects, original.objects) if before and original.unit == before.unit else set()
-    plain = replace(original, objects=[_loose(item, original.unit != "in") for item in original.objects])
-    plain.symbols = [_loose(item, True) for item in original.symbols]
-    real = at_real_size(plain)
-    new = simplify(dimensions.remade(real, same, millimetre(real), FONTS), LIMITS, same=same)
-    return _Writer(original, new, source, same).run(), new.notes
+    source = original.source
+    if isinstance(source, Document) and source.kind in DEFINITIONS and _still_definition(original, source.kind):
+        return _Definition(original).run()
+    return _Writer(original).run()
 
 
 def _unchanged(before, objects):
@@ -155,37 +145,44 @@ def _plain_shape(shape, size, radius, angles):
     return raw.ARC, _data(size, _steps(centre, *points), at)
 
 
-class _Writer:
-    def __init__(self, original, new, source, same):
-        self.original, self.new, self.source, self.same = original, new, source, same
+class _Writer(Writer):
+    limits, document = LIMITS, Document
 
-    def run(self):
-        kind = self.source.kind if self.source else raw.DRAWING
-        made, left = [], []
+    def convert(self, source):
+        return convert(source, tolerant=True)
+
+    def begin(self):
+        if self.source and self.source.kind in DEFINITIONS:
+            self.source = self.before = None  # as it's something else now
+
+    def unchanged(self):
+        return super().unchanged() if self.original.unit == self.before.unit else {}
+
+    def prepared(self):
+        original = self.original
+        plain = replace(original, objects=[_loose(item, original.unit != "in") for item in original.objects])
+        plain.symbols = [_loose(item, True) for item in original.symbols]
+        real = at_real_size(plain)
+        return dimensions.remade(real, self.same, millimetre(real), FONTS)
+
+    def file(self):
+        kind, self.left = self.source.kind if self.source else raw.DRAWING, []
         if kind == raw.DRAWING:
-            left = self.names()
+            self.left = self.names()
         elif any(layer.name for layer in self.new.layers.values()):
             self.new.note("layer-lost: An associate doesn't have names for layers")
-        places = {id(record): place for place, record in enumerate(self.source.records)} if self.source else {}
-        for item in self.new.objects:
-            if item.id in self.same:
-                record = item.source
-                # The names of layers are among the objects, and stay where they were.
-                while left and left[0][0] < places.get(id(record), 0):
-                    made.append(left.pop(0)[1])
-                made.append(record)
-            else:
-                made += [
-                    record
-                    for shape in item.shapes
-                    for part in _sides(shape)
-                    if (record := self.record(part, item.layer))
-                ]
-        made += [record for _, record in left]
+        self.places = {id(record): place for place, record in enumerate(self.source.records)} if self.source else {}
+        made = [*self.made(self.new.objects), *(record for _, record in self.left)]
         if len(made) > MOST_RECORDS:
             raise FormatError(f"JustCad can only have {MOST_RECORDS} objects, and this needs {len(made)}")
         settings = self.settings() if kind == raw.DRAWING else None
         return Document(kind, settings, made).to_bytes()
+
+    def keep(self, item, layer):
+        """The names of layers are among the objects, and stay where they were."""
+        while self.left and self.left[0][0] < self.places.get(id(item.source), 0):
+            self.found.append(self.left.pop(0)[1])
+        super().keep(item, layer)
 
     def names(self):
         """A record for each layer that has a name, with where it was in the file if it was there."""
@@ -215,46 +212,41 @@ class _Writer:
         metric = self.original.unit in ("mm", "cm", "m", "km")
         return Settings(data, METRIC if metric else b"")
 
-    def record(self, shape, layer):
-        """The record for a shape that the format has, or None if there'd be nothing to see."""
+    def add(self, kind, data, layer, pen=None, *words, style=None):
+        """A record, or none if there'd be nothing to see."""
         layer = layer if layer is not None else min(self.new.layers)
-        if isinstance(shape, Marker):
-            if shape.kind != "point":
-                self.new.note("marker-lost: A mark for the screen was left out")
-                return None
-            pen = None
-            colour = self.new.layers[layer].colour
-        else:
-            pen = shape.pen
-            colour = self.new.layers[layer].colour if pen.colour.by else pen.colour
-        colour = self.colour(colour)
-        if colour is None:
+        rgb = self.new.rgb(self.new.layers[layer].colour if not pen or pen.colour.by else pen.colour)
+        rgb = rgb or tables.PENS[tables.AQUA]
+        if tuple(rgb) == tables.BLACK:
             self.new.note("colour-lost: Something that was the colour of the paper was left out")
-            return None
-        style = _style(pen) if pen else 0
-        if isinstance(shape, Text):
-            return self.text(shape, layer, colour)
-        if isinstance(shape, Dimension):
-            return self.dimension(shape, layer, colour)
-        if isinstance(shape, Marker) or isinstance(shape, Line) and shape.places[0] == shape.places[1]:
-            return Record(raw.POINT, _data(raw.NUMBERS, _steps(shape.places[0][:2])), colour, layer, style)
-        if isinstance(shape, Ellipse) and not math.isclose(*shape.radii, rel_tol=1e-6):
-            (across, up), angle = shape.radii, shape.angle
-            if up > across:
-                across, up, angle = up, across, angle + math.pi / 2
-            end = labels.along(shape.centre, angle, across)
-            data = _data(raw.NUMBERS, [*_steps(end, shape.centre[:2]), up / across])
-            return Record(raw.ELLIPSE, data, colour, layer, style)
-        kind, data = _plain_shape(shape, raw.NUMBERS, 4 * raw.RADIUS, 52)
-        return Record(kind, data, colour, layer, style)
+            return
+        style = _style(pen) if style is None and pen else style or 0
+        self.found.append(Record(kind, data, tables.stored(rgb), layer, style, *words))
 
-    def colour(self, colour):
-        rgb = self.new.rgb(colour) or tables.PENS[tables.AQUA]
-        return None if tuple(rgb) == tables.BLACK else tables.stored(rgb)
+    def marker(self, shape, layer):
+        if shape.kind != "point":
+            self.new.note("marker-lost: A mark for the screen was left out")
+            return
+        self.add(raw.POINT, _data(raw.NUMBERS, _steps(shape.places[0][:2])), layer)
 
-    def text(self, shape, layer, colour):
-        if not shape.text.strip() or not shape.height:
-            return None
+    def path(self, shape, layer):
+        """A line, or a curve that the program has."""
+        for part in _sides(shape):
+            if isinstance(part, Line) and part.places[0] == part.places[1]:
+                kind, data = raw.POINT, _data(raw.NUMBERS, _steps(part.places[0][:2]))
+            elif isinstance(part, Ellipse) and not math.isclose(*part.radii, rel_tol=1e-6):
+                (across, up), angle = part.radii, part.angle
+                if up > across:
+                    across, up, angle = up, across, angle + math.pi / 2
+                end = labels.along(part.centre, angle, across)
+                kind, data = raw.ELLIPSE, _data(raw.NUMBERS, [*_steps(end, part.centre[:2]), up / across])
+            else:
+                kind, data = _plain_shape(part, raw.NUMBERS, 4 * raw.RADIUS, 52)
+            self.add(kind, data, layer, part.pen)
+
+    round = path
+
+    def text(self, shape, layer):
         height = shape.height / tables.CAPITAL
         usual = height * tables.width(shape.text)
         length = shape.length or usual
@@ -273,9 +265,9 @@ class _Writer:
             self.new.note("text-changed: The letters are in another font, as Windows doesn't have theirs")
             font = FONTS[0]
         words = (value.encode("cp1252", "replace") for value in (shape.text, font))
-        return Record(raw.TEXT, _data(raw.NUMBERS, numbers, at), colour, layer, 0, *words)
+        self.add(raw.TEXT, _data(raw.NUMBERS, numbers, at), layer, shape.pen, *words, style=0)
 
-    def dimension(self, shape, layer, colour):
+    def dimension(self, shape, layer):
         look, places = shape.style, [point[:2] for point in shape.places]
         if isinstance(look, dimensions.Ours):
             look = look.moved(places)
@@ -296,7 +288,7 @@ class _Writer:
                 places.insert(3, places[0])
             numbers = [*_steps(*places), look.arrow, size]
         words = (value.encode("cp1252", "replace") for value in (shape.text, look.font))
-        return Record(look.kind, _data(raw.NUMBERS, numbers, at), colour, layer, line, *words)
+        self.add(look.kind, _data(raw.NUMBERS, numbers, at), layer, shape.pen, *words, style=line)
 
 
 # The definitions.
@@ -314,36 +306,58 @@ def _still_definition(original, kind):
     return all(size in item.attributes and item.attributes[size].value > 0 for size in (WIDE, TALL))
 
 
-def _definition(original, before):
-    (item,), (old,) = original.objects, before.objects
-    name = item.name.encode("cp1252", "replace")
-    kept = (item.name, item.attributes) == (old.name, old.attributes)
-    same = _unchanged(old.children, item.children) if kept else set()
-    offsets = {child.id: child.attributes.get(OFFSET) for child in item.children}
-    # The lines of multiple lines are only drawn, as where each starts and ends isn't in the file.
-    bare = [
-        child if child.id in same else replace(child, attributes={}, shapes=child.shapes or child.drawn, drawn=None)
-        for child in item.children
-    ]
+class _Definition(Writer):
+    """One hatch, or one set of multiple lines."""
+
+    document = Document
     limits = replace(LIMITS, shapes=(Arc, Line), keeps=lambda thing: isinstance(thing, Ellipse) and keeps(thing))
-    new = simplify(replace(original, objects=bare), limits, same=same)
-    records = []
-    for child in new.objects:
-        if child.id in same:
-            records.append(child.source)
-            continue
-        for shape in (part for whole in child.shapes for part in _sides(whole)):
-            colour = new.rgb(shape.pen.colour) or tables.PENS[tables.AQUA]
+
+    def convert(self, source):
+        return convert(source, tolerant=True)
+
+    def begin(self):
+        (self.whole,) = self.original.objects
+        self.name = self.whole.name.encode("cp1252", "replace")
+
+    def unchanged(self):
+        (old,), item = self.before.objects, self.whole
+        kept = (item.name, item.attributes) == (old.name, old.attributes)
+        same = _unchanged(old.children, item.children) if kept else set()
+        return {child.id: child.source for child in item.children if child.id in same}
+
+    def prepared(self):
+        # The lines of multiple lines are only drawn, as where each starts and ends isn't in the file.
+        bare = [
+            child
+            if child.id in self.same
+            else replace(child, attributes={}, shapes=child.shapes or child.drawn, drawn=None)
+            for child in self.whole.children
+        ]
+        return replace(self.original, objects=bare)
+
+    def file(self):
+        self.offsets = {child.id: child.attributes.get(OFFSET) for child in self.whole.children}
+        records = self.made(self.new.objects)
+        if not records:
+            raise FormatError("There's nothing left to put in the file")
+        return Document(self.source.kind, None, records).to_bytes()
+
+    def put(self, item, layer=None):
+        self.offset = self.offsets[item.id]
+        super().put(item, layer)
+
+    def path(self, shape, layer):
+        for part in _sides(shape):
+            colour = self.new.rgb(part.pen.colour) or tables.PENS[tables.AQUA]
             if colour == tables.BLACK:
-                new.note("colour-lost: Something that was the colour of the paper was left out")
+                self.new.note("colour-lost: Something that was the colour of the paper was left out")
                 continue
-            looks = tables.stored(colour), _style(shape.pen), name
-            if original.source.kind == raw.LINES:
-                records.append(Strand(_data(raw.STRAND, [-offsets[child.id].value * raw.STEPS]), *looks))
+            looks = tables.stored(colour), _style(part.pen), self.name
+            if self.source.kind == raw.LINES:
+                self.found.append(Strand(_data(raw.STRAND, [-self.offset.value * raw.STEPS]), *looks))
                 continue
-            sizes = [item.attributes[size].value * raw.STEPS for size in (WIDE, TALL)]
-            kind, data = _plain_shape(shape, raw.TILE, 4 * raw.TILE_RADIUS, 44)
-            records.append(Tile(kind, data[:32] + _data(8, sizes) + data[40:], *looks))
-    if not records:
-        raise FormatError("There's nothing left to put in the file")
-    return Document(original.source.kind, None, records).to_bytes(), new.notes
+            sizes = [self.whole.attributes[size].value * raw.STEPS for size in (WIDE, TALL)]
+            kind, data = _plain_shape(part, raw.TILE, 4 * raw.TILE_RADIUS, 44)
+            self.found.append(Tile(kind, data[:32] + _data(8, sizes) + data[40:], *looks))
+
+    round = path

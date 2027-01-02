@@ -96,6 +96,10 @@ class Writer:
         """The drawing before it's simplified, with what the format has of its own, such as its dimensions."""
         return at_real_size(self.original)
 
+    def can_keep(self, item):
+        """Whether something that didn't change can be put in the file as it was, or has to be made again."""
+        return True
+
     def keep(self, item, layer):
         """Puts something in the file that's still as it was."""
         self.found.append(self.same[item.id])
@@ -146,7 +150,7 @@ class Writer:
     def put(self, item, layer=None):
         """Puts an object in the file, with everything in it."""
         layer = layer if item.layer is None else item.layer
-        if item.id in self.same:
+        if item.id in self.same and self.can_keep(item):
             self.keep(item, layer)
             return
         for shape in item.shapes:

@@ -2,7 +2,6 @@
 
 import math
 import struct
-from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.draftchoice import dimensions, tables
@@ -214,9 +213,10 @@ class Records(Writer):
         self.steps = {number: (layer.scale or scale) * tables.STEP / 1000 for number, layer in layers}
 
     def put(self, item, layer=1):
-        if item.id in self.same and not isinstance(item.source, self.record_class):
-            item = replace(item, id=None)  # as there's nothing to keep
         super().put(item, layer)
+
+    def can_keep(self, item):
+        return isinstance(item.source, self.record_class)
 
     def step(self, layer):
         return self.steps.get(layer, min(self.steps.values()))
