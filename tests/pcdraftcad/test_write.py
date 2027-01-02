@@ -12,8 +12,10 @@ from oldcad.formats import pcdraftcad
 from oldcad.formats.pcdraftcad import document as raw
 from oldcad.formats.pcdraftcad.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Conic, Ellipse, Fill, Line, Pen, Place, Reference, Text
-from oldcad.shared import raster
+from oldcad.model.shapes import Arc, Area, Colour, Conic, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared import dimensions, raster
+from tests.dimension_sheet import BLACK, STRAIGHT
+from tests.dimension_sheet import found as dimensions_in
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "pc-draft-cad"
@@ -175,6 +177,44 @@ def test_symbols():
     assert [(item.number, item.turn) for item in placed[:2]] == [(1, 0), (1, 90)]
     assert placed[1].size / placed[0].size == near(2)
     assert placed[2].number == 2  # turned by a part of a degree, so it came apart
+
+
+def measured(*shapes, unit="in", drawn=True):
+    new = model.Drawing("test", unit=unit)
+    for shape in shapes:
+        measure = dimensions.measure_of(shape)
+        size = measure.value / 20
+        new.add(shape, drawn=dimensions.picture(measure, shape.text, size, BLACK) if drawn else None)
+    return new
+
+
+def length(x, y, text="", line=(0, 50)):
+    upright = not x
+    points = [(0, 0), (x, y), line, (line[0] + (not upright), line[1] + upright)]
+    return Dimension("linear", points, text=text, pen=BLACK, roles=STRAIGHT)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_dimensions(drawn):
+    document, notes = written(measured(length(120, 0), length(0, 84.5, line=(-20, 0)), drawn=drawn))
+    assert [element.kind for item in document.objects for element in item.elements] == [raw.ACROSS, raw.UP]
+    found = dimensions_in(pcdraftcad.read(document.to_bytes()))
+    assert [text for _, text in found] == ["10'- 0\"", "7'- 0  1/2\""]
+    assert not notes
+
+
+@pytest.mark.parametrize(
+    "shape",
+    [
+        length(120, 0, "about 10'"),
+        length(120.03, 0),
+        Dimension("aligned", [(0, 0), (80, 60), (-18, 24)], roles=STRAIGHT[:3]),
+    ],
+    ids=["words", "no sixteenth", "leaning"],
+)
+def test_dimensions_that_it_cannot_say(shape):
+    data, _ = pcdraftcad.write(measured(shape))
+    assert not dimensions_in(pcdraftcad.read(data))
 
 
 def test_a_symbol_that_is_far_from_its_corner():
