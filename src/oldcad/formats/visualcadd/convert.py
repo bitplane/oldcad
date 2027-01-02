@@ -24,11 +24,10 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
-    Rule,
     Text,
     named,
 )
-from oldcad.shared import curves, looking, ruling
+from oldcad.shared import curves, hatching, looking, ruling
 
 # Properties of an entity, and one of the drawing.
 LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
@@ -99,6 +98,16 @@ def copy_of(entity):
     """The name of the symbol that something is a copy of, and whether all of it has the colour of the copy."""
     found = entity.find(INSERT)
     return (string(found.unpack("33s")).lower(), bool(found.unpack("B", RECOLOURED))) if found else ("", False)
+
+
+def around(edges):
+    """The corners of an area, and the middle of the box round them, which is where its pattern is measured from."""
+    area = Area(edges, Fill())
+    xs, ys = zip(*(point[:2] for points in curves.boundaries(area, math.inf) for point in points), strict=True)
+    size = max(max(xs) - min(xs), max(ys) - min(ys))
+    corners = [[point[:2] for point in points] for points in curves.boundaries(area, size * FLATNESS or 1)]
+    xs, ys = zip(*(point for points in corners for point in points), strict=True)
+    return corners, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
 
 
 class _Converter:
@@ -369,27 +378,25 @@ class _Converter:
         if not pattern:
             self.new.note(f"fill-lost: The pattern {name} of a hatch isn't in the file")
             return [Area(edges, Fill(pen.colour, cover=0.25), pen)], None
-        rules, lines, exact = [], [], True
-        area = Area(edges, Fill())
-        xs, ys = zip(*(point for points in curves.boundaries(area, math.inf) for point in points), strict=True)
-        size = max(max(xs) - min(xs), max(ys) - min(ys))
-        corners = curves.boundaries(area, size * FLATNESS or 1)
-        xs, ys = zip(*(point for points in corners for point in points), strict=True)
-        middle = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        rules, lines = [], []
+        corners, middle = around(edges)
         for strokes in pattern.strokes:
             spacing = abs(strokes.step[1] * scale)
             if not spacing:
                 continue
-            dashes = in_turn(strokes.dashes, abs(scale), False)
-            rules.append(Rule(angle + strokes.angle, spacing, replace(pen, dashes=dashes)))
-            repeat = sum(dashes)
-            shifted = abs(math.remainder(strokes.step[0] * scale, repeat)) > repeat * CLOSE if repeat else False
-            exact = exact and not shifted and strokes.start == (0, 0)
+            family = self.family(middle, strokes, angle, scale)
+            rules.append(hatching.rule_of(family, pen))
             lines += self.strokes(corners, middle, strokes, angle, scale, MOST_LINES - len(lines))
         if lines:
             drawn.append(Lines(lines, pen))
-        # A pattern whose rows are shifted is only its lines, as there's no other way to say that.
-        return ([ruling.hatched(edges, *rules)] if rules else [], drawn) if exact else (drawn, None)
+        return [ruling.hatched(edges, *rules)] if rules else [], drawn
+
+    def family(self, middle, strokes, angle, scale):
+        cos, sin = math.cos(angle), math.sin(angle)
+        x, y = (value * scale for value in strokes.start)
+        start = middle[0] + x * cos - y * sin, middle[1] + x * sin + y * cos
+        step, dashes = (tuple(value * scale for value in values) for values in (strokes.step, strokes.dashes))
+        return hatching.Family(angle + strokes.angle, start, step, dashes)
 
     def strokes(self, corners, middle, strokes, angle, scale, most):
         """All of the lines of one family, measured from the middle of what they're in."""

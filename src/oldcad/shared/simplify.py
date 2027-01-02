@@ -682,7 +682,9 @@ class _Simplifier:
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
         if isinstance(shape, kinds.Area) and not self.limits.rules and not ruling.is_on_paper(shape.fill):
-            return [part for piece in ruling.as_hatches(shape) for part in self.simple(piece, real)]
+            flat = [[point[:2] for point in edge] for edge in curves.boundaries(shape, self.tolerance) if len(edge) > 2]
+            pieces = ruling.as_hatches(shape, flat, self.dot_size())
+            return [part for piece in pieces for part in self.simple(piece, real)]
         if isinstance(shape, ruling.Hatch) and ruling.Hatch not in self.limits.shapes:
             self.note("fill-changed: Hatching became lines")
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
@@ -1084,7 +1086,13 @@ class _Simplifier:
             return fill
         if not self.limits.fills or self.limits.keeps_fill and self.limits.keeps_fill(fill):
             colour, back = (look if not look or look.by else self.colour(look) for look in (fill.colour, fill.back))
-            return replace(fill, colour=colour, back=back)
+            rules = tuple(
+                replace(rule, pen=replace(rule.pen, colour=self.colour(rule.pen.colour)))
+                if rule.pen and not rule.pen.colour.by
+                else rule
+                for rule in fill.rules
+            )
+            return replace(fill, colour=colour, back=back, rules=rules)
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
         # A pattern whose background is the same colour as its dots would only be a solid area.
         rgb = fill.colour.rgb

@@ -21,13 +21,12 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
-    Rule,
     Text,
     named,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import geometry, ruling
-from oldcad.shared.hatching import Family, strokes
+from oldcad.shared import geometry
+from oldcad.shared.hatching import Family, rule_of, strokes
 from oldcad.shared.parts import LETTER
 
 CLOSE = 1e-6  # of the file's units, which are eight to one of the drawing's or so
@@ -345,16 +344,11 @@ class _Maker:
         turn = math.atan2(to[1] - last[1], to[0] - last[0])
         colour = self.colour(record)
         name, pen = record.text, Pen(colour=colour)
-        lines = self.document.patterns.get(name)
-        if lines:
-            places = [(angle, *_put(start, angle), step, dashes) for angle, start, step, *dashes in lines]
-        else:
-            found = tables.HATCHES.get(name, ())
-            places = [(math.radians(angle), *start, step, dashes) for angle, start, *step, dashes in found]
-        families = [_family(*place, turn, record.scale) for place in places]
+        families = families_of(self.document.patterns, name, turn, record.scale)
         level = [[point[:2] for point in loop] for loop in loops]
-        if len(families) == 1 and not families[0].dashes:
-            item.shapes.append(ruling.hatched(loops, Rule(families[0].angle, abs(families[0].step[1]), pen)))
+        rules = tuple(rule_of(family) for family in families if family.step[1])
+        if rules:
+            item.shapes.append(Area(loops, Fill(colour, rules=rules)))
         else:
             item.shapes.append(Area(loops, Fill(colour, pattern=name)))
         found = strokes(level, families) if families else None
@@ -558,6 +552,16 @@ def _put(point, angle):
     """A point, when what it's on is turned."""
     (x, y), cos, sin = point, math.cos(angle), math.sin(angle)
     return x * cos - y * sin, x * sin + y * cos
+
+
+def families_of(patterns, name, turn=0, scale=1):
+    """The sets of lines in a pattern, which is one of the file's or comes with the program."""
+    if lines := patterns.get(name):
+        places = [(angle, *_put(start, angle), step, dashes) for angle, start, step, *dashes in lines]
+    else:
+        found = tables.HATCHES.get(name, ())
+        places = [(math.radians(angle), *start, step, dashes) for angle, start, *step, dashes in found]
+    return [_family(*place, turn, scale) for place in places]
 
 
 def _family(angle, x, y, step, dashes, turn, scale):

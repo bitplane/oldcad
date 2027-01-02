@@ -33,10 +33,9 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import compound, curves, ruling
+from oldcad.shared import compound, curves, hatching, ruling
 from oldcad.shared.dimensions import places_of, remade
 from oldcad.shared.extent import millimetre
-from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, simplify
 from oldcad.shared.typefaces import length_of
 
@@ -106,7 +105,7 @@ def mixed(fill):
     return (
         bool(fill.cover < 1 and fill.back and fill.back.rgb and fill.colour.rgb)
         and not fill.shade
-        and not ruling.pairs(fill)
+        and not ruling.is_ruled(fill)
     )
 
 
@@ -135,7 +134,7 @@ def held(curve, closed=False):
 LIMITS = Limits(
     program="TurboCAD 4",
     unit="",
-    shapes=(Arc, Area, Ellipse, Hatch, Line, Lines, Marker, Reference, Text),
+    shapes=(Arc, Area, Ellipse, Line, Lines, Marker, Reference, Text),
     styles=None,
     fills=(Fill(),),
     paper=(255, 255, 255),
@@ -156,7 +155,8 @@ LIMITS = Limits(
     holes=True,
     furthest=1e9,
     keeps=keeps,
-    keeps_fill=lambda fill: not ruling.marks(fill) and (bool(ruling.pairs(fill)) or mixed(fill)),
+    rules=True,
+    keeps_fill=lambda fill: ruling.is_ruled(fill) or mixed(fill),
 )
 
 
@@ -184,12 +184,7 @@ def write(original):
     unit = unit if unit in tables.UNITS.values() else "mm"
     scale = _scale(real, unit)
     weights = {pen.weight for pen in _pens(real) if pen.weight > 0} or {1}
-    # A pattern with dashes can't be made again, so what it looks like becomes lines.
-    drawn = [
-        replace(item, shapes=item.drawn) if item.id not in same and _dashed(item) and item.drawn else item
-        for item in real.objects
-    ]
-    real = remade(replace(real, objects=drawn), same, lambda item: dimensions.as_ours(item, unit))
+    real = remade(real, same, lambda item: dimensions.as_ours(item, unit))
     limits = replace(LIMITS, unit=unit, weights=tuple(sorted(weights)))
     new = simplify(real, limits, same=same, facing=facing)
     for text in notes:
@@ -205,10 +200,6 @@ def write(original):
         new.note("fill-info: An area with overlaps may have holes where they are")
     sheet = original.front and original.millimetres
     return _Writer(new, same, source, scale, sheet, before).run(), new.notes
-
-
-def _dashed(item):
-    return any(isinstance(shape, Hatch) and any(shape.pen.dashes) for shape in item.shapes)
 
 
 def _without_windows(original, before):
@@ -630,9 +621,6 @@ class _Writer:
             return self.marker(shape, layer)
         if isinstance(shape, Area):
             return self.area(shape, layer)
-        if isinstance(shape, Hatch):
-            pattern = self.pattern([(shape.angle, shape.spacing)], shape.boundaries, shape.pen.colour)
-            return self.edges(shape.boundaries, layer, {**self.pen(None), **pattern}, True)
         look = self.pen(shape.pen)
         if isinstance(shape, Lines):
             return self.path([line for line in shape.lines if line], layer, look, False)
@@ -744,12 +732,17 @@ class _Writer:
             return []
         solid = {raw.FILL: (raw.STRING, tables.SOLID), raw.FILL_COLOUR: (raw.LONG, self.colour(fill.colour))}
         pen = self.pen(shape.pen)
-        if ruling.pairs(fill):
+        if fill.rules:
             if fill.back:
                 back = {**solid, raw.FILL_COLOUR: (raw.LONG, self.colour(fill.back))}
                 made += self.edges(shape.boundaries, layer, {**self.pen(None), **back}, True)
-            lines = [(angle, spacing * self.mm) for angle, spacing in ruling.pairs(fill)]
-            look = self.pattern(lines, shape.boundaries, fill.colour)
+            first, *others = self.patterns_of(shape)
+            for rules, colour in others:
+                # A pattern has one colour, so each of them is an object.
+                made += self.edges(
+                    shape.boundaries, layer, {**self.pen(None), **self.pattern(rules, shape, colour)}, True
+                )
+            look = self.pattern(first[0], shape, first[1])
         elif mixed(fill):
             pairs = zip(fill.colour.rgb, fill.back.rgb, strict=True)
             rgb = [round(a * fill.cover + b * (1 - fill.cover)) for a, b in pairs]
@@ -757,34 +750,49 @@ class _Writer:
             self.new.note("fill-changed: An area with dots has the colour that they look like")
         else:
             look = solid
-        wide = ruling.pairs(fill) and shape.pen and pen[raw.WIDTH][1]
+        wide = fill.rules and shape.pen and pen[raw.WIDTH][1]
         if shape.pen and (shape.open or wide):
             # The line round it doesn't close, or would make the box bigger that the pattern starts from.
             made += self.edges(shape.boundaries, layer, {**self.pen(None), **look}, True)
             return made + [part for edge in shape.boundaries for part in self.edges([edge], layer, pen, not shape.open)]
         return made + self.edges(shape.boundaries, layer, {**pen, **look}, True)
 
-    def pattern(self, lines, boundaries, ink):
-        """What an object says about lines all over it, each set with an angle and a spacing."""
-        corners = [point[:2] for edge in boundaries for point in (edge if isinstance(edge, list) else self.flat(edge))]
-        turn, spacing = lines[0]
-        if not spacing > 0 or not corners:
+    def patterns_of(self, shape):
+        """The rules of an area at their real size, and the colour of each lot."""
+        found = {}
+        flat = [
+            [point[:2] for point in (edge if isinstance(edge, list) else self.flat(edge))] for edge in shape.boundaries
+        ]
+        for rule in shape.fill.rules:
+            pen = ruling.pen_of(rule, shape.fill)
+            rule = rule if rule.dashes or pen.on_paper else replace(rule, dashes=pen.dashes)
+            if rule.spacing > 0 and any(flat):
+                found.setdefault(pen.colour, []).append(ruling.at_real_size(rule, flat, self.mm))
+        return [(rules, colour) for colour, rules in found.items()] or [([], shape.fill.colour)]
+
+    def pattern(self, rules, shape, ink):
+        """What an object says about lines all over it."""
+        corners = [
+            point[:2] for edge in shape.boundaries for point in (edge if isinstance(edge, list) else self.flat(edge))
+        ]
+        if not rules or not corners:
             return {}
-        others = tuple((round(angle - turn, 9), round(apart / spacing, 6)) for angle, apart in lines)
+        turn, spacing, base = rules[0].angle, rules[0].spacing, rules[0].origin
+        others = tuple(_line_of(rule, turn, spacing, base) for rule in rules)
         name = next((name for name, known in self.patterns.items() if known == others), None)
         if name is None:
             number = next(number for number in itertools.count(1) if b"LINES %d" % number not in self.patterns)
             name = b"LINES %d" % number
             families = [
-                [(raw.REAL, value) for value in (float(angle), 0.0, 0.0, 0.0, float(apart))]
-                + [(raw.WORD, 0), (raw.WORD, int(place + 1 < len(others)))]
-                for place, (angle, apart) in enumerate(others)
+                [(raw.REAL, value) for value in numbers]
+                + [(raw.WORD, len(dashes)), *((raw.REAL, length) for length in dashes)]
+                + [(raw.WORD, int(place + 1 < len(others)))]
+                for place, (*numbers, dashes) in enumerate(others)
             ]
             self.add_pattern(name, tables.FAMILIES, families)
             self.patterns[name] = others
         # They start from the corner of the box, and the turn is about 0,0, so it moves that corner too.
         cos, sin = math.cos(turn), math.sin(turn)
-        lowest = min(corners, key=lambda point: point[1] * cos - point[0] * sin)
         left, _, bottom, _ = _box(corners)
         return {
             raw.FILL: (raw.STRING, name),
@@ -792,8 +800,8 @@ class _Writer:
             raw.FILL_ANGLE: (raw.FLOAT, _float(turn)),
             raw.FILL_SCALE: (raw.FLOAT, _float(spacing)),
             raw.FILL_BITS: (raw.WORD, tables.FROM_BOX),
-            raw.FILL_X: (raw.FLOAT, _float(lowest[0] * cos + lowest[1] * sin - left)),
-            raw.FILL_Y: (raw.FLOAT, _float(lowest[1] * cos - lowest[0] * sin - bottom)),
+            raw.FILL_X: (raw.FLOAT, _float(base[0] * cos + base[1] * sin - left)),
+            raw.FILL_Y: (raw.FLOAT, _float(base[1] * cos - base[0] * sin - bottom)),
         }
 
     def marker(self, shape, layer):
@@ -954,3 +962,13 @@ def _number_of(rgb):
 def _float(value):
     """A number as the file keeps it, in 4 bytes."""
     return struct.unpack("<f", struct.pack("<f", value))[0]
+
+
+def _line_of(rule, turn, size, base):
+    """One set of lines in a pattern: its angle, where it starts, the step to the next line, and its dashes."""
+    family = hatching.family_of(rule)
+    cos, sin = math.cos(turn), math.sin(turn)
+    x, y = (there - start for there, start in zip(family.start, base, strict=True))
+    numbers = (x * cos + y * sin) / size, (y * cos - x * sin) / size, *(length / size for length in family.step)
+    dashes = tuple(round(length / size, 6) + 0.0 for length in family.dashes)
+    return round(family.angle - turn, 9) + 0.0, *(round(value, 6) + 0.0 for value in numbers), dashes

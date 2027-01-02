@@ -27,7 +27,6 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
-    Rule,
     Text,
 )
 from oldcad.model.shapes import named as named_points
@@ -516,14 +515,15 @@ class _Converter:
             self.new.note("fill-lost: Some areas aren't filled, as they have a picture for a pattern")
             return None
         families = self.families(item, value)
-        rules = [
-            Rule(family.angle, abs(family.step[1]), Pen(dashes=tables.dashes(family.dashes), colour=ink))
-            for family in families
-            if family.step[1]
-        ]
-        return ([ruling.hatched(loops, *rules)] if rules else []) + (
-            self.lines(edges, pen, closed) if pen else []
-        ), families
+        rules = tuple(hatching.rule_of(family) for family in families if family.step[1])
+        shapes = (
+            [Area(loops, Fill(ink, rules=rules), pen, **more)]
+            if rules
+            else self.lines(edges, pen, closed)
+            if pen
+            else []
+        )
+        return shapes, families
 
     def families(self, item, lines):
         """The sets of lines in the pattern of an object, where they are in the drawing."""

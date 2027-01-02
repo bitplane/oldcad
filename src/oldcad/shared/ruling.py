@@ -5,7 +5,7 @@ import math
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
-from oldcad.model.shapes import BY_LAYER, Area, Fill, Line, Pen, Rule, Shape
+from oldcad.model.shapes import BY_LAYER, Area, Fill, Line, Lines, Pen, Rule, Shape
 from oldcad.shared import geometry
 
 PIECE = 25  # millimetres to cut a whole line into
@@ -64,6 +64,32 @@ def alike(fill, other):
 def hatched(boundaries, *rules, **more):
     """An area with nothing on it but some lines, which each have a pen."""
     return Area(boundaries, Fill(rules[0].pen.colour, rules=rules), None, **more)
+
+
+def same_as(rules, known):
+    """How far some rules are turned from the same pattern in its usual size, and how many times bigger they are.
+
+    It's None if they're another pattern. Where the first of them starts doesn't matter.
+    """
+    if not rules or len(rules) != len(known) or not known[0].spacing > 0 or not rules[0].spacing > 0:
+        return None
+    turn, size = rules[0].angle - known[0].angle, rules[0].spacing / known[0].spacing
+    cos, sin, near = math.cos(turn), math.sin(turn), 1e-4 * rules[0].spacing
+
+    def far(rule, first):
+        return tuple(a - b for a, b in zip(rule.origin or (0, 0), first.origin or (0, 0), strict=True))
+
+    for rule, other in zip(rules, known, strict=True):
+        (x, y), place = far(other, known[0]), far(rule, rules[0])
+        ours = rule.spacing, rule.shift, *rule.dashes, *place
+        theirs = other.spacing, other.shift, *other.dashes, x * cos - y * sin, x * sin + y * cos
+        if len(ours) != len(theirs) or abs(math.sin((rule.angle - other.angle - turn) / 2)) > 1e-4:
+            return None
+        if any(abs(a - b * size) > near for a, b in zip(ours[:-2], theirs[:-2], strict=True)):
+            return None
+        if math.dist(place, (theirs[-2] * size, theirs[-1] * size)) > near:
+            return None
+    return turn, size
 
 
 def is_on_paper(fill):
@@ -174,13 +200,21 @@ def pen_of(rule, fill):
     return rule.pen or Pen(colour=fill.colour)
 
 
-def as_hatches(area):
-    """An area with rules, as the separate things that most formats have: a plain area, hatches and its outline."""
+def as_hatches(area, flat=None, millimetre=1):
+    """An area with rules, as the separate things that most formats have: a plain area, hatches and its outline.
+
+    A hatch can't say where its dashes are, so a pattern that would fall apart without that is lines, if there
+    are some `flat` edges for them.
+    """
     fill, found = area.fill, []
     if fill.back:
         found.append(replace(area, fill=replace(fill, colour=fill.back, back=None, rules=()), pen=None))
+    fixed = flat and any(rule.dashes and (rule.shift or len(fill.rules) > 1) for rule in fill.rules)
     for rule in fill.rules:
         pen = pen_of(rule, fill)
+        if fixed and (drawn := lines(flat, rule, millimetre)):
+            found.append(Lines([list(line) for line in drawn], pen, layer=area.layer))
+            continue
         if rule.dashes:
             pen = replace(pen, dashes=rule.dashes, on_paper=rule.on_paper)
         found.append(Hatch(area.boundaries, rule.spacing, rule.angle, pen, layer=area.layer))

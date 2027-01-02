@@ -17,6 +17,7 @@ from oldcad.formats.visualcadd.convert import (
     LOOK,
     MEASURES,
     PATTERN,
+    around,
     convert,
     in_turn,
     string,
@@ -35,8 +36,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent
-from oldcad.shared.ruling import Hatch
+from oldcad.shared import curves, extent, hatching, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = b"2.0.4\0Visual CADD Drawing V \0\0\0\0"
@@ -72,7 +72,7 @@ def _keeps(shape):
 LIMITS = Limits(
     program="Visual CADD",
     unit="in",
-    shapes=(Arc, Area, Ellipse, Hatch, Line, Marker, Reference, Text),
+    shapes=(Arc, Area, Ellipse, Line, Marker, Reference, Text),
     weights=tuple(range(1, MOST_WEIGHT + 1)),
     palette=tables.PALETTE,
     paper=tables.BLACK,
@@ -91,6 +91,8 @@ LIMITS = Limits(
     real_dashes=True,
     holes=True,
     keeps=_keeps,
+    keeps_fill=ruling.is_ruled,
+    rules=True,
     furthest=raw.FURTHEST / 100,
 )
 
@@ -110,8 +112,8 @@ def write(original):
     limits = LIMITS
     if source and source.header:
         # It doesn't have any tables, so it can only use what every drawing has.
-        kinds = tuple(kind for kind in limits.shapes if kind not in (Reference, Hatch))
-        limits = replace(limits, shapes=kinds, dashes=0)
+        kinds = tuple(kind for kind in limits.shapes if kind is not Reference)
+        limits = replace(limits, shapes=kinds, dashes=0, rules=False, keeps_fill=None)
     same = _unchanged(before, original) if source else []
     unit = original.unit if original.unit in tables.INCHES else "in"
     real = at_real_size(original)
@@ -144,6 +146,7 @@ class _Writer:
         self.source = source
         self.same = set(same)
         self.size = tables.INCHES[new.unit]
+        self.millimetre = extent.millimetre(new)
         if source:
             self.document = replace(
                 source,
@@ -315,21 +318,10 @@ class _Writer:
         if item.id in self.same:
             return [item.source]
         found = []
-        hatches = []
         for shape in item.shapes:
             layer = item.layer if shape.layer is None else shape.layer
             self.layer = layer if layer is not None else min(self.new.layers, default=0)
-            if isinstance(shape, Hatch):
-                # Lines that go several ways across the same area are one pattern.
-                last = hatches[-1] if hatches else None
-                if last and last[0].boundaries == shape.boundaries and last[0].pen.colour == shape.pen.colour:
-                    last.append(shape)
-                else:
-                    hatches.append([shape])
-                continue
             found += self.shape(shape)
-        for together in hatches:
-            found += self.hatch(together)
         for child in item.children:
             found += self.entities(child)
         return found
@@ -348,6 +340,8 @@ class _Writer:
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             return [self.entity(raw.POINT, [point], self.look(Colour(0, tables.WHITE))) for point in shape.places]
+        if isinstance(shape, Area) and shape.fill.rules:
+            return self.hatches(shape)
         if isinstance(shape, Area):
             look = self.look(shape.fill.colour)
             edges = self.loops(shape.boundaries, look)
@@ -411,28 +405,51 @@ class _Writer:
         entity.loops = loops
         return entity
 
-    def hatch(self, shapes):
-        """One hatch, with a pattern of its own in the file. The program always draws a line around it."""
-        first = shapes[0]
-        self.new.note("fill-changed: A hatch has a line around it, as it always does in Visual CADD")
-        strokes = []
-        for shape in shapes:
-            lengths = [length * self.size for length in shape.pen.dashes]
-            if shape.pen.on_paper:
-                lengths = [length / INCH for length in shape.pen.dashes]
-            lengths = [-length if place % 2 else length for place, length in enumerate(lengths)]
-            packed = struct.pack(f"<{len(lengths)}d", *lengths).ljust(8 * raw.MOST_LENGTHS, b"\0")
-            step = 0, shape.spacing * self.size
-            strokes.append(Strokes(shape.angle, (0, 0), step, len(lengths), packed))
-        pattern = next((known for known in self.document.patterns if known.strokes == strokes), None)
-        if not pattern:
+    def hatches(self, shape):
+        """Hatches with patterns of their own in the file. The program always draws a line around each of them."""
+        found, lots = [], {}
+        fill, (corners, middle) = shape.fill, around(shape.boundaries)
+        if fill.back:
+            found += self.shape(replace(shape, fill=replace(fill, colour=fill.back, back=None, rules=()), pen=None))
+        for rule in fill.rules:
+            if rule.spacing > 0:
+                lots.setdefault(ruling.pen_of(rule, fill).colour, []).append(rule)
+        if lots and not shape.pen:
+            self.new.note("fill-changed: A hatch has a line around it, as it always does in Visual CADD")
+        for colour, rules in lots.items():
+            pattern = self.pattern([self.strokes(rule, corners, middle) for rule in rules])
+            look = self.look(colour)
+            data = pattern.name + struct.pack("<2d3Hx", 0, 1, 1, 1, look[0])
+            found.append(self.filled(raw.HATCH, self.loops(shape.boundaries, look), look, Property(PATTERN, 1, data)))
+        if shape.pen:
+            look = self.pen(shape.pen)
+            found += [side for edge in shape.boundaries for side in self.sides(edge, look, closed=not shape.open)]
+        return found
+
+    def strokes(self, rule, corners, middle):
+        """One set of lines in a pattern, whose place is measured from the middle of the area."""
+        pen, placed = rule.pen, rule.origin is not None or rule.dashes
+        if pen and pen.dashes and not rule.dashes:
+            size = self.millimetre if pen.on_paper and not rule.on_paper else 1
+            rule = replace(rule, dashes=tuple(length * size for length in pen.dashes))
+        family = hatching.family_of(ruling.at_real_size(rule, corners, self.millimetre))
+        lengths = [length * self.size for length in family.dashes]
+        if len(lengths) > raw.MOST_LENGTHS:
+            self.new.note("fill-changed: The lines of a pattern have fewer dashes")
+            lengths = lengths[: raw.MOST_LENGTHS]
+        start = tuple((a - b) * self.size for a, b in zip(family.start, middle, strict=True)) if placed else (0, 0)
+        step = tuple(value * self.size for value in family.step)
+        packed = struct.pack(f"<{len(lengths)}d", *lengths).ljust(8 * raw.MOST_LENGTHS, b"\0")
+        return Strokes(family.angle, start, step, len(lengths), packed)
+
+    def pattern(self, strokes):
+        found = next((known for known in self.document.patterns if known.strokes == strokes), None)
+        if not found:
             names = {string(known.name) for known in self.document.patterns}
             name = next(name for name in map("HATCH{}".format, itertools.count(1)) if name not in names)
-            pattern = Pattern(name.encode().ljust(raw.NAME, b"\0"), strokes)
-            self.document.patterns.append(pattern)
-        look = self.look(first.pen.colour)
-        data = pattern.name + struct.pack("<2d3Hx", 0, 1, 1, 1, look[0])
-        return [self.filled(raw.HATCH, self.loops(first.boundaries, look), look, Property(PATTERN, 1, data))]
+            found = Pattern(name.encode().ljust(raw.NAME, b"\0"), strokes)
+            self.document.patterns.append(found)
+        return found
 
     def entity(self, kind, points, look, *properties):
         self.number += 1

@@ -7,13 +7,13 @@ from dataclasses import replace
 
 from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
-from oldcad.formats.designcad.convert import convert
+from oldcad.formats.designcad.convert import convert, families_of
 from oldcad.formats.designcad.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, extent
+from oldcad.shared import curves, extent, ruling
 from oldcad.shared.dimensions import has_another_size, remade
-from oldcad.shared.ruling import Hatch
+from oldcad.shared.hatching import rule_of
 from oldcad.shared.simplify import Limits, simplify
 
 DEFAULT = "dc3"
@@ -60,9 +60,11 @@ LIMITS = Limits(
     program="DesignCAD",
     unit="",  # it's whatever the drawing has
     paper=(255, 255, 255),
-    shapes=(Line, Arc, Ellipse, Bezier, Area, Hatch, Text, Mesh),
+    shapes=(Line, Arc, Ellipse, Bezier, Area, Text, Mesh),
     styles=tuple(tuple(map(float, style)) for style in tables.STYLES),
     fills=(Fill(),),
+    keeps_fill=lambda fill: ruling.is_ruled(fill) and not (ruling.is_on_paper(fill) and ruling.marks(fill)),
+    rules=True,
     layers=LAYERS,
     layer_name=31,
     hides_layers=False,
@@ -104,6 +106,8 @@ class _Writer:
         self.original = original
         self.axes = axes
         self.source = before.source if before else None
+        self.patterns = self.source.patterns if self.source else {}
+        self.millimetre = extent.millimetre(original)
         self.records = []
         self.solids = 0
         self.unit = self.source.unit if self.source and self.source.unit else UNIT
@@ -181,7 +185,6 @@ class _Writer:
             Ellipse: self.ellipse,
             Bezier: self.bezier,
             Area: self.area,
-            Hatch: self.hatch,
             Text: self.text,
             Mesh: self.mesh,
             Dimension: self.dimension,
@@ -254,19 +257,49 @@ class _Writer:
 
     def area(self, shape):
         """There's nothing solid but wide lines, so it's a hatch whose lines are close together."""
+        if shape.fill.rules:
+            yield from self.pattern(shape)
+            return
         self.new.note("fill-lost: DesignCAD doesn't fill areas, so they have a very close hatch")
         pen = Pen(colour=shape.fill.colour)
         loops = curves.boundaries(shape, self.across / FILLED / 10)
-        yield from self.hatched(loops, self.across / FILLED, 0, pen)
+        yield from self.hatched(loops, self.across / FILLED / tables.LINES_APART, 0, pen)
         if shape.pen:
             for loop in loops:
                 yield from self.line(Line(loop, shape.pen, not shape.open))
 
-    def hatch(self, shape):
+    def pattern(self, shape):
+        """Some of the program's own or the file's, or the lines that it's made of."""
         loops = curves.boundaries(shape, self.across / FILLED / 10)
-        yield from self.hatched(loops, shape.spacing, shape.angle, shape.pen)
+        flat = [[point[:2] for point in loop] for loop in loops if len(loop) > 2]
+        rules = [
+            ruling.at_real_size(rule, flat, self.millimetre) for rule in shape.fill.rules if flat and rule.spacing > 0
+        ]
+        pens = [ruling.pen_of(rule, shape.fill) for rule in shape.fill.rules]
+        if shape.fill.back:
+            self.new.note("colour-changed: The background of a pattern was left out")
+        names = {"LINES": None, **tables.HATCHES, **self.patterns} if all(pen == pens[0] for pen in pens) else ()
+        for name in names:
+            known = [rule_of(family) for family in families_of(self.patterns, name) if family.step[1]]
+            if found := ruling.same_as(rules, known):
+                turn, size = found
+                yield from self.hatched(loops, size, turn, pens[0], name)
+                break
+        else:
+            for rule in rules:
+                pen = ruling.pen_of(rule, shape.fill)
+                if not rule.dashes:
+                    yield from self.hatched(loops, rule.spacing / tables.LINES_APART, rule.angle, pen)
+                    continue
+                self.new.note("fill-changed: A pattern became lines")
+                for line in ruling.lines(flat, rule, 1):
+                    yield from self.line(Line(list(line), pen))
+        if shape.pen:
+            for loop in loops:
+                yield from self.line(Line(loop, shape.pen, not shape.open))
 
-    def hatched(self, loops, spacing, angle, pen):
+    def hatched(self, loops, size, angle, pen, name="LINES"):
+        """A hatch with a pattern, that's this many times its usual size."""
         points = []
         for loop in loops:
             loop = loop[:-1] if len(loop) > 1 and loop[0] == loop[-1] else loop
@@ -278,8 +311,8 @@ class _Writer:
         points = self.at(*points, *([first] if len(loops) > 1 else []))
         way = math.cos(angle) + x * self.unit, math.sin(angle) + y * self.unit
         points.append((*way, *(value * self.unit for value in z)))
-        looks = self.looks(pen) | {"scale": spacing / tables.LINES_APART}
-        yield Record(raw.HATCH, points, text="LINES", **looks)
+        looks = self.looks(pen) | {"scale": size}
+        yield Record(raw.HATCH, points, text=name, **looks)
 
     def text(self, shape):
         """A level box round the text, which is turned round the place that it's lined up on."""

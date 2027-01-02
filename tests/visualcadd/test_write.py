@@ -25,10 +25,11 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
 )
+from oldcad.shared import ruling
 from tests.dimension_sheet import found, sheet
-from tests.hatching import hatched
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "visual-cadd" / "fine"
@@ -186,7 +187,7 @@ def test_widths():
 def test_hatches():
     square = [(0, 0), (4, 0), (4, 4), (0, 4)]
     hole = Arc((2, 2), 1, 0, math.tau, PEN)
-    shapes = [hatched([square, hole], 0.5, angle, Pen(colour=colour(3))) for angle in (0, math.pi / 2)]
+    shapes = [ruling.hatched([square, hole], *(Rule(angle, 0.5, Pen(colour=colour(3))) for angle in (0, math.pi / 2)))]
     drawing = made()
     drawing.objects = [model.Object(1, "", 1, shapes=shapes)]
     data, notes = visualcadd.write(drawing)

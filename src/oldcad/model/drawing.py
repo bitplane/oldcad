@@ -9,7 +9,7 @@ there are to see.
 from dataclasses import dataclass, field, replace
 
 from oldcad.errors import FormatError
-from oldcad.model.shapes import BY_LAYER, Colour, Numbers, Pen, Place, Reference, Shape
+from oldcad.model.shapes import BY_LAYER, Colour, Pen, Place, Reference, Shape
 
 UNITS = {"mm": 1, "cm": 10, "m": 1000, "km": 1e6, "in": 25.4, "ft": 304.8, "yd": 914.4, "mi": 1609344}  # in millimetres
 MOST_SEEN = 500000  # shapes in a drawing, when every copy of a symbol is counted
@@ -238,10 +238,8 @@ class Drawing:
     comment: str = ""
     is_library: bool = False  # the file is only there for its symbols
     dimension_styles: dict = field(default_factory=dict)  # each a `DimensionStyle`, by its name
-    numbers: Numbers | None = None  # how the program shows sizes, if the file says
     materials: dict = field(default_factory=dict)  # each a `Fill`, by its name
     constraints: list = field(default_factory=list)
-    models: list = field(default_factory=list)  # any others in the same file, each a `Drawing`
     notes: list = field(default_factory=list)
     format: str = field(default="", compare=False)  # the name of the one it was read from, such as "draftchoice"
     problem: str = ""  # why some of it is missing, if the file was damaged
