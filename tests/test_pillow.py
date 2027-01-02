@@ -132,6 +132,7 @@ SAMPLES = {
     "stcadkrutz": "st-cad",
     "cad3d": "cad-3d",
     "campus": "campus-cad-12es",
+    "aegisdraw": "aegis-draw-plus",
     "gfadraft": "gfa-draft",
     "dynacadd": "dynacadd-atari",
     "studentcad": "student-cad2",

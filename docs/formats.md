@@ -188,6 +188,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 
 | program | name | files | reads | writes |
 |---|---|---|---|---|
+| Aegis Draw, [Draw Plus 2.01](aegis-draw-plus.md) and [Draw 2000 1.00](aegis-draw-2000.md) | `aegisdraw` | drawings without an ending, `.part` | yes | yes |
 | [CYCAS 1.78](cycas-amiga.md) | `cycasamiga` | `.cyc`, `.sym`, `.part`, and drawings without an ending | yes | `.cyc` |
 | [Home Builders CAD 2.0](home-builders-cad.md) | `homebuilders` | `.COORDINATES`, and the `.TEXT`, `.CUSTOM` and `.TYPES` beside it | yes | yes |
 | [MagnifiCAD 1.2](magnificad.md) | `magnificad` | `.cd2`, `.symbol` | yes | `.cd2` |
@@ -195,6 +196,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [mCAD 1.2.5](mcad-amiga.md) | `mcad` | `.cad`, and parts without an ending | yes | yes |
 | [X-CAD Designer, Professional and 2000](x-cad.md) | `xcad` | `.xdr`, `.sym` | yes | `.xdr` |
 
+- **Aegis Draw.** Reads the drawings and parts of all three programs, which share one layout, but not those of version 2 of Draw 2000. Writes drawings for Draw Plus, and changes to one from Draw 2000 stay one of those. A changed `.part` becomes a drawing. It has 16 colours, four widths and nine types of line, curves that aren't its own become short lines, and a part can't be in another part, as Draw Plus crashes then. Only dimensions along what they measure, with the plain length as their number, become its own. The program shows the first 16 layers when it starts, so those get what's visible, and **Display > Layers Shown** has the others.
 - **CYCAS 1.78.** Writes `.cyc`, and changes to a `.sym` or `.part`. Every line gets one of its four pens and four types of line, colour fillings become close patterns, and only straight dimensions stay dimensions. New drawings come without its lists of walls, texts and so on, which **Project → Preferences → Load** brings back.
 - **Home Builders CAD 2.0.** Reads it with plain shapes in place of its own fixtures and windows, which aren't in the file. Writes all four files, with 450 parts at most, curves as lines and black areas as dots. Hinged doors are its own, with one leaf or two, and other doors and windows are only openings. New dimensions become its own if the drawing is in inches or feet and the length is whole inches.
 - **MagnifiCAD 1.2.** Writes `.cd2`, with its texts as lines, as the program can't open its own drawings again with a text in them, and changes to a `.symbol`.

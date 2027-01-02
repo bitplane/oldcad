@@ -89,6 +89,7 @@ FORMATS = {
             writes=(".mcdraw",),
             uses_others=True,
         ),
+        Format("aegisdraw", "Aegis Draw Plus 2", "Aegis Draw drawing or part", ("", ".part"), writes=("",)),
         Format("solvespace", "SolveSpace 2.0", "SolveSpace sketch", (".slvs",)),
         Format("thinking2d", "Thinking2D 3.0", "Thinking2D 3.0 drawing", (".2d",)),
         Format("northcad", "NorthCAD-3D", "NorthCAD-3D drawing", (".n3d",)),

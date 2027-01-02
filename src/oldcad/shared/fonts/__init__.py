@@ -23,6 +23,7 @@ PLACES = {
             "RiscCAD",
             "RiscCAD with a plain zero",
         ),
+        "oldcad.formats.aegisdraw.letters": ("Aegis Draw",),
         "oldcad.formats.bcad.letters": ("bCAD",),
         "oldcad.formats.beckercad.letters": tuple(
             f"BeckerCAD {name}{kind}"
