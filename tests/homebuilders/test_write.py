@@ -19,7 +19,7 @@ from oldcad.formats.homebuilders.document import Document
 from oldcad.formats.homebuilders.write import MOST, MOST_CORNERS
 from oldcad.model import drawing as model
 from oldcad.model.buildings import Opening, Wall
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text, named
 from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
@@ -254,7 +254,7 @@ def test_dimensions():
     """It has whole inches, so the others stay text."""
     shown = [Dimension("aligned", [(0, 0), (long, 0)], pen=PEN) for long in (120, 100.5)]
     (first, *_), (second, *_) = (homebuilders.convert(written(made(shape))[0]).objects for shape in shown)
-    assert isinstance(first.shapes[0], Dimension) and math.dist(*first.shapes[0].points) == 120
+    assert isinstance(first.shapes[0], Dimension) and math.dist(*first.shapes[0].places) == 120
     assert not any(isinstance(shape, Dimension) for shape in second.shapes)
 
 
@@ -302,9 +302,9 @@ def test_dimensions_with_words_and_lines_to_what_they_measure():
     ):  # fmt: skip
         ends = [(0, 0), (size, 0), (0, size / 5), (size / 2, size / 5)]
         roles = "first", "second", "line", "text"
-        new = made(Dimension("aligned", ends, text=words, pen=PEN, roles=roles), unit=unit)
+        new = made(Dimension("aligned", named(roles, ends), text=words, pen=PEN), unit=unit)
         found = homebuilders.convert(written(new)[0])
         sizes = [shape for item in found.objects for shape in item.shapes if isinstance(shape, Dimension)]
         assert len(sizes) == count
-        assert not count or math.dist(*sizes[0].points) == near(120)
+        assert not count or math.dist(*sizes[0].places) == near(120)
         assert len([item for item in found.objects if item.word == "line"]) >= 2

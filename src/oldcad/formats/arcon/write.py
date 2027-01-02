@@ -836,7 +836,7 @@ class _Writer:
             self.guide(floor, shape)
         else:
             self.look(new, shape.pen, item.layer)
-            self.line(floor, [*shape.points, *(shape.points[:1] if shape.closed else [])])
+            self.line(floor, [*shape.places, *(shape.places[:1] if shape.closed else [])])
 
     def look(self, new, pen, layer):
         rgb = pen and new.rgb(pen.colour, layer)
@@ -927,7 +927,7 @@ class _Writer:
         if shape.kind != "line":
             self.notes.note("line-lost: Guides that aren't straight were left out")
             return
-        ends = [value + more for point in shape.points for value, more in zip(point[:2], self.move, strict=True)]
+        ends = [value + more for point in shape.places for value, more in zip(point[:2], self.move, strict=True)]
         number = self.project.number()
         self.project.add(raw.GUIDELINES, floor, records.guideline(number, floor.number, ends))
 

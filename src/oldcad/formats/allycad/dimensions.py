@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.allycad import document as raw
 from oldcad.formats.allycad import labels, tables
-from oldcad.model.shapes import Colour, Dimension
+from oldcad.model.shapes import Colour, Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -138,7 +138,7 @@ def _ours(item, usual, settings):
     middle = middle[0] - up * math.sin(angle), middle[1] + up * math.cos(angle)
     places += [(middle[0] + side * along[0], middle[1] + side * along[1]) for side in (-1, 1)]
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension(name, places, 0, look.text, pen, Ours(kind, look.text.strip()), roles=roles, layer=shape.layer)
+    made = Dimension(name, named(roles, places), 0, look.text, pen, Ours(kind, look.text.strip()), layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
 
 
@@ -165,7 +165,7 @@ def _elbow(look, edge):
 
 def record(shape, pen, point):
     """The record of one. `point` gives a place as it is in the file."""
-    *places, left, right = [point(place) for place in shape.points]
+    *places, left, right = [point(place) for place in shape.places]
     first = struct.pack("<10d", *places[0], *places[1], *places[2], *left, *right)
     if shape.kind == "linear":
         angle = math.atan2(places[3][1] - places[2][1], places[3][0] - places[2][0])

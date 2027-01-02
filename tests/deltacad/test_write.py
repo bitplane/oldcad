@@ -25,6 +25,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from tests.dimension_sheet import found, sheet
 
@@ -345,11 +346,11 @@ def test_dimensions_can_be_moved_and_turned():
     [item] = drawing.objects
     [shape] = item.shapes
     before = item.source
-    shape.points = [(x + 1, y + 2) for x, y in shape.points]
+    shape.points = named(tuple(shape.points), [(x + 1, y + 2) for x, y in shape.places])
     [moved] = written(drawing)[0].records
     assert moved.text == before.text and moved.pattern == before.pattern
     assert moved.numbers[4:6] == (10000, 20000) and moved.numbers[-2:] == before.numbers[-2:]
-    shape.points = [(-y, x) for x, y in shape.points]
+    shape.points = named(tuple(shape.points), [(-y, x) for x, y in shape.places])
     [turned] = written(drawing)[0].records
     assert turned.pattern == 2 and turned.numbers[-2:] == (900000, 1800000)  # it's a sloping one now
     shape.text = "ABOUT 3'"

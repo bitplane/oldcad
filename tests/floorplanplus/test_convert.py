@@ -190,7 +190,7 @@ def test_dimensions():
         (item,) = read(name).objects
         assert isinstance(item.shapes[0], Dimension)
         assert [shape.text for shape in item.drawn if isinstance(shape, Text)] == [words]
-    assert read("dim-aligned").objects[0].shapes[0].points == [(0, 0), (96, 72)]
+    assert read("dim-aligned").objects[0].shapes[0].places == [(0, 0), (96, 72)]
 
 
 @pytest.mark.parametrize(

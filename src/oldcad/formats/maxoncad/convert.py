@@ -24,6 +24,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import shelf
 from oldcad.shared.beside import linked
@@ -338,7 +339,7 @@ class _Converter:
             words, size = whole.text, whole.height
         ours = Ours(line.kind, line.size / tables.MICROMETRES, measure, one.kind)
         points = [self.at(*point) for point in points]
-        item.shapes = [Dimension(kind, points, text=words, pen=self.pen(line), style=ours, roles=roles)]
+        item.shapes = [Dimension(kind, named(roles, points), text=words, pen=self.pen(line), style=ours)]
         item.drawn = drawn
         return bool(size) or not text
 

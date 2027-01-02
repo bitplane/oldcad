@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.draftchoice import labels, tables
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -116,7 +116,7 @@ def _ours(item, usual, unit, angles, units, rounds):
         if number.decimals != decimals or not height / FAR < look.height < height * FAR:
             return None
         name, roles, places, details = "angle", ("corner", "start", "end"), [measure.arc[0], a, b], 0
-    made = Dimension(name, places, look.height, look.text, pen, replace(number, details=details), roles=roles,
+    made = Dimension(name, named(roles, places), look.height, look.text, pen, replace(number, details=details),
                      layer=shape.layer)  # fmt: skip
     return replace(item, shapes=[made, *left], drawn=None)
 

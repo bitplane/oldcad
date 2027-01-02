@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, replace
 
 from oldcad.model.drawing import UNITS, Object, Place
-from oldcad.model.shapes import Arc, Area, Dimension, DimensionStyle, Fill, Line, Lines, Pen, Reference, Text
+from oldcad.model.shapes import Arc, Area, Dimension, DimensionStyle, Fill, Line, Lines, Pen, Reference, Text, named
 from oldcad.shared import curves, facing, parts
 
 ROTATED, ALIGNED, ANGULAR, DIAMETER, RADIUS, THREE_POINT, ORDINATE = range(7)
@@ -15,20 +15,6 @@ ANGLES = {"horizontal": 0, "vertical": math.pi / 2}
 STRAIGHT = ("linear", "aligned", "along", "level")
 STRAIGHTEST = 1e-6  # how much a line can lean and still count as level, or as along another
 SIDES = {13: "first", 10: "second end", 15: "second", 14: "first end", 16: "line"}
-# What the points of a dimension are if it doesn't say, by its kind and how many there are.
-USUAL = {
-    **{(kind, 2): ("first", "second") for kind in STRAIGHT},
-    **{(kind, 3): ("first", "second", "line") for kind in (*STRAIGHT, *ANGLES, "turned")},
-    ("radius", 2): ("centre", "edge"),
-    ("radius", 3): ("centre", "edge", ""),
-    ("diameter", 2): ("far", "edge"),
-    ("diameter", 3): ("centre", "edge", ""),
-    ("radial", 2): ("centre", "edge"),
-    ("diametric", 2): ("far", "edge"),
-    ("angle", 3): ("corner", "first", "second"),
-    ("angle", 4): ("corner", "first", "second", "line"),
-    ("angle", 5): tuple(SIDES.values()),
-}
 # How far it is from the start of a letter to the start of the next, in heights of a capital,
 # for the font that a program without the right one is likely to use.
 NARROW, WIDE = "il!|.:;,'`ijI", "mwMW@%"
@@ -138,16 +124,7 @@ def measure_of(shape):
 
 
 def _measured(shape, style):
-    if isinstance(shape.points, dict):
-        return _by_name(shape, shape.points, style)
-    roles = shape.roles or USUAL.get((shape.kind, len(shape.points)), ())
-    if len(roles) != len(shape.points):
-        return None
-    points = {role: point for role, point in zip(roles, shape.points, strict=True) if role}
-    return _by_name(shape, points, style)
-
-
-def _by_name(shape, points, style):
+    points = shape.points
     try:
         if "centre" in points or "edge" in points:
             return _across(shape, points)
@@ -635,7 +612,7 @@ def along_itself(item):
                         pieces = _cut(one, place, tip, point, near) if least else ([], [one])
             kept += pieces[0]
             left += pieces[1]
-    made = replace(shape, kind="aligned", points=[*moved, tips[0]], roles=("first", "second", "line"))
+    made = replace(shape, kind="aligned", points=named(("first", "second", "line"), [*moved, tips[0]]))
     return replace(item, shapes=[made], drawn=kept if item.drawn else None), left
 
 

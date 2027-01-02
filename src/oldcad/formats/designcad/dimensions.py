@@ -5,7 +5,7 @@ from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from oldcad.formats.designcad import tables
-from oldcad.model.shapes import Text
+from oldcad.model.shapes import Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, ORDINATE, RADIUS, ROTATED
 
@@ -300,7 +300,7 @@ def as_ours(item, usual):
         return None
     made = Made(kind, style, head / text.height or 1)
     # Nothing here needs a radius, so that's how tall the letters are.
-    shape = replace(shape, points=points, radius=text.height, roles=(), text=said, style=made)
+    shape = replace(shape, points=named((), points), radius=text.height, text=said, style=made)
     return replace(item, shapes=[shape])
 
 

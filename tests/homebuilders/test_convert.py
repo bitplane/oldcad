@@ -242,7 +242,7 @@ def test_everything():
     assert kinds(drawing) == ["wall"] * 4 + ["fixture"] * 2 + ["tree", "text", "dimension", "line"]
     assert [item.children[0].word for item in drawing.objects if item.children] == ["door", "window"]
     (dimension,) = drawing.objects[-2].shapes
-    assert isinstance(dimension, Dimension) and math.dist(*dimension.points) == 240
+    assert isinstance(dimension, Dimension) and math.dist(*dimension.places) == 240
     lines, text = drawing.objects[-2].drawn
     assert text.text == " 20 ft 0 in."
     assert len(lines.lines) == 2

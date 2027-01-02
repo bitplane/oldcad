@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Reference,
     Spline,
     Text,
+    named,
 )
 from oldcad.shared import curves, dimensions, geometry, looking
 from oldcad.shared.beside import linked, nothing
@@ -334,12 +335,11 @@ def _shapes(entity, pen, fill, outline):
         return [
             Dimension(
                 name,
-                points,
+                named(roles if len(roles) == len(points) else ("",) * len(points), points),
                 details.radius,
                 entity.one(12) or "",
                 style=entity.one(17),
                 text_style=entity.one(11),
-                roles=roles if len(roles) == len(points) else ("",) * len(points),
             )
         ]
     if not boundaries:
@@ -400,7 +400,7 @@ def _same(shapes, drawn, tolerance):
         return False
     line = strokes.lines[0]
     if isinstance(shape, Line):
-        return not shape.hidden and _match([shape.points], [line], tolerance)
+        return not shape.hidden and _match([shape.places], [line], tolerance)
     if not isinstance(shape, (Arc, Ellipse, Spline)):
         return False
     return geometry.follows(line, curves.flatten(shape, tolerance), 2 * tolerance)

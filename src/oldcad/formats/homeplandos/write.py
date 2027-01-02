@@ -52,11 +52,11 @@ def keeps(thing):
 
 def _is_ours(thing, metric):
     """Whether a dimension is one that the program would show with the same number."""
-    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.places) != 2:
         return False
-    if isinstance(thing.style, own.Ours) and not thing.style.fits(thing.points):
+    if isinstance(thing.style, own.Ours) and not thing.style.fits(thing.places):
         return False
-    (x, y), (right, top) = (point[:2] for point in thing.points)
+    (x, y), (right, top) = (point[:2] for point in thing.places)
     return thing.style.metric == metric and min(abs(right - x), abs(top - y)) < CLOSE and not thing.text
 
 
@@ -226,7 +226,7 @@ def _extent(shape, symbols):
             lines = [line for part in symbols[shape.target].shapes for line in curves.strokes(part, 1)]
             return [shape.place.point(point) for line in lines for point in line]
         case Dimension():
-            return shape.points
+            return shape.places
         case Area():
             return [point for edge in shape.boundaries for point in _corners(edge)]
     return _corners(shape)
@@ -300,7 +300,7 @@ class _Writer:
                 return [record for edge in edges for record in self.area(Area([edge], Fill(pen.colour)))]
         match shape:
             case Line():
-                return self.line(shape.points, shape.pen, shape.closed)
+                return self.line(shape.places, shape.pen, shape.closed)
             case Arc() | Ellipse():
                 return self.round(shape)
             case Area():
@@ -310,7 +310,7 @@ class _Writer:
             case Reference():
                 return [self.figure(shape)]
             case Dimension():
-                (x, y), (right, bottom) = map(self.at, shape.points)
+                (x, y), (right, bottom) = map(self.at, shape.places)
                 if isinstance(shape.style, own.Ours):
                     # Both ends went to the nearest dot, which could make it one too long or too short.
                     if abs(right - x) > abs(bottom - y):

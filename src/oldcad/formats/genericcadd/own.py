@@ -12,7 +12,7 @@ from oldcad.formats.genericcadd import document as raw
 from oldcad.formats.genericcadd import figures, letters, tables
 from oldcad.formats.genericcadd.convert import points_and_roles
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS
 
@@ -46,10 +46,10 @@ class Ours:
 def packed(shape, size):
     """The kind and the rows of a dimension that's one of these, wherever it is now."""
     ours = shape.style
-    bigger = math.dist(shape.points[0], shape.points[1]) / ours.reach
+    bigger = math.dist(shape.places[0], shape.places[1]) / ours.reach
     # The first two points, or the corner too, are the same ones that the file has.
     count = 3 if ours.style.kind == raw.ANGLE else 2
-    points = [tuple(point[:2]) for point in shape.points[:count]]
+    points = [tuple(point[:2]) for point in shape.places[:count]]
     return ours.style.kind, figures.packed(points, _bigger(ours.style, bigger), size)
 
 
@@ -78,12 +78,12 @@ def _ours(original, item, usual):
     old = shape.style
     if isinstance(old, figures.Style):
         count = 3 if old.kind == raw.ANGLE else 2
-        points = [point[:2] for point in shape.points[:count]]
+        points = [point[:2] for point in shape.places[:count]]
         if old.kind in (raw.RADIUS, raw.DIAMETER):
             old = replace(old, angle=dimensions.way_to(*points))
         found = points_and_roles(points, old)
         near = math.dist(*points[:2]) * 1e-5
-        if found and all(map(lambda a, b: math.dist(a[:2], b[:2]) <= near, found[1], shape.points)):
+        if found and all(map(lambda a, b: math.dist(a[:2], b[:2]) <= near, found[1], shape.places)):
             if other_size and old.words is None:
                 old = replace(old, words=" ".join(figures.says(points, old, inches)), tolerance=0)
             return _made(item, old, points)
@@ -100,7 +100,7 @@ def _made(item, style, points):
     kind, places, roles = found
     ours = Ours(style, tuple(points), math.dist(places[0], places[1]))
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension(kind, places, 0, style.words or "", pen, ours, layer=shape.layer, roles=roles)
+    made = Dimension(kind, named(roles, places), 0, style.words or "", pen, ours, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None, worked_out=False)
 
 

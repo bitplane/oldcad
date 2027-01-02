@@ -10,7 +10,7 @@ from oldcad.formats import landdesigner
 from oldcad.formats.landdesigner.document import Document
 from oldcad.model.buildings import Opening, Wall
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text, named
 
 OURS = Path(__file__).parents[1] / "data" / "sierra-landdesigner"
 WRITTEN = OURS / "written"
@@ -169,7 +169,7 @@ def measured(unit, end, words="", size=0.25):
     line = [(-y / long * size * 4, x / long * size * 4), (x - y / long * size * 4, y + x / long * size * 4)]
     middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
     roles = "first", "second", "line", "line", "text"
-    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=Pen(), roles=roles))
+    drawing.add(Dimension("aligned", named(roles, [(0, 0), end, *line, middle]), text=words, pen=Pen()))
     return drawing
 
 

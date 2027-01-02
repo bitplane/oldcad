@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 
 from oldcad.formats.homearchitect import tables
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 INCHES = {"in": 1, "ft": 12}  # in the units that it says lengths in
@@ -113,6 +113,6 @@ def _ours(item, unit, look, ends):
         else:
             outs = 0, 0
     style = Ours(look.height * size, look.measure.value * size, (size, 1), tuple(map(round, outs)))
-    made = Dimension("aligned", points, pen=pen, style=style, layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), points), pen=pen, style=style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, known)]
     return replace(item, shapes=[made, *others], drawn=None)

@@ -85,7 +85,7 @@ def worded(points, style, scale, unit):
     return f"{style.before}{written(value / unit, style.decimals)}{style.after}" if value else ""
 
 
-def roles_of(style):
+def names_of(style):
     """What each point of a dimension is."""
     if style.code in STRAIGHT:
         return "line", "first", "second"

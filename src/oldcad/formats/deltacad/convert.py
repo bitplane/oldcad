@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import arial, looking, shelf
 from oldcad.shared.curves import flatten, moved
@@ -239,7 +240,7 @@ class _Converter:
             parts = [moved(shape, place, self.size) for shape in item.picture if not isinstance(first, Dimension)]
             if isinstance(first, Dimension):
                 turn = -complex(*place.x[:2]) if place.mirrored else complex(*place.x[:2])
-                points = [place.point(point) for point in first.points[:3]]
+                points = [place.point(point) for point in first.places[:3]]
                 points, style = labels.turned(first.style, points, turn, place.mirrored)
                 parts = self.labelled(points, style, first.text, first.pen, abs(turn))
             for part in parts:
@@ -446,7 +447,7 @@ class _Converter:
         self.above[name, bold] = above
         drawn = self.labelled(points, style, text, pen)
         more, roles = labels.measured(points, style)
-        shape = Dimension(labels.KINDS[record.pattern], [*points, *more], text=text, pen=pen, style=style, roles=roles)
+        shape = Dimension(labels.KINDS[record.pattern], named(roles, [*points, *more]), text=text, pen=pen, style=style)
         return [shape], drawn
 
     def group(self, record):

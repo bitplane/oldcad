@@ -416,7 +416,7 @@ class _Writer:
         return found | {"scale": self.main}
 
     def line(self, shape, layer):
-        points = [self.point(point) for point in shape.points]
+        points = [self.point(point) for point in shape.places]
         if shape.closed and len(points) > 2:
             points.append(points[0])
         looks = self.looks(shape.pen, layer)
@@ -429,11 +429,11 @@ class _Writer:
             count = len(points) - 2
             first, last = (
                 Line(part, shape.pen, ends=ends)
-                for part, ends in ((shape.points[:2], (shape.ends[0], "")), (shape.points[count:], ("", shape.ends[1])))
+                for part, ends in ((shape.places[:2], (shape.ends[0], "")), (shape.places[count:], ("", shape.ends[1])))
             )
             sizes = shape.end_sizes
             first.end_sizes, last.end_sizes = (sizes[0], 0), (0, sizes[1])
-            rest = Line(shape.points[1:-1], shape.pen)
+            rest = Line(shape.places[1:-1], shape.pen)
             return [
                 record for part in (first, rest, last) if len(part.points) > 1 for record in self.records(part, layer)
             ] + other
@@ -476,7 +476,7 @@ class _Writer:
         return [self.new_curve(ELLIPSE, points, self.looks(shape.pen, layer), *self.angles(shape))]
 
     def curve(self, shape, layer):
-        kind, points = CURVED, shape.points
+        kind, points = CURVED, shape.places
         if isinstance(shape, Bezier) and shape.degree == 3:
             kind, points = SPLINE, held(shape)
         return [self.new_curve(kind, [self.point(point) for point in points], self.looks(shape.pen, layer))]
@@ -491,7 +491,7 @@ class _Writer:
             self.new.note("marker-lost: A mark for the screen was left out")
             return []
         looks = {"layer": layer, "pen": 1, "width": tables.PENS[0], "style": tables.SOLID, "scale": self.main}
-        return [self.new_curve(MARKERS, [self.point(point) for point in shape.points], looks)]
+        return [self.new_curve(MARKERS, [self.point(point) for point in shape.places], looks)]
 
     def hatch(self, shape, layer):
         looks = self.looks(shape.pen, layer, dashed=False)
@@ -575,7 +575,7 @@ class _Writer:
             sizes = {name: struct.unpack_from(">d", self.settings, place)[0] for name, place in SETTINGS.items()}
             shape = own.ready(shape, {name: size / self.size for name, size in sizes.items()})
         style = shape.style
-        points = [self.point(point) for point in shape.points]
+        points = [self.point(point) for point in shape.places]
         box = tuple(value for point in style.box for value in self.point(point))
         first, second, third = points[0], points[1], (0.0, 0.0)
         if style.kind in (labels.ANGLE, labels.REFERENCE):
@@ -630,7 +630,7 @@ def _reach(shape):
     if isinstance(shape, Text):
         return [shape.position]
     if isinstance(shape, (Marker, Dimension)):
-        return shape.points
+        return shape.places
     if isinstance(shape, (Area, Hatch)):
         edges = (edge if isinstance(edge, list) else _reach(edge) for edge in shape.boundaries)
         return [point for edge in edges for point in edge]

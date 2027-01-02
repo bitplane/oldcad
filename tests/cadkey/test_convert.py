@@ -105,7 +105,7 @@ def test_dimensions():
     assert found[3].radius == near(15) and found[4].radius == near(20)
     # One that says it in inches still measures 80 millimetres.
     inches = [item for item in shapes("TOLS", Dimension) if item.text == "3.150"]
-    first, _, line, end = inches[0].points
+    first, _, line, end = inches[0].places
     assert math.dist(line, end) == near(80)
 
 

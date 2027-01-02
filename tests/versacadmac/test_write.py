@@ -11,7 +11,20 @@ import oldcad
 from oldcad.formats import versacadmac
 from oldcad.formats.versacadmac.document import ANGULAR, LINE, LINEAR, PLACED, POLYGON, RECTANGLE, ROUND, TEXT, Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Bezier, Colour, Dimension, Ellipse, Line, Marker, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Line,
+    Marker,
+    Pen,
+    Place,
+    Reference,
+    Text,
+    named,
+)
 from oldcad.shared.dimensions import towards
 from tests.dimension_sheet import found, sheet
 
@@ -273,7 +286,7 @@ def test_an_angle_that_starts_anywhere(start, end, sides):
     """The program was seen to go by the turn of the record. All of its own samples start at 0."""
     ways = [math.radians(way) for way in (start, end, (start + end) / 2)]
     ends = [towards((5, 7), way, 40) for way in ways]
-    shape = Dimension("angle", [(5, 7), *ends], roles=("corner", "first", "second", "line"), pen=PEN)
+    shape = Dimension("angle", named(("corner", "first", "second", "line"), [(5, 7), *ends]), pen=PEN)
     lines = [Line([towards((5, 7), way, sides), tip], PEN) for way, tip in zip(ways, ends[:2], strict=False)]
     text = Text(ends[2], "x", "", 4, 4, align="centre", length=4, pen=PEN)
     arc = Arc((5, 7), 40, *ways[:2], PEN)

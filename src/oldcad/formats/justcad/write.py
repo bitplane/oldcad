@@ -42,7 +42,7 @@ def _whole(curve):
 
 
 def _complete(dimension):
-    return len(dimension.points) == POINTS.get(dimension.style.kind)
+    return len(dimension.places) == POINTS.get(dimension.style.kind)
 
 
 LIMITS = Limits(
@@ -120,7 +120,7 @@ def _sides(shape):
     """Each side of a line on its own, as the program has them, or any other shape."""
     if not isinstance(shape, Line):
         return [shape]
-    points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+    points = [*shape.places, shape.places[0]] if shape.closed and len(shape.places) > 2 else shape.places
     return [replace(shape, points=list(ends), closed=False) for ends in itertools.pairwise(points)]
 
 
@@ -140,7 +140,7 @@ def _round_shape(shape):
 def _plain_shape(shape, size, radius, angles):
     """The kind of a line, circle or arc and its numbers, given where the last two go."""
     if isinstance(shape, Line):
-        return raw.LINE, _data(size, _steps(*(point[:2] for point in shape.points)))
+        return raw.LINE, _data(size, _steps(*(point[:2] for point in shape.places)))
     centre = shape.centre[:2]
     length = shape.radius if isinstance(shape, Arc) else shape.radii[0]
     at = {radius: ("<f", length * raw.STEPS)}
@@ -234,8 +234,8 @@ class _Writer:
             return self.text(shape, layer, colour)
         if isinstance(shape, Dimension):
             return self.dimension(shape, layer, colour)
-        if isinstance(shape, Marker) or isinstance(shape, Line) and shape.points[0] == shape.points[1]:
-            return Record(raw.POINT, _data(raw.NUMBERS, _steps(shape.points[0][:2])), colour, layer, style)
+        if isinstance(shape, Marker) or isinstance(shape, Line) and shape.places[0] == shape.places[1]:
+            return Record(raw.POINT, _data(raw.NUMBERS, _steps(shape.places[0][:2])), colour, layer, style)
         if isinstance(shape, Ellipse) and not math.isclose(*shape.radii, rel_tol=1e-6):
             (across, up), angle = shape.radii, shape.angle
             if up > across:
@@ -274,7 +274,7 @@ class _Writer:
         return Record(raw.TEXT, _data(raw.NUMBERS, numbers, at), colour, layer, 0, *words)
 
     def dimension(self, shape, layer, colour):
-        look, places = shape.style, [point[:2] for point in shape.points]
+        look, places = shape.style, [point[:2] for point in shape.places]
         if isinstance(look, dimensions.Ours):
             look = look.moved(places)
         size, height, line, angle = look.size * raw.STEPS, look.height * raw.STEPS, look.line, 0.0

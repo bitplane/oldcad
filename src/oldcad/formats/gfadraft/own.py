@@ -7,7 +7,7 @@ its places are points of the new shape, so that they move together.
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.model.shapes import Dimension, Line, Pen, Text
+from oldcad.model.shapes import Dimension, Line, Pen, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import towards, way_to
 
@@ -59,7 +59,7 @@ def made(item, usual, paper, note):
         for pair in dimensions.other_lines(look, drawn, [(start, end)])
         if not _crosses(look, pair)
     ]
-    shape = Dimension("", points, 0, look.text, Pen(colour=colour), Made(heads, bold), roles=("",) * 5)
+    shape = Dimension("", named(("",) * 5, points), 0, look.text, Pen(colour=colour), Made(heads, bold))
     return replace(item, shapes=[shape, *texts[1:], *left], drawn=None)
 
 

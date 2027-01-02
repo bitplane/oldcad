@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.homeplan import labels
 from oldcad.formats.homeplan.convert import LABEL, Look
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 from oldcad.shared.arial import width
 
@@ -62,7 +62,7 @@ def _ours(item, unit, metric, size, dot):
     slanted = any(kind == "slash" for kind, _ in look.heads)
     points = [(ax, ay), (bx, by)]
     style = Ours(slanted, metric, round(long), (size, 1 if metric else labels.STEPS))
-    made = Dimension("aligned", points, pen=pen, style=style, layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), points), pen=pen, style=style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [points])]
     return replace(item, shapes=[made, *others], drawn=None)
 

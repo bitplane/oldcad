@@ -5,7 +5,21 @@ import math
 from oldcad.formats.solvespace import surface
 from oldcad.model import drawing
 from oldcad.model.drawing import Attribute, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Place, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Fill,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Place,
+    Text,
+    named,
+)
 from oldcad.shared import arial, curves, triangles
 
 PROGRAM = "SolveSpace"
@@ -190,16 +204,16 @@ class _Converter:
         shape = None
         if kind == LENGTH and len(points) == 2:
             label = _plus(_middle(*points), offset)
-            shape = Dimension("aligned", flat([*points, label]), pen=pen, roles=("first", "second", "line"))
+            shape = Dimension("aligned", named(("first", "second", "line"), flat([*points, label])), pen=pen)
         elif kind == FROM_LINE and points and of and of[0].type == LINE:
             foot = _foot(points[0], self.point(of[0]), self.point(of[0], 1))
             label = _plus(_middle(points[0], foot), offset)
-            shape = Dimension("aligned", flat([points[0], foot, label]), pen=pen, roles=("first", "second", "line"))
+            shape = Dimension("aligned", named(("first", "second", "line"), flat([points[0], foot, label])), pen=pen)
         elif kind == ALONG and len(points) == 2 and of and of[0].type == LINE:
             one, two = self.point(of[0]), self.point(of[0], 1)
             label = _plus(_middle(*points), offset)
             way = _plus(points[0], [b - a for a, b in zip(one, two, strict=True)])
-            shape = Dimension("along", flat([*points, label, way]), pen=pen, roles=("first", "second", "line", "way"))
+            shape = Dimension("along", named(("first", "second", "line", "way"), flat([*points, label, way])), pen=pen)
         elif kind == DIAMETER and of and of[0].type in (CIRCLE, ARC):
             shape = self.diameter(of[0], constraint, offset, pen)
         elif kind == ANGLE and len(of) == 2 and all(line.type == LINE for line in of):
@@ -220,7 +234,7 @@ class _Converter:
         way = [value / away for value in offset] if away > 1e-9 else x
         ends = [tuple(c + sign * radius * w for c, w in zip(centre, way, strict=True)) for sign in (1, -1)]
         points = flat([centre, *ends, _plus(centre, offset)])
-        return Dimension("diameter", points, radius, pen=pen, roles=("centre", "edge", "far", ""))
+        return Dimension("diameter", named(("centre", "edge", "far", ""), points), radius, pen=pen)
 
     def angle(self, lines, other, offset, pen):
         (a, b), (c, d) = ((self.point(line), self.point(line, 1)) for line in lines)
@@ -238,7 +252,7 @@ class _Converter:
             return None
         line = tuple(c + away * value / size for c, value in zip(corner, half, strict=True))
         points = flat([corner, first, second, line])
-        return Dimension("angle", points, pen=pen, roles=("corner", "first", "second", "line"))
+        return Dimension("angle", named(("corner", "first", "second", "line"), points), pen=pen)
 
     def comment(self, constraint, style, pen, offset):
         plane = self.document.entities.get(constraint.link("workplane"))

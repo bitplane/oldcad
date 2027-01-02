@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.aegisdraw import letters
 from oldcad.formats.aegisdraw.convert import figure, upright
-from oldcad.model.shapes import Dimension, Line, Pen
+from oldcad.model.shapes import Dimension, Line, Pen, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import towards, way_to
 
@@ -56,5 +56,5 @@ def made(item, usual, note):
             look, drawn, [(first, second), *((end, towards(end, down, -high)) for end in ends)]
         )
     ]
-    shape = Dimension("", points, 0, look.text, pen, Made(), roles=("",) * 4)
+    shape = Dimension("", named(("",) * 4, points), 0, look.text, pen, Made())
     return replace(item, shapes=[shape, *others], drawn=None, worked_out=False)

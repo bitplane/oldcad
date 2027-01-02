@@ -333,7 +333,7 @@ class _Writer:
             return self.area(shape, phase, layer)
         if isinstance(shape, Text):
             return self.text(shape, phase, layer)
-        return self.line(shape.points, shape.closed, phase, self.line_colour(shape.pen, layer))
+        return self.line(shape.places, shape.closed, phase, self.line_colour(shape.pen, layer))
 
     def old(self, shape, item):
         """What an object was in the file, with its new places and colour, if it's still made in the same way."""
@@ -346,9 +346,9 @@ class _Writer:
         ):
             return None
         solid, before = was.source, was.shapes[0]
-        if len(before.points) != len(shape.points):
+        if len(before.points) != len(shape.places):
             return None
-        points = [_deep(point) for point in shape.points]
+        points = [_deep(point) for point in shape.places]
         moved = [tuple(a - b for a, b in zip(*pair, strict=True)) for pair in zip(points, before.points, strict=True)]
         if any(map(any, moved)):
             places = [flipped(point) for point in points]
@@ -409,7 +409,7 @@ class _Writer:
         return made
 
     def mesh(self, shape, phase, layer):
-        points = [flipped(_deep(point)) for point in shape.points]
+        points = [flipped(_deep(point)) for point in shape.places]
         faces = [list(face) for face in shape.faces if len(face) > 2]
         if not faces:
             return []
@@ -427,7 +427,7 @@ class _Writer:
                 if side and a != b and len(face) > 2:
                     edges.setdefault((min(a, b), max(a, b)))
         # The corners are as they are here and y has been turned round, so the faces still go the same way.
-        faces = _seen(shape.points, faces)
+        faces = _seen(shape.places, faces)
         half = len(points) // 2
         kind = "Polyhedron"
         if len(points) == 8 and len(faces) == 6 and all(len(face) == 4 for face in faces):
@@ -470,7 +470,7 @@ def _plain(text):
 def _points(shape):
     if isinstance(shape, Area):
         return [point for edge in shape.boundaries for point in edge]
-    return [shape.position] if isinstance(shape, Text) else shape.points
+    return [shape.position] if isinstance(shape, Text) else shape.places
 
 
 def _seen(points, faces):

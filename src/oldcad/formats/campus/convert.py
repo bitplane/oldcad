@@ -203,7 +203,7 @@ class _Converter:
     def sized(self, shape):
         """Something that's in millimetres on the sheet, at its real size."""
         if isinstance(shape, Line):
-            return replace(shape, points=[self.point(point) for point in shape.points])
+            return replace(shape, points=[self.point(point) for point in shape.places])
         if isinstance(shape, Arc):
             return replace(shape, centre=self.point(shape.centre), radius=_near(shape.radius / self.scale))
         sizes = {name: _near(getattr(shape, name) / self.scale) for name in ("height", "width", "length")}

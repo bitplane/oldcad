@@ -12,7 +12,21 @@ from oldcad.formats import pcdraftcad
 from oldcad.formats.pcdraftcad import document as raw
 from oldcad.formats.pcdraftcad.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Conic, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Conic,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Pen,
+    Place,
+    Reference,
+    Text,
+    named,
+)
 from oldcad.shared import dimensions, raster
 from tests.dimension_sheet import BLACK, STRAIGHT
 from tests.dimension_sheet import found as dimensions_in
@@ -191,7 +205,7 @@ def measured(*shapes, unit="in", drawn=True):
 def length(x, y, text="", line=(0, 50)):
     upright = not x
     points = [(0, 0), (x, y), line, (line[0] + (not upright), line[1] + upright)]
-    return Dimension("linear", points, text=text, pen=BLACK, roles=STRAIGHT)
+    return Dimension("linear", named(STRAIGHT, points), text=text, pen=BLACK)
 
 
 @pytest.mark.parametrize("drawn", [True, False])
@@ -208,7 +222,7 @@ def test_dimensions(drawn):
     [
         length(120, 0, "about 10'"),
         length(120.03, 0),
-        Dimension("aligned", [(0, 0), (80, 60), (-18, 24)], roles=STRAIGHT[:3]),
+        Dimension("aligned", named(STRAIGHT[:3], [(0, 0), (80, 60), (-18, 24)])),
     ],
     ids=["words", "no sixteenth", "leaning"],
 )

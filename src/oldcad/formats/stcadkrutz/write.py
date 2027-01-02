@@ -319,7 +319,7 @@ class _Writer:
         elif isinstance(shape, Dimension):
             self.dimension(shape, layer)
         elif isinstance(shape, Marker):
-            for point in shape.points:
+            for point in shape.places:
                 self.add(raw.POINT, layer, Pen().colour, self.at(point))
         elif isinstance(shape, Hatch):
             self.rule(shape.boundaries, shape.spacing, shape.angle, shape.pen, layer)
@@ -332,7 +332,7 @@ class _Writer:
             self.round(shape, layer)
         else:
             self.ends(shape, layer)
-            points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+            points = [*shape.places, shape.places[0]] if shape.closed and len(shape.places) > 2 else shape.places
             endless = self.word == WORDS[raw.ENDLESS] and len(points) == 2
             ruled = self.word == WORDS[raw.RULE]
             self.line(points, shape.pen, layer, raw.ENDLESS if endless else raw.RULE if ruled else raw.LINE)
@@ -409,7 +409,7 @@ class _Writer:
     def dimension(self, shape, layer):
         """One of the program's own dimensions, whose points are all in the shape."""
         kind, ends = shape.style.kind, shape.style.ends
-        points = [self.at(point) for point in shape.points]
+        points = [self.at(point) for point in shape.places]
         *points, number = points
         if kind == raw.LENGTH:
             first, second, start, end = points
@@ -423,7 +423,7 @@ class _Writer:
         else:
             corner, *sides, start, end = points
             ways = [dimensions.way_to(corner, tip) % math.tau for tip in (start, end)]
-            if (ways[1] - ways[0]) % math.tau > math.pi and _turned(shape.points):
+            if (ways[1] - ways[0]) % math.tau > math.pi and _turned(shape.places):
                 sides, ways, ends = sides[::-1], ways[::-1], ends[::-1]
             near = [(math.dist(corner, side), way) for side, way in zip(sides, ways, strict=True)]
             aside = dimensions.way_to(corner, number) % math.tau

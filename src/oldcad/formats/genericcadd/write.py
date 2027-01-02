@@ -428,7 +428,7 @@ class _Writer:
             old = self.known.get(item.id)
             ours = old and isinstance(old.source, list) and old.drawn
             pen = ours[0].pen if ours else Pen()
-            return [self.drawn(raw.POINT, [point], layer, replace(pen, weight=1)) for point in shape.points]
+            return [self.drawn(raw.POINT, [point], layer, replace(pen, weight=1)) for point in shape.places]
         if isinstance(shape, Reference):
             return [self.copy(shape, layer)]
         if isinstance(shape, Dimension):
@@ -455,10 +455,10 @@ class _Writer:
         if isinstance(shape, Ellipse):
             return _ellipse(shape)
         if isinstance(shape, Bezier):
-            return [(raw.BEZIER, shape.points)]
+            return [(raw.BEZIER, shape.places)]
         if isinstance(shape, CURVES):
             return self.curve(shape)
-        points = list(shape.points)
+        points = list(shape.places)
         if shape.closed and len(points) > 2:
             points.append(points[0])
         pairs = [pair for pair in itertools.pairwise(points) if pair[0][:2] != pair[1][:2]] or [points[:2]]
@@ -469,7 +469,7 @@ class _Writer:
     def curve(self, shape):
         """Curves that go through enough of the points of any other kind of curve."""
         if isinstance(shape, Spline) and self.original.program == PROGRAM:
-            return [(raw.CURVE, shape.points)]
+            return [(raw.CURVE, shape.places)]
         size = _size(curves.flatten(shape, math.inf))
         tolerance = size / FINENESS or 1e-9
         points = curves.flatten(shape, tolerance / 4)

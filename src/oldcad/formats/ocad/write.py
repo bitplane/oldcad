@@ -63,7 +63,7 @@ def _arcs(parts):
 def fits(shape):
     """Whether it can be a line with curves."""
     if isinstance(shape, Bezier):
-        return shape.degree == 3 and len(shape.points) % 3 == 1 and 3 < len(shape.points) < POINTS
+        return shape.degree == 3 and len(shape.places) % 3 == 1 and 3 < len(shape.places) < POINTS
     if isinstance(shape, (Arc, Ellipse)):
         return True
     if not isinstance(shape, Outline):
@@ -289,11 +289,11 @@ def area_points(boundaries, size):
 def _pieces(shape):
     """A shape as straight pieces and Bézier curves."""
     if isinstance(shape, Line):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         points = [*points, points[0]] if shape.closed and points else points
         return [list(pair) for pair in itertools.pairwise(points)]
     if isinstance(shape, Bezier):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         return [points[start : start + 4] for start in range(0, len(points) - 3, 3)]
     if isinstance(shape, Arc):
         shape = Ellipse(shape.centre, (shape.radius, shape.radius), 0, shape.start, shape.end)

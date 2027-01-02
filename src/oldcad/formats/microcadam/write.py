@@ -230,7 +230,7 @@ class _Writer:
             corners = itertools.product((start, start + long), (0, shape.height))
             points = [(x + along * cos - up * sin, y + along * sin + up * cos) for along, up in corners]
         elif hasattr(shape, "points"):
-            points = shape.points
+            points = shape.places
         return _box(points)
 
     def colour(self, colour, layer, in_symbol):
@@ -249,7 +249,7 @@ class _Writer:
         return {"style": style, "colour": self.colour(pen.colour, layer, in_symbol)}
 
     def line(self, shape, owner, layer, in_symbol):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.closed and points[0] != points[-1]:
             points.append(points[0])
         looks_ = self.look(shape.pen, layer, in_symbol)
@@ -308,7 +308,7 @@ class _Writer:
         self.pieces([piece], CONIC, shape, owner, layer, in_symbol)
 
     def bezier(self, shape, owner, layer, in_symbol):
-        points, degree = [(*point[:2], 1) for point in shape.points], shape.degree
+        points, degree = [(*point[:2], 1) for point in shape.places], shape.degree
         pieces = [_cubic(points[at : at + degree + 1]) for at in range(0, len(points) - degree, degree)]
         self.pieces(pieces, SPLINE, shape, owner, layer, in_symbol)
 
@@ -346,7 +346,7 @@ class _Writer:
 
     def dimension(self, shape, owner, layer, in_symbol):
         """The lines and the note of one, and the element that keeps them together."""
-        ours, points = shape.style, [point[:2] for point in shape.points]
+        ours, points = shape.style, [point[:2] for point in shape.places]
         colour = self.colour(shape.pen.colour, layer, in_symbol)
         whole = self.builder.add(raw.DIMENSION, bytes(24), owner, ours.sort)
         group = {"owner": owner, "group_note": (1, whole.number)}
@@ -442,12 +442,12 @@ class _Writer:
         return False
 
     def marker(self, shape, owner, layer, in_symbol):
-        if shape.kind == "origin" and len(shape.points) > 1:
-            (x, y), (x1, y1) = shape.points[0][:2], shape.points[1][:2]
+        if shape.kind == "origin" and len(shape.places) > 1:
+            (x, y), (x1, y1) = shape.places[0][:2], shape.places[1][:2]
             long = math.dist((x, y), (x1, y1)) or 1
             self.builder.add(raw.ORIGIN, _floats(x, y, (x1 - x) / long, (y1 - y) / long, 1), owner)
         elif shape.kind == "point":
-            self.builder.add(raw.POINT, _floats(*shape.points[0][:2]), owner)
+            self.builder.add(raw.POINT, _floats(*shape.places[0][:2]), owner)
         else:
             self.new.note("marker-lost: A mark for the screen was left out")
 
@@ -595,8 +595,8 @@ def _slope(a, b, at):
 def _apart(shape):
     """The pieces of a B-spline, each with corners of its own."""
     degree = shape.degree
-    weights = shape.weights or [1] * len(shape.points)
-    points = [(x * w, y * w, w) for (x, y, *_), w in zip(shape.points, weights, strict=True)]
+    weights = shape.weights or [1] * len(shape.places)
+    points = [(x * w, y * w, w) for (x, y, *_), w in zip(shape.places, weights, strict=True)]
     knots = list(shape.knots or range(len(points) + degree + 1))
     start, end = knots[degree], knots[len(points)]
     for knot in sorted({knot for knot in knots if start <= knot <= end}):

@@ -388,10 +388,10 @@ class _Writer:
         for shape in item.shapes:
             on = layer if shape.layer is None else shape.layer
             if isinstance(shape, Bezier):
-                if curve and math.dist(_deep(curve[-1]), _deep(shape.points[0])) > EXACT * self.reach(shape.points):
+                if curve and math.dist(_deep(curve[-1]), _deep(shape.places[0])) > EXACT * self.reach(shape.places):
                     finish()
                 self.ink(shape.pen, on)
-                curve += shape.points[1:] if curve else shape.points
+                curve += shape.places[1:] if curve else shape.places
                 continue
             finish()
             if isinstance(shape, Text):
@@ -401,7 +401,7 @@ class _Writer:
             elif isinstance(shape, Area):
                 found += self.area(shape, on)
             else:
-                lines = shape.lines if isinstance(shape, Lines) else [shape.points]
+                lines = shape.lines if isinstance(shape, Lines) else [shape.places]
                 found += self.lines(lines, shape.pen, on, isinstance(shape, Line) and shape.closed)
         finish()
         return found
@@ -463,7 +463,7 @@ class _Writer:
             return self.lines(shape.edges, shape.pen, layer) if shape.pen else []
         if shape.pen:
             self.new.note("solid-changed: A solid lost the lines along its edges, and only has its faces")
-        points = [self.put(point) for point in shape.points]
+        points = [self.put(point) for point in shape.places]
         faces, more, spots = [], dict(zip(points, range(len(points)), strict=True)), []
         for number, face in enumerate(shape.faces):
             own = shape.on_texture[number] if number < len(shape.on_texture) else []
@@ -567,7 +567,7 @@ def _corners(shape):
         x, y, z = _deep(shape.position)
         points = [(x + a * cos - b * sin, y + a * sin + b * cos, z) for a in (0, along) for b in (0, shape.height)]
     else:
-        points = shape.points
+        points = shape.places
     return [_deep(point) for point in points]
 
 

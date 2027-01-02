@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.justcad import document as raw
 from oldcad.formats.justcad import labels, tables
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -77,7 +77,7 @@ def _ours(item, usual, fonts):
         return None
     style = Ours(kind, ARROWS[arrow], size, height, look.angle, font, reach=reach)
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension(labels.KINDS[kind], places, radius, said, pen, style, roles=labels.ROLES[kind], layer=shape.layer)
+    made = Dimension(labels.KINDS[kind], named(labels.ROLES[kind], places), radius, said, pen, style, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
 
 

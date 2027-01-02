@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.beckercad import document as raw
 from oldcad.formats.beckercad import figures, letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Lines, Pen, Place, Text
+from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Lines, Pen, Place, Text, named
 from oldcad.shared import curves
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER
 
@@ -280,6 +280,6 @@ class _Converter:
             roles = *ENDS, "line"
         ours = Ours(mode, reach * self.scale.size, self.setting)
         height = figures.TALL * tables.MILLIMETRES * self.scale.size
-        shape = Dimension(kind, points, height, figure.text, Pen(colour=INK), ours, roles=roles)
+        shape = Dimension(kind, named(roles, points), height, figure.text, Pen(colour=INK), ours)
         size = tables.MILLIMETRES * self.scale.size
         return [shape], [curves.moved(part, Place.at((0, 0), (size, size)), 0.01 * size) for part in figure.found]

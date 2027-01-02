@@ -354,7 +354,7 @@ class _Writer:
 
     def shape(self, shape, layer, boxed=False):
         if isinstance(shape, Marker):
-            return [self.point(point, layer) for point in shape.points]
+            return [self.point(point, layer) for point in shape.places]
         if isinstance(shape, Text):
             return self.text(shape, layer, boxed)
         if isinstance(shape, Dimension):
@@ -363,7 +363,7 @@ class _Writer:
             return self.symbol(shape, layer)
         if isinstance(shape, Arc):
             return self.arc(shape, layer)
-        points = [_micrometres(point) for point in shape.points]
+        points = [_micrometres(point) for point in shape.places]
         points += points[:1] if shape.closed else []
         return [_record(raw.LINE, layer, _around([(*a, *a), (*b, *b)]), *a, *b) for a, b in itertools.pairwise(points)]
 
@@ -446,8 +446,8 @@ class _Writer:
         return [_record(raw.SYMBOL, layer, box, x, y, round(degrees) % 360, round(tenths), number)]
 
     def dimension(self, shape, layer):
-        style = shape.style.on_paper(shape.points) if isinstance(shape.style, dimensions.Ours) else shape.style
-        ends = [_micrometres(point) for point in shape.points]
+        style = shape.style.on_paper(shape.places) if isinstance(shape.style, dimensions.Ours) else shape.style
+        ends = [_micrometres(point) for point in shape.places]
         values = list(itertools.chain(*ends))
         if style.code in labels.POINTERS:
             if style.code == labels.BUBBLE:
@@ -572,7 +572,7 @@ def _shape_box(shape):
         return _arc_box(shape.centre, shape.radius, shape.start, shape.end)
     if isinstance(shape, Text):
         return _text_box(*shape.position[:2], shape.text, shape.height, math.degrees(shape.angle), 0)
-    return _around((*point, *point) for point in map(_micrometres, shape.points))
+    return _around((*point, *point) for point in map(_micrometres, shape.places))
 
 
 def _text_box(x, y, letters, size, degrees, flags):
@@ -597,7 +597,7 @@ def _without_boxes(shapes):
         last = found[-1][0] if found else None
         if isinstance(last, Text) and isinstance(shape, Line) and not found[-1][1]:
             box = labels.box(last.position, last.text, last.height, math.degrees(last.angle), last.pen)
-            points = shape.points if shape.closed else shape.points[:-1]
+            points = shape.places if shape.closed else shape.places[:-1]
             around = zip(box.points, points, strict=False)
             if len(points) == len(box.points) and all(math.dist(a[:2], b[:2]) < 0.01 for a, b in around):
                 found[-1] = last, True

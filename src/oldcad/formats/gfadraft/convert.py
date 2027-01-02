@@ -12,7 +12,7 @@ from oldcad.formats.gfadraft import document as raw
 from oldcad.formats.gfadraft import letters
 from oldcad.formats.gfadraft.document import Group
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Lines, Marker, Pen, Text, named
 from oldcad.shared import atari
 
 PROGRAM = "GFA-Draft"
@@ -277,7 +277,7 @@ class _Converter:
         drawn = _whole_ends(drawn)
         (text,) = texts[0].shapes
         records = raw.flat(groups)
-        shape = Dimension("aligned", ends, 0, text.text, Pen(colour=INK), roles=("first", "second"))
+        shape = Dimension("aligned", named(("first", "second"), ends), 0, text.text, Pen(colour=INK))
         return self.made(DIMENSION, layer, records, shape, drawn=[*drawn, text])
 
     def old_dimension(self, members, place, layer):

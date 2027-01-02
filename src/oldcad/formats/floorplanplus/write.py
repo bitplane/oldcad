@@ -28,9 +28,9 @@ DEFAULT_ARROW = 3
 
 def keeps(thing):
     """Whether something can stay that not every drawing has, which is the program's own dimensions."""
-    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.places) != 2:
         return False
-    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.places)
 
 
 LIMITS = Limits(
@@ -211,8 +211,8 @@ class _Writer:
     def shape(self, shape):
         match shape:
             case Line():
-                closed = shape.closed and len(shape.points) > 2
-                points = shape.points + (shape.points[:1] if shape.closed and not closed else [])
+                closed = shape.closed and len(shape.places) > 2
+                points = shape.places + (shape.places[:1] if shape.closed and not closed else [])
                 return [self.line(points, self.number(shape.pen.colour), self.style(shape.pen), closed=closed)]
             case Area():
                 return self.area(shape)
@@ -294,7 +294,7 @@ class _Writer:
         record = Record(bytes((raw.DIMENSION,)).ljust(raw.SIZES[raw.DIMENSION], b"\0"))
         looks = self.number(shape.pen.colour), self.style(shape.pen), look.fill, look.arrow
         return record.changed(
-            (raw.M_POINTS, struct.pack("<4f", *(value for point in shape.points for value in point[:2]))),
+            (raw.M_POINTS, struct.pack("<4f", *(value for point in shape.places for value in point[:2]))),
             (raw.M_COLOUR, bytes((*looks, look.italic, look.bold, look.underlined))),
             (raw.M_HEIGHT, float(look.height)),
             (raw.M_HEIGHT + 4, b"\3"),

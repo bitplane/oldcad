@@ -31,6 +31,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import curves, geometry, parts
 from oldcad.shared.dimensions import (
@@ -238,7 +239,7 @@ def _as_ours(shape, drawn):
     else:
         said, style = shape.text or written(measure, 2), _Ours(kind, STROKED, shape.pen.colour)
         places += [middle, (0, 0), (0, 0)]
-    return Dimension(shape.kind, places, 0, said, pen, style, roles=(*roles, "", "", ""), layer=shape.layer)
+    return Dimension(shape.kind, named((*roles, "", "", ""), places), 0, said, pen, style, layer=shape.layer)
 
 
 class _Drawn:
@@ -676,7 +677,7 @@ class _Writer:
         return getattr(self, "add_" + name)(shape, layer)
 
     def add_line(self, shape, layer):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if any(shape.ends) and not shape.closed:
             return self.with_ends(shape, layer)
         if len(points) == 2 and not shape.closed:
@@ -706,7 +707,7 @@ class _Writer:
         arrows = f",{tables.ARROWS},,,{first},,{last},;"
         if isinstance(shape, Arc):
             return [self.drawn("LineCurved", pen, layer, [*self.arc_rows(plain), arrows])]
-        return [self.drawn("LineStr", pen, layer, [*self.edge([point[:2] for point in shape.points]), arrows])]
+        return [self.drawn("LineStr", pen, layer, [*self.edge([point[:2] for point in shape.places]), arrows])]
 
     def add_lines(self, shape, layer):
         pairs = [line for line in shape.lines if len(line) == PAIRS]
@@ -772,8 +773,8 @@ class _Writer:
             return [self.drawn("Spline", shape.pen, layer, self.edge(points))]
         found = []
         most = MOST_POINTS // 3 * 3
-        for start in range(0, len(shape.points) - 3, most):
-            piece = replace(shape, points=shape.points[start : start + most + 1])
+        for start in range(0, len(shape.places) - 3, most):
+            piece = replace(shape, points=shape.places[start : start + most + 1])
             found.append(self.drawn("Curve", shape.pen, layer, self.edge(piece)))
         return found
 
@@ -859,17 +860,17 @@ class _Writer:
 
     def add_marker(self, shape, layer):
         count = {"point": 1, **{name: many for name, (_, many) in GUIDES.items()}}.get(shape.kind)
-        if count is None or len(shape.points) < count:
+        if count is None or len(shape.places) < count:
             self.new.note("marker-lost: A mark for the screen was left out")
             return []
         if shape.kind == "point":
             return [
-                self.drawn("Mark", Pen(colour=Colour(rgb=BLACK)), layer, [self.point(tables.PLACE, shape.points[0])])
+                self.drawn("Mark", Pen(colour=Colour(rgb=BLACK)), layer, [self.point(tables.PLACE, shape.places[0])])
             ]
         kind, many = GUIDES[shape.kind]
         tags = {"GeoLine": (tables.START, tables.END), "GeoCircle": (tables.CENTRE, tables.RADIUS)}
         tags = tags.get(kind, (tables.CENTRE, tables.HALF_AXIS, tables.HALF_AXIS))
-        rows = [self.point(tag, point) for tag, point in zip(tags, shape.points[:many], strict=True)]
+        rows = [self.point(tag, point) for tag, point in zip(tags, shape.places[:many], strict=True)]
         return [self.drawn(kind, Pen(width=0.1, on_paper=True, colour=Colour(rgb=tables.GUIDE)), layer, rows)]
 
     def add_reference(self, shape, layer):
@@ -957,7 +958,7 @@ class _Writer:
         return found
 
     def add_dimension(self, shape, layer):
-        style, points = shape.style, [self.at(point) for point in shape.points]
+        style, points = shape.style, [self.at(point) for point in shape.places]
         *points, place, low, high = points
         size = math.dist(low, high)
         settings = list(SETTINGS[style.kind])

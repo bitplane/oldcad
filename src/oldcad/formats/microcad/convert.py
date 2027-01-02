@@ -6,7 +6,21 @@ import math
 from oldcad.formats.microcad import document as raw
 from oldcad.formats.microcad import letters, sizes, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Place, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Place,
+    Text,
+    named,
+)
 from oldcad.model.solids import Mesh
 from oldcad.shared.lettering import KNOWN
 
@@ -182,7 +196,7 @@ class _Converter:
         ends = [bool(arrows & raw.LEFT), bool(arrows & raw.RIGHT)][:: 1 if far else -1]
         shape.ends = tuple("arrow" if end else "" for end in ends)
         shape.end_sizes = tuple(ARROW * self.dot if end else 0 for end in ends)
-        item.drawn, item.worked_out = [Line(shape.points, pen)], True
+        item.drawn, item.worked_out = [Line(shape.places, pen)], True
         solid = Pen(colour=pen.colour)
         for tip, tail, there in zip((a, b), (b, a), ends, strict=True):
             if there:
@@ -297,7 +311,7 @@ class _Converter:
         kind = "horizontal" if level else "vertical" if upright else "aligned"
         points = [turn.point(point) if turn else point for point in (a, b, a)]
         if flat and not turn:
-            item.shapes = [Dimension(kind, list(map(_plain, points)), pen=pen, roles=("first", "second", "line"))]
+            item.shapes = [Dimension(kind, named(("first", "second", "line"), list(map(_plain, points))), pen=pen)]
             item.drawn = [text]
         else:
             item.shapes, item.worked_out = [text], False

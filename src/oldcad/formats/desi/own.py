@@ -13,7 +13,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.desi import dimensions as ours
 from oldcad.formats.desi import document as raw
 from oldcad.formats.desi import letters, tables
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS
 
@@ -88,7 +88,14 @@ def _ours(item, zoom):
         return None
     _, style, points = best
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension("length", points, text=said, pen=pen, style=style, layer=shape.layer)
+    made = Dimension(
+        "length",
+        named(("first", "second", "line")[: len(points)], points),
+        text=said,
+        pen=pen,
+        style=style,
+        layer=shape.layer,
+    )
     return replace(item, shapes=[made], drawn=None)
 
 

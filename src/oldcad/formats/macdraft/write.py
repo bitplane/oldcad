@@ -241,11 +241,11 @@ class _Paper:
 
     def measures(self, shape):
         """Whether the program would show a dimension just like this, which can still be in the unit of the drawing."""
-        if not self.code or shape.kind != "linear" or len(shape.points) != 2 or shape.radius:
+        if not self.code or shape.kind != "linear" or len(shape.places) != 2 or shape.radius:
             return False
         sizes = [1] if self.step == 1 or not shape.text else [1, self.step]
         return any(
-            self.shows(replace(shape, points=[tuple(value * size for value in point[:2]) for point in shape.points]))
+            self.shows(replace(shape, points=[tuple(value * size for value in point[:2]) for point in shape.places]))
             for size in sizes
         )
 
@@ -262,7 +262,7 @@ class _Paper:
     def label(self, shape, unit):
         settings = self.source.settings if self.source else self.settings()
         return tables.length_shown(
-            math.dist(*[[round(value * self.steps) for value in point[:2]] for point in shape.points]),
+            math.dist(*[[round(value * self.steps) for value in point[:2]] for point in shape.places]),
             self.code,
             self.look(shape).places,
             settings[raw.SHOWS_FEET],
@@ -482,11 +482,11 @@ class _Builder:
     def dimension(self, shape):
         """A line that's measured, and a record for its label."""
         unit = self.paper.metric_unit(shape) or 0
-        [line] = self.line(shape.points, shape.pen, None, False, flags=raw.MEASURED, turn=unit * raw.FIRST_METRIC_UNIT)
+        [line] = self.line(shape.places, shape.pen, None, False, flags=raw.MEASURED, turn=unit * raw.FIRST_METRIC_UNIT)
         text, look = self.paper.label(shape, unit), self.paper.look(shape)
         wide = max(1, round(look.size * tables.room_for(text, False))) + 2 * LABEL_LEFT
         across, down = (
-            (a + b) / 2 * 8 for a, b in zip(*[self.page(self.at(p)[::-1]) for p in shape.points], strict=True)
+            (a + b) / 2 * 8 for a, b in zip(*[self.page(self.at(p)[::-1]) for p in shape.places], strict=True)
         )
         left, top = round(across / 8 - 4 * wide), round(down / 8 - 4 * LABEL_HIGH)
         page = _whole((top, left, top + 8 * LABEL_HIGH, left + 8 * wide))
@@ -617,7 +617,7 @@ def _reach(shape):
             (x + a * cos - b * sin, y + a * sin + b * cos) for a in (start, start + size) for b in (0, shape.height)
         ]
     if isinstance(shape, Dimension):
-        return shape.points
+        return shape.places
     edge = shape.boundaries[0] if isinstance(shape, Area) else shape
     if isinstance(edge, (Arc, Ellipse)):
         size = edge.radius if isinstance(edge, Arc) else max(edge.radii)

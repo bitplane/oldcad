@@ -109,9 +109,9 @@ def _is_level(shape):
 
 def _is_curve(shape):
     """Whether it's a curve that starts and ends the way that the program's do."""
-    if not isinstance(shape, BSpline) or shape.degree != 3 or shape.knots or shape.weights or len(shape.points) < 4:
+    if not isinstance(shape, BSpline) or shape.degree != 3 or shape.knots or shape.weights or len(shape.places) < 4:
         return False
-    points = shape.points
+    points = shape.places
     size = max(math.dist(points[0], point) for point in points)
     ends = points[:3], points[:-4:-1]
     return all(math.dist(a, (2 * b[0] - c[0], 2 * b[1] - c[1])) <= ROUND * size for a, b, c in ends)
@@ -198,7 +198,7 @@ class _Writer:
             return [Element(raw.INSERT, (1, 0), points=self.points([shape.place.origin]), **looks)]
         if isinstance(shape, Marker):
             colour = self.colour(self.new.layers[layer].colour, layer)
-            return [Element(raw.POINT, colour=colour, points=self.points([point])) for point in shape.points]
+            return [Element(raw.POINT, colour=colour, points=self.points([point])) for point in shape.places]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         look = self.look(shape.pen, layer)
@@ -211,10 +211,10 @@ class _Writer:
         if isinstance(shape, Arc):
             return [self.arc(shape, look)]
         if isinstance(shape, BSpline):
-            return [Element(raw.CURVE, points=self.points(shape.points[1:-1]), **look)]
-        if len(shape.points) == 2:
-            return [Element(raw.LINE, points=self.points(shape.points), **look)]
-        return [Element(raw.POLYLINE, (int(shape.closed), 0), points=self.points(shape.points), **look)]
+            return [Element(raw.CURVE, points=self.points(shape.places[1:-1]), **look)]
+        if len(shape.places) == 2:
+            return [Element(raw.LINE, points=self.points(shape.places), **look)]
+        return [Element(raw.POLYLINE, (int(shape.closed), 0), points=self.points(shape.places), **look)]
 
     def arc(self, shape, look):
         start, end = sorted((shape.start, shape.end))

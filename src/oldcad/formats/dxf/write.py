@@ -437,7 +437,7 @@ class _Writer:
         return make(shape, layer)
 
     def line(self, shape, layer):
-        points = [a for a, b in zip(shape.points, [None, *shape.points], strict=False) if a != b]
+        points = [a for a, b in zip(shape.places, [None, *shape.places], strict=False) if a != b]
         if len(points) == 1:
             points *= 2
         if len(points) == 2 and not shape.pen.width:
@@ -554,11 +554,11 @@ class _Writer:
 
     def bezier(self, shape, layer):
         degree = max(1, shape.degree)
-        count = (len(shape.points) - 1) // degree
+        count = (len(shape.places) - 1) // degree
         if not count:
             raise ValueError
         knots = [number for number in range(count + 1) for _ in range(degree)]
-        spline = BSpline(shape.points[: count * degree + 1], shape.pen, degree, (0, *knots, count))
+        spline = BSpline(shape.places[: count * degree + 1], shape.pen, degree, (0, *knots, count))
         return self.spline(spline, layer)
 
     def conic(self, shape, layer):
@@ -566,7 +566,7 @@ class _Writer:
         return self.spline(BSpline(points, shape.pen, 2, (0, 0, 0, 1, 1, 1), (1, shape.weight, 1)), layer)
 
     def spline(self, shape, layer):
-        points, degree = shape.points, min(shape.degree, len(shape.points) - 1)
+        points, degree = shape.places, min(shape.degree, len(shape.places) - 1)
         if degree < 1:
             raise ValueError
         knots = shape.knots or tuple(range(len(points) + degree + 1))
@@ -616,7 +616,7 @@ class _Writer:
         if shape.kind in ("attribute", "empty text"):
             return []
         found = []
-        for point in shape.points:
+        for point in shape.places:
             found += self.entity("POINT", layer, tags=self.point(10, point), sub="AcDbPoint")
         return found
 
@@ -858,7 +858,7 @@ class _Writer:
         found = []
         for face, sides in zip(shape.faces, shape.sides(), strict=True):
             if len(face) > 2:
-                points = [(*shape.points[place], 0)[:3] for place in face]
+                points = [(*shape.places[place], 0)[:3] for place in face]
                 found += self.pieces_of(points, sides if shape.pen else [True] * len(face), layer, colour)
         return found
 

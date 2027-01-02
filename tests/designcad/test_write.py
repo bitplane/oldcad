@@ -13,7 +13,7 @@ import oldcad
 from oldcad.formats import designcad
 from oldcad.formats.designcad.document import Document
 from oldcad.model.drawing import Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
 from oldcad.shared.dimensions import measure_of, picture
 from tests.dimension_sheet import SHEET, STRAIGHT, found, sheet
@@ -202,13 +202,13 @@ def test_an_angle_with_its_text_outside_is_lines():
 
 @pytest.mark.parametrize("text", ("35.50", "35 1/2", "35.5 mm", "2 x 35.5", "35' 6\""))
 def test_a_number_is_written_the_same_way(text):
-    shape = Dimension("linear", [(0, 0), (35.5, 0), (0, 15), (1, 15)], text=text, roles=STRAIGHT, pen=PEN)
+    shape = Dimension("linear", named(STRAIGHT, [(0, 0), (35.5, 0), (0, 15), (1, 15)]), text=text, pen=PEN)
     after, _ = again(drawing(shape))
     assert [said for _, said in found(after)] == [text]
 
 
 def test_arrows_go_outside_when_there_is_no_room():
-    shape = Dimension("linear", [(0, 0), (3, 0), (0, 15), (1, 15)], roles=STRAIGHT, pen=PEN)
+    shape = Dimension("linear", named(STRAIGHT, [(0, 0), (3, 0), (0, 15), (1, 15)]), pen=PEN)
     new = drawing(shape)
     new.objects[0].drawn = picture(measure_of(shape), "", 2, PEN)
     [record] = [record for record in Document.parse(designcad.write(new)[0]).records if record.kind == 75]

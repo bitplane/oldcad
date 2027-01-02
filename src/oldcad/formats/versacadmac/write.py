@@ -46,7 +46,7 @@ GRIDS = 0x102, 0x114, 0x126  # lengths that go with the size of the window
 def _keeps(shape):
     if isinstance(shape, Dimension):
         return isinstance(shape.style, own.Ours)
-    return isinstance(shape, (Arc, Ellipse, Line)) or isinstance(shape, Bezier) and len(shape.points) == 4
+    return isinstance(shape, (Arc, Ellipse, Line)) or isinstance(shape, Bezier) and len(shape.places) == 4
 
 
 LIMITS = Limits(
@@ -320,10 +320,10 @@ class _Writer:
             place = Place.at(shape.position[:2], angle=shape.angle)
             return [place.point(corner) for corner in ((0, 0), (wide, 0), (wide, shape.height), (0, shape.height))]
         if isinstance(shape, (Dimension, Line, Marker)):
-            return [point[:2] for point in shape.points]
+            return [point[:2] for point in shape.places]
         size = shape.radius if isinstance(shape, Arc) else max(shape.radii) if isinstance(shape, Ellipse) else 0
         if not size:
-            size = max(math.dist(shape.points[0], point) for point in shape.points) if hasattr(shape, "points") else 1
+            size = max(math.dist(shape.places[0], point) for point in shape.places) if hasattr(shape, "points") else 1
         return [point[:2] for point in curves.flatten(shape, size / 1000 or 1)]
 
     def records(self, item, symbol=None):
@@ -370,9 +370,9 @@ class _Writer:
             kind, place, angle, form, values = own.values(shape)
             return [self.record(make(kind, place, form, *values, angle=angle))]
         if isinstance(shape, Marker):
-            return [self.record(make(raw.POINT, point)) for point in shape.points]
+            return [self.record(make(raw.POINT, point)) for point in shape.places]
         if isinstance(shape, Bezier):
-            (x, y), *points = (point[:2] for point in shape.points)
+            (x, y), *points = (point[:2] for point in shape.places)
             moves = [value for across, up in points for value in (across - x, up - y)]
             return [self.record(make(raw.BEZIER, (x, y), "6d", *moves))]
         if isinstance(shape, Line):
@@ -398,7 +398,7 @@ class _Writer:
         return 1 / drawing.UNITS[self.new.unit]
 
     def line(self, shape, make):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.closed and len(points) == 4 and (found := _rectangle(points)):
             place, wide, high, angle = found
             return [self.record(make(raw.RECTANGLE, place, "2d", wide, high, angle=angle))]

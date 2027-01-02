@@ -297,12 +297,10 @@ def _(shape, place, tolerance):
 
 @_moved.register
 def _(shape: kinds.Dimension, place, tolerance):
-    if isinstance(shape.points, dict):
-        points = {name: place.point(point) for name, point in shape.points.items()}
-        style = shape.style
-        if isinstance(style, kinds.DimensionStyle) and not style.on_paper:
-            size = math.sqrt(math.prod(place.scale))
-            sizes = ("arrow_size", "height", "gap", "offset", "past")
-            style = replace(style, **{name: getattr(style, name) * size for name in sizes})
-        return {"points": points, "radius": shape.radius * place.scale[0], "style": style}
-    return {"points": moved(shape.points, place, tolerance), "radius": shape.radius * place.scale[0]}
+    points = {name: place.point(point) for name, point in shape.points.items()}
+    style = shape.style
+    if isinstance(style, kinds.DimensionStyle) and not style.on_paper:
+        size = math.sqrt(math.prod(place.scale))
+        sizes = ("arrow_size", "height", "gap", "offset", "past")
+        style = replace(style, **{name: getattr(style, name) * size for name in sizes})
+    return {"points": points, "radius": shape.radius * place.scale[0], "style": style}

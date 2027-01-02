@@ -177,9 +177,9 @@ def test_dimensions():
     ]
     assert texts == ["10'-0\"", "10.00'", '120.000"', "3m 0.231cm", "3m 0,231cm", "90.000°", "90° 0' 0\"", "5'-0\""]
     across = shapes("dim-horizontal")[1]
-    assert across.points[:4] == [(100, -200), (220, -200), (100, -160), (220, -160)]
+    assert across.places[:4] == [(100, -200), (220, -200), (100, -160), (220, -160)]
     leader = only("leader")
-    assert (leader.kind, leader.text, leader.points[:2]) == ("leader", "REF", [(200, -200), near((260, -140))])
+    assert (leader.kind, leader.text, leader.places[:2]) == ("leader", "REF", [(200, -200), near((260, -140))])
 
 
 def test_dimensions_it_draws_in_another_way():

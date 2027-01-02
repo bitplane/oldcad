@@ -43,7 +43,7 @@ USUAL_DEPTH, USUAL_TOP = 0x180, 0x240  # of furniture, in sixteenths
 
 def keeps(thing):
     """Whether something can stay that not every drawing has, which is the program's own dimensions."""
-    return isinstance(thing, Dimension) and isinstance(thing.style, own.Ours) and thing.style.fits(thing.points)
+    return isinstance(thing, Dimension) and isinstance(thing.style, own.Ours) and thing.style.fits(thing.places)
 
 
 LIMITS = Limits(
@@ -553,14 +553,14 @@ class _Writer:
     def dimension(self, shape):
         """A dimension that isn't for any wall."""
         self.show_with(tables.MANUAL)
-        angle, long = own.direction(shape.points), shape.style.length
+        angle, long = own.direction(shape.places), shape.style.length
         a, b = (round(way(math.radians(angle)), 15) + 0.0 for way in (math.cos, math.sin))
         marks = [
             struct.pack("<f5h", along, 0, -out, 0, 0, 0) for along, out in zip((0, long), shape.style.outs, strict=True)
         ]
         return _record(
             raw.DIMENSION,
-            (raw.PLACE, struct.pack("<2d", *shape.points[0][:2])),
+            (raw.PLACE, struct.pack("<2d", *shape.places[0][:2])),
             (raw.WAY, struct.pack("<3dhH", a, b, long, _way(angle), 1)),
             (raw.M_COUNT, struct.pack("<3H", len(marks), 1, 0xFFFF)),
             (raw.M_MARKS, b"".join(marks)),
@@ -614,7 +614,7 @@ def _parts(shape):
     if isinstance(shape, Lines):
         lines = shape.lines
     else:
-        lines = [shape.points + (shape.points[:1] if shape.closed else [])]
+        lines = [shape.places + (shape.places[:1] if shape.closed else [])]
     return [(raw.LINE, (*a[:2], *b[:2])) for line in lines for a, b in itertools.pairwise(line)]
 
 

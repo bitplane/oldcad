@@ -76,7 +76,7 @@ def test_dimensions():
         item = oldcad.read(PLUS / "fine" / name).objects[0]
         assert isinstance(item.shapes[0], Dimension) and item.worked_out
         said = [shape.text for shape in item.drawn if isinstance(shape, Text)]
-        assert len(said) == 1 and float(said[0]) == near(math.dist(*item.shapes[0].points[:2]), 0.0001)
+        assert len(said) == 1 and float(said[0]) == near(math.dist(*item.shapes[0].places[:2]), 0.0001)
         assert name != "dim-horizontal" or said == [text]
 
 

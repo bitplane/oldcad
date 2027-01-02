@@ -9,7 +9,7 @@ import math
 from dataclasses import dataclass, replace
 
 from oldcad.formats.microcadam import looks
-from oldcad.model.shapes import Area, Dimension, Line, Text
+from oldcad.model.shapes import Area, Dimension, Line, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS, beside, towards
 
@@ -72,7 +72,7 @@ def _ours(item, inch):
     middle = look.middle
     points += [middle, towards(middle, look.angle, look.length), towards(middle, look.angle + math.pi / 2, look.height)]
     style = Ours(sort, value, [part for part, _ in parts], texts[0].text.strip())
-    made = Dimension(KINDS[sort], points, 0, style.text, pen, style, roles=("",) * len(points), layer=shape.layer)
+    made = Dimension(KINDS[sort], named(("",) * len(points), points), 0, style.text, pen, style, layer=shape.layer)
     return replace(item, shapes=[made, *others], drawn=None)
 
 

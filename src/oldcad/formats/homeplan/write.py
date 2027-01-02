@@ -54,7 +54,7 @@ def keeps(thing):
         return pixels.is_upright(thing) and thing.name.lower().endswith(PICTURES)
     if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
         return False
-    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.places)
 
 
 def keeps_fill(fill):
@@ -292,7 +292,7 @@ class _Writer:
             case Ellipse():
                 return [self.round(shape, shape.pen)]
             case Bezier():
-                first, leaves, arrives, last = map(self.at, shape.points)
+                first, leaves, arrives, last = map(self.at, shape.places)
                 return [self.record(raw.BEZIER, first, last, shape.pen, (first, last, leaves, arrives))]
             case Area():
                 return self.area(shape)
@@ -300,7 +300,7 @@ class _Writer:
                 return self.text(shape)
             case Dimension():
                 changes = [(raw.SLANTED, int(shape.style.slanted))]
-                ends = [self.at(point) for point in shape.points]
+                ends = [self.at(point) for point in shape.places]
                 if isinstance(shape.style, own.Ours):
                     ends = own.nearest(ends, shape.style.length)
                 return [self.record(raw.DIMENSION, *ends, shape.pen, changes=changes)]

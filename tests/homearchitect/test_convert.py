@@ -98,12 +98,12 @@ def test_measurements():
     for name, size, words in (("WALLDIM", 40, "3'4"), ("XDIM", 248, "20'8"), ("XDIM", 126, "10'6")):
         found = [item for item in read(f"fine/{name}.PL1").objects if item.word == "dimension"]
         shapes = [shape for item in found for shape in item.shapes if isinstance(shape, Dimension)]
-        assert any(math.dist(*shape.points[:2]) == near(size) or shape_length(shape) == near(size) for shape in shapes)
+        assert any(math.dist(*shape.places[:2]) == near(size) or shape_length(shape) == near(size) for shape in shapes)
         assert words in [shape.text for item in found for shape in item.drawn if isinstance(shape, Text)]
 
 
 def shape_length(shape):
-    return math.dist(*shape.points[2:4])
+    return math.dist(*shape.places[2:4])
 
 
 def test_a_plan_with_typed_sizes():

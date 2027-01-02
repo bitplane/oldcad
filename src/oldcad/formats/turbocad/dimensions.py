@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, field, replace
 
 from oldcad.formats.turbocad import tables
-from oldcad.model.shapes import Arc, Area, Fill, Line, Text
+from oldcad.model.shapes import Arc, Area, Fill, Line, Text, named
 from oldcad.shared import dimensions, geometry, parts
 from oldcad.shared.dimensions import ALIGNED, ORDINATE, RADIUS, ROTATED, THREE_POINT
 from oldcad.shared.typefaces import length_of
@@ -113,7 +113,7 @@ def as_ours(item, unit):
         far = 0.5 if inside else max(far, 1.1)
         middle = centre[0] + far * across, centre[1] + far * up
         if known:
-            middle = shape.points[2][:2]
+            middle = shape.places[2][:2]
         places, level = [centre, edge, middle], False
     places += [dimensions.middle_of(text) if level else middle, middle]
     settings[BY_ITSELF] = int(places[-1] == places[-2])
@@ -126,7 +126,7 @@ def as_ours(item, unit):
     value = measure.value * settings.get(TIMES, 1)
     style = Style(settings, "" if plain else said, number, font, value)
     # Nothing here needs a radius, so that's how tall the letters are, which gets any other size along with the points.
-    made = replace(shape, kind=kind, points=places, radius=size, roles=roles, text=said, style=style)
+    made = replace(shape, kind=kind, points=named(roles, places), radius=size, text=said, style=style)
     # An angle can be one of four, and which one is up to where its text is.
     again = dimensions.measure_of(made)
     same = again and math.isclose(again.value, measure.value, rel_tol=1e-6)
@@ -200,15 +200,15 @@ def picture(shape, settings, pen, font):
     kind, known = shape.kind, tables.font(font)
     height = size * known.capital / known.cell
     long = length_of(shape.text, font) * height / known.capital
-    middle = shape.points[-1 if kind == "angle" else -2]
-    if shape.points[-1] == middle and kind == "linear":
+    middle = shape.places[-1 if kind == "angle" else -2]
+    if shape.places[-1] == middle and kind == "linear":
         a, b = measure.tips
         middle = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
         if settings[ABOVE] and abs(a[1] - b[1]) < 1e-6 * math.dist(a, b):
             middle = middle[0], middle[1] + settings[UNDER] * settings[WHOLE] + size / 2
     lines = _lines(shape, measure, settings, pen)
     if kind in ("radius", "diameter"):
-        centre, _, turn = shape.points[:3]
+        centre, _, turn = shape.places[:3]
         outside = not settings[INSIDE]
         if outside:
             # A line from the edge, and one under the text.
@@ -239,14 +239,14 @@ def _lines(shape, measure, settings, pen):
         # An arrow lies along the arc, so it's turned by half of what it covers.
         half = head / 2 / radius if radius else 0
         ways = start + math.pi / 2 + half, end - math.pi / 2 - half
-        sides, starts = (shape.points[1:3], shape.points[3:5]), []
+        sides, starts = (shape.places[1:3], shape.places[3:5]), []
         for tip in (a, b):
             on = [side for side in sides if _off(tip, *side) < 1e-6 * (radius or 1)]
             starts.append(min(on[0], key=lambda point, tip=tip: math.dist(point, tip)) if on else tip)
     elif kind == "linear":
         found.append(Line([a, b], pen))
-        starts = shape.points[1:3]
-    elif kind == "diameter" or settings[INSIDE] or math.dist(a, shape.points[2]) > math.dist(a, b):
+        starts = shape.places[1:3]
+    elif kind == "diameter" or settings[INSIDE] or math.dist(a, shape.places[2]) > math.dist(a, b):
         found.append(Line([a, b], pen))  # a radius whose text is between the two only has a line from there
     for start, tip, left_out in zip(starts, (a, b), (NO_FIRST, NO_SECOND), strict=False):
         long = math.dist(start, tip)

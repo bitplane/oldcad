@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.floorplanplus import labels, tables
 from oldcad.formats.floorplanplus.convert import Look
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 INCHES = {"in": 1, "ft": 12}  # in the units that it says lengths in
@@ -57,6 +57,6 @@ def _ours(item, unit):
     arrow = OPEN if any(kind == "open" for kind, _ in look.heads) else SHUT
     style = Ours(look.height * size / tables.CAPITAL, tables.SOLID, arrow, length=long, sizes=(size, 1))
     points = [(ax, ay), (bx, by)]
-    made = Dimension("aligned", points, pen=pen, style=style, layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), points), pen=pen, style=style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [points])]
     return replace(item, shapes=[made, *others], drawn=None)

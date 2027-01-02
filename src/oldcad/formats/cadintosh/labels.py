@@ -110,13 +110,13 @@ class _Dimension:
     def draw(self):
         kind = self.style.kind
         if kind in LINEAR:
-            self.linear(*self.shape.points[:2])
+            self.linear(*self.shape.places[:2])
         elif kind == ANGLE:
-            self.angle(*self.shape.points[:3])
+            self.angle(*self.shape.places[:3])
         elif kind == REFERENCE:
-            self.reference(*self.shape.points[:3])
+            self.reference(*self.shape.places[:3])
         else:
-            self.radial(self.shape.points[0])
+            self.radial(self.shape.places[0])
         if self.shape.text.strip():
             self.found.append(text_in(self.style.box, self.shape.text, "Chicago", self.style.height, self.pen))
         return self.found
@@ -153,7 +153,7 @@ class _Dimension:
     def radial(self, tip):
         ends = self.style.box[:2]
         if self.style.kind == DIAMETER:
-            edge = self.shape.points[1]
+            edge = self.shape.places[1]
             ahead = way(tip, edge)
             # The line goes from one side to the other, and on to the text if that's further.
             places = sorted((tip, edge, *ends), key=lambda point: dot(point, ahead))

@@ -268,7 +268,7 @@ class _Records:
     def line(self, shape):
         look = self.look(shape.pen)
         if isinstance(shape, Line):
-            points = [self.sheet.at(point) for point in shape.points]
+            points = [self.sheet.at(point) for point in shape.places]
             ends = self.ends(shape, look)
             if shape.closed and not any(ends) and parts.is_box(points):
                 self.simple(points[0], raw.PLAIN_BOX, look, points[2][::-1])

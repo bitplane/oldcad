@@ -22,6 +22,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import curves, looking
 
@@ -249,13 +250,13 @@ class _Converter:
         places = [own.towards(start, angle, along) for along in (long, middle - gap, middle + gap)]
         roles = *own.STRAIGHT, "", ""
         points = [(x, y), (x + across, y + up), start, *places]
-        return Dimension("linear dimension", points, pen=self.pen(record), roles=roles)
+        return Dimension("linear dimension", named(roles, points), pen=self.pen(record))
 
     def angle(self, record):
         found = own.Turn.of(record)
         ways = found.start, found.start + found.turn, found.start + found.turn / 2
         points = [found.centre, *map(found.at, (*ways, found.middle - found.gap, found.middle + found.gap))]
-        return Dimension("angular dimension", points, pen=self.pen(record), roles=(*own.ANGLE, "", ""))
+        return Dimension("angular dimension", named((*own.ANGLE, "", ""), points), pen=self.pen(record))
 
     def object(self, record):
         kind = KINDS.get(record.kind)

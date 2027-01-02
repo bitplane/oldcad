@@ -203,7 +203,7 @@ def _points(shape):
     if isinstance(shape, Dimension):
         return _ends(shape)
     half = shape.pen.width / 2 if isinstance(shape, Line) else 0
-    return [(x + a, y + b) for x, y, *_ in getattr(shape, "points", ()) for a, b in ((-half, -half), (half, half))]
+    return [(x + a, y + b) for x, y, *_ in getattr(shape, "places", ()) for a, b in ((-half, -half), (half, half))]
 
 
 def _ends(shape):

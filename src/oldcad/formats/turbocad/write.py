@@ -635,7 +635,7 @@ class _Writer:
         if isinstance(shape, Lines):
             return self.path([line for line in shape.lines if line], layer, look, False)
         if isinstance(shape, Line):
-            return self.path([shape.points], layer, look, shape.closed)
+            return self.path([shape.places], layer, look, shape.closed)
         return self.edges([shape], layer, look, False)
 
     def edges(self, edges, layer, look, closed):
@@ -728,7 +728,7 @@ class _Writer:
             raw.TEXT: (raw.STRING, says),
             raw.TOOL: (raw.STRING, next(tool for tool, word in tables.DIMENSIONS.items() if word == shape.kind)),
         }
-        points = list(zip(dimensions.POINTS[shape.kind], shape.points, strict=True))
+        points = list(zip(dimensions.POINTS[shape.kind], shape.places, strict=True))
         made = self.item(layer, raw.PATH, MEASURED, look, points, (raw.DATA, raw.LONG, own + b"\0"))
         values = [(number, kind, settings[number]) for number, kind, _ in dimensions.SETTINGS]
         data = [(raw.DATA, raw.LONG, raw.tool_data(values))]
@@ -795,7 +795,7 @@ class _Writer:
         }
 
     def marker(self, shape, layer):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.kind == "guide line" and len(points) == 2:
             dashes = tuple(abs(length) * tables.INCH * self.mm for length in DASHED[b"DASHDOT"])
             made = self.path([points], layer, self.pen(Pen(dashes=dashes)), False)

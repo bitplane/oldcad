@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.pcdraftcad.dimensions import FINEST, figure
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 LETTERS = 0.01  # of how long it is, for a dimension that has none
@@ -51,10 +51,9 @@ def _ours(item, unit):
     points = [first, second, a, (a[0], a[1] + look.height), (a[0], a[1] + look.head)]
     made = Dimension(
         "vertical" if upright else "horizontal",
-        points,
+        named(("first", "second", "line", "", ""), points),
         pen=pen,
         style=Ours(figure(inches, upright)),
-        roles=("first", "second", "line", "", ""),
         layer=shape.layer,
     )
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, known)]

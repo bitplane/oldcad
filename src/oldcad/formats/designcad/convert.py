@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.model.solids import Mesh
 from oldcad.shared import geometry
@@ -503,7 +504,7 @@ class _Maker:
         size = record.scale * math.dist(*points[-2:])
         pen = self.pen(record, styled=False)
         found = dimensions.picture(record.kind, points, size)
-        item.shapes.append(Dimension(found.kind, found.points, pen=pen, style=style, roles=found.roles))
+        item.shapes.append(Dimension(found.kind, named(found.roles, found.points), pen=pen, style=style))
         item.drawn, item.worked_out = [], True
         if found.lines:
             item.drawn.append(Lines([list(line) for line in found.lines], pen))

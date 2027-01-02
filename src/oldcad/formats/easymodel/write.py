@@ -204,7 +204,7 @@ class _Writer:
             # A picture hides the colour that's in the file, so nobody can have changed that.
             hidden = bool(shape.fill.texture and shape.fill.texture.data and colour == textures.WHITE.rgb)
             for place, face in zip(places, shape.faces, strict=True):
-                corners = [_down((*shape.points[number], 0)[:3]) for number in reversed(face)]
+                corners = [_down((*shape.places[number], 0)[:3]) for number in reversed(face)]
                 found[place] = replace(
                     faces[place], corners=corners, colour=faces[place].colour if hidden else colour, light=light
                 )
@@ -252,7 +252,7 @@ class _Writer:
         return self.pictures.index(name) + 1
 
     def threes(self, shape):
-        points = [self.put(point) for point in shape.points]
+        points = [self.put(point) for point in shape.places]
         return [three for face in shape.faces for three in strips.three_each([points[place] for place in face])]
 
     def solid(self, shape, inwards):
@@ -260,7 +260,7 @@ class _Writer:
 
         It's dark if they look inwards. A part of an object with other colours has a hole in it, so that goes by the rest.
         """
-        points = [self.put(point) for point in shape.points]
+        points = [self.put(point) for point in shape.places]
         found, spots = [], []
         for number, face in enumerate(shape.faces):
             corners = [points[place] for place in face]
@@ -331,7 +331,7 @@ def _corners(shape):
         return [point for edge in curves.boundaries(shape, 0) for point in edge]
     if isinstance(shape, Lines):
         return [point for line in shape.lines for point in line]
-    return shape.points
+    return shape.places
 
 
 def _down(point):

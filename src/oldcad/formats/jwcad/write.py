@@ -300,7 +300,7 @@ class _Writer:
         if shape.pen.width:
             self.note("width-changed: A line lost its width")
         if isinstance(shape, Line):
-            points = [self.place(point, size, move) for point in shape.points]
+            points = [self.place(point, size, move) for point in shape.places]
             points += points[:1] if shape.closed else []
             self.polyline(points, style, pen, layer, item.word == "curve")
             return
@@ -341,7 +341,7 @@ class _Writer:
         if shape.kind != POINT:
             self.note("marker-lost: A mark for the screen was left out")
             return
-        for point in shape.points:
+        for point in shape.places:
             place = self.place(point, size, move)
             if item.word == HELPER and not self.figure and len(self.helpers) < raw.MOST_HELPERS:
                 self.helpers.append(raw.Helper(place, layer))
@@ -609,7 +609,7 @@ def _corners(shape):
     if isinstance(shape, (Arc, Ellipse)):
         reach = shape.radius if isinstance(shape, Arc) else max(shape.radii)
         return [tuple(place + side * reach for place in shape.centre[:2]) for side in (-1, 1)]
-    return [point[:2] for point in shape.points]
+    return [point[:2] for point in shape.places]
 
 
 def _turn(a, b, c):

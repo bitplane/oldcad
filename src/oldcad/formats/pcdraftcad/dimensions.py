@@ -4,7 +4,7 @@ import math
 
 from oldcad.formats.pcdraftcad import document as raw
 from oldcad.formats.pcdraftcad import letters
-from oldcad.model.shapes import Dimension, Lines
+from oldcad.model.shapes import Dimension, Lines, named
 
 ARROW = 32  # units along and across, and what the side lines leave free and go past the line, on its usual screen
 ABOVE = 96  # how far the figures are from the line, for a text of size 1
@@ -53,5 +53,5 @@ def dimension(element, scale, size, pen, at):
         base = line - ABOVE * tall
     text = letters.text(point(start, base), said, tall * scale, math.pi / 2 if upright else 0, pen)
     kind = "vertical" if upright else "horizontal"
-    shape = Dimension(kind, [at(first), at(second), point(ends[0], line)], pen=pen)
+    shape = Dimension(kind, named(("first", "second", "line"), [at(first), at(second), point(ends[0], line)]), pen=pen)
     return shape, [Lines(lines, pen), text]

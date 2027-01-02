@@ -97,7 +97,7 @@ def test_texts():
 
 def test_dimensions():
     found = [shape for shape, _ in shapes("fine/dimlen.dwg") if isinstance(shape, Dimension)]
-    assert [abs(shape.points[1][0] - shape.points[0][0]) for shape in found] == [1, 10, 100]
+    assert [abs(shape.places[1][0] - shape.places[0][0]) for shape in found] == [1, 10, 100]
     seen = [shape.text for shape, _ in shapes("smithy.dwg", False) if isinstance(shape, Text) and "'" in shape.text]
     assert seen == ["20'- 0\"", "11'- 0\"", "5'- 0\""]
 

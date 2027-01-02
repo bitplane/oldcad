@@ -190,7 +190,7 @@ def test_filled_tracks():
 def test_dimensions(name, length):
     [item] = [item for item in read(f"fine/{name}.ral").objects if item.word == "dimension"]
     [shape] = item.shapes
-    assert isinstance(shape, Dimension) and math.dist(*shape.points) == near(length, abs=0.05)
+    assert isinstance(shape, Dimension) and math.dist(*shape.places) == near(length, abs=0.05)
     assert item.drawn[1].text == f"{length:.1f} mm"
 
 

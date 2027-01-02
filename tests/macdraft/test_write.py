@@ -165,7 +165,7 @@ def test_only_what_changed_is_different():
 def test_a_moved_dimension_stays_one():
     drawing = oldcad.read(FINE / "dim-level.mdft")
     [item] = drawing.objects
-    points = [(x + 1, y) for x, y in item.shapes[0].points]
+    points = [(x + 1, y) for x, y in item.shapes[0].places]
     drawing.objects = [replace(item, shapes=[replace(item.shapes[0], points=points)])]
     after, notes = written(drawing)
     assert not notes and [record.kind for record in after.records] == [raw.POLYGON, raw.LABEL]

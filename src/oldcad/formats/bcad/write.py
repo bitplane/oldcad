@@ -146,7 +146,7 @@ class _Writer:
             if shape.radius and shape.start != shape.end:
                 yield _arc(shape, pen.dashes, look)
             return
-        for line in shape.lines if isinstance(shape, Lines) else [shape.points]:
+        for line in shape.lines if isinstance(shape, Lines) else [shape.places]:
             points = [*line, line[0]] if isinstance(shape, Line) and shape.closed else line
             if len(points) > 1:
                 pieces = _pieces(points, pen.dashes) if pen.dashes else []

@@ -51,7 +51,7 @@ STYLES = {
 def _keeps(shape):
     if isinstance(shape, Dimension):
         return isinstance(shape.style, own.Made)
-    return isinstance(shape, Bezier) and shape.degree == 3 and len(shape.points) % 3 == 1
+    return isinstance(shape, Bezier) and shape.degree == 3 and len(shape.places) % 3 == 1
 
 
 LIMITS = Limits(
@@ -460,9 +460,9 @@ class _Writer:
         elif isinstance(shape, Mesh):
             pen = shape.pen or Pen(colour=shape.fill.colour)
             for edge in shape.edges:
-                self.line([shape.points[place] if isinstance(place, int) else place for place in edge], pen, layer)
+                self.line([shape.places[place] if isinstance(place, int) else place for place in edge], pen, layer)
         elif isinstance(shape, Marker):
-            for point in shape.points:
+            for point in shape.places:
                 self.add(raw.POINT, struct.pack("<3d", *self.space(point)), layer, tables.USUAL, flat=False)
         elif isinstance(shape, Hatch):
             self.hatch(shape.boundaries, shape.spacing, shape.angle, shape.pen, layer)
@@ -483,7 +483,7 @@ class _Writer:
             for points in shape.lines:
                 self.line(points, shape.pen, layer)
         else:
-            points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+            points = [*shape.places, shape.places[0]] if shape.closed and len(shape.places) > 2 else shape.places
             self.line(points, shape.pen, layer)
 
     def look(self, pen, layer):
@@ -541,7 +541,7 @@ class _Writer:
 
     def curve(self, shape, layer):
         """Bézier curves, as pieces with how much of each power of a number they have."""
-        points = [(*point, 0)[:3] for point in shape.points]
+        points = [(*point, 0)[:3] for point in shape.places]
         heights = {point[2] for point in points}
         deep = len(heights) > 1
         if deep:
@@ -587,8 +587,8 @@ class _Writer:
 
     def dimension(self, shape, layer):
         """One of the program's dimensions, whose points say where everything is."""
-        made, points = shape.style, [point[:2] for point in shape.points]
-        depth = (*shape.points[0], 0)[2]
+        made, points = shape.style, [point[:2] for point in shape.places]
+        depth = (*shape.places[0], 0)[2]
         measured = points[: made.measured]
         corner, top, right, *rest = points[made.measured :]
         height = math.dist(corner, top)

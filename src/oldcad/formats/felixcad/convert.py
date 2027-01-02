@@ -25,14 +25,24 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.model.solids import Extrusion, Mesh
 from oldcad.shared import curves, geometry, looking
+from oldcad.shared.dimensions import SIDES
 from oldcad.shared.facing import from_direction, has_depth
 from oldcad.shared.windows import paper_unit
 from oldcad.shared.windows import window as window_of
 
 DIMENSIONS = ("turned", "aligned", "angle", "diameter", "radius", "angle", "ordinate")
+LENGTH = "first", "second", "line"
+MEANINGS = {  # of the points of each kind, for the model
+    **dict.fromkeys((0, 1), LENGTH),
+    2: tuple(SIDES.values()),
+    3: ("far", "edge"),
+    4: ("centre", "edge"),
+    5: ("corner", *LENGTH),
+}
 MODEL, LAYOUT = 1, 2  # the numbers of the views. Each window on the layout has one after them
 STRAIGHT = 1e-9  # a side that bends less than this doesn't
 MOST_DASHES = 20000  # in one object
@@ -230,7 +240,7 @@ class _Maker:
         points = []
         for item in made.objects:
             for shape in item.shapes if item.view == LAYOUT and item.visible else []:
-                points += shape.points if isinstance(shape, Line) else []
+                points += shape.places if isinstance(shape, Line) else []
         xs, ys = ([point[axis] for point in points] for axis in (0, 1))
         fits = all(low[0] <= x <= high[0] for x in xs) and all(low[1] <= y <= high[1] for y in ys)
         if points and (not fits or high[0] <= low[0] or high[1] <= low[1]):
@@ -436,7 +446,7 @@ class _Maker:
             4: ("line at", "third"),
             5: ("third", "first", "second", "line at"),
         }.get(kind, ("first", "second"))
-        points = [flat(entity[name]) for name in names]
+        points = named(MEANINGS.get(kind, names), [flat(entity[name]) for name in names])
         radius = math.dist(entity["line at"], entity["third"]) / (kind == 3 and 2 or 1) if kind in (3, 4) else 0
         style = {"name": entity["style"], "angle": math.radians(entity["angle"])}
         if entity["slant"]:
@@ -638,7 +648,7 @@ def _sides(shape):
         return [shape]
     if isinstance(shape, Outline):
         return [side for part in shape.parts for side in _sides(part)]
-    points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+    points = [*shape.places, shape.places[0]] if shape.closed else shape.places
     return [Line([a, b], shape.pen) for a, b in itertools.pairwise(points)]
 
 

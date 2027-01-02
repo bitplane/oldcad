@@ -8,7 +8,21 @@ from oldcad.errors import FormatError
 from oldcad.formats.winrail import document as raw
 from oldcad.formats.winrail import rounds, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Lines, Outline, Pen, Picture, Place, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Fill,
+    Line,
+    Lines,
+    Outline,
+    Pen,
+    Picture,
+    Place,
+    Text,
+    named,
+)
 
 PROGRAM = "WinRail"
 KINDS = {
@@ -376,7 +390,7 @@ class _Converter:
         if not ends:
             return
         a, b = ends[0]
-        item.shapes = [Dimension("aligned", [a, b], pen=self.pen, roles=("first", "second"))]
+        item.shapes = [Dimension("aligned", named(("first", "second"), [a, b]), pen=self.pen)]
         item.shapes[0].style = Style(element.flipped)
         item.drawn, item.worked_out = draw_dimension(a, b, element.flipped, self.pen), True
 
@@ -460,5 +474,5 @@ def _box(shapes):
         elif isinstance(shape, Lines):
             points += itertools.chain(*shape.lines)
         elif isinstance(shape, Line):
-            points += shape.points
+            points += shape.places
     return (min(point[0] for point in points), min(point[1] for point in points)) if points else None

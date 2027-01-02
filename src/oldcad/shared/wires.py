@@ -313,7 +313,7 @@ def common(found, most):
 
 
 def _points(shape):
-    points = [shape.position] if isinstance(shape, Text) else getattr(shape, "points", ())
+    points = [shape.position] if isinstance(shape, Text) else getattr(shape, "places", ())
     if isinstance(shape, Area):
         points = [point for edge in shape.boundaries for point in curves.flatten(edge, math.inf)]
     return [(*point, 0)[:3] for point in points]

@@ -14,7 +14,7 @@ from oldcad.formats.draftchoice.tables import BASELINE, CAPITALS
 from oldcad.formats.keycad import document as raw
 from oldcad.formats.keycad import letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import BY_LAYER, Area, Colour, Dimension, Ellipse, Fill, Lines, Pen, Text
+from oldcad.model.shapes import BY_LAYER, Area, Colour, Dimension, Ellipse, Fill, Lines, Pen, Text, named
 from oldcad.shared import curves
 
 PROGRAM = "Key CAD Complete"
@@ -183,11 +183,13 @@ class Maker(DraftChoiceMaker):
         elif record.kind == raw.COORDINATE:
             shape, (text,) = super().label(record, look, pen, reals)
             unit = self.unit_for(self.unit)
-            text.text = f"({','.join(labels.measure(value, unit, self.decimals) for value in shape.points[0])})"
+            text.text = f"({','.join(labels.measure(value, unit, self.decimals) for value in shape.places[0])})"
             return shape, [text]
         elif record.kind == raw.LEADER:
             x, y, across, up, angle = reals(5)
-            shape = Dimension("leader", [(x, y), (x + across, y + up)], pen=pen, style={"angle": angle})
+            shape = Dimension(
+                "leader", named(("tip", "text"), [(x, y), (x + across, y + up)]), pen=pen, style={"angle": angle}
+            )
             return shape, labels.leader((x, y), (across, up), angle, record.real(44), ELBOW, pen)
         return super().label(record, look, pen, reals)
 

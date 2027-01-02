@@ -40,7 +40,7 @@ def keeps(thing):
         return pixels.is_upright(thing) and pixels.as_one_of(thing.data, ("bmp",)) is not None
     if not isinstance(thing, Dimension) or not isinstance(thing.style, Style) or len(thing.points) != 2:
         return False
-    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.places)
 
 
 LIMITS = Limits(
@@ -244,7 +244,7 @@ class _Writer:
                 self.picture(shape)
             elif isinstance(shape, Marker):
                 if shape.kind == "point":
-                    self.line(Line(shape.points[:1] * 2, Pen()))
+                    self.line(Line(shape.places[:1] * 2, Pen()))
                 else:
                     self.new.note("marker-lost: A mark for the screen was left out")
             else:
@@ -369,7 +369,7 @@ class _Writer:
             made.data += words
 
     def dimension(self, shape):
-        a, b = (point[:2] for point in shape.points)
+        a, b = (point[:2] for point in shape.places)
         self.strokes = [(raw.LINE, a, b, 0, 0, 0)]
         with self.element(raw.DIMENSION, a, self.rgb(shape.pen.colour), self.width(shape.pen)) as made:
             made.add(f"{raw.DIMENSION_END - 1}xB", shape.style.flipped)

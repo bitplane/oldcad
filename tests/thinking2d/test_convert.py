@@ -139,7 +139,7 @@ def test_a_thread_on_its_side():
 def test_measured_lines():
     level, upright, sloping, named = (shapes(f"fine/meas-{name}")[0] for name in ("h", "v", "d", "lbl"))
     assert all(isinstance(shape, Dimension) for shape in (level, upright, sloping, named))
-    assert [math.dist(*shape.points) for shape in (level, upright, sloping, named)] == near([50] * 4)
+    assert [math.dist(*shape.places) for shape in (level, upright, sloping, named)] == near([50] * 4)
     assert named.text == "WIDTH 50" and level.text == "5000 "
 
 

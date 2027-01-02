@@ -1151,9 +1151,7 @@ def _corners(shape):
         return [shape.place.origin[:2]]
     if isinstance(shape, kinds.Guide):
         return []
-    if isinstance(shape, kinds.Dimension):
-        return shape.places
-    found = getattr(shape, "points", None)
+    found = getattr(shape, "places", None)
     if found is not None:
         return found
     if hasattr(shape, "position"):

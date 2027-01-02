@@ -268,7 +268,7 @@ class _Writer:
             return self.text(shape, layer)
         if isinstance(shape, Marker):
             kind = SIGNS.get(shape.kind, 1)
-            return [Element("POIN", layer, (0, 0, tables.BLACK), _whole(point), kind) for point in shape.points]
+            return [Element("POIN", layer, (0, 0, tables.BLACK), _whole(point), kind) for point in shape.places]
         pen = self.pen(shape.pen, layer)
         if any(getattr(shape, "ends", ())):
             return self.arrows(shape, layer, pen)
@@ -277,7 +277,7 @@ class _Writer:
             return [_group(lines, raw.HATCH)] if len(lines) > 1 else lines
         if isinstance(shape, (Arc, Ellipse)):
             return self.round(shape, layer, pen)
-        points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+        points = [*shape.places, shape.places[0]] if shape.closed and len(shape.places) > 2 else shape.places
         if word == NAMES["POLY"] and len(points) > 1:
             places = [_whole(point) for point in points]
             steps = [b - a for one, other in itertools.pairwise(places) for a, b in zip(one, other, strict=True)]
@@ -305,7 +305,7 @@ class _Writer:
             ways = [way % math.tau for way in ways] * 2
             numbers = *_whole(shape.centre), float(round(shape.radius * tables.MICROMETRES)), *ways
             return [Element("MARC", layer, pen, numbers, kinds[0] | kinds[1] << 4, size)]
-        lines = self.lines(shape.points, layer, pen)
+        lines = self.lines(shape.places, layer, pen)
         for place, kind in ((0, kinds[0]), (-1, kinds[1] << 4)):
             one = lines[place]
             other = tables.NOTHING << 4 if place == 0 else tables.NOTHING
@@ -382,7 +382,7 @@ class _Writer:
         layer = layer if layer in self.new.layers else min(self.new.layers)
         ours = shape.style
         pen = self.pen(shape.pen, layer)
-        *places, size = shape.points
+        *places, size = shape.places
         size = max(1, round(math.dist(places[0], size) * tables.MICROMETRES))
         if ours.kind == raw.ANGLE:
             centre, a, b, *ends = places

@@ -475,9 +475,9 @@ class _Writer:
             return self.area(shape)
         if isinstance(shape, Dimension):
             return [self.dimension(shape)]
-        if isinstance(shape, Line) and len(shape.points) == 2 and not shape.pen.width:
+        if isinstance(shape, Line) and len(shape.places) == 2 and not shape.pen.width:
             made = self.look(raw.LINE, shape.pen)
-            made.geometry = b"".join(self.place(point) for point in shape.points) + bytes(16) + UP[16:] + bytes(16)
+            made.geometry = b"".join(self.place(point) for point in shape.places) + bytes(16) + UP[16:] + bytes(16)
             return [made]
         return [self.edge(shape, self.look(raw.POLY, shape.pen), shape.pen.width)]
 
@@ -505,7 +505,7 @@ class _Writer:
         elif isinstance(shape, (BSpline, Bezier)):
             bits, points = curve_points(shape)
         else:
-            points = shape.points
+            points = shape.places
         if width or bulges:
             bits |= WIDE
         kind = (bits & CLOSED) | {8: 2, 0x10: 4}.get(bits & 0x18, 0)

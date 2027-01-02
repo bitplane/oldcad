@@ -5,7 +5,7 @@ import math
 from oldcad.formats.easycad import document as raw
 from oldcad.formats.fastcad import document as fastcad
 from oldcad.formats.fastcad.labels import MARGIN, Drawer, middle_of, outside, towards, way_to
-from oldcad.model.shapes import Arc, Dimension, Line
+from oldcad.model.shapes import Arc, Dimension, Line, named
 
 START, END = 1, 2  # flags: which of the lines from what's measured are drawn
 DIAMETER = 0x10
@@ -82,7 +82,7 @@ def _length(self, body, style):
         text = self.text(words, start, 3 if ahead > 0 else 5, turn)
     kind = "aligned" if flags & SLANTED else "linear"
     roles = "first", "second", "line", "line end"
-    return Dimension(kind, points, pen=self.pen, roles=roles), [*found, *filter(None, [text])]
+    return Dimension(kind, named(roles, points), pen=self.pen), [*found, *filter(None, [text])]
 
 
 def _arc(self, centre, radius, start, end):
@@ -122,7 +122,7 @@ def _angle(self, body, style):
         text = self.text(words, towards(corner, on, _chord(text, on, style.height) / 2))
     points = [centre, *ends, middle]
     roles = ("corner", "start", "end", "") if turn >= 0 else ("corner", "end", "start", "")
-    return Dimension("angle", points, radius, pen=self.pen, roles=roles), [*found, *filter(None, [text])]
+    return Dimension("angle", named(roles, points), radius, pen=self.pen), [*found, *filter(None, [text])]
 
 
 def _radius(self, body, style):
@@ -149,5 +149,5 @@ def _radius(self, body, style):
     found += self.head(edge, angle + math.pi if across or length < 0 else angle)
     found += self.head(far, angle) if whole and across else []
     kind = "diameter" if whole else "radius"
-    shape = Dimension(kind, [centre, edge, tip], radius, pen=self.pen, roles=("centre", "edge", ""))
+    shape = Dimension(kind, named(("centre", "edge", ""), [centre, edge, tip]), radius, pen=self.pen)
     return shape, [*found, *filter(None, [text])]

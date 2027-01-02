@@ -278,7 +278,7 @@ class _Writer:
             note = item.attributes.get("text")
             words = str(note.value).split("\n") if note else []
             count = sum(len(line) + 1 for line in words)
-            x, y = shape.points[0][:2]
+            x, y = shape.places[0][:2]
             self.lines += [
                 _line(raw.NOTE, next(self.numbers), self.layer, 0, 0, float(x), float(y), count),
                 *(line.encode(raw.LETTERS, "replace") + b"\r\n" for line in words),
@@ -286,7 +286,7 @@ class _Writer:
             ]
             self.count += 1
         elif shape.kind == "point":
-            self.line(Line(shape.points[:1] * 2, Pen()))
+            self.line(Line(shape.places[:1] * 2, Pen()))
         else:
             self.new.note("marker-lost: A mark for the screen was left out")
 

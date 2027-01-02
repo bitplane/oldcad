@@ -285,7 +285,7 @@ def test_dimensions_are_made_again_as_they_were(name):
 def test_a_dimension_in_another_unit_than_the_drawing(unit, value, text):
     drawing = sheet("level", drawn=False)
     drawing.unit = unit
-    drawing.objects[1].shapes[0].points = [(0, 0), (value, 0), (0, 50), (1, 50)]
+    drawing.objects[1].shapes[0].points |= {"second": (value, 0)}
     drawing.objects[1].shapes[0].text = text
     (dimension,) = (item for item in again(drawing)[0].objects if item.word == "dimension")
     assert (dimension.shapes[0].style.text, dimensions.wording(dimension.drawn)) == ("<>", text)
@@ -293,7 +293,7 @@ def test_a_dimension_in_another_unit_than_the_drawing(unit, value, text):
 
 def test_an_angle_over_half_a_turn_becomes_lines():
     drawing = sheet("angle", drawn=False)
-    drawing.objects[1].shapes[0].points[3] = (-50, -35)
+    drawing.objects[1].shapes[0].points["line"] = (-50, -35)
     drawing.objects[1].shapes[0].text = "300°"
     after, notes = again(drawing)
     assert not found(after) and "A dimension became lines and text" in notes
@@ -303,7 +303,7 @@ def test_an_angle_in_gons():
     drawing = again(sheet("angle"))[0]
     (item,) = (item for item in drawing.objects if item.word == "dimension")
     shape = item.shapes[0]
-    parts = drawing_of.drawn(drawing_of.ANGULAR, shape.points, [], replace(shape.style, unit=5), shape.pen)
+    parts = drawing_of.drawn(drawing_of.ANGULAR, shape.places, [], replace(shape.style, unit=5), shape.pen)
     assert dimensions.wording(parts) == "66.9501 g"
 
 

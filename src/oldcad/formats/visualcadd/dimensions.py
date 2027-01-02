@@ -7,7 +7,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.formats.visualcadd import document as raw
 from oldcad.formats.visualcadd import labels, tables
 from oldcad.formats.visualcadd.document import Property
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.colours import distance
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS
@@ -136,7 +136,7 @@ def _ours(item, usual, unit, original):
     if not made.units:
         made.typed, made.units = text, _units()
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension(name, places, size, look.text, pen, made, roles=roles, layer=shape.layer)
+    made = Dimension(name, named(roles, places), size, look.text, pen, made, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
 
 
@@ -151,7 +151,7 @@ def entity(shape, size, colour):
     `colour` is the number of that of the lines."""
     style, height = shape.style, shape.radius * size
     kind = {"linear": raw.LINEAR, "angle": raw.ANGULAR, "radius": raw.RADIAL, "diameter": raw.DIAMETER}[shape.kind]
-    points, way = shape.points, struct.pack("<3Bd", labels.ALONG, 0, 0, math.pi / 4)
+    points, way = shape.places, struct.pack("<3Bd", labels.ALONG, 0, 0, math.pi / 4)
     if kind == raw.LINEAR:
         *points, last = points
         turn = math.atan2(last[1] - points[0][1], last[0] - points[0][0])

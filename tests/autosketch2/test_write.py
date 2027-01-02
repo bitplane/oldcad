@@ -269,7 +269,7 @@ def test_a_dimension_with_its_points_in_another_order():
     assert "A dimension became lines and text" not in notes
     [item] = [item for item in autosketch2.read(after.to_bytes()).objects if isinstance(item.shapes[0], Dimension)]
     assert item.shapes[0].text == "40"
-    assert item.shapes[0].points[:2] == [near((40, 225)), near((80, 225))]
+    assert item.shapes[0].places[:2] == [near((40, 225)), near((80, 225))]
     assert [near((40, 245)), near((80, 245))] in [line.points for line in item.drawn if isinstance(line, Line)]
 
 

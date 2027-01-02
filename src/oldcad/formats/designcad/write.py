@@ -204,7 +204,7 @@ class _Writer:
         return [tuple(value * self.unit for value in point) for point in points]
 
     def line(self, shape):
-        points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+        points = [*shape.places, shape.places[0]] if shape.closed else shape.places
         if len(points) == 1:
             points = points * 2
         yield Record(1, self.at(*points), **self.looks(shape.pen))
@@ -240,7 +240,7 @@ class _Writer:
     def bezier(self, shape):
         """Points and controls in turn. A control is for both sides of its point, so a corner ends the curve."""
         size = self.across * 1e-7
-        points = shape.points
+        points = shape.places
         run = [points[0], points[1]]
         for place in range(1, len(points) - 2, 3):
             before, point = points[place + 1 : place + 3]
@@ -298,14 +298,14 @@ class _Writer:
 
     def dimension(self, shape):
         made, looks = shape.style, self.looks(shape.pen)
-        looks |= {"scale": made.head / math.dist(*shape.points[-2:]) * shape.radius, "width": 0}
-        yield Record(made.kind, self.at(*shape.points), text=made.text, look=PLAIN, font="Arial", **looks)
+        looks |= {"scale": made.head / math.dist(*shape.places[-2:]) * shape.radius, "width": 0}
+        yield Record(made.kind, self.at(*shape.places), text=made.text, look=PLAIN, font="Arial", **looks)
 
     def mesh(self, shape):
         self.solids += 1
         look = shape.pen or Pen(colour=shape.fill.colour)
         for face in shape.faces:
-            corners = [shape.points[place] for place in [*face, face[0]]]
+            corners = [shape.places[place] for place in [*face, face[0]]]
             yield Record(31, self.at(*corners), solid=self.solids, **self.looks(look))
 
     # The file itself.
@@ -386,7 +386,7 @@ def _deep(record):
 
 def _points(item):
     for shape in item.shapes:
-        yield from getattr(shape, "points", ())
+        yield from shape.places if hasattr(shape, "points") else ()
         yield from (point for loop in getattr(shape, "boundaries", ()) if isinstance(loop, list) for point in loop)
         if hasattr(shape, "centre"):
             size = max(getattr(shape, "radii", ()) or (shape.radius,))

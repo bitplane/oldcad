@@ -66,8 +66,8 @@ def _faces(original):
     others = 0
     for seen in original.walk():
         shape = seen.shape
-        if isinstance(shape, Marker) and len(shape.points[0]) == 3:
-            loose += [seen.place.point(point) if seen.place else point for point in shape.points]
+        if isinstance(shape, Marker) and len(shape.places[0]) == 3:
+            loose += [seen.place.point(point) if seen.place else point for point in shape.places]
         elif isinstance(shape, (Area, *solids.SOLIDS)):
             found.append((shape, seen.place))
         elif not (original.program == PROGRAM and seen.object.word == CONTOUR):
@@ -95,7 +95,7 @@ def _faces(original):
 def _size(shape):
     """About how big a shape is, which is enough to know how smooth its curves have to be."""
     if isinstance(shape, solids.Mesh):
-        points = shape.points
+        points = shape.places
     else:
         points = [(*point, 0)[:3] for edge in curves.strokes(getattr(shape, "outline", shape), 1) for point in edge]
     return max((max(side) - min(side) for side in zip(*points, strict=True)), default=0)

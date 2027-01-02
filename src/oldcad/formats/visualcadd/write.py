@@ -65,7 +65,7 @@ def _keeps(shape):
     if isinstance(shape, Outline):
         return all(isinstance(part, Line) or _keeps(part) for part in shape.parts)
     if isinstance(shape, Bezier):
-        return shape.degree == 3 and 4 <= len(shape.points) <= MOST_POINTS and len(shape.points) % 3 == 1
+        return shape.degree == 3 and 4 <= len(shape.places) <= MOST_POINTS and len(shape.places) % 3 == 1
     return isinstance(shape, (Arc, Ellipse))
 
 
@@ -347,7 +347,7 @@ class _Writer:
             if shape.kind != "point":
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return []
-            return [self.entity(raw.POINT, [point], self.look(Colour(0, tables.WHITE))) for point in shape.points]
+            return [self.entity(raw.POINT, [point], self.look(Colour(0, tables.WHITE))) for point in shape.places]
         if isinstance(shape, Area):
             look = self.look(shape.fill.colour)
             edges = self.loops(shape.boundaries, look)
@@ -364,7 +364,7 @@ class _Writer:
         if isinstance(shape, list):
             return self.line(shape, look, closed is not False)
         if isinstance(shape, Line):
-            return self.line(shape.points, look, shape.closed)
+            return self.line(shape.places, look, shape.closed)
         if isinstance(shape, Outline):
             found = [side for part in shape.parts for side in self.sides(part, look)]
             first, last = (curves.flatten(shape.parts[place], math.inf)[place] for place in (0, -1))
@@ -372,8 +372,8 @@ class _Writer:
                 found += self.line([last, first], look, False)
             return found
         if isinstance(shape, Bezier):
-            kind = raw.BEZIER if len(shape.points) == 4 else raw.CURVE
-            return [self.entity(kind, shape.points, look, *[_closed(False)] * (kind == raw.CURVE))]
+            kind = raw.BEZIER if len(shape.places) == 4 else raw.CURVE
+            return [self.entity(kind, shape.places, look, *[_closed(False)] * (kind == raw.CURVE))]
         return self.arc(shape, look)
 
     def line(self, points, look, closed):

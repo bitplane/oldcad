@@ -380,7 +380,7 @@ class _Writer:
     def dimension(self, shape, layer):
         if self.unseen(shape.pen.colour, layer):
             return
-        points = [(*point[:2], raw.DRAWN if place else 0) for place, point in enumerate(shape.points)]
+        points = [(*point[:2], raw.DRAWN if place else 0) for place, point in enumerate(shape.places)]
         self.own_layers |= layer != raw.DIMENSIONS
         look = PLAIN << raw.STYLE | raw.IS_DIMENSION
         kind, words = shape.style.kind, letters.encode(shape.style.words)
@@ -460,7 +460,7 @@ def _part(shape):
         return (
             (tuple(shape.centre[:2]), shape.radius, shape.start, shape.end, turn) if shape.radius > 0 and turn else None
         )
-    points = [tuple(point[:2]) for point in shape.points]
+    points = [tuple(point[:2]) for point in shape.places]
     if shape.closed and len(points) > 2:
         points.append(points[0])
     points = [point for place, point in enumerate(points) if not place or point != points[place - 1]]

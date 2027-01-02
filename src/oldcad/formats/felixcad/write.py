@@ -338,10 +338,10 @@ class _Writer:
         return Record(kind, values)
 
     def line(self, shape, looks):
-        if len(shape.points) == 2 and not shape.closed and not shape.pen.width:
-            start, end = map(_deep, shape.points)
+        if len(shape.places) == 2 and not shape.closed and not shape.pen.width:
+            start, end = map(_deep, shape.places)
             return [self.entity(raw.LINE, looks, start=start, end=end)]
-        points = shape.points
+        points = shape.places
         if shape.closed and len(points) > 2 and _deep(points[0]) == _deep(points[-1]):
             points = points[:-1]
         return [self.polyline(points, [0] * len(points), shape.closed, shape.pen.width, looks)]
@@ -425,18 +425,18 @@ class _Writer:
         cut = []
         for face, sides in zip(shape.faces, shape.sides(), strict=True):
             # Without lines or a colour that it can have, nothing of it would show.
-            cut += _in_fours(face, [side or shape.pen is None for side in sides], shape.points)
-        if len(shape.points) > MOST_CORNERS or len(cut) > MOST_CORNERS:
+            cut += _in_fours(face, [side or shape.pen is None for side in sides], shape.places)
+        if len(shape.places) > MOST_CORNERS or len(cut) > MOST_CORNERS:
             for face, sides in cut:
                 face, sides = [*face, face[-1]][:4], [*sides, True][:4]
-                corners = tuple(length for place in face for length in _deep(shape.points[place]))
+                corners = tuple(length for place in face for length in _deep(shape.places[place]))
                 hidden = sum(1 << place for place, side in enumerate(sides) if not side)
                 found.append(self.entity(raw.FACE_3D, looks, corners=corners, hidden=hidden))
             return found
-        solid = self.entity(raw.POLYLINE, looks, follows=1, at=(0, 0, 0), mesh=(len(shape.points), len(cut), 0, 0))
+        solid = self.entity(raw.POLYLINE, looks, follows=1, at=(0, 0, 0), mesh=(len(shape.places), len(cut), 0, 0))
         solid.values["address"] = raw.SOMEWHERE
         solid.values["polyline flags"] = raw.POLYFACE
-        for point in shape.points:
+        for point in shape.places:
             corner = self.entity(raw.VERTEX, looks, at=_deep(point))
             corner.values["vertex flags"] = raw.IS_MESH | raw.IS_POLYFACE
             solid.items.append(corner)
@@ -497,7 +497,7 @@ class _Writer:
 
     def marker(self, shape, looks):
         looks = {name: value for name, value in looks.items() if name != "line type"}
-        return [self.entity(raw.POINT, looks, at=_deep(point)) for point in shape.points]
+        return [self.entity(raw.POINT, looks, at=_deep(point)) for point in shape.places]
 
     def reference(self, shape, looks):
         looks = {name: value for name, value in looks.items() if name != "line type"}
@@ -736,7 +736,7 @@ def _corners(shape):
         return [point for edge in shape.boundaries for point in _corners(edge)]
     if isinstance(shape, Outline):
         return [point for part in shape.parts for point in _corners(part)]
-    return shape.points
+    return shape.places
 
 
 def _in_fours(face, sides, points):

@@ -19,7 +19,7 @@ from oldcad.formats.cadintosh.convert import SETTINGS
 from oldcad.formats.cadintosh.document import ARC, COPY, CURVE, DIMENSION, HATCH, LINE, SYMBOL, TEXT, Document
 from oldcad.formats.cadintosh.write import MOST_POINTS
 from oldcad.model import drawing as model
-from oldcad.model.shapes import (  # fmt: skip
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -34,6 +34,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Place,
     Reference,
     Text,
+    named,  # fmt: skip
 )
 from oldcad.shared import macfile
 from tests.dimension_sheet import found, sheet
@@ -284,7 +285,7 @@ def test_sizes_of_dimensions():
 def test_a_diameter_is_read_from_its_first_point():
     """The program writes its text towards the second, so it's upside down if they're the other way round."""
     for start, end in (((-40, -30), (40, 30)), ((40, 30), (-40, -30)), ((0, 50), (0, -50))):
-        after, _ = written(made(Dimension("diameter", [start, end], 50, roles=("far", "edge"))))
+        after, _ = written(made(Dimension("diameter", named(("far", "edge"), [start, end]), 50)))
         first, second = (after.of(DIMENSION)[0].get(name) for name in ("first", "second"))
         assert (second[0], second[1]) > (first[0], first[1])
 

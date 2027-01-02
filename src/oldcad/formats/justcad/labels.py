@@ -81,9 +81,9 @@ class Drawer:
             raw.RADIAL: self.radial,
             raw.LEADER: self.leader,
             raw.ANGULAR: self.angular,
-        }[self.style.kind](*self.shape.points)
+        }[self.style.kind](*self.shape.places)
         if self.shape.text.strip():
-            corner, style = self.shape.points[-1], self.style
+            corner, style = self.shape.places[-1], self.style
             self.found.append(text_shape(corner, self.shape.text, style.font, style.height, self.pen, style.angle))
         return self.found
 
@@ -140,4 +140,4 @@ class Drawer:
             near = math.dist(corner, point) + GAP * self.size
             self.line(along(corner, out, near), along(corner, out, radius + self.size))
             self.head(along(corner, out, radius), out + turn * math.pi / 2)
-        self.found.append(Arc(corner, radius, *sweep(self.shape.points, radius, self.style), self.pen))
+        self.found.append(Arc(corner, radius, *sweep(self.shape.places, radius, self.style), self.pen))

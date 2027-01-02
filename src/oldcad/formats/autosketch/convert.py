@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import curves, looking
 
@@ -359,7 +360,7 @@ class _Converter:
         if "way" in roles:
             length = math.dist(*points[:2]) or 1
             points.append((points[0][0] + length * math.cos(rest[0]), points[0][1] + length * math.sin(rest[0])))
-        made.shapes = [Dimension(dimensions.KINDS[kind], points, radius, words, pen, style, roles=roles)]
+        made.shapes = [Dimension(dimensions.KINDS[kind], named(roles, points), radius, words, pen, style)]
         made.worked_out = True
 
 
@@ -367,22 +368,22 @@ def curve_points(shape):
     """The bits of a poly that's this curve, and its points, or nothing if there isn't one."""
     if (
         isinstance(shape, BSpline)
-        and len(shape.points) > 3
+        and len(shape.places) > 3
         and shape.degree == 3
         and not (shape.knots or shape.weights)
     ):
-        found = [(SPLINE, shape.points[1:-1]), (SPLINE | CLOSED, shape.points[:-3])]
+        found = [(SPLINE, shape.places[1:-1]), (SPLINE | CLOSED, shape.places[:-3])]
         made = _spline
-    elif isinstance(shape, Bezier) and shape.degree == 3 and len(shape.points) > 6 and len(shape.points) % 3 == 1:
-        found = [(FITTED, shape.points[::3]), (FITTED | CLOSED, shape.points[:-1:3])]
+    elif isinstance(shape, Bezier) and shape.degree == 3 and len(shape.places) > 6 and len(shape.places) % 3 == 1:
+        found = [(FITTED, shape.places[::3]), (FITTED | CLOSED, shape.places[:-1:3])]
         made = _fitted
     else:
         return None
-    size = max(max(values) - min(values) for values in zip(*(point[:2] for point in shape.points), strict=True))
+    size = max(max(values) - min(values) for values in zip(*(point[:2] for point in shape.places), strict=True))
     for bits, points in found:
         if len(points) > 1:
             again = made(points, shape.pen, bool(bits & CLOSED)).points
-            if len(again) == len(shape.points) and all(map(_near, again, shape.points, [size] * len(again))):
+            if len(again) == len(shape.places) and all(map(_near, again, shape.places, [size] * len(again))):
                 return bits, points
     return None
 

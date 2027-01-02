@@ -168,7 +168,7 @@ def _shapes(item):
 def _lines(shape):
     if isinstance(shape, Lines):
         return shape.lines
-    return [[*shape.points, shape.points[0]]] if shape.closed else [shape.points]
+    return [[*shape.places, shape.places[0]]] if shape.closed else [shape.places]
 
 
 def _letters(shape, new):
@@ -232,7 +232,7 @@ class _Writer:
             self.new.note("solid-changed: Every side of a face has a line, as the program doesn't leave any out")
         shade, found = self.shade(shape.fill, item), []
         for face in shape.faces:
-            corners = [_deep(shape.points[place]) for place in face]
+            corners = [_deep(shape.places[place]) for place in face]
             if len(corners) < 3:
                 continue
             for piece in self.cut_up(corners):

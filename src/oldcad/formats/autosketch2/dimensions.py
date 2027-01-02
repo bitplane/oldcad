@@ -54,7 +54,7 @@ def record(shape, letters):
 
 
 def _straight(shape, length, put):
-    a, b, at = (point[:2] for point in shape.points)
+    a, b, at = (point[:2] for point in shape.places)
     height = shape.style.height
     if shape.kind == "horizontal":
         along = math.copysign(1, b[0] - a[0]), 0
@@ -102,7 +102,7 @@ def _moved(point, way, length):
 
 
 def _angle(shape, length, put):
-    points = [point[:2] for point in shape.points]
+    points = [point[:2] for point in shape.places]
     height = shape.style.height
     centre, start, end = Measure(ANGULAR, dict(zip((13, 10, 15, 14, 16), points, strict=True))).arc
     radius = math.dist(centre, points[4])

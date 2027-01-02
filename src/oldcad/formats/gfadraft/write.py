@@ -240,8 +240,8 @@ class _Writer:
             self.curve(shape, layer)
         else:
             self.ends(shape, layer)
-            closed = shape.closed and len(shape.points) > 2
-            self.line([*shape.points, shape.points[0]] if closed else shape.points, shape.pen, layer)
+            closed = shape.closed and len(shape.places) > 2
+            self.line([*shape.places, shape.places[0]] if closed else shape.places, shape.pen, layer)
 
     def ends(self, shape, layer):
         """Arrows, as what they're made of."""
@@ -395,7 +395,7 @@ class _Writer:
     def dimension(self, shape, layer):
         """One of the program's own dimensions: its line, what's at the ends of that, and the number."""
         self.thin = True
-        start, end, place, along, far = shape.points
+        start, end, place, along, far = shape.places
         outside, self.found = self.found, []
         for points, edge in own.drawn(shape.style, *(self.exact(point) for point in (start, end))):
             code = raw.IS_LINE | (0 if self.kind is raw.PLUS_3 or not edge else 1 << raw.WIDTH)

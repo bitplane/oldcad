@@ -234,7 +234,7 @@ class _Writer:
             elif isinstance(shape, Lines):
                 self.lines(found, shape.lines, shape.pen, on)
             elif shape:
-                self.lines(found, [[*shape.points, shape.points[0]] if shape.closed else shape.points], shape.pen, on)
+                self.lines(found, [[*shape.places, shape.places[0]] if shape.closed else shape.places], shape.pen, on)
         for child in item.children:
             for colour, parts in self.parts(child, layer).items():
                 self.add(found, colour, parts)
@@ -289,7 +289,7 @@ class _Writer:
 
     def solid(self, shape, layer):
         look = self.material(shape.fill, layer)
-        points = [self.put(point) for point in shape.points]
+        points = [self.put(point) for point in shape.places]
         found = []
         for number, face in enumerate(shape.faces):
             corners = [points[place] for place in face]

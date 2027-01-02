@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from oldcad.formats.caddraw import document as raw
 from oldcad.formats.caddraw import tables
-from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Pen, Text, named
 from oldcad.shared.fonts import caddraw as letters
 
 RADIUS_SIGN, DIAMETER_SIGN = "R", "Ø"  # that the program puts before the number
@@ -184,16 +184,16 @@ def meaning(record, pen):
         first, second, one, other = points[:4]
         sign = record.texts[0].strip()
         if sign == RADIUS_SIGN and math.dist(second, one) < 1e-6:
-            return Dimension("radius", [first, second], math.dist(first, second), text, pen, roles=("centre", "edge"))
+            return Dimension("radius", named(("centre", "edge"), [first, second]), math.dist(first, second), text, pen)
         if sign == DIAMETER_SIGN:
             roles = "far", "edge", "", ""
             radius = math.dist(first, second) / 2
-            return Dimension("diameter", [first, second, one, other], radius, text, pen, roles=roles)
-        return Dimension("aligned", [first, second, one], 0, text, pen, roles=("first", "second", "line"))
+            return Dimension("diameter", named(roles, [first, second, one, other]), radius, text, pen)
+        return Dimension("aligned", named(("first", "second", "line"), [first, second, one]), 0, text, pen)
     if record.kind == raw.ANGLE:
         centre, *_, one, other = points[:6]
         start, end = sweep(*record.pairs[0])
         middle = _along(centre, (start + end) / 2, math.dist(centre, one))
-        return Dimension("angle", [centre, one, other, middle], 0, text, pen, roles=("corner", "start", "end", "line"))
+        return Dimension("angle", named(("corner", "start", "end", "line"), [centre, one, other, middle]), 0, text, pen)
     centre, _, first, second, _, one, other = points[:7]
-    return Dimension("arc length", [centre, first, second, one, other], 0, text, pen, roles=("",) * 5)
+    return Dimension("arc length", named(("",) * 5, [centre, first, second, one, other]), 0, text, pen)

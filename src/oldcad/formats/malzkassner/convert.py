@@ -27,6 +27,7 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    named,
 )
 from oldcad.shared import curves
 
@@ -365,7 +366,7 @@ class _Converter:
         found = dimensions.Measure(kind, parts, look.pen, own.text_colour)
         name, points, roles, radius = found.meaning()
         text = "".join(parts.texts[:3])
-        shape = Dimension(name, points, radius, text, look.pen, roles=roles)
+        shape = Dimension(name, named(roles, points), radius, text, look.pen)
         return [shape], [] if look.unseen else found.picture()
 
 
@@ -421,7 +422,7 @@ def _filled(shapes, look):
 
 
 def _boundary(shape):
-    return shape.points if isinstance(shape, Line) else shape
+    return shape.places if isinstance(shape, Line) else shape
 
 
 def _arc(parts, pen):

@@ -23,7 +23,7 @@ ROOM = 1.1  # times the size of what's drawn that the sheet has, if nobody gave 
 def _is_own(shape):
     """Whether it's a curve or a dimension like the program's."""
     if isinstance(shape, Bezier):
-        return shape.degree == 3 and corners_of([point[:2] for point in shape.points]) is not None
+        return shape.degree == 3 and corners_of([point[:2] for point in shape.places]) is not None
     return isinstance(shape, Dimension) and isinstance(shape.style, own.Made)
 
 
@@ -198,7 +198,7 @@ class _Writer:
         elif isinstance(shape, Text):
             return self.text(shape, layer)
         elif isinstance(shape, Dimension):
-            first, second, up, along = shape.points
+            first, second, up, along = shape.places
             kind, numbers = raw.DIMENSION, (*first[:2], *second[:2], math.dist(first, along), math.dist(first, up))
         elif isinstance(shape, Arc):
             whole = abs(shape.end - shape.start) > math.tau - 1e-6
@@ -209,7 +209,7 @@ class _Writer:
             kind, numbers = raw.ELLIPSE, (*shape.centre[:2], *shape.radii, shape.angle % math.tau)
         elif isinstance(shape, Bezier):
             kind, looks = raw.PATH, raw.SMOOTH
-            numbers = corners_of([point[:2] for point in shape.points])
+            numbers = corners_of([point[:2] for point in shape.places])
         else:
             kind, numbers = raw.PATH, self.path(shape)
             if not numbers:
@@ -237,7 +237,7 @@ class _Writer:
             ]
             return _round([(*point, *point) for point in points])
         found = shape_of(one, self.is_2000)
-        parts = picture(*found.points[:2], *one.numbers[4:], found.pen) if one.kind == raw.DIMENSION else [found]
+        parts = picture(*found.places[:2], *one.numbers[4:], found.pen) if one.kind == raw.DIMENSION else [found]
         parts = [edge for part in parts for edge in (part.boundaries if isinstance(part, Area) else [part])]
         points = [point[:2] for part in parts for point in (part if isinstance(part, list) else edges(part))]
         return _round([(*point, *point) for point in points])
@@ -251,7 +251,7 @@ class _Writer:
     def path(self, shape):
         """The points of a line, or of a curve that there isn't."""
         if isinstance(shape, Line):
-            points = [tuple(point[:2]) for point in shape.points]
+            points = [tuple(point[:2]) for point in shape.places]
             return [*points, points[0]] if shape.closed and len(points) > 2 else points
         found = curves.strokes(shape, self.new_tolerance())
         return [tuple(point[:2]) for stroke in found for point in stroke]

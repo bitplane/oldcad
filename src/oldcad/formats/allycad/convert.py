@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Picture,
     Place,
     Reference,
+    named,
 )
 from oldcad.shared.beside import NOT_HERE, linked
 
@@ -259,7 +260,7 @@ class Maker:
         boundaries = []
         for run in found:
             if all(isinstance(shape, Line) for shape in run):
-                corners = [shape.points[0] for shape in run]
+                corners = [shape.places[0] for shape in run]
                 end = run[-1].points[-1]
                 boundaries.append(corners if math.dist(corners[0], end) <= near else [*corners, end])
             else:
@@ -438,7 +439,7 @@ class Maker:
             fill = Fill(fill_colour(fill)) if fill else None
         if not fill:
             return [shape]
-        return [Area([shape.points if isinstance(shape, Line) else shape], fill, pen, open=not closed)]
+        return [Area([shape.places if isinstance(shape, Line) else shape], fill, pen, open=not closed)]
 
     def bitmap(self, record):
         """A picture, which is in another file."""
@@ -458,7 +459,9 @@ class Maker:
         text = record.text({raw.DIMENSION: 106, raw.ANGLE: 120, raw.RADIUS: 104}[kind])
         box = self.points(record, 2, 60)
         style = {"kind": record.data[{raw.DIMENSION: 102, raw.ANGLE: 116, raw.RADIUS: 102}[kind]]}
-        shape = Dimension("", [first, second, place], text=text, pen=pen, style=style)
+        shape = Dimension(
+            "", named(("first", "second", "line"), [first, second, place]), text=text, pen=pen, style=style
+        )
         if kind == raw.DIMENSION:
             angle = math.radians(record.get("h", 98) / 10)
             style |= {"angle": angle}
@@ -472,11 +475,13 @@ class Maker:
             shape.kind = "arc length" if style["kind"] else "angle"
             place = self.points(record, 1, 98)[0]
             shape.radius = math.dist(first, place)
-            shape.points = [first, second, self.points(record, 1, 44)[0], place]
-            drawn = labels.curved(*shape.points, sizes, mm, pen)
+            names = () if style["kind"] else ("corner", "first", "second", "line")
+            shape.points = named(names, [first, second, self.points(record, 1, 44)[0], place])
+            drawn = labels.curved(*shape.places, sizes, mm, pen)
         else:
             whole = not style["kind"]
             shape.kind, shape.radius = "diameter" if whole else "radius", math.dist(first, second)
+            shape.points = named(("centre", "edge"), shape.places)
             drawn = labels.radius(first, second, place, box, whole, sizes, mm, pen)
         if text.strip():
             drawn.append(labels.in_box(box, text, sizes, mm, text_pen))
@@ -485,7 +490,7 @@ class Maker:
 
 def _ends(shape):
     if isinstance(shape, Line):
-        return shape.points[0], shape.points[-1]
+        return shape.places[0], shape.places[-1]
     radii = shape.radii if isinstance(shape, Ellipse) else (shape.radius, shape.radius)
     angle = shape.angle if isinstance(shape, Ellipse) else 0
     place = Place.at(shape.centre, angle=angle)
@@ -496,7 +501,7 @@ def _ends(shape):
 
 def _backwards(shape):
     if isinstance(shape, Line):
-        return replace(shape, points=shape.points[::-1])
+        return replace(shape, points=shape.places[::-1])
     return replace(shape, start=shape.end, end=shape.start)
 
 

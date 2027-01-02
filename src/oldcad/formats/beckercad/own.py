@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.formats.beckercad import figures, tables
 from oldcad.formats.beckercad.convert import ENDS, ROLES, Ours
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -89,7 +89,7 @@ def _says(look, value, free, setting):
 def _ours(item, size, unit, setting):
     shape = item.shapes[0]
     if isinstance(shape.style, Ours) and shape.style.setting == setting:
-        points = [point[:2] for point in shape.points[: 3 if shape.style.mode in figures.THREE else 2]]
+        points = [point[:2] for point in shape.places[: 3 if shape.style.mode in figures.THREE else 2]]
         if _text(shape.style.mode, points, setting) == shape.text:
             return _made(item, shape.style.mode, points, shape.style.reach, setting)
     look = dimensions.look_of(item, figures.TALL * size)
@@ -157,12 +157,11 @@ def _made(item, mode, points, reach, setting, left=()):
         roles = *ENDS, "line"
     made = Dimension(
         kind,
-        places,
+        named(roles, places),
         figures.TALL * size,
         _text(mode, points, setting),
         pen,
         Ours(mode, reach, setting),
-        roles=roles,
         layer=shape.layer,
     )
     return replace(item, shapes=[made, *left], drawn=None, worked_out=False)

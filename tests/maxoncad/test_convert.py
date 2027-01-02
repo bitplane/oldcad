@@ -67,7 +67,7 @@ def outline(item, kinds=(Line, Lines, Arc, Ellipse, Text, Dimension, Reference))
     found = []
     for shape in item.shapes:
         if isinstance(shape, kinds):
-            points = getattr(shape, "points", None) or [getattr(shape, "centre", None) or (0, 0)]
+            points = hasattr(shape, "points") and shape.places or [getattr(shape, "centre", None) or (0, 0)]
             found.append((type(shape).__name__, *(round(value, 1) for point in points for value in point[:2])))
     return found + [one for child in item.children for one in outline(child)]
 

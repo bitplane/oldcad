@@ -355,7 +355,7 @@ class _Writer:
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return
             layer = self.layer(layer, self.dots_of(layer))
-            for point in shape.points:
+            for point in shape.places:
                 self.add(self.round(raw.POINT, point, DOT * self.millimetre, layer))
         elif isinstance(shape, Text):
             self.text(shape, self.layer(layer, self.dots_of(layer)))
@@ -365,9 +365,9 @@ class _Writer:
             self.arc(shape, self.layer(layer, shape.pen.dots))
         else:
             layer = self.layer(layer, shape.pen.dots)
-            lines = shape.lines if isinstance(shape, Lines) else [shape.points]
-            if isinstance(shape, Line) and shape.closed and len(shape.points) > 2:
-                lines = [[*shape.points, shape.points[0]]]
+            lines = shape.lines if isinstance(shape, Lines) else [shape.places]
+            if isinstance(shape, Line) and shape.closed and len(shape.places) > 2:
+                lines = [[*shape.places, shape.places[0]]]
             self.lines(lines, layer)
 
     def dots_of(self, layer):

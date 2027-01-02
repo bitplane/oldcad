@@ -20,6 +20,7 @@ from oldcad.model.shapes import (
     Outline,
     Pen,
     Text,
+    named,
 )
 from oldcad.shared import parts
 
@@ -88,7 +89,9 @@ class _Converter:
         elif kind == raw.MEASURE:
             words = self.words(record)
             ends = [point(place) for place in record.points]
-            item.shapes = [Dimension("linear", ends, text=words, pen=pen, style=labels.Style())]
+            item.shapes = [
+                Dimension("linear", named(("first", "second"), ends), text=words, pen=pen, style=labels.Style())
+            ]
             item.drawn, item.worked_out = labels.draw(ends, words, pen), True
         elif kind == raw.THREAD:
             item.shapes = self.thread(record, pen)

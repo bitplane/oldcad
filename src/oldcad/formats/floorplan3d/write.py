@@ -290,7 +290,7 @@ class _Writer:
             if isinstance(shape, Mesh) and shape.fill:
                 colour = self.solid_colour(shape.fill, layer)
                 shown = shape.sides() if shape.pen else [[False] * len(face) for face in shape.faces]
-                points = [_deep(point) for point in shape.points]
+                points = [_deep(point) for point in shape.places]
                 if shape.pen and any(len(face) > 3 for face in shape.faces):
                     self.new.note(ACROSS)
                 for face, sides in zip(shape.faces, shown, strict=True):
@@ -304,9 +304,9 @@ class _Writer:
                     lines += [(self.colour(shape.pen, layer), [*edge, edge[0]]) for edge in shape.boundaries if edge]
             elif isinstance(shape, Text):
                 self.text(shape, layer, floor, texts)
-            elif len(shape.points) > 1:
-                closed = shape.points[:1] if shape.closed else []
-                lines.append((self.colour(shape.pen, layer), [*shape.points, *closed]))
+            elif len(shape.places) > 1:
+                closed = shape.places[:1] if shape.closed else []
+                lines.append((self.colour(shape.pen, layer), [*shape.places, *closed]))
         faces = {colour: found for colour, found in faces.items() if found}
         if faces:
             self.furniture(item, floor, faces)

@@ -29,6 +29,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared.curves import CURVES, flatten, moved
 from oldcad.shared.geometry import clip_line
@@ -282,7 +283,7 @@ class _Converter:
         for item in self.found.objects:
             if item.id not in self.endless:
                 continue
-            found = [line for line in clip_line(item.shapes[0].points, box) if len(line) > 1]
+            found = [line for line in clip_line(item.shapes[0].places, box) if len(line) > 1]
             pen = replace(item.shapes[0].pen, dashes=(), on_paper=False)
             item.drawn = [
                 shape
@@ -408,7 +409,7 @@ class _Converter:
         roles = roles[: len(points)]
         text = " ".join(" ".join(text.text for text in texts).split())
         pen = replace(items[0].shapes[0].pen) if items and hasattr(items[0].shapes[0], "pen") else Pen()
-        return Dimension(kind, points, radius, text, pen, style=element.sort, roles=roles)
+        return Dimension(kind, named(roles, points), radius, text, pen, style=element.sort)
 
     def value(self, element):
         numbers = element.listed()
@@ -670,7 +671,7 @@ def _box(shape):
         return [shape.position]
     if isinstance(shape, Reference):
         return [shape.place.origin[:2]]
-    return getattr(shape, "points", [])
+    return getattr(shape, "places", [])
 
 
 def _delta(size, pen):
@@ -706,7 +707,7 @@ def _coloured(shape, colour, over):
 
 def _ends(shape):
     if isinstance(shape, Line):
-        return shape.points[0], shape.points[-1]
+        return shape.places[0], shape.places[-1]
     (x, y), radius = shape.centre[:2], shape.radius
     return tuple((x + radius * math.cos(angle), y + radius * math.sin(angle)) for angle in (shape.start, shape.end))
 
@@ -719,8 +720,8 @@ def _loops(shapes, close):
             shape = Line(flatten(shape, close), shape.pen)
         if isinstance(shape, Arc) and abs(shape.end - shape.start) >= WHOLE:
             found.append(shape)
-        elif isinstance(shape, Line) and (shape.closed or math.dist(shape.points[0], shape.points[-1]) <= close):
-            found.append(shape.points if shape.closed else shape.points[:-1])
+        elif isinstance(shape, Line) and (shape.closed or math.dist(shape.places[0], shape.places[-1]) <= close):
+            found.append(shape.places if shape.closed else shape.places[:-1])
         else:
             loose[number] = shape, _ends(shape)
     near = {}
@@ -759,5 +760,5 @@ def _square(point, close):
 def _back(shape):
     """The same shape from its other end."""
     if isinstance(shape, Line):
-        return replace(shape, points=shape.points[::-1])
+        return replace(shape, points=shape.places[::-1])
     return replace(shape, start=shape.end, end=shape.start)

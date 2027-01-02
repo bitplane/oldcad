@@ -30,6 +30,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from oldcad.model.shapes import named as named_points
 from oldcad.shared import curves, geometry, hatching, looking
 
 DRAW = 1  # a bit of a point: there's a line to it from the one before
@@ -238,7 +239,7 @@ class _Converter:
             if not isinstance(box, tuple) or len(box) < 4 or not (box[0] < box[1] and box[2] < box[3]):
                 new.note("building-info: A window has nothing in it, as the file doesn't say what it shows")
                 continue
-            xs, ys = zip(*(point[:2] for point in item.shapes[0].points), strict=True)
+            xs, ys = zip(*(point[:2] for point in item.shapes[0].places), strict=True)
             wide, high = max(xs) - min(xs), max(ys) - min(ys)
             bigger = min(wide / (box[1] - box[0]), high / (box[3] - box[2]))
             if not bigger > 0:
@@ -333,7 +334,7 @@ class _Converter:
             points, roles = measured(new.word, item.points)
             text = words(item.get(raw.TEXT, b""))
             pen = self.pen(item) or Pen()
-            new.shapes = [Dimension(new.word, points, text=text, pen=pen, style=values, roles=roles)]
+            new.shapes = [Dimension(new.word, named_points(roles, points), text=text, pen=pen, style=values)]
             new.drawn = self.finished(finished)
             if not finished and roles:
                 font = item.get(raw.FONT, b"Times New Roman")

@@ -50,7 +50,7 @@ def corners_of(shape):
         radius = shape.radius if isinstance(shape, Arc) else max(shape.radii)
         x, y = shape.centre[:2]
         return [(x - radius, y - radius), (x + radius, y + radius)]
-    edges = shape.boundaries if isinstance(shape, Area) else [shape.points]
+    edges = shape.boundaries if isinstance(shape, Area) else [shape.places]
     return [point[:2] for edge in edges for point in (edge if isinstance(edge, list) else corners_of(edge))]
 
 

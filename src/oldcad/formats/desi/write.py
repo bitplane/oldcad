@@ -304,7 +304,7 @@ class _Writer:
         return self.edge(shape, layer, number, pattern=tables.DASHES.index(dashes) + 1)
 
     def dimension(self, shape, layer, number):
-        found = shape.style.element([self.at(point) for point in shape.points], shape.text, layer, number)
+        found = shape.style.element([self.at(point) for point in shape.places], shape.text, layer, number)
         drawn = dimensions.drawn(found)
         points = [*drawn.ends, *(point for line in drawn.lines for point in line), *(text[0] for text in drawn.texts)]
         data = bytearray(found.data)
@@ -319,7 +319,7 @@ class _Writer:
         return self.round(shape, layer, number, looks)
 
     def line(self, shape, layer, number, looks):
-        points, most = [self.at(point) for point in shape.points], raw.MOST_POINTS
+        points, most = [self.at(point) for point in shape.places], raw.MOST_POINTS
         if len(points) > most:
             points += points[:1] if shape.closed else []
             pieces = [points[start : start + most] for start in range(0, len(points) - 1, most - 1)]

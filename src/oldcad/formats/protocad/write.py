@@ -185,13 +185,13 @@ class _Records:
         return Record(kind, bytes([layer]) + _packed(points))
 
     def line(self, shape, layer):
-        points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+        points = [*shape.places, shape.places[0]] if shape.closed else shape.places
         return [self.points(raw.LINE if len(points) == 2 else raw.OUTLINE, layer, points)]
 
     def curve(self, shape, layer):
         if isinstance(shape, Bezier):
-            return [self.points(raw.BEZIER, layer, shape.points)]
-        points = shape.points[:-1] if _goes_around(shape.points) else shape.points[1:-1]
+            return [self.points(raw.BEZIER, layer, shape.places)]
+        points = shape.places[:-1] if _goes_around(shape.places) else shape.places[1:-1]
         return [self.points(raw.SPLINE, layer, points)]
 
     def area(self, shape, layer):
@@ -230,10 +230,10 @@ class _Records:
         grids, faces = _grids(shape.faces)
         found = []
         for rows in grids:
-            points = _packed(shape.points[place] for row in rows for place in row)
+            points = _packed(shape.places[place] for row in rows for place in row)
             found.append(Record(raw.MESH, struct.pack("<BHH", layer, len(rows[0]), len(rows)) + points))
         for face in faces:
-            corners = [shape.points[place] for place in face]
+            corners = [shape.places[place] for place in face]
             if len(corners) in (3, 4):
                 found.append(Record(raw.FACE, struct.pack("<BH", layer, 0) + _packed(corners)))
             elif len(corners) > 4:

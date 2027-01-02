@@ -12,7 +12,7 @@ from oldcad.formats.maxoncad import tables
 from oldcad.formats.maxoncad.convert import Ours
 from oldcad.formats.maxoncad.document import Measure
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line, Pen, Text
+from oldcad.model.shapes import Dimension, Line, Pen, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -76,7 +76,7 @@ def made(item, look, unit, zoom, note):
     points = [*points, (points[0][0] + size, points[0][1])]  # so that the size is moved with the rest
     roles = *roles, *[""] * (len(points) - len(roles))
     style = Made(kind, ends[0] | ends[1] << 4 | tables.OUTSIDE * bool(outside), written, number)
-    shape = Dimension("", points, 0, look.text, thin, style, roles=roles, layer=item.shapes[0].layer)
+    shape = Dimension("", named(roles, points), 0, look.text, thin, style, layer=item.shapes[0].layer)
     if kind != raw.ANGLE:
         others = dimensions.other_lines(look, drawn, known)
         near = 1.5 * max(sizes, default=0)  # as there are the lines of a slash there

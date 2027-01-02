@@ -214,7 +214,7 @@ class _Writer:
             if shape.kind != "point":
                 self.note("marker-lost: A mark for the screen was left out")
                 return
-            for point in shape.points:
+            for point in shape.places:
                 self.items.append(Item(raw.CIRCLE, (*self.at(point), 0, 0, WHOLE), **look))
             return
         if shape.pen.width:
@@ -458,7 +458,7 @@ def _points(shape):
         return [tuple(place + side * reach for place in shape.centre[:2]) for side in (-1, 1)]
     if isinstance(shape, Text):
         return [_bottom(shape)]
-    return [point[:2] for point in getattr(shape, "points", ())]
+    return [point[:2] for point in getattr(shape, "places", ())]
 
 
 def _reach(item):

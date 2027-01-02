@@ -587,7 +587,7 @@ class _Writer:
         paint = (textures.tinted(fill, rgb), fill.shine, None if fill.back else _opacity(fill), None) if fill else None
         if isinstance(shape, SOLIDS):
             shape = mesh(shape, self.fine / big)
-            corners = [place.point(point) for point in shape.points]
+            corners = [place.point(point) for point in shape.places]
             if not fill:
                 lines = [[(*place.point(point), 0)[:3] for point in edge] for edge in shape.edges] if pen else []
                 return [Piece(line, [True, False], (None, ink, layer)) for line in lines]
@@ -617,7 +617,7 @@ class _Writer:
         pieces = []
         for number, (points, sides) in enumerate(faces):
             spots = number < len(shape.on_texture) and shape.on_texture[number]
-            real = [shape.points[corner] for corner in shape.faces[number]]
+            real = [shape.places[corner] for corner in shape.faces[number]]
             for some, own, skin in textures.skins(shape.fill.texture, real, spots, put) if spots else ():
                 corners = [points[corner] for corner in some]
                 ends = [a and sides[corner] for a, corner in zip(own, some, strict=True)]

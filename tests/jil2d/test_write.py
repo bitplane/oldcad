@@ -11,7 +11,7 @@ from oldcad.formats import jil2d
 from oldcad.formats.jil2d import document as raw
 from oldcad.formats.jil2d.document import Document
 from oldcad.model.drawing import Drawing, Layer
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Lines, Pen, Text, named
 from oldcad.shared import dimensions, raster
 from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
@@ -204,7 +204,7 @@ def test_angles_all_the_way_round(start, end):
     first, second, on = ((9 * math.cos(way), 9 * math.sin(way)) for way in (start, end, (start + end) / 2))
     roles = "corner", "first", "second", "line"
     drawing = made()
-    drawing.add(Dimension("angle", [(0, 0), first, second, on], pen=PEN, roles=roles), layer=1, word="dimension")
+    drawing.add(Dimension("angle", named(roles, [(0, 0), first, second, on]), pen=PEN), layer=1, word="dimension")
     after = again(drawing)
     ((measured, says),) = found(after)
     assert float(measured.rstrip("°")) == near(math.degrees(end - start), 0.006)

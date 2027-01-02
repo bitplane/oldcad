@@ -268,12 +268,12 @@ class _Items:
         look = [pen.weight, _ink(pen.colour), style, *(ARROW if end == "arrow" else 0 for end in ends), REPLACE]
         plain = pen.weight == 1 and style == 1
         if isinstance(shape, Line):
-            if len(shape.points) == 2:
-                self.add(raw.LINE, [*self.at(shape.points[0]), *self.at(shape.points[1])], look)
-            elif plain and shape.closed and parts.is_box(shape.points):
-                self.box(shape.points, _hollow(look[1]))
+            if len(shape.places) == 2:
+                self.add(raw.LINE, [*self.at(shape.places[0]), *self.at(shape.places[1])], look)
+            elif plain and shape.closed and parts.is_box(shape.places):
+                self.box(shape.places, _hollow(look[1]))
             else:
-                points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+                points = [*shape.places, shape.places[0]] if shape.closed else shape.places
                 self.add(raw.POLYLINE, [value for point in points for value in self.at(point)], [*look, 0])
             return
         shape = parts.untilted(shape)

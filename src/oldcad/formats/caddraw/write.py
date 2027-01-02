@@ -370,7 +370,7 @@ class _Writer:
         for together, shapes in itertools.groupby(item.shapes, key=lambda shape: many and _side(shape)):
             if together and len(shapes := list(shapes)) > 1:
                 pen, on = together
-                yield Lines([shape.points for shape in shapes], pen), layer if on is None else on
+                yield Lines([shape.places for shape in shapes], pen), layer if on is None else on
                 continue
             for shape in shapes:
                 yield shape, layer if shape.layer is None else shape.layer
@@ -385,7 +385,7 @@ class _Writer:
             if shape.kind != "point":
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return []
-            return [self.record(raw.MARK, [at(point)], layer, Pen()) for point in shape.points]
+            return [self.record(raw.MARK, [at(point)], layer, Pen()) for point in shape.places]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         if isinstance(shape, Dimension):
@@ -408,11 +408,11 @@ class _Writer:
                     for piece in pieces
                 ]
             return self.lines(lines, shape.pen, layer)
-        if isinstance(shape, Line) and (not shape.closed or len(shape.points) < 3):
-            points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+        if isinstance(shape, Line) and (not shape.closed or len(shape.places) < 3):
+            points = [*shape.places, shape.places[0]] if shape.closed else shape.places
             return self.lines([points], shape.pen, layer)
         if isinstance(shape, (Line, Outline)):
-            edge = shape.points if isinstance(shape, Line) else shape
+            edge = shape.places if isinstance(shape, Line) else shape
             if isinstance(shape, Outline) and not shape.closed:
                 return self.shape(_chain(shape), layer)
             return [self.closed([edge], layer, shape.pen, tables.OUTLINE)]
@@ -668,7 +668,7 @@ def _twice(line):
 
 def _side(shape):
     """The look of a line with two ends, or None if it's something else."""
-    if isinstance(shape, Line) and len(shape.points) == 2 and not shape.closed:
+    if isinstance(shape, Line) and len(shape.places) == 2 and not shape.closed:
         return shape.pen, shape.layer
     return None
 
@@ -679,8 +679,8 @@ def _boxes(item):
         if isinstance(shape, Text):
             shape = Line([shape.position[:2]], shape.pen)
         if isinstance(shape, Dimension):
-            shape = Line(shape.points, Pen())
-        points = shape.points if isinstance(shape, Marker) else [p for s in curves.strokes(shape, 1e9) for p in s]
+            shape = Line(shape.places, Pen())
+        points = shape.places if isinstance(shape, Marker) else [p for s in curves.strokes(shape, 1e9) for p in s]
         if isinstance(shape, Area):
             points = [point for edge in curves.boundaries(shape, 1e9) for point in edge]
         if points:

@@ -28,7 +28,21 @@ from oldcad.formats.justcad.document import (
     Document,
 )
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Place, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Place,
+    Text,
+    named,
+)
 from oldcad.shared import dimensions
 from tests.dimension_sheet import found, sheet
 
@@ -245,7 +259,7 @@ def test_a_new_drawing_starts_like_one_of_its_own():
 def test_a_changed_dimension():
     drawing = oldcad.read(FINE / "dim-horizontal.jcd")
     (shape,) = drawing.objects[1].shapes
-    shape.points = [(x + 10, y) for x, y in shape.points]
+    shape.points = named(tuple(shape.points), [(x + 10, y) for x, y in shape.places])
     shape.text = "ABOUT 10'"
     after, notes = written(drawing)
     before = Document.parse((FINE / "dim-horizontal.jcd").read_bytes())
@@ -351,10 +365,10 @@ def test_dimensions_are_made_again_as_they_were(path):
     for item in original.objects:
         for shape in item.shapes:
             if isinstance(shape, Dimension):
-                styles.append((shape.style, shape.points, shape.text))
+                styles.append((shape.style, shape.places, shape.text))
                 shape.style = None
     new = [
-        (shape.style, shape.points, shape.text)
+        (shape.style, shape.places, shape.text)
         for item in justcad.read(justcad.write(original)[0]).objects
         for shape in item.shapes
         if isinstance(shape, Dimension)
@@ -372,7 +386,7 @@ def test_a_text_in_its_line_goes_beside_it():
     after = justcad.read(justcad.write(drawing)[0])
     for item in after.objects:
         if item.word == "dimension" and item.shapes[0].kind == "linear":
-            _, _, a, b, _ = item.shapes[0].points
+            _, _, a, b, _ = item.shapes[0].places
             (text,) = (shape for shape in item.drawn if isinstance(shape, Text))
             _, across = dimensions.beside(dimensions.middle_of(text), a, b)
             assert abs(across) > text.height / 2

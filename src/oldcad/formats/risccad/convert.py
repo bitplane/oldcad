@@ -7,7 +7,7 @@ from oldcad.errors import FormatError
 from oldcad.formats.risccad import document as raw
 from oldcad.formats.risccad import labels, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import BY_LAYER, Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference
+from oldcad.model.shapes import BY_LAYER, Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Place, Reference, named
 from oldcad.shared import lettering
 from oldcad.shared.fonts import risccad
 
@@ -148,15 +148,17 @@ class _Converter:
         if record.kind in labels.POINTERS:
             points, style, letters = pointer_of(record)
             shapes = labels.pointer(points, style, letters, pen, self.font)
-            whole = Dimension(labels.POINTERS[record.kind], self.points(record, len(points)), 0, letters, pen, style)
+            whole = Dimension(
+                labels.POINTERS[record.kind], named((), self.points(record, len(points))), 0, letters, pen, style
+            )
         else:
             points, style = dimension_of(record)
             letters = labels.worded(points, style, self.scale, self.document.unit)
             shapes = labels.dimension(points, style, letters, pen, self.font)
-            whole = Dimension(labels.KINDS[record.kind], self.points(record, len(points)), 0, letters, pen, style)
-            whole.roles = labels.roles_of(style)
+            places = named(labels.names_of(style), self.points(record, len(points)))
+            whole = Dimension(labels.KINDS[record.kind], places, 0, letters, pen, style)
             if style.code in labels.ROUND:
-                whole.radius = math.dist(*whole.points[-2:])
+                whole.radius = math.dist(*whole.places[-2:])
         return [whole], self.on_paper(shapes)
 
     def symbol(self, record, pen):
@@ -205,7 +207,7 @@ def _placed(shape, place, size):
         edge = _placed(edge, place, size) if isinstance(edge, Arc) else [place.point(point) for point in edge]
         return replace(shape, boundaries=[edge])
     if isinstance(shape, Line):
-        return replace(shape, points=[place.point(point) for point in shape.points])
+        return replace(shape, points=[place.point(point) for point in shape.places])
     if isinstance(shape, Arc):
         return replace(shape, centre=place.point(shape.centre), radius=shape.radius * size)
     sizes = {name: getattr(shape, name) * size for name in ("height", "width", "length")}

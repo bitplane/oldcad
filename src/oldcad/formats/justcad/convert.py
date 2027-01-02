@@ -6,7 +6,7 @@ import math
 from oldcad.formats.justcad import document as raw
 from oldcad.formats.justcad import labels, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Marker, Pen
+from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Marker, Pen, named
 
 KINDS = {
     raw.LINE: "line",
@@ -78,7 +78,7 @@ class _Converter:
             item.drawn, item.worked_out = labels.Drawer(item.shapes[0]).draw(), True
         elif record.kind == raw.POINT:
             # A line that goes nowhere is a dot.
-            item.drawn = [Line(item.shapes[0].points * 2, Pen(colour=self.colour(record)))]
+            item.drawn = [Line(item.shapes[0].places * 2, Pen(colour=self.colour(record)))]
         return item
 
     def colour(self, record):
@@ -157,7 +157,7 @@ class _Converter:
         arrow = round(arrow) if arrow in (raw.CLOSED, raw.OPEN, raw.SLASH) else raw.CLOSED
         text, font = (value.decode("cp1252", "replace") for value in (record.text, record.font))
         style = labels.Style(kind, arrow, size, height, angle, font, line)
-        return Dimension(labels.KINDS[kind], places, radius, text, pen, style, roles=labels.ROLES.get(kind, ()))
+        return Dimension(labels.KINDS[kind], named(labels.ROLES.get(kind, ()), places), radius, text, pen, style)
 
     # The definitions, which each have one thing in them.
 

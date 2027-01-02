@@ -138,7 +138,7 @@ def _head(shapes, tip, measure, near):
         return None
     drawn, far = [], []
     for shape in shapes:
-        points = [point[:2] for point in shape.points] if isinstance(shape, Line) else []
+        points = [point[:2] for point in shape.places] if isinstance(shape, Line) else []
         away = [math.dist(point, tip) for point in points]
         if not points or min(away) > near or max(away) > size * 1.01 + near:
             continue
@@ -176,9 +176,9 @@ def _across(measure, tip, point):
 
 def _goes_up(shape, start, tip, near):
     """Whether a line goes from about what's measured to the end of a dimension line."""
-    if not isinstance(shape, Line) or len(shape.points) != 2:
+    if not isinstance(shape, Line) or len(shape.places) != 2:
         return False
-    first, last = (point[:2] for point in shape.points)
+    first, last = (point[:2] for point in shape.places)
     long, way = math.dist(start, tip), math.dist(first, last)
     if long < near or way < near:
         return False
@@ -519,19 +519,19 @@ class _Writer:
         layer = shape.layer if shape.layer is not None else item.layer
         layer = layer if layer is not None else min(self.new.layers)
         if isinstance(shape, Marker):
-            if shape.kind != REFERENCE or len(shape.points) != 2:
+            if shape.kind != REFERENCE or len(shape.places) != 2:
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return []
-            return [self.placed(*(point[:2] for point in shape.points), layer)]
+            return [self.placed(*(point[:2] for point in shape.places), layer)]
         look = self.look(shape.pen, item, layer)
         if isinstance(shape, Text):
             return self.text(shape, look, layer)
         if isinstance(shape, (Line, Lines)):
             if group and group.kind == raw.DIMENSION and (arrow := self.arrow(shape, look, layer)):
                 return [arrow]
-            lines = shape.lines if isinstance(shape, Lines) else [shape.points]
-            if isinstance(shape, Line) and shape.closed and len(shape.points) > 2:
-                lines = [[*shape.points, shape.points[0]]]
+            lines = shape.lines if isinstance(shape, Lines) else [shape.places]
+            if isinstance(shape, Line) and shape.closed and len(shape.places) > 2:
+                lines = [[*shape.places, shape.places[0]]]
             sides = [pair for line in lines for pair in itertools.pairwise(point[:2] for point in line)]
             return [self.line(a, b, look, layer) for a, b in sides]
         x, y = shape.centre[:2]
@@ -553,9 +553,9 @@ class _Writer:
 
     def arrow(self, shape, look, layer):
         """The program's own mark for an arrow, if that's what a shape is."""
-        if not isinstance(shape, Line) or not shape.closed or len(shape.points) != 3:
+        if not isinstance(shape, Line) or not shape.closed or len(shape.places) != 3:
             return None
-        a, b, c = (point[:2] for point in shape.points)
+        a, b, c = (point[:2] for point in shape.places)
         size = max(math.dist(a, b), math.dist(b, c), math.dist(c, a))
         for tip, one, other in (a, b, c), (b, c, a), (c, a, b):
             middle = (one[0] + other[0]) / 2, (one[1] + other[1]) / 2

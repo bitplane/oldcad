@@ -6,7 +6,7 @@ from oldcad.errors import FormatError
 from oldcad.formats.tigercad import dimensions, tables
 from oldcad.formats.tigercad import document as raw
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text, named
 
 NEAR = 1e-9  # how far apart two ends that meet can be, as a share of how far they are from the middle
 
@@ -114,19 +114,19 @@ def dimension_of(element, document):
     style = dimensions.Style(document.arrow if document.arrow > 0 else 1, element.text)
     kind = dimensions.KINDS[element.measures]
     pen, roles = Pen(colour=dimensions.COLOUR), dimensions.ROLES[kind]
-    return Dimension(kind, points, radius, pen=pen, style=style, roles=roles)
+    return Dimension(kind, named(roles, points), radius, pen=pen, style=style)
 
 
 def _ends(shape):
     if isinstance(shape, Line):
-        return shape.points[0], shape.points[-1]
+        return shape.places[0], shape.places[-1]
     (x, y), radius = shape.centre, shape.radius
     return tuple((x + radius * math.cos(at), y + radius * math.sin(at)) for at in (shape.start, shape.end))
 
 
 def _backwards(shape):
     if isinstance(shape, Line):
-        return Line(shape.points[::-1], shape.pen)
+        return Line(shape.places[::-1], shape.pen)
     return Arc(shape.centre, shape.radius, shape.end, shape.start, shape.pen)
 
 

@@ -9,7 +9,21 @@ from oldcad.errors import FormatError
 from oldcad.formats.tsquare import document as raw
 from oldcad.formats.tsquare import letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Dimension, Fill, Hatch, Line, Marker, Outline, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Dimension,
+    Fill,
+    Hatch,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Place,
+    Reference,
+    Text,
+    named,
+)
 from oldcad.shared import curves
 from oldcad.shared.beside import nothing, stays
 
@@ -304,7 +318,7 @@ class _Maker:
         feet = [self.foot(line, tip) for line, tip in zip(lines, ends, strict=True)]
         said = text.text.strip() if text else ""
         said = "" if _is(said, math.dist(*ends)) else said
-        made.shapes = [Dimension("linear", [*feet, *ends], text=said, pen=pen, roles=ROLES)]
+        made.shapes = [Dimension("linear", named(ROLES, [*feet, *ends]), text=said, pen=pen)]
 
     def foot(self, line, tip):
         """What's measured at one end of a dimension, going by the line that goes up from it."""

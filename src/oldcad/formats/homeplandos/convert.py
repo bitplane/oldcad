@@ -7,7 +7,7 @@ from oldcad.formats.homeplandos import document as raw
 from oldcad.formats.homeplandos import figures, labels, letters
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Reference, Text, named
 from oldcad.shared.walls import swing_to
 
 PROGRAM = "Home Plan"
@@ -286,7 +286,9 @@ class _Converter:
         """A level or an upright line with its length on it, whichever is nearer to what was drawn."""
         level = abs(right - x) >= abs(bottom - y)
         end = (right, y) if level else (x, bottom)
-        shape = Dimension("aligned", self.points([(x, y), end]), style=Look(self.step, self.metric))
+        shape = Dimension(
+            "aligned", named(("first", "second"), self.points([(x, y), end])), style=Look(self.step, self.metric)
+        )
         return _Parts([shape], self.measure((x, y), end, level))
 
     def measure(self, start, end, level):

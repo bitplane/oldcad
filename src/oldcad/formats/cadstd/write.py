@@ -19,7 +19,7 @@ from oldcad.formats.cadstd import figures, letters, tables
 from oldcad.formats.cadstd.convert import ANGLE, LENGTH, MOST_PLACES, PROGRAM, ROUND, TALL, WAYS, Setup, convert
 from oldcad.formats.cadstd.document import Document, Item
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Hatch, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Hatch, Line, Lines, Pen, Text, named
 from oldcad.shared import curves, dimensions, geometry, lettering, parts
 from oldcad.shared.colours import apart
 from oldcad.shared.extent import around
@@ -55,7 +55,7 @@ def _keeps(shape):
     """Whether the program can have a dimension or a curve: an even one that starts and ends at its outer points."""
     if isinstance(shape, Dimension):
         return isinstance(shape.style, _Made)
-    points = shape.points if isinstance(shape, BSpline) else []
+    points = shape.places if isinstance(shape, BSpline) else []
     return (
         len(points) >= 6
         and shape.degree == 3
@@ -371,13 +371,17 @@ class _Writer:
         shape = item.shapes[0]
         kinds = {kind: _Made(raw.DIMENSION, way) for way, kind in WAYS.items()}
         kinds |= {"radius": _Made(raw.ROUND, 0), "diameter": _Made(raw.ROUND, 1), "angle": _Made(raw.CORNER)}
-        made, points = kinds.get(shape.kind), shape.points
-        if made and made.kind == raw.ROUND and shape.roles == ROUND and len(points) == 3:
+        made, points, names = kinds.get(shape.kind), shape.places, tuple(shape.places)
+        if made and made.kind == raw.ROUND and names == named(ROUND, points):
             # The point on the circle only says how big that is.
             points = [points[0], (points[0][0] + shape.radius, points[0][1]), points[2]]
-        elif not made or shape.roles not in (LENGTH, ANGLE):
+        elif not made or names not in (LENGTH, ANGLE):
             return self.made(item)
-        return None if shape.text else replace(item, shapes=[replace(shape, points=points, style=made)], drawn=None)
+        return (
+            None
+            if shape.text
+            else replace(item, shapes=[replace(shape, points=named(names, points), style=made)], drawn=None)
+        )
 
     def made(self, item):
         """One of the program's dimensions for another, or None if it has to be lines."""
@@ -404,7 +408,7 @@ class _Writer:
             self.notes.append("dimension-changed: The program writes the numbers of dimensions in its own way")
         points = [tuple(value / self.real for value in point) for point in points]
         shape = Dimension(
-            "", points, pen=Pen(colour=self.line_colour(item, look)), style=made, roles=("",) * len(points)
+            "", named(("",) * len(points), points), pen=Pen(colour=self.line_colour(item, look)), style=made
         )
         return replace(item, shapes=[shape, *left], drawn=None)
 
@@ -532,7 +536,7 @@ class _Writer:
             self.arc(shape, ink)
         elif isinstance(shape, BSpline):
             style, width = self.style(shape.pen)
-            self.add(raw.SPLINE, style, ink, [self.at(point) for point in shape.points[2:-2]], width=width)
+            self.add(raw.SPLINE, style, ink, [self.at(point) for point in shape.places[2:-2]], width=width)
         elif isinstance(shape, Lines):
             for points in shape.lines:
                 self.line(points, shape.pen, ink)
@@ -570,7 +574,7 @@ class _Writer:
 
     def with_ends(self, shape, layer, ink):
         """A line, which can have an arrow at its start."""
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.closed and len(points) > 2:
             points.append(points[0])
         if any(shape.ends):
@@ -645,7 +649,7 @@ class _Writer:
         return [size * self.scale for size in tables.sizes(self.head[raw.KIND], self.head[raw.UNIT])]
 
     def dimension(self, shape, ink):
-        points = [self.at(point) for point in shape.points]
+        points = [self.at(point) for point in shape.places]
         kind, way = shape.style.kind, shape.style.way
         self.add(kind, way if kind == raw.DIMENSION else 0, ink, points, sort=way if kind == raw.ROUND else 0)
 

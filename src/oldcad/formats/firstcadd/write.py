@@ -245,7 +245,7 @@ class _Writer:
             old = self.known.get(item.id)
             ours = old and isinstance(old.source, Record) and old.drawn
             colour = self.colour(ours[0].pen.colour if ours else None, layer)
-            return [Record(raw.POINT, colour=colour, points=[point[:2]]) for point in shape.points]
+            return [Record(raw.POINT, colour=colour, points=[point[:2]]) for point in shape.places]
         if isinstance(shape, Reference):
             return [self.copy(shape, layer)]
         look = {"colour": self.colour(shape.pen.colour, layer), "style": _style(shape.pen)}
@@ -268,7 +268,7 @@ class _Writer:
         return Record(raw.PLACED_COMPONENT, component=self.numbers[name], colour=colour, points=points, name=name)
 
     def line(self, shape, look, item):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         points = [point for number, point in enumerate(points) if not number or point != points[number - 1]]
         if len(points) == 1:
             points *= 2

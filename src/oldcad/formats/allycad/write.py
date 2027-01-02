@@ -64,7 +64,7 @@ def fits(shape):
     if isinstance(shape, Dimension):
         return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Bezier):
-        return shape.degree == 3 and len(shape.points) > 3 and len(shape.points) % 3 == 1
+        return shape.degree == 3 and len(shape.places) > 3 and len(shape.places) % 3 == 1
     if not isinstance(shape, Outline):
         return False
     arcs = [part for part in shape.parts if isinstance(part, Arc)]
@@ -340,7 +340,7 @@ class _Writer:
             if isinstance(shape, Area):
                 self.area(shape, item.layer)
             elif isinstance(shape, Marker):
-                for point in shape.points:
+                for point in shape.places:
                     self.add([_line(self.point(point), self.point(point), 0, tables.CONTINUOUS)], [shape])
             else:
                 self.add(self.parts(shape, item.layer), [shape])
@@ -409,19 +409,19 @@ class _Writer:
         pen = self.pen(shape.pen)
         if isinstance(shape, (Arc, Ellipse)):
             return [self.arc(shape, pen)] if _is_round(shape) else []
-        if isinstance(shape, Line) and len(shape.points) == 2:
-            return [_line(*map(self.point, shape.points), *pen)]
+        if isinstance(shape, Line) and len(shape.places) == 2:
+            return [_line(*map(self.point, shape.places), *pen)]
         return [self.polyline(shape, (self.plain_pen(shape.pen.colour, layer), *pen[1:]))]
 
     def polyline(self, shape, pen, fill=(0, 1, 1)):
         flags, corners = 0, []
         if isinstance(shape, Bezier):
-            flags, corners = 4, [(point, 0) for point in shape.points]
+            flags, corners = 4, [(point, 0) for point in shape.places]
         elif isinstance(shape, Outline):
             corners = _bulges(shape)
             flags = 16 * shape.closed
         else:
-            flags, corners = 16 * shape.closed, [(point, 0) for point in shape.points]
+            flags, corners = 16 * shape.closed, [(point, 0) for point in shape.places]
         number, line_type, width = pen
         body = struct.pack("<6xH8xff2xIIIfHH", flags, width, width, number, *fill, line_type, len(corners))
         for point, kind in corners:
@@ -610,7 +610,7 @@ def _around(shapes):
                 (shape.position[0] + x * cos - y * sin, shape.position[1] + x * sin + y * cos) for x, y in corners
             ]
         elif isinstance(shape, Marker):
-            points += [point[:2] for point in shape.points]
+            points += [point[:2] for point in shape.places]
         elif isinstance(shape, Reference):
             points.append(shape.place.origin[:2])
         elif isinstance(shape, (Arc, Ellipse)):
@@ -624,7 +624,7 @@ def _around(shapes):
             left, bottom, right, top = _around(shape.parts)
             points += [(left, bottom), (right, top)]
         else:
-            points += [point[:2] for point in shape.points]
+            points += [point[:2] for point in shape.places]
     if not points:
         return 0, 0, 0, 0
     xs, ys = zip(*points, strict=True)

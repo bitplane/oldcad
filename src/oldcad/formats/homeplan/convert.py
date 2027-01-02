@@ -25,6 +25,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.beside import NOT_HERE, linked
@@ -377,7 +378,9 @@ class _Converter:
     def dimension(self, record, start, end, pen):
         slanted = bool(record.number(raw.SLANTED))
         pen = replace(pen, weight=1)  # however thick the file says that it is
-        shape = Dimension("aligned", self.points((start, end)), pen=pen, style=Look(slanted, self.metric))
+        shape = Dimension(
+            "aligned", named(("first", "second"), self.points((start, end))), pen=pen, style=Look(slanted, self.metric)
+        )
         return _Parts([shape], self.measure(start, end, pen, slanted))
 
     def measure(self, start, end, pen, slanted=False, room=None):

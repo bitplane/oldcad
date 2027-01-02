@@ -8,7 +8,7 @@ import math
 from dataclasses import replace
 
 from oldcad.formats.homebuilders.convert import PROGRAM
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 AWAY = 3  # heights of its letters that a text can be from the middle of the line
@@ -31,7 +31,7 @@ def remade(original, same, makes, style):
             return None
         pen = replace(shape.pen, dashes=(), dots=(), width=0)
         drawn = item.drawn or dimensions.picture(look.measure, shape.text, look.height, pen)
-        made = Dimension("aligned", points, pen=pen, style=style, layer=shape.layer)
+        made = Dimension("aligned", named(("first", "second"), points), pen=pen, style=style, layer=shape.layer)
         others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [points])]
         return replace(item, shapes=[made, *others], drawn=None)
 

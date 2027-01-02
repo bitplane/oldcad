@@ -115,7 +115,7 @@ def test_texts():
 def test_dimensions():
     wide, high, along = shapes("DIMS", Dimension)
     assert (wide.kind, high.kind) == ("horizontal", "vertical")
-    assert [math.dist(*one.points[2:]) for one in (wide, high, along)] == [near(60), near(40), near(math.hypot(60, 40))]
+    assert [math.dist(*one.places[2:]) for one in (wide, high, along)] == [near(60), near(40), near(math.hypot(60, 40))]
     kinds = [one.kind for one in shapes("DIMS2", Dimension)]
     assert sorted(kinds) == [
         "along",
@@ -129,7 +129,7 @@ def test_dimensions():
     assert shapes("TYPED1", Dimension)[0].text == "about 40"
     # It was made twice as large, and the number stayed.
     (scaled,) = shapes("SCALED2", Dimension)
-    assert scaled.text == "40" and math.dist(*scaled.points[:2]) == 80
+    assert scaled.text == "40" and math.dist(*scaled.places[:2]) == 80
 
 
 def test_hatching():

@@ -12,7 +12,7 @@ from oldcad.formats.homearchitect import document as raw
 from oldcad.formats.homearchitect.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.buildings import Opening, Storey, Swing, Wall
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text, named
 from oldcad.shared import raster
 
 DATA = Path(__file__).parents[1] / "data"
@@ -313,7 +313,7 @@ def measured(unit, end, words="", size=0.25, away=4):
     middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
     roles = "first", "second", "line", "line", "text"
     drawing = made(unit=unit)
-    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    drawing.add(Dimension("aligned", named(roles, [(0, 0), end, *line, middle]), text=words, pen=PEN))
     return drawing
 
 
@@ -338,8 +338,8 @@ def test_new_dimensions_are_its_own(unit, end, words):
     (found,) = (item for item in oldcad.read(document.to_bytes()).objects if item.word == "dimension")
     assert [shape.text for shape in found.drawn if isinstance(shape, Text)] == [words]
     size = 12 if unit == "ft" else 1
-    assert found.shapes[0].points[3] == near(
-        tuple(a + b for a, b in zip(found.shapes[0].points[2], (end[0] * size, end[1] * size), strict=True)), abs=0.01
+    assert found.shapes[0].places[3] == near(
+        tuple(a + b for a, b in zip(found.shapes[0].places[2], (end[0] * size, end[1] * size), strict=True)), abs=0.01
     )
 
 
@@ -364,7 +364,7 @@ def test_what_a_new_dimension_measures():
     for end in ((120, 0), (0, 120), (-120, 0)):
         document, _ = written(measured("in", end, away=80))
         (found,) = (item for item in oldcad.read(document.to_bytes()).objects if item.word == "dimension")
-        assert found.shapes[0].points[:2] == [near((0, 0), abs=1e-6), near(end, abs=1e-6)]
+        assert found.shapes[0].places[:2] == [near((0, 0), abs=1e-6), near(end, abs=1e-6)]
         assert [record.kind for record in document.records] == [raw.DIMENSION]
     document, _ = written(measured("in", (120, 0), away=81))
     assert raw.OBJECT in [record.kind for record in document.records]
@@ -374,7 +374,7 @@ def test_the_numbers_have_the_height_of_most():
     drawing = measured("in", (120, 0))
     for letters in (6, 6, 40):
         line, text = Line([(0, 24), (120, 24)], PEN), Text((50, 21), "10'", "x", letters, 4, pen=PEN)
-        drawing.add(Dimension("aligned", [(0, 0), (120, 0), (0, 24)], pen=PEN, roles=("first", "second", "line")))
+        drawing.add(Dimension("aligned", named(("first", "second", "line"), [(0, 0), (120, 0), (0, 24)]), pen=PEN))
         drawing.objects[-1].drawn = [line, text]
     del drawing.objects[0]
     document, _ = written(drawing)

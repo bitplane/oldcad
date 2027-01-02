@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad import labels, letters, tables
-from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Text, named
 
 NO_HEAD, FILLED, HOLLOW, SLASH, OPEN, CIRCLE, BAR, BASE = range(8)
 PAST = 2 / 3.5  # how far a line to what's measured goes past the dimension, in heights of its text, if nothing says so
@@ -65,14 +65,14 @@ class Figure:
             middle = way + turn / 2
             on = d[0] + radius * math.cos(middle), d[1] + radius * math.sin(middle)
             text = "" if says(text.removesuffix("°"), math.degrees(turn)) else text
-            return Dimension("angle", [a, b, on, d], text=text, pen=self.pen, roles=("start", "end", "line", "corner"))
+            return Dimension("angle", named(("start", "end", "line", "corner"), [a, b, on, d]), text=text, pen=self.pen)
         text = "" if says(text, self.long(a, b, c, d)) else text
         if kind == raw.RADIUS:
             return self.across(a, b, text)
         name = {raw.ACROSS: "horizontal", raw.UP: "vertical"}.get(kind, "along")
         if c == d:
             return None
-        return Dimension(name, [a, b, c, d], text=text, pen=self.pen, roles=("first", "second", "line", "line end"))
+        return Dimension(name, named(("first", "second", "line", "line end"), [a, b, c, d]), text=text, pen=self.pen)
 
     def long(self, a, b, c, d):
         return math.dist(a, b) if self.item.kind == raw.RADIUS else math.dist(c, d)
@@ -90,8 +90,8 @@ class Figure:
         if text.endswith("°"):
             return None  # it's of a cut corner
         if whole:
-            return Dimension("diameter", [a, b], text=text, pen=self.pen, roles=("far", "edge"))
-        return Dimension("radius", [a, b], text=text, pen=self.pen, roles=("centre", "edge"))
+            return Dimension("diameter", named(("far", "edge"), [a, b]), text=text, pen=self.pen)
+        return Dimension("radius", named(("centre", "edge"), [a, b]), text=text, pen=self.pen)
 
     def text(self, drawn):
         """All that it says: the number, and the tolerances after that."""

@@ -13,7 +13,7 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import dxf
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Area, Colour, Dimension, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Area, Colour, Dimension, Line, Pen, Place, Reference, Text, named
 from oldcad.shared import curves
 from oldcad.shared.dimensions import (
     ANGULAR,
@@ -216,7 +216,7 @@ def read(path):
         return None
 
 
-def named(name):
+def named_file(name):
     folder, name = name.split("/", 1)
     [path] = (DATA / folder).glob(f"**/{name}")
     return read(path)
@@ -255,20 +255,20 @@ def test_a_dimension_measures_what_it_shows(folder):
     ],
 )
 def test_the_file_says_so_too(name):
-    before = named(name)
+    before = named_file(name)
     after = dxf.read(dxf.write(before)[0])
     found = [(shape, text) for shape, text in dimensions(after) if measure_of(shape)]
     assert len(found) == sum(measure_of(shape) is not None for shape, _ in dimensions(before)) > 0
     assert not [problem for shape, text in found if (problem := wrong(shape, text, before.unit))]
 
 
-def test_roles_hold_when_it_is_moved():
+def test_points_keep_their_names_when_it_is_moved():
     place = Place.at((100, 50), (2, 2), 0.7)
     checked = 0
     names = "deltacad/DIMANGLE.DC", "tigercad/dim-radius.tgc", "visual-cadd/DIMSLANT.VCD", "justcad/dim-rotated30.jcd"
     for name in names:
-        for shape, _ in dimensions(named(name)):
-            if not shape.roles or shape.kind in ("horizontal", "vertical"):
+        for shape, _ in dimensions(named_file(name)):
+            if shape.kind in ("horizontal", "vertical"):
                 continue  # the kind of those is the way that they go
             before, after = measure_of(shape), measure_of(curves.moved(shape, place, 0.01))
             size = 1 if before.type in (ANGULAR, THREE_POINT) else 2
@@ -279,18 +279,17 @@ def test_roles_hold_when_it_is_moved():
 
 def test_points_in_any_order():
     points = [(5, 9), (0, 0), (8, 6)]
-    made = Dimension("horizontal", points, roles=("line", "first", "second"))
+    made = Dimension("horizontal", named(("line", "first", "second"), points))
     assert measure_of(made).points == {13: (0, 0), 14: (8, 6), 10: (5, 9)}
     assert measure_of(made).value == 8
     assert measure_of(replace(made, kind="linear")).value == 10
-    assert measure_of(Dimension("linear", [*points, (0, 3)], roles=(*made.roles, "way"))).value == pytest.approx(6)
-    # Roles that aren't for these points are no use.
-    assert measure_of(replace(made, points=points[:2])) is None
-    assert measure_of(replace(made, roles=("line", "first", ""))) is None
+    assert measure_of(Dimension("linear", named((*made.points, "way"), [*points, (0, 3)]))).value == pytest.approx(6)
+    # It can't be measured without its second point.
+    assert measure_of(replace(made, points=named(("line", "first"), points))) is None
 
 
 def test_circles():
-    towards = Dimension("diameter", [(1, 1), (1, 9)], 2, roles=("centre", "towards"))
+    towards = Dimension("diameter", named(("centre", "towards"), [(1, 1), (1, 9)]), 2)
     assert measure_of(towards).points == {10: pytest.approx((1, -1)), 15: pytest.approx((1, 3))}
     assert measure_of(replace(towards, kind="radius")).points == {10: (1, 1), 15: pytest.approx((1, 3))}
 
@@ -298,7 +297,7 @@ def test_circles():
 @pytest.mark.parametrize(("on", "angle"), [((3, 1), 30), ((-1, 3), 150), ((-3, -1), 30), ((1, -3), 150)])
 def test_an_angle_between_lines_is_the_one_with_the_arc(on, angle):
     sides = [(1, 0), (4, 0), (math.cos(math.pi / 6), 0.5), (4 * math.cos(math.pi / 6), 2), on]
-    made = Dimension("angle", sides, roles=("first", "first end", "second", "second end", "line"))
+    made = Dimension("angle", named(("first", "first end", "second", "second end", "line"), sides))
     assert math.degrees(measure_of(made).value) == pytest.approx(angle)
 
 
@@ -309,7 +308,7 @@ def test_reading_finds_the_number_that_was_measured():
 
 
 def test_a_fraction_is_a_number_too():
-    shape = Dimension("linear", [(0, 0), (35.5, 0), (0, 5), (1, 5)], roles=STRAIGHT)
+    shape = Dimension("linear", named(STRAIGHT, [(0, 0), (35.5, 0), (0, 5), (1, 5)]))
     assert reading('35 1/2"', measure_of(shape)) == Reading("", "35 1/2", '"')
 
 
@@ -321,7 +320,7 @@ def test_arrows_are_found_where_they_were_drawn(name):
 
 
 def test_arrows_outside_a_narrow_place_are_found():
-    measure = measure_of(Dimension("linear", [(0, 0), (10, 0), (0, 5), (1, 5)], roles=STRAIGHT))
+    measure = measure_of(Dimension("linear", named(STRAIGHT, [(0, 0), (10, 0), (0, 5), (1, 5)])))
     outside = [Line([(0, 5), (-5, 4.35), (-5, 5.65)][1:2] + [(0, 5), (-5, 5.65)])]
     name, size = head_at(outside, measure.tips[0], measure, 0.4)
     assert name == "open" and size == pytest.approx(5)
@@ -356,7 +355,7 @@ def test_one_that_only_goes_along_what_it_measures():
     item = sheet("level", drawn=False).objects[1]
     made, left = along_itself(item)
     assert made.shapes[0].kind == "aligned"
-    assert made.shapes[0].points[:2] == [pytest.approx((0, 20)), pytest.approx((100, 20))]
+    assert made.shapes[0].places[:2] == [pytest.approx((0, 20)), pytest.approx((100, 20))]
     assert [line.points for line in left] == [[pytest.approx((0, 0)), pytest.approx((0, 20))]]
     assert measure_of(made.shapes[0]).value == pytest.approx(100)
 
@@ -465,7 +464,7 @@ def test_a_dimension_with_a_wide_line(name):
 
 
 def test_a_small_arrow_beside_big_letters_is_no_slash():
-    measure = measure_of(Dimension("aligned", [(0, 0), (100, 0), (0, 20)], roles=STRAIGHT[:3]))
+    measure = measure_of(Dimension("aligned", named(STRAIGHT[:3], [(0, 0), (100, 0), (0, 20)])))
     arrow = Line([(2.6, 20.4), (0, 20), (2.6, 19.6)])
     assert head_at([arrow], (0, 20), measure, near=2) == ("open", pytest.approx(2.6))
     assert head_at([Line([(-1, 19), (1, 21)])], (0, 20), measure, near=2)[0] == "slash"

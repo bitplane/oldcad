@@ -23,6 +23,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import raster
 from tests.aegisdraw.test_convert import DATA, DRAWINGS, NEWER, PLUS
@@ -202,9 +203,9 @@ def test_parts_with_one_name_have_two():
 def test_dimensions():
     """It only has ones along what they measure, with the length as it writes that itself."""
     roles = "first", "second", "line"
-    after = again(made(Dimension("aligned", [(0, 0), (80, 60), (-18, 24)], pen=PEN, roles=roles)))
+    after = again(made(Dimension("aligned", named(roles, [(0, 0), (80, 60), (-18, 24)]), pen=PEN)))
     shape = next(shape for item in after.objects for shape in item.shapes if isinstance(shape, Dimension))
-    assert math.dist(*shape.points[:2]) == near(100)
+    assert math.dist(*shape.places[:2]) == near(100)
     # Those along something, and nothing that's round, an angle or has other words.
     assert [said for _, said in found(again(sheet()))] == ["100", "80", "100", "85.2925"]
 

@@ -121,7 +121,7 @@ class _Writer:
         if isinstance(shape, Marker):
             # They can't be seen, so only the program's own are any use.
             if self.original.program == PROGRAM and shape.kind == "point":
-                return [Record([point[:2]]) for point in shape.points]
+                return [Record([point[:2]]) for point in shape.places]
             self.new.note("marker-lost: A mark for the screen was left out")
             return []
         if isinstance(shape, Text):
@@ -147,7 +147,7 @@ class _Writer:
         ]
 
     def line(self, shape, layer):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.closed and points[0] != points[-1]:
             points.append(points[0])
         colour = shape.pen.colour
@@ -201,4 +201,4 @@ def _ended(rows):
 
 
 def _places(shape):
-    return [shape.position] if isinstance(shape, Text) else shape.points
+    return [shape.position] if isinstance(shape, Text) else shape.places

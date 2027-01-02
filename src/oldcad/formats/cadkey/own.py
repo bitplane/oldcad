@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.cadkey import document as raw
 from oldcad.formats.cadkey import letters, tables
-from oldcad.model.shapes import Arc, Area, Dimension, Line, Pen
+from oldcad.model.shapes import Arc, Area, Dimension, Line, Pen, named
 from oldcad.shared import dimensions
 
 HEADS = {"arrow": tables.OPEN, "open": tables.OPEN, "slash": tables.SLASH, "dot": tables.DOT, "circle": tables.DOT}
@@ -59,7 +59,7 @@ def made(item, look, factor=1):
     points[style.measured : style.measured] = _corners(look)
     colour = next((part.pen.colour for part in drawn if isinstance(part, Line)), look.colour)
     shape = Dimension(
-        "", points, pen=Pen(colour=look.colour), style=style, text_style=colour, roles=("",) * len(points)
+        "", named(("",) * len(points), points), pen=Pen(colour=look.colour), style=style, text_style=colour
     )
     others = [Line(list(pair), Pen(colour=colour)) for pair in dimensions.other_lines(look, drawn, known)]
     return replace(item, shapes=[shape, *others], drawn=None)

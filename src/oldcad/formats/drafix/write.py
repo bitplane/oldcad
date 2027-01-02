@@ -264,7 +264,7 @@ class _Writer:
                     closed = 0 if shape.open else CLOSED
                     found.append(self.poly(edge, layer, shape.pen or shape.fill, FILLED | closed))
             else:
-                found.append(self.line(shape.points, layer, shape.pen, shape.closed))
+                found.append(self.line(shape.places, layer, shape.pen, shape.closed))
         return found
 
     def edge(self, edge):

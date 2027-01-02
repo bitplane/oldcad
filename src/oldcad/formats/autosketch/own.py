@@ -12,7 +12,7 @@ from oldcad.formats.autosketch import dimensions as drawn
 from oldcad.formats.autosketch import document as raw
 from oldcad.formats.autosketch import tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -77,11 +77,10 @@ def _ours(item, usual, unit, font, typed):
     roles = drawn.ROLES[style.kind]
     pen = replace(item.shapes[0].pen, dashes=(), dots=(), width=0)
     made = Dimension(
-        drawn.KINDS[style.kind], points, size, look.text, pen, style, roles=roles, layer=item.shapes[0].layer
+        drawn.KINDS[style.kind], named(roles, points), size, look.text, pen, style, layer=item.shapes[0].layer
     )
     if radius:
-        made.points = [*points, dimensions.towards(points[0], 0, radius)]
-        made.roles = (*roles, "")
+        made.points = named(roles, [*points, dimensions.towards(points[0], 0, radius)])
     return replace(item, shapes=[made], drawn=None)
 
 
@@ -195,7 +194,7 @@ def _angle(item, look, style):
 def geometry(shape, size):
     """The bytes of one, given how many inches there are in the drawing's unit."""
     style, height = shape.style, shape.radius * size
-    kind, points = style.kind, [point[:2] for point in shape.points]
+    kind, points = style.kind, [point[:2] for point in shape.places]
 
     def place(point):
         return struct.pack("<3d", point[0] * size, point[1] * size, 0)

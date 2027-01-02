@@ -194,7 +194,7 @@ def test_the_ends_of_dimensions(version):
         )
         looks = [dimensions.look_of(item, 3) for item in (before, after)]
         assert looks[0].heads == [(kind, near(size)) for kind, size in looks[1].heads]
-        assert before.shapes[0].points == [tuple(map(near, point)) for point in after.shapes[0].points]
+        assert before.shapes[0].places == [tuple(map(near, point)) for point in after.shapes[0].places]
 
 
 def test_groups_have_names():

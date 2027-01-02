@@ -13,7 +13,7 @@ from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad import figures, letters, tables
 from oldcad.formats.megacad.convert import PROGRAM, convert, size
 from oldcad.formats.megacad.document import Document, Item, packed
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Outline, Pen, Text, named
 from oldcad.shared import curves, dimensions, geometry
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -261,7 +261,7 @@ class _Writer:
         elif isinstance(shape, Marker):
             if shape.kind != "point":
                 self.new.note("marker-lost: A mark for the screen was left out")
-            for point in shape.points if shape.kind == "point" else ():
+            for point in shape.places if shape.kind == "point" else ():
                 self.add(raw.POINT, Pen(), *where, packed(*self.at([point])))
         elif isinstance(shape, Area):
             self.area(shape, *where)
@@ -284,7 +284,7 @@ class _Writer:
             self.line(shape, *where)
 
     def line(self, shape, layer, group):
-        points = [tuple(point[:2]) for point in shape.points]
+        points = [tuple(point[:2]) for point in shape.places]
         points = [a for a, b in zip(points, [None, *points], strict=False) if a != b]
         if shape.closed and len(points) > 2 and points[0] != points[-1]:
             points.append(points[0])
@@ -486,7 +486,7 @@ class _Writer:
         text = ours.text
         said = self.said(text.text[:MOST_LETTERS]) + b"\0\0\0"
         font, bits = self.font(text)
-        data = packed(*self.at(shape.points), *(value * self.size for value in ours.sizes), ours.value)
+        data = packed(*self.at(shape.places), *(value * self.size for value in ours.sizes), ours.value)
         data += font + _short(bits) + self.words(text, len(text.text), [text.text], ours.past)
         above, drawn, pointer = ours.switches
         ink = 0x10 | self.ink(text.pen.colour, layer)
@@ -543,7 +543,7 @@ def _dimension(original, item, usual):
     past = look.past if look.straight else figures.PAST * high
     sizes = arrow, arrow * look.thin, slash, across / 2, arrow_line
     style = Ours(kind, heads, sizes, (IN_GAP if on_line else ABOVE, drawn, pointer), past, value, text)
-    made = Dimension(shape.kind, points, text=look.text, pen=thin, style=style, layer=shape.layer)
+    made = Dimension(shape.kind, named((), points), text=look.text, pen=thin, style=style, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None, worked_out=False)
 
 

@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.microcad import sizes
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 LETTERS = 8  # dots, for the text of a dimension that has none
@@ -27,7 +27,7 @@ class Ours:
     lengths: tuple
 
     def fits(self, shape):
-        long = math.dist(*(point[:2] for point in shape.points))
+        long = math.dist(*(point[:2] for point in shape.places))
         return any(math.isclose(long, length, rel_tol=1e-6) for length in self.lengths)
 
 
@@ -61,7 +61,7 @@ def _ours(item, long, screen, unit):
     drawn = item.drawn or dimensions.picture(look.measure, shape.text, look.height, shape.pen)
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     style = Ours((math.dist(a, b), math.dist(a, b) * long))
-    made = Dimension("aligned", [a, b], 0, shape.text, pen, style, roles=("first", "second"), layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), [a, b]), 0, shape.text, pen, style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [(a, b)])]
     return replace(item, shapes=[made, *others], drawn=None)
 

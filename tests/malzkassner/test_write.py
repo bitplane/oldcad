@@ -27,6 +27,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import raster
 from tests.dimension_sheet import found, sheet
@@ -299,10 +300,10 @@ def test_dimensions():
     roles = "first", "second", "line"
     after, _ = written(
         made(
-            Dimension("aligned", [(0, 0), (40, 0), (0, 9)], text="40", roles=roles),
-            Dimension("aligned", [(0, 0), (40, 0), (0, 9)], text="about 40 mm", roles=roles),
-            Dimension("aligned", [(0, 0), (40, 0), (0, 9)], text="a door", roles=roles),
-            Dimension("radius", [(50, 50), (60, 50)], 10, "R 10", roles=("centre", "edge")),
+            Dimension("aligned", named(roles, [(0, 0), (40, 0), (0, 9)]), text="40"),
+            Dimension("aligned", named(roles, [(0, 0), (40, 0), (0, 9)]), text="about 40 mm"),
+            Dimension("aligned", named(roles, [(0, 0), (40, 0), (0, 9)]), text="a door"),
+            Dimension("radius", named(("centre", "edge"), [(50, 50), (60, 50)]), 10, "R 10"),
         )
     )
     records = after.records(raw.OBJECTS)

@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.winrail import tables
 from oldcad.formats.winrail.convert import Style
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 AWAY = 3  # heights of its letters that a text can be from the middle of the line
@@ -53,7 +53,7 @@ def _ours(item):
     a, b = ends if -math.pi / 2 + 1e-6 < way < math.pi / 2 + 1e-6 else ends[::-1]
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     style = Ours(length=look.measure.value)
-    made = Dimension("aligned", [a, b], pen=pen, style=style, roles=("first", "second"), layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), [a, b]), pen=pen, style=style, layer=shape.layer)
     drawn = item.drawn or dimensions.picture(look.measure, shape.text, look.height, pen)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [(a, b)])]
     return replace(item, shapes=[made, *others], drawn=None)

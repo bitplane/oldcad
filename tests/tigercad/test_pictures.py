@@ -62,7 +62,7 @@ def corners(drawing):
             elif isinstance(shape, Arc):
                 yield from curves.flatten(shape, shape.radius / 1e6)
             elif isinstance(shape, Dimension):
-                yield shape.points[2 if shape.kind == "linear" else 1]
+                yield shape.places[2 if shape.kind == "linear" else 1]
 
 
 @pytest.mark.parametrize("name", SHOWN)

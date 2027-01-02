@@ -12,7 +12,7 @@ from oldcad.formats.jil2d import document as raw
 from oldcad.formats.jil2d import figures, letters
 from oldcad.formats.jil2d.own import Kind
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Dimension, Line, Lines, Marker, Outline, Pen, Place, Reference
+from oldcad.model.shapes import Arc, Colour, Dimension, Line, Lines, Marker, Outline, Pen, Place, Reference, named
 from oldcad.shared import atari, shelf
 from oldcad.shared.beside import stays
 
@@ -188,7 +188,7 @@ class _Converter:
             roles = "first", "corner", "second", _side_of(points)
         elif kind not in figures.STRAIGHT:
             roles, radius = ("centre", "edge", "towards"), math.dist(*points[:2])
-        item.shapes = [Dimension(KINDS[kind], points, radius, "", Pen(colour=INK), Kind(kind, words), roles=roles)]
+        item.shapes = [Dimension(KINDS[kind], named(roles, points), radius, "", Pen(colour=INK), Kind(kind, words))]
 
     # Figures.
 

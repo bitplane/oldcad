@@ -567,11 +567,11 @@ class _Shape:
         if isinstance(shape, kinds.Dimension):
             self.note("dimension-changed: A dimension became a line between what it measures")
             found = dimensions.in_parts(shape, 2.5 * self.real)
-            heights = [point[2] for point in shape.points if len(point) == 3]
+            heights = [point[2] for point in shape.places if len(point) == 3]
             if any(heights):
-                middle = sum(heights) / len(shape.points)
+                middle = sum(heights) / len(shape.places)
                 texts = [one for one in found if isinstance(one, kinds.Text)]
-                found = [kinds.Line(list(shape.points), shape.pen or kinds.Pen())]
+                found = [kinds.Line(list(shape.places), shape.pen or kinds.Pen())]
                 found += [replace(one, position=(*one.position[:2], middle)) for one in texts]
             return found
         if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends):
@@ -589,7 +589,7 @@ class _Shape:
         fill, pen = shape.fill, shape.pen
         if not fill and not pen:
             return
-        points = self.put(shape.points)
+        points = self.put(shape.places)
         if fill or not self.writer.wires:
             yield from self.faces(shape, points)
         if pen:

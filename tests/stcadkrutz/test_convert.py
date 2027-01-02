@@ -129,7 +129,7 @@ def test_what_dimensions_say():
 def test_where_a_dimension_is():
     drawing = read("10DIMS")
     level = next(item for item in drawing.objects if item.shapes and isinstance(item.shapes[0], Dimension))
-    assert level.shapes[0].points == [near((40, 40)), near((120, 40)), near((40, 25)), near((120, 25))]
+    assert level.shapes[0].places == [near((40, 40)), near((120, 40)), near((40, 25)), near((120, 25))]
     typed = next(shape for shape in shapes("10DIMS", Dimension) if shape.text)
     assert typed.text == "free text"
 

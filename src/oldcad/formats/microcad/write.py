@@ -400,12 +400,12 @@ class _Writer:
                 return []
             layers = self.new.layers
             rgb = layers[layer].colour.rgb if layer in layers and self.original.program != PROGRAM else None
-            place = self.screen.put(shape.points[0])
+            place = self.screen.put(shape.places[0])
             return [(rgb or self.clearest(), Record(raw.POINT, start=place, end=place))]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         if isinstance(shape, Dimension):
-            return self.shape(Line(shape.points, shape.pen, ends=("arrow", "arrow")), layer)
+            return self.shape(Line(shape.places, shape.pen, ends=("arrow", "arrow")), layer)
         pen = shape.pen
         if isinstance(shape, Mesh):
             if shape.fill:
@@ -435,7 +435,7 @@ class _Writer:
         return tables.DASHES.index(near) * 2 - 1
 
     def line(self, shape):
-        mode, points = self.style(shape.pen), [self.screen.put(point) for point in shape.points]
+        mode, points = self.style(shape.pen), [self.screen.put(point) for point in shape.places]
         points = [point for point, _ in itertools.groupby(points)]
         closed = shape.closed or len(points) > 3 and points[0] == points[-1]
         if closed and points[0] == points[-1]:
@@ -511,7 +511,7 @@ class _Writer:
 
     def mesh(self, shape):
         mode = self.style(shape.pen) if shape.pen else 0
-        points = [self.screen.put(point) for point in shape.points]
+        points = [self.screen.put(point) for point in shape.places]
         ends = [sorted(set(values)) for values in zip(*points, strict=True)]
         edges = [[self.screen.put(point) for point in edge] for edge in shape.edges]
         apart = [sum(p != q for p, q in zip(*edge, strict=True)) for edge in edges]

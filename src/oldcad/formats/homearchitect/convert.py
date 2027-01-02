@@ -11,7 +11,7 @@ from oldcad.formats.homearchitect import labels, tables
 from oldcad.formats.homearchitect.joints import LEFT, RIGHT, Run, go_round, join
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Swing, Wall
-from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Dimension, Line, Lines, Pen, Place, Reference, Text, named
 from oldcad.shared import looking
 from oldcad.shared.arial import width  # of the letters of Arial
 
@@ -597,7 +597,7 @@ class _Converter:
             item.shapes += self.hearth_sizes(record, half, put, run.way)
         if self.foundation:
             # What it stands on is wider, and goes from one face of the wall round to the other.
-            points = item.shapes[0].points
+            points = item.shapes[0].places
             places = [
                 (run.along(point), (point[0] - run.start[0]) * -run.way[1] + (point[1] - run.start[1]) * run.way[0])
                 for point in points
@@ -870,7 +870,7 @@ class _Converter:
         for (one, near), (other, far) in itertools.pairwise(marks):
             points = [line.at(one, near), line.at(other, far), line.at(one), line.at(other)]
             item.shapes.append(
-                Dimension("linear", points, pen=pen, roles=("first", "second", "line", "line end"), style=height)
+                Dimension("linear", named(("first", "second", "line", "line end"), points), pen=pen, style=height)
             )
             more, number = self.measured(line, one, other, height, pen)
             lines += more

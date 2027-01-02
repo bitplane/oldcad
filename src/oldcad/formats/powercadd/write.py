@@ -165,14 +165,14 @@ def _shape(shape, layer, new):
         return Element(look + SPARE + struct.pack("<H", size) + data)
 
     if isinstance(shape, Marker):
-        return [element(raw.PORT, *point[:2]) for point in shape.points]
+        return [element(raw.PORT, *point[:2]) for point in shape.places]
     if isinstance(shape, Text):
         return _text(shape, element, new)
     if isinstance(shape, Line):
-        points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+        points = [*shape.places, shape.places[0]] if shape.closed else shape.places
         return [element(raw.LINE, *a, *b) for a, b in itertools.pairwise(points)]
     if isinstance(shape, Bezier):
-        points, *angles = splines.through(shape.points)
+        points, *angles = splines.through(shape.places)
         start = struct.pack("<H2f", len(points), *angles)
         return [element(raw.SPLINE, *itertools.chain(*points), start=start)]
     centre, start, end = shape.centre, min(shape.start, shape.end), max(shape.start, shape.end)
@@ -247,6 +247,6 @@ def _along(shape):
         turned = [(across * math.cos(angle), up * math.sin(angle)) for angle in angles]
         return [(x + a * cos - b * sin, y + a * sin + b * cos) for a, b in turned]
     if isinstance(shape, Bezier):
-        size = max(max(values) - min(values) for values in zip(*shape.points, strict=True))
+        size = max(max(values) - min(values) for values in zip(*shape.places, strict=True))
         return curves.flatten(shape, size / 1000)
-    return shape.points if shape else []
+    return shape.places if shape else []

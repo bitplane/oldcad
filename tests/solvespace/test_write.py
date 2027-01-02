@@ -9,7 +9,21 @@ import oldcad
 from oldcad.formats import solvespace
 from oldcad.formats.solvespace.document import Document
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Marker,
+    Outline,
+    Pen,
+    Text,
+    named,
+)
 from oldcad.model.solids import Mesh
 from tests.dimension_sheet import BLACK, STRAIGHT, sheet
 from tests.dimension_sheet import found as dimensions_in
@@ -162,7 +176,7 @@ def test_dimensions(drawn):
 
 
 def test_dimensions_in_feet():
-    found = Dimension("linear", [(0, 0), (126, 0), (0, 20), (1, 20)], text="10'-6\"", pen=BLACK, roles=STRAIGHT)
+    found = Dimension("linear", named(STRAIGHT, [(0, 0), (126, 0), (0, 20), (1, 20)]), text="10'-6\"", pen=BLACK)
     data, _ = solvespace.write(made(found, unit="in"))
     assert [size for size, _ in dimensions_in(solvespace.read(data))] == ["3200.4"]
 
@@ -171,7 +185,7 @@ def test_what_is_given_twice_is_only_measured():
     """Or the program says that it can't solve the sketch."""
 
     def length(a, b, line):
-        return Dimension("aligned", [a, b, line], pen=BLACK, roles=STRAIGHT[:3])
+        return Dimension("aligned", named(STRAIGHT[:3], [a, b, line]), pen=BLACK)
 
     corners = [(0, 0), (100, 0), (100, 80)]
     new = made(Line(corners, BLACK, closed=True))
@@ -189,7 +203,7 @@ def test_what_is_given_twice_is_only_measured():
 def test_dimensions_can_be_added_to_a_file():
     path = Path(__file__).parents[1] / "data" / "solvespace-2" / "line_dist50.slvs"
     before = solvespace.read(path.read_bytes())
-    before.add(Dimension("aligned", [(0, 0), (40, 0), (20, 9)], pen=BLACK, roles=STRAIGHT[:3]))
+    before.add(Dimension("aligned", named(STRAIGHT[:3], [(0, 0), (40, 0), (20, 9)]), pen=BLACK))
     data, _ = solvespace.write(before)
     was, now = Document.parse(path.read_bytes()), Document.parse(data)
     assert now.constraints[: len(was.constraints)] == was.constraints

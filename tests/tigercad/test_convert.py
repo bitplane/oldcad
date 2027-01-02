@@ -380,5 +380,5 @@ def test_dimensions_are_made_again_as_they_were(path):
     for new, old in zip(now, were, strict=True):
         assert (new.kind, dimensions.text_of(new)) == (old.kind, dimensions.text_of(old))
         assert new.style.arrow == near(old.style.arrow, rel=1e-3)
-        for place, point in zip(new.points[:3], old.points, strict=False):
+        for place, point in zip(new.places[:3], old.places, strict=False):
             assert place == near(point, abs=0.3 * old.style.arrow)

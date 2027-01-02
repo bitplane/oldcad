@@ -162,12 +162,12 @@ def test_dimensions():
     """What was typed: both ends, and a point on the line."""
     shape = only("d_h")
     assert (shape.kind, shape.text) == ("horizontal", "4.000")
-    assert shape.points[:2] == [(2, 2), (6, 2)] and shape.points[2][1] == 4
+    assert shape.places[:2] == [(2, 2), (6, 2)] and shape.places[2][1] == 4
     assert only("d_v").kind == "vertical"
     assert only("d_al").kind == "aligned"
     assert only("d_h_feet").text == "2'-6 1/8\""
     angle = next(shape for shape in shapes("d_ang45") if hasattr(shape, "kind"))
-    assert (angle.kind, angle.text, angle.points[0]) == ("angle", "45.000°", (2, 2))
+    assert (angle.kind, angle.text, angle.places[0]) == ("angle", "45.000°", (2, 2))
 
 
 def test_layers_and_groups():

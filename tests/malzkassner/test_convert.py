@@ -156,7 +156,7 @@ def test_dimensions(name, kind, text):
 def test_where_a_dimension_is():
     for name, height in ("dim120", 120), ("dim130", 130):
         (item,) = sample(f"fine/{name}").objects
-        assert item.shapes[0].points[:2] == [near((50, 100)), near((150, 100))]
+        assert item.shapes[0].places[:2] == [near((50, 100)), near((150, 100))]
         lines = [part.points for part in item.drawn if isinstance(part, Line)]
         assert [near((50, height)), near((150, height))] in lines
 

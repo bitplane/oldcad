@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, replace
 
 from oldcad.formats.versacadmac import document as raw
-from oldcad.model.shapes import Dimension, Line, Text
+from oldcad.model.shapes import Dimension, Line, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import beside, towards
 
@@ -59,7 +59,7 @@ def _ours(item, usual):
     half = (look.length + look.height) / 2 if room else 0
     points += [towards(look.middle, look.angle, way * half) for way in (-1, 1)]
     roles = (*roles, "", "")
-    made = Dimension(word, points, 0, shape.text, pen, Ours(mark, flags), roles=roles, layer=shape.layer)
+    made = Dimension(word, named(roles, points), 0, shape.text, pen, Ours(mark, flags), layer=shape.layer)
     others = [Line([*pair], pen, layer=shape.layer) for pair in (*others, *dimensions.segments(left))]
     texts = [part for part in drawn if isinstance(part, Text) and part.text.strip()]
     if not look.straight:
@@ -175,9 +175,9 @@ class Turn:
 
 def values(shape):
     """What goes in the file for one: its kind, where it starts, how it's turned, and its numbers from 0x50 on with their form."""
-    points, style = [point[:2] for point in shape.points], shape.style
+    points, style = [point[:2] for point in shape.places], shape.style
     low, high = points[-2:]
-    if shape.roles[0] == "corner":
+    if "corner" in shape.points:
         centre, start, end = dimensions.measure_of(shape).arc
         *_, on, first, second = points[:-2]
         radius, flags = math.dist(centre, on), style.flags | style.mark << 4
@@ -211,7 +211,7 @@ def joined(shape, text):
     if not measure or measure.value <= 0:
         return None
     found = dimensions.reading(text.text, measure)
-    *_, low, high = shape.points
+    *_, low, high = shape.places
     far = math.dist([sum(pair) / 2 for pair in zip(low, high, strict=True)], dimensions.middle_of(text))
     room = math.dist(low, high)
     if far > FURTHEST * text.height or not found and room and abs(room - text.length - text.height) > text.height:

@@ -177,7 +177,7 @@ class _Writer:
                 return []
             colour = tables.stored(self.new.layers[layer].colour.rgb or tables.BLACK) if layer in self.new.layers else 0
             size = MARK * self.millimetre
-            return [Element(raw.POINT, *map(float, place[:2]), (raw.PLUS, size), colour) for place in shape.points]
+            return [Element(raw.POINT, *map(float, place[:2]), (raw.PLUS, size), colour) for place in shape.places]
         colour = tables.stored(self.new.rgb(shape.pen.colour, layer) or tables.BLACK)
         if isinstance(shape, Text):
             return self.text(shape, colour)
@@ -186,9 +186,9 @@ class _Writer:
             return [Element(raw.POINT, *mark[1], (mark[0], mark[2]), colour)]
         if isinstance(shape, Arc):
             return [self.arc(shape, style, width, colour)]
-        lines = shape.lines if isinstance(shape, Lines) else [shape.points]
-        if isinstance(shape, Line) and shape.closed and len(shape.points) > 2:
-            lines = [[*shape.points, shape.points[0]]]
+        lines = shape.lines if isinstance(shape, Lines) else [shape.places]
+        if isinstance(shape, Line) and shape.closed and len(shape.places) > 2:
+            lines = [[*shape.places, shape.places[0]]]
         return [found for points in lines for found in self.line(points, style, width, colour)]
 
     def look(self, pen):
@@ -283,7 +283,7 @@ def _mark(shape):
     if isinstance(shape, Arc):
         whole = abs(shape.end - shape.start) >= math.tau - CLOSE
         return (raw.ROUND, tuple(map(float, shape.centre[:2])), 2.0 * shape.radius) if whole else None
-    lines = shape.lines if isinstance(shape, Lines) else [shape.points]
+    lines = shape.lines if isinstance(shape, Lines) else [shape.places]
     points = [point[:2] for line in lines for point in line]
     if len(points) != 4 or isinstance(shape, Line) and not shape.closed:
         return None

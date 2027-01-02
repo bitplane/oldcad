@@ -37,7 +37,7 @@ def number(value):
 
 def text_of(shape):
     """What it says."""
-    points, text = shape.points, ""
+    points, text = shape.places, ""
     if shape.kind == "linear":
         cos, sin = _direction(points)
         (ax, ay), (bx, by) = points[:2]
@@ -98,13 +98,13 @@ def _upright(angle):
 
 
 def _linear(shape, parts):
-    angle = _upright(math.atan2(*_direction(shape.points)[::-1]))
+    angle = _upright(math.atan2(*_direction(shape.places)[::-1]))
     cos, sin = math.cos(angle), math.sin(angle)
 
     def at(along, up):
         return along * cos - up * sin, along * sin + up * cos
 
-    a, b, label = ((x * cos + y * sin, y * cos - x * sin) for x, y in shape.points[:3])
+    a, b, label = ((x * cos + y * sin, y * cos - x * sin) for x, y in shape.places[:3])
     level = label[1]
     found = []
     for along, up in (a, b):
@@ -120,11 +120,11 @@ def _linear(shape, parts):
         right = high + tail if start < low else max(start + parts.length, high + tail)
         found.append(parts.line(at(left, level), at(low, level), ("", "arrow")))
         found.append(parts.line(at(high, level), at(right, level), ("arrow", "")))
-    return [*found, parts.label(shape.points[2], angle)]
+    return [*found, parts.label(shape.places[2], angle)]
 
 
 def _round(shape, parts):
-    centre, label = shape.points[:2]
+    centre, label = shape.places[:2]
     away, angle = math.dist(centre, label), math.atan2(label[1] - centre[1], label[0] - centre[0])
 
     def at(length):
@@ -144,9 +144,9 @@ def _round(shape, parts):
 
 
 def _angle(shape, parts):
-    centre, label = shape.points[:2]
+    centre, label = shape.places[:2]
     radius = shape.radius
-    start, turn = turn_of(shape.points)
+    start, turn = turn_of(shape.places)
     place = math.atan2(label[1] - centre[1], label[0] - centre[0])
     # The middle of the text is at the label, where the others start there.
     angle = _upright(place - math.pi / 2)

@@ -41,7 +41,7 @@ FILLS = [(fill, number) for number in (*range(1, 47), *range(67, 80), *range(129
 def is_spline(shape):
     """Whether it's one of DraftChoice's own splines."""
     if isinstance(shape, BSpline):
-        return _is_plain(shape) and len(shape.points) > 3 and shape.points[:2] == shape.points[-2:]
+        return _is_plain(shape) and len(shape.places) > 3 and shape.places[:2] == shape.places[-2:]
     if not isinstance(shape, Outline) or [type(part) for part in shape.parts] != [Line, BSpline, Line]:
         return False
     first, spline, last = (part.points for part in shape.parts)
@@ -175,7 +175,7 @@ def around(new):
             cos, sin = math.cos(shape.angle) * size, math.sin(shape.angle) * size
             corners = [shape.position, (shape.position[0] + cos, shape.position[1] + sin)]
         elif isinstance(shape, (Dimension, Marker)):
-            corners = shape.points
+            corners = shape.places
         elif isinstance(shape, Reference):
             corners = [shape.place.origin[:2]]
         else:
@@ -245,12 +245,12 @@ class Shapes:
         """One of the program's own, whose radius is how tall its letters are."""
         style, height = shape.style, shape.radius / tables.CAPITALS
         if shape.kind == "angle":
-            radius = math.dist(*shape.points[:2])
-            start, end = (math.atan2(y - shape.points[0][1], x - shape.points[0][0]) for x, y in shape.points[1:])
-            arc = Arc(shape.points[0], radius, start, start + (end - start) % math.tau)
+            radius = math.dist(*shape.places[:2])
+            start, end = (math.atan2(y - shape.places[0][1], x - shape.places[0][0]) for x, y in shape.places[1:])
+            arc = Arc(shape.places[0], radius, start, start + (end - start) % math.tau)
             return _round(arc, lambda _, *values: [self.record(raw.ANGLE, look, *values)])
         look.style, look.width, look.font = style.unit, style.details & 255, style.details >> 8
-        start, step = shape.points[0], _step(*shape.points)
+        start, step = shape.places[0], _step(*shape.places)
         sizes = height, height * dimensions.WIDTH
         if shape.kind == "linear":
             return [self.record(raw.DIMENSION, look, *start, *step, *sizes, after=struct.pack("<H", 1))]

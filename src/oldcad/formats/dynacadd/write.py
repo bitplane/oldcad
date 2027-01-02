@@ -65,9 +65,9 @@ STYLES = {
 
 def _keeps(shape):
     if isinstance(shape, BSpline):
-        found = curved.stored([tuple(point) for point in shape.points])
+        found = curved.stored([tuple(point) for point in shape.places])
         return bool(found) and len(found) <= MOST_POINTS and not shape.weights
-    return isinstance(shape, Bezier) and shape.degree == len(shape.points) - 1 < MOST_BEZIER
+    return isinstance(shape, Bezier) and shape.degree == len(shape.places) - 1 < MOST_BEZIER
 
 
 LIMITS = Limits(
@@ -436,7 +436,7 @@ class _Writer:
         elif isinstance(shape, Mesh):
             self.mesh(shape, layer)
         elif isinstance(shape, Marker):
-            for point in shape.points:
+            for point in shape.places:
                 self.add(raw.POINT, self.at(point), layer, Pen())
         elif isinstance(shape, Hatch):
             self.rule(shape.boundaries, [(shape.angle, shape.spacing)], shape.pen, layer)
@@ -445,14 +445,14 @@ class _Writer:
         elif isinstance(shape, (Arc, Ellipse)):
             self.round(shape, layer)
         elif isinstance(shape, BSpline):
-            self.add(raw.SPLINE, self.at(*curved.stored([tuple(point) for point in shape.points])), layer, shape.pen)
+            self.add(raw.SPLINE, self.at(*curved.stored([tuple(point) for point in shape.places])), layer, shape.pen)
         elif isinstance(shape, Bezier):
-            self.add(raw.BEZIER, self.at(*shape.points), layer, shape.pen)
+            self.add(raw.BEZIER, self.at(*shape.places), layer, shape.pen)
         elif isinstance(shape, Lines):
             for points in shape.lines:
                 self.line(points, shape.pen, layer)
         else:
-            points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+            points = [*shape.places, shape.places[0]] if shape.closed and len(shape.places) > 2 else shape.places
             self.line(points, shape.pen, layer)
 
     def line(self, points, pen, layer):
@@ -505,7 +505,7 @@ class _Writer:
         """Faces with three or four corners each, which the program draws as the lines round them."""
         pen = shape.pen or Pen(colour=shape.fill.colour)
         for face in shape.faces:
-            points = [tuple(shape.points[place]) for place in face]
+            points = [tuple(shape.places[place]) for place in face]
             for corners, _ in triangles.fan(points, triangles.normal(points)):
                 self.face([points[place] for place in corners], pen, layer)
 

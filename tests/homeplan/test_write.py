@@ -17,7 +17,21 @@ from oldcad.formats.homeplan import labels
 from oldcad.formats.homeplan.convert import zoom_of
 from oldcad.formats.homeplan.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Picture, Place, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Pen,
+    Picture,
+    Place,
+    Text,
+    named,
+)
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 PEN = Pen()
@@ -213,7 +227,7 @@ def measured(unit, ends, size, words=""):
     line = [(ax + away[0], ay + away[1]), (bx + away[0], by + away[1])]
     middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
     points = [*ends, *line, middle]
-    drawing.add(Dimension("aligned", points, text=words, pen=PEN, roles=("first", "second", "line", "line", "text")))
+    drawing.add(Dimension("aligned", named(("first", "second", "line", "line", "text"), points), text=words, pen=PEN))
     return drawing
 
 

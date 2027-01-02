@@ -11,12 +11,13 @@ from oldcad.formats.autosketch2 import document as raw
 from oldcad.formats.autosketch2.convert import DEGREE, Style, convert, open_knots
 from oldcad.formats.autosketch2.document import Document, Record, sealed
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text, named
 from oldcad.shared import curves, extent, geometry, lettering, triangles
 from oldcad.shared.dimensions import (
     ALIGNED,
     ANGULAR,
     ROTATED,
+    SIDES,
     THREE_POINT,
     along_itself,
     measure_of,
@@ -55,7 +56,7 @@ def _keeps(thing):
             or thing.style.height <= 0
         ):
             return False
-        ends = [thing.points[0], thing.points[-2]] if thing.kind != "angle" else [(0, 0), (1, 1)]
+        ends = [thing.places[0], thing.places[-2]] if thing.kind != "angle" else [(0, 0), (1, 1)]
         return len(_dimension_text(thing)) <= dimensions.LONGEST and ends[0] != ends[1]
     return isinstance(thing, BSpline) and _sort(thing) is not None
 
@@ -187,7 +188,8 @@ def _as_ours(shape, text):
     else:
         return None
     pen = Pen(colour=shape.pen.colour)
-    return Dimension(kind, points, 0, text.text or written(measure), pen, style, layer=shape.layer)
+    names = tuple(SIDES.values()) if kind == "angle" else ("first", "second", "line")
+    return Dimension(kind, named(names, points), 0, text.text or written(measure), pen, style, layer=shape.layer)
 
 
 def _looks_like(shape, text, drawn):
@@ -207,7 +209,7 @@ def _dimension_text(shape):
 
 def _sort(shape):
     """The sort of path that a curve is, or None if the program doesn't have any like it."""
-    points = shape.points
+    points = shape.places
     if shape.degree != DEGREE or shape.weights:
         return None
     if not shape.knots:
@@ -306,7 +308,7 @@ class _Writer:
                 self.new.note("object-lost: A plot or clip box was left out")
                 return []
             look = self.look(self.new.layers[layer].colour, layer)
-            return [_record(raw.POINT, (*p[:2], *p[:2]), look, _floats(0, *p[:2])) for p in shape.points]
+            return [_record(raw.POINT, (*p[:2], *p[:2]), look, _floats(0, *p[:2])) for p in shape.places]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         colour = shape.pen.colour
@@ -321,7 +323,7 @@ class _Writer:
         look = self.look(colour, layer, shape.pen.dashes)
         if isinstance(shape, Arc):
             return self.arc(shape, look)
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if isinstance(shape, (Bezier, BSpline)):
             self.curved = True
             sort = raw.CURVE if isinstance(shape, Bezier) else _sort(shape)

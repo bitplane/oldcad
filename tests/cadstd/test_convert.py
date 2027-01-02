@@ -103,7 +103,7 @@ def test_dimensions(name, texts):
 def test_where_a_dimension_is():
     level, upright, aligned = shapes("06-dimensions", Dimension)
     assert (level.kind, upright.kind, aligned.kind) == ("horizontal", "vertical", "aligned")
-    assert level.points == [near((20, 20)), near((80, 20)), near((50, 40))]
+    assert level.places == [near((20, 20)), near((80, 20)), near((50, 40))]
 
 
 def test_texts():

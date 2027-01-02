@@ -205,7 +205,7 @@ class _Writer:
 
     def shape(self, shape):
         if isinstance(shape, Marker):
-            points = [self.at(point) for point in shape.points]
+            points = [self.at(point) for point in shape.places]
             if shape.kind != "point":
                 self.new.note("marker-lost: A mark for the screen was left out")
             elif self.fits(points):
@@ -257,7 +257,7 @@ class _Writer:
         self.lines += _parts(points, MOST_POINTS, 1)
 
     def line(self, shape):
-        points, pen = list(shape.points), shape.pen
+        points, pen = list(shape.places), shape.pen
         if shape.closed and points[0] != points[-1]:
             points.append(points[0])
         if pen.width * self.size > WIDE:

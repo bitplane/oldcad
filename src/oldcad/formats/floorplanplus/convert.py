@@ -8,7 +8,7 @@ from oldcad.formats.floorplanplus import document as raw
 from oldcad.formats.floorplanplus import labels, tables
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Wall
-from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text, named
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.curves import moved
 from oldcad.shared.walls import as_drawn
@@ -345,7 +345,9 @@ class _Converter:
         height = max(0, self.checked([(record.real(raw.M_HEIGHT), 0)])[0][0])
         colour, style, fill, arrow, *looks = record.data[raw.M_COLOUR : raw.M_HEIGHT]
         look, pen = Look(height, fill, arrow, *map(bool, looks)), self.pen(colour, style)
-        return [Dimension("aligned", ends, pen=pen, style=look)], self.measure(*ends, pen, look)
+        return [Dimension("aligned", named(("first", "second"), ends), pen=pen, style=look)], self.measure(
+            *ends, pen, look
+        )
 
     def measure(self, first, second, pen, look):
         """A line with its length in the middle if there's room, or else after its end."""
@@ -395,4 +397,4 @@ class _Converter:
 def _points(shape):
     if isinstance(shape, Text):
         return [shape.position]
-    return shape.points if isinstance(shape, Line) else shape.boundaries[0]
+    return shape.places if isinstance(shape, Line) else shape.boundaries[0]

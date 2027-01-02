@@ -7,7 +7,7 @@ import struct
 from oldcad.formats.technobox import document as raw
 from oldcad.formats.technobox import tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Colour, Dimension, Ellipse, Line, Lines, Marker, Pen, Text, named
 from oldcad.shared import looking
 
 PROGRAM = "Technobox CAD4"
@@ -224,7 +224,7 @@ class _Converter:
         if not kind or not record.members:
             return None
         text = texts[0] if texts else ""
-        return Dimension(kind, points, radius, text, self.pen(record.members[0]), roles=roles)
+        return Dimension(kind, named(roles, points), radius, text, self.pen(record.members[0]))
 
     def circle(self, tip):
         """The circle that an arrow is on and points at the middle of, as only the drawing has that."""

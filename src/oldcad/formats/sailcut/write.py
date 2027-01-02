@@ -125,7 +125,7 @@ def _lines(item, new):
         elif isinstance(shape, Lines):
             found += shape.lines
         else:
-            found.append([*shape.points, shape.points[0]] if shape.closed else shape.points)
+            found.append([*shape.places, shape.places[0]] if shape.closed else shape.places)
     found = [[(*point, 0)[:3] for point in points] for points in found]
     return found + [line for child in item.children for line in _lines(child, new)]
 

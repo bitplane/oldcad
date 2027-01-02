@@ -58,9 +58,9 @@ FONTS = {
 
 
 def _is_periodic(shape):
-    return len(shape.points) > 5 and all(
+    return len(shape.places) > 5 and all(
         math.dist(a, b) <= CLOSE * (1 + math.hypot(*a))
-        for a, b in zip(shape.points[:3], shape.points[-3:], strict=True)
+        for a, b in zip(shape.places[:3], shape.places[-3:], strict=True)
     )
 
 
@@ -71,14 +71,14 @@ def keeps(shape):
     if isinstance(shape, Dimension):
         return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Line):
-        return len(shape.points) < MOST_POINTS
+        return len(shape.places) < MOST_POINTS
     if isinstance(shape, Outline):
         return all(map(keeps, shape.parts))
     if isinstance(shape, Bezier):
-        return shape.degree == 3 and len(shape.points) % 3 == 1 and len(shape.points) > 3
+        return shape.degree == 3 and len(shape.places) % 3 == 1 and len(shape.places) > 3
     if isinstance(shape, BSpline):
         even = shape.degree == 3 and not shape.weights and not len(shape.knots)
-        return even and 4 <= len(shape.points) < MOST_POINTS
+        return even and 4 <= len(shape.places) < MOST_POINTS
     return isinstance(shape, (Arc, Ellipse))
 
 
@@ -414,7 +414,7 @@ class Writer:
                 self.new.note("marker-lost: A mark for the screen was left out")
                 return []
             pen = Pen(colour=self.new_ink())
-            return [self.entity(raw.POINT, self.pack(point[:2]), self.pen(pen)) for point in shape.points]
+            return [self.entity(raw.POINT, self.pack(point[:2]), self.pen(pen)) for point in shape.places]
         if isinstance(shape, Area):
             return self.area(shape)
         if isinstance(shape, Dimension):
@@ -468,15 +468,15 @@ class Writer:
         if isinstance(shape, BSpline):
             if _is_periodic(shape):
                 # The first piece starts by the point before the second one.
-                return self.path(raw.B_SPLINE, shape.points[1:-2], True)
-            points, count = shape.points, len(shape.points)
+                return self.path(raw.B_SPLINE, shape.places[1:-2], True)
+            points, count = shape.places, len(shape.places)
             ends = zip((points[0], points[-1]), (points[1:3], points[-2:-4:-1]), strict=True)
             if all(math.dist(end, strokes.past(b, a)) <= CLOSE * (1 + math.hypot(*end)) for end, (a, b) in ends):
                 return self.path(raw.B_SPLINE, points[1:-1], False)
             return self.path(raw.B_SPLINE, points, False, 1, count - 2)
         if isinstance(shape, Bezier):
-            return self.path(raw.BEZIER, shape.points, False)
-        points = shape.points
+            return self.path(raw.BEZIER, shape.places, False)
+        points = shape.places
         deep = len(points[0]) > 2
         if len(points) == 2 and not shape.closed:
             return raw.LINE_3D if deep else raw.LINE, self.pack(*points)
@@ -710,7 +710,7 @@ class Writer:
                 for x, y in itertools.product((left, left + length), (-down, shape.height)):
                     found.append((shape.position[0] + x * cos - y * sin, shape.position[1] + x * sin + y * cos))
             elif isinstance(shape, (Marker, Dimension)):
-                found += [point[:2] for point in shape.points]
+                found += [point[:2] for point in shape.places]
             elif isinstance(shape, (Area, Hatch)):
                 for edge in shape.boundaries:
                     found += edge if isinstance(edge, list) else curves.flatten(edge, _coarse(edge))
@@ -834,7 +834,7 @@ def parts_of(shape, whole=False):
                 found.append(Line([last, first], shape.pen))
         return found
     if isinstance(shape, Bezier) and keeps(shape):
-        return [replace(shape, points=shape.points[at : at + 4]) for at in range(0, len(shape.points) - 3, 3)]
+        return [replace(shape, points=shape.places[at : at + 4]) for at in range(0, len(shape.places) - 3, 3)]
     if isinstance(shape, Line) or keeps(shape):
         return [shape]
     return [Line(curves.flatten(shape, _coarse(shape) / 50), shape.pen, whole)]

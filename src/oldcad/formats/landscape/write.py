@@ -173,7 +173,7 @@ class _Writer:
         """The plot that a drawing from the program has, if nothing else is left of its file."""
         for item in self.original.objects:
             if item.word == PLOT and item.shapes and isinstance(item.shapes[0], Line):
-                xs, ys = zip(*item.shapes[0].points, strict=True)
+                xs, ys = zip(*item.shapes[0].places, strict=True)
                 return [min(xs), min(ys), max(xs), max(ys)]
         return None
 

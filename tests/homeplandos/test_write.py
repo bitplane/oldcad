@@ -14,7 +14,7 @@ from oldcad.formats.homeplandos import labels
 from oldcad.formats.homeplandos.document import Document
 from oldcad.formats.homeplandos.write import MOST
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text, named
 from oldcad.shared import dimensions
 
 DATA = Path(__file__).parents[1] / "data"
@@ -234,7 +234,7 @@ def measured(unit, end, size, words=""):
     line = [away, (x + away[0], y + away[1])]
     middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
     roles = "first", "second", "line", "line", "text"
-    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    drawing.add(Dimension("aligned", named(roles, [(0, 0), end, *line, middle]), text=words, pen=PEN))
     return drawing
 
 

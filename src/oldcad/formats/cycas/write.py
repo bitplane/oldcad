@@ -386,7 +386,7 @@ class Writer:
     def shape(self, shape, layer, guide=False):
         look = GUIDE if guide else self.look(shape.pen or Pen(), layer)
         if isinstance(shape, Line):
-            points = [*shape.points, *(shape.points[:1] if shape.closed else ())]
+            points = [*shape.places, *(shape.places[:1] if shape.closed else ())]
             self.lines([points], look, layer)
         elif isinstance(shape, Mesh):
             self.mesh(shape, look, layer)
@@ -397,7 +397,7 @@ class Writer:
         elif isinstance(shape, Text):
             self.text(shape, look, layer)
         elif isinstance(shape, Bezier):
-            points = shape.points
+            points = shape.places
             if any(_height_of(point) for point in points) or len(points) % 3 != 1:
                 self.lines(curves.strokes(shape, self.tolerance), look, layer)
                 return
@@ -553,7 +553,7 @@ class Writer:
         if not shape.fill:
             self.lines(shape.edges, look, layer)
             return
-        points = [(*point[:2], _height_of(point)) for point in shape.points]
+        points = [(*point[:2], _height_of(point)) for point in shape.places]
         faces = [[points[corner] for corner in face[::-1]] for face in shape.faces if len(face) > 2]
         self.solid(faces, shape.fill, look, layer)
 
@@ -652,9 +652,9 @@ class Writer:
             if shape is not outline:
                 self.shape(shape, on)
                 continue
-            points = self.outlines([shape.points])
+            points = self.outlines([shape.places])
             xs, ys = zip(*points[:-1], strict=True)
-            floor = _height_of(shape.points[0])
+            floor = _height_of(shape.places[0])
             self.add(
                 *("ROO2", self.look(shape.pen if self.rooms_have_pens else Pen(), on), on),
                 place=((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2),
@@ -716,11 +716,11 @@ class Writer:
             return labels.ANGLE, [_point(place) for place in (centre, *ends)]
         far, edge = places[10][:2], places[15][:2]
         if measure.type == RADIUS:
-            end = shape.points[2][:2] if len(shape.points) > 2 and shape.points[2][:2] != edge else far
+            end = shape.places[2][:2] if len(shape.places) > 2 and shape.places[2][:2] != edge else far
             return labels.RADIUS, [_point(place) for place in (far, edge, end)]
         middle = tuple((a + b) / 2 for a, b in zip(far, edge, strict=True))
-        if "centre" in shape.roles:
-            middle = shape.points[shape.roles.index("centre")][:2]
+        if "centre" in shape.points:
+            middle = shape.points["centre"][:2]
         return labels.DIAMETER, [_point(place) for place in (middle, edge, far)]
 
     def dimension(self, kind, points, look, pen, layer, angle=0):

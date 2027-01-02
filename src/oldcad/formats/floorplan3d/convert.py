@@ -15,7 +15,7 @@ from oldcad.formats.floorplan3d import document as raw
 from oldcad.formats.floorplan3d import openings, walls
 from oldcad.formats.floorplan3d.solid import Builder
 from oldcad.model import buildings, drawing
-from oldcad.model.shapes import Colour, Dimension, Fill, Line, Lines, Pen, Text
+from oldcad.model.shapes import Colour, Dimension, Fill, Line, Lines, Pen, Text, named
 from oldcad.model.solids import Mesh
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
@@ -732,7 +732,7 @@ class _Converter:
         place = tuple(p + u * 20 for p, u in zip(middle, up, strict=True))
         text = Text(place, words, "Arial", CAPITAL * SMALL, SMALL / 2, turn, align="centre", pen=PEN,
                     length=width_of(words) * SMALL)  # fmt: skip
-        shape = Dimension("aligned", [start, end, line], pen=PEN, roles=("first", "second", "line"))
+        shape = Dimension("aligned", named(("first", "second", "line"), [start, end, line]), pen=PEN)
         self.add(floor, "dimension", [shape], [Lines(lines, PEN), text])
 
 

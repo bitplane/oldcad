@@ -9,7 +9,7 @@ import math
 from oldcad.formats.landdesigner import document as raw
 from oldcad.formats.landdesigner import tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Line, Lines, Outline, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Line, Lines, Outline, Pen, Text, named
 from oldcad.shared import arial, dimensions
 
 PROGRAM = "Sierra LandDesigner 3D"
@@ -266,7 +266,7 @@ class _Converter:
         if not text.strip():
             words = tape_text(round(math.dist(start, end) * 12))
             found.word = "tape measure"
-            shape = Dimension("aligned", [start, end], text=words, pen=tables.LINE)
+            shape = Dimension("aligned", named(("first", "second"), [start, end]), text=words, pen=tables.LINE)
             found.shapes = [shape]
             found.drawn, found.worked_out = dimensions.in_parts(shape, size * arial.CAPITAL), True
             return

@@ -39,6 +39,7 @@ from oldcad.model.shapes import (
     Reference,
     Spline,
     Text,
+    named,
 )
 from oldcad.shared import curves, dimensions, geometry
 from oldcad.shared.colours import distance
@@ -444,7 +445,7 @@ def _reach(shape):
         points = [(x + along * cos - high * sin, y + along * sin + high * cos) for along, high in corners]
     elif isinstance(shape, Dimension):
         _, points, _, _, way = _kind_of(shape)
-        measure, place, more = dimensions.measure_of(shape), points[-1], math.dist(*shape.points[-2:])
+        measure, place, more = dimensions.measure_of(shape), points[-1], math.dist(*shape.places[-2:])
         half = tables.length_of(shape.text or f"{measure.value:.{shape.style.places}f}") * more * shape.style.ratio / 2
         away = half * math.cos(way), half * math.sin(way)
         points = [*points, *((place[0] + way * away[0], place[1] + way * away[1]) for way in (-1, 1))]
@@ -455,10 +456,10 @@ def _reach(shape):
     elif isinstance(shape, Reference):
         points = [shape.place.origin]
     elif isinstance(shape, Spline):
-        size = max(math.dist(shape.points[0][:2], point[:2]) for point in shape.points)
+        size = max(math.dist(shape.places[0][:2], point[:2]) for point in shape.places)
         points = curves.flatten(shape, 1e-3 * size or 1)
     else:
-        points = shape.points
+        points = shape.places
     if not points:
         return None
     more += getattr(getattr(shape, "pen", None), "width", 0) / 2
@@ -547,7 +548,7 @@ class _Blocks:
         elif isinstance(shape, Dimension):
             yield from self.dimension(shape)
         elif isinstance(shape, Marker):
-            for point in shape.points:
+            for point in shape.places:
                 yield raw.POINT, [_points([point])]
         else:
             blocks = self.blocks(shape)
@@ -570,7 +571,7 @@ class _Blocks:
 
     def blocks(self, shape):
         if isinstance(shape, Line):
-            points = _ring(shape.points) if shape.closed else shape.points
+            points = _ring(shape.places) if shape.closed else shape.places
             return raw.LINE if len(points) == 2 else raw.STRING, _points(points), *self.font(shape.pen)
         if isinstance(shape, Arc):
             size = struct.pack(">3d", shape.radius, *_above(shape.start, shape.end))
@@ -579,7 +580,7 @@ class _Blocks:
             size = struct.pack(">5d", *_directions(shape))
             return raw.ELLIPSE, _points([shape.centre]), (6, 0, size), *self.font(shape.pen)
         if isinstance(shape, Spline):
-            points = _ring(shape.points) if shape.closed else shape.points
+            points = _ring(shape.places) if shape.closed else shape.places
             return raw.SPLINE, _points(points, CLOSED if shape.closed else 0), *self.font(shape.pen)
         if isinstance(shape, Hatch):
             return self.hatch(curves.boundaries(shape, self.fine), shape.spacing, shape.angle, shape.pen)
@@ -658,7 +659,7 @@ class _Blocks:
     def dimension(self, shape):
         """A dimension that the program works out again from its points."""
         kind, points, centre, radius, way = _kind_of(shape)
-        look, (place, top) = shape.style, shape.points[-2:]
+        look, (place, top) = shape.style, shape.places[-2:]
         height = math.dist(place, top)
         text = shape.text
         upright = way if look.was else 0 if look.level else geometry.upright(way)
@@ -762,9 +763,9 @@ def _as_ours(original, item, shape):
     look = _Look(shape, item.drawn or ())
     if look.was and look.height:
         # It's already one of X-CAD's, so its own points are best.
-        place = shape.points[-1][:2] if shape.kind not in ("diametric", "radial") else shape.points[0][:2]
-        points, roles = [*shape.points, place, (place[0], place[1] + look.height)], (*shape.roles, "", "")
-        return replace(shape, points=points, roles=roles, style=look)
+        place = shape.places[-1 if shape.kind not in ("diametric", "radial") else 0][:2]
+        points = [*shape.places, place, (place[0], place[1] + look.height)]
+        return replace(shape, points=named(tuple(shape.points), points), style=look)
     layer, view = original.layers.get(item.layer), original.views.get(item.view)
     scale = item.scale or layer and layer.scale or view and view.scale or 0
     if not scale:
@@ -790,7 +791,7 @@ def _as_ours(original, item, shape):
         return None
     kind = "diameter" if measure.type == dimensions.DIAMETER else shape.kind if "centre" not in roles else "radius"
     points, roles = [*points, place, (place[0], place[1] + height)], (*roles, "", "")
-    found = Dimension(kind, points, 0, "", shape.pen or Pen(), look, None, roles, layer=shape.layer)
+    found = Dimension(kind, named(roles, points), 0, "", shape.pen or Pen(), look, None, layer=shape.layer)
     ours, text = _kind_of(found), shape.text or look.said
     # X-CAD always writes the measurement, whatever else the file says.
     return found if ours and (not text or _usual(text, ours[0], measure, look.places, look.zeros)) else None
@@ -804,9 +805,9 @@ def _kind_of(shape):
     """What kind X-CAD calls a dimension, its points, the middle and radius if it's round, and which way it goes."""
     if not isinstance(shape.style, _Look) or not (measure := dimensions.measure_of(shape)):
         return None
-    codes, place = {code: point[:2] for code, point in measure.points.items()}, shape.points[-2][:2]
+    codes, place = {code: point[:2] for code, point in measure.points.items()}, shape.places[-2][:2]
     if shape.style.was:
-        kind, points = DIMENSIONS.index(shape.kind), shape.points[:-2]
+        kind, points = DIMENSIONS.index(shape.kind), shape.places[:-2]
         way = shape.style.angle
         return (kind, points[:1], points[1], shape.radius, way) if kind in SIGNS else (kind, points, None, 0, way)
     if measure.type in (dimensions.ROTATED, dimensions.ALIGNED):
@@ -850,14 +851,14 @@ def _usual(text, kind, measure, places, zeros):
 def _strokes(shape, viewport, millimetre):
     """Lists of lines and areas in display units, each with its kind."""
     if isinstance(shape, (Marker, Reference)):
-        points = shape.points if isinstance(shape, Marker) else [shape.place.origin]
+        points = shape.places if isinstance(shape, Marker) else [shape.place.origin]
         mark = next((number for number, name in MARKS.items() if name == getattr(shape, "kind", "")), 0)
         return [(raw.MARK, struct.pack(">2H", mark, len(points)) + _display(points, viewport))]
     if isinstance(shape, Area) and not (shape.fill.lines or shape.fill.marks or shape.fill.cover < SPARSE):
         edges = [_ring(points) for points in curves.boundaries(shape, 0.02 * millimetre) if len(points) > 2]
         return [(raw.FILLED, _lists(0, edges, viewport))] if edges else []
     if isinstance(shape, Dimension):
-        height = math.dist(*shape.points[-2:])
+        height = math.dist(*shape.places[-2:])
         parts = dimensions.picture(dimensions.measure_of(shape), shape.text, height, shape.pen)
         return [found for part in parts for found in _strokes(part, viewport, millimetre)]
     if isinstance(shape, Area):

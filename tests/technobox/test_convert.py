@@ -167,8 +167,8 @@ def measured(name):
 
 def test_dimensions():
     linear, sideways = (measured(f"fine/{name}")[0] for name in ("DIM0", "DIMHOR"))
-    assert (linear.kind, linear.points[:2], linear.text) == ("linear", [near((20, 20)), near((120, 80))], "116.62")
-    assert (sideways.points[:2], sideways.text) == ([near((20, 20)), near((120, 80))], "100")
+    assert (linear.kind, linear.places[:2], linear.text) == ("linear", [near((20, 20)), near((120, 80))], "116.62")
+    assert (sideways.places[:2], sideways.text) == ([near((20, 20)), near((120, 80))], "100")
     kinds = [(shape.kind, shape.text) for shape in measured("DIMS")]
     assert [kind for kind, _ in kinds].count("angle") == 2
     assert {("radius", "R20"), ("leader", "NOTIZ"), ("linear", "40")} <= set(kinds)

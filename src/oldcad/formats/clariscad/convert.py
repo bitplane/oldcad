@@ -14,7 +14,7 @@ from oldcad.formats.clariscad import document as raw
 from oldcad.formats.clariscad import tables
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS, Attribute, Drawing, Group, Layer, Object, Sheet
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Lines, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Lines, Marker, Pen, Text, named
 from oldcad.shared import curves, parts
 
 KINDS = {
@@ -186,7 +186,7 @@ class Maker:
         points, roles = self.measured(item.word, children, lines)
         points = points or [point for line in lines[:1] for point in line.points]
         pen = lines[0].pen if lines else Pen()
-        item.shapes = [Dimension(item.word, points, text=" ".join(texts), pen=pen, roles=roles)]
+        item.shapes = [Dimension(item.word, named(roles, points), text=" ".join(texts), pen=pen)]
         item.drawn = shapes
         item.children = []
 

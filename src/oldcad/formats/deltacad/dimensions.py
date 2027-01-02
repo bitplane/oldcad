@@ -9,7 +9,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 
 from oldcad.formats.deltacad import labels
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import arial, dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -104,7 +104,7 @@ def _ours(item, usual, lengths):
     more, roles = labels.measured(points, style)
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     made = Dimension(
-        labels.KINDS[kind], [*points, *more], text=text, pen=pen, style=style, roles=roles, layer=shape.layer
+        labels.KINDS[kind], named(roles, [*points, *more]), text=text, pen=pen, style=style, layer=shape.layer
     )
     return replace(item, shapes=[made], drawn=None)
 

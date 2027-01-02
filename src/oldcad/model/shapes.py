@@ -222,6 +222,11 @@ class Place:
 class Shape:
     layer: int | None = field(default=None, kw_only=True)  # if it's not the object's own
 
+    @property
+    def places(self):
+        """The points of any shape that has them, in their order."""
+        return self.points
+
 
 @dataclass
 class Line(Shape):
@@ -473,6 +478,28 @@ class DimensionStyle:
     numbers: Numbers = Numbers()
 
 
+# The points of a new dimension, by its kind and how many there are. Those with only a number are of any length.
+USUAL = {
+    2: ("first", "second"),
+    3: ("first", "second", "line"),
+    ("radius", 2): ("centre", "edge"),
+    ("radius", 3): ("centre", "edge"),
+    ("radial", 2): ("centre", "edge"),
+    ("diameter", 2): ("far", "edge"),
+    ("diameter", 3): ("centre", "edge"),
+    ("diametric", 2): ("far", "edge"),
+    ("angle", 3): ("corner", "first", "second"),
+    ("angle", 4): ("corner", "first", "second", "line"),
+    ("angle", 5): ("first", "second end", "second", "first end", "line"),
+}
+
+
+def named(names, points):
+    """The points of a `Dimension` by what each of them is. What has no name is called "other" and its place."""
+    names = (*names, *[""] * (len(points) - len(names)))
+    return {name or f"other {place}": point for place, (name, point) in enumerate(zip(names, points, strict=True))}
+
+
 @dataclass
 class Dimension(Shape):
     """A measurement.
@@ -488,20 +515,22 @@ class Dimension(Shape):
       to "second end".
     - "text" is the middle of what it says, if that isn't in its usual place.
 
-    The formats that haven't been moved to that yet have a list of points, and `roles` with the names for them. There,
-    "" is anything else.
+    A new one can have a list in the usual order, such as first, second and line, and its points get their names.
     """
 
     kind: str
-    points: dict | list
+    points: dict
     radius: float = 0  # which only means something if it measures a circle
     text: str = ""  # to use in place of the measurement, where "<>" is that
     pen: Pen = field(default_factory=Pen)
-    style: object = None  # a `DimensionStyle`, or the program's own settings if it hasn't been moved yet
+    style: object = None  # a `DimensionStyle`, or the program's own settings
     text_style: object = None
-    roles: tuple = ()  # or nothing if they're in the usual order, which `dxf.dimensions` has
+
+    def __post_init__(self):
+        if not isinstance(self.points, dict):
+            self.points = named(USUAL.get((self.kind, len(self.points)), USUAL.get(len(self.points), ())), self.points)
 
     @property
     def places(self):
-        """All of its points, whether they have names or not."""
-        return list(self.points.values() if isinstance(self.points, dict) else self.points)
+        """All of its points, in their order."""
+        return list(self.points.values())

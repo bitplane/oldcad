@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, replace
 
 from oldcad.formats.jil2d import figures, letters
-from oldcad.model.shapes import Dimension, Pen, Text
+from oldcad.model.shapes import Dimension, Pen, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import towards, way_to
 
@@ -63,7 +63,7 @@ def made(item, usual, times, scale, note):
     _compare(look, drawn, item.drawn or [], scale, note)
     roles = ("",) * len(points)
     pen = Pen(colour=look.colour)
-    return replace(item, shapes=[Dimension("", points, pen=pen, style=Made(kind, words), roles=roles)], drawn=None)
+    return replace(item, shapes=[Dimension("", named(roles, points), pen=pen, style=Made(kind, words))], drawn=None)
 
 
 def _best(choices, look, scale):

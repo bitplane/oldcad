@@ -13,7 +13,7 @@ from oldcad.errors import FormatError
 from oldcad.formats.macdraft import document as raw
 from oldcad.formats.macdraft import tables
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Place, Text, named
 from oldcad.shared import curves, geometry, parts
 
 KINDS = {
@@ -151,7 +151,13 @@ class Maker:
         shape = item.shapes[0]
         item.word = "dimension"
         item.shapes = [
-            Dimension("linear", shape.points, text=text, pen=shape.pen, style=tables.Label(min(places, 4), size))
+            Dimension(
+                "linear",
+                named(("first", "second"), shape.places),
+                text=text,
+                pen=shape.pen,
+                style=tables.Label(min(places, 4), size),
+            )
         ]
         corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
         item.drawn.append(Area([[(x, self.height - y) for x, y in corners]], Fill(tables.WHITE)))

@@ -120,17 +120,17 @@ def test_texts():
 def test_dimensions():
     first, second = (80, 20), (80, 30)
     dimension = shapes("dims", Dimension)[0]
-    assert dimension.points == [(20, 20), first, (20, 30), second] and not dimension.text
+    assert dimension.places == [(20, 20), first, (20, 30), second] and not dimension.text
     every = shapes("dims", Dimension)
     assert len(every) == 18
-    lengths = [math.dist(*dimension.points[2:]) for dimension in every]
+    lengths = [math.dist(*dimension.places[2:]) for dimension in every]
     assert lengths[:9] == [near(60)] * 9 and {30, 33.3333, 80} <= {round(length, 4) for length in lengths}
     assert 84.85 in [round(length, 2) for length in lengths]
     # Nothing that's a part of a dimension is left by itself.
     assert all(isinstance(shape, Dimension) for shape in shapes("dims"))
-    big = [math.dist(*dimension.points[2:]) for dimension in shapes("scale50", Dimension)]
+    big = [math.dist(*dimension.places[2:]) for dimension in shapes("scale50", Dimension)]
     assert big == [near(5000), near(3000)]
-    assert [math.dist(*one.points[2:]) for one in shapes("moredims", Dimension)][:3] == [near(30), near(60), near(100)]
+    assert [math.dist(*one.places[2:]) for one in shapes("moredims", Dimension)][:3] == [near(30), near(60), near(100)]
 
 
 def test_arrows_of_dimensions():

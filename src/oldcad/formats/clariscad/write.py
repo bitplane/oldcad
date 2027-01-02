@@ -356,7 +356,7 @@ class _Builder:
         if isinstance(shape, Dimension):
             return self.dimension(shape)
         if isinstance(shape, Marker):
-            boxes = [(x - CROSS, y - CROSS, x + CROSS, y + CROSS) for x, y in map(self.at, shape.points)]
+            boxes = [(x - CROSS, y - CROSS, x + CROSS, y + CROSS) for x, y in map(self.at, shape.places)]
             number, _, pattern, dash = self.pen(Pen(colour=tables.colour(2)))
             look = number, 0, pattern, dash  # its box has no room for the pen
             return [self.record(raw.POINT, box, look, 0, 1) for box in boxes]
@@ -432,7 +432,7 @@ class _Builder:
 
     def curve(self, shape, look):
         """A curve through some points, and then the points of the short lines that it's drawn with."""
-        held = [self.at(point) for point in shape.points[::3]]
+        held = [self.at(point) for point in shape.places[::3]]
         return self.path(raw.POLYGON | 0xC0, [*held, *spline_lines(held)], look, 0, len(held))
 
     def oval(self, shape, look, inside):
@@ -665,7 +665,7 @@ def _around(new):
             x, y = shape.position
             points += [(x + a * cos - b * sin, y + a * sin + b * cos) for a in (0, size) for b in (0, shape.height)]
         elif isinstance(shape, (Dimension, Marker)):
-            points += shape.points
+            points += shape.places
         else:
             edge = shape.boundaries[0] if isinstance(shape, Area) else shape
             fine = max(edge.radii) / 100 if isinstance(edge, Ellipse) else math.inf

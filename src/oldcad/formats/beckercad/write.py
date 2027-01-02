@@ -391,7 +391,7 @@ class _Writer:
 
     def dimension(self, shape, group):
         ours = shape.style
-        places = shape.points[: 3 if ours.mode in figures.THREE else 2]
+        places = shape.places[: 3 if ours.mode in figures.THREE else 2]
         a, b, *more = map(self.at, places)
         corner = more[0] if more else (0, 0)
         reach = _whole(ours.reach / self.size) if ours.mode == figures.ANGLE else _whole(math.dist(a, b))

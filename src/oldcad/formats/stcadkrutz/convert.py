@@ -22,6 +22,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 
 PROGRAM = "ST-CAD"
@@ -159,7 +160,7 @@ class _Converter:
         word, layer, pen = looks[0]
         if word != WORDS[raw.RULE] or any(look != looks[0] for look in looks):
             return group
-        lines = Lines([item.shapes[0].points for item in group.children], pen)
+        lines = Lines([item.shapes[0].places for item in group.children], pen)
         source = tuple(itertools.chain(*(item.source for item in group.children)))
         return replace(group, word=HATCHING, layer=layer, shapes=[lines], children=[], source=source)
 
@@ -289,18 +290,18 @@ class _Converter:
             text = shape.text if shape else ""
         if kind == raw.LENGTH and record.style & raw.DIAMETER_SIGN and abs(numbers[4]) < figures.CLOSE:
             points = self.points(numbers[:4])
-            return [Dimension("diameter", points, math.dist(*points) / 2, text, look.pen, roles=ACROSS)], drawn
+            return [Dimension("diameter", named(ACROSS, points), math.dist(*points) / 2, text, look.pen)], drawn
         if kind == raw.LENGTH:
             points = [*self.points(numbers[:4]), *(self.around(tip) for tip in figures.tips(numbers))]
-            return [Dimension("linear", points, text=text, pen=look.pen, roles=STRAIGHT)], drawn
+            return [Dimension("linear", named(STRAIGHT, points), text=text, pen=look.pen)], drawn
         if kind == raw.RADIUS:
             points = self.points(numbers[:4])
-            return [Dimension("radius", points, math.dist(*points), text, look.pen, roles=ROUND)], drawn
+            return [Dimension("radius", named(ROUND, points), math.dist(*points), text, look.pen)], drawn
         corner, far = numbers[:2], numbers[6]
         sides = [figures.at(corner, way, near or far) for near, way in (numbers[2:4], numbers[4:6])]
         middle = numbers[3] + figures.measured(kind, numbers) / 2
         points = [self.around(point) for point in (corner, *sides, figures.at(corner, middle, far))]
-        return [Dimension("angle", points, text=text, pen=look.pen, roles=CORNER)], drawn
+        return [Dimension("angle", named(CORNER, points), text=text, pen=look.pen)], drawn
 
     def around(self, point):
         """A place that was worked out, in the drawing's unit."""
@@ -313,7 +314,7 @@ class _Converter:
         if self.size == 1 and not any(self.origin):
             return shape
         if isinstance(shape, Line):
-            return replace(shape, points=[self.around(point) for point in shape.points])
+            return replace(shape, points=[self.around(point) for point in shape.places])
         if isinstance(shape, Arc):
             return replace(shape, centre=self.around(shape.centre), radius=shape.radius / self.size)
         sizes = {name: getattr(shape, name) / self.size for name in ("height", "width", "length")}

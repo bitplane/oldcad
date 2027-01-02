@@ -17,7 +17,7 @@ from oldcad.formats.floorplanplus import document as raw
 from oldcad.formats.floorplanplus import labels
 from oldcad.formats.floorplanplus.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text, named
 from oldcad.shared import raster
 
 FINE = Path(__file__).parents[1] / "data" / "floorplan-plus" / "fine"
@@ -264,7 +264,7 @@ def measured(unit, end, words="", size=0.25):
     line = [(-y / long * size * 4, x / long * size * 4), (x - y / long * size * 4, y + x / long * size * 4)]
     middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
     roles = "first", "second", "line", "line", "text"
-    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    drawing.add(Dimension("aligned", named(roles, [(0, 0), end, *line, middle]), text=words, pen=PEN))
     return drawing
 
 

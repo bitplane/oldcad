@@ -172,7 +172,7 @@ def _wedge(shape):
 
 def _smooth(shape):
     """The corners of the polygon that gives a curve, its kind, and whether it's closed."""
-    points = shape.points
+    points = shape.places
     if shape.degree != 2 or len(points) < 5 or len(points) % 2 == 0:
         return None
     size = max(max(axis) - min(axis) for axis in zip(*points, strict=True))
@@ -520,7 +520,7 @@ class _New(_Writer):
                 corners = [(a, b) for a in (along, along + size) for b in (0, shape.height)]
                 some = [(x + a * cos - b * sin, y + a * sin + b * cos, *more) for a, b in corners]
             elif isinstance(shape, (Marker, Mesh)):
-                some = shape.points
+                some = shape.places
             else:
                 edges = shape.boundaries if isinstance(shape, Area) else [shape]
                 some = [point for edge in edges for point in _outer(edge)]
@@ -787,13 +787,13 @@ class _Maker:
         """Something that can only be flat, where it's seen."""
         self.writer.note("text-changed: A text that was turned in space was put on the flat")
         if isinstance(shape, Marker):
-            points = [self.turn.point((*point, 0)[:3])[:2] for point in shape.points]
+            points = [self.turn.point((*point, 0)[:3])[:2] for point in shape.places]
             return [self.locus(point, item) for point in points]
         where = self.turn.point((*shape.position, 0)[:3])[:2]
         return self.text(replace(shape, position=where), item, fill)
 
     def mesh(self, shape, item):
-        points = [self.point_3d(point) for point in shape.points]
+        points = [self.point_3d(point) for point in shape.places]
         if len(points) > MOST_CORNERS:
             return self.loose_faces(shape, points, item)
         faces = [
@@ -958,7 +958,7 @@ def _is_level(points):
 def _has_height(shape):
     if isinstance(shape, SOLIDS):
         return True
-    points = shape.boundaries[0] if isinstance(shape, Area) else getattr(shape, "points", None)
+    points = shape.boundaries[0] if isinstance(shape, Area) else getattr(shape, "places", None)
     if isinstance(points, list):
         return any(len(point) == 3 and point[2] for point in points)
     edge = points or shape

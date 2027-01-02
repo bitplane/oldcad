@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.stcadkrutz import document as raw
 from oldcad.formats.stcadkrutz import figures, tables
-from oldcad.model.shapes import Dimension, Line, Pen, Text
+from oldcad.model.shapes import Dimension, Line, Pen, Text, named
 from oldcad.shared import dimensions
 
 HEADS = {"arrow": figures.INSIDE, "open": figures.INSIDE, "slash": figures.INSIDE, "dot": figures.DOTTED}
@@ -102,7 +102,7 @@ def made(item, look, settings, size, factor, note):
     if "slash" in (kind for kind, _ in look.heads):
         note("dimension-changed: The lines of dimensions end in arrows or dots")
     shape = Dimension(
-        "", points, pen=Pen(colour=colour), style=Made(kind, ends, style, numbers), roles=("",) * len(points)
+        "", named(("",) * len(points), points), pen=Pen(colour=colour), style=Made(kind, ends, style, numbers)
     )
     return replace(
         item, shapes=[shape, *shapes, *(Line(list(pair), Pen(colour=colour)) for pair in others)], drawn=None

@@ -26,6 +26,7 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Text,
+    named,
 )
 from oldcad.shared import curves, looking
 
@@ -227,7 +228,7 @@ class _Converter:
         if kind == raw.LEADER:
             drawn = labels.leader(entity, points, self.size, pen)
             text = "\n".join(shape.text for shape in drawn if isinstance(shape, Text))
-            return [Dimension("leader", points, text=text, pen=pen)], drawn
+            return [Dimension("leader", named(("tip",), points), text=text, pen=pen)], drawn
         if kind == raw.FILL:
             return self.fill(entity, pen), None
         if kind == raw.HATCH:
@@ -321,7 +322,7 @@ class _Converter:
             (x, y), length = points[0], math.dist(*points[:2]) or 1
             points.append((x + length * math.cos(label.angle), y + length * math.sin(label.angle)))
             roles += ("way",)
-        return [Dimension(DIMENSIONS[entity.kind], points, radius, typed, pen, roles=roles)], drawn
+        return [Dimension(DIMENSIONS[entity.kind], named(roles, points), radius, typed, pen)], drawn
 
     def edges(self, entity, pen):
         """The boundaries of a filled area, as lists of points or closed shapes."""

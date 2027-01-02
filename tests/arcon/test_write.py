@@ -19,7 +19,7 @@ from oldcad.formats.arcon.sections import Sections
 from oldcad.model import buildings
 from oldcad.model.buildings import Opening, Roof, Room, Storey, Wall
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Guide, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Guide, Line, Pen, Place, Text, named
 from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "arcon"
@@ -396,7 +396,7 @@ def test_solids_and_areas():
 
 
 def test_texts_and_dimensions():
-    line = Dimension("linear", [(0, 0), (5, 0), (2, -1)], roles=("first", "second", "line"))
+    line = Dimension("linear", named(("first", "second", "line"), [(0, 0), (5, 0), (2, -1)]))
     found, notes = again(made(Text((1, 2), "Turned", "", 0.3, 0.2, angle=1), line))
     assert "A text was made level" in notes
     assert every(found, "text")[0].shapes[0].text == "Turned"
@@ -407,7 +407,7 @@ def test_texts_and_dimensions():
 
 def test_what_is_too_small_for_the_program():
     """The smallest text and the marks of a dimension would hide everything else in a drawing of 20 cm."""
-    line = Dimension("linear", [(0, 0), (0.1, 0), (0.05, -0.02)], roles=("first", "second", "line"))
+    line = Dimension("linear", named(("first", "second", "line"), [(0, 0), (0.1, 0), (0.05, -0.02)]))
     found, notes = again(made(Text((0, 0), "TINY", "", 0.005, 0.004), line))
     assert "A text became the lines of its letters" in notes
     assert {item.word for item in every(found)} <= {"building", "storey", "line", "area"}

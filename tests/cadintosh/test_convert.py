@@ -198,14 +198,14 @@ def test_dimensions(name, kind, text, points):
     assert isinstance(dimension, Dimension)
     assert (dimension.kind, dimension.text) == (kind, text)
     if points:
-        assert dimension.points[:2] == points
+        assert dimension.places[:2] == points
 
 
 def test_round_dimensions():
-    across, out = last("dim-diameter").points, last("dim-radius").points
+    across, out = last("dim-diameter").places, last("dim-radius").places
     assert math.dist(*across[:2]) == near(40)
     assert math.dist(*out[:2]) == near(20) and out[1] == near((0, 0))
-    first, second, middle = last("dim-angle").points[:3]
+    first, second, middle = last("dim-angle").places[:3]
     assert (middle, first[1], second[0]) == (near((0, 0)), near(0), near(second[1]))
 
 

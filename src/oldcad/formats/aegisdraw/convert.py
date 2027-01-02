@@ -10,7 +10,21 @@ from dataclasses import replace
 from oldcad.formats.aegisdraw import document as raw
 from oldcad.formats.aegisdraw import letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Pen,
+    Place,
+    Reference,
+    Text,
+    named,
+)
 from oldcad.shared import curves
 from oldcad.shared.dimensions import towards, way_to
 
@@ -72,7 +86,7 @@ class _Converter:
         item.shapes = [shape_of(one, self.is_2000)]
         if one.kind == raw.DIMENSION:
             (shape,) = item.shapes
-            item.drawn, item.worked_out = picture(*shape.points[:2], *one.numbers[4:], shape.pen), True
+            item.drawn, item.worked_out = picture(*shape.places[:2], *one.numbers[4:], shape.pen), True
         return item
 
     def copy(self, item, one):
@@ -100,7 +114,7 @@ class _Converter:
             return []  # as the programs don't put parts in parts
         shape = shape_of(one, self.is_2000)
         if one.kind == raw.DIMENSION:
-            ends = [place.point(point) for point in shape.points[:2]]
+            ends = [place.point(point) for point in shape.places[:2]]
             return [replace(part, layer=one.layer) for part in picture(*ends, *one.numbers[4:], shape.pen)]
         if one.kind == raw.CIRCLE:
             moved = _with(shape, place.point(one.numbers[:2]), lambda found: {"radius": found.radius * place.scale[1]})
@@ -228,7 +242,7 @@ def shape_of(one, is_2000):
         first, second = upright(numbers[:2], numbers[2:4])
         line = towards(first, way_to(first, second) + math.pi / 2, numbers[5] / 2)
         roles = "first", "second", "line"
-        return Dimension("aligned", [numbers[:2], numbers[2:4], line], 0, "", pen, roles=roles)
+        return Dimension("aligned", named(roles, [numbers[:2], numbers[2:4], line]), 0, "", pen)
     if one.kind == raw.ARC:
         x, y, radius, start, end = numbers
         return Arc((x, y), abs(radius), start, _after(start, end), pen)

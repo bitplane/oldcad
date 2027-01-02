@@ -211,7 +211,7 @@ class _Writer:
         return [Element(_start(raw.TEXT, colour, (0, 0, 0, tables.STANDARD)), body)]
 
     def dimension(self, shape):
-        points, style = shape.points, shape.style
+        points, style = shape.places, shape.style
         look = 0, 0, 0, tables.STANDARD
         direction, line, arc = 0, (0, 0, 1, 1), (0, 0, 1, 0, math.tau)
         label = points[1]

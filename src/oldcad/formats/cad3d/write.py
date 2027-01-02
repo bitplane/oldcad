@@ -237,7 +237,7 @@ class _Writer:
         for places, shape in zip(groups, item.shapes, strict=True):
             shade = self.shade(shape, item.layer if shape.layer is None else shape.layer)
             for place, face in zip(places, shape.faces, strict=True):
-                corners = [points.setdefault(_rounded(shape.points[number]), len(points)) for number in face]
+                corners = [points.setdefault(_rounded(shape.places[number]), len(points)) for number in face]
                 faces[place] = (*corners, solid.faces[place][3], shade)
         return list(points), faces
 
@@ -282,7 +282,7 @@ class _Writer:
         return point if self.deep else (z, x, y)
 
     def threes(self, shape):
-        points = [self.flat(point) for point in shape.points]
+        points = [self.flat(point) for point in shape.places]
         return [three for face in shape.faces for three in strips.three_each([points[place] for place in face])]
 
     def mesh(self, shape, inwards):
@@ -290,7 +290,7 @@ class _Writer:
 
         They have to look outwards. A part of an object with other colours has a hole in it, so that goes by the rest.
         """
-        points = [self.flat(point) for point in shape.points]
+        points = [self.flat(point) for point in shape.places]
         if not shape.pen:
             shape = replace(shape, hidden=[], smooth=max(shape.smooth, FLAT))
         found = []
@@ -364,7 +364,7 @@ def _corners(shape):
         return [point for edge in curves.boundaries(shape, 0) for point in edge]
     if isinstance(shape, Lines):
         return [point for line in shape.lines for point in line]
-    return shape.points
+    return shape.places
 
 
 def _pairs(three):

@@ -105,7 +105,7 @@ def test_units(unit, metre, off, said):
     made = changed("dim-auto", UNIT=f'"{unit}"', PER_METRE=metre, NO_UNIT=off, PRECISION="1000")
     (shape,) = [shape for item in made.objects for shape in item.shapes if isinstance(shape, Dimension)]
     assert shape.text == said
-    assert math.dist(*shape.points[:2]) == near(0.11 * float(metre))
+    assert math.dist(*shape.places[:2]) == near(0.11 * float(metre))
 
 
 def test_how_fine_fractions_are():
@@ -156,5 +156,5 @@ def test_what_it_measures_is_what_it_says():
     made = read("dim-unit-precision")
     (shape,) = [shape for item in made.objects for shape in item.shapes if isinstance(shape, Dimension)]
     assert shape.text.endswith(" mm")
-    assert float(shape.text[:-3]) == near(math.dist(*shape.points[:2]), abs=0.001)
+    assert float(shape.text[:-3]) == near(math.dist(*shape.places[:2]), abs=0.001)
     assert replace(shape, text="") != shape

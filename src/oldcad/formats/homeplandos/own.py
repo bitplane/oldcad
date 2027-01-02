@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.homeplandos import labels, letters
 from oldcad.formats.homeplandos.convert import AROUND, BASELINE, BESIDE, Look
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 LETTERS = 2 * BASELINE  # dots high
@@ -62,7 +62,9 @@ def _ours(item, unit, style):
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     drawn = item.drawn or dimensions.picture(look.measure, shape.text, look.height, pen)
     points = [(ax, ay), (bx, by)]
-    made = Dimension("aligned", points, pen=pen, style=replace(style, length=long), layer=shape.layer)
+    made = Dimension(
+        "aligned", named(("first", "second"), points), pen=pen, style=replace(style, length=long), layer=shape.layer
+    )
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [points])]
     return replace(item, shapes=[made, *others], drawn=None)
 

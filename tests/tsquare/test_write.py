@@ -48,6 +48,8 @@ def about(shape):
         return [about(part) for part in shape]
     if isinstance(shape, float):
         return round(shape, 2) + 0.0
+    if isinstance(shape, dict):
+        return about(list(shape.items()))
     if isinstance(shape, Reference):
         return shape.name, about([shape.place.origin, shape.place.x, shape.place.y])
     return {name: about(value) for name, value in vars(shape).items()} if hasattr(shape, "__dict__") else shape
@@ -143,7 +145,7 @@ def test_dimensions():
     assert all(item.source.item.extra == 7 for item in measured)  # the filled arrows
     (one,) = again(sheet("level"))[1:]
     assert isinstance(one, Dimension)
-    assert math.dist(one.points[0], one.points[1]) == near(math.hypot(100, 20), rel=1e-5)
+    assert math.dist(one.places[0], one.places[1]) == near(math.hypot(100, 20), rel=1e-5)
 
 
 def test_filled_areas_and_holes():

@@ -9,7 +9,7 @@ import re
 from dataclasses import replace
 
 from oldcad.formats.macdraft import tables
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 LETTERS = 9  # points, for those of a dimension that has none
@@ -48,7 +48,7 @@ def _ours(item, paper, size, unit):
     if not label or not _has_room(*label, math.dist(a, b) * size / paper.point, way):
         return None
     text, style = label
-    made = Dimension("linear", [a, b], text=text, pen=pen, style=style, layer=shape.layer)
+    made = Dimension("linear", named(("first", "second"), [a, b]), text=text, pen=pen, style=style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [(a, b)])]
     return replace(item, shapes=[made, *others], drawn=None)
 
@@ -58,7 +58,7 @@ def _label(look, points, letters, paper, unit):
     said = look.text.strip()
     found = dimensions.reading(said, look.measure)
     places = dimensions.places_of(found.number) if found and "." in found.number else tables.Label.places
-    shape = Dimension("linear", points, style=tables.Label(min(places, 4), letters))
+    shape = Dimension("linear", named(("first", "second"), points), style=tables.Label(min(places, 4), letters))
     if paper.kind != tables.METRIC:
         text = paper.label(shape, 0)
     elif "." in (text := paper.label(shape, METRIC.index(unit) if unit in METRIC else 0)):

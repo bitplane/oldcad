@@ -328,7 +328,7 @@ class _Records:
                     self.area(Area([edge[:-1] if edge[0] == edge[-1] else edge], Fill(pen.colour)))
 
     def line(self, shape, look):
-        points = [self.paper.at(point) for point in shape.points]
+        points = [self.paper.at(point) for point in shape.places]
         points = [point for place, point in enumerate(points) if not place or point != points[place - 1]]
         if shape.closed and look[0] == look[2] == 1 and parts.is_box(points):
             self.box(points, _hollow(look[1]))

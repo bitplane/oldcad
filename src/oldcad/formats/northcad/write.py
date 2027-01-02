@@ -174,7 +174,7 @@ class _Writer:
             return self.area(shape)
         if isinstance(shape, Marker):
             if shape.kind == "point":
-                return [([point], BY_LAYER) for point in shape.points]
+                return [([point], BY_LAYER) for point in shape.places]
             self.new.note("marker-lost: A mark for the screen was left out")
             return []
         return [(points, shape.pen.colour) for points in self.thin(curves.flatten(shape, 0), shape.pen)]
@@ -347,7 +347,7 @@ class _Writer:
 
 
 def _points(shape):
-    points = [shape.position] if isinstance(shape, Text) else getattr(shape, "points", ())
+    points = [shape.position] if isinstance(shape, Text) else getattr(shape, "places", ())
     if isinstance(shape, Area):
         points = [point for edge in shape.boundaries for point in curves.flatten(edge, math.inf)]
     return [(*point, 0)[:3] for point in points]

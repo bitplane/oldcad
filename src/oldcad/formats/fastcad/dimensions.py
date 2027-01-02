@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.fastcad import document as raw
 from oldcad.formats.fastcad import labels, tables
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -118,7 +118,7 @@ def _ours(item, usual):
         ]
         name, roles = "angle", ("corner", "start", "arc at", "end", "")
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
-    made = Dimension(name, points, size, look.text, pen, made, roles=roles, layer=shape.layer)
+    made = Dimension(name, named(roles, points), size, look.text, pen, made, layer=shape.layer)
     return replace(item, shapes=[made, *loose], drawn=None)
 
 
@@ -163,7 +163,7 @@ def _gap(style, height, points):
 
 def entity(shape, font):
     """The kind and the body of one, given the number of its font."""
-    style, points = shape.style, [tuple(point[:2]) for point in shape.points]
+    style, points = shape.style, [tuple(point[:2]) for point in shape.places]
     capital = tables.CAPITAL if style.proportional else tables.COURIER_CAPITAL
     height, size = shape.radius / capital, shape.radius
     places, number, gap = dimensions.places_of(style.number), float(style.number), style.gap * size

@@ -12,7 +12,7 @@ import struct
 from dataclasses import dataclass, replace
 
 from oldcad.formats.clariscad import document as raw
-from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Text
+from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS, towards
 
@@ -95,7 +95,7 @@ def _ours(item, usual):
     points += [(x, y), (x + level[0], y + level[1]), (x + up[0], y + up[1])]
     roles = ROLES[word] + ("",) * (len(points) - len(ROLES[word]))
     style = Ours([part for part, _ in parts], text)
-    made = Dimension(word, points, 0, text.text, pen, style, roles=roles, layer=shape.layer)
+    made = Dimension(word, named(roles, points), 0, text.text, pen, style, layer=shape.layer)
     return replace(item, shapes=[made, *others], drawn=None)
 
 
@@ -214,7 +214,7 @@ def _angle(look, drawn):
 
 def pieces(shape):
     """The lines and arcs of one with what each is, and its text, where they are now."""
-    *places, start, along, up = shape.points[len(ROLES[shape.kind]) :]
+    *places, start, along, up = shape.places[len(ROLES[shape.kind]) :]
     found = []
     for part in shape.style.parts:
         points, places = places[: part.count], places[part.count :]

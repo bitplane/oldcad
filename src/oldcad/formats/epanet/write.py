@@ -249,7 +249,7 @@ class _Writer:
 
     def redraw(self, item):
         """A link with other bends or ends."""
-        points = [point[:2] for point in item.shapes[0].points]
+        points = [point[:2] for point in item.shapes[0].places]
         if len(points) < 2:
             return
         old = self.before[item.id]
@@ -270,13 +270,13 @@ class _Writer:
             for shape in item.shapes:
                 layer = item.layer if shape.layer is None else shape.layer
                 if isinstance(shape, Marker):
-                    found += [[point[:2]] for point in shape.points[:1]]
+                    found += [[point[:2]] for point in shape.places[:1]]
                 elif not self.shows(shape, layer):
                     self.note("colour-lost: Something with the colour of the paper was left out")
                 elif isinstance(shape, Text):
                     self.texts.append(shape)
                 else:
-                    points = [point[:2] for point in shape.points]
+                    points = [point[:2] for point in shape.places]
                     found.append(points + points[:1] if shape.closed and len(points) > 2 else points)
         found = [points for points in found if points]
         if sum(map(len, found)) > MOST_PIPES:

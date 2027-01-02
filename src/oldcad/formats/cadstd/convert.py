@@ -7,7 +7,7 @@ import operator
 from oldcad.formats.cadstd import document as raw
 from oldcad.formats.cadstd import figures, letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, BSpline, Dimension, Line, Pen
+from oldcad.model.shapes import Arc, BSpline, Dimension, Line, Pen, named
 
 PROGRAM = "CadStd"
 WORDS = {
@@ -175,11 +175,11 @@ def dimension(item, points, setup):
     if item.kind == raw.ROUND:
         kind = "diameter" if item.last[6] else "radius"
         radius = math.dist(*item.points[:2]) * setup.size
-        shape = Dimension(kind, points[:3], radius, roles=ROUND)
+        shape = Dimension(kind, named(ROUND, points[:3]), radius)
         return [shape], figures.round_dimension(points, item.last[6], radius, look)
     if item.kind == raw.CORNER:
         measured = figures.corner(item.points)[1]
-        return [Dimension("angle", points[:4], roles=ANGLE)], figures.angle_dimension(points, measured, look)
+        return [Dimension("angle", named(ANGLE, points[:4]))], figures.angle_dimension(points, measured, look)
     way = item.style if item.style in WAYS else 0
     long = figures.length(item.points, way) * setup.size
-    return [Dimension(WAYS[way], points[:3], roles=LENGTH)], figures.dimension(points, way, long, look)
+    return [Dimension(WAYS[way], named(LENGTH, points[:3]))], figures.dimension(points, way, long, look)

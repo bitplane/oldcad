@@ -21,6 +21,7 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    named,
 )
 from oldcad.shared import geometry, looking
 
@@ -257,33 +258,40 @@ class Maker:
         if kind == raw.DIMENSION:
             height, width = rest[2:]
             style = {"unit": look.style, "decimals": look.details & 15, "arrow": look.details >> 6}
-            shape = Dimension(DIMENSIONS[look.details >> 4 & 3], [start, end], pen=pen, style=style)
+            shape = Dimension(
+                DIMENSIONS[look.details >> 4 & 3], named(("first", "second"), [start, end]), pen=pen, style=style
+            )
             drawn = labels.dimension(start, step, height, width, look, unit, pen)
         elif kind == raw.RADIUS:
             width, height = rest[2:]
             style = {"unit": look.style, "decimals": look.details & 15}
-            shape = Dimension("radius", [start, end], math.hypot(*step), pen=pen, style=style)
-            shape.kind = "diameter" if look.details & 0x40 else "radius"
+            shape = Dimension(
+                "radius", named(("centre", "edge"), [start, end]), math.hypot(*step), pen=pen, style=style
+            )
+            if look.details & 0x40:
+                shape.kind, shape.points = "diameter", named(("far", "edge"), [start, end])
             drawn = labels.radius(start, step, width, height, look, unit, pen)
         elif kind == raw.ANGLE:
             arc = self.arc((x, y, *rest), pen)
             if not isinstance(arc, Arc):
                 raise FormatError("The arc of an angle isn't round")
             ends = [_on(arc, arc.start), _on(arc, arc.end), _on(arc, (arc.start + arc.end) / 2)]
-            shape = Dimension("angle", [start, *ends], arc.radius, pen=pen, style=style)
+            shape = Dimension(
+                "angle", named(("corner", "first", "second", "line"), [start, *ends]), arc.radius, pen=pen, style=style
+            )
             drawn = labels.angle(arc, self.document.text_size, self.decimals, pen)
         elif kind == raw.COORDINATE:
             width, height, cos, sin = rest
             numbers = (labels.measure(value, self.unit_for(self.unit), self.decimals, padded=False) for value in start)
-            shape = Dimension("coordinate", [start], pen=pen, style=style)
+            shape = Dimension("coordinate", named(("point",), [start]), pen=pen, style=style)
             drawn = [labels.written(start, f"({','.join(numbers)})", height, width, math.atan2(sin, cos), pen)]
         elif kind == raw.LEADER:
             length = record.reals(self.document.look_size + 30, 1)[0]
-            shape = Dimension("leader", [start, end], pen=pen)
+            shape = Dimension("leader", named(("tip", "text"), [start, end]), pen=pen)
             choice = record.word(self.document.look_size + 36) & 63
             drawn = labels.leader(start, step, rest[2], length, choice, pen)
         else:
-            shape = Dimension("balloon", [start, end], rest[2], pen=pen)
+            shape = Dimension("balloon", named(("tip", "text"), [start, end]), rest[2], pen=pen)
             drawn = labels.balloon(start, step, rest[2], rest[3], pen)
         if shape.style:
             shape.style["unit"] = tables.UNITS.get(style["unit"], ("",))[0]

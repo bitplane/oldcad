@@ -483,7 +483,7 @@ class _Writer:
             return self.reference(shape, layer)
         if isinstance(shape, Marker):
             colour = self.colour(BY_LAYER, layer)
-            return [self.record(raw.POINT, layer, colour, (x, y, x, y)) for x, y in self.places(shape.points)]
+            return [self.record(raw.POINT, layer, colour, (x, y, x, y)) for x, y in self.places(shape.places)]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         return self.edge(shape, layer, self.look(shape.pen, layer))
@@ -492,7 +492,7 @@ class _Writer:
         if isinstance(shape, Line):
             return self.line(shape, layer, look)
         if isinstance(shape, Bezier):
-            return self.curve(shape.points, layer, look)
+            return self.curve(shape.places, layer, look)
         ends = [end for end in getattr(shape, "ends", ()) if end]
         made = self.arc(shape, layer, look)
         if ends:
@@ -502,7 +502,7 @@ class _Writer:
         return made
 
     def line(self, shape, layer, look):
-        points = [point[:2] for point in shape.points]
+        points = [point[:2] for point in shape.places]
         if shape.closed:
             return self.closed(points, layer, look)
         count = len(points) - 1
@@ -727,7 +727,7 @@ class _Writer:
     # Dimensions, which are from the program itself or made from another's.
 
     def dimension(self, shape, layer):
-        style, points = shape.style, [point[:2] for point in shape.points[:3]]
+        style, points = shape.style, [point[:2] for point in shape.places[:3]]
         turn, flipped = _moved(style.points, points)
         if turn:
             points, style = labels.turned(style, points, turn, flipped)
@@ -756,7 +756,7 @@ def _shrunk(new):
     sizes = Counter(
         float(f"{abs(turn):.5g}")
         for shape in shapes
-        if (turn := _moved(shape.style.points, [point[:2] for point in shape.points[:3]])[0])
+        if (turn := _moved(shape.style.points, [point[:2] for point in shape.places[:3]])[0])
     )
     return sizes.most_common(1)[0][0] if sizes else 1
 

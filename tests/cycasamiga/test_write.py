@@ -12,7 +12,7 @@ from oldcad.formats import cycasamiga
 from oldcad.formats.cycasamiga.document import Document
 from oldcad.model import buildings
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
 
 OURS = Path(__file__).parents[1] / "data" / "cycas-amiga"
@@ -78,8 +78,8 @@ def test_walls_rooms_and_dimensions_are_its_own():
     wall = buildings.wall(1, buildings.Wall((0, 0), (5, 0), 0.3, 2.5, holes), PEN, None, layer=0)
     room = buildings.room(2, buildings.Room("Hall", SQUARE), 0.25, PEN, layer=0)
     roles = ("first", "second", "line", "line end")
-    size = Dimension("linear", [(0, 0), (5, 0), (0, -1), (5, -1)], pen=PEN, roles=roles)
-    round_one = Dimension("radius", [(9, 9), (10, 9)], pen=PEN, roles=("centre", "edge"))
+    size = Dimension("linear", named(roles, [(0, 0), (5, 0), (0, -1), (5, -1)]), pen=PEN)
+    round_one = Dimension("radius", named(("centre", "edge"), [(9, 9), (10, 9)]), pen=PEN)
     original = made()
     original.objects = [
         wall,

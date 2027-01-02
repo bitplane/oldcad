@@ -371,8 +371,8 @@ class _Records:
     def line(self, shape):
         look, line = self.look(shape.pen)
         if isinstance(shape, Line):
-            closed = shape.closed and shape.points[0] != shape.points[-1]
-            self.path([*shape.points, *shape.points[:1]] if closed else shape.points, look, line | self.ends(shape))
+            closed = shape.closed and shape.places[0] != shape.places[-1]
+            self.path([*shape.places, *shape.places[:1]] if closed else shape.places, look, line | self.ends(shape))
         elif isinstance(shape, Outline):
             if self.outline(shape, look, line):
                 return

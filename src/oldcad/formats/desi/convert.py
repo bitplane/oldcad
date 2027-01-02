@@ -8,7 +8,21 @@ from dataclasses import replace
 from oldcad.formats.desi import curves, dimensions, letters, tables
 from oldcad.formats.desi import document as raw
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Lines, Outline, Pen, Place, Reference
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Bezier,
+    Dimension,
+    Ellipse,
+    Fill,
+    Line,
+    Lines,
+    Outline,
+    Pen,
+    Place,
+    Reference,
+    named,
+)
 from oldcad.shared import geometry
 
 PROGRAM = "DESI-III"
@@ -448,7 +462,7 @@ class _Converter:
         if roles is None:
             points.append(real(found.ends[1]))
             roles = "first", "second", "line"
-        item.shapes = [Dimension(kind, points, text=said, pen=pen, style=settings, roles=roles)]
+        item.shapes = [Dimension(kind, named(roles, points), text=said, pen=pen, style=settings)]
 
 
 def _on(shape, angle):
@@ -462,12 +476,12 @@ def _on(shape, angle):
 
 def _ends(shape):
     if isinstance(shape, (Line, Bezier)):
-        return shape.points[0], shape.points[0 if getattr(shape, "closed", False) else -1]
+        return shape.places[0], shape.places[0 if getattr(shape, "closed", False) else -1]
     return _on(shape, shape.start), _on(shape, shape.end)
 
 
 def _back(shape):
     """The same line or curve from its other end."""
     if isinstance(shape, (Line, Bezier)):
-        return replace(shape, points=shape.points[::-1])
+        return replace(shape, points=shape.places[::-1])
     return replace(shape, start=shape.end, end=shape.start)

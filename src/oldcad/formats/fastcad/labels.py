@@ -8,7 +8,7 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.fastcad import document as raw
 from oldcad.formats.fastcad import tables
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Text, named
 from oldcad.shared import geometry
 
 ALONG, TOLERANCE, SLANTED = 0x10, 0x40, 0x1000  # flags of a dimension: how its text goes, and what it measures
@@ -197,7 +197,7 @@ def _length(self):
     found += self.head(line, way) + self.head(line_end, way + math.pi)
     kind = "aligned" if label.flags & SLANTED else "linear"
     roles = "first", "line", "second", "line end"
-    return Dimension(kind, points, text=self.fixed(fixed), pen=self.pen, roles=roles), [*found, *filter(None, [words])]
+    return Dimension(kind, named(roles, points), text=self.fixed(fixed), pen=self.pen), [*found, *filter(None, [words])]
 
 
 def middle_of(a, b):
@@ -226,7 +226,7 @@ def _angle(self):
     found += self.head(arc[-1], end - way * (math.pi / 2 + lean))
     points = [centre, arc[0], arc[-1], middle]
     roles = ("corner", "start", "end", "") if turn >= 0 else ("corner", "end", "start", "")
-    shape = Dimension("angle", points, radius, said if fixed else "", self.pen, roles=roles)
+    shape = Dimension("angle", named(roles, points), radius, said if fixed else "", self.pen)
     return shape, [*found, *filter(None, [words])]
 
 
@@ -245,7 +245,7 @@ def _radius(self):
     found = [Line([edge, tip, tail], self.pen), *self.head(edge, angle if length >= 0 else angle + math.pi)]
     kind = "diameter" if whole else "radius"
     said = words if fixed else ""
-    shape = Dimension(kind, [centre, edge, tip], radius, said, self.pen, roles=("centre", "edge", ""))
+    shape = Dimension(kind, named(("centre", "edge", ""), [centre, edge, tip]), radius, said, self.pen)
     return shape, [*found, *filter(None, [text])]
 
 
@@ -267,7 +267,7 @@ def _ordinate(self):
         place = 3 if label.flags >> QUARTERS & 3 < 2 else 5
         words = self.text(self.words(abs(value)), towards(end, out, MARGIN * label.height), place, turn)
         found += [words] if words else []
-    return Dimension("ordinate", points, pen=self.pen), found
+    return Dimension("ordinate", named(("origin",), points), pen=self.pen), found
 
 
 def plain(pen):

@@ -170,7 +170,7 @@ class _Writer:
         if isinstance(shape, Mesh):
             self.mesh(shape, layer)
         elif isinstance(shape, Marker):
-            for point in shape.points:
+            for point in shape.places:
                 self.point(point)
         elif isinstance(shape, Area):
             self.area(shape)
@@ -181,7 +181,7 @@ class _Writer:
             if isinstance(shape, Text):
                 lines = self.letters(shape)
             elif lines is None:
-                lines = [[*shape.points, shape.points[0]] if shape.closed else shape.points]
+                lines = [[*shape.places, shape.places[0]] if shape.closed else shape.places]
             for points in lines:
                 self.line([self.point(point) for point in points])
 
@@ -211,7 +211,7 @@ class _Writer:
                 self.found.edges.append(ends)
 
     def mesh(self, shape, layer):
-        numbers = [self.point(shape.points[place]) for face in shape.faces for place in face]
+        numbers = [self.point(shape.places[place]) for face in shape.faces for place in face]
         numbers = iter(numbers)
         bare = shape.pen is None or not any(map(any, shape.sides()))
         for face, sides in zip(shape.faces, shape.sides(), strict=True):

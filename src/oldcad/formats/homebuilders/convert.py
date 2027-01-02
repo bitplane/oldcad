@@ -7,7 +7,7 @@ from oldcad.formats.homebuilders import letters, tables
 from oldcad.formats.homebuilders.document import INCH
 from oldcad.model import drawing
 from oldcad.model.buildings import Opening, Roof, Wall
-from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.model.shapes import Area, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text, named
 from oldcad.shared.walls import as_drawn
 
 PROGRAM = "Home Builders CAD"
@@ -346,7 +346,7 @@ class _Converter:
 
     def dimension(self, item, line, size):
         """A line with its length written in the middle of it. The length is a number of its own, in inches."""
-        ends = item.shapes[0].points
+        ends = item.shapes[0].places
         text = self.size(size)
         pen = Pen(colour=tables.PALE)
         item.drawn, item.worked_out = [text], True
@@ -356,7 +356,7 @@ class _Converter:
             way = [(b - a) / long for a, b in zip(*ends, strict=True)]
             item.drawn = [Lines(_around(ends, way, long, text), pen), text]
         if abs(long - size.size) < 1:
-            item.shapes = [Dimension("aligned", ends, pen=pen)]
+            item.shapes = [Dimension("aligned", named(("first", "second"), ends), pen=pen)]
         else:
             item.shapes, item.drawn, item.worked_out = item.drawn, None, False
 

@@ -7,7 +7,7 @@ what's measured are loose ones beside it, and the others stay lines and text.
 import math
 from dataclasses import dataclass, replace
 
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 INCHES = {"in": 1, "ft": 12}  # in the units that it says lengths in
@@ -52,6 +52,6 @@ def _ours(item, unit):
     drawn = item.drawn or dimensions.picture(look.measure, shape.text, look.height, pen)
     style = Tape(look.height * size / INCHES["ft"], round(long), (size, INCHES["ft"]))
     points = [(ax, ay), (bx, by)]
-    made = Dimension("aligned", points, pen=pen, style=style, layer=shape.layer)
+    made = Dimension("aligned", named(("first", "second"), points), pen=pen, style=style, layer=shape.layer)
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [points])]
     return replace(item, shapes=[made, *others], drawn=None)

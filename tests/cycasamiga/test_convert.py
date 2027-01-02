@@ -90,7 +90,7 @@ def test_every_kind_of_record():
     (wall, _, size, room) = new.objects
     assert wall.trade.thickness == near(1.1667, abs=1e-3) and [hole.kind for hole in wall.trade.openings] == ["window"]
     assert room.trade.name == "" and room.attributes["area"].value == "48.17 m2"
-    lengths = [math.dist(one.points[2], one.points[3]) for one in shapes(new, Dimension)[-3:]]
+    lengths = [math.dist(one.places[2], one.places[3]) for one in shapes(new, Dimension)[-3:]]
     assert lengths == near([15.6667, 1.01, 26.1567], abs=1e-3) and size.word == "dimension"
 
 

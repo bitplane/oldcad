@@ -329,8 +329,8 @@ class _Builder:
 
     def curve(self, shape, style):
         if isinstance(shape, Bezier):
-            runs = range(0, len(shape.points) - 3, 3)
-            return [found for start in runs for found in self.bezier(shape.points[start : start + 4], style)]
+            runs = range(0, len(shape.places) - 3, 3)
+            return [found for start in runs for found in self.bezier(shape.places[start : start + 4], style)]
         radii = (shape.radius, shape.radius) if isinstance(shape, Arc) else tuple(map(abs, shape.radii))
         if not all(radii):
             return self.line(curves.flatten(shape, 1 / UNITS), style)

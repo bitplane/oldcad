@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 from oldcad.formats.cadkey import document as raw
 from oldcad.formats.cadkey import letters, tables
-from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Text, named
 
 WAYS = {1: "horizontal", 2: "vertical"}
 LENGTH = "first", "second", "line", "line end"
@@ -139,7 +139,7 @@ def shapes(record, colours, depth):
 
 def _raised(shape, depth):
     if depth and isinstance(shape, Line):
-        shape.points = [(*point, depth) for point in shape.points]
+        shape.points = named(tuple(shape.points), [(*point, depth) for point in shape.places])
     elif depth and isinstance(shape.boundaries[0], Arc):
         shape.boundaries[0].centre = *shape.boundaries[0].centre, depth
     elif depth:
@@ -197,7 +197,7 @@ def _meaning(record, figure, words, colours, flat):
         ]
         middle = corner[0] + radius * math.cos(start + sweep / 2), corner[1] + radius * math.sin(start + sweep / 2)
         points = [flat(*point) for point in (corner, *ends, middle)]
-        found = Dimension("angle", points, radius, pen=look, roles=("corner", "first", "second", "line"))
+        found = Dimension("angle", named(("corner", "first", "second", "line"), points), radius, pen=look)
     else:
         usual = f"{figure.value:.{min(figure.decimals, 15)}f}"
         if record.kind == raw.LENGTH:
@@ -207,13 +207,13 @@ def _meaning(record, figure, words, colours, flat):
             long = figure.value / figure.factor
             end = flat(line[0] + long * math.cos(angle), line[1] + long * math.sin(angle))
             kind = WAYS.get(record.word(4), "aligned")
-            found = Dimension(kind, [first, second, line, end], pen=look, roles=LENGTH)
+            found = Dimension(kind, named(LENGTH, [first, second, line, end]), pen=look)
         else:
             x, y, _, radius, *_ = figure.circle
             tip = next((head.tip for head, look in figure.heads if look[4]), None)
             kind = "radius" if record.kind == raw.RADIUS else "diameter"
             points, roles = [flat(x, y)], ("centre", "towards")
             points.append(flat(*(tip or (x + radius, y))))
-            found = Dimension(kind, points, radius, pen=look, roles=roles)
+            found = Dimension(kind, named(roles, points), radius, pen=look)
     found.text = "" if said == usual and figure.factor == 1 else said
     return found

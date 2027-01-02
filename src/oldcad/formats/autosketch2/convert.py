@@ -8,8 +8,9 @@ from oldcad.errors import FormatError
 from oldcad.formats.autosketch2 import document as raw
 from oldcad.formats.autosketch2 import tables
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, BSpline, Colour, Dimension, Fill, Line, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, BSpline, Colour, Dimension, Fill, Line, Marker, Pen, Text, named
 from oldcad.shared import lettering
+from oldcad.shared.dimensions import SIDES
 from oldcad.shared.fonts import autosketch
 
 KINDS = {
@@ -156,12 +157,16 @@ class _Converter:
         if is_angle(record):
             kind, (a, b, c, d) = "angle", record.points(186, 4)
             points = [a, d, c, b, *at]
+            names = tuple(SIDES.values())
         else:
             points = record.points(raw.INSIDE, 2) + at
             (ax, ay), (bx, by) = record.points(98, 2)
             slack = LEVEL * (abs(ax) + abs(ay) + abs(bx) + abs(by))
+            names = "first", "second", "line"
             kind = "horizontal" if abs(ay - by) <= slack else "vertical" if abs(ax - bx) <= slack else "aligned"
-        return Dimension(kind, points, 0, tables.plain(letters)[0], Pen(colour=self.colour(record)), style)
+        return Dimension(
+            kind, named(names, points), 0, tables.plain(letters)[0], Pen(colour=self.colour(record)), style
+        )
 
     def drawn(self, record, shape):
         """The lines and text of a dimension, which are in the file, or a curve with the frame that it hangs in."""

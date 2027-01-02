@@ -12,7 +12,21 @@ from oldcad.formats.xcad import document as raw
 from oldcad.formats.xcad import tables
 from oldcad.formats.xcad.document import Document, Symbol
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Reference, Spline, Text
+from oldcad.model.shapes import (
+    Arc,
+    Area,
+    Colour,
+    Dimension,
+    Ellipse,
+    Fill,
+    Hatch,
+    Line,
+    Pen,
+    Reference,
+    Spline,
+    Text,
+    named,
+)
 from oldcad.shared import raster
 from tests.pictures import wrong_pixels
 from tests.xcad import build
@@ -189,7 +203,7 @@ def test_angles_are_never_below_zero():
 
 
 def test_dimensions():
-    line = Dimension("linear", [(0, 0), (30, 40), (-10, 20)], roles=("first", "second", "line"))
+    line = Dimension("linear", named(("first", "second", "line"), [(0, 0), (30, 40), (-10, 20)]))
     level = Dimension("horizontal", [(0, 0), (30, 40), (15, 60)], text="30")
     radius = Dimension("radius", [(50, 50), (60, 50)])
     diameter = Dimension("diameter", [(40, 50), (60, 50)])

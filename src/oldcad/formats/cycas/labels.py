@@ -3,7 +3,7 @@
 import math
 
 from oldcad.formats.cycas import letters
-from oldcad.model.shapes import Arc, Area, Dimension, Fill, Lines, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Fill, Lines, Text, named
 
 CHAIN, RADIUS, DIAMETER, HEIGHTS, ANGLE = range(5)
 ARCHITECT, METRES, CENTIMETRES, MILLIMETRES, INCHES, FEET = range(6)  # and then feet and inches
@@ -124,11 +124,13 @@ class Label:
             self.shapes.append(
                 Dimension(
                     "linear",
-                    [first["measured"], second["measured"], first["line"], second["line"]],
+                    named(
+                        ("first", "second", "line", "line end"),
+                        [first["measured"], second["measured"], first["line"], second["line"]],
+                    ),
                     text="".join(text) if second["altered"] else "",
                     pen=self.pen,
                     style=values,
-                    roles=("first", "second", "line", "line end"),
                 )
             )
 
@@ -164,7 +166,7 @@ class Label:
         name = "radius" if radius else "diameter"
         roles = ("centre", "edge", "") if radius else ("centre", "edge", "far")
         size = length if radius else length / 2
-        self.shapes.append(Dimension(name, [centre, start, end], size, pen=self.pen, style=self.values, roles=roles))
+        self.shapes.append(Dimension(name, named(roles, [centre, start, end]), size, pen=self.pen, style=self.values))
 
     def angle(self):
         centre, start, end = self.points[:3]
@@ -186,7 +188,7 @@ class Label:
             self.arrow((centre[0] + radius * cos, centre[1] + radius * sin), at + way * math.pi / 2)
         self.write(place, (f"{math.degrees(turn):.2f}", DEGREE), angle)
         points, roles = [centre, start, end], ("corner", "start", "end")
-        self.shapes.append(Dimension("angle", points, pen=self.pen, style=self.values, roles=roles))
+        self.shapes.append(Dimension("angle", named(roles, points), pen=self.pen, style=self.values))
 
     def heights(self):
         """How much higher places are than the first one, each with a triangle that stands on it."""
@@ -200,7 +202,7 @@ class Label:
             text, small = self.said(abs(rise))
             self.write((x - half, y + up), (f"{'-' if rise < 0 else '+'} {text}", small), 0, align="left")
             points = [self.points[0], (x, y)]
-            self.shapes.append(Dimension("height", points, pen=self.pen, style=self.values, roles=("", "")))
+            self.shapes.append(Dimension("height", named(("", ""), points), pen=self.pen, style=self.values))
 
 
 def length_of(text, values):

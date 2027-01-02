@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.formats.tigercad import dimensions as ours
 from oldcad.formats.tigercad import tables
-from oldcad.model.shapes import Dimension, Pen
+from oldcad.model.shapes import Dimension, Pen, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -102,7 +102,7 @@ def _made(item, look, added, arrow):
         points = [centre, *(dimensions.towards(centre, angle, radius) for angle in (middle, start, end))]
     style = ours.Style(arrow, added)
     pen = Pen(tables.WEIGHTS[0], colour=ours.COLOUR)
-    made = Dimension(kind, points, radius, pen=pen, style=style, roles=ours.ROLES[kind], layer=item.shapes[0].layer)
+    made = Dimension(kind, named(ours.ROLES[kind], points), radius, pen=pen, style=style, layer=item.shapes[0].layer)
     return replace(item, shapes=[made], drawn=None)
 
 

@@ -234,7 +234,7 @@ class _Writer:
         if isinstance(shape, Reference):
             self.reference(shape, layer, self.boxes.get(item.id))
         elif isinstance(shape, Marker):
-            points = [self.at(point) for point in shape.points]
+            points = [self.at(point) for point in shape.places]
             for places in (points[index : index + 2] for index in range(0, len(points), 2)):
                 self.add(raw.NODE, layer, raw.PENS + 1, 0, [(*places[0], *(places[1] if len(places) > 1 else (0, 0)))])
         elif isinstance(shape, Area):
@@ -251,7 +251,7 @@ class _Writer:
         elif isinstance(shape, Outline):
             self.edge_lines(shape, shape.pen, layer)
         else:
-            lines = shape.lines if isinstance(shape, Lines) else [shape.points]
+            lines = shape.lines if isinstance(shape, Lines) else [shape.places]
             for points in lines:
                 points = [tuple(point[:2]) for point in points]
                 closed = isinstance(shape, Line) and shape.closed and len(points) > 2
@@ -558,14 +558,14 @@ def _taken_apart(shape):
 
 def _is_on(shape, way, near):
     """Whether something is a line that goes from one point to another, or is a part of that. It can go a bit further."""
-    if not isinstance(shape, Line) or len(shape.points) != 2:
+    if not isinstance(shape, Line) or len(shape.places) != 2:
         return False
     (x, y), (a, b) = way
     long = math.dist(*way)
     if long < near:
         return False
     cos, sin = (a - x) / long, (b - y) / long
-    places = [((p[0] - x) * cos + (p[1] - y) * sin, (p[1] - y) * cos - (p[0] - x) * sin) for p in shape.points]
+    places = [((p[0] - x) * cos + (p[1] - y) * sin, (p[1] - y) * cos - (p[0] - x) * sin) for p in shape.places]
     middle = (places[0][0] + places[1][0]) / 2
     return all(abs(off) < near / 4 for _, off in places) and 0 < middle < long
 
@@ -578,7 +578,7 @@ def _head(shapes, tip, measure, near):
         return None
     drawn, far = [], []
     for shape in shapes:
-        edges = shape.boundaries if isinstance(shape, Area) else [shape.points] if isinstance(shape, Line) else []
+        edges = shape.boundaries if isinstance(shape, Area) else [shape.places] if isinstance(shape, Line) else []
         points = [point[:2] for edge in edges if isinstance(edge, list) for point in edge]
         away = [math.dist(point, tip) for point in points]
         if not points or min(away) > near or max(away) > size * 1.5 + near:

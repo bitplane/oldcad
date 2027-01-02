@@ -137,7 +137,7 @@ class _Writer:
         elif not _is_ink(shape.pen.colour):
             self.once("colour-lost: Something white was left out")
         elif isinstance(shape, Line):
-            yield _Stroke(shape.points, shape.closed)
+            yield _Stroke(shape.places, shape.closed)
         else:
             self.once(
                 "curve-changed: Round shapes became short lines, as the program opens its own with the wrong size"

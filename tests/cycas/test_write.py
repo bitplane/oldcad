@@ -13,7 +13,7 @@ from oldcad.formats import cycas
 from oldcad.formats.cycas.document import Document
 from oldcad.model import buildings
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
 
 OURS = Path(__file__).parents[1] / "data" / "cycas"
@@ -72,7 +72,7 @@ def test_walls_rooms_and_dimensions_are_its_own():
     wall = buildings.wall(1, buildings.Wall((0, 0), (5, 0), 0.3, 2.5, holes), PEN, None, layer=0)
     room = buildings.room(2, buildings.Room("Hall", SQUARE), 0.25, PEN, layer=0)
     size = Dimension(
-        "linear", [(0, 0), (5, 0), (0, -1), (5, -1)], pen=PEN, roles=("first", "second", "line", "line end")
+        "linear", named(("first", "second", "line", "line end"), [(0, 0), (5, 0), (0, -1), (5, -1)]), pen=PEN
     )
     original = made()
     original.objects = [wall, room, Object(3, "dimension", 0, shapes=[size])]

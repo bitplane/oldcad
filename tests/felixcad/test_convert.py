@@ -168,7 +168,7 @@ def test_parts_and_what_is_written_on_them():
 def test_dimensions_hatches_and_groups():
     dimension = sample("dim-hor").objects[0]
     assert isinstance(dimension.shapes[0], Dimension)
-    assert dimension.shapes[0].points[:2] == [(2, 3), (7, 3)]
+    assert dimension.shapes[0].places[:2] == [(2, 3), (7, 3)]
     drawing = sample("hatch-hole")
     hatch = next(item for item in drawing.objects if item.word == "hatch")
     assert hatch.recipe[0].values["pattern"] == "ANSI31"

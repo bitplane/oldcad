@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, replace
 
 from oldcad.formats.cadintosh import labels, tables
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -53,13 +53,13 @@ def settings(shapes):
 
 
 def _bigger(shape):
-    return math.dist(*shape.points[:2]) / shape.style.reach
+    return math.dist(*shape.places[:2]) / shape.style.reach
 
 
 def ready(shape, sizes):
     """One as the file has it, with the box of its text, for the sizes that the drawing has."""
     style, size = shape.style, _bigger(shape)
-    *points, middle, end = shape.points
+    *points, middle, end = shape.places
     half, height = math.dist(middle, end), style.height * size / tables.capital(FONT)
     level = labels.way(middle, end)
     up = -level[1], level[0]
@@ -109,7 +109,7 @@ def _ours(item, usual):
     style = Ours(kind, look.height, places, sizes, math.dist(*points[:2]), side)
     pen = replace(shape.pen, dashes=(), dots=())
     roles = labels.ROLES[kind][: len(points)] + ("", "")
-    made = Dimension(labels.KINDS[kind], [*points, middle, end], 0, text, pen, style, roles=roles, layer=shape.layer)
+    made = Dimension(labels.KINDS[kind], named(roles, [*points, middle, end]), 0, text, pen, style, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
 
 

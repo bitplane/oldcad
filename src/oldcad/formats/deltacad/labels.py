@@ -8,7 +8,7 @@ import math
 import re
 from dataclasses import dataclass, replace
 
-from oldcad.model.shapes import Arc, Area, Fill, Line, Text
+from oldcad.model.shapes import USUAL, Arc, Area, Fill, Line, Text
 from oldcad.shared import arial
 
 HORIZONTAL, VERTICAL, SLOPING, OBLIQUE, POINTER, DIAMETER, RADIUS, ANGLE = range(8)
@@ -68,7 +68,9 @@ def measured(points, style):
         corner = corner_of(points, start, end)
         sides = [_along(corner, way, math.dist(corner, label)) for way in (start, end)]
         return [corner, *sides], ("", "", "", "corner", "start", "end")
-    return [], ("far", "edge", "") if style.kind == DIAMETER else ()
+    if style.kind == DIAMETER:
+        return [], ("far", "edge", "")
+    return [], USUAL.get((KINDS[style.kind], len(points))) or USUAL[len(points)]
 
 
 def corner_of(points, start, end):

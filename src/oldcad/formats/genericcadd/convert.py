@@ -25,6 +25,7 @@ from oldcad.model.shapes import (
     Reference,
     Spline,
     Text,
+    named,
 )
 from oldcad.shared import curves
 
@@ -528,7 +529,7 @@ class _Converter:
         found = points_and_roles(points, style)
         if found:
             kind, places, roles = found
-            item.shapes = [Dimension(kind, places, 0, text, pen, style, roles=roles)]
+            item.shapes = [Dimension(kind, named(roles, places), 0, text, pen, style)]
         item.drawn, item.worked_out = figures.picture(points, style, pen, 1 / tables.per_inch(self.unit)), True
 
     def leader(self, one, item):
@@ -694,7 +695,7 @@ def _as_few(shapes):
     found = []
     for shape in shapes:
         if isinstance(shape, Line) and not shape.closed:
-            shape = Lines([shape.points], shape.pen, layer=shape.layer)
+            shape = Lines([shape.places], shape.pen, layer=shape.layer)
         last = found[-1] if found else None
         if isinstance(shape, Lines) and isinstance(last, Lines) and (last.pen, last.layer) == (shape.pen, shape.layer):
             last.lines += shape.lines

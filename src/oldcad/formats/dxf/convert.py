@@ -15,7 +15,6 @@ from oldcad.model.shapes import (
     Area,
     BSpline,
     Colour,
-    Dimension,
     DimensionStyle,
     Ellipse,
     Fill,
@@ -308,7 +307,7 @@ class _Converter:
         if not shapes or not _sound(shapes):
             self.drawing.note(f"object-lost: {entity.kind[:40]} with something wrong in it was left out")
             return []
-        self.points += sum(len(getattr(shape, "points", ())) for shape in shapes)
+        self.points += sum(len(getattr(shape, "places", ())) for shape in shapes)
         if self.points > MOST_POINTS:
             self.drawing.problem = self.drawing.problem or "There's too much in the file to read all of it"
             return []
@@ -863,7 +862,7 @@ def _sound(shapes):
     """Whether everything is somewhere sensible."""
     for shape in shapes:
         numbers = []
-        for point in shape.places if isinstance(shape, Dimension) else getattr(shape, "points", ()):
+        for point in getattr(shape, "places", ()):
             numbers += point
         for name in ("centre", "position"):
             numbers += getattr(shape, name, None) or ()

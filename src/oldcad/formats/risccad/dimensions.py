@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.risccad import labels
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Text
+from oldcad.model.shapes import Dimension, Text, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS
 from oldcad.shared.fonts import risccad
@@ -78,10 +78,10 @@ def _ours(item, paper, shown, micrometres):
         return None
     _, code, points, align = best
     style = Ours(code, height, arrow, align=align, **said, reach=math.dist(*points[1:]))
+    places = named(labels.names_of(style), points)
     made = Dimension(
-        labels.KINDS[code], points, 0, look.text, replace(shape.pen, dashes=(), dots=()), style, layer=shape.layer
+        labels.KINDS[code], places, 0, look.text, replace(shape.pen, dashes=(), dots=()), style, layer=shape.layer
     )
-    made.roles = labels.roles_of(style)
     if code in labels.ROUND:
         made.radius = style.reach
     return replace(item, shapes=[made], drawn=None)

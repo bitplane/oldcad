@@ -72,7 +72,7 @@ LIMITS = Limits(
         and shape.degree == 3
         or isinstance(shape, Dimension)
         and isinstance(shape.style, own.Ours)
-        and shape.style.fits(shape.points)
+        and shape.style.fits(shape.places)
     ),
 )
 # The three planes that every drawing has, by which way they face.
@@ -280,7 +280,7 @@ class _Writer:
         elif isinstance(shape, Marker):
             if shape.kind != "point":
                 return
-            parts, style = [(POINT, [point], {}) for point in shape.points], 0
+            parts, style = [(POINT, [point], {}) for point in shape.places], 0
         else:
             parts, style = list(self.parts(shape)), self.style(shape.pen, layer)
         solid = any(len(point) > 2 and point[2] for _, points, _ in parts for point in points)
@@ -311,17 +311,17 @@ class _Writer:
             if shape.degree != 3:
                 yield from self.segments(curves.flatten(shape, ROUGH))
                 return
-            for start in range(0, len(shape.points) - 3, 3):
-                yield CUBIC, shape.points[start : start + 4], {}
+            for start in range(0, len(shape.places) - 3, 3):
+                yield CUBIC, shape.places[start : start + 4], {}
             if closed:
-                yield from self.segments([shape.points[-1], shape.points[0]])
+                yield from self.segments([shape.places[-1], shape.places[0]])
         elif isinstance(shape, Text):
             yield from self.letters(shape)
         elif isinstance(shape, Lines):
             for line in shape.lines:
                 yield from self.segments(line)
         else:
-            points = shape.points if isinstance(shape, Line) else curves.flatten(shape, ROUGH)
+            points = shape.places if isinstance(shape, Line) else curves.flatten(shape, ROUGH)
             closed = closed or isinstance(shape, Line) and shape.closed
             yield from self.segments([*points, points[0]] if closed and points else points)
 
@@ -392,7 +392,7 @@ class _Writer:
         return [self.measure(held, *measured) for measured in self.measured]
 
     def measure(self, held, shape, layer, visible):
-        *points, label = [point[:2] for point in shape.points]
+        *points, label = [point[:2] for point in shape.places]
         group = self.group(layer, False, False, 2 * (len(points) + 1), visible)
         known = held.setdefault(id(group), _Held(group))
         known.update()

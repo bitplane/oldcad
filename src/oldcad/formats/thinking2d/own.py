@@ -8,7 +8,7 @@ import math
 from dataclasses import replace
 
 from oldcad.formats.thinking2d import labels, tables
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 AWAY = 3  # heights of its letters that a text can be from the middle of the line
@@ -36,7 +36,9 @@ def _ours(item, size):
         return None
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     drawn = item.drawn or dimensions.picture(measure, shape.text, look.height, pen)
-    made = Dimension("linear", [a, b], text=words, pen=pen, style=labels.Style(), layer=shape.layer)
+    made = Dimension(
+        "linear", named(("first", "second"), [a, b]), text=words, pen=pen, style=labels.Style(), layer=shape.layer
+    )
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, [(a, b)])]
     return replace(item, shapes=[made, *others], drawn=None)
 

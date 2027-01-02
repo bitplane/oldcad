@@ -198,7 +198,7 @@ def test_dimensions_keep_what_they_measure(name, kind, text, points):
     [item] = [item for item in oldcad.read(DATA / f"{name}.DC").objects if isinstance(item.shapes[0], Dimension)]
     [shape] = item.shapes
     assert (shape.kind, shape.text) == (kind, text)
-    close(shape.points[: len(points)], points)
+    close(shape.places[: len(points)], points)
     assert item.worked_out and any(isinstance(part, Text) and part.text == text for part in item.drawn)
 
 

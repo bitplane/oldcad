@@ -57,7 +57,7 @@ def _keeps(shape):
         return isinstance(shape.style, dimensions.Ours)
     if isinstance(shape, Outline):
         return all(map(_keeps, shape.parts))
-    if isinstance(shape, (Line, BSpline)) and len(shape.points) >= MOST_POINTS:
+    if isinstance(shape, (Line, BSpline)) and len(shape.places) >= MOST_POINTS:
         return False
     return keeps(shape)
 

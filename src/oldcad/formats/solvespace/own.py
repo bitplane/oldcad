@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.solvespace.convert import DOTS, LETTERS
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Dimension, Line
+from oldcad.model.shapes import Dimension, Line, named
 from oldcad.shared import dimensions
 
 NEAR = 1e-4  # how wrong the length of one can be, in lengths of it
@@ -45,7 +45,8 @@ def _ours(original, item):
     unit = original.unit
     if dimensions.has_another_size(original, item):
         return None
-    item = replace(item, shapes=[replace(item.shapes[0], points=[point[:2] for point in item.shapes[0].points])])
+    flat = {name: point[:2] for name, point in item.shapes[0].points.items()}
+    item = replace(item, shapes=[replace(item.shapes[0], points=flat)])
     usual = LETTERS / DOTS / UNITS.get(unit, 1)
     look, left = dimensions.look_of(item, usual), []
     if look and look.straight:
@@ -75,7 +76,7 @@ def _ours(original, item):
         kind, points, label = ANGLE, [centre, *tips], look.middle
         known = [(centre, tip) for tip in tips]
     style = Ours(kind, (measure.value, measure.value * UNITS.get(unit, 1)))
-    made = Dimension(kind, [*points, label], pen=pen, style=style, roles=("",) * (len(points) + 1))
+    made = Dimension(kind, named(("",) * (len(points) + 1), [*points, label]), pen=pen, style=style)
     made.layer = shape.layer
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, known)]
     return replace(item, shapes=[made, *others, *left], drawn=None)

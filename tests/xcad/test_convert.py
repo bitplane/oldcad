@@ -200,7 +200,7 @@ def test_dimensions():
     details = 19, 0, pack("BB11dBB", 77, 1, *range(10), 4, 0, 3)
     dimension = shape(DIMENSION, details, build.text("About a mile"), build.text_style())
     assert (dimension.kind, dimension.text, dimension.radius) == ("unknown", "About a mile", 4)
-    assert dimension.points == [(0, 1), (2, 3), (4, 5)]
+    assert dimension.places == [(0, 1), (2, 3), (4, 5)]
     assert (dimension.style, dimension.text_style.height) == (None, 10)
 
 

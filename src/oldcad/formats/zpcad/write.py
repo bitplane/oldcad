@@ -270,7 +270,7 @@ class _Records:
         if isinstance(shape, Marker):
             if shape.kind == FRAME:
                 return []
-            return [record for point in shape.points for record in self.add(raw.POINT, point[:2], 0)]
+            return [record for point in shape.places for record in self.add(raw.POINT, point[:2], 0)]
         if isinstance(shape, Area):
             return self.area(shape, layer)
         if self.pen(shape.pen.colour, layer) is None:
@@ -286,7 +286,7 @@ class _Records:
         return self.arc(shape, layer, look)
 
     def line(self, shape, layer, look):
-        points = [tuple(point[:2]) for point in shape.points]
+        points = [tuple(point[:2]) for point in shape.places]
         points = [*points, points[0]] if shape.closed else points
         pairs = list(itertools.pairwise(points))
         pairs = [pair for pair in pairs if pair[0] != pair[1]] or pairs[:1]

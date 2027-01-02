@@ -10,7 +10,7 @@ from oldcad.formats import beckercad
 from oldcad.formats.beckercad import document as raw
 from oldcad.formats.beckercad import letters, tables
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Text, named
 from tests.dimension_sheet import found, sheet
 
 HERE = Path(__file__).parents[1] / "data" / "beckercad-st"
@@ -173,7 +173,7 @@ def test_a_dimension_keeps_its_numbers():
     (item,) = [item for item in drawing.objects if item.word == "dimension"]
     (old,) = rows(drawing, raw.DIMENSION)
     shape = item.shapes[0]
-    shape.points = [(x, y + 5) for x, y in shape.points]
+    shape.points = named(tuple(shape.points), [(x, y + 5) for x, y in shape.places])
     after, notes = written(drawing)
     assert not notes
     (new,) = rows(after, raw.DIMENSION)

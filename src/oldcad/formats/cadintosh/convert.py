@@ -9,7 +9,7 @@ from dataclasses import replace
 from oldcad.formats.cadintosh import document as raw
 from oldcad.formats.cadintosh import labels, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import (  # fmt: skip
+from oldcad.model.shapes import (
     Arc,
     Area,
     Bezier,
@@ -24,6 +24,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Place,
     Reference,
     Text,
+    named,  # fmt: skip
 )
 from oldcad.shared import looking, parts, shelf
 
@@ -332,7 +333,7 @@ class _Converter:
         if kind == labels.ANGLE:
             style, radius = replace(style, side=radius), math.dist(first, third)
         text = record.text.decode("mac_roman")
-        shape = Dimension(labels.KINDS[kind], points, radius, text, pen, style, roles=labels.ROLES[kind])
+        shape = Dimension(labels.KINDS[kind], named(labels.ROLES[kind], points), radius, text, pen, style)
         item.shapes, item.drawn, item.worked_out = [shape], labels.dimension(shape), True
 
     def copy(self, record, item):

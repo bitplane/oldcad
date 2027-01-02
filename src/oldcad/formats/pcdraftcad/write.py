@@ -206,7 +206,7 @@ class _Writer:
         that isn't too coarse for the rest."""
         finest = _nice_scale(size, self.new.unit)
         shapes = [shape for item in self.new.everything() for shape in item.shapes]
-        heads = sorted(math.dist(shape.points[2], shape.points[4]) for shape in shapes if isinstance(shape, Dimension))
+        heads = sorted(math.dist(shape.places[2], shape.places[4]) for shape in shapes if isinstance(shape, Dimension))
         if not heads:
             return finest
         wanted = _nice_scale(heads[len(heads) // 2] / ARROW * BIGGEST / math.sqrt(2), self.new.unit)
@@ -392,7 +392,7 @@ class _Writer:
         return [Element.along(raw.JOINED, points, *style)] if points else []
 
     def dimension(self, shape, grid):
-        first, second, line, high, _ = shape.points
+        first, second, line, high, _ = shape.places
         upright = shape.kind == "vertical"
         size = round(math.dist(line, high) / letters.HEIGHT / grid.scale * raw.UNITS_OF_TEXT)
         size = max(1, min(round(LARGEST_TEXT * raw.UNITS_OF_TEXT), size))
@@ -468,8 +468,8 @@ def _points(shape):
     if isinstance(shape, Conic):
         return [shape.start, shape.corner, shape.end]
     if isinstance(shape, Dimension):
-        return shape.points[:3]
-    return [point[:2] for points in (shape.lines if isinstance(shape, Lines) else [shape.points]) for point in points]
+        return shape.places[:3]
+    return [point[:2] for points in (shape.lines if isinstance(shape, Lines) else [shape.places]) for point in points]
 
 
 def _around(points):

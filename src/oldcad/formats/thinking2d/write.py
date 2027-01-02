@@ -199,7 +199,7 @@ class _Writer:
             words = shape.text.encode("cp1252", "replace")
             if len(words) > MOST_LETTERS:
                 self.new.note(f"text-lost: A text with more than {MOST_LETTERS} letters was cut")
-            self.add(raw.MEASURE, map(self.sheet.at, shape.points), shape.pen.colour, (1,), words[:MOST_LETTERS])
+            self.add(raw.MEASURE, map(self.sheet.at, shape.places), shape.pen.colour, (1,), words[:MOST_LETTERS])
         else:
             self.line(shape)
 
@@ -246,7 +246,7 @@ class _Writer:
             pattern = tables.DASHES[style]
             size = sum(shape.pen.dashes) * self.sheet.size / sum(pattern)
             straight = isinstance(shape, Line)
-            points = shape.points if straight else []
+            points = shape.places if straight else []
             short = len(points) > 2 and not parts.is_box(points)
             if width > 1 or short or straight and not 1 / NEAR < size < NEAR:
                 # The program starts its dashes again on each line, doesn't have them on a wide one, and only has
@@ -272,7 +272,7 @@ class _Writer:
         colour, look = shape.pen.colour, (width, int(self.crossed), style)
         shape = parts.untilted(shape)
         if isinstance(shape, Line):
-            points = [self.sheet.at(point) for point in shape.points]
+            points = [self.sheet.at(point) for point in shape.places]
             if shape.closed and parts.is_box(points):
                 self.add(raw.RECTANGLE, points[::2], colour, look)
                 return
@@ -285,8 +285,8 @@ class _Writer:
                 self.add(raw.LINE, ends, colour, (width, style))
             return
         if isinstance(shape, Bezier):
-            for start in range(0, len(shape.points) - 3, 3):
-                self.add(raw.BEZIER, map(self.sheet.at, shape.points[start : start + 4]), colour, (width, 0, style))
+            for start in range(0, len(shape.places) - 3, 3):
+                self.add(raw.BEZIER, map(self.sheet.at, shape.places[start : start + 4]), colour, (width, 0, style))
             return
         kind, found = raw.ARC, shape
         if isinstance(shape, Outline):
@@ -421,7 +421,7 @@ class _Writer:
 
     def marker(self, shape):
         if shape.kind == "point":
-            self.solid(Line(shape.points[:1] * 2, Pen()), 1, tables.SOLID)
+            self.solid(Line(shape.places[:1] * 2, Pen()), 1, tables.SOLID)
         elif shape.kind != CENTRE:
             self.new.note("marker-lost: A mark for the screen was left out")
 

@@ -12,7 +12,7 @@ from oldcad.formats.easycad import labels
 from oldcad.formats.fastcad import dimensions as others
 from oldcad.formats.fastcad import tables
 from oldcad.formats.fastcad.labels import FILLED, NONE
-from oldcad.model.shapes import Dimension
+from oldcad.model.shapes import Dimension, named
 from oldcad.shared import dimensions
 from oldcad.shared.dimensions import DIAMETER, RADIUS
 
@@ -107,7 +107,7 @@ def _ours(item, usual):
         name, roles = "angle", ("corner", "start", "arc at", "end", "", "")
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
     made = Ours(flags, style, look.font, look.proportional)
-    made = Dimension(name, points, size, look.text, pen, made, roles=roles, layer=shape.layer)
+    made = Dimension(name, named(roles, points), size, look.text, pen, made, layer=shape.layer)
     return replace(item, shapes=[made], drawn=None)
 
 
@@ -148,7 +148,7 @@ def packed(style):
 
 def entity(shape, style):
     """The kind and the body of one, given the number of its style."""
-    points, flags = [tuple(point[:2]) for point in shape.points], shape.style.flags
+    points, flags = [tuple(point[:2]) for point in shape.places], shape.style.flags
     flat = [value for point in points for value in point]
     nowhere = 0, 0, 0  # as its text hasn't been moved
     if shape.kind == "linear":

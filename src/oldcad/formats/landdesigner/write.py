@@ -65,7 +65,7 @@ def keeps(thing):
     """Whether something odd can stay: a tape measure, or a whole circle or ellipse, which becomes a line with many
     sides."""
     if isinstance(thing, Dimension):
-        return isinstance(thing.style, own.Tape) and thing.style.fits(thing.points)
+        return isinstance(thing.style, own.Tape) and thing.style.fits(thing.places)
     return isinstance(thing, (Arc, Ellipse)) and abs(thing.end - thing.start) >= math.tau - 1e-9
 
 
@@ -332,7 +332,7 @@ class _Writer:
 
     def tape(self, shape):
         """A tape measure, which the program writes the length on."""
-        points = [self.at(point) for point in shape.points]
+        points = [self.at(point) for point in shape.places]
         geometry = replace(_outline(raw.POINTS[0], points, 0.01, 0.01, (32, 0, 0)), limits=TAPE_LIMITS)
         dots = self.dots(shape.style.height)
         # The program's own are always the same size, and smaller ones are hard to read.
