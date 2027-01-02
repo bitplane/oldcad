@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.floorplanplus import document as raw
-from oldcad.formats.floorplanplus import tables
+from oldcad.formats.floorplanplus import own, tables
 from oldcad.formats.floorplanplus.convert import PROGRAM, Look, convert
 from oldcad.formats.floorplanplus.document import Document, Record
 from oldcad.model import drawing
@@ -28,7 +28,9 @@ DEFAULT_ARROW = 3
 
 def keeps(thing):
     """Whether something can stay that not every drawing has, which is the program's own dimensions."""
-    return isinstance(thing, Dimension) and isinstance(thing.style, Look) and len(thing.points) == 2
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+        return False
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
 
 
 LIMITS = Limits(
@@ -67,7 +69,8 @@ def write(original):
     kept = _kept(before, original) if before else {}
     # The program only shows the first level, so the layers of other drawings can't be levels.
     levels = {"layers": raw.LEVELS, "hides_layers": True} if original.program == PROGRAM else {}
-    new = simplify(at_real_size(original), replace(LIMITS, **levels), same=kept)
+    real = own.remade(at_real_size(original), kept)
+    new = simplify(real, replace(LIMITS, **levels), same=kept)
     if not levels and len(new.layers) > 1:
         new.note(f"layer-changed: {PROGRAM} only shows one level of a building, so all the layers are on that")
     data = _Writer(original, new, source, kept).run()
