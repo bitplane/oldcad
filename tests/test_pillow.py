@@ -115,6 +115,7 @@ SAMPLES = {
     "minidraft": "minidraft-atari",
     "multicad": "multicad-atari",
     "northcad": "northcad-3d",
+    "ocad": "ocad",
     "pcdraftcad": "pc-draft-cad",
     "powercadd": "power-cadd",
     "protocad": "protocad-3d",

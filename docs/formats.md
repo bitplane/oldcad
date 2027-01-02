@@ -47,6 +47,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [MegaCAD Lt 1.5](megacad.md) | `megacad` | `.prt`, `.mac` | yes | `.prt` |
 | [Metasequoia LE 2.1](metasequoia-le.md) | `metasequoia` | `.mqo`, `.mqm` | yes | `.mqo` |
 | [MTcad 2.22](mtcad.md) | `mtcad` | `.dra`, `.par` | yes | `.dra` |
+| [OCAD 6](ocad.md) | `ocad` | `.ocd` | yes | yes |
 | [QuikGrid 3.1 and 5.4, for contour maps](quikgrid.md) | `quikgrid` | `.qg`, `.grd` | yes | `.qg` |
 | [Sailcut CAD 1.2, for sails](sailcut-cad.md) | `sailcut` | `.saildef`, `.sail3d`, `.sailrig`, `.txt`, `.sp4` | yes | `.sail3d`, `.sailrig` |
 | [SunsetCAD 1.00, Windows 3.1](sunsetcad.md) | `sunsetcad` | `.ssd` | yes | yes |
@@ -85,6 +86,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **MegaCAD Lt 1.5.** Reads it, and what older versions saved. Writes `.prt` for 1.5, and changes to a `.mac`. New dimensions become its own. It has 15 colours, 8 widths and a few kinds of dashes, so everything gets the nearest. Filled areas are close lines, long texts are cut up, and a pattern that isn't parallel lines becomes loose lines.
 - **Metasequoia LE 2.1.** Reads it with its curved patches, mirrors and lathes made. Blobs are about the right size, and don't flow into each other. Reads the pictures on things, but not the ones that say how see-through or bumpy something is. Writes `.mqo`, with solids and areas as faces, and lines and texts as lines.
 - **MTcad 2.22.** Reads it with the drawings, texts and pictures that it's linked to if they're in the same folder. Writes `.dra` with new pictures as frames, and changes to a `.par`.
+- **OCAD 6.** Each symbol is a layer. Reads everything but the picture under a map, which is another file. Places are counted from the middle of the paper, and not from the real-world point that a map can have. New maps get a symbol for each look that's on a layer. It draws colour by colour, so a colour that lies both under and over another is in its table twice. Copies of a symbol stay copies if they only have lines and plain areas, and aren't stretched. Dimensions become lines and text, and sizes below 1:1 aren't kept.
 - **QuikGrid 3.1 and 5.4, for contour maps.** Reads it with the contours that it opens with. `oldcad.formats.quikgrid.read` also opens the points in an `.xyz`, which could be from anything. Writes `.qg`, with the heights of a surface or of whatever is on top of a solid, and nothing flat.
 - **Sailcut CAD 1.2, for sails.** Works out the shape of a sail from its `.saildef`, in one piece and without the seams between its panels. Flat panels are put one above the other, as the file has them all in one place. Writes panels and rigs. Everything but cloth becomes lines, which the program shows in blue.
 - **SunsetCAD 1.00, Windows 3.1.** Writes it, with round dots as its own.
