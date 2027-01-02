@@ -33,6 +33,10 @@ USUAL = {
 # for the font that a program without the right one is likely to use.
 NARROW, WIDE = "il!|.:;,'`ijI", "mwMW@%"
 LETTER = 0.8  # how wide a letter is, in heights
+# A length in feet, or feet and inches.
+FEET = re.compile(r"(\d+)\s*'[\s-]*(\d+(?:\.\d+)?)?(?:[\s-]*(\d+)/(\d+))?\s*\"?")
+FINEST = 64  # parts of an inch that anybody writes
+ENDINGS = {"mm": ("mm",), "cm": ("cm",), "m": ("m",), "in": ('"', "in"), "ft": ("'", "ft")}  # of a length
 NUMBER = re.compile(r"\d+ \d+/\d+|\d+/\d+|\d*[.,]\d+|\d+")
 
 
@@ -700,6 +704,27 @@ def reading(text, measure):
         if abs(whole - value) <= 0.51 * step and (whole or not value):
             return Reading(text[: found.start()], number, text[found.end() :])
     return None
+
+
+def only_value(look, unit):
+    """How much a dimension says that it is, in the drawing's unit or degrees, or None if that isn't what it measures or
+    it has any other words. So a program that works out the number itself can have it."""
+    measure = look.measure
+    text = without_sign(look.text.strip(), measure).strip()
+    if unit in ("in", "ft") and measure.type not in (ANGULAR, THREE_POINT) and (feet := FEET.fullmatch(text)):
+        whole, inches, above, below = feet.groups()
+        part = int(above) / (int(below) or 1) if above else 0
+        said = (int(whole or 0) * 12 + float(inches or 0) + part) / (12 if unit == "ft" else 1)
+        near = 0.5 / (int(below) if above and int(below) else FINEST) / (12 if unit == "ft" else 1)
+        return said if abs(said - measure.value) <= 1.02 * near + 1e-4 * measure.value else None
+    found = reading(text, measure)
+    if not found or found.before.strip() or found.after.strip().lower() not in ("", *ENDINGS.get(unit, ("mm",))):
+        return None
+    if "/" in found.number:
+        *wholes, part = found.number.split()
+        above, below = map(int, part.split("/"))
+        return sum(map(int, wholes)) + above / (below or 1)
+    return float(found.number.replace(",", "."))
 
 
 def around_number(text, measure=None):

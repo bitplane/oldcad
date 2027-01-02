@@ -5,7 +5,6 @@ and text.
 """
 
 import math
-import re
 from dataclasses import dataclass, replace
 
 from oldcad.formats.solvespace.convert import DOTS, LETTERS
@@ -14,9 +13,6 @@ from oldcad.model.shapes import Dimension, Line
 from oldcad.shared import dimensions
 
 NEAR = 1e-4  # how wrong the length of one can be, in lengths of it
-FINEST = 64  # parts of an inch
-FEET = re.compile(r"(\d+)\s*'[\s-]*(\d+(?:\.\d+)?)?\s*(?:(\d+)/(\d+))?\s*\"?")
-ENDINGS = {"mm": ("mm",), "cm": ("cm",), "m": ("m",), "in": ('"', "in"), "ft": ("'", "ft")}
 LENGTH, DIAMETER, ANGLE = "length", "diameter", "angle"
 
 
@@ -55,7 +51,7 @@ def _ours(original, item):
     if look and look.straight:
         item, left = dimensions.along_itself(item)
         look = dimensions.look_of(item, usual)
-    if not look or not _says(look, unit):
+    if not look or not look.measure.value or dimensions.only_value(look, unit) is None:
         return None
     shape, measure = item.shapes[0], look.measure
     pen = replace(shape.pen, dashes=(), dots=(), width=0)
@@ -83,17 +79,3 @@ def _ours(original, item):
     made.layer = shape.layer
     others = [Line(list(pair), pen, layer=shape.layer) for pair in dimensions.other_lines(look, drawn, known)]
     return replace(item, shapes=[made, *others, *left], drawn=None)
-
-
-def _says(look, unit):
-    """Whether what it says is only the measurement."""
-    measure = look.measure
-    text = dimensions.without_sign(look.text.strip(), measure).strip()
-    if unit in ("in", "ft") and (feet := FEET.fullmatch(text)):
-        whole, inches, above, below = feet.groups()
-        said = int(whole) * 12 + float(inches or 0) + int(above or 0) / int(below or 1)
-        real = measure.value * UNITS[unit] / UNITS["in"]
-        return abs(said - real) <= max(0.5 / FINEST, NEAR * real) and bool(measure.value)
-    found = dimensions.reading(text, measure)
-    endings = ("", *ENDINGS.get(unit, ("mm",)))
-    return bool(found and measure.value and not found.before.strip() and found.after.strip().lower() in endings)

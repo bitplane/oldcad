@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.homeplandos import document as raw
-from oldcad.formats.homeplandos import figures, labels, letters
+from oldcad.formats.homeplandos import figures, labels, letters, own
 from oldcad.formats.homeplandos.convert import BASELINE, DOTS, INK, PAPER, PROGRAM, THICK, Look, convert, symbol_of
 from oldcad.formats.homeplandos.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Place, Reference, Text
@@ -53,6 +53,8 @@ def keeps(thing):
 def _is_ours(thing, metric):
     """Whether a dimension is one that the program would show with the same number."""
     if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+        return False
+    if isinstance(thing.style, own.Ours) and not thing.style.fits(thing.points):
         return False
     (x, y), (right, top) = (point[:2] for point in thing.points)
     return thing.style.metric == metric and min(abs(right - x), abs(top - y)) < CLOSE and not thing.text
@@ -111,6 +113,8 @@ def write(original):
     else:
         sheet, step, notes = _fit(simplify(original, limits, same=same), inch)
         source = Document.new(step, metric)
+    if math.isclose(sheet.dot, source.step * inch):
+        original = own.remade(original, same, source.step, metric)
     for saving in SAVINGS:
         if saving.bare:
             limits = replace(limits, keeps_fill=lambda fill: True)
@@ -306,7 +310,14 @@ class _Writer:
             case Reference():
                 return [self.figure(shape)]
             case Dimension():
-                return [self.record(raw.DIMENSION, [value for point in shape.points for value in self.at(point)])]
+                (x, y), (right, bottom) = map(self.at, shape.points)
+                if isinstance(shape.style, own.Ours):
+                    # Both ends went to the nearest dot, which could make it one too long or too short.
+                    if abs(right - x) > abs(bottom - y):
+                        right, bottom = x + math.copysign(shape.style.length, right - x), y
+                    else:
+                        right, bottom = x, y + math.copysign(shape.style.length, bottom - y)
+                return [self.record(raw.DIMENSION, [x, y, int(right), int(bottom)])]
         self.lose(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
