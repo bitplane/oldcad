@@ -134,6 +134,13 @@ def test_many_things_on_top_of_each_other():
     assert [solid.points[0][0] for solid in document.solids] == [near(30 * number / 19) for number in range(20)]
 
 
+def test_an_area_like_the_paper_only_stays_if_it_hides_something():
+    square = Area([[(0, 0), (40, 0), (40, 20), (0, 20)]], Fill(WHITE))
+    line = Line([(5, 5), (30, 5)], Pen(colour=RED))
+    counts = [len(written(made(*shapes))[0].solids) for shapes in ((square, line), (line, square))]
+    assert counts == [1, 2]
+
+
 def test_no_side_of_a_line_shows():
     """But one in the whole object has to, or the program gives them all to it."""
     (solid,) = written(made(Line([(0, 0), (10, 0), (10, 10), (20, 10)])))[0].solids

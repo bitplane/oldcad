@@ -252,6 +252,9 @@ class _Writer:
             else:
                 found = self.area(shape) if isinstance(shape, Area) else self.lines(shape)
                 if not self.deep:
+                    look = shape.fill if isinstance(shape, Area) else shape.pen
+                    if self.new.rgb(look.colour, layer) == BLACK and not self.layers.covers(found):
+                        continue  # as it's the paper, and there's nothing for it to hide
                     found = self.layers.over(found, shade)
                 # A strip has no sides that show, as their lines would hide it.
                 found = _outlined(found) if isinstance(shape, Area) else [(three, 0) for three in found]
