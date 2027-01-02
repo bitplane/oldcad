@@ -162,9 +162,13 @@ def test_print_files_have_the_lines_of_the_model(path):
 
 def test_print_files_say_their_scale():
     drawing = oldcad.read(DATA / "TOOLS.PRF")
-    assert drawing.layers[1].scale == 100 and drawing.millimetres == (262, 200)
+    assert (
+        drawing.views[1].scale == 100
+        and {item.view for item in drawing.objects} == {1}
+        and drawing.millimetres == (262, 200)
+    )
     bigger = oldcad.read(DATA / "fine" / "RECTZ50.PRF")
-    assert bigger.layers[1].scale == 50 and bigger.millimetres == (262, 200)
+    assert bigger.views[1].scale == 50 and bigger.millimetres == (262, 200)
     xs, ys = zip(*(point for item in bigger.objects for point in item.shapes[0].points), strict=True)
     assert (min(xs), max(xs) - min(xs), max(ys) - min(ys)) == near((6.55, 4, 3))
 
