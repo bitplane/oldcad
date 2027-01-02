@@ -31,6 +31,9 @@ OTHERS = {
     "μ": "u",
     "ł": "l",
     "Ł": "L",
+}
+# What's near enough to these, if there's no other font on the computer that has them.
+ROUGHLY = {
     "æ": "ae",
     "Æ": "AE",
     "œ": "oe",
@@ -50,7 +53,7 @@ OTHERS = {
 }
 
 
-def plain(text, font):
+def plain(text, font, roughly=False):
     """The text with only letters that the font has, if they're all that's missing, and the accents to put on them.
 
     Each accent is with the number of its letter.
@@ -59,7 +62,7 @@ def plain(text, font):
     for letter in text:
         parts = letter
         if not has(font, letter):
-            parts = OTHERS.get(letter) or unicodedata.normalize("NFD", letter)
+            parts = OTHERS.get(letter) or roughly and ROUGHLY.get(letter) or unicodedata.normalize("NFD", letter)
             bases = [part for part in parts if not unicodedata.combining(part)]
             if not all(has(font, base) for base in bases):
                 parts = letter

@@ -396,9 +396,9 @@ def test_a_frame_on_the_edge_of_the_sheet(size):
     assert [image.getpixel(place) for place in middles] == [(0, 0, 0)] * 4
 
 
-def test_common_signs_look_the_same_without_a_font_for_them(monkeypatch):
-    """Pillow's own font doesn't have these, and one more of a computer's fonts would change the whole text."""
-    monkeypatch.setattr(raster, "_wide_font", lambda: pytest.fail("another font"))
+def test_common_signs_on_a_computer_without_a_font_for_them(monkeypatch):
+    """Pillow's own font doesn't have these, and would show a box for each."""
+    monkeypatch.setattr(raster, "_wide_font", lambda: None)
     seen = []
     for text in ("€", "C", "£", "L", "½ æ – ×", "1/2 ae - x"):
         words = Text((0, 0), text, "", 10, 10)
