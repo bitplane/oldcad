@@ -2,6 +2,7 @@
 
 import itertools
 import math
+from collections import Counter
 
 from oldcad.shared import geometry, triangles
 from oldcad.shared.hiding import normal_of
@@ -22,6 +23,12 @@ def upwards(three):
     """A flat triangle that can be seen from above."""
     a, b, c = three
     return three if (b[0] - a[0]) * (c[1] - a[1]) >= (b[1] - a[1]) * (c[0] - a[0]) else three[::-1]
+
+
+def is_closed(faces):
+    """Whether every side of a face is another one's too, the other way round."""
+    sides = Counter((a, b) for face in faces for a, b in zip(face, [*face[1:], face[0]], strict=True))
+    return all(sides[b, a] == count for (a, b), count in sides.items())
 
 
 def volume(faces):

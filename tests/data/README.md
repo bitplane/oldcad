@@ -456,4 +456,5 @@ Each folder has its own README, with what is in every file:
   `post-foot` is the bolted splice of an old shed post from the film.
 - `stratos-pipecad`: pipe layouts (`.pl`) with their DXF exports and a parts list from Stratos PipeCAD 3.7
 - `maxoncad-full`: drawings (`.mcdraw`, `.v1`), symbol libraries, DXF, HP-GL, EPS and page pictures from the full
-  MaxonCAD 2.5
+  MaxonCAD 2.5. `fine` has 59 more that differ in one thing, in all eight formats: arcs each way round, hatches, turned
+  symbols, kinds of text and dimension. A picture shows each drawing file opened again

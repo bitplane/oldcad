@@ -7,8 +7,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.versacadmac import document as raw
-from oldcad.formats.versacadmac import own, tables
-from oldcad.formats.versacadmac.document import letters
+from oldcad.formats.versacadmac import own
 from oldcad.model import drawing
 from oldcad.model.shapes import (
     Arc,
@@ -29,11 +28,8 @@ from oldcad.shared import curves, looking
 USUAL_GROUPS = "", "neu", "new"  # that everything is in, until somebody names another
 MOST_SIDES = 1000
 TICK, SLASHES = 1, (2, 3, 4, 5)  # what can be on the end of a dimension
-PAST = 3 / 16  # inches that a line goes past the last two kinds of slash
 MOST_VARIED = 300000  # objects to go through for the versions of symbols that have the look of a copy
 STEP = 1 / 64  # inches in the drawing for each step of width after the first, in a library
-ARROW = 0.15625, math.radians(8)  # inches, and half the angle at the tip
-SLASHED = 0.14  # inches that the ends of a slash are across and up from its middle
 KINDS = {
     raw.LINE: "line",
     raw.RECTANGLE: "rectangle",
@@ -53,15 +49,17 @@ def convert(document, tolerant=False):
 class _Converter:
     def __init__(self, document, tolerant):
         self.document = document
+        self.tables = document.tables
         self.tolerant = tolerant
         self.numbers = itertools.count(1)
         self.problem = document.problem
         self.groups = {}
 
     def run(self):
-        document = self.document
+        document, tables = self.document, self.tables
         self.unit = tables.UNITS.get(document.unit, "") if document.head else ""
         self.new = drawing.Drawing("VersaCAD", [], self.unit, palette=tables.COLOURS, source=document)
+        self.new.paper = tables.PAPER
         if not document.head:
             self.new.problem = self.problem
             return self.new
@@ -83,14 +81,28 @@ class _Converter:
         self.new.symbols = [symbol for symbol in self.new.symbols if symbol.id not in spare]
         used = {item.layer for item in self.new.everything() if item.layer is not None}
         for number in sorted(used):
-            black = Colour(tables.LAST_COLOUR, tables.COLOURS[-1])
-            self.new.layers[number] = drawing.Layer(number, black, visible=not document.hides(number))
+            ink = Colour(tables.INK, tables.COLOURS[tables.INK])
+            self.new.layers[number] = drawing.Layer(number, ink, visible=not document.hides(number))
         self.new.groups = [drawing.Group(name, members) for name, members in self.groups.items()]
         self.new.problem = self.problem
         if not document.library and len(document.head) >= raw.WINDOW_NOW + 32:
             left, right, bottom, top = struct.unpack_from(">4d", document.head, raw.WINDOW_NOW)
             looking.add(self.new, "", (left, bottom, right, top), last=True)
+            self.windows()
         return self.new
+
+    def windows(self):
+        """The places in the drawing that somebody saved."""
+        for place in range(raw.SETTINGS * raw.SIZE, len(self.document.head) - raw.SIZE + 1, raw.SIZE):
+            window = raw.Record(self.document.head[place : place + raw.SIZE], codec=self.tables.CODEC)
+            if window.flags & raw.STATUS == raw.WINDOW:
+                try:
+                    left, right, bottom, top = window.reals(2, 4)
+                except FormatError as error:
+                    self.damaged(error)
+                    continue
+                name = raw.letters(window.data[0x22:0x2A], window.codec)
+                looking.add(self.new, name, (left, bottom, right, top))
 
     def damaged(self, error):
         if not self.tolerant:
@@ -101,22 +113,21 @@ class _Converter:
         """How long an inch on paper is, the pattern of a dashed line, and each step of its width."""
         document = self.document
         real = drawing.UNITS["in"] / drawing.UNITS.get(self.unit, 1)
-        self.inch, self.pattern, self.step = real, 1, STEP * real
+        self.pattern, self.step = 1, STEP * self.tables.width_unit(real)
+        self.sizes = self.tables.sizes(None, real)
         if document.library:
             return
         head = raw.Record(document.head)
         try:
-            left, right = head.reals(raw.WINDOW_BASE, 2)
+            self.sizes = self.tables.sizes(head, real)
             (pattern,), (step,) = head.reals(raw.DASHES, 1), head.reals(raw.WIDTH_STEP, 1)
         except FormatError as error:
             self.damaged(error)
             return
-        if right > left:
-            self.inch = (right - left) / tables.SCREEN_INCH
         if pattern > 0:
             self.pattern = pattern
         if step > 0:
-            self.step = step * real
+            self.step = step * self.tables.width_unit(real)
 
     def lay_out(self):
         """Show what's in a library, in rows as the program does."""
@@ -188,7 +199,7 @@ class _Converter:
         """Whether a text is the other way up than its angle says, in a copy of a symbol."""
         (_, up), turn = copy
         angle = math.pi - angle if up else angle
-        other = bool(self.document.switches & raw.UPRIGHT) and tables.upside_down(angle + turn)
+        other = bool(self.document.switches & raw.UPRIGHT) and self.tables.upside_down(angle + turn)
         return other != up
 
     def objects(self, records):
@@ -276,11 +287,13 @@ class _Converter:
 
     def pen(self, record):
         number, step, style = record.colour, record.data[4], record.data[7]
+        tables, pattern = self.tables, self.tables.style(record.data[7])
         return Pen(
             width=max(0, step - 1) * self.step,
-            dashes=tuple(length * self.pattern for length in tables.style(style)),
-            colour=Colour(number, tables.COLOURS[min(number, tables.LAST_COLOUR)]),
-            name="" if style <= len(tables.STYLES) else f"number {style}",
+            dots=tuple(length * tables.DOTS for length in pattern) if tables.DOTS else (),
+            dashes=() if tables.DOTS else tuple(length * self.pattern for length in pattern),
+            colour=Colour(number, tables.colour(number)),
+            name="" if pattern or style <= len(tables.STYLES) else f"number {style}",
         )
 
     def middle(self, record):
@@ -293,13 +306,13 @@ class _Converter:
 
     def cross(self, point, pen):
         x, y = point
-        arm = self.inch / 16
+        arm = self.sizes.cross
         lines = [[(x - arm, y), (x + arm, y)], [(x, y - arm), (x, y + arm)]]
-        return Lines(lines, replace(pen, dashes=(), width=0))
+        return Lines(lines, replace(pen, dashes=(), dots=(), width=0))
 
     def spot(self, record):
         """What a point looks like: a dot, an arrowhead or a cross."""
-        pen = replace(self.pen(record), dashes=())
+        pen = replace(self.pen(record), dashes=(), dots=())
         marks, point = record.data[3], record.place
         shapes = []
         if marks & 0xC:
@@ -310,7 +323,7 @@ class _Converter:
 
     def head(self, tip, angle):
         """An arrowhead, whose angle is the way from its tip to its tail."""
-        size, half = self.inch * ARROW[0], ARROW[1]
+        size, half = self.sizes.arrow, self.sizes.lean
         ends = [
             (tip[0] + size * math.cos(turn), tip[1] + size * math.sin(turn)) for turn in (angle - half, angle + half)
         ]
@@ -321,7 +334,7 @@ class _Converter:
         across, up = record.reals(0x50, 2)
         # There's room to say that it has an arrowhead at the start too, but the program doesn't draw it.
         ends = "", "arrow" if record.data[3] & 0xC else ""
-        sizes = 0, self.inch * ARROW[0] if any(ends) else 0
+        sizes = 0, self.sizes.arrow if any(ends) else 0
         return [Line([(x, y), (x + across, y + up)], self.pen(record), ends=ends, end_sizes=sizes)]
 
     def _rectangle(self, record):
@@ -355,7 +368,7 @@ class _Converter:
         return "ellipse" if whole else "elliptical arc", [shape]
 
     def _text(self, record):
-        wide, high = record.reals(0x50, 2)
+        wide, high = self.text_size(record)
         text, angle = record.text, record.rotation
         if not text.strip() or not wide or not high:
             return []
@@ -366,15 +379,15 @@ class _Converter:
         text = Text(
             record.place,
             text,
-            tables.font(record.data[0x60]),
+            self.tables.font(record.data[0x60]),
             high,
             wide,
             angle,
-            letter_spacing=tables.LETTER_GAP,
+            letter_spacing=self.tables.LETTER_GAP,
             proportional=False,
             mirrored=mirrored,
-            pen=replace(self.pen(record), dashes=(), width=0),
-            length=tables.width(text) * wide,
+            pen=replace(self.pen(record), dashes=(), dots=(), width=0),
+            length=self.tables.width(text) * wide,
         )
         flips, _ = self.copy
         if any(flips):
@@ -385,6 +398,12 @@ class _Converter:
             # The copy mirrors it again.
             text = curves.moved(text, Place.at((0, 0), tuple(-1 if flip else 1 for flip in flips)), text.height)
         return [text]
+
+    def text_size(self, record):
+        if self.document.small_sizes:
+            wide, _, high = record.reals(0x50, 3, "f")
+            return wide, high
+        return record.reals(0x50, 2)
 
     def _bezier(self, record):
         x, y = record.place
@@ -398,7 +417,7 @@ class _Converter:
     def _symbol(self, record):
         sizes = record.reals(0x6C, 2)
         symbol = self.known.get(record.number(0x7C))
-        name = symbol.name if symbol else letters(record.data[0x50:0x59])
+        name = symbol.name if symbol else raw.letters(record.data[0x50:0x59], record.codec)
         place = Place.at(record.place, sizes, record.rotation)
         return [Reference(name, place, self.version(record, sizes))]
 
@@ -414,7 +433,7 @@ class _Converter:
             return []
         way = (across / length, 0) if level else (0, up / length) if upright else (across / length, up / length)
         side = (0, 1) if level else (1, 0) if upright else (-way[1], way[0])
-        off = self.inch / 16
+        off = self.sizes.off
 
         def at(along, out):
             return x + way[0] * along + side[0] * out, y + way[1] * along + side[1] * out
@@ -428,7 +447,7 @@ class _Converter:
         angle, mark = math.atan2(way[1], way[0]), flags >> 6 & 15
         ends = at(0, depth), at(length, depth)
         if flags & 0x20:
-            size = self.inch / 4
+            size = self.sizes.outside
             lines += [[ends[0], at(-size, depth)], [ends[1], at(length + size, depth)]]
             angle += math.pi
         elif flags & 0x10:
@@ -436,7 +455,7 @@ class _Converter:
         else:
             lines.append(list(ends))
         if mark in SLASHES[2:]:
-            size = self.inch * PAST
+            size = self.sizes.past
             lines += [[ends[0], at(-size, depth)], [ends[1], at(length + size, depth)]]
         lines += [self.mark(mark, ends[0], angle), self.mark(mark, ends[1], angle + math.pi)]
         return [Lines([line for line in lines if line], self.pen(record))]
@@ -446,7 +465,7 @@ class _Converter:
         if kind == TICK:
             return self.head(point, angle)
         if kind in SLASHES:
-            arm = self.inch * SLASHED
+            arm = self.sizes.slash
             angle -= 0 if kind % 2 == 0 else math.pi / 2
             cos, sin = math.cos(angle) * arm, math.sin(angle) * arm
             return [(point[0] - cos - sin, point[1] - sin + cos), (point[0] + cos + sin, point[1] + sin - cos)]
@@ -462,7 +481,7 @@ class _Converter:
             pieces = [(ends[0], found.middle - gap), (found.middle + gap, ends[1])]
         else:
             pieces = [ends]
-        inward, size, lines = math.copysign(math.pi / 2, found.turn), self.inch * ARROW[0], []
+        inward, size, lines = math.copysign(math.pi / 2, found.turn), self.sizes.arrow, []
         for angle, way in zip(ends, (inward, -inward), strict=True):
             if found.radius:
                 way += math.copysign(size / found.radius / 2, way)
@@ -484,7 +503,7 @@ def _dressed(record, look):
     if colour:
         data[0x4E:0x50] = (record.kind << 12 | colour).to_bytes(2, "big")
     data[4], data[7] = width or data[4], style or data[7]
-    return raw.Record(bytes(data), record.note)
+    return replace(record, data=bytes(data))
 
 
 def _mirrored(text, flips):

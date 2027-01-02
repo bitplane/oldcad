@@ -65,6 +65,10 @@ PLACES = {
             "TurboDraw small",
             "TurboDraw large",
         ),
+        "oldcad.formats.versacad.letters": (
+            "VersaCAD Block",
+            "VersaCAD Slant",
+        ),
         "oldcad.formats.versacadmac.letters": (
             "VersaCAD Stick",
             "VersaCAD Round",

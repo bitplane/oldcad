@@ -11,6 +11,7 @@ import struct
 from dataclasses import dataclass, field
 
 from oldcad.errors import FormatError, UnknownFormat
+from oldcad.formats.versacadmac import tables
 from oldcad.shared.macfile import MacFile, is_wrapped
 
 SIZE = 128
@@ -19,6 +20,7 @@ LIBRARY_START = 4  # where the slots of a library are
 MAC_DRAWING, MAC_LIBRARY, MAC_CREATOR = b"2D  ", b"2DL ", b"VCAD"
 MAC_TYPES = MAC_DRAWING, MAC_LIBRARY
 VERSIONS = 52, 53, 54  # 1.x and VersaLINK write 52, and 2.1 writes 54
+SMALL = 60  # the first that has the sizes of texts in fewer bytes
 STATUS, VALID, TEMPLATE, FIRST, IN_SYMBOL = 0x1F, 0x20, 0x80, 0x40, 0x100  # bits of the first word
 NOTE, WINDOW, PLOTTER, SYMBOL, OBJECT = range(8, 13)  # what a record can be, after the settings
 LINE, RECTANGLE, ROUND, TEXT, LINEAR, BEZIER, POINT, PLACED, ANGULAR = range(1, 10)  # what an object can be
@@ -31,7 +33,7 @@ PREFIX = 16  # bytes that Pillow has of a file when it asks what it is
 VERSION, TOTALS, COLUMNS, TIME = 2, 4, 6, 14
 WINDOW_NOW, WINDOW_BASE = 0x82, 0xA2
 UNIT, SWITCHES, LEVELS = 0x14A, 0x182, 0x184
-DASHES, WIDTH_STEP = 0x1C0, 0x1C8
+ARROW, DASHES, WIDTH_STEP, MARKS = 0x1B0, 0x1C0, 0x1C8, 0x1D8
 SHOW_WORDS, UPRIGHT, SHOW_TEMPLATES, SHOW_MARKS = 0x1000, 0x800, 2, 1
 ALL_LEVELS = 1
 
@@ -42,6 +44,7 @@ class Record:
 
     data: bytes
     note: bytes = b""  # the record after it, if its text needed one
+    codec: str = tables.CODEC
 
     @property
     def flags(self):
@@ -80,12 +83,12 @@ class Record:
 
     @property
     def group(self):
-        return letters(self.data[0x44:0x4C])
+        return letters(self.data[0x44:0x4C], self.codec)
 
     @property
     def text(self):
         size = self.data[0x61] >> 1
-        return letters(self.note[2 : 2 + size] if self.data[0x61] & 1 else self.data[0x62 : 0x62 + size])
+        return letters(self.note[2 : 2 + size] if self.data[0x61] & 1 else self.data[0x62 : 0x62 + size], self.codec)
 
     def to_bytes(self):
         return self.data + self.note
@@ -97,14 +100,15 @@ class Symbol:
     number: int  # of its own record, which its copies have
     records: list = field(default_factory=list)
     look: tuple = ()  # what a copy gives to everything in it, if that isn't nothing
+    codec: str = tables.CODEC
 
     @property
     def library(self):
-        return letters(self.data[2:11])
+        return letters(self.data[2:11], self.codec)
 
     @property
     def name(self):
-        return letters(self.data[11:20])
+        return letters(self.data[11:20], self.codec)
 
     @property
     def cell(self):
@@ -114,6 +118,9 @@ class Symbol:
 
 @dataclass
 class Document:
+    """A file. The one from DOS has the same in it, and its own tables."""
+
+    tables = tables
     file: MacFile
     head: bytes  # the settings, windows and so on
     records: list = field(default_factory=list)
@@ -123,19 +130,23 @@ class Document:
 
     @classmethod
     def parse(cls, content, tolerant=False):
-        if not accepts(content):
-            raise UnknownFormat("Not a VersaCAD drawing")
-        file = MacFile.parse(content, MAC_TYPES)
-        if not _starts_right(file.data):
-            raise FormatError("There's too little of the file")
-        document = cls(file, b"")
+        document = cls(cls.opened(content), b"")
         try:
-            document._read(file.data)
+            document._read(document.file.data)
         except FormatError as error:
             document.problem = str(error)
             if not tolerant:
                 raise
         return document
+
+    @staticmethod
+    def opened(content):
+        if not accepts(content):
+            raise UnknownFormat("Not a VersaCAD drawing")
+        file = MacFile.parse(content, MAC_TYPES)
+        if not _starts_right(file.data):
+            raise FormatError("There's too little of the file")
+        return file
 
     def _read(self, data):
         start, count, symbols, _, slots = struct.unpack_from(">5H", data, TOTALS)
@@ -154,7 +165,7 @@ class Document:
             if place >= len(records):
                 raise FormatError("The file is cut short")
             if records[place][1] & STATUS == SYMBOL:
-                symbol = Symbol(records[place], place)
+                symbol = Symbol(records[place], place, codec=self.tables.CODEC)
                 self.symbols.append(symbol)
                 symbol.records = self._objects(records, *struct.unpack_from(">2H", symbol.data, 0x16))
 
@@ -164,7 +175,7 @@ class Document:
             raise FormatError("The file is cut short")
         found, place = [], start
         while place < start + count:
-            record = Record(records[place])
+            record = Record(records[place], codec=self.tables.CODEC)
             place += 1
             linked = record.shown and record.kind == TEXT and record.data[0x61] & 1
             if linked and place < start + count and records[place][1] & STATUS == NOTE:
@@ -190,6 +201,11 @@ class Document:
         if self.library:
             return struct.unpack_from(">H", self.symbols[0].data, 0x42)[0] if self.symbols else 0
         return self.setting(UNIT)
+
+    @property
+    def small_sizes(self):
+        """Whether texts have their sizes in fewer bytes, and another one between the width and the height."""
+        return self.setting(VERSION) >= SMALL
 
     def hides(self, level):
         if self.library or self.setting(LEVELS) & ALL_LEVELS or not 0 < level < 256:
@@ -246,9 +262,9 @@ class Document:
         return b"".join(found)
 
 
-def letters(data):
+def letters(data, codec):
     """A name or a text, which ends at the first zero."""
-    return data.split(b"\0")[0].decode("mac_roman")
+    return data.split(b"\0")[0].decode(codec)
 
 
 def accepts(content):
