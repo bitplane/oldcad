@@ -67,7 +67,8 @@ def _corners(shape):
     if isinstance(shape, Picture):
         yield from shape.corners
     for name in ("points", "lines", "boundaries", "parts"):
-        for point in getattr(shape, name, ()):
+        several = getattr(shape, name, ())
+        for point in several.values() if isinstance(several, dict) else several:
             if isinstance(point, Shape):
                 yield from _corners(point)
             elif isinstance(point, list):

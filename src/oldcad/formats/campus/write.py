@@ -10,14 +10,16 @@ import struct
 from dataclasses import replace
 
 from oldcad.formats.campus import document as raw
-from oldcad.formats.campus import figures, letters, own
+from oldcad.formats.campus import figures, letters
 from oldcad.formats.campus.convert import PROGRAM, WORDS, convert
 from oldcad.formats.campus.document import Document, Layer, Record, packed_all
-from oldcad.model.shapes import Arc, Area, Dimension, Hatch, Line, Lines, Pen, Text
-from oldcad.shared import atari, curves, dimensions, geometry, parts
+from oldcad.model.shapes import Arc, Area, Hatch, Line, Lines, Text
+from oldcad.shared import atari, dimensions
 from oldcad.shared.copies import copies_as_groups
+from oldcad.shared.dimensions import towards, way_to
 from oldcad.shared.scales import paper_for
-from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
+from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.shared.writer import Writer
 
 VERSIONS = {"cad": raw.CAD, "dra": raw.DRAFT, "tdr": raw.DRAFTER}
 SHEETS = (210, 148), (297, 210), (420, 297), (594, 420), (841, 594), (1189, 841)
@@ -32,10 +34,6 @@ STYLES = {dots: number for number, dots in atari.DASHES.items() if dots and numb
 STYLES |= {dots[:2]: number for dots, number in STYLES.items() if dots[:2] == dots[2:]}
 BLACK, USUAL, MOST_PENS = 1, 1, 8  # pens. The programs let you pick 8 of them
 MOST_LAYERS = 99
-
-
-def _keeps(shape):
-    return isinstance(shape, Dimension) and isinstance(shape.style, own.Made)
 
 
 LIMITS = Limits(
@@ -60,7 +58,8 @@ LIMITS = Limits(
     ends=True,
     several=True,
     groups=True,
-    keeps=_keeps,
+    rules=True,
+    dimensions=("linear", "aligned", "diameter", "radius", "angle"),
     keeps_fill=lambda fill: True,
 )
 WITHOUT_GROUPS = replace(LIMITS, groups=False)  # as Campus Draft draws a symbol in a drawing, and then stops
@@ -79,7 +78,11 @@ def write(original, version=None):
     return _Writer(original, source, before, kind).run()
 
 
-class _Writer:
+class _Writer(Writer):
+    program, shows_paper, letters = PROGRAM, False, LETTERS
+    measures = dimensions.ROTATED, dimensions.ALIGNED, dimensions.DIAMETER, dimensions.RADIUS, dimensions.THREE_POINT
+    measures += (dimensions.ANGULAR,)
+
     def __init__(self, original, source, before, kind):
         self.original, self.kind, self.same, self.notes = original, kind, {}, []
         self.paper = paper_for(original, SHEETS, SHEETS[1], LETTERS)
@@ -100,7 +103,8 @@ class _Writer:
         self.pens = {}
 
     def run(self):
-        plain = self.with_dimensions(copies_as_groups(self.original))
+        self.millimetre, self.rough = 1 / self.scale, ROUGH / self.scale
+        plain = self.with_dimensions(copies_as_groups(self.original), self.same, self.on_paper)
         limits = WITHOUT_GROUPS if self.kind == raw.DRAFT else LIMITS
         self.new = simplify(at_real_size(plain), limits, ROUGH / self.scale, same=self.same)
         for note in self.notes:
@@ -115,6 +119,11 @@ class _Writer:
                     self.on(number).extend(records)
         head = raw.START + struct.pack(">2H", self.kind, 0) + packed_all((self.scale, *self.paper.size))
         return Document(head, self.layers()).to_bytes(), self.new.notes
+
+    def on_paper(self, item):
+        """How long a millimetre on the sheet is for something, in the drawing's unit."""
+        view = self.original.views.get(item.view) if self.paper.whole else None
+        return (view.scale if view else self.paper.scale) / dimensions.UNITS.get(self.original.unit, 1)
 
     def on(self, layer):
         """The records of a layer, or of the first one for something that isn't on any."""
@@ -137,19 +146,6 @@ class _Writer:
             head += packed_all(self.move) + bytes(8) + sheet
             found.append(Layer(number, state, was[number].head if number in was else head, records))
         return found
-
-    # Dimensions.
-
-    def with_dimensions(self, original):
-        """A drawing with the program's own dimensions."""
-        size = dimensions.UNITS.get(original.unit, 1)  # millimetres in one of the drawing's units
-
-        def make(item):
-            view = original.views.get(item.view) if self.paper.whole else None
-            paper = (view.scale if view else self.paper.scale) / size  # a millimetre on paper, in the drawing's unit
-            return own.made(item, LETTERS * paper, paper, _fitted, self.notes.append)
-
-        return dimensions.remade(original, self.same, make, placed=False)
 
     # Objects.
 
@@ -203,72 +199,37 @@ class _Writer:
                 self.new.note("width-changed: Widths became the numbers of pens, as the file doesn't have any")
         return known[look]
 
-    def style(self, pen):
-        """The type of line for the dashes of a pen, which all have one size."""
-        return STYLES[nearest_style(pen.dots, list(STYLES))] if any(pen.dots) else atari.SOLID
-
     def at(self, point):
         """A place in millimetres on the sheet."""
         return tuple(value * self.scale + move for value, move in zip(point[:2], self.move, strict=True))
 
     def shape(self, shape, layer):
-        if isinstance(shape, Area):
-            self.area(shape, layer)
-        elif isinstance(shape, Text):
-            self.text(shape, layer)
-        elif isinstance(shape, Dimension):
-            self.dimension(shape, layer)
-        elif isinstance(shape, Hatch):
-            self.rule(shape.boundaries, [(shape.angle, shape.spacing)], shape.pen, layer)
-        elif isinstance(shape, Lines):
-            if self.word == WORDS[raw.HATCH]:
-                self.hatching(shape.lines, shape.pen, layer)
-                return
-            for points in shape.lines:
-                self.line(points, shape.pen, layer)
-        elif isinstance(shape, Arc):
-            self.ends(shape, layer)
-            self.arc(shape, layer)
+        if isinstance(shape, Lines) and self.word == WORDS[raw.HATCH]:
+            self.hatching(shape.lines, shape.pen, layer)
         else:
-            self.ends(shape, layer)
-            points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
-            self.line(points, shape.pen, layer)
-
-    def ends(self, shape, layer):
-        """Arrows, as what they're made of."""
-        if any(getattr(shape, "ends", ())):
-            for part in parts.line_ends(shape, 1 / self.scale):
-                self.shape(replace(part, pen=replace(part.pen, width=0, weight=1) if part.pen else None), layer)
-
-    def unseen(self, colour, layer):
-        """Whether something has the colour of the paper, as everything here is black."""
-        rgb = self.new.rgb(colour, layer)
-        if rgb is None or tuple(rgb) != atari.WHITE:
-            return False
-        self.new.note("object-info: What has the colour of the paper was left out, as it would be black")
-        return True
+            super().shape(shape, layer)
 
     def line(self, points, pen, layer):
-        if self.unseen(pen.colour, layer):
-            return
-        places, style = [self.at(point) for point in points], self.style(pen)
+        places, style = [self.at(point) for point in points], self.style(pen.dots, STYLES, atari.SOLID)
         kept = [a for a, b in itertools.pairwise([*places, None]) if a != b]
         for start, end in itertools.pairwise(kept if len(kept) > 1 else kept * 2):
             self.add(raw.LINE, layer, pen, packed_all((*start, *end)), style)
 
     def arc(self, shape, layer):
         start, end = sorted((shape.start, shape.end))
-        if shape.radius <= 0 or start == end or self.unseen(shape.pen.colour, layer):
-            return
         turn = min(math.degrees(end - start), 360)
         centre = self.at(shape.centre)
         first = figures.towards(centre, start, shape.radius * self.scale)
-        self.add(raw.ARC, layer, shape.pen, packed_all((*centre, *first, 0, 0, turn)), self.style(shape.pen))
+        self.add(
+            raw.ARC,
+            layer,
+            shape.pen,
+            packed_all((*centre, *first, 0, 0, turn)),
+            self.style(shape.pen.dots, STYLES, atari.SOLID),
+        )
 
     def text(self, shape, layer):
         rows = shape.text.split("\n")
-        if not shape.text.strip() or not shape.height or shape.height <= 0 or self.unseen(shape.pen.colour, layer):
-            return
         lean = min(max(raw.UPRIGHT - round(math.degrees(shape.slant)), 5), 175)
         high = shape.height / math.sin(math.radians(lean))
         longest = max(rows, key=len)
@@ -292,82 +253,67 @@ class _Writer:
         if letters.decode(letters.encode(text)) != text:
             self.new.note("text-lost: Campus CAD doesn't have some of the letters")
 
+    def fits(self, item):
+        style = item.shapes[0].style
+        if (
+            style.arrow_size
+            and abs(style.arrow_size / figures.LENGTH - 1) > 0.2
+            and {*style.arrows} <= {"arrow", "open"}
+        ):
+            self.notes.append("dimension-changed: The arrows of dimensions have the size that the program gives them")
+        return item
+
     def dimension(self, shape, layer):
-        """One of the program's own dimensions, whose points are all in the shape."""
-        made = shape.style
-        *points, start, up = [self.at(point) for point in shape.points]
-        for text in made.texts:
-            self.check(text)
-        kind = made.kind
-        if kind == raw.PLAIN_ANGLE and self.kind != raw.CAD:
-            # Campus Draft stops at one of these, so it's the kind with sides, which are only as long as they have to be.
-            kind, (centre, first, last) = raw.ANGLE, points
-            points = [last, last, first, first, centre, first]
-        elif kind == raw.PLAIN_ANGLE:
-            points.pop()
-        angle, height = figures.way_to(start, up), math.dist(start, up)
-        body = packed_all((*start, _degrees(angle), height))
-        body += struct.pack(">2H", raw.UPRIGHT, raw.LIMITED if len(made.texts) > 1 else 0) + bytes(
-            made.ends if kind == made.kind else made.ends[::-1]
-        )
-        body += packed_all(itertools.chain(*points))
-        if made.turn:
-            body += packed_all((math.degrees(made.turn),))
-        room = (raw.LONGEST - 4 - len(body)) // len(made.texts) - 2
-        body += b"".join(_ended(text[:room]) for text in made.texts)
-        self.add(kind, layer, replace(shape.pen, width=0, weight=1), body)
-
-    # Areas.
-
-    def area(self, shape, layer):
-        """An area, as a hatching with close lines, and the lines round it."""
-        fill = shape.fill
-        if fill.marks and not fill.lines:
-            self.new.note("fill-changed: A pattern became lines")
-            edges = self.edges(shape.boundaries)
-            lines = geometry.repeated_marks(edges, fill.marks, 1 / self.scale, geometry.MOST_CORNERS)
-            self.hatching(lines, Pen(colour=fill.colour), layer)
-        elif fill.lines:
-            lines = [(angle, spacing / self.scale) for angle, spacing in fill.lines]
-            self.rule(shape.boundaries, lines, Pen(colour=fill.colour), layer)
+        """One of the program's own dimensions, which has every line of it but the arrows."""
+        style, measure = shape.style, dimensions.measure_of(shape)
+        places = {name: self.at(point) for name, point in shape.points.items()}
+        tips = [self.at(tip) for tip in measure.tips]
+        ends = [figures.ENDS.get(kind, figures.NOTHING) for kind in style.arrows]
+        if style.outside:
+            ends = [figures.OUTSIDE if kind == figures.ARROW else kind for kind in ends]
+        kind, turn = raw.POINTS, 0
+        way, out = way_to(*tips), [figures.INSET * (end == figures.OUTSIDE) for end in ends]
+        line = [towards(tips[0], way, -out[0]), towards(tips[1], way, out[1])]
+        if shape.kind == "radius":
+            points, ends = [places["edge"], places.get("line end", places["centre"])], [ends[1], figures.NOTHING]
+        elif shape.kind == "diameter" and "corner" in places:
+            kind = raw.ROUND
+            if math.dist(places["corner"], tips[0]) < math.dist(places["corner"], tips[1]):
+                line, ends = line[::-1], ends[::-1]
+            points, ends = [places["line"], places["corner"], places["line end"], *line[::-1]], ends[::-1]
+        elif shape.kind == "diameter":
+            points = line
+        elif shape.kind == "angle":
+            turn, sides = measure.value, [places["start"], places["end"]]
+            # Campus Draft stops at an angle without sides, so there they're only as long as they have to be.
+            kind = raw.ANGLE if any(style.sides) or self.kind != raw.CAD else raw.PLAIN_ANGLE
+            points = [places["corner"], tips[0]]
+            if kind == raw.ANGLE:  # which has the end first
+                points, ends = [sides[1], tips[1], sides[0], tips[0], places["corner"], tips[0]], ends[::-1]
         else:
-            self.solid(shape, layer)
-        if not shape.pen:
-            return
-        for boundary in shape.boundaries:
-            if isinstance(boundary, Arc):
-                self.arc(replace(boundary, pen=shape.pen), layer)
-                continue
-            points = [point[:2] for point in curves.flatten(boundary, ROUGH / self.scale)]
-            self.line(points if shape.open else [*points, points[0]], shape.pen, layer)
-
-    def solid(self, shape, layer):
-        rgb, fill = self.new.rgb(shape.fill.colour, layer), shape.fill
-        if rgb is not None and tuple(rgb) == atari.WHITE:
-            self.new.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
-            return
-        edges = self.edges(shape.boundaries)
-        if not edges:
-            return
-        self.new.note("fill-changed: A filled area has lines that are close together")
-        across, up = (max(values) - min(values) for values in zip(*itertools.chain(*edges), strict=True))
-        cover = fill.cover * (0.5 if fill.shade else 1)
-        if fill.dots:
-            cover = sum(byte.bit_count() for byte in fill.dots) / (8 * len(fill.dots))
-        spacing = max(SOLID / self.scale / max(0.05, cover), min(across, up) / MOST_RULES)
-        self.rule(shape.boundaries, [(0 if across >= up else math.pi / 2, spacing)], Pen(colour=fill.colour), layer)
-
-    def edges(self, boundaries):
-        edges = [
-            [point[:2] for point in edge] for edge in curves.boundaries(Area(boundaries, None), ROUGH / self.scale)
-        ]
-        return [edge for edge in edges if len(edge) > 2]
-
-    def rule(self, boundaries, ways, pen, layer):
-        """Lines all over an area, for angles and how far they're apart."""
-        if edges := self.edges(boundaries):
-            lines = [geometry.hatch_lines(edges, spacing, angle, geometry.MOST_CORNERS) for angle, spacing in ways]
-            self.hatching(itertools.chain(*lines), pen, layer)
+            kind, points = raw.LENGTH, []
+            for point, tip, there in zip((places["first"], places["second"]), tips, style.sides, strict=True):
+                past = style.past if there and math.dist(point, tip) > 1e-9 else 0
+                points += [point if there else tip, towards(tip, way_to(point, tip), past)]
+            points += line
+        texts, numbers = [shape.text], style.numbers
+        if numbers.more or numbers.less:
+            texts += [f"{numbers.more:+g}", f"{-numbers.less:+g}"]
+        for text in texts:
+            self.check(text)
+        middle, angle = places["text"], way_to(places["text"], places["text end"])
+        length = 2 * math.dist(middle, places["text end"])
+        height = _fitted(shape.text, style.height, length)
+        start = towards(middle, angle, -height * len(shape.text) / 2)
+        start = towards(start, angle - math.pi / 2, height / 2)
+        body = packed_all((*start, _degrees(angle), height))
+        body += struct.pack(">2H", raw.UPRIGHT, raw.LIMITED if len(texts) > 1 else 0) + bytes(ends)
+        body += packed_all(itertools.chain(*points))
+        if turn:
+            body += packed_all((math.degrees(turn),))
+        room = (raw.LONGEST - 4 - len(body)) // len(texts) - 2
+        body += b"".join(_ended(text[:room]) for text in texts)
+        self.add(kind, layer, replace(shape.pen, width=0, weight=1), body)
 
     def hatching(self, lines, pen, layer):
         """Lines that are one thing."""

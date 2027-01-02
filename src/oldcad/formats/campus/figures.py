@@ -8,11 +8,13 @@ from dataclasses import dataclass, replace
 
 from oldcad.formats.campus import document as raw
 from oldcad.formats.campus import letters
-from oldcad.model.shapes import Arc, Line, Pen, Text
+from oldcad.model.shapes import Arc, DimensionStyle, Line, Numbers, Pen, Text
 from oldcad.shared.dimensions import towards, way_to
+from oldcad.shared.styles import numbers_of
 
 NOTHING, ARROW, DOT, SLASH, OUTSIDE = 0, 1, 2, 3, 255  # the last is an arrow from the other side
 LENGTH, HALF = 2.5, 1 / 3  # of an arrow
+ENDS = {"arrow": ARROW, "open": ARROW, "slash": SLASH, "dot": DOT, "circle": DOT}
 ROUND = 0.8  # the radius of a dot
 SLANTED = 1.5 * math.sqrt(2)  # how far a slash goes each way
 INSET = 5  # how far a line goes on past an arrow from the other side
@@ -69,6 +71,24 @@ def parts(record):
 
 def _from_outside(tip, way):
     return towards(tip, way, INSET), way + math.pi
+
+
+def style(record):
+    """How a dimension looks, in the model's words."""
+    ends = record.data[raw.ENDS : raw.PLACES]
+    signs = {ARROW: "arrow", OUTSIDE: "arrow", DOT: "circle", SLASH: "slash"}
+    return DimensionStyle(
+        arrows=tuple(signs.get(kind, "") for kind in ends),
+        arrow_size=LENGTH,
+        arrow_width=2 * HALF / LENGTH,
+        outside=OUTSIDE in ends,
+        font=letters.FONT,
+        height=record.letters[3] if record.texts else 0,
+        offset=0,
+        past=PAST,
+        sides=(record.kind in (raw.LENGTH, raw.ANGLE),) * 2,
+        numbers=numbers_of(letters.decode(record.texts[0])) if record.texts else Numbers(),
+    )
 
 
 def picture(record, pen, drafter=False):

@@ -80,6 +80,7 @@ class Limits:
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
     rules: bool = False  # an area can have a fill with any `Rule`
+    dimensions: tuple = ()  # the kinds of those that it has, in the words of `dimensions.KINDS`
     textures: object = None  # a function that says if a shape can be filled with its picture
     saved_views: bool = False  # it has places to look at a drawing from, with names
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
@@ -556,6 +557,8 @@ class _Simplifier:
 
     def has(self, shape):
         """Whether the format has shapes like this one."""
+        if isinstance(shape, kinds.Dimension) and isinstance(shape.style, kinds.DimensionStyle):
+            return shape.kind in self.limits.dimensions
         return type(shape) in self.limits.shapes or bool(self.limits.keeps and self.limits.keeps(shape))
 
     def shape(self, shape, place, layer, real, view, in_symbol):
@@ -646,7 +649,7 @@ class _Simplifier:
         if isinstance(shape, kinds.Table):
             self.note("line-changed: A table became lines and text")
             return [part for piece in parts.table(shape) for part in self.simple(piece, real)]
-        if isinstance(shape, kinds.Dimension) and not (self.limits.keeps and self.limits.keeps(shape)):
+        if isinstance(shape, kinds.Dimension) and not self.has(shape):
             return [part for piece in dimensions.in_parts(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
@@ -791,6 +794,9 @@ class _Simplifier:
         if pen:
             shape = replace(shape, pen=self.pen(pen, real * size))
         if limits.keeps and limits.keeps(shape):
+            yield shape
+            return
+        if isinstance(shape, kinds.Dimension):
             yield shape
             return
         if isinstance(shape, kinds.Bezier) and shape.degree == limits.degree and kinds.Bezier in limits.shapes:
@@ -1111,6 +1117,10 @@ def _corners(shape):
         return shape.corners
     if isinstance(shape, kinds.Reference):
         return [shape.place.origin[:2]]
+    if isinstance(shape, kinds.Guide):
+        return []
+    if isinstance(shape, kinds.Dimension):
+        return shape.places
     found = getattr(shape, "points", None)
     if found is not None:
         return found
@@ -1124,6 +1134,8 @@ def _flat(shape):
     """A shape without any heights."""
     if isinstance(shape, list):
         return [point[:2] for point in shape]
+    if isinstance(shape, dict):
+        return {name: point[:2] for name, point in shape.items()}
     if isinstance(shape, kinds.Picture):
         origin, x, y = ((*part[:2], 0) for part in (shape.place.origin, shape.place.x, shape.place.y))
         return replace(shape, place=kinds.Place(origin, x, y))

@@ -177,7 +177,8 @@ class _Converter:
         if kind in ("radius", "diameter"):
             radius = _near(math.dist(*points) / self.scale / (1 + (kind == "diameter")))
         points = [self.point(point) for point in points]
-        made.shapes = [Dimension(kind, points, radius, text, pen, roles=roles)]
+        style = figures.style(record)
+        made.shapes = [Dimension(kind, dict(zip(roles, points, strict=True)), radius, text, pen, style)]
 
     def circle(self, edge, other, across=False):
         """The middle and radius of the circle that a dimension is for, which has a point of it on the edge."""
