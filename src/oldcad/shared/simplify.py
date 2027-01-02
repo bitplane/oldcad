@@ -324,6 +324,7 @@ class _Simplifier:
                 number=new,
                 name=name,
                 colour=self.layer_colour(layer.colour),
+                pen=layer.pen and self.at_size(layer.pen),
                 visible=layer.visible or not limits.hides_layers,
             )
         if not self.new.layers:
@@ -332,6 +333,12 @@ class _Simplifier:
         if len(scales) > 1:
             self.note("layer-changed: Its layers have different scales, and everything is at its real size now")
         self.names = names
+
+    def at_size(self, pen):
+        """A pen whose lengths are in the new unit."""
+        if pen.on_paper:
+            return pen
+        return replace(pen, width=pen.width * self.size, dashes=tuple(length * self.size for length in pen.dashes))
 
     def name(self, name, names):
         """A name that fits, and isn't the same as another."""
@@ -797,7 +804,14 @@ class _Simplifier:
             yield shape
             return
         if isinstance(shape, kinds.Dimension):
-            yield shape
+            if self.has(shape):
+                yield shape
+                return
+            # It was one that the format has until it got another size.
+            self.note("dimension-changed: A dimension became lines and text")
+            for piece in dimensions.in_parts(shape, 2.5 * real * size):
+                for part in self.simple(piece, real):
+                    yield from self.fit(part, size, real)
             return
         if isinstance(shape, kinds.Bezier) and shape.degree == limits.degree and kinds.Bezier in limits.shapes:
             for start in range(0, len(shape.points) - shape.degree, shape.degree):

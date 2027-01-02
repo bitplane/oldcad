@@ -118,7 +118,7 @@ class Layer:
     scale: float | None = None  # how many times smaller it is on paper, if it has its own
     locked: bool = False  # what's on it can't be changed
     printed: bool = True
-    pen: Pen | None = None  # for the lines that are `by_layer`
+    pen: Pen | None = None  # that the lines which are `by_layer` have
 
 
 @dataclass

@@ -4,7 +4,7 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.formats.dxf import hatches, layouts, qcad, tables
+from oldcad.formats.dxf import hatches, layouts, looks, qcad, tables
 from oldcad.formats.dxf import text as lettering
 from oldcad.formats.dxf.document import real, whole
 from oldcad.model.drawing import Attribute, Drawing, Layer, Object, Sheet, View
@@ -16,9 +16,9 @@ from oldcad.model.shapes import (
     BSpline,
     Colour,
     Dimension,
+    DimensionStyle,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -26,11 +26,12 @@ from oldcad.model.shapes import (
     Picture,
     Place,
     Reference,
+    Rule,
     Spline,
     Text,
 )
 from oldcad.model.solids import SEAM, Extrusion, Mesh
-from oldcad.shared import curves, dimensions, geometry, looking, one_sheet, windows
+from oldcad.shared import curves, dimensions, geometry, looking, one_sheet, styles, windows
 from oldcad.shared.beside import NOT_HERE, linked
 from oldcad.shared.facing import from_direction
 
@@ -227,7 +228,16 @@ class _Converter:
             if self.document.from_qcad:
                 layer.colour = qcad.colour(colour if 0 <= colour < len(qcad.COLOURS) else 0)
             self.layer_lines[number] = self.lines.get(entity.text(6).upper(), ())
-            self.layer_weights[number] = entity.whole(370, -3)
+            self.layer_weights[number] = weight = entity.whole(370, -3)
+            layer.locked = bool(entity.whole(70) & 4)
+            layer.printed = entity.whole(290, 1) != 0
+            dashes = tuple(abs(length * self.scale) for length in self.layer_lines[number])
+            if dashes or weight > 0:
+                layer.pen = Pen(_dots(weight), dashes=dashes)
+        for entity in self.document.tables.get("DIMSTYLE", ()):
+            if entity.kind == "DIMSTYLE":
+                style = looks.style(entity, self.setting)
+                self.drawing.dimension_styles[style.name] = style
 
     def layer(self, name):
         """The number of a layer, which doesn't need to be in the table."""
@@ -255,9 +265,11 @@ class _Converter:
         dashes = self.layer_lines.get(layer, ()) if name in ("", "BYLAYER") else self.lines.get(name, ())
         size = self.scale * (entity.number(48, 1) or 1)
         weight = entity.whole(370, -1)
+        by_layer = weight == -1 and name in ("", "BYLAYER") and self.drawing.layers[layer].pen is not None
         weight = self.layer_weights.get(layer, -3) if weight == -1 else weight
         return Pen(
-            max(1, round(weight / 100 / DOT)) if weight > 0 else 1,
+            _dots(weight),
+            by_layer=by_layer,
             dashes=tuple(abs(length * size) for length in dashes),
             colour=self.colour(entity, abs(entity.whole(62, tables.BY_LAYER))),
         )
@@ -729,16 +741,14 @@ class _Converter:
         if height:
             tilt = item.place or Place()
             item.place = replace(tilt, origin=tilt.point((0, 0, height)))
-        lines = hatches.families(entity.tags[place:])
+        thin = replace(pen, dashes=(), by_layer=False)
+        lines = hatches.families(entity.tags[place:], thin)
         if entity.whole(70) or not lines and entity.whole(450):
             return [Area(edges, Fill(pen.colour))]
         if not lines:
-            lines = [(math.radians(entity.number(52)) + math.pi / 4, 0.125 * (entity.number(41) or 1), ())]
+            lines = [Rule(math.radians(entity.number(52)) + math.pi / 4, 0.125 * (entity.number(41) or 1), thin)]
             self.drawing.note("fill-lost: A hatch without its pattern has plain lines")
-        thin = replace(pen, dashes=())
-        if any(dashes for _, _, dashes in lines):
-            self.drawing.note("dash-changed: The dashes of a hatch may start in other places")
-        return [Hatch(edges, spacing, angle, replace(thin, dashes=dashes)) for angle, spacing, dashes in lines]
+        return [Area(edges, Fill(pen.colour, rules=tuple(lines)))]
 
     def qcad_hatch(self, entity, pen):
         """One that has the name of its pattern but not its lines, and says that every arc is clockwise when none is."""
@@ -797,13 +807,12 @@ class _Converter:
         text = f"{label} {'/'.join(filter(None, (upper, lower)))}" if upper or lower else label
         return [self.dimension(entity, pen, measure, text if value.strip(";") else "")]
 
-    @staticmethod
-    def dimension(entity, pen, measure, text):
-        points = _flat(list(measure.points.values()))
-        radius = measure.value if measure.type == dimensions.RADIUS else measure.value / 2
-        radius = radius if measure.type in (dimensions.RADIUS, dimensions.DIAMETER) else 0
-        style = {"measure": measure, "name": entity.text(3)}
-        return Dimension(dimensions.KINDS[measure.type], points, radius, text, replace(pen, dashes=()), style)
+    def dimension(self, entity, pen, measure, text):
+        codes = list(measure.points)
+        flat = replace(measure, points=dict(zip(codes, _flat(list(measure.points.values())), strict=True)))
+        known, name = self.drawing.dimension_styles, lettering.letters(entity.text(3))
+        style = known.get(name) or DimensionStyle(name, on_paper=False)
+        return styles.dimension_of(flat, text, replace(pen, dashes=(), by_layer=False), style)
 
     def read_leader(self, entity, item, pen):
         points = _flat(entity.points(10))
@@ -854,7 +863,7 @@ def _sound(shapes):
     """Whether everything is somewhere sensible."""
     for shape in shapes:
         numbers = []
-        for point in getattr(shape, "points", ()):
+        for point in shape.places if isinstance(shape, Dimension) else getattr(shape, "points", ()):
             numbers += point
         for name in ("centre", "position"):
             numbers += getattr(shape, name, None) or ()
@@ -907,6 +916,11 @@ def _wrapped(text, width):
             current = longer
         found.append(current)
     return found
+
+
+def _dots(weight):
+    """How many dots across a line is, from hundredths of a millimetre."""
+    return max(1, round(weight / 100 / DOT)) if weight > 0 else 1
 
 
 def _measure(entity, type_):

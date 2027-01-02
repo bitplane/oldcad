@@ -7,7 +7,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 from oldcad.errors import FormatError
-from oldcad.formats.dxf import tables
+from oldcad.formats.dxf import looks, tables
 from oldcad.formats.dxf import text as lettering
 from oldcad.formats.dxf.convert import convert
 from oldcad.formats.dxf.document import Document
@@ -30,10 +30,11 @@ from oldcad.model.shapes import (
     Picture,
     Place,
     Reference,
+    Rule,
     Text,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, geometry, pixels, triangles, windows
+from oldcad.shared import curves, dimensions, geometry, pixels, ruling, triangles, windows
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.hiding import normal_of
@@ -99,6 +100,7 @@ def _limits(version, unit):
         furthest=FURTHEST,
         keeps=_keeps_old if old else _keeps_new,
         holes=True,
+        rules=True,
     )
 
 
@@ -204,8 +206,8 @@ class _Writer:
             entities += paper.entities if paper.active else []
         if self.old and self.new.unit:
             self.new.note(f"unit-info: DXF R12 can't say what unit it's in, and the numbers are in {self.new.unit}")
-        self.sizes = self.sizes or {TEXT_HEIGHT * self.millimetre: "STANDARD"}
-        self.letters = next(iter(self.sizes))
+        self.sizes = self.sizes or {(TEXT_HEIGHT * self.millimetre, None): "STANDARD"}
+        self.letters = next(iter(self.sizes))[0]
         self.box = self.box or (0, 0, 0, 0)
         found = [*self.head(), *self.tables(), *self.all_blocks()]
         found += [(0, "SECTION"), (2, "ENTITIES"), *entities, (0, "ENDSEC")]
@@ -303,6 +305,11 @@ class _Writer:
         key = tuple(float(f"{length:.6g}") for length in dashes)
         return self.lines.setdefault(key, f"DASHES{len(self.lines) + 1}")
 
+    @staticmethod
+    def weight(dots):
+        """The nearest width that a line can have, in hundredths of a millimetre."""
+        return min(tables.LINE_WEIGHTS, key=lambda weight: abs(weight - dots * DOT * 100))
+
     def font(self, name, bold=False):
         """The name of the style for a font."""
         if (name, bold) not in self.fonts:
@@ -321,13 +328,15 @@ class _Writer:
             found += [(5, self.next()), (330, self.owner), (100, "AcDbEntity")]
         found += [(67, 1)] if self.on_paper else []
         found.append((8, name))
-        if pen and any(pen.dashes):
-            found.append((6, self.style(tuple(pen.dashes))))
+        on = self.new.layers.get(layer)
+        usual = on and on.pen or Pen()  # what it has if it doesn't say
+        dashed, own = (self.style(tuple(one.dashes) if one and any(one.dashes) else ()) for one in (usual, pen))
+        if pen and own != dashed:
+            found.append((6, own))
         found += self.colour(colour)
         if not self.old:
-            if pen and pen.weight > 1:
-                wanted = pen.weight * DOT * 100
-                found.append((370, min(tables.LINE_WEIGHTS, key=lambda weight: abs(weight - wanted))))
+            if pen and pen.weight != usual.weight:
+                found.append((370, self.weight(pen.weight)))
             if sub:
                 found.append((100, sub))
         found += [tag for tag in tags if tag[0] != 100 or not self.old]
@@ -651,8 +660,8 @@ class _Writer:
             else:
                 around += self.shape(replace(edge, pen=pen), layer)
         colour = self.mixed(fill)
-        lines = self.pattern(fill)
-        if colour is None and not lines and not fill.marks:
+        rules = ruling.rules_of(fill)
+        if colour is None and not rules:
             return around
         edges = [edge for edge in shape.boundaries if edge]
         flat = curves.boundaries(replace(shape, boundaries=edges), self.fineness(edges))
@@ -666,15 +675,30 @@ class _Writer:
                 found += self.filled(flat, layer, colour)
             else:
                 found += self.hatched(edges, flat, layer, colour)
-        for angle, spacing in lines:
-            found += self.hatch(Hatch(edges, spacing, angle, Pen(colour=fill.colour)), layer, flat)
-        if fill.marks:
-            marks = geometry.repeated_marks(
-                [[p[:2] for p in points] for points in flat], fill.marks, self.millimetre, 200000
-            )
-            thin = Pen(colour=fill.colour)
-            found += self.together(lambda: [tag for line in marks for tag in self.line(Line(line, thin), layer)], layer)
+        alike = {}
+        for rule in rules:
+            pen = ruling.pen_of(rule, fill)
+            alike.setdefault(repr(pen), (pen, []))[1].append(rule)
+        for pen, some in alike.values():
+            found += self.ruled(edges, flat, layer, some, pen)
         return found + around
+
+    def ruled(self, edges, flat, layer, rules, pen):
+        """The lines of a pattern, which R12 only has as lines."""
+        plain = [[point[:2] for point in points] for points in flat]
+        rules = [ruling.at_real_size(rule, plain, self.millimetre) for rule in rules if rule.spacing > 0]
+        if not rules:
+            return []
+        if not self.old:
+            return self.hatched(edges, flat, layer, pen.colour, rules, pen)
+        height = flat[0][0][2:]
+        lines = [line for rule in rules for line in ruling.lines(plain, rule, 1)]
+        thin = replace(pen, dashes=())
+
+        def make():
+            return [tag for line in lines for tag in self.line(Line([(*p, *height) for p in line], thin), layer)]
+
+        return self.together(make, layer) if lines else []
 
     def fineness(self, edges):
         points = [point for edge in edges for point in curves.flatten(edge, math.inf)]
@@ -683,7 +707,7 @@ class _Writer:
 
     def mixed(self, fill):
         """The one colour that a fill looks like from far away, or None if it's only lines or nothing."""
-        if fill.lines or fill.marks:
+        if ruling.is_ruled(fill):
             back = fill.back and self.new.rgb(fill.back)
             if not back or tuple(back) == tuple(self.paper):
                 return None
@@ -709,9 +733,6 @@ class _Writer:
         back = fill.back and self.new.rgb(fill.back) or self.paper
         mixed = tuple(round(a * cover + b * (1 - cover)) for a, b in zip(rgb, back, strict=True))
         return None if mixed == tuple(self.paper) else Colour(rgb=mixed)
-
-    def pattern(self, fill):
-        return [(angle, spacing * self.millimetre) for angle, spacing in fill.lines]
 
     def filled(self, flat, layer, colour):
         """An area as pieces with four corners, which are the only ones that R12 can fill."""
@@ -785,14 +806,20 @@ class _Writer:
             tags += [(92, 3 if not number else 2), *self.edge_tags(edge, points)]
         tags += [(75, 0), (76, 0 if lines else 1)]
         if lines:
-            angle, spacing = lines[0]
-            size = spacing * drawing.UNITS.get(self.new.unit, 1) / ANSI31
+            angle = lines[0].angle
+            size = lines[0].spacing * drawing.UNITS.get(self.new.unit, 1) / ANSI31
             tags += [(52, (math.degrees(angle) - 45) % 360), (41, size), (77, 0), (78, len(lines))]
-            for angle, spacing in lines:
-                x, y = flat[0][0][:2]
-                step = -spacing * math.sin(angle), spacing * math.cos(angle)
-                tags += [(53, math.degrees(angle) % 360), (43, float(x)), (44, float(y)), (45, step[0]), (46, step[1])]
-                dashes = [float(length if not n % 2 else -length) for n, length in enumerate(pen.dashes)] if pen else []
+            for rule in lines:
+                (x, y), cos, sin = rule.origin, math.cos(rule.angle), math.sin(rule.angle)
+                step = rule.shift * cos - rule.spacing * sin, rule.shift * sin + rule.spacing * cos
+                tags += [
+                    (53, math.degrees(rule.angle) % 360),
+                    (43, float(x)),
+                    (44, float(y)),
+                    (45, step[0]),
+                    (46, step[1]),
+                ]
+                dashes = [float(length if not n % 2 else -length) for n, length in enumerate(rule.dashes)]
                 tags += [(79, len(dashes)), *((49, length) for length in dashes)]
         tags += [(98, 0)]
         return self.entity("HATCH", layer, colour=colour, tags=tags, sub="AcDbHatch")
@@ -802,17 +829,8 @@ class _Writer:
         flat = flat or [points for points in curves.boundaries(shape, self.fineness(edges)) if len(points) > 2]
         if not flat or shape.spacing <= 0:
             raise ValueError
-        if self.old:
-            plain = [[point[:2] for point in points] for points in flat]
-            height = flat[0][0][2:]
-            lines = geometry.hatch_lines(plain, shape.spacing, shape.angle, geometry.MOST_CORNERS)
-
-            def make():
-                found = [Line([(*point, *height) for point in line], shape.pen) for line in lines]
-                return [tag for line in found for tag in self.line(line, layer)]
-
-            return self.together(make, layer) if lines else []
-        return self.hatched(edges, flat, layer, shape.pen.colour, [(shape.angle, shape.spacing)], shape.pen)
+        rule = Rule(shape.angle, shape.spacing, shape.pen, shape.pen.dashes)
+        return self.ruled(edges, flat, layer, [rule], shape.pen)
 
     def face(self, flat, layer, colour):
         points = [(*point, 0)[:3] for point in geometry.join_holes(flat)]
@@ -900,7 +918,13 @@ class _Writer:
         texts = [part for item in items for part in item.shapes if isinstance(part, Text)]
         height = max((text.height for text in texts), default=measured.style["height"] * max(place.scale))
         height = float(f"{height or TEXT_HEIGHT * self.millimetre:.4g}")
-        style = self.sizes.setdefault(height, f"SIZE{len(self.sizes) + 1}" if self.sizes else "STANDARD")
+        look = measured.style.get("style")
+        if (height, look) not in self.sizes:
+            usual = f"SIZE{len(self.sizes) + 1}" if self.sizes else "STANDARD"
+            used = {name.upper() for name in self.sizes.values()}
+            own = self.names({0: look.name}, used)[0] if look and look.name else usual
+            self.sizes[height, look] = own
+        style = self.sizes[height, look]
         middle = texts[0].position if texts else points[10]
         kind = measure.type
         angle = math.degrees(measure.angle + place.angle) % 360
@@ -1052,14 +1076,19 @@ class _Writer:
             tags = self.colour(layer.colour if not layer.colour.by else Colour())
             colour = tags[0][1] or tables.WHITE
             tags[0] = (62, colour if layer.visible else -colour)
-            colours.append((self.layers[number], tags))
-        if not any(name == "0" for name, _ in colours):
-            colours.insert(0, ("0", [(62, tables.WHITE)]))
+            colours.append((self.layers[number], tags, layer))
+        if not any(name == "0" for name, *_ in colours):
+            colours.insert(0, ("0", [(62, tables.WHITE)], None))
         if self.hidden:
-            colours.append((self.hidden, [(62, -tables.WHITE)]))
+            colours.append((self.hidden, [(62, -tables.WHITE)], None))
         solid = self.style(())
-        for name, tags in colours:
-            tags = [(2, name), (70, 0), *tags, (6, solid)]
+        for name, tags, layer in colours:
+            locked, pen = 4 * bool(layer and layer.locked), layer and layer.pen
+            dashed = self.style(pen.dashes) if pen and any(pen.dashes) else solid
+            tags = [(2, name), (70, locked), *tags, (6, dashed)]
+            if layer and not self.old:
+                tags += [] if layer.printed else [(290, 0)]
+                tags += [(370, self.weight(pen.weight))] if pen and pen.weight > 1 else []
             layers.append(("AcDbLayerTableRecord", None, tags))
         lines = [(solid, "Solid line", ())]
         lines += [(name, " ".join(["__", " "] * (len(dashes) // 2)), dashes) for dashes, name in self.lines.items()]
@@ -1099,13 +1128,8 @@ class _Writer:
         found += [*self.table("VIEW", self.saved_views()), *self.table("UCS", [])]
         found += self.table("APPID", [("AcDbRegAppTableRecord", None, [(2, "ACAD"), (70, 0)])])
         rows = []
-        for size, name in self.sizes.items():
-            tags = [(2, name), (70, 0)]
-            if self.old:
-                tags += [(3, ""), (4, ""), (5, ""), (6, ""), (7, "")]
-            tags += [(40, 1.0), (41, size), (42, size / 4), (43, size * 1.5), (44, size / 2), (140, size), (141, 0.0)]
-            tags += [(144, 1.0), (147, size / 4), (73, 0), (74, 0), (77, 1), (78, 8)]
-            rows.append(("AcDbDimStyleTableRecord", None, tags))
+        for (size, look), name in self.sizes.items():
+            rows.append(("AcDbDimStyleTableRecord", None, looks.tags(name, size, look, self.old)))
         found += self.table("DIMSTYLE", rows)
         if not self.old:
             records = [(name, handle) for name, handle in self.records.items()]

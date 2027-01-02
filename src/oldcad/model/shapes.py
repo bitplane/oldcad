@@ -41,7 +41,7 @@ class Pen:
     colour: Colour = BY_LAYER
     name: str = ""  # of a style that isn't in the file
     repeat: "Repeat | None" = None  # a symbol that's drawn along the line
-    by_layer: bool = False  # all but its colour is the same as for its layer's pen, if that has one
+    by_layer: bool = False  # the file says to take all but its colour from its layer, and these are copies of that
 
 
 @dataclass(frozen=True)

@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, replace
 
 from oldcad.model.drawing import UNITS, Object, Place
-from oldcad.model.shapes import Arc, Area, Dimension, Fill, Line, Lines, Pen, Reference, Text
+from oldcad.model.shapes import Arc, Area, Dimension, DimensionStyle, Fill, Line, Lines, Pen, Reference, Text
 from oldcad.shared import curves, facing, parts
 
 ROTATED, ALIGNED, ANGULAR, DIAMETER, RADIUS, THREE_POINT, ORDINATE = range(7)
@@ -478,7 +478,11 @@ def with_symbols(original, height, same=()):
         shape = replace(
             shape,
             text=text,
-            style={"measure": measure, "height": getattr(shape.text_style, "height", 0)},
+            style={
+                "measure": measure,
+                "height": getattr(shape.text_style, "height", 0),
+                "style": shape.style if isinstance(shape.style, DimensionStyle) else None,
+            },
             points=[*measure.points.values()],
         )
         found = Measured("*D", Place(), symbol, shape.pen.colour, layer=shape.layer, dimension=shape)

@@ -1,10 +1,11 @@
 """The edges and patterns of hatches, and other things that are spread over many pairs."""
 
+import itertools
 import math
 from dataclasses import replace
 
 from oldcad.formats.dxf.document import real
-from oldcad.model.shapes import Arc, BSpline, Ellipse, Line, Outline
+from oldcad.model.shapes import Arc, BSpline, Ellipse, Line, Outline, Rule
 from oldcad.shared import curves
 
 
@@ -172,17 +173,26 @@ def _backwards(part):
     return replace(part, points=part.points[::-1], knots=knots, weights=part.weights[::-1])
 
 
-def families(tags):
-    """The angle, spacing and dashes of each set of lines in a pattern."""
+def families(tags, pen=None):
+    """Each set of lines in a pattern, as a rule."""
     found, current = [], {}
 
     def finish():
         if 53 in current:
             angle = math.radians(current[53])
             x, y = current.get(45, 0), current.get(46, 0)
-            spacing = abs(y * math.cos(angle) - x * math.sin(angle))
+            cos, sin = math.cos(angle), math.sin(angle)
+            spacing, shift = y * cos - x * sin, x * cos + y * sin
             if spacing:
-                found.append((angle, spacing, dashes(current.get(49, []))))
+                lengths = current.get(49, [])
+                parts = dashes(lengths)
+                # They start with a dash here, which can come after a gap in the file.
+                first = sum(map(abs, itertools.takewhile(lambda length: length < 0, lengths)))
+                if parts and lengths[0] >= 0 and lengths[-1] >= 0 and len(lengths) > 1:
+                    first = -sum(itertools.takewhile(lambda length: length >= 0, reversed(lengths)))
+                origin = current.get(43, 0) + first * cos, current.get(44, 0) + first * sin
+                shift = shift if spacing > 0 else -shift
+                found.append(Rule(angle, abs(spacing), pen, parts, shift if parts else 0, origin))
 
     for code, value in tags:
         if code == 53:
@@ -190,7 +200,7 @@ def families(tags):
             current = {}
         if code == 49:
             current.setdefault(49, []).append(real(value))
-        elif code in (53, 45, 46):
+        elif code in (53, 43, 44, 45, 46):
             current[code] = real(value)
     finish()
     return found

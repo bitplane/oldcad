@@ -17,6 +17,24 @@ def rules_of(fill):
     return (*fill.rules, *lines, *filter(None, map(rule_of, fill.marks)))
 
 
+def at_real_size(rule, boundaries, millimetre):
+    """A rule with every length as it is in the drawing, and a place that one of its lines really goes through."""
+    points = [point[:2] for edge in boundaries for point in edge]
+    cos, sin = math.cos(rule.angle), math.sin(rule.angle)
+    if rule.origin is None and not rule.dashes:
+        origin = min(points, key=lambda point: point[1] * cos - point[0] * sin)
+    elif rule.on_paper or rule.origin is None:
+        corner = min(x for x, _ in points), min(y for _, y in points)
+        origin = tuple(a + b * millimetre for a, b in zip(corner, rule.origin or (0, 0), strict=True))
+    else:
+        origin = rule.origin
+    size = millimetre if rule.on_paper else 1
+    dashes = tuple(length * size for length in rule.dashes)
+    return replace(
+        rule, spacing=rule.spacing * size, shift=rule.shift * size, dashes=dashes, origin=origin, on_paper=False
+    )
+
+
 @lru_cache(maxsize=4096)
 def rule_of(mark):
     """The rule for a mark that's repeated over an area, or None if its rows never line up with it."""
