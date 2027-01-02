@@ -153,6 +153,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [DynaCADD 2 for the Atari](dynacadd-atari.md) and [the Amiga](dynacadd-amiga.md) | `dynacadd` | `.def`, `.dpt`, `.prt`, `.fig`, `.dwg` | yes | `.def`, `.dpt` with its `.dwg`, `.prt` and `.fig` |
 | [Easy-Draw 2.26, and others that save GEM metafiles](easy-draw-atari.md) | `gem` | `.gem` | yes | yes |
 | [First CADD 1.0](first-cadd-atari.md) | `firstcadd` | `.dwg`, `.cmp`, `.fnt` | yes | `.dwg` |
+| [GFA-DRAFT plus 3.13](gfa-draft.md), [1.5E](gfa-draft-plus-15e.md) and [GFA-Draft 2.0 in French](gfa-draft-20-fr.md) | `gfadraft` | `.000` to `.009`, `.sym`, none | yes | yes |
 | [Master CAD 1.00](master-cad.md) | `mastercad` | `.obj`, `.prf` | yes | `.obj` |
 | [MiniDraft 1.10](minidraft-atari.md) | `minidraft` | `.dbd`, `.blk` | yes | `.dbd` |
 | [MultiCAD 1.30](multicad-atari.md) | `multicad` | `.mdf`, `.blk` | yes | `.mdf` |
@@ -172,6 +173,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **DynaCADD 2.** Reads parts of version 2, and not those of 1.5 or the DOS program. A `.DPT` is a sheet, and gets its model from the `.PRT` beside its folder. Letters are its own for `LEROY_R` and another font for most others. Writes an exchange file, which is a whole drawing, or a part's files one by one: `.PRT` for the model and `.DPT` for the sheet, in a folder with the part's name. Dimensions and hatches become groups of lines, as that's all it has. A model gets four views if it has no sheet, and filled areas in it are only their edges. There are 15 colours, and lines are up to three dots wide.
 - **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.
 - **First CADD 1.0.** Reads it, and what its converter makes for the PC. Writes `.dwg`, and changes to the others.
+- **GFA-DRAFT plus 3.13 and 1.5E, and GFA-Draft 2.0.** They share one format, in which a letter is only a letter and a circle is short lines. Reads those as texts, circles and dimensions if they look like ones, with the levels from the files beside it and the sizes of letters from the `.INF`. Writes for 3.13 unless you ask for `1.5` or `2.0`. Sloping texts become lines, filled areas become close lines, and colours go. Drawings with more than one level of their own get a file for each.
 - **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, and changes to a `.prf`.
 - **MiniDraft 1.10.** Reads it, but shapes that are mixed with what is behind them are drawn plain. Writes `.dbd`, and changes to a `.blk`.
 - **MultiCAD 1.30.** Reads it with the names of the layers if the `.INF` is beside it or in `INFFILES`. Writes `.mdf`, and changes to a `.blk`.

@@ -35,6 +35,7 @@ BOLD = [
     "floorplan3d",
     "floorplanplus",
     "gem",
+    "gfadraft",
     "homeplan",
     "macdraft",
     "malzkassner",

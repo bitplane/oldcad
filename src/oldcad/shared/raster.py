@@ -287,7 +287,11 @@ class _Lens:
 
     def paints(self):
         """Each thing to paint: a kind, some lists of points, a colour, a width or cover, and the view's edges."""
-        done, flat, pieces = [], [], []
+        done, flat, pieces = (
+            [],
+            [],
+            {},
+        )  # which are by the edges of their view, as nothing in one hides what's in another
         for found in self.drawing.walk():
             go, edges = self.place(found), self.edges(found)
             for shape in _whole(found, self):
@@ -295,7 +299,7 @@ class _Lens:
                 # Something that isn't turned goes over or under the solids by its order in the file.
                 in_order = self.view.solid and not self.turn(found)
                 if self.view.solid and not in_order and not isinstance(shape, kinds.Text):
-                    pieces += self.pieces(shape, found, layer)
+                    pieces.setdefault(edges, []).extend(self.pieces(shape, found, layer))
                     continue
                 for kind, lists, colour, detail in self.shape(shape, found):
                     self.points += sum(map(len, lists))
@@ -304,7 +308,7 @@ class _Lens:
                         continue
                     if in_order and pieces:
                         done += self.faces(pieces)
-                        pieces = []
+                        pieces = {}
                     paint = kind, lists, colour and self.colour(colour, layer, found), detail, edges
                     (done if in_order else flat).append(paint)
             if self.points > MOST_POINTS:
@@ -328,7 +332,7 @@ class _Lens:
 
         flat = self.flat(found)
         if isinstance(shape, kinds.Picture) and (image := self.image(shape, found)):
-            look = image, [put(corner) for corner in shape.corners], self.edges(found)
+            look = image, [put(corner) for corner in shape.corners]
             return [Piece([put(corner) for corner in shape.corners], [False] * 4, (look, None, None))]
         pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
         ink = pen and self.colour(pen.colour, layer, found)
@@ -379,17 +383,18 @@ class _Lens:
                         pieces.append(Piece([a, b], [True, False], (None, colour, width)))
         return pieces
 
-    def faces(self, pieces):
+    def faces(self, views):
+        return [paint for edges, pieces in views.items() for paint in self.view_faces(pieces, edges)]
+
+    def view_faces(self, pieces, edges):
         """Paint the nearest last. Faces that look away from the light are darker."""
-        if not pieces:
-            return []
         pieces = [piece for piece in pieces if all(abs(value) < FURTHEST for point in piece.points for value in point)]
         size = max((abs(value) for piece in pieces for point in piece.points for value in point), default=0) or 1
         small = [
             Piece([(x / size, -y / size, z / size) for x, y, z in piece.points], piece.sides, piece.look)
             for piece in pieces
         ]
-        paints, everywhere = [], (0, 0, math.inf, math.inf)
+        paints = []
         clear = None  # the last piece, if it's see-through
         for piece in back_to_front(small):
             paint, ink, weight, *dots = piece.look
@@ -397,32 +402,32 @@ class _Lens:
             points = [(x * size, -y * size) for x, y, _ in piece.points]
             if paint and isinstance(paint[0], Image.Image):
                 # Only a part of it, if something goes through it.
-                image, (low, _, right, left), edges = paint
+                image, (low, _, right, left) = paint
                 corners = [corner[:2] for corner in (left, right, low)]
                 paints.append(("picture", [corners, points], None, image, edges))
             elif paint and any(dots):
                 # A pattern is flat colours, which the light doesn't change.
-                paints.append(("dots", [points], paint[0], (dots[0], max(1, round(self.dot))), everywhere))
+                paints.append(("dots", [points], paint[0], (dots[0], max(1, round(self.dot))), edges))
             elif paint:
                 rgb, shine, coat = paint
                 colour = lit(rgb, shine, piece.normal)
                 if coat.skin:
                     light = lit((0,) * 3, shine, piece.normal)[0], lit((255,) * 3, shine, piece.normal)[0]
-                    paints.append(("skin", [points], rgb, replace(coat, light=light), everywhere))
+                    paints.append(("skin", [points], rgb, replace(coat, light=light), edges))
                 elif coat.cover < 1:
                     if before and before.look[0] is paint and _in_line(before, piece):
                         # Where the parts of a face meet, they'd be there twice.
                         paints[-1][1].append(points)
                     else:
-                        paints.append(("glass", [points], colour, coat, everywhere))
+                        paints.append(("glass", [points], colour, coat, edges))
                     clear = None if ink and any(piece.sides) else piece
                 else:
-                    paints.append(("area", [points], colour, 1, everywhere))
+                    paints.append(("area", [points], colour, 1, edges))
             if ink:
                 around = [*points, points[0]] if paint else points
                 lines = [[a, b] for a, b, side in zip(around, around[1:], piece.sides) if side]
                 if lines:
-                    paints.append(("lines", lines, ink, weight, everywhere))
+                    paints.append(("lines", lines, ink, weight, edges))
         return paints
 
     def shape(self, shape, found):

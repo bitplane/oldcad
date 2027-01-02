@@ -405,3 +405,15 @@ def test_common_signs_on_a_computer_without_a_font_for_them(monkeypatch):
         image, _ = raster.draw(drawing(words, Line([(-10, -5), (90, -5)], PEN)), (424, 100))
         seen.append(image.crop((0, 0, 424, 70)).tobytes())
     assert seen[0] != seen[1] and seen[2] != seen[3] and seen[4] == seen[5]
+
+
+def test_solids_stay_inside_their_window():
+    corners = [(x, y, z) for z in (0, 10) for y in (0, 10) for x in (0, 10)]
+    sides = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]]
+    cubes = [Object(n, "", view=n, shapes=[solids.Mesh(corners, sides, PEN, Fill(RED))]) for n in (1, 2)]
+    views = {1: View(size=(5, 5), turn=Place()), 2: View(corner=(20, 0), turn=Place())}
+    page = Drawing("", cubes, "mm", sheets=[Sheet("", (40, 20), "mm")], views=views)
+    image, _ = raster.draw(page, (400, 200))
+    left, right = image.crop((0, 0, 190, 149)), image.crop((190, 0, 400, 149))
+    assert ink(left) == pytest.approx((11, 75, 74, 138), abs=2)
+    assert ink(right) == pytest.approx((72, 11, 199, 138), abs=2)
