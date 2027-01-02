@@ -15,6 +15,8 @@ from oldcad.formats.thinking2d.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.shared import raster
+from tests.dimension_sheet import found as dimensions_in
+from tests.dimension_sheet import sheet
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "thinking2d"
@@ -187,6 +189,31 @@ def test_letters_are_lines():
 def test_letters_do_not_go_off_the_sheet():
     records, _ = written(Text((0, 0), "HIGH", "x", 40, 20, pen=INK), Line([(0, -5), (90, -5)], INK))
     assert max(y for record in records for _, y in record.points) == near(-500, abs=20)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_dimensions_become_measured_lines(drawn):
+    data, notes = thinking2d.write(sheet(drawn=drawn))
+    made = [record for record in Document.parse(data).records if record.kind == raw.MEASURE]
+    words = ["100", "80", "100", "85.2925", "Ø100", "about 100", "see note"]
+    assert [record.text.decode("cp1252") for record in made] == words
+    # On a sheet that it fits on at half its size.
+    assert [size for size, _ in dimensions_in(thinking2d.read(data))][:3] == ["50", "40", "50"]
+    # As it has none for angles, and its own has an arrow at each end, which a radius doesn't.
+    assert [note.count for note in notes if "dimension became lines" in note.text] == [2]
+
+
+@pytest.mark.parametrize("unit", ["in", "ft", "m"])
+def test_measured_lines_in_any_unit(unit):
+    data, _ = thinking2d.write(replace(sheet("level", "aligned"), unit=unit))
+    assert [text for _, text in dimensions_in(thinking2d.read(data))] == ["100", "100"]
+
+
+def test_short_dimensions_have_no_room_for_a_label():
+    drawing = sheet("level")
+    drawing.add(Line([(0, 0), (4000, 0)], Pen()), layer=0)
+    data, _ = thinking2d.write(drawing)
+    assert not dimensions_in(thinking2d.read(data))
 
 
 def test_a_dimension_becomes_lines():
