@@ -4,8 +4,8 @@ import math
 import struct
 
 from oldcad.formats.draftchoice import dimensions
-from oldcad.formats.draftchoice.tables import CAPITALS, STEP
-from oldcad.formats.draftchoice.write import Shapes as DraftChoiceShapes
+from oldcad.formats.draftchoice.tables import STEP
+from oldcad.formats.draftchoice.write import Records as DraftChoiceRecords
 from oldcad.formats.draftchoice.write import around, is_spline
 from oldcad.formats.keycad import document as raw
 from oldcad.formats.keycad import letters, tables
@@ -13,8 +13,8 @@ from oldcad.formats.keycad.convert import FRAME, convert, fill_of, size_of
 from oldcad.formats.keycad.document import Document, Record, Symbol, pack
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Pen, Reference, Text
-from oldcad.shared import extent, native, ruling
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared import ruling
+from oldcad.shared.simplify import Limits
 
 LAYERS = 16  # which there always are, and there can be more
 MOST_LAYERS = 250
@@ -84,55 +84,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
-    original = native.given_back(original, Document)
-    source, same = original.source, []
-    if isinstance(source, Document):
-        before = convert(source)
-        if before == original:
-            return source.to_bytes(), []
-        if before.symbols == original.symbols and not source.is_library:
-            were = {item.id: item for item in before.everything()}
-            same = [item.id for item in original.everything() if were.get(item.id) == item]
-    original, angles = at_real_size(original), None
-    size = drawing.UNITS.get(original.unit, 1) / 1000 / CAPITALS
-    if same:
-        angles = source.unit[1], source.text_size[1] / size
-    usual = extent.millimetre(original)
-    original, angles = dimensions.remade(original, same, usual, angles, tables.UNITS, rounds=False)
-    new = simplify(original, LIMITS, same=same)
-    left, bottom, right, top = around(new)
-    framed = bool(new.objects) and new.objects[0].word == FRAME
-    scales = [layer.scale for layer in new.layers.values() if layer.scale]
-    edge = right, top
-    if framed and new.objects[0].shapes:
-        edge = [max(way) for way in zip(*(point[:2] for point in new.objects[0].shapes[0].points), strict=True)]
-    paper, scale = _sheet(*edge, min(scales, default=None))
-    if framed and same:
-        paper, scale = None, scales[0] if scales else scale
-    steps = {number: (layer.scale or scale) * STEP / 1000 for number, layer in new.layers.items()}
-    shapes = Shapes(same, {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}, steps, note=new.note)
-    document = Document(source.settings if same else [], version=source.version if same else raw.VERSION)
-    for symbol in new.symbols:
-        parts = [record for item in symbol.children for record in shapes.records(item)]
-        name = symbol.name.encode(raw.LETTERS, "replace")[: raw.NAME]
-        document.symbols.append(Symbol(Record(raw.SYMBOL, bytes((0, 0, len(name))) + name), parts))
-    document.objects = [record for item in new.objects for record in shapes.records(item)]
-    if same:
-        others = [record for record in source.settings if record.kind != raw.LAYER]
-        place = next(place for place, record in enumerate(source.settings) if record.kind == raw.LAYER)
-        document.settings = [*others[:place], *_layers(new), *others[place:]]
-    else:
-        # The sheet starts at 0,0, and a drawing can do without one if it doesn't.
-        slack = 1e-9 * max(right - left, top - bottom)
-        if not framed and left >= -slack and bottom >= -slack:
-            left, bottom, right, top = 0, 0, paper[1] * scale * INCH, paper[2] * scale * INCH
-            document.objects.insert(0, _frame(right, top))
-        document.settings = _settings(new, paper, scale, (left, bottom, right, top), (angles[0], angles[1] * size))
-    if any(_too_small(record) for record in document.records()):
-        new.note(
-            "dash-changed: The program shows dashes and hatches this small as plain lines, and lines close together"
-        )
-    return document.to_bytes(), new.notes
+    return _Records(original).run()
 
 
 def _too_small(record):
@@ -192,20 +144,63 @@ def _settings(new, paper, scale, edges, angles):
     ]
 
 
-class Shapes(DraftChoiceShapes):
-    """The same as DraftChoice's, but for what's in the tables. `note` is for what gets lost."""
+class _Records(DraftChoiceRecords):
+    """The same as DraftChoice's, but for what's in the tables."""
 
-    record_class = Record
+    limits, document, record_class = LIMITS, Document, Record
     fills = FILLS + CLEAR
     tables = tables
+    rounds = False
+    angle_text = 1
+    font = 0  # of the text that's being written
 
-    def __init__(self, *others, note):
-        super().__init__(*others)
-        self.note = note
+    def convert(self, source):
+        return convert(source)
 
-    def shape(self, shape, layer, step):
-        self.font = int(isinstance(shape, Text) and shape.font == letters.SECOND)
-        return super().shape(shape, layer, step)
+    def is_known(self, source):
+        return True
+
+    def unchanged(self):
+        return {} if self.source.is_library else super().unchanged()
+
+    def file(self):
+        new, source, same = self.new, self.source, self.same
+        left, bottom, right, top = around(new)
+        framed = bool(new.objects) and new.objects[0].word == FRAME
+        scales = [layer.scale for layer in new.layers.values() if layer.scale]
+        edge = right, top
+        if framed and new.objects[0].shapes:
+            edge = [max(way) for way in zip(*(point[:2] for point in new.objects[0].shapes[0].points), strict=True)]
+        paper, scale = _sheet(*edge, min(scales, default=None))
+        if framed and same:
+            paper, scale = None, scales[0] if scales else scale
+        self.start(scale)
+        document = Document(source.settings if same else [], version=source.version if same else raw.VERSION)
+        for symbol in new.symbols:
+            name = symbol.name.encode(raw.LETTERS, "replace")[: raw.NAME]
+            head = Record(raw.SYMBOL, bytes((0, 0, len(name))) + name)
+            document.symbols.append(Symbol(head, self.made(symbol.children)))
+        document.objects = self.made(new.objects)
+        if same:
+            others = [record for record in source.settings if record.kind != raw.LAYER]
+            place = next(place for place, record in enumerate(source.settings) if record.kind == raw.LAYER)
+            document.settings = [*others[:place], *_layers(new), *others[place:]]
+        else:
+            # The sheet starts at 0,0, and a drawing can do without one if it doesn't.
+            slack = 1e-9 * max(right - left, top - bottom)
+            if not framed and left >= -slack and bottom >= -slack:
+                left, bottom, right, top = 0, 0, paper[1] * scale * INCH, paper[2] * scale * INCH
+                document.objects.insert(0, _frame(right, top))
+            document.settings = _settings(new, paper, scale, (left, bottom, right, top), self.angles)
+        if any(_too_small(record) for record in document.records()):
+            new.note(
+                "dash-changed: The program shows dashes and hatches this small as plain lines, and lines close together"
+            )
+        return document.to_bytes()
+
+    def text(self, shape, layer):
+        self.font = int(shape.font == letters.SECOND)
+        super().text(shape, layer)
 
     def spacing(self, fill, known, step):
         """What a hatch's size is, from the distance on paper between its lines."""
@@ -213,14 +208,16 @@ class Shapes(DraftChoiceShapes):
             return step  # it was something else, so it can have the usual one
         return ruling.spacing(fill) / ruling.spacing(known) * step / STEP
 
-    def look(self, layer, step, pen=None, fill=None):
+    def look(self, layer, pen=None, fill=None):
         if fill and _is_clear(fill) and fill not in [known for known, _ in CLEAR]:
             number = next(number for most, number in INSTEAD if fill.cover <= most)
             fill = fill_of(number)
-            self.note("fill-changed: A pattern became a hatch, as they can only have black behind them")
-        look = super().look(layer, step, pen, fill)
+            self.new.note("fill-changed: A pattern became a hatch, as they can only have black behind them")
+        look = super().look(layer, pen, fill)
         if fill and not pen and ruling.spacing(fill):
-            self.note("fill-changed: A hatched area got a line around it, because the hatch is drawn with the same pen")
+            self.new.note(
+                "fill-changed: A hatched area got a line around it, because the hatch is drawn with the same pen"
+            )
         elif fill and not pen:
             look.width = look.font = raw.NOTHING
         return look

@@ -19,7 +19,7 @@ from oldcad.shared.copies import copies_as_groups
 from oldcad.shared.dimensions import towards, way_to
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
-from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
+from oldcad.shared.simplify import DOT, Limits, at_real_size
 from oldcad.shared.writer import Writer
 
 VERSIONS = {"cad": raw.CAD, "dra": raw.DRAFT, "tdr": raw.DRAFTER}
@@ -71,12 +71,7 @@ def write(original, version=None):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    kind = VERSIONS[version] if version else source.kind if source and source.kind in VERSIONS.values() else raw.CAD
-    if before and before == replace(original, format=before.format) and (not version or kind == source.kind):
-        return source.data, []
-    return _Writer(original, source, before, kind).run()
+    return _Writer(original, version).run()
 
 
 class _Writer(Writer):
@@ -84,42 +79,57 @@ class _Writer(Writer):
     measures = dimensions.ROTATED, dimensions.ALIGNED, dimensions.DIAMETER, dimensions.RADIUS, dimensions.THREE_POINT
     measures += (dimensions.ANGULAR,)
 
-    def __init__(self, original, source, before, kind):
-        self.original, self.kind, self.same, self.notes = original, kind, {}, []
+    limits, document = LIMITS, Document
+
+    def __init__(self, original, version):
+        super().__init__(original)
+        self.version, self.kind, self.pens = version, VERSIONS[version] if version else raw.CAD, {}
+
+    def convert(self, source):
+        return convert(source)
+
+    def stays(self):
+        return not self.version or self.kind == self.source.kind
+
+    def as_it_was(self):
+        return self.source.data
+
+    def begin(self):
+        original, source, before = self.original, self.source, self.before
+        if source and not self.version and source.kind in VERSIONS.values():
+            self.kind = source.kind
+        self.ours = bool(before)
         self.paper = paper_for(original, SHEETS, SHEETS[1], LETTERS)
-        alike = before and source.head and (before.sheets, before.views) == (original.sheets, original.views)
-        self.source, self.ours = source if alike else None, bool(before)
-        if alike:
-            were = {item.id: item for item in before.objects}
-            self.same = {
-                item.id: item.source
-                for item in original.objects
-                if were.get(item.id) == item
-                and (kind == source.kind or item.source.kind not in (raw.SYMBOL, raw.PLAIN_ANGLE))
-            }
         self.scale = 1 / self.paper.scale
+        self.millimetre = 1 / self.scale
+        self.rough = self.tolerance = ROUGH / self.scale
         self.move = tuple(-place * self.scale if place else 0 for place in self.paper.corner)
+        self.limits = WITHOUT_GROUPS if self.kind == raw.DRAFT else LIMITS
         if self.paper.chosen:
             self.notes.append(f"scale-changed: It's at 1:{self.paper.scale:g} on the sheet")
-        self.pens = {}
+        if before and not (source.head and (before.sheets, before.views) == (original.sheets, original.views)):
+            self.source = self.before = None
 
-    def run(self):
-        self.millimetre, self.rough = 1 / self.scale, ROUGH / self.scale
-        plain = self.with_dimensions(copies_as_groups(self.original), self.same, self.on_paper)
-        limits = WITHOUT_GROUPS if self.kind == raw.DRAFT else LIMITS
-        self.new = simplify(at_real_size(plain), limits, ROUGH / self.scale, same=self.same)
-        for note in self.notes:
-            self.new.note(note)
+    def unchanged(self):
+        found = super().unchanged()
+        if self.kind == self.source.kind:
+            return found
+        return {id: record for id, record in found.items() if record.kind not in (raw.SYMBOL, raw.PLAIN_ANGLE)}
+
+    def prepared(self):
+        return at_real_size(self.with_dimensions(copies_as_groups(self.original), self.same, self.on_paper))
+
+    def file(self):
         order = [layer.number for layer in self.source.layers] if self.source else []
         self.records = {number: [] for number in [*order, *sorted(self.new.layers)] if number in self.new.layers}
         for item in self.new.objects:
             if item.id in self.same:
-                self.on(item.layer).append(item.source)
+                self.on(item.layer).append(self.same[item.id])
             else:
-                for number, records in self.made(item, item.layer).items():
+                for number, records in self.on_layers(item, item.layer).items():
                     self.on(number).extend(records)
         head = raw.START + struct.pack(">2H", self.kind, 0) + packed_all((self.scale, *self.paper.size))
-        return Document(head, self.layers()).to_bytes(), self.new.notes
+        return Document(head, self.layers()).to_bytes()
 
     def on_paper(self, item):
         """How long a millimetre on the sheet is for something, in the drawing's unit."""
@@ -150,7 +160,7 @@ class _Writer(Writer):
 
     # Objects.
 
-    def made(self, item, layer):
+    def on_layers(self, item, layer):
         """The records for an object, by their layers. Everything in a group becomes one symbol on each of those."""
         layer = layer if item.layer is None else item.layer
         found = {}
@@ -161,7 +171,7 @@ class _Writer(Writer):
         if not item.children:
             return found
         for child in item.children:
-            for number, records in self.made(child, layer).items():
+            for number, records in self.on_layers(child, layer).items():
                 found.setdefault(number, []).extend(records)
         name = letters.encode(" ".join((item.name or item.word).split()))[:14]
         return {number: [self.symbol(name, records)] for number, records in found.items() if records}

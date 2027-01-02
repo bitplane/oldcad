@@ -1,25 +1,34 @@
-"""What writers have in common. A format says how it keeps a line, an arc, a text and a dimension, and all of the other
-things are made from those here."""
+"""What writers have in common.
+
+`Writer.run` does it all in order: it sees what's still as it was in the file, cuts the rest down to what the format has,
+and puts each object in a new file. A format says how it keeps a line, an arc, a text and a dimension, and all of the
+other things are made from those here.
+"""
 
 import itertools
 import math
 from dataclasses import replace
 
-from oldcad.model.shapes import Arc, Area, Dimension, Lines, Pen, Text
-from oldcad.shared import curves, dimensions, geometry, parts, ruling, styles
+from oldcad.model.shapes import Arc, Area, Dimension, Lines, Marker, Pen, Reference, Text
+from oldcad.shared import curves, dimensions, geometry, native, parts, ruling, styles
 from oldcad.shared.ruling import Hatch
-from oldcad.shared.simplify import nearest_style
+from oldcad.shared.simplify import at_real_size, nearest_style, simplify
 
 CLOSE = 0.35  # millimetres on paper between the lines of a filled area
 MOST_RULES = 400  # of those in one area
 
 
 class Writer:
-    """Puts the shapes of a simplified drawing in a file.
+    """Puts a drawing in a file.
 
-    A format has its own `line`, `arc` and `text`, and `dimension` if it has those. `new` is the simplified drawing,
-    `millimetre` is how long one on paper is, and `rough` how far short lines can be from a curve. Each thing goes on
-    a `layer`, which is its number.
+    A format has its `limits`, the class of its `document` and how to `convert` one, and gives the bytes of a new `file`.
+    That has whatever `put` was given, as its own `line`, `arc` and `text`, and `dimension` if it has those. It can have
+    `path` for a whole line, if that can have corners, or `area` if it can be filled. Each goes on a `layer`, which is
+    its number.
+
+    `original` is the drawing, and `new` the simplified one. `source` is the file that it's from and `before` what was in
+    that, or None if that's no use. `same` has what's in the file for each object that hasn't changed, by its number.
+    `millimetre` is how long one on paper is, and `rough` how far short lines can be from a curve.
     """
 
     program = ""
@@ -27,7 +36,69 @@ class Writer:
     shows_paper = True  # or what has the colour of the paper is left out, as everything's black
     letters = 3.5  # millimetres on paper, that the text of a dimension is high if it doesn't say
     measures = ()  # the types of dimension that the format has
+    limits = document = None
+    tolerance = None  # how far off a curve can be when it's simplified, if that isn't the usual
+    everywhere = False  # what's in symbols and groups can stay as it was too, and not only whole objects
     new, millimetre, rough = None, 1, 0.01
+
+    def __init__(self, original):
+        self.original = native.given_back(original, self.document)
+        self.source = self.before = None
+        self.same, self.notes, self.found = {}, [], []
+
+    def run(self):
+        """The bytes of a file, and notes on what it couldn't hold. One that nobody changed is just as it was."""
+        source = self.original.source
+        if isinstance(source, self.document) and self.is_known(source):
+            self.source, self.before = source, self.convert(source)
+            if self.before == replace(self.original, format=self.before.format) and self.stays():
+                return self.as_it_was(), []
+        self.begin()
+        self.same = self.unchanged() if self.source else {}
+        self.new = simplify(self.prepared(), self.limits, self.tolerance, same=self.same)
+        for note in self.notes:
+            self.new.note(note)
+        return self.file(), self.new.notes
+
+    # What a format can have its own of.
+
+    def convert(self, source):
+        """The drawing that's in a file, as a reader gives it."""
+        raise NotImplementedError
+
+    def file(self):
+        """The bytes of a new file, with what's in `new`."""
+        raise NotImplementedError
+
+    def is_known(self, source):
+        """Whether a file is of a version that can be written."""
+        return True
+
+    def stays(self):
+        """Whether a file that nobody changed is the one that's wanted."""
+        return True
+
+    def as_it_was(self):
+        return self.source.to_bytes()
+
+    def begin(self):
+        """Anything to choose first. It can forget the `source` if nothing of that is any use."""
+
+    def unchanged(self):
+        """What's in the file for each object that's still the same, by its number."""
+        before, now = (
+            drawing.everything() if self.everywhere else drawing.objects for drawing in (self.before, self.original)
+        )
+        were = {item.id: item for item in before}
+        return {item.id: item.source for item in now if were.get(item.id) == item}
+
+    def prepared(self):
+        """The drawing before it's simplified, with what the format has of its own, such as its dimensions."""
+        return at_real_size(self.original)
+
+    def keep(self, item, layer):
+        """Puts something in the file that's still as it was."""
+        self.found.append(self.same[item.id])
 
     def line(self, points, pen, layer):
         raise NotImplementedError
@@ -39,6 +110,12 @@ class Writer:
         raise NotImplementedError
 
     def dimension(self, shape, layer):
+        raise NotImplementedError
+
+    def reference(self, shape, layer):
+        raise NotImplementedError
+
+    def marker(self, shape, layer):
         raise NotImplementedError
 
     def hatching(self, lines, pen, layer):
@@ -66,6 +143,25 @@ class Writer:
 
     # Shapes.
 
+    def put(self, item, layer=None):
+        """Puts an object in the file, with everything in it."""
+        layer = layer if item.layer is None else item.layer
+        if item.id in self.same:
+            self.keep(item, layer)
+            return
+        for shape in item.shapes:
+            self.shape(shape, layer if shape.layer is None else shape.layer)
+        for child in item.children:
+            self.put(child, layer)
+
+    def made(self, items):
+        """What goes in the file for some objects, apart from what was there already."""
+        outside, self.found = self.found, []
+        for item in items:
+            self.put(item)
+        made, self.found = self.found, outside
+        return made
+
     def shape(self, shape, layer):
         if isinstance(shape, Area):
             self.area(shape, layer)
@@ -80,13 +176,25 @@ class Writer:
             for points in shape.lines:
                 self.stroke(points, shape.pen, layer)
         elif isinstance(shape, Arc):
-            self.ends(shape, layer)
-            if shape.radius > 0 and shape.start != shape.end and not self.unseen(shape.pen.colour, layer):
-                self.arc(shape, layer)
+            self.round(shape, layer)
+        elif isinstance(shape, Reference):
+            self.reference(shape, layer)
+        elif isinstance(shape, Marker):
+            self.marker(shape, layer)
         else:
-            self.ends(shape, layer)
-            points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
-            self.stroke(points, shape.pen, layer)
+            self.path(shape, layer)
+
+    def round(self, shape, layer):
+        """An arc, with what's on its ends."""
+        self.ends(shape, layer)
+        if shape.radius > 0 and shape.start != shape.end and not self.unseen(shape.pen.colour, layer):
+            self.arc(shape, layer)
+
+    def path(self, shape, layer):
+        """A line with any number of corners, with what's on its ends."""
+        self.ends(shape, layer)
+        points = [*shape.points, shape.points[0]] if shape.closed and len(shape.points) > 2 else shape.points
+        self.stroke(points, shape.pen, layer)
 
     def stroke(self, points, pen, layer):
         if not self.unseen(pen.colour, layer):

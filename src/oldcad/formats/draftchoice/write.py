@@ -2,6 +2,7 @@
 
 import math
 import struct
+from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.draftchoice import dimensions, tables
@@ -23,8 +24,9 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent, native, ruling
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared import curves, extent, ruling
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 VERSION = 2151
 LAYERS = 256  # that the program always writes
@@ -91,37 +93,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
-    original = native.given_back(original, Document)
-    source, same = original.source, []
-    if isinstance(source, Document) and source.real_version >= 200:
-        before = convert(source, tolerant=True)
-        if before == original:
-            return source.to_bytes(), []
-        if before.symbols == original.symbols:
-            were = {item.id: item for item in before.everything()}
-            same = [item.id for item in original.everything() if were.get(item.id) == item]
-    original, angles = at_real_size(original), None
-    if same:
-        height = source.text_size[0] * tables.CAPITALS * 1000 / drawing.UNITS.get(original.unit, 1)
-        angles = source.unit[1], height
-    original, angles = dimensions.remade(original, same, extent.millimetre(original), angles)
-    new = simplify(original, LIMITS, same=same)
-    document = Document(source.version, banner=source.banner) if same else Document(VERSION, banner=True)
-    left, bottom, right, top = around(new)
-    usual = max(right - left, top - bottom) / PAGE or 1
-    steps = {number: (layer.scale or usual) * tables.STEP / 1000 for number, layer in new.layers.items()}
-    size = angles[1] * drawing.UNITS.get(original.unit, 1) / 1000 / tables.CAPITALS
-    document.records = _settings(new, source if same else None, min(steps.values()), (angles[0], size))
-    numbers = {symbol.id: number for number, symbol in enumerate(new.symbols, 1)}
-    shapes = Shapes(same, numbers, steps)
-    for symbol in new.symbols:
-        records = [record for item in symbol.children for record in shapes.records(item)]
-        name = symbol.name.encode("cp437", "replace")[:SYMBOL_NAME]
-        document.records.append(Record(raw.SYMBOL, struct.pack("<HB", len(records), len(name)) + name))
-        document.records += records
-    for item in new.objects:
-        document.records += shapes.records(item)
-    return document.to_bytes(), new.notes
+    return Records(original).run()
 
 
 def _reals(*values):
@@ -187,28 +159,70 @@ def around(new):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-class Shapes:
-    """Makes the records for shapes that have been cut down to the ones that there are.
+class Records(Writer):
+    """Makes the records for a drawing. Key CAD Complete has nearly the same ones, with other `tables`.
 
-    `numbers` has the number of each symbol, and `steps` how long the size that dashes and hatches
-    start as is on each layer.
+    `steps` is how long the size that dashes and hatches start as is on each layer, and `angles` the decimals and the
+    height of the text of every angle.
     """
 
+    limits, document, everywhere = LIMITS, Document, True
     record_class = Record
     fills = FILLS
     tables = tables
+    rounds = True  # it has dimensions for a radius and a diameter
+    angle_text = 0  # which of the sizes of text in a file is for angles
 
-    def __init__(self, same, numbers, steps):
-        self.same, self.numbers, self.steps = same, numbers, steps
+    def convert(self, source):
+        return convert(source, tolerant=True)
 
-    def records(self, item):
-        if item.id in self.same and isinstance(item.source, self.record_class):
-            return [item.source]
-        layer = item.layer if item.layer is not None else 1
-        step = self.steps.get(layer, min(self.steps.values()))
-        return [record for shape in item.shapes for record in self.shape(shape, layer, step)]
+    def is_known(self, source):
+        return source.real_version >= 200
 
-    def look(self, layer, step, pen=None, fill=None):
+    def unchanged(self):
+        return super().unchanged() if self.before.symbols == self.original.symbols else {}
+
+    def prepared(self):
+        original, angles = at_real_size(self.original), None
+        size = drawing.UNITS.get(original.unit, 1) / 1000 / tables.CAPITALS
+        if self.same:
+            angles = self.source.unit[1], self.source.text_size[self.angle_text] / size
+        usual = extent.millimetre(original)
+        original, angles = dimensions.remade(original, self.same, usual, angles, self.tables.UNITS, self.rounds)
+        self.angles = angles[0], angles[1] * size
+        return original
+
+    def file(self):
+        new, source = self.new, self.source if self.same else None
+        document = Document(source.version, banner=source.banner) if source else Document(VERSION, banner=True)
+        left, bottom, right, top = around(new)
+        usual = max(right - left, top - bottom) / PAGE or 1
+        self.start(usual)
+        document.records = _settings(new, source, min(self.steps.values()), self.angles)
+        for symbol in new.symbols:
+            records = self.made(symbol.children)
+            name = symbol.name.encode("cp437", "replace")[:SYMBOL_NAME]
+            document.records.append(Record(raw.SYMBOL, struct.pack("<HB", len(records), len(name)) + name))
+            document.records += records
+        document.records += self.made(new.objects)
+        return document.to_bytes()
+
+    def start(self, scale):
+        """Gives the symbols their numbers and the layers their steps."""
+        self.numbers = {symbol.id: number for number, symbol in enumerate(self.new.symbols, 1)}
+        layers = self.new.layers.items()
+        self.steps = {number: (layer.scale or scale) * tables.STEP / 1000 for number, layer in layers}
+
+    def put(self, item, layer=1):
+        if item.id in self.same and not isinstance(item.source, self.record_class):
+            item = replace(item, id=None)  # as there's nothing to keep
+        super().put(item, layer)
+
+    def step(self, layer):
+        return self.steps.get(layer, min(self.steps.values()))
+
+    def look(self, layer, pen=None, fill=None):
+        step = self.step(layer)
         look = Look(layer=layer, spacing=step)
         if pen:
             weights = self.tables.WEIGHTS
@@ -216,7 +230,7 @@ class Shapes:
             named = {name: number for number, name in self.tables.STYLE_NAMES.items()}
             look.style = named.get(pen.name, 0)
             if any(pen.dashes):
-                look.style, look.spacing = self.style(pen.dashes)
+                look.style, look.spacing = self.dashes(pen.dashes)
         if fill:
             known, look.fill = next(pair for pair in self.fills if ruling.alike(pair[0], fill))
             if ruling.spacing(fill) and not (pen and any(pen.dashes)):
@@ -226,7 +240,7 @@ class Shapes:
     def spacing(self, fill, known, step):
         return step * ruling.spacing(fill) / ruling.spacing(known)
 
-    def style(self, dashes):
+    def dashes(self, dashes):
         for number, pattern in enumerate(self.tables.STYLES):
             if len(pattern) == len(dashes):
                 size = sum(dashes) / sum(pattern)
@@ -234,67 +248,89 @@ class Shapes:
                     return number, size
         raise FormatError("There's no line style like that")
 
+    def add(self, kind, look, *values, after=b""):
+        self.found.append(self.record(kind, look, *values, after=after))
+
     def record(self, kind, look, *values, after=b""):
         head = struct.pack("<HBBBBH", look.style, look.width, look.font, look.fill, 0, look.layer)
         return self.record_class(kind, head + pack_real(look.spacing) + _reals(*values) + after)
 
-    def dimension(self, shape, look):
+    def dimension(self, shape, layer):
         """One of the program's own, whose radius is how tall its letters are."""
-        style, height = shape.style, shape.radius / tables.CAPITALS
+        look, style, height = self.look(layer, shape.pen), shape.style, shape.radius / tables.CAPITALS
         if shape.kind == "angle":
             radius = math.dist(*shape.places[:2])
             start, end = (math.atan2(y - shape.places[0][1], x - shape.places[0][0]) for x, y in shape.places[1:])
-            arc = Arc(shape.places[0], radius, start, start + (end - start) % math.tau)
-            return _round(arc, lambda _, *values: [self.record(raw.ANGLE, look, *values)])
+            self.curve(Arc(shape.places[0], radius, start, start + (end - start) % math.tau), look, raw.ANGLE)
+            return
         look.style, look.width, look.font = style.unit, style.details & 255, style.details >> 8
         start, step = shape.places[0], _step(*shape.places)
         sizes = height, height * dimensions.WIDTH
         if shape.kind == "linear":
-            return [self.record(raw.DIMENSION, look, *start, *step, *sizes, after=struct.pack("<H", 1))]
-        return [self.record(raw.RADIUS, look, *start, *step, *sizes[::-1], after=bytes(2))]
+            self.add(raw.DIMENSION, look, *start, *step, *sizes, after=struct.pack("<H", 1))
+        else:
+            self.add(raw.RADIUS, look, *start, *step, *sizes[::-1], after=bytes(2))
 
-    def shape(self, shape, layer, step):
-        """The records for a shape that's been cut down to the ones that there are."""
-        pen, fill = getattr(shape, "pen", None), None
-        outline, closed = shape, True
-        if isinstance(shape, Area):
-            fill, closed = shape.fill, not shape.open
-            outline = shape.boundaries[0]
-            if isinstance(outline, list):
-                outline = Line(outline, pen, closed)
-        look = self.look(layer, step, pen, fill)
+    def text(self, shape, layer):
+        look = self.look(layer, shape.pen)
+        places = _text(shape, look)
+        self.add(raw.TEXT, look, *places, after=_letters(shape.text))
 
-        def record(kind, *values, after=b""):
-            return [self.record(kind, look, *values, after=after)]
+    def reference(self, shape, layer):
+        place = shape.place
+        across, up = place.scale
+        values = *place.origin[:2], across, -up if place.mirrored else up, place.angle, 0
+        self.add(raw.USE, self.look(layer), *values, after=struct.pack("<H", self.numbers[shape.target]))
 
-        if isinstance(outline, Text):
-            return record(raw.TEXT, *_text(outline, look), after=_letters(outline.text)) if outline.text.strip() else []
-        if isinstance(outline, Reference):
-            place = outline.place
-            across, up = place.scale
-            values = *place.origin[:2], across, -up if place.mirrored else up, place.angle, 0
-            return record(raw.USE, *values, after=struct.pack("<H", self.numbers[outline.target]))
-        if isinstance(outline, Marker):
-            return [found for point in outline.points for found in record(raw.MARK, *point)]
-        if isinstance(outline, (Arc, Ellipse)):
-            return _round(outline, record)
-        if isinstance(outline, Dimension):
-            return self.dimension(outline, look)
-        if isinstance(outline, Bezier):
-            start, control, end = outline.points
-            return record(raw.BEZIER, *start, *_step(start, end), *_step(start, control))
-        if is_spline(outline):
-            points = outline.points[:-1] if isinstance(outline, BSpline) else outline.parts[1].points
-            return record(raw.SPLINE, *points[0], after=_steps(points))
-        points = outline.points
-        if len(points) == 2 and not outline.closed and not fill:
-            return record(raw.LINE, *points[0], *_step(*points))
-        points = [*points, points[0]] if outline.closed else points
-        if pen and pen.inside:
-            look.font = tables.BOX
-            if pen.weight == tables.WIDEST:
-                look.width = look.font = tables.NO_LINE
-        return record(raw.POLYLINE, *points[0], after=_steps(points))
+    def marker(self, shape, layer):
+        for point in shape.points:
+            self.add(raw.MARK, self.look(layer), *point)
+
+    def area(self, shape, layer):
+        outline = shape.boundaries[0]
+        if isinstance(outline, list):
+            outline = Line(outline, shape.pen, not shape.open)
+        self.outline(outline, self.look(layer, shape.pen, shape.fill), shape.pen, True)
+
+    def path(self, shape, layer):
+        self.outline(shape, self.look(layer, shape.pen), shape.pen)
+
+    round = path
+
+    def outline(self, shape, look, pen, filled=False):
+        """A line or a curve, or what's around an area."""
+        if isinstance(shape, (Arc, Ellipse)):
+            self.curve(shape, look)
+        elif isinstance(shape, Bezier):
+            start, control, end = shape.points
+            self.add(raw.BEZIER, look, *start, *_step(start, end), *_step(start, control))
+        elif is_spline(shape):
+            points = shape.points[:-1] if isinstance(shape, BSpline) else shape.parts[1].points
+            self.add(raw.SPLINE, look, *points[0], after=_steps(points))
+        elif len(shape.points) == 2 and not shape.closed and not filled:
+            self.add(raw.LINE, look, *shape.points[0], *_step(*shape.points))
+        else:
+            points = [*shape.points, shape.points[0]] if shape.closed else shape.points
+            if pen and pen.inside:
+                look.font = tables.BOX
+                if pen.weight == tables.WIDEST:
+                    look.width = look.font = tables.NO_LINE
+            self.add(raw.POLYLINE, look, *points[0], after=_steps(points))
+
+    def curve(self, shape, look, kind=raw.ARC):
+        """A circle, an ellipse or a part of one."""
+        x, y = shape.centre[:2]
+        across, up, angle = (shape.radius, shape.radius, 0) if isinstance(shape, Arc) else (*shape.radii, shape.angle)
+        if not across or not up:
+            return
+        aspect = across / up
+        if abs(shape.end - shape.start) >= math.tau * (1 - 1e-12):
+            self.add(raw.CIRCLE if kind == raw.ARC else kind, look, x, y, across, 0, aspect, -angle)
+            return
+        # They go clockwise here.
+        start, end = -max(shape.start, shape.end), -min(shape.start, shape.end)
+        turns = math.floor(start / math.tau) * math.tau if not -math.tau <= start <= math.tau else 0
+        self.add(kind, look, x, y, across, aspect, start - turns, end - turns)
 
 
 def _step(a, b):
@@ -310,20 +346,6 @@ def _steps(points):
         x, y = x + raw.real(step[0]), y + raw.real(step[1])
         found += step
     return b"".join(found)
-
-
-def _round(shape, record):
-    x, y = shape.centre[:2]
-    across, up, angle = (shape.radius, shape.radius, 0) if isinstance(shape, Arc) else (*shape.radii, shape.angle)
-    if not across or not up:
-        return []
-    aspect = across / up
-    if abs(shape.end - shape.start) >= math.tau * (1 - 1e-12):
-        return record(raw.CIRCLE, x, y, across, 0, aspect, -angle)
-    # They go clockwise here.
-    start, end = -max(shape.start, shape.end), -min(shape.start, shape.end)
-    turns = math.floor(start / math.tau) * math.tau if not -math.tau <= start <= math.tau else 0
-    return record(raw.ARC, x, y, across, aspect, start - turns, end - turns)
 
 
 def _text(shape, look):

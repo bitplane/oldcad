@@ -10,9 +10,10 @@ from oldcad.formats.tigercad import document as raw
 from oldcad.formats.tigercad.convert import convert, hatching
 from oldcad.formats.tigercad.document import Document, Element
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Outline, Pen, Text
-from oldcad.shared import curves, native, ruling
+from oldcad.shared import curves, ruling
 from oldcad.shared.extent import millimetre
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 
 def _keeps(thing):
@@ -51,40 +52,36 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. The
     file keeps the number of the trial version that it came from, and a new one has none.
     """
-    original = native.given_back(original, Document)
-    source, same = original.source if isinstance(original.source, Document) else None, []
-    if source:
-        before = convert(source, tolerant=True)
-        if before == original:
-            return source.to_bytes(), []
-        were = {item.id: item for item in before.objects}
-        same = [item.id for item in original.objects if were.get(item.id) == item]
-    real = at_real_size(original)
-    plain = own.remade(real, same, millimetre(real), source.arrow if source and same else 0)
-    new = simplify(plain, LIMITS, same=same)
-    layers = {item.layer if shape.layer is None else shape.layer for item in new.objects for shape in item.shapes}
-    if len(layers) > 1:
-        new.note("layer-lost: TigerCad doesn't have layers")
-    if not source:
-        new.note(
-            "file-info: A free trial of TigerCad only opens drawings that it made itself, so it won't open this one"
-        )
-    return _Writer(new, original.paper, source).document(same).to_bytes(), new.notes
+    return _Writer(original).run()
 
 
-class _Writer:
-    def __init__(self, new, paper, source):
-        self.new = new
-        self.paper = paper  # that it was drawn for
-        self.source = source
+class _Writer(Writer):
+    limits, document = LIMITS, Document
+
+    def __init__(self, original):
+        super().__init__(original)
         self.sizes = {"arrow": Counter(), "bullet": Counter()}
+        self.areas = []
 
-    def document(self, same):
-        elements = []
-        for item in self.new.objects:
-            elements += [item.source] if item.id in same else self.elements(item)
+    def convert(self, source):
+        return convert(source, tolerant=True)
+
+    def begin(self):
+        if not self.source:
+            self.notes.append(
+                "file-info: A free trial of TigerCad only opens drawings that it made itself, so it won't open this one"
+            )
+
+    def prepared(self):
+        real = at_real_size(self.original)
+        return own.remade(real, self.same, millimetre(real), self.source.arrow if self.same else 0)
+
+    def file(self):
+        objects = self.new.objects
+        if len({item.layer if shape.layer is None else shape.layer for item in objects for shape in item.shapes}) > 1:
+            self.new.note("layer-lost: TigerCad doesn't have layers")
         # The file has all the lines first, then the arcs, texts and dimensions.
-        elements.sort(key=lambda element: element.kind)
+        elements = sorted((found for item in objects for found in self.made([item])), key=lambda found: found.kind)
         used = {
             tables.ENDS[number]
             for element in elements
@@ -95,48 +92,45 @@ class _Writer:
         if any(element.kind == raw.DIMENSION for element in elements):
             used.add("arrow")
         old = self.source or Document()
-        arrow = self.size("arrow", old.arrow, same, used, elements)
-        bullet = self.size("bullet", old.bullet, same, used, elements)
-        return Document(arrow, bullet, old.trial, elements)
+        arrow, bullet = (self.size(name, getattr(old, name), used, elements) for name in ("arrow", "bullet"))
+        return Document(arrow, bullet, old.trial, elements).to_bytes()
 
-    def size(self, name, old, same, used, elements):
+    def size(self, name, old, used, elements):
         """The one size for every arrow or bullet in the drawing."""
         found = self.sizes[name]
         if name not in used:
             return old
         size = old
-        if old <= 0 or found and not same and old not in found:
+        if old <= 0 or found and not self.same and old not in found:
             size = found.most_common(1)[0][0] if found else _width(elements) * tables.USUAL_ARROW
         if any(not math.isclose(size, other, rel_tol=1e-6) for other in found):
             self.new.note(f"scale-changed: Every {name} in a drawing has the same size")
         return size
 
-    def elements(self, item):
-        """The elements for an object that's been cut down to the shapes that there are."""
-        found, areas = [], []
-        for shape in item.shapes:
-            layer = item.layer if shape.layer is None else shape.layer
-            if isinstance(shape, Area):
-                areas.append((shape, layer))
-            elif isinstance(shape, Text):
-                found += self.text(shape, layer)
-            elif isinstance(shape, Dimension):
-                found.append(self.dimension(shape))
-            else:
-                found += self.strokes(shape, shape.pen, layer)
-        for shape, layer in areas:
-            found += self.region(shape, layer, found)
-        return found
+    def put(self, item, layer=None):
+        """The areas are last, as one of the lines around each has to own it."""
+        super().put(item, layer)
+        areas, self.areas = self.areas, []
+        for shape, on in areas:
+            self.found += self.region(shape, on, self.found)
+
+    def area(self, shape, layer):
+        self.areas.append((shape, layer))
+
+    def path(self, shape, layer):
+        self.found += self.strokes(shape, shape.pen, layer)
+
+    round = path
 
     def colour(self, colour, layer):
         rgb = self.new.rgb(colour, layer)
         if rgb is None:
             return tables.NUMBERS[0]
         rgb = tuple(rgb)
-        if rgb == tables.PAPER != self.paper:
+        if rgb == tables.PAPER != self.original.paper:
             self.new.note("colour-changed: Something has another colour, because the paper does")
             rgb = tables.BLACK
-        elif rgb == self.paper:
+        elif rgb == self.original.paper:
             rgb = tables.PAPER
         if rgb in tables.PALETTE:
             return tables.NUMBERS[tables.PALETTE.index(rgb)]
@@ -196,8 +190,6 @@ class _Writer:
         return found
 
     def text(self, shape, layer):
-        if not shape.text.strip() or not shape.height:
-            return []
         # The letters can't be squeezed, so a narrower text has to be smaller to fit.
         height, usual = shape.height, tables.width_of(shape.height)
         if shape.width < usual * (1 - 1e-6):
@@ -209,9 +201,9 @@ class _Writer:
         text = shape.text.encode("cp1252", "replace")
         body = struct.pack("<4dI", x, y, shape.angle % math.tau, height, len(text)) + text
         colour = self.colour(shape.pen.colour, layer)
-        return [Element(_start(raw.TEXT, colour, (0, 0, 0, tables.STANDARD)), body)]
+        self.found.append(Element(_start(raw.TEXT, colour, (0, 0, 0, tables.STANDARD)), body))
 
-    def dimension(self, shape):
+    def dimension(self, shape, layer):
         points, style = shape.places, shape.style
         look = 0, 0, 0, tables.STANDARD
         direction, line, arc = 0, (0, 0, 1, 1), (0, 0, 1, 0, math.tau)
@@ -228,7 +220,8 @@ class _Writer:
         part = _start(raw.LINE, 0, look)[4:]
         body = struct.pack("<I2dI", dimensions.KINDS.index(shape.kind), *label, len(added)) + added
         body += struct.pack("<d", direction) + part + struct.pack("<4d", *line) + part + struct.pack("<5d", *arc)
-        return Element(_start(raw.DIMENSION, tables.NUMBERS[tables.PALETTE.index(tables.MEASURES)], look), body)
+        colour = tables.NUMBERS[tables.PALETTE.index(tables.MEASURES)]
+        self.found.append(Element(_start(raw.DIMENSION, colour, look), body))
 
 
 def _start(kind, colour, look, hatch=0, count=0):
