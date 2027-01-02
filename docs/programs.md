@@ -53,6 +53,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [KOMPAS-3D LT V8](kompas.md) | 2006 | in Russian | [A corner shoe for a greenhouse](https://youtu.be/jeNwwgVHx1M) |
 | [Madori Windows 1.42](madori.md) | 1997 | Windows 3.1 | [A little one-floor house](https://youtu.be/tQVLnXcWNJg) |
 | [Malz++Kassner CAD 4.5 Economy](malz-kassner-cad-45.md) | 1997 | in German | [A branding iron for apple crates](https://youtu.be/raW9QM3P7DI) |
+| [Malz++Kassner CAD 4.7 test version](malz-kassner-cad-47.md) | 1999 | in German, can't save |  |
 | [Malz++Kassner CAD 5](malz-kassner-cad-5.md) | 2001 |  |  |
 | [MegaCAD Lt](megacad.md) | 1997 |  | [A bush for a worn gate hinge](https://youtu.be/GKwH8qj5-yE) |
 | [MetalMan](metalman.md) | 1996 |  | [A chute for a seed cleaner](https://youtu.be/S-IOJylAJNo) |
@@ -112,6 +113,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [DESI-III](desi-iii.md) | 2011 |  | [A stained glass window](https://youtu.be/Qlv81hBB9Co) |
 | [Dizzy](dizzy-road.md) | 1994 | for roads | [A lane around a springhouse](https://youtu.be/l5rc9qcWppg) |
 | [DraftChoice](draftchoice.md) | 1994 |  | [A covered wagon](https://youtu.be/uxTnX42DiwM) |
+| [Dress Shop 2](dress-shop-2.md) | 1994 | for sewing patterns | [A black-fly blouse](https://youtu.be/mYZLU2fbMAU) |
 | [Easy Draft](easy-draft.md) | 1993 |  | [A small stage in frames](https://youtu.be/wxTufrDfVWg) |
 | [FLASH! CAD 1.8](flash-cad.md) | 1994 |  | [A birthday cake](https://youtu.be/saxHftWGixc) |
 | [Generic CADD](generic-cadd.md) | 1992 |  | [A drill jig for drawer pulls](https://youtu.be/bSNtnimwfZY) |
@@ -166,6 +168,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [JIL2D](jil2d.md) | 1988 |  | [A wrench for a feed grinder](https://youtu.be/hHLaEU78WNg) |
 | [L'Architecte (ARCOS)](architecte-atari.md) | 1987 |  | [A voting booth](https://youtu.be/Ec6TPkCTHRY) |
 | [Master CAD 1.00](master-cad.md) | 1987 |  | [A ferry landing shelter](https://youtu.be/PBkhLtAL9qI) |
+| [Mini-CAD](mini-cad-atari.md) | 1986 | in German, can't save |  |
 | [MiniDraft 1.10](minidraft-atari.md) | 1992 |  | [A brick smokehouse front](https://youtu.be/tVHOCoH9RTU) |
 | [MultiCAD 1.30](multicad-atari.md) | 1995 |  | [A feed-store checkerboard](https://youtu.be/zC20DJAwm5s) |
 | [Perspektive 1.1](perspektive-pd-atari.md) | 1990 |  | [A barn that doesn't hide the henhouse](https://youtu.be/elNIC-aJpMI) |
@@ -210,6 +213,7 @@ a drawing being made from start to finish. oldcad doesn't read the files of all 
 | [UltraDesign](ultradesign.md) | 1990 |  | [A slide that meters seed](https://youtu.be/OhGEZmkNFRg) |
 | [X-CAD 2000](x-cad.md) | 1995 |  | [A wind pump](https://youtu.be/cnmJWEe4sgk) |
 | [X-CAD Designer 1.0](x-cad-designer.md) | 1989 |  | [A stove bellows board](https://youtu.be/Q6SiQJpAi5E) |
+| [X-CAD Professional 1.0](x-cad-professional.md) | 1989 | needs its dongle to save |  |
 
 ## Macintosh
 

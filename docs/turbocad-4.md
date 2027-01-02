@@ -126,6 +126,24 @@ A frame shows a part of the drawing again, larger or smaller, on the same page.
 All of the view is fitted into the frame. The program doesn't say at which scale. It's the frame's
 width divided by the view's, or the same with the heights, whichever is smaller.
 
+### Paper space
+
+TurboCAD 4 has no paper space that you can switch to. You draw in one drawing space. The white sheet,
+called the Paper, only shows how it will print, and the button where the rulers meet only changes the
+units on the rulers. To show part of a drawing at another scale on the same sheet, use a frame.
+
+A DXF file from AutoCAD can have a paper space, and TurboCAD reads it in its own way.
+
+- Paper and model come in together, in the same drawing space. They look the same.
+- TurboCAD still remembers which is which: a frame shows only the model objects. If something is on
+  the sheet but missing inside a frame, this may be why. What you draw yourself is model.
+- An AutoCAD viewport doesn't become a frame. The model objects are moved and shrunk to where the
+  viewport showed them, and their real sizes are gone, so keep the original DXF.
+- Saved as DXF again, paper text, circles, arcs and points stay in paper space, but lines and
+  polylines go to the model.
+- A drawing with a frame, saved as DXF and opened again, has the model only as the frame showed it, at
+  the frame's scale, with no frame.
+
 ### Files
 
 | To | Do |
