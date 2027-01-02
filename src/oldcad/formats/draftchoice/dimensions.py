@@ -71,14 +71,17 @@ def _number(look, unit, units):
     plain = text.removeprefix(sign).strip()
     if plain.replace(" ", "-") == labels.measure(metres, FEET, 0):
         return Ours(unit=FEET)
-    found = dimensions.reading(text, measure)
-    if not found or "/" in found.number or found.before.strip() not in ("", sign):
-        return None
-    after = found.after.strip().lower()
     known = {name: number for number, (name, mark, _) in units.items() if mark}
-    if unit not in known or after not in ("", unit, *['"'] * (unit == "in")):
-        return None
-    return Ours(unit=known[unit], decimals=dimensions.places_of(found.number))
+    for other in (unit, *(name for name in known if name != unit and text.lower().endswith(name))):
+        size = UNITS[unit] / UNITS[other]
+        points = {code: tuple(value * size for value in point) for code, point in measure.points.items()}
+        found = dimensions.reading(text, replace(measure, points=points) if size != 1 else measure)
+        if not found or "/" in found.number or found.before.strip() not in ("", sign):
+            continue
+        after = found.after.strip().lower()
+        if other in known and after in ("", other, *['"'] * (other == "in")):
+            return Ours(unit=known[other], decimals=dimensions.places_of(found.number))
+    return None
 
 
 def _ours(item, usual, unit, angles, units, rounds):

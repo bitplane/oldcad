@@ -5,37 +5,33 @@ before anyone else gets them. That keeps the program's own as its `source`, and 
 """
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import replace
 
 from oldcad.model.shapes import Dimension, DimensionStyle, Line, Text
-from oldcad.shared import dimensions, styles
-from oldcad.shared.dimensions import ALIGNED, Measure
+from oldcad.shared import dimensions, redrawn, styles
+from oldcad.shared.dimensions import ALIGNED, ANGULAR, THREE_POINT, Measure
+from oldcad.shared.redrawn import Own
 
 DIGITS = 6  # of a size, as one that's measured from a picture is never quite the same twice
 SIZES = "arrow_size", "arrow_width", "height", "gap", "offset", "past"
-SCALED = tuple(name for name in SIZES if name != "arrow_width")
 SAME = 1e-9
 ODD = ArithmeticError, IndexError, ValueError  # what sizes that are no use lead to, in a damaged file
 
 
-@dataclass(frozen=True)
-class Own:
-    """What's kept of a dimension from its program."""
-
-    document: type  # of the drawing that it came from
-    style: object
-    look: DimensionStyle  # what that was said to look like, as it's no use when someone wants another
-    way: bool = False  # it has a point for the way that it measures, which the program only has an angle for
-
-
 def in_common(drawing):
-    """A drawing that was just read, with a `DimensionStyle` for every dimension."""
+    """A drawing that was just read, with a `DimensionStyle` for every dimension that knows what its picture shows."""
     for item, found in _styles(drawing):
         for number, look in found.items():
             shape = item.shapes[number]
             points = _with_way(shape)
             own = Own(type(drawing.source), shape.style, look, points is not shape.points)
             item.shapes[number] = replace(shape, points=points, style=replace(look, source=own))
+    for item in drawing.everything():
+        for number, shape in enumerate(item.shapes):
+            if isinstance(shape, Dimension):
+                own = shape.style.source or Own()
+                own = replace(own, picture=redrawn.seen(shape, replace(shape.style, source=None), item.drawn))
+                item.shapes[number] = replace(shape, style=replace(shape.style, source=own))
     return drawing
 
 
@@ -63,7 +59,9 @@ def _own(shape, document):
     if not isinstance(shape, Dimension) or not isinstance(shape.style, DimensionStyle):
         return shape
     own = shape.style.source
-    if not isinstance(own, Own) or not issubclass(own.document, document) or not _is_alike(shape.style, own.look):
+    if not isinstance(own, Own) or not own.document or not issubclass(own.document, document):
+        return shape
+    if not redrawn.times_as_big(shape.style, own.look):
         return shape
     if not own.way:
         return replace(shape, style=own.style)
@@ -72,16 +70,6 @@ def _own(shape, document):
     if abs(math.sin(way - style["angle"])) > SAME:
         style = {**style, "angle": way}  # as it was turned
     return replace(shape, points=points, style=style)
-
-
-def _is_alike(style, look):
-    """Whether two styles are the same, or one is only bigger all over."""
-    if style == look:
-        return True
-    times = style.height / look.height if look.height else 1
-    sizes = {name: getattr(style, name) for name in SCALED}
-    same = all(math.isclose(sizes[name], getattr(look, name) * times, rel_tol=SAME) for name in SCALED)
-    return same and style == replace(look, **sizes)
 
 
 def _with_way(shape):
@@ -123,18 +111,40 @@ def _looks(item, places, pictures, where):
     drawn = pictures.drawn(item, *where)
     alone = all(isinstance(shape, Dimension) for shape in item.shapes)
     parts = dimensions.shared(item.shapes, drawn) if alone else [drawn] * len(item.shapes)
-    return {number: _look(replace(item, shapes=[item.shapes[number]], drawn=parts[number])) for number in places}
+    view = pictures.original.views.get(where[1])
+    unit = view and view.unit or pictures.original.unit
+    return {number: _look(replace(item, shapes=[item.shapes[number]], drawn=parts[number]), unit) for number in places}
 
 
-def _look(item):
+def _look(item, unit):
     """How one dimension looks, with its sizes in the unit of the drawing."""
     try:
         look = dimensions.look_of(item, 1)
-        style = styles.style_of(look, 1) if look else _partly(item)
+        style = _whole(item, look, unit) if look else _partly(item)
         sizes = {name: float(f"{getattr(style, name):.{DIGITS}g}") for name in SIZES}
     except ODD:
         return DimensionStyle()
     return replace(style, on_paper=False, **sizes)
+
+
+def _whole(item, look, unit):
+    """The same for one that has all of its parts."""
+    style = styles.style_of(look, 1)
+    if not style.numbers.unit:
+        style = replace(style, numbers=replace(style.numbers, unit=styles.unit_of(look, unit)))
+    if limits := styles.limits_of(item, look)[0]:
+        more, less = map(styles.value_of, limits)
+        style = replace(style, numbers=replace(style.numbers, more=more, less=-less))
+    if look.measure.type not in (ANGULAR, THREE_POINT):
+        return style
+    radius = math.dist(look.measure.arc[0], look.measure.on)
+    arms, starts = dimensions.arms(item.drawn, look.measure, look.height / 5), dimensions.corners_of(look.measure)
+    return replace(
+        style,
+        sides=tuple(map(bool, arms)),
+        offset=max([0, *(arm[0] - start for arm, start in zip(arms, starts, strict=True) if arm)]),
+        past=max([0, *(arm[1] - radius for arm in arms if arm)]),
+    )
 
 
 def _partly(item):

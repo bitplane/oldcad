@@ -193,6 +193,32 @@ its pixels, so copy that file to where the drawing goes.
 
 To get the pixels, use `Image.open(io.BytesIO(photo.data))` with Pillow.
 
+### Dimensions
+
+A `Dimension` has points with names for what it measures, and a `DimensionStyle` for how it looks. Change any of them, and
+it's drawn again when the drawing is saved or shown:
+
+```python
+from dataclasses import replace
+
+for item in drawing.everything():
+    for shape in item.shapes:
+        if isinstance(shape, Dimension):
+            shape.style = replace(shape.style, height=5, arrows=("slash", "slash"))
+```
+
+If its points move, the number is the new length, with as many decimals as it had. A text that isn't the measurement
+stays as it is. The picture in `item.drawn` stays the old one in your drawing until then.
+
+A new one needs its points and nothing else. They can be a list, such as what it's between and a place on its line:
+
+```python
+from oldcad.model.shapes import Dimension, DimensionStyle, Numbers
+
+style = DimensionStyle(height=3.5, numbers=Numbers(decimals=1, zeros=True))  # in millimetres on paper
+drawing.add(Dimension("aligned", [(0, 0), (100, 0), (0, 20)], style=style))
+```
+
 ### Textures
 
 A `Texture` in a `Fill` covers something with a picture, over and over. The colour of the fill tints it, and white

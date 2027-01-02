@@ -6,6 +6,7 @@ from importlib import import_module
 from oldcad.errors import CannotWrite, DamagedFile, FormatError, UnknownFormat
 from oldcad.shared.beside import nothing
 from oldcad.shared.one_sheet import for_one
+from oldcad.shared.redrawn import up_to_date
 
 FIRST = ("",)  # only the first of the format's extensions
 
@@ -90,6 +91,7 @@ class Format:
         if show is not None and not self.shows:
             raise CannotWrite(f"Only pictures can show a part of a drawing, and {self} files have all of it")
         more = {"show": show} if show is not None else {}
+        drawing = up_to_date(drawing)
         drawing, lost = (drawing, []) if self.sheets or self.shows else for_one(drawing, self.title)
         try:
             made, notes = write(drawing, version.lower(), **more) if version else write(drawing, **more)

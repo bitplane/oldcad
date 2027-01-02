@@ -54,7 +54,7 @@ def test_the_style_of_a_dimension():
     drawing.add(Dimension("linear", points, style=style), layer=drawing.layer("sizes"))
     new, _ = again(drawing)
     (found,) = new.objects[0].shapes
-    assert found.style.name == "plans" and found.style is new.dimension_styles["plans"]
+    assert found.style.name == "plans" and found.style == new.dimension_styles["plans"]
     for name in ("arrows", "sides", "numbers", "text", "level"):
         assert getattr(found.style, name) == getattr(style, name)
     assert found.points["first"] == (0, 0) and found.points["second"] == (90, 30)

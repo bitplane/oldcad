@@ -222,58 +222,166 @@ def in_parts(shape, height):
 def picture(measure, text, height, pen, middle=None):
     """The lines, arrows and text of a dimension, given how tall its letters are."""
     text = written(measure) if text in ("", "<>") else text.replace("<>", written(measure))
+    turns = measure.type in (ANGULAR, THREE_POINT)
+    usual = DimensionStyle(
+        arrow_size=height,
+        arrow_width=0.4,
+        height=height,
+        gap=0 if middle else height / 2,
+        offset=0,
+        past=height / 2,
+        sides=(not turns, not turns),
+        on_paper=False,
+    )
+    words = Text((0, 0), text, "", height, LETTER * height, align="centre", pen=pen, length=length_of(text) * height)
+    return styled(measure, words, usual, pen, middle)
+
+
+def styled(measure, words, style, pen, middle=None, angle=None):
+    """The lines, arrows and text of a dimension in a style, whose sizes are in the unit of the drawing.
+
+    `words` is the text in its right size. The middle of it goes in its usual place, unless there's another.
+    """
     points = {code: point[:2] for code, point in measure.points.items()}
-    found, half = [], height / 5
-    fill = Fill(pen.colour)
-
-    def arrow(tip, angle):
-        found.append(parts.arrow(tip, angle, height, half, "delta", None, fill))
-
-    if measure.type in (ROTATED, ALIGNED):
-        a, b = line_of(measure)
-        angle = way_to(a, b)
-        found.append(Line([a, b], pen))
-        for start, end in ((points[13], a), (points[14], b)):
-            if length := math.dist(start, end):
-                over = 1 + height / 2 / length
-                far = tuple(p + (q - p) * over for p, q in zip(start, end, strict=True))
-                found.append(Line([start, far], pen))
-        arrow(a, angle)
-        arrow(b, angle + math.pi)
-        place = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-    elif measure.type in (RADIUS, DIAMETER):
-        a, b = points[10], points[15]
-        angle = way_to(a, b)
-        found.append(Line([a, b], pen))
-        arrow(b, angle + math.pi)
-        if measure.type == DIAMETER:
-            arrow(a, angle)
-        place = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-    elif measure.type == ORDINATE:
+    if measure.type == ORDINATE:
         a, b = points[13], points[14]
-        found.append(Line([a, b], pen))
-        place, angle = b, math.pi / 2 if measure.across else 0
+        return [
+            Line([a, b], pen),
+            placed(words, middle or b, math.pi / 2 if measure.across else 0, -0.5 if middle else 0.5),
+        ]
+    if measure.type in (ANGULAR, THREE_POINT):
+        return _styled_arc(measure, words, style, pen, middle, angle)
+    a, b = measure.tips
+    way, long = way_to(a, b), math.dist(a, b)
+    if angle is None:
+        angle = 0 if style.level else readable(way)
+    at = middle or middle_for(measure, words, style, long / 2, angle)
+    lines, heads = [], [0, 1] if measure.type != RADIUS else [1]
+    low, high = (-2 * style.arrow_size, long + 2 * style.arrow_size) if style.outside else (0, long)
+    half = reach_of(words, angle, way)
+    along_line, above = beside(at, a, b) if long else (0, 0)
+    if style.text == "in line" and abs(above) < words.height / 2 and low < along_line - half < along_line + half < high:
+        lines += [(low, along_line - half - style.gap), (along_line + half + style.gap, high)]
     else:
-        centre, start, end = measure.arc
-        radius = math.dist(centre, measure.on)
-        if not radius:
-            return []
-        found.append(Arc(centre, radius, start, end, pen))
-        for tip, at, way in zip(measure.tips, (start, end), (1, -1), strict=True):
-            arrow(tip, at + way * math.pi / 2)
-        between = (start + end) / 2
-        place = centre[0] + radius * math.cos(between), centre[1] + radius * math.sin(between)
-        angle = between - math.pi / 2
-    if math.cos(angle) < -1e-9 or abs(math.cos(angle)) <= 1e-9 and math.sin(angle) < 0:
-        angle += math.pi  # so that it can be read
-    if middle:
-        place, up = middle, -height / 2
+        if middle and long and abs(above) < half + words.height * 2:  # it goes on to a text that's beside it
+            low, high = min(low, along_line - half), max(high, along_line + half)
+        lines.append((low, high))
+    ends = {0: a, long: b}
+    found = [
+        Line([ends.get(one) or towards(a, way, one), ends.get(other) or towards(a, way, other)], pen)
+        for one, other in lines
+        if one < other or not long
+    ]
+    if measure.type in (ROTATED, ALIGNED):
+        for start, end, side in zip((points[13], points[14]), (a, b), style.sides, strict=True):
+            length = math.dist(start, end)
+            if side and length > style.offset:
+                found.append(Line([_part(start, end, style.offset), _part(start, end, length + style.past)], pen))
+    for number in sorted(heads, reverse=measure.type == DIAMETER):
+        tip, inwards = (b, way + math.pi) if number else (a, way)
+        found += head_of(tip, inwards + math.pi * style.outside, style, number, pen)
+    return [*found, placed(words, at, angle)]
+
+
+def _styled_arc(measure, words, style, pen, middle, angle):
+    """The same for an angle."""
+    centre, start, end = measure.arc
+    radius = math.dist(centre, measure.on)
+    if not radius:
+        return []
+    way = way_to(centre, middle) if middle else (start + end) / 2
+    if angle is None:
+        angle = 0 if style.level else readable((way if middle else (start + end) / 2) - math.pi / 2)
+    at = middle or middle_for(measure, words, style, way, angle)
+    more = 2 * style.arrow_size / radius if style.outside else 0
+    low, high = start - more, end + more
+    half = (reach_of(words, angle, way + math.pi / 2) + style.gap) / radius
+    here = low + (way - low) % math.tau
+    if style.text == "in line" and low < here - half < here + half < high:
+        found = [Arc(centre, radius, low, here - half, pen), Arc(centre, radius, here + half, high, pen)]
     else:
-        up = height / 2
-    place = place[0] - up * math.sin(angle), place[1] + up * math.cos(angle)
-    length = length_of(text) * height
-    found.append(Text(place, text, "", height, LETTER * height, angle, align="centre", pen=pen, length=length))
+        found = [Arc(centre, radius, low, high, pen)]
+    for side, turn, reach in zip(style.sides, (start, end), corners_of(measure), strict=True):
+        if side and reach + style.offset < radius:
+            ends = towards(centre, turn, reach + style.offset), towards(centre, turn, radius + style.past)
+            found.append(Line(list(ends), pen))
+    for number, (tip, turn, sign) in enumerate(zip(measure.tips, (start, end), (1, -1), strict=True)):
+        found += head_of(tip, turn + sign * math.pi / 2 + math.pi * style.outside, style, number, pen)
+    return [*found, placed(words, at, angle)]
+
+
+def corners_of(measure):
+    """How far from the corner of an angle the thing that it measures is, along each side."""
+    centre, *ways = measure.arc
+    points = [point[:2] for code, point in measure.points.items() if code in (13, 14, 15, 10)]
+    if measure.type == THREE_POINT:
+        points = [measure.points[13][:2], measure.points[14][:2]]
+    found = []
+    for way in ways:
+        sides = [beside(point, centre, towards(centre, way, 1)) for point in points]
+        reach = [along for along, across in sides if along > 0 and abs(across) < 1e-6 * along]
+        found.append(max(reach, default=0))
     return found
+
+
+def middle_for(measure, words, style, along, angle):
+    """The middle of a text that's so far along the line of a dimension, or that's at an angle from the corner of one."""
+    if measure.type in (ANGULAR, THREE_POINT):
+        centre = measure.arc[0]
+        up = math.copysign(1, math.cos(angle + math.pi / 2 - along) + 1e-9)
+        away = _away(words, style, angle, along - math.pi / 2)
+        return towards(centre, along, math.dist(centre, measure.on) + up * away)
+    a, b = measure.tips
+    way = way_to(a, b)
+    up = math.copysign(1, math.cos(angle - way) + 1e-9)
+    return towards(towards(a, way, along), way + math.pi / 2, up * _away(words, style, angle, way))
+
+
+def _away(words, style, angle, way):
+    """How far above a line the middle of a text is."""
+    away = style.gap + reach_of(words, angle, way + math.pi / 2)
+    return {"in line": 0, "below": -away}.get(style.text, away)
+
+
+def reach_of(words, angle, way):
+    """How far a text goes from its middle, in some direction."""
+    length, turn = words.length or length_of(words.text) * words.width / LETTER, angle - way
+    return abs(length * math.cos(turn)) / 2 + abs(words.height * math.sin(turn)) / 2
+
+
+def readable(angle):
+    """The way to turn a text on a line so that it can be read."""
+    if math.cos(angle) < -1e-9 or abs(math.cos(angle)) <= 1e-9 and math.sin(angle) < 0:
+        angle += math.pi
+    return angle
+
+
+def _part(start, end, length):
+    over = length / math.dist(start, end)
+    return tuple(p + (q - p) * over for p, q in zip(start, end, strict=True))
+
+
+def placed(words, place, angle, up=-0.5):
+    """A text with its middle at a place, or with its bottom so many heights above that."""
+    up *= words.height
+    place = place[0] - up * math.sin(angle), place[1] + up * math.cos(angle)
+    return replace(words, position=place, angle=angle, align="centre", mirrored=False)
+
+
+def head_of(tip, angle, style, number, pen):
+    """What's at one end of a dimension line, which goes away from its tip at an angle."""
+    kind, size = style.arrows[number], style.arrow_size
+    if not kind or size <= 0:
+        return []
+    if kind == "slash":
+        return [Line([towards(tip, angle + math.pi / 4, way * size) for way in (-1, 1)], pen)]
+    if kind in ("dot", "circle"):
+        edge = Arc(tip, size / 2, 0, math.tau, pen)
+        return [Area([edge], Fill(pen.colour)) if kind == "dot" else edge]
+    half = size * style.arrow_width / 2
+    if kind == "open":
+        return [parts.arrow(tip, angle, size, half, "wire", pen)]
+    return [parts.arrow(tip, angle, size, half, "delta", None, Fill(pen.colour))]
 
 
 # For a program that has dimensions of its own, to make them from another's.
@@ -884,7 +992,7 @@ def head_at(shapes, tip, measure, near):
             if isinstance(edge, list) and len(edge) > 2:
                 far = [math.dist(tip, point[:2]) for point in edge]
                 if min(far) < near and max(far) < most * 1.5:
-                    return "arrow", _length_of_head(tip, [p for p, long in zip(edge, far, strict=True) if long > 0])
+                    return "arrow", _length_ofhead_of(tip, [p for p, long in zip(edge, far, strict=True) if long > 0])
                 if max(far) - min(far) < near and max(far) < most:
                     return "dot", 2 * max(far)
     slash, opened = 0, []
@@ -896,7 +1004,7 @@ def head_at(shapes, tip, measure, near):
             slash = max(slash, long / 2)
         elif min(ends := (math.dist(a, tip), math.dist(b, tip))) < near:
             opened.append(a if ends[0] > ends[1] else b)
-    return ("slash", slash) if slash else ("open", _length_of_head(tip, opened)) if opened else ("", 0)
+    return ("slash", slash) if slash else ("open", _length_ofhead_of(tip, opened)) if opened else ("", 0)
 
 
 def width_of_head(shapes, tips, near):
@@ -907,12 +1015,12 @@ def width_of_head(shapes, tips, near):
                 continue
             for tip in tips:
                 far = [point for point in edge if math.dist(point[:2], tip) > near]
-                if 0 < len(far) < len(edge) and (long := _length_of_head(tip, far)):
+                if 0 < len(far) < len(edge) and (long := _length_ofhead_of(tip, far)):
                     return max(math.dist(a[:2], b[:2]) for a, b in itertools.combinations([*far, far[0]], 2)) / long
     return 1 / 3
 
 
-def _length_of_head(tip, corners):
+def _length_ofhead_of(tip, corners):
     """How long an arrow is from its tip to the middle of the far corners, as its edges are longer than that."""
     far = max(math.dist(tip, corner[:2]) for corner in corners)
     corners = [corner for corner in corners if math.dist(tip, corner[:2]) > 0.99 * far]

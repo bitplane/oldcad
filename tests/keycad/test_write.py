@@ -12,7 +12,7 @@ from oldcad.formats import keycad
 from oldcad.formats.keycad import letters, tables
 from oldcad.formats.keycad.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import raster
 from oldcad.shared.ruling import pairs
 from tests.dimension_sheet import found, sheet
@@ -180,10 +180,18 @@ def test_other_programs_drawings(name):
     assert len(colours) > 3
 
 
+def _said(item):
+    return " ".join(part.text for part in item.drawn or () if isinstance(part, Text))
+
+
 @pytest.mark.parametrize(("name", "origin"), [("SHED", "draftchoice/shed.dch"), ("HALL", "student-cad2/hall.zei")])
 def test_what_the_program_saved_again(name, origin):
-    """It wrote the same shapes back that it had read from our file."""
-    ours, _ = written(oldcad.read(DATA / origin))
+    """It wrote the same shapes back that it had read from our file, whose dimensions in millimetres were still lines."""
+    drawing = oldcad.read(DATA / origin)
+    for item in drawing.everything():
+        if any(isinstance(shape, Dimension) and "MM" in _said(item) for shape in item.shapes):
+            item.shapes, item.drawn = item.drawn, None
+    ours, _ = written(drawing)
     theirs = oldcad.read(WRITTEN / f"{name}.KCF")
     assert not theirs.notes
     assert seen(theirs) == seen(ours)

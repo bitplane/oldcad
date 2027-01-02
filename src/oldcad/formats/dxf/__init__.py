@@ -3,6 +3,7 @@
 from oldcad.formats.dxf.convert import convert
 from oldcad.formats.dxf.document import Document, accepts
 from oldcad.formats.dxf.write import DEFAULT, VERSIONS, write
+from oldcad.shared import native
 from oldcad.shared.beside import nothing
 
 __all__ = [
@@ -22,4 +23,4 @@ def read(data, tolerant=False, beside=nothing):
     """
     document = Document.parse(data, tolerant)
     document.beside = beside
-    return convert(document)
+    return native.in_common(convert(document))

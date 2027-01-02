@@ -21,6 +21,7 @@ from oldcad.shared import (
     looking,
     parts,
     pixels,
+    redrawn,
     ruling,
     textures,
 )
@@ -127,7 +128,7 @@ def draw(drawing, size=None, dpi=None, show=None, guides=False):
 
     `show` is what to show of it, as `oldcad.write` says. With `guides` there are guide lines too.
     """
-    drawing, aim = looking.at(drawing, show)
+    drawing, aim = looking.at(redrawn.up_to_date(drawing), show)
     view = frame(drawing, aim)
     lengths = view.millimetres
     fits = size and not dpi
