@@ -22,7 +22,8 @@ SIDES = 4, 2, 1  # from the first point to the second, to the third, and back
 
 def convert(document):
     """The drawing in a file. Each object has a mesh for each of its colours."""
-    new = drawing.Drawing(PROGRAM, [], paper=BLACK, problem=document.problem, source=document)
+    # Of the two papers that the program has, black lines only show on the white one.
+    new = drawing.Drawing(PROGRAM, [], paper=WHITE, problem=document.problem, source=document)
     new.layers[LAYER] = drawing.Layer(LAYER, Colour(rgb=PALETTE[SHADES - 1]))
     if isinstance(document, raw.Film):
         return _film(document, new)
@@ -62,8 +63,8 @@ def _film(document, new):
     """Only the first picture shows, as the others are in the same place."""
     coloured = document.screen == 0
     high = 200 if coloured else 400
-    if not coloured:
-        new.paper = WHITE
+    if coloured:
+        new.paper = BLACK
     wires = Pen(colour=Colour(rgb=WHITE if coloured else BLACK))
     for number, picture in enumerate(document.pictures, 1):
         shapes = []

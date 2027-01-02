@@ -34,7 +34,7 @@ MOST_POINTS, MOST_FACES = 15000, 30000  # that the program has room for, if the 
 MOST_IN_ONE = 65535
 NAME = raw.NAME - 1
 FLAT = 0.01  # the turn between two faces that are one, in radians
-FURTHEST = 1e6
+FURTHEST = 1e15
 FROM_THE_CAMERA = (1, 0, 0, 7, 4, 3, 1, 2, 1, 1, 2, 0, 2, 1, 0)  # lights that show a flat drawing at its brightest
 _FONT = lettering.KNOWN[mcad.FONT]
 
@@ -76,7 +76,9 @@ def write(original):
     if model and before.views == original.views:
         were = {item.id: item for item in before.objects}
         same = {item.id for item in original.objects if were.get(item.id) == item}
-    new = simplify(at_real_size(original), LIMITS, same=same)
+    # What's drawn in something else shows on the black paper that the program starts with.
+    limits = replace(LIMITS, paper=original.paper) if model else LIMITS
+    new = simplify(at_real_size(original), limits, same=same)
     if isinstance(source, Film):
         new.note("picture-changed: An animation that has changed is written as a model, with the picture that shows")
     if source and source.problem:
