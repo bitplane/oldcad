@@ -5,8 +5,9 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.model.shapes import Arc, Area, Dimension, Hatch, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Lines, Pen, Text
 from oldcad.shared import curves, dimensions, geometry, parts, ruling, styles
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import nearest_style
 
 CLOSE = 0.35  # millimetres on paper between the lines of a filled area
@@ -118,11 +119,11 @@ class Writer:
         """An area, as a hatching with close lines, and the lines round it."""
         fill = shape.fill
         if ruling.is_ruled(fill):
-            if fill.marks and not fill.lines:
+            if ruling.marks(fill) and not ruling.pairs(fill):
                 self.new.note("fill-changed: A pattern became lines")
             if edges := self.edges(shape.boundaries):
                 ruled = {}
-                for rule in ruling.rules_of(fill):
+                for rule in fill.rules:
                     pen = ruling.pen_of(rule, fill)
                     ruled.setdefault(repr(pen), (pen, []))[1].extend(ruling.lines(edges, rule, self.millimetre))
                 for pen, lines in ruled.values():

@@ -14,8 +14,9 @@ from oldcad.errors import FormatError
 from oldcad.formats import cadintosh
 from oldcad.formats.cadintosh import document as raw
 from oldcad.formats.cadintosh import tables
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Hatch, Line, Marker, Outline, Reference, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Marker, Outline, Reference, Text
 from oldcad.shared import raster
+from tests.hatching import hatches
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "cadintosh-classic"
@@ -218,8 +219,7 @@ def test_several_dimensions():
 
 def test_hatches():
     for name, distance, angle in (("45", 5, 45), ("30-d2", 2, 30)):
-        hatch = last(f"hatch-{name}")
-        assert isinstance(hatch, Hatch)
+        (hatch,) = hatches([last(f"hatch-{name}")])
         assert (hatch.spacing, degrees(hatch.angle)) == (near(distance), [angle])
     assert [edge.radii[0] for edge in last("hatch-hole").boundaries] == [30, 12]
 

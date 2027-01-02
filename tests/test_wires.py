@@ -13,6 +13,7 @@ from oldcad.model.drawing import Drawing, Layer, Object, View
 from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Marker, Pen, Place, Text
 from oldcad.model.solids import Extrusion, Mesh
 from oldcad.shared import raster, wires
+from oldcad.shared.ruling import ruled
 
 FORMATS = pytest.mark.parametrize(
     "format", [oldcad.FORMATS[name] for name in ("cadm", "cadgem", "gigacad")], ids=lambda format: format.name
@@ -64,7 +65,7 @@ def dots(found):
         Line([(0, 0), (10, 5), (10, 0)], Pen(width=3)),
         Arc((0, 0), 5, 0, math.tau, Pen()),
         Area([[(0, 0), (10, 0), (5, 5)]], Fill()),
-        Area([[(0, 0), (10, 0), (5, 5)]], Fill(lines=((0.5, 2),))),
+        Area([[(0, 0), (10, 0), (5, 5)]], Fill(rules=ruled(((0.5, 2),)))),
         Text((0, 0), "Häß 12", "", 5, 4),
         Marker("point", [(3, 4)]),
         BOX,

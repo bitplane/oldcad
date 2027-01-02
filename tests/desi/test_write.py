@@ -15,6 +15,7 @@ from oldcad.formats.desi.letters import SLANT
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import dimensions, raster
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
@@ -59,7 +60,7 @@ def one_of_each():
         return [(x + 25 * math.cos(turn), y + 25 * math.sin(turn)) for turn in turns]
 
     def hatch(*angles, apart=4):
-        return Fill(RED, lines=tuple((math.radians(angle), apart) for angle in angles))
+        return Fill(RED, rules=ruled((math.radians(angle), apart) for angle in angles))
 
     def circle(x, y):
         return Arc((x, y), 25, 0, math.tau, pen)
@@ -148,7 +149,7 @@ def test_new_shapes():
         Arc((2, 1), 1, math.pi / 2, 0, Pen()),
         Ellipse((2, 1), (1, 2), 0, 0, math.tau, Pen()),
         Area([square], Fill(RED), Pen(colour=RED)),
-        Area([square], Fill(RED, lines=((math.radians(30), 2),))),
+        Area([square], Fill(RED, rules=ruled(((math.radians(30), 2),)))),
         Text((0, 1), "Hello", "", 0.5, 0.3, math.pi / 2, pen=Pen()),
     )
     kinds = [raw.LINE, raw.CURVE, raw.MORE, raw.ARC, raw.ARC, raw.ELLIPSE]
@@ -165,7 +166,7 @@ def test_new_shapes():
 
 def test_hatching_with_lines():
     """The program doesn't plot it in a closed curve, but does between an area's start and end."""
-    square, lines = [(0, 0), (4, 0), (4, 2), (0, 2)], Fill(RED, lines=((0, 2),))
+    square, lines = [(0, 0), (4, 0), (4, 2), (0, 2)], Fill(RED, rules=ruled(((0, 2),)))
     found = [element.kind for element in elements(Area([square], lines, Pen()))]
     assert found == [raw.AREA, *[raw.LINE] * 4, raw.AREA_END, raw.CURVE, raw.MORE]
     circle = Arc((0, 0), 3, 0, math.tau, Pen())

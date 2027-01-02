@@ -31,6 +31,7 @@ from oldcad.model.shapes import (
     Text,
     named,
 )
+from oldcad.shared import ruling
 from oldcad.shared.curves import CURVES, flatten, moved
 from oldcad.shared.geometry import clip_line
 
@@ -238,7 +239,7 @@ class _Converter:
     def fills(self, item):
         """Whether there's an area in it that hides what's behind it."""
         for shape in item.picture:
-            if isinstance(shape, Area) and not shape.fill.lines:
+            if isinstance(shape, Area) and not ruling.pairs(shape.fill):
                 return True
             if isinstance(shape, Reference) and shape.target in self.symbols:
                 if shape.target not in self.solid:
@@ -565,7 +566,7 @@ class _Converter:
     def fill(self, style, colour):
         if style == SOLID:
             return Fill(colour)
-        return Fill(colour, lines=((HATCHING[style], self.spacing),)) if style in HATCHING else None
+        return Fill(colour, rules=ruling.ruled([(HATCHING[style], self.spacing)])) if style in HATCHING else None
 
     def ditto(self, element, pen):
         x, y, cos, sin, scale = element.reals(0, 5)

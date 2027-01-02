@@ -14,7 +14,7 @@ from oldcad.formats.desi.convert import PROGRAM, Frame, convert
 from oldcad.formats.desi.document import Document, Element, Sheet, element
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Reference, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
@@ -41,11 +41,11 @@ def _whole_degrees(angle):
 
 def _keeps_fill(fill):
     """Whether it's lines at whole numbers of degrees, which can cross others at right angles."""
-    if not fill.lines or fill.marks or len(fill.lines) > 2:
+    if not ruling.is_ruled(fill) or len(ruling.pairs(fill)) > 2:
         return False
-    (angle, apart), (other, second) = fill.lines[0], fill.lines[-1]
+    (angle, apart), (other, second) = ruling.pairs(fill)[0], ruling.pairs(fill)[-1]
     crossed = abs(math.cos(other - angle)) < 1e-6 and math.isclose(apart, second)
-    return _whole_degrees(angle) and apart > 0 and (crossed or len(fill.lines) == 1)
+    return _whole_degrees(angle) and apart > 0 and (crossed or len(ruling.pairs(fill)) == 1)
 
 
 def _length_of(text):
@@ -58,7 +58,11 @@ LIMITS = Limits(
     unit="mm",
     shapes=(Line, Arc, Ellipse, Text, Reference, Area),
     styles=tables.DASHES,
-    fills=(Fill(), Fill(lines=((math.pi / 4, 1),)), Fill(lines=((math.pi / 4, 1), (3 * math.pi / 4, 1)))),
+    fills=(
+        Fill(),
+        Fill(rules=ruling.ruled([(math.pi / 4, 1)])),
+        Fill(rules=ruling.ruled([(math.pi / 4, 1), (3 * math.pi / 4, 1)])),
+    ),
     palette=tables.PALETTE,
     paper=tables.PAPER,
     layers=raw.LAYERS,
@@ -375,9 +379,9 @@ class _Writer:
         edge = self.number(pen.colour, layer) if pen else number
         if not number:
             return self.edge(shape.boundaries[0], layer, edge) if pen and edge else []
-        if fill.lines:
-            degrees, distance = round(math.degrees(fill.lines[0][0])) % 180, fill.lines[0][1]
-            hatch = degrees + 1000 * (len(fill.lines) - 1)
+        if ruling.pairs(fill):
+            degrees, distance = round(math.degrees(ruling.pairs(fill)[0][0])) % 180, ruling.pairs(fill)[0][1]
+            hatch = degrees + 1000 * (len(ruling.pairs(fill)) - 1)
             distance = max(distance, tables.width(number) + raw.FULL)
         else:
             hatch, distance = 0, tables.width(number) - raw.FULL

@@ -23,7 +23,7 @@ from oldcad.model.shapes import (
     Reference,
     named,
 )
-from oldcad.shared import geometry, looking
+from oldcad.shared import geometry, looking, ruling
 
 DIMENSIONS = ("along", "ordinate", "level", "bearing")
 MOST_SIDES = 1000
@@ -104,7 +104,7 @@ def fill_of(number):
         return Fill()
     if number in tables.HATCHES:
         _, lines, marks = tables.HATCHES[number]
-        return Fill(lines=lines, marks=marks)
+        return Fill(rules=(*ruling.ruled(lines), *ruling.marked(marks)))
     if not 1 <= number < 65:
         return None
     dots = tables.DOTS.get(number, ())
@@ -155,10 +155,10 @@ class Maker:
 
     def fill(self, look):
         fill = None if _is_spoilt(look) else fill_of(look.fill)
-        if fill and fill.spacing and look.spacing > 0 and self.document.scale:
+        if fill and ruling.spacing(fill) and look.spacing > 0 and self.document.scale:
             size = look.spacing * 1000 / tables.STEP / self.document.scale
             # The program rounds it, but doesn't draw it any different.
-            return fill if abs(size - 1) < 0.01 else fill.spaced(fill.spacing * size)
+            return fill if abs(size - 1) < 0.01 else ruling.spaced(fill, ruling.spacing(fill) * size)
         return fill
 
     def pen(self, look, record):

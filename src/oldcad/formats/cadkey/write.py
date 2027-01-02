@@ -17,12 +17,13 @@ from oldcad.formats.cadkey.convert import PROGRAM, axes, convert
 from oldcad.formats.cadkey.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Hatch, Line, Lines, Marker, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Lines, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, geometry, triangles
+from oldcad.shared import curves, dimensions, geometry, ruling, triangles
 from oldcad.shared.colours import apart, distance
 from oldcad.shared.extent import around
 from oldcad.shared.facing import has_depth
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_LETTERS = 250
@@ -672,13 +673,13 @@ class _Writer:
         """An area, in pieces that have few enough corners, and the lines round it."""
         fill = shape.fill
         rough = self.size_of(shape) / 2000
-        if fill.lines:
-            for angle, spacing in fill.lines:
+        if ruling.pairs(fill):
+            for angle, spacing in ruling.pairs(fill):
                 self.hatch(shape.boundaries, spacing * self.real, angle, Pen(colour=fill.colour), layer)
-        elif fill.marks:
+        elif ruling.marks(fill):
             self.note("fill-changed: A pattern became lines")
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, rough)]
-            for points in geometry.repeated_marks(edges, fill.marks, self.real, geometry.MOST_CORNERS):
+            for points in geometry.repeated_marks(edges, ruling.marks(fill), self.real, geometry.MOST_CORNERS):
                 self.line(points, Pen(colour=fill.colour), layer)
         else:
             self.solid(shape, fill, rough, layer)

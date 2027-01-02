@@ -4,6 +4,7 @@ import math
 
 from oldcad.formats.svg import WIDTHS
 from oldcad.model.shapes import Colour, Fill
+from oldcad.shared import ruling
 
 UNIT = 100  # of the file's numbers in a millimetre
 PIXEL = 25.4 / 96  # millimetres, on the screen that the program thinks it has
@@ -70,7 +71,7 @@ def fill(style, colour):
     if style == FILLED:
         return Fill(colour)
     if style in RULED:
-        return Fill(colour, lines=tuple((angle, apart * PIXEL) for angle, apart in RULED[style]))
+        return Fill(colour, rules=ruling.ruled((angle, apart * PIXEL) for angle, apart in RULED[style]))
     if style in DOTS:
         return Fill(colour, back=Colour(rgb=WHITE), dots=DOTS[style])
     return Fill(Colour(rgb=WHITE))

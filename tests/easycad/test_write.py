@@ -18,7 +18,6 @@ from oldcad.model.shapes import (
     BSpline,
     Colour,
     Fill,
-    Hatch,
     Line,
     Pen,
     Place,
@@ -27,6 +26,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import raster
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -188,7 +188,7 @@ def test_what_is_lost_is_said():
     dimension = sheet("only words")
     assert "A dimension became lines and text" in again(dimension)[1]
     square = [[(0, 0), (9, 0), (9, 9)]]
-    assert "Hatching became lines" in again(new(Hatch(square, 2, 0.5, PEN)))[1]
+    assert "Hatching became lines" in again(new(hatched(square, 2, 0.5, PEN)))[1]
     assert "A text has another font" in again(new(Text((0, 0), "Abc", "Palatino", 3, 2, pen=PEN)))[1]
     assert "A wide curve became short lines" in again(new(Arc((5, 5), 4, 0, 1, replace(PEN, width=1))))[1]
     dashed = replace(PEN, width=1, dashes=(2, 2))

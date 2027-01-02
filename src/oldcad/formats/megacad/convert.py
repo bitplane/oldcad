@@ -9,20 +9,8 @@ from dataclasses import replace
 from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad import figures, labels, letters, tables
 from oldcad.model import drawing
-from oldcad.model.shapes import (
-    Arc,
-    Area,
-    Ellipse,
-    Fill,
-    Hatch,
-    Line,
-    Lines,
-    Marker,
-    Outline,
-    Pen,
-    Picture,
-    Place,
-)
+from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Lines, Marker, Outline, Pen, Picture, Place, Rule
+from oldcad.shared import ruling
 
 PROGRAM = "MegaCAD"
 KINDS = {
@@ -190,7 +178,7 @@ class _Maker:
             return
         rules = tables.rules(name, scale, angle)
         if rules:
-            made.shapes = [Hatch(edges, self.long(apart), turn, pen) for turn, apart in rules]
+            made.shapes = [ruling.hatched(edges, *(Rule(turn, self.long(apart), pen) for turn, apart in rules))]
         else:
             made.shapes = [Area(edges, Fill(pen.colour, pattern=name))]
             made.drawn = made.drawn or []

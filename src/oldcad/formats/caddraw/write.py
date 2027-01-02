@@ -25,7 +25,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -34,9 +33,10 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, geometry, lettering, parts
+from oldcad.shared import curves, geometry, lettering, parts, ruling
 from oldcad.shared import dimensions as measures
 from oldcad.shared.fonts import caddraw as letters
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e6  # millimetres on the paper
@@ -314,12 +314,12 @@ class _Writer:
         if not isinstance(shape, Area):
             return [shape]
         fill = shape.fill
-        if fill.lines and fill.back and _pattern(fill) is None:
+        if ruling.pairs(fill) and fill.back and _pattern(fill) is None:
             back = replace(shape, fill=Fill(fill.back), pen=None)
             return [back, replace(shape, fill=replace(fill, back=None))]
         cover = sum(row.bit_count() for row in fill.dots) / (8 * len(fill.dots)) if fill.dots else fill.cover
         cover = 0.5 if fill.shade else cover
-        if fill.lines or fill.marks or cover >= 1:
+        if ruling.is_ruled(fill) or cover >= 1:
             return [shape]
         rgb = [self.rgb(colour, item, shape) for colour in (fill.colour, fill.back or Colour(rgb=self.original.paper))]
         if None in rgb:
@@ -692,12 +692,12 @@ def _boxes(item):
 
 def _pattern(fill):
     """The number of the program's own pattern that a fill has, or None if it isn't one."""
-    if not fill.lines or fill.marks or fill.dots or fill.shade or fill.cover != 1:
+    if not ruling.is_ruled(fill) or fill.dots or fill.shade or fill.cover != 1:
         return None
     for number, lines in tables.PATTERNS.items():
-        if len(lines) == len(fill.lines) and all(
+        if len(lines) == len(ruling.pairs(fill)) and all(
             math.isclose(a, c, abs_tol=1e-6) and math.isclose(b, d, rel_tol=1e-6)
-            for (a, b), (c, d) in zip(fill.lines, lines, strict=True)
+            for (a, b), (c, d) in zip(ruling.pairs(fill), lines, strict=True)
         ):
             return number
     return None

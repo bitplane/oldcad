@@ -12,7 +12,8 @@ from oldcad.formats import tsquare
 from oldcad.formats.tsquare import document as raw
 from oldcad.formats.tsquare import tables
 from oldcad.formats.tsquare.document import Document
-from oldcad.model.shapes import Arc, Area, Dimension, Hatch, Line, Marker, Outline, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Outline, Text
+from tests.hatching import hatches
 
 MINE = Path(__file__).parents[1] / "data" / "t-square"
 FILES = sorted(path for path in MINE.rglob("*") if path.suffix in (".drw", ".seg"))
@@ -144,7 +145,7 @@ def test_arrows_of_dimensions():
 
 
 def test_hatching():
-    square, circle, islands, triangle, half = shapes("hatch", Hatch)
+    square, circle, islands, triangle, half = hatches(shapes("hatch", Area))
     assert square.boundaries == [[(20, 20), (80, 20), (80, 60), (20, 60)]]
     assert (square.spacing, math.degrees(square.angle)) == (3, near(45))
     assert isinstance(circle.boundaries[0], Arc) and circle.boundaries[0].radius == 20 and circle.angle == 0
@@ -152,7 +153,7 @@ def test_hatching():
     assert islands.boundaries[2].centre == (255, 55) and islands.spacing == 2.5
     assert len(triangle.boundaries[0]) == 3 and triangle.pen.dashes == tables.DASHES[1]
     assert isinstance(half.boundaries[0], Outline) and half.spacing == 0.5
-    (scaled,) = shapes("scale50", Hatch)
+    (scaled,) = hatches(shapes("scale50", Area))
     assert scaled.spacing == near(100) and scaled.boundaries[0].radius == near(2000)
 
 

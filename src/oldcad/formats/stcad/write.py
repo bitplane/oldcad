@@ -13,7 +13,7 @@ from oldcad.formats.stcad.convert import BASE, convert
 from oldcad.formats.stcad.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Marker, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, geometry, parts, ruling
 from oldcad.shared.atari import encode
 from oldcad.shared.black_and_white import PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.extent import around, millimetre
@@ -239,11 +239,11 @@ class _Writer:
         if not edges or self.outside([self.at(point) for edge in area.boundaries for point in edge]):
             return None
         spacings = [(0, 1 / max(fill.cover * (0.5 if fill.shade else 1), 0.05))]
-        if fill.lines:
+        if ruling.pairs(fill):
             size = millimetre(self.new) * self.size
-            spacings = [(-angle, max(CLOSEST, spacing * size)) for angle, spacing in fill.lines]
-        elif fill.marks:
-            spacings = [(0, max(CLOSEST, fill.spacing * millimetre(self.new) * self.size))]
+            spacings = [(-angle, max(CLOSEST, spacing * size)) for angle, spacing in ruling.pairs(fill)]
+        elif ruling.marks(fill):
+            spacings = [(0, max(CLOSEST, ruling.spacing(fill) * millimetre(self.new) * self.size))]
         lines = []
         for angle, spacing in spacings:
             lines += geometry.hatch_lines(edges, spacing, angle, geometry.MOST_CORNERS)

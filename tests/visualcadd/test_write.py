@@ -20,7 +20,6 @@ from oldcad.model.shapes import (
     Bezier,
     Colour,
     Fill,
-    Hatch,
     Line,
     Lines,
     Pen,
@@ -29,6 +28,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "visual-cadd" / "fine"
@@ -186,7 +186,7 @@ def test_widths():
 def test_hatches():
     square = [(0, 0), (4, 0), (4, 4), (0, 4)]
     hole = Arc((2, 2), 1, 0, math.tau, PEN)
-    shapes = [Hatch([square, hole], 0.5, angle, Pen(colour=colour(3))) for angle in (0, math.pi / 2)]
+    shapes = [hatched([square, hole], 0.5, angle, Pen(colour=colour(3))) for angle in (0, math.pi / 2)]
     drawing = made()
     drawing.objects = [model.Object(1, "", 1, shapes=shapes)]
     data, notes = visualcadd.write(drawing)
@@ -199,7 +199,7 @@ def test_hatches():
         (near(math.pi / 2), (0, 0.5)),
     ]
     [found] = oldcad.read(data).objects
-    assert {type(shape) for shape in found.shapes} <= {Line, Hatch, Arc, Lines}
+    assert {type(shape) for shape in found.shapes} <= {Line, Area, Arc, Lines}
 
 
 def test_areas_with_a_line_around_them():

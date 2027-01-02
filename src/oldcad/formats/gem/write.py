@@ -13,7 +13,7 @@ from oldcad.formats.gem.convert import ARROW, PAGE, ROUND, SQUARE, Figure, conve
 from oldcad.formats.gem.document import Document, Record
 from oldcad.model.drawing import UNITS, Sheet, View
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Reference, Text
-from oldcad.shared import atari, curves, parts
+from oldcad.shared import atari, curves, parts, ruling
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, simplify, with_a_view
 
@@ -108,7 +108,7 @@ LIMITS = Limits(
     several=True,
     groups=True,
     keeps=keeps,
-    keeps_fill=lambda fill: bool(fill.dots) and not fill.lines and not fill.marks,
+    keeps_fill=lambda fill: bool(fill.dots) and not ruling.is_ruled(fill),
 )
 
 

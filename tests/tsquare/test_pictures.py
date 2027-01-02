@@ -9,7 +9,7 @@ import pytest
 from PIL import Image
 
 import oldcad
-from oldcad.model.shapes import Area, Hatch, Marker, Reference, Text
+from oldcad.model.shapes import Area, Marker, Reference, Text
 from oldcad.shared import curves, lettering, raster
 from tests.pictures import wrong_pixels
 
@@ -100,7 +100,7 @@ def ours(drawing):
     view = drawing.views[1]
     for found in drawing.walk():
         shape = found.shape
-        if isinstance(shape, (Marker, Reference, Hatch)):
+        if isinstance(shape, (Marker, Reference)) or isinstance(shape, Area) and (shape.fill.rules):
             continue
         shape = curves.moved(shape, found.place, 0.001) if found.place else shape
         if isinstance(shape, Text):

@@ -8,7 +8,7 @@ x axis.
 """
 
 import math
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 USUAL_WIDTH = 0.8  # of a letter, for each of its height
 
@@ -69,16 +69,6 @@ class Rule:
 
 
 @dataclass(frozen=True)
-class Mark:
-    """A short line that's repeated over an area, in millimetres on paper from its bottom left corner."""
-
-    start: tuple
-    end: tuple
-    step: tuple  # how far it is to the next one
-    row: tuple  # and to the next row of them
-
-
-@dataclass(frozen=True)
 class Texture:
     """A picture that covers something, over and over.
 
@@ -97,27 +87,12 @@ class Fill:
     shade: str = ""  # "half-tone" or "shadow", which let some of what's behind show through
     cover: float = 1  # how much of the area gets the colour, or how much of what's behind a solid it hides
     back: Colour | None = None  # what goes on the rest of it, if it isn't see-through
-    lines: tuple = ()  # pairs of an angle and a spacing on paper, to rule it with and not fill it
-    marks: tuple = ()  # to draw on it, and not fill it
     dots: tuple = ()  # 8 rows of 8 bits from the top left, or 16 rows of two bytes, in dots of the screen
     shine: float | None = None  # how much paler the face of a solid is where it looks at you, up to 1. Its inside
     # is darker. With 0 it's the same colour all over, and without any it's darker where it's turned from the light
     texture: Texture | None = None  # a picture to fill it with. The colour tints that, and white leaves it as it is
     rules: tuple = ()  # each a `Rule`, to draw on it and not fill it
     material: str = ""  # the name of one in `Drawing.materials`, which this is a copy of
-
-    @property
-    def spacing(self):
-        """How far apart its lines or marks are, or 0 if it has none."""
-        return self.lines[0][1] if self.lines else math.hypot(*self.marks[0].step) if self.marks else 0
-
-    def spaced(self, spacing):
-        """The same with its lines and marks closer together or further apart."""
-        size = spacing / self.spacing if self.spacing else 1
-        lines = tuple((angle, round(apart * size, 9)) for angle, apart in self.lines)
-        ends = [(mark.start, mark.end, mark.step, mark.row) for mark in self.marks]
-        marks = (Mark(*(tuple(round(value * size, 9) for value in pair) for pair in mark)) for mark in ends)
-        return replace(self, lines=lines, marks=tuple(marks))
 
 
 @dataclass(frozen=True)
@@ -327,16 +302,6 @@ class Area(Shape):
     pen: Pen | None = None  # for its outline
     rule: str = "overlaps"  # are holes. Or "windings", or "first" if all the others are holes in the first
     open: bool = False  # the pen leaves out the line that closes each boundary
-
-
-@dataclass
-class Hatch(Shape):
-    """Parallel lines across an area."""
-
-    boundaries: list
-    spacing: float
-    angle: float = 0
-    pen: Pen = field(default_factory=Pen)
 
 
 @dataclass

@@ -3,6 +3,7 @@
 import math
 
 from oldcad.model.shapes import Colour, Fill
+from oldcad.shared import ruling
 
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # In the order of the program's list. They're what Windows calls them, though a screen with 256 colours is a little off.
@@ -40,7 +41,7 @@ def fill(number, ink):
     white = Colour(PALETTE.index(WHITE), WHITE)
     if number < len(HATCHES):
         apart = [APART * (1 if angle in (LEVEL, UPRIGHT) else math.sqrt(0.5)) for angle in HATCHES[number]]
-        return Fill(ink, back=white, lines=tuple(zip(HATCHES[number], apart, strict=True)))
+        return Fill(ink, back=white, rules=ruling.ruled(zip(HATCHES[number], apart, strict=True)))
     if FIRST_DOTS <= number < SOLID:
         dots = DOTS[number - FIRST_DOTS]
         return Fill(ink, cover=sum(row.bit_count() for row in dots) / 64, back=white, dots=dots)

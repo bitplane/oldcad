@@ -10,7 +10,7 @@ from oldcad.formats.multicad.convert import DOT, SEE_THROUGH, convert
 from oldcad.formats.multicad.document import Document, Header, Item
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Text
-from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts, ruling
 from oldcad.shared.atari import DOTS, encode
 from oldcad.shared.black_and_white import in_black_and_white, is_plain
 from oldcad.shared.ends import ARROW
@@ -67,7 +67,7 @@ LIMITS = Limits(
     ends=True,
     furthest=raw.LARGEST / 10,
     keeps=lambda thing: isinstance(thing, Arc) or isinstance(thing, Ellipse) and not thing.angle,
-    keeps_fill=lambda fill: (fill.dots in _FILLS or is_plain(fill)) and not fill.lines and not fill.marks,
+    keeps_fill=lambda fill: (fill.dots in _FILLS or is_plain(fill)) and not ruling.is_ruled(fill),
 )
 
 

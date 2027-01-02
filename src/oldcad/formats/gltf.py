@@ -660,7 +660,7 @@ class _Shape:
             if fill.pattern:
                 self.note("fill-lost: The pattern of an area isn't in the file, so it's plain")
             drawn = {}
-            for rule in ruling.rules_of(fill):
+            for rule in fill.rules:
                 colour = ruling.pen_of(rule, fill).colour
                 drawn.setdefault(colour, []).extend(ruling.lines(flat, rule, self.real))
             if paint := self.paint(fill, shape.pen):

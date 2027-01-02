@@ -14,7 +14,7 @@ from oldcad.formats.radcad.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Area, Fill, Line, Marker, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, ruling
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.fonts.mcad import FONT
@@ -293,7 +293,7 @@ class _Writer:
         edges = [edge for edge in curves.boundaries(shape, self.new_tolerance()) if edge]
         for edge in edges:
             self.add(edge if shape.open and shape.pen else [*edge, edge[0]])
-        if not fill.lines and not fill.marks:
+        if not ruling.is_ruled(fill):
             self.new.note("fill-changed: A filled area became its edges")
             return
         if self.level > 1:
@@ -302,14 +302,14 @@ class _Writer:
         edges = [[point[:2] for point in edge] for edge in edges if not any(z for _, _, *up in edge for z in up)]
         lines, least = [], CLOSEST / self.size
         if edges:
-            for angle, spacing in fill.lines:
+            for angle, spacing in ruling.pairs(fill):
                 wanted = spacing * self.millimetre
                 if wanted < least:
                     self.new.note("fill-changed: The lines of a hatch are further apart")
                 lines += geometry.hatch_lines(edges, max(wanted, least), angle, geometry.MOST_CORNERS)
-            if fill.marks:
-                size = max(self.millimetre, least / (fill.spacing or 1))
-                lines += geometry.repeated_marks(edges, fill.marks, size, geometry.MOST_CORNERS)
+            if ruling.marks(fill):
+                size = max(self.millimetre, least / (ruling.spacing(fill) or 1))
+                lines += geometry.repeated_marks(edges, ruling.marks(fill), size, geometry.MOST_CORNERS)
         if not 0 < len(lines) <= MOST_HATCHING:
             self.new.note("fill-lost: An area lost its hatching")
             return

@@ -13,6 +13,7 @@ from oldcad.formats.jwcad import tables
 from oldcad.formats.jwcad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Marker, Pen, Text
+from oldcad.shared.ruling import ruled
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "jw-cad"
@@ -197,7 +198,7 @@ def test_far_away_and_big():
     with pytest.raises(oldcad.FormatError):
         jwcad.write(made(Line([(0, 0), (1e35, 0)], PEN)))
     tracemalloc.start()
-    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(lines=((0.5, 1e-9),)), PEN)
+    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(rules=ruled(((0.5, 1e-9),))), PEN)
     try:
         jwcad.write(made(hatch))
     except oldcad.FormatError:

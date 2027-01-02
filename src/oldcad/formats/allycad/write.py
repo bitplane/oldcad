@@ -26,7 +26,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent, typefaces
+from oldcad.shared import curves, extent, ruling, typefaces
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 250
@@ -74,28 +74,22 @@ def fits(shape):
 
 def pattern_of(fill):
     """The number and size of the pattern that a fill is, or nothing if it isn't one."""
-    if fill.back or not (fill.lines or fill.marks):
+    if fill.back or not ruling.is_ruled(fill):
         return None
     for number in patterns.KNOWN:
-        known = patterns.lines(number)
-        if fill.lines and len(known) == len(fill.lines):
-            sizes = [gap / own for (_, gap), (_, own) in zip(fill.lines, known, strict=True)]
-            turned = max(abs(math.sin(a - b)) for (a, _), (b, _) in zip(fill.lines, known, strict=True))
-            if turned < 1e-6 and max(sizes) - min(sizes) < 1e-6 * max(sizes):
-                return number, sizes[0]
-        known = [] if fill.lines else patterns.marks(number)
-        if fill.marks and len(known) == len(fill.marks):
-            size = math.hypot(*fill.marks[0].row) / (math.hypot(*known[0].row) or 1)
-            if size and all(_same_mark(a, b, size) for a, b in zip(fill.marks, known, strict=True)):
+        known = patterns.rules(number)
+        if len(known) == len(fill.rules):
+            size = fill.rules[0].spacing / known[0].spacing
+            if size > 0 and all(_same_rule(a, b, size) for a, b in zip(fill.rules, known, strict=True)):
                 return number, size
     return None
 
 
-def _same_mark(mark, other, size):
-    pairs = zip(
-        (mark.start, mark.end, mark.step, mark.row), (other.start, other.end, other.step, other.row), strict=True
-    )
-    return all(math.dist(a, (b[0] * size, b[1] * size)) < 1e-6 * size for a, b in pairs)
+def _same_rule(rule, other, size):
+    one = rule.spacing, rule.shift, *(rule.origin or ()), *rule.dashes
+    two = other.spacing, other.shift, *(other.origin or ()), *other.dashes
+    near = len(one) == len(two) and all(abs(a - b * size) < 1e-6 * size for a, b in zip(one, two, strict=True))
+    return near and abs(math.sin(rule.angle - other.angle)) < 1e-6
 
 
 DASHES = {
@@ -109,11 +103,8 @@ def _fills():
     """The fills that there are, and what they're numbered."""
     found = [(Fill(BY_LAYER), 0)]
     for number, name in enumerate(patterns.NAMES[1:], 1):
-        lines, marks = patterns.lines(number), patterns.marks(number)
-        if lines:
-            found.append((Fill(BY_LAYER, lines=lines), number))
-        elif marks:
-            found.append((Fill(BY_LAYER, marks=marks), number))
+        if rules := patterns.rules(number):
+            found.append((Fill(BY_LAYER, rules=rules), number))
         else:
             found.append((Fill(BY_LAYER, name, cover=0.35), number))
     return found

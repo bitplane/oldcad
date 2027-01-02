@@ -24,7 +24,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -34,9 +33,10 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import compound, curves
+from oldcad.shared import compound, curves, ruling
 from oldcad.shared.dimensions import places_of, remade
 from oldcad.shared.extent import millimetre
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, simplify
 from oldcad.shared.typefaces import length_of
 
@@ -104,7 +104,9 @@ def keeps(thing):
 def mixed(fill):
     """Whether something is filled with dots of one colour on another, which look like a colour between the two."""
     return (
-        bool(fill.cover < 1 and fill.back and fill.back.rgb and fill.colour.rgb) and not fill.shade and not fill.lines
+        bool(fill.cover < 1 and fill.back and fill.back.rgb and fill.colour.rgb)
+        and not fill.shade
+        and not ruling.pairs(fill)
     )
 
 
@@ -154,7 +156,7 @@ LIMITS = Limits(
     holes=True,
     furthest=1e9,
     keeps=keeps,
-    keeps_fill=lambda fill: not fill.marks and (bool(fill.lines) or mixed(fill)),
+    keeps_fill=lambda fill: not ruling.marks(fill) and (bool(ruling.pairs(fill)) or mixed(fill)),
 )
 
 
@@ -742,11 +744,11 @@ class _Writer:
             return []
         solid = {raw.FILL: (raw.STRING, tables.SOLID), raw.FILL_COLOUR: (raw.LONG, self.colour(fill.colour))}
         pen = self.pen(shape.pen)
-        if fill.lines:
+        if ruling.pairs(fill):
             if fill.back:
                 back = {**solid, raw.FILL_COLOUR: (raw.LONG, self.colour(fill.back))}
                 made += self.edges(shape.boundaries, layer, {**self.pen(None), **back}, True)
-            lines = [(angle, spacing * self.mm) for angle, spacing in fill.lines]
+            lines = [(angle, spacing * self.mm) for angle, spacing in ruling.pairs(fill)]
             look = self.pattern(lines, shape.boundaries, fill.colour)
         elif mixed(fill):
             pairs = zip(fill.colour.rgb, fill.back.rgb, strict=True)
@@ -755,7 +757,7 @@ class _Writer:
             self.new.note("fill-changed: An area with dots has the colour that they look like")
         else:
             look = solid
-        wide = fill.lines and shape.pen and pen[raw.WIDTH][1]
+        wide = ruling.pairs(fill) and shape.pen and pen[raw.WIDTH][1]
         if shape.pen and (shape.open or wide):
             # The line round it doesn't close, or would make the box bigger that the pattern starts from.
             made += self.edges(shape.boundaries, layer, {**self.pen(None), **look}, True)

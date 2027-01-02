@@ -33,6 +33,8 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import curves, raster
 from oldcad.shared.extent import around
+from oldcad.shared.ruling import pairs
+from oldcad.shared.ruling import ruled as rules_for
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 
 PEN = Pen()
@@ -306,7 +308,7 @@ def test_an_area_becomes_lines():
     assert len(lines) == 200
     assert (lines[-1].points, lines[-1].closed) == (square, True)
     assert "A filled area became lines" in notes
-    lines, _, _ = cut(INK, Area([square], Fill(lines=((0, 10),)), PEN))
+    lines, _, _ = cut(INK, Area([square], Fill(rules=rules_for(((0, 10),))), PEN))
     assert len(lines) == 7
     lines, notes, _ = cut(INK, Area([square], Fill(Colour(rgb=(255, 255, 255)))))
     assert (lines, "doesn't hide" in " ".join(notes)) == ([], True)
@@ -387,8 +389,8 @@ def test_slanted_text():
 
 def test_fills_that_a_format_keeps():
     square = [(0, 0), (9, 0), (9, 9), (0, 9)]
-    lines = Fill(Colour(by="layer"), lines=((0.5, 2),))
-    limits = replace(SOME, fills=(Fill(Colour(by="layer")),), keeps_fill=lambda fill: bool(fill.lines))
+    lines = Fill(Colour(by="layer"), rules=rules_for(((0.5, 2),)))
+    limits = replace(SOME, fills=(Fill(Colour(by="layer")),), keeps_fill=lambda fill: bool(pairs(fill)))
     (found,), notes, _ = cut(limits, Area([square], lines))
     assert (found.fill, notes) == (lines, [])
 
@@ -418,7 +420,7 @@ def test_heights_stay_if_there_is_room_for_them():
 def test_a_hatch_is_not_a_solid_area():
     limits = replace(SOME, shapes=(Line, Area), fills=(Fill(Colour(rgb=(0, 0, 0))),))
     square = [[(0, 0), (10, 0), (10, 10), (0, 10)]]
-    lines, _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)), lines=((0, 2),))))
+    lines, _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)), rules=rules_for(((0, 2),)))))
     assert len(lines) > 3
     assert all(isinstance(line, Line) for line in lines)
     (area,), _, _ = cut(limits, Area(square, Fill(Colour(rgb=(0, 0, 0)))))
@@ -484,7 +486,7 @@ def test_the_ends_of_arcs_and_what_can_only_be_ruled():
     assert cut(replace(SOME, ends=True), arc)[0] == [arc]
     assert [type(shape) for shape in cut(SOME, arc)[0]] == [Arc, Area]
     square = [(0, 0), (40, 0), (40, 40), (0, 40)]
-    ruled = Fill(lines=((1, 3),))
+    ruled = Fill(rules=rules_for(((1, 3),)))
     limits = replace(SOME, fills=(ruled,))
     assert cut(limits, Area([square], ruled))[0] == [Area([square], ruled)]
     lines, notes, _ = cut(limits, Area([square], Fill()))

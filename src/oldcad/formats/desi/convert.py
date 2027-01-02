@@ -23,7 +23,7 @@ from oldcad.model.shapes import (
     Reference,
     named,
 )
-from oldcad.shared import geometry
+from oldcad.shared import geometry, ruling
 
 PROGRAM = "DESI-III"
 KINDS = {
@@ -217,7 +217,7 @@ class _Converter:
         (kept, every), angle = tables.RUNS[mode // 2], math.radians(element.hatch % 1000)
         angles = (angle, angle + math.pi / 2)[: 1 + mode % 2]
         apart = distance * every / len(kept)
-        area = Area([edge], Fill(colour, lines=tuple((way, apart) for way in angles)), pen)
+        area = Area([edge], Fill(colour, rules=ruling.ruled((way, apart) for way in angles)), pen)
         item.shapes = [area]
         # The general pattern has its lines evenly spaced, from a corner of the shape.
         shift = element.shift if math.isfinite(element.shift) else 0

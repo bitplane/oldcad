@@ -252,7 +252,7 @@ class _Writer:
     def fill(self, fill):
         for number in range(tables.SOLID):
             known = tables.fill(number, fill.colour)
-            if known and (known.lines, known.dots) == (fill.lines, fill.dots):
+            if known and (known.rules, known.dots) == (fill.rules, fill.dots):
                 return number
         return tables.SOLID
 

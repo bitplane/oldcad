@@ -14,6 +14,7 @@ from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Outline, Reference, Text
 from oldcad.shared import lettering
 from oldcad.shared.extent import points_of
+from oldcad.shared.ruling import pairs
 
 DATA = Path(__file__).parents[1] / "data" / "desi-iii"
 FILES = sorted(DATA.rglob("*.DIN"))
@@ -106,8 +107,8 @@ def test_symbols():
 def test_hatching():
     found = objects("HATCH")
     fills = [item.shapes[0].fill for item in found if isinstance(item.shapes[0], Area)]
-    assert [len(fill.lines) for fill in fills] == [1, 2, 1, 2, 1, 2, 1, 1, 0, 1]
-    assert fills[6].lines == ((0, 3),) and fills[7].lines[0] == near((math.pi / 2, 3))
+    assert [len(pairs(fill)) for fill in fills] == [1, 2, 1, 2, 1, 2, 1, 1, 0, 1]
+    assert pairs(fills[6]) == ((0, 3),) and pairs(fills[7])[0] == near((math.pi / 2, 3))
     level = found[6].drawn[0].lines
     assert len(level) == 17 and {round(line[0][1] % 3, 3) for line in level} <= {0, 3}
     assert sorted(line[0][0] % 3 for line in found[7].drawn[0].lines) == near([1.5] * len(found[7].drawn[0].lines))

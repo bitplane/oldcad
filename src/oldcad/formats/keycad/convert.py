@@ -15,7 +15,7 @@ from oldcad.formats.keycad import document as raw
 from oldcad.formats.keycad import letters, tables
 from oldcad.model import drawing
 from oldcad.model.shapes import BY_LAYER, Area, Colour, Dimension, Ellipse, Fill, Lines, Pen, Text, named
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 
 PROGRAM = "Key CAD Complete"
 ELBOW = 1  # the only shape of leader, out of the ones that DraftChoice has
@@ -146,12 +146,12 @@ class Maker(DraftChoiceMaker):
         fill = fill_of(look.fill)
         if fill and fill.dots and not fill.back and self.colours.get(look.layer, 0) < tables.LIGHT:
             return None
-        if fill and fill.spacing and look.width == raw.NOTHING:
+        if fill and ruling.spacing(fill) and look.width == raw.NOTHING:
             return None  # as its lines are drawn with the pen of the outline
-        if fill and fill.spacing:
+        if fill and ruling.spacing(fill):
             # The size is for the drawing, and a hatch here is for the paper.
             apart = size_of(look) * 1000 / (self.document.scale or 1)
-            return fill.spaced(fill.spacing * apart if apart else tables.CLOSEST)
+            return ruling.spaced(fill, ruling.spacing(fill) * apart if apart else tables.CLOSEST)
         return fill
 
     def pen(self, look, record):

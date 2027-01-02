@@ -12,9 +12,11 @@ from oldcad.formats import campus
 from oldcad.formats.campus import document as raw
 from oldcad.formats.campus.document import Document
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Hatch, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Text
 from oldcad.shared import raster
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -170,9 +172,9 @@ def test_areas():
 
     assert lines(Fill(BLACK), Pen(colour=BLACK)) == [57, 0, 0, 0, 0]
     assert lines(Fill(BLACK, cover=0.5)) == [28]
-    assert lines(Fill(BLACK, lines=((0, 5),))) == [3]
+    assert lines(Fill(BLACK, rules=ruled(((0, 5),)))) == [3]
     assert not lines(Fill(WHITE))
-    hatch = one(made(Hatch([[(0, 0), (40, 0), (40, 20), (0, 20)]], 5, 0, Pen(colour=BLACK))))
+    hatch = one(made(hatched([[(0, 0), (40, 0), (40, 20), (0, 20)]], 5, 0, Pen(colour=BLACK))))
     assert isinstance(hatch, Lines)
 
 

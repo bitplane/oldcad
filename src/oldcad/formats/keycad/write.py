@@ -13,7 +13,7 @@ from oldcad.formats.keycad.convert import FRAME, convert, fill_of, size_of
 from oldcad.formats.keycad.document import Document, Record, Symbol, pack
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Pen, Reference, Text
-from oldcad.shared import extent
+from oldcad.shared import extent, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 LAYERS = 16  # which there always are, and there can be more
@@ -49,7 +49,7 @@ def _keeps(thing):
 def _is_clear(fill):
     """Whether it's a pattern with something else behind it than black, which is all that this has."""
     black = fill.back and fill.back.rgb == tables.COLOURS[0]
-    return 0 < fill.cover < 1 and not (black or fill.spacing or fill.pattern)
+    return 0 < fill.cover < 1 and not (black or ruling.spacing(fill) or fill.pattern)
 
 
 LIMITS = Limits(
@@ -208,9 +208,9 @@ class Shapes(DraftChoiceShapes):
 
     def spacing(self, fill, known, step):
         """What a hatch's size is, from the distance on paper between its lines."""
-        if fill.spacing == known.spacing:
+        if ruling.spacing(fill) == ruling.spacing(known):
             return step  # it was something else, so it can have the usual one
-        return fill.spacing / known.spacing * step / STEP
+        return ruling.spacing(fill) / ruling.spacing(known) * step / STEP
 
     def look(self, layer, step, pen=None, fill=None):
         if fill and _is_clear(fill) and fill not in [known for known, _ in CLEAR]:
@@ -218,7 +218,7 @@ class Shapes(DraftChoiceShapes):
             fill = fill_of(number)
             self.note("fill-changed: A pattern became a hatch, as they can only have black behind them")
         look = super().look(layer, step, pen, fill)
-        if fill and not pen and fill.spacing:
+        if fill and not pen and ruling.spacing(fill):
             self.note("fill-changed: A hatched area got a line around it, because the hatch is drawn with the same pen")
         elif fill and not pen:
             look.width = look.font = raw.NOTHING

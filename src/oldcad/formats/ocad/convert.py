@@ -17,7 +17,6 @@ from oldcad.model.shapes import (
     Bezier,
     Colour,
     Fill,
-    Hatch,
     Line,
     Lines,
     Outline,
@@ -25,9 +24,10 @@ from oldcad.model.shapes import (
     Place,
     Reference,
     Repeat,
+    Rule,
     Text,
 )
-from oldcad.shared import arial, curves, geometry
+from oldcad.shared import arial, curves, geometry, ruling
 
 NO_SYMBOL = Colour(rgb=(128, 128, 128))  # for what has none, which the program shows in grey and doesn't print
 STRAY_TEXT = 419  # the size of a text without a symbol, in hundredths of a millimetre
@@ -304,7 +304,7 @@ class Maker:
         if not edges:
             return "area", [self.path(item.points, Pen(colour=self.main_colour(symbol)))], None
         turn = math.radians(item.angle / 10)
-        shapes, drawn, exact = [], [], True
+        shapes, drawn, rules, exact = [], [], [], True
         if area["filled"]:
             shapes.append(Area(edges, Fill(self.colour(area["fill"]))))
             drawn.append(shapes[0])
@@ -315,7 +315,7 @@ class Maker:
                 continue
             pen = self.pen(area["hatch_colour"], max(area["hatch_width"], 0))
             angle = math.radians(area[name] / 10) + turn
-            shapes.append(Hatch(edges, spacing * self.size, angle, pen))
+            rules.append(Rule(angle, spacing * self.size, pen))
             flat = flat or [_flat(ring) for ring in _rings(item.points)]
             strokes = patterns.hatch(flat, spacing, angle)
             if strokes is None:
@@ -323,6 +323,10 @@ class Maker:
                 continue
             exact = False
             drawn.append(Lines([[self.point(end) for end in stroke] for stroke in strokes], pen))
+        if rules:
+            lined = ruling.hatched(edges, *rules)
+            back = shapes.pop().fill.colour if shapes else None
+            shapes.append(replace(lined, fill=replace(lined.fill, back=back)))
         if area["pattern"] and symbol.parts and min(area["wide"], area["high"]) > 0:
             exact = False
             shapes.append(Area(edges, Fill(self.main_part(symbol), symbol.name or layer_name(symbol))))

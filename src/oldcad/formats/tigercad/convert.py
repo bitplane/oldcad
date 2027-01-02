@@ -7,6 +7,7 @@ from oldcad.formats.tigercad import dimensions, tables
 from oldcad.formats.tigercad import document as raw
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text, named
+from oldcad.shared import ruling
 
 NEAR = 1e-9  # how far apart two ends that meet can be, as a share of how far they are from the middle
 
@@ -53,7 +54,7 @@ def object_of(number, element, document):
 
 def hatching(way):
     colour = Colour(tables.PALETTE.index(tables.MEASURES), tables.MEASURES)
-    return Fill(colour, lines=((tables.HATCH_ANGLES[way], tables.HATCH_SPACING),))
+    return Fill(colour, rules=ruling.ruled([(tables.HATCH_ANGLES[way], tables.HATCH_SPACING)]))
 
 
 def colour_of(number):

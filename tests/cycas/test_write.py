@@ -13,8 +13,9 @@ from oldcad.formats import cycas
 from oldcad.formats.cycas.document import Document
 from oldcad.model import buildings
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text, named
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
+from tests.hatching import hatched, hatches
 
 OURS = Path(__file__).parents[1] / "data" / "cycas"
 RED, BLACK = Colour(rgb=(200, 0, 0)), Colour(rgb=(0, 0, 0))
@@ -55,7 +56,7 @@ def test_shapes_come_back():
         Bezier([(0, 0), (1, 2), (2, -2), (3, 0)], PEN),
         Text((1, 1), "Größe", "RundProp", 3.5, 1.75, 0.3, on_paper=True, pen=PEN),
         Area([SQUARE], Fill(RED)),
-        Hatch([SQUARE], 0.25, 0.5, PEN),
+        hatched([SQUARE], 0.25, 0.5, PEN),
     ]
     new, notes = again(made(*found))
     assert not notes
@@ -64,6 +65,7 @@ def test_shapes_come_back():
     assert (arc.centre, arc.radius) == ((5, 5), 2) and (arc.start, arc.end) == near((1, 2))
     assert ellipse.radii == near((3, 1)) and ellipse.angle == near(0.5) and curve.points == found[3].points
     assert (text.text, text.height, text.angle) == ("Größe", near(3.5), near(0.3))
+    (hatch,) = hatches([hatch])
     assert area.fill.colour.rgb == RED.rgb and (hatch.spacing, hatch.angle) == near((0.25, 0.5))
 
 

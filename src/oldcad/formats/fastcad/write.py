@@ -22,7 +22,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -32,9 +31,10 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SOLIDS
-from oldcad.shared import curves, textures
+from oldcad.shared import curves, ruling, textures
 from oldcad.shared.extent import millimetre
 from oldcad.shared.one_sheet import for_one
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.sheets import one
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -88,7 +88,7 @@ NEEDS_PATH = (
 
 
 def _keeps_fill(fill):
-    plain = not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks)
+    plain = not (fill.pattern or fill.shade or fill.back or ruling.is_ruled(fill))
     return plain and (len(fill.dots) == 8 or fill.cover == 1 and not fill.dots)
 
 

@@ -32,6 +32,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SEAM, Mesh
+from oldcad.shared import ruling
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
 PROGRAM = "ArCon+"
@@ -41,7 +42,7 @@ PEN = Pen(colour=BLACK)
 THIN = Pen(0.5, colour=BLACK)
 DASHED = Pen(0.5, dashes=(3, 1.5), on_paper=True, colour=BLACK)
 BLUE = Colour(rgb=(0, 0, 255))  # of a guideline
-HATCH = Fill(BLACK, lines=((math.pi / 4, 1.2),))
+HATCH = Fill(BLACK, rules=ruling.ruled([(math.pi / 4, 1.2)]))
 PLASTER, TILES, TIMBER, STONE = (
     Fill(Colour(rgb=rgb)) for rgb in ((224, 220, 210), (168, 88, 62), (196, 158, 112), (176, 176, 176))
 )

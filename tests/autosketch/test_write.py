@@ -15,6 +15,7 @@ from oldcad.formats.autosketch import tables
 from oldcad.model import drawing as model
 from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Ellipse, Fill, Line, Outline, Pen, Place, Reference, Text
 from oldcad.shared import dimensions
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
@@ -117,8 +118,8 @@ def test_an_ellipse():
 
 def test_fills():
     black = Pen(colour=Colour(rgb=(0, 0, 0)))
-    slanted = Fill(Colour(rgb=(255, 0, 0)), lines=((0.5, 5),))
-    crossed = Fill(black.colour, lines=((0, 3), (math.pi / 2, 3)))
+    slanted = Fill(Colour(rgb=(255, 0, 0)), rules=ruled(((0.5, 5),)))
+    crossed = Fill(black.colour, rules=ruled(((0, 3), (math.pi / 2, 3))))
     solid = Fill(Colour(rgb=(1, 2, 3)))
     after, items, _ = written(made(*(Area([SQUARE], fill, black) for fill in (slanted, crossed, solid))))
     # A line round it in another colour is a poly of its own.
@@ -131,14 +132,14 @@ def test_fills():
 @pytest.mark.parametrize("name", tables.HATCHES)
 def test_every_kind_of_hatching(name):
     """It's found from the lines alone, at any size and angle."""
-    marks = tables.hatching(name, 0.4, 0.3, (0, 0), 1 / 25.4)
-    drawing = made(Area([SQUARE], Fill(Colour(0, (0, 0, 0)), marks=marks), Pen(colour=Colour(0, (0, 0, 0)))))
+    rules = tables.hatching(name, 0.4, 0.3, (0, 0), 1 / 25.4)
+    drawing = made(Area([SQUARE], Fill(Colour(0, (0, 0, 0)), rules=rules), Pen(colour=Colour(0, (0, 0, 0)))))
     after, (item,), notes = written(drawing)
     assert not notes
     spacing, angle, *_ = item.pattern
     # Lines both ways are the same after a quarter of a turn, and with another name.
-    again = autosketch.read(after.to_bytes()).objects[0].shapes[0].fill.marks
-    assert len(again) == len(marks)
+    again = autosketch.read(after.to_bytes()).objects[0].shapes[0].fill.rules
+    assert len(again) == len(rules)
     assert item.fill_name.decode() == name or name == "Square Grid"
     assert spacing * after.settings()[raw.SPACING][1] == near(0.4) and (name == "Square Grid" or angle == near(0.3))
 

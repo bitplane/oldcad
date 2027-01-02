@@ -15,6 +15,7 @@ from oldcad.formats.cadvantage.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
 from oldcad.shared import raster, typefaces
+from oldcad.shared.ruling import ruled
 
 MINE = Path(__file__).parents[1] / "data" / "cad-vantage"
 BLACK, WHITE, RED, BLUE = (Colour(rgb=rgb) for rgb in ((0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 0, 255)))
@@ -155,7 +156,7 @@ def test_white_on_black_still_shows():
 
 
 @pytest.mark.parametrize("paper", [(0, 0, 0), (255, 255, 255)])
-@pytest.mark.parametrize("fill", [Fill(RED), Fill(RED, lines=((0.5, 3),)), Fill(RED, cover=0.5)])
+@pytest.mark.parametrize("fill", [Fill(RED), Fill(RED, rules=ruled(((0.5, 3),))), Fill(RED, cover=0.5)])
 def test_areas_show(paper, fill):
     drawing = made(Area([[(0, 0), (50, 0), (50, 40)]], fill), paper=paper)
     again = cadvantage.read(cadvantage.write(drawing)[0])

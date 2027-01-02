@@ -16,18 +16,18 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
     Outline,
     Place,
     Reference,
+    Rule,
     Spline,
     Text,
     named,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 
 PROGRAM = "Generic CADD"
 KINDS = {
@@ -721,4 +721,4 @@ def _ruled(edges, drawn):
     steps = [b - a for a, b in itertools.pairwise(places) if b - a > 1e-4 * size]
     if not steps or max(steps) - min(steps) > 1e-3 * size:
         return None
-    return Hatch(edges, sum(steps) / len(steps), angle, drawn[0].pen)
+    return ruling.hatched(edges, Rule(angle, sum(steps) / len(steps), drawn[0].pen))

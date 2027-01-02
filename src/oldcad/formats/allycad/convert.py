@@ -110,11 +110,8 @@ def hatch(number, scale, colour, name=""):
     if not number:
         return None
     scale = scale if 0 < scale < 1e6 else 1
-    lines, marks = patterns.lines(number, scale), patterns.marks(number, scale)
-    if lines:
-        return Fill(colour, lines=lines)
-    if marks:
-        return Fill(colour, marks=marks)
+    if rules := patterns.rules(number, scale):
+        return Fill(colour, rules=rules)
     return Fill(colour, name or patterns.name(number), cover=0.35)
 
 

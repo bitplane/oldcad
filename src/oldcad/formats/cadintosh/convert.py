@@ -17,16 +17,16 @@ from oldcad.model.shapes import (
     Colour,
     Dimension,
     Ellipse,
-    Hatch,
     Line,
     Marker,
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
-    named,  # fmt: skip
+    named,
 )
-from oldcad.shared import looking, parts, shelf
+from oldcad.shared import looking, parts, ruling, shelf
 
 PROGRAM = "CADintosh"
 POLYLINE, CURVED, SPLINE, MARKERS, ELLIPSE, ROUNDED = 0, 1, 2, 3, 11, 12  # the kinds of curve
@@ -411,7 +411,7 @@ class _Converter:
         if kind == tables.LINES:
             if spacing > 0:
                 angle = math.radians(record.get("angle"))
-                item.shapes = [Hatch(edges, spacing * self.ratio, angle, self.pen(record))]
+                item.shapes = [ruling.hatched(edges, Rule(angle, spacing * self.ratio, self.pen(record)))]
             return
         if kind not in (tables.MATERIAL, tables.GREY, tables.PATTERN):
             return

@@ -31,7 +31,6 @@ from oldcad.model.shapes import (
     Area,
     Dimension,
     Ellipse,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -41,9 +40,10 @@ from oldcad.model.shapes import (
     Text,
     named,
 )
-from oldcad.shared import curves, dimensions, geometry
+from oldcad.shared import curves, dimensions, geometry, ruling
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import around
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 REVISION = 100  # what X-CAD Designer and X-CAD 2000 both save
@@ -611,10 +611,10 @@ class _Blocks:
         if not edges:
             return
         look = Pen(colour=fill.colour)
-        spaces = [(angle, apart) for angle, apart in fill.lines if apart > 0]
-        if not spaces and (fill.cover < SPARSE or fill.marks or fill.pattern or fill.shade):
+        spaces = [(angle, apart) for angle, apart in ruling.pairs(fill) if apart > 0]
+        if not spaces and (fill.cover < SPARSE or ruling.marks(fill) or fill.pattern or fill.shade):
             ink = fill.cover if fill.cover < 1 else SPARSE / 2
-            spaces = [(math.pi / 4, fill.spacing or DOT / max(ink, 0.05))]
+            spaces = [(math.pi / 4, ruling.spacing(fill) or DOT / max(ink, 0.05))]
             self.new.note("fill-changed: A pattern became lines across the area")
         for angle, apart in spaces:
             if found := self.hatch(edges, apart * self.millimetre, angle, look):
@@ -854,7 +854,7 @@ def _strokes(shape, viewport, millimetre):
         points = shape.places if isinstance(shape, Marker) else [shape.place.origin]
         mark = next((number for number, name in MARKS.items() if name == getattr(shape, "kind", "")), 0)
         return [(raw.MARK, struct.pack(">2H", mark, len(points)) + _display(points, viewport))]
-    if isinstance(shape, Area) and not (shape.fill.lines or shape.fill.marks or shape.fill.cover < SPARSE):
+    if isinstance(shape, Area) and not (ruling.is_ruled(shape.fill) or shape.fill.cover < SPARSE):
         edges = [_ring(points) for points in curves.boundaries(shape, 0.02 * millimetre) if len(points) > 2]
         return [(raw.FILLED, _lists(0, edges, viewport))] if edges else []
     if isinstance(shape, Dimension):

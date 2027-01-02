@@ -2,21 +2,114 @@
 
 import itertools
 import math
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 
-from oldcad.model.shapes import Hatch, Line, Mark, Pen, Rule
+from oldcad.model.shapes import BY_LAYER, Area, Fill, Line, Pen, Rule, Shape
 from oldcad.shared import geometry
 
+PIECE = 25  # millimetres to cut a whole line into
 MOST_STEPS = 60  # to look for a mark again along its own line
 FIGURES = 12  # after the decimal point, that are more than noise
 NEAR = 1e-6  # of the distance between two marks
 
 
-def rules_of(fill):
-    """All the rules of a fill, also the ones that are still said in an older way."""
-    lines = tuple(Rule(angle, spacing, on_paper=True) for angle, spacing in fill.lines)
-    return (*fill.rules, *lines, *filter(None, map(rule_of, fill.marks)))
+@dataclass
+class Hatch(Shape):
+    """Parallel lines across an area, for a format that has one set of them at a time. In a drawing it's an `Area`."""
+
+    boundaries: list
+    spacing: float
+    angle: float = 0
+    pen: Pen = field(default_factory=Pen)
+
+
+@dataclass(frozen=True)
+class Mark:
+    """A short line that's repeated over an area, in millimetres on paper from its bottom left corner.
+
+    Many programs say a pattern like this. In a drawing it's a `Rule` with dashes.
+    """
+
+    start: tuple
+    end: tuple
+    step: tuple  # how far it is to the next one
+    row: tuple  # and to the next row of them
+
+
+def ruled(pairs):
+    """Rules for whole lines on paper, from the angle and the spacing of each."""
+    return tuple(Rule(angle, spacing, on_paper=True) for angle, spacing in pairs)
+
+
+def marked(marks):
+    """Rules for short lines on paper."""
+    return tuple(filter(None, map(rule_of, marks)))
+
+
+def alike(fill, other):
+    """Whether two fills have the same pattern, whatever its size and colour are."""
+    rows = []
+    for one in (spaced(fill, 1), spaced(other, 1)):
+        rules = [(rule.angle, rule.spacing, rule.shift, *rule.dashes, *(rule.origin or ())) for rule in one.rules]
+        rows.append((replace(one, colour=BY_LAYER, rules=()), rules))
+    (plain, rules), (same, others) = rows
+    return (
+        plain == same
+        and list(map(len, rules)) == list(map(len, others))
+        and all(abs(a - b) < NEAR for pair in zip(rules, others, strict=True) for a, b in zip(*pair, strict=True))
+    )
+
+
+def hatched(boundaries, *rules, **more):
+    """An area with nothing on it but some lines, which each have a pen."""
+    return Area(boundaries, Fill(rules[0].pen.colour, rules=rules), None, **more)
+
+
+def is_on_paper(fill):
+    """Whether its rules are only a pattern on paper, without pens of their own."""
+    return all(rule.on_paper and not rule.pen for rule in fill.rules)
+
+
+def _is_whole(rule):
+    return rule.origin is None and not rule.dashes
+
+
+def pairs(fill):
+    """The angle and the spacing of each rule that has whole lines, and no place for them."""
+    return tuple((rule.angle, rule.spacing) for rule in fill.rules if _is_whole(rule))
+
+
+def marks(fill):
+    """The short lines of all the other rules."""
+    return tuple(mark for rule in fill.rules if not _is_whole(rule) for mark in marks_of(rule))
+
+
+def spacing(fill):
+    """How far apart the lines of a fill are, or 0 if it has none."""
+    return next((rule.spacing for rule in sorted(fill.rules, key=lambda rule: not _is_whole(rule))), 0)
+
+
+def spaced(fill, apart):
+    """The same with its lines closer together or further apart, and all the rest of its pattern with them."""
+    size = apart / spacing(fill) if spacing(fill) else 1
+
+    def sized(values):
+        return values and tuple(round(value * size, 9) for value in values)
+
+    return replace(
+        fill,
+        rules=tuple(
+            replace(
+                rule,
+                spacing=round(rule.spacing * size, 9),
+                shift=round(rule.shift * size, 9),
+                dashes=sized(rule.dashes),
+                origin=sized(rule.origin),
+            )
+            for rule in fill.rules
+        ),
+    )
 
 
 def at_real_size(rule, boundaries, millimetre):
@@ -73,7 +166,7 @@ def rule_of(mark):
 
 def is_ruled(fill):
     """Whether an area only has lines on it, and isn't filled."""
-    return bool(fill.rules or fill.lines or fill.marks)
+    return bool(fill.rules)
 
 
 def pen_of(rule, fill):
@@ -102,23 +195,32 @@ def lines(boundaries, rule, millimetre, most=geometry.MOST_CORNERS):
     size = millimetre if rule.on_paper else 1
     if not rule.dashes and rule.origin is None:
         return geometry.hatch_lines(boundaries, rule.spacing * size, rule.angle, most)
-    cos, sin = math.cos(rule.angle), math.sin(rule.angle)
     edges = [point for points in boundaries for point in points]
     left, bottom = min(x for x, _ in edges), min(y for _, y in edges)
     if not rule.dashes:
         return _unbroken(boundaries, rule, size, (left, bottom), most)
+    origin = rule.origin
+    if not rule.on_paper and origin:
+        origin = origin[0] - left, origin[1] - bottom
+    rule = replace(rule, origin=origin, pen=None)
+    return geometry.repeated_marks(boundaries, marks_of(rule), size, most)
+
+
+@lru_cache(maxsize=4096)
+def marks_of(rule):
+    """The short lines that a rule is made of."""
+    cos, sin = math.cos(rule.angle), math.sin(rule.angle)
     x, y = rule.origin or (0, 0)
-    if not rule.on_paper and rule.origin:
-        x, y = x - left, y - bottom
-    step = sum(map(abs, rule.dashes))
+    dashes = rule.dashes or (max(rule.spacing, PIECE), 0)  # a whole line is a dash without a gap
+    step = sum(map(abs, dashes))
     row = rule.shift * cos - rule.spacing * sin, rule.shift * sin + rule.spacing * cos
-    marks, along = [], 0
-    for place, dash in enumerate(rule.dashes):
+    found, along = [], 0
+    for place, dash in enumerate(dashes):
         if not place % 2:
             ends = ((x + far * cos, y + far * sin) for far in (along, along + dash))
-            marks.append(Mark(*ends, (step * cos, step * sin), row))
+            found.append(_clean(Mark(*ends, (step * cos, step * sin), row)))
         along += dash
-    return geometry.repeated_marks(boundaries, [_clean(mark) for mark in marks], size, most)
+    return tuple(found)
 
 
 def _clean(mark):

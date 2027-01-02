@@ -13,7 +13,7 @@ from oldcad.formats.zpcad.convert import DETAIL, FRAME, GROUP, PENS, PROGRAM, ST
 from oldcad.formats.zpcad.document import Detail, Document, Record, pack
 from oldcad.formats.zpcad.letters import FONTS, NUMBERS
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Line, Lines, Marker, Pen, Text
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, ruling
 from oldcad.shared.atari import encode
 from oldcad.shared.black_and_white import is_plain
 from oldcad.shared.extent import around, millimetre
@@ -321,7 +321,7 @@ class _Records:
         if ink is None and not is_plain(fill):
             # White dots on something else are the other way round.
             ink = 0 if fill.back and fill.back.rgb != WHITE else None
-            fill = replace(fill, cover=1 - fill.cover, lines=(), marks=())
+            fill = replace(fill, cover=1 - fill.cover, rules=())
         white = ink is None
         if white:
             self.new.note("fill-info: White areas don't hide what's behind them")
@@ -344,9 +344,9 @@ class _Records:
     def filling(self, fill, edges):
         if not edges:
             return []
-        if fill.marks and not fill.lines:
-            return geometry.repeated_marks(edges, fill.marks, self.millimetre, geometry.MOST_CORNERS)
-        rules = fill.lines or [(0, DOT / max(fill.cover * (0.5 if fill.shade else 1), 0.05))]
+        if ruling.marks(fill) and not ruling.pairs(fill):
+            return geometry.repeated_marks(edges, ruling.marks(fill), self.millimetre, geometry.MOST_CORNERS)
+        rules = ruling.pairs(fill) or [(0, DOT / max(fill.cover * (0.5 if fill.shade else 1), 0.05))]
         found = []
         for angle, spacing in rules:
             found += geometry.hatch_lines(edges, spacing * self.millimetre, angle, geometry.MOST_CORNERS)

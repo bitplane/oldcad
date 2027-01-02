@@ -373,7 +373,7 @@ class _Writer:
         if fill.back:
             found.append(_tag("path", d=path, fill=look.colour(fill.back), fill_rule="evenodd"))
         lines = []
-        for rule in ruling.rules_of(fill):
+        for rule in fill.rules:
             drawn = ruling.lines(edges, rule, self.millimetre, MOST_MARKS)
             if rule.pen and drawn:
                 found.append(_tag("path", d=" ".join(map(_corners, drawn)), **self.stroke(rule.pen, look)))

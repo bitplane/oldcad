@@ -27,7 +27,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Pen,
@@ -38,6 +37,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import macfile
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 
 OURS = Path(__file__).parents[1] / "data" / "cadintosh-classic"
 FINE = OURS / "fine"
@@ -162,7 +162,7 @@ def test_shapes():
             Arc((1, 2), 3, 0, math.pi / 2, PEN),
             Ellipse((0, 0), (2, 1), 0, 0, math.tau, PEN),
             Marker("point", [(5, 6)]),
-            Hatch([SQUARE], 2, math.radians(30), PEN),
+            hatched([SQUARE], 2, math.radians(30), PEN),
         )
     )
     assert not notes

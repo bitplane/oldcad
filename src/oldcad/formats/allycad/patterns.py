@@ -2,7 +2,8 @@
 
 import math
 
-from oldcad.model.shapes import Mark
+from oldcad.model.shapes import Rule
+from oldcad.shared.ruling import ruled
 
 NAMES = (
     "No Hatch",
@@ -490,26 +491,18 @@ def lines(number, scale=1):
     return tuple((math.radians(line[0]), line[4] * size * scale) for line in found)
 
 
-def marks(number, scale=1):
-    """The lines of a pattern as short ones that repeat, in millimetres on paper."""
-    if number not in _PATTERNS:
-        return ()
-    size, found = _read(number)
-    size *= scale
-    marks = []
-    for angle, x, y, along, up, *dashes in found:
-        cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-        row = (along * cos - up * sin) * size, (along * sin + up * cos) * size
-        dashes = dashes or [PIECE * math.hypot(along, up)]
-        whole = sum(map(abs, dashes))
-        step = whole * cos * size, whole * sin * size
-        place = 0
-        for dash in dashes:
-            ends = ((x + at * cos, y + at * sin) for at in (place, place + dash))
-            if dash >= 0:
-                marks.append(Mark(*((across * size, high * size) for across, high in ends), step, row))
-            place += abs(dash)
-    return tuple(marks)
+def rules(number, scale=1):
+    """The lines of a pattern, in millimetres on paper."""
+    if plain := lines(number, scale):
+        return ruled(plain)
+    size, rows = _read(number) if number in _PATTERNS else (0, ())
+    size, found = size * scale, []
+    for angle, x, y, along, up, *dashes in rows:
+        way, origin = math.radians(angle), (x * size, y * size)
+        lengths = tuple(abs(dash) * size for dash in dashes)
+        side = math.copysign(size, up)
+        found.append(Rule(way, up * side, None, lengths, along * side, origin, on_paper=True))
+    return tuple(found)
 
 
 def name(number):

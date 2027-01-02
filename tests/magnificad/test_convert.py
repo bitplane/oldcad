@@ -105,7 +105,7 @@ def test_how_things_look():
     assert all(isinstance(shape, Area) for shape in filled)
     fills = [shape.fill for shape in filled]
     assert fills[0].cover == 1
-    assert not (fills[0].lines or fills[0].marks or fills[0].dots)
+    assert not (fills[0].rules or fills[0].dots)
     assert len({repr(fill) for fill in fills}) == 15
 
 

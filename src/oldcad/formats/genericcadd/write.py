@@ -20,7 +20,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -30,7 +29,8 @@ from oldcad.model.shapes import (
     Spline,
     Text,
 )
-from oldcad.shared import curves, extent, geometry, lettering
+from oldcad.shared import curves, extent, geometry, lettering, ruling
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 CURVES = Spline, BSpline, Conic
@@ -92,7 +92,7 @@ LIMITS = Limits(
     dotted=DOTTED,
     weights=tuple(range(1, tables.WIDTHS)),
     fills=(Fill(),),
-    keeps_fill=lambda fill: bool(fill.lines or fill.marks),
+    keeps_fill=lambda fill: ruling.is_ruled(fill),
     palette=tables.COLOURS,
     paper=tables.COLOURS[tables.PAPER],
     layers=256,
@@ -503,9 +503,9 @@ class _Writer:
     def area(self, shape, layer):
         fill = shape.fill
         pen = Pen(colour=fill.colour)
-        if fill.lines or fill.marks:
-            ruled = [(angle, spacing * self.millimetre) for angle, spacing in fill.lines]
-            found = self.hatch(shape.boundaries, ruled, fill.marks, layer, pen)
+        if ruling.is_ruled(fill):
+            ruled = [(angle, spacing * self.millimetre) for angle, spacing in ruling.pairs(fill)]
+            found = self.hatch(shape.boundaries, ruled, ruling.marks(fill), layer, pen)
         else:
             found = self.placed(raw.FILL, shape.boundaries, [], layer, pen)
         if shape.pen:

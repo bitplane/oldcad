@@ -2,7 +2,6 @@
 
 import math
 import struct
-from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.draftchoice import dimensions, tables
@@ -24,7 +23,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent
+from oldcad.shared import curves, extent, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = 2151
@@ -218,16 +217,13 @@ class Shapes:
             if any(pen.dashes):
                 look.style, look.spacing = self.style(pen.dashes)
         if fill:
-            plain = fill.spaced(1)
-            known, look.fill = next(
-                pair for pair in self.fills if pair[0].spaced(1) == replace(plain, colour=pair[0].colour)
-            )
-            if fill.spacing and not (pen and any(pen.dashes)):
+            known, look.fill = next(pair for pair in self.fills if ruling.alike(pair[0], fill))
+            if ruling.spacing(fill) and not (pen and any(pen.dashes)):
                 look.spacing = self.spacing(fill, known, step)
         return look
 
     def spacing(self, fill, known, step):
-        return step * fill.spacing / known.spacing
+        return step * ruling.spacing(fill) / ruling.spacing(known)
 
     def style(self, dashes):
         for number, pattern in enumerate(self.tables.STYLES):

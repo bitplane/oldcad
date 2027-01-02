@@ -26,7 +26,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import extent
+from oldcad.shared import extent, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 from oldcad.shared.typefaces import is_serif
@@ -76,7 +76,7 @@ LIMITS = Limits(
     dotted=tuple(dots for _, dots in tables.STYLES[1:]),
     weights=tables.WEIGHTS,
     # Hatching is first, as a pattern that isn't like either is better off as lines.
-    fills=(Fill(BY_LAYER, lines=((math.pi / 4, 3),)), Fill(BY_LAYER)),
+    fills=(Fill(BY_LAYER, rules=ruling.ruled([(math.pi / 4, 3)])), Fill(BY_LAYER)),
     layer_name=NAME,
     layers=1000,
     text=LETTERS,
@@ -171,50 +171,47 @@ def _hatching(before):
         (shape.fill, item.source)
         for item in before.everything()
         for shape in item.shapes
-        if isinstance(shape, Area) and (shape.fill.marks or shape.fill.pattern)
+        if isinstance(shape, Area) and (ruling.marks(shape.fill) or shape.fill.pattern)
     ]
 
 
 def _alike(one, other):
-    return (one.pattern, one.lines, one.marks) == (other.pattern, other.lines, other.marks)
+    return (one.pattern, one.rules) == (other.pattern, other.rules)
 
 
 def _hatch(fill):
     """The name of the program's own hatching that a fill is, with its spacing on paper and how far it's turned."""
-    if fill.pattern or not (fill.lines or fill.marks):
+    if fill.pattern or not ruling.is_ruled(fill):
         return None
-    if fill.lines:
-        first, last = fill.lines[0][0], fill.lines[-1][0]
-        apart = {round(spacing, 6) for _, spacing in fill.lines}
-        across = len(fill.lines) == 2 and len(apart) == 1 and abs(math.cos(last - first)) < CLOSE
-        if len(fill.lines) > 1 and not across:
+    if ruling.pairs(fill):
+        first, last = ruling.pairs(fill)[0][0], ruling.pairs(fill)[-1][0]
+        apart = {round(spacing, 6) for _, spacing in ruling.pairs(fill)}
+        across = len(ruling.pairs(fill)) == 2 and len(apart) == 1 and abs(math.cos(last - first)) < CLOSE
+        if len(ruling.pairs(fill)) > 1 and not across:
             return None
-        return "Insulation" if across else "Iron", fill.lines[0][1], first - _TURN
-    ours = [_mark(mark, fill.marks[0]) for mark in fill.marks]
+        return "Insulation" if across else "Iron", ruling.pairs(fill)[0][1], first - _TURN
+    first = fill.rules[0]
+    ours = [_about(rule, first) for rule in fill.rules]
     for name, lines in tables.HATCHES.items():
-        way = math.atan2(-fill.marks[0].step[1], -fill.marks[0].step[0])
-        angle = math.remainder(way - math.radians(lines[0][0]), math.tau)
-        spacing = math.hypot(*fill.marks[0].row) / lines[0][2]
-        marks = tables.hatching(name, spacing, angle, (0, 0), 1) if spacing else ()
-        if len(marks) == len(ours) and all(map(_near, ours, (_mark(mark, marks[0]) for mark in marks))):
+        angle = math.remainder(first.angle - math.pi - math.radians(lines[0][0]), math.tau)
+        spacing = first.spacing / lines[0][2]
+        rules = tables.hatching(name, spacing, angle, (0, 0), 1)
+        if len(rules) == len(ours) and all(map(_near, ours, (_about(rule, rules[0]) for rule in rules))):
             return name, spacing, angle
     return None
 
 
-def _mark(mark, first):
-    """What matters about a mark: the way it goes, its length, the gap, its rows and how far it is from the first."""
-    step, length = math.hypot(*mark.step), math.dist(mark.start, mark.end)
-    way = [part / step for part in mark.step] if step else (0, 0)
-    whole = math.isclose(step, length, rel_tol=1e-6)
-    away = [there - start for there, start in zip(mark.start, first.start, strict=True)]
-    turned = way[0] * first.step[1] - way[1] * first.step[0]
+def _about(rule, first):
+    """What matters about a rule: the way it goes, its dashes, its rows and how far it is from the first."""
+    way = math.cos(rule.angle), math.sin(rule.angle)
+    x, y = (there - start for there, start in zip(rule.origin or (0, 0), first.origin or (0, 0), strict=True))
     # Only lines that go the same way have to be a certain distance from each other.
-    across = 0 if abs(turned) > CLOSE * math.hypot(*first.step) else away[1] * way[0] - away[0] * way[1]
-    return (*way, 0 if whole else length, 0 if whole else step, *mark.row, across)
+    across = 0 if abs(math.sin(rule.angle - first.angle)) > CLOSE else y * way[0] - x * way[1]
+    return (*way, rule.spacing, rule.shift, across, *rule.dashes)
 
 
 def _near(one, other):
-    return all(math.isclose(a, b, abs_tol=CLOSE) for a, b in zip(one, other, strict=True))
+    return len(one) == len(other) and all(math.isclose(a, b, abs_tol=CLOSE) for a, b in zip(one, other, strict=True))
 
 
 def _bulges(outline):
@@ -522,7 +519,7 @@ class _Writer:
         fill, pen, edge = shape.fill, shape.pen, shape.boundaries[0]
         if isinstance(edge, list):
             edge = Line(edge, pen, True)
-        hatched = bool(fill.lines or fill.marks)
+        hatched = ruling.is_ruled(fill)
         apart = pen and (shape.open or hatched and self.new.rgb(pen.colour) != self.new.rgb(fill.colour))
         look = (
             pen

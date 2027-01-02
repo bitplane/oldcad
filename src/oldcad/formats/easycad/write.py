@@ -22,7 +22,6 @@ from oldcad.model.shapes import (
     BSpline,
     Dimension,
     Fill,
-    Hatch,
     Line,
     Lines,
     Outline,
@@ -31,7 +30,9 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SOLIDS
+from oldcad.shared import ruling
 from oldcad.shared.extent import millimetre
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import at_real_size, simplify
 
 HEADER = b"ECWin 4.50 Drawing File: Unlabeled drawing.".ljust(65) + b"\r\n\x1a\x0e"
@@ -63,7 +64,7 @@ def _keeps(shape):
 
 
 def _keeps_fill(fill):
-    plain = not (fill.pattern or fill.shade or fill.lines or fill.marks)
+    plain = not (fill.pattern or fill.shade or ruling.is_ruled(fill))
     return plain and (bytes(fill.dots) in tables.FILLS if fill.dots else fill.cover == 1 and not fill.back)
 
 

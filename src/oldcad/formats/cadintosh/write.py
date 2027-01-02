@@ -36,7 +36,6 @@ from oldcad.model.shapes import (  # fmt: skip
     BSpline,
     Dimension,
     Ellipse,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -44,9 +43,10 @@ from oldcad.model.shapes import (  # fmt: skip
     Reference,
     Text,
 )
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, geometry, parts, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.macfile import MacFile
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import PAGE, Limits, at_real_size, simplify
 
 MOST_POINTS = 2000  # in a line or around an area. The program was tried with these, and an area with 2500 goes wrong
@@ -117,7 +117,9 @@ LIMITS = Limits(
     areas_on_top=True,
     furthest=FURTHEST,
     keeps=keeps,
-    keeps_fill=lambda fill: bool(fill.lines) and not fill.marks and all(space > 0 for _, space in fill.lines),
+    keeps_fill=lambda fill: (
+        bool(ruling.pairs(fill)) and not ruling.marks(fill) and all(space > 0 for _, space in ruling.pairs(fill))
+    ),
 )
 
 
@@ -244,7 +246,7 @@ class _Writer:
                         "fill-info: CADintosh draws areas after everything else, so one can hide what was over it"
                     )
                     return
-                solid = solid or isinstance(shape, Area) and shape.fill.cover == 1 and not shape.fill.lines
+                solid = solid or isinstance(shape, Area) and shape.fill.cover == 1 and not ruling.pairs(shape.fill)
 
     # The parts of a file.
 
@@ -503,9 +505,9 @@ class _Writer:
         fill, found = shape.fill, []
         looks = {"layer": layer, "pen": 1, "width": tables.PENS[0], "colour": self.colour(fill.colour, layer)}
         looks["scale"] = self.main
-        for angle, spacing in fill.lines:
+        for angle, spacing in ruling.pairs(fill):
             found += self.filled(shape, looks, tables.LINES, spacing, angle)
-        if not fill.lines:
+        if not ruling.pairs(fill):
             kind, number = tables.fills().get(fill.dots or fill.cover, (tables.GREY, len(tables.GREYS)))
             found += self.filled(shape, looks, kind, float(number), 0.0)
         for edge in shape.boundaries if shape.pen else []:

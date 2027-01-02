@@ -12,9 +12,10 @@ from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad.document import Document
 from oldcad.formats.megacad.write import MOST_LETTERS, MOST_LINES, MOST_POINTS
 from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Hatch, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Text
 from oldcad.shared import raster
 from tests.dimension_sheet import SHEET, found, sheet
+from tests.hatching import hatched, hatches
 
 MINE = Path(__file__).parents[1] / "data" / "megacad"
 DRAWINGS = sorted(path for path in MINE.rglob("*.PRT") if path.parent.name != "written")
@@ -122,7 +123,7 @@ def test_filled_areas_and_holes():
 
 
 def test_hatching():
-    (hatch,) = (shape for shape in again(made(Hatch([SQUARE, HOLE], 3, 0.5, BLUE))) if isinstance(shape, Hatch))
+    (hatch,) = hatches(again(made(hatched([SQUARE, HOLE], 3, 0.5, BLUE))))
     assert len(hatch.boundaries) == 2 and hatch.spacing == near(3) and hatch.angle == near(0.5)
 
 

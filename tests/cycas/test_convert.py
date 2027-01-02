@@ -10,10 +10,11 @@ import oldcad
 from oldcad.formats import cycas
 from oldcad.formats.cycas.document import Document
 from oldcad.formats.cycas.labels import figure
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Hatch, Line, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 from tests.cycas.exports import same_plan
+from tests.hatching import hatches
 
 OURS = Path(__file__).parents[1] / "data" / "cycas"
 FILES = sorted(path for path in OURS.iterdir() if path.is_file() and not path.suffix)
@@ -170,11 +171,11 @@ def test_texts():
 
 
 def test_patterns():
-    (hatch,) = shapes(read("90-pattern-1-line"), Hatch)
+    (hatch,) = hatches(shapes(read("90-pattern-1-line"), Area))
     assert hatch.spacing == 0.25 and hatch.angle == near(math.radians(30))
     new = read("92-pattern-holes")
-    assert [len(one.boundaries) for one in shapes(new, Hatch)] == [1, 1, 2]
-    dots, colour = shapes(new, Area)
+    assert [len(one.boundaries) for one in hatches(shapes(new, Area))] == [1, 1, 2]
+    dots, colour = (area for area in shapes(new, Area) if not area.fill.rules)
     assert dots.fill.pattern == "points" and colour.fill.colour.rgb == (204, 102, 26)
 
 

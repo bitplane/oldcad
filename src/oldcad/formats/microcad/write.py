@@ -17,7 +17,7 @@ from oldcad.formats.microcad.document import Document, Record, View
 from oldcad.model.drawing import UNITS as LENGTHS
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Marker, Outline, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, ruling
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import three_quarter, way_to_face
 from oldcad.shared.lettering import KNOWN
@@ -567,7 +567,7 @@ class _Writer:
         fill, pen = shape.fill, shape.pen
         rgb = self.rgb(fill, layer)
         edge = shape.boundaries[0] if len(shape.boundaries) == 1 else None
-        hatched = bool(fill.lines or fill.marks)
+        hatched = ruling.is_ruled(fill)
         if fill.back:
             self.new.note("fill-lost: What's behind a pattern was left out")
         record, lined = None, False
@@ -620,7 +620,7 @@ class _Writer:
             self.new.note("fill-changed: A filled area is only its edge")
             return found
         (height,) = heights
-        ways = [(angle, spacing * self.millimetre) for angle, spacing in fill.lines]
+        ways = [(angle, spacing * self.millimetre) for angle, spacing in ruling.pairs(fill)]
         if not ways:
             ways = [(0, dot / max(0.1, 0.5 if fill.shade else fill.cover))]
         for angle, spacing in ways:

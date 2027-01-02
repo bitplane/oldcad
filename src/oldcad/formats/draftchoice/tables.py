@@ -2,7 +2,7 @@
 
 import math
 
-from oldcad.model.shapes import Mark
+from oldcad.shared.ruling import Mark
 
 NAME = "DraftChoice"
 COLOURS = (

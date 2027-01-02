@@ -18,13 +18,14 @@ from oldcad.formats.cycas.document import END, GUIDE, MOST, Chunk, Document
 from oldcad.formats.cycas.signs import DOOR, HOLE, OTHER_SIDE, OUTWARDS, WINDOW
 from oldcad.model.buildings import Room, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Hatch, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, triangles
+from oldcad.shared import curves, ruling, triangles
 from oldcad.shared.colours import distance
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS, ROTATED, THREE_POINT, line_of, measure_of
 from oldcad.shared.facing import has_depth
 from oldcad.shared.lettering import KNOWN, nearest
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 from oldcad.shared.walls import with_doors
 
@@ -65,8 +66,8 @@ LIMITS = Limits(
     styles=((), *(dashes for _, dashes in settings.LINES[1:])),
     fills=(
         Fill(),
-        *(Fill(lines=((slope, 1),)) for slope in SLOPES),
-        *(Fill(lines=((slope, 1), (slope + math.pi / 2, 1))) for slope in SLOPES[:2]),
+        *(Fill(rules=ruling.ruled([(slope, 1)])) for slope in SLOPES),
+        *(Fill(rules=ruling.ruled([(slope, 1), (slope + math.pi / 2, 1)])) for slope in SLOPES[:2]),
     ),
     layers=1000,
     first_layer=0,
@@ -86,7 +87,7 @@ LIMITS = Limits(
     groups=True,
     furthest=1e7,
     keeps=lambda thing: isinstance(thing, Pen) or isinstance(thing, Dimension) and OURS in _style(thing),
-    keeps_fill=lambda fill: not fill.pattern or bool(fill.lines or fill.marks or fill.dots or fill.cover != 1),
+    keeps_fill=lambda fill: not fill.pattern or bool(ruling.is_ruled(fill) or fill.dots or fill.cover != 1),
 )
 
 
@@ -477,10 +478,10 @@ class Writer:
                 self.lines([[*edge, edge[0]] for edge in edges], look, layer)
             return
         points = self.outlines(edges)
-        if fill.back or not fill.lines:
+        if fill.back or not ruling.pairs(fill):
             self.pattern(PAINTED, points, Pen(), layer, colour=self.painted(fill, layer))
-        if fill.lines:
-            sets = [(angle, gap * self.millimetre, (0, 0)) for angle, gap in fill.lines[:2]]
+        if ruling.pairs(fill):
+            sets = [(angle, gap * self.millimetre, (0, 0)) for angle, gap in ruling.pairs(fill)[:2]]
             self.pattern(CROSSED if len(sets) > 1 else RULED, points, Pen(colour=fill.colour), layer, sets)
         if shape.pen:
             self.lines([[*edge, edge[0]] for edge in edges], look, layer)
@@ -488,12 +489,12 @@ class Writer:
     def painted(self, fill, layer):
         """One colour that's as dark as a fill is from further away."""
         behind = self.new.rgb(fill.back, layer) if fill.back else self.new.paper or rgb(PAPER)
-        if fill.lines:
+        if ruling.pairs(fill):
             return tuple(part / 255 for part in behind)
         cover = fill.cover
         if fill.dots:
             cover = sum(row.bit_count() for row in fill.dots) / (64 if len(fill.dots) == 8 else 256)
-        elif fill.marks or fill.shade:
+        elif ruling.marks(fill) or fill.shade:
             cover = HALF
         if cover < 1:
             self.new.note("fill-changed: A pattern of dots became one colour")

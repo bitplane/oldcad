@@ -14,17 +14,17 @@ from oldcad.model.shapes import (
     Area,
     Dimension,
     Fill,
-    Hatch,
     Line,
     Marker,
     Outline,
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
     named,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 from oldcad.shared.beside import nothing, stays
 
 PROGRAM = "T-Square"
@@ -228,7 +228,7 @@ class _Maker:
         boundaries = [_joined(edge, CLOSE * self.size) for edge in (*edges, edge) if edge]
         if not boundaries:
             return None
-        return Hatch(boundaries, abs(spacing) * self.size, math.radians(angle), self.pen(item))
+        return ruling.hatched(boundaries, Rule(math.radians(angle), abs(spacing) * self.size, self.pen(item)))
 
     # Symbols.
 

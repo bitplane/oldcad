@@ -23,7 +23,6 @@ from oldcad.model.shapes import (
     Bezier,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Outline,
@@ -31,7 +30,8 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import arial, curves, extent, geometry, typefaces
+from oldcad.shared import arial, curves, extent, geometry, ruling, typefaces
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 PAPER = 400  # millimetres, for a drawing that doesn't have a scale
@@ -74,10 +74,10 @@ def fits(shape):
 
 def fits_fill(fill):
     """A plain colour, or lines that are all as far apart."""
-    if fill.texture or fill.marks:
+    if fill.texture or ruling.marks(fill):
         return False
-    spaces = {round(space, 9) for _, space in fill.lines}
-    return len(fill.lines) <= 2 and len(spaces) < 2
+    spaces = {round(space, 9) for _, space in ruling.pairs(fill)}
+    return len(ruling.pairs(fill)) <= 2 and len(spaces) < 2
 
 
 LIMITS = Limits(
@@ -175,7 +175,7 @@ def _can_copy(target, place, size):
     for item in _all(target):
         for shape in item.picture:
             pen, fill = getattr(shape, "pen", None), getattr(shape, "fill", None)
-            if not isinstance(shape, (Area, Line)) and not fits(shape) or item.place or fill and fill.spacing:
+            if not isinstance(shape, (Area, Line)) and not fits(shape) or item.place or fill and ruling.spacing(fill):
                 return False
             if pen and (any(pen.dashes) or any(pen.dots)) or isinstance(shape, Area) and pen:
                 return False
@@ -589,17 +589,17 @@ class _Writer:
         fill = shape.fill
         edge = shape.pen
         if len(points) > 2:
-            filled = fill.back if fill.lines else fill.colour
+            filled = fill.back if ruling.pairs(fill) else fill.colour
             number = hatch = None
             width = clear = 0
             angles = ()
             if filled:
-                number = self.colour(shape, filled if fill.lines else self.mixed(fill, layer), layer)
-            if fill.lines:
+                number = self.colour(shape, filled if ruling.pairs(fill) else self.mixed(fill, layer), layer)
+            if ruling.pairs(fill):
                 hatch = self.colour(shape, fill.colour, layer, self.row_of(number) + 1 if number is not None else 0)
                 width = round(DOT * 100)
-                clear = max(round(fill.spacing * 100) - width, 1)
-                angles = tuple(round(math.degrees(angle) * 10) % 1800 for angle, _ in fill.lines)
+                clear = max(round(ruling.spacing(fill) * 100) - width, 1)
+                angles = tuple(round(math.degrees(angle) * 10) % 1800 for angle, _ in ruling.pairs(fill))
             body = look.area(number, hatch, width, clear, angles or (0,))
             colours = [colour for colour in (number, hatch) if colour is not None]
             symbol = self.symbol(body, raw.AREA, layer, colours, body)

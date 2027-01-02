@@ -5,7 +5,7 @@ from dataclasses import replace
 from functools import singledispatch
 
 from oldcad.model import shapes as kinds
-from oldcad.shared import geometry
+from oldcad.shared import geometry, ruling
 
 
 @singledispatch
@@ -82,7 +82,7 @@ def strokes(shape, tolerance):
     """What the pen draws for a shape: lists of points."""
     if isinstance(shape, kinds.Lines):
         return shape.lines
-    if isinstance(shape, kinds.Hatch):
+    if isinstance(shape, ruling.Hatch):
         return geometry.hatch_lines(boundaries(shape, tolerance), shape.spacing, shape.angle, geometry.MOST_CORNERS)
     if isinstance(shape, kinds.Area):
         return [
@@ -99,7 +99,7 @@ def boundaries(shape, tolerance):
 
 
 CURVES = (kinds.Arc, kinds.Ellipse, kinds.Spline, kinds.Bezier, kinds.BSpline, kinds.Conic, kinds.Outline)
-STROKES = (kinds.Line, kinds.Lines, kinds.Hatch, *CURVES)
+STROKES = (kinds.Line, kinds.Lines, ruling.Hatch, *CURVES)
 
 
 def moved(shape, place, tolerance):
@@ -125,7 +125,7 @@ def _seen(shape, place, tolerance):
         return shape, place.seen_at(shape.centre)
     if isinstance(shape, kinds.Picture):
         return shape, place.seen_at(shape.place.point((0.5, 0.5)))  # roughly, if some of it's further off
-    if isinstance(shape, kinds.Hatch):
+    if isinstance(shape, ruling.Hatch):
         return kinds.Lines(strokes(shape, tolerance), shape.pen, layer=shape.layer), place
     if isinstance(shape, (kinds.Spline, kinds.Bezier, kinds.BSpline, kinds.Conic)):
         return kinds.Line(flatten(shape, tolerance / (max(place.scale) or 1)), shape.pen, layer=shape.layer), place
@@ -238,7 +238,7 @@ def _(shape: kinds.Area, place, tolerance):
 
 
 @_moved.register
-def _(shape: kinds.Hatch, place, tolerance):
+def _(shape: ruling.Hatch, place, tolerance):
     if not (place.level and place.even):
         lines = [moved(points, place, tolerance) for points in strokes(shape, tolerance)]
         return {"instead": kinds.Lines(lines, _moved_pen(shape.pen, place), layer=shape.layer)}

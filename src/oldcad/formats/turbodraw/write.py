@@ -17,7 +17,7 @@ from oldcad.formats.turbodraw.document import Document, Element, Header
 from oldcad.formats.turbodraw.letters import REGULAR, SIZES, SMALL, encoded
 from oldcad.formats.turbodraw.tables import UNITS
 from oldcad.model.shapes import Arc, Area, Bezier, Ellipse, Fill, Line, Pen, Text
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, ruling
 from oldcad.shared.extent import points_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 
@@ -481,12 +481,12 @@ class _Builder:
         if not edges:
             return found
         style, lines = number << 3, []
-        if fill.lines or fill.marks:
+        if ruling.is_ruled(fill):
             size = UNITS / 25.4 * unit * self.spaced
-            for angle, spacing in fill.lines:
+            for angle, spacing in ruling.pairs(fill):
                 lines += geometry.hatch_lines(edges, spacing * size, angle, geometry.MOST_CORNERS)
-            if fill.marks:
-                lines += geometry.repeated_marks(edges, fill.marks, size, geometry.MOST_CORNERS)
+            if ruling.marks(fill):
+                lines += geometry.repeated_marks(edges, ruling.marks(fill), size, geometry.MOST_CORNERS)
         else:
             cover = 0.5 if fill.shade else fill.cover
             solid = cover >= SOLID and _width(edges) * page.long(1) < THIN

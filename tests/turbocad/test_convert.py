@@ -13,8 +13,9 @@ from oldcad.formats import turbocad
 from oldcad.formats.turbocad import document as raw
 from oldcad.formats.turbocad import tables
 from oldcad.formats.turbocad.convert import _Converter
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Reference, Text
 from oldcad.shared import compound, curves, hatching
+from tests.hatching import hatches
 
 TESTS = Path(__file__).parents[1] / "data"
 DATA = TESTS / "turbocad-4"
@@ -127,7 +128,7 @@ def test_patterns_have_the_lines_that_the_program_worked_out(name):
 def test_a_hatch_without_an_outline_is_shown():
     data, _ = turbocad.write(_loose("hatch-ent20"))
     first = oldcad.read(data).objects[0]
-    assert first.visible and isinstance(first.shapes[0], Hatch) and isinstance(first.drawn[0], Lines)
+    assert first.visible and hatches(first.shapes[:1]) and isinstance(first.drawn[0], Lines)
 
 
 def _loose(name):

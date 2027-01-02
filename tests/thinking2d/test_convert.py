@@ -17,6 +17,7 @@ from oldcad.formats.thinking2d import document as raw
 from oldcad.formats.thinking2d.convert import convert
 from oldcad.formats.thinking2d.document import Document, Record
 from oldcad.model.shapes import Area, Bezier, Dimension, Ellipse, Line, Marker, Outline, Text
+from oldcad.shared.ruling import pairs
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "thinking2d"
@@ -105,9 +106,9 @@ def test_pens():
 def test_fills():
     fills = [shape.fill for shape in shapes("fill-styles")]
     assert len(fills) == 14 and all(one not in fills[:place] for place, one in enumerate(fills))
-    assert not (fills[0].lines or fills[0].dots)
-    assert [len(fill.lines) for fill in fills[1:7]] == [1, 2, 2, 1, 1, 1]
-    assert fills[5].lines[0][0] == 0 and fills[6].lines[0][0] == near(math.pi / 2)
+    assert not (fills[0].rules or fills[0].dots)
+    assert [len(pairs(fill)) for fill in fills[1:7]] == [1, 2, 2, 1, 1, 1]
+    assert fills[5].rules[0].angle == 0 and fills[6].rules[0].angle == near(math.pi / 2)
     assert all(any(fill.dots) for fill in fills[7:])
 
 

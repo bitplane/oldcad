@@ -10,7 +10,7 @@ from oldcad.formats.tigercad import document as raw
 from oldcad.formats.tigercad.convert import convert, hatching
 from oldcad.formats.tigercad.document import Document, Element
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Outline, Pen, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -189,7 +189,7 @@ class _Writer:
         for kind, values in sides[place:] + sides[:place]:
             start = _start(kind + 1, colour, look)
             owner.boundary.append(Element(start, struct.pack(f"<{len(values)}d", *values)))
-        angle = area.fill.lines[0][0]
+        angle = ruling.pairs(area.fill)[0][0]
         way = next(way for way, turn in tables.HATCH_ANGLES.items() if turn == angle)
         owner.start = _start(owner.kind, colour, owner.look, way, len(sides))
         return found

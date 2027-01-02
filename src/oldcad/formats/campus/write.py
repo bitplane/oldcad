@@ -13,10 +13,11 @@ from oldcad.formats.campus import document as raw
 from oldcad.formats.campus import figures, letters
 from oldcad.formats.campus.convert import PROGRAM, WORDS, convert
 from oldcad.formats.campus.document import Document, Layer, Record, packed_all
-from oldcad.model.shapes import Arc, Area, Hatch, Line, Lines, Text
+from oldcad.model.shapes import Arc, Area, Line, Lines, Text
 from oldcad.shared import atari, dimensions
 from oldcad.shared.copies import copies_as_groups
 from oldcad.shared.dimensions import towards, way_to
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 from oldcad.shared.writer import Writer

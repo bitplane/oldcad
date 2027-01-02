@@ -4,7 +4,8 @@ import itertools
 import math
 from dataclasses import replace
 
-from oldcad.model.shapes import Colour, Fill, Mark, Pen
+from oldcad.model.shapes import Colour, Fill, Pen, Rule
+from oldcad.shared import ruling
 
 # The program's name for a unit, and how many of ours there are in it.
 UNITS = {0: ("m", 1), 1: ("cm", 10), 2: ("cm", 1), 3: ("mm", 1)}
@@ -68,8 +69,8 @@ def _marks(code):
     for stroke in code.split("/"):
         ends = [tuple(map(int, point.split(","))) for point in stroke.split()]
         start, end = ((x * PIXEL, (TILE - 1 - y) * PIXEL) for x, y in ends)
-        found.append(Mark(start, end, (TILE * PIXEL, 0), (0, TILE * PIXEL)))
-    return tuple(found)
+        found.append(ruling.Mark(start, end, (TILE * PIXEL, 0), (0, TILE * PIXEL)))
+    return {"rules": ruling.marked(found)}
 
 
 def _stones():
@@ -79,7 +80,7 @@ def _stones():
 
 def _ruled(angle, pixels):
     """Lines that are this many pixels apart along the nearest side."""
-    return angle, pixels * PIXEL * (1 if angle % (math.pi / 2) == 0 else math.sqrt(0.5))
+    return Rule(angle, pixels * PIXEL * (1 if angle % (math.pi / 2) == 0 else math.sqrt(0.5)), on_paper=True)
 
 
 def _dotted(*rows):
@@ -92,20 +93,20 @@ FILLS = tuple(
     Fill(**look)
     for look in (
         {},
-        {"lines": (_ruled(SLOPE, 4),)},
-        {"lines": (_ruled(3 * SLOPE, 4),)},
-        {"lines": (_ruled(0, 4),)},
-        {"marks": _marks("/".join(CROSSES))},
-        {"lines": (_ruled(0, 8), _ruled(2 * SLOPE, 8))},
-        {"marks": _marks(_stones())},
+        {"rules": (_ruled(SLOPE, 4),)},
+        {"rules": (_ruled(3 * SLOPE, 4),)},
+        {"rules": (_ruled(0, 4),)},
+        _marks("/".join(CROSSES)),
+        {"rules": (_ruled(0, 8), _ruled(2 * SLOPE, 8))},
+        _marks(_stones()),
         _dotted(0x55, 0xAA),
-        {"lines": (_ruled(SLOPE, 8),)},
-        {"lines": (_ruled(3 * SLOPE, 8),)},
-        {"lines": (_ruled(2 * SLOPE, 4),)},
-        {"marks": _marks(BRICKS)},
+        {"rules": (_ruled(SLOPE, 8),)},
+        {"rules": (_ruled(3 * SLOPE, 8),)},
+        {"rules": (_ruled(2 * SLOPE, 4),)},
+        _marks(BRICKS),
         _dotted(0xEE, 0xDD, 0xBB, 0x77),
-        {"lines": (_ruled(SLOPE, 8), _ruled(3 * SLOPE, 8))},
-        {"marks": _marks(WEAVE)},
+        {"rules": (_ruled(SLOPE, 8), _ruled(3 * SLOPE, 8))},
+        _marks(WEAVE),
     )
 )
 

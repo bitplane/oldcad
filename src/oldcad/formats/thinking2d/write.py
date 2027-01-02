@@ -28,7 +28,7 @@ from oldcad.model.shapes import (
     Pen,
     Text,
 )
-from oldcad.shared import curves, geometry, lettering, parts
+from oldcad.shared import curves, geometry, lettering, parts, ruling
 from oldcad.shared.extent import around
 from oldcad.shared.fonts.autosketch import FONTS
 from oldcad.shared.lettering import nearest
@@ -105,7 +105,7 @@ LIMITS = Limits(
     several=True,
     keeps=_keeps,
     # Any others get a colour that's a mix of theirs.
-    keeps_fill=lambda fill: not (fill.lines or fill.marks),
+    keeps_fill=lambda fill: not ruling.is_ruled(fill),
 )
 
 
@@ -377,8 +377,8 @@ class _Writer:
             back = fill.back and Colour(rgb=self.rgb(fill.back))
             if replace(fill, colour=colour, back=back) == theirs:
                 return style, colour
-        if fill.lines:
-            return next(style for style in tables.RULED if tables.fill(style, colour).lines == fill.lines), colour
+        if ruling.pairs(fill):
+            return next(style for style in tables.RULED if tables.fill(style, colour).rules == fill.rules), colour
         cover = 0.5 if fill.shade else fill.cover
         if any(fill.dots):
             cover = sum(byte.bit_count() for byte in fill.dots) / (8 * len(fill.dots))

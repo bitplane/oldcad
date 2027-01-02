@@ -10,8 +10,9 @@ from oldcad.formats import ocad
 from oldcad.formats.ocad import document as raw
 from oldcad.formats.ocad.document import Document
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Fill, Hatch, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import raster
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data" / "ocad"
@@ -77,7 +78,7 @@ def test_everything_that_is_drawn():
                 Bezier([(0, 20), (10, 40), (30, 40), (40, 20)], pen=Pen(colour=BLUE)),
                 Arc((70, 50), 10, pen=Pen(colour=BLUE)),
                 Text((0, 60), "Größe Ø25 ±½", "Arial", 5, 4, bold=True, pen=Pen(colour=BLUE)),
-                Hatch([[(0, 70), (20, 70), (20, 90), (0, 90)]], 3, 0.5, Pen(colour=BLUE)),
+                hatched([[(0, 70), (20, 70), (20, 90), (0, 90)]], 3, 0.5, Pen(colour=BLUE)),
             )
         )[0].to_bytes()
     )

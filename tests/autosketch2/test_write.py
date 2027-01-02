@@ -16,6 +16,7 @@ from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Fill, Line, Marker, Pen, Text
 from oldcad.shared import lettering
 from oldcad.shared.fonts import autosketch
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
@@ -323,7 +324,7 @@ def test_far_away_and_big():
     with pytest.raises(oldcad.FormatError):
         autosketch2.write(made(Line([(0, 0), (1e35, 0)], PEN)))
     tracemalloc.start()
-    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(lines=((0.5, 1e-9),)), PEN)
+    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(rules=ruled(((0.5, 1e-9),))), PEN)
     autosketch2.write(made(hatch))
     assert tracemalloc.get_traced_memory()[1] < 3e8
     tracemalloc.stop()

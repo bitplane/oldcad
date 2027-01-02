@@ -27,7 +27,7 @@ from oldcad.formats.anim8or.convert import (
 from oldcad.formats.anim8or.document import Chunk, Document
 from oldcad.model.shapes import Area, Bezier, Fill, Line, Lines, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import arial, curves, lettering, textures, triangles
+from oldcad.shared import arial, curves, lettering, ruling, textures, triangles
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 ROOM = 190, 130, 190  # of the program's units that there are in its front view when it opens a file, and as deep
@@ -47,7 +47,7 @@ LIMITS = Limits(
     shapes=(Line, Lines, Bezier, Area, Text, Mesh),
     degree=3,
     fills=(Fill(),),
-    keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks or fill.dots),
+    keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or ruling.is_ruled(fill) or fill.dots),
     textures=textures.is_linked,
     paper=PAPER,
     layers=65536,  # which only matter for their colours

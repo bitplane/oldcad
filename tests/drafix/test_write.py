@@ -12,6 +12,7 @@ from oldcad.formats.drafix import tables
 from oldcad.formats.drafix.document import ARC, INSERT, LINE, NOTE, POLY, Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared.ruling import ruled
 
 DATA = Path(__file__).parents[1] / "data"
 FINE = DATA / "drafix-atari" / "fine"
@@ -211,7 +212,7 @@ def test_far_away_and_big():
     with pytest.raises(oldcad.FormatError):
         drafix.write(made(Line([(0, 0), (1e35, 0)], PEN)))
     tracemalloc.start()
-    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(lines=((0.5, 1e-9),)), PEN)
+    hatch = Area([[(0, 0), (1, 0), (1, 1), (0, 1)]], Fill(rules=ruled(((0.5, 1e-9),))), PEN)
     drafix.write(made(hatch))
     assert tracemalloc.get_traced_memory()[1] < 3e8
     tracemalloc.stop()

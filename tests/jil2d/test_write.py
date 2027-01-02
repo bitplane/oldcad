@@ -11,9 +11,10 @@ from oldcad.formats import jil2d
 from oldcad.formats.jil2d import document as raw
 from oldcad.formats.jil2d.document import Document
 from oldcad.model.drawing import Drawing, Layer
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Lines, Pen, Text, named
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Lines, Pen, Text, named
 from oldcad.shared import dimensions, raster
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data/jil2d"
@@ -171,7 +172,7 @@ def test_slanted_and_mirrored_texts_are_lines():
 
 def test_areas():
     square = [(0, 0), (2, 0), (2, 1), (0, 1)]
-    for shape in (Area([square], Fill(BLACK)), Hatch([square], 0.25, 0.5, PEN)):
+    for shape in (Area([square], Fill(BLACK)), hatched([square], 0.25, 0.5, PEN)):
         document, _ = written(made(shape))
         assert {record.layer for record in document.records} == {raw.HATCHES}
         assert all([point[2] for point in record.points] == [0, 8] * (len(record.points) // 2)

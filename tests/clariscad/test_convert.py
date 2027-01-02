@@ -22,6 +22,7 @@ from oldcad.model.drawing import Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.shared import curves
 from oldcad.shared.macfile import MacFile
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found as dimensions_in
 from tests.dimension_sheet import sheet
 
@@ -427,7 +428,7 @@ def test_colours_of_layers_and_hatches():
     drawing = new(
         Line([(0, 0), (1, 1)], Pen(colour=by_layer)),
         Area(square, Fill(by_layer)),
-        Area(square, Fill(by_layer, lines=((0, 5),))),
+        Area(square, Fill(by_layer, rules=ruled(((0, 5),)))),
     )
     drawing.layers[1] = Layer(1, red, "Red")
     found, notes = written(drawing)

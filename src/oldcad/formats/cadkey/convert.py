@@ -8,8 +8,8 @@ from oldcad.errors import FormatError
 from oldcad.formats.cadkey import conics, figures, letters, tables
 from oldcad.formats.cadkey import document as raw
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, Fill, Hatch, Line, Lines, Marker, Outline, Pen, Place
-from oldcad.shared import curves, looking
+from oldcad.model.shapes import Arc, Area, Bezier, Fill, Line, Lines, Marker, Outline, Pen, Place, Rule
+from oldcad.shared import curves, looking, ruling
 
 PROGRAM = "CADKEY"
 KINDS = {
@@ -205,7 +205,7 @@ class _Maker:
             material = tables.MATERIALS.get(record.word(64), str(record.word(64)))
             return [Area(edges, Fill(pen.colour, pattern=material))], found
         (x, y), (a, b) = max((ends for _, ends in lines), key=lambda ends: math.dist(*ends))
-        return [Hatch(edges, apart, math.atan2(b - y, a - x) % math.pi, found[0].pen)], found
+        return [ruling.hatched(edges, Rule(math.atan2(b - y, a - x) % math.pi, apart, found[0].pen))], found
 
     def edges(self, record, hatched):
         """The lines round what's hatched, and how far apart its own lines are."""

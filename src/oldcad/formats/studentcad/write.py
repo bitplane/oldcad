@@ -10,7 +10,7 @@ from oldcad.formats.studentcad.convert import CORNER, DOT, OWN_PICTURE, UNITS, c
 from oldcad.formats.studentcad.document import Document, Look, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
-from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts, ruling
 from oldcad.shared.atari import BOLD, DOTS, ITALIC, UNDERLINED, encode
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.copies import copies_as_groups
@@ -67,7 +67,7 @@ LIMITS = Limits(
     groups=True,
     holes=True,
     keeps=_keeps,
-    keeps_fill=lambda fill: fill.pattern == OWN_PICTURE or not (fill.lines or fill.marks) and _known(fill),
+    keeps_fill=lambda fill: fill.pattern == OWN_PICTURE or not ruling.is_ruled(fill) and _known(fill),
 )
 
 

@@ -15,9 +15,10 @@ from oldcad.formats.technobox import tables
 from oldcad.formats.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, convert
 from oldcad.formats.technobox.document import Document, Record, Row
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Hatch, Line, Lines, Marker, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Line, Lines, Marker, Reference, Text
 from oldcad.shared import curves, dimensions, extent
 from oldcad.shared.dimensions import remade
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 FURTHEST = 1e9  # millimetres

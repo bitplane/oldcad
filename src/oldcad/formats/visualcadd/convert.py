@@ -17,7 +17,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -25,10 +24,11 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
     named,
 )
-from oldcad.shared import curves, looking
+from oldcad.shared import curves, looking, ruling
 
 # Properties of an entity, and one of the drawing.
 LOOK, LETTERS, INSERT, PATTERN, CLOSED = 33, 2, 9, 10, 32
@@ -369,7 +369,7 @@ class _Converter:
         if not pattern:
             self.new.note(f"fill-lost: The pattern {name} of a hatch isn't in the file")
             return [Area(edges, Fill(pen.colour, cover=0.25), pen)], None
-        shapes, lines, exact = [], [], True
+        rules, lines, exact = [], [], True
         area = Area(edges, Fill())
         xs, ys = zip(*(point for points in curves.boundaries(area, math.inf) for point in points), strict=True)
         size = max(max(xs) - min(xs), max(ys) - min(ys))
@@ -381,7 +381,7 @@ class _Converter:
             if not spacing:
                 continue
             dashes = in_turn(strokes.dashes, abs(scale), False)
-            shapes.append(Hatch(edges, spacing, angle + strokes.angle, replace(pen, dashes=dashes)))
+            rules.append(Rule(angle + strokes.angle, spacing, replace(pen, dashes=dashes)))
             repeat = sum(dashes)
             shifted = abs(math.remainder(strokes.step[0] * scale, repeat)) > repeat * CLOSE if repeat else False
             exact = exact and not shifted and strokes.start == (0, 0)
@@ -389,7 +389,7 @@ class _Converter:
         if lines:
             drawn.append(Lines(lines, pen))
         # A pattern whose rows are shifted is only its lines, as there's no other way to say that.
-        return (shapes, drawn) if exact else (drawn, None)
+        return ([ruling.hatched(edges, *rules)] if rules else [], drawn) if exact else (drawn, None)
 
     def strokes(self, corners, middle, strokes, angle, scale, most):
         """All of the lines of one family, measured from the middle of what they're in."""

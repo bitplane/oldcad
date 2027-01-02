@@ -16,8 +16,9 @@ from oldcad.formats.jil2d import figures, letters, own
 from oldcad.formats.jil2d.convert import CONSTRUCTION, PROGRAM, STYLES, convert, scale_of
 from oldcad.formats.jil2d.document import Copy, Document, Record
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Dimension, Hatch, Line, Lines, Marker, Pen, Reference, Text
-from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts
+from oldcad.model.shapes import Arc, Area, Dimension, Line, Lines, Marker, Pen, Reference, Text
+from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts, ruling
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
@@ -391,13 +392,13 @@ class _Writer:
     def area(self, shape, layer):
         """An area, as a hatching with close lines, and the lines round it."""
         fill = shape.fill
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.new.note("fill-changed: A pattern became lines")
             if edges := self.edges(shape.boundaries):
-                lines = geometry.repeated_marks(edges, fill.marks, self.inch / INCH, geometry.MOST_CORNERS)
+                lines = geometry.repeated_marks(edges, ruling.marks(fill), self.inch / INCH, geometry.MOST_CORNERS)
                 self.ruled(lines, Pen(colour=fill.colour), layer)
-        elif fill.lines:
-            lines = [(angle, spacing * self.inch / INCH) for angle, spacing in fill.lines]
+        elif ruling.pairs(fill):
+            lines = [(angle, spacing * self.inch / INCH) for angle, spacing in ruling.pairs(fill)]
             self.rule(shape.boundaries, lines, Pen(colour=fill.colour), layer)
         else:
             self.solid(shape, layer)

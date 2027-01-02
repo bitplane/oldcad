@@ -12,9 +12,10 @@ from oldcad.formats import gfadraft
 from oldcad.formats.gfadraft import document as raw
 from oldcad.formats.gfadraft.document import Document, Group
 from oldcad.model.drawing import Drawing, Layer
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Hatch, Line, Lines, Pen, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Lines, Pen, Text
 from oldcad.shared import dimensions, raster
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -156,7 +157,7 @@ def test_areas(version):
     square = [(10, 10), (40, 10), (40, 40), (10, 40)]
     full = again(made(Area([square], Fill(BLACK))), version).objects[0].shapes[0]
     assert isinstance(full, Lines) and len(full.lines) > 70
-    ruled = again(made(Hatch([square], 3, math.pi / 4, PEN)), version).objects[0]
+    ruled = again(made(hatched([square], 3, math.pi / 4, PEN)), version).objects[0]
     assert ruled.word == "hatching" and 12 < len(ruled.shapes[0].lines) < 16
 
 

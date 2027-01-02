@@ -27,7 +27,7 @@ from oldcad.model.shapes import (
     Pen,
     Place,
 )
-from oldcad.shared import curves, shelf
+from oldcad.shared import curves, ruling, shelf
 
 PROGRAM = "CAD/DRAW"
 KINDS = {
@@ -173,7 +173,7 @@ class _Look:
         lines = tables.PATTERNS.get(record.pattern, ())
         if lines:
             back = None if record.clear else colour(record.back)
-            self.fill = Fill(colour(record.fore), lines=lines, back=back)
+            self.fill = Fill(colour(record.fore), rules=ruling.ruled(lines), back=back)
         else:
             self.fill = Fill(colour(record.back))
 

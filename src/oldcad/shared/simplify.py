@@ -544,7 +544,7 @@ class _Simplifier:
         if item.drawn is not None and not self.depth and (item.trade or any(map(is_deep, item.shapes))):
             # It's on a plan, and how it looks from the side isn't.
             return item.drawn
-        odd = (kinds.Dimension, kinds.Reference, kinds.Hatch)
+        odd = (kinds.Dimension, kinds.Reference, ruling.Hatch)
         for shape in item.shapes:
             missing = isinstance(shape, kinds.Reference) and shape.target not in self.known and not self.built_in(shape)
             if isinstance(shape, odd) and not self.has(shape) or missing:
@@ -674,12 +674,12 @@ class _Simplifier:
             return [part for piece in dimensions.in_parts(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
-        if isinstance(shape, kinds.Area) and shape.fill.rules and not self.limits.rules:
+        if isinstance(shape, kinds.Area) and not self.limits.rules and not ruling.is_on_paper(shape.fill):
             return [part for piece in ruling.as_hatches(shape) for part in self.simple(piece, real)]
-        if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:
+        if isinstance(shape, ruling.Hatch) and ruling.Hatch not in self.limits.shapes:
             self.note("fill-changed: Hatching became lines")
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
-        if isinstance(shape, kinds.Hatch):
+        if isinstance(shape, ruling.Hatch):
             edges = [self.edge(edge) for edge in shape.boundaries]
             same = all(new is old for new, old in zip(edges, shape.boundaries, strict=True))
             return [shape if same else replace(shape, boundaries=edges)]
@@ -884,11 +884,11 @@ class _Simplifier:
             return
         thin = kinds.Pen(colour=fill.colour)
         lines, pen = [], area.pen
-        if fill.lines or fill.marks:
-            for angle, spacing in fill.lines:
+        if ruling.is_ruled(fill):
+            for angle, spacing in ruling.pairs(fill):
                 lines += geometry.hatch_lines(edges, spacing * dot, angle, geometry.MOST_CORNERS)
-            if fill.marks:
-                lines += geometry.repeated_marks(edges, fill.marks, dot, geometry.MOST_CORNERS)
+            if ruling.marks(fill):
+                lines += geometry.repeated_marks(edges, ruling.marks(fill), dot, geometry.MOST_CORNERS)
         elif self.old.rgb(fill.colour) == self.old.paper:
             self.note("fill-info: An area that's the colour of the paper doesn't hide what's behind it")
         else:
@@ -908,12 +908,12 @@ class _Simplifier:
             yield from self.fit(replace(edge, pen=pen, layer=area.layer), size, real)
 
     def area(self, shape, size=1, real=1):
-        ruled = self.limits.fills and all(fill.lines or fill.marks for fill in self.limits.fills)
+        ruled = self.limits.fills and all(ruling.is_ruled(fill) for fill in self.limits.fills)
         ruled = ruled and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill))
-        hatched = bool(shape.fill.lines or shape.fill.marks)
+        hatched = ruling.is_ruled(shape.fill)
         if hatched and self.limits.fills and not (self.limits.keeps_fill and self.limits.keeps_fill(shape.fill)):
             # A solid area or some dots would be nothing like it.
-            ruled = not any(fill.lines or fill.marks for fill in self.limits.fills)
+            ruled = not any(ruling.is_ruled(fill) for fill in self.limits.fills)
             hatched = not ruled
         if kinds.Area not in self.limits.shapes or ruled and not hatched:
             yield from self.ruled(shape, size, real)
@@ -961,7 +961,7 @@ class _Simplifier:
             boundaries = [part for points in boundaries for part in geometry.cut_up(points, self.limits.points - 1)]
         if pen is None and not self.limits.bare:
             pen = kinds.Pen(self.limits.weights[0])
-            if fill.cover < 1 or fill.spacing:
+            if fill.cover < 1 or ruling.spacing(fill):
                 self.note("fill-changed: An area has a thin line round it, as it can't be without one")
         boundaries = [edge for edge in boundaries if not isinstance(edge, list) or len(edge) > 2]
         for group in [boundaries] if whole and boundaries else [[edge] for edge in boundaries]:
@@ -1081,13 +1081,13 @@ class _Simplifier:
         plain = _plain_fill(replace(fill, shade="", cover=0.5) if fill.shade else fill)
         # A pattern whose background is the same colour as its dots would only be a solid area.
         rgb = fill.colour.rgb
-        wanted = fill.spacing if self.limits.spacing else 0
+        wanted = ruling.spacing(fill) if self.limits.spacing else 0
         if wanted:
-            plain = plain.spaced(1)
+            plain = ruling.spaced(plain, 1)
         fills = [one for one in self.limits.fills if not (one.cover < 1 and one.back and rgb and one.back.rgb == rgb)]
-        known = [_plain_fill(one.spaced(1) if wanted else one) for one in fills]
+        known = [_plain_fill(ruling.spaced(one, 1) if wanted else one) for one in fills]
         near, same = min(zip(fills, known, strict=True), key=lambda pair: _fill_apart(plain, pair[1]))
-        near = near.spaced(wanted) if wanted else near
+        near = ruling.spaced(near, wanted) if wanted else near
         if same != plain:
             self.note("fill-changed: An area has the nearest fill there is")
         elif near.back and fill.back and not self.limits.own_colours and near.back.rgb != fill.back.rgb:
@@ -1300,14 +1300,15 @@ def _plain_fill(fill):
 def _fill_apart(one, other):
     if one == other:
         return 0
-    if bool(one.lines) != bool(other.lines):
+    (lines, marks), (others, short) = ((ruling.pairs(fill), ruling.marks(fill)) for fill in (one, other))
+    if bool(lines) != bool(others):
         return 100
-    if one.lines:
-        turn = sum(abs(math.sin(a[0] - b[0])) for a, b in zip(one.lines, other.lines, strict=False))
-        turn += 0.5 * (one.marks != other.marks)
-        return turn + 5 * abs(len(one.lines) - len(other.lines)) + 0.1 * (one.pattern != other.pattern)
-    if one.marks or other.marks:
-        return 100 if bool(one.marks) != bool(other.marks) else 1
+    if lines:
+        turn = sum(abs(math.sin(a[0] - b[0])) for a, b in zip(lines, others, strict=False))
+        turn += 0.5 * (marks != short)
+        return turn + 5 * abs(len(lines) - len(others)) + 0.1 * (one.pattern != other.pattern)
+    if marks or short:
+        return 100 if bool(marks) != bool(short) else 1
     if one.dots and one.dots == other.dots:
         return 0.5 * (bool(one.back) != bool(other.back))
     apart = abs(one.cover - other.cover) + 0.01 * (one.dots != other.dots) + 0.5 * (bool(one.back) != bool(other.back))

@@ -9,9 +9,10 @@ import pytest
 import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import designcad
-from oldcad.model.shapes import Arc, Bezier, Dimension, Ellipse, Hatch, Line, Reference, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Reference, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
+from tests.hatching import hatches
 
 DATA = Path(__file__).parents[1] / "data" / "designcad"
 FINE = DATA / "fine"
@@ -137,7 +138,7 @@ def test_dimensions_say_what_the_program_shows(form):
 
 @pytest.mark.parametrize("form", (".dcd", ".dc3", ".dc2"))
 def test_hatches(form):
-    hatch, *_ = shapes(read("hatch-ways" + form), Hatch)
+    hatch, *_ = hatches(shapes(read("hatch-ways" + form), Area))
     assert math.degrees(hatch.angle) % 180 == pytest.approx(45)
     assert hatch.pen.colour.rgb == (255, 0, 0)
     drawing = read("hatches" + form)

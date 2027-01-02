@@ -13,6 +13,8 @@ from oldcad.formats.magnificad import document as raw
 from oldcad.model.drawing import Attribute, Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Area, BSpline, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Reference, Text
 from oldcad.shared import curves, geometry
+from oldcad.shared.ruling import pairs
+from oldcad.shared.ruling import ruled as rules_for
 from tests.magnificad.test_convert import FILES, FINE, fine
 
 near = pytest.approx
@@ -110,7 +112,7 @@ def test_areas():
         Area([square], Fill(BLACK), PEN),
         Area([square], Fill(BLACK), Pen(3, colour=RED)),
         Area([square, hole], Fill(BLACK)),
-        Area([[(0, 0), (5, 0), (5, 5)]], Fill(BLACK, lines=((math.pi / 4, 9),))),
+        Area([[(0, 0), (5, 0), (5, 5)]], Fill(BLACK, rules=rules_for(((math.pi / 4, 9),)))),
     )
     plain, edged, holed, ruled = drawing.objects
     assert plain.shapes[0].pen
@@ -121,7 +123,7 @@ def test_areas():
     # The program leaves out whatever is inside an even number of lines.
     lines = geometry.hatch_lines(holed.shapes[0].boundaries, 1, 0.01, 1e6)
     assert sum(math.dist(*line) for line in lines) == near(800, rel=0.05)
-    assert ruled.shapes[0].fill.lines[0][0] == near(math.pi / 4)
+    assert pairs(ruled.shapes[0].fill)[0][0] == near(math.pi / 4)
 
 
 def test_nothing_has_too_many_corners_to_be_filled():

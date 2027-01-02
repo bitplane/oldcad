@@ -46,7 +46,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, simplify
 
@@ -80,7 +80,10 @@ LIMITS = Limits(
     shapes=(Line, Arc, Area, Text, Reference, Marker),
     styles=((), *STYLES),
     weights=(1, 2),
-    fills=(Fill(), *(Fill(lines=((HATCHING[style], HATCH_SPACING),)) for style in (HATCHED, HATCHED_BACK))),
+    fills=(
+        Fill(),
+        *(Fill(rules=ruling.ruled([(HATCHING[style], HATCH_SPACING)])) for style in (HATCHED, HATCHED_BACK)),
+    ),
     palette=looks.PALETTE[: looks.PAPER + 1],
     paper=looks.PALETTE[looks.PAPER],
     layers=65535,
@@ -202,7 +205,7 @@ class _Writer:
         if isinstance(shape, Reference):
             inside = (part for item in self.children(shape.target) for part in item.shapes)
             return deep < DEEPEST and any(self.fills(part, deep + 1) for part in inside)
-        return isinstance(shape, Area) and not shape.fill.lines
+        return isinstance(shape, Area) and not ruling.pairs(shape.fill)
 
     def box(self, shape, deep=0):
         """The left, bottom, right and top of a shape, or a little more."""
@@ -390,8 +393,8 @@ class _Writer:
     def area(self, shape, owner, layer, in_symbol):
         """A filled symbol if it's simple, or a ditto of a new detail that has the edges."""
         style = SOLID
-        if shape.fill.lines:
-            back = math.sin(2 * shape.fill.lines[0][0]) < 0
+        if ruling.pairs(shape.fill):
+            back = math.sin(2 * ruling.pairs(shape.fill)[0][0]) < 0
             style = HATCHED_BACK if back else HATCHED
         look = {"style": style, "colour": self.colour(shape.fill.colour, layer, in_symbol)}
         edge = shape.boundaries[0] if len(shape.boundaries) == 1 else None

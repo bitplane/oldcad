@@ -12,7 +12,7 @@ from oldcad.formats.tcady.convert import BLACK, EDGE, ORIGIN, PALETTE, PROGRAM, 
 from oldcad.formats.tcady.document import MOST_POINTS, SHEET, Picture, Polygon, blank
 from oldcad.model import drawing
 from oldcad.model.shapes import Area, Fill, Line, Lines, Text
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, ruling
 from oldcad.shared.fonts import mcad
 from oldcad.shared.lettering import nearest
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -254,7 +254,7 @@ class _Writer:
         if fill.back:
             self.canvas.area(edges, self.ink(self.new.rgb(fill.back, layer)))
         rgb = self.new.rgb(fill.colour, layer)
-        if fill.lines or fill.marks:
+        if ruling.is_ruled(fill):
             for line in self.ruled(edges, fill):
                 self.canvas.line(line, WHITE if rgb == PALETTE[WHITE] else BLACK)
             return
@@ -283,16 +283,16 @@ class _Writer:
 
     def ruled(self, edges, fill):
         """The lines and marks inside an area, which are as far apart as they'd be on paper."""
-        spacing = fill.spacing / PIXEL
+        spacing = ruling.spacing(fill) / PIXEL
         if spacing < CLOSEST:
-            fill = fill.spaced(CLOSEST * PIXEL)
+            fill = ruling.spaced(fill, CLOSEST * PIXEL)
         # They're worked out with y going up and as it looks on the screen.
         flat = [[(x, -y * TALL) for x, y in edge] for edge in edges]
         lines = []
-        for angle, apart in fill.lines:
+        for angle, apart in ruling.pairs(fill):
             lines += geometry.hatch_lines(flat, apart / PIXEL, angle, geometry.MOST_CORNERS)
-        if fill.marks:
-            lines += geometry.repeated_marks(flat, fill.marks, 1 / PIXEL, geometry.MOST_CORNERS)
+        if ruling.marks(fill):
+            lines += geometry.repeated_marks(flat, ruling.marks(fill), 1 / PIXEL, geometry.MOST_CORNERS)
         return [[(x, -y / TALL) for x, y in line] for line in lines]
 
 

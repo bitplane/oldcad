@@ -16,7 +16,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -25,6 +24,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import dimensions
+from tests.hatching import hatches
 
 DATA = Path(__file__).parents[1] / "data" / "generic-cadd"
 LANDSCAPE = DATA.parent / "autodesk-landscape"
@@ -69,7 +69,8 @@ def test_areas():
     """The pattern is made of parallel lines, an inch apart."""
     (hatch,), (area,) = shapes("HATCH.GCD"), shapes("FILL.GCD")
     corners = {(0, 0), (10, 0), (10, 6), (0, 6)}
-    assert isinstance(hatch, Hatch) and set(hatch.boundaries[0]) == corners
+    (hatch,) = hatches([hatch])
+    assert set(hatch.boundaries[0]) == corners
     assert (hatch.angle, hatch.spacing) == near((math.pi / 4, 1), rel=1e-3)
     assert isinstance(area, Area) and set(area.boundaries[0]) == corners and area.fill == Fill(area.fill.colour)
     assert area.fill.colour.number == 3

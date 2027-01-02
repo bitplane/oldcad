@@ -13,9 +13,11 @@ from oldcad.formats.tsquare import document as raw
 from oldcad.formats.tsquare import tables
 from oldcad.formats.tsquare.document import Document
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import raster
+from oldcad.shared.ruling import ruled
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched, hatches
 
 MINE = Path(__file__).parents[1] / "data" / "t-square"
 DRAWINGS = sorted(MINE.rglob("*.drw"))
@@ -119,7 +121,7 @@ def test_everything_that_is_drawn():
         Line([(10, 20), (60, 20)], Pen(width=2, colour=BLACK)),
         Arc((100, 50), 20, 0, math.tau),
         Arc((150, 50), 20, 1, 3),
-        Hatch([[(10, 40), (50, 40), (50, 80)]], 3, 0.5, blue),
+        hatched([[(10, 40), (50, 40), (50, 80)]], 3, 0.5, blue),
         Text((10, 100), "Plan", height=5, width=4, pen=blue),
     )
     new = again(made(*shapes, sheets=[Sheet("", (420, 297), "mm")], views={1: View()}))
@@ -128,6 +130,7 @@ def test_everything_that_is_drawn():
     assert line.points == [(10, 10), (60, 10)]
     assert line.pen.colour.rgb == tables.PENS[1] and wide.pen.width == 2 and wide.pen.colour.rgb == tables.PENS[0]
     assert circle.radius == 20 and (arc.start, arc.end) == (near(1, abs=1e-5), near(3, abs=1e-5))
+    (hatch,) = hatches([hatch])
     assert hatch.spacing == 3 and hatch.angle == near(0.5) and len(hatch.boundaries[0]) == 3
     assert (text.text, text.height, text.width) == ("Plan", near(5), near(4))
 
@@ -154,7 +157,7 @@ def test_filled_areas_and_holes():
     drawing = made(Area([square, hole], Fill(Colour(rgb=(255, 0, 0)))))
     document, notes = written(drawing)
     assert "A filled area has lines that are close together" in notes
-    (hatch,) = (shape for shape in again(drawing) if isinstance(shape, Hatch))
+    (hatch,) = hatches(again(drawing))
     assert len(hatch.boundaries) == 2 and hatch.spacing == 0.5
     picture = raster.draw(oldcad.read(document.to_bytes()), size=(420, 297))[0]
     assert picture.getpixel((210, 148)) == (0, 0, 0) and max(picture.getpixel((180, 148))) > 60
@@ -163,7 +166,7 @@ def test_filled_areas_and_holes():
 def test_an_area_with_many_corners_is_cut_up():
     star = [((30 if turn % 2 else 60) * math.cos(turn / 200 * math.pi), (30 if turn % 2 else 60) * math.sin(turn / 200 * math.pi))
             for turn in range(400)]  # fmt: skip
-    document, notes = written(made(Area([star], Fill(BLACK, lines=((0, 2),)))))
+    document, notes = written(made(Area([star], Fill(BLACK, rules=ruled(((0, 2),))))))
     assert "The lines in an area with many corners don't meet everywhere" in notes
     assert len(document.items) > 2 and all(len(item.records) <= 182 for item in document.items)
 

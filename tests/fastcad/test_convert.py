@@ -15,7 +15,6 @@ from oldcad.model.shapes import (
     BSpline,
     Dimension,
     Ellipse,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -23,6 +22,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves
+from tests.hatching import hatches
 
 DATA = Path(__file__).parents[1] / "data" / "fastcad-32"
 FIVE = [(1, 1), (3, 2), (2.5, 4), (6, 3.5), (8, 5)]
@@ -106,8 +106,8 @@ def test_areas():
 
 def test_hatches():
     (item,) = read("fhatch").objects
-    hatch = item.shapes[0]
-    assert isinstance(hatch, Hatch) and hatch.spacing == 0.5
+    (hatch,) = hatches(item.shapes[:1])
+    assert hatch.spacing == 0.5
     assert math.degrees(hatch.angle) == pytest.approx(30)
     # They're moved from the lower left corner of the box around it.
     drawn = next(shape for shape in item.drawn if isinstance(shape, Lines))

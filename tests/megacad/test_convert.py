@@ -10,7 +10,8 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import megacad
 from oldcad.formats.megacad.document import Document
-from oldcad.model.shapes import Arc, Dimension, Ellipse, Hatch, Line, Marker, Outline, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Marker, Outline, Text
+from tests.hatching import hatches
 
 MINE = Path(__file__).parents[1] / "data" / "megacad"
 FILES = sorted(path for path in MINE.rglob("*") if path.suffix in (".PRT", ".MAC"))
@@ -133,10 +134,10 @@ def test_dimensions():
 
 
 def test_hatching():
-    found = shapes("SAMPLE", Hatch)
+    found = hatches(shapes("SAMPLE", Area))
     assert found and found[0].spacing == near(3) and found[0].angle == near(math.pi / 4)
     assert len(found[0].boundaries) == 2
-    (scaled,) = shapes("SCALED2", Hatch)
+    (scaled,) = hatches(shapes("SCALED2", Area))
     assert scaled.spacing == near(6)
 
 

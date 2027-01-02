@@ -27,6 +27,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared.curves import flatten
+from oldcad.shared.ruling import pairs
 from tests.microcadam.dxf import entities
 from tests.microcadam.files import DATA, FILES, FINE, NAMES, fine, label
 
@@ -208,7 +209,7 @@ def test_symbols_are_what_was_typed():
     assert sorted(box.points) == [(-1, -0.5), (-1, 0.5), (1, -0.5), (1, 0.5)]
     assert not [item for item in fine("sy-rect").walk() if isinstance(item.shape, Area)]
     for name in ("sy-rect-fill", "sy-dot-fill", "sy-tri-fill", "sy-special-fill", "ditto-fill"):
-        assert [item for item in fine(name).walk() if isinstance(item.shape, Area) and not item.shape.fill.lines], name
+        assert [item for item in fine(name).walk() if isinstance(item.shape, Area) and not pairs(item.shape.fill)], name
 
 
 @pytest.mark.parametrize(
@@ -311,7 +312,7 @@ def test_areas_are_over_lines():
 
 def test_hatching_is_as_far_apart_as_on_the_screen():
     def spacing(name):
-        return next(s.fill.lines[0][1] for item in fine(name).walk() for s in [item.shape] if isinstance(s, Area))
+        return next(pairs(s.fill)[0][1] for item in fine(name).walk() for s in [item.shape] if isinstance(s, Area))
 
     assert spacing("ditto-hatch-45") == pytest.approx(0.16 * 25.4)
 

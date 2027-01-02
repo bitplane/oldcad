@@ -5,7 +5,6 @@ from oldcad.model.shapes import (
     Area,
     Dimension,
     Guide,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -56,7 +55,7 @@ def of_shape(shape):
         return "curve" if any(of_shape(part) == "curve" for part in shape.parts) else "line"
     if isinstance(shape, (Line, Lines, list)):
         return "line"
-    if isinstance(shape, (Area, Hatch)):
+    if isinstance(shape, Area):
         return "area"
     if isinstance(shape, SOLIDS):
         return "solid"

@@ -16,6 +16,7 @@ from oldcad.formats.sunsetcad.convert import FURTHEST, PROGRAM, along, convert, 
 from oldcad.formats.sunsetcad.document import Block, Document, Fonts, Header, Listed, Page, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Line, Lines, Marker, Pen, Text
+from oldcad.shared import ruling
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
@@ -118,7 +119,7 @@ def _disc(shape):
     if not isinstance(shape, Area) or len(shape.boundaries) != 1 or not isinstance(shape.boundaries[0], Arc):
         return shape
     fill, (edge,) = shape.fill, shape.boundaries
-    plain = not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks or fill.dots) and fill.cover == 1
+    plain = not (fill.pattern or fill.shade or fill.back or ruling.is_ruled(fill) or fill.dots) and fill.cover == 1
     if not plain or not _is_whole(edge) or shape.pen and (shape.pen.width or shape.pen.colour != fill.colour):
         return shape
     return replace(edge, pen=Pen(colour=fill.colour, name=DISC), layer=shape.layer)

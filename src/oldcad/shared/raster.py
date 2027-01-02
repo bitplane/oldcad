@@ -523,7 +523,7 @@ class _Lens:
         paints = []
         if fill.back:
             paints.append(("area", boundaries, fill.back, 1))
-        rules = ruling.rules_of(fill)
+        rules = fill.rules
         for rule in rules:
             lines = ruling.lines(boundaries, rule, self.millimetre(found))
             if rule.pen:

@@ -19,7 +19,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Pen,
     Reference,
@@ -28,6 +27,7 @@ from oldcad.model.shapes import (
     named,
 )
 from oldcad.shared import raster
+from tests.hatching import hatched, hatches
 from tests.pictures import wrong_pixels
 from tests.xcad import build
 
@@ -152,7 +152,7 @@ def test_shapes():
         Arc((50, 50), 20, 1, 3),
         Ellipse((50, 50), (30, 10), 0.5, 0, math.tau),
         Spline([(10, 10), (30, 40), (50, 10), (70, 40)]),
-        Hatch([[(10, 10), (50, 10), (50, 60)]], 5, 0.7),
+        hatched([[(10, 10), (50, 10), (50, 60)]], 5, 0.7),
         Text((20, 20), "Some\nletters", height=5, width=3, angle=0.5, slant=0.2, align="centre", line_spacing=2),
     ]
     found = again(made(*shapes))
@@ -161,7 +161,8 @@ def test_shapes():
     assert (found[2].centre, found[2].radius, found[2].start, found[2].end) == ((50, 50), 20, 1, 3)
     assert (found[3].radii, found[3].angle) == ((30, 10), 0.5)
     assert found[4].points == shapes[4].points
-    assert (found[5].spacing, found[5].angle) == (5, 0.7)
+    (hatch,) = hatches(found[5:6])
+    assert (hatch.spacing, hatch.angle) == (5, 0.7)
     text = found[6]
     assert (text.text, text.align, text.line_spacing, text.height) == ("Some\nletters", "centre", 2, 5)
     assert (text.angle, text.slant, text.width) == (near(0.5), near(0.2), 3)

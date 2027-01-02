@@ -10,7 +10,7 @@ from oldcad.formats.beckercad.convert import PROGRAM, Ours, Scale, convert, sett
 from oldcad.formats.beckercad.document import Document
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Pen, Text
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, ruling
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.paper import Paper
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -318,12 +318,12 @@ class _Writer:
         if fill.colour == PAPER and is_plain(fill):
             self.once("fill-info: White areas don't hide what's behind them")
             return []
-        if fill.lines:
-            spacings = [(angle, max(CLOSEST, spacing)) for angle, spacing in fill.lines]
+        if ruling.pairs(fill):
+            spacings = [(angle, max(CLOSEST, spacing)) for angle, spacing in ruling.pairs(fill)]
             number = self.pen(shape.pen) if shape.pen else 1
             number %= tables.STYLES
-        elif fill.marks:
-            spacings, number = [(math.pi / 4, max(CLOSEST, fill.spacing))], 1
+        elif ruling.marks(fill):
+            spacings, number = [(math.pi / 4, max(CLOSEST, ruling.spacing(fill)))], 1
         else:
             cover = max(fill.cover * (0.5 if fill.shade else 1), 0.05)
             dark = cover > 0.9

@@ -14,7 +14,7 @@ from oldcad.formats.metasequoia.convert import PAPER, PROGRAM, VIEW, convert, fi
 from oldcad.formats.metasequoia.document import END, MAGIC, VERSION, Document, Solid
 from oldcad.model.shapes import Area, Fill, Line, Lines, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, lettering, textures, triangles
+from oldcad.shared import curves, lettering, ruling, textures, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.fonts import mcad
 from oldcad.shared.hiding import normal_of
@@ -40,7 +40,7 @@ LIMITS = Limits(
     says_unit=False,
     shapes=(Line, Lines, Area, Text, Mesh),
     fills=(Fill(),),
-    keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or fill.lines or fill.marks or fill.dots),
+    keeps_fill=lambda fill: not (fill.pattern or fill.shade or fill.back or ruling.is_ruled(fill) or fill.dots),
     textures=textures.is_linked,
     paper=PAPER,
     layers=65536,  # which only matter for their colours

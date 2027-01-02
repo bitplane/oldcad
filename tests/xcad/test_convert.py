@@ -10,6 +10,7 @@ from oldcad.formats import xcad
 from oldcad.model import drawing as model
 from oldcad.model import shapes
 from oldcad.model.shapes import Colour, Pen
+from tests.hatching import hatches
 from tests.xcad import build
 from tests.xcad.build import entity, pack, points
 
@@ -144,6 +145,7 @@ def test_areas():
     area = shape(POLYGON, *boundaries)
     assert area == shapes.Area([[(0, 0), (5, 0), (5, 5)], [(1, 1), (2, 1), (2, 2)]], shapes.Fill())
     hatch = shape(HATCH, *boundaries, (8, 0, pack("2d", 2, 0.5)))
+    (hatch,) = hatches([hatch])
     assert (hatch.boundaries, hatch.spacing, hatch.angle) == (area.boundaries, 2, 0.5)
 
 

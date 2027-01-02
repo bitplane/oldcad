@@ -9,10 +9,11 @@ from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
 from oldcad.formats.designcad.convert import convert
 from oldcad.formats.designcad.document import Document, Record
-from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, extent
 from oldcad.shared.dimensions import has_another_size, remade
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, simplify
 
 DEFAULT = "dc3"

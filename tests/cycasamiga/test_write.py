@@ -12,8 +12,9 @@ from oldcad.formats import cycasamiga
 from oldcad.formats.cycasamiga.document import Document
 from oldcad.model import buildings
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Hatch, Line, Pen, Text, named
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
+from tests.hatching import hatched, hatches
 
 OURS = Path(__file__).parents[1] / "data" / "cycas-amiga"
 RED, BLACK, DARK_RED = Colour(rgb=(200, 0, 0)), Colour(rgb=(0, 0, 0)), (136, 17, 17)
@@ -68,7 +69,7 @@ def test_texts_keep_their_fonts():
 def test_areas_become_close_lines():
     white = (255, 255, 255)
     new, notes = again(made(Area([SQUARE], Fill(RED)), Area([SQUARE], Fill(Colour(rgb=white))), paper=white))
-    (lines,) = shapes(new, Hatch)
+    (lines,) = hatches(shapes(new, Area))
     assert lines.spacing / 0.1 <= lines.pen.width * 1.001 and lines.pen.colour.rgb == DARK_RED
     assert notes.count("fill") == 2
 
@@ -120,5 +121,5 @@ def test_changing_one_thing_leaves_the_rest_alone(name):
 
 
 def test_a_corner_at_the_origin_does_not_end_an_outline():
-    (found,) = shapes(again(made(Hatch([[(-1, -1), (0, 0), (-1, 1)]], 0.25, math.pi / 4, PEN)))[0], Hatch)
+    (found,) = hatches(shapes(again(made(hatched([[(-1, -1), (0, 0), (-1, 1)]], 0.25, math.pi / 4, PEN)))[0], Area))
     assert [len(edge) for edge in found.boundaries] == [3]

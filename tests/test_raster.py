@@ -8,8 +8,10 @@ from PIL import ImageOps
 
 from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
-from oldcad.model.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Mark, Pen, Place, Reference, Table, Text
+from oldcad.model.shapes import Arc, Area, BSpline, Cell, Colour, Fill, Line, Pen, Place, Reference, Table, Text
 from oldcad.shared import accents, curves, facing, geometry, hiding, parts, raster
+from oldcad.shared.ruling import Mark, marked
+from oldcad.shared.ruling import ruled as rules_for
 
 RED, GREEN, BLUE = (Colour(rgb=rgb) for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255)))
 PEN = Pen()
@@ -151,7 +153,7 @@ def test_see_through_and_ruled_areas():
     half = Area([box(0, 0, 10, 10)], Fill(BLUE, cover=0.25))
     level = raster.draw(drawing(half), size=(100, 100))[0].getpixel((50, 50))
     assert level == (191, 191, 255)
-    ruled = Area([box(0, 0, 10, 10)], Fill(BLUE, lines=((0, 5),)))
+    ruled = Area([box(0, 0, 10, 10)], Fill(BLUE, rules=rules_for(((0, 5),))))
     assert raster.draw(drawing(ruled), size=(200, 200))[0].getpixel((100, 60)) == (255, 255, 255)
 
 
@@ -176,7 +178,7 @@ def test_a_narrow_width_is_a_whole_pixel_too():
 
 def test_patterns_of_dots_and_marks():
     dots = Fill(dots=(0xF0,) * 4 + (0,) * 4)
-    marks = Fill(marks=(Mark((2, 2), (6, 2), (10, 0), (0, 10)),))
+    marks = Fill(rules=marked([Mark((2, 2), (6, 2), (10, 0), (0, 10))]))
     layers = {0: Layer(0, BLUE, scale=1)}
     size = 640, 640  # which has 6 pixels to the millimetre
     image, missing = raster.draw(drawing(Area([box(0, 0, 100, 100)], dots), layers=layers), size)

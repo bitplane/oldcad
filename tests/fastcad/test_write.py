@@ -11,9 +11,10 @@ import oldcad
 from oldcad.formats import fastcad
 from oldcad.formats.fastcad import document as raw
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Colour, Fill, Hatch, Line, Pen, Text
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Colour, Fill, Line, Pen, Text
 from oldcad.shared import raster
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched, hatches
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -80,7 +81,7 @@ def test_new_shapes():
             Bezier(curve, PEN),
             BSpline(curve, PEN),
             Area([[(0, 0), (9, 0), (9, 9)], Arc((6, 3), 1, 0, math.tau, PEN)], Fill(BLACK), PEN),
-            Hatch([[(0, 0), (9, 0), (9, 9)]], 2, 0.5, PEN),
+            hatched([[(0, 0), (9, 0), (9, 9)]], 2, 0.5, PEN),
             Text((3, 4), "One\nTwo", "Arial", 2.5, 1.6, 0.3, pen=PEN, line_spacing=1.7),
             Line([(0, 0), (30, 10)], replace(PEN, width=2)),
         )
@@ -91,7 +92,8 @@ def test_new_shapes():
     assert (shapes[1].centre, shapes[1].radius) == ((5, 5), 4) and shapes[1].end == pytest.approx(math.pi)
     assert shapes[2].points == curve
     assert isinstance(shapes[4], Area) and len(shapes[4].boundaries) == 2
-    assert isinstance(shapes[5], Hatch) and shapes[5].spacing == 2 and shapes[5].angle == pytest.approx(0.5)
+    (hatch,) = hatches(shapes[5:6])
+    assert hatch.spacing == 2 and hatch.angle == pytest.approx(0.5)
     text = shapes[6]
     assert text.text == "One\nTwo" and text.position == pytest.approx((3, 4), abs=1e-5)
     assert text.height == pytest.approx(2.5) and text.line_spacing == pytest.approx(1.7)

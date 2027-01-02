@@ -14,6 +14,7 @@ from oldcad.formats import svg
 from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet
 from oldcad.model.shapes import BY_SYMBOL, Arc, Area, Colour, Fill, Line, Pen, Place, Reference, Text
+from oldcad.shared.ruling import ruled as rules_for
 
 DATA = Path(__file__).parent / "data"
 SVG = "{http://www.w3.org/2000/svg}"
@@ -130,7 +131,12 @@ def test_arcs_go_the_right_way():
 
 def test_fills():
     hole = [(3, 3), (7, 3), (7, 7), (3, 7)]
-    fills = [Fill(RED), Fill(RED, cover=0.25), Fill(RED, lines=((0.5, 1),)), Fill(RED, dots=(0xAA, 0x55) * 4)]
+    fills = [
+        Fill(RED),
+        Fill(RED, cover=0.25),
+        Fill(RED, rules=rules_for(((0.5, 1),))),
+        Fill(RED, dots=(0xAA, 0x55) * 4),
+    ]
     solid, faint, ruled, dotted = tree(drawing(*(Area([SQUARE, hole], fill) for fill in fills))).find(f"{SVG}g")
     assert (solid.get("d").count("Z"), solid.get("fill-rule")) == (2, "evenodd")
     assert (solid.get("fill-opacity"), faint.get("fill-opacity")) == (None, "0.25")

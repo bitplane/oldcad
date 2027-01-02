@@ -10,9 +10,10 @@ from PIL import Image
 
 import oldcad
 from oldcad.formats.dxf import Document
-from oldcad.model.shapes import Arc, Hatch, Line, Lines, Text
+from oldcad.model.shapes import Arc, Area, Line, Lines, Text
 from oldcad.model.solids import Extrusion
 from oldcad.shared import curves, raster
+from tests.hatching import hatches
 
 DATA = Path(__file__).parent.parent / "data"
 QCAD = DATA / "qcad-1"
@@ -118,7 +119,7 @@ def levels(lines):
 
 @pytest.mark.parametrize("name", ["hatch-base", "hatch-ring", "hatch-halfdisc"])
 def test_the_lines_of_a_hatch_are_where_qcad_prints_them(name):
-    (hatch,) = shapes(FINE / f"{name}.dxf", Hatch)
+    (hatch,) = hatches(shapes(FINE / f"{name}.dxf", Area))
     ours, theirs = levels(curves.strokes(hatch, 1e-3)), levels(printed(name))
     assert len(ours) >= 9
     for level, ends in ours.items():
@@ -130,7 +131,7 @@ def test_the_lines_of_a_hatch_are_where_qcad_prints_them(name):
 def test_the_pattern_and_size_of_a_hatch():
     found = {}
     for name in ("base", "45", "factor2"):
-        (hatch,) = shapes(FINE / f"hatch-{name}.dxf", Hatch)
+        (hatch,) = hatches(shapes(FINE / f"hatch-{name}.dxf", Area))
         found[name] = math.degrees(hatch.angle), hatch.spacing
     assert found["base"] == pytest.approx((0, 2))
     assert found["45"] == pytest.approx((45, math.sqrt(2)))

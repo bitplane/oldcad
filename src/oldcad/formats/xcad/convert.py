@@ -14,18 +14,18 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
     Pen,
     Place,
     Reference,
+    Rule,
     Spline,
     Text,
     named,
 )
-from oldcad.shared import curves, dimensions, geometry, looking
+from oldcad.shared import curves, dimensions, geometry, looking, ruling
 from oldcad.shared.beside import linked, nothing
 
 UNITS = ("mm", "cm", "m", "km", "in", "ft", "mi")
@@ -359,7 +359,7 @@ def _shapes(entity, pen, fill, outline):
     if kind == xcad.POLYGON:
         return [Area(boundaries, fill, outline)]
     if kind == xcad.HATCH and (lines := entity.one(8)):
-        return [Hatch(boundaries, lines.spacing, lines.angle, pen)]
+        return [ruling.hatched(boundaries, Rule(lines.angle, lines.spacing, pen))]
     if kind == xcad.TEXT and (style := entity.one(11)):
         return [
             Text(

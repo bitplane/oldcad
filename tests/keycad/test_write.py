@@ -14,6 +14,7 @@ from oldcad.formats.keycad.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import raster
+from oldcad.shared.ruling import pairs
 from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
@@ -153,14 +154,14 @@ def test_layers():
 
 def test_patterns_that_it_shows_white_become_hatches():
     after, notes = written(made(Area([SQUARE], Fill(cover=0.5), None)))
-    assert after.objects[-1].shapes[0].fill.lines
+    assert pairs(after.objects[-1].shapes[0].fill)
     assert "A pattern became a hatch, as they can only have black behind them" in notes
 
 
 def test_a_hatch_needs_a_line_around_it():
     """In the program an area with a hatch and no line was empty."""
     after, notes = written(made(Area([SQUARE], tables.HATCHES[69])))
-    assert after.objects[-1].shapes[0].fill.lines and after.objects[-1].shapes[0].pen
+    assert pairs(after.objects[-1].shapes[0].fill) and after.objects[-1].shapes[0].pen
     assert "A hatched area got a line around it, because the hatch is drawn with the same pen" in notes
 
 

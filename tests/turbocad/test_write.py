@@ -21,7 +21,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Pen,
@@ -32,6 +31,7 @@ from oldcad.model.shapes import (
 from oldcad.shared import raster
 from tests.dimension_sheet import SHEET, sheet
 from tests.dimension_sheet import found as measured
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 TESTS = Path(__file__).parents[1] / "data"
@@ -188,7 +188,7 @@ def test_fills():
     item = one(Area([square, hole], Fill(Colour(0, (255, 0, 0))), PEN))
     assert item.get(raw.FILL) == tables.SOLID and item.get(raw.FILL_COLOUR) == 255
     assert [kind & 1 for kind, _ in item.points] == [0, 1, 1, 1, 1, 0, 1, 1, 1]
-    item = one(Hatch([square], 2, 0.5, PEN))
+    item = one(hatched([square], 2, 0.5, PEN))
     assert item.get(raw.STYLE) == tables.INVISIBLE and item.get(raw.FILL_SCALE) == 2
     assert item.get(raw.FILL_ANGLE) == near(0.5)
 

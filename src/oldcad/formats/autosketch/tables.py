@@ -5,7 +5,7 @@ import re
 
 from oldcad.formats.drafix.tables import MARKERS, UNITS
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Area, Fill, Line, Mark, Pen, Place
+from oldcad.model.shapes import Arc, Area, Fill, Line, Pen, Place, Rule
 from oldcad.shared.typefaces import SERIFS, length_of
 
 INCH = drawing.UNITS["in"]
@@ -105,7 +105,6 @@ HATCHES = {
     "Dotted": ((0, 0, 1, _DOTTED),),
 }
 HATCH_POINT = 0.125, 0.125  # where the lines are measured from, in inches. A PORt file has them the other way round
-STEP = 25  # millimetres to cut a whole line into
 FILLED = {5, 6, 7, 11, 12, 13, 20}  # markers
 LAST_MARKER = 26
 BLOBS = {23: 0.25, 24: 0.5, 25: 0.75, 26: 1}  # markers that are only a dot, and how big each one is
@@ -124,26 +123,18 @@ def width(text, letter, font):
 
 
 def hatching(name, spacing, angle, corner, millimetre):
-    """The marks of some hatching, for an area with its bottom left corner here, and for paper of this scale."""
-    marks = []
+    """The rules of some hatching, for an area with its bottom left corner here, and for paper of this scale."""
+    rules = []
     for turn, away, row, dashes in HATCHES[name]:
         turn = math.radians(turn) + angle + math.pi  # as they go left and down from there on the screen
-        along, across = (math.cos(turn), math.sin(turn)), (-math.sin(turn), math.cos(turn))
-        first = [
+        across = -math.sin(turn), math.cos(turn)
+        origin = tuple(
             (place + away * spacing * way - edge) / millimetre
             for place, way, edge in zip(HATCH_POINT, across, corner, strict=True)
-        ]
-        lengths = [length * DOT for length in dashes] or [STEP, 0]
-        step = tuple(way * sum(lengths) for way in along)
-        rows = tuple(way * row * spacing / millimetre for way in across)
-        start = 0
-        for dash, gap in zip(lengths[::2], lengths[1::2], strict=True):
-            ends = (
-                tuple(at + way * there for at, way in zip(first, along, strict=True)) for there in (start, start + dash)
-            )
-            marks.append(Mark(*ends, step, rows))
-            start += dash + gap
-    return tuple(marks)
+        )
+        lengths = tuple(length * DOT for length in dashes)
+        rules.append(Rule(turn, row * spacing / millimetre, None, lengths, 0, origin, on_paper=True))
+    return tuple(rules)
 
 
 def marker(number, point, size, angle, pen):

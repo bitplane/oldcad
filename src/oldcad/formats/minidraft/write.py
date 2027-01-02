@@ -25,7 +25,7 @@ from oldcad.formats.multicad import tables
 from oldcad.formats.multicad.write import LIMITS as LATER
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line
-from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts, ruling
 from oldcad.shared.atari import BOLD, DOTS, HOLLOW, ITALIC, PATTERN, UNDERLINED, encode
 from oldcad.shared.black_and_white import INK, PAPER, in_black_and_white
 from oldcad.shared.ends import ARROW, arrow_size
@@ -146,7 +146,7 @@ def _with_guides(original):
 def _dark(shape):
     """An area with white dots on black the other way round, with black ones on white, as the program only has those."""
     fill = getattr(shape, "fill", None)
-    if not fill or fill.back != INK or fill.colour != PAPER or fill.lines or fill.marks:
+    if not fill or fill.back != INK or fill.colour != PAPER or ruling.is_ruled(fill):
         return shape
     dots = bytes(255 - row for row in fill.dots)
     return replace(shape, fill=Fill(INK, cover=1 - fill.cover, back=PAPER, dots=dots))

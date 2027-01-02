@@ -35,6 +35,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import raster
 from oldcad.shared.curves import flatten
+from oldcad.shared.ruling import pairs
 from tests.dimension_sheet import found as dimensions_in
 from tests.dimension_sheet import sheet
 from tests.microcadam.files import DATA, FILES, drop_sources, fine, label
@@ -173,7 +174,7 @@ def test_areas():
             assert notes == []
             (area,) = [found.shape for found in written.walk() if isinstance(found.shape, Area)]
             assert written.rgb(area.fill.colour) == written.palette[3]
-            assert bool(area.fill.lines) == bool(fill.lines)
+            assert bool(pairs(area.fill)) == bool(pairs(fill))
             assert len(area.boundaries) == len(edges)
 
 

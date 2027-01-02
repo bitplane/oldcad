@@ -15,6 +15,7 @@ from oldcad.formats.allycad.write import SOLID, _line_type, pattern_of
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Outline, Pen, Text
 from oldcad.shared import curves, raster
+from oldcad.shared.ruling import pairs, ruled
 from tests.dimension_sheet import found, sheet
 from tests.pictures import wrong_pixels
 
@@ -186,16 +187,17 @@ def test_areas():
 def test_hatches():
     square = [(0, 0), (20, 0), (20, 20), (0, 20)]
     for number in patterns.KNOWN[1:]:
-        lines, marks = patterns.lines(number, 2), patterns.marks(number, 2)
-        fill = Fill(BLUE, lines=lines) if lines else Fill(BLUE, marks=marks)
-        same, size = pattern_of(fill)
+        rules = patterns.rules(number, 2)
+        same, size = pattern_of(Fill(BLUE, rules=rules))
         # Some are others at another size.
         assert size == pytest.approx(2) or same < number
-        assert _flat(patterns.lines(same, size)) == pytest.approx(_flat(lines))
-        ours, theirs = ([(*mark.end, *mark.row) for mark in found] for found in (patterns.marks(same, size), marks))
+        ours, theirs = (
+            [(rule.angle, rule.spacing, rule.shift, *rule.dashes, *(rule.origin or ())) for rule in found]
+            for found in (patterns.rules(same, size), rules)
+        )
         assert _flat(ours) == pytest.approx(_flat(theirs))
-    (area,) = only(Area([square], Fill(BLUE, lines=((math.pi / 4, 2.5),))))
-    assert area.fill.lines[0] == pytest.approx((math.pi / 4, 2.5))
+    (area,) = only(Area([square], Fill(BLUE, rules=ruled(((math.pi / 4, 2.5),)))))
+    assert pairs(area.fill)[0] == pytest.approx((math.pi / 4, 2.5))
     assert pattern_of(Fill(BLUE)) is None
 
 

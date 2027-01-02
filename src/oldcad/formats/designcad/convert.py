@@ -16,17 +16,17 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
     named,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import geometry
+from oldcad.shared import geometry, ruling
 from oldcad.shared.hatching import Family, strokes
 from oldcad.shared.parts import LETTER
 
@@ -354,7 +354,7 @@ class _Maker:
         families = [_family(*place, turn, record.scale) for place in places]
         level = [[point[:2] for point in loop] for loop in loops]
         if len(families) == 1 and not families[0].dashes:
-            item.shapes.append(Hatch(loops, abs(families[0].step[1]), families[0].angle, pen))
+            item.shapes.append(ruling.hatched(loops, Rule(families[0].angle, abs(families[0].step[1]), pen)))
         else:
             item.shapes.append(Area(loops, Fill(colour, pattern=name)))
         found = strokes(level, families) if families else None

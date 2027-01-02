@@ -13,9 +13,10 @@ from oldcad.formats.stcadkrutz import document as raw
 from oldcad.formats.stcadkrutz import tables
 from oldcad.formats.stcadkrutz.document import Document
 from oldcad.model.drawing import Drawing, Layer, Object, Sheet, View
-from oldcad.model.shapes import Arc, Area, BSpline, Colour, Dimension, Ellipse, Fill, Hatch, Line, Marker, Pen, Text
+from oldcad.model.shapes import Arc, Area, BSpline, Colour, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
 from oldcad.shared import raster
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -115,7 +116,7 @@ def test_what_becomes_groups_of_lines():
     curve = again(made(BSpline([(0, 0), (0, 0), (0, 0), (30, 40), (60, 0), (60, 0), (60, 0)])))
     assert len(curve.objects) == 1 and len(curve.objects[0].children) > 5
     square = [(0, 0), (40, 0), (40, 40), (0, 40)]
-    (hatching,) = again(made(Hatch([square], 5, 0))).objects
+    (hatching,) = again(made(hatched([square], 5, 0))).objects
     assert hatching.word == "hatching" and len(hatching.shapes[0].lines) >= 7
 
 

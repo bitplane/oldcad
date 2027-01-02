@@ -21,7 +21,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -33,6 +32,7 @@ from oldcad.model.shapes import (
 from oldcad.shared import curves, raster
 from tests.dimension_sheet import SHEET, found, sheet
 from tests.genericcadd.test_convert import DATA, FILES, LANDSCAPE
+from tests.hatching import hatched, hatches
 
 WHITE, RED = Pen(colour=Colour(rgb=(255, 255, 255))), Pen(3, colour=Colour(rgb=(170, 0, 0)))
 SQUARE, HOLE = [(0, 0), (100, 0), (100, 100), (0, 100)], [(40, 40), (60, 40), (60, 60)]
@@ -167,11 +167,12 @@ def test_areas():
     round_end = Outline([Arc((50, 100), 50, 0, math.pi), Line([(0, 100), (0, 0), (100, 0), (100, 100)])], closed=True)
     green = Fill(Colour(rgb=(0, 170, 0)))
     holed, rounded, hatch = again(
-        made(Area([SQUARE, HOLE], green), Area([round_end], green), Hatch([SQUARE], 5, 0.5, WHITE))
+        made(Area([SQUARE, HOLE], green), Area([round_end], green), hatched([SQUARE], 5, 0.5, WHITE))
     )
     assert [len(edge) for edge in holed.boundaries] == [4, 3] and holed.fill.colour.number == 2
     assert isinstance(rounded.boundaries[0], Outline) and isinstance(rounded.boundaries[0].parts[0], Arc)
-    assert isinstance(hatch, Hatch) and (hatch.spacing, hatch.angle) == (near(5, rel=1e-4), near(0.5, rel=1e-4))
+    (hatch,) = hatches([hatch])
+    assert (hatch.spacing, hatch.angle) == (near(5, rel=1e-4), near(0.5, rel=1e-4))
 
 
 def test_texts_have_their_letters_in_the_file():

@@ -13,10 +13,11 @@ import oldcad
 from oldcad.formats import designcad
 from oldcad.formats.designcad.document import Document
 from oldcad.model.drawing import Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Text, named
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Text, named
 from oldcad.model.solids import Mesh
 from oldcad.shared.dimensions import measure_of, picture
 from tests.dimension_sheet import SHEET, STRAIGHT, found, sheet
+from tests.hatching import hatched, hatches
 
 DATA = Path(__file__).parents[1] / "data" / "designcad"
 TEXTS = sorted(path for path in DATA.rglob("*") if path.suffix in (".dc2", ".dc3"))
@@ -81,7 +82,7 @@ def test_shapes(version):
         Bezier([(0, 0), (1, 3), (4, 3), (5, 0), (6, -3), (9, 1), (10, 0)], PEN),
         Bezier([(0, 0), (1, 3), (4, 3), (5, 0), (9, 1), (9, 2), (10, 0)], PEN),
         Text((1, 2), "Größe Ø5", "Arial", 2, 1.5, 0.5, align="right"),
-        Hatch([[(0, 0), (5, 0), (5, 5)], [(3, 1), (4, 1), (4, 2)]], 0.5, 0.3, PEN),
+        hatched([[(0, 0), (5, 0), (5, 5)], [(3, 1), (4, 1), (4, 2)]], 0.5, 0.3, PEN),
     )
     back, notes = again(made, version)
     assert notes == []
@@ -97,6 +98,7 @@ def test_shapes(version):
     assert len(kinked) == 2  # a control point is for both sides, so a curve with a corner is in two
     assert (text.text, text.align, text.position[:2]) == ("Größe Ø5", "right", pytest.approx((1, 2)))
     assert text.angle == pytest.approx(0.5)
+    (hatch,) = hatches([hatch])
     assert (hatch.spacing, hatch.angle) == pytest.approx((0.5, 0.3))
     assert len(hatch.boundaries) == 2
 
@@ -104,7 +106,7 @@ def test_shapes(version):
 def test_a_filled_area_is_a_close_hatch():
     back, notes = again(drawing(Area([[(0, 0), (9, 0), (9, 9)]], Fill(RED), PEN)))
     assert notes == ["DesignCAD doesn't fill areas, so they have a very close hatch"]
-    (hatch,), (edge,) = shapes(back, Hatch), shapes(back, Line)
+    (hatch,), (edge,) = hatches(shapes(back, Area)), shapes(back, Line)
     assert hatch.pen.colour.rgb == (255, 0, 0) and hatch.spacing < 0.02 and len(edge.points) >= 3
 
 

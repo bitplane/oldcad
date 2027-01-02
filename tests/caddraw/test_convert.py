@@ -14,6 +14,7 @@ from oldcad.formats.caddraw import document as raw
 from oldcad.formats.caddraw.document import Document
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Lines, Marker, Outline, Reference
 from oldcad.shared import curves
+from oldcad.shared.ruling import pairs
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "cad-draw"
@@ -209,14 +210,14 @@ def test_looks():
     solid, *ruled = shapes("fills")
     assert solid.fill.colour == Colour(rgb=(255, 255, 153))
     assert {(shape.fill.colour.rgb, shape.fill.back.rgb) for shape in ruled} == {((255, 128, 0), (255, 255, 153))}
-    ways = [[round(math.degrees(angle)) for angle, _ in shape.fill.lines] for shape in ruled]
+    ways = [[round(math.degrees(angle)) for angle, _ in pairs(shape.fill)] for shape in ruled]
     assert ways == [[0], [90], [45], [135], [0, 90], [45, 135]]
     _, filled, outline, both, clear = shapes("modes")
     assert filled.pen is None
     assert isinstance(outline, Line)
     assert both.fill.back is None
     assert both.pen.width == 1
-    assert (clear.fill.back, len(clear.fill.lines)) == (None, 1)
+    assert (clear.fill.back, len(pairs(clear.fill))) == (None, 1)
 
 
 def test_an_open_line_that_is_filled_still_shows():

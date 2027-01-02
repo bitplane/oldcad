@@ -16,9 +16,10 @@ from oldcad.formats.stcadkrutz import figures, own, tables
 from oldcad.formats.stcadkrutz.convert import HATCHING, PROGRAM, WORDS, convert
 from oldcad.formats.stcadkrutz.document import Document, Record
 from oldcad.model.drawing import UNITS, Layer
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Pen, Text
-from oldcad.shared import curves, dimensions, geometry, parts, triangles
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Pen, Text
+from oldcad.shared import curves, dimensions, geometry, parts, ruling, triangles
 from oldcad.shared.colours import apart
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
@@ -440,12 +441,14 @@ class _Writer:
         edges = [edge[:-1] if len(edge) > 1 and edge[0] == edge[-1] else edge for edge in edges]
         edges = [edge for edge in edges if len(edge) > 2]
         outline, pieces = 0, None
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.new.note("fill-changed: A pattern became lines")
-            for points in geometry.repeated_marks(edges, fill.marks, self.scale / self.size, geometry.MOST_CORNERS):
+            for points in geometry.repeated_marks(
+                edges, ruling.marks(fill), self.scale / self.size, geometry.MOST_CORNERS
+            ):
                 self.line(points, Pen(colour=fill.colour), layer)
-        elif fill.lines:
-            for angle, spacing in fill.lines:
+        elif ruling.pairs(fill):
+            for angle, spacing in ruling.pairs(fill):
                 self.rule(shape.boundaries, spacing * self.scale / self.size, angle, Pen(colour=fill.colour), layer)
         elif edges:
             pieces = [edges[0]] if len(edges) == 1 and _is_simple(edges[0]) else triangles.pieces(edges)

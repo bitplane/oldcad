@@ -20,7 +20,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -28,10 +27,11 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
 )
 from oldcad.model.shapes import named as named_points
-from oldcad.shared import curves, geometry, hatching, looking
+from oldcad.shared import curves, geometry, hatching, looking, ruling
 
 DRAW = 1  # a bit of a point: there's a line to it from the one before
 HANDLE = 0x800  # and another: it's only there to be picked up
@@ -378,7 +378,7 @@ class _Converter:
         self.invisible(item, new)
 
     def invisible(self, item, new):
-        if not self.pen(item) and not any(isinstance(shape, (Area, Hatch)) for shape in new.shapes):
+        if not self.pen(item) and not any(isinstance(shape, Area) for shape in new.shapes):
             new.visible = False
 
     def finished(self, items):
@@ -511,17 +511,19 @@ class _Converter:
                 (math.radians(angle), tables.WINDOWS_STEP / (1 if angle in (0, 90) else math.sqrt(2)))
                 for angle in tables.WINDOWS_ANGLES[value[1]]
             )
-            return [Area(loops, Fill(ink, lines=lines), pen, **more)], None
+            return [Area(loops, Fill(ink, rules=ruling.ruled(lines)), pen, **more)], None
         if kind != tables.FAMILIES or not isinstance(value, list):
             self.new.note("fill-lost: Some areas aren't filled, as they have a picture for a pattern")
             return None
         families = self.families(item, value)
-        shapes = [
-            Hatch(loops, abs(family.step[1]), family.angle, Pen(dashes=tables.dashes(family.dashes), colour=ink))
+        rules = [
+            Rule(family.angle, abs(family.step[1]), Pen(dashes=tables.dashes(family.dashes), colour=ink))
             for family in families
             if family.step[1]
         ]
-        return shapes + (self.lines(edges, pen, closed) if pen else []), families
+        return ([ruling.hatched(loops, *rules)] if rules else []) + (
+            self.lines(edges, pen, closed) if pen else []
+        ), families
 
     def families(self, item, lines):
         """The sets of lines in the pattern of an object, where they are in the drawing."""

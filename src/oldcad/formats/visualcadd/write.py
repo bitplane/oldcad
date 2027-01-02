@@ -29,7 +29,6 @@ from oldcad.model.shapes import (
     Colour,
     Dimension,
     Ellipse,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -37,6 +36,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves, extent
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = b"2.0.4\0Visual CADD Drawing V \0\0\0\0"

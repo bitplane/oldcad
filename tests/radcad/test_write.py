@@ -18,6 +18,7 @@ from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Spline, Text
 from oldcad.model.solids import Extrusion, Mesh, Turned
 from oldcad.shared import raster
+from oldcad.shared.ruling import ruled as rules_for
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "rad-cad"
@@ -123,7 +124,7 @@ def test_what_the_program_opened():
         Spline([(10, 130), (40, 160), (70, 125), (100, 160)], INK),
         Bezier([(120, 130), (140, 190), (160, 90), (190, 150)], INK),
         Area([box(210, 20, 280, 90), box(230, 40, 260, 70)], Fill(Colour(rgb=(200, 0, 0))), INK),
-        Area([[(210, 110), (290, 110), (250, 180)]], Fill(BLACK, lines=((math.pi / 4, 5),))),
+        Area([[(210, 110), (290, 110), (250, 180)]], Fill(BLACK, rules=rules_for(((math.pi / 4, 5),)))),
         Line([(80, 20), (200, 20)], replace(INK, dashes=(8, 4))),
         Line([(80, 35), (200, 35)], replace(INK, width=5)),
         Text((15, 175), "Pump rod ± 3", "", 14, 11, pen=INK),
@@ -209,11 +210,11 @@ def test_areas_are_edges():
 
 
 def test_hatching():
-    ruled = Fill(BLACK, lines=((0, 10),))  # millimetres on paper, which is 270 across
+    ruled = Fill(BLACK, rules=rules_for(((0, 10),)))  # millimetres on paper, which is 270 across
     (_, *lines, edge), _ = written(FRAME, Area([box(0, 0, 200, 200)], ruled))
     assert len(edge.points) == 5 and len(lines) == int(200 / (10 * 619 / 270))
     assert all(a[1] == near(b[1]) for a, b in map(places, lines))
-    (_, *lines, _), notes = written(FRAME, Area([box(0, 0, 200, 200)], replace(ruled, lines=((0, 0.1),))))
+    (_, *lines, _), notes = written(FRAME, Area([box(0, 0, 200, 200)], replace(ruled, rules=rules_for(((0, 0.1),)))))
     assert len(lines) == near(200 / 4, abs=1) and "The lines of a hatch are further apart" in notes
 
 

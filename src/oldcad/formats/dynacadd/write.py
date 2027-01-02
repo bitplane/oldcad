@@ -19,12 +19,13 @@ from oldcad.formats.dynacadd.convert import INCH, PLANES, PROGRAM, Part, convert
 from oldcad.formats.dynacadd.document import Entity
 from oldcad.formats.dynacadd.settings import INCHES, Layer, Settings, Style, Window
 from oldcad.model.drawing import UNITS, Note
-from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Ellipse, Hatch, Line, Lines, Marker, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Ellipse, Line, Lines, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, triangles, windows
+from oldcad.shared import curves, geometry, ruling, triangles, windows
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth
 from oldcad.shared.one_sheet import for_one
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import at_least, paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
@@ -519,15 +520,15 @@ class _Writer:
 
     def area(self, shape, layer):
         fill = shape.fill
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.note("fill-changed: A pattern became lines")
             lines = geometry.repeated_marks(
-                self.edges(shape.boundaries), fill.marks, self.paper(), geometry.MOST_CORNERS
+                self.edges(shape.boundaries), ruling.marks(fill), self.paper(), geometry.MOST_CORNERS
             )
             for points in lines:
                 self.line(points, Pen(colour=fill.colour), layer)
-        elif fill.lines:
-            lines = [(angle, spacing * self.paper()) for angle, spacing in fill.lines]
+        elif ruling.pairs(fill):
+            lines = [(angle, spacing * self.paper()) for angle, spacing in ruling.pairs(fill)]
             self.rule(shape.boundaries, lines, Pen(colour=fill.colour), layer)
         else:
             self.solid_area(shape, layer)

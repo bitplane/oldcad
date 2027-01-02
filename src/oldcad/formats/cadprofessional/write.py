@@ -29,7 +29,7 @@ from oldcad.formats.cadprofessional.convert import (
 from oldcad.formats.cadprofessional.document import Document, Header, Record, checksum
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Outline, Text
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, geometry, parts, ruling
 from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, encode
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.copies import copies_as_groups
@@ -96,7 +96,7 @@ LIMITS = Limits(
     ends=True,
     groups=True,
     keeps=_keeps,
-    keeps_fill=lambda fill: not (fill.lines or fill.marks) and (is_plain(fill) or fill.dots in _FILLS),
+    keeps_fill=lambda fill: not ruling.is_ruled(fill) and (is_plain(fill) or fill.dots in _FILLS),
 )
 
 

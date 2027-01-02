@@ -13,8 +13,9 @@ from oldcad.formats.cadkey import document as raw
 from oldcad.formats.cadkey import letters, start, tables
 from oldcad.formats.cadkey.document import Document
 from oldcad.model.drawing import Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Hatch, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text
 from tests.dimension_sheet import found, sheet
+from tests.hatching import hatched
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "cadkey"
@@ -179,7 +180,7 @@ def test_areas_have_few_corners():
 
 def test_hatching():
     square = [(0, 0), (100, 0), (100, 100), (0, 100)]
-    document, _ = written(made(Hatch([square], 5, 0.5, Pen(colour=RED))))
+    document, _ = written(made(hatched([square], 5, 0.5, Pen(colour=RED))))
     (record,) = document.objects
     assert record.kind == raw.HATCH and record.colour == 2
 

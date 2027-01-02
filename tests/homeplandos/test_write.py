@@ -16,6 +16,7 @@ from oldcad.formats.homeplandos.write import MOST
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Place, Text, named
 from oldcad.shared import dimensions
+from oldcad.shared.ruling import ruled
 
 DATA = Path(__file__).parents[1] / "data"
 OURS = DATA / "home-plan-dos"
@@ -61,7 +62,7 @@ def many_shapes():
         Area([Arc((160, 30), 30, *WHOLE, PEN)], Fill(BLACK)),
         Area([Arc((160, 30), 15, *WHOLE, PEN)], Fill(WHITE)),
         Area([box(210, 0, 60, 60), box(225, 15, 30, 30)], Fill(BLACK, cover=0.5), PEN),
-        Area([box(290, 0, 60, 60)], Fill(BLACK, lines=((math.pi / 4, 3),)), PEN),
+        Area([box(290, 0, 60, 60)], Fill(BLACK, rules=ruled(((math.pi / 4, 3),))), PEN),
         Arc((30, 120), 25, 0, math.pi / 2, Pen(3)),
         Arc((90, 120), 25, math.pi, 0.3, PEN),
         Ellipse((150, 120), (30, 15), 0, *WHOLE, PEN),

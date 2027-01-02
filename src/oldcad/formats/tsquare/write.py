@@ -12,10 +12,11 @@ from oldcad.formats.tsquare import document as raw
 from oldcad.formats.tsquare import letters, tables
 from oldcad.formats.tsquare.convert import PROGRAM, Figures, convert
 from oldcad.formats.tsquare.document import Document, Item, packed
-from oldcad.model.shapes import Arc, Area, Hatch, Line, Lines, Marker, Outline, Pen, Reference, Text
-from oldcad.shared import curves, dimensions, geometry
+from oldcad.model.shapes import Arc, Area, Line, Lines, Marker, Outline, Pen, Reference, Text
+from oldcad.shared import curves, dimensions, geometry, ruling
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.paper import Paper
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
 PAPER = len(tables.PENS)  # the place of the colour of the paper, after those of the pens
@@ -405,7 +406,7 @@ class _Writer:
             self.new.note("fill-info: Black areas don't hide what's behind them")
         else:
             self.fill(shape, fill, raw.PENS + ink, layer)
-        solid = ink is not None and not fill.lines and not fill.marks
+        solid = ink is not None and not ruling.is_ruled(fill)
         pen = shape.pen or (Pen(colour=fill.colour) if solid else None)
         if not pen or self.ink(pen.colour, layer) is None:
             return
@@ -424,18 +425,18 @@ class _Writer:
             self.line(edge if is_open and isinstance(edge, list) else points, pen, layer)
 
     def fill(self, shape, fill, look, layer):
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, ROUGH * self.scale)]
             self.new.note("fill-changed: A pattern became lines")
-            for points in geometry.repeated_marks(edges, fill.marks, self.scale, geometry.MOST_CORNERS):
+            for points in geometry.repeated_marks(edges, ruling.marks(fill), self.scale, geometry.MOST_CORNERS):
                 for start, end in itertools.pairwise(map(self.at, points)):
                     if math.dist(start, end) > NOWHERE:
                         self.add(raw.LINE, layer, look, 0, [(*start, *end)])
             return
         cover = fill.cover * (0.5 if fill.shade else 1)
-        if not fill.lines:
+        if not ruling.pairs(fill):
             self.new.note("fill-changed: A filled area has lines that are close together")
-        rules = fill.lines or [(0, SOLID / max(cover, 0.05))]
+        rules = ruling.pairs(fill) or [(0, SOLID / max(cover, 0.05))]
         for angle, spacing in rules:
             self.hatch(shape.boundaries, spacing, angle, look, layer)
 

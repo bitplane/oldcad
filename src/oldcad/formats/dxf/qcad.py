@@ -5,8 +5,8 @@ import re
 from dataclasses import replace
 
 from oldcad.formats.dxf.document import real
-from oldcad.model.shapes import BY_LAYER, Arc, Colour, Hatch, Line, Lines, Mark, Pen
-from oldcad.shared import curves, dimensions, geometry, parts
+from oldcad.model.shapes import BY_LAYER, Arc, Colour, Line, Lines, Pen, Rule
+from oldcad.shared import curves, dimensions, geometry, parts, ruling
 from oldcad.shared.parts import LETTER
 
 PAPER = 255, 255, 255
@@ -167,9 +167,9 @@ def hatch(entity, edges, pen):
         wide = HEXAGON * math.sqrt(3)
         corner, low, high = (wide / 2, 0), (0, HEXAGON / 2), (wide, HEXAGON / 2)
         ends = (corner, low), (corner, high), (low, (0, 1.5 * HEXAGON))
-        marks = [Mark(start, end, (wide, 0), (wide / 2, 1.5 * HEXAGON)) for start, end in ends]
+        marks = [ruling.Mark(start, end, (wide, 0), (wide / 2, 1.5 * HEXAGON)) for start, end in ends]
         boundaries = [curves.flatten(edge, HEXAGON * size / 100) for edge in edges]
         if lines := geometry.repeated_marks(boundaries, marks, size, geometry.MOST_CORNERS):
             return Lines(lines, pen), True
     angle, spacing = LINES.get(name, LINES["45"])
-    return Hatch(edges, spacing * size, math.radians(angle) + turn, pen), name in LINES
+    return ruling.hatched(edges, Rule(math.radians(angle) + turn, spacing * size, pen)), name in LINES

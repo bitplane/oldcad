@@ -10,7 +10,6 @@ from oldcad.model.shapes import (
     Dimension,
     Ellipse,
     Guide,
-    Hatch,
     Lines,
     Marker,
     Picture,
@@ -22,6 +21,7 @@ from oldcad.model.shapes import (
 from oldcad.model.solids import SOLIDS, mesh
 from oldcad.shared import curves, geometry
 from oldcad.shared.facing import has_depth, way_to_face
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import PAGE
 
 FINE = 1e-5  # how far off a curve may be, for each of its size

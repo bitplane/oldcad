@@ -16,7 +16,7 @@ from oldcad.formats.supercad.screen import Screen, TooMuch
 from oldcad.formats.supercad.tables import DOT, UNIT
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Ellipse, Line, Outline, Pen, Place, Reference, Text
-from oldcad.shared import atari, curves, geometry, parts
+from oldcad.shared import atari, curves, geometry, parts, ruling
 from oldcad.shared.atari import BOLD, ITALIC, LIGHT, OUTLINED, SHADOWED, UNDERLINED, WHITE, encode
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.ends import ARROW, ROUND, arrow_size
@@ -83,7 +83,7 @@ LIMITS = Limits(
     ends=True,
     holes=True,
     keeps=_is_kept,
-    keeps_fill=lambda fill: (fill.dots in _PATTERNS or is_plain(fill)) and not fill.lines and not fill.marks,
+    keeps_fill=lambda fill: (fill.dots in _PATTERNS or is_plain(fill)) and not ruling.is_ruled(fill),
 )
 
 

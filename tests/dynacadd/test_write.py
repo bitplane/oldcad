@@ -12,10 +12,11 @@ from oldcad.formats import dynacadd
 from oldcad.formats.dynacadd import document as raw
 from oldcad.formats.dynacadd import settings
 from oldcad.model.drawing import Drawing, Group, Layer, Object, Sheet, View
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Marker, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 from tests.dimension_sheet import sheet
+from tests.hatching import hatched
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -134,7 +135,7 @@ def test_an_area_is_pieces_that_cover_it():
 
 
 def test_a_hatch_is_lines_in_a_group():
-    after = again(made(Hatch([[(0, 0), (40, 0), (40, 40), (0, 40)]], 5, 0, Pen())))
+    after = again(made(hatched([[(0, 0), (40, 0), (40, 40), (0, 40)]], 5, 0, Pen())))
     assert all(isinstance(item.shapes[0], Line) for item in after.objects) and len(after.groups) == 1
 
 

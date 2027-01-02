@@ -4,6 +4,7 @@ import math
 
 from oldcad.formats.draftchoice import tables
 from oldcad.model.shapes import Fill
+from oldcad.shared import ruling
 
 COLOURS = tables.COLOURS
 PAPER = (170, 170, 170)  # the grey that the program draws on, which isn't in a drawing
@@ -47,9 +48,9 @@ def _hatches():
     found = {}
     for number, other in enumerate((77, 69, 79, 67, 72, 74, 76, 70, 71, 68), 67):
         _, lines, marks = tables.HATCHES[other]
-        fill = Fill(lines=lines, marks=marks)
+        fill = Fill(rules=(*ruling.ruled(lines), *ruling.marked(marks)))
         # The ones that fall and the parquet are twice as close as the others, which the program doesn't say.
-        found[number] = fill.spaced(fill.spacing / tables.SPACING / (4 if other in (70, 72) else 2))
+        found[number] = ruling.spaced(fill, ruling.spacing(fill) / tables.SPACING / (4 if other in (70, 72) else 2))
     return found
 
 

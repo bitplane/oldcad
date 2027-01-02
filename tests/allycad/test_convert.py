@@ -14,6 +14,7 @@ from oldcad.formats.allycad.convert import unit_of
 from oldcad.model import shapes
 from oldcad.shared import curves, raster
 from oldcad.shared.beside import beside
+from oldcad.shared.ruling import pairs
 
 DATA = Path(__file__).parents[1] / "data" / "allycad"
 FINE = DATA / "fine"
@@ -251,9 +252,9 @@ def test_fills():
 
 def test_hatches():
     (area,) = only("hatch-2")
-    ((angle, gap),) = area.fill.lines
+    ((angle, gap),) = pairs(area.fill)
     assert (math.degrees(angle), gap) == near(45, 1.25)
-    ((_, wider),) = only("hatch-scale2")[0].fill.lines
+    ((_, wider),) = pairs(only("hatch-scale2")[0].fill)
     assert wider == pytest.approx(2.5)
     assert only("hatch-pen8")[0].fill.colour.number == 8
 
@@ -345,7 +346,7 @@ def test_settings():
     assert (sizes.gap, sizes.over, sizes.length, sizes.width) == near(2.5, 2.5, 3, 1)
     assert sizes.style.font == "Arial"
     assert len(tables.PENS) == 256
-    assert patterns.marks(0) == ()
+    assert patterns.rules(0) == ()
 
 
 def test_a_picture():

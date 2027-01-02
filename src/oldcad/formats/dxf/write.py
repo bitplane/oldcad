@@ -22,7 +22,6 @@ from oldcad.model.shapes import (
     Conic,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Marker,
     Outline,
@@ -38,6 +37,7 @@ from oldcad.shared import curves, dimensions, geometry, pixels, ruling, triangle
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.hiding import normal_of
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.sheets import one
 from oldcad.shared.simplify import DOT, FAINT, Limits, at_real_size, simplify
 
@@ -660,7 +660,7 @@ class _Writer:
             else:
                 around += self.shape(replace(edge, pen=pen), layer)
         colour = self.mixed(fill)
-        rules = ruling.rules_of(fill)
+        rules = fill.rules
         if colour is None and not rules:
             return around
         edges = [edge for edge in shape.boundaries if edge]
@@ -686,6 +686,7 @@ class _Writer:
     def ruled(self, edges, flat, layer, rules, pen):
         """The lines of a pattern, which R12 only has as lines."""
         plain = [[point[:2] for point in points] for points in flat]
+        rules = [replace(rule, dashes=rule.dashes or pen.dashes) for rule in rules]
         rules = [ruling.at_real_size(rule, plain, self.millimetre) for rule in rules if rule.spacing > 0]
         if not rules:
             return []
@@ -829,7 +830,7 @@ class _Writer:
         flat = flat or [points for points in curves.boundaries(shape, self.fineness(edges)) if len(points) > 2]
         if not flat or shape.spacing <= 0:
             raise ValueError
-        rule = Rule(shape.angle, shape.spacing, shape.pen, shape.pen.dashes)
+        rule = Rule(shape.angle, shape.spacing, shape.pen)
         return self.ruled(edges, flat, layer, [rule], shape.pen)
 
     def face(self, flat, layer, colour):

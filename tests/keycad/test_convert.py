@@ -106,7 +106,7 @@ def test_lines():
 
 def test_fills():
     brick, blank = (item.shapes[0].fill for item in read("fine/HOLE").objects[1:])
-    assert brick.lines and blank.cover == 0 and blank.back.number == 0
+    assert brick.rules and blank.cover == 0 and blank.back.number == 0
     assert only("fine/BOXSOLID").fill == shapes.Fill()
     solid, clear = (only(f"fine/{name}").fill for name in ("BOXPAT3", "BOXSEE"))
     assert solid.dots == clear.dots and solid.back and not clear.back

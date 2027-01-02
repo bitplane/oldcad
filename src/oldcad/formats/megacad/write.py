@@ -13,9 +13,10 @@ from oldcad.formats.megacad import document as raw
 from oldcad.formats.megacad import figures, letters, tables
 from oldcad.formats.megacad.convert import PROGRAM, convert, size
 from oldcad.formats.megacad.document import Document, Item, packed
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Outline, Pen, Text, named
-from oldcad.shared import curves, dimensions, geometry
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Outline, Pen, Text, named
+from oldcad.shared import curves, dimensions, geometry, ruling
 from oldcad.shared.extent import around, millimetre
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST_LETTERS = 78  # in a line of text, as the program doesn't draw any more
@@ -72,7 +73,7 @@ LIMITS = Limits(
     several=True,
     groups=True,
     keeps=_keeps,
-    keeps_fill=lambda fill: not fill.pattern or bool(fill.lines or fill.marks),
+    keeps_fill=lambda fill: not fill.pattern or ruling.is_ruled(fill),
     furthest=raw.FURTHEST,
 )
 
@@ -388,19 +389,19 @@ class _Writer:
 
     def area(self, shape, layer, group):
         fill, pen = shape.fill, shape.pen
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.new.note("fill-changed: A pattern became lines")
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, self.fine())]
             real = millimetre(self.new)
             pairs = [
                 pair
-                for points in geometry.repeated_marks(edges, fill.marks, real, geometry.MOST_CORNERS)
+                for points in geometry.repeated_marks(edges, ruling.marks(fill), real, geometry.MOST_CORNERS)
                 for pair in itertools.pairwise(points)
             ]
             self.lines(pairs, Pen(colour=fill.colour), layer, group)
-        elif fill.lines:
+        elif ruling.pairs(fill):
             real = millimetre(self.new)
-            for angle, spacing in fill.lines:
+            for angle, spacing in ruling.pairs(fill):
                 self.hatch(shape.boundaries, spacing * real, angle, Pen(colour=fill.colour), layer, group)
         elif self.is_paper(fill.colour, layer):
             self.new.note("fill-info: Black areas don't hide what's behind them")

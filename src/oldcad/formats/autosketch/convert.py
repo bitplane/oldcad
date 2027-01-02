@@ -25,7 +25,7 @@ from oldcad.model.shapes import (
     Text,
     named,
 )
-from oldcad.shared import curves, looking
+from oldcad.shared import curves, looking, ruling
 
 CLOSED, SPLINE, FITTED, WIDE = 1, 8, 0x10, 0x20  # bits of a poly
 SHEET = 1  # the number of the one view
@@ -239,12 +239,12 @@ class _Converter:
         spacing = self.setting(raw.SPACING) * item.pattern[0]
         if name not in tables.HATCHES or not spacing > 0:
             # The program keeps the others in a library of its own.
-            fill = Fill(pen.colour, name, lines=((math.pi / 4 + item.pattern[1], tables.DOT * 12),))
+            fill = Fill(pen.colour, name, rules=ruling.ruled([(math.pi / 4 + item.pattern[1], tables.DOT * 12)]))
             return [Area([boundary], fill, pen, open=is_open)]
         points = curves.flatten(edge, self.millimetre / 10)
         corner = min(x for x, _ in points) / self.size, min(y for _, y in points) / self.size
-        marks = tables.hatching(name, spacing, item.pattern[1], corner, self.millimetre / self.size)
-        return [Area([boundary], Fill(pen.colour, marks=marks), pen, open=is_open)]
+        rules = tables.hatching(name, spacing, item.pattern[1], corner, self.millimetre / self.size)
+        return [Area([boundary], Fill(pen.colour, rules=rules), pen, open=is_open)]
 
     def poly(self, item, data):
         data.floats(4)

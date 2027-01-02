@@ -32,6 +32,7 @@ from oldcad.model.shapes import (
 )
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
+from oldcad.shared.ruling import ruled
 from tests.pictures import wrong_pixels
 
 DATA = Path(__file__).parents[1] / "data"
@@ -438,7 +439,7 @@ CUBE = Mesh([(0, 0, 0), (9, 0, 0), (9, 9, 0), (0, 9, 5)], [(0, 1, 2, 3)], Pen(co
         Text((0, 0), "White", "", 5, 4, pen=Pen(colour=WHITE)),
         Area([[(0, 0), (50, 0), (50, 50)]], Fill(WHITE)),
         Area([[(0, 0), (50, 0), (50, 50)]], Fill(WHITE, cover=0.5, back=BLACK)),
-        Area([[(0, 0), (50, 0), (50, 50)]], Fill(WHITE, lines=((0.3, 2),))),
+        Area([[(0, 0), (50, 0), (50, 50)]], Fill(WHITE, rules=ruled(((0.3, 2),)))),
         CUBE,
     ],
     ids=lambda shape: type(shape).__name__,

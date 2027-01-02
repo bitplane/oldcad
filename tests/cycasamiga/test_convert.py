@@ -10,10 +10,11 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import cycasamiga
 from oldcad.formats.cycasamiga.document import Document
-from oldcad.model.shapes import Arc, Bezier, Dimension, Ellipse, Hatch, Line, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 from tests.cycas.exports import same_plan
+from tests.hatching import hatches
 
 OURS = Path(__file__).parents[1] / "data" / "cycas-amiga"
 FILES = sorted(path for path in OURS.rglob("*") if path.suffix.lower() in (".cyc", ".sym", ".part"))
@@ -77,7 +78,7 @@ def test_every_kind_of_record():
     assert shapes(read("fine/LINE.CYC"), Line)
     (circle,) = shapes(read("fine/CIRC4.CYC"), Arc)
     assert circle.end - circle.start == near(math.tau)
-    assert shapes(read("fine/ELL3.CYC"), Ellipse) and shapes(read("fine/HATCH30.CYC"), Hatch)
+    assert shapes(read("fine/ELL3.CYC"), Ellipse) and hatches(shapes(read("fine/HATCH30.CYC"), Area))
     points = shapes(read("fine/SPLINE1.CYC"), Bezier)[0].points
     assert [value for point in points for value in point] == near([0, 0, 12, 0, 2, 4, 12, 0])
     (line,) = shapes(read("fine/3DLINE1.CYC"), Line)

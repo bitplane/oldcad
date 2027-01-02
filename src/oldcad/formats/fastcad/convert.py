@@ -15,7 +15,6 @@ from oldcad.model.shapes import (
     Colour,
     Ellipse,
     Fill,
-    Hatch,
     Line,
     Lines,
     Marker,
@@ -23,10 +22,11 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    Rule,
     Text,
     Texture,
 )
-from oldcad.shared import curves, looking
+from oldcad.shared import curves, looking, ruling
 from oldcad.shared.beside import linked
 from oldcad.shared.textures import WHITE
 
@@ -381,19 +381,20 @@ class Converter:
         corners = [[point[:2] for point in points] for points in corners]
         shapes = [replace(shape, pen=pen) for shape in outline] if around else []
         if fill.type == raw.HATCH:
-            hatches, lines = [], []
+            rules, lines = [], []
             for place in range(min(4, len(fill.data) // 18)):
                 number, spacing, angle, x, y = raw.numbers("H4f", fill.data, place * 18)
                 if not spacing:
                     continue
                 inner = self.hatch_pen(number, thin)
                 turn = strokes.corner_of(angle, (0, 0, 0, 0))[0]
-                hatches.append(Hatch(edges, abs(spacing), math.radians(turn), inner))
+                rules.append(Rule(math.radians(turn), abs(spacing), inner))
                 found = strokes.hatch(corners, angle, abs(spacing), (x, y))
                 if found is None:
                     self.new.note("fill-lost: A hatch has too many lines to draw")
                 elif found:
                     lines.append(Lines(found, inner))
+            hatches = [ruling.hatched(edges, *rules)] if rules else []
             return [*hatches, *shapes], [*lines, *border]
         if fill.type == raw.SYMBOLS:
             pattern = self.pattern(fill, corners, pen.colour)

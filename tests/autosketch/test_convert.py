@@ -77,7 +77,7 @@ def test_looks():
     assert shapes("bylayer")[0].pen.colour.by == "layer"
     assert shapes("solid")[0].fill.colour.rgb == (255, 0, 0)
     for name, inches in (("hatch", 0.25), ("hatch-spacing05", 0.5)):
-        assert math.hypot(*shapes(name)[0].fill.marks[0].row) == near(inches * 25.4)
+        assert shapes(name)[0].fill.rules[0].spacing == near(inches * 25.4)
 
 
 def test_layers():

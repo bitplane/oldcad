@@ -12,8 +12,8 @@ from oldcad.formats.cycas.document import GUIDE, outlines
 from oldcad.formats.cycas.signs import Sign
 from oldcad.model.buildings import Room
 from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Hatch, Line, Lines, Pen
-from oldcad.shared import hatching, looking
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Lines, Pen, Rule
+from oldcad.shared import hatching, looking, ruling
 
 PROGRAM = "CYCAS"
 SCALE = 100
@@ -212,16 +212,18 @@ class Converter:
         if kind == CROSSED:
             other = self.pen(values["second_pen"], values["second_line"])
             sets.append((values["second_origin"], values["second_angle"], values["second_spacing"], other))
-        item.drawn, item.worked_out = [], True
+        item.drawn, item.worked_out, rules = [], True, []
         for origin, angle, spacing, line in sets:
             if spacing <= 0:
                 continue
-            item.shapes.append(Hatch(edges, spacing, angle, line))
+            rules.append(Rule(angle, spacing, line, origin=origin))
             lines = hatching.strokes(edges, [hatching.Family(angle, origin, (0, spacing))])
             if lines is None:
                 self.new.note("fill-lost: The lines of a pattern were left out, as there are too many")
             elif lines:
                 item.drawn.append(Lines(lines, line))
+        if rules:
+            item.shapes.append(ruling.hatched(edges, *rules))
 
     def dots(self, edges, values):
         """A square grid of points, as lines that go nowhere. Edges on the left and below have points, and the others don't."""

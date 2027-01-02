@@ -14,6 +14,7 @@ from oldcad.model import solids
 from oldcad.model.drawing import Drawing, Layer, Object
 from oldcad.model.shapes import Arc, Area, BSpline, Colour, Fill, Line, Pen, Place, Reference, Text
 from oldcad.shared import triangles
+from oldcad.shared.ruling import ruled
 from tests.dxf.test_convert import corners
 
 DATA = Path(__file__).parent.parent / "data"
@@ -136,7 +137,7 @@ def test_a_dimension_is_still_one():
 
 def test_curves_stay_in_the_newer_version():
     curve = BSpline([(0, 0), (1, 2), (3, 2), (4, 0)], Pen())
-    area = Area([[(0, 0), (4, 0), (4, 4)]], Fill(RED, lines=((0.5, 0.25),)))
+    area = Area([[(0, 0), (4, 0), (4, 4)]], Fill(RED, rules=ruled(((0.5, 0.25),))))
     kinds = [
         {entity.kind for entity in Document.parse(dxf.write(drawing(curve, area), version)[0]).entities}
         for version in VERSIONS

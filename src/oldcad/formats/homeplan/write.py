@@ -29,7 +29,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, pixels
+from oldcad.shared import curves, pixels, ruling
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -360,7 +360,7 @@ class _Writer:
         if fill.dots:
             number = tables.DOTS.index(fill.dots)
             look = {"fill": self.rgb(fill.back or WHITE), "pattern": tables.FIRST_DOTS + number}
-        elif fill.lines:
+        elif ruling.pairs(fill):
             look["pattern"] = self.hatch(fill)
         plain = replace(pen, colour=fill.colour) if pen and fill.dots else pen
         if isinstance(edge, (Arc, Ellipse)) and _whole(edge) and pen and not fill.dots:
@@ -386,7 +386,7 @@ class _Writer:
             size *= 1.5
 
     def hatch(self, fill):
-        angles = {round(math.degrees(angle)) % 180 for angle, _ in fill.lines}
+        angles = {round(math.degrees(angle)) % 180 for angle, _ in ruling.pairs(fill)}
         rows = [{round(math.degrees(angle)) for angle in some} for some in tables.HATCHES]
         rgb = tuple(self.rgb(fill.colour))
         near = min(range(len(tables.PLAIN)), key=lambda place: math.dist(tables.PLAIN[place], rgb))

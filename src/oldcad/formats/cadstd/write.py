@@ -19,10 +19,11 @@ from oldcad.formats.cadstd import figures, letters, tables
 from oldcad.formats.cadstd.convert import ANGLE, LENGTH, MOST_PLACES, PROGRAM, ROUND, TALL, WAYS, Setup, convert
 from oldcad.formats.cadstd.document import Document, Item
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Hatch, Line, Lines, Pen, Text, named
-from oldcad.shared import curves, dimensions, geometry, lettering, parts
+from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Line, Lines, Pen, Text, named
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, ruling
 from oldcad.shared.colours import apart
 from oldcad.shared.extent import around
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
 VERSION = 5  # that both of the versions we know open. Newer files only have another number
@@ -658,7 +659,7 @@ class _Writer:
     def area(self, shape, layer):
         """An area, as the lines that fill it and the ones round it."""
         fill, ink = shape.fill, self.ink(shape.fill.colour, layer)
-        solid = not fill.lines and not fill.marks
+        solid = not ruling.is_ruled(fill)
         if ink is None:
             self.new.note("fill-info: Black areas don't hide what's behind them")
         else:
@@ -677,14 +678,14 @@ class _Writer:
 
     def fill(self, shape, fill, ink):
         real = self.scale / UNITS[self.unit]
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.new.note("fill-changed: A pattern became lines")
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, ROUGH * real)]
-            for points in geometry.repeated_marks(edges, fill.marks, real, geometry.MOST_CORNERS):
+            for points in geometry.repeated_marks(edges, ruling.marks(fill), real, geometry.MOST_CORNERS):
                 self.line(points, THIN, ink)
             return
-        if fill.lines:
-            for angle, spacing in fill.lines:
+        if ruling.pairs(fill):
+            for angle, spacing in ruling.pairs(fill):
                 self.rule(shape.boundaries, spacing * real, angle, THIN, ink)
             return
         self.new.note("fill-changed: A filled area has lines that are close together")

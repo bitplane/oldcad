@@ -13,9 +13,10 @@ from oldcad.formats.gfadraft import document as raw
 from oldcad.formats.gfadraft import letters, own
 from oldcad.formats.gfadraft.convert import CODE, CONSTRUCTION, HATCHING, PROGRAM, WORDS, convert
 from oldcad.formats.gfadraft.document import Document, Group
-from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Pen, Text
-from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Pen, Text
+from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts, ruling
 from oldcad.shared.copies import copies_as_groups
+from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
@@ -432,13 +433,13 @@ class _Writer:
     def area(self, shape, layer):
         """An area, as a hatching with close lines, and the lines round it."""
         fill = shape.fill
-        if fill.marks and not fill.lines:
+        if ruling.marks(fill) and not ruling.pairs(fill):
             self.new.note("fill-changed: A pattern became lines")
             edges = self.edges(shape.boundaries)
-            lines = geometry.repeated_marks(edges, fill.marks, 1 / self.scale, geometry.MOST_CORNERS)
+            lines = geometry.repeated_marks(edges, ruling.marks(fill), 1 / self.scale, geometry.MOST_CORNERS)
             self.hatching(lines, Pen(colour=fill.colour), layer)
-        elif fill.lines:
-            lines = [(angle, spacing / self.scale) for angle, spacing in fill.lines]
+        elif ruling.pairs(fill):
+            lines = [(angle, spacing / self.scale) for angle, spacing in ruling.pairs(fill)]
             self.rule(shape.boundaries, lines, Pen(colour=fill.colour), layer)
         else:
             self.solid(shape, layer)

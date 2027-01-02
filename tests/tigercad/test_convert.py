@@ -17,6 +17,7 @@ from oldcad.formats.tigercad.document import HEADER, START, Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Outline, Pen, Text
 from oldcad.shared import raster
+from oldcad.shared.ruling import pairs, ruled
 from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data" / "tigercad"
@@ -138,9 +139,9 @@ def test_regions():
     (area, line), (arc,) = (item.shapes for item in drawing.objects)
     assert isinstance(area.boundaries[0], Outline)
     assert [type(part) for part in area.boundaries[0].parts] == [Line, Arc]
-    assert math.degrees(area.fill.lines[0][0]) == near(135)
+    assert math.degrees(pairs(area.fill)[0][0]) == near(135)
     assert (line.points, arc.radius) == ([(0, 0), (200, 0)], 100)
-    assert math.degrees(shapes("hatch-on-line-right")[3].fill.lines[0][0]) == near(45)
+    assert math.degrees(pairs(shapes("hatch-on-line-right")[3].fill)[0][0]) == near(45)
     # One without hatching isn't drawn.
     assert [type(shape) for shape in sample("region-none").objects[-1].shapes] == [Marker, Line]
 
@@ -242,7 +243,7 @@ def test_arrows_have_one_size():
 
 def test_areas():
     square = [(0, 0), (4, 0), (4, 4), (0, 4)]
-    hatched = Fill(BLACK, lines=((math.pi / 4, 3),))
+    hatched = Fill(BLACK, rules=ruled(((math.pi / 4, 3),)))
     document, notes = written(Area([square], hatched, Pen()))
     assert [len(element.boundary) for element in document.elements] == [0, 0, 0, 4]
     assert document.elements[-1].hatch == 2

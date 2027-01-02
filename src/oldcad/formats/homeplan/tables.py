@@ -3,6 +3,7 @@
 import math
 
 from oldcad.model.shapes import Colour, Fill
+from oldcad.shared import ruling
 
 BLACK, WHITE, PANE = (0, 0, 0), (255, 255, 255), (0, 255, 255)
 _FIRST = "000000 800000 008000 808000 000080 800080 008080 808080"
@@ -52,7 +53,7 @@ DOTS = tuple(bytes.fromhex(rows) for rows in _ROWS.split())
 def hatch(row, colour):
     """Lines in one of six ways, which what's behind shows through."""
     apart = [APART * DOT * (1 if angle in (LEVEL, UPRIGHT) else math.sqrt(0.5)) for angle in HATCHES[row]]
-    return Fill(colour, lines=tuple(zip(HATCHES[row], apart, strict=True)))
+    return Fill(colour, rules=ruling.ruled(zip(HATCHES[row], apart, strict=True)))
 
 
 def dotted(number, colour, back):

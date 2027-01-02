@@ -13,7 +13,7 @@ from oldcad.formats.mastercad import tables
 from oldcad.formats.mastercad.convert import PAGE, PROGRAM, SOLID, convert
 from oldcad.model.shapes import Area, Line, Lines, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, ruling
 from oldcad.shared.extent import points_of
 from oldcad.shared.fonts.risccad import FONT
 from oldcad.shared.lettering import nearest
@@ -255,7 +255,7 @@ class _Writer:
         if fill == tables.FILLS[raw.NO_SHADE]:
             return raw.NO_SHADE
         self.new.note("fill-changed: Fills became shades of grey, which only show in the 3-D part of the program")
-        cover = 0.5 if fill.shade else 0.25 if fill.lines or fill.marks else fill.cover
+        cover = 0.5 if fill.shade else 0.25 if ruling.is_ruled(fill) else fill.cover
         dark = _darkness(self.new.rgb(fill.colour, item.layer))
         behind = _darkness(self.new.rgb(fill.back, item.layer)) if fill.back else 0
         dark = cover * dark + (1 - cover) * behind
