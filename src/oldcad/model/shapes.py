@@ -40,6 +40,32 @@ class Pen:
     inside: bool = False  # all of its weight is inside a closed line, and not half of it
     colour: Colour = BY_LAYER
     name: str = ""  # of a style that isn't in the file
+    repeat: "Repeat | None" = None  # a symbol that's drawn along the line
+    by_layer: bool = False  # all but its colour is the same as for its layer's pen, if that has one
+
+
+@dataclass(frozen=True)
+class Repeat:
+    """A symbol that's put along a line over and over, turned the way that the line goes."""
+
+    target: int  # the number of the symbol
+    step: float  # how far it is from one to the next
+    start: float = 0  # and from the start of the line to the first
+    scale: float = 1
+    on_paper: bool = False  # the step, the start and the symbol are in millimetres on paper
+
+
+@dataclass(frozen=True)
+class Rule:
+    """Lines all over an area that are as far apart as each other."""
+
+    angle: float
+    spacing: float
+    pen: Pen | None = None  # or nothing for a thin line in the colour of the fill
+    dashes: tuple = ()  # lengths of dashes and gaps
+    shift: float = 0  # how far the dashes of each line are along from those of the one before
+    origin: tuple | None = None  # where a dash of one of them starts, or None for the lowest corner of the area
+    on_paper: bool = False  # all of its lengths are in millimetres on paper, from the bottom left corner
 
 
 @dataclass(frozen=True)
@@ -77,6 +103,8 @@ class Fill:
     shine: float | None = None  # how much paler the face of a solid is where it looks at you, up to 1. Its inside
     # is darker. With 0 it's the same colour all over, and without any it's darker where it's turned from the light
     texture: Texture | None = None  # a picture to fill it with. The colour tints that, and white leaves it as it is
+    rules: tuple = ()  # each a `Rule`, to draw on it and not fill it
+    material: str = ""  # the name of one in `Drawing.materials`, which this is a copy of
 
     @property
     def spacing(self):
@@ -396,10 +424,60 @@ class Marker(Shape):
 
 
 @dataclass
-class Dimension(Shape):
-    """A measurement. How it's written is up to the program.
+class Guide(Shape):
+    """A line or circle to draw by, which isn't a part of the drawing and is never printed.
 
-    Programs keep its points in different orders, so `roles` has a word for what each one is:
+    A "line" goes on for ever through its two points. A "circle" has its middle and a point on it, and an "ellipse"
+    its middle and the ends of its two radii.
+    """
+
+    points: list
+    kind: str = "line"
+    colour: Colour = BY_LAYER
+
+
+@dataclass(frozen=True)
+class Numbers:
+    """How sizes are written."""
+
+    unit: str = ""  # that they're in, or "" for the drawing's. "ft in" is feet and inches
+    decimals: int | None = None  # how many, or None for as many as it needs
+    zeros: bool = False  # it has all of its decimals, even if they're 0
+    fraction: int = 0  # the most parts that a whole is cut into, such as 16, and not decimals
+    point: str = "."  # or a comma
+    before: str = ""
+    after: str = ""
+    more: float = 0  # how much bigger than that it can be, and how much smaller
+    less: float = 0
+    times: float = 1  # what it's multiplied by before it's written
+
+
+@dataclass(frozen=True)
+class DimensionStyle:
+    """How dimensions look."""
+
+    name: str = ""
+    arrows: tuple = ("arrow", "arrow")  # at its two ends: "arrow", "open", "slash", "dot", "circle" or ""
+    arrow_size: float = 2.5  # how long one is
+    arrow_width: float = 1 / 3  # compared with that
+    outside: bool = False  # the arrows point in from the outside
+    font: str = ""
+    height: float = 3.5  # of its text
+    text: str = "above"  # the line, or "in line" with it, or "below"
+    level: bool = False  # the text never turns
+    gap: float = 1  # between the text and the line
+    offset: float = 1  # from what's measured to the start of the line from there
+    past: float = 2  # how far that goes past the line with the arrows
+    sides: tuple = (True, True)  # whether there's a line from each thing that's measured
+    on_paper: bool = True  # its sizes are in millimetres on paper
+    numbers: Numbers = Numbers()
+
+
+@dataclass
+class Dimension(Shape):
+    """A measurement.
+
+    Its `points` have names for what they are:
 
     - "first" and "second" are what a length is between, "line" is on the line with the arrows, and that goes
       towards "way" from "first", or towards "line end" from "line". Without those the kind says which way it is.
@@ -408,14 +486,22 @@ class Dimension(Shape):
     - "corner" is of an angle, with "first" and "second" on its sides and "line" on the arc, or "start" and "end"
       if it always goes anticlockwise. It can be between two lines, from "first" to "first end" and from "second"
       to "second end".
-    - "" is anything else, like the place for the text.
+    - "text" is the middle of what it says, if that isn't in its usual place.
+
+    The formats that haven't been moved to that yet have a list of points, and `roles` with the names for them. There,
+    "" is anything else.
     """
 
     kind: str
-    points: list
+    points: dict | list
     radius: float = 0  # which only means something if it measures a circle
-    text: str = ""  # to use in place of the measurement
+    text: str = ""  # to use in place of the measurement, where "<>" is that
     pen: Pen = field(default_factory=Pen)
-    style: object = None  # the program's own settings
+    style: object = None  # a `DimensionStyle`, or the program's own settings if it hasn't been moved yet
     text_style: object = None
     roles: tuple = ()  # or nothing if they're in the usual order, which `dxf.dimensions` has
+
+    @property
+    def places(self):
+        """All of its points, whether they have names or not."""
+        return list(self.points.values() if isinstance(self.points, dict) else self.points)

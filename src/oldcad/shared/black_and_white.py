@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from oldcad.model.shapes import Colour, Reference
 from oldcad.shared import atari
+from oldcad.shared.ruling import is_ruled
 
 PALETTE = atari.WHITE, atari.BLACK
 PAPER, INK = (Colour(number, rgb) for number, rgb in enumerate(PALETTE))
@@ -12,7 +13,7 @@ GREYS = [atari.fill(atari.PATTERN, style, INK, PAPER) for style in range(1, 9)] 
 
 def is_plain(fill):
     """Whether it's one colour all over."""
-    return not (fill.dots or fill.lines or fill.marks or fill.shade or fill.pattern or fill.cover < 1)
+    return not (fill.dots or is_ruled(fill) or fill.shade or fill.pattern or fill.cover < 1)
 
 
 def in_black_and_white(original, same=()):

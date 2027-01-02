@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, dimensions, geometry, lettering, looking, parts, pixels, textures
+from oldcad.shared import accents, curves, dimensions, geometry, lettering, looking, parts, pixels, ruling, textures
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -501,16 +501,16 @@ class _Lens:
         paints = []
         if fill.back:
             paints.append(("area", boundaries, fill.back, 1))
-        for angle, spacing in fill.lines:
-            spacing *= self.millimetre(found)
-            lines = geometry.hatch_lines(boundaries, spacing, angle, geometry.MOST_CORNERS)
-            paints.append(("lines", lines, fill.colour, max(SUPERSAMPLE, round(self.dot))))
-        if fill.marks:
-            lines = geometry.repeated_marks(boundaries, fill.marks, self.millimetre(found), geometry.MOST_CORNERS)
-            paints.append(("lines", lines, fill.colour, max(SUPERSAMPLE, round(self.dot))))
-        elif fill.dots:
+        rules = ruling.rules_of(fill)
+        for rule in rules:
+            lines = ruling.lines(boundaries, rule, self.millimetre(found))
+            if rule.pen:
+                paints += self.lines(lines, rule.pen, found)
+            else:
+                paints.append(("lines", lines, fill.colour, max(SUPERSAMPLE, round(self.dot))))
+        if not rules and fill.dots:
             paints.append(("dots", boundaries, fill.colour, (fill.dots, max(1, round(self.dot)))))
-        elif not fill.lines:
+        elif not rules:
             skin = self.tiled(fill.texture, boundaries, found)
             paints.append(("skin", boundaries, fill.colour, _Coat(cover, skin)) if skin else
                           ("area", boundaries, fill.colour, cover))  # fmt: skip

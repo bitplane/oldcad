@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Seen
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, looking, parts, pixels, textures
+from oldcad.shared import curves, dimensions, geometry, looking, parts, pixels, ruling, textures
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
@@ -373,18 +373,19 @@ class _Writer:
         if fill.back:
             found.append(_tag("path", d=path, fill=look.colour(fill.back), fill_rule="evenodd"))
         lines = []
-        for angle, spacing in fill.lines:
-            if spacing > 0:
-                lines += geometry.hatch_lines(edges, spacing * self.millimetre, angle, MOST_MARKS)
-        if fill.marks:
-            lines += geometry.repeated_marks(edges, fill.marks, self.millimetre, MOST_MARKS)
+        for rule in ruling.rules_of(fill):
+            drawn = ruling.lines(edges, rule, self.millimetre, MOST_MARKS)
+            if rule.pen and drawn:
+                found.append(_tag("path", d=" ".join(map(_corners, drawn)), **self.stroke(rule.pen, look)))
+            else:
+                lines += drawn
         if lines:
             # Real lines, as many programs that open an SVG don't have its patterns.
             hatch = " ".join(_corners(line) for line in lines)
             found.append(_tag("path", d=hatch, stroke=colour, stroke_width=DOT * self.millimetre))
-        elif fill.dots:
+        elif fill.dots and not ruling.is_ruled(fill):
             found.append(_tag("path", d=path, fill=self.dotted(fill.dots, colour), fill_rule="evenodd"))
-        elif not fill.lines and not fill.marks:
+        elif not ruling.is_ruled(fill):
             cover = _opacity(fill)
             colour = self.tiled(fill, look.rgb(fill.colour), edges) or colour
             found.append(_tag("path", d=path, fill=colour, fill_rule="evenodd", fill_opacity=cover))

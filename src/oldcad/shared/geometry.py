@@ -196,8 +196,9 @@ def _dashes(points, pattern):
         yield dash
 
 
-def hatch_lines(boundaries, spacing, angle, most):
+def hatch_lines(boundaries, spacing, angle, most, first=None):
     """Lines across an area, measured from its lowest corner when it's turned so that they're level.
+    The `first` can have a height of its own, when it's turned like that.
 
     There aren't any if there'd be too many, or too many corners to look at for each.
     """
@@ -207,8 +208,9 @@ def hatch_lines(boundaries, spacing, angle, most):
     if not spacing > 0 or (max(heights) - min(heights)) / spacing * max(100, len(heights)) > most:
         return []
     lines = []
-    for number in range(1, int((max(heights) - min(heights)) / spacing) + 1):
-        y = min(heights) + number * spacing
+    start = min(heights) if first is None else first - spacing
+    for number in range(1, int((max(heights) - start) / spacing) + 1):
+        y = start + number * spacing
         crossings = []
         for points in turned:
             for (ax, ay), (bx, by) in zip(points, [*points[1:], points[0]], strict=True):

@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, textures, triangles
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, ruling, textures, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
@@ -658,13 +658,12 @@ class _Shape:
             flat = [[plane.down(point) for point in edge] for edge in edges]
             if fill.pattern:
                 self.note("fill-lost: The pattern of an area isn't in the file, so it's plain")
-            lines = []
-            for angle, spacing in fill.lines:
-                lines += geometry.hatch_lines(flat, spacing * self.real, angle, geometry.MOST_CORNERS)
-            if fill.marks:
-                lines += geometry.repeated_marks(flat, fill.marks, self.real, geometry.MOST_CORNERS)
+            drawn = {}
+            for rule in ruling.rules_of(fill):
+                colour = ruling.pen_of(rule, fill).colour
+                drawn.setdefault(colour, []).extend(ruling.lines(flat, rule, self.real))
             if paint := self.paint(fill, shape.pen):
-                picture = None if fill.lines or fill.marks or fill.dots else self.texture(fill)
+                picture = None if ruling.is_ruled(fill) or fill.dots else self.texture(fill)
                 spot = None
                 if picture:
                     paint = replace(paint, picture=picture, again=True)
@@ -677,16 +676,17 @@ class _Shape:
                         return (x - left) / sides[0], (top - y) / sides[1]
 
                 yield from self.filled(edges, flat, plane, facing, paint, spot)
-            if lines:
+            for colour, lines in drawn.items():
                 corners = [plane.up(point) for line in lines for point in line]
-                yield _Piece(LINES, _Paint(self.rgb(fill.colour)), self.put(corners))
+                if corners:
+                    yield _Piece(LINES, _Paint(self.rgb(colour)), self.put(corners))
         if shape.pen:
             yield from self.lines(curves.strokes(shape, self.fine), shape.pen)
 
     def paint(self, fill, pen):
         """What an area is filled with, or None if it's only ruled with lines."""
         back, lit = fill.back and self.rgb(fill.back), not self.writer.flat
-        if fill.lines or fill.marks:
+        if ruling.is_ruled(fill):
             return back and _Paint(back, 1, lit)
         cover = self.cover(fill)
         if fill.dots:

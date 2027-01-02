@@ -9,6 +9,7 @@ from oldcad.model.shapes import (
     Area,
     Dimension,
     Ellipse,
+    Guide,
     Hatch,
     Lines,
     Marker,
@@ -49,7 +50,11 @@ def points_of(shape):
         return [point for edge in shape.boundaries if edge for point in curves.flatten(edge, math.inf)]
     if isinstance(shape, SOLIDS):
         return mesh(shape, math.inf).points
-    if isinstance(shape, (Marker, Dimension)):
+    if isinstance(shape, Guide):
+        return []  # as it goes on for ever, or isn't a part of the drawing
+    if isinstance(shape, Dimension):
+        return shape.places
+    if isinstance(shape, Marker):
         return shape.points
     if isinstance(shape, Lines):
         return [point for points in shape.lines for point in points]

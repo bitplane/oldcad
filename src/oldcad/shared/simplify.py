@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, dimensions, geometry, looking, parts, textures
+from oldcad.shared import curves, dimensions, geometry, looking, parts, ruling, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 from oldcad.shared.order import in_order
@@ -79,6 +79,7 @@ class Limits:
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
+    rules: bool = False  # an area can have a fill with any `Rule`
     textures: object = None  # a function that says if a shape can be filled with its picture
     saved_views: bool = False  # it has places to look at a drawing from, with names
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
@@ -240,7 +241,7 @@ class _Simplifier:
             if isinstance(shape, kinds.Area) and len(blank) + len(needed) < MOST_BACKGROUNDS:
                 fill = shape.fill
                 rgb = self.old.rgb(fill.colour, found.layer, found.colour)
-                plain = not (fill.lines or fill.marks or fill.dots or fill.back or fill.pattern)
+                plain = not (ruling.is_ruled(fill) or fill.dots or fill.back or fill.pattern)
                 box = _box(_placed_corners(found))
                 behind = any(other.view == found.view and _crosses(other, box) for other in before)
                 empty = plain and rgb == self.old.paper and not behind
@@ -544,7 +545,7 @@ class _Simplifier:
 
     def only_named(self, fill):
         """Whether all that's known of a fill is the name of a pattern that the format doesn't have."""
-        known = fill.lines or fill.marks or fill.dots or fill.shade or fill.cover != 1
+        known = ruling.is_ruled(fill) or fill.dots or fill.shade or fill.cover != 1
         kept = self.limits.keeps_fill and self.limits.keeps_fill(fill)
         named = [other.pattern for other in self.limits.fills]
         return bool(fill.pattern) and not known and not kept and fill.pattern not in named
@@ -649,6 +650,8 @@ class _Simplifier:
             return [part for piece in dimensions.in_parts(shape, 2.5 * real) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Lines) and kinds.Lines not in self.limits.shapes:
             return [kinds.Line(points, shape.pen, layer=shape.layer) for points in shape.lines if len(points) > 1]
+        if isinstance(shape, kinds.Area) and shape.fill.rules and not self.limits.rules:
+            return [part for piece in ruling.as_hatches(shape) for part in self.simple(piece, real)]
         if isinstance(shape, kinds.Hatch) and kinds.Hatch not in self.limits.shapes:
             self.note("fill-changed: Hatching became lines")
             return self.simple(kinds.Lines(curves.strokes(shape, self.tolerance), shape.pen, layer=shape.layer), real)
@@ -661,6 +664,9 @@ class _Simplifier:
         ends = self.limits.ends and self.has(shape)
         if isinstance(shape, (kinds.Line, kinds.Arc)) and any(shape.ends) and not ends:
             return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, real)]
+        if isinstance(shape, kinds.Guide) and kinds.Guide not in self.limits.shapes:
+            self.note("line-lost: A guide line was left out, as it isn't a part of the drawing")
+            return []
         if isinstance(shape, kinds.Marker) and kinds.Marker not in self.limits.shapes:
             self.note("marker-lost: A mark for the screen was left out")
             return []

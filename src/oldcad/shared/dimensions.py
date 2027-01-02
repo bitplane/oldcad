@@ -131,17 +131,23 @@ def measure_of(shape):
     """What any program's dimension measures, or None if it's not something that DXF has."""
     style = shape.style if isinstance(shape.style, dict) else {}
     if isinstance(found := style.get("measure"), Measure):
-        found = replace(found, points=dict(zip(found.points, shape.points, strict=True)))
+        found = replace(found, points=dict(zip(found.points, shape.places, strict=True)))
     else:
         found = _measured(shape, style)
     return found if found and found.value > 0 else None
 
 
 def _measured(shape, style):
+    if isinstance(shape.points, dict):
+        return _by_name(shape, shape.points, style)
     roles = shape.roles or USUAL.get((shape.kind, len(shape.points)), ())
     if len(roles) != len(shape.points):
         return None
     points = {role: point for role, point in zip(roles, shape.points, strict=True) if role}
+    return _by_name(shape, points, style)
+
+
+def _by_name(shape, points, style):
     try:
         if "centre" in points or "edge" in points:
             return _across(shape, points)
@@ -377,7 +383,7 @@ class _Remade:
         drawn = self.drawn(item, *where)
         found = []
         for shape, part in zip(item.shapes, _shared(item.shapes, drawn), strict=True):
-            heights = {point[2] if len(point) == 3 else 0 for point in shape.points}
+            heights = {point[2] if len(point) == 3 else 0 for point in shape.places}
             new = len(heights) == 1 and self.make(replace(item, shapes=[shape], drawn=part, view=where[1]))
             if not new:
                 return [item]

@@ -151,7 +151,7 @@ def underlines(shape: Text):
 
 def dimension(shape, height):
     """The points that are measured, joined up, for a program whose way of drawing it isn't known."""
-    points = [point[:2] for point in shape.points]
+    points = [point[:2] for point in shape.places]
     parts = [Line(points, shape.pen)] if len(points) > 1 else []
     if shape.text and points:
         middle = tuple(sum(values) / len(points) for values in zip(*points, strict=True))

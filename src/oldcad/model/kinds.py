@@ -1,7 +1,20 @@
 """What an object is, in a few words that are the same for every program."""
 
 from oldcad.model.buildings import Roof, Room, Storey, Wall
-from oldcad.model.shapes import Area, Dimension, Hatch, Line, Lines, Marker, Outline, Picture, Reference, Table, Text
+from oldcad.model.shapes import (
+    Area,
+    Dimension,
+    Guide,
+    Hatch,
+    Line,
+    Lines,
+    Marker,
+    Outline,
+    Picture,
+    Reference,
+    Table,
+    Text,
+)
 from oldcad.model.solids import SOLIDS
 
 TRADES = {Wall: "wall", Room: "room", Storey: "storey", Roof: "roof"}
@@ -30,6 +43,7 @@ SHAPES = {
     Dimension: "dimension",
     Table: "table",
     Marker: "point",
+    Guide: "guide",
     Reference: "symbol",
     Picture: "picture",
 }
