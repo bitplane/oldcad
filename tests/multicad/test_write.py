@@ -222,3 +222,14 @@ def test_from_other_programs(name):
 def test_nothing_at_all():
     found, notes = written(made())
     assert not found.items and not notes
+
+
+def test_a_text_that_changed_keeps_its_fill():
+    (path,) = DATA.rglob("TXFILL.MDF")
+    drawing = oldcad.read(path)
+    item = next(item for item in drawing.objects if item.shapes and isinstance(item.shapes[0], Text))
+    was = item.source.look
+    item.shapes[0].text = "XYZ"
+    data, _ = multicad.write(drawing)
+    (now,) = [item.look for item in Document.parse(data).items if item.text == b"XYZ"]
+    assert now[2:6] == was[2:6] != (1, 1, 1, 1)

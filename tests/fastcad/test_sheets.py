@@ -98,3 +98,62 @@ def test_sheets_from_elsewhere():
     drawing.add_view(drawing.add_sheet("A4", (297, 210)), scale=2)
     after = oldcad.read(oldcad.dumps(drawing.on(None), "fastcad"))
     assert not after.sheets and after.extent()[1] == pytest.approx((90, 90))
+
+
+SHEETS = FINE.parent / "sheets"
+LETTER = 215.9, 279.4
+
+
+def window(name, sheet=0):
+    drawing = oldcad.read(SHEETS / f"{name}.fcw")
+    assert not {"view-lost", "sheet-lost"} & {note.code for note in drawing.notes}
+    (view,) = [view for view in drawing.views.values() if view.size and view.sheet == sheet]
+    return drawing, view
+
+
+def shown(view):
+    """The left, bottom, right and top of what a window shows, in the drawing."""
+    return tuple(way * size - start for way in (0, 1) for size, start in zip(view.size, view.origin, strict=True))
+
+
+@pytest.mark.parametrize("name, ratio", [("scale-1to2", 2), ("scale-1to4", 4), ("scale-3to4", 4 / 3)])
+def test_a_scale_that_was_typed(name, ratio):
+    drawing, view = window(name)
+    assert view.open and (view.scale, view.ratio) == pytest.approx((ratio, ratio))
+    (left, low), (right, high) = drawing.on(None).extent()
+    box = shown(view)
+    assert (box[0] + box[2], box[1] + box[3]) == pytest.approx((left + right, low + high))
+    assert (view.size[0] * 25.4 / ratio, view.size[1] * 25.4 / ratio) == pytest.approx((161.066, 113.783), abs=0.01)
+
+
+# What was typed to zoom to, which just fits in the window.
+@pytest.mark.parametrize("name, box", [("views-named", (5.5, 2, 8.5, 4.2)), ("views-window", (1.75, 2.75, 4.25, 5.25))])
+def test_a_part_of_the_drawing(name, box):
+    _, view = window(name)
+    found = shown(view)
+    assert (found[0] + found[2], found[1] + found[3]) == pytest.approx((box[0] + box[2], box[1] + box[3]))
+    spare = [view.size[axis] - (box[axis + 2] - box[axis]) for axis in (0, 1)]
+    assert min(spare) == pytest.approx(0, abs=1e-5) and max(spare) > 0
+
+
+@pytest.mark.parametrize(
+    "name, size, box",
+    [
+        ("paper-landscape", LETTER[::-1], (25.21, 93.52, 226.94, 184.37)),
+        ("paper-a4", (209.9, 297), (19.53, 125, 175.81, 246.43)),
+        ("views-all", LETTER, (20.13, 117.13, 181.2, 230.91)),
+        ("current-dwg", LETTER, (20.13, 117.13, 181.2, 230.91)),
+    ],
+)
+def test_sizes_of_paper(name, size, box):
+    drawing, view = window(name)
+    assert drawing.sheets[0].size == pytest.approx(size) and view.open
+    (frame,) = [item.shapes[0] for item in drawing.objects if item.word == "frame"]
+    assert (*frame.points[0], *frame.points[2]) == pytest.approx(box, abs=0.01)
+
+
+def test_two_sheets():
+    drawing = oldcad.read(SHEETS / "two-names.fcw")
+    assert [sheet.name for sheet in drawing.sheets] == ["Sheet", "Second"]
+    _, second = window("two-names", 1)
+    assert second.corner == pytest.approx((20, 20)) and second.open

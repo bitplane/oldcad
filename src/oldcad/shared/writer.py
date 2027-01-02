@@ -56,7 +56,7 @@ class Writer:
                 return self.as_it_was(), []
         self.begin()
         self.same = self.unchanged() if self.source else {}
-        self.new = simplify(self.prepared(), self.limits, self.tolerance, same=self.same)
+        self.new = self.simplified()
         for note in self.notes:
             self.new.note(note)
         return self.file(), self.new.notes
@@ -96,6 +96,10 @@ class Writer:
     def prepared(self):
         """The drawing before it's simplified, with what the format has of its own, such as its dimensions."""
         return at_real_size(self.original)
+
+    def simplified(self):
+        """The drawing with only what the format has. One with too much in it can be cut down further."""
+        return simplify(self.prepared(), self.limits, self.tolerance, same=self.same)
 
     def can_keep(self, item):
         """Whether something that didn't change can be put in the file as it was, or has to be made again."""
@@ -191,8 +195,7 @@ class Writer:
         elif isinstance(shape, Hatch):
             self.rule(shape.boundaries, [(shape.angle, shape.spacing)], shape.pen, layer)
         elif isinstance(shape, Lines):
-            for points in shape.lines:
-                self.stroke(points, shape.pen, layer)
+            self.lines(shape, layer)
         elif isinstance(shape, Arc):
             self.round(shape, layer)
         elif isinstance(shape, Reference):
@@ -201,6 +204,11 @@ class Writer:
             self.marker(shape, layer)
         else:
             self.path(shape, layer)
+
+    def lines(self, shape, layer):
+        """Any number of lines that are one shape."""
+        for points in shape.lines:
+            self.stroke(points, shape.pen, layer)
 
     def round(self, shape, layer):
         """An arc, with what's on its ends."""

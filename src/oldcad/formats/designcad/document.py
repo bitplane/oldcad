@@ -21,6 +21,7 @@ ATTRIBUTE, HATCH, ON_ARC, SYMBOL = 15, 17, 22, 26
 MESH, ROW, WINDOW = 32, 33, 91
 ON_PAPER = 4057
 EIGHTHS = 8  # of a unit of the paper, in the points that are on it
+INCH = 1015  # how many of those units there are in one, as the size of the paper is always in inches
 WITH_TEXT = {3, 13, ATTRIBUTE, HATCH, ON_ARC, SYMBOL, *DIMENSIONS}
 MOST_POINTS = 1000000  # in one object
 MOST_RECORDS = 1000000
@@ -59,6 +60,7 @@ class Record:
     ends: int = 0
     factors: tuple = ()  # how much bigger a symbol is
     rows: list = field(default_factory=list)  # the records with the points of a mesh
+    window: dict = field(default_factory=dict)  # the numbers of one on paper, by their tags
 
 
 @dataclass
@@ -84,6 +86,7 @@ class LayoutInfo:
 
     name: str = ""
     size: tuple = (0, 0)
+    inch: float = 1  # how many of the units there are in one
     current: bool = False  # the one that's in use, if the paper shows
     unit: float = 1
     records: list = field(default_factory=list)
@@ -265,7 +268,7 @@ class _Text:
 SIZES = {1: 8, 2: 24, 4: 1, 6: 2, 7: 4, 8: 8}  # of a value, by the thousands of its number
 PAIRS = 2007, 2008  # which have two numbers and not three
 OPENS = {100, 102, 104, 110, 112, 132, 134, 150, 190, 200}  # and the next number closes each
-OBJECT, PROPERTIES, POINTS, WALL, LAYERS, END = 100, 102, 104, 190, 112, 999
+OBJECT, PROPERTIES, POINTS, WALL, LAYERS, IN_WINDOW, END = 100, 102, 104, 190, 112, 150, 999
 ABOUT_IT = [OBJECT, PROPERTIES], [OBJECT, POINTS], [OBJECT, PROPERTIES, WALL], [OBJECT, WALL]
 
 
@@ -368,6 +371,8 @@ class _Tagged:
                         if len(records) > MOST_RECORDS:
                             raise FormatError("There are too many objects")
             elif record and stack:
+                if stack == [OBJECT, IN_WINDOW]:
+                    record.window[tag] = value
                 if stack not in ABOUT_IT:
                     continue
                 self.property(record, tag, value)
@@ -490,12 +495,13 @@ class _Tagged:
                 continue
             about = dict(values(inside.stream("Layout Configuration") or b""))
             size = about.get(1103, 0), about.get(1104, 0)
-            if not all(0 < length <= FURTHEST for length in size):
+            inch = about.get(INCH, 1)
+            if not all(0 < length <= FURTHEST for length in (*size, inch)):
                 self.damaged("the size of a sheet")
                 continue
             _, records, _ = self.contents(inside.stream("Contents") or b"", "what's on a sheet")
             title = about.get(5021, b"").decode("cp1252", "replace")
-            self.found.layouts.append(LayoutInfo(title, size, bool(about.get(4061)), EIGHTHS, records))
+            self.found.layouts.append(LayoutInfo(title, size, inch, bool(about.get(4061)), EIGHTHS, records))
 
     def symbols(self, folder):
         found = {}

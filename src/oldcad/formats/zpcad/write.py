@@ -9,7 +9,7 @@ import math
 from dataclasses import replace
 
 from oldcad.formats.zpcad import document as raw
-from oldcad.formats.zpcad.convert import DETAIL, FRAME, GROUP, PENS, PROGRAM, STYLES, convert
+from oldcad.formats.zpcad.convert import DETAIL, FRAME, PENS, PROGRAM, STYLES, convert
 from oldcad.formats.zpcad.document import Detail, Document, Record, pack
 from oldcad.formats.zpcad.letters import FONTS, NUMBERS
 from oldcad.model.shapes import Arc, Area, Colour, Ellipse, Line, Lines, Marker, Pen, Text
@@ -17,7 +17,8 @@ from oldcad.shared import curves, geometry, ruling
 from oldcad.shared.atari import encode
 from oldcad.shared.black_and_white import is_plain
 from oldcad.shared.extent import around, millimetre
-from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
+from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style
+from oldcad.shared.writer import Writer
 
 BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 # The plotter's pens, as the program's own formats for plots in colour have them, and then the paper.
@@ -64,39 +65,31 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
-    if before and before.unit != original.unit:
-        before = None
-    same = _unchanged(original, before) if before else set()
-    plain = _with_pens(at_real_size(original), same)
-    new = simplify(plain, LIMITS, same=same)
-    records = _Records(new, before is not None).run()
-    settings, area = _settings(new, source if before else None)
-    detail = source.drawing.inside if before else Detail(layer=min(new.layers, default=1) - 1)
-    detail = replace(detail, records=records, whole=True).counted()
-    whole = Record(raw.DETAIL, area, inside=detail)
-    return Document(settings, whole).to_bytes(), new.notes
+    return _Writer(original).run()
 
 
 def _unchanged(original, before):
-    """The numbers of the objects that can be written as they were."""
+    """What was in the file for each object that can be written as it was, by its number."""
     were = {item.id: item for item in before.everything()}
     known = {number: layer.number for number, layer in before.layers.items()}
     if any(number in original.layers and not original.layers[number].visible for number in known):
-        return set()
-    found = set()
+        return {}
+    found = {}
     left = list(original.objects)
     while left:
         item = left.pop()
         was = were.get(item.id)
         if was == item:
-            found.add(item.id)
+            found |= {part.id: part.source for part in _all_of(item)}
         elif was and _plain(item):
             left += item.children  # as they're still in the same place
     return found
+
+
+def _all_of(item):
+    yield item
+    for child in item.children:
+        yield from _all_of(child)
 
 
 def _plain(item):
@@ -186,19 +179,36 @@ def _area(new):
     return (left + right - SCREEN * height) / 2, (bottom + top - height) / 2, height
 
 
-class _Records:
-    """Makes the records of a file."""
+class _Writer(Writer):
+    limits, document = LIMITS, Document
 
-    def __init__(self, new, known):
-        self.new, self.known = new, known
-        self.millimetre = millimetre(new)
+    def convert(self, source):
+        return convert(source)
 
-    def run(self):
-        return self.several(self.new.objects)
+    def begin(self):
+        if self.before and self.before.unit != self.original.unit:
+            self.source = self.before = None
+
+    def unchanged(self):
+        return _unchanged(self.original, self.before)
+
+    def prepared(self):
+        return _with_pens(at_real_size(self.original), self.same)
+
+    def can_keep(self, item):
+        return isinstance(self.same[item.id], Record)
+
+    def file(self):
+        self.millimetre = millimetre(self.new)
+        records = self.several(self.new.objects)
+        settings, area = _settings(self.new, self.source)
+        detail = self.source.drawing.inside if self.source else Detail(layer=min(self.new.layers, default=1) - 1)
+        detail = replace(detail, records=records, whole=True).counted()
+        return Document(settings, Record(raw.DETAIL, area, inside=detail)).to_bytes()
 
     def several(self, objects):
         """The records for some objects, with the newest first."""
-        found = [self.linked(self.item(item)) for item in objects]
+        found = [self.linked(self.made([item])) for item in objects]
         return [record for group in reversed(found) for record in group]
 
     def linked(self, records):
@@ -208,14 +218,11 @@ class _Records:
         others = [replace(record, linked=place > 0) for place, record in enumerate(others)]
         return [*points, *others[::-1]]
 
-    def item(self, item):
-        """The records for an object, with the oldest first."""
-        if isinstance(item.source, Record):
-            return [item.source]
-        if item.word == GROUP or self.new.program != PROGRAM or item.word != DETAIL:
-            found = [record for shape in item.shapes for record in self.shape(shape, item.layer)]
-            return found + [record for child in item.children for record in self.item(child)]
-        return self.detail(item)
+    def put(self, item, layer=None):
+        if item.word == DETAIL and self.new.program == PROGRAM and item.id not in self.same:
+            self.detail(item)
+        else:
+            super().put(item, layer)
 
     def detail(self, item):
         """A detail whose contents have changed."""
@@ -223,7 +230,8 @@ class _Records:
         frame = next((shape for shape in mine if isinstance(shape, Marker) and shape.kind == FRAME), None)
         children = [child for child in item.children if child.source or not frame or frame not in child.shapes]
         if not frame or len(frame.points) < 3:
-            return [record for child in children for record in self.item(child)]
+            self.found += self.made(children)
+            return
         xs, ys = zip(*(point[:2] for point in frame.points), strict=True)
         left, bottom, wide, high = min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
         height = max(high, wide / DETAIL_SCREEN) * ROOM[1]
@@ -232,17 +240,18 @@ class _Records:
         inside = Detail(raster=pack(left, bottom, wide / 10, high / 10), records=self.several(children))
         inside.frame = pack(*(value for point in frame.points for value in point[:2]))
         area = pack(x - across, y - up, x + across, y + up)
-        return [Record(raw.DETAIL, area, self.layer(item.layer), inside=inside.counted())]
+        self.found.append(Record(raw.DETAIL, area, self.layer(item.layer), inside=inside.counted()))
 
     def layer(self, number):
+        """The number of a layer in the file, where they start at 0."""
         return number - 1 if number in self.new.layers else min(self.new.layers, default=1) - 1
 
     def add(self, kind, values, layer, look=0, **more):
-        """One record in a list, or none if a number in it can't be written."""
-        if not all(abs(value) < LARGEST for value in values):
+        """One record, or none if a number in it can't be written."""
+        if all(abs(value) < LARGEST for value in values):
+            self.found.append(Record(kind, pack(*values), layer, look=look, **more))
+        else:
             self.new.note("object-lost: Something was too far away for ZPCAD, and was left out")
-            return []
-        return [Record(kind, pack(*values), layer, look=look, **more)]
 
     def look(self, pen, layer):
         """The number of the pen, and of its dashes."""
@@ -260,63 +269,62 @@ class _Records:
 
     def pen(self, colour, layer):
         """The number of the pen for a colour, or None for the paper's."""
-        if colour.by and layer + 1 in self.new.layers:
-            colour = self.new.layers[layer + 1].colour
+        layers = self.new.layers
+        if colour.by and layers:
+            colour = layers[layer if layer in layers else min(layers)].colour
         number = colour.number or 0
         return None if colour.rgb == WHITE else number if number < PENS else 0
 
-    def shape(self, shape, layer):
-        layer = self.layer(layer if shape.layer is None else shape.layer)
-        if isinstance(shape, Marker):
-            if shape.kind == FRAME:
-                return []
-            return [record for point in shape.places for record in self.add(raw.POINT, point[:2], 0)]
-        if isinstance(shape, Area):
-            return self.area(shape, layer)
-        if self.pen(shape.pen.colour, layer) is None:
-            self.new.note("colour-lost: Something white was left out")
-            return []
-        look = self.look(shape.pen, layer)
-        if isinstance(shape, Text):
-            return self.text(shape, layer, look)
-        if isinstance(shape, Line):
-            return self.line(shape, layer, look)
-        if isinstance(shape, Lines):
-            return self.lines([pair for points in shape.lines for pair in itertools.pairwise(points)], layer, look)
-        return self.arc(shape, layer, look)
+    def unseen(self, colour, layer):
+        if self.pen(colour, layer) is not None:
+            return False
+        self.new.note("colour-lost: Something white was left out")
+        return True
 
-    def line(self, shape, layer, look):
-        points = [tuple(point[:2]) for point in shape.places]
-        points = [*points, points[0]] if shape.closed else points
+    def marker(self, shape, layer):
+        for point in shape.places if shape.kind != FRAME else ():
+            self.add(raw.POINT, point[:2], 0)
+
+    def line(self, points, pen, layer):
+        points, look = [tuple(point[:2]) for point in points], self.look(pen, layer)
         pairs = list(itertools.pairwise(points))
-        pairs = [pair for pair in pairs if pair[0] != pair[1]] or pairs[:1]
-        return [record for start, end in pairs for record in self.add(raw.LINE, (*start, *end), layer, look)]
+        for start, end in [pair for pair in pairs if pair[0] != pair[1]] or pairs[:1]:
+            self.add(raw.LINE, (*start, *end), self.layer(layer), look)
 
-    def lines(self, pairs, layer, look):
+    def lines(self, shape, layer):
+        if not self.unseen(shape.pen.colour, layer):
+            self.hatching(shape.lines, shape.pen, layer)
+
+    def hatching(self, lines, pen, layer):
         """A hatching, which can be any lines."""
+        pairs = (pair for points in lines for pair in itertools.pairwise(points))
         pairs = [pair for pair in pairs if all(abs(value) < LARGEST for point in pair for value in point[:2])]
-        found = []
+        look = self.look(pen, layer)
         for start in range(0, len(pairs), MOST_LINES):
             values = [value for pair in pairs[start : start + MOST_LINES] for point in pair for value in point[:2]]
-            found += self.add(raw.HATCHING, values, layer, look)
-        return found
+            self.add(raw.HATCHING, values, self.layer(layer), look)
 
-    def arc(self, shape, layer, look):
+    def path(self, shape, layer):
+        if isinstance(shape, Ellipse):
+            self.round(shape, layer)
+        else:
+            super().path(shape, layer)
+
+    def round(self, shape, layer):
         """It always goes anticlockwise, and it's whole if it ends where it starts."""
         start, end = sorted((shape.start, shape.end))
+        if end == start or self.unseen(shape.pen.colour, layer):
+            return
         angle = getattr(shape, "angle", 0)
         radii = (shape.radius,) * 2 if isinstance(shape, Arc) else shape.radii
-        if end - start >= math.tau * (1 - 1e-9):
-            start = end = 0
-        elif end == start:
-            return []
-        else:
-            start, end = start % math.tau, end % math.tau
-        return self.add(raw.ARC, (*shape.centre[:2], *map(abs, radii), angle, start, end), layer, look)
+        whole = end - start >= math.tau * (1 - 1e-9)
+        ends = (0, 0) if whole else (start % math.tau, end % math.tau)
+        values = *shape.centre[:2], *map(abs, radii), angle, *ends
+        self.add(raw.ARC, values, self.layer(layer), self.look(shape.pen, layer))
 
     def area(self, shape, layer):
         """The lines that fill an area, and those round it."""
-        fill, found = shape.fill, []
+        fill = shape.fill
         ink = self.pen(fill.colour, layer)
         if ink is None and not is_plain(fill):
             # White dots on something else are the other way round.
@@ -330,16 +338,15 @@ class _Records:
             edges = [[point[:2] for point in edge] for edge in curves.boundaries(shape, fine)]
             lines = self.filling(fill, [edge for edge in edges if len(edge) > 2])
             self.new.note("fill-changed: A filled area became lines")
-            found = self.lines(lines, layer, ink)
+            self.hatching(lines, Pen(colour=Colour(ink, PALETTE[ink])), layer)
         pen = shape.pen
         if not pen:
             if white:
-                return found
+                return
             pen = Pen(colour=fill.colour)
         for edge in shape.boundaries:
             edge = Line(edge, pen, not (shape.pen and shape.open)) if isinstance(edge, list) else replace(edge, pen=pen)
-            found += self.shape(replace(edge, layer=layer + 1), None)
-        return found
+            self.shape(edge, layer)
 
     def filling(self, fill, edges):
         if not edges:
@@ -352,10 +359,8 @@ class _Records:
             found += geometry.hatch_lines(edges, spacing * self.millimetre, angle, geometry.MOST_CORNERS)
         return found
 
-    def text(self, shape, layer, look):
-        said = shape.text
-        if not said.strip() or shape.height <= 0:
-            return []
+    def text(self, shape, layer):
+        said, look = shape.text, self.look(shape.pen, layer)
         number = NUMBERS.get(shape.font, 0)
         font = FONTS[number]
         codes = bytes(encode(said))
@@ -366,6 +371,5 @@ class _Records:
         height = -shape.height if shape.mirrored else shape.height
         lean = math.pi / 2 - (-shape.slant if shape.mirrored else shape.slant)
         x, y = shape.position[:2]
-        return self.add(
-            raw.TEXT, (x, y, height, width, shape.angle, lean), layer, look, font=number, text=codes + b"\0"
-        )
+        values = x, y, height, width, shape.angle, lean
+        self.add(raw.TEXT, values, self.layer(layer), look, font=number, text=codes + b"\0")

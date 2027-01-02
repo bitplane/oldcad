@@ -517,7 +517,7 @@ class _Simplifier:
                 if self.limits.several:
                     together.append(replace(part, layer=on))
                     continue
-                known = not found and len(item.picture) == 1
+                known = not found and len(picture) == 1
                 found.append(drawing.Object(item.id if known else self.number(), item.word, on, shapes=[part]))
         self.measured = measured
         if together:

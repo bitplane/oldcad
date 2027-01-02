@@ -11,7 +11,8 @@ from oldcad.formats.firstcadd.document import Document, Record
 from oldcad.model.shapes import Arc, Bezier, BSpline, Conic, Ellipse, Line, Marker, Reference, Spline, Text
 from oldcad.shared import curves, lettering
 from oldcad.shared.fonts.risccad import FONT
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits
+from oldcad.shared.writer import Writer
 
 CURVES = Spline, Bezier, BSpline, Conic, Ellipse
 OWN_FONT = b"OLDCAD"  # the name of the one that new letters are in
@@ -46,27 +47,11 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. A component or a
     font stays one if there's nothing new beside it.
     """
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and replace(before, notes=original.notes) == original:
-        return source.to_bytes(), []
-    same = _unchanged(before, original) if before and before.unit == original.unit else set()
-    shown = {item.id for item in original.objects if item.word == SHOWN and item.id in same}
-    only_shown = bool(shown) and len(shown) == len(original.objects)
-    if not only_shown:
-        same -= shown
-    limits = replace(LIMITS, keeps_copy=_Copies(original).fits)
-    new = simplify(at_real_size(original), limits, same=same)
-    if len(new.symbols) > DEFINITIONS:
-        shapes = tuple(kind for kind in LIMITS.shapes if kind is not Reference)
-        same = {item.id for item in original.objects if item.id in same and not _has_copy(item)}
-        new = simplify(at_real_size(original), replace(limits, shapes=shapes), same=same)
-        new.symbols = []
-    return _Writer(original, new, source, same, only_shown).run(), new.notes
+    return _Writer(original).run()
 
 
 def _unchanged(before, original):
-    """The numbers of the objects and symbols that are as they were in the file, and still mean the same."""
+    """What was in the file for the objects and symbols that are as they were there, and still mean the same."""
     were = {item.id: item for item in (*before.objects, *before.symbols)}
     names = {item.id: item.name for item in before.symbols}
     now = {item.id: item.name for item in original.symbols}
@@ -78,7 +63,7 @@ def _unchanged(before, original):
         targets = {shape.target for part in parts for shape in part.shapes if isinstance(shape, Reference)}
         return were.get(item.id) == item and all(now.get(target) == names.get(target) for target in targets)
 
-    return {item.id for item in (*original.objects, *original.symbols) if is_same(item)}
+    return {item.id: item.source for item in (*original.objects, *original.symbols) if is_same(item)}
 
 
 def _has_copy(item):
@@ -128,18 +113,33 @@ def _is_level(angle):
     return abs(math.remainder(angle, math.tau)) < SAME
 
 
-class _Writer:
-    def __init__(self, original, new, source, same, only_shown):
-        self.new, self.source, self.same, self.only_shown = new, source, same, only_shown
-        self.known = {item.id: item for item in original.everything()}
-        self.letters = {}  # the records of each definition, by name
-        self.components = {}
-        self.numbers = {}  # of the components, by name
-        self.names = {}  # of the components, by the number of the symbol
-        self.order = {}  # of the definitions in the file that the drawing came from
-        self.in_symbol = False
-        if source:
-            self.collect(source)
+class _Writer(Writer):
+    document = Document
+
+    def convert(self, source):
+        return replace(convert(source), notes=self.original.notes)
+
+    def begin(self):
+        self.limits = replace(LIMITS, keeps_copy=_Copies(self.original).fits)
+        self.only_shown = False
+
+    def unchanged(self):
+        if self.before.unit != self.original.unit:
+            return {}
+        same, objects = _unchanged(self.before, self.original), self.original.objects
+        shown = {item.id for item in objects if item.word == SHOWN and item.id in same}
+        self.only_shown = bool(shown) and len(shown) == len(objects)
+        return same if self.only_shown else {number: kept for number, kept in same.items() if number not in shown}
+
+    def simplified(self):
+        new = super().simplified()
+        if len(new.symbols) > DEFINITIONS:
+            self.limits = replace(self.limits, shapes=tuple(kind for kind in LIMITS.shapes if kind is not Reference))
+            plain = {item.id for item in self.original.objects if not _has_copy(item)}
+            self.same = {number: kept for number, kept in self.same.items() if number in plain}
+            new = super().simplified()
+            new.symbols = []
+        return new
 
     def collect(self, source):
         """Find the definitions of the letters in the file that the drawing came from, and of its components."""
@@ -155,9 +155,16 @@ class _Writer:
             if record.kind in raw.STARTS.values():
                 members = None
 
-    def run(self):
-        new, was = self.new, self.components
+    def file(self):
+        new, source = self.new, self.source
+        self.known = {item.id: item for item in self.original.everything()}
+        self.letters = {}  # the records of each definition, by name
         self.components = {}
+        self.names = {}  # of the components, by the number of the symbol
+        self.order = {}  # of the definitions in the file that the drawing came from
+        if source:
+            self.collect(source)
+        was, self.components = self.components, {}
         taken = set()
         for symbol in new.symbols:
             # One that's the same keeps its name, whatever that is.
@@ -176,7 +183,7 @@ class _Writer:
             if symbol.id in self.same:
                 self.components[name] = [self.numbered(record, number) for record in was[name]]
                 continue
-            members = [record for item in symbol.children or [symbol] for record in self.item(item)]
+            members = self.made(symbol.children or [symbol])
             members = [
                 record if record.kind == raw.PLACED_COMPONENT else replace(record, component=number)
                 for record in members
@@ -186,7 +193,7 @@ class _Writer:
             )
             self.components[name] = [replace(start, name=name), *members, end]
         self.in_symbol = False
-        loose = [] if self.only_shown else [record for item in new.objects for record in self.item(item)]
+        loose = [] if self.only_shown else self.made(new.objects)
         used = {record.name for record in itertools.chain(loose, *self.components.values())}
         letters = [found for name, found in self.letters.items() if self.only_shown or name in used]
         if len(letters) > DEFINITIONS:
@@ -198,11 +205,11 @@ class _Writer:
             (*self.components.values(), *letters), key=lambda found: self.order.get(_key(found), math.inf)
         )
         records = [record for found in definitions for record in found] + loose
-        document = Document(records, bool(self.source and self.source.for_pc))
+        document = Document(records, bool(source and source.for_pc))
         if document.for_pc or document.is_font:
             document.end = b""
-        elif self.source and self.source.end:
-            document.end = self.source.end
+        elif source and source.end:
+            document.end = source.end
         return document.to_bytes()
 
     def numbered(self, record, number):
@@ -228,61 +235,69 @@ class _Writer:
             )
         return short
 
-    def item(self, item):
-        """The records for an object that's been cut down to what there is."""
-        if item.id in self.same:
-            found = item.source if isinstance(item.source, list) else [item.source]
-            return [self.numbered(record, 0) if record.kind == raw.PLACED_COMPONENT else record for record in found]
-        found = [record for shape in item.shapes for record in self.shape(shape, item)]
-        found += [record for child in item.children for record in self.item(child)]
-        layer = 0 if self.in_symbol else item.layer or 0
-        return [replace(record, layer=layer) for record in found]
+    def keep(self, item, layer):
+        kept = self.same[item.id]
+        for record in kept if isinstance(kept, list) else [kept]:
+            self.found.append(self.numbered(record, 0) if record.kind == raw.PLACED_COMPONENT else record)
 
-    def shape(self, shape, item):
-        layer = item.layer or 0
-        if isinstance(shape, Marker):
-            # The colour isn't in the shape, but in the sign that was drawn for it.
-            old = self.known.get(item.id)
-            ours = old and isinstance(old.source, Record) and old.drawn
-            colour = self.colour(ours[0].pen.colour if ours else None, layer)
-            return [Record(raw.POINT, colour=colour, points=[point[:2]]) for point in shape.places]
-        if isinstance(shape, Reference):
-            return [self.copy(shape, layer)]
-        look = {"colour": self.colour(shape.pen.colour, layer), "style": _style(shape.pen)}
-        if isinstance(shape, Text):
-            return self.text(shape, look)
-        if isinstance(shape, Arc):
-            return [_arc(shape, look)]
-        if isinstance(shape, Ellipse) and abs(shape.end - shape.start) >= math.tau * (1 - 1e-9):
-            return [_ellipse(shape, look)]
-        if isinstance(shape, CURVES):
-            return self.curve(shape, look)
-        return self.line(shape, look, item)
+    def parts(self, item, layer):
+        self.item = item
+        super().parts(item, layer)
 
-    def copy(self, shape, layer):
+    def add(self, kind, layer, **more):
+        self.found.append(Record(kind, layer=0 if self.in_symbol else layer or 0, **more))
+
+    def look(self, pen, layer):
+        return {"colour": self.colour(pen.colour, layer), "style": _style(pen)}
+
+    def marker(self, shape, layer):
+        # The colour isn't in the shape, but in the sign that was drawn for it.
+        old = self.known.get(self.item.id)
+        ours = old and isinstance(old.source, Record) and old.drawn
+        colour = self.colour(ours[0].pen.colour if ours else None, layer)
+        for point in shape.places:
+            self.add(raw.POINT, layer, colour=colour, points=[point[:2]])
+
+    def reference(self, shape, layer):
         name = self.names[shape.target]
         across, up = shape.place.scale
         scale = across, -up if shape.place.mirrored else up
         points = [shape.place.origin[:2], scale, (math.degrees(shape.place.angle) % 360, 0)]
         colour = self.colour(shape.colour, layer)
-        return Record(raw.PLACED_COMPONENT, component=self.numbers[name], colour=colour, points=points, name=name)
+        self.add(raw.PLACED_COMPONENT, layer, component=self.numbers[name], colour=colour, points=points, name=name)
 
-    def line(self, shape, look, item):
+    def round(self, shape, layer):
+        kind, points = _arc(shape)
+        self.add(kind, layer, points=points, **self.look(shape.pen, layer))
+
+    def path(self, shape, layer):
+        look = self.look(shape.pen, layer)
+        if isinstance(shape, Ellipse) and abs(shape.end - shape.start) >= math.tau * (1 - 1e-9):
+            self.add(raw.ELLIPSE, layer, points=_ends(shape), **look)
+        elif isinstance(shape, CURVES):
+            self.curve(shape, layer, look)
+        else:
+            self.corners(shape, layer, look)
+
+    def corners(self, shape, layer, look):
+        """A line with any number of corners, as the nearest thing that the program has."""
         points = [point[:2] for point in shape.places]
         points = [point for number, point in enumerate(points) if not number or point != points[number - 1]]
         if len(points) == 1:
             points *= 2
         if shape.closed and len(points) == 4:
-            return [Record(raw.RECTANGLE, points=points, **look)]
-        if shape.closed and not self.in_symbol and (record := _polygon(points, look)):
-            return [record]
-        if item.word == "curve" and (found := self.old_curve(points, item)):
-            return [Record(raw.CURVE, points=found, **look)]
-        if shape.closed and len(points) > 2:
-            points.append(points[0])
-        if len(points) > 2:
-            self.new.note("line-changed: A line with corners became single lines")
-        return [Record(raw.LINE, points=list(pair), **look) for pair in itertools.pairwise(points)]
+            self.add(raw.RECTANGLE, layer, points=points, **look)
+        elif shape.closed and not self.in_symbol and (centre := _centre_of(points)):
+            self.add(raw.POLYGON, layer, detail=len(points), points=[centre, points[0]], **look)
+        elif self.item.word == "curve" and (found := self.old_curve(points, self.item)):
+            self.add(raw.CURVE, layer, points=found, **look)
+        else:
+            if shape.closed and len(points) > 2:
+                points.append(points[0])
+            if len(points) > 2:
+                self.new.note("line-changed: A line with corners became single lines")
+            for pair in itertools.pairwise(points):
+                self.add(raw.LINE, layer, points=list(pair), **look)
 
     def old_curve(self, points, item):
         """The points of a curve that came from the program and was only moved, turned or scaled."""
@@ -298,7 +313,7 @@ class _Writer:
         same = len(again) == len(points) and all(map(lambda a, b: math.dist(a, b) <= 1e-4 * size, again, points))
         return found if same else None
 
-    def curve(self, shape, look):
+    def curve(self, shape, layer, look):
         """Curves that go through enough of the points of any other kind of curve."""
         tolerance = _size(curves.flatten(shape, math.inf)) / FINENESS or 1e-9
         points = curves.flatten(shape, tolerance / 4)
@@ -306,15 +321,14 @@ class _Writer:
             "curve-changed: A curve goes through points of the old one, and the program bends it between them",
             tolerance,
         )
-        found = []
         for run in places.runs(points):
             for start in range(0, len(run) - 1, CURVE_POINTS - 1):
                 part = places.fewest(run[start : start + CURVE_POINTS], tolerance)
-                found.append(Record(raw.LINE if len(part) == 2 else raw.CURVE, points=part, **look))
-        return found
+                self.add(raw.LINE if len(part) == 2 else raw.CURVE, layer, points=part, **look)
 
-    def text(self, shape, look):
+    def text(self, shape, layer):
         """One record for each letter, and the definitions of the letters."""
+        look = self.look(shape.pen, layer)
         font = shape.font.encode("latin-1", "replace")
         codes = [ord(letter) for letter in shape.text]
         if not all(font + bytes([code]) in self.letters for code in codes):
@@ -327,13 +341,11 @@ class _Writer:
         size = shape.width / tables.LETTER
         scale = size, -shape.height if shape.mirrored else shape.height
         turn = math.degrees(shape.angle) % 360, 0
-        found = []
         for number, code in enumerate(codes):
             along = number * size * tables.STEP
             place = shape.position[0] + along * cos, shape.position[1] + along * sin
             name = font + bytes([code])
-            found.append(Record(raw.PLACED_LETTER, detail=code, points=[place, scale, turn], name=name, **look))
-        return found
+            self.add(raw.PLACED_LETTER, layer, detail=code, points=[place, scale, turn], name=name, **look)
 
     def define(self, letter):
         """Put one of our own letters in the file."""
@@ -367,7 +379,8 @@ def _style(pen):
     return next((number for number, dots in tables.LINE_TYPES.items() if dots == tuple(pen.dots)), 0)
 
 
-def _arc(shape, look):
+def _arc(shape):
+    """What an arc is for the program, and its points."""
     x, y = shape.centre[:2]
     turn = shape.end - shape.start
 
@@ -375,25 +388,25 @@ def _arc(shape, look):
         return x + shape.radius * math.cos(angle), y + shape.radius * math.sin(angle)
 
     if abs(turn) >= math.tau * (1 - 1e-9):
-        return Record(raw.CIRCLE, points=[(x, y), at(shape.start)], **look)
+        return raw.CIRCLE, [(x, y), at(shape.start)]
     points = [at(shape.start + turn * part) for part in (0, 0.5, 1)]
     if shape.radius * (1 - math.cos(turn / 2)) <= SAME * max(abs(value) for point in points for value in point):
         # The program can't find the circle for something this flat.
-        return Record(raw.LINE, points=points[::2], **look)
-    return Record(raw.ARC, points=points, **look)
+        return raw.LINE, points[::2]
+    return raw.ARC, points
 
 
-def _ellipse(shape, look):
+def _ends(shape):
+    """Both ends of each axis of an ellipse."""
     x, y = shape.centre[:2]
     cos, sin = math.cos(shape.angle), math.sin(shape.angle)
     across, up = shape.radii
     along, over = (across * cos, across * sin), (-up * sin, up * cos)
-    points = [(x + way * a, y + way * b) for a, b in (along, over) for way in (-1, 1)]
-    return Record(raw.ELLIPSE, points=points, **look)
+    return [(x + way * a, y + way * b) for a, b in (along, over) for way in (-1, 1)]
 
 
-def _polygon(points, look):
-    """A regular polygon, if the corners make one."""
+def _centre_of(points):
+    """The middle of a regular polygon, if the corners make one."""
     sides = len(points)
     if not 3 <= sides <= 255:
         return None
@@ -402,7 +415,7 @@ def _polygon(points, look):
     for corners in (points, [points[0], *points[:0:-1]]):
         there = places.polygon(centre, points[0], sides)
         if all(map(lambda a, b: math.dist(a, b) <= near, corners, there)):
-            return Record(raw.POLYGON, detail=sides, points=[centre, points[0]], **look)
+            return centre
     return None
 
 

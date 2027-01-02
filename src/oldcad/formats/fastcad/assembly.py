@@ -1,5 +1,6 @@
 """The sheets that FastCAD puts its prints together on. Each window on one shows a drawing from a file."""
 
+import math
 from dataclasses import replace
 
 from oldcad.errors import FormatError
@@ -12,10 +13,10 @@ NAME, COUNT = slice(2, 33), 103
 DIRECTION, SIZE = 38, 42  # of the paper, as Windows has them for a printer
 SIDEWAYS = 2
 TENTHS = 10  # of a millimetre
-EVERYTHING, ON_SCREEN = 0, 2  # what of the drawing a window shows
+EVERYTHING, NAMED, ON_SCREEN = range(3)  # what of the drawing a window shows
 FITTED = 0
 FRAMED = 1
-FILE = slice(70, 330)
+VIEW, FILE = slice(38, 70), slice(70, 330)
 
 
 def add(new, entity, numbers, read):
@@ -31,17 +32,19 @@ def add(new, entity, numbers, read):
     frames = []
     for start in range(HEAD, HEAD + count * WINDOW, WINDOW):
         _, left, low, right, high, shows, scaling = raw.numbers("I4f2I", data, start)
-        flags = raw.numbers("I", data, start + 36)[0]
+        on_paper, in_drawing = raw.numbers("2f", data, start + 28)
+        (flags,) = raw.numbers("H", data, start + 36)
         if not (left < right and low < high):
             continue
         name = raw.string(data[start:][FILE]).lstrip("$")
         other = read(name)
-        box = _shown(other, shows) if other and scaling == FITTED else None
+        box = _shown(other, shows, raw.string(data[start:][VIEW])) if other else None
+        scale = None if scaling == FITTED else in_drawing / on_paper if on_paper else 0
         window = drawing.View(size=(right - left, high - low), unit="mm", corner=(left, low), sheet=place, open=False)
         if box:
-            _look_at(new, window, other, box, numbers)
+            _look_at(new, window, other, box, scale, numbers)
         else:
-            what = "nobody knows at what scale it is" if other else "that's in another file"
+            what = "there's nothing there" if other else "that's in another file"
             new.note(f"view-lost: What a window on the paper shows isn't drawn, as {what}")
         new.views[max(new.views, default=0) + 1] = window
         if flags & FRAMED:
@@ -52,20 +55,23 @@ def add(new, entity, numbers, read):
         new.objects.append(drawing.Object(next(numbers), "frame", view=paper, shapes=frames))
 
 
-def _shown(other, shows):
+def _shown(other, shows, name):
     """The part of a drawing that a window shows."""
+    if shows == NAMED:
+        return next((view.box for view in reversed(other.saved_views) if view.name.lower() == name.lower()), None)
     if shows == ON_SCREEN:
         return other.last_view and other.last_view.box
     corners = other.extent() if shows == EVERYTHING else None
     return corners and (*corners[0][:2], *corners[1][:2])
 
 
-def _look_at(new, window, other, box, numbers):
-    """Point a window at a part of a drawing, which is as big as fits, in the middle."""
+def _look_at(new, window, other, box, scale, numbers):
+    """Point a window at a part of a drawing, which goes in the middle. Without a scale it's as big as fits."""
     left, low, right, high = box
     size, paper = drawing.UNITS.get(other.unit, drawing.UNITS["in"]), window.size
-    scale = max(length * size / room for length, room in zip((right - left, high - low), paper, strict=True))
-    if not scale:
+    if scale is None:
+        scale = max(length * size / room for length, room in zip((right - left, high - low), paper, strict=True))
+    if not 0 < scale < math.inf:
         return
     window.unit, window.scale, window.ratio = other.unit, scale, scale
     window.size = tuple(length * scale / size for length in paper)

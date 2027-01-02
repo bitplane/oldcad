@@ -16,7 +16,8 @@ from oldcad.shared.black_and_white import in_black_and_white, is_plain
 from oldcad.shared.ends import ARROW
 from oldcad.shared.extent import around
 from oldcad.shared.lettering import KNOWN
-from oldcad.shared.simplify import Limits, at_real_size, simplify
+from oldcad.shared.simplify import Limits, at_real_size
+from oldcad.shared.writer import Writer
 
 REPLACE = 1  # the usual writing mode
 MOST_POINTS = 255  # that there's room for in one line or area
@@ -77,42 +78,7 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. A block stays
     one, and anything else becomes a drawing.
     """
-    source = original.source if isinstance(original.source, Document) else None
-    before = convert(source) if source else None
-    if before and before == original:
-        return source.to_bytes(), []
-    same = set()
-    if before and (before.unit, before.front, before.views) == (original.unit, original.front, original.views):
-        were = {item.id: item for item in before.objects}
-        same = {item.id for item in original.objects if were.get(item.id) == item}
-    else:
-        source = source if source and not source.header and not original.front else None
-    paper = _Paper(original, source)
-    plain, coloured = in_black_and_white(at_real_size(original), same)
-    if source and not source.header:
-        plain.unit = paper.unit  # as a block doesn't have one, and nothing changes that
-    new = simplify(plain, replace(LIMITS, unit=paper.unit), same=same)
-    if coloured:
-        new.note("colour-changed: Its colours are black and white, as the Atari's screen was")
-    names = before.layers if before else {}
-    lost = [
-        layer
-        for number, layer in new.layers.items()
-        if layer.name not in ("", tables.NAMES.get(number)) and layer != names.get(number)
-    ]
-    if lost:
-        new.note("layer-lost: The names of the layers were left out, as MultiCAD keeps them in another file")
-    items = _Items(new, paper, same).run()
-    document = Document(paper.header(source, items), items)
-    data = document.to_bytes()
-    size = len(data) - raw.HEADER
-    if size > MOST:
-        new.note(
-            f"file-info: It takes up {size} bytes, and MultiCAD only has room for {MOST}, unless it's set to have more"
-        )
-    elif size > FREE:
-        new.note(f"file-info: It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}")
-    return data, new.notes
+    return _Writer(original).run()
 
 
 class _Paper:
@@ -192,30 +158,68 @@ def _fits(wide, high, size, scale):
     return min(wide, high) <= size[0] * MARGIN * scale and max(wide, high) <= size[1] * MARGIN * scale
 
 
-class _Items:
-    """Makes the items of a file."""
+class _Writer(Writer):
+    document = Document
 
-    def __init__(self, new, paper, same):
-        self.new, self.paper, self.same = new, paper, same
-        self.found = []
+    def convert(self, source):
+        return convert(source)
 
-    def run(self):
-        for item in self.new.objects:
-            if item.id in self.same:
-                self.found.append(item.source)
-                continue
-            self.was = item.source
-            for shape in item.shapes:
-                layer = item.layer if shape.layer is None else shape.layer
-                self.layer = min(self.new.layers) if layer is None else layer
-                self.shape(shape)
+    def begin(self):
+        before, original, source = self.before, self.original, self.source
+        self.names = before.layers if before else {}
+        self.looks = {item.id: item.source for item in original.everything()} if before else {}
+        self.fixed = before and (before.unit, before.front, before.views) == (
+            original.unit,
+            original.front,
+            original.views,
+        )
+        if source and not self.fixed and (source.header or original.front):
+            self.source = self.before = None
+        self.paper = _Paper(original, self.source)
+        self.limits = replace(LIMITS, unit=self.paper.unit)
+
+    def unchanged(self):
+        return super().unchanged() if self.fixed else {}
+
+    def prepared(self):
+        plain, coloured = in_black_and_white(at_real_size(self.original), self.same)
+        if self.source and not self.source.header:
+            plain.unit = self.paper.unit  # as a block doesn't have one, and nothing changes that
+        if coloured:
+            self.notes.append("colour-changed: Its colours are black and white, as the Atari's screen was")
+        return plain
+
+    def file(self):
+        new = self.new
+        if any(
+            layer.name not in ("", tables.NAMES.get(number)) and layer != self.names.get(number)
+            for number, layer in new.layers.items()
+        ):
+            new.note("layer-lost: The names of the layers were left out, as MultiCAD keeps them in another file")
+        items = self.made(new.objects)
         if self.paper.offset != (0, 0) and self.paper.chosen:
-            self.new.note("place-changed: It was moved, as the corner of the sheet is always at 0")
-        return self.found
+            new.note("place-changed: It was moved, as the corner of the sheet is always at 0")
+        data = Document(self.paper.header(self.source, items), items).to_bytes()
+        size = len(data) - raw.HEADER
+        if size > MOST:
+            new.note(
+                f"file-info: It takes up {size} bytes, and MultiCAD only has room for {MOST}, "
+                "unless it's set to have more"
+            )
+        elif size > FREE:
+            new.note(
+                f"file-info: It takes up {size} bytes, and the free version of MultiCAD only shows what's over {FREE}"
+            )
+        return data
 
-    def add(self, kind, numbers, look, text=b""):
+    def parts(self, item, layer):
+        self.was = self.looks.get(item.id)  # which can say more about a text than a drawing does
+        super().parts(item, layer)
+
+    def add(self, kind, layer, numbers, look, text=b""):
+        layer = min(self.new.layers) if layer is None else layer
         spare = bytes(1 - len(text) % 2) if text or kind in (raw.LABEL, raw.TEXT) else b""
-        self.found.append(Item(kind, self.layer, tuple(map(float, numbers)), bytes(look), text, spare))
+        self.found.append(Item(kind, layer, tuple(map(float, numbers)), bytes(look), text, spare))
 
     def at(self, point):
         return tuple(
@@ -225,23 +229,21 @@ class _Items:
     def long(self, length):
         return length * self.paper.stretch
 
-    def shape(self, shape):
-        if isinstance(shape, Area):
-            self.area(shape)
-        elif isinstance(shape, Text):
-            self.text(shape)
-        elif shape.pen.width:
-            self.wide(shape)
+    def path(self, shape, layer):
+        if shape.pen.width:
+            self.wide(shape, layer)
         else:
-            self.line(shape)
+            self.drawn(shape, layer)
+
+    round = path
 
     # Lines.
 
-    def wide(self, shape):
+    def wide(self, shape, layer):
         """A line with a real width. It's an area if that's more than a few dots, as the program's own thick lines are."""
         pen = shape.pen
         if pen.width / self.paper.dot * DOT <= THIN:
-            self.line(replace(shape, pen=replace(pen, width=0)))
+            self.drawn(replace(shape, pen=replace(pen, width=0)), layer)
             return
         if any(pen.dots):
             self.new.note("dash-lost: A wide line lost its dashes")
@@ -250,9 +252,9 @@ class _Items:
                 edge = geometry.widen(points[start : start + MOST_POINTS // 2 - 1], pen.width)
                 if edge:
                     edge = edge[:-1] if edge[0] == edge[-1] else edge
-                    self.area(Area([edge], Fill(pen.colour), replace(pen, weight=1, width=0, dots=())))
+                    self.area(Area([edge], Fill(pen.colour), replace(pen, weight=1, width=0, dots=())), layer)
 
-    def line(self, shape):
+    def drawn(self, shape, layer):
         pen, ends = shape.pen, getattr(shape, "ends", ("", ""))
         if any(ends):
             usual = [
@@ -260,33 +262,34 @@ class _Items:
                 for end, size in zip(ends, shape.end_sizes, strict=True)
             ]
             if not all(good for good, end in zip(usual, ends, strict=True) if end):
-                self.line(replace(shape, ends=("", ""), end_sizes=(0, 0)))
+                self.drawn(replace(shape, ends=("", ""), end_sizes=(0, 0)), layer)
                 for part in parts.line_ends(shape, self.paper.dot / DOT):
-                    self.area(replace(part, pen=replace(part.pen, weight=1), fill=Fill(part.fill.colour)))
+                    part = replace(part, pen=replace(part.pen, weight=1), fill=Fill(part.fill.colour))
+                    self.area(part, layer)
                 return
         style = _STYLES.get(pen.dots, 1)
         look = [pen.weight, _ink(pen.colour), style, *(ARROW if end == "arrow" else 0 for end in ends), REPLACE]
         plain = pen.weight == 1 and style == 1
         if isinstance(shape, Line):
             if len(shape.places) == 2:
-                self.add(raw.LINE, [*self.at(shape.places[0]), *self.at(shape.places[1])], look)
+                self.add(raw.LINE, layer, [*self.at(shape.places[0]), *self.at(shape.places[1])], look)
             elif plain and shape.closed and parts.is_box(shape.places):
-                self.box(shape.places, _hollow(look[1]))
+                self.box(shape.places, layer, _hollow(look[1]))
             else:
                 points = [*shape.places, shape.places[0]] if shape.closed else shape.places
-                self.add(raw.POLYLINE, [value for point in points for value in self.at(point)], [*look, 0])
+                self.add(raw.POLYLINE, layer, [value for point in points for value in self.at(point)], [*look, 0])
             return
         shape = parts.untilted(shape)
         if shape is None or isinstance(shape, Ellipse) and shape.angle:
             self.new.note("curve-changed: A curve became short lines", self.paper.dot / 4)
             for points in curves.strokes(shape, self.paper.dot / 4):
                 for start in range(0, len(points) - 1, MOST_POINTS - 1):
-                    self.line(Line(points[start : start + MOST_POINTS], pen))
+                    self.drawn(Line(points[start : start + MOST_POINTS], pen), layer)
             return
         turn = shape.end - shape.start
         if abs(turn) >= math.tau * (1 - 1e-6):
             if plain and not any(ends):
-                self.round(shape, _hollow(look[1]))
+                self.whole_round(shape, layer, _hollow(look[1]))
                 return
             angles = 0, 360
         else:
@@ -297,22 +300,22 @@ class _Items:
             angles = [_degrees(angle) for angle in angles]
         radii = (shape.radius,) if isinstance(shape, Arc) else shape.radii
         kind = raw.ARC if isinstance(shape, Arc) else raw.ELLIPSE_ARC
-        self.add(kind, [*self.at(shape.centre), *map(self.long, radii), *angles], look)
+        self.add(kind, layer, [*self.at(shape.centre), *map(self.long, radii), *angles], look)
 
     # Areas.
 
-    def round(self, shape, look):
+    def whole_round(self, shape, layer, look):
         if isinstance(shape, Arc):
-            self.add(raw.CIRCLE, [*self.at(shape.centre), self.long(shape.radius)], look)
+            self.add(raw.CIRCLE, layer, [*self.at(shape.centre), self.long(shape.radius)], look)
         else:
-            self.add(raw.ELLIPSE, [*self.at(shape.centre), *map(self.long, shape.radii)], look)
+            self.add(raw.ELLIPSE, layer, [*self.at(shape.centre), *map(self.long, shape.radii)], look)
 
-    def box(self, points, look):
+    def box(self, points, layer, look):
         left, bottom = self.at(tuple(map(min, *points)))
         right, top = self.at(tuple(map(max, *points)))
-        self.add(raw.RECTANGLE, [left, bottom, right - left, top - bottom], look)
+        self.add(raw.RECTANGLE, layer, [left, bottom, right - left, top - bottom], look)
 
-    def area(self, shape):
+    def area(self, shape, layer):
         fill, pen = shape.fill, shape.pen
         interior, style = _FILLS.get(fill.dots, (2, 8))
         colour, mode = _ink(fill.colour), REPLACE
@@ -330,23 +333,22 @@ class _Items:
             edge = curves.flatten(edge, self.paper.dot / 4)
             edge = edge[:-1] if math.dist(edge[0], edge[-1]) < 1e-9 else edge
         if not isinstance(edge, list):
-            self.round(edge, look)
+            self.whole_round(edge, layer, look)
         elif parts.is_box(edge):
-            self.box(edge, look)
+            self.box(edge, layer, look)
         else:
             for points in geometry.cut_up(edge, MOST_POINTS) if len(edge) > MOST_POINTS else [edge]:
-                self.add(raw.POLYGON, [value for point in points for value in self.at(point)], look[:5])
+                self.add(raw.POLYGON, layer, [value for point in points for value in self.at(point)], look[:5])
         if pen and not around:
-            self.line(replace(edge, pen=pen) if not isinstance(edge, list) else Line(edge, pen, not shape.open))
+            edge = replace(edge, pen=pen) if not isinstance(edge, list) else Line(edge, pen, not shape.open)
+            self.drawn(edge, layer)
 
     # Texts.
 
-    def text(self, shape):
-        if not shape.text.strip() or shape.height <= 0:
-            return
+    def text(self, shape, layer):
         said, angle = bytes(encode(shape.text)), math.degrees(shape.angle) % 360
         colour = _ink(shape.pen.colour)
-        if shape.font == letters.SYSTEM and not shape.mirrored and self.label(shape, said, angle, colour):
+        if shape.font == letters.SYSTEM and not shape.mirrored and self.label(shape, layer, said, angle, colour):
             return
         name = shape.font if shape.font in letters.FONTS else letters.LINE
         if set(shape.text) - {" "} - set(KNOWN[name].letters):
@@ -364,9 +366,9 @@ class _Items:
             look = self.was.look[2], colour, *self.was.look[4:6]
         way = letters.UPSIDE_DOWN if shape.mirrored else 0
         look = 0, letters.FONTS.index(name), *look, way, REPLACE
-        self.add(raw.TEXT, [*self.at((x, y)), angle, self.long(size)], look, said)
+        self.add(raw.TEXT, layer, [*self.at((x, y)), angle, self.long(size)], look, said)
 
-    def label(self, shape, said, angle, colour):
+    def label(self, shape, layer, said, angle, colour):
         """Write a text in the Atari's own letters, if it can be one."""
         quarters = round(angle / 90)
         dot = letters.DOT * self.paper.scale / drawing.UNITS[self.paper.unit]
@@ -380,7 +382,7 @@ class _Items:
         if isinstance(self.was, Item) and self.was.kind == raw.LABEL:
             effects = self.was.look[3] & (letters.THICK | letters.LIGHT | letters.OUTLINED)
         look = (quarters % 4 * 900).to_bytes(2, "big") + bytes((points, effects, colour, REPLACE))
-        self.add(raw.LABEL, self.at((x, y)), look, said)
+        self.add(raw.LABEL, layer, self.at((x, y)), look, said)
         return True
 
 

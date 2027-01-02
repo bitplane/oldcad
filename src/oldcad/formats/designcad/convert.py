@@ -7,7 +7,7 @@ from dataclasses import replace
 from oldcad.errors import FormatError
 from oldcad.formats.designcad import dimensions, tables, walls
 from oldcad.formats.designcad import document as raw
-from oldcad.model.drawing import Attribute, Drawing, Group, Layer, Object, Sheet, View
+from oldcad.model.drawing import UNITS, Attribute, Drawing, Group, Layer, Object, Sheet, View
 from oldcad.model.shapes import (
     Arc,
     Area,
@@ -25,7 +25,7 @@ from oldcad.model.shapes import (
     named,
 )
 from oldcad.model.solids import Mesh
-from oldcad.shared import geometry
+from oldcad.shared import geometry, windows
 from oldcad.shared.hatching import Family, rule_of, strokes
 from oldcad.shared.parts import LETTER
 
@@ -59,7 +59,9 @@ KINDS = {
 }
 FLATTEST = 1e-9  # how far from level an arc can be, next to its size
 NOTHING = ("handle",)
-INCHES = 100  # that a sheet can be long, as the file doesn't say its unit
+# The numbers of a window on the paper.
+TYPED, STRENGTH, PARALLEL, DOWN, ACROSS, ROLLED, OUTLINED = 4049, 1093, 6034, 1056, 1057, 1058, 4042
+CLOSER = 1.18  # how much bigger perspective makes a drawing than the scale that was typed, as measured
 
 
 def convert(document, tolerant=False):
@@ -99,33 +101,66 @@ class _Maker:
         return new
 
     def sheets(self, groups):
-        """Each has a view for what's on the paper, and windows that are closed, as nobody knows yet what they show."""
+        """Each has a view for what's on the paper, and one for every window."""
         document, new = self.document, self.new
+        extent = new.extent() if document.layouts else None
         for place, layout in enumerate(document.layouts):
-            unit = "in" if max(layout.size) <= INCHES else "mm"
-            new.sheets.append(Sheet(layout.name, layout.size, unit))
+            unit = next((name for name, size in UNITS.items() if abs(size * layout.inch / UNITS["in"] - 1) < CLOSE), "")
+            per = 1 if unit else layout.inch  # of its units in one of the sheet's, which is inches if it has no name
+            size = tuple(length * layout.inch / per for length in layout.size)
+            new.sheets.append(Sheet(layout.name, size, unit or "in"))
             paper = max(new.views, default=0) + 1
-            new.views[paper] = View(unit=unit, sheet=place)
-            self.unit = layout.unit
+            new.views[paper] = View(unit=unit or "in", sheet=place)
+            self.unit = layout.unit * per
             for item in self.objects(layout.records, groups):
                 item.view = paper
                 new.objects.append(item)
                 for record in item.source:
-                    if record.kind == raw.WINDOW and item.shapes:
-                        corners = [self.flat(point) for point in record.points[:4]]
-                        low, high = (tuple(map(pick, zip(*corners, strict=True))) for pick in (min, max))
-                        size = tuple(b - a for a, b in zip(low, high, strict=True))
-                        new.views[max(new.views) + 1] = View(
-                            unit=unit, size=size, corner=low, open=False, sheet=place, of_drawing=True
-                        )
+                    if record.kind == raw.WINDOW and len(record.points) > 5:
+                        new.views[max(new.views) + 1] = self.window(record, place, extent, per)
         if document.layouts:
             current = next((place for place, layout in enumerate(document.layouts) if layout.current), 0)
             new.in_front = current if document.on_paper else None
 
+    def window(self, record, place, extent, per):
+        """What a window on the paper shows. `per` is how many of the units of its scale there are in the sheet's."""
+        look, points = record.window, [self.flat(point) for point in record.points]
+        low, high = (tuple(map(pick, zip(*points[:4], strict=True))) for pick in (min, max))
+        size = tuple(b - a for a, b in zip(low, high, strict=True))
+        closed = View(unit=self.new.sheets[place].unit, size=size, corner=low, open=False, sheet=place, of_drawing=True)
+        turn, strength = _facing(look), look.get(STRENGTH, 1)
+        if not extent or min(size) <= 0:
+            return closed
+        if look.get(ROLLED) or not 0 < strength <= raw.FURTHEST:
+            self.new.note("view-lost: What a window on the paper shows isn't drawn, as it's turned on its side")
+            return closed
+        ends = [(*point, 0)[:3] for point in extent]
+        corners = [turn.point(point) if turn else point for point in itertools.product(*zip(*ends, strict=True))]
+        left, right = ([pick(point[axis] for point in corners) for axis in (0, 1)] for pick in (min, max))
+        if look.get(TYPED):
+            written = scale = per / strength
+            if not look.get(PARALLEL, 1):
+                scale /= CLOSER
+        else:
+            # It's as big as fits, times this.
+            scale = max((b - a) / room for a, b, room in zip(left, right, size, strict=True)) / strength
+            written = scale
+        if not scale:
+            return closed
+        if not look.get(PARALLEL, 1) and ends[0][2] != ends[1][2]:
+            self.new.note("view-changed: A window in perspective shows its solids without it")
+        centre = tuple((a + b) / 2 for a, b in zip(low, high, strict=True))
+        # After the outline comes where the middle of the drawing is.
+        middle = tuple(
+            (a + b) / 2 + (c - at) * scale for a, b, c, at in zip(left, right, centre, points[5], strict=True)
+        )
+        made = windows.window(self.new, place, centre, size, size[1] * scale, middle, turn)
+        return replace(made, ratio=made.scale * written / scale)
+
     def _window(self, item, record):
-        """The frame of a window on the paper. After its corners comes the first one again, and then its middle."""
-        item.shapes = [Line(self.points(record)[:4], self.pen(record), True)]
-        self.new.note("view-lost: What a window on the paper shows isn't drawn, as it isn't known which part that is")
+        """The frame of a window on the paper."""
+        if record.window.get(OUTLINED, 1):
+            item.shapes = [Line(self.points(record)[:4], self.pen(record), True)]
 
     def number(self):
         self.next += 1
@@ -668,3 +703,12 @@ def _slopes(points):
     rows.append((1, 2, 0))
     right.append([3 * value for value in steps[-1]])
     return _solve(rows, right)
+
+
+def _facing(look):
+    """Which way a window looks, from two angles, or None if it's from the front."""
+    down, round_ = look.get(DOWN, 0), look.get(ACROSS, 0)
+    if not down and not round_:
+        return None
+    cos, sin, across, up = math.cos(round_), math.sin(round_), math.cos(down), math.sin(down)
+    return Place((0, 0, 0), (cos, sin * up, -sin * across), (0, across, up), (sin, -cos * up, cos * across))
