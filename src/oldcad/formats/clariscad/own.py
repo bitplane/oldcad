@@ -14,7 +14,7 @@ from dataclasses import dataclass, replace
 from oldcad.formats.clariscad import document as raw
 from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Text
 from oldcad.shared import dimensions
-from oldcad.shared.dimensions import DIAMETER, RADIUS, beside, towards
+from oldcad.shared.dimensions import DIAMETER, RADIUS, towards
 
 LETTERS = 2.5  # millimetres on paper, for a dimension that doesn't say how tall its text is
 MARGIN = 2.5  # points around a text, for the box that the program has there
@@ -116,15 +116,12 @@ def _rest(look, drawn, known):
 
 def _along(look, drawn, a, b):
     """The lines along the one between two points, cut where those are, and with an arrow on each that goes up to one."""
-    near, long, spans = look.height / 20, math.dist(a, b), []
-    for pair in dimensions.segments(drawn):
-        sides = [beside(point, a, b) for point in pair]
-        if max(abs(across) for _, across in sides) < near:
-            spans.append(sorted(along for along, _ in sides))
+    near, long = look.height / 20, math.dist(a, b)
+    spans = dimensions.along(drawn, a, b, near)
     start = [] if look.measure.type == RADIUS else [0]
     first, last = ([long], start) if _outside(look, drawn, a, b) else (start, [long])
     way, found = math.atan2(b[1] - a[1], b[0] - a[0]), []
-    for low, high in (part for span in _joined(spans, near) for part in _cut(span, (0, long), near)):
+    for low, high in (part for span in spans for part in _cut(span, (0, long), near)):
         ends = tuple(
             "arrow" if any(abs(end - place) < near for place in places) else ""
             for end, places in ((low, first), (high, last))
@@ -146,16 +143,6 @@ def _outside(look, drawn, a, b):
     way = math.atan2(b[1] - a[1], b[0] - a[0])
     ends = [(b, way)] if look.measure.type == RADIUS else [(a, way + math.pi), (b, way)]
     return dimensions.goes_on(drawn, *ends, look.head)
-
-
-def _joined(spans, near):
-    found = []
-    for low, high in sorted(spans):
-        if found and low < found[-1][1] + near:
-            found[-1][1] = max(found[-1][1], high)
-        else:
-            found.append([low, high])
-    return found
 
 
 def _cut(span, places, near):

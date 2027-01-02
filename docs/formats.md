@@ -120,10 +120,10 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most.
 - **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
-- **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it.
+- **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it. New dimensions become its own if they have arrows, and keep their words when somebody moves them there.
 - **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it, with 3000 lines at most.
 - **MicroCAD 2.0.** It writes how long a line is beside it. So new dimensions become its own if they're straight, say the length in whole units, tenths, feet and inches or sixteenths, and the drawing fits at its real size. Others are lines and text.
-- **PC-Draft-CAD 3.06g.** Reads it, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines.
+- **PC-Draft-CAD 3.06g.** Reads it, but not AutoCAD's `.dwg`. The figures and texts are in its usual unit and font, as the file doesn't say which. A `.cav` doesn't have the points of joined lines. Its dimensions are level or upright and work out their own number, so others stay lines and text: leaning ones, those with other words, and those that aren't a whole number of sixteenths of an inch.
 - **Professional Power CADD 6.5.** Reads it, but not AutoCAD's `.dwg`. Writes `.dwg`, and changes to a `.sym`.
 - **ProtoCAD 3D 2.0.** Reads it, but not the surface of a patch that doesn't have four edges. Writes it with areas as outlines and no letters beyond ASCII.
 - **Rad CAD 1.01.** Reads it with the other position of whatever moves. Writes it all in white, with the edges of areas.

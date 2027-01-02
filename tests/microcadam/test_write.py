@@ -35,6 +35,8 @@ from oldcad.model.shapes import (
 )
 from oldcad.shared import raster
 from oldcad.shared.curves import flatten
+from tests.dimension_sheet import found as dimensions_in
+from tests.dimension_sheet import sheet
 from tests.microcadam.files import DATA, FILES, drop_sources, fine, label
 
 PEN = Pen(colour=Colour(0))
@@ -264,6 +266,40 @@ def test_dimension_goes_with_its_parts():
     assert not after.kind(raw.DIMENSION)
     assert len(after.kind(raw.LINE)) == 2
     assert drop_sources(microcadam.read(data).objects) == drop_sources(rest)
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    data, notes = microcadam.write(sheet(drawn=drawn))
+    texts = [text for _, text in dimensions_in(microcadam.read(data))]
+    assert texts == ["100", "80", "100", "85.2925", "R50", "Ø100", "60.2551°", "about 100", "see note"]
+    assert "A dimension became lines and text" not in [note.text for note in notes]
+
+
+def test_a_dimension_is_like_the_programs():
+    """It has the same list of parts, which are marked in the same way."""
+
+    def parts(data, sort):
+        document = Document.parse(data)
+        whole = next(item for item in document.kind(raw.DIMENSION) if item.sort == sort)
+        found = [document.elements[number] for number in whole.listed()]
+        assert all(part.group_note == (1, whole.number) for part in found)
+        return [(part.kind, part.sort, part.style, bool(part.start), bool(part.end)) for part in found]
+
+    names = {"level": 1, "upright": 2, "aligned": 3, "radius": 5, "diameter": 6, "angle": 7}
+    made = microcadam.write(sheet(*names))[0]
+    theirs = {sort: (DATA / f"MC0100{'24' if sort == 5 else '41'}.XXX").read_bytes() for sort in names.values()}
+    for sort, data in theirs.items():
+        ours, same = parts(made, sort), parts(data, sort)
+        # Ours have no gap beside what's measured.
+        assert [part[:3] for part in ours] == [part[:3] for part in same]
+        assert ours[1:3] == same[1:3]
+
+
+def test_an_angle_with_its_text_beside_it():
+    drawing = oldcad.read(DATA.parent / "technobox-cad4-win" / "DIMS2.TCD")
+    before, after = (dimensions_in(item) for item in (drawing, microcadam.read(microcadam.write(drawing)[0])))
+    assert sorted(size for size, _ in after) == sorted(size for size, _ in before)
 
 
 def test_set_loses_what_is_gone():
