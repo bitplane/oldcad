@@ -11,7 +11,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.winrail import document as raw
-from oldcad.formats.winrail import tables
+from oldcad.formats.winrail import own, tables
 from oldcad.formats.winrail.convert import GROUND, Style, convert
 from oldcad.formats.winrail.document import Builder, Document, Ground
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Dimension, Fill, Line, Lines, Marker, Pen, Picture, Place, Text
@@ -38,7 +38,9 @@ def keeps(thing):
     """Whether something odd can stay: a picture, or one of the program's own dimensions."""
     if isinstance(thing, Picture):
         return pixels.is_upright(thing) and pixels.as_one_of(thing.data, ("bmp",)) is not None
-    return isinstance(thing, Dimension) and isinstance(thing.style, Style) and len(thing.points) == 2
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Style) or len(thing.points) != 2:
+        return False
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
 
 
 LIMITS = Limits(
@@ -77,7 +79,10 @@ def write(original):
     were = {item.id: item for item in before.objects if not _broken(item)} if before else {}
     # Something that's only on another layer is the same too.
     same = {item.id for item in original.objects if item.id in were and _as_it_was(item, were[item.id])}
-    new = simplify(at_real_size(original), LIMITS, same=same)
+    real = at_real_size(original)
+    new = simplify(own.remade(real, same), LIMITS, same=same)
+    if not source and _size(new)[0] != 1:  # as a dimension says how long it is on the board
+        new = simplify(real, LIMITS, same=same)
     return _Writer(new, source, were, same).run(), new.notes
 
 
@@ -108,6 +113,21 @@ def _with_boxes(item):
             corners = [(0, low), (long, low), (long, size), (0, size)]
             boxes.append(Line([place.point(corner) for corner in corners], Pen()))
     return replace(item, shapes=[*item.shapes, *boxes]) if boxes else item
+
+
+def _size(new):
+    """How big a new drawing gets on the board, in times its own size, and where it is before that."""
+    if not new.objects:
+        return 1, None
+    edges = around(replace(new, objects=[_with_boxes(item) for item in new.objects]))
+    left, bottom, right, top = edges
+    long = max(right - left, top - bottom)
+    rough = any(isinstance(shape, (Area, Picture, Text)) for item in new.objects for shape in item.shapes)
+    if long > LARGEST:
+        return 1 / next((step for step in STEPS if long <= LARGEST * step), STEPS[-1]), edges
+    if rough and 0 < long < COARSE:
+        return next((step for step in STEPS[:MOST_BIGGER] if long * step >= LEAST), STEPS[MOST_BIGGER]), edges
+    return 1, edges
 
 
 class _Writer:
@@ -187,16 +207,10 @@ class _Writer:
         self.board = BOARD
         if not self.new.objects:
             return
-        left, bottom, right, top = around(replace(self.new, objects=[_with_boxes(item) for item in self.new.objects]))
-        long = max(right - left, top - bottom)
-        rough = any(isinstance(shape, (Area, Picture, Text)) for item in self.new.objects for shape in item.shapes)
-        size = 1
-        if long > LARGEST:
-            smaller = next((step for step in STEPS if long <= LARGEST * step), STEPS[-1])
-            self.new.note(f"scale-changed: It's {smaller:g} times smaller, to fit on the board")
-            size = 1 / smaller
-        elif rough and 0 < long < COARSE:
-            size = next((step for step in STEPS[:MOST_BIGGER] if long * step >= LEAST), STEPS[MOST_BIGGER])
+        size, (left, bottom, right, top) = _size(self.new)
+        if size < 1:
+            self.new.note(f"scale-changed: It's {1 / size:g} times smaller, to fit on the board")
+        elif size > 1:
             self.new.note(
                 f"scale-changed: It's {size:g} times bigger, as WinRail only has whole millimetres for some things"
             )

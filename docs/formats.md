@@ -95,7 +95,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **TigerCad 1.004.** Writes it, but its free trial only opens changes to its own drawings. New dimensions become its own if they're a number and then words, with one size for all of them. We couldn't open those in the program, so we compared them with the ones in its own files.
 - **TurboCAD 4.** Reads it, and much of what versions 3 to 7 save. New dimensions become its own, which it draws again in its own way, with a level text. A dimension with its arrows or ends missing is lines.
 - **Visual CADD 2.04 and earlier.** Writes it, and it opens in 2.04. Dimensions become its own, with other words where they have them. The text of a straight one is always in the middle of its line, so one with its text elsewhere is lines and text.
-- **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones.
+- **WinRail 5.0, for model railways.** Reads it with structures and the ground in 3D. Writes it with lines, areas, texts and pictures, though a turned picture is only a frame. Tracks stay if they were in the file, and there are no new ones. Lengths in millimetres become its dimensions, which work out their own number in letters of one size. They stay lines if those would be much too big, or the drawing has to change its size.
 - **XTrkCad 1.1.2, Windows 3.1, for model railways.** Reads it, and the pieces in an `.xtp` library, which are put one above the other. Writes plans with lines, arcs and texts, and areas as their edges. Tracks stay if they were in the plan, and there are no new ones.
 
 ## DOS
