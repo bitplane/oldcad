@@ -7,10 +7,23 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.versacadmac import document as raw
-from oldcad.formats.versacadmac import tables
+from oldcad.formats.versacadmac import own, tables
 from oldcad.formats.versacadmac.document import letters
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Bezier, Colour, Ellipse, Line, Lines, Marker, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Arc,
+    Bezier,
+    Colour,
+    Dimension,
+    Ellipse,
+    Line,
+    Lines,
+    Marker,
+    Pen,
+    Place,
+    Reference,
+    Text,
+)
 from oldcad.shared import curves, looking
 
 USUAL_GROUPS = "", "neu", "new"  # that everything is in, until somebody names another
@@ -179,19 +192,62 @@ class _Converter:
         return other != up
 
     def objects(self, records):
-        found = []
+        found, last = [], None
         for record in records:
             if not record.shown:
                 continue
             try:
                 item = self.object(record)
+                both = self.with_number(last, item, record) if last and record.kind == raw.TEXT else None
             except FormatError as error:
                 self.damaged(error)
+                last = None
+                continue
+            last = item if record.kind in (raw.LINEAR, raw.ANGULAR) else None
+            if both:
+                found[-1] = both
                 continue
             found.append(item)
             if record.group not in USUAL_GROUPS:
                 self.groups.setdefault(record.group, []).append(item.id)
         return found
+
+    def with_number(self, item, text, record):
+        """A dimension with the text after it, or None if that's something else."""
+        source = item.source
+        same = record.data[2] == source.data[2] and record.group == source.group
+        same = same and (item.visible, item.attributes) == (text.visible, text.attributes)
+        if not same or len(item.shapes) == 0 or len(text.shapes) != 1 or source.data[3] & 3 or record.data[3] & 3:
+            return None
+        measured = (self.length if source.kind == raw.LINEAR else self.angle)(source)
+        shape = own.joined(measured, text.shapes[0])
+        drawn = [*item.shapes, *(text.shapes if text.drawn is None else text.drawn)]
+        return shape and replace(item, shapes=[shape], drawn=drawn, source=(source, record))
+
+    def length(self, record):
+        """What a length measures. Its last points are where the line has room for the number."""
+        x, y = record.place
+        across, up, depth, gap, middle = record.reals(0x50, 5)
+        flags = record.number(0x78)
+        level, upright = flags & own.LEVEL, flags & own.UPRIGHT and not flags & own.LEVEL
+        angle = math.atan2(0 if level else up, 0 if upright else across)
+        side = (0, 1) if level else (1, 0) if upright else (-math.sin(angle), math.cos(angle))
+        start = x + side[0] * depth, y + side[1] * depth
+        long = abs(across) if level else abs(up) if upright else math.hypot(across, up)
+        places = [own.towards(start, angle, along) for along in (long, middle - gap, middle + gap)]
+        roles = *own.STRAIGHT, "", ""
+        points = [(x, y), (x + across, y + up), start, *places]
+        return Dimension("linear dimension", points, pen=self.pen(record), roles=roles)
+
+    def angle(self, record):
+        x, y = record.place
+        start, radius = record.reals(0x60, 2)
+        sweep, gap, middle = record.reals(0x70, 3, "f")
+        turn, middle = own.round_to(start, sweep, middle, record.number(0x7C))
+        centre = own.towards((x, y), start, -radius)
+        ways = start + turn, start + turn / 2, middle - gap, middle + gap
+        points = [centre, (x, y), *(own.towards(centre, way, radius) for way in ways)]
+        return Dimension("angular dimension", points, pen=self.pen(record), roles=(*own.ANGLE, "", ""))
 
     def object(self, record):
         kind = KINDS.get(record.kind)
@@ -406,7 +462,7 @@ class _Converter:
         sweep, gap, middle = record.reals(0x70, 3, "f")
         flags = record.number(0x7C)
         centre = x - radius * math.cos(start), y - radius * math.sin(start)
-        turn = -sweep if flags & 0x80 else sweep
+        turn, middle = own.round_to(start, sweep, middle, flags)
         pen, ends = self.pen(record), (start, start + turn)
 
         def at(angle, radius):

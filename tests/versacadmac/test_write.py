@@ -9,9 +9,10 @@ import pytest
 
 import oldcad
 from oldcad.formats import versacadmac
-from oldcad.formats.versacadmac.document import LINE, PLACED, POLYGON, RECTANGLE, ROUND, TEXT, Document
+from oldcad.formats.versacadmac.document import ANGULAR, LINE, LINEAR, PLACED, POLYGON, RECTANGLE, ROUND, TEXT, Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Bezier, Colour, Ellipse, Line, Marker, Pen, Place, Reference, Text
+from oldcad.model.shapes import Arc, Bezier, Colour, Dimension, Ellipse, Line, Marker, Pen, Place, Reference, Text
+from tests.dimension_sheet import found, sheet
 
 DATA = Path(__file__).parents[1] / "data"
 HERE = DATA / "versacad-mac"
@@ -223,6 +224,45 @@ def test_drawings_from_other_programs(name):
         after = versacadmac.read(data)
         assert not after.problem
         assert after.source.to_bytes() == after.source.file.data
+
+
+@pytest.mark.parametrize("drawn", [True, False])
+def test_every_kind_of_dimension(drawn):
+    after, notes = written(sheet(drawn=drawn))
+    assert notes.count("A dimension became lines and text") == 1  # of both circles
+    assert found(after) == [
+        *(("100", "100"), ("80", "80"), ("100", "100"), ("85.29", "85.2925")),
+        *(("60.26°", "60.2551"), ("100", "about 100"), ("100", "see note")),
+    ]
+    kinds = [record.kind for record in after.source.records]
+    assert kinds.count(LINEAR) == 6 and kinds.count(ANGULAR) == 1
+    # The number is always right after the lines.
+    assert all(kinds[place + 1] == TEXT for place, kind in enumerate(kinds) if kind in (LINEAR, ANGULAR))
+
+
+@pytest.mark.parametrize("path", sorted(FINE.glob("dim-*.vcad")), ids=lambda path: path.stem)
+def test_its_own_dimensions_made_again(path):
+    """One that has only what any other program's has comes back with the same numbers in its record."""
+    before = versacadmac.read(path.read_bytes())
+    again = versacadmac.read(path.read_bytes())
+    again.source = None
+    for item in again.objects:
+        item.source = None
+    after, _ = written(again)
+    pairs = [
+        pair
+        for pair in zip(before.source.records, after.source.records, strict=True)
+        if pair[0].kind in (LINEAR, ANGULAR) and pair[0].kind == pair[1].kind
+    ]
+    assert len(pairs) == sum(isinstance(shape, Dimension) for item in before.objects for shape in item.shapes)
+    for old, new in pairs:
+        assert old.place == near(new.place)
+        if old.kind == LINEAR:
+            assert old.reals(0x50, 3) == near(new.reals(0x50, 3), abs=1e-6)
+            assert old.number(0x78) & 0x3CC == new.number(0x78) & 0x3CC  # its ends
+        else:
+            assert (old.reals(0x60, 2), old.number(0x7C)) == (near(new.reals(0x60, 2), abs=1e-6), new.number(0x7C))
+            assert old.reals(0x70, 1, "f") == near(new.reals(0x70, 1, "f"))
 
 
 def test_too_much_for_a_file():

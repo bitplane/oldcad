@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.formats.versacadmac import document as raw
-from oldcad.formats.versacadmac import tables
+from oldcad.formats.versacadmac import own, tables
 from oldcad.formats.versacadmac.convert import MOST_SIDES, USUAL_GROUPS, convert
 from oldcad.formats.versacadmac.document import Document, Record, Symbol
 from oldcad.model import drawing
@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Table,
     Text,
 )
-from oldcad.shared import curves, parts
+from oldcad.shared import curves, extent, parts
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
@@ -50,6 +50,13 @@ c-muNWH4i3XBarZ1Y<Z99YB$A$g~LSWS-4UtUQ^3*+B)uu>Yy}JH$m-f`Jt#0tc-
 q62Vw+dKvM~$Z=lk7sioA2e>Rx;aC@O)40K5fCj*8oI{(4JAPe2%RCIBo0XwpvaRCPjC@rAEm!s{{M7`t>0O=}ObN
 """
 
+
+def _keeps(shape):
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, own.Ours)
+    return isinstance(shape, (Arc, Ellipse, Line)) or isinstance(shape, Bezier) and len(shape.points) == 4
+
+
 LIMITS = Limits(
     program="VersaCAD",
     unit="",
@@ -65,7 +72,7 @@ LIMITS = Limits(
     length_of=tables.width,
     degree=3,
     wide_lines=True,
-    keeps=lambda shape: isinstance(shape, (Arc, Ellipse, Line)) or isinstance(shape, Bezier) and len(shape.points) == 4,
+    keeps=_keeps,
     mirrored_text=True,
     nested=False,
     ends=True,
@@ -91,7 +98,8 @@ def write(original):
         original = replace(original, objects=[item for item in original.objects if item.id not in same])
     heights = {item.id: item.attributes for item in original.everything() if _has_heights(item)}
     plain = _without_heights(replace(original, groups=[]), {*heights} - {*same})
-    new = simplify(at_real_size(plain), limits, same=same)
+    plain = at_real_size(plain)
+    new = simplify(own.remade(plain, same, extent.millimetre(plain)), limits, same=same)
     return _Writer(original, new, before, source, same, heights).run(), new.notes
 
 
@@ -309,7 +317,7 @@ class _Writer:
             wide = tables.width(shape.text) * shape.width
             place = Place.at(shape.position[:2], angle=shape.angle)
             return [place.point(corner) for corner in ((0, 0), (wide, 0), (wide, shape.height), (0, shape.height))]
-        if isinstance(shape, (Line, Marker)):
+        if isinstance(shape, (Dimension, Line, Marker)):
             return [point[:2] for point in shape.points]
         size = shape.radius if isinstance(shape, Arc) else max(shape.radii) if isinstance(shape, Ellipse) else 0
         if not size:
@@ -319,7 +327,7 @@ class _Writer:
     def records(self, item, symbol=None):
         """The records for an object that's been cut down to the shapes that there are."""
         if item.id in self.same and item.source:
-            return [self.again(item.source)]
+            return [self.again(record) for record in (item.source if isinstance(item.source, tuple) else [item.source])]
         base = bytearray(raw.SIZE)
         inside = raw.IN_SYMBOL if symbol is not None else 0
         struct.pack_into(">H", base, 0, raw.OBJECT | raw.VALID | inside)
@@ -356,6 +364,9 @@ class _Writer:
             return [self.copy(shape, base, corner)]
         if isinstance(shape, Text):
             return self.text(shape, make)
+        if isinstance(shape, Dimension):
+            kind, place, form, values = own.values(shape)
+            return [Record(make(kind, place, form, *values))]
         if isinstance(shape, Marker):
             return [Record(make(raw.POINT, point)) for point in shape.points]
         if isinstance(shape, Bezier):

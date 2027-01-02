@@ -13,7 +13,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | glTF | `gltf` | `.glb`, `.gltf` | no | yes |
 | SVG | `svg` | `.svg` | no | yes |
 
-- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has. Sheets with their windows are read from any version. 2007 keeps all of them, and R12 has room for one.
+- **DXF.** Reads text and binary files. R12 opens nearly everywhere, and 2007 keeps more. Pictures are links to files beside it, which only 2007 has. Sheets with their windows are read from any version. 2007 keeps all of them, and R12 has room for one. Dimensions are read with what they measure, except VariCAD's, which don't say that in the file and become lines and text.
 
 ## Windows
 
@@ -123,7 +123,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
 - **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
 - **Home Plan 3.1.** Writes it with letters in one size and everything at the nearest inch or more. 999 elements at most. New dimensions become its own if they're level or upright, and as long as some whole number of dots on the plan.
-- **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`.
+- **Jw_cad 2.** Writes `.jwc`, and changes to a `.jwk`. Dimensions are loose lines and texts in its files, so they are here too.
 - **Micro CADAM Cornerstone 1.3C.** Writes it, and `oldcad.formats.microcadam.group.add` puts it in a group, where the program can find it. New dimensions become its own if they have arrows, and keep their words when somebody moves them there.
 - **NorthCAD-3D 4.2.** Reads it, but not the surfaces of version 8, as no file with any is known. Writes it, with 3000 lines at most.
 - **MicroCAD 2.0.** It writes how long a line is beside it. So new dimensions become its own if they're straight, say the length in whole units, tenths, feet and inches or sixteenths, and the drawing fits at its real size. Others are lines and text.
@@ -195,7 +195,8 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **CADintosh 6.1.1.** Reads it, but not the oldest ones. Writes `.cad`, and changes to a `.bib`. New dimensions become its own if they have arrows, and the text goes along the line. One that's measured at an angle of its own is lines and text.
 - **Claris CAD 2.** New dimensions become its own if they have arrows. If you move the text of one, the program lays it out again and works out the number in inches.
 - **MacDraft 1.2.** A new dimension becomes its own if it's a straight one that says its length and has room for that in its line. The label is level and has the unit after it. Those in millimetres that aren't whole are lines and text, as the program garbles them.
-- **VersaCAD 2.1.** Writes 2D drawings, and changes to a library.
+- **MiniCAD+ 1.0.** Dimensions are loose lines and texts in its files, with a class of their own, so they are here too.
+- **VersaCAD 2.1.** Writes 2D drawings, and changes to a library. New lengths and angles become its own dimensions, whatever they say. Those of circles are lines and text, as it has no others.
 
 ## Acorn
 

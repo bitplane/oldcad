@@ -445,3 +445,10 @@ def test_a_dimension_with_a_wide_line(name):
         assert data
     except FormatError as error:
         assert re.search("room|height|nothing|too ", str(error)), error
+
+
+def test_a_small_arrow_beside_big_letters_is_no_slash():
+    measure = measure_of(Dimension("aligned", [(0, 0), (100, 0), (0, 20)], roles=STRAIGHT[:3]))
+    arrow = Line([(2.6, 20.4), (0, 20), (2.6, 19.6)])
+    assert head_at([arrow], (0, 20), measure, near=2) == ("open", pytest.approx(2.6))
+    assert head_at([Line([(-1, 19), (1, 21)])], (0, 20), measure, near=2)[0] == "slash"

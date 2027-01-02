@@ -870,7 +870,7 @@ def head_at(shapes, tip, measure, near):
         long = math.dist(a, b)
         if long > most * 1.5 or is_along(measure, tip, a, b):
             continue
-        if long < most and math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), tip) < near:
+        if long < most and math.dist(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), tip) < min(near, long / 4):
             slash = max(slash, long / 2)
         elif min(ends := (math.dist(a, tip), math.dist(b, tip))) < near:
             opened.append(a if ends[0] > ends[1] else b)
