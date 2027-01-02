@@ -2,7 +2,7 @@
 
 import math
 import ntpath
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from oldcad.formats.beckercad import document as raw
 from oldcad.formats.beckercad import figures, letters, tables
@@ -206,7 +206,9 @@ class _Converter:
         row = rows[0]
         kind = row[raw.KIND]
         if kind == raw.LETTER:
-            return [self.text(rows)], None
+            text = self.text(rows)
+            # Its bold letters only have a slightly wider pen.
+            return [text], [replace(text, bold=False)] if text.bold else None
         if kind == raw.DIMENSION:
             return self.dimension(row)
         pen = self.pen(row)
@@ -255,6 +257,7 @@ class _Converter:
             proportional=font.proportional,
             mirrored=mirrored,
             underlined=bool(look & tables.UNDERLINED),
+            bold=bool(look & tables.BOLD),
             letter_spacing=extra / (wide * letters.WIDTH) if extra else 0,
             length=font.length(said) * wide + extra * (len(said) - 1),
             pen=Pen(width=width, on_paper=True, colour=INK),

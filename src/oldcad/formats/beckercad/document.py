@@ -51,12 +51,15 @@ class Document:
             if not tolerant:
                 raise FormatError(f"The file is damaged: {error}") from error
             document.problem = str(error)
+            document.lines += ["0"] * (size - len(lines))
         return document
 
     def _read(self, data, size):
         columns = 12 if size == 16 else 9
+        if len(self.lines) < size:
+            raise FormatError("there's too little of it")
         count = int(self.lines[COUNT if size == 16 else 0])
-        if len(self.lines) < size or count < 0 or count > len(data) // (4 * columns):
+        if count < 0 or count > len(data) // (4 * columns):
             raise FormatError("there's too little of it")
         whole = 4 * columns * (count + 1)
         if len(data) < whole:
