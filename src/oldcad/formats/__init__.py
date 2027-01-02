@@ -60,6 +60,15 @@ FORMATS = {
             (".cad", ".dra", ".tdr", ".tpl", ".plt", ".sym", ".tsy"),
             versions=("cad", "dra", "tdr"),
         ),
+        Format(
+            "dynacadd",
+            "DynaCADD 2",
+            "DynaCADD drawing, part, figure or exchange file",
+            (".def", ".dpt", ".prt", ".fig", ".dwg"),
+            versions=("def", "dpt", "prt", "fig"),
+            uses_others=True,
+            sheets=True,
+        ),
         Format("cad3d", "CAD-3D 1.0", "CAD-3D model", (".3d", ".ani"), writes=(".3d",)),
         Format(
             "stcadkrutz", "ST-CAD 1.63 (Krutz)", "ST-CAD drawing by Matthias Krutz's program", (".dvg", ".ptp", ".sym")
