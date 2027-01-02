@@ -5,7 +5,6 @@ go on the layer with their colour, and an area is filled with lines that are clo
 same for a whole drawing, and the program works out what they say.
 """
 
-import colorsys
 import itertools
 import math
 import re
@@ -22,6 +21,7 @@ from oldcad.formats.cadstd.document import Document, Item
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Hatch, Line, Lines, Pen, Text
 from oldcad.shared import curves, dimensions, geometry, lettering, parts
+from oldcad.shared.colours import apart
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
@@ -509,7 +509,7 @@ class _Writer:
         if rgb == tables.BLACK:
             return None
         if rgb not in self.inks:
-            self.inks[rgb] = min(range(raw.LAYERS), key=lambda number: _apart(tables.COLOURS[number], rgb))
+            self.inks[rgb] = min(range(raw.LAYERS), key=lambda number: apart(tables.COLOURS[number], rgb))
         if tables.COLOURS[self.inks[rgb]] != rgb:
             self.new.note("colour-changed: A colour became the nearest one there is")
         return self.inks[rgb]
@@ -743,13 +743,6 @@ def _inches(said):
         return None
     feet, inches, above, below = (int(part or 0) for part in found.groups())
     return feet * 12 + inches + above / (below or 1)
-
-
-def _apart(one, other):
-    """How different two colours look. The hue matters most, if they have one."""
-    (a, b, c), (d, e, f) = (colorsys.rgb_to_hsv(*(part / 255 for part in rgb)) for rgb in (one, other))
-    turn = abs(a - d)
-    return 4 * min(turn, 1 - turn) * min(b, e) + abs(b - e) / 2 + abs(c - f) / 2
 
 
 def _decimals(numbers):
