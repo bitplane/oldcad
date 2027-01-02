@@ -1,5 +1,7 @@
 # Using Autodesk Landscape 2 (DOS, 1993)
 
+[![A house with a sun deck, a fence and the road, from above and from the side](pictures/autodesk-landscape.png)](https://youtu.be/qzcozW8sXKI)
+
 Autodesk Landscape, Release 2, is one of the Autodesk Home Series programs from Autodesk Retail
 Products of Bothell, Washington. It draws a plot, a house and a garden to real size, places doors,
 windows, trees, sheds, pools and sprinklers from menus, fills areas with grass, brick or decking,
