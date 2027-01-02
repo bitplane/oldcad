@@ -196,3 +196,8 @@ def test_a_line_that_goes_nowhere_is_a_dot():
     """T-Square throws one away when it saves."""
     (line,) = again(made(Line([(50, 50), (50, 50)])))
     assert 0 < math.dist(*line.points) < 0.11
+
+
+def test_another_program_has_things_called_a_dimension_line():
+    drawing = Drawing("test", [Object(1, "dimension line", 1, shapes=[Line([(0, 0), (30, 40)])])], "mm")
+    assert oldcad.read(oldcad.dumps(drawing, "tsquare")).objects
