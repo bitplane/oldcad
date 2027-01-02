@@ -16,7 +16,7 @@ All are on A4 sideways (297 x 210 mm), millimetres, scale 1:1, origin at the bot
 | 05POINT1 | Red points 50,50 100,50 150,100. Shape: diagonal cross with a circle, 12 mm |
 | 05POINT2 | The same points. Shape: diagonal cross with a square, 8 mm |
 | 06LAYERS | Five lines, x 20 to 120. Layer "0": y 20 by layer, y 30 cyan dash-dot. Layer "Red dashes" (red, short dashes): y 40 and y 50 by layer. Layer "Hidden" (blue, switched off): y 60 by layer |
-| 07PENS | Lines x 20 to 60 in the 16 colours, pen 0 to 15, at y 15, 20 ... 90. Pen 0 is white. Black lines x 80 to 180 in the six line types at y 20, 30 ... 70. Black circles round 230,60, radius 10, 15 ... 35, in the six line types |
+| 07PENS | Lines x 20 to 60 in 15 of the 16 colours, pen 0 to 14, at y 15, 20 ... 85. Pen 0 is white. Black lines x 80 to 180 in the six line types at y 20, 30 ... 70. Black circles round 230,60, radius 10, 15 ... 35, in the six line types |
 | 08TEXT1 | Text heights 2.5, 3.5, 5, 7 and 10 mm at x 20. Text at 90, 180, 270 and 45 degrees. Widths 70, 140 and 150 %. Text at 200,20 set left, 200,30 centred and 200,40 set right. Mirrored text at 200,60 |
 | 09TEXT2 | Slant 20 and -20 degrees. The three ways of fitting a text between two points: "align", "fit in" and "angle". The signs ø and °. "Serif" in Liberation Serif (number 23645). Three red lines of text in one group at 150,60 |
 | 10DIMS | Rectangle 40,40 to 120,80. Dimensions: horizontal, whole number (80). Vertical, one decimal with the unit (40.0 mm). Slanting, two decimals in brackets (89.44). Turned to 30 degrees, from 170,40 to 230,60, with the words "free text" for the figure |

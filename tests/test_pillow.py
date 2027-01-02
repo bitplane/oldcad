@@ -126,6 +126,7 @@ SAMPLES = {
     "risccad": "risccad-8",
     "solvespace": "solvespace-2",
     "stcad": "st-cad-kidron",
+    "stcadkrutz": "st-cad",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",
     "sunsetcad": "sunsetcad",
