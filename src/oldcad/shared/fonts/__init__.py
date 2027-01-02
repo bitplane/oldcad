@@ -24,6 +24,7 @@ PLACES = {
             "RiscCAD with a plain zero",
         ),
         "oldcad.formats.bcad.letters": ("bCAD",),
+        "oldcad.formats.campus.letters": ("Campus CAD",),
         "oldcad.formats.cycas.letters": ("RundProp",),
         "oldcad.formats.cadstd.letters": ("CadStd", "CadStd with slashed zeros"),
         "oldcad.formats.cadkey.letters": ("CADKEY BOX", "CADKEY BOLD"),
