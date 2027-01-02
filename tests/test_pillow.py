@@ -133,6 +133,7 @@ SAMPLES = {
     "cad3d": "cad-3d",
     "campus": "campus-cad-12es",
     "gfadraft": "gfa-draft",
+    "jil2d": "jil2d",
     "dynacadd": "dynacadd-atari",
     "studentcad": "student-cad2",
     "sailcut": "sailcut-cad",

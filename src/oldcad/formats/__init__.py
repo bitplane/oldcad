@@ -102,6 +102,13 @@ FORMATS = {
             versions=("3.13", "1.5", "2.0"),
             uses_others=True,
         ),
+        Format(
+            "jil2d",
+            "JIL2D 1b",
+            "JIL2D drawing, figure, font or library",
+            (".dwg", ".fig", ".lib", ".fnt"),
+            uses_others=True,
+        ),
         Format("mtcad", "MTcad 2.22", "MTcad drawing or part", (".dra", ".par"), uses_others=True),
         Format("visualcadd", "Visual CADD", "Visual CADD drawing or symbol", (".vcd", ".vcs")),
         Format("winrail", "WinRail 5.0", "WinRail 5.0 track plan", (".ral",)),

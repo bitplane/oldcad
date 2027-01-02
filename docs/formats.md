@@ -154,6 +154,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [Easy-Draw 2.26, and others that save GEM metafiles](easy-draw-atari.md) | `gem` | `.gem` | yes | yes |
 | [First CADD 1.0](first-cadd-atari.md) | `firstcadd` | `.dwg`, `.cmp`, `.fnt` | yes | `.dwg` |
 | [GFA-DRAFT plus 3.13](gfa-draft.md), [1.5E](gfa-draft-plus-15e.md) and [GFA-Draft 2.0 in French](gfa-draft-20-fr.md) | `gfadraft` | `.000` to `.009`, `.sym`, none | yes | yes |
+| [JIL2D 1b](jil2d.md) | `jil2d` | `.dwg`, `.fig`, `.lib`, `.fnt` | yes | `.dwg` and `.fig` |
 | [Master CAD 1.00](master-cad.md) | `mastercad` | `.obj`, `.prf` | yes | `.obj` |
 | [MiniDraft 1.10](minidraft-atari.md) | `minidraft` | `.dbd`, `.blk` | yes | `.dbd` |
 | [MultiCAD 1.30](multicad-atari.md) | `multicad` | `.mdf`, `.blk` | yes | `.mdf` |
@@ -174,6 +175,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 - **Easy-Draw 2.26, and others that save GEM metafiles.** Writes it for Easy-Draw.
 - **First CADD 1.0.** Reads it, and what its converter makes for the PC. Writes `.dwg`, and changes to the others.
 - **GFA-DRAFT plus 3.13 and 1.5E, and GFA-Draft 2.0.** They share one format, in which a letter is only a letter and a circle is short lines. Reads those as texts, circles and dimensions if they look like ones, with the levels from the files beside it and the sizes of letters from the `.INF`. Writes for 3.13 unless you ask for `1.5` or `2.0`. Sloping texts become lines, filled areas become close lines, and colours go. Drawings with more than one level of their own get a file for each.
+- **JIL2D 1b.** Reads everything that it draws, with dimensions just as it draws them. The file only has the names of figures, so they need `STANDARD.LIB`, a library with the drawing's name or the figure's own `.fig` beside it. Without those you only get the arrow. Most files don't say their scale or unit, so they're read as inches at 1:1. Writes those into the file too, as the sizes of texts depend on them. Writes in black with its own letters, which are wide, so those of most texts are smaller. Filled areas become close lines and groups come apart. The shareware opens big drawings but only saves 400 lines. Changes to a library become a drawing.
 - **Master CAD 1.00.** Reads it, but not Wavefront's `.obj`. Its texts and dimensions are only lines. Writes `.obj`, and changes to a `.prf`.
 - **MiniDraft 1.10.** Reads it, but shapes that are mixed with what is behind them are drawn plain. Writes `.dbd`, and changes to a `.blk`.
 - **MultiCAD 1.30.** Reads it with the names of the layers if the `.INF` is beside it or in `INFFILES`. Writes `.mdf`, and changes to a `.blk`.

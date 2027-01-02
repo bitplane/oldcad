@@ -406,6 +406,7 @@ SCALED = "x-cad-designer/written/everything.xdr"  # its sheet has a view at 1:20
         "clariscad",
         "deltacad",
         "fastcad",
+        "jil2d",
         "justcad",
         "malzkassner",
         "maxoncad",
@@ -437,7 +438,7 @@ def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(n
     )
 
 
-@pytest.mark.parametrize("name", ["cadintosh", "designcad", "desi", "risccad"])
+@pytest.mark.parametrize("name", ["cadintosh", "designcad", "desi", "jil2d", "risccad"])
 def test_one_in_a_turned_symbol_stays_lines_if_the_program_cant_turn_it(name):
     drawing = sheet("level")
     inner = drawing.symbol("inner")
