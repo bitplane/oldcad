@@ -6,6 +6,8 @@ import math
 from oldcad.shared import geometry, triangles
 from oldcad.shared.hiding import normal_of
 
+SHARP = -0.3  # the cosine of the turn at a corner that's too sharp to go round in one piece
+
 
 def three_each(points):
     """The triangles in a face with any number of corners."""
@@ -44,6 +46,23 @@ def is_convex(points):
     # A star turns the same way at every corner too, but it goes round more than once.
     ways = [a[0] < b[0] for a, b in zip(points, [*points[1:], points[0]], strict=True) if a[0] != b[0]]
     return sum(a != b for a, b in zip(ways, [*ways[1:], *ways[:1]], strict=True)) <= 2
+
+
+def sharp_parts(points):
+    """A line in parts that end where it turns back, as a strip would have a long spike there."""
+    parts = [points[:1]]
+    for place, point in enumerate(points[1:], 1):
+        parts[-1].append(point)
+        if place + 1 < len(points) and _is_sharp(*points[place - 1 : place + 2]):
+            parts.append([point])
+    return parts
+
+
+def _is_sharp(a, b, c):
+    """Whether a line turns back at a corner, which would be a long spike."""
+    before, after = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+    along = before[0] * after[0] + before[1] * after[1]
+    return along < SHARP * math.hypot(*before) * math.hypot(*after)
 
 
 def strip(points, width):
