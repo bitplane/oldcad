@@ -13,6 +13,7 @@ CLEAR = 0.2  # metres of a storey's height that the window says isn't open, for 
 WINDOW, MARK = 40, 80  # where its record is, and its settings
 DOOR_OPENED, DOOR_SWING, DOOR_LABEL, DOOR_NAMES = 76, 92, 166, 418
 DOOR_FILES = b"aztr01.aco", b"azt01.aco"  # the frame and the leaf of a plain one in the program's library
+GUIDE_REACH = 4.0  # that the program gives every guideline, in metres
 LABEL_ANGLE = 8  # in the record of a font
 GABLE, LEAN_TO, HIP = 0, 1, 2
 ROOF_OUTLINE, ROOF = 116, 148
@@ -129,6 +130,11 @@ def text(number, storey, words, size, place, angle, face):
     data = words.encode("cp1252", "replace").replace(b"\0", b" ")
     record = Record(template.TEXT).font(4, size, angle, face).put(72, "2f", *place)
     return bytes(record.put(80, "B", storey & 0xFF).put(85, "2I", len(data), 1).put(93, "I", number)) + data + b"\0"
+
+
+def guideline(number, storey, ends):
+    """A line to draw by, through two points."""
+    return struct.pack("<BI4fBfBBI", 32, 0, *ends, 0, GUIDE_REACH, 0, storey & 0xFF, number)
 
 
 def dimension(number, storey, start, end, off, size, place, angle, face):

@@ -16,7 +16,21 @@ from oldcad.formats.arcon.planes import Solid, area, height, is_inside, level, r
 from oldcad.formats.arcon.stairs import outline_of
 from oldcad.formats.arcon.stairs import stairs as steps_of
 from oldcad.model import buildings, drawing
-from oldcad.model.shapes import Area, Colour, Dimension, Fill, Line, Lines, Pen, Place, Reference, Text
+from oldcad.model.shapes import (
+    Area,
+    Colour,
+    Dimension,
+    DimensionStyle,
+    Fill,
+    Guide,
+    Line,
+    Lines,
+    Numbers,
+    Pen,
+    Place,
+    Reference,
+    Text,
+)
 from oldcad.model.solids import SEAM, Mesh
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 
@@ -26,7 +40,7 @@ BLACK, GREY = Colour(rgb=(0, 0, 0)), Colour(rgb=(160, 160, 160))
 PEN = Pen(colour=BLACK)
 THIN = Pen(0.5, colour=BLACK)
 DASHED = Pen(0.5, dashes=(3, 1.5), on_paper=True, colour=BLACK)
-GUIDE = Pen(0.5, dots=(1, 3), colour=Colour(rgb=(0, 0, 255)))
+BLUE = Colour(rgb=(0, 0, 255))  # of a guideline
 HATCH = Fill(BLACK, lines=((math.pi / 4, 1.2),))
 PLASTER, TILES, TIMBER, STONE = (
     Fill(Colour(rgb=rgb)) for rgb in ((224, 220, 210), (168, 88, 62), (196, 158, 112), (176, 176, 176))
@@ -34,7 +48,6 @@ PLASTER, TILES, TIMBER, STONE = (
 EM = 127 / 360  # centimetres on paper to a point
 CAPITAL, RISE, LINE = 0.716, 0.905, 1.15  # of the letters of Arial, and how far apart its lines are
 TICK, CROSSING = 12.5, 25  # the ends of a dimension
-OVERHANG = 50  # of a guideline, past everything else
 MOST_MEETINGS = 4000000  # of walls with each other, to know which side of them is the inside
 MOST_TESTS = 2000000  # of whether an opening is in a wall, or a name in a room
 ON_WALL = 5  # centimetres that an opening can be from the middle of its wall
@@ -636,7 +649,17 @@ class _Converter:
             )
             letter = Text(place, small, font.face, 0.5 * size[1], 0.3 * size[1], turn, pen=Pen(colour=BLACK))
             drawn.append(letter)
-        shape = Dimension("aligned", [start, end, line[0]], pen=THIN, roles=("first", "second", "line"))
+        style = DimensionStyle(
+            arrows=("slash", "slash"),
+            arrow_size=TICK * math.sqrt(2),
+            font=font.face,
+            height=font.size * EM * CAPITAL * SCALE / 10,
+            sides=(False, False),
+            on_paper=False,
+            numbers=Numbers("m", 2, True),
+        )
+        points = {"first": start, "second": end, "line": line[0]}
+        shape = Dimension("aligned", points, pen=THIN, style=style)
         self.add(floor, "dimension", [shape], drawn)
 
     def text(self, record):
@@ -648,12 +671,7 @@ class _Converter:
     def guideline(self, record):
         floor = self.floor(record.byte(27))
         start, end = (tuple(value * 100 for value in point) for point in record.points(5, 2))
-        x, y = unit(start, end)
-        points = [point for wall in floor.storey.walls for point in (wall.start, wall.end)]
-        reach = [(a * 100 - start[0]) * x + (b * 100 - start[1]) * y for a, b in points]
-        places = [0, math.dist(start, end), *reach]
-        ends = [tuple(a + b * place for a, b in zip(start, (x, y), strict=True)) for place in _past(places)]
-        self.add(floor, "guideline", [Line(ends, GUIDE)])
+        self.add(floor, "guideline", [Guide([start, end], colour=BLUE)])
 
     def around(self):
         """What isn't in one of the buildings."""
@@ -787,10 +805,6 @@ def _off(line, point):
 
 def _ends(gap):
     return gap.along, gap.along + gap.width
-
-
-def _past(places):
-    return min(places) - OVERHANG, max(places) + OVERHANG
 
 
 def _ways(turn):

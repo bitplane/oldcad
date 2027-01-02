@@ -34,6 +34,7 @@ def main(arguments=None):
         type=_part,
         help="for a picture: sheet, all, last, model, the name or number of a sheet, the name of a view, or a part such as 0,0,100,50",
     )
+    parser.add_argument("--guides", action="store_true", help="put guide lines in a picture too")
     parser.add_argument("--strict", action="store_true", help="don't save it if anything would be lost")
     parser.add_argument("--version", action="version", version=f"oldcad {_version()}")
     options = parser.parse_args(arguments)
@@ -72,6 +73,7 @@ def main(arguments=None):
                 strict=options.strict,
                 size=options.size,
                 show=options.show,
+                guides=options.guides,
             )
         except ImportError:
             print("Pictures need Pillow, from: pip install oldcad[pillow]", file=sys.stderr)

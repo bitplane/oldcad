@@ -72,7 +72,7 @@ def writer(path, format=None):
     return next(iter(found.values()), None)
 
 
-def write(drawing, target, format=None, version=None, *, strict=False, size=None, show=None):
+def write(drawing, target, format=None, version=None, *, strict=False, size=None, show=None, guides=False):
     """Save a drawing to a path or a binary file, and give a list of notes on what the format couldn't hold.
 
     Anything lost raises CannotWrite if it's `strict`, and nothing is saved then.
@@ -90,9 +90,11 @@ def write(drawing, target, format=None, version=None, *, strict=False, size=None
     was saved, "model" for the drawing itself without its sheets, a `Sheet` or a `SavedView`, the name of a sheet or a
     view, the number of a sheet such as "2", or the left, bottom, right and top of a part of it. Those are in the
     drawing's own units, or on the sheet if it has several views there.
+
+    With `guides` a picture has the guide lines too, which aren't a part of the drawing.
     """
     path = _path_of(target)
-    parts, notes = _written(drawing, path, format, version, strict, size, show)
+    parts, notes = _written(drawing, path, format, version, strict, size, show, guides)
     if not hasattr(target, "write"):
         _save(parts, path)
     else:
@@ -100,12 +102,12 @@ def write(drawing, target, format=None, version=None, *, strict=False, size=None
     return notes
 
 
-def dumps(drawing, format, version=None, *, strict=False, size=None, show=None):
+def dumps(drawing, format, version=None, *, strict=False, size=None, show=None, guides=False):
     """The bytes of a file with a drawing in it. The format is the name of one, or of a kind of picture, such as "png"."""
-    return _only(_written(drawing, None, format, version, strict, size, show)[0])
+    return _only(_written(drawing, None, format, version, strict, size, show, guides)[0])
 
 
-def _written(drawing, path, format, version, strict, size, show):
+def _written(drawing, path, format, version, strict, size, show, guides):
     """What goes in each file, by what its name ends in, and notes."""
     extension = extension_of(path) if path else ""
     if isinstance(format, str) and format.lower() not in FORMATS:
@@ -123,7 +125,7 @@ def _written(drawing, path, format, version, strict, size, show):
         if extension not in pictures.extensions():
             there = f"{extension} files" if extension else "a file without the name of its format"
             raise UnknownFormat(f"There's nothing here that writes {there}")
-        data, notes = pictures.write(drawing, extension, size, show)
+        data, notes = pictures.write(drawing, extension, size, show, guides)
         parts = {extension: data}
     lost = [note for note in notes if note.level == "lost"]
     if strict and lost:

@@ -20,9 +20,9 @@ from oldcad.formats.arcon.planes import is_inside
 from oldcad.formats.arcon.sections import Sections
 from oldcad.model.buildings import Roof, Room, Storey, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Area, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Area, Dimension, DimensionStyle, Fill, Guide, Line, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import dimensions, facing, lettering
+from oldcad.shared import dimensions, facing, lettering, styles
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 from oldcad.shared.fonts import mcad
 from oldcad.shared.geometry import join_holes
@@ -46,12 +46,21 @@ BESIDE = 0.05  # metres from a wall that its room is looked for
 DARK = 60  # how far from black a line can be before there's a note
 MOST_FLOORS = 250
 ROUND = 16  # corners, or more, that a round pillar has
-OURS = "ArCon"  # in the style of a dimension that the program can have
 ON_ROOFS = "dormer", "skylight", "solar panel", "window"
 POSTS = {"support": raw.SUPPORTS, "pillar": raw.SUPPORTS, "chimney": raw.CHIMNEYS}
 ROOFS = {"lean-to": records.LEAN_TO, "gable": records.GABLE, "hip": records.HIP}
 NOT_NEEDED = raw.GUIDELINES, raw.DIMENSIONS, raw.TEXTS, raw.SECTIONS  # sections that aren't there if they're empty
-ADDED = {raw.STOREYS, raw.TEXTS, raw.DIMENSIONS, raw.ROOMS, raw.BLOCKS, raw.OPENINGS, raw.WALL_CUTOUTS, raw.ROOFS}
+ADDED = {
+    raw.STOREYS,
+    raw.GUIDELINES,
+    raw.TEXTS,
+    raw.DIMENSIONS,
+    raw.ROOMS,
+    raw.BLOCKS,
+    raw.OPENINGS,
+    raw.WALL_CUTOUTS,
+    raw.ROOFS,
+}
 NUMBERS = 56 << 16  # the section with the last number that something has
 
 LINES = "object-changed: Lines are blocks without any width, as the program has nothing that's only a line"
@@ -76,7 +85,7 @@ REDRAWN = (
 LIMITS = Limits(
     program=PROGRAM,
     unit="m",
-    shapes=(Area, Line, Text, Mesh),
+    shapes=(Area, Line, Text, Mesh, Guide),
     fills=(Fill(),),
     paper=(255, 255, 255),
     layers=0x10000,
@@ -90,7 +99,7 @@ LIMITS = Limits(
     holes=True,
     several=True,
     furthest=raw.FURTHEST,
-    keeps=lambda thing: isinstance(thing, Dimension) and OURS in _style(thing),
+    dimensions=("linear", "aligned"),
 )
 
 
@@ -797,16 +806,8 @@ class _Writer:
         height = max((text.height for text in texts if not text.on_paper), default=0)
         if 0 < height * self.size < LEAST * CAPITAL * POINT:
             return None
-        line = dimensions.line_of(measure)
-        points = [point[:2] for point in measure.points.values()][:2]
-        if measure.type == dimensions.ROTATED:
-            points = [point[:2] for point in line]
-        style = _style(shape) | {OURS: (points, [point[:2] for point in line], height)}
-        return replace(
-            item,
-            shapes=[replace(shape, style=style, pen=Pen())],
-            drawn=None,
-        )
+        made = styles.dimension_of(measure, pen=Pen(), style=DimensionStyle(height=height, on_paper=False))
+        return replace(item, shapes=[made], drawn=None)
 
     def says(self, number, value, texts):
         """Whether the words of a dimension are its length, in some unit."""
@@ -831,6 +832,8 @@ class _Writer:
             self.text(floor, new, item, shape)
         elif isinstance(shape, Dimension):
             self.dimension(floor, shape)
+        elif isinstance(shape, Guide):
+            self.guide(floor, shape)
         else:
             self.look(new, shape.pen, item.layer)
             self.line(floor, [*shape.points, *(shape.points[:1] if shape.closed else [])])
@@ -920,11 +923,22 @@ class _Writer:
             raw.TEXTS, floor, records.text(number, floor.number, shape.text, size, place, shape.angle, face)
         )
 
+    def guide(self, floor, shape):
+        if shape.kind != "line":
+            self.notes.note("line-lost: Guides that aren't straight were left out")
+            return
+        ends = [value + more for point in shape.points for value, more in zip(point[:2], self.move, strict=True)]
+        number = self.project.number()
+        self.project.add(raw.GUIDELINES, floor, records.guideline(number, floor.number, ends))
+
     def dimension(self, floor, shape):
-        points, line, height = _style(shape)[OURS]
-        start, end = (self.place(point) for point in points)
-        a, b = (self.place(point) for point in line)
-        size = self.points(height * self.size) if height else FIGURES
+        measure = dimensions.measure_of(shape)
+        line = measure.tips
+        points = line if measure.type == dimensions.ROTATED else [shape.points[name] for name in ("first", "second")]
+        start, end, a, b = (
+            tuple(value + more for value, more in zip(point[:2], self.move, strict=True)) for point in (*points, *line)
+        )
+        size = self.points(shape.style.height) if shape.style.height else FIGURES
         length = math.dist(start, end)
         x, y = (end[0] - start[0]) / length, (end[1] - start[1]) / length
         off = (a[1] - start[1]) * x - (a[0] - start[0]) * y
@@ -946,10 +960,6 @@ class _Writer:
             floor,
             records.dimension(number, floor.number, start, end, off, size, place, turn, "Arial"),
         )
-
-
-def _style(shape):
-    return shape.style if isinstance(shape.style, dict) else {}
 
 
 def _middle(outline):

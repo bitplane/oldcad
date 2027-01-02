@@ -753,6 +753,9 @@ class _Simplifier:
         if isinstance(shape, kinds.Area):
             yield from self.area(shape, size, real)
             return
+        if isinstance(shape, kinds.Guide):
+            yield shape
+            return
         if isinstance(shape, kinds.Picture):
             if self.has(shape):
                 yield shape

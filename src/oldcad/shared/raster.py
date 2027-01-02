@@ -11,7 +11,19 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS
 from oldcad.model.solids import SOLIDS, mesh
-from oldcad.shared import accents, curves, dimensions, geometry, lettering, looking, parts, pixels, ruling, textures
+from oldcad.shared import (
+    accents,
+    curves,
+    dimensions,
+    geometry,
+    guides,
+    lettering,
+    looking,
+    parts,
+    pixels,
+    ruling,
+    textures,
+)
 from oldcad.shared.facing import has_depth, way_to_face
 from oldcad.shared.hiding import Piece, back_to_front, lit
 
@@ -110,10 +122,10 @@ def usual_dpi(millimetres):
     return min(max(DEFAULT_DPI, SMALLEST / longest), LARGEST / longest)
 
 
-def draw(drawing, size=None, dpi=None, show=None):
+def draw(drawing, size=None, dpi=None, show=None, guides=False):
     """A picture of a drawing, which fits in a size in pixels if it's given one, and notes on what it lacks.
 
-    `show` is what to show of it, as `oldcad.write` says.
+    `show` is what to show of it, as `oldcad.write` says. With `guides` there are guide lines too.
     """
     drawing, aim = looking.at(drawing, show)
     view = frame(drawing, aim)
@@ -124,7 +136,9 @@ def draw(drawing, size=None, dpi=None, show=None):
     found = size_at(lengths, (dpi, dpi))
     size = tuple(map(min, found, size)) if fits else found  # as rounding up can make it one more than that
     Image._decompression_bomb_check(size)
-    return render(drawing, size, (dpi / 25.4,) * 2, 25.4 / usual_dpi(lengths), view), missing_parts(drawing, view)
+    return render(drawing, size, (dpi / 25.4,) * 2, 25.4 / usual_dpi(lengths), view, guides), missing_parts(
+        drawing, view
+    )
 
 
 def missing_parts(drawing, view=None):
@@ -153,11 +167,12 @@ def missing_parts(drawing, view=None):
     return sorted(missing)
 
 
-def render(drawing, size, scale, dot, view=None):
+def render(drawing, size, scale, dot, view=None, guides=False):
     """Draw everything, given how many pixels to a millimetre there are and how many millimetres to a dot."""
     view = view or frame(drawing)
     pixels = tuple(length * SUPERSAMPLE for length in size)
     lens = _Lens(drawing, view, tuple(length * SUPERSAMPLE for length in scale), pixels[1], dot)
+    lens.guides = guides
     paints = lens.paints()
     image = Image.new("RGB", size)
     rows = max(1, BAND_PIXELS // (pixels[0] * SUPERSAMPLE))
@@ -209,6 +224,7 @@ class _Lens:
         self.dot = dot * min(scale)
         self.sheet_unit = UNITS[drawing.front.unit] if drawing.front else 1
         self.points = 0
+        self.guides = False  # whether to draw those
 
     def zoom(self, found):
         """How many of the sheet's units there are to each of the shape's own."""
@@ -450,6 +466,12 @@ class _Lens:
             arm = SYMBOL_DOTS * self.dot / self.pixels(found)
             cross = [[(x - arm, y - arm), (x + arm, y + arm)], [(x - arm, y + arm), (x + arm, y - arm)]]
             return self.lines(cross, kinds.Pen(colour=shape.colour), found)
+        if isinstance(shape, kinds.Guide) and self.guides:
+            left, bottom, right, top = self.view.box
+            reach = (abs(left) + abs(right) + abs(bottom) + abs(top)) / self.zoom(found)
+            middle = math.hypot(*shape.points[0][:2])
+            line = guides.drawn(shape, reach + middle)
+            return self.lines(curves.strokes(line, flat), line.pen, found) if line else []
         # Markers are only for the screen.
         return []
 

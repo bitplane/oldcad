@@ -19,7 +19,7 @@ from oldcad.formats.arcon.sections import Sections
 from oldcad.model import buildings
 from oldcad.model.buildings import Opening, Roof, Room, Storey, Wall
 from oldcad.model.drawing import Drawing, Layer, Object
-from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Guide, Line, Pen, Place, Text
 from oldcad.model.solids import Mesh
 
 DATA = Path(__file__).parents[1] / "data" / "arcon"
@@ -72,7 +72,9 @@ def signature(drawing):
             found[("wall", *ends, round(wall.thickness, 1), round(wall.height), *holes)] += 1
         elif item.word not in ("room", "building", "storey"):
             for shape in item.shapes:
-                places = getattr(shape, "points", None) or [getattr(shape, "position", ())]
+                places = (
+                    getattr(shape, "places", None) or getattr(shape, "points", None) or [getattr(shape, "position", ())]
+                )
                 places = tuple(tuple(round(value, 1) + 0.0 for value in place) for place in places)
                 found[item.word, type(shape).__name__, places, getattr(shape, "text", "")] += 1
     return found
@@ -366,6 +368,17 @@ def test_lines_are_blocks_without_any_width():
     lines = [[point[:2] for point in item.shapes[0].points] for item in every(found, "line")]
     assert lines[:2] == [[near((0, 0)), near((200, 0))], [near((200, 0)), near((200, 100))]]
     assert all(len(line) == 2 for line in lines)
+
+
+def test_guidelines():
+    found, notes = again(made(Guide([(1, 0), (1, 2)]), Guide([(0, 0), (1, 0)], "circle"), Line([(0, 0), (3, 0)])))
+    (guide,) = [item.shapes[0] for item in every(found, "guideline")]
+    assert guide.points == [near((100, 0)), near((100, 200))]
+    assert any("aren't straight" in note for note in notes)
+    assert found.extent()[1][1] == near(0), "as a guide isn't a part of the drawing"
+    plain, guided = (oldcad.dumps(found, "png", size=200, guides=guides) for guides in (False, True))
+    assert plain != guided
+    assert oldcad.dumps(replace(found, objects=found.objects), "png", size=200) == plain
 
 
 def test_solids_and_areas():

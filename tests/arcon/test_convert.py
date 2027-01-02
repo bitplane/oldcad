@@ -14,7 +14,7 @@ from oldcad.errors import FormatError
 from oldcad.formats import arcon
 from oldcad.formats.arcon.document import Document
 from oldcad.model.buildings import Room, Wall
-from oldcad.model.shapes import Dimension, Line, Lines, Reference, Text
+from oldcad.model.shapes import Dimension, Guide, Line, Lines, Reference, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import raster
 
@@ -252,10 +252,12 @@ def test_notes_and_dimensions():
     (dimension,) = every(drawing, "dimension")
     (shape,) = dimension.shapes
     assert isinstance(shape, Dimension)
-    assert math.dist(*shape.points[:2]) == near(818.25)
+    assert math.dist(shape.points["first"], shape.points["second"]) == near(818.25)
     assert words(dimension) == ["8.18", "5"]
     assert [words(item) for item in every(drawing, "text")] == [["Test note"]]
-    assert sorted(item.shapes[0].points[0][0] for item in every(drawing, "guideline")) == near([-1050, -550])
+    guides = [item.shapes[0] for item in every(drawing, "guideline")]
+    assert sorted(guide.points[0][0] for guide in guides) == near([-1050, -550])
+    assert all(isinstance(guide, Guide) for guide in guides)
     (section,) = every(drawing, "section")
     assert section.name == "Section A--A"
     assert math.dist(*section.shapes[0].points) == near(600, abs=5)
