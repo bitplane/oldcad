@@ -21,6 +21,7 @@ WRITERS = {format.name: format for format in oldcad.FORMATS.values() if format.r
 BOLD = [
     "allycad",
     "anim8or",
+    "cadkey",
     "cadprofessional",
     "cadvantage",
     "clariscad",

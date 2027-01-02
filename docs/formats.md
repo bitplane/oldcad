@@ -104,6 +104,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 
 | program | name | files | reads | writes |
 |---|---|---|---|---|
+| [CADKEY Light 7](cadkey.md) | `cadkey` | `.prt`, `.ptn` | yes | `.prt` |
 | [DESI-III 6.03](desi-iii.md) | `desi` | `.din` | yes | `.din` |
 | [DraftChoice](draftchoice.md) | `draftchoice` | `.dch`, `.dcw`, `.sym` | yes | `.dch` |
 | [Home Plan 3.1](home-plan-dos.md) | `homeplandos` | `.pln` | yes | yes |
@@ -119,6 +120,7 @@ Some programs don't have letters, filled areas or curves of their own, and get t
 | [T-Square 2.3](t-square.md) | `tsquare` | `.drw`, `.seg` | yes | `.drw` |
 | [TurboDraw (EZCAD 2.0)](turbodraw.md) | `turbodraw` | `.drw` | yes | yes |
 
+- **CADKEY Light 7.** Reads it in 3D. Writes it with the 15 colours that the program has for lines, and up to 240 more for areas, which are in pieces with 8 corners at most. Solids become their edges. Anything round or written that slopes gets a view of its own, and the program only shows a text to somebody who looks straight at it. New lengths, radiuses, diameters and angles become its own dimensions, also at a scale.
 - **DESI-III 6.03.** Reads it, and older ones, but without the shapes along its special lines. Not the text form, `.asc`, which has the same drawings with the wrong layers. Writes `.din`, with dimensions of any drawing as its own, but one that's measured at an angle of its own, or whose letters are much smaller than its smallest, as lines and text, and new copies of symbols as loose shapes, since the program only imports the first drawing in a file and a symbol is another one.
 - **DraftChoice.** Writes `.dch`. It works out the number of a dimension itself, so those with other words are lines and text, and its unit goes after the number.
 - **Key CAD Complete.** Dimensions of any drawing become its own if they're a length or an angle. It works out the number itself and puts the unit after it, so those with other words, or of circles, are lines and text.
