@@ -134,8 +134,7 @@ class Layers:
         self.cell, self.step = cell, step  # the size of each square that's looked at, to know what covers what
         self.tops = {}  # how near the nearest thing in each square is, and its colour
 
-    def over(self, faces, colour):
-        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
+    def _squares(self, faces):
         squares = set()
         for three in faces:
             (left, right), (low, high) = (
@@ -143,6 +142,15 @@ class Layers:
                 for side in list(zip(*three, strict=True))[:2]
             )
             squares.update(itertools.product(range(left, right + 1), range(low, high + 1)))
+        return squares
+
+    def covers(self, faces):
+        """Whether there's anything yet where some flat triangles go."""
+        return any(square in self.tops for square in self._squares(faces))
+
+    def over(self, faces, colour):
+        """Some flat triangles, moved nearer than whatever they cover that has another colour."""
+        squares = self._squares(faces)
         below = [self.tops[square] for square in squares if square in self.tops]
         up = max((height + self.step * (other != colour) for height, other in below), default=0)
         for square in squares:
