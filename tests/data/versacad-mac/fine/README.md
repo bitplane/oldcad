@@ -79,6 +79,7 @@ settings used, which may differ; see `notes/format.md`. The reader `notes/tools/
 | `dim-units-cm.vcad` | the same | `dim-units-inch` | unit centimetre; the number is the same | dxf igs txt pict | picture | yes |
 | `dim-angular.vcad` | angular dimension, corner (60,100), 90 degrees |  |  | dxf igs txt pict | picture | yes |
 | `dim-angular-cw.vcad` | the same points | `dim-angular` | clockwise, 270 degrees | dxf igs txt pict | picture | yes |
+| `dim-angular-from-40.vcad`, and `-120`, `-200`, `-260` and `-300` | angles that start there, of 70, 40, 90, 20 and 90 degrees: corner (150,120), points 30 away, line 70 away |  | where each starts |  |  |  |
 | `dim-radius.vcad` | circle of radius 30 and its radius dimension (saved as lines and a text) |  |  | dxf igs txt pict | picture | yes |
 | `dim-diameter.vcad` | circle of radius 30 and its diameter dimension | `dim-radius` | diameter | dxf igs txt pict | picture | yes |
 | `dim-datum.vcad` | dimensions from a base point (saved as lines and texts) |  |  | dxf igs txt pict | picture | yes |

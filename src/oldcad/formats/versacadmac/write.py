@@ -365,8 +365,8 @@ class _Writer:
         if isinstance(shape, Text):
             return self.text(shape, make)
         if isinstance(shape, Dimension):
-            kind, place, form, values = own.values(shape)
-            return [Record(make(kind, place, form, *values))]
+            kind, place, angle, form, values = own.values(shape)
+            return [Record(make(kind, place, form, *values, angle=angle))]
         if isinstance(shape, Marker):
             return [Record(make(raw.POINT, point)) for point in shape.points]
         if isinstance(shape, Bezier):

@@ -240,13 +240,9 @@ class _Converter:
         return Dimension("linear dimension", points, pen=self.pen(record), roles=roles)
 
     def angle(self, record):
-        x, y = record.place
-        start, radius = record.reals(0x60, 2)
-        sweep, gap, middle = record.reals(0x70, 3, "f")
-        turn, middle = own.round_to(start, sweep, middle, record.number(0x7C))
-        centre = own.towards((x, y), start, -radius)
-        ways = start + turn, start + turn / 2, middle - gap, middle + gap
-        points = [centre, (x, y), *(own.towards(centre, way, radius) for way in ways)]
+        found = own.Turn.of(record)
+        ways = found.start, found.start + found.turn, found.start + found.turn / 2
+        points = [found.centre, *map(found.at, (*ways, found.middle - found.gap, found.middle + found.gap))]
         return Dimension("angular dimension", points, pen=self.pen(record), roles=(*own.ANGLE, "", ""))
 
     def object(self, record):
@@ -457,31 +453,25 @@ class _Converter:
         return []
 
     def _angular_dimension(self, record):
-        x, y = record.place
-        start, radius = record.reals(0x60, 2)
-        sweep, gap, middle = record.reals(0x70, 3, "f")
-        flags = record.number(0x7C)
-        centre = x - radius * math.cos(start), y - radius * math.sin(start)
-        turn, middle = own.round_to(start, sweep, middle, flags)
-        pen, ends = self.pen(record), (start, start + turn)
-
-        def at(angle, radius):
-            return centre[0] + radius * math.cos(angle), centre[1] + radius * math.sin(angle)
-
-        lines = []
-        if flags & 8:
+        found, flags, pen = own.Turn.of(record), record.number(0x7C), self.pen(record)
+        ends = found.start, found.start + found.turn
+        gap = math.copysign(found.gap, found.turn)
+        if flags & own.NO_ARC:
             pieces = []
-        elif flags & 4:
-            pieces = [(ends[0], middle - math.copysign(gap, turn)), (middle + math.copysign(gap, turn), ends[1])]
+        elif flags & own.BROKEN_ARC:
+            pieces = [(ends[0], found.middle - gap), (found.middle + gap, ends[1])]
         else:
             pieces = [ends]
-        inward = math.copysign(math.pi / 2, turn)
-        size = self.inch * ARROW[0]
+        inward, size, lines = math.copysign(math.pi / 2, found.turn), self.inch * ARROW[0], []
         for angle, way in zip(ends, (inward, -inward), strict=True):
-            if radius:
-                way += math.copysign(size / radius / 2, way)
-            lines.append(self.mark(flags >> 4 & 7, at(angle, radius), angle + way))
-        arcs = [Arc(centre, radius, first, last, pen) for first, last in pieces]
+            if found.radius:
+                way += math.copysign(size / found.radius / 2, way)
+            lines.append(self.mark(flags >> 4 & 7, found.at(angle), angle + way))
+        sides = (own.ALONG_FIRST, found.first), (own.ALONG_SECOND, found.second)
+        for angle, (bit, point) in zip(ends, sides, strict=True):
+            if flags & bit and math.dist(point, found.at(angle)) > abs(found.radius) * 1e-6:
+                lines.append([point, found.at(angle)])
+        arcs = [Arc(found.centre, abs(found.radius), first, last, pen) for first, last in pieces]
         return [*arcs, Lines([line for line in lines if line], pen)]
 
 
