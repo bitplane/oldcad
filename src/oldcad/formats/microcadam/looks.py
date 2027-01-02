@@ -65,6 +65,7 @@ END_SIZES = {1: 0.125, 3: 0.1, 9: 0.088035, 11: 0.062249, 14: 0.1}
 # Letters that aren't what they are in its character set, which is the PC's.
 LETTERS = {"!": "°", "{": "Ø", "\x7f": "Δ"}
 NEW_LINE, TOLERANCE, TOLERANCE_END, MEASURED = "$", "[", "]", "\x01"
+ANY_NUMBER = b"\xff"  # on both sides of what was measured, in the file
 CENTRED, RIGHT, FILLED = 1, 2, 3  # how the lines of a note are set
 
 
@@ -134,7 +135,7 @@ class Note:
         self.pitch = self.height + self.spacing  # from one line to the next
         self.how = head[3]
         # There's a letter that isn't shown on both sides of what was measured in a dimension, and it takes up a place.
-        self.letters = readable(element.data[36:].rstrip(b" \0").replace(b"\xff", MEASURED.encode()))
+        self.letters = readable(element.data[36:].rstrip(b" \0").replace(ANY_NUMBER, MEASURED.encode()))
 
     def long(self, count):
         return count * (self.width + self.gap) - self.gap if count > 0 else 0

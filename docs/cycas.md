@@ -33,6 +33,7 @@ program wants next, and has a box for typing.
 
 - `?` beside a list opens a box with settings, such as the thickness of new walls.
 - Escape ends a function.
+- Circles are shown solid on the screen, even with a broken line type.
 - A right click on something shows its sizes.
 - Pen and line type are at the bottom of the list. F1 to F8 choose a pen, and with Shift a
   line type.
@@ -58,6 +59,9 @@ program wants next, and has a box for typing.
 | Draw the screen again | the button with the page |
 
 Texts and dimensions keep their size on paper, so they grow as you zoom out.
+
+Text starts in the font `RundProp`, 2.5 mm high, with a line spacing of 1.4. The line spacing goes up to 2:
+type more and you get 2. The screen font shows only some accented letters. An empty text isn't kept.
 
 ## Drawing a house
 
@@ -110,6 +114,7 @@ Texts and dimensions keep their size on paper, so they grow as you zoom out.
 | Move, copy, turn, mirror, stretch | Edit. Choose, OK, then the points |
 | Copies in a row, or round a centre | Edit, Series, or Polar |
 | Move only some corners | Edit, Move, Point, a box round them, OK |
+| Make an oval | Stretch a circle or an arc by different amounts in x and y |
 | Delete | Delete in any list |
 | Undo | Undo. A second click brings it back |
 
@@ -118,7 +123,7 @@ Texts and dimensions keep their size on paper, so they grow as you zoom out.
 | To | Command |
 |---|---|
 | Look from a side or a corner | the small arrows. The square is the plan |
-| Prism, cuboid, tube, flat shape | 3D |
+| Prism, cuboid, tube, flat shape | 3D. A tube has at most 120 sides |
 | Ceiling, beam, pillar, stairs | Unit |
 | Camera | 3D, Camera: eye, target, angle |
 | Look through it | 3D, Perspective |
@@ -155,6 +160,9 @@ at the ridge, and move them up. A gable of any shape can be made the same way.
   line.
 - Letters typed while it isn't asking for a position change the view.
 - Click the second point of a stairway. Typing it gave crooked steps.
+- "Figure input" on "Metric mm", under Settings, Input, doesn't change typed positions. They're still
+  metres.
+- Changing the pen of a coloured area draws it on top, but only until you load the drawing again.
 - An EPS has the whole path of its file inside. It's cut off at 8 inches, which is 20 m at
   1:100.
 - Dimension figures are yellow, which is hard to see on white paper.
@@ -164,4 +172,4 @@ at the ridge, and move them up. A gable of any shape can be made the same way.
 Small houses, sheds, rooms and roofs, with sizes in metres. A plan with four walls, doors,
 windows, rooms and dimensions takes a few minutes, and the 3D view needs no extra work. It
 has no storeys, so an upper floor is drawn on top of the lower one with a higher base. It
-has no round walls, and it's poor at anything that isn't a building.
+has no round walls, no point object and no freehand drawing, and it's poor at anything that isn't a building.

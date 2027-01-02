@@ -13,7 +13,8 @@ from oldcad.formats.winrail.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Marker, Pen, Picture, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import raster
+from oldcad.shared import curves, raster
+from tests.dimension_sheet import sheet
 
 DATA = Path(__file__).parents[1] / "data"
 MINE = DATA / "winrail"
@@ -223,3 +224,35 @@ def test_pictures():
     assert (element.size, element.at) == ([64, -48], near((200, -452)))
     assert (element.picture, element.picture_name) == (data, "test.bmp")
     assert notes == ["A picture became only a frame"]
+
+
+def measured(size, text="", **more):
+    """A level, an upright and a leaning dimension, with a hundredth of their size for each millimetre in the sheet."""
+    new = sheet("level", "upright", "aligned", size=6)
+    place = Place.at((0, 0, 0), (size / 100, size / 100), 0)
+    for item in new.objects:
+        item.shapes, item.drawn = [curves.moved(shape, place, 0.01) for shape in item.shapes], None
+        for shape in item.shapes:
+            if isinstance(shape, Dimension):
+                shape.text = text
+    return replace(new, **more)
+
+
+def test_dimensions_from_elsewhere():
+    drawing = measured(500)
+    data, notes = winrail.write(drawing)
+    after = winrail.read(data)
+    found = [(item, shape) for item in after.everything() for shape in item.shapes if isinstance(shape, Dimension)]
+    assert [item.drawn[-1].text for item, _ in found] == ["500.0 mm", "400.0 mm", "500.0 mm"]
+    assert all(math.cos(item.drawn[-1].angle) > -1e-6 for item, _ in found)  # so none is upside down
+    assert not [note for note in notes if "dimension" in note.text]
+
+
+@pytest.mark.parametrize(
+    "drawing",
+    [measured(500, "about 500"), measured(500, unit="in"), measured(20), measured(12345)],
+    ids=["words", "inches", "small", "large"],
+)
+def test_dimensions_that_it_cannot_say(drawing):
+    data, _ = winrail.write(drawing)
+    assert not [1 for item in winrail.read(data).everything() for shape in item.shapes if isinstance(shape, Dimension)]

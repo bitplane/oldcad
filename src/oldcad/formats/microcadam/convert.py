@@ -381,7 +381,11 @@ class _Converter:
                 ends = [line_ends(lines[sort]) for sort in (2, 3) if sort in lines]
                 if len(ends) == 2:
                     points = [far if math.dist(near, centre) < 1e-6 * radius else near for near, far in ends]
-                roles = "corner", "first", "second", "line"
+                # The text can be beside the arc, so that doesn't say which side it measures.
+                longest = max(arcs, key=lambda arc: abs(arc.end - arc.start))
+                middle = (longest.start + longest.end) / 2
+                points.append((centre[0] + radius * math.cos(middle), centre[1] + radius * math.sin(middle)))
+                roles = "corner", "first", "second", "line", ""
             points.insert(0, centre)
         elif kind == "radius" and points:
             # The line goes on from the circle to the text.

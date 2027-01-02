@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.microcadam import document as raw
-from oldcad.formats.microcadam import looks
+from oldcad.formats.microcadam import looks, own
 from oldcad.formats.microcadam.build import VIEW, Builder
 from oldcad.formats.microcadam.convert import (
     BOX,
@@ -21,6 +21,8 @@ from oldcad.formats.microcadam.convert import (
     HATCHED,
     HATCHED_BACK,
     HATCHING,
+    HIDDEN_PART,
+    INCH,
     SOLID,
     UNITS,
     convert,
@@ -34,6 +36,7 @@ from oldcad.model.shapes import (
     BSpline,
     Colour,
     Conic,
+    Dimension,
     Ellipse,
     Fill,
     Line,
@@ -44,11 +47,13 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.shared import curves
+from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, simplify
 
 WHITE = 0
 TURN = 6.2831849  # a whole one, and the program doesn't show a circle that goes any further
 GAP = 0.4  # between letters, in their widths
+IN_MIDDLE = 0x22  # both ways
 FROM_LEFT, FROM_MIDDLE, FROM_RIGHT = 0x13, 0x23, 0x33  # what the place of a note is, always halfway up
 FEW_CORNERS = 5  # that are lines of their own. More of them are one multiline
 MOST_SIDES = 1000  # in one element, which the program was seen to take
@@ -64,6 +69,8 @@ def _keeps(shape):
     """Curves of up to the third degree can stay as they are, and so can a part of an ellipse."""
     if isinstance(shape, (Conic, Ellipse)):
         return True
+    if isinstance(shape, Dimension):
+        return isinstance(shape.style, own.Ours)
     return isinstance(shape, (Bezier, BSpline)) and shape.degree <= 3
 
 
@@ -109,7 +116,7 @@ class _Writer:
 
     def __init__(self, original):
         self.lost_letters = 0
-        self.original = self.letters(original)
+        self.original = self.letters(own.remade(original, self.same, INCH * millimetre(original)))
         self.unit = original.unit if original.unit in UNITS.values() else "mm"
         self.per_inch = next(size for size, name in UNITS.items() if name == self.unit)
         self.details = {}  # the numbers of the ones for symbols
@@ -118,16 +125,10 @@ class _Writer:
     def letters(self, original):
         """The same drawing with the letters that the file has for others."""
 
-        def plain(letter):
-            if letter in SIGNS:
-                return SIGNS[letter]
-            self.lost_letters += letter in NEAREST
-            return NEAREST.get(letter, letter)
-
         def text(shape):
             if not isinstance(shape, Text) or not any(letter in SIGNS or letter in NEAREST for letter in shape.text):
                 return shape
-            return replace(shape, text="".join(map(plain, shape.text)))
+            return replace(shape, text="".join(map(self.plain, shape.text)))
 
         def item(old):
             if old.id in self.same:
@@ -137,6 +138,12 @@ class _Writer:
             return replace(old, shapes=shapes, drawn=drawn, children=[item(child) for child in old.children])
 
         return replace(original, objects=list(map(item, original.objects)), symbols=list(map(item, original.symbols)))
+
+    def plain(self, letter):
+        if letter in SIGNS:
+            return SIGNS[letter]
+        self.lost_letters += letter in NEAREST
+        return NEAREST.get(letter, letter)
 
     same = frozenset()
 
@@ -336,6 +343,49 @@ class _Writer:
         head = shape.height, angle, how, x, y, shape.width, slant, 0, gap, shape.height / 2, 0
         colour = self.colour(shape.pen.colour, layer, in_symbol)
         self.builder.add(raw.TEXT, struct.pack("<fhHfffhHffI", *head) + letters, owner, colour=colour)
+
+    def dimension(self, shape, owner, layer, in_symbol):
+        """The lines and the note of one, and the element that keeps them together."""
+        ours, points = shape.style, [point[:2] for point in shape.points]
+        colour = self.colour(shape.pen.colour, layer, in_symbol)
+        whole = self.builder.add(raw.DIMENSION, bytes(24), owner, ours.sort)
+        group = {"owner": owner, "group_note": (1, whole.number)}
+        value, *ends = ours.value
+        numbers = {}
+        for part in ours.parts:
+            count = 3 if part.arc else 2
+            (start, *rest), points = points[:count], points[count:]
+            if part.arc:
+                ways = [math.atan2(y - start[1], x - start[0]) for x, y in rest]
+                ways[1] = ways[0] + (ways[1] - ways[0]) % math.tau
+                data = _floats(*start, math.dist(start, rest[0]), *ways)
+                if part.sort == own.TO:
+                    ends = [ways[0], ways[0] + math.radians(value)]
+            else:
+                line = _line(start, *rest)
+                data = _floats(*line)
+                if part.sort == own.TO and not ends:
+                    ends = [line[3], line[3] + value]
+            look = {"style": looks.LIGHT, "colour": colour, "start": part.start, "end": part.end}
+            if not part.shown:
+                look |= {"colour": HIDDEN_PART, "flags": raw.SHOWN}
+            kind = raw.CIRCLE if part.arc else raw.LINE
+            numbers[part.sort] = self.builder.add(kind, data, sort=part.sort, **look, **group).number
+        middle, along, up = points
+        long, height = math.dist(middle, along), math.dist(middle, up)
+        letters = "".join(map(self.plain, ours.text)).encode("cp437", "replace")
+        width = long / (len(letters) * (1 + GAP) - GAP)
+        letters = looks.ANY_NUMBER + letters + looks.ANY_NUMBER
+        letters += b" " * (-len(letters) % 4)
+        angle = _tenths(math.atan2(along[1] - middle[1], along[0] - middle[0]))
+        head = height, angle, IN_MIDDLE, *middle, width, 0, 0, width * GAP, height / 2, 0
+        data = struct.pack("<fhHfffhHffI", *head) + letters
+        text = self.builder.add(raw.TEXT, data, sort=own.SECOND, colour=colour, **group).number
+        data = _floats(value, 0, *ends)
+        known = self.builder.add(raw.VALUE, data, flags=raw.SHOWN, **group).number
+        order = own.TO, own.FROM, own.FIRST, own.SECOND
+        listed = [known, *(numbers[sort] for sort in order if sort in numbers), text]
+        whole.data = struct.pack("<12H", len(listed), *listed, *[0] * (11 - len(listed)))
 
     def area(self, shape, owner, layer, in_symbol):
         """A filled symbol if it's simple, or a ditto of a new detail that has the edges."""

@@ -18,6 +18,7 @@ from tests.cycas.exports import same_plan
 OURS = Path(__file__).parents[1] / "data" / "cycas"
 FILES = sorted(path for path in OURS.iterdir() if path.is_file() and not path.suffix)
 FILES += sorted((OURS / "written").iterdir())
+FILES += sorted(path for path in (OURS / "fine").iterdir() if path.is_file() and not path.suffix)
 near = pytest.approx
 
 
@@ -188,3 +189,11 @@ def test_groups_cameras_and_lamps():
 def test_settings():
     assert read("170-scale-50").layers[0].scale == 50
     assert read("190-layer-name").layers[0].name != read("02-line").layers[0].name
+
+
+def test_points_on_the_edges_of_a_pattern():
+    """The program's export has 8 by 8 of them, from the corner at the left and below."""
+    [dots] = [item for item in oldcad.read(OURS / "fine" / "237-points").objects if item.word == "pattern"]
+    steps = [-6 + step / 2 for step in range(8)]
+    found = [line[0] for shape in dots.drawn for line in shape.lines]
+    assert sorted(found) == [pytest.approx((x, y)) for x in steps for y in steps]

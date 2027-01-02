@@ -6,16 +6,18 @@ import struct
 from dataclasses import replace
 
 from oldcad.formats.pcdraftcad import document as raw
-from oldcad.formats.pcdraftcad import letters, tables
+from oldcad.formats.pcdraftcad import letters, own, tables
 from oldcad.formats.pcdraftcad.convert import convert
 from oldcad.formats.pcdraftcad.curves import ROUND
+from oldcad.formats.pcdraftcad.dimensions import ARROW, figure
 from oldcad.formats.pcdraftcad.document import Document, Element, Layer, Object, Placement
-from oldcad.model.shapes import Arc, Area, Conic, Ellipse, Line, Lines, Reference, Text
+from oldcad.model.shapes import Arc, Area, Conic, Dimension, Ellipse, Line, Lines, Reference, Text
 from oldcad.shared import curves
 from oldcad.shared.black_and_white import PALETTE, PAPER, in_black_and_white
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 BIGGEST = 15000  # units that a new drawing is across or up, so that there's room around it
+FEWEST = 1000  # the same, if something has to be at the nearest unit
 MIDDLE = 16000  # where the middle of a new drawing goes
 LEAST_SCALE = 1e-8  # as a smaller one doesn't look like a scale
 WIDEST = 3000  # units for a line. Far wider ones keep the program busy for ever
@@ -35,6 +37,8 @@ def _full(shape):
 def _keeps(thing):
     if isinstance(thing, Ellipse):
         return _full(thing) and abs(math.sin(2 * thing.angle)) < 1e-9
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, own.Ours)
     return isinstance(thing, Arc) or isinstance(thing, Conic) and math.isclose(thing.weight, ROUND, rel_tol=1e-6)
 
 
@@ -46,6 +50,8 @@ def _keeps_copy(symbol, place):
     if math.isclose(place.scale[0], 1, rel_tol=1e-6):
         return True
     items = [symbol, *symbol.children]
+    if any(isinstance(shape, Dimension) for item in items for shape in item.shapes):
+        return False  # as it would say another size
     return not any(getattr(getattr(shape, "pen", None), "width", 0) for item in items for shape in item.picture)
 
 
@@ -73,6 +79,10 @@ LIMITS = Limits(
 
 class _TooFar(Exception):
     pass
+
+
+class _OtherSize(Exception):
+    """A dimension that would say something else, as places are only at whole units."""
 
 
 def write(original):
@@ -108,13 +118,17 @@ def _unchanged(before, original):
     return same
 
 
-def _written(original, same, before, hidden=False):
+def _written(original, same, before, hidden=False, dimensions=True):
     """What's hidden only has room made for it if it's far from the rest."""
-    plain, coloured = in_black_and_white(_with_widths(at_real_size(original), same), same)
+    real = at_real_size(original)
+    plain, coloured = in_black_and_white(_with_widths(own.remade(real, same) if dimensions else real, same), same)
     new = simplify(plain, LIMITS, same=same)
     if coloured:
         new.note("colour-changed: Its colours are black and white, as PC-Draft-CAD's prints are")
-    document = _Writer(new, same, before, hidden).run()
+    try:
+        document = _Writer(new, same, before, hidden).run()
+    except _OtherSize:
+        return _written(original, same, before, hidden, False)
     return document.to_bytes(), new.notes
 
 
@@ -173,7 +187,9 @@ class _Writer:
         size = max(right - left, top - bottom)
         if not size > 0:
             return raw.new_header()
-        scale = _nice_scale(size, self.new.unit)
+        scale = self.scale_for(size)
+        # So what's at a whole number of units stays there.
+        self.middle = tuple(round(value / scale) * scale for value in self.middle)
         across, up = ((b - a) / scale / 2 for a, b in ((left, right), (bottom, top)))
         extents = MIDDLE - across, MIDDLE - up, MIDDLE + across, MIDDLE + up
         high = max(SMALLEST, 2 * up / SEEN, 2 * across / SEEN / SCREEN)
@@ -184,6 +200,20 @@ class _Writer:
         header = raw.new_header(scale=scale, window=tuple(_whole(value) for value in window))
         header.extents = tuple(map(_whole, extents))
         return header
+
+    def scale_for(self, size):
+        """Inches in a unit. The arrows of dimensions are always as many units long, so it's one that's good for them, if
+        that isn't too coarse for the rest."""
+        finest = _nice_scale(size, self.new.unit)
+        shapes = [shape for item in self.new.everything() for shape in item.shapes]
+        heads = sorted(math.dist(shape.points[2], shape.points[4]) for shape in shapes if isinstance(shape, Dimension))
+        if not heads:
+            return finest
+        wanted = _nice_scale(heads[len(heads) // 2] / ARROW * BIGGEST / math.sqrt(2), self.new.unit)
+        places = [point for shape in shapes if not isinstance(shape, (Text, Reference)) for point in _points(shape)]
+        if all(abs(value - round(value / wanted) * wanted) < 1e-3 * wanted for point in places for value in point):
+            return max(finest, wanted)
+        return max(finest, min(wanted, _nice_scale(size / FEWEST * BIGGEST / 2, self.new.unit)))
 
     def run(self):
         new = self.new
@@ -319,6 +349,8 @@ class _Writer:
         if isinstance(shape, Conic):
             a, corner, b = (grid.at(point) for point in (shape.start, shape.corner, shape.end))
             return [Element(raw.CURVE, (*a, *b), struct.pack("<2h", *corner), *style)]
+        if isinstance(shape, Dimension):
+            return [self.dimension(shape, grid)]
         x, y = grid.exact(shape.centre)
         if isinstance(shape, Ellipse):
             across, up = (abs(radius) / grid.scale for radius in shape.radii)
@@ -359,6 +391,16 @@ class _Writer:
             return [Element(raw.BOX, (*points[0], *points[2]), style=style[0], width=style[1])]
         return [Element.along(raw.JOINED, points, *style)] if points else []
 
+    def dimension(self, shape, grid):
+        first, second, line, high, _ = shape.points
+        upright = shape.kind == "vertical"
+        size = round(math.dist(line, high) / letters.HEIGHT / grid.scale * raw.UNITS_OF_TEXT)
+        size = max(1, min(round(LARGEST_TEXT * raw.UNITS_OF_TEXT), size))
+        a, b = grid.at(first), grid.at(second)
+        if figure((b[upright] - a[upright]) * grid.scale, upright) != shape.style.said:
+            raise _OtherSize
+        return Element(raw.UP if upright else raw.ACROSS, (*a, *b), style=size, width=grid.at(line)[not upright])
+
     def text(self, shape, grid):
         said = shape.text.rstrip()
         if not said.strip() or shape.height <= 0:
@@ -397,6 +439,8 @@ def _moved(element, across, up):
         return replace(element, numbers=(*path[0], *element.numbers[2:]), path=path)
     first, second = element.points
     second = second if element.kind == raw.TEXT else there(*second)
+    if element.kind in raw.DIMENSIONS:
+        element = replace(element, width=_whole(element.width + (up if element.kind == raw.ACROSS else across)))
     extra = struct.pack("<2h", *there(*element.pair)) if element.kind == raw.CURVE else element.extra
     return replace(element, numbers=(*there(*first), *second), extra=extra)
 
@@ -423,6 +467,8 @@ def _points(shape):
         return [(x - reach, y - reach), (x + reach, y + reach)]
     if isinstance(shape, Conic):
         return [shape.start, shape.corner, shape.end]
+    if isinstance(shape, Dimension):
+        return shape.points[:3]
     return [point[:2] for points in (shape.lines if isinstance(shape, Lines) else [shape.points]) for point in points]
 
 

@@ -1,0 +1,2429 @@
+{**********************************************************************
+Output from !3DEditor's QRT Export facility
+Program version  : 2.16
+Exporter version : 1.14
+**********************************************************************}
+
+DEFAULT        (
+               diff =       (1,1,1)
+               )
+
+OBSERVER       (
+               loc =        (0,0,-700)
+               lookat =     (0,0,0)
+               )
+
+name = Root BEGIN_BBOX
+DEFAULT        (
+               amb =        (0.17999999999,0.17000000004,0.16000000003)
+               diff =       (0.89999999991,0.85000000009,0.80000000005)
+               trans =      (0,0,0)
+               density =    (0,0,0)
+               index =      1
+               mirror =     (0,0,0)
+               reflect =    9.9999999984E-3
+               sreflect =   0
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,0,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,20,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,40,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,60,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,80,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,100,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,120,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,140,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,160,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,180,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,200,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,220,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,240,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,260,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,280,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,300,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,320,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,340,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,360,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (0,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (20,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (40,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (60,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (80,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (100,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (120,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (140,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (160,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (180,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (200,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (220,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (240,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (260,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (280,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (300,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (320,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (340,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (360,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+PARALLELOGRAM  (
+               loc =        (380,380,0)
+               v1 =         (20,0,0)
+               v2 =         (0,20,0)
+               )
+
+END_BBOX
+

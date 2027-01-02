@@ -70,14 +70,14 @@ class Measure:
         """The middle, start and end of an angle, which goes past the point on its arc."""
         points = {code: point[:2] for code, point in self.points.items()}
         if self.type == THREE_POINT:
-            middle, ways = points[15], [_way(points[15], points[code]) for code in (13, 14)]
+            middle, ways = points[15], [way_to(points[15], points[code]) for code in (13, 14)]
             on = points[10]
         else:
             middle = _meet(points[13], points[14], points[15], points[10])
             on = points.get(16, points[14])
-            ways = [_way(middle, max(points[a], points[b], key=lambda point: math.dist(middle, point)))
+            ways = [way_to(middle, max(points[a], points[b], key=lambda point: math.dist(middle, point)))
                     for a, b in ((13, 14), (15, 10))]  # fmt: skip
-        at = _way(middle, on)
+        at = way_to(middle, on)
         found = [ways, ways[::-1]]
         if self.type == ANGULAR:
             # The arc is in any of the four parts that two lines make, and never goes round more than half a turn.
@@ -109,7 +109,8 @@ class Measure:
         return tuple((centre[0] + radius * math.cos(way), centre[1] + radius * math.sin(way)) for way in ways)
 
 
-def _way(a, b):
+def way_to(a, b):
+    """The angle from one point to another."""
     return math.atan2(b[1] - a[1], b[0] - a[0])
 
 
@@ -154,8 +155,8 @@ def _straight(shape, points, style):
     codes = {13: first, 14: second, 10: points.get("line", second)}
     start, end = (first, points["way"]) if "way" in points else (codes[10], points.get("line end", codes[10]))
     if start[:2] != end[:2]:
-        angle = math.remainder(_way(start, end), math.pi)
-        lean = math.sin(angle - _way(first, second))
+        angle = math.remainder(way_to(start, end), math.pi)
+        lean = math.sin(angle - way_to(first, second))
         if min(abs(math.sin(angle)), abs(math.cos(angle))) > STRAIGHTEST and abs(lean) < STRAIGHTEST:
             return Measure(ALIGNED, codes)
         return Measure(ROTATED, codes, angle)
@@ -175,7 +176,7 @@ def _across(shape, points):
         radius = shape.radius or edge and math.dist(centre[:2], edge[:2])
         angle = getattr(shape.text_style, "angle", math.pi / 4)
         if to := next((to for to in (points.get("towards"), edge) if to and to[:2] != centre[:2]), None):
-            angle = _way(centre, to)
+            angle = way_to(centre, to)
         edge = centre[0] + radius * math.cos(angle), centre[1] + radius * math.sin(angle)
     if not whole:
         return Measure(RADIUS, {10: points["centre"], 15: edge})
@@ -189,8 +190,8 @@ def _angle(shape, points):
     start, end = (points[role] for role in (("start", "end") if turns else ("first", "second")))
     on = points.get("line")
     if not on:
-        turn = _way(middle, end) - _way(middle, start)
-        between = _way(middle, start) + (turn % math.tau if turns else _short(turn)) / 2
+        turn = way_to(middle, end) - way_to(middle, start)
+        between = way_to(middle, start) + (turn % math.tau if turns else _short(turn)) / 2
         reach = shape.radius or math.dist(middle[:2], start[:2])
         on = middle[0] + reach * math.cos(between), middle[1] + reach * math.sin(between)
     return Measure(THREE_POINT, {13: start, 14: end, 15: middle, 10: on})
@@ -213,7 +214,7 @@ def line_of(measure):
     """The ends of the dimension line of something straight."""
     points = {code: point[:2] for code, point in measure.points.items()}
     a, b, on = points[13], points[14], points[10]
-    angle = measure.angle if measure.type == ROTATED else _way(a, b)
+    angle = measure.angle if measure.type == ROTATED else way_to(a, b)
     cos, sin = math.cos(angle), math.sin(angle)
 
     def put(point):
@@ -243,7 +244,7 @@ def picture(measure, text, height, pen, middle=None):
 
     if measure.type in (ROTATED, ALIGNED):
         a, b = line_of(measure)
-        angle = _way(a, b)
+        angle = way_to(a, b)
         found.append(Line([a, b], pen))
         for start, end in ((points[13], a), (points[14], b)):
             if length := math.dist(start, end):
@@ -255,7 +256,7 @@ def picture(measure, text, height, pen, middle=None):
         place = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
     elif measure.type in (RADIUS, DIAMETER):
         a, b = points[10], points[15]
-        angle = _way(a, b)
+        angle = way_to(a, b)
         found.append(Line([a, b], pen))
         arrow(b, angle + math.pi)
         if measure.type == DIAMETER:
@@ -601,7 +602,7 @@ def along_itself(item):
     if measure.type != ROTATED:
         return item, []
     points, tips = [measure.points[code][:2] for code in (13, 14)], measure.tips
-    if abs(math.sin(_way(*points) - measure.angle)) < STRAIGHTEST:
+    if abs(math.sin(way_to(*points) - measure.angle)) < STRAIGHTEST:
         return item, []
     up = -math.sin(measure.angle), math.cos(measure.angle)
     far = [(tip[0] - x) * up[0] + (tip[1] - y) * up[1] for (x, y), tip in zip(points, tips, strict=True)]
@@ -626,7 +627,7 @@ def along_itself(item):
 
 def _is_on_way(line, point, tip, near):
     """Whether a line goes from about what's measured to an end of a dimension line."""
-    cos, sin = math.cos(_way(point, tip)), math.sin(_way(point, tip))
+    cos, sin = math.cos(way_to(point, tip)), math.sin(way_to(point, tip))
     return all(abs((y - point[1]) * cos - (x - point[0]) * sin) < near for x, y in (end[:2] for end in line.points))
 
 
@@ -804,6 +805,21 @@ def other_lines(look, drawn, known):
             yield pair
 
 
+def along(shapes, a, b, near):
+    """Where each line that's on the one from `a` to `b` starts and ends, as how far that is from `a`."""
+    spans, found = [], []
+    for pair in segments(shapes):
+        sides = [beside(point, a, b) for point in pair]
+        if max(abs(across) for _, across in sides) < near:
+            spans.append(sorted(along for along, _ in sides))
+    for low, high in sorted(spans):
+        if found and low < found[-1][1] + near:
+            found[-1][1] = max(found[-1][1], high)
+        else:
+            found.append([low, high])
+    return found
+
+
 def head_at(shapes, tip, measure, near):
     """What's drawn at the end of a dimension line, and how big it is. That's one of the kinds that programs have:
 
@@ -859,13 +875,13 @@ def _length_of_head(tip, corners):
 def is_along(measure, tip, a, b):
     """Whether a line goes the way of a dimension line where that ends, or of the ones that go up to it."""
     if measure.type in (ROTATED, ALIGNED, DIAMETER, RADIUS):
-        turns = [_way(*measure.tips)]
+        turns = [way_to(*measure.tips)]
     else:
-        turns = [_way(measure.arc[0], tip) + math.pi / 2]
+        turns = [way_to(measure.arc[0], tip) + math.pi / 2]
     turns.append(turns[0] + math.pi / 2)
     if measure.type in (ROTATED, ALIGNED):
-        turns += [_way(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
-    return any(abs(math.sin(_way(a, b) - turn)) < 0.02 for turn in turns)
+        turns += [way_to(measure.points[code][:2], end) for code, end in zip((13, 14), measure.tips, strict=True)]
+    return any(abs(math.sin(way_to(a, b) - turn)) < 0.02 for turn in turns)
 
 
 def extension(shapes, point, tip, near):

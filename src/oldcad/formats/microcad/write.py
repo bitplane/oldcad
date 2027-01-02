@@ -11,11 +11,11 @@ from dataclasses import dataclass, replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.microcad import document as raw
-from oldcad.formats.microcad import letters, tables
+from oldcad.formats.microcad import letters, own, tables
 from oldcad.formats.microcad.convert import PROGRAM, SLICES, UNDER, UNITS, convert, facing
 from oldcad.formats.microcad.document import Document, Record, View
 from oldcad.model.drawing import UNITS as LENGTHS
-from oldcad.model.shapes import Arc, Area, Ellipse, Line, Marker, Outline, Pen, Place, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Marker, Outline, Pen, Place, Text
 from oldcad.model.solids import Mesh
 from oldcad.shared import curves, geometry
 from oldcad.shared.extent import millimetre, points_of
@@ -59,7 +59,11 @@ LIMITS = Limits(
     ends=True,
     holes=True,
     areas_on_top=True,
-    keeps=lambda thing: isinstance(thing, Outline) and _slice_of(thing) is not None,
+    keeps=lambda thing: (
+        isinstance(thing.style, own.Ours) and thing.style.fits(thing)
+        if isinstance(thing, Dimension)
+        else isinstance(thing, Outline) and _slice_of(thing) is not None
+    ),
 )
 
 
@@ -86,8 +90,16 @@ def write(original):
     # The groups are done here, and so is the order of the colours if it's the program's own.
     order = [] if original.program == PROGRAM else original.colour_order
     plain = replace(original, objects=objects, groups=[], colour_order=order)
-    new = simplify(at_real_size(plain), limits, same=same)
-    return _Writer(original, new, source, same, sized).run().to_bytes(), new.notes
+    real, screen, notes = at_real_size(plain), None, []
+    if own.has_any(real) and (not source or source.view.units):
+        # What the program writes beside a line depends on how big everything else is.
+        trial = _Writer(original, simplify(real, limits, same=same), source, same, sized)
+        screen, notes = trial.screen, trial.notes
+        if screen.step == UNITS.get(screen.view.units, ("", 1))[1]:
+            real = own.remade(real, same, screen, limits.unit or original.unit)
+    new = simplify(real, limits, same=same)
+    new.notes += notes
+    return _Writer(original, new, source, same, sized, screen).run().to_bytes(), new.notes
 
 
 def _unchanged(before, original):
@@ -196,11 +208,20 @@ class _Screen:
 
 
 class _Writer:
-    def __init__(self, original, new, source, same, sized):
+    def __init__(self, original, new, source, same, sized, screen=None):
         self.original, self.new, self.source, self.same, self.sized = original, new, source, same, sized
         self.numbers = _numbered(original)
         self.letters = source.letters if source else b""
-        self.screen = _Screen(source.view, UNITS.get(source.view.units, ("", 1))[1]) if source else self.fit()
+        before = len(new.notes)
+        if screen:
+            self.screen = screen
+        elif source:
+            self.screen = _Screen(source.view, UNITS.get(source.view.units, ("", 1))[1])
+        else:
+            self.screen = self.fit()
+        self.notes = new.notes[before:]  # what it says about the screen
+        if not self.screen.view.units and own.has_any(new):
+            self.screen = replace(self.screen, view=replace(self.screen.view, units=raw.WHOLE))
         self.millimetre = millimetre(new)
 
     def run(self):
@@ -212,10 +233,11 @@ class _Writer:
                 made.append((None, record if record.group == group else replace(record, group=group)))
                 continue
             for shape in item.shapes:
-                for rgb, record in self.shape(shape, item.layer):
+                for place, (rgb, record) in enumerate(self.shape(shape, item.layer)):
                     record.group = group
                     plain = record.kind in (raw.LINE, raw.RECTANGLE, raw.BOX) and item.id not in self.sized
-                    if self.screen.view.units and plain:
+                    measured = isinstance(shape, Dimension) and not place
+                    if self.screen.view.units and plain and not measured:
                         record.slice = raw.NO_SIZES
                     made.append((rgb, record))
         if set(self.numbers) - {item.id for item in self.new.objects}:
@@ -382,6 +404,8 @@ class _Writer:
             return [(rgb or self.clearest(), Record(raw.POINT, start=place, end=place))]
         if isinstance(shape, Area):
             return self.area(shape, layer)
+        if isinstance(shape, Dimension):
+            return self.shape(Line(shape.points, shape.pen, ends=("arrow", "arrow")), layer)
         pen = shape.pen
         if isinstance(shape, Mesh):
             if shape.fill:
@@ -423,9 +447,10 @@ class _Writer:
         if closed and len(points) > 2:
             points.append(points[0])
         found = [Record(raw.LINE, start=a, end=b, mode=mode) for a, b in itertools.pairwise(points)]
+        ends = found[0], found[-1]
         for place, (name, size) in enumerate(zip(shape.ends, shape.end_sizes, strict=True)):
             if name:
-                found += self.arrow(found[-place], place, size, name)
+                found += self.arrow(ends[place], place, size, name)
         return found
 
     def arrow(self, record, last, size, name):

@@ -10,9 +10,10 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.thinking2d import document as raw
-from oldcad.formats.thinking2d import labels, tables
+from oldcad.formats.thinking2d import labels, own, tables
 from oldcad.formats.thinking2d.convert import CENTRE, chord_of, convert, corner_of
 from oldcad.formats.thinking2d.document import Document, Record
+from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import (
     BY_LAYER,
     Arc,
@@ -118,7 +119,10 @@ def write(original):
         before = None
     were = {item.id: item for item in before.objects} if before else {}
     same = {item.id for item in original.objects if were.get(item.id) == item}
-    new = simplify(at_real_size(original), LIMITS, same=same)
+    real = at_real_size(original)
+    # Labels only have one size on the sheet, so how big the drawing is there matters to them.
+    sheet = _Sheet(simplify(real, LIMITS, same=same), bool(before))
+    new = simplify(own.remade(real, same, sheet.size * UNITS.get(real.unit, 1)), LIMITS, same=same)
     if len({item.layer for item in new.objects}) > 1:
         new.note("layer-changed: Thinking2D doesn't have layers, so everything is on one")
     records = _Writer(new, _Sheet(new, bool(before)), same).run()

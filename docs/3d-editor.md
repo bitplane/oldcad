@@ -119,7 +119,8 @@ one inside itself, nothing showed up.
 ## Colours and lamps
 
 A colour has a name and percentages for diffuse, mirror, specular and transmitted light. It can be
-faceted or smooth. Change a colour, and everything painted with it changes.
+faceted or smooth. Change a colour, and everything painted with it changes. A colour's name can be longer
+than an object's: 19 letters worked.
 
 - To change another colour, close the box and open it again. **The arrow inside the box loses the
   faceted or smooth setting**, so click one of the two before OK.
@@ -143,7 +144,8 @@ minus sign.
 F4 opens another window on the same scene. F5 shows all points and F6 the colours. View, Preview
 paints filled faces on a screen of its own, in the view that the active window has. Any key goes back.
 It uses only the first lamp *(not tried)*, and the picture can't be saved. Without a lamp the colours
-are flat. A lamp at 0,0,0 doesn't work, as only its direction from there counts.
+are flat. A lamp at 0,0,0 doesn't work, as only its direction from there counts. Preview's colours may not
+be true to the percentages in every screen mode.
 
 In perspective, a small distance for the viewer, such as -300, puts you inside the scene. Take out
 whatever is behind you first, or Preview may fill the screen with it.
@@ -191,8 +193,11 @@ times out of three, and with it the whole desktop.
 - **The first face that you draw with the Plane tool inside an object looks wrong**, about five times
   too big and turned round. The numbers and the file are right. Leave the object and come back, and
   it's drawn as it should be. It doesn't happen if you drew a face in Root before.
+  A saved object can look the same when you open the scene again and Edit it, or after Make root. Its numbers
+  are still right.
 - "Convert to mesh" is in the menu and the manual, but it's always grey in this version.
-- Joining planes into a mesh can lower a position by one: 50 becomes 49.
+- Joining planes into a mesh can lower a position by one: 50 becomes 49. Splitting the mesh again lowers it
+  once more, to 48.
 - Top and Bottom stay on for the next extrusion.
 - In a screen mode of 16 million colours, F6 draws the lines in wrong colours. In 256 they're right.
 - Deleting a colour doesn't unpaint things. They keep the deleted colour.
@@ -201,6 +206,10 @@ times out of three, and with it the whole desktop.
   is the main one now.
 - After a two-sided sweep, the fields for degrees and y shift stay grey for the next sweep too.
   Press the third button twice to get them back.
+- Turns are kept from 0 to 359 degrees: -35 becomes 325, and 400 becomes 40. Scales keep three decimals:
+  1.2345 becomes 1.234.
+- A corner very far away, such as x 100000, is drawn in the wrong place on the screen. The number in the
+  file is right.
 - Numbers are whole. Joining, sweeping, twisting and tapering cut off the rest, so points move by 1
   to 4 units. Do the exact work last, or move the points back by typing.
 - An object can hold 255 items, and names have at most 10 letters.
