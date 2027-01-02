@@ -19,6 +19,8 @@ ABOVE = {
 }
 BELOW = {"\u0327": ["0,0 0.2,-0.4 -0.3,-0.6"], "\u0328": ["0.4,0 0.1,-0.4 0.5,-0.6"]}
 ACROSS = "\u0338"
+# Lines over a letter, from -1 to 1 across it and from its bottom at 0 to its top at 1.
+OVER = {"\u0335": ["-0.9,0.5 0.3,0.5"], "\u0347": ["-1.2,0.4 0.4,0.4", "-1.2,0.6 0.4,0.6"]}
 OTHERS = {
     "ß": "ss",
     "ø": "o" + ACROSS,
@@ -29,6 +31,22 @@ OTHERS = {
     "μ": "u",
     "ł": "l",
     "Ł": "L",
+    "æ": "ae",
+    "Æ": "AE",
+    "œ": "oe",
+    "Œ": "OE",
+    "£": "L\u0335",
+    "€": "C\u0347",
+    "¼": "1/4",
+    "½": "1/2",
+    "¾": "3/4",
+    "×": "x",
+    "–": "-",
+    "—": "-",
+    "−": "-",
+    "‚": ",",
+    "„": ",,",
+    "¦": "|",
 }
 
 
@@ -46,7 +64,7 @@ def plain(text, font):
             if not all(has(font, base) for base in bases):
                 parts = letter
         for part in parts:
-            if part in ABOVE or part in BELOW or part == ACROSS:
+            if part in ABOVE or part in BELOW or part in OVER or part == ACROSS:
                 marks.append((max(0, len(found) - 1), part))
             elif not unicodedata.combining(part) or parts == letter:
                 found.append(part)
@@ -60,6 +78,11 @@ def lines(mark, box, capital):
     if mark == ACROSS:
         out = capital / 12
         return [[(left + out, bottom + out), (right - out, top - out)]]
+    if mark in OVER:
+        points = [[tuple(map(float, point.split(","))) for point in stroke.split()] for stroke in OVER[mark]]
+        return [
+            [(middle + x * (right - left) / 2, bottom + y * (top - bottom)) for x, y in stroke] for stroke in points
+        ]
     start = top if mark in ABOVE else bottom
     strokes = ABOVE.get(mark) or BELOW[mark]
     points = [[tuple(map(float, point.split(","))) for point in stroke.split()] for stroke in strokes]
