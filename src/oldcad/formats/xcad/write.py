@@ -40,7 +40,7 @@ from oldcad.model.shapes import (
     Text,
     named,
 )
-from oldcad.shared import curves, dimensions, geometry, ruling
+from oldcad.shared import curves, dimensions, geometry, native, ruling
 from oldcad.shared.colours import distance
 from oldcad.shared.extent import around
 from oldcad.shared.ruling import Hatch
@@ -115,6 +115,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
+    original = native.given_back(original, (Document, Symbol))
     if isinstance(original.source, Symbol):
         return _write_symbol(original, original.source)
     source = original.source if isinstance(original.source, Document) else None

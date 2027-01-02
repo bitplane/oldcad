@@ -29,7 +29,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, pixels, ruling
+from oldcad.shared import curves, native, pixels, ruling
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -103,6 +103,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if source and original.unit != before.unit:

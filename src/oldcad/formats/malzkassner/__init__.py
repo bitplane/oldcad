@@ -4,6 +4,7 @@ from oldcad.errors import FormatError
 from oldcad.formats.malzkassner.convert import convert
 from oldcad.formats.malzkassner.document import Document, accepts
 from oldcad.formats.malzkassner.write import LIMITS, write
+from oldcad.shared import native
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
@@ -13,4 +14,4 @@ def read(data, tolerant=False):
     found = convert(Document.parse(data, tolerant))
     if found.problem and not tolerant:
         raise FormatError(found.problem)
-    return found
+    return native.in_common(found)

@@ -10,7 +10,7 @@ from oldcad.formats.tigercad import document as raw
 from oldcad.formats.tigercad.convert import convert, hatching
 from oldcad.formats.tigercad.document import Document, Element
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Outline, Pen, Text
-from oldcad.shared import curves, ruling
+from oldcad.shared import curves, native, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -51,6 +51,7 @@ def write(original):
     Whatever was read from a file like this and hasn't changed is written just as it was. The
     file keeps the number of the trial version that it came from, and a new one has none.
     """
+    original = native.given_back(original, Document)
     source, same = original.source if isinstance(original.source, Document) else None, []
     if source:
         before = convert(source, tolerant=True)

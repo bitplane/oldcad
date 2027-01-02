@@ -203,7 +203,7 @@ def test_dimensions():
     dimension = shape(DIMENSION, details, build.text("About a mile"), build.text_style())
     assert (dimension.kind, dimension.text, dimension.radius) == ("unknown", "About a mile", 4)
     assert dimension.places == [(0, 1), (2, 3), (4, 5)]
-    assert (dimension.style, dimension.text_style.height) == (None, 10)
+    assert (dimension.style.source.style, dimension.text_style.height) == (None, 10)
 
 
 @pytest.mark.parametrize("kind", [LINE, ARC, ELLIPSE, POLYGON, HATCH, TEXT, SYMBOL, DIMENSION, 20])

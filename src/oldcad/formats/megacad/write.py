@@ -14,7 +14,7 @@ from oldcad.formats.megacad import figures, letters, tables
 from oldcad.formats.megacad.convert import PROGRAM, convert, size
 from oldcad.formats.megacad.document import Document, Item, packed
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Outline, Pen, Text, named
-from oldcad.shared import curves, dimensions, geometry, ruling
+from oldcad.shared import curves, dimensions, geometry, native, ruling
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -85,6 +85,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.to_bytes(), []
     return _Writer(original, source, before).run()

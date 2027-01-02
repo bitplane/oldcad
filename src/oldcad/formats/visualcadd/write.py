@@ -36,7 +36,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent, hatching, ruling
+from oldcad.shared import curves, extent, hatching, native, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = b"2.0.4\0Visual CADD Drawing V \0\0\0\0"
@@ -105,6 +105,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if source and (source.problem or before.unit != original.unit or not source.header and source.version != VERSION):

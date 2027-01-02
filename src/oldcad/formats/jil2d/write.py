@@ -17,7 +17,7 @@ from oldcad.formats.jil2d.convert import CONSTRUCTION, PROGRAM, STYLES, convert,
 from oldcad.formats.jil2d.document import Copy, Document, Record
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Lines, Marker, Pen, Reference, Text
-from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts, ruling
+from oldcad.shared import atari, curves, dimensions, geometry, lettering, native, parts, ruling
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
@@ -78,6 +78,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = _before(original, source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.data, []
     return _Writer(original, source, before).run()

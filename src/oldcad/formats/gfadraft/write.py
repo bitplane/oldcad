@@ -14,7 +14,7 @@ from oldcad.formats.gfadraft import letters, own
 from oldcad.formats.gfadraft.convert import CODE, CONSTRUCTION, HATCHING, PROGRAM, WORDS, convert
 from oldcad.formats.gfadraft.document import Document, Group
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Pen, Text
-from oldcad.shared import atari, curves, dimensions, geometry, lettering, parts, ruling
+from oldcad.shared import atari, curves, dimensions, geometry, lettering, native, parts, ruling
 from oldcad.shared.copies import copies_as_groups
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
@@ -80,6 +80,7 @@ def write_files(original, version=None):
 def _write(original, version, apart=False):
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     kind = raw.PROGRAMS[version] if version else source.kind if source else raw.PLUS_3
     apart = apart and bool(source and source.levels)
     if before and before == replace(original, format=before.format) and kind is source.kind:

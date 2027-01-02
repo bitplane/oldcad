@@ -10,7 +10,7 @@ from oldcad.formats.beckercad.convert import PROGRAM, Ours, Scale, convert, sett
 from oldcad.formats.beckercad.document import Document
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Pen, Text
-from oldcad.shared import curves, geometry, ruling
+from oldcad.shared import curves, geometry, native, ruling
 from oldcad.shared.black_and_white import INK, PALETTE, PAPER, in_black_and_white, is_plain
 from oldcad.shared.paper import Paper
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -73,6 +73,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) and not original.source.is_symbol else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format, notes=before.notes):
         return source.to_bytes(), []
     usable = before and before.unit == original.unit and before.sheets == original.sheets

@@ -16,7 +16,7 @@ from oldcad.formats.technobox.convert import ALIGNS, CURVE, PROGRAM, REFERENCE, 
 from oldcad.formats.technobox.document import Document, Record, Row
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Ellipse, Line, Lines, Marker, Reference, Text
-from oldcad.shared import curves, dimensions, extent
+from oldcad.shared import curves, dimensions, extent, native
 from oldcad.shared.dimensions import remade
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
@@ -63,6 +63,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     were = {item.id: item for item in before.objects} if before else {}

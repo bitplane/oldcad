@@ -32,7 +32,7 @@ from oldcad.formats.solvespace.convert import (
 from oldcad.formats.solvespace.document import MAGIC, Document
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Fill, Line, Lines, Marker, Outline, Pen, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import arial, curves, dimensions, geometry, lettering
+from oldcad.shared import arial, curves, dimensions, geometry, lettering, native
 from oldcad.shared.fonts import mcad
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -86,6 +86,7 @@ def write(original):
     """The bytes of a file, and notes on what was lost."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before == original:
         return source.data, []
     added = _added(original, before) if before and not source.problem else None

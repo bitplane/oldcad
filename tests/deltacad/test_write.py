@@ -378,10 +378,10 @@ def test_dimensions_are_made_again_as_they_were(path):
     for item in original.objects:
         for shape in item.shapes:
             if isinstance(shape, Dimension):
-                styles.append(shape.style)
+                styles.append(shape.style.source.style)
                 shape.style = None
     after, _ = again(original)
-    new = [shape.style for item in after.objects for shape in item.shapes if isinstance(shape, Dimension)]
+    new = [shape.style.source.style for item in after.objects for shape in item.shapes if isinstance(shape, Dimension)]
     assert len(new) == len(styles)
     for style, old in zip(new, styles, strict=True):
         assert (style.text, style.flags) == (old.text, old.flags)

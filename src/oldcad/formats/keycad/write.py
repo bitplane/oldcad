@@ -13,7 +13,7 @@ from oldcad.formats.keycad.convert import FRAME, convert, fill_of, size_of
 from oldcad.formats.keycad.document import Document, Record, Symbol, pack
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Line, Pen, Reference, Text
-from oldcad.shared import extent, ruling
+from oldcad.shared import extent, native, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 LAYERS = 16  # which there always are, and there can be more
@@ -84,6 +84,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
+    original = native.given_back(original, Document)
     source, same = original.source, []
     if isinstance(source, Document):
         before = convert(source)

@@ -26,7 +26,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent, ruling, typefaces
+from oldcad.shared import curves, extent, native, ruling, typefaces
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
 LAYERS = 250
@@ -140,6 +140,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
+    original = native.given_back(original, Document)
     source, same = original.source, []
     if isinstance(source, Document):
         before = convert(source, tolerant=True)

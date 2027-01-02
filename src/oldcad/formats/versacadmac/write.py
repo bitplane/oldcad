@@ -28,7 +28,7 @@ from oldcad.model.shapes import (
     Table,
     Text,
 )
-from oldcad.shared import curves, extent, parts
+from oldcad.shared import curves, extent, native, parts
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
 LETTERS = 124  # in a text
@@ -80,6 +80,7 @@ def write(original, form=Document, limits=LIMITS):
     """
     source = original.source if type(original.source) is form and original.source.head else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original and not source.problem:
         return source.file.to_bytes(), []
     same = _unchanged(before, original) if before and before.unit == original.unit else []

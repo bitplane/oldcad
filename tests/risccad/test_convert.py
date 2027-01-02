@@ -189,7 +189,7 @@ def test_every_dimension_is_like_the_programs():
 )
 def test_dimensions(name, text):
     (dimension,) = only(name).shapes
-    assert (dimension.text, isinstance(dimension.style, labels.Style)) == (text, True)
+    assert (dimension.text, isinstance(dimension.style.source.style, labels.Style)) == (text, True)
 
 
 def test_groups_and_layers():

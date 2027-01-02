@@ -174,6 +174,7 @@ class _Writer:
         self.box = None
         self.owner = "0"
         self.pictures = {}  # the numbers of their files, by name and size, and who uses each
+        self.looks = {}  # the first style without a name that looks like each one
         self.sizes = {}  # the names of the styles of dimensions, by how tall their letters are
         self.papers = papers
         self.on_paper = False
@@ -919,7 +920,7 @@ class _Writer:
         texts = [part for item in items for part in item.shapes if isinstance(part, Text)]
         height = max((text.height for text in texts), default=measured.style["height"] * max(place.scale))
         height = float(f"{height or TEXT_HEIGHT * self.millimetre:.4g}")
-        look = measured.style.get("style")
+        look = self.alike(measured.style.get("style"))
         if (height, look) not in self.sizes:
             usual = f"SIZE{len(self.sizes) + 1}" if self.sizes else "STANDARD"
             used = {name.upper() for name in self.sizes.values()}
@@ -960,6 +961,13 @@ class _Writer:
         if kind == dimensions.ROTATED:
             tags += [(50, angle), (100, "AcDbRotatedDimension")]
         return self.entity("DIMENSION", layer, colour=shape.colour, tags=tags, sub="AcDbDimension")
+
+    def alike(self, look):
+        """The style to use for one, which is the first that only has other distances if it doesn't have a name."""
+        if not look or look.name:
+            return look
+        rough = {name: float(f"{getattr(look, name):.2g}") for name in ("arrow_size", "arrow_width", "height")}
+        return self.looks.setdefault(replace(look, gap=0, offset=0, past=0, **rough), look)
 
     @staticmethod
     def fineness_of(shape):

@@ -3,6 +3,7 @@
 from oldcad.formats.jil2d.convert import convert
 from oldcad.formats.jil2d.document import Document, accepts
 from oldcad.formats.jil2d.write import LIMITS, write
+from oldcad.shared import native
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
@@ -14,4 +15,4 @@ def read(data, tolerant=False, beside=None):
     """
     from oldcad.shared.beside import nothing
 
-    return convert(Document.parse(data, tolerant), beside or nothing)
+    return native.in_common(convert(Document.parse(data, tolerant), beside or nothing))

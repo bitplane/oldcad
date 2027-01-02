@@ -365,10 +365,10 @@ def test_dimensions_are_made_again_as_they_were(path):
     for item in original.objects:
         for shape in item.shapes:
             if isinstance(shape, Dimension):
-                styles.append((shape.style, shape.places, shape.text))
+                styles.append((shape.style.source.style, shape.places, shape.text))
                 shape.style = None
     new = [
-        (shape.style, shape.places, shape.text)
+        (shape.style.source.style, shape.places, shape.text)
         for item in justcad.read(justcad.write(original)[0]).objects
         for shape in item.shapes
         if isinstance(shape, Dimension)

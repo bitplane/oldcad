@@ -14,7 +14,7 @@ from oldcad.formats.homeplandos import figures, labels, letters, own
 from oldcad.formats.homeplandos.convert import BASELINE, DOTS, INK, PAPER, PROGRAM, THICK, Look, convert, symbol_of
 from oldcad.formats.homeplandos.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Place, Reference, Text
-from oldcad.shared import curves, geometry, lettering
+from oldcad.shared import curves, geometry, lettering, native
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 MOST = 999  # elements. The program leaves out what comes after the first thousand, without a word
@@ -91,6 +91,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if source and original.unit != before.unit:

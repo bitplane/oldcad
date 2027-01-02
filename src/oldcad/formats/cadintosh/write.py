@@ -43,7 +43,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Reference,
     Text,
 )
-from oldcad.shared import curves, geometry, parts, ruling
+from oldcad.shared import curves, geometry, native, parts, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.ruling import Hatch
@@ -127,6 +127,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     same = _unchanged(before, original) if before and original.unit == before.unit else set()

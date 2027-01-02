@@ -13,7 +13,7 @@ from oldcad.formats.tsquare import letters, tables
 from oldcad.formats.tsquare.convert import PROGRAM, Figures, convert
 from oldcad.formats.tsquare.document import Document, Item, packed
 from oldcad.model.shapes import Arc, Area, Line, Lines, Marker, Outline, Pen, Reference, Text
-from oldcad.shared import curves, dimensions, geometry, ruling
+from oldcad.shared import curves, dimensions, geometry, native, ruling
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.paper import Paper
 from oldcad.shared.ruling import Hatch
@@ -82,6 +82,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and _alike(before, original):
         return source.to_bytes(), []
     return _Writer(original, source, before).run()

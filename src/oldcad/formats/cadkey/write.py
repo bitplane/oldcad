@@ -19,7 +19,7 @@ from oldcad.model import drawing
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Line, Lines, Marker, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, geometry, ruling, triangles
+from oldcad.shared import curves, dimensions, geometry, native, ruling, triangles
 from oldcad.shared.colours import apart, distance
 from oldcad.shared.extent import around
 from oldcad.shared.facing import has_depth
@@ -92,6 +92,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.to_bytes(), []
     if source and (source.is_pattern or source.rest or before.unit != original.unit or original.sheets):

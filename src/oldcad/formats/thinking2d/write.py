@@ -28,7 +28,7 @@ from oldcad.model.shapes import (
     Pen,
     Text,
 )
-from oldcad.shared import curves, geometry, lettering, parts, ruling
+from oldcad.shared import curves, geometry, lettering, native, parts, ruling
 from oldcad.shared.extent import around
 from oldcad.shared.fonts.autosketch import FONTS
 from oldcad.shared.lettering import nearest
@@ -113,6 +113,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if before and before.unit != original.unit:

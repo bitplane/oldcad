@@ -54,7 +54,10 @@ def about(shape):
         return about(list(shape.items()))
     if isinstance(shape, Reference):
         return shape.name, about([shape.place.origin, shape.place.x, shape.place.y])
-    return {name: about(value) for name, value in vars(shape).items()} if hasattr(shape, "__dict__") else shape
+    if not hasattr(shape, "__dict__"):
+        return shape
+    # How a dimension looks is from its picture, whose text can be a little wider.
+    return {name: about(value) for name, value in vars(shape).items() if name != "style"}
 
 
 # One has letters that no T-Square has, and the other has more than it shows.

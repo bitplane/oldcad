@@ -33,7 +33,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import compound, curves, hatching, ruling
+from oldcad.shared import compound, curves, hatching, native, ruling
 from oldcad.shared.dimensions import places_of, remade
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import DOT, Limits, simplify
@@ -167,6 +167,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.data, []
     notes = []

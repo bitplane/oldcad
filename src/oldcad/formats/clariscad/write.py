@@ -16,7 +16,7 @@ from oldcad.formats.clariscad.convert import CROSS, convert, library_items, spli
 from oldcad.formats.clariscad.document import Document, Record, pack_heap, pascal_strings
 from oldcad.model import drawing
 from oldcad.model.shapes import Area, Bezier, Dimension, Ellipse, Fill, Line, Marker, Pen, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, native
 from oldcad.shared.extent import millimetre
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import DOT, Limits, simplify
@@ -82,6 +82,7 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
+    original = native.given_back(original, Document)
     source, before, same = original.source, None, set()
     if isinstance(source, Document):
         before = convert(source, tolerant=True)

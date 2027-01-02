@@ -17,7 +17,7 @@ from oldcad.formats.homebuilders.document import CUSTOM, INCH, TEXT, Document, L
 from oldcad.model import drawing
 from oldcad.model.buildings import Wall
 from oldcad.model.shapes import Area, Dimension, Fill, Line, Pen, Place, Text
-from oldcad.shared import curves, geometry
+from oldcad.shared import curves, geometry, native
 from oldcad.shared.dimensions import ALIGNED, ROTATED, measure_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 from oldcad.shared.walls import with_doors
@@ -85,6 +85,7 @@ def write_files(original):
     """The bytes of each of the files by the end of its name, and notes on what they couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_files(), _missing(source)
     if source and (original.unit != before.unit or original.front or original.views):

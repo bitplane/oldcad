@@ -12,7 +12,7 @@ from oldcad.formats.pcdraftcad.curves import ROUND
 from oldcad.formats.pcdraftcad.dimensions import ARROW, figure
 from oldcad.formats.pcdraftcad.document import Document, Element, Layer, Object, Placement
 from oldcad.model.shapes import Arc, Area, Conic, Dimension, Ellipse, Line, Lines, Reference, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, native
 from oldcad.shared.black_and_white import PALETTE, PAPER, in_black_and_white
 from oldcad.shared.simplify import DOT, Limits, at_real_size, simplify
 
@@ -93,6 +93,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if before and source.header and before.unit == original.unit and not original.front and not original.views:

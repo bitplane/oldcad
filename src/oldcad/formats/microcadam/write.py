@@ -46,7 +46,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, ruling
+from oldcad.shared import curves, native, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, simplify
 
@@ -105,6 +105,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold. Whatever hasn't changed is written just as it was."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if source and before == original:
         return source.to_bytes(), []
     if source and source.problem:

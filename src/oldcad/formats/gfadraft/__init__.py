@@ -3,6 +3,7 @@
 from oldcad.formats.gfadraft.convert import convert
 from oldcad.formats.gfadraft.document import Document, kind_of
 from oldcad.formats.gfadraft.write import LIMITS, write, write_files
+from oldcad.shared import native
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write", "write_files"]
 
@@ -18,4 +19,4 @@ def read(data, tolerant=False, beside=None):
     """
     from oldcad.shared.beside import nothing
 
-    return convert(Document.parse(data, tolerant, beside or nothing))
+    return native.in_common(convert(Document.parse(data, tolerant, beside or nothing)))

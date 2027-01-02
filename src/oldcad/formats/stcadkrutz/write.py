@@ -17,7 +17,7 @@ from oldcad.formats.stcadkrutz.convert import HATCHING, PROGRAM, WORDS, convert
 from oldcad.formats.stcadkrutz.document import Document, Record
 from oldcad.model.drawing import UNITS, Layer
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Pen, Text
-from oldcad.shared import curves, dimensions, geometry, parts, ruling, triangles
+from oldcad.shared import curves, dimensions, geometry, native, parts, ruling, triangles
 from oldcad.shared.colours import apart
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.scales import paper_for
@@ -75,6 +75,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.to_bytes(), []
     return _Writer(original, source, before).run()

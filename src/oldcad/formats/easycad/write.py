@@ -30,7 +30,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SOLIDS
-from oldcad.shared import ruling
+from oldcad.shared import native, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.ruling import Hatch
 from oldcad.shared.simplify import at_real_size, simplify
@@ -102,6 +102,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     solid = any(isinstance(shape, SOLIDS) for item in original.everything() for shape in item.shapes)

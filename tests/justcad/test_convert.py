@@ -186,7 +186,7 @@ def test_dimensions_it_draws_in_another_way():
     """These were made by changing a file, and the numbers are from what the program exported then."""
     drawing = sample("fine/dim-radius.jcd")
     shape = next(shape for item in drawing.objects for shape in item.shapes if isinstance(shape, Dimension))
-    style = replace(shape.style, size=4, arrow=1)
+    style = replace(shape.style.source.style, size=4, arrow=1)
     centre, elbow, tip = (100, -100), (120, -80), (142.4264, -57.57359)
     inside = replace(shape, points=[centre, elbow, (124, -80), tip, (124.8, -77.5)], style=style)
     lines = [found.points for found in labels.Drawer(inside).draw() if isinstance(found, Line)]

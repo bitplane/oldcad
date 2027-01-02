@@ -3,6 +3,7 @@
 from oldcad.formats.homebuilders.convert import convert
 from oldcad.formats.homebuilders.document import ENDINGS, Document, accepts
 from oldcad.formats.homebuilders.write import LIMITS, write, write_files
+from oldcad.shared import native
 from oldcad.shared.beside import nothing
 
 __all__ = [
@@ -21,6 +22,5 @@ def read(data, tolerant=False, beside=nothing):
     The words of its labels and the corners of some areas are in other files, with the same name and another ending.
     """
     others = {ending: beside(f"*{ending}") for ending in ENDINGS[1:]}
-    return convert(
-        Document.parse(data, tolerant, {ending: body for ending, body in others.items() if body is not None})
-    )
+    found = {ending: body for ending, body in others.items() if body is not None}
+    return native.in_common(convert(Document.parse(data, tolerant, found)))

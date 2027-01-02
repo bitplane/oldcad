@@ -17,7 +17,7 @@ from oldcad.formats.microcad.document import Document, Record, View
 from oldcad.model.drawing import UNITS as LENGTHS
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Marker, Outline, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, geometry, ruling
+from oldcad.shared import curves, geometry, native, ruling
 from oldcad.shared.extent import millimetre, points_of
 from oldcad.shared.facing import three_quarter, way_to_face
 from oldcad.shared.lettering import KNOWN
@@ -71,6 +71,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) and not original.source.problem else None
     before = convert(original.source) if isinstance(original.source, Document) else None
+    original = native.given_back(original, Document)
     if before == original:
         return original.source.to_bytes(), []
     looks = [

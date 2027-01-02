@@ -258,7 +258,8 @@ def again(drawing):
 
 
 def settings(drawing):
-    return [shape.style for item in drawing.everything() for shape in item.shapes if isinstance(shape, Dimension)]
+    shapes = (shape for item in drawing.everything() for shape in item.shapes)
+    return [shape.style.source.style for shape in shapes if isinstance(shape, Dimension)]
 
 
 def test_dimensions_of_another_program_stay_dimensions():

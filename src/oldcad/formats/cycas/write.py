@@ -20,7 +20,7 @@ from oldcad.model.buildings import Room, Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Place, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, ruling, triangles
+from oldcad.shared import curves, native, ruling, triangles
 from oldcad.shared.colours import distance
 from oldcad.shared.dimensions import ALIGNED, DIAMETER, RADIUS, ROTATED, THREE_POINT, line_of, measure_of
 from oldcad.shared.facing import has_depth
@@ -100,6 +100,7 @@ def written(original, writer, convert):
     """The same for a version of the program, given what writes and reads its files."""
     source = original.source if isinstance(original.source, writer.document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, writer.document)
     if before and before == original:
         return source.to_bytes(), []
     kept = _kept(before, original) if before else {}

@@ -12,7 +12,7 @@ from oldcad.formats.autosketch2.convert import DEGREE, Style, convert, open_knot
 from oldcad.formats.autosketch2.document import Document, Record, sealed
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, BSpline, Dimension, Fill, Line, Marker, Outline, Pen, Text, named
-from oldcad.shared import curves, extent, geometry, lettering, triangles
+from oldcad.shared import curves, extent, geometry, lettering, native, triangles
 from oldcad.shared.dimensions import (
     ALIGNED,
     ANGULAR,
@@ -99,6 +99,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     whole = before and len(source.head) == raw.START

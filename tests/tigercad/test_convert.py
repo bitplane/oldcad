@@ -5,6 +5,7 @@ import math
 import random
 import struct
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -376,7 +377,10 @@ def test_dimensions_are_made_again_as_they_were(path):
             if isinstance(shape, Dimension):
                 shape.style = None
     after = oldcad.read(oldcad.formats.tigercad.write(original)[0])
-    were, now = ([s for i in d.objects for s in i.shapes if isinstance(s, Dimension)] for d in (before, after))
+    were, now = (
+        [replace(s, style=s.style.source.style) for i in d.objects for s in i.shapes if isinstance(s, Dimension)]
+        for d in (before, after)
+    )
     assert len(now) == len(were) > 0
     for new, old in zip(now, were, strict=True):
         assert (new.kind, dimensions.text_of(new)) == (old.kind, dimensions.text_of(old))

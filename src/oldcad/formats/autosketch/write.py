@@ -26,7 +26,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import extent, ruling
+from oldcad.shared import extent, native, ruling
 from oldcad.shared.extent import millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify, with_a_view
 from oldcad.shared.typefaces import is_serif
@@ -96,6 +96,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     # A damaged one may be without its settings.

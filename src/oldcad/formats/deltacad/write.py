@@ -46,7 +46,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import arial, curves, parts
+from oldcad.shared import arial, curves, native, parts
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -128,6 +128,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, (Document, Library)) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, (Document, Library))
     if before and before == original:
         return source.to_bytes(), []
     if isinstance(source, Library):

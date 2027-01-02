@@ -99,7 +99,7 @@ def test_labels():
     assert texts == ["11'-0\"", "4'-6\""]
     dimensions = [item for item in drawing.objects if item.word == "dimension"]
     assert all(item.worked_out for item in dimensions)
-    assert dimensions[0].shapes[0].style["unit"] == "ft"
+    assert dimensions[0].shapes[0].style.source.style["unit"] == "ft"
     texts = [part.text for item in sample("measures").objects for part in item.drawn or [] if hasattr(part, "text")]
     assert texts[:2] == ["R30.00 MM", "Ø60.00 MM"]
 

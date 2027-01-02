@@ -260,7 +260,9 @@ def test_every_kind_of_dimension(drawn):
     assert [text for _, text in found(after)] == texts
     assert "A dimension became lines and text" not in notes
     # The number is the program's own, so that it changes with what's measured.
-    styles = [shape.style.text for item in after.objects for shape in item.shapes if item.word == "dimension"]
+    styles = [
+        shape.style.source.style.text for item in after.objects for shape in item.shapes if item.word == "dimension"
+    ]
     assert styles == ["<>", "<>", "<>", "<>", "R<>", "Ø<>", "<>", "about <>", "see note"]
 
 
@@ -289,7 +291,7 @@ def test_a_dimension_in_another_unit_than_the_drawing(unit, value, text):
     drawing.objects[1].shapes[0].points |= {"second": (value, 0)}
     drawing.objects[1].shapes[0].text = text
     (dimension,) = (item for item in again(drawing)[0].objects if item.word == "dimension")
-    assert (dimension.shapes[0].style.text, dimensions.wording(dimension.drawn)) == ("<>", text)
+    assert (dimension.shapes[0].style.source.style.text, dimensions.wording(dimension.drawn)) == ("<>", text)
 
 
 def test_an_angle_over_half_a_turn_becomes_lines():
@@ -304,7 +306,7 @@ def test_an_angle_in_gons():
     drawing = again(sheet("angle"))[0]
     (item,) = (item for item in drawing.objects if item.word == "dimension")
     shape = item.shapes[0]
-    parts = drawing_of.drawn(drawing_of.ANGULAR, shape.places, [], replace(shape.style, unit=5), shape.pen)
+    parts = drawing_of.drawn(drawing_of.ANGULAR, shape.places, [], replace(shape.style.source.style, unit=5), shape.pen)
     assert dimensions.wording(parts) == "66.9501 g"
 
 

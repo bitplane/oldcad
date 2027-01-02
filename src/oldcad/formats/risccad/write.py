@@ -14,6 +14,7 @@ from oldcad.formats.risccad.convert import convert, dimension_of, pointer_of, sy
 from oldcad.formats.risccad.document import Document, Record
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Line, Marker, Reference, Text
+from oldcad.shared import native
 from oldcad.shared.extent import around, millimetre
 from oldcad.shared.fonts import risccad
 from oldcad.shared.simplify import Limits, nearest_style, simplify, with_a_view
@@ -72,6 +73,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
+    original = native.given_back(original, Document)
     source, same, before = original.source, [], None
     if isinstance(source, Document):
         before = convert(source, tolerant=True)

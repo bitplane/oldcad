@@ -31,7 +31,7 @@ from oldcad.model.shapes import (
     Text,
 )
 from oldcad.model.solids import SOLIDS
-from oldcad.shared import curves, ruling, textures
+from oldcad.shared import curves, native, ruling, textures
 from oldcad.shared.extent import millimetre
 from oldcad.shared.one_sheet import for_one
 from oldcad.shared.ruling import Hatch
@@ -136,6 +136,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     original, lost = _without_sheets(original, before)

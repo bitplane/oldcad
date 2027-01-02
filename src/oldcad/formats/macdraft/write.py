@@ -14,7 +14,7 @@ from oldcad.formats.macdraft.convert import TO_CORNER, convert, smooth
 from oldcad.formats.macdraft.document import Document, Record
 from oldcad.model.drawing import UNITS, FormatError
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Outline, Pen, Text
-from oldcad.shared import curves, parts
+from oldcad.shared import curves, native, parts
 from oldcad.shared.macfile import MacFile
 from oldcad.shared.simplify import DOT, Limits, simplify
 
@@ -97,6 +97,7 @@ OWN_UNITS = {"in": tables.FRACTIONS, "ft": tables.DECIMAL_FEET, "mm": tables.MET
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
+    original = native.given_back(original, Document)
     source, before, same = original.source, None, set()
     if isinstance(source, Document):
         before = convert(source, tolerant=True)

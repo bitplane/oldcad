@@ -20,7 +20,7 @@ from oldcad.formats.landdesigner.document import Document, Geometry, Item
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Place, Text
-from oldcad.shared import arial
+from oldcad.shared import arial, native
 from oldcad.shared.gardens import WALL, corners_of, pairs, round_corners, start_of, with_walls
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -98,6 +98,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if source and original.unit != before.unit:

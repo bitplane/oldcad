@@ -15,7 +15,7 @@ from oldcad.formats.winrail import own, tables
 from oldcad.formats.winrail.convert import GROUND, Style, convert
 from oldcad.formats.winrail.document import Builder, Document, Ground
 from oldcad.model.shapes import BY_LAYER, Arc, Area, Dimension, Fill, Line, Lines, Marker, Pen, Picture, Place, Text
-from oldcad.shared import curves, geometry, parts, pixels
+from oldcad.shared import curves, geometry, native, parts, pixels
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
@@ -72,6 +72,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original and not source.problem:
         return source.to_bytes(), []
     if before and before.unit != original.unit:

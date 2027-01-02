@@ -20,7 +20,7 @@ from oldcad.formats.cadstd.convert import ANGLE, LENGTH, MOST_PLACES, PROGRAM, R
 from oldcad.formats.cadstd.document import Document, Item
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, BSpline, Dimension, Line, Lines, Pen, Text, named
-from oldcad.shared import curves, dimensions, geometry, lettering, parts, ruling
+from oldcad.shared import curves, dimensions, geometry, lettering, native, parts, ruling
 from oldcad.shared.colours import apart
 from oldcad.shared.extent import around
 from oldcad.shared.ruling import Hatch
@@ -101,6 +101,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.to_bytes(), []
     return _Writer(original, source, before).run()

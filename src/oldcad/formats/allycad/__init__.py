@@ -3,6 +3,7 @@
 from oldcad.formats.allycad.convert import convert
 from oldcad.formats.allycad.document import Document, accepts
 from oldcad.formats.allycad.write import LIMITS, write
+from oldcad.shared import native
 from oldcad.shared.beside import nothing
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write"]
@@ -15,4 +16,4 @@ def read(data, tolerant=False, beside=nothing):
     """
     document = Document.parse(data, tolerant)
     document.beside = beside
-    return convert(document, tolerant)
+    return native.in_common(convert(document, tolerant))

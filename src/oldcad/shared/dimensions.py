@@ -286,9 +286,29 @@ def remade(original, same, make, placed=True):
     it has no symbols in it, and its text has its real size. Without `placed`, `make` doesn't get any that could be
     turned by a place.
     """
-    if _from_the_side(original):
-        return original  # so nothing has the length there that it really has
-    return _Remade(original, same, make, placed).run()
+    made, new = [], original
+    if not _from_the_side(original):  # as nothing has the length there that it really has
+        remaker = _Remade(original, same, make, placed)
+        new, made = remaker.run(), remaker.made
+    return _without_looks(new, {*same, *(item.id for item in made)})
+
+
+def _without_looks(drawing, made):
+    """The same drawing, where only the dimensions that were made for a program say how they look. So a writer can tell
+    those from the others, which have to be lines."""
+
+    def change(item):
+        if item.children:
+            item = replace(item, children=[change(child) for child in item.children])
+        if item.id in made or not any(
+            isinstance(shape, Dimension) and isinstance(shape.style, DimensionStyle) for shape in item.shapes
+        ):
+            return item
+        shapes = [replace(shape, style=None) if isinstance(shape, Dimension) else shape for shape in item.shapes]
+        return replace(item, shapes=shapes)
+
+    objects, symbols = ([change(item) for item in items] for items in (drawing.objects, drawing.symbols))
+    return replace(drawing, objects=objects, symbols=symbols)
 
 
 def has_another_size(original, item):
@@ -307,12 +327,58 @@ def _from_the_side(original):
     return any(turn and not turn.level for turn in turns)
 
 
+class Pictures:
+    """Gets the pictures of the dimensions in a drawing, without symbols and at their real size."""
+
+    def __init__(self, original):
+        self.original = original
+        self.usual = None  # how long a millimetre on paper is, if only the whole drawing can say
+
+    @staticmethod
+    def inside(item, layer=None, view=None, scale=None):
+        """The layer, view and scale of what's in an object, given those that it's in itself."""
+        layer, view = layer if item.layer is None else item.layer, view if item.view is None else item.view
+        return layer, view, scale or item.scale
+
+    def drawn(self, item, *where):
+        """The picture of a dimension, without symbols and at its real size."""
+        drawn = item.drawn
+        if any(isinstance(shape, Reference) for shape in drawn or ()):
+            drawn = _without_symbols(self.original, item)
+        if any(isinstance(shape, Text) and shape.on_paper for shape in drawn or ()):
+            drawn = [self.real_text(shape, *where) for shape in drawn]
+        return [part for shape in drawn for part in self.with_ends(shape, *where)] if drawn else drawn
+
+    def with_ends(self, shape, *where):
+        """A line, and the arrows that are only named as its ends."""
+        if not any(getattr(shape, "ends", ())):
+            return [shape]
+        return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, self.real(*where))]
+
+    def real(self, layer, view, scale):
+        """How long a millimetre on paper is for something."""
+        layer, view = self.original.layers.get(layer), self.original.views.get(view)
+        scale = scale or layer and layer.scale or view and view.scale
+        if scale:
+            return scale / UNITS.get(view and view.unit or self.original.unit, 1)
+        self.usual = self.usual or _millimetre(self.original)
+        return self.usual
+
+    def real_text(self, shape, layer, view, scale):
+        if not isinstance(shape, Text) or not shape.on_paper:
+            return shape
+        real = self.real(layer, view, scale)
+        sizes = {name: getattr(shape, name) * real for name in ("height", "width", "length")}
+        return replace(shape, on_paper=False, **sizes)
+
+
 class _Remade:
     def __init__(self, original, same, make, placed):
         self.original, self.same, self.make, self.placed = original, same, make, placed
         self.number = max((item.id for item in original.everything()), default=0)
         self.inside = set()  # the symbols that only were pictures of dimensions that have their own now
-        self.usual = None  # how long a millimetre on paper is, if only the whole drawing can say
+        self.pictures = Pictures(original)
+        self.made = []
 
     def run(self):
         objects = [new for item in self.original.objects for new in self.change(item)]
@@ -350,16 +416,15 @@ class _Remade:
         """What there is in place of an object, which is several if it has several dimensions."""
         if item.id in self.same or item.place and not self.placed:
             return [item]
-        where = (layer if item.layer is None else item.layer), view if item.view is None else item.view
-        where = *where, scale or item.scale
+        where = self.pictures.inside(item, layer, view, scale)
         if item.children:
             item = replace(item, children=self.children(item, *where))
         measured = [isinstance(shape, Dimension) for shape in item.shapes]
         if not measured or not all(measured) or item.drawn == [] or len(measured) > 1 and item.children:
             return [item]
-        drawn = self.drawn(item, *where)
+        drawn = self.pictures.drawn(item, *where)
         found = []
-        for shape, part in zip(item.shapes, _shared(item.shapes, drawn), strict=True):
+        for shape, part in zip(item.shapes, shared(item.shapes, drawn), strict=True):
             heights = {point[2] if len(point) == 3 else 0 for point in shape.places}
             new = len(heights) == 1 and self.make(replace(item, shapes=[shape], drawn=part, view=where[1]))
             if not new:
@@ -369,39 +434,9 @@ class _Remade:
         for new in found[1:]:
             self.number += 1
             new.id = self.number
+        self.made += found
         self.inside |= {shape.target for shape in item.drawn or () if isinstance(shape, Reference)}
         return found
-
-    def drawn(self, item, *where):
-        """The picture of a dimension, without symbols and at its real size."""
-        drawn = item.drawn
-        if any(isinstance(shape, Reference) for shape in drawn or ()):
-            drawn = _without_symbols(self.original, item)
-        if any(isinstance(shape, Text) and shape.on_paper for shape in drawn or ()):
-            drawn = [self.real_text(shape, *where) for shape in drawn]
-        return [part for shape in drawn for part in self.with_ends(shape, *where)] if drawn else drawn
-
-    def with_ends(self, shape, *where):
-        """A line, and the arrows that are only named as its ends."""
-        if not any(getattr(shape, "ends", ())):
-            return [shape]
-        return [replace(shape, ends=("", ""), end_sizes=(0, 0)), *parts.line_ends(shape, self.real(*where))]
-
-    def real(self, layer, view, scale):
-        """How long a millimetre on paper is for something."""
-        layer, view = self.original.layers.get(layer), self.original.views.get(view)
-        scale = scale or layer and layer.scale or view and view.scale
-        if scale:
-            return scale / UNITS.get(view and view.unit or self.original.unit, 1)
-        self.usual = self.usual or _millimetre(self.original)
-        return self.usual
-
-    def real_text(self, shape, layer, view, scale):
-        if not isinstance(shape, Text) or not shape.on_paper:
-            return shape
-        real = self.real(layer, view, scale)
-        sizes = {name: getattr(shape, name) * real for name in ("height", "width", "length")}
-        return replace(shape, on_paper=False, **sizes)
 
 
 @dataclass
@@ -630,7 +665,7 @@ def _cut(line, place, tip, point, near):
     return [replace(line, points=[place, last])], [replace(line, points=[first, place])]
 
 
-def _shared(shapes, drawn):
+def shared(shapes, drawn):
     """What's drawn of each of some dimensions, if it's all together. Each text is for the nearest one."""
     if len(shapes) == 1 or not drawn:
         return [drawn] * len(shapes)

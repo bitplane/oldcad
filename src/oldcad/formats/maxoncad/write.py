@@ -15,7 +15,7 @@ from oldcad.formats.maxoncad.convert import GROUPS, NAMES, PROGRAM, convert
 from oldcad.formats.maxoncad.document import Document, Element
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Dimension, Ellipse, Line, Lines, Marker, Text
-from oldcad.shared import dimensions, parts
+from oldcad.shared import dimensions, native, parts
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
@@ -70,6 +70,7 @@ def write(original):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format, notes=before.notes):
         return source.data or source.to_bytes(), []
     return _Writer(original, source, before).run()

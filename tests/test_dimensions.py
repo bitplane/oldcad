@@ -13,7 +13,7 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import dxf
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Area, Colour, Dimension, Line, Pen, Place, Reference, Text, named
+from oldcad.model.shapes import Area, Colour, Dimension, DimensionStyle, Line, Pen, Place, Reference, Text, named
 from oldcad.shared import curves
 from oldcad.shared.dimensions import (
     ANGULAR,
@@ -228,6 +228,10 @@ def test_a_dimension_measures_what_it_shows(folder):
     for path in sorted((DATA / folder).rglob("*")):
         if not (drawing := read(path)):
             continue
+        styles = {
+            type(part.style) for item in drawing.everything() for part in item.shapes if isinstance(part, Dimension)
+        }
+        assert styles <= {DimensionStyle}, path
         problems = [
             f"{path.relative_to(DATA)}, {shape.kind}: {problem}"
             for shape, text in dimensions(drawing)

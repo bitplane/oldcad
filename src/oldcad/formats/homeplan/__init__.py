@@ -4,6 +4,7 @@ from oldcad.formats.homeplan import figures
 from oldcad.formats.homeplan.convert import convert
 from oldcad.formats.homeplan.document import FIGURE, PAGE, Document, accepts
 from oldcad.formats.homeplan.write import LIMITS, write
+from oldcad.shared import native
 from oldcad.shared.beside import nothing
 
 __all__ = [
@@ -24,4 +25,4 @@ def read(data, tolerant=False, beside=nothing):
     pages = {record.number(PAGE) for record in document.records if record.kind == FIGURE}
     document.figures = figures.load(beside, pages)
     document.beside = beside
-    return convert(document)
+    return native.in_common(convert(document))

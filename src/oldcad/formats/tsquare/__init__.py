@@ -3,6 +3,7 @@
 from oldcad.formats.tsquare.convert import convert
 from oldcad.formats.tsquare.document import Document, accepts
 from oldcad.formats.tsquare.write import LIMITS, write
+from oldcad.shared import native
 from oldcad.shared.beside import nothing
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write"]
@@ -13,4 +14,4 @@ def read(data, tolerant=False, beside=nothing):
 
     A drawing only says which symbols go where, and the symbols are in other files.
     """
-    return convert(Document.parse(data, tolerant), beside)
+    return native.in_common(convert(Document.parse(data, tolerant), beside))

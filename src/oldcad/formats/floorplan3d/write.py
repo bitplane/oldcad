@@ -17,7 +17,7 @@ from oldcad.formats.floorplan3d.convert import BASE, CAPITAL, PAPER, PROGRAM, SL
 from oldcad.formats.floorplan3d.document import Document, Reader
 from oldcad.model.shapes import Area, Fill, Line, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import triangles
+from oldcad.shared import native, triangles
 from oldcad.shared.arial import width as width_of  # of the letters of Arial
 from oldcad.shared.facing import has_depth
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -65,6 +65,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     changes = _changes(source, before, original) if before else None

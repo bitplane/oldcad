@@ -33,7 +33,7 @@ from oldcad.model.shapes import (
     Text,
     named,
 )
-from oldcad.shared import curves, geometry, parts
+from oldcad.shared import curves, geometry, native, parts
 from oldcad.shared.dimensions import (
     ALIGNED,
     ANGULAR,
@@ -151,6 +151,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if before and (source.head.startswith(HEADS[-1]) or not _same_sheet(before, original)):

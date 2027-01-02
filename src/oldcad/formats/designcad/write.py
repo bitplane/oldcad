@@ -11,7 +11,7 @@ from oldcad.formats.designcad.convert import convert, families_of
 from oldcad.formats.designcad.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Pen, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, extent, ruling
+from oldcad.shared import curves, extent, native, ruling
 from oldcad.shared.dimensions import has_another_size, remade
 from oldcad.shared.hatching import rule_of
 from oldcad.shared.simplify import Limits, simplify
@@ -94,6 +94,7 @@ def write(original, version=None):
     """
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source, tolerant=True) if source else None
+    original = native.given_back(original, Document)
     form = source.form if source else ""
     if before == original and form in ("old", *VERSIONS) and version in (None, form):
         return source.data, []

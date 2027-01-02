@@ -23,7 +23,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import curves, extent, ruling
+from oldcad.shared import curves, extent, native, ruling
 from oldcad.shared.simplify import Limits, at_real_size, simplify
 
 VERSION = 2151
@@ -91,6 +91,7 @@ def write(original):
 
     Whatever was read from a file like this and hasn't changed is written just as it was.
     """
+    original = native.given_back(original, Document)
     source, same = original.source, []
     if isinstance(source, Document) and source.real_version >= 200:
         before = convert(source, tolerant=True)

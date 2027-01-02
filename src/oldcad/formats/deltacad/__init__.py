@@ -3,6 +3,7 @@
 from oldcad.formats.deltacad.convert import convert
 from oldcad.formats.deltacad.document import Document, Library, accepts, parse
 from oldcad.formats.deltacad.write import LIMITS, write
+from oldcad.shared import native
 
 __all__ = [
     "LIMITS",
@@ -16,4 +17,4 @@ __all__ = [
 
 def read(data, tolerant=False):
     """Read a drawing from bytes. A tolerant one gives what can be read of a damaged file."""
-    return convert(parse(data, tolerant), tolerant)
+    return native.in_common(convert(parse(data, tolerant), tolerant))

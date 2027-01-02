@@ -7,6 +7,7 @@ from oldcad.formats.versacad.document import Document, accepts
 from oldcad.formats.versacadmac.convert import convert
 from oldcad.formats.versacadmac.write import LIMITS as MAC
 from oldcad.formats.versacadmac.write import write as general
+from oldcad.shared import native
 
 __all__ = ["LIMITS", "Document", "accepts", "read", "write"]
 
@@ -22,7 +23,7 @@ LIMITS = replace(
 
 def read(data, tolerant=False):
     """Read a drawing from bytes. A tolerant one gives what it can."""
-    return convert(Document.parse(data, tolerant), tolerant)
+    return native.in_common(convert(Document.parse(data, tolerant), tolerant))
 
 
 def write(original):

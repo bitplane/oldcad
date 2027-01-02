@@ -15,7 +15,7 @@ from oldcad.formats.felixcad.document import Document, Record
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Fill, Line, Marker, Outline, Pen, Reference, Text
 from oldcad.model.solids import Mesh
-from oldcad.shared import curves, dimensions, windows
+from oldcad.shared import curves, dimensions, native, windows
 from oldcad.shared.facing import from_direction
 from oldcad.shared.sheets import one
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -62,6 +62,7 @@ LIMITS = Limits(
 
 def write(original):
     """The bytes of a file, and notes on what it couldn't hold. Whatever hasn't changed is written just as it was."""
+    original = native.given_back(original, Document)
     source = original.source if isinstance(original.source, Document) else None
     if source:
         before = convert(source, tolerant=True)

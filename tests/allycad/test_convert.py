@@ -136,7 +136,10 @@ def test_has_what_the_program_lists(name):
         [facts.ours(*item.shapes[0].places[:1]) for item in arrows],
         [numbers[:2] for numbers in facts.listed("arrow", 4)],
     )
-    same([facts.ours(*shape.places) for shape in spans if shape.kind in ("along", "ordinate")], facts.listed("dim", 6))
+    same(
+        [facts.ours(*shape.places[:3]) for shape in spans if shape.kind in ("along", "ordinate")],
+        facts.listed("dim", 6),
+    )
     same(
         [facts.ours(*shape.places[:3]) for shape in spans if shape.kind in ("angle", "arc length")],
         facts.listed("adim", 6),

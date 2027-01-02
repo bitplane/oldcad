@@ -18,7 +18,7 @@ from oldcad.formats.homearchitect.document import Document, Record
 from oldcad.model.buildings import Storey, Wall
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import BY_LAYER, Arc, Dimension, Line, Lines, Place, Text
-from oldcad.shared import curves
+from oldcad.shared import curves, native
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.extent import points_of
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -70,6 +70,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original and not source.problem:
         return source.to_bytes(), []
     if before and original.unit != before.unit:

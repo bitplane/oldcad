@@ -14,7 +14,7 @@ from oldcad.formats.desi.convert import PROGRAM, Frame, convert
 from oldcad.formats.desi.document import Document, Element, Sheet, element
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Reference, Text
-from oldcad.shared import curves, ruling
+from oldcad.shared import curves, native, ruling
 from oldcad.shared.extent import around
 from oldcad.shared.simplify import Limits, at_real_size, nearest_style, simplify
 
@@ -84,6 +84,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == original:
         return source.to_bytes(), []
     if before and source.version != b"03" and not source.problem and _only_first_differs(before, original):

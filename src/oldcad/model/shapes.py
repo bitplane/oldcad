@@ -441,6 +441,7 @@ class DimensionStyle:
     sides: tuple = (True, True)  # whether there's a line from each thing that's measured
     on_paper: bool = True  # its sizes are in millimetres on paper
     numbers: Numbers = Numbers()
+    source: object = field(default=None, repr=False, compare=False)  # what its program says, for that one's writer
 
 
 # The points of a new dimension, by its kind and how many there are. Those with only a number are of any length.
@@ -488,7 +489,7 @@ class Dimension(Shape):
     radius: float = 0  # which only means something if it measures a circle
     text: str = ""  # to use in place of the measurement, where "<>" is that
     pen: Pen = field(default_factory=Pen)
-    style: object = None  # a `DimensionStyle`, or the program's own settings
+    style: object = None  # a `DimensionStyle`. Only a reader and its writer have anything else, between themselves
     text_style: object = None
 
     def __post_init__(self):

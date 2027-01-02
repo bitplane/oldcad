@@ -9,7 +9,7 @@ from oldcad.formats.aegisdraw.convert import INCH, PROGRAM, convert, corners_of,
 from oldcad.formats.aegisdraw.document import Document, Element, Part
 from oldcad.model.drawing import UNITS
 from oldcad.model.shapes import Arc, Area, Bezier, Dimension, Ellipse, Fill, Line, Reference, Text
-from oldcad.shared import curves, dimensions
+from oldcad.shared import curves, dimensions, native
 from oldcad.shared.extent import around, edges
 from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import Limits, simplify
@@ -55,6 +55,7 @@ def write(original):
     """The bytes of a file, and notes on what it couldn't hold."""
     source = original.source if isinstance(original.source, Document) else None
     before = convert(source) if source else None
+    original = native.given_back(original, Document)
     if before and before == replace(original, format=before.format):
         return source.data, []
     return _Writer(original, source, before).run()
