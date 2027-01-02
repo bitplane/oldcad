@@ -22,6 +22,7 @@ FORMATS = {
         Format("tigercad", "TigerCad", "TigerCad drawing", (".tgc",)),
         Format("megacad", "MegaCAD 1.5", "MegaCAD drawing or symbol", (".prt", ".mac")),
         Format("ocad", "OCAD 6", "OCAD map", (".ocd",)),
+        Format("cadstd", "CadStd Lite", "CadStd drawing", (".cad",)),
         Format("technobox", "Technobox CAD4", "Technobox CAD4 drawing", (".tcd", ".tcb")),
         Format("turbocad", "TurboCAD 4", "TurboCAD 4 drawing or template", (".tcw", ".tct")),
         Format("risccad", "RiscCAD", "RiscCAD drawing", (",020",)),

@@ -67,6 +67,7 @@ SAMPLES = {
     "bcad": "bcad",
     "caddraw": "cad-draw",
     "cadgem": "cad-gem-c64",
+    "cadstd": "cadstd-lite",
     "cadintosh": "cadintosh-classic",
     "cadm": "cad-m-c64",
     "cadprofessional": "cad-professional-atari",

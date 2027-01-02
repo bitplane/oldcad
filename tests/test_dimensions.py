@@ -411,7 +411,7 @@ def test_one_in_a_view_with_a_scale_says_what_it_really_is(name):
 
 
 @pytest.mark.parametrize(
-    "name", ["designcad", "draftchoice", "easycad", "keycad", "macdraft", "microcad", "megacad", "tsquare"]
+    "name", ["cadstd", "designcad", "draftchoice", "easycad", "keycad", "macdraft", "microcad", "megacad", "tsquare"]
 )
 def test_one_in_a_view_with_a_scale_becomes_lines_if_its_number_would_be_wrong(name):
     data, notes = oldcad.FORMATS[name].write(oldcad.read(DATA / SCALED))
