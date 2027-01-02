@@ -164,6 +164,13 @@ def test_one_way_of_writing_numbers_for_each_dimension():
     assert own and any(not record.style & raw.NO_NUMBER for record in own)
 
 
+def test_no_angle_is_less_than_nothing():
+    """The program measures a length along the wrong way if it is."""
+    for record in written(bare(oldcad.read(MINE / "11DIMS2.DVG")))[0].records:
+        place = {raw.LENGTH: 5, raw.RADIUS: 5, raw.ANGLE: 3}.get(record.kind)
+        assert place is None or 0 <= record.numbers[place] < 6.2832
+
+
 def test_outside_arrows_and_the_ways_of_a_radius():
     """Every kind of end is the same after its dimension is made again from what was drawn."""
     for name in ("11DIMS2", "12DIMS3", "fine/dim-no-ends", "fine/dim-dots", "fine/dim-arrows-outside"):

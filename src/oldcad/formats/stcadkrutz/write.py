@@ -469,13 +469,13 @@ class _Writer:
         *points, number = points
         if kind == raw.LENGTH:
             first, second, start, end = points
-            angle = dimensions.way_to(start, end)
+            angle = dimensions.way_to(start, end) % math.tau
             away = (start[1] - first[1]) * math.cos(angle) - (start[0] - first[0]) * math.sin(angle)
             numbers = *first, *second, away, angle, *number
         elif kind == raw.RADIUS:
             centre, edge, far = points
             long = math.dist(edge, far) * shape.style.numbers[0]
-            numbers = *centre, *edge, long, dimensions.way_to(centre, edge), *number
+            numbers = *centre, *edge, long, dimensions.way_to(centre, edge) % math.tau, *number
         else:
             corner, *sides, start, end = points
             ways = [dimensions.way_to(corner, tip) % math.tau for tip in (start, end)]

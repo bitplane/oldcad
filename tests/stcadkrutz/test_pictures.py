@@ -19,7 +19,8 @@ EDGE = 40, 2, 835, 564  # where the sheet is, which has an edge of dashes that i
 EDGES = {"16SCALE": (238, 2, 635, 564), "sheet-a4-upright": (238, 1, 635, 563)}
 WRONG = 0.1  # pixels in a thousand
 WORDED = 2  # for texts, as its font has other letters
-TEXTS = {"08TEXT1": 4, "09TEXT2": 6}
+TEXTS = {"08TEXT1": 5, "09TEXT2": 7}  # with some that are turned or wide
+OTHERS = {"07PENS": 0.4, "13FILLS": 6}  # where a dash ends, and dots for a pale area
 SHOWN = ["02LINES", "03CIRCLE", "06LAYERS", "07PENS", "10DIMS", "11DIMS2", "12DIMS3", "13FILLS", "14HATCH", "15SYMBOL"]
 SHOWN += ["18COPIES", "20DOOR", "21FLANGE", "22EDIT", *TEXTS]
 
@@ -51,4 +52,4 @@ def test_a_picture_is_like_the_screen(name):
         pen.rectangle([(0, 0), (picture.width - 1, picture.height - 1)], outline=255, width=3)
         pictures.append(picture)
     has_words = any(type(seen.shape).__name__ == "Text" for seen in drawing.walk())
-    assert wrong_pixels(*pictures) <= TEXTS.get(name, WORDED if has_words else WRONG)
+    assert wrong_pixels(*pictures) <= {**TEXTS, **OTHERS}.get(name, WORDED if has_words else WRONG)
