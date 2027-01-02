@@ -328,7 +328,7 @@ class _Writer:
             cover = max(fill.cover * (0.5 if fill.shade else 1), 0.05)
             dark = cover > 0.9
             number = WIDEST if dark else 1
-            spacings = [(math.pi / 4, DENSE if dark else max(CLOSEST, tables.WIDTHS[1] / cover))]
+            spacings = [(0 if dark else math.pi / 4, DENSE if dark else max(CLOSEST, tables.WIDTHS[1] / cover))]
             self.once("fill-changed: A filled area has lines that are close together")
         edges = [
             [tuple(point[:2]) for point in edge]
