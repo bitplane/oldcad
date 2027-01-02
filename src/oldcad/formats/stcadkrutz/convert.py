@@ -153,7 +153,9 @@ class _Converter:
             return group
         if len(group.children) == 1:
             return group.children[0]
-        looks = [(item.word, item.layer, item.shapes[0].pen) for item in group.children if item.shapes]
+        looks = [
+            (item.word, item.layer, getattr(item.shapes[0], "pen", None)) for item in group.children if item.shapes
+        ]
         word, layer, pen = looks[0]
         if word != WORDS[raw.RULE] or any(look != looks[0] for look in looks):
             return group
