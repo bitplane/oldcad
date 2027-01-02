@@ -85,6 +85,8 @@ class _Converter:
         unit = tables.UNITS.get(settings.unit, "mm") if settings else "mm"
         self.new = drawing.Drawing(PROGRAM, [], unit, tables.PAPER, source=document)
         self.new.problem = document.problem
+        about = document.details
+        self.new.title, self.new.author, self.new.comment = (about.get(name, "") for name in raw.ABOUT)
         self.scale = 1 / document.scale
         self.size = self.scale / drawing.UNITS[unit]  # how long a millimetre on the paper is
         self.inside = Place.at(tuple(-place * self.size for place in document.origin), (self.size, self.size))

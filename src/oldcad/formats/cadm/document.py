@@ -137,6 +137,14 @@ class Document:
         return "\n".join(lines).strip("\n")
 
 
+def note(text):
+    """The bytes of the two lines about a drawing."""
+    lines = [*text.upper().splitlines(), "", ""][:2]
+    text = "".join(line[:NOTE_LINE].ljust(NOTE_LINE) for line in lines)
+    codes = {_letter(code): code for code in range(64)}
+    return bytes(0x80 | codes.get(letter, codes["?"]) for letter in text)[::-1]
+
+
 def _letter(code):
     """A letter of the screen of the C64, whose numbers aren't those of its files."""
     if code < 32:

@@ -18,7 +18,7 @@ COLOURS = c64.BLACK, c64.WHITE, 7, c64.LIGHT_RED  # of the paper and the lines, 
 USED = 3  # colours for lines
 MEMORY = 12000  # bytes that are sure to be free
 
-LIMITS = wires.limits(PROGRAM, palette=c64.COLOURS)
+LIMITS = replace(wires.limits(PROGRAM, palette=c64.COLOURS), about=("comment",))
 
 
 def write(original):
@@ -36,6 +36,10 @@ def write(original):
         found, _ = wires.placed(found, new, ROOM, ROOM[0])
     numbers = _colours(before.source.colours if before else COLOURS, found, new, bool(same))
     document = Document(_header(before, numbers))
+    if original.comment != document.text:
+        document.header = (
+            document.header[: raw.NOTE.start] + raw.note(original.comment) + document.header[raw.NOTE.stop :]
+        )
     lost = 0
     for wire in found:
         if wire.kept is not None:

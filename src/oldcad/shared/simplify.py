@@ -84,6 +84,7 @@ class Limits:
     dimensions: tuple = ()  # the kinds of those that it has, in the words of `dimensions.KINDS`
     textures: object = None  # a function that says if a shape can be filled with its picture
     saved_views: bool = False  # it has places to look at a drawing from, with names
+    about: tuple = ()  # which of the drawing's "title", "author" and "comment" it has
     areas_on_top: bool = False  # an area hides the lines and texts that come after it too
 
 
@@ -214,6 +215,12 @@ class _Simplifier:
         if self.limits.palette:
             self.new.palette = self.limits.palette
         self.new.paper = self.limits.paper or self.old.paper
+        lost = [
+            name for name in ("title", "author", "comment") if name not in self.limits.about and getattr(self.old, name)
+        ]
+        for name in lost:
+            setattr(self.new, name, "")
+            self.note(f"file-info: The drawing's {name} was left out")
         return self.new
 
     def look_at(self):

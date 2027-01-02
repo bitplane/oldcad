@@ -57,6 +57,7 @@ GROUP_AT = 64  # in a record
 
 LIMITS = Limits(
     program=PROGRAM,
+    about=("title", "author", "comment"),
     unit="mm",
     shapes=(Line, Lines, Arc, Ellipse, Bezier, Area, Text, Marker, Dimension),
     weights=tuple(range(1, 33)),
@@ -220,6 +221,10 @@ class _Writer:
         groups = {record.group for record in records} - {0}
         box = _around([record.box for record in records]) or (0, 0, 0, 0)
         raw.PAPER.pack_into(head, raw.PAPER_AT, self.place.scale, *self.place.origin, len(groups), *box)
+        for name, (place, size) in raw.ABOUT.items():
+            text = getattr(self.new, name)
+            if text != document.details.get(name, ""):
+                head[place : place + size] = text.encode("cp1252", "replace")[: size - 1].ljust(size, b"\0")
         document.head = bytes(head)
         return document.to_bytes(), self.new.notes
 

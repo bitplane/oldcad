@@ -4,7 +4,7 @@ import math
 
 from oldcad.formats.solvespace import surface
 from oldcad.model import drawing
-from oldcad.model.drawing import Attribute, Layer, Object
+from oldcad.model.drawing import Attribute, Constraint, Layer, Object
 from oldcad.model.shapes import (
     Arc,
     Area,
@@ -31,6 +31,16 @@ POINT, LINE, CUBIC, LOOP, CIRCLE, ARC, TEXT = 101, 11000, 12000, 12001, 13000, 1
 WORDS = {LINE: "line", CUBIC: "cubic", LOOP: "closed cubic", CIRCLE: "circle", ARC: "arc", TEXT: "text"}
 WORKPLANE = 10000
 LENGTH, FROM_LINE, ALONG, DIAMETER, ANGLE, COMMENT = 30, 32, 34, 90, 120, 1000
+# What else has to stay true, and the ones that are sizes.
+RULES = {
+    20: "same point", 30: "distance", 31: "distance", 32: "distance", 33: "distance", 34: "distance", 41: "on a plane",
+    42: "on a line", 43: "on a plane", 50: "equal length", 51: "length ratio", 52: "equal length", 53: "equal distance",
+    54: "equal angle", 55: "equal length", 56: "length difference", 60: "symmetric", 61: "symmetric", 62: "symmetric",
+    63: "symmetric", 70: "middle", 80: "horizontal", 81: "vertical", 90: "diameter", 100: "on a circle",
+    110: "same direction", 120: "angle", 121: "parallel", 122: "perpendicular", 123: "tangent", 124: "tangent",
+    125: "tangent", 130: "equal radius", 200: "fixed",
+}  # fmt: skip
+SIZES = 30, 31, 32, 33, 34, 51, 56, 90, 120
 # The looks that everything has without a style of its own.
 WHITE, BROWN, GREEN, PINK = (255, 255, 255), (128, 76, 0), (26, 179, 26), (255, 26, 255)
 EDGES = Pen(colour=Colour(rgb=(204, 204, 204)))
@@ -69,6 +79,7 @@ class _Converter:
         for constraint in document.constraints:
             if item := self.constraint(constraint):
                 new.objects.append(item)
+        new.constraints = [self.rule(one) for one in document.constraints if one.type in RULES]
         new.objects += self.solid()
         return new
 
@@ -186,6 +197,18 @@ class _Converter:
         return [item]
 
     # Measurements and comments.
+
+    def rule(self, constraint):
+        """What it keeps true. A point of something stands for all of it."""
+        names = "ptA", "ptB", "entityA", "entityB", "entityC", "entityD"
+        links = [link for link in map(constraint.link, names) if link]
+        known = {item.id for item in self.new.objects}
+        whole = (link if link in known else link & ~0xFFFF for link in links)
+        value = constraint.number("valA") if constraint.type in SIZES else None
+        if constraint.type == ANGLE:
+            value = math.radians(value)
+        objects = [number for number in dict.fromkeys(whole) if number in known]
+        return Constraint(RULES[constraint.type], objects, value, source=constraint)
 
     def constraint(self, constraint):
         kind, entities = constraint.type, self.document.entities

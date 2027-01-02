@@ -49,6 +49,7 @@ def _keeps(shape):
 
 LIMITS = Limits(
     program="SVG",
+    about=("title", "comment"),
     unit="mm",
     shapes=(kinds.Line, kinds.Arc, kinds.Ellipse, kinds.Area, kinds.Text, kinds.Reference, kinds.Picture),
     styles=None,
@@ -208,9 +209,11 @@ class _Writer:
         for group in groups:
             body.append(self.group(group, times))
         defs = "".join(f"\n{one}" for one in self.defs.values())
+        about = (("title", self.original.title), ("desc", self.original.comment))
+        about = "".join(f"\n{_tag(name, _escape(said))}" for name, said in about if said)
         text = _tag(
             "svg",
-            (f"\n<defs>{defs}\n</defs>" if defs else "") + "".join(f"\n{one}" for one in body) + "\n",
+            about + (f"\n<defs>{defs}\n</defs>" if defs else "") + "".join(f"\n{one}" for one in body) + "\n",
             xmlns="http://www.w3.org/2000/svg",
             xmlns__xlink="http://www.w3.org/1999/xlink",
             xmlns__inkscape="http://www.inkscape.org/namespaces/inkscape",

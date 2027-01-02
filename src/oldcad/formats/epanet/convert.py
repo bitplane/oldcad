@@ -65,6 +65,7 @@ class _Converter:
         unit = network.UNIT_OF[units] if 0 <= units < len(network.UNIT_OF) else ""
         self.new = drawing.Drawing(PROGRAM, [], unit, self.paper, source=self.document)
         self.new.problem = self.document.problem
+        self.new.title, self.new.comment = found.title, "\n".join(found.remarks)
         places = {node.id: (node.x, node.y) for node in found.nodes if node.placed}
         things = [
             *((link.kind, link.id, link, lambda link=link: self.link(link, places)) for link in found.links),

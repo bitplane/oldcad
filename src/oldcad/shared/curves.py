@@ -234,7 +234,41 @@ def _(shape: kinds.Outline, place, tolerance):
 
 @_moved.register
 def _(shape: kinds.Area, place, tolerance):
-    return {"boundaries": [moved(boundary, place, tolerance) for boundary in shape.boundaries]}
+    fill = shape.fill
+    found = {"boundaries": [moved(boundary, place, tolerance) for boundary in shape.boundaries]}
+    if all(rule.on_paper for rule in fill.rules):
+        return found
+    if place.level:
+        rules = tuple(rule if rule.on_paper else _moved_rule(rule, place) for rule in fill.rules)
+        return found | {"fill": replace(fill, rules=rules)}
+    pens = [ruling.pen_of(rule, fill) for rule in fill.rules]
+    if fill.back or shape.pen or any(pen != pens[0] for pen in pens):
+        return found
+    flat = boundaries(shape, tolerance)
+    lines = [line for rule in fill.rules for line in ruling.lines(flat, rule, 1)]
+    lines = [moved(points, place, tolerance) for points in lines]
+    return {"instead": kinds.Lines(lines, _moved_pen(pens[0], place), layer=shape.layer)}
+
+
+def _moved_rule(rule, place):
+    """Lines that are as far apart as each other still are, however they're stretched."""
+    cos, sin = math.cos(rule.angle), math.sin(rule.angle)
+    along = place.direction((cos, sin))[:2]
+    row = rule.shift * cos - rule.spacing * sin, rule.shift * sin + rule.spacing * cos
+    row, size = place.direction(row)[:2], math.hypot(*along)
+    if not size:
+        return rule
+    spacing = (along[0] * row[1] - along[1] * row[0]) / size
+    shift = (along[0] * row[0] + along[1] * row[1]) / size
+    return replace(
+        rule,
+        angle=math.atan2(along[1], along[0]),
+        spacing=abs(spacing),
+        shift=-shift if spacing < 0 else shift,
+        dashes=tuple(length * size for length in rule.dashes),
+        origin=rule.origin and place.point(rule.origin)[:2],
+        pen=rule.pen and _moved_pen(rule.pen, place),
+    )
 
 
 @_moved.register

@@ -34,6 +34,7 @@ ROUND = math.tau * (1 - 1e-9)
 
 LIMITS = Limits(
     program="XTrkCad",
+    about=("title", "comment"),
     unit="in",
     shapes=(Arc, Area, Line, Lines, Marker, Text),
     styles=None,
@@ -149,11 +150,16 @@ class _Writer:
             # The program shows the one that it draws on.
             current = next((number for number in range(LIMITS.layers) if mask >> number & 1), current)
         layers = _line("LAYERS", mask, current)
+        titles = {b"TITLE1 ": self.new.title, b"TITLE2 ": self.new.comment}
+        titles = {word: word + " ".join(text.split()).encode("utf-8") + b"\r\n" for word, text in titles.items()}
         if self.source:
-            return [layers if line.startswith(b"LAYERS ") else line for line in self.source.head]
+            old = dict(zip(titles, self.source.titles, strict=True))
+            same = [word for word, text in old.items() if titles[word][7:-2].decode() == text.strip()]
+            known = {word: line for word, line in titles.items() if word not in same} | {b"LAYERS ": layers}
+            return [known.get(line[:7], line) for line in self.source.head]
         room = " x ".join(f"{length:.1f}" for length in self.room)
         head = [line + b"\r\n" for line in HEAD]
-        return [*head, b"TITLE1 \r\n", b"TITLE2 \r\n", _line("ROOMSIZE", room), _line("SCALE", "N"), layers]
+        return [*head, *titles.values(), _line("ROOMSIZE", room), _line("SCALE", "N"), layers]
 
     def fit(self):
         """Make the room big enough for a new drawing, and move that into it if it isn't there already."""

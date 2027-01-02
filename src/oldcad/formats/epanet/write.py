@@ -30,6 +30,7 @@ WIDE = {True: "300", False: "12"}  # how wide a new pipe is, in millimetres or i
 
 LIMITS = Limits(
     program="EPANET",
+    about=("title", "comment"),
     unit="m",
     shapes=(Line, Marker, Text),
     palette=(tables.BLACK, tables.WHITE),
@@ -152,6 +153,7 @@ class _Writer:
         self.new = simplify(at_real_size(original), limits, same=mine)
         self.notes = [*self.new.notes, *self.notes]
         found = self.found = self.start(unit)
+        found.title, found.remarks = self.new.title, self.new.comment.splitlines()
         found.nodes, found.labels = list(nodes.values()), list(labels.values())
         names = {node.id for node in found.nodes}
         found.links = [link for link in links.values() if link.kind == LINK or {link.start, link.end} <= names]

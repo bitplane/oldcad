@@ -174,3 +174,21 @@ def test_damaged_files():
     for bad in (b"Group.type=x", b"AddNothing", b"Param.val=nan\nAddParam", b"Surface 1 2 3 9 9"):
         with pytest.raises(FormatError):
             Document.parse(MAGIC + b"\n" + bad + b"\n")
+
+
+@pytest.mark.parametrize(
+    ("name", "kind", "words", "value"),
+    [
+        ("fine/c-equal-angle", "equal angle", ["line"] * 4, None),
+        ("fine/c-symmetric-about-line", "symmetric", ["point", "point", "line"], None),
+        ("fine/c-point-on-circle", "on a circle", ["point", "circle"], None),
+        ("fine/c-diameter-25", "diameter", ["circle"], 25),
+        ("fine/c-angle", "angle", ["line", "line"], math.pi / 4),
+    ],
+)
+def test_what_has_to_stay_true(name, kind, words, value):
+    drawing = read(name)
+    (found,) = (one for one in drawing.constraints if one.kind == kind)
+    known = {item.id: item.word for item in drawing.objects}
+    assert [known[number] for number in found.objects] == words
+    assert found.value == (value and near(value))

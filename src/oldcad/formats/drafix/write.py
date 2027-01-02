@@ -43,6 +43,7 @@ gBi9O!ID5aGiEVK`gG`1`mxJG$tll&24XBN>^PSy<WF8DTWov0!(yLopjf9Ro814@?gjgO%C?BhenoI1
 
 LIMITS = Limits(
     program="Drafix 1",
+    about=("title", "author"),
     unit="in",
     shapes=(Arc, Area, Line, Reference, Text),
     styles=tables.DASHES,
@@ -384,6 +385,11 @@ class _Writer:
         """The settings, which stay as they were if the sheet has."""
         new, original = self.new, self.original
         header = bytearray(self.source.header if self.source else _header())
+        for name, field in (("title", "title"), ("author", "draftsman")):
+            place, text = raw.FIELDS + raw.PROJECT.index(field) * raw.FIELD, getattr(new, name)
+            if text != (getattr(self.before, name) if self.source else ""):
+                said = text.encode("latin-1", "replace")[: raw.FIELD - 1].ljust(raw.FIELD, b"\0")
+                header[place : place + raw.FIELD] = said
         if not self.source or self.before.unit != original.unit:
             struct.pack_into(">H", header, raw.MEASURE, tables.UNITS.index(new.unit))
         kept = self.source and self.before.front == original.front and self.before.views == original.views

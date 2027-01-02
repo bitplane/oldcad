@@ -21,6 +21,7 @@ LIBRARY_HEAD = 0x2E0
 TEXTS = {"title": 0x1E, "topic": 0x5E, "author": 0x9E, "made": 0x21E, "changed": 0x25E, "changed by": 0x29E}
 SHORT, LONG = 64, 256  # bytes in a text
 COMMENT = 0x11E
+ABOUT = {"title": (TEXTS["title"], SHORT), "author": (TEXTS["author"], SHORT), "comment": (COMMENT, LONG)}
 PAPER = struct.Struct("<3dI4d")  # its scale, its origin, how many groups there are, and the box round everything
 PAPER_AT = 0x2E0
 FURTHEST = 1e12  # that any number can be from 0

@@ -74,6 +74,7 @@ class _Converter:
     def run(self):
         document = self.document
         self.new = drawing.Drawing(PROGRAM, [], "in", source=document, problem=document.problem)
+        self.new.title, self.new.comment = (line.strip() for line in document.titles)
         numbers = [record.values.get("id", 0) for record in document.records]
         free, used = max([0, *numbers]) + 1, set()
         for number, record in zip(numbers, document.records, strict=True):

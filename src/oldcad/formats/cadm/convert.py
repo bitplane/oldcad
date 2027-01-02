@@ -14,6 +14,7 @@ def convert(document):
     paper, *colours = (c64.COLOURS[number] for number in document.colours)
     new = drawing.Drawing(PROGRAM, [], paper=paper, up="y", palette=c64.COLOURS, source=document)
     new.problem = document.problem
+    new.comment = document.text
     new.layers[LAYER] = drawing.Layer(LAYER, Colour(document.colours[1], colours[0]))
     deep = any(z for polygon in document.polygons for _, _, z in polygon.points)
     if deep:

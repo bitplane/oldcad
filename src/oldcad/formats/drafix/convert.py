@@ -69,6 +69,8 @@ class _Converter:
         self.layers(hidden)
         if document.header:
             self.sheet()
+            project = document.project
+            self.new.title, self.new.author = project["title"], project["draftsman"]
         self.new.problem = self.problem
         return self.new
 
