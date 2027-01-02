@@ -180,3 +180,11 @@ def test_a_dimension_keeps_its_numbers():
     assert new[raw.FIRST] == old[raw.FIRST]
     assert [new[place] - old[place] for place in (raw.X, raw.Y, raw.X2, raw.Y2)] == [0, -5000, 0, -5000]
     assert len(tables.SHEETS) == 24
+
+
+def test_greek_letters():
+    """Its Greek font has them at the keys for A to X, and a to y."""
+    after, notes = written(made(Text((20, 100), "ΑΔΩ αβω", letters.GREEK, 5, proportional=False, pen=BLACK)))
+    assert "".join(chr(row[raw.CODE]) for row in rows(after, raw.LETTER)) == "ADX aby"
+    assert [item.shapes[0].text for item in after.objects] == ["ΑΔΩ αβω"]
+    assert not notes
