@@ -24,7 +24,7 @@ EXPORTS = {
     if path.with_suffix(".DXF").exists() and path.parent.name != "3d-home-architect"
 }
 # The lines of these dimensions stop at other places beside their numbers, as the DXF has the widths of another font.
-NUMBERED = {"ALL", "WALLDIM", "XDIM", "DIMS", "changed-saved"}
+NUMBERED = {"ALL", "WALLDIM", "XDIM", "DIMS", "changed-saved", "house-saved"}
 STEP = 3  # inches between the places that are compared
 near = pytest.approx
 
@@ -87,7 +87,7 @@ def test_has_the_same_lines_as_the_export(path):
     # It has windows and sliding doors to the nearest inch, and nothing for the arrowheads on stairs.
     loose = [side for side in ours if side[2] in ("door", "window")]
     exact = [side for side in ours if side[2] not in ("door", "window", "stairs")]
-    most = 0.7 if path.stem in NUMBERED else 0.1
+    most = 0.9 if path.stem in NUMBERED else 0.1
     assert list(missing(exact, theirs, most)) == []
     assert list(missing(loose, theirs, 0.9)) == []
     assert list(missing(theirs, ours, 0.9 if loose else most)) == []

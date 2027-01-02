@@ -19,6 +19,8 @@ ABOVE = {
 }
 BELOW = {"\u0327": ["0,0 0.2,-0.4 -0.3,-0.6"], "\u0328": ["0.4,0 0.1,-0.4 0.5,-0.6"]}
 ACROSS = "\u0338"
+# Lines over a letter, from -1 to 1 across it and from its bottom at 0 to its top at 1.
+OVER = {"\u0335": ["-0.9,0.5 0.3,0.5"], "\u0347": ["-1.2,0.4 0.4,0.4", "-1.2,0.6 0.4,0.6"]}
 OTHERS = {
     "ß": "ss",
     "ø": "o" + ACROSS,
@@ -30,9 +32,28 @@ OTHERS = {
     "ł": "l",
     "Ł": "L",
 }
+# What's near enough to these, if there's no other font on the computer that has them.
+ROUGHLY = {
+    "æ": "ae",
+    "Æ": "AE",
+    "œ": "oe",
+    "Œ": "OE",
+    "£": "L\u0335",
+    "€": "C\u0347",
+    "¼": "1/4",
+    "½": "1/2",
+    "¾": "3/4",
+    "×": "x",
+    "–": "-",
+    "—": "-",
+    "−": "-",
+    "‚": ",",
+    "„": ",,",
+    "¦": "|",
+}
 
 
-def plain(text, font):
+def plain(text, font, roughly=False):
     """The text with only letters that the font has, if they're all that's missing, and the accents to put on them.
 
     Each accent is with the number of its letter.
@@ -41,12 +62,12 @@ def plain(text, font):
     for letter in text:
         parts = letter
         if not has(font, letter):
-            parts = OTHERS.get(letter) or unicodedata.normalize("NFD", letter)
+            parts = OTHERS.get(letter) or roughly and ROUGHLY.get(letter) or unicodedata.normalize("NFD", letter)
             bases = [part for part in parts if not unicodedata.combining(part)]
             if not all(has(font, base) for base in bases):
                 parts = letter
         for part in parts:
-            if part in ABOVE or part in BELOW or part == ACROSS:
+            if part in ABOVE or part in BELOW or part in OVER or part == ACROSS:
                 marks.append((max(0, len(found) - 1), part))
             elif not unicodedata.combining(part) or parts == letter:
                 found.append(part)
@@ -60,6 +81,11 @@ def lines(mark, box, capital):
     if mark == ACROSS:
         out = capital / 12
         return [[(left + out, bottom + out), (right - out, top - out)]]
+    if mark in OVER:
+        points = [[tuple(map(float, point.split(","))) for point in stroke.split()] for stroke in OVER[mark]]
+        return [
+            [(middle + x * (right - left) / 2, bottom + y * (top - bottom)) for x, y in stroke] for stroke in points
+        ]
     start = top if mark in ABOVE else bottom
     strokes = ABOVE.get(mark) or BELOW[mark]
     points = [[tuple(map(float, point.split(","))) for point in stroke.split()] for stroke in strokes]

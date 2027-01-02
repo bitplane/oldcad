@@ -14,12 +14,12 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.landdesigner import document as raw
-from oldcad.formats.landdesigner import tables
+from oldcad.formats.landdesigner import own, tables
 from oldcad.formats.landdesigner.convert import EDGE, LEADING, LOT, PROGRAM, convert, dot_of
 from oldcad.formats.landdesigner.document import Document, Geometry, Item
 from oldcad.model.buildings import Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import Arc, Area, Ellipse, Fill, Line, Place, Text
+from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Fill, Line, Place, Text
 from oldcad.shared import arial
 from oldcad.shared.gardens import WALL, corners_of, pairs, round_corners, start_of, with_walls
 from oldcad.shared.simplify import Limits, at_real_size, simplify
@@ -29,6 +29,9 @@ MOST_WORDS = 300
 MOST_ITEMS = 0xFFFF
 SMALLEST, BIGGEST = 5, 1000  # feet, that the program lets a side of the lot be
 WALL_HEIGHT = 3
+ARIAL = b"Arial".ljust(32, b"\0")
+TAPE_LETTERS = 10  # dots
+TAPE_LIMITS = struct.pack("<7f", *[1 / 12, 0] * 3, 0)
 SIZES = 0.01, 1e5  # what an item of ours can be made into with the mouse
 CLOSE = 1e-6
 NUMBER = 320  # of the first material of an item
@@ -59,7 +62,10 @@ REST = zlib.decompress(
 
 
 def keeps(thing):
-    """Whether something odd can stay: a whole circle or ellipse, which becomes a line with many sides."""
+    """Whether something odd can stay: a tape measure, or a whole circle or ellipse, which becomes a line with many
+    sides."""
+    if isinstance(thing, Dimension):
+        return isinstance(thing.style, own.Tape) and thing.style.fits(thing.points)
     return isinstance(thing, (Arc, Ellipse)) and abs(thing.end - thing.start) >= math.tau - 1e-9
 
 
@@ -98,7 +104,7 @@ def write(original):
         source = before = None
     kept = _kept(before, original) if before else {}
     walls = {item.id: item.trade for item in original.everything() if isinstance(item.trade, Wall)}
-    flat = at_real_size(original)
+    flat = own.remade(at_real_size(original), kept)
     flat = replace(flat, objects=[with_walls(item, kept) for item in flat.objects])
     new = simplify(flat, LIMITS, same=kept)
     return _Writer(original, new, source, kept, walls).run(), new.notes
@@ -249,6 +255,8 @@ class _Writer:
                 return self.area(shape, kind)
             case Text():
                 return self.text(shape)
+            case Dimension():
+                return self.tape(shape)
         self.new.note(f"object-lost: A {type(shape).__name__.lower()} was left out")
         return []
 
@@ -305,18 +313,34 @@ class _Writer:
             return []
         self.new.note("text-changed: Texts are notes, which have one size on the screen and hide what's behind them")
         lines = words.split("\n")
-        dots = max(1, round(text.height / arial.CAPITAL / self.dot))
+        dots = self.dots(text.height)
         size = dots * self.dot
         x, y = self.at(text.position)
         x, y = x - EDGE * self.dot, y + size * (LEADING * len(lines) - 1) + EDGE * self.dot / 2
-        font = struct.pack("<5i", -dots, 0, 0, 0, 700 if text.bold else 400)
-        font += bytes([255 * bool(text.slant), text.underlined, 0, 0, 3, 2, 1, 0x22]) + b"Arial".ljust(32, b"\0")
+        looks = bytes([255 * bool(text.slant), text.underlined, 0, 0, 3, 2, 1, 0x22])
+        font = struct.pack("<5i", -dots, 0, 0, 0, 700 if text.bold else 400) + looks + ARIAL
         font += bytes([*self.rgb(text.pen.colour), 0, *tables.SOIL, 0, 0, 0, 0, 0, 0])
         data = "\r\n".join(lines).encode("cp1252", "replace") + b"\0"
         settings = [(raw.TEXT, data), (raw.ARROW, bytes(4)), (raw.FONT, font), *USUAL]
         # The place of a note is the end of its arrow, even if that isn't drawn.
         geometry = _outline(raw.POINTS[0], [(x - 20 * self.dot, y), (x, y)], 1, 1, (32, 0, 0))
         return [Item("BTWMeasurementObject", "Label/No Arrow", geometry, settings=settings, usual=7)]
+
+    def dots(self, height):
+        """The size of letters on the screen."""
+        return max(1, round(height / arial.CAPITAL / self.dot))
+
+    def tape(self, shape):
+        """A tape measure, which the program writes the length on."""
+        points = [self.at(point) for point in shape.points]
+        geometry = replace(_outline(raw.POINTS[0], points, 0.01, 0.01, (32, 0, 0)), limits=TAPE_LIMITS)
+        dots = self.dots(shape.style.height)
+        # The program's own are always the same size, and smaller ones are hard to read.
+        font = struct.pack("<5i8x", -max(dots, min(TAPE_LETTERS, 2 * dots)), 0, 0, 0, 0) + ARIAL
+        font += bytes([*self.rgb(shape.pen.colour), 0, *tables.WHITE, 0, 0, 0, 0, 0])
+        return [
+            Item("BTWMeasurementObject", "Label/Tape Measure", geometry, settings=[(raw.FONT, font), *USUAL], usual=5)
+        ]
 
 
 def _surface_settings():

@@ -264,9 +264,9 @@ class _Converter:
         pen = Pen(colour=_colour(font[60:63]))
         found.name = ""
         if not text.strip():
-            inches = round(math.dist(start, end) * 12)
+            words = tape_text(round(math.dist(start, end) * 12))
             found.word = "tape measure"
-            shape = Dimension("aligned", [start, end], text=f"{inches // 12}' {inches % 12}\"", pen=tables.LINE)
+            shape = Dimension("aligned", [start, end], text=words, pen=tables.LINE)
             found.shapes = [shape]
             found.drawn, found.worked_out = dimensions.in_parts(shape, size * arial.CAPITAL), True
             return
@@ -298,6 +298,14 @@ class _Converter:
             near = min(box, key=lambda corner: math.dist(corner, start))
             found.shapes.append(Line([start, near], tables.LINE, ends=("arrow", ""), end_sizes=(6 * self.dot, 0)))
         found.shapes += [Area([box], tables.solid(_colour(flags[4:7]).rgb), border), words]
+
+
+def tape_text(inches):
+    """What the program writes on a tape measure, which only has feet from three of them on."""
+    feet, more = divmod(inches, 12)
+    if feet < 3:
+        return f'{inches}"'
+    return f"{feet}' {more}\"" if more else f"{feet}'"
 
 
 def _colour(data):

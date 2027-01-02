@@ -8,7 +8,7 @@ FOOT = 12
 
 def length_text(steps, metric):
     """A length in millimetres, or in feet and inches with a fraction."""
-    whole = math.floor(steps + 1e-6)
+    whole = math.floor(steps + 0.5)
     if metric:
         return f"{whole}mm"
     inches, part = divmod(whole, STEPS)

@@ -67,7 +67,7 @@ def box(x, y, wide, high):
         (Line([(0, 0), (120, -60)], PEN), "line2", 1),
         (Area([box(0, 0, 120, 120)], Fill(ORANGE)), "floorrect", 1),
         (Area([box(0, 0, 120, 120)], Fill(INK, cover=0.5)), "pavement", 1),
-        (Dimension("aligned", [(0, 0), (120, 0)]), "dim", 2),
+        (Dimension("aligned", [(0, 0), (120, 0)], pen=PEN), "dim", 2),
     ],
 )
 def test_rows_are_like_the_ones_that_the_program_saves(shape, name, columns):
@@ -252,7 +252,7 @@ def test_a_bar_at_an_angle_is_a_wall():
 
 def test_dimensions():
     """It has whole inches, so the others stay text."""
-    shown = [Dimension("aligned", [(0, 0), (long, 0)]) for long in (120, 100.5)]
+    shown = [Dimension("aligned", [(0, 0), (long, 0)], pen=PEN) for long in (120, 100.5)]
     (first, *_), (second, *_) = (homebuilders.convert(written(made(shape))[0]).objects for shape in shown)
     assert isinstance(first.shapes[0], Dimension) and math.dist(*first.shapes[0].points) == 120
     assert not any(isinstance(shape, Dimension) for shape in second.shapes)
@@ -293,3 +293,18 @@ def test_what_was_not_there_to_read_is_still_missing():
         assert files[ending] == b""
         assert [note.text for note in notes] == [f"The {ending} file is empty, as that wasn't there when this was read"]
     assert not homebuilders.write_files(read("text"))[1]
+
+
+def test_dimensions_with_words_and_lines_to_what_they_measure():
+    """The words have to say the same as the program, which doesn't have those lines, so they're loose ones."""
+    for unit, size, words, count in (
+        ("in", 120, "10'", 1), ("ft", 10, "", 1), ("in", 120, "about 10'", 0), ("mm", 3048, "", 0), ("in", 120, "9'", 0),
+    ):  # fmt: skip
+        ends = [(0, 0), (size, 0), (0, size / 5), (size / 2, size / 5)]
+        roles = "first", "second", "line", "text"
+        new = made(Dimension("aligned", ends, text=words, pen=PEN, roles=roles), unit=unit)
+        found = homebuilders.convert(written(new)[0])
+        sizes = [shape for item in found.objects for shape in item.shapes if isinstance(shape, Dimension)]
+        assert len(sizes) == count
+        assert not count or math.dist(*sizes[0].points) == near(120)
+        assert len([item for item in found.objects if item.word == "line"]) >= 2

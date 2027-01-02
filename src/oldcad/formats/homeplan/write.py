@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from oldcad.errors import FormatError
 from oldcad.formats.homeplan import document as raw
-from oldcad.formats.homeplan import labels, tables
+from oldcad.formats.homeplan import labels, own, tables
 from oldcad.formats.homeplan.convert import PROGRAM, Look, convert, extent, symbol_of, zoom_of
 from oldcad.formats.homeplan.document import Document, Record
 from oldcad.formats.homeplan.figures import Figure, numbers_of
@@ -52,7 +52,9 @@ def keeps(thing):
         return thing.target is None and bool(numbers_of(thing.name)) and _figure_numbers(thing.place) is not None
     if isinstance(thing, Picture):
         return pixels.is_upright(thing) and thing.name.lower().endswith(PICTURES)
-    return isinstance(thing, Dimension) and isinstance(thing.style, Look) and len(thing.points) == 2
+    if not isinstance(thing, Dimension) or not isinstance(thing.style, Look) or len(thing.points) != 2:
+        return False
+    return not isinstance(thing.style, own.Ours) or thing.style.fits(thing.points)
 
 
 def keeps_fill(fill):
@@ -114,8 +116,18 @@ def write(original):
         return target.id in figures and _figure_numbers(place) is not None
 
     limits = replace(LIMITS, unit="mm" if metric else "in", keeps_copy=keeps_copy)
-    new = simplify(at_real_size(original), limits, same=same)
-    return _Writer(original, new, source, kept, figures, metric).run(), new.notes
+    real = at_real_size(original)
+
+    def written(original):
+        new = simplify(original, limits, same=same)
+        writer = _Writer(original, new, source, kept, figures, metric)
+        return writer, writer.run(), new.notes
+
+    writer, data, notes = written(real)
+    changed = own.remade(real, same, metric, writer.dot)
+    if changed.objects != real.objects or changed.symbols != real.symbols:
+        _, data, notes = written(changed)
+    return data, notes
 
 
 def _kept(before, original):
@@ -288,7 +300,10 @@ class _Writer:
                 return self.text(shape)
             case Dimension():
                 changes = [(raw.SLANTED, int(shape.style.slanted))]
-                return [self.record(raw.DIMENSION, *map(self.at, shape.points), shape.pen, changes=changes)]
+                ends = [self.at(point) for point in shape.points]
+                if isinstance(shape.style, own.Ours):
+                    ends = own.nearest(ends, shape.style.length)
+                return [self.record(raw.DIMENSION, *ends, shape.pen, changes=changes)]
             case Reference():
                 return [self.reference(shape)]
             case Picture():

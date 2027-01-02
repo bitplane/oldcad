@@ -14,6 +14,7 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import floorplanplus
 from oldcad.formats.floorplanplus import document as raw
+from oldcad.formats.floorplanplus import labels
 from oldcad.formats.floorplanplus.document import Document
 from oldcad.model import drawing as model
 from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Reference, Text
@@ -254,3 +255,48 @@ def test_the_same_changes_make_the_same_file():
         model.Object(501, "", 1, shapes=[Text((0, -50), "CHANGED", "Arial", 12, 10)]),
     ]
     assert floorplanplus.write(drawing) == ((WRITTEN / "changed.fp2").read_bytes(), [])
+
+
+def measured(unit, end, words="", size=0.25):
+    """A drawing with one dimension from another program, which starts at 0,0."""
+    drawing = made(unit=unit)
+    (x, y), long = end, math.hypot(*end)
+    line = [(-y / long * size * 4, x / long * size * 4), (x - y / long * size * 4, y + x / long * size * 4)]
+    middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
+    roles = "first", "second", "line", "line", "text"
+    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    return drawing
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("ft", (11, 0), "11'"),
+        ("ft", (0, 8.5), "8'6\""),
+        ("ft", (-9.6, 7.2), "12'"),
+        ("in", (33.0625, 0), "2'9 1/16\""),
+    ],
+)
+def test_new_dimensions_are_its_own(unit, end, words):
+    document, notes = written(measured(unit, end))
+    assert not [text for text in notes if "imension" in text]
+    (record,) = (record for record in document.levels[0] if record.kind == raw.DIMENSION)
+    assert labels.length_text(math.dist(*record.points(raw.M_POINTS, 2))) == words
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [("mm", (800, 0), ""), ("in", (33.03, 0), ""), ("ft", (11, 0), "about 11"), ("ft", (11, 0), "12")],
+)
+def test_dimensions_that_would_say_something_else_are_lines(unit, end, words):
+    document, notes = written(measured(unit, end, words))
+    assert raw.DIMENSION not in [record.kind for record in document.levels[0]]
+    assert "A dimension became lines and text" in notes
+
+
+def test_the_letters_of_a_new_dimension_keep_their_size():
+    look = [Line([(0, 24), (120, 24)], PEN), Text((50, 21), "10'", "x", 6, 4, pen=PEN)]
+    drawing = measured("in", (120, 0), size=6)
+    drawing.objects[0].drawn = look
+    (found,) = (item for item in oldcad.read(floorplanplus.write(drawing)[0]).objects if item.word == "dimension")
+    assert [shape.height for shape in found.drawn if isinstance(shape, Text)] == [near(6, rel=1e-4)]

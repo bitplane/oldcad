@@ -12,8 +12,8 @@ from PIL import Image, ImageChops, ImageFilter
 import oldcad
 from oldcad.formats import versacadmac
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Place, Reference
-from oldcad.shared import raster
+from oldcad.model.shapes import Arc, Colour, Dimension, Lines, Place, Reference, Text
+from oldcad.shared import dimensions, raster
 
 DATA = Path(__file__).parents[1] / "data"
 HERE = DATA / "versacad-mac"
@@ -62,12 +62,16 @@ def numbers(text):
 def test_the_same_as_its_listing(path):
     made, listed = oldcad.read(path), listing(path)
     objects, step = made.objects, 25.4 / 64 / drawing.UNITS[made.unit]
+    # A dimension has the text after it, which the program keeps on its own.
+    objects = [part for item in objects for part in ([item, item] if isinstance(item.source, tuple) else [item])]
     assert len(objects) == len(listed)
     for item, facts in zip(objects, listed, strict=True):
         assert item.layer == (int(facts.get("LV", 0)) or None)
         (x, y), angle = numbers(facts["IN"]), float(facts.get("RT", 0))
         shape = item.shapes[0] if item.shapes else None
         kind = facts["CL"].strip()
+        if kind == "WD" and isinstance(shape, Dimension):
+            (shape,) = (part for part in item.drawn if isinstance(part, Text))
         if hasattr(shape, "pen") and kind != "WD":
             assert shape.pen.colour.number == int(facts["SC"])
             assert shape.pen.width == near((max(int(facts["LW"]), 1) - 1) * step, abs=1e-9)
@@ -219,3 +223,33 @@ def test_damaged_files():
                 versacadmac.write(versacadmac.read(bytes(broken), tolerant=True))
             except oldcad.FormatError:
                 pass
+
+
+def test_what_a_dimension_measures():
+    measured = {
+        "dim-linear": ("100", "100.0000"),
+        "dim-linear-slant": ("116.619", "116.6190"),
+        "dim-linear-vertical": ("60", "60.0000"),
+        "dim-units-inch": ("100", "100.0000"),
+        "dim-angular": ("90°", "90.0000"),
+        "dim-angular-cw": ("270°", "270.0000"),
+    }
+    for name, values in measured.items():
+        item, shape = only(name)
+        assert isinstance(shape, Dimension) and shape.text == ""
+        assert (dimensions.written(dimensions.measure_of(shape)), dimensions.wording(item.drawn)) == values
+
+
+@pytest.mark.parametrize("start, size", [(40, 70), (120, 40), (200, 90), (260, 20), (300, 90)])
+def test_where_an_angle_starts(start, size):
+    """They were typed in with the corner at (150, 120), the points 30 from there, and the line 70."""
+    item, shape = only(f"dim-angular-from-{start}")
+    arcs = [part for part in item.drawn if isinstance(part, Arc)]
+    assert all(arc.centre == near((150, 120), abs=0.001) and arc.radius == near(70, abs=0.001) for arc in arcs)
+    ends = [math.degrees(way) % 360 for way in (arcs[0].start, arcs[-1].end)]
+    assert ends == near([start, (start + size) % 360], abs=0.01)
+    *_, first, second = next(part for part in item.drawn if isinstance(part, Lines)).lines
+    for line, way in ((first, start), (second, start + size)):
+        points = [dimensions.towards((150, 120), math.radians(way), long) for long in (30, 70)]
+        assert line == [near(point, abs=0.01) for point in points]
+    assert math.degrees(dimensions.measure_of(shape).value) == near(size, abs=0.01)

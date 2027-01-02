@@ -394,3 +394,14 @@ def test_a_frame_on_the_edge_of_the_sheet(size):
     wide, high = image.size
     middles = [(0, high // 2), (wide - 1, high // 2), (wide // 2, 0), (wide // 2, high - 1)]
     assert [image.getpixel(place) for place in middles] == [(0, 0, 0)] * 4
+
+
+def test_common_signs_on_a_computer_without_a_font_for_them(monkeypatch):
+    """Pillow's own font doesn't have these, and would show a box for each."""
+    monkeypatch.setattr(raster, "_wide_font", lambda: None)
+    seen = []
+    for text in ("€", "C", "£", "L", "½ æ – ×", "1/2 ae - x"):
+        words = Text((0, 0), text, "", 10, 10)
+        image, _ = raster.draw(drawing(words, Line([(-10, -5), (90, -5)], PEN)), (424, 100))
+        seen.append(image.crop((0, 0, 424, 70)).tobytes())
+    assert seen[0] != seen[1] and seen[2] != seen[3] and seen[4] == seen[5]

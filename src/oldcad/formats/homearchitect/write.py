@@ -12,12 +12,12 @@ from collections import Counter
 from dataclasses import replace
 
 from oldcad.formats.homearchitect import document as raw
-from oldcad.formats.homearchitect import tables
+from oldcad.formats.homearchitect import own, tables
 from oldcad.formats.homearchitect.convert import PROGRAM, SHOWN, SIXTEENTHS, convert, is_shown
 from oldcad.formats.homearchitect.document import Document, Record
 from oldcad.model.buildings import Storey, Wall
 from oldcad.model.drawing import UNITS
-from oldcad.model.shapes import BY_LAYER, Arc, Line, Lines, Place, Text
+from oldcad.model.shapes import BY_LAYER, Arc, Dimension, Line, Lines, Place, Text
 from oldcad.shared import curves
 from oldcad.shared.arial import width  # of the letters of Arial
 from oldcad.shared.extent import points_of
@@ -39,6 +39,13 @@ EDGE = 0.5  # what a symbol with no size is given on each side
 USUAL_SCALE = 2.164  # pixels to an inch
 ROUND = math.tau * (1 - 1e-9)
 USUAL_DEPTH, USUAL_TOP = 0x180, 0x240  # of furniture, in sixteenths
+
+
+def keeps(thing):
+    """Whether something can stay that not every drawing has, which is the program's own dimensions."""
+    return isinstance(thing, Dimension) and isinstance(thing.style, own.Ours) and thing.style.fits(thing.points)
+
+
 LIMITS = Limits(
     program=PROGRAM,
     unit="in",
@@ -55,6 +62,7 @@ LIMITS = Limits(
     turned_text=(0,),
     several=True,
     furthest=30000,
+    keeps=keeps,
 )
 
 
@@ -76,8 +84,10 @@ def write(original):
     seen = {number: layer.visible for number, layer in real.layers.items()}
     # The layers that it has by itself don't lose anything.
     real = replace(real, layers={number: _plain(layer) for number, layer in real.layers.items()})
-    new = simplify(real, LIMITS, same=[*kept, *walls, *fittings])
-    return _Writer(new, source, before, kept, walls, fittings, seen).run(), new.notes
+    same = [*kept, *walls, *fittings]
+    real, height = own.remade(real, same, source and source.number(raw.NUMBER_HEIGHT))
+    new = simplify(real, LIMITS, same=same)
+    return _Writer(new, source, before, kept, walls, fittings, seen, height).run(), new.notes
 
 
 def _plain(layer):
@@ -222,11 +232,13 @@ def _fittings(original, walls, levels):
 
 
 class _Writer:
-    def __init__(self, new, source, before, kept, walls, fittings, visible):
+    def __init__(self, new, source, before, kept, walls, fittings, visible, height):
         self.visible = visible  # for each layer that was read
         self.new, self.source, self.before, self.kept, self.walls = new, source, before, kept, walls
         self.fittings = fittings
         self.settings = bytearray(source.settings if source else new_settings(new))
+        if height:
+            struct.pack_into("<H", self.settings, raw.NUMBER_HEIGHT, height)
         self.records = []
         self.count = 0  # the objects so far
 
@@ -441,21 +453,23 @@ class _Writer:
 
     def choose_colours(self, items):
         """Which of the two groups of symbols has each colour, as everything in one of them has the same."""
-        lines, texts = Counter(), Counter()
+        lines, texts, sizes = Counter(), Counter(), Counter()
         for item in items:
             for shape in item.shapes:
-                found = texts if isinstance(shape, Text) else lines
+                found = {Text: texts, Dimension: sizes}.get(type(shape), lines)
                 found[self.number(shape.pen.colour, item.layer)] += 1
-        places = [tables.COLOUR_PLACES[layer] for layer in (tables.FURNITURE, tables.FIXTURES, tables.TEXTS)]
+        places = [
+            tables.COLOUR_PLACES[layer] for layer in (tables.FURNITURE, tables.FIXTURES, tables.TEXTS, tables.MANUAL)
+        ]
         if self.source:
             most = [self.settings[raw.COLOURS + place] for place in places]
         else:
             first, second = [*(colour for colour, _ in lines.most_common(2)), 3, 3][:2]
-            most = [first, second, texts.most_common(1)[0][0] if texts else 3]
+            most = [first, second, *(found.most_common(1)[0][0] if found else 3 for found in (texts, sizes))]
             for place, colour in zip(places, most, strict=True):
                 self.settings[raw.COLOURS + place] = colour
-        *self.groups, self.ink = most
-        lost = set(lines) - set(self.groups) or set(texts) - {self.ink}
+        *self.groups, ink, ink_of_sizes = most
+        lost = set(lines) - set(self.groups) or set(texts) - {ink} or set(sizes) - {ink_of_sizes}
         if lost:
             self.new.note(f"colour-changed: {PROGRAM} has one colour for each kind of thing, so some are in another")
 
@@ -471,6 +485,8 @@ class _Writer:
             for shape in item.shapes:
                 if isinstance(shape, Text):
                     self.records += self.text(shape)
+                elif isinstance(shape, Dimension):
+                    self.records.append(self.dimension(shape))
                 else:
                     group = self.group(self.number(shape.pen.colour, item.layer))
                     groups.setdefault(group, []).extend(_parts(shape))
@@ -533,6 +549,22 @@ class _Writer:
         )
         self.records.append(symbol)
         self.count += 1
+
+    def dimension(self, shape):
+        """A dimension that isn't for any wall."""
+        self.show_with(tables.MANUAL)
+        angle, long = own.direction(shape.points), shape.style.length
+        a, b = (round(way(math.radians(angle)), 15) + 0.0 for way in (math.cos, math.sin))
+        marks = [
+            struct.pack("<f5h", along, 0, -out, 0, 0, 0) for along, out in zip((0, long), shape.style.outs, strict=True)
+        ]
+        return _record(
+            raw.DIMENSION,
+            (raw.PLACE, struct.pack("<2d", *shape.points[0][:2])),
+            (raw.WAY, struct.pack("<3dhH", a, b, long, _way(angle), 1)),
+            (raw.M_COUNT, struct.pack("<3H", len(marks), 1, 0xFFFF)),
+            (raw.M_MARKS, b"".join(marks)),
+        )
 
     def text(self, text):
         words = text.text.encode("cp1252", "replace")

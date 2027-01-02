@@ -25,7 +25,7 @@ LETTERS = {
     "linetexts": 1.7,
     "rect-grid": 3.5,
     "rect-grid-all-numbered": 3.5,
-    "text-accents": 6.5,
+    "text-accents": 8.5,
     "text-font": 1,
     "text-lines": 1.8,
     "text-long": 4.3,

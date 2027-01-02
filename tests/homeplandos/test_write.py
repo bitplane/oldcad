@@ -10,6 +10,7 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import homeplandos
 from oldcad.formats.homeplandos import document as raw
+from oldcad.formats.homeplandos import labels
 from oldcad.formats.homeplandos.document import Document
 from oldcad.formats.homeplandos.write import MOST
 from oldcad.model import drawing as model
@@ -223,3 +224,50 @@ def test_nothing_comes_out_empty():
             shown = [found.shape for found in drawing.walk()]
             if any(isinstance(shape, (Line, Arc, Area)) for shape in shown):
                 assert list(oldcad.read(data).walk())
+
+
+def measured(unit, end, size, words=""):
+    """A drawing with one dimension from another program, which starts at 0,0."""
+    drawing = made(unit=unit)
+    (x, y), long = end, math.hypot(*end)
+    away = -y / long * size * 3, x / long * size * 3
+    line = [away, (x + away[0], y + away[1])]
+    middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
+    roles = "first", "second", "line", "line", "text"
+    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=PEN, roles=roles))
+    return drawing
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("mm", (2500, 0), "2500"),
+        ("m", (0, 5), "5000"),
+        ("in", (100, 0), "8' 4\""),
+        ("ft", (0, 11), "11'"),
+        ("ft", (100, 0), "100'"),  # where a dot is two inches
+    ],
+)
+def test_new_dimensions_are_its_own(unit, end, words):
+    after, notes = written(measured(unit, end, math.hypot(*end) / 20))
+    assert not [text for text in notes if "imension" in text]
+    (record,) = (record for record in after.records if record.kind == raw.DIMENSION)
+    x, y, right, bottom = record.numbers[:4]
+    assert min(abs(right - x), abs(bottom - y)) == 0
+    assert labels.length_text(max(abs(right - x), abs(bottom - y)), after.step, after.metric) == words
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("mm", (2510, 0), ""),
+        ("in", (60, 80), ""),
+        ("in", (100, 0), "about 100"),
+        ("in", (100, 0), "90"),
+        ("ft", (100.25, 0), ""),
+    ],
+)
+def test_dimensions_that_would_say_something_else_are_lines(unit, end, words):
+    after, notes = written(measured(unit, end, math.hypot(*end) / 20, words))
+    assert raw.DIMENSION not in [record.kind for record in after.records]
+    assert "A dimension became lines and text" in notes

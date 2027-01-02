@@ -542,9 +542,9 @@ class _Lens:
             shape = replace(shape, height=shape.height * size, width=shape.width * size, length=shape.length * size)
         font = ImageFont.load_default(STAND_IN_SIZE)
         rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
-        if other := _font_for("".join(row for row, _ in rows), font):
-            font = other
-            rows = [accents.plain(line[:MOST_LETTERS], font) for line in shape.text.splitlines()]
+        if any(not accents.has(font, letter) for letter in set("".join(row for row, _ in rows))):
+            font = _wide_font() or font
+            rows = [accents.plain(line[:MOST_LETTERS], font, roughly=True) for line in shape.text.splitlines()]
         capital = font.getbbox("H", anchor="ls")
         tall = shape.height / -capital[1]  # the view's units in each of the font's pixels
         wide = tall * STAND_IN_WIDTH * shape.width / shape.height if shape.height else 0
@@ -840,11 +840,6 @@ def _wide_font():
         except OSError:
             continue
     return None
-
-
-def _font_for(text, font):
-    """Another font than the usual one, if that lacks some of the letters and there's one that could have them."""
-    return None if all(accents.has(font, letter) for letter in set(text)) else _wide_font()
 
 
 def _places(line, wide_kinds):

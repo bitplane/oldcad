@@ -6,10 +6,11 @@ from pathlib import Path
 import pytest
 
 import oldcad
+from oldcad.formats import landdesigner
 from oldcad.formats.landdesigner.document import Document
 from oldcad.model.buildings import Opening, Wall
-from oldcad.model.drawing import Drawing, Object
-from oldcad.model.shapes import Arc, Area, Colour, Fill, Line, Pen, Place, Text
+from oldcad.model.drawing import Drawing, Layer, Object
+from oldcad.model.shapes import Arc, Area, Colour, Dimension, Fill, Line, Pen, Place, Text
 
 OURS = Path(__file__).parents[1] / "data" / "sierra-landdesigner"
 WRITTEN = OURS / "written"
@@ -159,3 +160,40 @@ def test_the_program_kept_what_was_written(name, make):
     ours, kept = read(f"written/{name}"), read(f"written/{name}-kept")
     assert [item.word for item in kept.objects] == [item.word for item in ours.objects]
     assert [item.shapes for item in things(kept)] == [item.shapes for item in things(ours)]
+
+
+def measured(unit, end, words="", size=0.25):
+    """A drawing with one dimension from another program, which starts at 0,0."""
+    drawing = Drawing("test", unit=unit, layers={1: Layer(1, Colour(rgb=(0, 0, 0)))})
+    (x, y), long = end, math.hypot(*end)
+    line = [(-y / long * size * 4, x / long * size * 4), (x - y / long * size * 4, y + x / long * size * 4)]
+    middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
+    roles = "first", "second", "line", "line", "text"
+    drawing.add(Dimension("aligned", [(0, 0), end, *line, middle], text=words, pen=Pen(), roles=roles))
+    return drawing
+
+
+def tapes(drawing):
+    data, notes = landdesigner.write(drawing)
+    items = [item for item in oldcad.read(data).objects if item.word == "tape measure"]
+    return [item.shapes[0].text for item in items], [note.text for note in notes]
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [("ft", (11, 0), "11'"), ("ft", (0, 8.5), "8' 6\""), ("ft", (-9.6, 7.2), "12'"), ("in", (35, 0), '35"')],
+)
+def test_new_dimensions_are_tape_measures(unit, end, words):
+    found, notes = tapes(measured(unit, end))
+    assert found == [words]
+    assert not [text for text in notes if "imension" in text]
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [("mm", (800, 0), ""), ("in", (33.5, 0), ""), ("ft", (11, 0), "about 11"), ("ft", (11, 0), "12")],
+)
+def test_dimensions_that_would_say_something_else_are_lines(unit, end, words):
+    found, notes = tapes(measured(unit, end, words))
+    assert not found
+    assert "A dimension became lines and text" in notes

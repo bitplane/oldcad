@@ -13,10 +13,11 @@ import oldcad
 from oldcad.errors import FormatError
 from oldcad.formats import homeplan
 from oldcad.formats.homeplan import document as raw
+from oldcad.formats.homeplan import labels
 from oldcad.formats.homeplan.convert import zoom_of
 from oldcad.formats.homeplan.document import Document
 from oldcad.model import drawing as model
-from oldcad.model.shapes import Arc, Area, Bezier, Colour, Ellipse, Fill, Line, Pen, Picture, Place, Text
+from oldcad.model.shapes import Arc, Area, Bezier, Colour, Dimension, Ellipse, Fill, Line, Pen, Picture, Place, Text
 
 OURS = Path(__file__).parents[1] / "data" / "home-plan-pro"
 PEN = Pen()
@@ -201,3 +202,52 @@ def test_drawings_from_other_programs(folder):
                 done += 1
                 assert not after.problem and after.records
     assert done
+
+
+def measured(unit, ends, size, words=""):
+    """A drawing with one dimension from another program."""
+    drawing = model.Drawing("test", unit=unit, layers={1: model.Layer(1, Colour(rgb=(0, 0, 0)))})
+    (ax, ay), (bx, by) = ends
+    long = math.dist(*ends)
+    away = -(by - ay) / long * size * 3, (bx - ax) / long * size * 3
+    line = [(ax + away[0], ay + away[1]), (bx + away[0], by + away[1])]
+    middle = tuple((a + b) / 2 for a, b in zip(*line, strict=True))
+    points = [*ends, *line, middle]
+    drawing.add(Dimension("aligned", points, text=words, pen=PEN, roles=("first", "second", "line", "line", "text")))
+    return drawing
+
+
+def own(data):
+    return [record for record in Document.parse(data).records if record.kind == raw.DIMENSION]
+
+
+@pytest.mark.parametrize(
+    "unit, end, words",
+    [
+        ("mm", (800, 0), "800mm"),
+        ("mm", (0, 800), "800mm"),
+        ("mm", (480, 640), "800mm"),
+        ("m", (4.8, 6.4), "8000mm"),
+        ("in", (30.5, 0), "2' 6 1/2\""),
+        ("ft", (9.6, 7.2), "12' 0\""),
+        ("ft", (7.2, -9.6), "12' 0\""),
+    ],
+)
+def test_new_dimensions_are_its_own(unit, end, words):
+    data, notes = homeplan.write(measured(unit, [(0, 0), end], math.hypot(*end) / 20))
+    assert not [note for note in notes if "imension" in note.text]
+    (record,) = own(data)
+    assert labels.length_text(math.dist(*record.ends), unit in ("mm", "m")) == words
+
+
+@pytest.mark.parametrize("end, words", [((800.4, 0), ""), ((800, 0), "about 800"), ((800, 0), "900")])
+def test_dimensions_that_would_say_something_else_are_lines(end, words):
+    data, notes = homeplan.write(measured("mm", [(0, 0), end], 40, words))
+    assert not own(data)
+    assert "A dimension became lines and text" in [note.text for note in notes]
+
+
+def test_lengths_are_to_the_nearest_step():
+    assert labels.length_text(800.49, True) == "800mm"
+    assert labels.length_text(800.51, True) == "801mm"
+    assert labels.length_text(4608.6, False) == "12' 0 1/32\""
