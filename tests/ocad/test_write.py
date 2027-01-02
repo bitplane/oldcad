@@ -1,5 +1,6 @@
 """Maps that oldcad made or changed. OCAD opened files like these, and saved them with the same records."""
 
+import itertools
 from pathlib import Path
 
 import pytest
@@ -137,3 +138,12 @@ def test_the_scale(size, scale):
     document, _ = written(made(Line([(0, 0), (size, 0)], Pen(colour=RED))))
     assert document.scale == scale
     assert oldcad.read(document.to_bytes()).objects[0].shapes[0].points[1][0] == near(size / 1000)
+
+
+def test_short_dashes_are_in_the_gaps():
+    drawing = Drawing("", unit="m")
+    layer = drawing.layer("Edge", (0, 0, 0), scale=100)
+    drawing.add(Line([(0, 0), (10, 0)], Pen(dashes=(10, 2, 1, 2), on_paper=True)), layer=layer)
+    strokes = sorted(shape.points for shape in oldcad.read(oldcad.dumps(drawing, "ocad")).objects[0].picture)
+    assert len({round(end[0] - start[0], 1) for start, end in strokes}) == 2
+    assert all(one[1][0] < two[0][0] for one, two in itertools.pairwise(strokes))

@@ -1,6 +1,5 @@
 """Plans from XTrkCad against what was typed or drawn in it."""
 
-import itertools
 import math
 from pathlib import Path
 
@@ -247,15 +246,13 @@ def boxes(drawing):
 def test_libraries(name, names):
     drawing = oldcad.read(DATA / f"{name}.xtp")
     assert [item.name for item in drawing.objects] == names
-    assert [note.code for note in drawing.notes] == ["place-info"]
-    found = boxes(drawing)
-    assert [low[0] for low, _ in found] == near([0] * len(names), abs=1e-6)
-    for (low, _), (_, high) in itertools.pairwise(found):
-        assert low[1] - high[1] == near(1, abs=1e-3)
+    assert drawing.is_library and [symbol.name for symbol in drawing.symbols] == names
+    assert [note.code for note in drawing.notes] == ["symbol-info"]
+    assert drawing.extent()[0] == near((0, 0), abs=1e-3)
 
 
 def test_sizes_in_a_library():
-    _, straight, curve = oldcad.read(DATA / "DESIGNS.xtp").objects
+    _, straight, curve = oldcad.read(DATA / "DESIGNS.xtp").symbols
     assert math.dist(*straight.shapes[0].points) == near(6)
     (arc,) = curve.shapes
     assert (arc.radius, abs(arc.end - arc.start)) == near((10, math.pi / 4), abs=1e-4)

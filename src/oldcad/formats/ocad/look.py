@@ -64,12 +64,15 @@ def point(parts):
     return struct.pack("<2H", len(data) // 8, 0) + data
 
 
-def line(colour, width, ends=raw.FLAT, main=0, gap=0, symbols=0, apart=0, parts=()):
-    """A line with dashes of one length, and the parts of a symbol that's in the middle of each gap."""
+def line(colour, width, ends=raw.FLAT, main=0, gap=0, symbols=0, apart=0, parts=(), end=None):
+    """A line with dashes of one length, and the parts of a symbol that's in the middle of each gap.
+
+    `end` is how long its first and last dashes are, if that's not the same.
+    """
     data = _parts(parts)
     sizes = len(data) // 8, 0, 0, 0, 0
     return struct.pack(
-        "<38h", colour, width, ends, 0, 0, main, main, gap, 0, 0, 0, symbols, apart, *[0] * 20, *sizes
+        "<38h", colour, width, ends, 0, 0, main, main if end is None else end, gap, 0, 0, 0, symbols, apart, *[0] * 19, *sizes, 0
     ) + data  # fmt: skip
 
 

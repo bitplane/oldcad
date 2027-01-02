@@ -55,7 +55,8 @@ def test_the_files_are_there():
 def test_every_file(path):
     data = path.read_bytes()
     drawing = oldcad.read(data)
-    assert (drawing.program, drawing.unit, drawing.problem, drawing.notes) == ("CADintosh", "mm", "", [])
+    assert (drawing.program, drawing.unit, drawing.problem) == ("CADintosh", "mm", "")
+    assert len(drawing.notes) == drawing.is_library
     assert cadintosh.write(drawing) == (data, [])
     assert oldcad.identify(data) == [oldcad.FORMATS["cadintosh"]]
 

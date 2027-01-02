@@ -65,6 +65,10 @@ def colour_of(material):
     return Colour(rgb=known or next((rgb for word, rgb in WORDS.items() if word in name), PLAIN))
 
 
+def fill_of(values):
+    return Fill(colour_of(values["material"]), material=values["material"])
+
+
 def solid(values):
     """The faces of anything that isn't a wall. A flat one has its face twice, looking both ways.
 
@@ -74,7 +78,7 @@ def solid(values):
     for size in values["sizes"]:
         faces.append(values["corners"][at : at + size][::-1])
         at += size
-    return Mesh(values["points"], [face for face in faces if len(face) > 2], Pen(), Fill(colour_of(values["material"])))
+    return Mesh(values["points"], [face for face in faces if len(face) > 2], Pen(), fill_of(values))
 
 
 def wall(values):
@@ -132,7 +136,7 @@ def wall(values):
             face(*(corners[::-1] if turn else corners))
     else:
         face(*(upper[::-1] if turn else upper))
-    return Mesh(points, faces, Pen(), Fill(colour_of(values["material"])), SEAM)
+    return Mesh(points, faces, Pen(), fill_of(values), SEAM)
 
 
 def _size(corners):

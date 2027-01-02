@@ -74,6 +74,7 @@ class _Converter:
             self.new.symbols.append(drawing.Object(number, "symbol", name=symbol.name, children=inside, source=symbol))
         self.new.objects = self.objects(document.records)
         if document.library:
+            self.new.is_library = True
             self.lay_out()
         # The plain version of a symbol isn't needed if no copy looks like that.
         used = {shape.target for item in self.new.objects for shape in item.shapes if isinstance(shape, Reference)}

@@ -24,7 +24,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
-from oldcad.shared import arial, looking
+from oldcad.shared import arial, looking, shelf
 from oldcad.shared.curves import flatten, moved
 
 KINDS = {
@@ -51,7 +51,6 @@ ACROSS = {0: 0, 2: 0.5, 4: 1}
 TOP, MIDDLE, BASELINE, BOTTOM = 0, 8, 0x10, 0x18
 CENTRED, RIGHT, FULL, SEVERAL = 0x20, 0x40, 0x60, 0x80
 MOST_COPIED = 50000  # shapes, for the groups whose texts are the other way up
-IN_A_ROW = 8  # symbols of a library, side by side
 METRIC = {"mm": 25.4, "m": 0.0254}  # to an inch
 
 
@@ -106,7 +105,7 @@ def _library(library, tolerant):
     new.problem = library.problem
     if library.symbols:
         new.unit = _Converter(library.symbols[0].document, numbers, tolerant).unit
-    boxes = []
+    shown = []
     for symbol in library.symbols:
         converter = _Converter(symbol.document, numbers, tolerant, new)
         name = f"{text_of(symbol.section)}: {text_of(symbol.name)}"
@@ -116,14 +115,8 @@ def _library(library, tolerant):
         made = drawing.Object(next(numbers), "symbol", name=name, children=inside, source=symbol)
         new.symbols += [made, *converter.symbols]
         left, top, right, bottom = (value * converter.size for value in symbol.box)
-        boxes.append((made, left, bottom, right, top))
-    size = 1.25 * max((max(box[3] - box[1], box[4] - box[2]) for box in boxes), default=0) or 1
-    for number, (symbol, left, bottom, right, top) in enumerate(boxes):
-        row, column = divmod(number, IN_A_ROW)
-        middle = column * size - (left + right) / 2, -row * size - (bottom + top) / 2
-        use = Reference(symbol.name, Place.at(middle), symbol.id)
-        new.objects.append(drawing.Object(next(numbers), "symbol", shapes=[use]))
-    new.note("symbol-info: The symbols are only side by side here to be seen, as the file has no places for them")
+        shown.append((made, (left, bottom, right, top)))
+    shelf.show(new, shown, numbers)
     return new
 
 

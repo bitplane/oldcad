@@ -25,6 +25,7 @@ from oldcad.model.shapes import (
     Reference,
     Text,
 )
+from oldcad.shared import shelf
 from oldcad.shared.beside import linked
 
 PROGRAM = "MaxonCAD"
@@ -58,7 +59,6 @@ MEASURES = {
 }
 ENDS = {0: "", tables.NOTHING: "", tables.DOT: "bullet", tables.ARROW: "arrow"}
 SYMBOL = "symbol"
-IN_A_ROW, BETWEEN = 8, 0.2  # symbols of a library, and how far apart they are in sizes of the biggest
 JOINED = 2  # thousandths of a millimetre between the ends of lines that are one
 NOT_HERE = "symbol-lost: A symbol isn't drawn, as it's in a library that isn't beside the drawing"
 MOST_LIBRARIES = 50
@@ -133,17 +133,10 @@ class _Converter:
         return item
 
     def library(self):
-        """A copy of each symbol in rows, as there's nothing else in a library to see."""
+        """A copy of each symbol, as there's nothing else in a library to see."""
         boxes = [[value / tables.MICROMETRES for value in symbol.box] for symbol in self.document.symbols]
-        boxes = [box if all(map(math.isfinite, box)) else [0] * 4 for box in boxes]
-        sizes = [max(abs(box[2] - box[0]), abs(box[3] - box[1])) for box in boxes]
-        step = max(sizes, default=0) * (1 + BETWEEN) or 1
-        for number, (symbol, box) in enumerate(zip(self.document.symbols, boxes, strict=True)):
-            item = self.symbol(symbol)
-            row, column = divmod(number, IN_A_ROW)
-            place = Place.at((column * step - box[0], -row * step - box[1]))
-            copy = Reference(item.name, place, item.id, tables.PENS[tables.BLACK])
-            self.new.objects.append(drawing.Object(next(self.numbers), SYMBOL, shapes=[copy]))
+        shown = [(self.symbol(symbol), box) for symbol, box in zip(self.document.symbols, boxes, strict=True)]
+        shelf.show(self.new, shown, self.numbers, colour=tables.PENS[tables.BLACK])
 
     def libraries(self):
         """The symbols that are used, from other files."""

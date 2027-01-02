@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from oldcad.errors import CannotWrite
 from oldcad.model.drawing import UNITS, SavedView, Sheet
 from oldcad.model.shapes import Place
+from oldcad.shared import repeats
 from oldcad.shared.facing import has_depth, seen_from
 from oldcad.shared.sheets import one
 
@@ -62,6 +63,7 @@ def at(drawing, show):
 
     It never has more than one sheet.
     """
+    drawing = repeats.shown(drawing)
     if show is None:
         return one(drawing), None
     if isinstance(show, Sheet):

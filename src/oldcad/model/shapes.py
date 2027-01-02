@@ -52,7 +52,7 @@ class Repeat:
     step: float  # how far it is from one to the next
     start: float = 0  # and from the start of the line to the first
     scale: float = 1
-    on_paper: bool = False  # the step, the start and the symbol are in millimetres on paper
+    alone: bool = False  # the line itself isn't drawn
 
 
 @dataclass(frozen=True)

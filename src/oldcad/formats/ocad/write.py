@@ -105,6 +105,7 @@ LIMITS = Limits(
     keeps_fill=fits_fill,
     dashes=DASHES,
     holes=True,
+    repeats=True,
 )
 
 
@@ -533,6 +534,9 @@ class _Writer:
         if all(point[:2] == points[0][:2] for point in points):
             # The program draws nothing for a line without a length, so it's a little longer.
             points = [points[0], (points[0][0] + 1, points[0][1], 0)]
+        if pen.repeat:
+            self.repeated(shape, points, width, layer)
+            return
         dashes = [round(length * 100 if pen.on_paper else length / self.size) for length in pen.dashes]
         dashed = _dashes(dashes, width)
         if any(dashes) and not dashed:
@@ -549,6 +553,25 @@ class _Writer:
         body = look.line(colour, width, raw.ROUND if pen.round else raw.FLAT, main, gap, count, apart, parts)
         extent = (width + 1) // 2
         number = self.symbol(key, raw.LINE, layer, [colour], body, extent)
+        self.add(number, raw.LINE, points, extent=extent)
+
+    def repeated(self, shape, points, width, layer):
+        """A line with a symbol along it."""
+        pen, repeat = shape.pen, shape.pen.repeat
+        target = next(symbol for symbol in self.new.symbols if symbol.id == repeat.target)
+        here = Place.at((0, 0), (repeat.scale, repeat.scale))
+        first = Place.at((points[0][0] * self.size, points[0][1] * self.size), here.scale)
+        parts, colours, reach = self.parts(target, first, here, pen.colour, layer)
+        step, start = (max(1, round(length / self.size)) for length in (repeat.step, repeat.start))
+        gap = 0
+        if len(pen.dashes) == 2 and not repeat.alone:
+            gap = min(step - 1, round(pen.dashes[1] * 100 if pen.on_paper else pen.dashes[1] / self.size))
+        colour = self.colour(shape, pen.colour, layer)
+        ends, width = raw.ROUND if pen.round else raw.FLAT, 0 if repeat.alone else width
+        body = look.line(colour, width, ends, step - gap, gap, 1, 0, parts, max(1, start - gap // 2))
+        key = target.id, colour, width, ends, step, start, gap, round(repeat.scale, 9), tuple(colours)
+        extent = max(reach, (width + 1) // 2)
+        number = self.symbol(key, raw.LINE, layer, [colour, *colours], body, extent)
         self.add(number, raw.LINE, points, extent=extent)
 
     def loose(self, shape, layer):
@@ -660,14 +683,24 @@ class _Writer:
         size = math.hypot(*place.x[:2])
         mirrored = place.x[0] * place.y[1] - place.x[1] * place.y[0] < 0
         here = Place.at((0, 0), (size, -size if mirrored else size))
+        parts, colours, reach = self.parts(target, place, here, shape.colour, layer)
+        if not parts:
+            return
+        key = target.id, round(size, 9), mirrored, tuple(colours)
+        number = self.point_symbol(key, target.name, layer, colours, parts, reach)
+        self.add(number, raw.POINT, [(*_rounded(place.origin, self.size), 0)], math.degrees(turn) * 10, extent=reach)
+
+    def parts(self, target, place, here, ink, layer):
+        """The parts of a symbol with their colours and how far they go, for one at a place. `here` has its size."""
         parts, colours, reach = [], [], 0
+        size = here.scale[0]
         lowest = 0
         for item in _all(target):
             for one in item.shapes:
                 one = replace(one, layer=None)
                 flat = [place.point(point)[:2] for point in extent.points_of(one)]
                 own = one.fill.colour if isinstance(one, Area) else one.pen.colour
-                own = shape.colour if own.by == "symbol" else own
+                own = ink if own.by == "symbol" else own
                 inner = item.layer if item.layer in self.new.layers and own.by == "layer" else layer
                 colour = self.colour(one, self.mixed(one.fill, inner) if _is_pale(one) else own, inner, lowest, flat)
                 lowest = self.row_of(colour) if _is_broad(one) or isinstance(one, Area) else lowest
@@ -676,13 +709,7 @@ class _Writer:
                 parts.append(part)
                 far = max(math.hypot(x, y) for x, y, _ in part.points)
                 reach = max(reach, far + max(part.width, part.diameter) / 2)
-        if not parts:
-            return
-        key = target.id, round(size, 9), mirrored, tuple(colours)
-        name = target.name
-        reach = math.ceil(reach)
-        number = self.point_symbol(key, name, layer, colours, parts, reach)
-        self.add(number, raw.POINT, [(*_rounded(place.origin, self.size), 0)], math.degrees(turn) * 10, extent=reach)
+        return parts, colours, math.ceil(reach)
 
     def point_symbol(self, key, name, layer, colours, parts, extent):
         """The symbols of a drawing have their own names, and are on the layer that's the first to have a copy."""

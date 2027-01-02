@@ -277,7 +277,9 @@ class _Writer:
         own = {part.title: part for part in kept if part.name == "material"}
         self.looks, self.made = {}, []
         for title, material in (self.shared | own).items():
-            self.looks.setdefault(_look(fill_of(material, self.files)), title)
+            look = _look(fill_of(material, self.files))
+            self.looks.setdefault(look, title)
+            self.looks.setdefault((*look, title), title)
         self.looks[_look(fill_of(None))] = DEFAULT
         self.titles = {*self.shared, *own, DEFAULT}
         self.names = {item.name for item in self.original.everything()}
@@ -335,13 +337,17 @@ class _Writer:
         rgb = tuple(max(0, min(255, round(level))) for level in self.new.rgb(fill.colour, layer) or (0, 0, 0))
         picture = self.texture(fill.texture) if fill.texture else ""
         look = rgb, int(max(0, min(1, fill.cover)) * 255 + EXACT), fill.texture.name if picture else ""
-        if look in self.looks:
+        named = _plain(fill.material)
+        if (*look, named) in self.looks:
+            return self.looks[(*look, named)]
+        if look in self.looks and (not named or named in self.titles):
             return self.looks[look]
         start = "colour {} {} {}".format(*rgb) + (f" {look[1]}" if look[1] < 255 else "")
         others = (f"{start} ({number})" for number in itertools.count(2))
-        title = next(name for name in itertools.chain([start], others) if name not in self.titles)
+        title = next(name for name in itertools.chain([named or start, start], others) if name not in self.titles)
         self.titles.add(title)
-        self.looks[look] = title
+        self.looks.setdefault(look, title)
+        self.looks[(*look, named)] = title
 
         def part(name, share, rgb=rgb, more=()):
             return Chunk(name, [Chunk("rgb", list(rgb)), Chunk("factor", [float(share)]), *more])

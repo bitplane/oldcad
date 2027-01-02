@@ -588,6 +588,8 @@ class Writer:
         colour = fill and self.new.rgb(fill.colour, layer)
         if not colour:
             return white
+        if fill.material in self.materials and self.materials[fill.material] == tuple(colour):
+            return fill.material
         name = min(self.materials, key=lambda name: distance(self.materials[name], colour))
         if distance(self.materials[name], colour) > distance((0, 0, 0), (24, 24, 24)):
             self.new.note("colour-changed: Solids have the nearest of the program's materials")

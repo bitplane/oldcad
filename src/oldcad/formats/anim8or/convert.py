@@ -2,6 +2,7 @@
 
 import itertools
 import math
+from dataclasses import replace
 
 from oldcad.model import drawing
 from oldcad.model.shapes import Bezier, Colour, Fill, Line, Lines, Pen, Place, Text, Texture
@@ -105,6 +106,9 @@ class _Converter:
             item = drawing.Object(next(self.ids), "object", view=number, name=chunk.title, source=chunk)
             item.children = self.parts(chunk)
             new.objects.append(item)
+        self.materials, self.fills = self.shared, {}
+        for name in self.shared:
+            self.fill(name)
         if len(new.objects) > 1:
             new.note("object-lost: Only the first object is shown, as each has a window of its own")
         for name in EDITORS:
@@ -145,10 +149,16 @@ class _Converter:
 
     def fill(self, name):
         if name not in self.fills:
-            self.fills[name] = fill = fill_of(self.materials.get(name), self.files, self.document.beside)
+            self.fills[name] = fill = self.look(name)
+            if fill.material:
+                self.new.materials.setdefault(name, fill)
             if fill.texture and not fill.texture.data:
                 self.new.note(textures.NOT_HERE)
         return self.fills[name]
+
+    def look(self, name):
+        known = self.materials.get(name)
+        return replace(fill_of(known, self.files, self.document.beside), material=name if known else "")
 
     def enough(self, count):
         """Whether there's room for more faces, which are counted."""

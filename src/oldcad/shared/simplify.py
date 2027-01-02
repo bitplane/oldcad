@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from oldcad.model import drawing
 from oldcad.model import shapes as kinds
 from oldcad.model.solids import SOLIDS, Mesh, mesh
-from oldcad.shared import curves, dimensions, geometry, looking, parts, ruling, textures
+from oldcad.shared import curves, dimensions, geometry, looking, parts, repeats, ruling, textures
 from oldcad.shared.colours import distance
 from oldcad.shared.facing import has_depth, in_space, is_deep, way_to_face
 from oldcad.shared.order import in_order
@@ -79,6 +79,7 @@ class Limits:
     dashes: int = 0  # how many dashes and gaps a line can have, if they can have any length on paper
     real_dashes: bool = False  # and they can have any length in the drawing too
     holes: bool = False  # an area can have several edges
+    repeats: bool = False  # a line can have a symbol that goes along it
     rules: bool = False  # an area can have a fill with any `Rule`
     dimensions: tuple = ()  # the kinds of those that it has, in the words of `dimensions.KINDS`
     textures: object = None  # a function that says if a shape can be filled with its picture
@@ -92,6 +93,7 @@ def simplify(original, limits, tolerance=None, same=(), facing=None):
     The objects with the numbers in `same` are left alone, as they came from that format. `facing` is
     a place that turns it to be looked at, if that isn't the usual way.
     """
+    original = repeats.shown(original)
     original = in_space(original) if limits.models else original
     original = original if same else in_order(original)
     original, count = textures.without(original, set(same), limits.textures)
@@ -183,7 +185,10 @@ class _Simplifier:
             self.old.symbols if self.limits.keeps or kinds.Reference in self.limits.shapes else self.same_symbols()
         )
         measured = self.of_dimensions()
+        unused = set() if self.limits.repeats else self.only_along_lines()
         for symbol in symbols:
+            if symbol.id in unused:
+                continue
             if symbol.id in self.same:
                 self.new.symbols.append(symbol)
                 continue
@@ -263,6 +268,12 @@ class _Simplifier:
 
     def same_symbols(self):
         return [symbol for symbol in self.old.symbols if symbol.id in self.same]
+
+    def only_along_lines(self):
+        """The symbols that are only there for lines that have them, and not for copies."""
+        shapes = [shape for item in self.known.values() for shape in (*item.shapes, *(item.drawn or ()))]
+        found = {repeat.target for shape in shapes if (repeat := repeats.of(shape))}
+        return found and found - {shape.target for shape in shapes if isinstance(shape, kinds.Reference)} - self.same
 
     def note(self, text, error=0):
         self.new.note(text, error)
@@ -541,6 +552,9 @@ class _Simplifier:
                     self.note("dimension-changed: A dimension became lines and text")
                 return item.picture
             pen = None if isinstance(shape, kinds.Area) else getattr(shape, "pen", None)
+            if item.drawn is not None and pen and pen.repeat and not self.limits.repeats:
+                self.note("line-changed: A line with a symbol along it came apart")
+                return item.drawn
             named = pen and pen.name and not pen.dashes and not pen.dots
             named = named and not (self.limits.keeps and self.limits.keeps(pen))
             if item.drawn and (named or getattr(shape, "along", None)):
@@ -1033,6 +1047,7 @@ class _Simplifier:
             dashes=style,
             colour=colour,
             name=pen.name,
+            repeat=pen.repeat if limits.repeats else None,
         )
 
     def dots(self, pen, dashes):

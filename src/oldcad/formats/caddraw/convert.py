@@ -26,9 +26,8 @@ from oldcad.model.shapes import (
     Outline,
     Pen,
     Place,
-    Reference,
 )
-from oldcad.shared import curves
+from oldcad.shared import curves, shelf
 
 PROGRAM = "CAD/DRAW"
 KINDS = {
@@ -68,7 +67,6 @@ SYMBOL = "symbol"
 BLACK = Colour(rgb=(0, 0, 0))
 MOST_CORNERS = 10000  # of a regular polygon
 MOST_TEETH = 10000  # of a zigzag line
-IN_A_ROW, BETWEEN = 8, 0.2  # symbols of a library, and how far apart they are in sizes of the biggest
 
 
 def convert(document):
@@ -127,19 +125,15 @@ class _Converter:
         self.new.groups = [drawing.Group(str(number), found) for number, found in sorted(members.items())]
 
     def symbols(self):
-        """A copy of each symbol of a library in rows, as there's nothing else in one to see."""
-        found = self.document.symbols
-        boxes = [raw.SYMBOL.unpack_from(symbol.head)[2:6] for symbol in found]
-        boxes = [box if all(abs(side) <= raw.FURTHEST for side in box) else (0, 0, 0, 0) for box in boxes]
-        step = max((max(box[2] - box[0], box[3] - box[1]) for box in boxes), default=0) * (1 + BETWEEN) or 1
-        for number, (symbol, box) in enumerate(zip(found, boxes, strict=True)):
+        """A copy of each symbol of a library, as there's nothing else in one to see."""
+        shown = []
+        for symbol in self.document.symbols:
+            box = raw.SYMBOL.unpack_from(symbol.head)[2:6]
             item = drawing.Object(next(self.numbers), SYMBOL, name=symbol.name, source=symbol)
             item.children = [self.object(record) for record in symbol.records]
             self.new.symbols.append(item)
-            row, column = divmod(number, IN_A_ROW)
-            place = Place.at((column * step - box[0], -row * step - box[1]))
-            copy = Reference(symbol.name, place, item.id)
-            self.new.objects.append(drawing.Object(next(self.numbers), SYMBOL, shapes=[copy]))
+            shown.append((item, box if all(abs(side) <= raw.FURTHEST for side in box) else (0, 0, 0, 0)))
+        shelf.show(self.new, shown, self.numbers)
 
     def object(self, record):
         # The program counts layers from 1, but the file from 0.

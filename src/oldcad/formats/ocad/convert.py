@@ -24,6 +24,7 @@ from oldcad.model.shapes import (
     Pen,
     Place,
     Reference,
+    Repeat,
     Text,
 )
 from oldcad.shared import arial, curves, geometry
@@ -70,6 +71,7 @@ class Maker:
         self.new.colour_order = [row.number for row in reversed(document.colours)]
         self.symbols = {}  # by their numbers: the symbol, and the number of its layer
         self.copies = {}  # the objects for point symbols
+        self.along = {}  # and for what goes along lines
         self.strays = {}  # the layers for what has no symbol, by name
         self.next = 1
 
@@ -89,6 +91,13 @@ class Maker:
                 name = symbol.name or layer_name(symbol)
                 copy = drawing.Object(self.number(), "point symbol", number, name=name, shapes=shapes, source=symbol)
                 self.copies[symbol.number] = copy
+                self.new.symbols.append(copy)
+        used = {item.symbol for item in self.document.items}
+        for symbol, number in self.symbols.values():
+            if symbol.number in used and symbol.kind == raw.LINE and _repeats(symbol):
+                shapes = [shape for part in symbol.parts[0] for shape in self.part(part)]
+                copy = drawing.Object(self.number(), "line symbol", number, name=layer_name(symbol), shapes=shapes)
+                self.along[symbol.number] = copy
                 self.new.symbols.append(copy)
         for item in self.document.items:
             self.new.objects.append(self.object(item))
@@ -259,6 +268,10 @@ class Maker:
             pen = self.pen(line["fill"] if filled else line["left"], wide, filled=bool(filled))
         else:
             pen = Pen(colour=self.main_colour(symbol))
+        if symbol.number in self.along:
+            pen = replace(pen, repeat=self.repeat(symbol))
+            if line["gap"] > 0 and line["width"] > 0:
+                pen = replace(pen, dashes=(line["main"] / 100, line["gap"] / 100))
         shape = self.path(points, pen)
         if found is None:
             self.new.note("line-changed: A line with too many dashes became a whole one")
@@ -266,7 +279,7 @@ class Maker:
         plain = not any(line[name] for name in ("double", "gap", "from_start", "to_end"))
         if plain and len(found) == 1 and isinstance(found[0], lines.Stroke) and found[0].round == pen.round:
             return "line", [shape], None
-        if not pen.dashes:
+        if not pen.dashes or pen.repeat:
             # No other program has this style, but it's in the map's symbols.
             shape.pen = replace(pen, name=layer_name(symbol))
         drawn = []
@@ -279,6 +292,12 @@ class Maker:
             else:
                 drawn += [shape for part in one.parts for shape in self.part(part, one)]
         return "line", [shape], drawn
+
+    def repeat(self, symbol):
+        """What goes along a line. The program moves the copies a little, so that they fit."""
+        line = symbol.line
+        start, step = line["end"] + line["gap"] / 2, line["main"] + line["gap"]
+        return Repeat(self.along[symbol.number].id, step * self.size, start * self.size, alone=not line["width"] > 0)
 
     def area(self, item, symbol):
         area, edges = symbol.area, self.edges(item.points)
@@ -495,6 +514,15 @@ def _is_even(line, symbol):
     """Whether a line has dashes and gaps of one length, and nothing else."""
     odd = ("double", "second_gap", "end_gap", "from_start", "to_end")
     return not any(line[name] for name in odd) and line["end"] == line["main"] and not any(symbol.parts)
+
+
+def _repeats(symbol):
+    """Whether a line has one symbol that goes along it as far apart everywhere, and nothing else that's odd."""
+    line, (main, *others) = symbol.line, symbol.parts
+    odd = ("double", "second_gap", "end_gap", "from_start", "to_end", "shrinks")
+    plain = not any(line[name] for name in odd) and not any(others) and line["symbols"] <= 1
+    even = line["end"] == line["main"] or line["gap"] <= 0 or line["width"] <= 0
+    return bool(main) and plain and even and line["main"] > 0 and line["gap"] >= 0 and not symbol.words_on_line
 
 
 def _rings(points):

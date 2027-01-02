@@ -133,9 +133,12 @@ def _seen(shape, place, tolerance):
 
 
 def _moved_pen(pen, place):
+    size = math.sqrt(math.prod(place.scale))
+    if pen.repeat:
+        sizes = {name: getattr(pen.repeat, name) * size for name in ("step", "start", "scale")}
+        pen = replace(pen, repeat=replace(pen.repeat, **sizes))
     if pen.on_paper or not (pen.width or pen.dashes):
         return pen
-    size = math.sqrt(math.prod(place.scale))
     return replace(pen, width=pen.width * size, dashes=tuple(dash * size for dash in pen.dashes))
 
 

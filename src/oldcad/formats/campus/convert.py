@@ -7,8 +7,8 @@ from dataclasses import replace
 from oldcad.formats.campus import document as raw
 from oldcad.formats.campus import figures, letters
 from oldcad.model import drawing
-from oldcad.model.shapes import Arc, Colour, Dimension, Line, Lines, Pen, Place, Reference
-from oldcad.shared import atari
+from oldcad.model.shapes import Arc, Colour, Dimension, Line, Lines, Pen
+from oldcad.shared import atari, shelf
 
 PROGRAM = "Campus CAD"
 WORDS = {raw.LINE: "line", raw.ARC: "arc", raw.HATCH: "hatching", raw.TEXT: "text", raw.SYMBOL: "symbol"}
@@ -17,7 +17,6 @@ LENGTH = "first", "second", "line", "line end"
 ACROSS, RADIUS = ("far", "edge"), ("centre", "edge")
 CORNER = "corner", "first", "second", "line"
 WHOLE = 360
-GAP = 10  # millimetres between the symbols of a library
 NEAR = 0.02  # millimetres that a dimension can be from the circle that it's for
 
 
@@ -69,8 +68,8 @@ class _Converter:
         return self.views[scale, origin]
 
     def library(self):
-        """The symbols of a library, which are in a row. The ones that somebody deleted are still in the file."""
-        new, x = self.new, 0
+        """The symbols of a library, side by side. The ones that somebody deleted are still in the file."""
+        new, shown = self.new, []
         new.layers[1] = drawing.Layer(1, ink(1))
         for symbol in self.document.symbols:
             if symbol.deleted:
@@ -83,10 +82,8 @@ class _Converter:
             made = drawing.Object(next(self.numbers), SYMBOL, name=name, source=symbol)
             made.children = self.objects(symbol.records, None, None)
             new.symbols.append(made)
-            left, bottom, right, top = (value / self.scale for value in raw.numbers(symbol.head[10:26]))
-            place = Place.at((x - min(left, right), -min(bottom, top)), (1, 1))
-            x += abs(right - left) + GAP / self.scale
-            new.objects.append(drawing.Object(next(self.numbers), SYMBOL, 1, shapes=[Reference(name, place, made.id)]))
+            shown.append((made, [value / self.scale for value in raw.numbers(symbol.head[10:26])]))
+        shelf.show(new, shown, self.numbers, layer=1)
 
     def find_circles(self, records):
         """The middle and radius of each arc, for the dimensions, which don't say what they're for."""

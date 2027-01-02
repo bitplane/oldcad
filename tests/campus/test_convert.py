@@ -169,8 +169,8 @@ def test_libraries():
     drawing = oldcad.read(DRAFT / "fine" / "SYMTWO.SYM")
     assert len(drawing.objects) == len(drawing.symbols) == 2
     assert all(symbol.name for symbol in drawing.symbols)
-    (note,) = oldcad.read(DRAFT / "fine" / "SYMDEL.SYM").notes
-    assert note.code == "symbol-info"
+    assert drawing.is_library and len(drawing.notes) == 1
+    assert [note.code for note in oldcad.read(DRAFT / "fine" / "SYMDEL.SYM").notes] == ["symbol-info"] * 2
 
 
 def test_other_files_arent_taken():

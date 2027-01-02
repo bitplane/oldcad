@@ -2,6 +2,7 @@
 
 import itertools
 import math
+from dataclasses import replace
 
 from oldcad.formats.metasequoia import patch
 from oldcad.formats.metasequoia.document import unquoted
@@ -85,6 +86,8 @@ class _Converter:
         for block in document.blocks:
             if block.name == "Blob":
                 new.objects.append(self.blobs(block))
+        for number, material in enumerate(document.materials):
+            new.materials.setdefault(material.name, self.fill(number))
         if document.materials and not new.objects:
             new.note("object-info: It only has materials in it")
         if document.find("BackImage"):
@@ -161,7 +164,8 @@ class _Converter:
     def fill(self, number):
         if number not in self.fills:
             material = None if number is None else self.document.materials[number]
-            self.fills[number] = fill = fill_of(material, self.document.beside)
+            fill = fill_of(material, self.document.beside)
+            self.fills[number] = fill = replace(fill, material=material.name) if material else fill
             if fill.texture and not fill.texture.data:
                 self.new.note(textures.NOT_HERE)
             if material and "aplane(" in material.row:

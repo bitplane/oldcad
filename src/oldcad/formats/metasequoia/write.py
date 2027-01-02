@@ -111,6 +111,7 @@ class _Writer:
         self.lift = self.level = 0
         self.faces = 0
         self.rows, self.looks = [], {}  # the lines of the materials, and their numbers by how they look
+        self.titles = set()  # the names of the materials
         self.names = {item.name for item in original.objects if item.id in kept}
 
     def run(self):
@@ -119,12 +120,17 @@ class _Writer:
             self.deep = True
             self.rows = [material.row for material in source.materials]
             for number, material in enumerate(source.materials):
-                self.looks.setdefault(_look(fill_of(material)), number)
+                look = _look(fill_of(material))
+                self.looks.setdefault(look, number)
+                self.looks.setdefault((*look, material.name), number)
+                self.titles.add(material.name)
             before = [block.text.rstrip("\r") for block in source.blocks if block.name not in _MADE]
         else:
             self.fit()
             before = [self.scene()]
         made = self.objects()
+        for fill in self.new.materials.values():
+            self.material(fill, None)
         parts = [MAGIC.decode(), VERSION, "", *before]
         if self.rows:
             parts.append("\n".join([f"Material {len(self.rows)} {{", *(f"\t{row}" for row in self.rows), "}"]))
@@ -260,17 +266,25 @@ class _Writer:
         rgb = tuple(max(0, min(255, round(level))) for level in self.new.rgb(fill.colour, layer) or (0, 0, 0))
         name = textures.file_name(fill.texture) if fill.texture else ""
         look = rgb, round(max(0, min(1, fill.cover)), 3), name
-        if name and (*look[:2], fill.texture.name) in self.looks:
-            return self.looks[(*look[:2], fill.texture.name)]
-        if look not in self.looks:
-            self.looks[look] = len(self.rows)
+        title = _plain(fill.material)
+        same = look if not name or look in self.looks else (*look[:2], fill.texture.name)
+        for known in ((*same, title), same):
+            # One with a name of its own isn't another that only looks like it.
+            if known in self.looks and (known != same or not title or title in self.titles):
+                return self.looks[known]
+        if look not in self.looks or title:
+            self.looks.setdefault(look, len(self.rows))
+            self.looks[(*look, title)] = len(self.rows)
+            title = title if title and title not in self.titles else f"mat{len(self.rows) + 1}"
+            self.titles.add(title)
             colour = " ".join(f"{level / 255:.3f}" for level in rgb)
             self.rows.append(
-                f'"mat{len(self.rows) + 1}" col({colour} {look[1]:.3f})'
+                f'"{title}" col({colour} {look[1]:.3f})'
                 " dif(1.000) amb(0.250) emi(0.250) spc(0.000) power(5.00)" + (f' tex("{name}")' if name else "")
             )
             if name:
                 self.new.note(textures.LINKED)
+            return len(self.rows) - 1
         return self.looks[look]
 
     def solid(self, shape, layer):

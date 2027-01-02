@@ -9,7 +9,7 @@ from oldcad.formats.pcdraftcad.curves import ROUND, double_line, smooth
 from oldcad.formats.pcdraftcad.dimensions import dimension
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Area, Bezier, Conic, Ellipse, Fill, Line, Lines, Marker, Pen, Place, Reference
-from oldcad.shared import curves, geometry, looking
+from oldcad.shared import curves, geometry, looking, shelf
 from oldcad.shared.black_and_white import INK, PALETTE
 
 PROGRAM = "PC-Draft-CAD"
@@ -31,7 +31,6 @@ KINDS = {
     raw.SMOOTH: "smooth curve",
 }
 MOST_LINES = 100000  # to fill one area with
-GAP = 1.25  # how far apart the objects of a library are shown, in sizes of the biggest
 FONT_NOTE = "font-info: The file doesn't say which font its texts had, so they're in the program's usual one"
 UNITS_NOTE = "dimension-info: The file doesn't say how its dimensions are written, so they're in feet and inches"
 
@@ -95,21 +94,15 @@ class _Converter:
         self.new.objects.append(made)
 
     def beside(self):
-        """Show the objects of a library in rows."""
-        symbols, scale = [symbol for symbol in self.new.symbols if symbol.children], self.scale
+        """Show the objects of a library."""
+        symbols = [symbol for symbol in self.new.symbols if symbol.children]
         corners = [raw.box_of(symbol.source.elements) for symbol in symbols]
-        size = GAP * max((max(right - left, low - top) for left, top, right, low in corners), default=0) or 1
-        across = math.ceil(math.sqrt(len(symbols)))
-        for count, (symbol, (left, _, _, low)) in enumerate(zip(symbols, corners, strict=True)):
-            place = Place.at(((count % across * size - left) * scale, (low - count // across * size) * scale))
-            shape = Reference(symbol.name, place, symbol.id, INK)
-            self.new.objects.append(
-                drawing.Object(next(self.numbers), "object", shapes=[shape], name=symbol.name, worked_out=True)
-            )
+        boxes = [(*self.at((left, low)), *self.at((right, top))) for left, top, right, low in corners]
+        shown = list(zip(symbols, boxes, strict=True))
+        shelf.show(self.new, shown, self.numbers, "object", colour=INK, worked_out=True)
         self.new.note(
             "unit-info: A library doesn't say how long its units are, so they're the program's usual 1/16 inch"
         )
-        self.new.note("symbol-info: The objects of a library are shown side by side, as they aren't placed anywhere")
 
     def at(self, point):
         return point[0] * self.scale, -point[1] * self.scale

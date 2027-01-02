@@ -145,6 +145,7 @@ class Converter:
         item.trade = solids.trade(values)
         item.name = values["material"]
         item.shapes = [replace(solids.wall(values), pen=replace(pen, dashes=()))]
+        self.new.materials[item.name] = solids.fill_of(values)
         item.drawn = []
         if values["lines"]:
             item.drawn.append(Lines([[(x, y), (u, v)] for x, y, u, v in values["lines"]], pen))
@@ -157,6 +158,7 @@ class Converter:
         item.name = values["material"]
         mesh = replace(solids.solid(values), pen=replace(pen, dashes=()))
         flat = [[mesh.points[corner][:2] for corner in (*face, face[0])] for face in mesh.faces]
+        self.new.materials[item.name] = mesh.fill
         item.shapes, item.drawn = [mesh], [Lines([line for line in flat if len(set(line)) > 1], pen)]
 
     def room(self, item, values, pen):

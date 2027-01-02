@@ -13,7 +13,7 @@ from oldcad.formats.jil2d import figures, letters
 from oldcad.formats.jil2d.own import Kind
 from oldcad.model import drawing
 from oldcad.model.shapes import Arc, Colour, Dimension, Line, Lines, Marker, Outline, Pen, Place, Reference
-from oldcad.shared import atari
+from oldcad.shared import atari, shelf
 from oldcad.shared.beside import stays
 
 PROGRAM = "JIL2D"
@@ -27,7 +27,6 @@ LIBRARIES = "standard.lib", "*.lib"  # the one that the program starts with, and
 ARROW = "arrow"  # the figure that all dimensions need
 MILLIMETRES = "mm2in", "mm2dual"  # ways to write a number that only make sense for those
 LARGEST = 1e30
-SPACE = 1  # between the figures of a library, in inches
 KINDS = {
     figures.SLOPING: "aligned", figures.LEVEL: "horizontal", figures.UPRIGHT: "vertical",
     figures.RADIUS: "radius", figures.RADIUS_INSIDE: "radius", figures.DIAMETER: "diameter",
@@ -247,18 +246,13 @@ class _Converter:
         self.new.objects.append(drawing.Object(next(self.numbers), SYMBOL, self.layer(0), shapes=[shape], source=copy))
 
     def library(self, found):
-        """All the figures of a library, in a row."""
-        x = 0
+        """All the figures of a library."""
+        shown = []
         for figure in found:
-            made = self.figure(figure)
-            edges = [(px, py) for record in figure.records for px, py, _ in record.points]
+            edges = [point[:2] for record in figure.records for point in record.points]
             edges = [point for point in edges if all(math.isfinite(value) and abs(value) < LARGEST for value in point)]
-            left = near(min((px for px, _ in edges), default=0))
-            place = Place.at((near(x - left), 0))
-            self.new.objects.append(
-                drawing.Object(next(self.numbers), SYMBOL, self.layer(0), shapes=[Reference(made.name, place, made.id)])
-            )
-            x += max((px for px, _ in edges), default=0) - left + SPACE
+            shown.append((self.figure(figure), tuple(map(near, shelf.around(edges)))))
+        shelf.show(self.new, shown, self.numbers, layer=self.layer(0))
 
 
 def _place(point):

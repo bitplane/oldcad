@@ -13,7 +13,7 @@ from dataclasses import dataclass, field, replace
 from oldcad.model import shapes as kinds
 from oldcad.model.drawing import UNITS, Object
 from oldcad.model.solids import SEAM, SOLIDS, mesh
-from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, ruling, textures, triangles
+from oldcad.shared import curves, dimensions, geometry, lettering, parts, pixels, repeats, ruling, textures, triangles
 from oldcad.shared.extent import points_of
 from oldcad.shared.facing import has_depth, in_space
 from oldcad.shared.fonts.caddraw import FONT as STAND_IN
@@ -46,7 +46,7 @@ def write(original, version="glb"):
     if original.front and original.has_model and any(map(has_depth, original.on(None).walk())):
         original = original.on(None)  # as it's for looking at the model, and not at pictures of it on paper
     original, notes = for_one(original, "glTF")
-    writer = _Writer(original)
+    writer = _Writer(repeats.shown(original))
     return writer.run(version), [*notes, *writer.new.notes]
 
 
@@ -57,6 +57,7 @@ class _Paint:
     lit: bool = False
     picture: tuple = ()  # a whole file and what kind it is
     again: bool = False  # the picture goes on over and over
+    name: str = ""  # of the material, if it has one
 
 
 @dataclass
@@ -609,7 +610,7 @@ class _Shape:
             rgb, cover = self.rgb(fill.colour), self.cover(fill)
             rgb = self.pale(pen) if self.hides(rgb, pen) else rgb
             picture = self.texture(fill)
-        pieces = {}
+        pieces, name = {}, fill.material if fill else ""
         places = shape.on_texture if picture else []
         finders = {}
         for triangle, looks, number in triangles.solid(points, shape.faces, shape.smooth if shape.smooth > SEAM else 0):
@@ -618,9 +619,9 @@ class _Shape:
                 corners = [points[corner] for corner in shape.faces[number]]
                 finders[number] = textures.spot_finder(corners, own)
             if own:
-                paint = _Paint(rgb, cover, True, picture, True)
+                paint = _Paint(rgb, cover, True, picture, True, name)
             else:
-                paint = _Paint(textures.tinted(fill, rgb) if fill else rgb, cover, True)
+                paint = _Paint(textures.tinted(fill, rgb) if fill else rgb, cover, True, name=name)
             piece = pieces.setdefault(paint, _Piece(TRIANGLES, paint, [], [], spots=[]))
             piece.corners += triangle
             piece.normals += looks
@@ -899,6 +900,8 @@ def _material(paint, used):
         look["baseColorTexture"] = {"index": used.index((paint.picture, paint.again))}
         if paint.picture[1] == "png":
             found["alphaMode"] = "MASK"  # as it can have see-through pixels
+    if paint.name:
+        found["name"] = paint.name
     if paint.cover < 1:
         found["alphaMode"] = "BLEND"
     if not paint.lit:

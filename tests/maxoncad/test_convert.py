@@ -58,7 +58,8 @@ def test_every_file(path):
     assert oldcad.identify(data) == [oldcad.FORMATS["maxoncad"]]
     drawing = oldcad.read(path)
     assert not drawing.problem and oldcad.dumps(drawing, "maxoncad") == data
-    assert all(note.text.startswith("A symbol isn't drawn") for note in drawing.notes)
+    assert drawing.is_library == document.is_library == ("symbol-info" in [note.code for note in drawing.notes])
+    assert all(note.text.startswith("A symbol isn't drawn") or drawing.is_library for note in drawing.notes)
 
 
 def outline(item, kinds=(Line, Lines, Arc, Ellipse, Text, Dimension, Reference)):

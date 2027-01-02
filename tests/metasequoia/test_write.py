@@ -130,3 +130,14 @@ def test_up_stays_up():
 def test_an_empty_drawing_is_an_empty_model():
     new, notes = again(drawing.Drawing("test", []))
     assert not new.objects and "There's nothing in it that can be seen" in notes
+
+
+def test_materials_keep_their_names():
+    box = Mesh([(0, 0, 0), (9, 0, 0), (0, 9, 0)], [[0, 1, 2]], None, Fill(Colour(rgb=(9, 99, 200)), material="Sea"))
+    spare = Fill(Colour(rgb=(9, 99, 200)), material="Sky")
+    found = drawing.Drawing("", [drawing.Object(1, "", shapes=[box])], materials={"Sea": box.fill, "Sky": spare})
+    again = oldcad.read(oldcad.dumps(found, "metasequoia"))
+    assert list(again.materials) == ["Sea", "Sky"]
+    assert again.objects[0].shapes[0].fill.material == "Sea"
+    moved = oldcad.read(oldcad.dumps(again, "anim8or"))
+    assert "Sea" in moved.materials

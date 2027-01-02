@@ -25,7 +25,7 @@ from oldcad.model.shapes import (  # fmt: skip
     Reference,
     Text,
 )
-from oldcad.shared import looking, parts
+from oldcad.shared import looking, parts, shelf
 
 PROGRAM = "CADintosh"
 POLYLINE, CURVED, SPLINE, MARKERS, ELLIPSE, ROUNDED = 0, 1, 2, 3, 11, 12  # the kinds of curve
@@ -165,15 +165,9 @@ class _Converter:
         return drawing.Object(number, "symbol", name=name.decode("mac_roman"), children=children, source=record)
 
     def show_symbols(self):
-        """A copy of each symbol of a library in a row, as there's nothing else in one to see."""
-        across = 0.0
-        for symbol, record in zip(self.new.symbols, self.document.symbols, strict=True):
-            left, bottom, right, top = record.record.get("box")
-            left, right, bottom = min(left, right), max(left, right), min(bottom, top)
-            place = Place.at((across - left, -bottom))
-            shape = Reference(symbol.name, place, symbol.id)
-            self.new.objects.append(drawing.Object(next(self.numbers), "symbol copy", shapes=[shape]))
-            across += (right - left) * 1.2 or 10.0
+        """A copy of each symbol of a library, as there's nothing else in one to see."""
+        boxes = [record.record.get("box") for record in self.document.symbols]
+        shelf.show(self.new, list(zip(self.new.symbols, boxes, strict=True)), self.numbers, "symbol copy")
 
     def layers(self):
         document, scale = self.document, self.real
