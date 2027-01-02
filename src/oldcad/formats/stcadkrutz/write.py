@@ -6,7 +6,6 @@ more corners is a group of lines, and so is a hatching, and an area is a group o
 
 import itertools
 import math
-import statistics
 import struct
 from collections import Counter
 from dataclasses import replace
@@ -20,12 +19,10 @@ from oldcad.model.drawing import UNITS, Layer
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Hatch, Line, Lines, Marker, Pen, Text
 from oldcad.shared import curves, dimensions, geometry, parts, triangles
 from oldcad.shared.colours import apart
-from oldcad.shared.extent import around
+from oldcad.shared.scales import paper_for
 from oldcad.shared.simplify import DOT, Limits, at_real_size, nearest_style, simplify
 
 ROUGH = 0.02  # millimetres on paper that short lines can be from a curve
-ROOM = 1.05  # how much bigger than the drawing a sheet has to be
-STEPS = 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10  # for a scale, times any power of 10
 MOST_LETTERS = 255
 MOST_GROUPS = 65535
 THINNEST = 0.13  # how wide a line is that doesn't say, in millimetres
@@ -85,8 +82,8 @@ def write(original):
 class _Writer:
     def __init__(self, original, source, before):
         self.original, self.same, self.notes = original, {}, []
-        flat = at_real_size(original) is not original
-        self.whole_sheet = bool(original.front and original.views) and not flat  # so what's in it has its size on paper
+        self.paper = paper_for(original, tables.SHEETS.values(), tables.SHEETS[4], SETTINGS[0])
+        self.whole_sheet = self.paper.whole
         unit = original.front.unit if self.whole_sheet else original.unit
         self.unit = unit if unit in tables.NUMBERS else {"ft": "in", "yd": "in", "mi": "km"}.get(unit, "mm")
         self.size = tables.MILLIMETRES[self.unit]
@@ -105,12 +102,14 @@ class _Writer:
             self.move = self.head[4:6]
             self.scale = 1 / self.head[11]  # how many times smaller things are on paper
         else:
-            self.start(original)
+            self.start()
         self.records, self.group, self.widths = [], 0, {}
 
-    def start(self, original):
+    def start(self):
         """The settings of a new drawing."""
-        size, self.scale, corner = self.sheet(original)
+        size, self.scale, corner = self.paper.size, self.paper.scale, self.paper.corner
+        if self.paper.chosen:
+            self.notes.append(f"scale-changed: It's at 1:{self.scale:g} on the sheet")
         self.move = [tables.single(-place) if place else 0 for place in corner]  # millimetres
         kind, way = _kind(size)
         number = tables.NUMBERS[self.unit]
@@ -153,61 +152,6 @@ class _Writer:
                 for record in _records(item):
                     if record.group:
                         yield record.group, record
-
-    # The sheet.
-
-    def sheet(self, original):
-        """The size of the sheet in millimetres, how many times smaller things are on it, and where its corner is in the
-        drawing, in millimetres. It's the drawing's own, or one with room for it."""
-        real = UNITS.get(original.unit, 1)
-        if original.front:
-            size, scale, corner = original.millimetres, 1, (0, 0)
-            if not self.whole_sheet and original.views:
-                ((_, view),) = original.views.items()
-                scale, inch = view.scale, UNITS.get(original.front.unit, 1)
-                places = zip(view.origin, view.corner, strict=True)
-                corner = [-(start * real + place * inch * scale) for start, place in places]
-            return size, scale, [0 if abs(place) < 1e-9 * scale else place for place in corner]
-        edges = around(original)
-        left, bottom, right, top = edges if all(map(math.isfinite, edges)) else (0, 0, 0, 0)
-        wide, high = (right - left) * ROOM, (top - bottom) * ROOM
-        scale = self.find_scale(original, wide, high, real)
-        sides = sorted(tables.SHEETS.items(), reverse=True)
-        fits = [
-            size[::-1] if high > wide else size
-            for _, size in sides
-            if max(wide, high) <= size[0] * scale and min(wide, high) <= size[1] * scale
-        ]
-        size = fits[1 if len(fits) > 1 else 0] if fits else [max(10, math.ceil(side / scale)) for side in (wide, high)]
-        here, corner = [length * scale for length in size], (0, 0)
-        if left < 0 or bottom < 0 or right > here[0] or top > here[1]:
-            corner = [(left + right - here[0]) / 2, (bottom + top - here[1]) / 2]
-        if scale != 1:
-            self.notes.append(f"scale-changed: It's at 1:{scale:g} on the sheet")
-        return size, scale, corner
-
-    def find_scale(self, original, wide, high, real):
-        """How many times smaller a drawing without a sheet has to be, going by its texts and its size."""
-        known = {layer.scale for layer in original.layers.values() if layer.scale}
-        known |= {item.scale for item in original.everything() if item.scale}
-        if len(known) == 1:
-            return known.pop()
-        long, short = tables.SHEETS[4]
-        fits = max(max(wide, high) / long, min(wide, high) / short)
-        tall = [
-            shape.height * real
-            for item in original.everything()
-            for shape in item.picture
-            if isinstance(shape, Text) and shape.height and shape.height > 0 and not shape.on_paper
-        ]
-        if tall:
-            usual = statistics.median(tall) / SETTINGS[0]
-            scale = min(_scales(), key=lambda step: abs(math.log(step / usual)))
-            if fits / 4 <= scale <= fits * 8:
-                return scale
-        if 0.1 < fits <= 1 or not fits:
-            return 1
-        return next(step for step in _scales() if step >= fits)
 
     # Dimensions.
 
@@ -602,8 +546,3 @@ def _kind(size):
             if all(abs(a - b) < 0.1 for a, b in zip(sides, size, strict=True)):
                 return kind, way
     return tables.OWN_SHEET, tables.FREE
-
-
-def _scales():
-    """The scales that a drawing can have if it doesn't say."""
-    return (step * 10.0**power for power in range(-9, 13) for step in STEPS)

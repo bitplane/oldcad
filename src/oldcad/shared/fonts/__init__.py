@@ -29,6 +29,7 @@ PLACES = {
             for name in ("Standard", "Antiqua", "Draft", "Script", "Greek")
             for kind in ("", " Proportional")
         ),
+        "oldcad.formats.campus.letters": ("Campus CAD",),
         "oldcad.formats.cycas.letters": ("RundProp",),
         "oldcad.formats.cadstd.letters": ("CadStd", "CadStd with slashed zeros"),
         "oldcad.formats.cadkey.letters": ("CADKEY BOX", "CADKEY BOLD"),

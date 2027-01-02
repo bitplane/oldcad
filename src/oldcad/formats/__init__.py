@@ -54,6 +54,13 @@ FORMATS = {
         Format("cadprofessional", "CAD project 1.3", "CAD project drawing", (".cad",)),
         Format("stcad", "ST CAD 1.2 (Kidron)", "ST CAD drawing by Yaron Kidron's program", (".cad",)),
         Format("beckercad", "BeckerCAD US-1.29", "BeckerCAD drawing or symbol", (".cad", ".sym"), writes=(".cad",)),
+        Format(
+            "campus",
+            "Campus CAD 1.2",
+            "Campus CAD, Campus Draft or Technobox Drafter drawing",
+            (".cad", ".dra", ".tdr", ".tpl", ".plt", ".sym", ".tsy"),
+            versions=("cad", "dra", "tdr"),
+        ),
         Format("cad3d", "CAD-3D 1.0", "CAD-3D model", (".3d", ".ani"), writes=(".3d",)),
         Format(
             "stcadkrutz", "ST-CAD 1.63 (Krutz)", "ST-CAD drawing by Matthias Krutz's program", (".dvg", ".ptp", ".sym")

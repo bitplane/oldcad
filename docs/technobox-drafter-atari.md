@@ -344,7 +344,7 @@ A drawing has room for 24000 bytes, however much memory the ST has; a line takes
 - A radius, once given, is used for every further circle until you choose another icon.
 - On the output screen `Nur Stift 1` prints nothing drawn with other pens.
 - Questions about deleting a layer or a symbol preset `Nein`; the ones about exploding symbols and hatching preset `Ja`.
-- There is room for 24000 bytes only; a hatched area uses it quickly.
+- There is room for 24000 bytes only; a hatched area uses it quickly. With several layers a drawing can be too big to open well before that: one of 10800 bytes opened when all of it was on one layer, but not on four.
 
 ## Messages
 
