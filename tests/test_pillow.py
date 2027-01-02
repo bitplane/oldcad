@@ -117,6 +117,7 @@ SAMPLES = {
     "minicad": "minicad-mac-1",
     "mtcad": "mtcad",
     "minidraft": "minidraft-atari",
+    "maxoncad": "maxoncad-full",
     "multicad": "multicad-atari",
     "northcad": "northcad-3d",
     "ocad": "ocad",

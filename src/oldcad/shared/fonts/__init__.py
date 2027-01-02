@@ -46,6 +46,11 @@ PLACES = {
             "5x7",
             "8x14",
         ),
+        "oldcad.formats.maxoncad.letters": (
+            "MaxonCAD Standard",
+            "MaxonCAD Standard Proportional",
+            "MaxonCAD Complex",
+        ),
         "oldcad.formats.megacad.letters": tuple(f"tfont{number}.vft" for number in range(1, 11)),
         "oldcad.formats.multicad.letters": (
             "MultiCAD Line",

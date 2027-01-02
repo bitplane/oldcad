@@ -513,7 +513,7 @@ class _Writer:
         self.items.append(Item(data))
 
 
-MEASURED = "dimension "
+MEASURED = "its own dimension: "  # which no other program calls an object
 
 
 def _dimension(original, item, usual):
