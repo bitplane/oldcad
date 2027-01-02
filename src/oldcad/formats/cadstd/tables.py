@@ -57,7 +57,7 @@ SHEETS = {
     6: (116929, 82677), 7: (165354, 116929), 8: (233858, 165354), 9: (331102, 233858), 10: (468110, 331102),
 }  # fmt: skip
 OWN_SHEET, UPRIGHT = 11, 90
-SMALL = {1, 2, 6, 7}  # the sheets with smaller texts
+SMALL = {1, 2, 3, 6, 7, 8}  # the sheets with smaller texts
 # The heights of the five sizes of text, by whether it's a big sheet and whether the unit is an imperial one.
 SIZES = {
     (False, False): (689, 1378, 1969, 2756, 2756),

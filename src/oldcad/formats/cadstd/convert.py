@@ -1,6 +1,8 @@
 """Turns what's in a CadStd file into a general drawing."""
 
+import itertools
 import math
+import operator
 
 from oldcad.formats.cadstd import document as raw
 from oldcad.formats.cadstd import figures, letters, tables
@@ -47,6 +49,9 @@ def convert(document):
         elif item.whole and item.layer >= raw.LAYERS:
             new.note("object-lost: Something is on a layer that the program doesn't have")
     return new
+
+
+STEPS = 12  # lines from one point of a curve to the next, when it's drawn
 
 
 class Setup:
@@ -107,16 +112,37 @@ class Setup:
         return Pen(width=tables.width(style), dashes=tables.dashes(style), on_paper=True, round=True)
 
 
+def dashed(points, pen):
+    """The parts of a line whose dashes start again at each point, or None if that makes no difference."""
+    if not pen.dashes or len(points) < 3:
+        return None
+    return [Line(list(ends), pen) for ends in itertools.pairwise(points)]
+
+
+def steps(points):
+    """The short lines that the program draws a curve with."""
+    found, near = [points[0]], [points[0], *points, points[-1]]
+    for place in range(len(near) - 3):
+        for step in range(1, STEPS + 1):
+            t = step / STEPS
+            parts = (1 - t) ** 3, 3 * t**3 - 6 * t**2 + 4, 3 * (t + t**2 - t**3) + 1, t**3
+            pairs = zip(*near[place : place + 4], strict=True)
+            found.append(tuple(sum(map(operator.mul, parts, values)) / 6 for values in pairs))
+    return [*found, points[-1]]
+
+
 def shapes_of(item, setup):
     """What something means, and what to draw for it if that's not the same."""
     points, kind = [setup.point(point) for point in item.points], item.kind
     if not all(map(math.isfinite, (*item.angles, *item.radii))):
         return None
     if kind == raw.LINE:
-        return [Line(points, setup.pen(item))], None
+        line = Line(points, setup.pen(item))
+        return [line], dashed(points, line.pen)
     if kind == raw.SPLINE:
         ends = [points[0]] * 2, [points[-1]] * 2
-        return [BSpline([*ends[0], *points, *ends[1]], setup.pen(item))], None
+        pen = setup.pen(item)
+        return [BSpline([*ends[0], *points, *ends[1]], pen)], dashed(steps(points), pen)
     if kind in (raw.CIRCLE, raw.ARC):
         radius = tables.figures(item.radii[0] * setup.size)
         if radius <= 0:
