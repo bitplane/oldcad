@@ -16,7 +16,7 @@ from oldcad.formats.stcadkrutz.document import Document, Record
 from oldcad.model.shapes import Arc, Area, Dimension, Ellipse, Line, Lines, Marker, Text
 
 MINE = Path(__file__).parents[1] / "data" / "st-cad"
-FILES = sorted(path for path in MINE.rglob("*") if path.suffix in (".DVG", ".PTP", ".SYM"))
+FILES = sorted(path for path in MINE.rglob("*") if path.suffix.upper() in (".DVG", ".PTP", ".SYM"))
 
 
 def near(value, off=0.001):

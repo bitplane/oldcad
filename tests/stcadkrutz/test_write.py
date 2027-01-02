@@ -234,3 +234,18 @@ def test_nothing_at_all():
 def test_a_moved_dimension_stays_one():
     drawing = bare(oldcad.read(MINE / "10DIMS.DVG"))
     assert sum(isinstance(shape, Dimension) for item in again(drawing).everything() for shape in item.shapes) == 4
+
+
+def test_the_program_opened_what_is_written_now():
+    """These are the files that were tried in it, with the font that it had there."""
+    bell = DATA / "technobox-cad4-win" / "bell-crank" / "BELLCRNK.TCD"
+    made = {
+        "bell-crank": oldcad.read(bell),
+        "dimensions": sheet(),
+        "flange": bare(oldcad.read(MINE / "21FLANGE.DVG")),
+        "dimensions-again": bare(oldcad.read(MINE / "11DIMS2.DVG")),
+    }
+    for name, drawing in made.items():
+        opened = (MINE / "written" / f"{name}.dvg").read_bytes()
+        data = stcadkrutz.write(drawing)[0]
+        assert data.replace((5003).to_bytes(2, "big"), (5693).to_bytes(2, "big")) == opened, name
